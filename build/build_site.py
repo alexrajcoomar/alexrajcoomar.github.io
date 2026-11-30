@@ -2757,9 +2757,20 @@ for _f in PROTECTED:
     _pp = os.path.join(OUT, _f)
     _PROTECTED_BYTES[_f] = open(_pp, "rb").read() if os.path.exists(_pp) else None
 
+# Search Console's verification file. The bytes are the token and nothing
+# else, so this is not a page: a pass that injects navigation would destroy
+# the token, and a check that expects a document would refuse the build.
+# The site root is the repository root, which is where the fetch looks.
+VERIFICATION = frozenset({"googlec5e9495193e427b6.html"})
+_VERIFICATION_BYTES = {}
+for _f in VERIFICATION:
+    _vp = os.path.join(OUT, _f)
+    _VERIFICATION_BYTES[_f] = open(_vp, "rb").read() if os.path.exists(_vp) else None
+
 def offline_files():
     root = [f for f in os.listdir(OUT)
             if f.endswith(OFFLINE_EXT) and f not in OFFLINE_SKIP
+            and f not in VERIFICATION
             and os.path.isfile(os.path.join(OUT, f))]
     # the self-hosted typefaces the pieces load, so an offline copy renders them
     fdir = os.path.join(OUT, "fonts")
@@ -4282,7 +4293,7 @@ def add_returns_everywhere():
     # below. A page the reader can land on and cannot leave for the Atlas is
     # the defect being fixed, and reader.html is exactly such a page.
     for f in sorted(os.listdir(OUT)):
-        if f.endswith(".html") and f not in SHELL_PAGES and f not in PROTECTED:
+        if f.endswith(".html") and f not in SHELL_PAGES and f not in PROTECTED and f not in VERIFICATION:
             if normalise_nav(os.path.join(OUT, f)):
                 navs += 1
             if own_tail(os.path.join(OUT, f)):
@@ -4308,7 +4319,7 @@ def add_returns_everywhere():
                 open(fp, "w", encoding="utf-8").write(_t2)
 
     for f in sorted(os.listdir(OUT)):
-        if not f.endswith(".html") or f in shell:
+        if not f.endswith(".html") or f in shell or f in VERIFICATION:
             continue
         path = os.path.join(OUT, f)
         if f == "canadian-dcf-cca.html":
@@ -5349,7 +5360,7 @@ def check_site():
     for f in SHELL_PAGES:
         look("13", f)
     T["numerals"] = {"n": getattr(_typed_numerals, "checked", 0), "pages": len(SHELL_PAGES)}
-    html_files = sorted(f for f in files if f.endswith(".html"))
+    html_files = sorted(f for f in files if f.endswith(".html") and f not in VERIFICATION)
     # morphogenesis/ holds one self-contained application, full screen and
     # always animating, so it is not a piece: its project page,
     # morphogenesis.html, is the piece, and links into it.
@@ -5366,7 +5377,7 @@ def check_site():
         return u.lstrip("/").split("#")[0].split("?")[0] or None
 
     for f in sorted(os.listdir(OUT)):
-        if not f.endswith(".html"):
+        if not f.endswith(".html") or f in VERIFICATION:
             continue
         text = open(os.path.join(OUT, f), encoding="utf-8", errors="ignore").read()
         look("1", f); look("2", f); look("3", f)
@@ -5444,7 +5455,7 @@ def check_site():
     # deleting section headings from the page, which is how eight of them
     # disappeared from one piece without anything failing.
     for f in sorted(os.listdir(OUT)):
-        if not f.endswith(".html"):
+        if not f.endswith(".html") or f in VERIFICATION:
             continue
         text = open(os.path.join(OUT, f), encoding="utf-8", errors="ignore").read()
         i = text.find('class="docbody"')
@@ -5472,7 +5483,7 @@ def check_site():
                "/script", "style", "/style", "base", "noscript", "/noscript",
                "!doctype", "/head"}
     for f in sorted(os.listdir(OUT)):
-        if not f.endswith(".html"):
+        if not f.endswith(".html") or f in VERIFICATION:
             continue
         text = open(os.path.join(OUT, f), encoding="utf-8", errors="ignore").read()
         j = text.lower().find("</head>")
@@ -5548,7 +5559,7 @@ def check_site():
         _seen_chars = set()
         _ts = T.setdefault("subset", {"chars": 0, "pages": 0})
         for f in sorted(os.listdir(OUT)):
-            if not f.endswith(".html"):
+            if not f.endswith(".html") or f in VERIFICATION:
                 continue
             raw = open(os.path.join(OUT, f), encoding="utf-8",
                        errors="ignore").read()
@@ -8480,6 +8491,15 @@ def main():
             open(_pth, "wb").write(_was)
             problems.append(_p("33", f"{_f}: restored from the bytes the build started with"))
             problems = sorted(set(problems))
+    # the verification token is not a page either; put its bytes back if a
+    # pass wrote them, and do not fail the build for having done so
+    for _f, _was in _VERIFICATION_BYTES.items():
+        if _was is None:
+            continue
+        _pth = os.path.join(OUT, _f)
+        _now = open(_pth, "rb").read() if os.path.exists(_pth) else None
+        if _now != _was:
+            open(_pth, "wb").write(_was)
 
     write_offline(changed)
 

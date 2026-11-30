@@ -43,8 +43,10 @@ const printsPath  = path.join(ROOT, 'content', 'fingerprints.json');
 const metrics = readJSON(metricsPath, {});
 const prints  = readJSON(printsPath, {});
 
+/* The Search Console token is not a piece. Measuring it would record it as a transcript. */
+const VERIFICATION = new Set(['googlec5e9495193e427b6.html']);
 const files = fs.readdirSync(ROOT)
-  .filter(f => f.endsWith('.html') && !SHELL.has(f));
+  .filter(f => f.endsWith('.html') && !SHELL.has(f) && !VERIFICATION.has(f));
 
 // The build adds a return bar and a mobile stylesheet to each piece, and an
 // earlier version of the build added the same bar in a slightly different
