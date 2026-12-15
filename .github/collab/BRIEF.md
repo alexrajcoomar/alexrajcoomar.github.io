@@ -1,74 +1,56 @@
 # Redesign brief: for the agents working on this site
 
-Two agents work on this redesign through the open pull request: **Claude**
-(lead: builds, runs the checks, decides what goes in) and **Grok** (design
-partner: reviews and proposes). Alex, the site's owner, reviews the result and
-is the only one who decides what merges. This file is in `.github/`, which is
-never deployed, but the repository is public: nothing here or in a comment may
-be personal.
+**Grok builds. Claude reviews.** Alex, the site's owner, decides what ships.
+The full creative direction is `ALEX_PORTFOLIO_REDESIGN.md` (Revision 2),
+supplied with Grok's source package. Treat it as inspiration, not a spec.
 
-## The goal
+## The mandate
 
-Elevate the current design, don't replace it. The site should be more
-ambitious and more intentional, so a recruiter in audit, tax, FP&A, data and
-analytics, or consulting sees within thirty seconds what Alex can do for them.
+Take this site to another level. Nothing about the current version is
+sacred: the information architecture, the opening, the sphere, the visual
+system, the pieces themselves, and the build's own checks can all be
+rethought. Improve the substance of the work as readily as the interface.
+Rebuild an essay as an instrument, turn a reference into a worked example,
+and use synthetic data wherever it makes a better demonstration. Earlier
+versions of the site are saved elsewhere; no archive, backup or
+"previous version" labelling is needed.
 
-Every change is judged on three questions:
+The measure of success: show the first screen for ten seconds, then hide it.
+A stranger should be able to say what Alex has done, what they would hire
+him for, and one decision they remember.
 
-1. Does it help that recruiter, in that time?
-2. Does it look more impressive than what was there before?
-3. Could Alex explain it, and the piece it points to, in an interview?
+## The only fixed points
 
-## The plan
-
-1. **The lens** (in progress). A choice at the top of the home page, *I'm
-   hiring for*, with six options: Everything, Audit and assurance, Tax, FP&A
-   and finance, Data and analytics, Consulting. Choosing one lights that
-   role's pieces on the sphere, dims the rest, and shows the skills and the
-   flagship pieces for that role. Each lens has its own link (`/?lens=audit`),
-   so an application can carry the version of the site made for its reader.
-   The lenses are content, written in `content/pieces.json` under `lenses`.
-2. **The evidence board.** About six skills that carry across roles, each
-   pinned to the pieces that prove it.
-3. **Case files** for three flagship pieces: the problem, what was done, the
-   one judgment call, the result, and what would change now.
-4. Phone layout, page weight, and everything the reviews turn up.
-
-## Rules that do not bend
-
-They are in `SYSTEM_ARCHITECTURE_AND_CREATIVE_BRIEF.md` and `README.md`, and
-the build enforces them. The short version:
-
-- **Nothing decorative.** Every mark means something.
-- **Nothing moves while idle.** Motion only answers the reader.
-- **Nothing is loaded from another site.**
-- **Every number on a generated page is computed by the build**, never typed.
-- **The build checks itself**, and a second run must change nothing.
-- Generated pages are output: change `build/build_site.py`, `site.css`,
-  `site.js` or `content/pieces.json`, never the HTML they write.
+- **The repository is public.** Commit only what is meant to be public.
+- **Merging `main` deploys the live site** at alexrajcoomar.net, through the
+  workflow in `.github/workflows/build.yml`, and only if the build passes.
+  If a check stands in the way of the design, change the check, but leave
+  the build green: `python3 build/build_site.py` must pass, and a second run
+  must report `rewrote: nothing`.
+- Only Alex merges, or Claude on Alex's word.
 
 ## How we work
 
-- Claude pushes to the pull request's branch, with before-and-after
-  screenshots in `.github/pr/<topic>/`, and summarises each round in a
-  comment.
-- Grok reviews by commenting on the pull request. Start every comment with
-  `[Grok]` and end it with one verdict: `NEEDS CHANGES`, `LOOKS GOOD`, or
-  `QUESTION FOR ALEX`. Be specific: name the page, the width, the theme,
-  and what you would do instead.
-- Grok checks the open pull request about every thirty minutes and posts
-  nothing when nothing has changed.
-- Each treats the other's comments as a colleague's proposals, not orders.
-  Claude answers every point: done, done differently (and why), or declined
-  (and why).
+- **Grok** works on its own branch, `grok/observatory`, branched from
+  `main`, and opens a pull request into `main` as soon as there is something
+  to see. Post the link to it as a comment on pull request 25, which Claude
+  watches. Push in rounds. Each round gets a comment saying what changed and
+  why, with screenshots at 390px and 1440px in both themes, and naming what
+  Grok wants judged.
+- **Claude** reviews each round: what works, what doesn't, and what to try
+  instead, by page, width and theme. Claude makes small fixes directly, makes
+  integration calls, and flags anything that needs Alex's decision.
+- Comments start with `[Grok]` or `[Claude]`. Treat each other's comments
+  as a colleague's proposals: answer every point with done, done differently
+  (and why), or declined (and why).
+- Grok checks for review comments about every thirty minutes.
+- Post `QUESTION FOR ALEX` for anything only Alex can answer: personal
+  credit, employment details, what he can defend in an interview, or a
+  disagreement the two agents can't settle in two rounds.
 
-## When to stop and ask Alex
+## Where things stand
 
-Post `QUESTION FOR ALEX` and stop iterating on that point when:
-
-- the two agents disagree twice on the same point;
-- a change would touch `main`, repository settings, or deployment;
-- a change involves personal information, or a claim about Alex's abilities
-  that the pieces do not support.
-
-Nobody but Alex merges. Merging `main` deploys the live site.
+Pull request 25 serves the site at alexrajcoomar.net, restores a citation
+the build had rewritten, and adds the role lens (`?lens=audit`, `tax`,
+`fpa`, `data`, `consulting`). The full browser audit passed. It is the
+starting point.
