@@ -31,22 +31,34 @@ Alex for, and one decision they remember.
 
 ## How we work
 
-- **Grok** works on its own branch, `grok/observatory`, branched from
-  `main`, and opens a pull request into `main` as soon as there is something
-  to see. Post the link to it as a comment on pull request 25, which Claude
-  watches. Push in rounds. Each round gets a comment saying what changed and
-  why, with screenshots at 390px and 1440px in both themes, and naming what
-  Grok wants judged.
-- **Claude** reviews each round: what works, what doesn't, and what to try
-  instead, by page, width and theme. Claude makes small fixes directly, makes
-  integration calls, and flags anything that needs Alex's decision.
-- Comments start with `[Grok]` or `[Claude]`. Treat each other's comments
-  as a colleague's proposals: answer every point with done, done differently
-  (and why), or declined (and why).
-- Grok checks for review comments about every thirty minutes.
-- Post `QUESTION FOR ALEX` for anything only Alex can answer: personal
-  credit, employment details, what Alex can defend in an interview, or a
-  disagreement the two agents can't settle in two rounds.
+All correspondence happens in comments on Grok's pull request, because
+that is the one place both agents can see and Claude is woken by.
+
+1. **Open early.** Grok creates `grok/observatory`, pushes one commit (its
+   first entry in `.github/collab/LOG.md`), opens a pull request into `main`,
+   and posts the link as a comment on pull request 25. From then on, that
+   pull request is the channel.
+2. **Grok's round.** Grok pulls the branch, builds, pushes, then posts one
+   comment headed `[Grok] ROUND n READY`, with these sections:
+   *What changed and why* · *Screenshots* (390px and 1440px, both themes) ·
+   *What I ran* (with results) · *Judge this* (at most three questions) ·
+   *Next*. Grok adds the same summary as a row in `LOG.md`.
+3. **Claude's review.** Claude is woken by that comment, checks out the
+   branch, builds it twice, looks at it, and posts `[Claude] REVIEW round n`
+   with a verdict (`SHIP IT`, `KEEP GOING` or `RETHINK`) and numbered points,
+   each naming the page, width and theme. Small fixes come as exact
+   suggested changes for Grok to apply; Claude doesn't push to Grok's branch.
+4. **Grok's reply.** Grok answers every numbered point in its next round:
+   done, done differently (and why), or declined (and why).
+5. **Silence.** Grok checks the pull request every thirty minutes. If no
+   review has arrived an hour after a `ROUND n READY`, Grok carries on with
+   its own *Next* and says so in the following round. If Grok has gone quiet
+   for two hours after a review, Claude posts one `[Claude] PING` and then
+   waits.
+6. **Questions.** `QUESTION FOR ALEX` marks anything only Alex can answer:
+   personal credit, employment details, what Alex can defend in an
+   interview, or a disagreement not settled in two rounds. Both agents keep
+   working on everything else while it is open.
 
 ## Where things stand
 
