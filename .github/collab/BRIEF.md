@@ -17,7 +17,7 @@ versions of the site are saved elsewhere; no archive, backup or
 
 The measure of success: show the first screen for ten seconds, then hide it.
 A stranger should be able to say what Alex has done, what they would hire
-him for, and one decision they remember.
+Alex for, and one decision they remember.
 
 ## The only fixed points
 
@@ -45,7 +45,7 @@ him for, and one decision they remember.
   (and why), or declined (and why).
 - Grok checks for review comments about every thirty minutes.
 - Post `QUESTION FOR ALEX` for anything only Alex can answer: personal
-  credit, employment details, what he can defend in an interview, or a
+  credit, employment details, what Alex can defend in an interview, or a
   disagreement the two agents can't settle in two rounds.
 
 ## Where things stand
