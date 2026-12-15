@@ -1,0 +1,54 @@
+{
+  "bank_credit_cents": 7803000,
+  "break_cents": 14180,
+  "break_ref": "J0418",
+  "desk": "Vireo Slips",
+  "fictional": true,
+  "flagged_at_printed_cutoff": {
+    "\u22121.78": [],
+    "\u22122.22": [
+      "Sino-Forest FY2010"
+    ]
+  },
+  "import_cents": 245000,
+  "journal_entries": 600,
+  "open_sources_as_filed": [
+    "X01",
+    "X03"
+  ],
+  "score_source": "flagged-in-hindsight.html, scores as printed",
+  "seed": 20261215,
+  "seed_drawn": false,
+  "slip_cents": 245000,
+  "waiver_cents": 20000,
+  "worlds": {
+    "both": {
+      "import_cents": 245000,
+      "names_agree": true,
+      "open_ids": [],
+      "slip_cents": 245000
+    },
+    "documents": {
+      "import_cents": 200000,
+      "names_agree": false,
+      "open_ids": [
+        "X03"
+      ],
+      "slip_cents": 245000
+    },
+    "payment": {
+      "import_cents": 245000,
+      "names_agree": false,
+      "open_ids": [
+        "X03"
+      ],
+      "slip_cents": 290000
+    },
+    "void": {
+      "import_cents": 200000,
+      "names_agree": true,
+      "open_ids": [],
+      "slip_cents": 200000
+    }
+  }
+}

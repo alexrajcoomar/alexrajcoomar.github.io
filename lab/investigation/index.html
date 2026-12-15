@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The file · Alex Rajcoomar</title>
+<meta name="description" content="Three questions. A total can agree while the things inside it do not.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://alexrajcoomar.net/lab/investigation/index.html">
+<link rel="icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="file.css">
+<link rel="stylesheet" href="state.css">
+<script>
+/* Theme before first paint. Same rule as the rest of the site: no stored
+   choice lands dark, and only the stored word light lands light. */
+(function(){var t=null;try{t=localStorage.getItem("theme");}catch(e){}
+document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");})();
+</script>
+<noscript><style>.themesel{display:none !important}</style></noscript>
+</head>
+<body class="lab" data-worlds="" data-marks="">
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="filebar">
+  <a class="word" href="index.html" aria-current="page">The file</a>
+  <div class="barlinks">
+    <a href="../../index.html">The archive</a>
+    <div class="themesel" id="themesel" role="group" aria-label="Theme">
+      <button type="button" class="tsel" data-pick="dark" aria-pressed="false"><i aria-hidden="true"></i>Obsidian</button>
+      <button type="button" class="tsel" data-pick="light" aria-pressed="false"><i aria-hidden="true"></i>Archival light</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<p class="kicker">The file · an investigation</p>
+<h1>A total can agree while the things inside it do not.</h1>
+<p class="lede">Three files. Each one asks you to mark a conclusion, move one assumption, and follow the thread into the next question.</p>
+<p class="fiction">Files 01 and 02 are fictional. The desk is called Vireo Slips, and every figure in those files is written by <a href="generate.py">generate.py</a>. File 03 reads <a href="../../flagged-in-hindsight.html">Flagged in Hindsight</a>, the working paper on this site.</p>
+<ol class="docket">
+  <li class="folder">
+    <span class="num">01</span>
+    <div>
+      <h2><a href="sign.html">Would you sign?</a></h2>
+      <p>Source slips $2,450.00. Import $2,450.00. The preparer recommends a signature.</p>
+      <p class="threadline"><a class="thread" href="entry.html">Thread. The same fictional desk, the next morning: a journal in which every entry balances.</a></p>
+    </div>
+  </li>
+  <li class="folder">
+    <span class="num">02</span>
+    <div>
+      <h2><a href="entry.html">Would you pass the journal?</a></h2>
+      <p>600 entries. Trial balance $0.00. The preparer recommends a pass.</p>
+      <p class="threadline"><a class="thread" href="screen.html">Thread. The working paper tests a quiet total on real filings. The scores there are the paper's.</a></p>
+    </div>
+  </li>
+  <li class="folder">
+    <span class="num">03</span>
+    <div>
+      <h2><a href="screen.html">Would you call it flagged?</a></h2>
+      <p>Sino-Forest FY2010, printed as M = −1.93. The paper's standard cut-off is −1.78.</p>
+      <p class="threadline"><a class="thread" href="sign.html">Thread. Back to the fictional slips, where two books of the same total ask for a signature.</a></p>
+    </div>
+  </li>
+</ol>
+<section class="map">
+  <h2>How a visit moves</h2>
+  <div>
+    <ol>
+      <li>The docket. The question is the front door.</li>
+      <li>The preparer's conclusion, and your mark.</li>
+      <li>The exhibits. The papers the conclusion was drawn from.</li>
+      <li>The lever. One assumption changes, and the conclusion is read again.</li>
+      <li>The thread. A named relationship, which is the way into the next file and, from the third file, into the working paper.</li>
+    </ol>
+    <p class="archive"><a href="../../index.html">The archive</a><a href="../../flagged-in-hindsight.html">The working paper</a><a href="../../mscore.py">The computation</a><a href="../../atlas.html">The atlas</a></p>
+  </div>
+</section>
+
+</main>
+<details id="keys"><summary>Keys</summary><ul><li>Up and down arrows move between the three files, once one of their titles is focused</li><li><kbd>?</kbd> opens this list</li></ul></details>
+<footer class="colophon"><p>Prototype of a different way through the site. The archive is unchanged. Fictional figures: <a href="generate.py">generate.py</a>, seed 20261215. Answer key: <a href="data/expected.json">data/expected.json</a>.</p></footer>
+</div>
+<div id="live" class="live" aria-live="polite"></div>
+<script src="file.js"></script>
+</body>
+</html>
