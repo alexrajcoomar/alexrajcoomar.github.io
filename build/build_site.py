@@ -6,7 +6,7 @@ This script never touches a piece's own HTML except to give it a way back
 into the site, and it never touches the stylesheet. Run by the GitHub
 Action on every push, so the site relists itself.
 """
-import datetime, hashlib, html, json, math, os, re, shutil, struct, subprocess, sys, tempfile
+import csv, datetime, hashlib, html, json, math, os, re, shutil, struct, subprocess, sys, tempfile
 
 ROOT    = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENT = json.load(open(os.path.join(ROOT, "content", "pieces.json"), encoding="utf-8"))
@@ -2136,6 +2136,184 @@ def sect_head(num, title, note="", count="", hid=None):
             + (f'    <span class="count">{count}</span>\n' if count else "")
             + '  </div>')
 
+# The opening case. The three scored years and the two cutoffs are read from
+# mscore-results.csv, the same file the working paper ships. A year flags when
+# its score is above the cutoff, which is the rule in mscore.py. Displayed
+# scores are those values at two decimals, and the build refuses to print one
+# the paper does not itself state. The visitor can move the cutoff; the
+# recorded pair, -1.78 and -2.22, stays on the page either way.
+SCREEN_PIECE = "flagged-in-hindsight.html"
+SCREEN_LO, SCREEN_HI = -4.0, -1.0
+
+
+def _screen_pct(value):
+    return (value - SCREEN_LO) / (SCREEN_HI - SCREEN_LO) * 100.0
+
+
+def _screen_minus(digits):
+    return "\u2212" + digits
+
+
+def _nword(n):
+    words = ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
+    return words[n] if 0 <= n < len(words) else str(n)
+
+
+def screen_facts():
+    """The fraud screen, from the results table. Nothing here is typed."""
+    path = os.path.join(ROOT, SCREEN_PIECE)
+    table = os.path.join(ROOT, "mscore-results.csv")
+    with open(table, encoding="utf-8", newline="") as fh:
+        reader = csv.DictReader(fh)
+        cut_cols = []
+        for name in reader.fieldnames or []:
+            if name.startswith("flag_at_"):
+                cut_cols.append((float(name[len("flag_at_"):]), name))
+        rows = list(reader)
+    if len(cut_cols) < 2:
+        raise SystemExit("mscore-results.csv: expected two flag_at_ cutoffs")
+    cut_cols.sort()
+    loose, loose_col = cut_cols[0]
+    std, std_col = cut_cols[-1]
+    scored, other = [], []
+    for row in rows:
+        try:
+            score = float(row["M_score"])
+        except (TypeError, ValueError):
+            other.append(row)
+            continue
+        for cut, col in cut_cols:
+            got = (row.get(col) or "").strip().lower()
+            expect = "yes" if score > cut else "no"
+            if got != expect:
+                raise SystemExit("mscore-results.csv: %s %s is %s at %s, the score says %s"
+                                 % (row.get("case"), row.get("test_year"), got, col, expect))
+        scored.append({"case": row["case"], "year": row["test_year"],
+                       "label": "%s %s" % (row["case"], row["test_year"]),
+                       "m": score, "shown": f"{abs(score):.2f}"})
+    if not scored:
+        raise SystemExit("mscore-results.csv: no scored company-year")
+    readable = open(path, encoding="utf-8", errors="ignore").read()
+    readable = re.sub(r"<(script|style)\b[^>]*>.*?</\1>", " ", readable, flags=re.S | re.I)
+    readable = html.unescape(re.sub(r"<[^>]+>", " ", readable))
+    for token in [f"{abs(std):.2f}", f"{abs(loose):.2f}"] + [y["shown"] for y in scored]:
+        if token not in readable:
+            raise SystemExit("screen: %s is not stated in %s" % (token, SCREEN_PIECE))
+    flagged = sum(1 for y in scored if y["m"] > std)
+    between = [y for y in scored if y["m"] > loose and y["m"] <= std]
+    if len(between) == 1:
+        cross = between[0]["label"] + " does"
+    elif between:
+        cross = ", ".join(y["label"] for y in between[:-1]) + " and " + between[-1]["label"] + " do"
+    else:
+        cross = "no scored year does"
+    groups = {}
+    for row in other:
+        groups.setdefault(row["M_score"], []).append(row["case"])
+    marks = []
+    for status, names in groups.items():
+        if re.search(r"\d", status or ""):
+            raise SystemExit("mscore-results.csv: unscored status %r carries a numeral the screen will not guess" % status)
+        if len(names) == 1:
+            marks.append("%s is marked %s" % (names[0], status))
+        else:
+            marks.append("%s and %s are marked %s" % (", ".join(names[:-1]), names[-1], status))
+    std_s, loose_s = f"{abs(std):.2f}", f"{abs(loose):.2f}"
+    record = ("At %s, %s of the scored years flag. At %s, %s. %s. "
+              "Known cases, chosen after the fact, are not a detection rate."
+              % (_screen_minus(std_s), _nword(flagged), _screen_minus(loose_s), cross,
+                 ". ".join(marks)))
+    return {"scored": scored, "std": std, "loose": loose, "std_s": std_s, "loose_s": loose_s,
+            "flagged": flagged, "n": len(scored), "record": record, "piece": SCREEN_PIECE}
+
+
+def tax_line():
+    """What the résumé says he did at work, in the résumé's own words. The
+    count is the author's. The files are not on this site."""
+    for e in RESUME_D.get("experience") or []:
+        pr = e.get("proof") or {}
+        if not (pr.get("value") and pr.get("unit")):
+            continue
+        when = " to ".join(x for x in ((e.get("from") or "").strip(), (e.get("to") or "").strip()) if x)
+        who = " ".join(x for x in (esc(e.get("title") or ""), "at " + esc(e.get("employer") or "")) if x.strip())
+        if when:
+            who += ", " + esc(when)
+        line = esc(pr.get("line") or "")
+        return ('<p class="screen-did">%s. %s <a href="resume.html#sec-experience">%s %s</a>. '
+                'The figure is the one on the résumé. The files are not on this site.</p>'
+                % (who, line, esc(pr["value"]), esc(pr["unit"])))
+    return ""
+
+
+def evidence_href(role=None):
+    """Where the audit route opens the working paper. The anchor is content."""
+    roles = [role] if role else LENSES
+    for r in roles:
+        ev = (r or {}).get("evidence") or {}
+        hit = next((p for p in P if p["slug"] == ev.get("slug")), None)
+        if not hit:
+            continue
+        return hit["url"] + (("#" + ev["anchor"]) if ev.get("anchor") else "")
+    return SCREEN_PIECE
+
+
+def screen_block():
+    """The first screen's case: a verdict, the three scores, and a cutoff
+    the reader can move. With scripts off the slider is not shown and both
+    recorded cutoffs remain in the sentence."""
+    f = screen_facts()
+    href = evidence_href()
+    rows, marks = [], []
+    for y in f["scored"]:
+        rows.append(
+            '<li class="screen-year">'
+            '<span class="screen-who">%s</span>'
+            '<span class="screen-score">%s</span>'
+            '<span class="screen-call">missed</span>'
+            '</li>' % (esc(y["label"]), _screen_minus(y["shown"])))
+        marks.append('<i class="screen-mark" style="--at:%.1f%%"></i>' % _screen_pct(y["m"]))
+    payload = {"lo": SCREEN_LO, "hi": SCREEN_HI, "base": f["std"], "loose": f["loose"],
+               "years": [{"label": y["label"], "m": round(y["m"], 6)} for y in f["scored"]]}
+    data = json.dumps(payload, separators=(",", ":"), ensure_ascii=True).replace("<", "\\u003c")
+    caption = " ".join([
+        "0 of %d" % f["n"],
+        "company-years flagged at %s" % _screen_minus(f["std_s"]),
+        "Would you sign a screen that missed every year it could score?",
+        f["record"],
+        "Reset to %s" % _screen_minus(f["std_s"]),
+    ] + ["%s %s missed" % (y["label"], _screen_minus(y["shown"])) for y in f["scored"]])
+    CAPTIONS.append((caption, f["piece"]))
+    std_at, loose_at, now_at = _screen_pct(f["std"]), _screen_pct(f["loose"]), _screen_pct(f["std"])
+    return f'''<section class="screen" id="decision" aria-labelledby="screen-h">
+      <div class="screen-lead">
+        <p class="screen-kicker" id="screen-h">Working paper · <a href="{esc(href)}">Flagged in Hindsight</a></p>
+        <p class="screen-count" id="screen-count" aria-live="polite"><b>{f["flagged"]}</b><span> of {f["n"]}</span></p>
+        <p class="screen-unit">company-years flagged at <span id="screen-cut">{_screen_minus(f["std_s"])}</span></p>
+        <p class="screen-ask" id="screen-ask">Would you sign a screen that missed every year it could score?</p>
+        <p class="screen-do"><a class="screen-go" href="{esc(href)}">Open the working paper <span aria-hidden="true">&#8594;</span></a></p>
+      </div>
+      <div class="screen-plot">
+        <ol class="screen-years">{"".join(rows)}</ol>
+        <div class="screen-field" aria-hidden="true">
+          <i class="screen-base"></i>
+          {"".join(marks)}
+          <i class="screen-tick" style="--at:{loose_at:.1f}%"><b>{_screen_minus(f["loose_s"])}</b></i>
+          <i class="screen-tick screen-tick-std" style="--at:{std_at:.1f}%"><b>{_screen_minus(f["std_s"])}</b></i>
+          <i class="screen-now" id="screen-now" style="--at:{now_at:.1f}%"></i>
+        </div>
+        <div class="screen-controls jsonly">
+          <label class="screen-slider" for="screen-thr">Move the cutoff
+            <input id="screen-thr" type="range" min="{SCREEN_LO:.0f}" max="{SCREEN_HI:.0f}" step="0.01" value="{f["std"]:.2f}">
+          </label>
+          <button type="button" class="screen-reset" id="screen-reset">Reset to {_screen_minus(f["std_s"])}</button>
+        </div>
+        <script type="application/json" id="screen-data">{data}</script>
+      </div>
+      <p class="screen-record">{esc(f["record"])}</p>
+      <p class="screen-src">Scores read from <a href="mscore-results.csv">mscore-results.csv</a>, computed by <a href="mscore.py">mscore.py</a> on <a href="inputs-as-filed.csv">inputs-as-filed.csv</a>.</p>
+    </section>'''
+
+
 # The lens: who is reading, and what to show them. The roles are content,
 # written in content/pieces.json under "lenses"; the build only lays them out.
 # A role's first three pieces are its flagships, and every piece it names is
@@ -2163,13 +2341,13 @@ def lens_block():
     # each panel follows its own button, so CSS can show the chosen one with
     # no script (:has); flex order lays the buttons out in a row, panels below
     opts = [("all", "Everything")] + [(r["id"], r["label"]) for r in LENSES]
-    panels = ['<div class="lens-panel" data-lens="all"><p class="lens-line">Every piece, lit. '
-              'Choose a role and the sphere lights the work that matters for it, with the three pieces to open first.</p></div>']
+    panels = ['<div class="lens-panel" data-lens="all"><p class="lens-line">The case above is the one to open. '
+              'A role keeps the same person and changes which pieces come next.</p></div>']
     for r in LENSES:
         ps = lens_pieces(r)
         skills = "".join(f"<li>{esc(k)}</li>" for k in r.get("skills", []))
         flags = "".join(
-            f'<li><a href="{esc(p["url"])}">{esc(p["t"])}</a><span>{esc(p["s"])}</span></li>'
+            f'<li><a href="{esc(evidence_href(r) if p["slug"] == (r.get("evidence") or {}).get("slug") else p["url"])}">{esc(p["t"])}</a><span>{esc(p["s"])}</span></li>'
             for p in ps[:LENS_FLAGSHIPS])
         more = len(ps) - min(len(ps), LENS_FLAGSHIPS)
         tail = (f'<p class="lens-more">{more} more lit on the sphere.</p>' if more > 0 else "")
@@ -2250,15 +2428,15 @@ def page_index():
         for i, p in enumerate(tools, 1))
     lifts_count = (f'{len(LIFTS)} lifted on the <a class="inlink" href="research.html">research shelf</a>')
 
+    opening = screen_facts()
     body = f"""<div class="shell descent">
-  <section class="stage" aria-label="Who this is">
+  <section class="stage opening" aria-label="Who this is">
     {eyebrow_chip()}
     {hero_identity()}
     <p class="display">{S["headline"]}</p>
+    {tax_line()}
+    {screen_block()}
     {lens_block()}
-    <p class="method">Every figure below is counted from the published files by the build, never typed. The notes define each column and state every exception.</p>
-    {corpus_line()}
-    {start_here()}
   </section>
   <div class="descent-globe">
     <div class="stage-globe">
@@ -2276,6 +2454,9 @@ def page_index():
   </div>
   <section class="band statement" id="statement" aria-labelledby="stmt-h">
     {sect_head(1, "Statement of work", f"{len(feats)} featured pieces, then every origin, then the whole. As a row reaches the reading line the sphere turns to face that document.", f'<a class="inlink" href="#notes">Notes 1 to 6 &#8595;</a>', "stmt-h")}
+    <p class="method">Every figure in this count is taken from the published files by the build, never typed. The notes define each column and state every exception.</p>
+    {corpus_line()}
+    {start_here()}
     <div class="pane">
       <table class="st">
         {stmt_head_cells()}
@@ -2364,9 +2545,9 @@ def page_index():
 </section>
 """
     return head(f"{SHORT} · portfolio",
-                f"Research, study tools and references by Alex Rajcoomar, Accounting "
-                f"and Financial Management at Waterloo. {len(P)} pieces, "
-                f"{TOTAL_WORDS:,} words, all of them running.",
+                f"{SHORT}, Accounting and Financial Management at Waterloo, "
+                f"hiring for {COOP_TERM}. A fraud screen scored {opening['n']} company-years "
+                f"and flagged {opening['flagged']} at the standard cutoff.",
                 "index.html", extra="\n" + jsonld_site()) + body + foot()
 
 # The specimen figure shown beside the lead belongs to one particular piece,
@@ -3520,7 +3701,7 @@ __DOSSIER_CSS__
 <nav id="__rb" aria-label="Portfolio">
   <a class="__rb-home" href="index.html">__MARK__Alex Rajcoomar <i>portfolio</i></a>
   <span class="__rb-row dossier" data-dossier="__DOSSIER__">__ROW__</span>
-  <span class="__rb-right"><a href="__UP__">__UPNAME__</a><a href="atlas.html">Atlas</a><a href="library.html">All work</a></span>
+  <span class="__rb-right">__ROUTE__<a href="__UP__">__UPNAME__</a><a href="atlas.html">Atlas</a><a href="library.html">All work</a></span>
   __FROM__
 </nav>
 <script>
@@ -3809,6 +3990,17 @@ def own_long(path, p):
     return long_
 
 
+def route_back(p):
+    """A piece a role names as its evidence links back to that role."""
+    if not p:
+        return ""
+    for r in LENSES:
+        ev = r.get("evidence") or {}
+        if ev.get("slug") == p.get("slug"):
+            return '<a href="index.html?lens=%s">Back to %s</a>' % (esc(r["id"]), esc(r["label"]).lower())
+    return ""
+
+
 def add_return(path, up="index.html", upname="Home", bar=True, p=None):
     """Give a standalone piece a way back into the site. Any earlier injection
     is stripped first, so a page never ends up carrying two."""
@@ -3829,7 +4021,8 @@ def add_return(path, up="index.html", upname="Home", bar=True, p=None):
                .replace("__UP__", up).replace("__UPNAME__", upname)
                .replace("__DOSSIER__", esc(p["slug"]) if p else "")
                .replace("__DOSSIER_CSS__", dossier_chrome_css())
-               .replace("__ROW__", piece_row(p)).replace("__FROM__", piece_from(p)))
+               .replace("__ROW__", piece_row(p)).replace("__FROM__", piece_from(p))
+               .replace("__ROUTE__", route_back(p)))
         if not p:
             top = top.replace('  <span class="__rb-row dossier" data-dossier=""></span>\n', "")
         m = _body_tag(text)
@@ -5626,6 +5819,16 @@ def check_site():
                 problems.append(_p("9", f"content/pieces.json: the {r['id']} lens names {sl}, which is not a listed piece"))
         if len(lens_pieces(r)) < LENS_FLAGSHIPS:
             problems.append(_p("9", f"content/pieces.json: the {r['id']} lens names fewer pieces than its flagships"))
+        ev9 = r.get("evidence") or {}
+        if ev9:
+            sl9 = ev9.get("slug") or ""
+            if sl9 not in listed9:
+                problems.append(_p("9", f"content/pieces.json: the {r['id']} lens evidence names {sl9}, which is not a listed piece"))
+            elif ev9.get("anchor"):
+                url9 = next(x["url"] for x in P if x["slug"] == sl9)
+                have9 = set(re.findall(r'\bid="([^"]+)"', open(os.path.join(OUT, url9), encoding="utf-8", errors="ignore").read()))
+                if ev9["anchor"] not in have9:
+                    problems.append(_p("9", f"content/pieces.json: the {r['id']} lens points at #{ev9['anchor']}, which {url9} does not carry"))
 
     # 10. every character the pages show that Inter could render is in the
     # self-hosted subset. A glyph outside the subset silently falls to the

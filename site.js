@@ -801,10 +801,11 @@
      an ordinary third-level heading lands on the 0.7px radius this teaser
      already used and nothing else has to move. */
   /* The lens. The radio buttons work with no script (CSS shows the chosen
-     panel); this adds the address and the sphere. A ?lens= in the address
-     chooses on arrival, so an application can link to the site as its reader
-     should see it; a choice rewrites the address in place, adding no history
-     entry, and tells the sphere, which paints once. Nothing animates. */
+     panel). With scripts, a ?lens= in the address chooses on arrival, and a
+     choice pushes one history entry so Back returns to the role the reader
+     just left. Other query parameters and the fragment stay. An unknown
+     value leaves Everything selected and the address untouched. The sphere
+     hears the change and paints once. Nothing runs while the page is idle. */
   (function () {
     var box = document.getElementById("lens");
     if (!box) return;
@@ -813,24 +814,101 @@
       for (var i = 0; i < radios.length; i++) if (radios[i].value === v) { radios[i].checked = true; return true; }
       return false;
     }
-    try {
-      var q = new URLSearchParams(location.search).get("lens");
-      if (q) pick(q);
-    } catch (e) {}
     function current() {
       var c = box.querySelector('input[name="lens"]:checked');
       return c ? c.value : "all";
     }
-    document.documentElement.setAttribute("data-lens", current());
-    box.addEventListener("change", function () {
-      var v = current();
+    function fromAddress() {
+      try { return new URLSearchParams(location.search).get("lens"); } catch (e) { return null; }
+    }
+    function apply(v, push) {
+      if (!v || !pick(v)) pick("all");
+      v = current();
       document.documentElement.setAttribute("data-lens", v);
       try {
         var u = new URL(location.href);
         if (v === "all") u.searchParams.delete("lens"); else u.searchParams.set("lens", v);
-        history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+        var next = u.pathname + u.search + u.hash;
+        var now = location.pathname + location.search + location.hash;
+        if (next !== now) {
+          if (push) history.pushState({ lens: v }, "", next);
+          else history.replaceState({ lens: v }, "", next);
+        } else if (!push) {
+          history.replaceState({ lens: v }, "", now);
+        }
       } catch (e) {}
+      return v;
+    }
+    var q = fromAddress();
+    if (q && pick(q)) apply(q, false);
+    else {
+      document.documentElement.setAttribute("data-lens", current());
+      try { history.replaceState({ lens: current() }, "", location.href); } catch (e) {}
+    }
+    box.addEventListener("change", function () {
+      var v = apply(current(), true);
       document.dispatchEvent(new CustomEvent("lenschange", { detail: v }));
+    });
+    addEventListener("popstate", function () {
+      var v = (history.state && history.state.lens) || fromAddress() || "all";
+      apply(v, false);
+      document.dispatchEvent(new CustomEvent("lenschange", { detail: current() }));
+    });
+  })();
+
+  /* The opening case. The cutoff is an assumption the reader can move.
+     A year flags when its recorded score is above the cutoff, the same
+     rule as mscore.py. The two ticks stay where the paper put them.
+     Nothing is scheduled: the handler writes the verdict and returns,
+     so an idle page requests no frames. */
+  (function () {
+    var node = document.getElementById("screen-data");
+    var slider = document.getElementById("screen-thr");
+    if (!node || !slider) return;
+    var data;
+    try { data = JSON.parse(node.textContent); } catch (e) { return; }
+    if (!data || !data.years) return;
+    var count = document.getElementById("screen-count");
+    var cut = document.getElementById("screen-cut");
+    var ask = document.getElementById("screen-ask");
+    var now = document.getElementById("screen-now");
+      var rows = document.querySelectorAll("#decision .screen-year");
+      var marks = document.querySelectorAll("#decision .screen-mark");
+    function shown(n) { return "\u2212" + Math.abs(n).toFixed(2); }
+    function render() {
+      var cutoff = parseFloat(slider.value);
+      if (!(cutoff <= 0)) return;
+      var on = [];
+      for (var i = 0; i < data.years.length; i++) {
+        var y = data.years[i];
+        var hit = y.m > cutoff;
+        if (hit) on.push(y.label);
+        var row = rows[i];
+        if (row) row.classList.toggle("is-on", hit);
+        if (marks[i]) marks[i].classList.toggle("is-on", hit);
+        if (!row) continue;
+        var call = row.querySelector(".screen-call");
+        if (call) call.textContent = hit ? "flags" : "missed";
+      }
+      var b = count && count.querySelector("b");
+      if (b) b.textContent = String(on.length);
+      if (cut) cut.textContent = shown(cutoff);
+      if (ask) {
+        ask.textContent = on.length
+          ? on.join(", ") + (on.length === 1 ? " now flags. " : " now flag. ") + "The cutoff moved. The filings did not."
+          : "Would you sign a screen that missed every year it could score?";
+      }
+      if (now && data.hi !== data.lo) {
+        now.style.setProperty("--at", ((cutoff - data.lo) / (data.hi - data.lo) * 100) + "%");
+      }
+      var live = document.getElementById("decision");
+      if (live) live.classList.toggle("is-hit", on.length > 0);
+    }
+    slider.addEventListener("input", render);
+    var reset = document.getElementById("screen-reset");
+    if (reset) reset.addEventListener("click", function () {
+      slider.value = String(data.base);
+      render();
     });
   })();
 
