@@ -1,0 +1,241 @@
+{
+ "cash_from_operations": 840085,
+ "contrast": {
+  "dark": {
+   "edge": 6.35,
+   "ink": 16.56,
+   "ink-2": 11.7,
+   "ink-3": 8.37,
+   "pressed": 16.56,
+   "reversal": 10.79,
+   "reversal_hex": "#f3b5aa"
+  },
+  "light": {
+   "edge": 4.79,
+   "ink": 15.55,
+   "ink-2": 9.79,
+   "ink-3": 6.49,
+   "pressed": 15.55,
+   "reversal": 7.38,
+   "reversal_hex": "#8c2c20"
+  }
+ },
+ "contribution_sum": -1.929289,
+ "contributions": [
+  {
+   "coef": 0.92,
+   "label": "receivables",
+   "ratio": 1.451608,
+   "term": "DSRI",
+   "value": 1.33548
+  },
+  {
+   "coef": 0.528,
+   "label": "gross margin",
+   "ratio": 1.018809,
+   "term": "GMI",
+   "value": 0.537931
+  },
+  {
+   "coef": 0.404,
+   "label": "asset quality",
+   "ratio": 1.087634,
+   "term": "AQI",
+   "value": 0.439404
+  },
+  {
+   "coef": 0.892,
+   "label": "sales growth",
+   "ratio": 1.553513,
+   "term": "SGI",
+   "value": 1.385733
+  },
+  {
+   "coef": 0.115,
+   "label": "depreciation",
+   "ratio": 1.314762,
+   "term": "DEPI",
+   "value": 0.151198
+  },
+  {
+   "coef": -0.172,
+   "label": "SG&A",
+   "ratio": 0.902592,
+   "term": "SGAI",
+   "value": -0.155246
+  },
+  {
+   "coef": -0.327,
+   "label": "leverage",
+   "ratio": 1.286325,
+   "term": "LVGI",
+   "value": -0.420628
+  },
+  {
+   "coef": 4.679,
+   "label": "accruals",
+   "ratio": -0.077615,
+   "term": "TATA",
+   "value": -0.363161
+  }
+ ],
+ "cutoffs": [
+  -1.78,
+  -2.22
+ ],
+ "depletion": -1.97,
+ "levers": {
+  "2": {
+   "figure": "10.99",
+   "label": "Expansion share, 0% to 59%. Growth held at 2%.",
+   "share": 0.215744
+  },
+  "3": {
+   "figure": "16.06",
+   "label": "Expansion share, 0% to 59%. Growth held at 3%.",
+   "share": 0.315273
+  }
+ },
+ "net_income": 395426,
+ "quarters": [
+  {
+   "days": 145,
+   "days_exact": 145.32,
+   "filed": "9 May",
+   "name": "Q1",
+   "receivable": 83.018,
+   "revenue": 52.129
+  },
+  {
+   "days": 197,
+   "days_exact": 197.285,
+   "filed": "8 August",
+   "name": "Q2",
+   "receivable": 118.641,
+   "revenue": 54.875
+  },
+  {
+   "days": 279,
+   "days_exact": 278.562,
+   "filed": "14 November",
+   "name": "Q3",
+   "receivable": 125.516,
+   "revenue": 41.116
+  }
+ ],
+ "registers": {
+  "books": [
+   [
+    "X01",
+    450
+   ],
+   [
+    "X01",
+    450
+   ],
+   [
+    "X02",
+    800
+   ],
+   [
+    "X04",
+    750
+   ]
+  ],
+  "slips": [
+   [
+    "X01",
+    450
+   ],
+   [
+    "X02",
+    800
+   ],
+   [
+    "X03",
+    450
+   ],
+   [
+    "X04",
+    750
+   ]
+  ],
+  "total": 2450
+ },
+ "scale": {
+  "bottom": -4.2,
+  "top": -1.2
+ },
+ "scores": [
+  {
+   "id": "sino10",
+   "m": -1.929289,
+   "name": "Sino-Forest FY2010",
+   "short": "SF 2010"
+  },
+  {
+   "id": "sino09",
+   "m": -2.737383,
+   "name": "Sino-Forest FY2009",
+   "short": "SF 2009"
+  },
+  {
+   "id": "nortel",
+   "m": -3.806211,
+   "name": "Nortel FY2002",
+   "short": "Nortel 02"
+  }
+ ],
+ "valuation": {
+  "book": {
+   "0": {
+    "high": 167.62,
+    "low": 122.87
+   },
+   "59": {
+    "high": 185.28,
+    "low": 134.93
+   }
+  },
+  "cca_expansion": 1.78,
+  "cca_maintenance": 2.27,
+  "close": 183.5,
+  "close_pos": 94.1,
+  "exact_share": 59.3488,
+  "expansion": 187.16,
+  "expansion_2": 10.99,
+  "expansion_3": 16.06,
+  "growth_0": 45.87,
+  "growth_59": 50.94,
+  "lattice_59_high": 187.07,
+  "maintenance": 125.14,
+  "r0": {
+   "high": 171.01,
+   "low": 125.14
+  },
+  "r100": {
+   "high": 198.22,
+   "low": 143.77
+  },
+  "r59": {
+   "high": 187.07,
+   "low": 136.13
+  },
+  "spread": 62.02,
+  "terminal_expansion": 89.6153,
+  "terminal_maintenance": 84.718,
+  "validation_percent": -5.5117
+ },
+ "who": {
+  "affiliation": [
+   "University of Waterloo",
+   "School of Accounting and Finance"
+  ],
+  "coop_term": "January to April 2027",
+  "email": "leesharamrajcoomar@gmail.com",
+  "name": "Leesharam Alexander Rajcoomar",
+  "short": "Alex Rajcoomar",
+  "standing": "2B",
+  "url": "https://alexrajcoomar.net"
+ }
+}
