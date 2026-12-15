@@ -1,0 +1,926 @@
+{
+  "allocation": {
+    "cases": [
+      {
+        "cents": 18716,
+        "name": "pro rata to net book value"
+      },
+      {
+        "cents": 18714,
+        "name": "the fastest pools first"
+      },
+      {
+        "cents": 18719,
+        "name": "the slowest pools first"
+      }
+    ],
+    "spread_cents": 5,
+    "what": "The whole temporary difference pushed onto the fastest classes, then onto the slowest, against the published allocation in proportion to net book value. Every possible allocation lies between the two."
+  },
+  "anchors": {
+    "expansion": {
+      "book_cents": 18538,
+      "book_equity": 50596144,
+      "book_from_equity": 18538,
+      "borrowings": 2625121,
+      "cca_cents": 18716,
+      "class_residual": 1,
+      "class_sum": 179406,
+      "class_total": 179407,
+      "classes": [
+        {
+          "cca": 1843,
+          "cca_class": "1",
+          "name": "Buildings and roofs"
+        },
+        {
+          "cca": 71276,
+          "cca_class": "8",
+          "name": "Store and warehouse equipment"
+        },
+        {
+          "cca": 54012,
+          "cca_class": "50",
+          "name": "Computer equipment"
+        },
+        {
+          "cca": 3336,
+          "cca_class": "10",
+          "name": "Vehicles"
+        },
+        {
+          "cca": 48939,
+          "cca_class": "13",
+          "name": "Leasehold improvements"
+        }
+      ],
+      "equity": 51082239,
+      "equity_sum": 51082239,
+      "ev": 51777067,
+      "ev_parts": 51777067,
+      "ev_residual": 0,
+      "g_label": "59.3488",
+      "gap_cents": 178,
+      "growth": 3,
+      "kind": "expansion",
+      "lines": [
+        {
+          "capex": 266330,
+          "ebitda": 2299761,
+          "fcff": 1132297,
+          "lease": 398648,
+          "nwc": 46234,
+          "parts": 1132297,
+          "residual": 0,
+          "tax": 456252,
+          "year": 2027
+        },
+        {
+          "capex": 282448,
+          "ebitda": 2438934,
+          "fcff": 1201225,
+          "lease": 422773,
+          "nwc": 42379,
+          "parts": 1201224,
+          "residual": 1,
+          "tax": 490110,
+          "year": 2028
+        },
+        {
+          "capex": 296667,
+          "ebitda": 2561720,
+          "fcff": 1276516,
+          "lease": 444057,
+          "nwc": 37389,
+          "parts": 1276516,
+          "residual": 0,
+          "tax": 507091,
+          "year": 2029
+        },
+        {
+          "capex": 308585,
+          "ebitda": 2664630,
+          "fcff": 1341514,
+          "lease": 461895,
+          "nwc": 31336,
+          "parts": 1341515,
+          "residual": -1,
+          "tax": 521299,
+          "year": 2030
+        },
+        {
+          "capex": 317843,
+          "ebitda": 2744569,
+          "fcff": 1389358,
+          "lease": 475752,
+          "nwc": 24342,
+          "parts": 1389358,
+          "residual": 0,
+          "tax": 537274,
+          "year": 2031
+        }
+      ],
+      "name": "Expansion reading",
+      "non_operating": 1930293,
+      "note": "The fiscal 2026 programme is buying new stores. Once it stops, capital spending falls to what replaces the existing base plus what the terminal growth rate itself requires, and the growth it bought is real.",
+      "per_share_from_equity": 18716,
+      "pv_forecast": 5376868,
+      "pv_terminal": 46400199,
+      "recorded_gap_cents": 178,
+      "terminal_value": 60806641,
+      "tv_share": "89.6153",
+      "tv_share_bp": 896153
+    },
+    "maintenance": {
+      "book_cents": 12287,
+      "book_equity": 33534630,
+      "book_from_equity": 12287,
+      "borrowings": 2625121,
+      "cca_cents": 12514,
+      "class_residual": 1,
+      "class_sum": 179248,
+      "class_total": 179249,
+      "classes": [
+        {
+          "cca": 1843,
+          "cca_class": "1",
+          "name": "Buildings and roofs"
+        },
+        {
+          "cca": 71227,
+          "cca_class": "8",
+          "name": "Store and warehouse equipment"
+        },
+        {
+          "cca": 53939,
+          "cca_class": "50",
+          "name": "Computer equipment"
+        },
+        {
+          "cca": 3331,
+          "cca_class": "10",
+          "name": "Vehicles"
+        },
+        {
+          "cca": 48908,
+          "cca_class": "13",
+          "name": "Leasehold improvements"
+        }
+      ],
+      "equity": 34153198,
+      "equity_sum": 34153198,
+      "ev": 34848026,
+      "ev_parts": 34848027,
+      "ev_residual": 1,
+      "g_label": "0.0",
+      "gap_cents": 227,
+      "growth": 2,
+      "kind": "maintenance",
+      "lines": [
+        {
+          "capex": 265833,
+          "ebitda": 2295465,
+          "fcff": 1131451,
+          "lease": 397903,
+          "nwc": 44926,
+          "parts": 1131450,
+          "residual": 1,
+          "tax": 455353,
+          "year": 2027
+        },
+        {
+          "capex": 280857,
+          "ebitda": 2425196,
+          "fcff": 1197241,
+          "lease": 420391,
+          "nwc": 39504,
+          "parts": 1197240,
+          "residual": 1,
+          "tax": 487204,
+          "year": 2028
+        },
+        {
+          "capex": 293311,
+          "ebitda": 2532740,
+          "fcff": 1266633,
+          "lease": 439033,
+          "nwc": 32747,
+          "parts": 1266634,
+          "residual": -1,
+          "tax": 501015,
+          "year": 2029
+        },
+        {
+          "capex": 302748,
+          "ebitda": 2614223,
+          "fcff": 1322705,
+          "lease": 453158,
+          "nwc": 24812,
+          "parts": 1322704,
+          "residual": 1,
+          "tax": 510801,
+          "year": 2030
+        },
+        {
+          "capex": 308803,
+          "ebitda": 2666508,
+          "fcff": 1358622,
+          "lease": 462221,
+          "nwc": 15921,
+          "parts": 1358622,
+          "residual": 0,
+          "tax": 520941,
+          "year": 2031
+        }
+      ],
+      "name": "Maintenance reading",
+      "non_operating": 1930293,
+      "note": "The fiscal 2026 programme is what it costs to keep the existing stores trading. There is no separable growth capital, so the spending never falls and the growth it can support is lower.",
+      "per_share_from_equity": 12514,
+      "pv_forecast": 5325484,
+      "pv_terminal": 29522543,
+      "recorded_gap_cents": 227,
+      "terminal_value": 38688771,
+      "tv_share": "84.718",
+      "tv_share_bp": 847180
+    }
+  },
+  "exact_g": "59.3488",
+  "fiscal": "Fiscal year ended February 1, 2026 (fiscal 2026)",
+  "inputs": {
+    "beta": "0.4229",
+    "beta_caveat": "The regression explains 7.6 per cent of the variance and the 95 per cent interval runs from 0.24 to 0.60, so the coefficient is estimated with very little precision. An earlier draft asserted 0.75, which lies outside that interval.",
+    "beta_high": "0.6027",
+    "beta_low": "0.2431",
+    "beta_source": "Regressed from 261 weekly returns, 2021-01-25 to 2026-01-26, against the S&P/TSX Composite. Underlying series: Yahoo Finance chart API, weekly adjusted closes, retrieved 6 September 2026. Adjusted closes are used so that dividends and any split are reflected in the return series.",
+    "class13_caveat": "The filing does not disclose lease terms. Sensitivity at 5 and 10 years is reported.",
+    "class13_years": 8,
+    "erp": "5.5",
+    "erp_caveat": "The single least defensible number in the model.",
+    "erp_source": "Declared by the analyst. Not derived from the filing.",
+    "kd": "3.1698",
+    "ke": "5.726",
+    "ke_high": "6.7149",
+    "ke_low": "4.7369",
+    "law": "Income Tax Regulations, C.R.C. c. 945, as consolidated on the Justice Laws website and read on 6 September 2026",
+    "risk_free": "3.4",
+    "risk_free_caveat": "A monthly average, not the closing yield on 30 January 2026. The daily series was not reachable.",
+    "risk_free_source": "OECD long term government bond yield for Canada, monthly average for January 2026, retrieved through the Federal Reserve Bank of St. Louis series IRLTLT01CAM156N on 6 September 2026",
+    "tax_rate": "26.5",
+    "wacc": "5.5568",
+    "weight_debt": "4.9805",
+    "weight_equity": "95.0195"
+  },
+  "issuer": "Dollarama Inc.",
+  "lattice": [
+    [
+      17101,
+      16762,
+      12514,
+      12287
+    ],
+    [
+      17128,
+      16792,
+      12532,
+      12307
+    ],
+    [
+      17156,
+      16822,
+      12551,
+      12328
+    ],
+    [
+      17183,
+      16852,
+      12569,
+      12348
+    ],
+    [
+      17210,
+      16882,
+      12588,
+      12369
+    ],
+    [
+      17237,
+      16911,
+      12607,
+      12389
+    ],
+    [
+      17265,
+      16941,
+      12625,
+      12410
+    ],
+    [
+      17292,
+      16971,
+      12644,
+      12430
+    ],
+    [
+      17319,
+      17001,
+      12663,
+      12450
+    ],
+    [
+      17346,
+      17031,
+      12681,
+      12471
+    ],
+    [
+      17373,
+      17061,
+      12700,
+      12491
+    ],
+    [
+      17401,
+      17091,
+      12718,
+      12512
+    ],
+    [
+      17428,
+      17121,
+      12737,
+      12532
+    ],
+    [
+      17455,
+      17151,
+      12756,
+      12553
+    ],
+    [
+      17482,
+      17181,
+      12774,
+      12573
+    ],
+    [
+      17509,
+      17211,
+      12793,
+      12594
+    ],
+    [
+      17537,
+      17241,
+      12812,
+      12614
+    ],
+    [
+      17564,
+      17271,
+      12830,
+      12634
+    ],
+    [
+      17591,
+      17301,
+      12849,
+      12655
+    ],
+    [
+      17618,
+      17330,
+      12868,
+      12675
+    ],
+    [
+      17646,
+      17360,
+      12886,
+      12696
+    ],
+    [
+      17673,
+      17390,
+      12905,
+      12716
+    ],
+    [
+      17700,
+      17420,
+      12923,
+      12737
+    ],
+    [
+      17727,
+      17450,
+      12942,
+      12757
+    ],
+    [
+      17754,
+      17480,
+      12961,
+      12778
+    ],
+    [
+      17782,
+      17510,
+      12979,
+      12798
+    ],
+    [
+      17809,
+      17540,
+      12998,
+      12818
+    ],
+    [
+      17836,
+      17570,
+      13017,
+      12839
+    ],
+    [
+      17863,
+      17600,
+      13035,
+      12859
+    ],
+    [
+      17890,
+      17630,
+      13054,
+      12880
+    ],
+    [
+      17918,
+      17660,
+      13072,
+      12900
+    ],
+    [
+      17945,
+      17690,
+      13091,
+      12921
+    ],
+    [
+      17972,
+      17720,
+      13110,
+      12941
+    ],
+    [
+      17999,
+      17750,
+      13128,
+      12962
+    ],
+    [
+      18026,
+      17779,
+      13147,
+      12982
+    ],
+    [
+      18054,
+      17809,
+      13166,
+      13002
+    ],
+    [
+      18081,
+      17839,
+      13184,
+      13023
+    ],
+    [
+      18108,
+      17869,
+      13203,
+      13043
+    ],
+    [
+      18135,
+      17899,
+      13221,
+      13064
+    ],
+    [
+      18163,
+      17929,
+      13240,
+      13084
+    ],
+    [
+      18190,
+      17959,
+      13259,
+      13105
+    ],
+    [
+      18217,
+      17989,
+      13277,
+      13125
+    ],
+    [
+      18244,
+      18019,
+      13296,
+      13146
+    ],
+    [
+      18271,
+      18049,
+      13315,
+      13166
+    ],
+    [
+      18299,
+      18079,
+      13333,
+      13186
+    ],
+    [
+      18326,
+      18109,
+      13352,
+      13207
+    ],
+    [
+      18353,
+      18139,
+      13371,
+      13227
+    ],
+    [
+      18380,
+      18169,
+      13389,
+      13248
+    ],
+    [
+      18407,
+      18199,
+      13408,
+      13268
+    ],
+    [
+      18435,
+      18228,
+      13426,
+      13289
+    ],
+    [
+      18462,
+      18258,
+      13445,
+      13309
+    ],
+    [
+      18489,
+      18288,
+      13464,
+      13330
+    ],
+    [
+      18516,
+      18318,
+      13482,
+      13350
+    ],
+    [
+      18544,
+      18348,
+      13501,
+      13370
+    ],
+    [
+      18571,
+      18378,
+      13520,
+      13391
+    ],
+    [
+      18598,
+      18408,
+      13538,
+      13411
+    ],
+    [
+      18625,
+      18438,
+      13557,
+      13432
+    ],
+    [
+      18652,
+      18468,
+      13575,
+      13452
+    ],
+    [
+      18680,
+      18498,
+      13594,
+      13473
+    ],
+    [
+      18707,
+      18528,
+      13613,
+      13493
+    ],
+    [
+      18734,
+      18558,
+      13631,
+      13514
+    ],
+    [
+      18761,
+      18588,
+      13650,
+      13534
+    ],
+    [
+      18788,
+      18618,
+      13669,
+      13554
+    ],
+    [
+      18816,
+      18647,
+      13687,
+      13575
+    ],
+    [
+      18843,
+      18677,
+      13706,
+      13595
+    ],
+    [
+      18870,
+      18707,
+      13724,
+      13616
+    ],
+    [
+      18897,
+      18737,
+      13743,
+      13636
+    ],
+    [
+      18924,
+      18767,
+      13762,
+      13657
+    ],
+    [
+      18952,
+      18797,
+      13780,
+      13677
+    ],
+    [
+      18979,
+      18827,
+      13799,
+      13698
+    ],
+    [
+      19006,
+      18857,
+      13818,
+      13718
+    ],
+    [
+      19033,
+      18887,
+      13836,
+      13738
+    ],
+    [
+      19061,
+      18917,
+      13855,
+      13759
+    ],
+    [
+      19088,
+      18947,
+      13874,
+      13779
+    ],
+    [
+      19115,
+      18977,
+      13892,
+      13800
+    ],
+    [
+      19142,
+      19007,
+      13911,
+      13820
+    ],
+    [
+      19169,
+      19037,
+      13929,
+      13841
+    ],
+    [
+      19197,
+      19067,
+      13948,
+      13861
+    ],
+    [
+      19224,
+      19096,
+      13967,
+      13882
+    ],
+    [
+      19251,
+      19126,
+      13985,
+      13902
+    ],
+    [
+      19278,
+      19156,
+      14004,
+      13922
+    ],
+    [
+      19305,
+      19186,
+      14023,
+      13943
+    ],
+    [
+      19333,
+      19216,
+      14041,
+      13963
+    ],
+    [
+      19360,
+      19246,
+      14060,
+      13984
+    ],
+    [
+      19387,
+      19276,
+      14078,
+      14004
+    ],
+    [
+      19414,
+      19306,
+      14097,
+      14025
+    ],
+    [
+      19442,
+      19336,
+      14116,
+      14045
+    ],
+    [
+      19469,
+      19366,
+      14134,
+      14065
+    ],
+    [
+      19496,
+      19396,
+      14153,
+      14086
+    ],
+    [
+      19523,
+      19426,
+      14172,
+      14106
+    ],
+    [
+      19550,
+      19456,
+      14190,
+      14127
+    ],
+    [
+      19578,
+      19486,
+      14209,
+      14147
+    ],
+    [
+      19605,
+      19515,
+      14227,
+      14168
+    ],
+    [
+      19632,
+      19545,
+      14246,
+      14188
+    ],
+    [
+      19659,
+      19575,
+      14265,
+      14209
+    ],
+    [
+      19686,
+      19605,
+      14283,
+      14229
+    ],
+    [
+      19714,
+      19635,
+      14302,
+      14249
+    ],
+    [
+      19741,
+      19665,
+      14321,
+      14270
+    ],
+    [
+      19768,
+      19695,
+      14339,
+      14290
+    ],
+    [
+      19795,
+      19725,
+      14358,
+      14311
+    ],
+    [
+      19822,
+      19755,
+      14377,
+      14331
+    ]
+  ],
+  "nearest_g": 59,
+  "price_cents": 18350,
+  "reverse": [
+    {
+      "anchor": "Expansion reading",
+      "declared_growth": "3.0",
+      "declared_wacc": "5.5568",
+      "implied_growth": "2.9472",
+      "implied_wacc": "5.6065"
+    },
+    {
+      "anchor": "Maintenance reading",
+      "declared_growth": "2.0",
+      "declared_wacc": "5.5568",
+      "implied_growth": "3.182",
+      "implied_wacc": "4.4451"
+    }
+  ],
+  "shares": 272929382,
+  "tax": {
+    "dtl": 739329,
+    "nbv": 1258499,
+    "owned_only": -1531422,
+    "owned_ties": true,
+    "rate": "26.5",
+    "rou": 2397209,
+    "td": 2789921,
+    "unrounded": "2,789,920.75",
+    "with_rou": 865787,
+    "with_ties": true
+  },
+  "validation": {
+    "base": 436354,
+    "base_ties": true,
+    "diff_ties": true,
+    "difference": -24050,
+    "disclosed": 463583,
+    "modelled": 412304,
+    "percent": "-5.5117",
+    "percent_from_rounded": "-5.5116",
+    "pillar": 27229,
+    "what": "The reconstructed opening tax base is run over fiscal 2026 and asked to reproduce the current tax expense the issuer disclosed."
+  }
+}
