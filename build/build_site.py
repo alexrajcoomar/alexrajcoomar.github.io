@@ -64,6 +64,18 @@ TODAY    = datetime.date.today()
 # the footer of every page used to print the old address while linking to the
 # new one, which is the single contradiction this site cannot afford.
 HOST     = SITE_URL.split("//", 1)[-1].rstrip("/")
+# The site's own former addresses. GitHub still answers on the first one and
+# redirects it here, so a page that prints it is not broken, only stale, and
+# the build corrects it. Only these are corrected: another person's site that
+# happens to live on github.io is a citation, and rewriting it to this host
+# sent a reader of five-shall-paragraphs to a book that is not here.
+FORMER_HOSTS = ("alexrajcoomar.github.io",)
+# Other people's github.io sites that a piece cites by name, each with the
+# work it hosts. Anything on github.io that is neither this host, a former
+# one, nor named here fails check 2.
+CITED_HOSTS = {
+    "koenderks.github.io": "Derks, Statistical Audit Sampling with R",
+}
 
 # The colophon describes the font subset in numbers, so those numbers are
 # measured from the shipped file and the cmap the subset was cut to, the same
@@ -4083,7 +4095,7 @@ def fix_stale_host(path):
         text = open(path, encoding="utf-8", errors="ignore").read()
     except Exception:
         return False
-    fixed = _STALE_HOST.sub(lambda m: HOST if m.group(1) != HOST else m.group(1), text)
+    fixed = _STALE_HOST.sub(lambda m: HOST if m.group(1) in FORMER_HOSTS else m.group(1), text)
     if fixed != text:
         open(path, "w", encoding="utf-8").write(fixed)
         return True
@@ -5398,7 +5410,7 @@ def check_site():
         # bare, not just inside a URL: the stale address that survived the
         # move was sitting in link text, where a URL pattern never saw it
         for host in set(re.findall(r"\b[A-Za-z0-9][A-Za-z0-9-]*\.github\.io\b", text)):
-            if host != HOST:
+            if host != HOST and host not in CITED_HOSTS:
                 problems.append(_p("2", f"{f}: mentions {host}, which is not this site"))
 
         # 3. every local href and src resolves. Script and style blocks are cut

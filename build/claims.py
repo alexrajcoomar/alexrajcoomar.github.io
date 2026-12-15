@@ -493,8 +493,8 @@ def build(ctx):
             f"{n(t3.get('n', 0))} links on {t3.get('pages', 0)} pages, {n(t1.get('n', 0))} canonicals, {t4.get('n', 0)} icons, {t9.get('n', 0)} listed files, 0 unresolved",
             ["colophon.html"])
     t = T.get("hosts", {})
-    checked("No page names an address other than this site's.", ["2"], f"{t.get('pages', 0)} pages, 0 other hosts", ["colophon.html"],
-            note="A piece that names a stale address is corrected by the build before this check runs, so the check can fail only on a generated page.")
+    checked("No page names an address other than this site's, except a work it cites by name.", ["2"], f"{t.get('pages', 0)} pages, 0 other hosts", ["colophon.html"],
+            note="A piece that names the site's former address is corrected by the build before this check runs, so the check can fail only on a generated page. Another person's site is never rewritten: the build names each one it cites, with the work it hosts.")
     t = T.get("external", {})
     checked("Nothing on any page is loaded from another origin, except the typefaces the exceptions name.", ["22"],
             f"{n(t.get('refs', 0))} references on {t.get('pages', 0)} pages, {t.get('allowed', 0)} to the named typefaces, 0 others; {t.get('cookie', 0)} uses of the cookie API",
