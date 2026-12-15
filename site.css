@@ -1852,6 +1852,8 @@ body.atlas-free .atlas-h1{font-size:clamp(1.2rem,1.7vw,1.42rem);max-width:24em;
 .ak-dsc{background:none;border:1px solid var(--ink-2);width:.7rem;height:.7rem}
 /* the author's anchor: ink, ringed in the chord colour; the corona: its three hues */
 .ak-aut{background:var(--ink);box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--link)}
+/* the lens: a lit mark beside a dimmed one, as the home sphere draws them */
+.ak-lns{width:.95rem;height:.6rem;border-radius:0;background:radial-gradient(circle at 25% 50%,var(--accent) 0 .22rem,transparent .23rem),radial-gradient(circle at 75% 50%,var(--rule-strong) 0 .16rem,transparent .17rem)}
 .ak-cor{width:.95rem;height:.6rem;border-radius:2px;background:linear-gradient(90deg,#6d5ce0 0 34%,#2e6fe0 34% 67%,#b98a4c 67%)}
 :root:where(:not([data-theme="dark"])) .ak-cor{background:linear-gradient(90deg,#c9b27a 0 34%,#e6dcbc 34% 67%,#c9bfa6 67%)}
 @media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .ak-cor{background:linear-gradient(90deg,#6d5ce0 0 34%,#2e6fe0 34% 67%,#b98a4c 67%)}}
@@ -4438,3 +4440,48 @@ html.selected-review .stack-end{
    desktop the band started 48px left of every other band. The gutter is put
    back here and nothing else about the band changes. */
 .notes.shell{padding-inline:var(--gap)}
+
+/* ----------------------------- the lens -------------------------------
+   Who is reading. A row of choices under the headline, in the same grammar
+   as the Hiring me tab: a ruled box, the chosen one carrying the accent
+   rule along its foot. The chosen role's panel sits under the row with the
+   accent down its left edge, the way the site marks the thing being shown.
+   Radio buttons, so it works with no script; the panel shown is CSS's
+   choice, and nothing animates. */
+.lens{margin:1.3rem 0 0;padding:0;border:0;min-width:0;max-width:36rem}
+.lens-lab{padding:0;margin:0 0 .5rem;font-size:var(--meta-size);letter-spacing:var(--meta-track);
+  text-transform:uppercase;font-weight:var(--meta-weight);color:var(--ink-3)}
+.lens-opts{display:flex;flex-wrap:wrap;gap:.4rem}
+.lens-opt{position:relative;display:inline-flex}
+/* the radio is the button's hit area and carries its focus ring; the label
+   under it is the visible face */
+.lens-opt > input{position:absolute;inset:0;z-index:1;margin:0;width:100%;height:100%;
+  -webkit-appearance:none;appearance:none;background:transparent;border:0;
+  border-radius:var(--radius);cursor:pointer}
+.lens-opt > input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lens-opt > label{display:inline-flex;align-items:center;min-height:44px;padding:.45rem .85rem;
+  border:1px solid var(--rule-strong);border-radius:var(--radius);background:var(--panel);
+  color:var(--ink-2);font-size:.88rem;font-weight:620;line-height:1.2;
+  user-select:none;-webkit-user-select:none}
+.lens-opt:hover > label{border-color:var(--ink-2);color:var(--ink)}
+.lens-opt > input:checked + label{border-color:var(--accent);color:var(--ink);background:var(--panel-2);
+  box-shadow:inset 0 -2px 0 var(--accent)}
+.lens-panel{display:none;order:1;flex-basis:100%;margin-top:.35rem;padding:.95rem 1.1rem 1rem;
+  border:1px solid var(--rule-strong);border-left:2px solid var(--accent);background:var(--panel)}
+.lens-opt:has(> input:checked) + .lens-panel{display:block}
+.lens-line{margin:0;font-size:.97rem;line-height:1.5;color:var(--ink)}
+.lens-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:1.25rem;margin-top:.85rem}
+.lens-h{margin:0 0 .35rem;font-size:var(--meta-size);letter-spacing:var(--meta-track);
+  text-transform:uppercase;font-weight:var(--meta-weight);color:var(--ink-3)}
+.lens-skills,.lens-flag{margin:0;padding:0;list-style:none}
+.lens-skills li{padding:.38rem 0;border-top:1px solid var(--rule);font-size:.87rem;line-height:1.35;color:var(--ink-2)}
+.lens-flag{counter-reset:lf}
+.lens-flag li{counter-increment:lf;position:relative;padding:.38rem 0 .4rem 1.75rem;border-top:1px solid var(--rule)}
+.lens-flag li::before{content:counter(lf,decimal-leading-zero);position:absolute;left:0;top:.5rem;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.68rem;color:var(--accent)}
+.lens-flag a{font-size:.92rem;font-weight:640;color:var(--ink);border-bottom:1px solid var(--rule-strong)}
+.lens-flag a:hover,.lens-flag a:focus-visible{color:var(--accent);border-bottom-color:var(--accent)}
+.lens-flag span{display:block;margin-top:.15rem;font-size:.8rem;line-height:1.4;color:var(--ink-3)}
+.lens-more{margin:.45rem 0 0;font-size:.8rem;color:var(--ink-3)}
+@media (max-width:560px){.lens-cols{grid-template-columns:minmax(0,1fr)}}
+@media print{.lens{display:none}}

@@ -800,6 +800,40 @@
      atlas's own (atlas.js:448, `0.75 + (4 - level) * 0.3`), scaled so that
      an ordinary third-level heading lands on the 0.7px radius this teaser
      already used and nothing else has to move. */
+  /* The lens. The radio buttons work with no script (CSS shows the chosen
+     panel); this adds the address and the sphere. A ?lens= in the address
+     chooses on arrival, so an application can link to the site as its reader
+     should see it; a choice rewrites the address in place, adding no history
+     entry, and tells the sphere, which paints once. Nothing animates. */
+  (function () {
+    var box = document.getElementById("lens");
+    if (!box) return;
+    var radios = box.querySelectorAll('input[name="lens"]');
+    function pick(v) {
+      for (var i = 0; i < radios.length; i++) if (radios[i].value === v) { radios[i].checked = true; return true; }
+      return false;
+    }
+    try {
+      var q = new URLSearchParams(location.search).get("lens");
+      if (q) pick(q);
+    } catch (e) {}
+    function current() {
+      var c = box.querySelector('input[name="lens"]:checked');
+      return c ? c.value : "all";
+    }
+    document.documentElement.setAttribute("data-lens", current());
+    box.addEventListener("change", function () {
+      var v = current();
+      document.documentElement.setAttribute("data-lens", v);
+      try {
+        var u = new URL(location.href);
+        if (v === "all") u.searchParams.delete("lens"); else u.searchParams.set("lens", v);
+        history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+      } catch (e) {}
+      document.dispatchEvent(new CustomEvent("lenschange", { detail: v }));
+    });
+  })();
+
   (function () {
     var host = document.getElementById("atlasmini");
     if (!host || !host.getAttribute("data-pts")) return;
@@ -807,7 +841,7 @@
        on the Atlas page, which is this sphere's key; check 27 holds the two
        lists to each other. A channel drawn here and not listed there fails
        the build, and so does a key entry nothing draws. */
-    var CHANNELS = ["ind", "cou", "per", "too", "shr", "vis", "lnk", "dsc", "zon", "aut", "cor"];
+    var CHANNELS = ["ind", "cou", "per", "too", "shr", "vis", "lnk", "dsc", "zon", "aut", "cor", "lns"];
 
     /* This block sits outside the file's main closure, so it reads the motion
        preference for itself rather than borrowing a variable that is not in
@@ -866,6 +900,25 @@
       });
     } catch (e) { docs = []; own = []; }
     if (own.length !== pts.length) { docs = []; own = []; }
+    /* The lens channel: which documents the reader's chosen role lights.
+       null is Everything, and draws the sphere exactly as before. */
+    var lensLit = null, lensRoles = {}, lensFirst = -1;
+    try { lensRoles = JSON.parse((document.getElementById("lens-roles") || {}).textContent || "{}"); } catch (e) {}
+    function setLens(v) {
+      var urls = lensRoles[v];
+      lensFirst = -1;
+      if (!urls || !docs.length) { lensLit = null; }
+      else {
+        var want = {};
+        for (var li = 0; li < urls.length; li++) want[urls[li]] = true;
+        lensLit = docs.map(function (d) { return !!want[d.u]; });
+        /* the role's first flagship, which the sphere comes to rest facing */
+        for (var lj = 0; lj < urls.length && lensFirst < 0; lj++) {
+          for (var lk2 = 0; lk2 < docs.length; lk2++) if (docs[lk2].u === urls[lj]) { lensFirst = lk2; break; }
+        }
+      }
+      host.setAttribute("data-lens-lit", lensLit ? lensLit.filter(Boolean).length : "all");
+    }
     var card = document.getElementById("atlasmini-card");
     var cardT = card && card.querySelector(".gc-t"), cardD = card && card.querySelector(".gc-d");
     /* A fine pointer hovers; a coarse one taps. A tap locks the document it
@@ -1240,7 +1293,8 @@
       for (var di = 0; di < docs.length; di++) {
         var dd = docs[di];
         if (!(dd.r > 0) || di === hd) continue;
-        ring(nrm(dd.p), dd.r, C.k, DK ? 0.18 : 0.14, 1);
+        if (lensLit && lensLit[di]) ring(nrm(dd.p), dd.r, C.i, DK ? 0.6 : 0.5, 1.2);
+        else ring(nrm(dd.p), dd.r, C.k, lensLit ? (DK ? 0.08 : 0.07) : (DK ? 0.18 : 0.14), 1);
       }
       if (hd >= 0 && docs[hd] && docs[hd].r > 0) {
         ring(nrm(docs[hd].p), docs[hd].r, C.l, DK ? 0.28 : 0.22, 5);
@@ -1268,6 +1322,10 @@
         var q = (t * 12) | 0;
         var rad = (BAND_R[p.b] + 1.5 * t) * S;
         var kin = hd >= 0 && own[i] === hd;
+        if (lensLit) {
+          if (lensLit[own[i]]) q = Math.min(12, q + 3);
+          else { q = (q / 4) | 0; rad *= 0.8; }
+        }
         if (kin) { q = Math.min(12, q + 4); rad += 0.6 * S; }
         if (i === hover) rad += 2.4;
         ctx.beginPath();
@@ -1486,6 +1544,26 @@
     var homeYaw = yaw, homePitch = pitch;
     var facingEl = wrap && wrap.querySelector(".facing");
     var reducedM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    /* The lens moves the sphere's home: a chosen role's first flagship is
+       what the sphere faces at rest. Chosen in the address, it is faced from
+       the first paint, with no motion; chosen by the reader, the camera turns
+       to it once, on the spring the descent uses, and settles. With reduced
+       motion it is faced at once. Everything restores the home the build set. */
+    var baseYaw = homeYaw, basePitch = homePitch;
+    function lensHome() {
+      if (lensFirst >= 0 && docs[lensFirst]) {
+        var lf = facingOf(docs[lensFirst].p); homeYaw = lf.yaw; homePitch = lf.pitch;
+      } else { homeYaw = baseYaw; homePitch = basePitch; }
+    }
+    setLens(document.documentElement.getAttribute("data-lens") || "all");
+    lensHome();
+    if (lensFirst >= 0) { yaw = homeYaw; pitch = homePitch; }
+    document.addEventListener("lenschange", function (e) {
+      setLens(e.detail); lensHome();
+      if (reducedM) { yaw = homeYaw; pitch = homePitch; }
+      if (rowsD.length) descend();
+      paint();
+    });
     function facingOf(v) {
       var n = nrm(v);
       return { yaw: Math.atan2(-n[0], n[2]), pitch: Math.atan2(n[1], Math.sqrt(n[0] * n[0] + n[2] * n[2])) };

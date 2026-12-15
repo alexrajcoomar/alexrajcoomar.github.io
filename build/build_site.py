@@ -2136,6 +2136,64 @@ def sect_head(num, title, note="", count="", hid=None):
             + (f'    <span class="count">{count}</span>\n' if count else "")
             + '  </div>')
 
+# The lens: who is reading, and what to show them. The roles are content,
+# written in content/pieces.json under "lenses"; the build only lays them out.
+# A role's first three pieces are its flagships, and every piece it names is
+# lit on the home sphere when it is chosen. The choice is a set of radio
+# buttons, so it works with no script at all: CSS shows the chosen panel. With
+# scripts, the address carries the choice (/?lens=audit), so an application
+# can link straight to the version of the site made for its reader, and the
+# sphere lights that role's documents. Nothing moves until the reader chooses.
+LENSES = [r for r in (CONTENT.get("lenses") or {}).get("roles", []) if r.get("id")]
+LENS_FLAGSHIPS = 3
+
+
+def lens_pieces(role):
+    """The listed pieces a role names, in its order; a name that is not a
+    listed piece is dropped here and reported by check 9."""
+    by = {p["slug"]: p for p in P}
+    return [by[s] for s in role.get("pieces", []) if s in by]
+
+
+def lens_block():
+    """The chooser and one panel per role, plus Everything, which is the
+    site as it was: no panel text claims anything the role's pieces do not."""
+    if not LENSES:
+        return ""
+    # each panel follows its own button, so CSS can show the chosen one with
+    # no script (:has); flex order lays the buttons out in a row, panels below
+    opts = [("all", "Everything")] + [(r["id"], r["label"]) for r in LENSES]
+    panels = ['<div class="lens-panel" data-lens="all"><p class="lens-line">Every piece, lit. '
+              'Choose a role and the sphere lights the work that matters for it, with the three pieces to open first.</p></div>']
+    for r in LENSES:
+        ps = lens_pieces(r)
+        skills = "".join(f"<li>{esc(k)}</li>" for k in r.get("skills", []))
+        flags = "".join(
+            f'<li><a href="{esc(p["url"])}">{esc(p["t"])}</a><span>{esc(p["s"])}</span></li>'
+            for p in ps[:LENS_FLAGSHIPS])
+        more = len(ps) - min(len(ps), LENS_FLAGSHIPS)
+        tail = (f'<p class="lens-more">{more} more lit on the sphere.</p>' if more > 0 else "")
+        panels.append(
+            f'<div class="lens-panel" data-lens="{esc(r["id"])}">'
+            f'<p class="lens-line">{esc(r.get("line", ""))}</p>'
+            f'<div class="lens-cols"><div><p class="lens-h">Skills</p><ul class="lens-skills">{skills}</ul></div>'
+            f'<div><p class="lens-h">Open first</p><ol class="lens-flag">{flags}</ol>{tail}</div></div></div>')
+    parts = []
+    for (rid, label), panel in zip(opts, panels):
+        checked = " checked" if rid == "all" else ""
+        # the radio lies over its own button, so the focus ring is drawn on
+        # the element that has focus, not on a label beside a hidden one
+        parts.append(f'<span class="lens-opt"><input type="radio" name="lens" id="lens-{esc(rid)}" value="{esc(rid)}"{checked}>'
+                     f'<label for="lens-{esc(rid)}">{esc(label)}</label></span>{panel}')
+    data = json.dumps({r["id"]: [p["url"] for p in lens_pieces(r)] for r in LENSES},
+                      separators=(",", ":"), ensure_ascii=False)
+    return (f'<fieldset class="lens" id="lens">\n'
+            f'      <legend class="lens-lab">I&#8217;m hiring for</legend>\n'
+            f'      <div class="lens-opts">{"".join(parts)}</div>\n'
+            f'      <script type="application/json" id="lens-roles">{data}</script>\n'
+            f'    </fieldset>')
+
+
 def page_index():
     feats  = featured_pieces()[:HOME_ROWS]
     gt = figs.group_totals()
@@ -2197,6 +2255,7 @@ def page_index():
     {eyebrow_chip()}
     {hero_identity()}
     <p class="display">{S["headline"]}</p>
+    {lens_block()}
     <p class="method">Every figure below is counted from the published files by the build, never typed. The notes define each column and state every exception.</p>
     {corpus_line()}
     {start_here()}
@@ -4407,6 +4466,7 @@ ATLAS_BODY = r"""<section class="band atlas-band" id="atlas">
             <li class="akey-wide"><i class="ak ak-dsc"></i><span class="dossier-term">Document discs</span><span class="dossier-detail">A document's disc, a hairline: two thirds of its share of the sphere, settled clear of every other disc; the document under the pointer, or faced by the home sphere, has its disc drawn in the chord colour</span></li>
             <li class="akey-wide"><i class="ak ak-zon"></i><span class="dossier-term">Origin zones</span><span class="dossier-detail">The two parallels that bound the origins' zones: independent work north of the first, coursework between them, personal interest south of the second</span></li>
             <li class="akey-wide"><i class="ak ak-aut"></i><span class="dossier-term">Author datum</span><span class="dossier-detail">The author, one anchor at the north pole, above his own independent work: an origin of his own, its zone, disc and position by the rule every document follows; its card is the recorded standing, the recorded co-op term counted from this build's date, and the featured pieces' subtotal</span></li>
+            <li class="akey-wide"><i class="ak ak-lns"></i><span class="dossier-term">Lens</span><span class="dossier-detail">On the home sphere only: when the reader chooses a role above it, that role&#8217;s documents are lit and every other mark dims; Everything lights them all</span></li>
             <li class="akey-wide"><i class="ak ak-cor"></i><span class="dossier-term">Recorded origin light</span><span class="dossier-detail">The light behind the home sphere takes the hue of the faced document's recorded origin: indigo over slate for independent work, cobalt for coursework, bronze over slate for personal interest; parchment, ivory and bone on paper</span></li>
           </ul>
           <p class="akey-note">A mark's area is apportioned from its document's measured word count by
@@ -5555,6 +5615,17 @@ def check_site():
         look("9", x["url"])
         if x["url"] not in files:
             problems.append(_p("9", f"content/pieces.json: {x['slug']} points at {x['url']}, which does not exist"))
+    # a lens may light only listed pieces, and must light enough to fill its flagships
+    listed9 = {x["slug"] for x in P}
+    ids9 = [r["id"] for r in LENSES]
+    if len(set(ids9)) != len(ids9) or "all" in ids9 or "roles" in ids9:
+        problems.append(_p("9", "content/pieces.json: lens ids must be unique; 'all' is Everything's, and 'roles' names the lens data"))
+    for r in LENSES:
+        for sl in r.get("pieces", []):
+            if sl not in listed9:
+                problems.append(_p("9", f"content/pieces.json: the {r['id']} lens names {sl}, which is not a listed piece"))
+        if len(lens_pieces(r)) < LENS_FLAGSHIPS:
+            problems.append(_p("9", f"content/pieces.json: the {r['id']} lens names fewer pieces than its flagships"))
 
     # 10. every character the pages show that Inter could render is in the
     # self-hosted subset. A glyph outside the subset silently falls to the
@@ -7402,7 +7473,8 @@ def check_site():
     origins40 = {"independent": "Independent", "course": "Coursework", "personal": "Personal"}
     terms40 = {"ind": "Origin / independent", "per": "Origin / personal", "cou": "Origin / coursework",
                "too": "Tool marks", "shr": "Shared headings", "vis": "Reading record", "lnk": "Citation chords",
-               "dsc": "Document discs", "zon": "Origin zones", "aut": "Author datum", "cor": "Recorded origin light"}
+               "dsc": "Document discs", "zon": "Origin zones", "aut": "Author datum", "cor": "Recorded origin light",
+               "lns": "Lens"}
     common40 = re.search(r"/\* dossier-type:start \*/(.*?)/\* dossier-type:end \*/", css34, re.S)
     scoped40 = []
     if common40:
@@ -7504,7 +7576,7 @@ def check_site():
             _fail40(f40, "metadata verification stamps must occur exactly once inside each dossier")
         if f40 == "atlas.html":
             if len(keys40) != 1 or len(keys40[0]["children"]) != len(terms40):
-                _fail40(f40, "the dossier key must retain all eleven recorded mark definitions")
+                _fail40(f40, "the dossier key must retain every recorded mark definition")
             else:
                 seen40 = []
                 for item40 in keys40[0]["children"]:
