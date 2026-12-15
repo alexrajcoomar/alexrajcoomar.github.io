@@ -394,6 +394,10 @@ CASES = [
                       '"words": sum(q["words"] for q in items),',
                       '"words": sum(q["words"] for q in items) + 1000,')),
 
+    C("43", "bound-claim-altered", "a substrate claim expects a flag count the model does not produce",
+      lambda t: _json(t, "substrate/records/claims.json",
+                      lambda d: next(row["holds_when"].update({"value": 7})
+                                     for row in d if row["id"] == "claim.mscore.no-alert"))),
     C("42", "thumb-head-without-a-tab", "the thumb index leaves the last section head of every indexed page without a tab",
       lambda t: _in_block(t, BS, "def thumb_index(text, page):", "# One list, in build/claims.py",
                          r"for i, \(hid, \(_s, _e, _a, _h, words\)\) in enumerate\(zip\(ids, heads\), 1\)",

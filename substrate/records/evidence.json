@@ -1,0 +1,80 @@
+[
+ {
+  "id": "evidence.mscore-table",
+  "type": "evidence",
+  "title": "The miss table in the essay",
+  "provenance": "own",
+  "date": {"value": "2026-08", "precision": "month"},
+  "work": "work.flagged-in-hindsight",
+  "supports": ["claim.mscore.screen-missed", "claim.mscore.livent", "claim.mscore.philip", "claim.mscore.poseidon-unscored"],
+  "source": "source.abasc-161",
+  "locator": "flagged-in-hindsight.html",
+  "excerpt": "Inputs not retrievable: pre-2001 EDGAR cannot be searched by name here, so the filings could not be located",
+  "summary": "The essay types each miss. Livent and Philip are marked as the researcher's archive limit. Poseidon is marked model inapplicable."
+ },
+ {
+  "id": "evidence.poseidon-formula",
+  "type": "evidence",
+  "title": "The 91.25-day quarter, as the essay states it",
+  "provenance": "cited",
+  "date": {"value": "2026-08", "precision": "month"},
+  "work": "work.flagged-in-hindsight",
+  "supports": ["claim.mscore.poseidon-index"],
+  "source": "source.abasc-161",
+  "locator": "flagged-in-hindsight.html",
+  "excerpt": "Days are computed as receivables ÷ quarterly revenue × 91.25.",
+  "summary": "The essay states the day-count. The script uses the same factor."
+ },
+ {
+  "id": "evidence.results-file",
+  "type": "evidence",
+  "title": "mscore-results.csv",
+  "provenance": "own",
+  "date": {"value": "2026-08", "precision": "month"},
+  "work": "work.flagged-in-hindsight",
+  "supports": ["claim.mscore.sino-2010", "claim.mscore.sino-2009", "claim.mscore.nortel"],
+  "source": "source.sino-releases",
+  "locator": "mscore-results.csv",
+  "excerpt": "Sino-Forest,FY2010,1.451608,1.018809,1.087634,1.553513,1.314762,0.902592,1.286325,-0.077615,-1.929289,no,YES",
+  "summary": "The published score line the recomputation is held to."
+ },
+ {
+  "id": "evidence.valuation-output",
+  "type": "evidence",
+  "title": "The published valuation output",
+  "provenance": "own",
+  "date": {"value": "2026-09", "precision": "month"},
+  "work": "work.dollarama-cca",
+  "supports": ["claim.valuation.expansion", "claim.valuation.maintenance", "claim.valuation.beta-interval"],
+  "source": "source.dollarama-statements",
+  "locator": "content/valuation-output.json",
+  "excerpt": "An earlier draft asserted 0.75, which lies outside that interval.",
+  "summary": "The output records both the regressed beta and the superseded assertion."
+ },
+ {
+  "id": "evidence.signify-sentence",
+  "type": "evidence",
+  "title": "The SIGNIFY sentence on the page",
+  "provenance": "cited",
+  "date": {"value": "2026-08", "precision": "month"},
+  "work": "work.heartbeat-budget",
+  "supports": ["claim.heartbeat.signify-measured", "claim.heartbeat.signify-gain"],
+  "source": "source.signify-as-cited",
+  "locator": "heartbeat-budget.html",
+  "excerpt": "The model says that buys 12.9 years.",
+  "summary": "The page prints the prediction this model recomputes, in the same passage as the trial."
+ },
+ {
+  "id": "evidence.signify-outcome",
+  "type": "evidence",
+  "title": "The trial outcome as the page states it",
+  "provenance": "cited",
+  "date": {"value": "2026-08", "precision": "month"},
+  "work": "work.heartbeat-budget",
+  "supports": ["claim.heartbeat.signify-measured"],
+  "source": "source.signify-as-cited",
+  "locator": "heartbeat-budget.html",
+  "excerpt": "6.8% on ivabradine versus 6.4% on placebo, p = 0.20",
+  "summary": "Cited from the page. Not recomputed, and not re-read from the paper."
+ }
+]

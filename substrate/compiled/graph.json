@@ -1,0 +1,1434 @@
+{
+ "@context": {
+  "Challenge": "sub:Challenge",
+  "Claim": "sub:Claim",
+  "Dataset": "sub:Dataset",
+  "Evidence": "sub:Evidence",
+  "Method": "sub:Method",
+  "Model": "sub:Model",
+  "Revision": "sub:Revision",
+  "Source": "sub:Source",
+  "Work": "sub:Work",
+  "id": "@id",
+  "sub": "https://alexrajcoomar.net/substrate/",
+  "type": "@type"
+ },
+ "edges": [
+  {
+   "from": "challenge.heartbeat.budget-years",
+   "predicate": "challenges",
+   "provenance": "own",
+   "to": "model.heartbeat-budget"
+  },
+  {
+   "from": "challenge.mscore.cutoff",
+   "predicate": "challenges",
+   "provenance": "own",
+   "to": "model.beneish"
+  },
+  {
+   "from": "challenge.mscore.depletion",
+   "predicate": "challenges",
+   "provenance": "uncertain",
+   "to": "model.beneish"
+  },
+  {
+   "from": "challenge.valuation.beta",
+   "predicate": "challenges",
+   "provenance": "own",
+   "to": "model.dollarama-cca"
+  },
+  {
+   "from": "challenge.valuation.class13",
+   "predicate": "challenges",
+   "provenance": "own",
+   "to": "model.dollarama-cca"
+  },
+  {
+   "from": "challenge.valuation.erp",
+   "predicate": "challenges",
+   "provenance": "own",
+   "to": "model.dollarama-cca"
+  },
+  {
+   "from": "challenge.valuation.growth",
+   "predicate": "challenges",
+   "provenance": "own",
+   "to": "model.dollarama-cca"
+  },
+  {
+   "from": "claim.heartbeat.coffee-cost",
+   "predicate": "part_of",
+   "provenance": "own",
+   "to": "work.heartbeat-budget"
+  },
+  {
+   "from": "claim.heartbeat.coffee-cost",
+   "predicate": "produced_by",
+   "provenance": "own",
+   "to": "model.heartbeat-budget"
+  },
+  {
+   "from": "claim.heartbeat.coffee-high",
+   "predicate": "part_of",
+   "provenance": "own",
+   "to": "work.heartbeat-budget"
+  },
+  {
+   "from": "claim.heartbeat.coffee-high",
+   "predicate": "produced_by",
+   "provenance": "own",
+   "to": "model.heartbeat-budget"
+  },
+  {
+   "from": "claim.heartbeat.coffee-low",
+   "predicate": "part_of",
+   "provenance": "own",
+   "to": "work.heartbeat-budget"
+  },
+  {
+   "from": "claim.heartbeat.coffee-low",
+   "predicate": "produced_by",
+   "provenance": "own",
+   "to": "model.heartbeat-budget"
+  },
+  {
+   "from": "claim.heartbeat.prediction-vs-trial",
+   "predicate": "depends_on",
+   "provenance": "own",
+   "to": "claim.heartbeat.signify-gain"
+  },
+  {
+   "from": "claim.heartbeat.prediction-vs-trial",
+   "predicate": "depends_on",
+   "provenance": "own",
+   "to": "claim.heartbeat.signify-measured"
+  },
+  {
+   "from": "claim.heartbeat.prediction-vs-trial",
+   "predicate": "part_of",
+   "provenance": "own",
+   "to": "work.heartbeat-budget"
+  },
+  {
+   "from": "claim.heartbeat.signify-gain",
+   "predicate": "part_of",
+   "provenance": "own",
+   "to": "work.heartbeat-budget"
+  },
+  {
+   "from": "claim.heartbeat.signify-gain",
+   "predicate": "produced_by",
+   "provenance": "own",
+   "to": "model.heartbeat-budget"
+  },
+  {
+   "from": "claim.heartbeat.signify-measured",
+   "predicate": "part_of",
+   "provenance": "cited",
+   "to": "work.heartbeat-budget"
+  },
+  {
+   "from": "claim.mscore.computable",
+   "predicate": "part_of",
+   "provenance": "own",
+   "to": "work.flagged-in-hindsight"
+  },
+  {
+   "from": "claim.mscore.computable",
+   "predicate": "produced_by",
+   "provenance": "own",
+   "to": "model.beneish"
+  },
+  {
+   "from": "claim.mscore.inputs-agree",
+   "predicate": "part_of",
+   "provenance": "own",
+   "to": "work.flagged-in-hindsight"
+  },
+  {
+   "from": "claim.mscore.inputs-agree",
+   "predicate": "produced_by",
+   "provenance": "own",
+   "to": "model.beneish"
+  },
+  {
+   "from": "claim.mscore.livent",
+   "predicate": "part_of",
+   "provenance": "own",
+   "to": "work.flagged-in-hindsight"
+  },
+  {
+   "from": "claim.mscore.no-alert",
+   "predicate": "part_of",
+   "provenance": "own",
+   "to": "work.flagged-in-hindsight"
+  },
+  {
+   "from": "claim.mscore.no-alert",
+   "predicate": "produced_by",
+   "provenance": "own",
+   "to": "model.beneish"
+  },
+  {
+   "from": "claim.mscore.nortel",
+   "predicate": "part_of",
+   "provenance": "own",
+   "to": "work.flagged-in-hindsight"
+  },
+  {
+   "from": "claim.mscore.nortel",
+   "predicate": "produced_by",
+   "provenance": "own",
+   "to": "model.beneish"
+  },
+  {
+   "from": "claim.mscore.permissive",
+   "predicate": "part_of",
+   "provenance": "own",
+   "to": "work.flagged-in-hindsight"
+  },
+  {
+   "from": "claim.mscore.permissive",
+   "predicate": "produced_by",
+   "provenance": "own",
+   "to": "model.beneish"
+  },
+  {
+   "from": "claim.mscore.philip",
+   "predicate": "part_of",
+   "provenance": "own",
+   "to": "work.flagged-in-hindsight"
+  },
+  {
+   "from": "claim.mscore.poseidon-direction",
+   "predicate": "part_of",
+   "provenance": "own",
+   "to": "work.flagged-in-hindsight"
+  },
+  {
+   "from": "claim.mscore.poseidon-direction",
+   "predicate": "produced_by",
+   "provenance": "own",
+   "to": "model.beneish"
+  },
+  {
+   "from": "claim.mscore.poseidon-index",
+   "predicate": "part_of",
+   "provenance": "own",
+   "to": "work.flagged-in-hindsight"
+  },
+  {
+   "from": "claim.mscore.poseidon-index",
+   "predicate": "produced_by",
+   "provenance": "own",
+   "to": "model.beneish"
+  },
+  {
+   "from": "claim.mscore.poseidon-unscored",
+   "predicate": "part_of",
+   "provenance": "own",
+   "to": "work.flagged-in-hindsight"
+  },
+  {
+   "from": "claim.mscore.poseidon-unscored",
+   "predicate": "produced_by",
+   "provenance": "own",
+   "to": "model.beneish"
+  },
+  {
+   "from": "claim.mscore.screen-missed",
+   "predicate": "depends_on",
+   "provenance": "own",
+   "to": "claim.mscore.computable"
+  },
+  {
+   "from": "claim.mscore.screen-missed",
+   "predicate": "depends_on",
+   "provenance": "own",
+   "to": "claim.mscore.no-alert"
+  },
+  {
+   "from": "claim.mscore.screen-missed",
+   "predicate": "part_of",
+   "provenance": "own",
+   "to": "work.flagged-in-hindsight"
+  },
+  {
+   "from": "claim.mscore.sino-2009",
+   "predicate": "part_of",
+   "provenance": "own",
+   "to": "work.flagged-in-hindsight"
+  },
+  {
+   "from": "claim.mscore.sino-2009",
+   "predicate": "produced_by",
+   "provenance": "own",
+   "to": "model.beneish"
+  },
+  {
+   "from": "claim.mscore.sino-2010",
+   "predicate": "part_of",
+   "provenance": "own",
+   "to": "work.flagged-in-hindsight"
+  },
+  {
+   "from": "claim.mscore.sino-2010",
+   "predicate": "produced_by",
+   "provenance": "own",
+   "to": "model.beneish"
+  },
+  {
+   "from": "claim.valuation.beta",
+   "predicate": "part_of",
+   "provenance": "own",
+   "to": "work.dollarama-cca"
+  },
+  {
+   "from": "claim.valuation.beta",
+   "predicate": "produced_by",
+   "provenance": "own",
+   "to": "model.dollarama-cca"
+  },
+  {
+   "from": "claim.valuation.beta-interval",
+   "predicate": "part_of",
+   "provenance": "own",
+   "to": "work.dollarama-cca"
+  },
+  {
+   "from": "claim.valuation.beta-interval",
+   "predicate": "produced_by",
+   "provenance": "own",
+   "to": "model.dollarama-cca"
+  },
+  {
+   "from": "claim.valuation.cca-expansion",
+   "predicate": "part_of",
+   "provenance": "own",
+   "to": "work.dollarama-cca"
+  },
+  {
+   "from": "claim.valuation.cca-expansion",
+   "predicate": "produced_by",
+   "provenance": "own",
+   "to": "model.dollarama-cca"
+  },
+  {
+   "from": "claim.valuation.cca-maintenance",
+   "predicate": "part_of",
+   "provenance": "own",
+   "to": "work.dollarama-cca"
+  },
+  {
+   "from": "claim.valuation.cca-maintenance",
+   "predicate": "produced_by",
+   "provenance": "own",
+   "to": "model.dollarama-cca"
+  },
+  {
+   "from": "claim.valuation.expansion",
+   "predicate": "part_of",
+   "provenance": "own",
+   "to": "work.dollarama-cca"
+  },
+  {
+   "from": "claim.valuation.expansion",
+   "predicate": "produced_by",
+   "provenance": "own",
+   "to": "model.dollarama-cca"
+  },
+  {
+   "from": "claim.valuation.fork",
+   "predicate": "part_of",
+   "provenance": "own",
+   "to": "work.dollarama-cca"
+  },
+  {
+   "from": "claim.valuation.fork",
+   "predicate": "produced_by",
+   "provenance": "own",
+   "to": "model.dollarama-cca"
+  },
+  {
+   "from": "claim.valuation.fork-open",
+   "predicate": "depends_on",
+   "provenance": "own",
+   "to": "claim.valuation.no-midpoint"
+  },
+  {
+   "from": "claim.valuation.fork-open",
+   "predicate": "depends_on",
+   "provenance": "own",
+   "to": "claim.valuation.two-anchors"
+  },
+  {
+   "from": "claim.valuation.fork-open",
+   "predicate": "part_of",
+   "provenance": "own",
+   "to": "work.dollarama-cca"
+  },
+  {
+   "from": "claim.valuation.maintenance",
+   "predicate": "part_of",
+   "provenance": "own",
+   "to": "work.dollarama-cca"
+  },
+  {
+   "from": "claim.valuation.maintenance",
+   "predicate": "produced_by",
+   "provenance": "own",
+   "to": "model.dollarama-cca"
+  },
+  {
+   "from": "claim.valuation.no-midpoint",
+   "predicate": "part_of",
+   "provenance": "own",
+   "to": "work.dollarama-cca"
+  },
+  {
+   "from": "claim.valuation.no-midpoint",
+   "predicate": "produced_by",
+   "provenance": "own",
+   "to": "model.dollarama-cca"
+  },
+  {
+   "from": "claim.valuation.terminal-share",
+   "predicate": "part_of",
+   "provenance": "own",
+   "to": "work.dollarama-cca"
+  },
+  {
+   "from": "claim.valuation.terminal-share",
+   "predicate": "produced_by",
+   "provenance": "own",
+   "to": "model.dollarama-cca"
+  },
+  {
+   "from": "claim.valuation.two-anchors",
+   "predicate": "part_of",
+   "provenance": "own",
+   "to": "work.dollarama-cca"
+  },
+  {
+   "from": "claim.valuation.two-anchors",
+   "predicate": "produced_by",
+   "provenance": "own",
+   "to": "model.dollarama-cca"
+  },
+  {
+   "from": "claim.valuation.validation",
+   "predicate": "part_of",
+   "provenance": "own",
+   "to": "work.dollarama-cca"
+  },
+  {
+   "from": "claim.valuation.validation",
+   "predicate": "produced_by",
+   "provenance": "own",
+   "to": "model.dollarama-cca"
+  },
+  {
+   "from": "claim.valuation.wacc",
+   "predicate": "part_of",
+   "provenance": "own",
+   "to": "work.dollarama-cca"
+  },
+  {
+   "from": "claim.valuation.wacc",
+   "predicate": "produced_by",
+   "provenance": "own",
+   "to": "model.dollarama-cca"
+  },
+  {
+   "from": "evidence.mscore-table",
+   "predicate": "cites",
+   "provenance": "own",
+   "to": "source.abasc-161"
+  },
+  {
+   "from": "evidence.mscore-table",
+   "predicate": "part_of",
+   "provenance": "own",
+   "to": "work.flagged-in-hindsight"
+  },
+  {
+   "from": "evidence.mscore-table",
+   "predicate": "supports",
+   "provenance": "own",
+   "to": "claim.mscore.livent"
+  },
+  {
+   "from": "evidence.mscore-table",
+   "predicate": "supports",
+   "provenance": "own",
+   "to": "claim.mscore.philip"
+  },
+  {
+   "from": "evidence.mscore-table",
+   "predicate": "supports",
+   "provenance": "own",
+   "to": "claim.mscore.poseidon-unscored"
+  },
+  {
+   "from": "evidence.mscore-table",
+   "predicate": "supports",
+   "provenance": "own",
+   "to": "claim.mscore.screen-missed"
+  },
+  {
+   "from": "evidence.poseidon-formula",
+   "predicate": "cites",
+   "provenance": "cited",
+   "to": "source.abasc-161"
+  },
+  {
+   "from": "evidence.poseidon-formula",
+   "predicate": "part_of",
+   "provenance": "cited",
+   "to": "work.flagged-in-hindsight"
+  },
+  {
+   "from": "evidence.poseidon-formula",
+   "predicate": "supports",
+   "provenance": "cited",
+   "to": "claim.mscore.poseidon-index"
+  },
+  {
+   "from": "evidence.results-file",
+   "predicate": "cites",
+   "provenance": "own",
+   "to": "source.sino-releases"
+  },
+  {
+   "from": "evidence.results-file",
+   "predicate": "part_of",
+   "provenance": "own",
+   "to": "work.flagged-in-hindsight"
+  },
+  {
+   "from": "evidence.results-file",
+   "predicate": "supports",
+   "provenance": "own",
+   "to": "claim.mscore.nortel"
+  },
+  {
+   "from": "evidence.results-file",
+   "predicate": "supports",
+   "provenance": "own",
+   "to": "claim.mscore.sino-2009"
+  },
+  {
+   "from": "evidence.results-file",
+   "predicate": "supports",
+   "provenance": "own",
+   "to": "claim.mscore.sino-2010"
+  },
+  {
+   "from": "evidence.signify-outcome",
+   "predicate": "cites",
+   "provenance": "cited",
+   "to": "source.signify-as-cited"
+  },
+  {
+   "from": "evidence.signify-outcome",
+   "predicate": "part_of",
+   "provenance": "cited",
+   "to": "work.heartbeat-budget"
+  },
+  {
+   "from": "evidence.signify-outcome",
+   "predicate": "supports",
+   "provenance": "cited",
+   "to": "claim.heartbeat.signify-measured"
+  },
+  {
+   "from": "evidence.signify-sentence",
+   "predicate": "cites",
+   "provenance": "cited",
+   "to": "source.signify-as-cited"
+  },
+  {
+   "from": "evidence.signify-sentence",
+   "predicate": "part_of",
+   "provenance": "cited",
+   "to": "work.heartbeat-budget"
+  },
+  {
+   "from": "evidence.signify-sentence",
+   "predicate": "supports",
+   "provenance": "cited",
+   "to": "claim.heartbeat.signify-gain"
+  },
+  {
+   "from": "evidence.signify-sentence",
+   "predicate": "supports",
+   "provenance": "cited",
+   "to": "claim.heartbeat.signify-measured"
+  },
+  {
+   "from": "evidence.valuation-output",
+   "predicate": "cites",
+   "provenance": "own",
+   "to": "source.dollarama-statements"
+  },
+  {
+   "from": "evidence.valuation-output",
+   "predicate": "part_of",
+   "provenance": "own",
+   "to": "work.dollarama-cca"
+  },
+  {
+   "from": "evidence.valuation-output",
+   "predicate": "supports",
+   "provenance": "own",
+   "to": "claim.valuation.beta-interval"
+  },
+  {
+   "from": "evidence.valuation-output",
+   "predicate": "supports",
+   "provenance": "own",
+   "to": "claim.valuation.expansion"
+  },
+  {
+   "from": "evidence.valuation-output",
+   "predicate": "supports",
+   "provenance": "own",
+   "to": "claim.valuation.maintenance"
+  },
+  {
+   "from": "model.beneish",
+   "predicate": "part_of",
+   "provenance": "own",
+   "to": "work.flagged-in-hindsight"
+  },
+  {
+   "from": "model.beneish",
+   "predicate": "reads",
+   "provenance": "own",
+   "to": "dataset.inputs-as-filed"
+  },
+  {
+   "from": "model.beneish",
+   "predicate": "reads",
+   "provenance": "own",
+   "to": "dataset.mscore-results"
+  },
+  {
+   "from": "model.dollarama-cca",
+   "predicate": "part_of",
+   "provenance": "own",
+   "to": "work.dollarama-cca"
+  },
+  {
+   "from": "model.dollarama-cca",
+   "predicate": "reads",
+   "provenance": "own",
+   "to": "dataset.market-data"
+  },
+  {
+   "from": "model.dollarama-cca",
+   "predicate": "reads",
+   "provenance": "own",
+   "to": "dataset.valuation-inputs"
+  },
+  {
+   "from": "model.heartbeat-budget",
+   "predicate": "part_of",
+   "provenance": "own",
+   "to": "work.heartbeat-budget"
+  },
+  {
+   "from": "model.heartbeat-budget",
+   "predicate": "reads",
+   "provenance": "own",
+   "to": "dataset.heartbeat-inputs"
+  },
+  {
+   "from": "question.beneish-original",
+   "predicate": "concerns",
+   "provenance": "uncertain",
+   "to": "work.flagged-in-hindsight"
+  },
+  {
+   "from": "question.beta-draft",
+   "predicate": "concerns",
+   "provenance": "uncertain",
+   "to": "work.dollarama-cca"
+  },
+  {
+   "from": "question.class13-sensitivity",
+   "predicate": "concerns",
+   "provenance": "uncertain",
+   "to": "work.dollarama-cca"
+  },
+  {
+   "from": "question.depletion-literals",
+   "predicate": "concerns",
+   "provenance": "uncertain",
+   "to": "work.flagged-in-hindsight"
+  },
+  {
+   "from": "question.equity-premium",
+   "predicate": "concerns",
+   "provenance": "uncertain",
+   "to": "work.dollarama-cca"
+  },
+  {
+   "from": "question.filings-checked",
+   "predicate": "concerns",
+   "provenance": "uncertain",
+   "to": "work.dollarama-cca"
+  },
+  {
+   "from": "question.livent-philip-who",
+   "predicate": "concerns",
+   "provenance": "uncertain",
+   "to": "work.flagged-in-hindsight"
+  },
+  {
+   "from": "question.next-works",
+   "predicate": "concerns",
+   "provenance": "uncertain",
+   "to": "method.prediction-vs-measurement"
+  },
+  {
+   "from": "question.nortel-cfo",
+   "predicate": "concerns",
+   "provenance": "uncertain",
+   "to": "work.flagged-in-hindsight"
+  },
+  {
+   "from": "question.signify-paper",
+   "predicate": "concerns",
+   "provenance": "uncertain",
+   "to": "work.heartbeat-budget"
+  },
+  {
+   "from": "question.what-you-typed",
+   "predicate": "concerns",
+   "provenance": "uncertain",
+   "to": "method.prediction-vs-measurement"
+  },
+  {
+   "from": "revision.beta-asserted",
+   "predicate": "revises",
+   "provenance": "uncertain",
+   "to": "claim.valuation.beta"
+  },
+  {
+   "from": "revision.beta-regressed",
+   "predicate": "revises",
+   "provenance": "own",
+   "to": "claim.valuation.beta"
+  },
+  {
+   "from": "revision.budget-not-a-lever",
+   "predicate": "revises",
+   "provenance": "own",
+   "to": "claim.heartbeat.prediction-vs-trial"
+  },
+  {
+   "from": "revision.budget-under-test",
+   "predicate": "revises",
+   "provenance": "cited",
+   "to": "claim.heartbeat.prediction-vs-trial"
+  },
+  {
+   "from": "work.dollarama-cca",
+   "predicate": "cites",
+   "provenance": "cited",
+   "to": "source.dollarama-statements"
+  },
+  {
+   "from": "work.dollarama-cca",
+   "predicate": "cites",
+   "provenance": "cited",
+   "to": "source.ita-regulations"
+  },
+  {
+   "from": "work.dollarama-cca",
+   "predicate": "cites",
+   "provenance": "cited",
+   "to": "source.yahoo-weekly"
+  },
+  {
+   "from": "work.dollarama-cca",
+   "predicate": "uses_method",
+   "provenance": "own",
+   "to": "method.cca"
+  },
+  {
+   "from": "work.dollarama-cca",
+   "predicate": "uses_method",
+   "provenance": "own",
+   "to": "method.prediction-vs-measurement"
+  },
+  {
+   "from": "work.flagged-in-hindsight",
+   "predicate": "cites",
+   "provenance": "cited",
+   "to": "source.abasc-161"
+  },
+  {
+   "from": "work.flagged-in-hindsight",
+   "predicate": "cites",
+   "provenance": "cited",
+   "to": "source.beneish-secondary"
+  },
+  {
+   "from": "work.flagged-in-hindsight",
+   "predicate": "cites",
+   "provenance": "cited",
+   "to": "source.nortel-8k"
+  },
+  {
+   "from": "work.flagged-in-hindsight",
+   "predicate": "cites",
+   "provenance": "cited",
+   "to": "source.sino-releases"
+  },
+  {
+   "from": "work.flagged-in-hindsight",
+   "predicate": "uses_method",
+   "provenance": "own",
+   "to": "method.beneish"
+  },
+  {
+   "from": "work.flagged-in-hindsight",
+   "predicate": "uses_method",
+   "provenance": "own",
+   "to": "method.prediction-vs-measurement"
+  },
+  {
+   "from": "work.heartbeat-budget",
+   "predicate": "cites",
+   "provenance": "cited",
+   "to": "source.signify-as-cited"
+  },
+  {
+   "from": "work.heartbeat-budget",
+   "predicate": "uses_method",
+   "provenance": "own",
+   "to": "method.prediction-vs-measurement"
+  },
+  {
+   "from": "work.heartbeat-budget",
+   "predicate": "uses_method",
+   "provenance": "own",
+   "to": "method.rate-of-living"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "challenge.heartbeat.budget-years",
+   "provenance": "own",
+   "sequence": null,
+   "title": "Change the lifetime the budget assumes",
+   "type": "challenge"
+  },
+  {
+   "id": "challenge.mscore.cutoff",
+   "provenance": "own",
+   "sequence": null,
+   "title": "Move the M-score cut-off",
+   "type": "challenge"
+  },
+  {
+   "id": "challenge.mscore.depletion",
+   "provenance": "uncertain",
+   "sequence": null,
+   "title": "Replace Sino-Forest depreciation with the script's depletion literals",
+   "type": "challenge"
+  },
+  {
+   "id": "challenge.valuation.beta",
+   "provenance": "own",
+   "sequence": null,
+   "title": "Plug in a different beta",
+   "type": "challenge"
+  },
+  {
+   "id": "challenge.valuation.class13",
+   "provenance": "own",
+   "sequence": null,
+   "title": "Change the Class 13 life",
+   "type": "challenge"
+  },
+  {
+   "id": "challenge.valuation.erp",
+   "provenance": "own",
+   "sequence": null,
+   "title": "Change the equity risk premium",
+   "type": "challenge"
+  },
+  {
+   "id": "challenge.valuation.growth",
+   "provenance": "own",
+   "sequence": null,
+   "title": "Change the expansion terminal growth",
+   "type": "challenge"
+  },
+  {
+   "id": "claim.heartbeat.coffee-cost",
+   "provenance": "own",
+   "sequence": null,
+   "title": "Coffee point estimate, 0.45 years",
+   "type": "claim"
+  },
+  {
+   "id": "claim.heartbeat.coffee-high",
+   "provenance": "own",
+   "sequence": null,
+   "title": "Coffee interval, high end",
+   "type": "claim"
+  },
+  {
+   "id": "claim.heartbeat.coffee-low",
+   "provenance": "own",
+   "sequence": null,
+   "title": "Coffee interval, low end",
+   "type": "claim"
+  },
+  {
+   "id": "claim.heartbeat.prediction-vs-trial",
+   "provenance": "own",
+   "sequence": null,
+   "title": "The prediction and the trial disagree",
+   "type": "claim"
+  },
+  {
+   "id": "claim.heartbeat.signify-gain",
+   "provenance": "own",
+   "sequence": null,
+   "title": "The budget predicts 12.9 years",
+   "type": "claim"
+  },
+  {
+   "id": "claim.heartbeat.signify-measured",
+   "provenance": "cited",
+   "sequence": null,
+   "title": "SIGNIFY measured no benefit",
+   "type": "claim"
+  },
+  {
+   "id": "claim.mscore.computable",
+   "provenance": "own",
+   "sequence": null,
+   "title": "Three company-years can be scored",
+   "type": "claim"
+  },
+  {
+   "id": "claim.mscore.inputs-agree",
+   "provenance": "own",
+   "sequence": null,
+   "title": "Filed CSV matches the script",
+   "type": "claim"
+  },
+  {
+   "id": "claim.mscore.livent",
+   "provenance": "own",
+   "sequence": null,
+   "title": "Livent inputs were not retrieved",
+   "type": "claim"
+  },
+  {
+   "id": "claim.mscore.no-alert",
+   "provenance": "own",
+   "sequence": null,
+   "title": "No alert at the operative cut-off",
+   "type": "claim"
+  },
+  {
+   "id": "claim.mscore.nortel",
+   "provenance": "own",
+   "sequence": null,
+   "title": "Nortel FY2002 M",
+   "type": "claim"
+  },
+  {
+   "id": "claim.mscore.permissive",
+   "provenance": "own",
+   "sequence": null,
+   "title": "One alert at -2.22",
+   "type": "claim"
+  },
+  {
+   "id": "claim.mscore.philip",
+   "provenance": "own",
+   "sequence": null,
+   "title": "Philip Services inputs were not retrieved",
+   "type": "claim"
+  },
+  {
+   "id": "claim.mscore.poseidon-direction",
+   "provenance": "own",
+   "sequence": null,
+   "title": "Poseidon revenue fell as receivables rose",
+   "type": "claim"
+  },
+  {
+   "id": "claim.mscore.poseidon-index",
+   "provenance": "own",
+   "sequence": null,
+   "title": "Poseidon Q3 receivables index",
+   "type": "claim"
+  },
+  {
+   "id": "claim.mscore.poseidon-unscored",
+   "provenance": "own",
+   "sequence": null,
+   "title": "Poseidon is not an M-score",
+   "type": "claim"
+  },
+  {
+   "id": "claim.mscore.screen-missed",
+   "provenance": "own",
+   "sequence": null,
+   "title": "The screen missed the computable years",
+   "type": "claim"
+  },
+  {
+   "id": "claim.mscore.sino-2009",
+   "provenance": "own",
+   "sequence": null,
+   "title": "Sino-Forest FY2009 M",
+   "type": "claim"
+  },
+  {
+   "id": "claim.mscore.sino-2010",
+   "provenance": "own",
+   "sequence": null,
+   "title": "Sino-Forest FY2010 M",
+   "type": "claim"
+  },
+  {
+   "id": "claim.valuation.beta",
+   "provenance": "own",
+   "sequence": null,
+   "title": "Regressed beta",
+   "type": "claim"
+  },
+  {
+   "id": "claim.valuation.beta-interval",
+   "provenance": "own",
+   "sequence": null,
+   "title": "0.75 is outside the interval",
+   "type": "claim"
+  },
+  {
+   "id": "claim.valuation.cca-expansion",
+   "provenance": "own",
+   "sequence": null,
+   "title": "CCA versus book, expansion",
+   "type": "claim"
+  },
+  {
+   "id": "claim.valuation.cca-maintenance",
+   "provenance": "own",
+   "sequence": null,
+   "title": "CCA versus book, maintenance",
+   "type": "claim"
+  },
+  {
+   "id": "claim.valuation.expansion",
+   "provenance": "own",
+   "sequence": null,
+   "title": "Expansion reading, per share",
+   "type": "claim"
+  },
+  {
+   "id": "claim.valuation.fork",
+   "provenance": "own",
+   "sequence": null,
+   "title": "The fork is $62.02",
+   "type": "claim"
+  },
+  {
+   "id": "claim.valuation.fork-open",
+   "provenance": "own",
+   "sequence": null,
+   "title": "The fork stays open",
+   "type": "claim"
+  },
+  {
+   "id": "claim.valuation.maintenance",
+   "provenance": "own",
+   "sequence": null,
+   "title": "Maintenance reading, per share",
+   "type": "claim"
+  },
+  {
+   "id": "claim.valuation.no-midpoint",
+   "provenance": "own",
+   "sequence": null,
+   "title": "No midpoint",
+   "type": "claim"
+  },
+  {
+   "id": "claim.valuation.terminal-share",
+   "provenance": "own",
+   "sequence": null,
+   "title": "Terminal value share, expansion",
+   "type": "claim"
+  },
+  {
+   "id": "claim.valuation.two-anchors",
+   "provenance": "own",
+   "sequence": null,
+   "title": "Two anchors",
+   "type": "claim"
+  },
+  {
+   "id": "claim.valuation.validation",
+   "provenance": "own",
+   "sequence": null,
+   "title": "Tax-base test misses by 5.5117 per cent",
+   "type": "claim"
+  },
+  {
+   "id": "claim.valuation.wacc",
+   "provenance": "own",
+   "sequence": null,
+   "title": "WACC",
+   "type": "claim"
+  },
+  {
+   "id": "dataset.heartbeat-inputs",
+   "provenance": "own",
+   "sequence": null,
+   "title": "Beat-budget inputs transcribed from the essay",
+   "type": "dataset"
+  },
+  {
+   "id": "dataset.inputs-as-filed",
+   "provenance": "cited",
+   "sequence": null,
+   "title": "Filed inputs for the M-score",
+   "type": "dataset"
+  },
+  {
+   "id": "dataset.market-data",
+   "provenance": "cited",
+   "sequence": null,
+   "title": "Weekly closes, Dollarama and the S&P/TSX",
+   "type": "dataset"
+  },
+  {
+   "id": "dataset.mscore-results",
+   "provenance": "own",
+   "sequence": null,
+   "title": "Published M-score results",
+   "type": "dataset"
+  },
+  {
+   "id": "dataset.valuation-inputs",
+   "provenance": "cited",
+   "sequence": null,
+   "title": "Dollarama filed inputs",
+   "type": "dataset"
+  },
+  {
+   "id": "evidence.mscore-table",
+   "provenance": "own",
+   "sequence": null,
+   "title": "The miss table in the essay",
+   "type": "evidence"
+  },
+  {
+   "id": "evidence.poseidon-formula",
+   "provenance": "cited",
+   "sequence": null,
+   "title": "The 91.25-day quarter, as the essay states it",
+   "type": "evidence"
+  },
+  {
+   "id": "evidence.results-file",
+   "provenance": "own",
+   "sequence": null,
+   "title": "mscore-results.csv",
+   "type": "evidence"
+  },
+  {
+   "id": "evidence.signify-outcome",
+   "provenance": "cited",
+   "sequence": null,
+   "title": "The trial outcome as the page states it",
+   "type": "evidence"
+  },
+  {
+   "id": "evidence.signify-sentence",
+   "provenance": "cited",
+   "sequence": null,
+   "title": "The SIGNIFY sentence on the page",
+   "type": "evidence"
+  },
+  {
+   "id": "evidence.valuation-output",
+   "provenance": "own",
+   "sequence": null,
+   "title": "The published valuation output",
+   "type": "evidence"
+  },
+  {
+   "id": "method.beneish",
+   "provenance": "cited",
+   "sequence": null,
+   "title": "Beneish M-Score",
+   "type": "method"
+  },
+  {
+   "id": "method.cca",
+   "provenance": "own",
+   "sequence": null,
+   "title": "Capital cost allowance valuation",
+   "type": "method"
+  },
+  {
+   "id": "method.prediction-vs-measurement",
+   "provenance": "own",
+   "sequence": null,
+   "title": "Prediction against a measurement",
+   "type": "method"
+  },
+  {
+   "id": "method.rate-of-living",
+   "provenance": "cited",
+   "sequence": null,
+   "title": "Lifetime beat budget",
+   "type": "method"
+  },
+  {
+   "id": "model.beneish",
+   "provenance": "own",
+   "sequence": null,
+   "title": "M-Score from the filed inputs",
+   "type": "model"
+  },
+  {
+   "id": "model.dollarama-cca",
+   "provenance": "own",
+   "sequence": null,
+   "title": "Dollarama CCA anchors",
+   "type": "model"
+  },
+  {
+   "id": "model.heartbeat-budget",
+   "provenance": "own",
+   "sequence": null,
+   "title": "Years to spend the beat budget",
+   "type": "model"
+  },
+  {
+   "id": "question.beneish-original",
+   "provenance": "uncertain",
+   "sequence": null,
+   "title": "The coefficients are from three secondary sources. The script says the 1999 Financial Analysts Journal text was not obtained. Is that still true?",
+   "type": "question"
+  },
+  {
+   "id": "question.beta-draft",
+   "provenance": "uncertain",
+   "sequence": null,
+   "title": "An earlier draft asserted beta 0.75, and the regression puts it outside the interval. When was that draft, and did you assert 0.75?",
+   "type": "question"
+  },
+  {
+   "id": "question.class13-sensitivity",
+   "provenance": "uncertain",
+   "sequence": null,
+   "title": "The Class 13 note says sensitivity at 5 and 10 years is reported. The published valuation output has the 8-year case and no 5-year or 10-year result. Is the note stale, or should those two cases be added to the valuation page?",
+   "type": "question"
+  },
+  {
+   "id": "question.depletion-literals",
+   "provenance": "uncertain",
+   "sequence": null,
+   "title": "mscore.py replaces Sino-Forest depreciation with 754,393 and 527,090. Those figures are not in inputs-as-filed.csv. The essay says US$746.5 million of timber depletion was added back, from the 15 March 2011 release. Which filing line is 754,393?",
+   "type": "question"
+  },
+  {
+   "id": "question.equity-premium",
+   "provenance": "uncertain",
+   "sequence": null,
+   "title": "The equity risk premium of 5.50 per cent is described as declared by the analyst. Is 5.50 the number you would defend, and what would make you move it?",
+   "type": "question"
+  },
+  {
+   "id": "question.filings-checked",
+   "provenance": "uncertain",
+   "sequence": null,
+   "title": "The valuation page says the filed figures were verified against the pages cited, and the fraud essay says an analyst holding the 2010 Sino-Forest report had every input the score uses. Which of those pages did you check yourself?",
+   "type": "question"
+  },
+  {
+   "id": "question.livent-philip-who",
+   "provenance": "uncertain",
+   "sequence": null,
+   "title": "The essay labels Livent and Philip Services as the researcher's archive limit, in a column it calls Mine. Did you run that retrieval, and what can you say about it in an interview?",
+   "type": "question"
+  },
+  {
+   "id": "question.next-works",
+   "provenance": "uncertain",
+   "sequence": null,
+   "title": "The redesign notes name a sensor-to-ledger piece and a semiconductor lens. Neither is in this public repository. May either be added, and which figures are cleared to publish?",
+   "type": "question"
+  },
+  {
+   "id": "question.nortel-cfo",
+   "provenance": "uncertain",
+   "sequence": null,
+   "title": "Nortel FY2001 cash from operations is blank in the CSV, and the script stores 0. The formula does not use the prior year's cash flow, so the zero does not enter M. Is that the reading you want on the record?",
+   "type": "question"
+  },
+  {
+   "id": "question.signify-paper",
+   "provenance": "uncertain",
+   "sequence": null,
+   "title": "The SIGNIFY figures (19,102 patients, 9.9 bpm, 6.8 per cent versus 6.4 per cent, p = 0.20) and the coffee interval are taken from the essay. Did you read the papers, or check an AI draft against them?",
+   "type": "question"
+  },
+  {
+   "id": "question.what-you-typed",
+   "provenance": "uncertain",
+   "sequence": null,
+   "title": "These three models are recorded as directed work: you direct AI tools and check what ships. Where did you write or personally check a step an interviewer will ask about?",
+   "type": "question"
+  },
+  {
+   "id": "revision.beta-asserted",
+   "provenance": "uncertain",
+   "sequence": 1,
+   "title": "Beta asserted at 0.75",
+   "type": "revision"
+  },
+  {
+   "id": "revision.beta-regressed",
+   "provenance": "own",
+   "sequence": 2,
+   "title": "Beta regressed from the weekly series",
+   "type": "revision"
+  },
+  {
+   "id": "revision.budget-not-a-lever",
+   "provenance": "own",
+   "sequence": 2,
+   "title": "The budget is not a lever",
+   "type": "revision"
+  },
+  {
+   "id": "revision.budget-under-test",
+   "provenance": "cited",
+   "sequence": 1,
+   "title": "The beat budget, taken literally",
+   "type": "revision"
+  },
+  {
+   "id": "source.abasc-161",
+   "provenance": "cited",
+   "sequence": null,
+   "title": "Re MacKenzie, 2016 ABASC 161",
+   "type": "source"
+  },
+  {
+   "id": "source.beneish-secondary",
+   "provenance": "cited",
+   "sequence": null,
+   "title": "Three secondary reproductions of the Beneish coefficients",
+   "type": "source"
+  },
+  {
+   "id": "source.dollarama-statements",
+   "provenance": "cited",
+   "sequence": null,
+   "title": "Dollarama audited financial statements, year ended 1 February 2026",
+   "type": "source"
+  },
+  {
+   "id": "source.ita-regulations",
+   "provenance": "cited",
+   "sequence": null,
+   "title": "Income Tax Regulations, as read on 6 September 2026",
+   "type": "source"
+  },
+  {
+   "id": "source.nortel-8k",
+   "provenance": "cited",
+   "sequence": null,
+   "title": "Nortel 8-K, 23 January 2003",
+   "type": "source"
+  },
+  {
+   "id": "source.signify-as-cited",
+   "provenance": "cited",
+   "sequence": null,
+   "title": "SIGNIFY, as cited on the heartbeat page",
+   "type": "source"
+  },
+  {
+   "id": "source.sino-releases",
+   "provenance": "cited",
+   "sequence": null,
+   "title": "Sino-Forest results releases",
+   "type": "source"
+  },
+  {
+   "id": "source.yahoo-weekly",
+   "provenance": "cited",
+   "sequence": null,
+   "title": "Yahoo Finance weekly adjusted closes",
+   "type": "source"
+  },
+  {
+   "id": "work.dollarama-cca",
+   "provenance": "own",
+   "sequence": 3,
+   "title": "The tax base nobody discloses",
+   "type": "work"
+  },
+  {
+   "id": "work.flagged-in-hindsight",
+   "provenance": "own",
+   "sequence": 1,
+   "title": "Flagged in Hindsight",
+   "type": "work"
+  },
+  {
+   "id": "work.heartbeat-budget",
+   "provenance": "own",
+   "sequence": 2,
+   "title": "Does chronic caffeine spend your heartbeat budget faster?",
+   "type": "work"
+  }
+ ],
+ "series": [
+  {
+   "edges": 56,
+   "nodes": 34,
+   "sequence": 1,
+   "shared_degree": 1,
+   "through": "work.flagged-in-hindsight",
+   "title": "Flagged in Hindsight",
+   "works": 1
+  },
+  {
+   "edges": 84,
+   "nodes": 51,
+   "sequence": 2,
+   "shared_degree": 2,
+   "through": "work.heartbeat-budget",
+   "title": "Does chronic caffeine spend your heartbeat budget faster?",
+   "works": 2
+  },
+  {
+   "edges": 134,
+   "nodes": 83,
+   "sequence": 3,
+   "shared_degree": 3,
+   "through": "work.dollarama-cca",
+   "title": "The tax base nobody discloses",
+   "works": 3
+  }
+ ]
+}

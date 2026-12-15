@@ -1,0 +1,20 @@
+{
+  "@context": {
+    "id": "@id",
+    "type": "@type",
+    "sub": "https://alexrajcoomar.net/substrate/",
+    "Work": "sub:Work",
+    "Claim": "sub:Claim",
+    "Evidence": "sub:Evidence",
+    "Dataset": "sub:Dataset",
+    "Model": "sub:Model",
+    "Source": "sub:Source",
+    "Revision": "sub:Revision",
+    "Method": "sub:Method",
+    "Challenge": "sub:Challenge",
+    "Question": "sub:Question",
+    "provenance": "sub:provenance",
+    "title": "sub:title",
+    "summary": "sub:summary"
+  }
+}

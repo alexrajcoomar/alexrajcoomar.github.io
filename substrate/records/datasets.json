@@ -1,0 +1,57 @@
+[
+ {
+  "id": "dataset.inputs-as-filed",
+  "type": "dataset",
+  "title": "Filed inputs for the M-score",
+  "provenance": "cited",
+  "date": {"value": "2026-08", "precision": "month"},
+  "path": "inputs-as-filed.csv",
+  "format": "csv",
+  "work": "work.flagged-in-hindsight",
+  "summary": "Line items transcribed from the sources named in the file: Sino-Forest news releases, the Nortel 8-K, and the Poseidon figures the essay attributes to 2016 ABASC 161 paragraph 20. This pass did not re-open those documents."
+ },
+ {
+  "id": "dataset.mscore-results",
+  "type": "dataset",
+  "title": "Published M-score results",
+  "provenance": "own",
+  "date": {"value": "2026-08", "precision": "month"},
+  "path": "mscore-results.csv",
+  "format": "csv",
+  "work": "work.flagged-in-hindsight",
+  "summary": "The scores the piece publishes, including the two years marked not retrievable and Poseidon marked inapplicable. The check recomputes the three scores and compares them to this file."
+ },
+ {
+  "id": "dataset.valuation-inputs",
+  "type": "dataset",
+  "title": "Dollarama filed inputs",
+  "provenance": "cited",
+  "date": {"value": "2026-09", "precision": "month"},
+  "path": "content/valuation-inputs.json",
+  "format": "json",
+  "work": "work.dollarama-cca",
+  "summary": "Figures transcribed from Dollarama's audited annual consolidated financial statements for the year ended 1 February 2026, each with the statement, note and page the harvest recorded. This pass did not re-open the PDF."
+ },
+ {
+  "id": "dataset.market-data",
+  "type": "dataset",
+  "title": "Weekly closes, Dollarama and the S&P/TSX",
+  "provenance": "cited",
+  "date": {"value": "2026-09-06", "precision": "day"},
+  "path": "content/market-data.json",
+  "format": "json",
+  "work": "work.dollarama-cca",
+  "summary": "Yahoo Finance weekly adjusted closes from 25 January 2021 to 26 January 2026, retrieved 6 September 2026 and cached so the build does not reach the network."
+ },
+ {
+  "id": "dataset.heartbeat-inputs",
+  "type": "dataset",
+  "title": "Beat-budget inputs transcribed from the essay",
+  "provenance": "own",
+  "date": {"value": "2026-08", "precision": "month"},
+  "path": "substrate/data/heartbeat-inputs.json",
+  "format": "json",
+  "work": "work.heartbeat-budget",
+  "summary": "The numbers and the sentences the years identity needs, copied from heartbeat-budget.html. The check refuses the copy if a sentence is no longer in the page."
+ }
+]

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://alexrajcoomar.net/substrate/schema/record.schema.json",
+  "title": "Substrate record",
+  "description": "One record in substrate/records. The check in substrate/verify.py enforces the same constraints. This schema is for a later validator.",
+  "type": "object",
+  "required": ["id", "type", "provenance"],
+  "additionalProperties": true,
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9.-]*$"},
+    "type": {
+      "enum": [
+        "work", "claim", "evidence", "dataset", "model", "source",
+        "revision", "method", "relation", "challenge", "question"
+      ]
+    },
+    "provenance": {"enum": ["own", "collaborative", "synthetic", "cited", "uncertain"]},
+    "title": {"type": "string"},
+    "summary": {"type": "string"},
+    "date": {
+      "type": "object",
+      "required": ["precision"],
+      "properties": {
+        "value": {"type": ["string", "null"]},
+        "precision": {"enum": ["day", "month", "year", "unknown"]}
+      }
+    },
+    "implementation": {"const": "directed"},
+    "personal_contribution": {"type": "string"},
+    "sequence": {"type": "integer", "minimum": 1},
+    "evaluation": {"enum": ["model", "cited", "derived"]},
+    "status": {"enum": ["current", "superseded", "uncomputable"]},
+    "holds_when": {"$ref": "#/$defs/holds"},
+    "predicate": {
+      "enum": [
+        "uses_method", "part_of", "reads", "cites", "revises",
+        "produced_by", "depends_on", "supports", "concerns", "challenges"
+      ]
+    }
+  },
+  "$defs": {
+    "holds": {
+      "type": "object",
+      "required": ["op", "path", "value"],
+      "properties": {
+        "op": {"enum": ["eq", "ne", "lt", "gt", "lte", "gte"]},
+        "path": {"type": "string"},
+        "value": {},
+        "tolerance": {"type": "number", "minimum": 0}
+      }
+    }
+  }
+}

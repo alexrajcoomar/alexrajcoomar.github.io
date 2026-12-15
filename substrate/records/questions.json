@@ -1,0 +1,88 @@
+[
+ {
+  "id": "question.livent-philip-who",
+  "type": "question",
+  "provenance": "uncertain",
+  "work": "work.flagged-in-hindsight",
+  "prompt": "The essay labels Livent and Philip Services as the researcher's archive limit, in a column it calls Mine. Did you run that retrieval, and what can you say about it in an interview?",
+  "why": "The piece uses the first person. The repository does not separate your retrieval from an AI draft you then checked."
+ },
+ {
+  "id": "question.depletion-literals",
+  "type": "question",
+  "provenance": "uncertain",
+  "work": "work.flagged-in-hindsight",
+  "prompt": "mscore.py replaces Sino-Forest depreciation with 754,393 and 527,090. Those figures are not in inputs-as-filed.csv. The essay says US$746.5 million of timber depletion was added back, from the 15 March 2011 release. Which filing line is 754,393?",
+  "why": "The sensitivity runs, and zero alerts at -1.78 survives it. The source of the two literals is not established, and they are not the 746.5 million figure."
+ },
+ {
+  "id": "question.nortel-cfo",
+  "type": "question",
+  "provenance": "uncertain",
+  "work": "work.flagged-in-hindsight",
+  "prompt": "Nortel FY2001 cash from operations is blank in the CSV, and the script stores 0. The formula does not use the prior year's cash flow, so the zero does not enter M. Is that the reading you want on the record?",
+  "why": "A blank stored as zero is easy to misread as a real cash flow."
+ },
+ {
+  "id": "question.beta-draft",
+  "type": "question",
+  "provenance": "uncertain",
+  "work": "work.dollarama-cca",
+  "prompt": "An earlier draft asserted beta 0.75, and the regression puts it outside the interval. When was that draft, and did you assert 0.75?",
+  "why": "The revision is real in the code. Its date and whose judgment it was are not."
+ },
+ {
+  "id": "question.equity-premium",
+  "type": "question",
+  "provenance": "uncertain",
+  "work": "work.dollarama-cca",
+  "prompt": "The equity risk premium of 5.50 per cent is described as declared by the analyst. Is 5.50 the number you would defend, and what would make you move it?",
+  "why": "The code calls it the least defensible number in the model. The challenge shows the share price move. The defense has to be yours."
+ },
+ {
+  "id": "question.class13-sensitivity",
+  "type": "question",
+  "provenance": "uncertain",
+  "work": "work.dollarama-cca",
+  "prompt": "The Class 13 note says sensitivity at 5 and 10 years is reported. The published valuation output has the 8-year case and no 5-year or 10-year result. Is the note stale, or should those two cases be added to the valuation page?",
+  "why": "The substrate can run both. It does not pretend the page already shows them."
+ },
+ {
+  "id": "question.filings-checked",
+  "type": "question",
+  "provenance": "uncertain",
+  "work": "work.dollarama-cca",
+  "prompt": "The valuation page says the filed figures were verified against the pages cited, and the fraud essay says an analyst holding the 2010 Sino-Forest report had every input the score uses. Which of those pages did you check yourself?",
+  "why": "This pass recomputed from the files in the repository. It did not re-open SEDAR+, EDGAR, or the news releases."
+ },
+ {
+  "id": "question.signify-paper",
+  "type": "question",
+  "provenance": "uncertain",
+  "work": "work.heartbeat-budget",
+  "prompt": "The SIGNIFY figures (19,102 patients, 9.9 bpm, 6.8 per cent versus 6.4 per cent, p = 0.20) and the coffee interval are taken from the essay. Did you read the papers, or check an AI draft against them?",
+  "why": "The arithmetic is recomputed. The trial result is only as good as the transcription."
+ },
+ {
+  "id": "question.what-you-typed",
+  "type": "question",
+  "provenance": "uncertain",
+  "prompt": "These three models are recorded as directed work: you direct AI tools and check what ships. Where did you write or personally check a step an interviewer will ask about?",
+  "why": "The repository does not show a part typed by hand, and this record will not invent one."
+ },
+ {
+  "id": "question.beneish-original",
+  "type": "question",
+  "provenance": "uncertain",
+  "work": "work.flagged-in-hindsight",
+  "prompt": "The coefficients are from three secondary sources. The script says the 1999 Financial Analysts Journal text was not obtained. Is that still true?",
+  "why": "A reader can attack the coefficients at exactly that joint."
+ },
+ {
+  "id": "question.next-works",
+  "type": "question",
+  "provenance": "uncertain",
+  "prompt": "The redesign notes name a sensor-to-ledger piece and a semiconductor lens. Neither is in this public repository. May either be added, and which figures are cleared to publish?",
+  "why": "The substrate grows by adding a record. It should not grow by inventing a project that is not here."
+ }
+]

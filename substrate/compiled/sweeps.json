@@ -1,0 +1,6799 @@
+{
+ "challenge.heartbeat.budget-years": {
+  "baseline": 80,
+  "id": "challenge.heartbeat.budget-years",
+  "model": "model.heartbeat-budget",
+  "parameter": "budget_years",
+  "points": [
+   {
+    "baseline": false,
+    "claims": {
+     "claim.heartbeat.coffee-cost": {
+      "actual": 0.23,
+      "holds": false,
+      "id": "claim.heartbeat.coffee-cost",
+      "short": "Coffee point estimate, 0.45 years",
+      "touched": true
+     },
+     "claim.heartbeat.coffee-high": {
+      "actual": 0.88,
+      "holds": false,
+      "id": "claim.heartbeat.coffee-high",
+      "short": "Coffee interval, high end",
+      "touched": true
+     },
+     "claim.heartbeat.coffee-low": {
+      "actual": -0.45,
+      "holds": false,
+      "id": "claim.heartbeat.coffee-low",
+      "short": "Coffee interval, low end",
+      "touched": true
+     },
+     "claim.heartbeat.prediction-vs-trial": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.heartbeat.prediction-vs-trial",
+      "short": "The prediction and the trial disagree",
+      "touched": true
+     },
+     "claim.heartbeat.signify-gain": {
+      "actual": 6.5,
+      "holds": false,
+      "id": "claim.heartbeat.signify-gain",
+      "short": "The budget predicts 12.9 years",
+      "touched": true
+     }
+    },
+    "summary": "The budget predicts 6.5 years",
+    "value": 40
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.heartbeat.coffee-cost": {
+      "actual": 0.28,
+      "holds": false,
+      "id": "claim.heartbeat.coffee-cost",
+      "short": "Coffee point estimate, 0.45 years",
+      "touched": true
+     },
+     "claim.heartbeat.coffee-high": {
+      "actual": 1.1,
+      "holds": false,
+      "id": "claim.heartbeat.coffee-high",
+      "short": "Coffee interval, high end",
+      "touched": true
+     },
+     "claim.heartbeat.coffee-low": {
+      "actual": -0.56,
+      "holds": false,
+      "id": "claim.heartbeat.coffee-low",
+      "short": "Coffee interval, low end",
+      "touched": true
+     },
+     "claim.heartbeat.prediction-vs-trial": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.heartbeat.prediction-vs-trial",
+      "short": "The prediction and the trial disagree",
+      "touched": true
+     },
+     "claim.heartbeat.signify-gain": {
+      "actual": 8.1,
+      "holds": false,
+      "id": "claim.heartbeat.signify-gain",
+      "short": "The budget predicts 12.9 years",
+      "touched": true
+     }
+    },
+    "summary": "The budget predicts 8.1 years",
+    "value": 50
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.heartbeat.coffee-cost": {
+      "actual": 0.34,
+      "holds": false,
+      "id": "claim.heartbeat.coffee-cost",
+      "short": "Coffee point estimate, 0.45 years",
+      "touched": true
+     },
+     "claim.heartbeat.coffee-high": {
+      "actual": 1.32,
+      "holds": false,
+      "id": "claim.heartbeat.coffee-high",
+      "short": "Coffee interval, high end",
+      "touched": true
+     },
+     "claim.heartbeat.coffee-low": {
+      "actual": -0.68,
+      "holds": false,
+      "id": "claim.heartbeat.coffee-low",
+      "short": "Coffee interval, low end",
+      "touched": true
+     },
+     "claim.heartbeat.prediction-vs-trial": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.heartbeat.prediction-vs-trial",
+      "short": "The prediction and the trial disagree",
+      "touched": true
+     },
+     "claim.heartbeat.signify-gain": {
+      "actual": 9.7,
+      "holds": false,
+      "id": "claim.heartbeat.signify-gain",
+      "short": "The budget predicts 12.9 years",
+      "touched": true
+     }
+    },
+    "summary": "The budget predicts 9.7 years",
+    "value": 60
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.heartbeat.coffee-cost": {
+      "actual": 0.4,
+      "holds": false,
+      "id": "claim.heartbeat.coffee-cost",
+      "short": "Coffee point estimate, 0.45 years",
+      "touched": true
+     },
+     "claim.heartbeat.coffee-high": {
+      "actual": 1.54,
+      "holds": false,
+      "id": "claim.heartbeat.coffee-high",
+      "short": "Coffee interval, high end",
+      "touched": true
+     },
+     "claim.heartbeat.coffee-low": {
+      "actual": -0.79,
+      "holds": false,
+      "id": "claim.heartbeat.coffee-low",
+      "short": "Coffee interval, low end",
+      "touched": true
+     },
+     "claim.heartbeat.prediction-vs-trial": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.heartbeat.prediction-vs-trial",
+      "short": "The prediction and the trial disagree",
+      "touched": true
+     },
+     "claim.heartbeat.signify-gain": {
+      "actual": 11.3,
+      "holds": false,
+      "id": "claim.heartbeat.signify-gain",
+      "short": "The budget predicts 12.9 years",
+      "touched": true
+     }
+    },
+    "summary": "The budget predicts 11.3 years",
+    "value": 70
+   },
+   {
+    "baseline": true,
+    "claims": {
+     "claim.heartbeat.coffee-cost": {
+      "actual": 0.45,
+      "holds": true,
+      "id": "claim.heartbeat.coffee-cost",
+      "short": "Coffee point estimate, 0.45 years",
+      "touched": true
+     },
+     "claim.heartbeat.coffee-high": {
+      "actual": 1.75,
+      "holds": true,
+      "id": "claim.heartbeat.coffee-high",
+      "short": "Coffee interval, high end",
+      "touched": true
+     },
+     "claim.heartbeat.coffee-low": {
+      "actual": -0.9,
+      "holds": true,
+      "id": "claim.heartbeat.coffee-low",
+      "short": "Coffee interval, low end",
+      "touched": true
+     },
+     "claim.heartbeat.prediction-vs-trial": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.heartbeat.prediction-vs-trial",
+      "short": "The prediction and the trial disagree",
+      "touched": true
+     },
+     "claim.heartbeat.signify-gain": {
+      "actual": 12.9,
+      "holds": true,
+      "id": "claim.heartbeat.signify-gain",
+      "short": "The budget predicts 12.9 years",
+      "touched": true
+     }
+    },
+    "summary": "The budget predicts 12.9 years",
+    "value": 80
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.heartbeat.coffee-cost": {
+      "actual": 0.51,
+      "holds": false,
+      "id": "claim.heartbeat.coffee-cost",
+      "short": "Coffee point estimate, 0.45 years",
+      "touched": true
+     },
+     "claim.heartbeat.coffee-high": {
+      "actual": 1.97,
+      "holds": false,
+      "id": "claim.heartbeat.coffee-high",
+      "short": "Coffee interval, high end",
+      "touched": true
+     },
+     "claim.heartbeat.coffee-low": {
+      "actual": -1.01,
+      "holds": false,
+      "id": "claim.heartbeat.coffee-low",
+      "short": "Coffee interval, low end",
+      "touched": true
+     },
+     "claim.heartbeat.prediction-vs-trial": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.heartbeat.prediction-vs-trial",
+      "short": "The prediction and the trial disagree",
+      "touched": true
+     },
+     "claim.heartbeat.signify-gain": {
+      "actual": 14.6,
+      "holds": false,
+      "id": "claim.heartbeat.signify-gain",
+      "short": "The budget predicts 12.9 years",
+      "touched": true
+     }
+    },
+    "summary": "The budget predicts 14.6 years",
+    "value": 90
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.heartbeat.coffee-cost": {
+      "actual": 0.57,
+      "holds": false,
+      "id": "claim.heartbeat.coffee-cost",
+      "short": "Coffee point estimate, 0.45 years",
+      "touched": true
+     },
+     "claim.heartbeat.coffee-high": {
+      "actual": 2.19,
+      "holds": false,
+      "id": "claim.heartbeat.coffee-high",
+      "short": "Coffee interval, high end",
+      "touched": true
+     },
+     "claim.heartbeat.coffee-low": {
+      "actual": -1.13,
+      "holds": false,
+      "id": "claim.heartbeat.coffee-low",
+      "short": "Coffee interval, low end",
+      "touched": true
+     },
+     "claim.heartbeat.prediction-vs-trial": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.heartbeat.prediction-vs-trial",
+      "short": "The prediction and the trial disagree",
+      "touched": true
+     },
+     "claim.heartbeat.signify-gain": {
+      "actual": 16.2,
+      "holds": false,
+      "id": "claim.heartbeat.signify-gain",
+      "short": "The budget predicts 12.9 years",
+      "touched": true
+     }
+    },
+    "summary": "The budget predicts 16.2 years",
+    "value": 100
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.heartbeat.coffee-cost": {
+      "actual": 0.63,
+      "holds": false,
+      "id": "claim.heartbeat.coffee-cost",
+      "short": "Coffee point estimate, 0.45 years",
+      "touched": true
+     },
+     "claim.heartbeat.coffee-high": {
+      "actual": 2.41,
+      "holds": false,
+      "id": "claim.heartbeat.coffee-high",
+      "short": "Coffee interval, high end",
+      "touched": true
+     },
+     "claim.heartbeat.coffee-low": {
+      "actual": -1.24,
+      "holds": false,
+      "id": "claim.heartbeat.coffee-low",
+      "short": "Coffee interval, low end",
+      "touched": true
+     },
+     "claim.heartbeat.prediction-vs-trial": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.heartbeat.prediction-vs-trial",
+      "short": "The prediction and the trial disagree",
+      "touched": true
+     },
+     "claim.heartbeat.signify-gain": {
+      "actual": 17.8,
+      "holds": false,
+      "id": "claim.heartbeat.signify-gain",
+      "short": "The budget predicts 12.9 years",
+      "touched": true
+     }
+    },
+    "summary": "The budget predicts 17.8 years",
+    "value": 110
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.heartbeat.coffee-cost": {
+      "actual": 0.68,
+      "holds": false,
+      "id": "claim.heartbeat.coffee-cost",
+      "short": "Coffee point estimate, 0.45 years",
+      "touched": true
+     },
+     "claim.heartbeat.coffee-high": {
+      "actual": 2.63,
+      "holds": false,
+      "id": "claim.heartbeat.coffee-high",
+      "short": "Coffee interval, high end",
+      "touched": true
+     },
+     "claim.heartbeat.coffee-low": {
+      "actual": -1.35,
+      "holds": false,
+      "id": "claim.heartbeat.coffee-low",
+      "short": "Coffee interval, low end",
+      "touched": true
+     },
+     "claim.heartbeat.prediction-vs-trial": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.heartbeat.prediction-vs-trial",
+      "short": "The prediction and the trial disagree",
+      "touched": true
+     },
+     "claim.heartbeat.signify-gain": {
+      "actual": 19.4,
+      "holds": false,
+      "id": "claim.heartbeat.signify-gain",
+      "short": "The budget predicts 12.9 years",
+      "touched": true
+     }
+    },
+    "summary": "The budget predicts 19.4 years",
+    "value": 120
+   }
+  ],
+  "question": "The trial result stays. Does the 12.9-year prediction?",
+  "title": "Change the lifetime the budget assumes",
+  "unit": "years"
+ },
+ "challenge.mscore.cutoff": {
+  "baseline": -1.78,
+  "id": "challenge.mscore.cutoff",
+  "model": "model.beneish",
+  "parameter": "cutoff",
+  "points": [
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 1,
+      "holds": false,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "1 of 3 computable years flag",
+    "value": -2.6
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 1,
+      "holds": false,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "1 of 3 computable years flag",
+    "value": -2.58
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 1,
+      "holds": false,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "1 of 3 computable years flag",
+    "value": -2.56
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 1,
+      "holds": false,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "1 of 3 computable years flag",
+    "value": -2.54
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 1,
+      "holds": false,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "1 of 3 computable years flag",
+    "value": -2.52
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 1,
+      "holds": false,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "1 of 3 computable years flag",
+    "value": -2.5
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 1,
+      "holds": false,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "1 of 3 computable years flag",
+    "value": -2.48
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 1,
+      "holds": false,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "1 of 3 computable years flag",
+    "value": -2.46
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 1,
+      "holds": false,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "1 of 3 computable years flag",
+    "value": -2.44
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 1,
+      "holds": false,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "1 of 3 computable years flag",
+    "value": -2.42
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 1,
+      "holds": false,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "1 of 3 computable years flag",
+    "value": -2.4
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 1,
+      "holds": false,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "1 of 3 computable years flag",
+    "value": -2.38
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 1,
+      "holds": false,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "1 of 3 computable years flag",
+    "value": -2.36
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 1,
+      "holds": false,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "1 of 3 computable years flag",
+    "value": -2.34
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 1,
+      "holds": false,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "1 of 3 computable years flag",
+    "value": -2.32
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 1,
+      "holds": false,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "1 of 3 computable years flag",
+    "value": -2.3
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 1,
+      "holds": false,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "1 of 3 computable years flag",
+    "value": -2.28
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 1,
+      "holds": false,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "1 of 3 computable years flag",
+    "value": -2.26
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 1,
+      "holds": false,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "1 of 3 computable years flag",
+    "value": -2.24
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 1,
+      "holds": false,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "1 of 3 computable years flag",
+    "value": -2.22
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 1,
+      "holds": false,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "1 of 3 computable years flag",
+    "value": -2.2
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 1,
+      "holds": false,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "1 of 3 computable years flag",
+    "value": -2.18
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 1,
+      "holds": false,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "1 of 3 computable years flag",
+    "value": -2.16
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 1,
+      "holds": false,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "1 of 3 computable years flag",
+    "value": -2.14
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 1,
+      "holds": false,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "1 of 3 computable years flag",
+    "value": -2.12
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 1,
+      "holds": false,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "1 of 3 computable years flag",
+    "value": -2.1
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 1,
+      "holds": false,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "1 of 3 computable years flag",
+    "value": -2.08
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 1,
+      "holds": false,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "1 of 3 computable years flag",
+    "value": -2.06
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 1,
+      "holds": false,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "1 of 3 computable years flag",
+    "value": -2.04
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 1,
+      "holds": false,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "1 of 3 computable years flag",
+    "value": -2.02
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 1,
+      "holds": false,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "1 of 3 computable years flag",
+    "value": -2
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 1,
+      "holds": false,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "1 of 3 computable years flag",
+    "value": -1.98
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 1,
+      "holds": false,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "1 of 3 computable years flag",
+    "value": -1.96
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 1,
+      "holds": false,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": false,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "1 of 3 computable years flag",
+    "value": -1.94
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 0,
+      "holds": true,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "0 of 3 computable years flag",
+    "value": -1.92
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 0,
+      "holds": true,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "0 of 3 computable years flag",
+    "value": -1.9
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 0,
+      "holds": true,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "0 of 3 computable years flag",
+    "value": -1.88
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 0,
+      "holds": true,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "0 of 3 computable years flag",
+    "value": -1.86
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 0,
+      "holds": true,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "0 of 3 computable years flag",
+    "value": -1.84
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 0,
+      "holds": true,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "0 of 3 computable years flag",
+    "value": -1.82
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 0,
+      "holds": true,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "0 of 3 computable years flag",
+    "value": -1.8
+   },
+   {
+    "baseline": true,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 0,
+      "holds": true,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "0 of 3 computable years flag",
+    "value": -1.78
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 0,
+      "holds": true,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "0 of 3 computable years flag",
+    "value": -1.76
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 0,
+      "holds": true,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "0 of 3 computable years flag",
+    "value": -1.74
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 0,
+      "holds": true,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "0 of 3 computable years flag",
+    "value": -1.72
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 0,
+      "holds": true,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "0 of 3 computable years flag",
+    "value": -1.7
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 0,
+      "holds": true,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "0 of 3 computable years flag",
+    "value": -1.68
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 0,
+      "holds": true,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "0 of 3 computable years flag",
+    "value": -1.66
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 0,
+      "holds": true,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "0 of 3 computable years flag",
+    "value": -1.64
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 0,
+      "holds": true,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "0 of 3 computable years flag",
+    "value": -1.62
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 0,
+      "holds": true,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "0 of 3 computable years flag",
+    "value": -1.6
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 0,
+      "holds": true,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "0 of 3 computable years flag",
+    "value": -1.58
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 0,
+      "holds": true,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "0 of 3 computable years flag",
+    "value": -1.56
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 0,
+      "holds": true,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "0 of 3 computable years flag",
+    "value": -1.54
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 0,
+      "holds": true,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "0 of 3 computable years flag",
+    "value": -1.52
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 0,
+      "holds": true,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "0 of 3 computable years flag",
+    "value": -1.5
+   }
+  ],
+  "question": "Does the screen still miss every computable year if the cut-off moves?",
+  "title": "Move the M-score cut-off",
+  "unit": "M-score"
+ },
+ "challenge.mscore.depletion": {
+  "baseline": false,
+  "id": "challenge.mscore.depletion",
+  "model": "model.beneish",
+  "parameter": "depletion",
+  "points": [
+   {
+    "baseline": true,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 0,
+      "holds": true,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.929289,
+      "holds": true,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "Sino-Forest FY2010 M is -1.929289; 0 flags at the operative cut-off",
+    "value": false
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.mscore.computable": {
+      "actual": 3,
+      "holds": true,
+      "id": "claim.mscore.computable",
+      "short": "Three company-years can be scored",
+      "touched": true
+     },
+     "claim.mscore.inputs-agree": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.inputs-agree",
+      "short": "Filed CSV matches the script",
+      "touched": true
+     },
+     "claim.mscore.no-alert": {
+      "actual": 0,
+      "holds": true,
+      "id": "claim.mscore.no-alert",
+      "short": "No alert at the operative cut-off",
+      "touched": true
+     },
+     "claim.mscore.nortel": {
+      "actual": -3.806211,
+      "holds": true,
+      "id": "claim.mscore.nortel",
+      "short": "Nortel FY2002 M",
+      "touched": true
+     },
+     "claim.mscore.permissive": {
+      "actual": 1,
+      "holds": true,
+      "id": "claim.mscore.permissive",
+      "short": "One alert at -2.22",
+      "touched": true
+     },
+     "claim.mscore.poseidon-direction": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.mscore.poseidon-direction",
+      "short": "Poseidon revenue fell as receivables rose",
+      "touched": true
+     },
+     "claim.mscore.poseidon-index": {
+      "actual": 1.917,
+      "holds": true,
+      "id": "claim.mscore.poseidon-index",
+      "short": "Poseidon Q3 receivables index",
+      "touched": true
+     },
+     "claim.mscore.poseidon-unscored": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.mscore.poseidon-unscored",
+      "short": "Poseidon is not an M-score",
+      "touched": true
+     },
+     "claim.mscore.screen-missed": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.mscore.screen-missed",
+      "short": "The screen missed the computable years",
+      "touched": true
+     },
+     "claim.mscore.sino-2009": {
+      "actual": -2.737383,
+      "holds": true,
+      "id": "claim.mscore.sino-2009",
+      "short": "Sino-Forest FY2009 M",
+      "touched": true
+     },
+     "claim.mscore.sino-2010": {
+      "actual": -1.965167,
+      "holds": false,
+      "id": "claim.mscore.sino-2010",
+      "short": "Sino-Forest FY2010 M",
+      "touched": true
+     }
+    },
+    "summary": "Sino-Forest FY2010 M is -1.965167; 0 flags at the operative cut-off",
+    "value": true
+   }
+  ],
+  "question": "Does zero alerts at -1.78 survive the depletion sensitivity written in mscore.py?",
+  "title": "Replace Sino-Forest depreciation with the script's depletion literals",
+  "unit": "switch"
+ },
+ "challenge.valuation.beta": {
+  "baseline": 0.4229,
+  "id": "challenge.valuation.beta",
+  "model": "model.dollarama-cca",
+  "parameter": "beta",
+  "points": [
+   {
+    "baseline": false,
+    "claims": {
+     "claim.valuation.beta": {
+      "actual": 0.4229,
+      "holds": true,
+      "id": "claim.valuation.beta",
+      "short": "Regressed beta",
+      "touched": true
+     },
+     "claim.valuation.beta-interval": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.valuation.beta-interval",
+      "short": "0.75 is outside the interval",
+      "touched": true
+     },
+     "claim.valuation.cca-expansion": {
+      "actual": 2.74,
+      "holds": false,
+      "id": "claim.valuation.cca-expansion",
+      "short": "CCA versus book, expansion",
+      "touched": true
+     },
+     "claim.valuation.cca-maintenance": {
+      "actual": 3.09,
+      "holds": false,
+      "id": "claim.valuation.cca-maintenance",
+      "short": "CCA versus book, maintenance",
+      "touched": true
+     },
+     "claim.valuation.expansion": {
+      "actual": 298.77,
+      "holds": false,
+      "id": "claim.valuation.expansion",
+      "short": "Expansion reading, per share",
+      "touched": true
+     },
+     "claim.valuation.fork": {
+      "actual": 127.55,
+      "holds": false,
+      "id": "claim.valuation.fork",
+      "short": "The fork is $62.02",
+      "touched": true
+     },
+     "claim.valuation.fork-open": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.valuation.fork-open",
+      "short": "The fork stays open",
+      "touched": true
+     },
+     "claim.valuation.maintenance": {
+      "actual": 171.22,
+      "holds": false,
+      "id": "claim.valuation.maintenance",
+      "short": "Maintenance reading, per share",
+      "touched": true
+     },
+     "claim.valuation.no-midpoint": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.valuation.no-midpoint",
+      "short": "No midpoint",
+      "touched": true
+     },
+     "claim.valuation.terminal-share": {
+      "actual": 93.2838,
+      "holds": false,
+      "id": "claim.valuation.terminal-share",
+      "short": "Terminal value share, expansion",
+      "touched": true
+     },
+     "claim.valuation.two-anchors": {
+      "actual": 2,
+      "holds": true,
+      "id": "claim.valuation.two-anchors",
+      "short": "Two anchors",
+      "touched": true
+     },
+     "claim.valuation.validation": {
+      "actual": -5.5117,
+      "holds": true,
+      "id": "claim.valuation.validation",
+      "short": "Tax-base test misses by 5.5117 per cent",
+      "touched": true
+     },
+     "claim.valuation.wacc": {
+      "actual": 4.6172,
+      "holds": false,
+      "id": "claim.valuation.wacc",
+      "short": "WACC",
+      "touched": true
+     }
+    },
+    "summary": "Expansion reading 298.77 a share; regressed beta still 0.4229",
+    "value": 0.2431
+   },
+   {
+    "baseline": true,
+    "claims": {
+     "claim.valuation.beta": {
+      "actual": 0.4229,
+      "holds": true,
+      "id": "claim.valuation.beta",
+      "short": "Regressed beta",
+      "touched": true
+     },
+     "claim.valuation.beta-interval": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.valuation.beta-interval",
+      "short": "0.75 is outside the interval",
+      "touched": true
+     },
+     "claim.valuation.cca-expansion": {
+      "actual": 1.78,
+      "holds": true,
+      "id": "claim.valuation.cca-expansion",
+      "short": "CCA versus book, expansion",
+      "touched": true
+     },
+     "claim.valuation.cca-maintenance": {
+      "actual": 2.27,
+      "holds": true,
+      "id": "claim.valuation.cca-maintenance",
+      "short": "CCA versus book, maintenance",
+      "touched": true
+     },
+     "claim.valuation.expansion": {
+      "actual": 187.16,
+      "holds": true,
+      "id": "claim.valuation.expansion",
+      "short": "Expansion reading, per share",
+      "touched": true
+     },
+     "claim.valuation.fork": {
+      "actual": 62.02,
+      "holds": true,
+      "id": "claim.valuation.fork",
+      "short": "The fork is $62.02",
+      "touched": true
+     },
+     "claim.valuation.fork-open": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.valuation.fork-open",
+      "short": "The fork stays open",
+      "touched": true
+     },
+     "claim.valuation.maintenance": {
+      "actual": 125.14,
+      "holds": true,
+      "id": "claim.valuation.maintenance",
+      "short": "Maintenance reading, per share",
+      "touched": true
+     },
+     "claim.valuation.no-midpoint": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.valuation.no-midpoint",
+      "short": "No midpoint",
+      "touched": true
+     },
+     "claim.valuation.terminal-share": {
+      "actual": 89.6153,
+      "holds": true,
+      "id": "claim.valuation.terminal-share",
+      "short": "Terminal value share, expansion",
+      "touched": true
+     },
+     "claim.valuation.two-anchors": {
+      "actual": 2,
+      "holds": true,
+      "id": "claim.valuation.two-anchors",
+      "short": "Two anchors",
+      "touched": true
+     },
+     "claim.valuation.validation": {
+      "actual": -5.5117,
+      "holds": true,
+      "id": "claim.valuation.validation",
+      "short": "Tax-base test misses by 5.5117 per cent",
+      "touched": true
+     },
+     "claim.valuation.wacc": {
+      "actual": 5.5568,
+      "holds": true,
+      "id": "claim.valuation.wacc",
+      "short": "WACC",
+      "touched": true
+     }
+    },
+    "summary": "Expansion reading 187.16 a share; regressed beta still 0.4229",
+    "value": 0.4229
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.valuation.beta": {
+      "actual": 0.4229,
+      "holds": true,
+      "id": "claim.valuation.beta",
+      "short": "Regressed beta",
+      "touched": true
+     },
+     "claim.valuation.beta-interval": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.valuation.beta-interval",
+      "short": "0.75 is outside the interval",
+      "touched": true
+     },
+     "claim.valuation.cca-expansion": {
+      "actual": 1.34,
+      "holds": false,
+      "id": "claim.valuation.cca-expansion",
+      "short": "CCA versus book, expansion",
+      "touched": true
+     },
+     "claim.valuation.cca-maintenance": {
+      "actual": 1.79,
+      "holds": false,
+      "id": "claim.valuation.cca-maintenance",
+      "short": "CCA versus book, maintenance",
+      "touched": true
+     },
+     "claim.valuation.expansion": {
+      "actual": 135.57,
+      "holds": false,
+      "id": "claim.valuation.expansion",
+      "short": "Expansion reading, per share",
+      "touched": true
+     },
+     "claim.valuation.fork": {
+      "actual": 37.26,
+      "holds": false,
+      "id": "claim.valuation.fork",
+      "short": "The fork is $62.02",
+      "touched": true
+     },
+     "claim.valuation.fork-open": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.valuation.fork-open",
+      "short": "The fork stays open",
+      "touched": true
+     },
+     "claim.valuation.maintenance": {
+      "actual": 98.31,
+      "holds": false,
+      "id": "claim.valuation.maintenance",
+      "short": "Maintenance reading, per share",
+      "touched": true
+     },
+     "claim.valuation.no-midpoint": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.valuation.no-midpoint",
+      "short": "No midpoint",
+      "touched": true
+     },
+     "claim.valuation.terminal-share": {
+      "actual": 86.1089,
+      "holds": false,
+      "id": "claim.valuation.terminal-share",
+      "short": "Terminal value share, expansion",
+      "touched": true
+     },
+     "claim.valuation.two-anchors": {
+      "actual": 2,
+      "holds": true,
+      "id": "claim.valuation.two-anchors",
+      "short": "Two anchors",
+      "touched": true
+     },
+     "claim.valuation.validation": {
+      "actual": -5.5117,
+      "holds": true,
+      "id": "claim.valuation.validation",
+      "short": "Tax-base test misses by 5.5117 per cent",
+      "touched": true
+     },
+     "claim.valuation.wacc": {
+      "actual": 6.4965,
+      "holds": false,
+      "id": "claim.valuation.wacc",
+      "short": "WACC",
+      "touched": true
+     }
+    },
+    "summary": "Expansion reading 135.57 a share; regressed beta still 0.4229",
+    "value": 0.6027
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.valuation.beta": {
+      "actual": 0.4229,
+      "holds": true,
+      "id": "claim.valuation.beta",
+      "short": "Regressed beta",
+      "touched": true
+     },
+     "claim.valuation.beta-interval": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.valuation.beta-interval",
+      "short": "0.75 is outside the interval",
+      "touched": true
+     },
+     "claim.valuation.cca-expansion": {
+      "actual": 1.12,
+      "holds": false,
+      "id": "claim.valuation.cca-expansion",
+      "short": "CCA versus book, expansion",
+      "touched": true
+     },
+     "claim.valuation.cca-maintenance": {
+      "actual": 1.52,
+      "holds": false,
+      "id": "claim.valuation.cca-maintenance",
+      "short": "CCA versus book, maintenance",
+      "touched": true
+     },
+     "claim.valuation.expansion": {
+      "actual": 110.26,
+      "holds": false,
+      "id": "claim.valuation.expansion",
+      "short": "Expansion reading, per share",
+      "touched": true
+     },
+     "claim.valuation.fork": {
+      "actual": 26.78,
+      "holds": false,
+      "id": "claim.valuation.fork",
+      "short": "The fork is $62.02",
+      "touched": true
+     },
+     "claim.valuation.fork-open": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.valuation.fork-open",
+      "short": "The fork stays open",
+      "touched": true
+     },
+     "claim.valuation.maintenance": {
+      "actual": 83.48,
+      "holds": false,
+      "id": "claim.valuation.maintenance",
+      "short": "Maintenance reading, per share",
+      "touched": true
+     },
+     "claim.valuation.no-midpoint": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.valuation.no-midpoint",
+      "short": "No midpoint",
+      "touched": true
+     },
+     "claim.valuation.terminal-share": {
+      "actual": 83.3518,
+      "holds": false,
+      "id": "claim.valuation.terminal-share",
+      "short": "Terminal value share, expansion",
+      "touched": true
+     },
+     "claim.valuation.two-anchors": {
+      "actual": 2,
+      "holds": true,
+      "id": "claim.valuation.two-anchors",
+      "short": "Two anchors",
+      "touched": true
+     },
+     "claim.valuation.validation": {
+      "actual": -5.5117,
+      "holds": true,
+      "id": "claim.valuation.validation",
+      "short": "Tax-base test misses by 5.5117 per cent",
+      "touched": true
+     },
+     "claim.valuation.wacc": {
+      "actual": 7.2663,
+      "holds": false,
+      "id": "claim.valuation.wacc",
+      "short": "WACC",
+      "touched": true
+     }
+    },
+    "summary": "Expansion reading 110.26 a share; regressed beta still 0.4229",
+    "value": 0.75
+   }
+  ],
+  "question": "What survives if the valuation uses 0.75, the figure the regression rejected?",
+  "title": "Plug in a different beta",
+  "unit": "multiple"
+ },
+ "challenge.valuation.class13": {
+  "baseline": 8,
+  "id": "challenge.valuation.class13",
+  "model": "model.dollarama-cca",
+  "parameter": "class13_write_off_years",
+  "points": [
+   {
+    "baseline": false,
+    "claims": {
+     "claim.valuation.beta": {
+      "actual": 0.4229,
+      "holds": true,
+      "id": "claim.valuation.beta",
+      "short": "Regressed beta",
+      "touched": true
+     },
+     "claim.valuation.beta-interval": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.valuation.beta-interval",
+      "short": "0.75 is outside the interval",
+      "touched": true
+     },
+     "claim.valuation.cca-expansion": {
+      "actual": 2.09,
+      "holds": false,
+      "id": "claim.valuation.cca-expansion",
+      "short": "CCA versus book, expansion",
+      "touched": true
+     },
+     "claim.valuation.cca-maintenance": {
+      "actual": 2.57,
+      "holds": false,
+      "id": "claim.valuation.cca-maintenance",
+      "short": "CCA versus book, maintenance",
+      "touched": true
+     },
+     "claim.valuation.expansion": {
+      "actual": 187.48,
+      "holds": false,
+      "id": "claim.valuation.expansion",
+      "short": "Expansion reading, per share",
+      "touched": true
+     },
+     "claim.valuation.fork": {
+      "actual": 62.04,
+      "holds": false,
+      "id": "claim.valuation.fork",
+      "short": "The fork is $62.02",
+      "touched": true
+     },
+     "claim.valuation.fork-open": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.valuation.fork-open",
+      "short": "The fork stays open",
+      "touched": true
+     },
+     "claim.valuation.maintenance": {
+      "actual": 125.44,
+      "holds": false,
+      "id": "claim.valuation.maintenance",
+      "short": "Maintenance reading, per share",
+      "touched": true
+     },
+     "claim.valuation.no-midpoint": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.valuation.no-midpoint",
+      "short": "No midpoint",
+      "touched": true
+     },
+     "claim.valuation.terminal-share": {
+      "actual": 89.5226,
+      "holds": false,
+      "id": "claim.valuation.terminal-share",
+      "short": "Terminal value share, expansion",
+      "touched": true
+     },
+     "claim.valuation.two-anchors": {
+      "actual": 2,
+      "holds": true,
+      "id": "claim.valuation.two-anchors",
+      "short": "Two anchors",
+      "touched": true
+     },
+     "claim.valuation.validation": {
+      "actual": -6.8494,
+      "holds": false,
+      "id": "claim.valuation.validation",
+      "short": "Tax-base test misses by 5.5117 per cent",
+      "touched": true
+     },
+     "claim.valuation.wacc": {
+      "actual": 5.5568,
+      "holds": true,
+      "id": "claim.valuation.wacc",
+      "short": "WACC",
+      "touched": true
+     }
+    },
+    "summary": "Expansion reading 187.48; tax-base miss -6.8494 per cent",
+    "value": 5
+   },
+   {
+    "baseline": true,
+    "claims": {
+     "claim.valuation.beta": {
+      "actual": 0.4229,
+      "holds": true,
+      "id": "claim.valuation.beta",
+      "short": "Regressed beta",
+      "touched": true
+     },
+     "claim.valuation.beta-interval": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.valuation.beta-interval",
+      "short": "0.75 is outside the interval",
+      "touched": true
+     },
+     "claim.valuation.cca-expansion": {
+      "actual": 1.78,
+      "holds": true,
+      "id": "claim.valuation.cca-expansion",
+      "short": "CCA versus book, expansion",
+      "touched": true
+     },
+     "claim.valuation.cca-maintenance": {
+      "actual": 2.27,
+      "holds": true,
+      "id": "claim.valuation.cca-maintenance",
+      "short": "CCA versus book, maintenance",
+      "touched": true
+     },
+     "claim.valuation.expansion": {
+      "actual": 187.16,
+      "holds": true,
+      "id": "claim.valuation.expansion",
+      "short": "Expansion reading, per share",
+      "touched": true
+     },
+     "claim.valuation.fork": {
+      "actual": 62.02,
+      "holds": true,
+      "id": "claim.valuation.fork",
+      "short": "The fork is $62.02",
+      "touched": true
+     },
+     "claim.valuation.fork-open": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.valuation.fork-open",
+      "short": "The fork stays open",
+      "touched": true
+     },
+     "claim.valuation.maintenance": {
+      "actual": 125.14,
+      "holds": true,
+      "id": "claim.valuation.maintenance",
+      "short": "Maintenance reading, per share",
+      "touched": true
+     },
+     "claim.valuation.no-midpoint": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.valuation.no-midpoint",
+      "short": "No midpoint",
+      "touched": true
+     },
+     "claim.valuation.terminal-share": {
+      "actual": 89.6153,
+      "holds": true,
+      "id": "claim.valuation.terminal-share",
+      "short": "Terminal value share, expansion",
+      "touched": true
+     },
+     "claim.valuation.two-anchors": {
+      "actual": 2,
+      "holds": true,
+      "id": "claim.valuation.two-anchors",
+      "short": "Two anchors",
+      "touched": true
+     },
+     "claim.valuation.validation": {
+      "actual": -5.5117,
+      "holds": true,
+      "id": "claim.valuation.validation",
+      "short": "Tax-base test misses by 5.5117 per cent",
+      "touched": true
+     },
+     "claim.valuation.wacc": {
+      "actual": 5.5568,
+      "holds": true,
+      "id": "claim.valuation.wacc",
+      "short": "WACC",
+      "touched": true
+     }
+    },
+    "summary": "Expansion reading 187.16; tax-base miss -5.5117 per cent",
+    "value": 8
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.valuation.beta": {
+      "actual": 0.4229,
+      "holds": true,
+      "id": "claim.valuation.beta",
+      "short": "Regressed beta",
+      "touched": true
+     },
+     "claim.valuation.beta-interval": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.valuation.beta-interval",
+      "short": "0.75 is outside the interval",
+      "touched": true
+     },
+     "claim.valuation.cca-expansion": {
+      "actual": 1.64,
+      "holds": false,
+      "id": "claim.valuation.cca-expansion",
+      "short": "CCA versus book, expansion",
+      "touched": true
+     },
+     "claim.valuation.cca-maintenance": {
+      "actual": 2.13,
+      "holds": false,
+      "id": "claim.valuation.cca-maintenance",
+      "short": "CCA versus book, maintenance",
+      "touched": true
+     },
+     "claim.valuation.expansion": {
+      "actual": 187.03,
+      "holds": false,
+      "id": "claim.valuation.expansion",
+      "short": "Expansion reading, per share",
+      "touched": true
+     },
+     "claim.valuation.fork": {
+      "actual": 62.03,
+      "holds": false,
+      "id": "claim.valuation.fork",
+      "short": "The fork is $62.02",
+      "touched": true
+     },
+     "claim.valuation.fork-open": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.valuation.fork-open",
+      "short": "The fork stays open",
+      "touched": true
+     },
+     "claim.valuation.maintenance": {
+      "actual": 125.0,
+      "holds": false,
+      "id": "claim.valuation.maintenance",
+      "short": "Maintenance reading, per share",
+      "touched": true
+     },
+     "claim.valuation.no-midpoint": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.valuation.no-midpoint",
+      "short": "No midpoint",
+      "touched": true
+     },
+     "claim.valuation.terminal-share": {
+      "actual": 89.6446,
+      "holds": false,
+      "id": "claim.valuation.terminal-share",
+      "short": "Terminal value share, expansion",
+      "touched": true
+     },
+     "claim.valuation.two-anchors": {
+      "actual": 2,
+      "holds": true,
+      "id": "claim.valuation.two-anchors",
+      "short": "Two anchors",
+      "touched": true
+     },
+     "claim.valuation.validation": {
+      "actual": -5.0658,
+      "holds": false,
+      "id": "claim.valuation.validation",
+      "short": "Tax-base test misses by 5.5117 per cent",
+      "touched": true
+     },
+     "claim.valuation.wacc": {
+      "actual": 5.5568,
+      "holds": true,
+      "id": "claim.valuation.wacc",
+      "short": "WACC",
+      "touched": true
+     }
+    },
+    "summary": "Expansion reading 187.03; tax-base miss -5.0658 per cent",
+    "value": 10
+   }
+  ],
+  "question": "Does the tax-base miss, or the share price, move when Class 13 is written off over 5 or 10 years instead of 8?",
+  "title": "Change the Class 13 life",
+  "unit": "years"
+ },
+ "challenge.valuation.erp": {
+  "baseline": 5.5,
+  "id": "challenge.valuation.erp",
+  "model": "model.dollarama-cca",
+  "parameter": "equity_risk_premium",
+  "points": [
+   {
+    "baseline": false,
+    "claims": {
+     "claim.valuation.beta": {
+      "actual": 0.4229,
+      "holds": true,
+      "id": "claim.valuation.beta",
+      "short": "Regressed beta",
+      "touched": true
+     },
+     "claim.valuation.beta-interval": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.valuation.beta-interval",
+      "short": "0.75 is outside the interval",
+      "touched": true
+     },
+     "claim.valuation.cca-expansion": {
+      "actual": 2.53,
+      "holds": false,
+      "id": "claim.valuation.cca-expansion",
+      "short": "CCA versus book, expansion",
+      "touched": true
+     },
+     "claim.valuation.cca-maintenance": {
+      "actual": 2.94,
+      "holds": false,
+      "id": "claim.valuation.cca-maintenance",
+      "short": "CCA versus book, maintenance",
+      "touched": true
+     },
+     "claim.valuation.expansion": {
+      "actual": 275.21,
+      "holds": false,
+      "id": "claim.valuation.expansion",
+      "short": "Expansion reading, per share",
+      "touched": true
+     },
+     "claim.valuation.fork": {
+      "actual": 112.6,
+      "holds": false,
+      "id": "claim.valuation.fork",
+      "short": "The fork is $62.02",
+      "touched": true
+     },
+     "claim.valuation.fork-open": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.valuation.fork-open",
+      "short": "The fork stays open",
+      "touched": true
+     },
+     "claim.valuation.maintenance": {
+      "actual": 162.61,
+      "holds": false,
+      "id": "claim.valuation.maintenance",
+      "short": "Maintenance reading, per share",
+      "touched": true
+     },
+     "claim.valuation.no-midpoint": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.valuation.no-midpoint",
+      "short": "No midpoint",
+      "touched": true
+     },
+     "claim.valuation.terminal-share": {
+      "actual": 92.7426,
+      "holds": false,
+      "id": "claim.valuation.terminal-share",
+      "short": "Terminal value share, expansion",
+      "touched": true
+     },
+     "claim.valuation.two-anchors": {
+      "actual": 2,
+      "holds": true,
+      "id": "claim.valuation.two-anchors",
+      "short": "Two anchors",
+      "touched": true
+     },
+     "claim.valuation.validation": {
+      "actual": -5.5117,
+      "holds": true,
+      "id": "claim.valuation.validation",
+      "short": "Tax-base test misses by 5.5117 per cent",
+      "touched": true
+     },
+     "claim.valuation.wacc": {
+      "actual": 4.7531,
+      "holds": false,
+      "id": "claim.valuation.wacc",
+      "short": "WACC",
+      "touched": true
+     }
+    },
+    "summary": "Expansion reading 275.21 a share, WACC 4.7531 per cent",
+    "value": 3.5
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.valuation.beta": {
+      "actual": 0.4229,
+      "holds": true,
+      "id": "claim.valuation.beta",
+      "short": "Regressed beta",
+      "touched": true
+     },
+     "claim.valuation.beta-interval": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.valuation.beta-interval",
+      "short": "0.75 is outside the interval",
+      "touched": true
+     },
+     "claim.valuation.cca-expansion": {
+      "actual": 2.09,
+      "holds": false,
+      "id": "claim.valuation.cca-expansion",
+      "short": "CCA versus book, expansion",
+      "touched": true
+     },
+     "claim.valuation.cca-maintenance": {
+      "actual": 2.56,
+      "holds": false,
+      "id": "claim.valuation.cca-maintenance",
+      "short": "CCA versus book, maintenance",
+      "touched": true
+     },
+     "claim.valuation.expansion": {
+      "actual": 222.97,
+      "holds": false,
+      "id": "claim.valuation.expansion",
+      "short": "Expansion reading, per share",
+      "touched": true
+     },
+     "claim.valuation.fork": {
+      "actual": 81.49,
+      "holds": false,
+      "id": "claim.valuation.fork",
+      "short": "The fork is $62.02",
+      "touched": true
+     },
+     "claim.valuation.fork-open": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.valuation.fork-open",
+      "short": "The fork stays open",
+      "touched": true
+     },
+     "claim.valuation.maintenance": {
+      "actual": 141.48,
+      "holds": false,
+      "id": "claim.valuation.maintenance",
+      "short": "Maintenance reading, per share",
+      "touched": true
+     },
+     "claim.valuation.no-midpoint": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.valuation.no-midpoint",
+      "short": "No midpoint",
+      "touched": true
+     },
+     "claim.valuation.terminal-share": {
+      "actual": 91.1639,
+      "holds": false,
+      "id": "claim.valuation.terminal-share",
+      "short": "Terminal value share, expansion",
+      "touched": true
+     },
+     "claim.valuation.two-anchors": {
+      "actual": 2,
+      "holds": true,
+      "id": "claim.valuation.two-anchors",
+      "short": "Two anchors",
+      "touched": true
+     },
+     "claim.valuation.validation": {
+      "actual": -5.5117,
+      "holds": true,
+      "id": "claim.valuation.validation",
+      "short": "Tax-base test misses by 5.5117 per cent",
+      "touched": true
+     },
+     "claim.valuation.wacc": {
+      "actual": 5.155,
+      "holds": false,
+      "id": "claim.valuation.wacc",
+      "short": "WACC",
+      "touched": true
+     }
+    },
+    "summary": "Expansion reading 222.97 a share, WACC 5.155 per cent",
+    "value": 4.5
+   },
+   {
+    "baseline": true,
+    "claims": {
+     "claim.valuation.beta": {
+      "actual": 0.4229,
+      "holds": true,
+      "id": "claim.valuation.beta",
+      "short": "Regressed beta",
+      "touched": true
+     },
+     "claim.valuation.beta-interval": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.valuation.beta-interval",
+      "short": "0.75 is outside the interval",
+      "touched": true
+     },
+     "claim.valuation.cca-expansion": {
+      "actual": 1.78,
+      "holds": true,
+      "id": "claim.valuation.cca-expansion",
+      "short": "CCA versus book, expansion",
+      "touched": true
+     },
+     "claim.valuation.cca-maintenance": {
+      "actual": 2.27,
+      "holds": true,
+      "id": "claim.valuation.cca-maintenance",
+      "short": "CCA versus book, maintenance",
+      "touched": true
+     },
+     "claim.valuation.expansion": {
+      "actual": 187.16,
+      "holds": true,
+      "id": "claim.valuation.expansion",
+      "short": "Expansion reading, per share",
+      "touched": true
+     },
+     "claim.valuation.fork": {
+      "actual": 62.02,
+      "holds": true,
+      "id": "claim.valuation.fork",
+      "short": "The fork is $62.02",
+      "touched": true
+     },
+     "claim.valuation.fork-open": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.valuation.fork-open",
+      "short": "The fork stays open",
+      "touched": true
+     },
+     "claim.valuation.maintenance": {
+      "actual": 125.14,
+      "holds": true,
+      "id": "claim.valuation.maintenance",
+      "short": "Maintenance reading, per share",
+      "touched": true
+     },
+     "claim.valuation.no-midpoint": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.valuation.no-midpoint",
+      "short": "No midpoint",
+      "touched": true
+     },
+     "claim.valuation.terminal-share": {
+      "actual": 89.6153,
+      "holds": true,
+      "id": "claim.valuation.terminal-share",
+      "short": "Terminal value share, expansion",
+      "touched": true
+     },
+     "claim.valuation.two-anchors": {
+      "actual": 2,
+      "holds": true,
+      "id": "claim.valuation.two-anchors",
+      "short": "Two anchors",
+      "touched": true
+     },
+     "claim.valuation.validation": {
+      "actual": -5.5117,
+      "holds": true,
+      "id": "claim.valuation.validation",
+      "short": "Tax-base test misses by 5.5117 per cent",
+      "touched": true
+     },
+     "claim.valuation.wacc": {
+      "actual": 5.5568,
+      "holds": true,
+      "id": "claim.valuation.wacc",
+      "short": "WACC",
+      "touched": true
+     }
+    },
+    "summary": "Expansion reading 187.16 a share, WACC 5.5568 per cent",
+    "value": 5.5
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.valuation.beta": {
+      "actual": 0.4229,
+      "holds": true,
+      "id": "claim.valuation.beta",
+      "short": "Regressed beta",
+      "touched": true
+     },
+     "claim.valuation.beta-interval": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.valuation.beta-interval",
+      "short": "0.75 is outside the interval",
+      "touched": true
+     },
+     "claim.valuation.cca-expansion": {
+      "actual": 1.56,
+      "holds": false,
+      "id": "claim.valuation.cca-expansion",
+      "short": "CCA versus book, expansion",
+      "touched": true
+     },
+     "claim.valuation.cca-maintenance": {
+      "actual": 2.03,
+      "holds": false,
+      "id": "claim.valuation.cca-maintenance",
+      "short": "CCA versus book, maintenance",
+      "touched": true
+     },
+     "claim.valuation.expansion": {
+      "actual": 161.09,
+      "holds": false,
+      "id": "claim.valuation.expansion",
+      "short": "Expansion reading, per share",
+      "touched": true
+     },
+     "claim.valuation.fork": {
+      "actual": 48.98,
+      "holds": false,
+      "id": "claim.valuation.fork",
+      "short": "The fork is $62.02",
+      "touched": true
+     },
+     "claim.valuation.fork-open": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.valuation.fork-open",
+      "short": "The fork stays open",
+      "touched": true
+     },
+     "claim.valuation.maintenance": {
+      "actual": 112.11,
+      "holds": false,
+      "id": "claim.valuation.maintenance",
+      "short": "Maintenance reading, per share",
+      "touched": true
+     },
+     "claim.valuation.no-midpoint": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.valuation.no-midpoint",
+      "short": "No midpoint",
+      "touched": true
+     },
+     "claim.valuation.terminal-share": {
+      "actual": 88.0965,
+      "holds": false,
+      "id": "claim.valuation.terminal-share",
+      "short": "Terminal value share, expansion",
+      "touched": true
+     },
+     "claim.valuation.two-anchors": {
+      "actual": 2,
+      "holds": true,
+      "id": "claim.valuation.two-anchors",
+      "short": "Two anchors",
+      "touched": true
+     },
+     "claim.valuation.validation": {
+      "actual": -5.5117,
+      "holds": true,
+      "id": "claim.valuation.validation",
+      "short": "Tax-base test misses by 5.5117 per cent",
+      "touched": true
+     },
+     "claim.valuation.wacc": {
+      "actual": 5.9586,
+      "holds": false,
+      "id": "claim.valuation.wacc",
+      "short": "WACC",
+      "touched": true
+     }
+    },
+    "summary": "Expansion reading 161.09 a share, WACC 5.9586 per cent",
+    "value": 6.5
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.valuation.beta": {
+      "actual": 0.4229,
+      "holds": true,
+      "id": "claim.valuation.beta",
+      "short": "Regressed beta",
+      "touched": true
+     },
+     "claim.valuation.beta-interval": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.valuation.beta-interval",
+      "short": "0.75 is outside the interval",
+      "touched": true
+     },
+     "claim.valuation.cca-expansion": {
+      "actual": 1.39,
+      "holds": false,
+      "id": "claim.valuation.cca-expansion",
+      "short": "CCA versus book, expansion",
+      "touched": true
+     },
+     "claim.valuation.cca-maintenance": {
+      "actual": 1.84,
+      "holds": false,
+      "id": "claim.valuation.cca-maintenance",
+      "short": "CCA versus book, maintenance",
+      "touched": true
+     },
+     "claim.valuation.expansion": {
+      "actual": 141.25,
+      "holds": false,
+      "id": "claim.valuation.expansion",
+      "short": "Expansion reading, per share",
+      "touched": true
+     },
+     "claim.valuation.fork": {
+      "actual": 39.77,
+      "holds": false,
+      "id": "claim.valuation.fork",
+      "short": "The fork is $62.02",
+      "touched": true
+     },
+     "claim.valuation.fork-open": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.valuation.fork-open",
+      "short": "The fork stays open",
+      "touched": true
+     },
+     "claim.valuation.maintenance": {
+      "actual": 101.48,
+      "holds": false,
+      "id": "claim.valuation.maintenance",
+      "short": "Maintenance reading, per share",
+      "touched": true
+     },
+     "claim.valuation.no-midpoint": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.valuation.no-midpoint",
+      "short": "No midpoint",
+      "touched": true
+     },
+     "claim.valuation.terminal-share": {
+      "actual": 86.6066,
+      "holds": false,
+      "id": "claim.valuation.terminal-share",
+      "short": "Terminal value share, expansion",
+      "touched": true
+     },
+     "claim.valuation.two-anchors": {
+      "actual": 2,
+      "holds": true,
+      "id": "claim.valuation.two-anchors",
+      "short": "Two anchors",
+      "touched": true
+     },
+     "claim.valuation.validation": {
+      "actual": -5.5117,
+      "holds": true,
+      "id": "claim.valuation.validation",
+      "short": "Tax-base test misses by 5.5117 per cent",
+      "touched": true
+     },
+     "claim.valuation.wacc": {
+      "actual": 6.3605,
+      "holds": false,
+      "id": "claim.valuation.wacc",
+      "short": "WACC",
+      "touched": true
+     }
+    },
+    "summary": "Expansion reading 141.25 a share, WACC 6.3605 per cent",
+    "value": 7.5
+   }
+  ],
+  "question": "Which Dollarama conclusions survive a different equity risk premium?",
+  "title": "Change the equity risk premium",
+  "unit": "percent"
+ },
+ "challenge.valuation.growth": {
+  "baseline": 0.03,
+  "id": "challenge.valuation.growth",
+  "model": "model.dollarama-cca",
+  "parameter": "expansion_terminal_growth",
+  "points": [
+   {
+    "baseline": false,
+    "claims": {
+     "claim.valuation.beta": {
+      "actual": 0.4229,
+      "holds": true,
+      "id": "claim.valuation.beta",
+      "short": "Regressed beta",
+      "touched": true
+     },
+     "claim.valuation.beta-interval": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.valuation.beta-interval",
+      "short": "0.75 is outside the interval",
+      "touched": true
+     },
+     "claim.valuation.cca-expansion": {
+      "actual": 1.19,
+      "holds": false,
+      "id": "claim.valuation.cca-expansion",
+      "short": "CCA versus book, expansion",
+      "touched": true
+     },
+     "claim.valuation.cca-maintenance": {
+      "actual": 2.27,
+      "holds": true,
+      "id": "claim.valuation.cca-maintenance",
+      "short": "CCA versus book, maintenance",
+      "touched": true
+     },
+     "claim.valuation.expansion": {
+      "actual": 136.19,
+      "holds": false,
+      "id": "claim.valuation.expansion",
+      "short": "Expansion reading, per share",
+      "touched": true
+     },
+     "claim.valuation.fork": {
+      "actual": 11.05,
+      "holds": false,
+      "id": "claim.valuation.fork",
+      "short": "The fork is $62.02",
+      "touched": true
+     },
+     "claim.valuation.fork-open": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.valuation.fork-open",
+      "short": "The fork stays open",
+      "touched": true
+     },
+     "claim.valuation.maintenance": {
+      "actual": 125.14,
+      "holds": true,
+      "id": "claim.valuation.maintenance",
+      "short": "Maintenance reading, per share",
+      "touched": true
+     },
+     "claim.valuation.no-midpoint": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.valuation.no-midpoint",
+      "short": "No midpoint",
+      "touched": true
+     },
+     "claim.valuation.terminal-share": {
+      "actual": 85.9358,
+      "holds": false,
+      "id": "claim.valuation.terminal-share",
+      "short": "Terminal value share, expansion",
+      "touched": true
+     },
+     "claim.valuation.two-anchors": {
+      "actual": 2,
+      "holds": true,
+      "id": "claim.valuation.two-anchors",
+      "short": "Two anchors",
+      "touched": true
+     },
+     "claim.valuation.validation": {
+      "actual": -5.5117,
+      "holds": true,
+      "id": "claim.valuation.validation",
+      "short": "Tax-base test misses by 5.5117 per cent",
+      "touched": true
+     },
+     "claim.valuation.wacc": {
+      "actual": 5.5568,
+      "holds": true,
+      "id": "claim.valuation.wacc",
+      "short": "WACC",
+      "touched": true
+     }
+    },
+    "summary": "Expansion reading 136.19; terminal share 85.9358 per cent",
+    "value": 0.02
+   },
+   {
+    "baseline": true,
+    "claims": {
+     "claim.valuation.beta": {
+      "actual": 0.4229,
+      "holds": true,
+      "id": "claim.valuation.beta",
+      "short": "Regressed beta",
+      "touched": true
+     },
+     "claim.valuation.beta-interval": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.valuation.beta-interval",
+      "short": "0.75 is outside the interval",
+      "touched": true
+     },
+     "claim.valuation.cca-expansion": {
+      "actual": 1.78,
+      "holds": true,
+      "id": "claim.valuation.cca-expansion",
+      "short": "CCA versus book, expansion",
+      "touched": true
+     },
+     "claim.valuation.cca-maintenance": {
+      "actual": 2.27,
+      "holds": true,
+      "id": "claim.valuation.cca-maintenance",
+      "short": "CCA versus book, maintenance",
+      "touched": true
+     },
+     "claim.valuation.expansion": {
+      "actual": 187.16,
+      "holds": true,
+      "id": "claim.valuation.expansion",
+      "short": "Expansion reading, per share",
+      "touched": true
+     },
+     "claim.valuation.fork": {
+      "actual": 62.02,
+      "holds": true,
+      "id": "claim.valuation.fork",
+      "short": "The fork is $62.02",
+      "touched": true
+     },
+     "claim.valuation.fork-open": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.valuation.fork-open",
+      "short": "The fork stays open",
+      "touched": true
+     },
+     "claim.valuation.maintenance": {
+      "actual": 125.14,
+      "holds": true,
+      "id": "claim.valuation.maintenance",
+      "short": "Maintenance reading, per share",
+      "touched": true
+     },
+     "claim.valuation.no-midpoint": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.valuation.no-midpoint",
+      "short": "No midpoint",
+      "touched": true
+     },
+     "claim.valuation.terminal-share": {
+      "actual": 89.6153,
+      "holds": true,
+      "id": "claim.valuation.terminal-share",
+      "short": "Terminal value share, expansion",
+      "touched": true
+     },
+     "claim.valuation.two-anchors": {
+      "actual": 2,
+      "holds": true,
+      "id": "claim.valuation.two-anchors",
+      "short": "Two anchors",
+      "touched": true
+     },
+     "claim.valuation.validation": {
+      "actual": -5.5117,
+      "holds": true,
+      "id": "claim.valuation.validation",
+      "short": "Tax-base test misses by 5.5117 per cent",
+      "touched": true
+     },
+     "claim.valuation.wacc": {
+      "actual": 5.5568,
+      "holds": true,
+      "id": "claim.valuation.wacc",
+      "short": "WACC",
+      "touched": true
+     }
+    },
+    "summary": "Expansion reading 187.16; terminal share 89.6153 per cent",
+    "value": 0.03
+   },
+   {
+    "baseline": false,
+    "claims": {
+     "claim.valuation.beta": {
+      "actual": 0.4229,
+      "holds": true,
+      "id": "claim.valuation.beta",
+      "short": "Regressed beta",
+      "touched": true
+     },
+     "claim.valuation.beta-interval": {
+      "actual": true,
+      "holds": true,
+      "id": "claim.valuation.beta-interval",
+      "short": "0.75 is outside the interval",
+      "touched": true
+     },
+     "claim.valuation.cca-expansion": {
+      "actual": 3.13,
+      "holds": false,
+      "id": "claim.valuation.cca-expansion",
+      "short": "CCA versus book, expansion",
+      "touched": true
+     },
+     "claim.valuation.cca-maintenance": {
+      "actual": 2.27,
+      "holds": true,
+      "id": "claim.valuation.cca-maintenance",
+      "short": "CCA versus book, maintenance",
+      "touched": true
+     },
+     "claim.valuation.expansion": {
+      "actual": 303.41,
+      "holds": false,
+      "id": "claim.valuation.expansion",
+      "short": "Expansion reading, per share",
+      "touched": true
+     },
+     "claim.valuation.fork": {
+      "actual": 178.27,
+      "holds": false,
+      "id": "claim.valuation.fork",
+      "short": "The fork is $62.02",
+      "touched": true
+     },
+     "claim.valuation.fork-open": {
+      "actual": null,
+      "holds": true,
+      "id": "claim.valuation.fork-open",
+      "short": "The fork stays open",
+      "touched": true
+     },
+     "claim.valuation.maintenance": {
+      "actual": 125.14,
+      "holds": true,
+      "id": "claim.valuation.maintenance",
+      "short": "Maintenance reading, per share",
+      "touched": true
+     },
+     "claim.valuation.no-midpoint": {
+      "actual": false,
+      "holds": true,
+      "id": "claim.valuation.no-midpoint",
+      "short": "No midpoint",
+      "touched": true
+     },
+     "claim.valuation.terminal-share": {
+      "actual": 93.4987,
+      "holds": false,
+      "id": "claim.valuation.terminal-share",
+      "short": "Terminal value share, expansion",
+      "touched": true
+     },
+     "claim.valuation.two-anchors": {
+      "actual": 2,
+      "holds": true,
+      "id": "claim.valuation.two-anchors",
+      "short": "Two anchors",
+      "touched": true
+     },
+     "claim.valuation.validation": {
+      "actual": -5.5117,
+      "holds": true,
+      "id": "claim.valuation.validation",
+      "short": "Tax-base test misses by 5.5117 per cent",
+      "touched": true
+     },
+     "claim.valuation.wacc": {
+      "actual": 5.5568,
+      "holds": true,
+      "id": "claim.valuation.wacc",
+      "short": "WACC",
+      "touched": true
+     }
+    },
+    "summary": "Expansion reading 303.41; terminal share 93.4987 per cent",
+    "value": 0.04
+   }
+  ],
+  "question": "The page says terminal growth is the joint that would change the conclusion. What moves when it does?",
+  "title": "Change the expansion terminal growth",
+  "unit": "rate"
+ }
+}

@@ -1,0 +1,50 @@
+[
+ {
+  "id": "revision.beta-asserted",
+  "type": "revision",
+  "title": "Beta asserted at 0.75",
+  "provenance": "uncertain",
+  "date": {"value": null, "precision": "unknown"},
+  "claim": "claim.valuation.beta",
+  "sequence": 1,
+  "status": "superseded",
+  "statement": "An earlier draft asserted an equity beta of 0.75, on the reasoning that a defensive retailer sits below one.",
+  "why": "build/valuation.py and the published output both say this. They do not date the draft, and they do not say whether Alex asserted the figure."
+ },
+ {
+  "id": "revision.beta-regressed",
+  "type": "revision",
+  "title": "Beta regressed from the weekly series",
+  "provenance": "own",
+  "date": {"value": "2026-09-06", "precision": "day"},
+  "claim": "claim.valuation.beta",
+  "sequence": 2,
+  "status": "current",
+  "statement": "The beta is 0.4229, from 261 weekly returns, and 0.75 lies outside the interval 0.2431 to 0.6027. The r squared is 0.0758.",
+  "why": "The regression replaced the assertion. The low r squared is part of the finding: the index explains little of the stock's week-to-week movement."
+ },
+ {
+  "id": "revision.budget-under-test",
+  "type": "revision",
+  "title": "The beat budget, taken literally",
+  "provenance": "cited",
+  "date": {"value": null, "precision": "unknown"},
+  "claim": "claim.heartbeat.prediction-vs-trial",
+  "sequence": 1,
+  "status": "superseded",
+  "statement": "A fixed lifetime beat budget would make a slower heart a longer life, and the SIGNIFY slowing would be worth 12.9 years.",
+  "why": "This is the claim the essay puts under test. It is not a dated change in a personal view. No earlier draft of Alex's own conclusion is in the repository."
+ },
+ {
+  "id": "revision.budget-not-a-lever",
+  "type": "revision",
+  "title": "The budget is not a lever",
+  "provenance": "own",
+  "date": {"value": "2026-08", "precision": "month"},
+  "claim": "claim.heartbeat.prediction-vs-trial",
+  "sequence": 2,
+  "status": "current",
+  "statement": "The page's conclusion is that lowering the rate without changing the state underneath it does not extend life. The trial is the measurement the prediction does not survive.",
+  "why": "The essay keeps the prediction on the page so the disagreement can be seen. The prediction is still recomputed. It is no longer the conclusion."
+ }
+]

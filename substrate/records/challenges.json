@@ -1,0 +1,93 @@
+[
+ {
+  "id": "challenge.mscore.cutoff",
+  "type": "challenge",
+  "title": "Move the M-score cut-off",
+  "provenance": "own",
+  "question": "Does the screen still miss every computable year if the cut-off moves?",
+  "model": "model.beneish",
+  "parameter": "cutoff",
+  "baseline": -1.78,
+  "unit": "M-score",
+  "grid": {"start": -2.6, "stop": -1.5, "step": 0.02, "also": [-2.22, -1.78]},
+  "summary": "{flag_count} of {computable} computable years flag"
+ },
+ {
+  "id": "challenge.mscore.depletion",
+  "type": "challenge",
+  "title": "Replace Sino-Forest depreciation with the script's depletion literals",
+  "provenance": "uncertain",
+  "question": "Does zero alerts at -1.78 survive the depletion sensitivity written in mscore.py?",
+  "model": "model.beneish",
+  "parameter": "depletion",
+  "baseline": false,
+  "unit": "switch",
+  "grid": [false, true],
+  "summary": "Sino-Forest FY2010 M is {sino_2010_m}; {flag_count} flags at the operative cut-off"
+ },
+ {
+  "id": "challenge.valuation.erp",
+  "type": "challenge",
+  "title": "Change the equity risk premium",
+  "provenance": "own",
+  "question": "Which Dollarama conclusions survive a different equity risk premium?",
+  "model": "model.dollarama-cca",
+  "parameter": "equity_risk_premium",
+  "baseline": 5.5,
+  "unit": "percent",
+  "grid": [3.5, 4.5, 5.5, 6.5, 7.5],
+  "summary": "Expansion reading {expansion_per_share} a share, WACC {wacc} per cent"
+ },
+ {
+  "id": "challenge.valuation.beta",
+  "type": "challenge",
+  "title": "Plug in a different beta",
+  "provenance": "own",
+  "question": "What survives if the valuation uses 0.75, the figure the regression rejected?",
+  "model": "model.dollarama-cca",
+  "parameter": "beta",
+  "baseline": 0.4229,
+  "unit": "multiple",
+  "grid": [0.2431, 0.4229, 0.6027, 0.75],
+  "summary": "Expansion reading {expansion_per_share} a share; regressed beta still {beta}"
+ },
+ {
+  "id": "challenge.valuation.class13",
+  "type": "challenge",
+  "title": "Change the Class 13 life",
+  "provenance": "own",
+  "question": "Does the tax-base miss, or the share price, move when Class 13 is written off over 5 or 10 years instead of 8?",
+  "model": "model.dollarama-cca",
+  "parameter": "class13_write_off_years",
+  "baseline": 8,
+  "unit": "years",
+  "grid": [5, 8, 10],
+  "summary": "Expansion reading {expansion_per_share}; tax-base miss {validation_difference_percent} per cent"
+ },
+ {
+  "id": "challenge.valuation.growth",
+  "type": "challenge",
+  "title": "Change the expansion terminal growth",
+  "provenance": "own",
+  "question": "The page says terminal growth is the joint that would change the conclusion. What moves when it does?",
+  "model": "model.dollarama-cca",
+  "parameter": "expansion_terminal_growth",
+  "baseline": 0.03,
+  "unit": "rate",
+  "grid": [0.02, 0.03, 0.04],
+  "summary": "Expansion reading {expansion_per_share}; terminal share {expansion_terminal_share} per cent"
+ },
+ {
+  "id": "challenge.heartbeat.budget-years",
+  "type": "challenge",
+  "title": "Change the lifetime the budget assumes",
+  "provenance": "own",
+  "question": "The trial result stays. Does the 12.9-year prediction?",
+  "model": "model.heartbeat-budget",
+  "parameter": "budget_years",
+  "baseline": 80,
+  "unit": "years",
+  "grid": {"start": 40, "stop": 120, "step": 10, "also": [80]},
+  "summary": "The budget predicts {signify_gain_1dp} years"
+ }
+]

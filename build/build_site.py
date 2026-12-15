@@ -2823,6 +2823,10 @@ OFFLINE_SKIP = {"og-card.png", "sw.js", "admin.html", "404.html", "reader.html",
 # bytes back should anything still have written it. The snapshot is taken
 # at import, before any pass runs.
 PROTECTED = ("admin.html",)
+# Generated from substrate/ and already carrying its own way back to the
+# index. The piece chrome is for hand-maintained pages: applying it here
+# and then regenerating the page made every build rewrite it.
+GENERATED_VIEWS = frozenset({"substrate.html"})
 _PROTECTED_BYTES = {}
 for _f in PROTECTED:
     _pp = os.path.join(OUT, _f)
@@ -4364,7 +4368,7 @@ def add_returns_everywhere():
     # below. A page the reader can land on and cannot leave for the Atlas is
     # the defect being fixed, and reader.html is exactly such a page.
     for f in sorted(os.listdir(OUT)):
-        if f.endswith(".html") and f not in SHELL_PAGES and f not in PROTECTED and f not in VERIFICATION:
+        if f.endswith(".html") and f not in SHELL_PAGES and f not in PROTECTED and f not in VERIFICATION and f not in GENERATED_VIEWS:
             if normalise_nav(os.path.join(OUT, f)):
                 navs += 1
             if own_tail(os.path.join(OUT, f)):
@@ -4390,7 +4394,7 @@ def add_returns_everywhere():
                 open(fp, "w", encoding="utf-8").write(_t2)
 
     for f in sorted(os.listdir(OUT)):
-        if not f.endswith(".html") or f in shell or f in VERIFICATION:
+        if not f.endswith(".html") or f in shell or f in VERIFICATION or f in GENERATED_VIEWS:
             continue
         path = os.path.join(OUT, f)
         if f == "canadian-dcf-cca.html":
@@ -5244,6 +5248,7 @@ def page_sitemap():
     have = [m for m in months.values() if m]
     latest = max(have) if have else None
     urls = [("", "1.0", latest)] + [(p, "0.8", latest) for p in SHELL_PAGES if p != "index.html"]
+    urls.append(("substrate.html", "0.5", latest))
     urls += [(x["url"], "0.7" if x["featured"] else "0.6", months[x["url"]]) for x in P]
     seen, rows = set(), []
     for loc, pri, stamp in urls:
@@ -8186,6 +8191,20 @@ def check_site():
     # computed strings, never from a claim sentence). Here the check records
     # its coverage and the previous scan's count for the register's row.
 
+    # 43. the substrate. Every model-bound claim matches a fresh run of the
+    # model it names, every recorded challenge holds at its recorded
+    # assumption, and the compiled graph the page reads is that run. The
+    # check looks at the records, not at a page, so it is not a column on
+    # the wall.
+    look("43", "site")
+    if ROOT not in sys.path:
+        sys.path.insert(0, ROOT)
+    from substrate.verify import check as substrate_check
+    _sub = substrate_check()
+    T["substrate"] = _sub["tally"]
+    for _msg in _sub["problems"]:
+        problems.append(_p("43", "substrate: " + _msg))
+
     return sorted(set(problems))
 
 
@@ -8459,6 +8478,11 @@ def write_offline(changed):
 
 
 def main():
+    if ROOT not in sys.path:
+        sys.path.insert(0, ROOT)
+    import substrate_page
+    sub_changed = substrate_page.publish()
+
     # First, because it writes anchor ids into the pieces themselves and every
     # later pass reads those files. Giving a section a name is a content edit,
     # so it happens once and then never again: an id already present is kept.
@@ -8587,6 +8611,9 @@ def main():
 
     write_offline(changed)
 
+    for _name in sub_changed:
+        if _name not in changed:
+            changed.append(_name)
     print(f"{len(P)} pieces · {TOTAL_WORDS:,} words · {TOTAL_FIGS} figures · {TOTAL_TBLS} tables")
     print("rewrote: " + (", ".join(changed) if changed else "nothing, pages already current"))
     _gaps = resume_gaps()

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://alexrajcoomar.net/substrate/schema/challenge.schema.json",
+  "title": "Challenge",
+  "description": "A change of one declared model parameter. The engine, not a page, decides which claims survive.",
+  "type": "object",
+  "required": ["id", "type", "provenance", "model", "parameter", "baseline", "grid", "question"],
+  "properties": {
+    "id": {"type": "string"},
+    "type": {"const": "challenge"},
+    "provenance": {"enum": ["own", "collaborative", "synthetic", "cited", "uncertain"]},
+    "title": {"type": "string"},
+    "question": {"type": "string"},
+    "model": {"type": "string"},
+    "parameter": {"type": "string"},
+    "baseline": {},
+    "unit": {"type": "string"},
+    "summary": {"type": "string"},
+    "grid": {
+      "oneOf": [
+        {"type": "array", "minItems": 1},
+        {
+          "type": "object",
+          "required": ["start", "stop", "step"],
+          "properties": {
+            "start": {"type": "number"},
+            "stop": {"type": "number"},
+            "step": {"type": "number", "exclusiveMinimum": 0},
+            "also": {"type": "array"}
+          }
+        }
+      ]
+    }
+  }
+}

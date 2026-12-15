@@ -511,7 +511,33 @@ def forecast(name, base, years, growth_path, capex_intensity, terminal_growth,
     }
 
 
-def main():
+def main(overrides=None, write=True, lattice_on=True):
+    """Run the model. The published file is written only for an unaltered run.
+
+    overrides changes a declared assumption for a challenge. lattice_on skips
+    the reader's precomputed grid, which a challenge does not read. Neither is
+    allowed to replace content/valuation-output.json."""
+    if write and (overrides or not lattice_on):
+        raise RuntimeError("refusing to write a challenge run over the published valuation output")
+    snapshot = {k: dict(v) for k, v in ASSUMED.items()}
+    try:
+        return _main(overrides, write, lattice_on)
+    finally:
+        ASSUMED.clear()
+        ASSUMED.update(snapshot)
+
+
+def _main(overrides, write, lattice_on):
+    if overrides:
+        allowed = set(ASSUMED) | {"expansion_terminal_growth"}
+        unknown = sorted(set(overrides) - allowed)
+        if unknown:
+            raise ValueError("valuation override is not a declared input: %s" % ", ".join(unknown))
+        for key, value in overrides.items():
+            # beta is applied after the regression, so a challenge can ask what
+            # the old asserted figure would have done without erasing the regression
+            if key in ASSUMED and key != "beta":
+                ASSUMED[key]["value"] = value
     d = load()
     tax = d["tax_note"]["statutory_rate_combined"]["current"] / 100.0
     seg = d["segments"]
@@ -588,6 +614,8 @@ def main():
     tranches, kd = cost_of_debt(d)
     mb = market_beta()
     ASSUMED["beta"]["value"] = round(mb["beta"], 4)
+    if overrides and overrides.get("beta") is not None:
+        ASSUMED["beta"]["value"] = overrides["beta"]
     ASSUMED["beta"]["source"] = (
         "Regressed from %d weekly returns, %s to %s, against the S&P/TSX Composite. "
         "Underlying series: %s" % (mb["observations"], mb["from"], mb["to"], mb["source"]))
@@ -654,6 +682,9 @@ def main():
          "trading. There is no separable growth capital, so the spending never "
          "falls and the growth it can support is lower."),
     ]
+    if overrides and overrides.get("expansion_terminal_growth") is not None:
+        _tg = float(overrides["expansion_terminal_growth"])
+        SPECS[0] = (SPECS[0][0], _tg, SPECS[0][2], SPECS[0][3])
 
     anchors = []
     for name, term_g, g, note in SPECS:
@@ -783,7 +814,7 @@ def main():
                "what": ("Value per share against the share of the fiscal 2026 capital "
                         "programme that is growth rather than replacement, at each of the "
                         "two terminal growth rates, with the tax shield computed both ways.")}
-    for i in range(0, 101, LATTICE_STEP):
+    for i in (range(0, 101, LATTICE_STEP) if lattice_on else ()):
         g = i / 100.0
         row = {"g": i}
         for tg, key in ((0.030, "high"), (0.020, "low")):
@@ -851,7 +882,9 @@ def main():
                  "content/valuation-inputs.json. Nothing is typed in. Re-run the "
                  "module and the page's numbers are reproduced or the build fails."),
         "law_source": LAW_SOURCE,
-        "assumed": ASSUMED,
+        # a copy: main() restores the module-level assumptions after it
+        # returns, and the published file must not be that restored state
+        "assumed": {k: dict(v) for k, v in ASSUMED.items()},
         "base_year": {
             "fiscal_year": d["issuer"]["fiscal_year_label"],
             "weeks": w1, "prior_weeks": w0,
@@ -912,7 +945,8 @@ def main():
         "allocation_sensitivity": allocation_sensitivity,
         "expansion_growth_capex_share": pct(SPECS[0][2] * 100),
     }
-    json.dump(out, open(OUT_PATH, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    if write:
+        json.dump(out, open(OUT_PATH, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 
     print("Dollarama Inc., %s" % d["issuer"]["fiscal_year_label"])
     print("Canadian segment sales %s, EBITDA %s, margin %.2f%%"
@@ -971,8 +1005,8 @@ def main():
           % (mb["beta"], mb["observations"], mb["r_squared"], mb["low"], mb["high"]))
     print()
     print("The fork is left open. The two anchors are not averaged.")
-    return 0
+    return out
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()

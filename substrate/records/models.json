@@ -1,0 +1,58 @@
+[
+ {
+  "id": "model.beneish",
+  "type": "model",
+  "title": "M-Score from the filed inputs",
+  "provenance": "own",
+  "date": {"value": "2026-08", "precision": "month"},
+  "work": "work.flagged-in-hindsight",
+  "entrypoint": "substrate.models.mscore_model:run",
+  "script": "mscore.py",
+  "datasets": ["dataset.inputs-as-filed", "dataset.mscore-results"],
+  "parameters": [
+   {"name": "cutoff", "baseline": -1.78, "unit": "M-score", "note": "The cut-off the script calls commonly cited. A flag is M strictly greater than the cut-off, which is the comparison mscore.py prints."},
+   {"name": "depletion", "baseline": false, "unit": "switch", "note": "When true, Sino-Forest depreciation is replaced with the literals in mscore.py. Those literals are not in the CSV."}
+  ],
+  "summary": "Calls mscore.mscore on years built from inputs-as-filed.csv, after checking those years against the objects in the script."
+ },
+ {
+  "id": "model.heartbeat-budget",
+  "type": "model",
+  "title": "Years to spend the beat budget",
+  "provenance": "own",
+  "date": {"value": "2026-08", "precision": "month"},
+  "work": "work.heartbeat-budget",
+  "entrypoint": "substrate.models.heartbeat_model:run",
+  "script": "heartbeat-budget.html",
+  "datasets": ["dataset.heartbeat-inputs"],
+  "parameters": [
+   {"name": "budget_bpm", "baseline": 70, "unit": "bpm"},
+   {"name": "budget_years", "baseline": 80, "unit": "years"},
+   {"name": "placebo_hr", "baseline": 70.6, "unit": "bpm"},
+   {"name": "treated_hr", "baseline": 60.7, "unit": "bpm"},
+   {"name": "coffee_baseline_hr", "baseline": 70, "unit": "bpm"},
+   {"name": "coffee_delta", "baseline": 0.4, "unit": "bpm"},
+   {"name": "coffee_lo", "baseline": -0.78, "unit": "bpm"},
+   {"name": "coffee_hi", "baseline": 1.57, "unit": "bpm"}
+  ],
+  "summary": "Evaluates the identity the page plots. It does not execute the page's JavaScript. The check holds the rounded results to the numbers the page prints, and holds the transcribed sentences to the page text."
+ },
+ {
+  "id": "model.dollarama-cca",
+  "type": "model",
+  "title": "Dollarama CCA anchors",
+  "provenance": "own",
+  "date": {"value": "2026-09", "precision": "month"},
+  "work": "work.dollarama-cca",
+  "entrypoint": "substrate.models.valuation_model:run",
+  "script": "build/valuation.py",
+  "datasets": ["dataset.valuation-inputs", "dataset.market-data"],
+  "parameters": [
+   {"name": "equity_risk_premium", "baseline": 5.5, "unit": "percent", "note": "Declared by the analyst in build/valuation.py. Not derived from the filing."},
+   {"name": "beta", "baseline": 0.4229, "unit": "multiple", "note": "The challenge baseline is the regressed figure. Passing it leaves the regression in place. Passing 0.75 asks what the superseded assertion would have done."},
+   {"name": "class13_write_off_years", "baseline": 8, "unit": "years"},
+   {"name": "expansion_terminal_growth", "baseline": 0.03, "unit": "rate"}
+  ],
+  "summary": "Calls build/valuation.py. A challenge does not write content/valuation-output.json and does not rebuild the page lattice."
+ }
+]

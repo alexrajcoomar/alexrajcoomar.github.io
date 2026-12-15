@@ -754,6 +754,16 @@ def build(ctx):
             note="The tabs are read off the finished page, so they say what the headings say and nothing more; which "
                  "heading reads as a part of the page is the page's own section-head markup, not a judgment made here.")
 
+    t = T.get("substrate", {})
+    checked("Every claim the substrate binds to a model matches the figure that model recomputes, "
+            "and each recorded challenge holds at its recorded assumption.",
+            ["43"],
+            "check %s: %s works, %s claims, %s bound to a model, %s challenges, %s mismatches, %s synthetic"
+            % (t.get("check", 0), t.get("works", 0), t.get("claims", 0), t.get("bound", 0),
+               t.get("challenges", 0), t.get("mismatches", 0), t.get("synthetic", 0)),
+            ["substrate.html"],
+            note="The page is a projection of the records in substrate/. A later interface can discard this generator and rebuild from those records. Cited claims are not recomputed.")
+
     t = T.get("editor", {})
     checked("The editor, admin.html, exists and the build never writes it: every stylesheet, script and local asset it references resolves to a file, "
             "every custom property its styles read is defined by the stylesheet it loads, every element id its script names is in its markup, "

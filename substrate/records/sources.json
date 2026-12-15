@@ -1,0 +1,82 @@
+[
+ {
+  "id": "source.beneish-secondary",
+  "type": "source",
+  "title": "Three secondary reproductions of the Beneish coefficients",
+  "provenance": "cited",
+  "date": {"value": "2026-08", "precision": "month"},
+  "obtained": "partial",
+  "citation": "mscore.py names Wikipedia (citing Beneish 1999, 2013 and 2020), the AAII Journal, and GMT Research, and says they agree on coefficients and both cut-offs. It also says the original Financial Analysts Journal 1999 text was not obtained.",
+  "locator": "mscore.py"
+ },
+ {
+  "id": "source.sino-releases",
+  "type": "source",
+  "title": "Sino-Forest results releases",
+  "provenance": "cited",
+  "date": {"value": "2011-03-15", "precision": "day"},
+  "obtained": false,
+  "citation": "News release 15 March 2011 and news release 16 March 2010, as named on each row of inputs-as-filed.csv. Not re-opened in this pass.",
+  "locator": "inputs-as-filed.csv"
+ },
+ {
+  "id": "source.nortel-8k",
+  "type": "source",
+  "title": "Nortel 8-K, 23 January 2003",
+  "provenance": "cited",
+  "date": {"value": "2003-01-23", "precision": "day"},
+  "obtained": false,
+  "citation": "8-K exhibit 99.1, as named in inputs-as-filed.csv. Not re-opened in this pass.",
+  "locator": "inputs-as-filed.csv"
+ },
+ {
+  "id": "source.abasc-161",
+  "type": "source",
+  "title": "Re MacKenzie, 2016 ABASC 161",
+  "provenance": "cited",
+  "date": {"value": "2016", "precision": "year"},
+  "obtained": false,
+  "citation": "The essay attributes the Poseidon quarterly revenue and receivables to paragraph 20, and says the days are receivables divided by quarterly revenue times 91.25. The decision was not re-opened in this pass.",
+  "locator": "flagged-in-hindsight.html"
+ },
+ {
+  "id": "source.dollarama-statements",
+  "type": "source",
+  "title": "Dollarama audited financial statements, year ended 1 February 2026",
+  "provenance": "cited",
+  "date": {"value": "2026-03-24", "precision": "day"},
+  "obtained": false,
+  "citation": "Audited annual consolidated financial statements filed on SEDAR+, as recorded in content/valuation-inputs.json, including the document URL stored there. The PDF was not re-opened in this pass.",
+  "locator": "content/valuation-inputs.json"
+ },
+ {
+  "id": "source.ita-regulations",
+  "type": "source",
+  "title": "Income Tax Regulations, as read on 6 September 2026",
+  "provenance": "cited",
+  "date": {"value": "2026-09-06", "precision": "day"},
+  "obtained": false,
+  "citation": "build/valuation.py names the consolidated regulations on the Justice Laws website, read on 6 September 2026, for the class rates and the first-year rules. The consolidation was not re-opened in this pass.",
+  "locator": "build/valuation.py"
+ },
+ {
+  "id": "source.yahoo-weekly",
+  "type": "source",
+  "title": "Yahoo Finance weekly adjusted closes",
+  "provenance": "cited",
+  "date": {"value": "2026-09-06", "precision": "day"},
+  "obtained": true,
+  "citation": "Cached in content/market-data.json. Retrieved 6 September 2026. The cache is what the regression reads. The network was not contacted again.",
+  "locator": "content/market-data.json"
+ },
+ {
+  "id": "source.signify-as-cited",
+  "type": "source",
+  "title": "SIGNIFY, as cited on the heartbeat page",
+  "provenance": "cited",
+  "date": {"value": "2026-08", "precision": "month"},
+  "obtained": false,
+  "citation": "The page states 19,102 patients, a 9.9 bpm slowing, 6.8 per cent versus 6.4 per cent, and p = 0.20. The trial paper was not opened in this pass.",
+  "locator": "heartbeat-budget.html"
+ }
+]

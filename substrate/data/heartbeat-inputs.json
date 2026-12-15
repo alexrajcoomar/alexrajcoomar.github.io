@@ -1,0 +1,25 @@
+{
+ "note": "Transcribed from heartbeat-budget.html. The years identity is the one the chart evaluates: (budget bpm times budget years) divided by resting heart rate, written in the page as 5600 / hr. SIGNIFY's trial result is not an input to that identity. Excerpts are checked, character for character, against the page.",
+ "page": "heartbeat-budget.html",
+ "baseline": {
+  "budget_bpm": 70,
+  "budget_years": 80,
+  "placebo_hr": 70.6,
+  "treated_hr": 60.7,
+  "coffee_baseline_hr": 70,
+  "coffee_delta": 0.4,
+  "coffee_lo": -0.78,
+  "coffee_hi": 1.57
+ },
+ "excerpts": [
+  "5600 / hr",
+  "70.6",
+  "60.7",
+  "Budget = 70 bpm × 80 years.",
+  "slowed 19,102 patients by 9.9 bpm",
+  "The model says that buys 12.9 years.",
+  "6.8% on ivabradine versus 6.4% on placebo, p = 0.20",
+  "0.45 years",
+  "0.90-year gain to a 1.75-year loss"
+ ]
+}
