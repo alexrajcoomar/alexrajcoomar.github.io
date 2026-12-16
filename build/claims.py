@@ -742,6 +742,16 @@ def build(ctx):
             ["canadian-dcf-cca.html", "controls.html"],
             note="This figure traces the tax-base reconstruction. It does not claim to map every dependency of the valuation model.")
 
+    t = T.get("signcase", {})
+    checked("The Tax lens case is the arithmetic of its fictional slips. Every total, test result and line effect on the "
+            "page is rendered again from content/sign-case.json by the module that wrote it, and the page must match.",
+            ["43"],
+            f"{t.get('slips', 0)} slips and {t.get('rows', 0)} keyed rows, {t.get('outcomes', 0)} outcomes of which the "
+            f"reader is shown one; {t.get('wrong', 0)} pages that differ from the computation",
+            ["would-you-sign.html", "controls.html"],
+            note="The slips, issuers and amounts are fictional, and the page says so. The check holds the arithmetic, "
+                 "not the judgment of which mark is right.")
+
     t = T.get("thumbs", {})
     checked("Every generated page with three or more section heads carries a thumb index on its right edge, and no other "
             "page does, the Atlas and the controls page carrying none: one tab per head in the order the page sets them, "

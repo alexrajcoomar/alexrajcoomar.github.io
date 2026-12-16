@@ -51,18 +51,24 @@
    {
     "id": "tax",
     "label": "Tax",
-    "line": "Canadian rules applied to real numbers: capital cost allowance inside a valuation, and the legal frame around a business.",
+    "line": "Open the slip file first: two totals agree, and you mark it before any test runs. Then capital cost allowance inside a valuation, and the legal frame around a business.",
     "skills": [
+     "Reconciling a return to its source slips",
      "Capital cost allowance in a valuation",
      "Working from filings and primary sources",
      "Canadian and US business law"
     ],
     "pieces": [
+     "would-you-sign",
      "canadian-dcf-cca",
      "us-canada-legal-architecture",
      "business-law-primer",
      "law-arena"
-    ]
+    ],
+    "evidence": {
+     "slug": "would-you-sign",
+     "anchor": "mark"
+    }
    },
    {
     "id": "fpa",
@@ -1473,6 +1479,26 @@
    "pwa": false,
    "url": "canadian-dcf-cca.html",
    "built_from": "the audited annual consolidated financial statements of Dollarama Inc. for the 52 weeks ended 1 February 2026, obtained from SEDAR+ and verified figure by figure against the pages cited; the Income Tax Regulations as consolidated on the Justice Laws website on 6 September 2026; and five years of weekly closes for the share and the S&P/TSX Composite, cached in content/market-data.json, which are the only inputs from neither a filing nor a statute. The schedule, the regression and both anchors are computed by build/valuation.py and the page is written by build/valuation_page.py, so no figure on it was typed by hand."
+  },
+  {
+   "slug": "would-you-sign",
+   "t": "Would you sign?",
+   "s": "A slip reconciliation you mark before it is tested",
+   "k": "Tool",
+   "surface": "independent",
+   "c": "",
+   "d": "December 2026",
+   "url": "would-you-sign.html",
+   "featured": false,
+   "pwa": false,
+   "tags": [
+    "T1 returns",
+    "Slip reconciliation",
+    "Review before signature"
+   ],
+   "blurb": "A fictional client's slip envelope and the rows keyed into the return. The two totals agree and the preparer recommends a signature. The reader marks the file Sign, Withhold or Request before any test runs, and only then sees what that mark did: the sum and the sorted amounts both pass, and the slip-by-slip test does not, because one slip was keyed twice and another of the same size was never keyed.",
+   "demo": "The mark is kept in the reader's browser and shown back on return. Only the outcome of the mark the reader chose is put on the page.",
+   "built_from": "a fictional slip file in content/sign-case.json; every total, test and line effect is computed from those rows by build/sign_case.py, and no client's data is used."
   }
  ]
 }
