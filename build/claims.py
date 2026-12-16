@@ -746,7 +746,7 @@ def build(ctx):
     checked("The Dollarama desk prints only what the recorded valuation holds. The model inside the page is the one "
             "the valuation wrote; the page's own script, run outside the browser on every build, returns every figure "
             "the build computes from that record, cell by cell; and every numeral the reader sees is one a fresh render prints.",
-            ["43"],
+            ["44"],
             f"{t.get('cells', 0)} recorded cells, {t.get('compared', 0)} figures compared between the page's engine and "
             f"the record, {t.get('numerals', 0)} numerals read back; {t.get('wrong', 0)} disagreements",
             ["dollarama-desk.html", "controls.html"],

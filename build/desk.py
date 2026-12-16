@@ -9,7 +9,7 @@ are copied as integer cents, and every figure the page prints is a
 difference or an average of those cents.
 
 The page carries a small engine (ENGINE below) that the browser runs to
-move the cursor and answer the question. Check 43 in build/build_site.py
+move the cursor and answer the question. Check 44 in build/build_site.py
 reads the engine and the model back out of the finished page, runs the
 engine under node, and requires every figure it returns to equal parity()
 here, cell by cell. So the browser cannot show a number this module and the
@@ -289,6 +289,8 @@ CSS = r"""
 @media (max-width:40rem){
   .desk-plot .tk{font-size:17px}
   .desk-plot .lb,.desk-plot .pxl,.desk-plot .ptl{font-size:18px}
+  /* at this size the label would sit on the 2% line as it rises; lift it clear */
+  .desk-plot .ptl.mn{transform:translateY(-12px)}
 }
 @media (max-width:30rem){
   .desk-orders{font-size:.8rem}
@@ -337,7 +339,7 @@ def chart(m):
     lo = min(min(r) for r in L + [[m["price"]]])
     hi = max(max(r) for r in L + [[m["price"], m["expansion"]["cca"]]])
     ylo, yhi = (lo // 2000) * 2000, -(-hi // 2000) * 2000
-    W, Hh, x0, x1, t, b = 560, 330, 40, 552, 14, 296
+    W, Hh, x0, x1, t, b = 560, 330, 40, 552, 26, 296
 
     def X(g):
         return x0 + (x1 - x0) * float(g) / last
@@ -360,7 +362,8 @@ def chart(m):
     o.append('<line class="ax-base" x1="%d" x2="%d" y1="%d" y2="%d"/>' % (x0, x1, b, b))
     for g in (0, 25, 50, 75, 100):
         if g <= last:
-            o.append('<text class="tk" x="%.1f" y="%d" text-anchor="middle">%d%%</text>' % (X(g), b + 16, g))
+            o.append('<text class="tk" x="%.1f" y="%d" text-anchor="%s">%d%%</text>'
+                     % (X(g), b + 16, "end" if g == last else "middle", g))
     for s, cls in ((0, "s"), (1, "s bk"), (2, "s s2"), (3, "s s2 bk")):
         pts = " ".join("%.1f,%.1f" % (X(g), Y(L[g][s])) for g in range(last + 1))
         o.append('<polyline class="%s" points="%s"/>' % (cls, pts))
@@ -374,7 +377,7 @@ def chart(m):
     o.append('<rect class="pt" x="%.1f" y="%.1f" width="9" height="9"/>' % (xe - 4.5, ye - 4.5))
     o.append('<text class="ptl" x="%.1f" y="%.1f" text-anchor="end">expansion %s</text>' % (xe - 8, ye - 9, money(m["expansion"]["cca"])))
     o.append('<rect class="pt" x="%.1f" y="%.1f" width="9" height="9"/>' % (xm - 4.5, ym - 4.5))
-    o.append('<text class="ptl" x="%.1f" y="%.1f">maintenance %s</text>' % (xm + 2, ym - 22, money(m["maintenance"]["cca"])))
+    o.append('<text class="ptl mn" x="%.1f" y="%.1f">maintenance %s</text>' % (xm + 2, ym - 22, money(m["maintenance"]["cca"])))
     xs = X(m["step"])
     o.append('<line class="now" id="desk-now" x1="%.1f" x2="%.1f" y1="%d" y2="%d"/>' % (xs, xs, t, b))
     o.append("</svg>")

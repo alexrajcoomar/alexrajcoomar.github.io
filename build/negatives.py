@@ -407,11 +407,11 @@ CASES = [
                       '"words": sum(q["words"] for q in items),',
                       '"words": sum(q["words"] for q in items) + 1000,')),
 
-    C("43", "desk-typed-figure", "the desk's order-independent split is retyped to the cent, losing the half-cent the record carries",
+    C("44", "desk-typed-figure", "the desk's order-independent split is retyped to the cent, losing the half-cent the record carries",
       lambda t: _edit(t, "dollarama-desk.html", "<b>$48.405</b>", "<b>$48.41</b>")),
-    C("43", "desk-engine-drift", "the script on the desk rounds the growth share's half-cent before the page uses it",
+    C("44", "desk-engine-drift", "the script on the desk rounds the growth share's half-cent before the page uses it",
       lambda t: _edit(t, "dollarama-desk.html", "share_x2:share2+share3", "share_x2:2*Math.round((share2+share3)/2)")),
-    C("43", "desk-stale-record", "the valuation records a different cell and the desk is not rewritten from it",
+    C("44", "desk-stale-record", "the valuation records a different cell and the desk is not rewritten from it",
       lambda t: _json(t, "content/valuation-output.json",
                       lambda d: d["lattice"]["rows"][59].__setitem__("high", round(d["lattice"]["rows"][59]["high"] + 0.01, 2)))),
 

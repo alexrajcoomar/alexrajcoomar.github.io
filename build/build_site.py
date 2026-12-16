@@ -8018,7 +8018,7 @@ def check_site():
             problems.append(_p("42", "%s: carries %d tabs for %d section heads; a tab stands for nothing"
                                      % (f, len(tabs42), len(heads42))))
 
-    # 43. the desk. dollarama-desk.html prints figures read off the
+    # 44. the desk. dollarama-desk.html prints figures read off the
     # recorded valuation, and carries a script the browser runs over them.
     # Held here: the model embedded in the page is the one build/desk.py
     # reads from content/valuation-output.json, cent for cent; the page's
@@ -8029,86 +8029,86 @@ def check_site():
     # exactly the ones a fresh render prints, so none was typed or left
     # stale. Without node the engine is not run and the check fails, since a
     # parity check that does not run holds nothing.
-    t43 = T["desk"] = {"cells": 0, "compared": 0, "numerals": 0, "wrong": 0}
-    file43 = "dollarama-desk.html"
-    path43 = os.path.join(OUT, file43)
-    if any(x["url"] == file43 for x in P):
-        look("43", file43)
+    t44 = T["desk"] = {"cells": 0, "compared": 0, "numerals": 0, "wrong": 0}
+    file44 = "dollarama-desk.html"
+    path44 = os.path.join(OUT, file44)
+    if any(x["url"] == file44 for x in P):
+        look("44", file44)
 
-        def fail43(msg):
-            t43["wrong"] += 1
-            problems.append(_p("43", file43 + ": " + msg))
+        def fail44(msg):
+            t44["wrong"] += 1
+            problems.append(_p("44", file44 + ": " + msg))
 
-        text43 = open(path43, encoding="utf-8", errors="ignore").read() if os.path.exists(path43) else ""
+        text44 = open(path44, encoding="utf-8", errors="ignore").read() if os.path.exists(path44) else ""
         try:
-            want43 = desk_mod.model()
-        except SystemExit as e43:
-            want43 = None
-            fail43("the recorded valuation cannot be read as a desk: %s" % e43)
-        mm43 = re.search(r'<script type="application/json" id="desk-model">(.*?)</script>', text43, re.S)
-        me43 = re.search(r'<script id="desk-engine">(.*?)</script>', text43, re.S)
-        if not mm43 or not me43:
-            fail43("carries no embedded model or no engine")
-        elif want43 is not None:
+            want44 = desk_mod.model()
+        except SystemExit as e44:
+            want44 = None
+            fail44("the recorded valuation cannot be read as a desk: %s" % e44)
+        mm44 = re.search(r'<script type="application/json" id="desk-model">(.*?)</script>', text44, re.S)
+        me44 = re.search(r'<script id="desk-engine">(.*?)</script>', text44, re.S)
+        if not mm44 or not me44:
+            fail44("carries no embedded model or no engine")
+        elif want44 is not None:
             try:
-                got43 = json.loads(mm43.group(1))
+                got44 = json.loads(mm44.group(1))
             except ValueError:
-                got43 = None
-            t43["cells"] = sum(len(r) for r in want43["lattice"])
-            if got43 != json.loads(json.dumps(want43)):
-                fail43("the embedded model is not the one content/valuation-output.json records")
-            node43 = shutil.which("node")
-            if not node43:
-                fail43("node is not on the path, so the engine was not run against the record")
+                got44 = None
+            t44["cells"] = sum(len(r) for r in want44["lattice"])
+            if got44 != json.loads(json.dumps(want44)):
+                fail44("the embedded model is not the one content/valuation-output.json records")
+            node44 = shutil.which("node")
+            if not node44:
+                fail44("node is not on the path, so the engine was not run against the record")
             else:
-                fd43, tmp43 = tempfile.mkstemp(suffix=".js")
-                with os.fdopen(fd43, "w", encoding="utf-8") as fh:
-                    fh.write(me43.group(1) + "\nprocess.stdout.write(JSON.stringify(DeskEngine.parity("
-                             + json.dumps(want43) + ")));\n")
+                fd44, tmp44 = tempfile.mkstemp(suffix=".js")
+                with os.fdopen(fd44, "w", encoding="utf-8") as fh:
+                    fh.write(me44.group(1) + "\nprocess.stdout.write(JSON.stringify(DeskEngine.parity("
+                             + json.dumps(want44) + ")));\n")
                 try:
-                    r43 = subprocess.run([node43, tmp43], capture_output=True, text=True, timeout=60)
+                    r44 = subprocess.run([node44, tmp44], capture_output=True, text=True, timeout=60)
                 finally:
-                    os.unlink(tmp43)
+                    os.unlink(tmp44)
                 try:
-                    ran43 = json.loads(r43.stdout) if r43.returncode == 0 else None
+                    ran44 = json.loads(r44.stdout) if r44.returncode == 0 else None
                 except ValueError:
-                    ran43 = None
-                if ran43 is None:
-                    fail43("the engine did not run: %s" % ((r43.stderr or "").strip().splitlines() or ["no output"])[-1][:120])
+                    ran44 = None
+                if ran44 is None:
+                    fail44("the engine did not run: %s" % ((r44.stderr or "").strip().splitlines() or ["no output"])[-1][:120])
                 else:
-                    ref43 = desk_mod.parity(want43)
-                    t43["compared"] = desk_mod.leaves(ref43)
-                    bad43 = []
+                    ref44 = desk_mod.parity(want44)
+                    t44["compared"] = desk_mod.leaves(ref44)
+                    bad44 = []
 
-                    def walk43(a, b, at):
+                    def walk44(a, b, at):
                         if isinstance(a, dict):
                             for k in a:
-                                walk43(a[k], (b or {}).get(k) if isinstance(b, dict) else None, at + "." + k)
+                                walk44(a[k], (b or {}).get(k) if isinstance(b, dict) else None, at + "." + k)
                         elif isinstance(a, list):
                             for i, v in enumerate(a):
-                                walk43(v, b[i] if isinstance(b, list) and i < len(b) else None, "%s[%d]" % (at, i))
+                                walk44(v, b[i] if isinstance(b, list) and i < len(b) else None, "%s[%d]" % (at, i))
                         elif a != b:
-                            bad43.append("%s: engine %r, record %r" % (at, b, a))
-                    walk43(ref43, ran43, "parity")
-                    if bad43:
-                        fail43("the engine disagrees with the record on %d of %d figures, first %s"
-                               % (len(bad43), t43["compared"], bad43[0]))
+                            bad44.append("%s: engine %r, record %r" % (at, b, a))
+                    walk44(ref44, ran44, "parity")
+                    if bad44:
+                        fail44("the engine disagrees with the record on %d of %d figures, first %s"
+                               % (len(bad44), t44["compared"], bad44[0]))
 
-            def nums43(t):
+            def nums44(t):
                 mt = re.search(r'<main id="main">(.*?)</main>', t, re.S)
                 body = re.sub(r"<(script|style)\b[^>]*>.*?</\1>", " ", mt.group(1) if mt else "", flags=re.S | re.I)
                 return sorted(re.findall(r"\d[\d,]*(?:\.\d+)?", html.unescape(re.sub(r"<[^>]+>", " ", body))))
             try:
-                fresh43 = nums43(desk_mod.render(want43))
-            except SystemExit as e43:
-                fresh43 = None
-                fail43("a fresh render refuses: %s" % e43)
-            if fresh43 is not None:
-                seen43 = nums43(text43)
-                t43["numerals"] = len(seen43)
-                if seen43 != fresh43:
-                    extra = sorted(set(seen43) - set(fresh43)) or sorted(set(fresh43) - set(seen43))
-                    fail43("prints numerals a fresh render of the record does not (%s); run build/desk.py"
+                fresh44 = nums44(desk_mod.render(want44))
+            except SystemExit as e44:
+                fresh44 = None
+                fail44("a fresh render refuses: %s" % e44)
+            if fresh44 is not None:
+                seen44 = nums44(text44)
+                t44["numerals"] = len(seen44)
+                if seen44 != fresh44:
+                    extra = sorted(set(seen44) - set(fresh44)) or sorted(set(fresh44) - set(seen44))
+                    fail44("prints numerals a fresh render of the record does not (%s); run build/desk.py"
                            % ", ".join(extra[:4] or ["a count differs"]))
 
     # 33. the editor. admin.html is hand-maintained and the build never
