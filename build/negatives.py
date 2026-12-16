@@ -35,7 +35,7 @@ BS = "build/build_site.py"
 # the code a build-level falsification exercises: the checks, the modules
 # they call, this file, and the workflow the deploy gate reads
 BUILD_CODE = ["build/build_site.py", "build/claims.py", "build/atlas.py", "build/invariance.py",
-              "build/ledger.py", "build/marks.py", "build/fingerprint.py", "build/negatives.py",
+              "build/ledger.py", "build/marks.py", "build/fingerprint.py", "build/negatives.py", "build/desk.py",
               ".github/workflows/build.yml"]
 PIECE_SMALL = "positive-vs-normative.html"          # a short listed piece, not a record
 PIECE_CONVERTED = "afm291-ch1-theory-and-analytics.html"   # a converted document with a body
@@ -406,6 +406,14 @@ CASES = [
       lambda t: _edit(t, "build/build_site.py",
                       '"words": sum(q["words"] for q in items),',
                       '"words": sum(q["words"] for q in items) + 1000,')),
+
+    C("43", "desk-typed-figure", "the desk's order-independent split is retyped to the cent, losing the half-cent the record carries",
+      lambda t: _edit(t, "dollarama-desk.html", "<b>$48.405</b>", "<b>$48.41</b>")),
+    C("43", "desk-engine-drift", "the script on the desk rounds the growth share's half-cent before the page uses it",
+      lambda t: _edit(t, "dollarama-desk.html", "share_x2:share2+share3", "share_x2:2*Math.round((share2+share3)/2)")),
+    C("43", "desk-stale-record", "the valuation records a different cell and the desk is not rewritten from it",
+      lambda t: _json(t, "content/valuation-output.json",
+                      lambda d: d["lattice"]["rows"][59].__setitem__("high", round(d["lattice"]["rows"][59]["high"] + 0.01, 2)))),
 
     C("42", "thumb-head-without-a-tab", "the thumb index leaves the last section head of every indexed page without a tab",
       lambda t: _in_block(t, BS, "def thumb_index(text, page):", "# One list, in build/claims.py",
