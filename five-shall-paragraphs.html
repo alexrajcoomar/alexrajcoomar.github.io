@@ -3197,6 +3197,15 @@ html{scroll-behavior:smooth}
     p.classList.toggle('__on',(window.scrollY||document.documentElement.scrollTop)>TH); }
   function q(){ if(!t){ t=true; requestAnimationFrame(run); } }
   addEventListener('scroll',q,{passive:true}); run();
+  /* one way home: a reader who came here from the home page with a role
+     chosen goes back to that role, not to the shelf */
+  try{
+    var r=document.referrer?new URL(document.referrer):null, R={"audit":"Audit","tax":"Tax","fpa":"FP&A","data":"Data","consulting":"Consulting"};
+    if(r&&r.origin===location.origin&&/(^|\/)(index\.html)?$/.test(r.pathname)){
+      var l=r.searchParams.get('lens');
+      if(l&&R[l]){ p.href='index.html?lens='+l; p.textContent='← '+R[l]; }
+    }
+  }catch(e){}
 })();
 /* the trail, for the pages that carry only the pill (the tools) */
 (function(){

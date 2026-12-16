@@ -2155,6 +2155,17 @@ def lens_pieces(role):
     return [by[s] for s in role.get("pieces", []) if s in by]
 
 
+def evidence_href(role):
+    """Where a role's evidence opens: its piece, at the anchor the role names.
+    The anchor is content, in content/pieces.json; check 9 holds that the
+    piece is listed and carries it."""
+    ev = (role or {}).get("evidence") or {}
+    hit = next((p for p in P if p["slug"] == ev.get("slug")), None)
+    if not hit:
+        return None
+    return hit["url"] + (("#" + ev["anchor"]) if ev.get("anchor") else "")
+
+
 def lens_block():
     """The chooser and one panel per role, plus Everything, which is the
     site as it was: no panel text claims anything the role's pieces do not."""
@@ -2169,7 +2180,7 @@ def lens_block():
         ps = lens_pieces(r)
         skills = "".join(f"<li>{esc(k)}</li>" for k in r.get("skills", []))
         flags = "".join(
-            f'<li><a href="{esc(p["url"])}">{esc(p["t"])}</a><span>{esc(p["s"])}</span></li>'
+            f'<li><a href="{esc((evidence_href(r) or p["url"]) if p["slug"] == (r.get("evidence") or {}).get("slug") else p["url"])}">{esc(p["t"])}</a><span>{esc(p["s"])}</span></li>'
             for p in ps[:LENS_FLAGSHIPS])
         more = len(ps) - min(len(ps), LENS_FLAGSHIPS)
         tail = (f'<p class="lens-more">{more} more lit on the sphere.</p>' if more > 0 else "")
@@ -3607,6 +3618,15 @@ __FROM__
     p.classList.toggle('__on',(window.scrollY||document.documentElement.scrollTop)>TH); }
   function q(){ if(!t){ t=true; requestAnimationFrame(run); } }
   addEventListener('scroll',q,{passive:true}); run();
+  /* one way home: a reader who came here from the home page with a role
+     chosen goes back to that role, not to the shelf */
+  try{
+    var r=document.referrer?new URL(document.referrer):null, R=__LENSNAMES__;
+    if(r&&r.origin===location.origin&&/(^|\/)(index\.html)?$/.test(r.pathname)){
+      var l=r.searchParams.get('lens');
+      if(l&&R[l]){ p.href='index.html?lens='+l; p.textContent='\u2190 '+R[l]; }
+    }
+  }catch(e){}
 })();
 /* the trail, for the pages that carry only the pill (the tools) */
 (function(){
@@ -3819,7 +3839,10 @@ def add_return(path, up="index.html", upname="Home", bar=True, p=None):
     before = text
     text = strip_injected(text)
 
-    pill = RETURN_PILL.replace("__UP__", up).replace("__UPNAME__", upname)
+    names = json.dumps({r["id"]: r["label"] for r in LENSES}, ensure_ascii=True,
+                       separators=(",", ":")).replace("<", "\\u003c")
+    pill = (RETURN_PILL.replace("__UP__", up).replace("__UPNAME__", upname)
+            .replace("__LENSNAMES__", names))
     # the bar carries the built_from line where there is a bar; a tool, which
     # carries the pill alone, carries the line at the foot of its document
     pill = pill.replace("__FROM__", "" if bar else piece_from(p).replace('class="__rb-from"', 'id="__rb-from"').replace("<span", "<p").replace("</span>", "</p>"))
@@ -5626,6 +5649,16 @@ def check_site():
                 problems.append(_p("9", f"content/pieces.json: the {r['id']} lens names {sl}, which is not a listed piece"))
         if len(lens_pieces(r)) < LENS_FLAGSHIPS:
             problems.append(_p("9", f"content/pieces.json: the {r['id']} lens names fewer pieces than its flagships"))
+        ev9 = r.get("evidence") or {}
+        if ev9:
+            sl9 = ev9.get("slug") or ""
+            if sl9 not in listed9:
+                problems.append(_p("9", f"content/pieces.json: the {r['id']} lens evidence names {sl9}, which is not a listed piece"))
+            elif ev9.get("anchor"):
+                url9 = next(x["url"] for x in P if x["slug"] == sl9)
+                have9 = set(re.findall(r'\bid="([^"]+)"', open(os.path.join(OUT, url9), encoding="utf-8", errors="ignore").read()))
+                if ev9["anchor"] not in have9:
+                    problems.append(_p("9", f"content/pieces.json: the {r['id']} lens points at #{ev9['anchor']}, which {url9} does not carry"))
 
     # 10. every character the pages show that Inter could render is in the
     # self-hosted subset. A glyph outside the subset silently falls to the
