@@ -27,6 +27,10 @@
     "id": "audit",
     "label": "Audit",
     "line": "Testing whether the numbers hold: materiality, sampling, fraud screens, and the evidence behind a judgment.",
+    "evidence": {
+     "slug": "flagged-in-hindsight",
+     "anchor": "what-the-screen-said-before-anyone-knew"
+    },
     "skills": [
      "Materiality and audit sampling under the CAS",
      "Screening financial statements for misstatement",
@@ -63,20 +67,25 @@
    {
     "id": "fpa",
     "label": "FP&A",
-    "line": "Turning filings into a model and a decision: valuation, capital structure, and the cost of being wrong.",
+    "line": "Turning filings into a model and a decision: which lever moves a valuation, capital structure, and the cost of being wrong.",
     "skills": [
-     "Valuation built from filings",
+     "Valuation built from filings, and the sensitivity that decides it",
      "Capital structure and financial distress",
      "Capital-cycle and credit analysis"
     ],
     "pieces": [
+     "dollarama-desk",
      "canadian-dcf-cca",
      "the-trillion-dollar-vintage",
      "crucible-run-b",
      "afm274-capital-structure",
      "afm274-financial-distress",
      "global-spending-and-wealth"
-    ]
+    ],
+    "evidence": {
+     "slug": "dollarama-desk",
+     "anchor": "the-dollarama-desk"
+    }
    },
    {
     "id": "data",
@@ -1469,6 +1478,26 @@
    "pwa": false,
    "url": "canadian-dcf-cca.html",
    "built_from": "the audited annual consolidated financial statements of Dollarama Inc. for the 52 weeks ended 1 February 2026, obtained from SEDAR+ and verified figure by figure against the pages cited; the Income Tax Regulations as consolidated on the Justice Laws website on 6 September 2026; and five years of weekly closes for the share and the S&P/TSX Composite, cached in content/market-data.json, which are the only inputs from neither a filing nor a statute. The schedule, the regression and both anchors are computed by build/valuation.py and the page is written by build/valuation_page.py, so no figure on it was typed by hand."
+  },
+  {
+   "slug": "dollarama-desk",
+   "t": "The Dollarama desk",
+   "s": "Which lever moves a valuation: the capital programme or terminal growth",
+   "k": "Tool",
+   "surface": "independent",
+   "c": "",
+   "d": "December 2026",
+   "tags": [
+    "Valuation",
+    "Sensitivity",
+    "Instrument"
+   ],
+   "blurb": "The Dollarama valuation's two published readings, read off the model's own record: four series over every whole growth share of capital spending, the close drawn across them, and the gap between the readings split both ways, then without regard to order. One question asks which lever is worth more, and the record answers it at every point it holds.",
+   "demo": "Move the growth share and read the four recorded values, or pick a lever and see whether the record agrees. The script on the page is run outside the browser on every build and must match the recorded output to the cent.",
+   "featured": false,
+   "pwa": false,
+   "url": "dollarama-desk.html",
+   "built_from": "the recorded output of build/valuation.py for the Dollarama valuation, content/valuation-output.json, read as integer cents; the page is written by build/desk.py, recomputes no cash flow, and was built with AI assistance."
   }
  ]
 }

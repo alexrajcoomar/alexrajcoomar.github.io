@@ -214,6 +214,7 @@ try:
 except (OSError, ValueError):
     DECLARED = {}
 import emdash
+import desk as desk_mod
 
 # American spellings the build's own words must not use. Whole words, any
 # case; -ize forms are Canadian and are not listed, and "dialog" is the HTML
@@ -2155,6 +2156,17 @@ def lens_pieces(role):
     return [by[s] for s in role.get("pieces", []) if s in by]
 
 
+def evidence_href(role):
+    """Where a role's evidence opens: its piece, at the anchor the role names.
+    The anchor is content, in content/pieces.json; check 9 holds that the
+    piece is listed and carries it."""
+    ev = (role or {}).get("evidence") or {}
+    hit = next((p for p in P if p["slug"] == ev.get("slug")), None)
+    if not hit:
+        return None
+    return hit["url"] + (("#" + ev["anchor"]) if ev.get("anchor") else "")
+
+
 def lens_block():
     """The chooser and one panel per role, plus Everything, which is the
     site as it was: no panel text claims anything the role's pieces do not."""
@@ -2169,7 +2181,7 @@ def lens_block():
         ps = lens_pieces(r)
         skills = "".join(f"<li>{esc(k)}</li>" for k in r.get("skills", []))
         flags = "".join(
-            f'<li><a href="{esc(p["url"])}">{esc(p["t"])}</a><span>{esc(p["s"])}</span></li>'
+            f'<li><a href="{esc((evidence_href(r) or p["url"]) if p["slug"] == (r.get("evidence") or {}).get("slug") else p["url"])}">{esc(p["t"])}</a><span>{esc(p["s"])}</span></li>'
             for p in ps[:LENS_FLAGSHIPS])
         more = len(ps) - min(len(ps), LENS_FLAGSHIPS)
         tail = (f'<p class="lens-more">{more} more lit on the sphere.</p>' if more > 0 else "")
@@ -2431,10 +2443,15 @@ def page_tools():
     # bank, so it is counted apart from the drill engines it would otherwise
     # join; the tag in content/pieces.json says which is which.
     n_lab   = sum(1 for p in items if not p["is_doc"] and "Simulation" in p["tags"])
-    n_drill = sum(1 for p in items if not p["is_doc"]) - n_lab
-    n_full  = len(items) - n_drill - n_lab
+    # an instrument reads a recorded model rather than holding a question
+    # bank, so it is counted apart too; the tag says which
+    n_ins   = sum(1 for p in items if not p["is_doc"] and "Instrument" in p["tags"] and "Simulation" not in p["tags"])
+    n_drill = sum(1 for p in items if not p["is_doc"]) - n_lab - n_ins
+    n_full  = len(items) - n_drill - n_lab - n_ins
     lab = (f" {n_lab} {'is a laboratory that computes its specimens' if n_lab == 1 else 'are laboratories that compute their specimens'}"
            f" live, and carr{'ies' if n_lab == 1 else 'y'} no reading time either." if n_lab else "")
+    lab += (f" {n_ins} {'is an instrument that reads a recorded model' if n_ins == 1 else 'are instruments that read a recorded model'}"
+            f" and checks itself against it on every build." if n_ins else "")
     rows = [shelf_list_head()] + [shelf_row(k, p) for k, p in enumerate(items, 1)]
     rows.append(shelf_subtotal(f"Tools, {len(items)} pieces, counted once on their own shelves", items))
     body = f"""<div class="hero tight shell">
@@ -3607,6 +3624,15 @@ __FROM__
     p.classList.toggle('__on',(window.scrollY||document.documentElement.scrollTop)>TH); }
   function q(){ if(!t){ t=true; requestAnimationFrame(run); } }
   addEventListener('scroll',q,{passive:true}); run();
+  /* one way home: a reader who came here from the home page with a role
+     chosen goes back to that role, not to the shelf */
+  try{
+    var r=document.referrer?new URL(document.referrer):null, R=__LENSNAMES__;
+    if(r&&r.origin===location.origin&&/(^|\/)(index\.html)?$/.test(r.pathname)){
+      var l=r.searchParams.get('lens');
+      if(l&&R[l]){ p.href='index.html?lens='+l; p.textContent='\u2190 '+R[l]; }
+    }
+  }catch(e){}
 })();
 /* the trail, for the pages that carry only the pill (the tools) */
 (function(){
@@ -3819,7 +3845,10 @@ def add_return(path, up="index.html", upname="Home", bar=True, p=None):
     before = text
     text = strip_injected(text)
 
-    pill = RETURN_PILL.replace("__UP__", up).replace("__UPNAME__", upname)
+    names = json.dumps({r["id"]: r["label"] for r in LENSES}, ensure_ascii=True,
+                       separators=(",", ":")).replace("<", "\\u003c")
+    pill = (RETURN_PILL.replace("__UP__", up).replace("__UPNAME__", upname)
+            .replace("__LENSNAMES__", names))
     # the bar carries the built_from line where there is a bar; a tool, which
     # carries the pill alone, carries the line at the foot of its document
     pill = pill.replace("__FROM__", "" if bar else piece_from(p).replace('class="__rb-from"', 'id="__rb-from"').replace("<span", "<p").replace("</span>", "</p>"))
@@ -5626,6 +5655,20 @@ def check_site():
                 problems.append(_p("9", f"content/pieces.json: the {r['id']} lens names {sl}, which is not a listed piece"))
         if len(lens_pieces(r)) < LENS_FLAGSHIPS:
             problems.append(_p("9", f"content/pieces.json: the {r['id']} lens names fewer pieces than its flagships"))
+        ev9 = r.get("evidence") or {}
+        if ev9:
+            sl9 = ev9.get("slug") or ""
+            if sl9 not in listed9:
+                problems.append(_p("9", f"content/pieces.json: the {r['id']} lens evidence names {sl9}, which is not a listed piece"))
+            elif ev9.get("anchor"):
+                url9 = next(x["url"] for x in P if x["slug"] == sl9)
+                path9 = os.path.join(OUT, url9)
+                # a listed file that does not exist is reported above; the
+                # anchor cannot be looked for in it, and must not stop the run
+                have9 = (set(re.findall(r'\bid="([^"]+)"', open(path9, encoding="utf-8", errors="ignore").read()))
+                         if os.path.exists(path9) else None)
+                if have9 is not None and ev9["anchor"] not in have9:
+                    problems.append(_p("9", f"content/pieces.json: the {r['id']} lens points at #{ev9['anchor']}, which {url9} does not carry"))
 
     # 10. every character the pages show that Inter could render is in the
     # self-hosted subset. A glyph outside the subset silently falls to the
@@ -7978,6 +8021,99 @@ def check_site():
             t42["wrong"] += 1
             problems.append(_p("42", "%s: carries %d tabs for %d section heads; a tab stands for nothing"
                                      % (f, len(tabs42), len(heads42))))
+
+    # 44. the desk. dollarama-desk.html prints figures read off the
+    # recorded valuation, and carries a script the browser runs over them.
+    # Held here: the model embedded in the page is the one build/desk.py
+    # reads from content/valuation-output.json, cent for cent; the page's
+    # own engine, read back out of the finished page and run under node,
+    # returns every figure desk.parity() computes (every lattice cell, the
+    # two orders of the bridge, the order-independent split, the bounds and
+    # the answer); and the numerals the reader sees in the main element are
+    # exactly the ones a fresh render prints, so none was typed or left
+    # stale. Without node the engine is not run and the check fails, since a
+    # parity check that does not run holds nothing.
+    t44 = T["desk"] = {"cells": 0, "compared": 0, "numerals": 0, "wrong": 0}
+    file44 = "dollarama-desk.html"
+    path44 = os.path.join(OUT, file44)
+    if any(x["url"] == file44 for x in P):
+        look("44", file44)
+
+        def fail44(msg):
+            t44["wrong"] += 1
+            problems.append(_p("44", file44 + ": " + msg))
+
+        text44 = open(path44, encoding="utf-8", errors="ignore").read() if os.path.exists(path44) else ""
+        try:
+            want44 = desk_mod.model()
+        except SystemExit as e44:
+            want44 = None
+            fail44("the recorded valuation cannot be read as a desk: %s" % e44)
+        mm44 = re.search(r'<script type="application/json" id="desk-model">(.*?)</script>', text44, re.S)
+        me44 = re.search(r'<script id="desk-engine">(.*?)</script>', text44, re.S)
+        if not mm44 or not me44:
+            fail44("carries no embedded model or no engine")
+        elif want44 is not None:
+            try:
+                got44 = json.loads(mm44.group(1))
+            except ValueError:
+                got44 = None
+            t44["cells"] = sum(len(r) for r in want44["lattice"])
+            if got44 != json.loads(json.dumps(want44)):
+                fail44("the embedded model is not the one content/valuation-output.json records")
+            node44 = shutil.which("node")
+            if not node44:
+                fail44("node is not on the path, so the engine was not run against the record")
+            else:
+                fd44, tmp44 = tempfile.mkstemp(suffix=".js")
+                with os.fdopen(fd44, "w", encoding="utf-8") as fh:
+                    fh.write(me44.group(1) + "\nprocess.stdout.write(JSON.stringify(DeskEngine.parity("
+                             + json.dumps(want44) + ")));\n")
+                try:
+                    r44 = subprocess.run([node44, tmp44], capture_output=True, text=True, timeout=60)
+                finally:
+                    os.unlink(tmp44)
+                try:
+                    ran44 = json.loads(r44.stdout) if r44.returncode == 0 else None
+                except ValueError:
+                    ran44 = None
+                if ran44 is None:
+                    fail44("the engine did not run: %s" % ((r44.stderr or "").strip().splitlines() or ["no output"])[-1][:120])
+                else:
+                    ref44 = desk_mod.parity(want44)
+                    t44["compared"] = desk_mod.leaves(ref44)
+                    bad44 = []
+
+                    def walk44(a, b, at):
+                        if isinstance(a, dict):
+                            for k in a:
+                                walk44(a[k], (b or {}).get(k) if isinstance(b, dict) else None, at + "." + k)
+                        elif isinstance(a, list):
+                            for i, v in enumerate(a):
+                                walk44(v, b[i] if isinstance(b, list) and i < len(b) else None, "%s[%d]" % (at, i))
+                        elif a != b:
+                            bad44.append("%s: engine %r, record %r" % (at, b, a))
+                    walk44(ref44, ran44, "parity")
+                    if bad44:
+                        fail44("the engine disagrees with the record on %d of %d figures, first %s"
+                               % (len(bad44), t44["compared"], bad44[0]))
+
+            def nums44(t):
+                mt = re.search(r'<main id="main">(.*?)</main>', t, re.S)
+                body = re.sub(r"<(script|style)\b[^>]*>.*?</\1>", " ", mt.group(1) if mt else "", flags=re.S | re.I)
+                return sorted(re.findall(r"\d[\d,]*(?:\.\d+)?", html.unescape(re.sub(r"<[^>]+>", " ", body))))
+            try:
+                fresh44 = nums44(desk_mod.render(want44))
+            except SystemExit as e44:
+                fresh44 = None
+                fail44("a fresh render refuses: %s" % e44)
+            if fresh44 is not None:
+                seen44 = nums44(text44)
+                t44["numerals"] = len(seen44)
+                if seen44 != fresh44:
+                    extra = sorted(set(seen44) - set(fresh44)) or sorted(set(fresh44) - set(seen44))
+                    fail44("prints numerals a fresh render of the record does not (%s); run build/desk.py"
+                           % ", ".join(extra[:4] or ["a count differs"]))
 
     # 33. the editor. admin.html is hand-maintained and the build never
     # writes it. Held here: the file is byte-identical to the bytes this run
