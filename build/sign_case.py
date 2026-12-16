@@ -351,6 +351,10 @@ h1{margin:.35rem 0 0;font-size:clamp(2.3rem,6.4vw,4.6rem);line-height:.95;letter
   background:transparent;border:1px solid var(--edge);border-radius:0;cursor:pointer}
 .papers{margin:2.2rem 0 0;border-top:1px solid var(--rule);padding-top:.4rem}
 .papers summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--ink-2)}
+.papers summary::before{content:"";width:.42em;height:.42em;margin:0 .7em 0 .1em;border:solid currentColor;
+  border-width:0 2px 2px 0;transform:rotate(-45deg);flex:none}
+.papers[open] summary::before{transform:rotate(45deg)}
+.papers summary:hover{color:var(--ink)}
 .papers-two{display:grid;grid-template-columns:minmax(0,1fr);gap:1.4rem;margin-top:.6rem}
 .t{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.95rem}
 .t caption{text-align:left;padding:0 0 .45rem}
