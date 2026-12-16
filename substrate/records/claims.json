@@ -436,6 +436,6 @@
   "status": "current",
   "evaluation": "derived",
   "depends_on": ["claim.heartbeat.signify-gain", "claim.heartbeat.signify-measured"],
-  "uncertainty": "Large is the page's word. This claim treats the printed 12.9-year prediction as the prediction that has to keep holding. It does not invent a second threshold."
+  "uncertainty": "Large is the page's word. This claim uses the printed 12.9-year prediction."
  }
 ]

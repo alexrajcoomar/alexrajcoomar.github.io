@@ -135,12 +135,6 @@ def render(report):
         questions.append("<li><p>%s</p><p class=\"meta\">%s</p></li>" % (
             esc(question["prompt"]), esc(question["why"])))
 
-    synthetic = report["tally"]["synthetic"]
-    if synthetic:
-        fiction = "%d records are synthetic demonstrations, and each is marked synthetic." % synthetic
-    else:
-        fiction = "No record on this page is a synthetic demonstration."
-
     payload = json.dumps({"order": order, "sweeps": sweeps}, separators=(",", ":"), sort_keys=True)
     payload = payload.replace("<", "\\u003c")
 
@@ -211,8 +205,7 @@ def render(report):
 </header>
 <main id="main" class="shell">
 <h1>Substrate</h1>
-<p class="lede">The part of this site a later interface can inherit: the works, the claims, the evidence, and the models that recompute the numbers. The page does not redo the arithmetic. It reads a sweep the models produced when the site was built.</p>
-<p class="meta">%(fiction)s Uncertain items are marked, and the open questions are listed below.</p>
+<p class="lede">The part of this site a later interface can inherit: the works, the claims, the evidence, and the models that recompute the numbers. The page reads a sweep the models produced when the site was built.</p>
 
 <h2>How it grows</h2>
 <p class="lede">Three investigations use one method: state a model, compute what it predicts, and set a measurement beside it. Adding a project adds a spoke. The counts are the graph, not a drawing of a graph.</p>
@@ -328,7 +321,6 @@ def render(report):
 </html>
 """ % {
         "site": SITE,
-        "fiction": fiction,
         "choices": "\n".join(choices),
         "bars": "".join(bars),
         "counts": "".join(counts),

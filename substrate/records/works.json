@@ -9,7 +9,7 @@
   "date": {"value": "2026-08", "precision": "month"},
   "sequence": 1,
   "implementation": "directed",
-  "implementation_note": "Alex directs AI tools and checks what ships. This record does not claim he typed mscore.py by hand.",
+  "implementation_note": "Alex directs AI tools and checks what ships.",
   "personal_contribution": "uncertain",
   "summary": "Five Canadian accounting frauds with completed findings, put back through the Beneish M-Score on the filings that existed before each collapse. Three company-years can be scored. None flags at the standard cut-off. Poseidon cannot be scored because the fraud never produced an annual pair. Livent and Philip Services cannot be scored because the filings were not retrieved."
  },
@@ -23,7 +23,7 @@
   "date": {"value": "2026-08", "precision": "month"},
   "sequence": 2,
   "implementation": "directed",
-  "implementation_note": "Alex directs AI tools and checks what ships. The years identity is re-expressed from the formula the page already plots. This record does not claim he typed that page by hand.",
+  "implementation_note": "Alex directs AI tools and checks what ships. The years identity is re-expressed from the formula the page already plots.",
   "personal_contribution": "uncertain",
   "summary": "Takes a lifetime heart-beat budget literally, computes what SIGNIFY's heart-rate drop would have been worth, and sets that prediction beside the trial, which did not show the benefit."
  },
@@ -37,7 +37,7 @@
   "date": {"value": "2026-09", "precision": "month"},
   "sequence": 3,
   "implementation": "directed",
-  "implementation_note": "Alex directs AI tools and checks what ships. The anchors are computed by build/valuation.py. This record does not claim he typed that module by hand.",
+  "implementation_note": "Alex directs AI tools and checks what ships. The anchors are computed by build/valuation.py.",
   "personal_contribution": "uncertain",
   "summary": "A Dollarama valuation that reconstructs the Canadian tax base and runs capital cost allowance instead of book depreciation. The tax work moves the answer by about two dollars a share. The two readings of the capital programme are left as a fork, not averaged."
  }

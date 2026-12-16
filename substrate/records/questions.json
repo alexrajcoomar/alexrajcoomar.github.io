@@ -45,7 +45,7 @@
   "provenance": "uncertain",
   "work": "work.dollarama-cca",
   "prompt": "The Class 13 note says sensitivity at 5 and 10 years is reported. The published valuation output has the 8-year case and no 5-year or 10-year result. Is the note stale, or should those two cases be added to the valuation page?",
-  "why": "The substrate can run both. It does not pretend the page already shows them."
+  "why": "The published valuation output has the 8-year case only."
  },
  {
   "id": "question.filings-checked",
@@ -68,7 +68,7 @@
   "type": "question",
   "provenance": "uncertain",
   "prompt": "These three models are recorded as directed work: you direct AI tools and check what ships. Where did you write or personally check a step an interviewer will ask about?",
-  "why": "The repository does not show a part typed by hand, and this record will not invent one."
+  "why": "The repository does not show which steps Alex wrote or checked himself."
  },
  {
   "id": "question.beneish-original",

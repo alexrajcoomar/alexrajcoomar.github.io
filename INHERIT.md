@@ -6,9 +6,8 @@ The pages are replaceable. The substrate is not.
 investigations: works, claims, evidence, datasets, models, sources,
 revisions, and the relations among them. A later model may delete
 `site.css`, `site.js`, `atlas.js`, and `build/build_site.py` and rebuild
-the experience from this directory alone. What it must not do is invent a
-figure, silently repair a disagreement, or drop the history of a conclusion
-that changed.
+the experience from this directory alone. Keep the figures, the disagreements,
+and the history of a conclusion that changed.
 
 The current generator already reads the substrate for one page.
 `build/substrate_page.py` compiles the records and writes `substrate.html`.
@@ -23,9 +22,9 @@ a `type`, and a `provenance`:
 
 | Provenance | Meaning |
 |---|---|
-| `own` | Alex's published work. Implementation is marked `directed`: he directs AI tools and checks what ships. The record does not claim he typed the script. |
+| `own` | Alex's published work. Implementation is `directed`: he directs AI tools and checks what ships. |
 | `collaborative` | Team work. Say which part is his. |
-| `synthetic` | A fictional demonstration. Mark it once, in the record and on any page that shows it. |
+| `synthetic` | A fictional demonstration. |
 | `cited` | Taken from a filing, a paper, a statute, or a page that quotes one. |
 | `uncertain` | Not established from the repository. There is a matching item in `substrate/records/questions.json`. |
 
