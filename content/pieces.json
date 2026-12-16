@@ -73,20 +73,25 @@
    {
     "id": "fpa",
     "label": "FP&A",
-    "line": "Turning filings into a model and a decision: valuation, capital structure, and the cost of being wrong.",
+    "line": "Turning filings into a model and a decision: which lever moves a valuation, capital structure, and the cost of being wrong.",
     "skills": [
-     "Valuation built from filings",
+     "Valuation built from filings, and the sensitivity that decides it",
      "Capital structure and financial distress",
      "Capital-cycle and credit analysis"
     ],
     "pieces": [
+     "dollarama-desk",
      "canadian-dcf-cca",
      "the-trillion-dollar-vintage",
      "crucible-run-b",
      "afm274-capital-structure",
      "afm274-financial-distress",
      "global-spending-and-wealth"
-    ]
+    ],
+    "evidence": {
+     "slug": "dollarama-desk",
+     "anchor": "the-dollarama-desk"
+    }
    },
    {
     "id": "data",
@@ -1499,6 +1504,26 @@
    "blurb": "A fictional client's slip envelope and the rows keyed into the return. The two totals agree and the preparer recommends a signature. The reader marks the file Sign, Withhold or Request before any test runs, and only then sees what that mark did: the sum and the sorted amounts both pass, and the slip-by-slip test does not, because one slip was keyed twice and another of the same size was never keyed.",
    "demo": "The mark is kept in the reader's browser and shown back on return. Only the outcome of the mark the reader chose is put on the page.",
    "built_from": "a fictional slip file in content/sign-case.json; every total, test and line effect is computed from those rows by build/sign_case.py, and no client's data is used."
+  },
+  {
+   "slug": "dollarama-desk",
+   "t": "The Dollarama desk",
+   "s": "Which lever moves a valuation: the capital programme or terminal growth",
+   "k": "Tool",
+   "surface": "independent",
+   "c": "",
+   "d": "December 2026",
+   "tags": [
+    "Valuation",
+    "Sensitivity",
+    "Instrument"
+   ],
+   "blurb": "The Dollarama valuation's two published readings, read off the model's own record: four series over every whole growth share of capital spending, the close drawn across them, and the gap between the readings split both ways, then without regard to order. One question asks which lever is worth more, and the record answers it at every point it holds.",
+   "demo": "Move the growth share and read the four recorded values, or pick a lever and see whether the record agrees. The script on the page is run outside the browser on every build and must match the recorded output to the cent.",
+   "featured": false,
+   "pwa": false,
+   "url": "dollarama-desk.html",
+   "built_from": "the recorded output of build/valuation.py for the Dollarama valuation, content/valuation-output.json, read as integer cents; the page is written by build/desk.py, recomputes no cash flow, and was built with AI assistance."
   }
  ]
 }

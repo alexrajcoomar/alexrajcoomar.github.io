@@ -9,9 +9,9 @@
  "summary": {
   "copy": 49,
   "styling": 8,
-  "untouched": 5,
+  "untouched": 6,
   "new": 8,
-  "pieces": 70
+  "pieces": 71
  },
  "pieces": {
   "flagged-in-hindsight": {
@@ -1741,6 +1741,14 @@
   "would-you-sign": {
    "url": "would-you-sign.html",
    "title": "Would you sign?",
+   "class": "untouched",
+   "text_diff": [
+    "(new in this pass: no baseline text)"
+   ]
+  },
+  "dollarama-desk": {
+   "url": "dollarama-desk.html",
+   "title": "The Dollarama desk",
    "class": "untouched",
    "text_diff": [
     "(new in this pass: no baseline text)"
