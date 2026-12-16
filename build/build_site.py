@@ -7869,6 +7869,26 @@ def check_site():
         if actual41.get(selector41, {}).get(property41) != value41:
             fail41("the lineage omits a required visible, measured mark style")
 
+    # 43. the Tax lens case. Every amount on would-you-sign.html is the
+    # arithmetic of the fictional rows in content/sign-case.json: the module
+    # that writes the page renders its region again here, and the page must
+    # be that region byte for byte. A figure edited on the page, or a row
+    # edited in the content without the page being rewritten, is refused.
+    import sign_case
+    t43 = T["signcase"] = {"slips": 0, "rows": 0, "outcomes": 0, "wrong": 0}
+    file43 = sign_case.PAGE
+    look("43", file43)
+    try:
+        f43 = sign_case.facts()
+        t43["slips"], t43["rows"] = len(f43["env"]), len(f43["key"])
+        t43["outcomes"] = len(sign_case._outcomes(f43))
+        why43 = sign_case.stale()
+    except SystemExit as e43:
+        why43 = str(e43)
+    if why43:
+        t43["wrong"] += 1
+        problems.append(_p("43", file43 + ": " + why43))
+
     # 42. the thumb index. Read every generated page back with a parser of
     # its own, never with the emitter's pattern, and hold the index to the
     # page it stands on: a page with three or more section heads carries one
