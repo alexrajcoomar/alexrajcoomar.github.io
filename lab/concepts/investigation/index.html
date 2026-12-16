@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Concept b · The case file · Alex Rajcoomar</title>
+<!-- Concept (b), Phase 1 art direction only. Not linked from the site.
+     Every figure on this page is read at load from the repo's own files:
+       ../../../inputs-as-filed.csv  (the filed inputs and their source document)
+       ../../../mscore-results.csv   (the score, the eight indices, both cut-offs)
+     The words about the outcome are quoted from flagged-in-hindsight.html.
+     Nothing moves while the reader is idle: the only motion follows a press
+     or a drag. No request leaves this origin. -->
+<script>
+(function(){var t=null;try{t=localStorage.getItem('theme');}catch(e){}
+document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');})();
+</script>
+<style>
+@font-face{font-family:"InterV";src:url("../../../InterVariable-sub.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --room:#0b0c0f; --room-2:#121318; --ink:#f3f3f0; --ink-2:#b9bbc1; --ink-3:#8f929a;
+  --rule:#26282d; --edge:#6f727b; --accent:#8fb6ee;
+  --sheet:#f4f1e8; --sheet-ink:#16150f; --sheet-ink-2:#55524a; --sheet-rule:#d6d1c4;
+  --mark:#8a6d1f; --mark-bg:rgba(219,171,93,.28);
+  --red:#ff8a80; --red-ink:#b3261e; --ok:#7fd1b0;
+  --lamp:radial-gradient(55% 60% at 68% 42%, rgba(244,241,232,.075), rgba(244,241,232,0) 70%);
+  --shadow:0 30px 80px rgba(0,0,0,.55), 0 2px 0 rgba(0,0,0,.4);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+:root[data-theme="light"]{
+  --room:#ebe7dc; --room-2:#e2ddd0; --ink:#16150f; --ink-2:#4a473f; --ink-3:#5e5b52;
+  --rule:#cbc5b6; --edge:#8a847c; --accent:#14509b;
+  --sheet:#fffdf8; --sheet-ink:#16150f; --sheet-ink-2:#55524a; --sheet-rule:#ddd9cf;
+  --red:#b3261e; --ok:#1d6b50;
+  --lamp:radial-gradient(55% 60% at 68% 42%, rgba(255,255,255,.7), rgba(255,255,255,0) 70%);
+  --shadow:0 24px 60px rgba(60,50,30,.22), 0 1px 0 rgba(60,50,30,.15);
+}
+*{box-sizing:border-box}
+html{background:var(--room);color:var(--ink);font:16px/1.5 InterV,Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--lamp),var(--room)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.sheet :focus-visible{outline-color:#14509b}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.frame{max-width:1320px;margin:0 auto;padding:0 clamp(16px,4vw,56px)}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:22px 0 0}
+.slate{font:600 .72rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.slate b{color:var(--ink);font-weight:600}
+.theme{font:600 .72rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;background:none;color:var(--ink-2);
+  border:1px solid var(--edge);padding:.55rem .7rem;cursor:pointer;min-height:36px}
+.theme:hover{color:var(--ink)}
+
+.scene{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,88px);
+  align-items:start;padding:clamp(28px,6vh,64px) 0 48px}
+
+/* ---- the credit: who is telling this ---- */
+.credit h1{font-size:clamp(1.05rem,1.4vw,1.2rem);font-weight:600;letter-spacing:-.01em;margin:0 0 1.1rem;color:var(--ink)}
+.credit .line{font-size:clamp(2.3rem,4.6vw,4.1rem);font-weight:660;letter-spacing:-.035em;line-height:1;margin:0 0 1.4rem;text-wrap:balance}
+.credit .line em{font-style:normal;color:var(--accent)}
+.avail{display:flex;gap:.6rem;align-items:baseline;margin:0 0 2.4rem;color:var(--ink-2);font-size:.98rem}
+.avail::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none;transform:translateY(-1px)}
+.brief{color:var(--ink-2);max-width:30rem;margin:0 0 2rem;font-size:1.02rem}
+.brief b{color:var(--ink);font-weight:600}
+nav.ways{border-top:1px solid var(--rule)}
+nav.ways a{display:grid;grid-template-columns:2.2rem 1fr auto;align-items:baseline;gap:.4rem;padding:.85rem 0;
+  border-bottom:1px solid var(--rule);text-decoration:none}
+nav.ways a .n{font:500 .72rem var(--mono);color:var(--ink-3)}
+nav.ways a .t{font-weight:600}
+nav.ways a .s{display:block;font-weight:400;color:var(--ink-3);font-size:.86rem}
+nav.ways a .ar{color:var(--ink-3);transition:transform .2s}
+nav.ways a:hover .t{color:var(--accent)} nav.ways a:hover .ar{transform:translateX(3px);color:var(--accent)}
+
+/* ---- the case ---- */
+.dateline{font:600 .74rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin:0 0 .7rem;display:flex;gap:.8rem;flex-wrap:wrap}
+.dateline .cut{color:var(--ink)}
+.when{font-size:clamp(2.2rem,5.4vw,4.6rem);font-weight:680;letter-spacing:-.04em;line-height:.95;margin:0 0 .9rem}
+.setup{color:var(--ink-2);margin:0 0 1.6rem;max-width:36rem}
+.sheet{background:var(--sheet);color:var(--sheet-ink);box-shadow:var(--shadow);padding:clamp(16px,2.4vw,30px) clamp(16px,2.6vw,34px) clamp(14px,2vw,24px);
+  transform:rotate(-.6deg);position:relative}
+.sheet .src{font:600 .66rem/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--sheet-ink-2);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.sheet h2{font-size:clamp(1.02rem,1.6vw,1.3rem);font-weight:650;letter-spacing:-.015em;line-height:1.2;margin:.6rem 0 .9rem;max-width:30rem}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:.42rem 0;border-top:1px solid var(--sheet-rule);text-align:right;font:500 .9rem/1.2 var(--mono)}
+th{font:600 .64rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--sheet-ink-2);border-top:0}
+td:first-child,th:first-child{text-align:left;font-family:inherit;font-weight:500}
+tr.hl td{background:linear-gradient(transparent 18%,var(--mark-bg) 18%,var(--mark-bg) 82%,transparent 82%)}
+td.g{color:var(--sheet-ink-2);width:5.4rem}
+th+th,td+td{padding-left:.9rem}
+.call{margin-top:1.5rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.call p{margin:0 1rem 0 0;font-weight:600;flex:1 1 12rem}
+.call p span{display:block;font-weight:400;color:var(--ink-3);font-size:.88rem}
+.call button{font:650 1rem/1 InterV,system-ui,sans-serif;padding:1rem 1.3rem;min-height:48px;cursor:pointer;border:1.5px solid var(--ink);background:none;color:var(--ink);letter-spacing:-.005em}
+.call button.flag{background:var(--ink);color:var(--room)}
+.call button:hover{border-color:var(--accent)}
+.call button[aria-pressed="true"]{outline:2px solid var(--accent);outline-offset:3px}
+.call button:disabled{cursor:default;opacity:.45}
+.call button[aria-pressed="true"]:disabled{opacity:1}
+
+/* ---- the reveal ---- */
+.reveal{margin-top:1.6rem;border-top:1px solid var(--rule);padding-top:1.2rem}
+.reveal[hidden]{display:none}
+.reveal>*{opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease}
+.reveal.on>*{opacity:1;transform:none}
+.reveal.on>*:nth-child(2){transition-delay:.35s} .reveal.on>*:nth-child(3){transition-delay:.7s} .reveal.on>*:nth-child(4){transition-delay:1.05s}
+.verdict{font-size:clamp(1.25rem,2vw,1.6rem);font-weight:650;letter-spacing:-.02em;line-height:1.2;margin:0 0 .5rem}
+.why{color:var(--ink-2);margin:0 0 1rem;max-width:40rem}
+.track{position:relative;height:74px;margin:.4rem 0 .2rem;touch-action:none}
+.track svg{width:100%;height:100%;overflow:visible;display:block}
+.track input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.track input:focus-visible + svg .yours{stroke-width:3}
+.hind{font-size:.95rem;margin:.2rem 0 .8rem;color:var(--ink-2);min-height:2.6em}
+.hind.red{color:var(--red);font-weight:600}
+.after{font-size:.95rem;color:var(--ink-2);margin:0;max-width:40rem}
+.after cite{font-style:normal;font-family:var(--mono);font-size:.8rem;color:var(--ink-3)}
+@media (prefers-reduced-motion:reduce){.reveal>*,nav.ways a .ar{transition:none}}
+
+@media (max-width:900px){
+  .scene{grid-template-columns:1fr;gap:28px;padding-top:22px}
+  .credit .line{margin-bottom:.9rem}
+  .avail{margin-bottom:0}
+  .brief{display:none}
+  .case{order:2} .credit{order:1} nav.ways{order:3}
+  .credit nav.ways{display:none}
+  .ways-m{display:block}
+}
+.ways-m{display:none}
+@media (max-width:480px){
+  .sheet{transform:none;margin:0 -4px}
+  td.g,th.g{display:none} th,td{font-size:.82rem}
+  .call button{flex:1 1 40%}
+  .slate .hide-s{display:none}
+}
+</style>
+</head>
+<body>
+<div class="frame">
+<header class="top">
+  <p class="slate"><b>Case 01</b><span class="hide-s"> · Sino-Forest Corporation</span></p>
+  <button class="theme" id="theme" type="button" aria-label="Switch theme">Light</button>
+</header>
+
+<main class="scene" id="main">
+  <section class="credit" aria-label="Who this is">
+    <h1>Alex Rajcoomar</h1>
+    <p class="line">I make arguments you can <em>audit</em>.</p>
+    <p class="avail">Available for a Winter 2027 co-op, January to April. Audit, tax, FP&amp;A, data or consulting.</p>
+    <p class="brief">Here is one. You have the last filing Sino-Forest made before anything was publicly wrong. <b>Make the call before you see what happened.</b></p>
+    <nav class="ways" aria-label="Where to go next">
+      <a href="../../../flagged-in-hindsight.html" data-case><span class="n">01</span><span class="t">Open the whole case file<span class="s">Flagged in Hindsight · five Canadian frauds, screened ex ante</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="../../../library.html"><span class="n">02</span><span class="t">See all the work<span class="s">Every piece, by role</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="../../../resume.html"><span class="n">03</span><span class="t">Resume<span class="s">Education, experience, contact</span></span><span class="ar" aria-hidden="true">→</span></a>
+    </nav>
+  </section>
+
+  <section class="case" aria-labelledby="when">
+    <p class="dateline"><span class="cut">Before the outcome</span><span data-f="srcdoc">News release</span></p>
+    <h2 class="when" id="when" data-f="date">15 March 2011</h2>
+    <p class="setup">Sino-Forest reports its 2010 year. Nothing is publicly wrong. Read the four lines an auditor would read first.</p>
+
+    <article class="sheet" aria-label="Extract from the filing">
+      <div class="src"><span>Sino-Forest Corporation</span><span data-f="unit">US$ thousands · Canadian GAAP</span></div>
+      <h2>“Reports Double-Digit Growth in Fourth Quarter &amp; Annual 2010 Results”</h2>
+      <table>
+        <thead><tr><th scope="col">Line</th><th scope="col">FY2010</th><th scope="col" class="g">FY2009</th><th scope="col">Change</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </article>
+
+    <div class="call" role="group" aria-labelledby="callq">
+      <p id="callq">Your call on this filing<span>One press. You cannot take it back.</span></p>
+      <button type="button" class="flag" data-call="flag" aria-pressed="false">Flag it</button>
+      <button type="button" data-call="clear" aria-pressed="false">Sign off</button>
+    </div>
+
+    <div class="reveal" id="reveal" hidden aria-live="polite">
+      <p class="verdict" id="verdict"></p>
+      <p class="why" id="why"></p>
+      <div>
+        <div class="track">
+          <input id="cut" type="range" min="-4" max="-1" step="0.01" value="-1.78" aria-label="Cut-off. A score above the line is flagged.">
+          <svg id="trk" aria-hidden="true"></svg>
+        </div>
+        <p class="hind" id="hind">Drag the line. A score to the right of it is flagged.</p>
+      </div>
+      <p class="after" id="after">Then trading was halted. In 2017 the Ontario tribunal found plantation rights certificates that had never been issued, suppliers under undisclosed control, and set-off letters “orchestrated by Sino-Forest” and shown to the auditors as independent confirmations. <cite>2017 ONSEC 27 ¶66–73</cite></p>
+    </div>
+  </section>
+
+  <nav class="ways ways-m" aria-label="Where to go next (small screens)"></nav>
+</main>
+</div>
+
+<script>
+(function(){
+"use strict";
+var root=document.documentElement, tb=document.getElementById('theme');
+function syncTheme(){tb.textContent=root.getAttribute('data-theme')==='light'?'Dark':'Light';}
+syncTheme();
+tb.addEventListener('click',function(){var n=root.getAttribute('data-theme')==='light'?'dark':'light';
+  root.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(e){}syncTheme();});
+
+/* small screens: the three ways follow the case instead of preceding it */
+var wm=document.querySelector('.ways-m'), w=document.querySelector('.credit nav.ways');
+wm.innerHTML=w.innerHTML;
+
+function csv(t){return t.trim().split(/\r?\n/).map(function(l){return l.split(',');});}
+function num(s){return parseFloat(s);}
+function fmt(n){return n.toLocaleString('en-CA');}
+function sgn(n,d){return (n<0?'−':'')+Math.abs(n).toFixed(d);}
+function pct(a,b){var p=Math.round((a/b-1)*100);return (p<0?'−':'+')+Math.abs(p)+'%';}
+
+var D={};
+Promise.all(['../../../inputs-as-filed.csv','../../../mscore-results.csv'].map(function(u){return fetch(u).then(function(r){return r.text();});}))
+.then(function(t){
+  var inp=csv(t[0]), res=csv(t[1]);
+  var lines={};
+  inp.slice(1).forEach(function(r){if(r[0]==='Sino-Forest'&&r[1]==='FY2010 vs FY2009')lines[r[3]]={a:num(r[4]),b:num(r[5]),src:r[6]};});
+  var hdr=res[0], row=res.filter(function(r){return r[0]==='Sino-Forest'&&r[1]==='FY2010';})[0];
+  var cuts=hdr.filter(function(h){return h.indexOf('flag_at_')===0;}).map(function(h){return num(h.slice(8));});
+  D={lines:lines,m:num(row[hdr.indexOf('M_score')]),dsri:num(row[hdr.indexOf('DSRI')]),sgi:num(row[hdr.indexOf('SGI')]),
+     tata:num(row[hdr.indexOf('TATA')]),std:Math.max.apply(null,cuts),loose:Math.min.apply(null,cuts),
+     flags:cuts.map(function(c){return row[hdr.indexOf('flag_at_'+(c<0?'-':'')+Math.abs(c).toFixed(2))];})};
+  var src=lines['Revenue'].src; // "News release 15 Mar 2011"
+  var dm=src.match(/(\d{1,2}) (\w{3}) (\d{4})/), MON={Jan:'January',Feb:'February',Mar:'March',Apr:'April',May:'May',Jun:'June',Jul:'July',Aug:'August',Sep:'September',Oct:'October',Nov:'November',Dec:'December'};
+  document.querySelector('[data-f=date]').textContent=dm[1]+' '+MON[dm[2]]+' '+dm[3];
+  document.querySelector('[data-f=srcdoc]').textContent=src.replace(/ \d.*$/,'');
+  var pick=[['Revenue','Revenue'],['Accounts receivable','Accounts receivable'],['Net income','Net income'],['Cash from operating activities','Cash from operations']];
+  document.getElementById('rows').innerHTML=pick.map(function(p){var l=lines[p[0]];
+    return '<tr'+(p[0]==='Accounts receivable'?' class="hl"':'')+'><td>'+p[1]+'</td><td>'+fmt(l.a)+'</td><td class="g">'+fmt(l.b)+'</td><td>'+pct(l.a,l.b)+'</td></tr>';}).join('');
+  document.getElementById('cut').value=D.std;
+})
+.catch(function(){document.getElementById('rows').innerHTML='<tr><td colspan="4">The filed figures could not be read from the repo’s data files.</td></tr>';
+  Array.prototype.forEach.call(document.querySelectorAll('[data-call]'),function(b){b.disabled=true;});});
+
+/* ---- the score track ---- */
+var X0=-4,X1=-1,svgNS='http://www.w3.org/2000/svg',trk=document.getElementById('trk'),cut=document.getElementById('cut'),hind=document.getElementById('hind');
+var TW=600;function sx(v){return 6+(v-X0)/(X1-X0)*(TW-12);}
+function el(t,a,txt){var n=document.createElementNS(svgNS,t);for(var k in a)n.setAttribute(k,a[k]);if(txt!=null)n.textContent=txt;trk.appendChild(n);return n;}
+var moved=false;
+function draw(){
+  var c=num(cut.value), flagged=D.m>c, red=moved&&flagged&&Math.abs(c-D.std)>0.004;
+  while(trk.firstChild)trk.removeChild(trk.firstChild);
+  TW=trk.clientWidth||600;trk.setAttribute('viewBox','0 0 '+TW+' 74');
+  var ink=getComputedStyle(root).getPropertyValue('--ink').trim(), ink3=getComputedStyle(root).getPropertyValue('--ink-3').trim(),
+      rd=getComputedStyle(root).getPropertyValue('--red').trim(), ac=getComputedStyle(root).getPropertyValue('--accent').trim();
+  el('rect',{x:sx(c),y:30,width:TW-sx(c),height:14,fill:red?rd:ac,opacity:.16});
+  el('line',{x1:sx(X0),x2:sx(X1),y1:37,y2:37,stroke:ink3,'stroke-width':1});
+  [-4,-3,-2,-1].forEach(function(v){el('line',{x1:sx(v),x2:sx(v),y1:33,y2:41,stroke:ink3});
+    if(Math.abs(sx(v)-sx(D.m))>34)el('text',{x:sx(v),y:66,'text-anchor':v===-4?'start':v===-1?'end':'middle','font-size':11,fill:ink3,'font-family':'ui-monospace,monospace'},sgn(v,0));});
+  el('line',{x1:sx(D.std),x2:sx(D.std),y1:24,y2:50,stroke:ink3,'stroke-dasharray':'2 3'});
+  el('line',{class:'yours',x1:sx(c),x2:sx(c),y1:18,y2:56,stroke:red?rd:ink,'stroke-width':2});
+  el('text',{x:sx(c)+(sx(c)>TW-90?-5:5),'text-anchor':sx(c)>TW-90?'end':'start',y:14,'font-size':11,fill:red?rd:ink,'font-family':'ui-monospace,monospace'},'line '+sgn(c,2));
+  el('circle',{cx:sx(D.m),cy:37,r:6,fill:ac});
+  el('text',{x:sx(D.m),y:58,'text-anchor':'middle','font-size':11,'font-weight':600,fill:ac,'font-family':'ui-monospace,monospace'},sgn(D.m,2));
+  cut.setAttribute('aria-valuetext','Cut-off '+sgn(c,2)+(flagged?', Sino-Forest flagged':', Sino-Forest clears'));
+  if(!moved){hind.className='hind';hind.textContent='Drag the line. A score to the right of it is flagged.';}
+  else if(red){hind.className='hind red';hind.textContent='You moved the line to '+sgn(c,2)+' after seeing the answer, and now it catches Sino-Forest. That is the hindsight move: the same line has to hold for every company you screen, before you know which one failed.';}
+  else if(flagged){hind.className='hind';hind.textContent='At the standard line it would flag. Nothing to see.';}
+  else{hind.className='hind';hind.textContent='At '+sgn(c,2)+' the screen still clears it.';}
+  var a=document.querySelector('[data-case]');a.href='../../../flagged-in-hindsight.html?cutoff='+c.toFixed(2);
+}
+cut.addEventListener('input',function(){moved=true;draw();});
+addEventListener('resize',function(){if(D.lines&&!document.getElementById('reveal').hidden)draw();});
+
+/* ---- the call ---- */
+Array.prototype.forEach.call(document.querySelectorAll('[data-call]'),function(b){
+  b.addEventListener('click',function(){
+    if(!D.lines)return;
+    var call=b.getAttribute('data-call');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-call]'),function(o){o.disabled=true;o.setAttribute('aria-pressed',o===b?'true':'false');});
+    var screenFlag=D.m>D.std, ar=D.lines['Accounts receivable'], rv=D.lines['Revenue'];
+    var v=document.getElementById('verdict'), why=document.getElementById('why');
+    if(call==='flag'){v.textContent=screenFlag?'You flagged it, and so did the screen.':'You flagged it. The standard screen signed off.';}
+    else{v.textContent=screenFlag?'You signed off. The screen flagged it.':'You signed off, and so did the standard screen.';}
+    why.textContent='The Beneish M-score on this filing is '+sgn(D.m,2)+', just under the '+sgn(D.std,2)+' line. Receivables '+pct(ar.a,ar.b)+' on revenue '+pct(rv.a,rv.b)+' pushed it up; cash from operations above net income held it down, because the timber purchases were capitalised.';
+    var r=document.getElementById('reveal');r.hidden=false;draw();
+    requestAnimationFrame(function(){requestAnimationFrame(function(){r.classList.add('on');});});
+    v.setAttribute('tabindex','-1');v.focus({preventScroll:true});
+    if(r.getBoundingClientRect().top>innerHeight*.7)r.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  });
+});
+new MutationObserver(function(){if(D.lines&&!document.getElementById('reveal').hidden)draw();}).observe(root,{attributes:true,attributeFilter:['data-theme']});
+})();
+</script>
+</body>
+</html>
