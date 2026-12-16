@@ -17,11 +17,11 @@
   var fraction = document.getElementById("fraction");
   var status = document.getElementById("status");
   var staff = document.getElementById("staff");
-  var pairBtn = document.getElementById("pair");
   var expN = document.getElementById("lev-exp-n");
   var expL = document.getElementById("lev-exp-l");
-  var expLever = document.getElementById("lev-exp");
+  var expBar = document.getElementById("lev-exp-bar");
   if (!range || !hair || !num || !status || !staff) return;
+  var instrument = staff.parentNode;
 
   var top = data.scale.top;
   var bot = data.scale.bottom;
@@ -44,6 +44,9 @@
     }
     return false;
   }
+  function isStandard(c) {
+    return near(c, published[0]);
+  }
   function above(c) {
     var out = [];
     for (var i = 0; i < data.scores.length; i++) {
@@ -55,12 +58,15 @@
   function render(c) {
     var y = yOf(c);
     hair.style.top = (y * 100) + "%";
-    hair.classList.toggle("is-open", !isPublished(c));
+    var standard = isStandard(c);
+    var choice = !standard;
+    hair.classList.toggle("is-choice", choice);
+    if (instrument) instrument.classList.toggle("is-choice", choice);
     if (hairLab) hairLab.textContent = fmt(c);
 
     var over = above(c);
     num.textContent = String(over.length);
-    fraction.classList.toggle("is-flag", over.length > 0);
+    fraction.classList.toggle("is-choice", choice && over.length > 0);
 
     var dots = staff.querySelectorAll(".dot");
     for (var i = 0; i < dots.length; i++) {
@@ -78,15 +84,17 @@
       var on = km > c;
       items[k].classList.toggle("is-over", on);
       var st = items[k].querySelector(".st");
-      if (st) st.textContent = on ? "Above the line" : "Below the line";
+      if (st) st.textContent = on ? "Above the line you set" : "Below the line";
     }
 
     var names = [];
     for (var n = 0; n < over.length; n++) names.push(over[n].name);
     var who = names.length ? names.join(", ") + ". " : "";
-    var pub = isPublished(c)
-      ? "This is a published cutoff."
-      : "This cutoff is not published. The record below does not move.";
+    var pub = standard
+      ? "This is the standard cutoff. Nothing is marked, because the screen did not flag."
+      : (isPublished(c)
+        ? "This is the other published cutoff. Red and dashed means you left the standard line. It is not a second finding. The record below does not move."
+        : "This cutoff is not published. Red and dashed means you set the line. The record below does not move.");
     var sentence = over.length + " of " + data.scores.length +
       " above the line at " + fmt(c) + ". " + who + pub;
     status.textContent = sentence;
@@ -103,8 +111,7 @@
     var u = new URL(location.href);
     u.searchParams.set("cut", Number(range.value).toFixed(2));
     u.searchParams.set("hold", hold);
-    if (document.documentElement.classList.contains("is-aligned")) u.searchParams.set("align", "1");
-    else u.searchParams.delete("align");
+    u.searchParams.delete("align");
     try { history.replaceState(null, "", u.pathname + u.search + u.hash); }
     catch (e) {}
   }
@@ -160,10 +167,10 @@
   function applyHold(which) {
     hold = which === "3" ? "3" : "2";
     var row = data.levers[hold];
-    if (!row || !expN || !expL || !expLever) return;
+    if (!row || !expN || !expL || !expBar) return;
     expN.textContent = row.figure;
     expL.textContent = row.label;
-    expLever.style.setProperty("--share", String(row.share));
+    expBar.style.setProperty("--share", String(row.share));
     var cells = document.querySelectorAll("[data-hold]");
     for (var i = 0; i < cells.length; i++) {
       var h = cells[i].getAttribute("data-hold");
@@ -179,15 +186,6 @@
   for (var h = 0; h < holdBtns.length; h++) {
     holdBtns[h].addEventListener("click", function () {
       applyHold(this.getAttribute("data-hold-btn"));
-      commit();
-    });
-  }
-
-  if (pairBtn) {
-    pairBtn.addEventListener("click", function () {
-      var on = document.documentElement.classList.toggle("is-aligned");
-      pairBtn.setAttribute("aria-pressed", on ? "true" : "false");
-      pairBtn.textContent = on ? "Show the two registers" : "Pair by source ID";
       commit();
     });
   }
@@ -218,11 +216,6 @@
   if (params) {
     var holdQ = params.get("hold");
     if (holdQ === "3" || holdQ === "2") applyHold(holdQ);
-    if (params.get("align") === "1" && pairBtn) {
-      document.documentElement.classList.add("is-aligned");
-      pairBtn.setAttribute("aria-pressed", "true");
-      pairBtn.textContent = "Show the two registers";
-    }
     var cutQ = parseFloat(params.get("cut"));
     if (!isNaN(cutQ)) setCut(cutQ, false);
     else render(Number(range.value));

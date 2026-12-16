@@ -28,9 +28,6 @@ COEF = [
     ("LVGI", -0.327, "leverage"),
     ("TATA", 4.679, "accruals"),
 ]
-# Slips and books for plate 04. Fictional, planted, not a client file.
-SLIPS = [("X01", 450), ("X02", 800), ("X03", 450), ("X04", 750)]
-BOOKS = [("X01", 450), ("X01", 450), ("X02", 800), ("X04", 750)]
 QUARTERS = [
     ("Q1", "9 May", 52.129, 83.018),
     ("Q2", "8 August", 54.875, 118.641),
@@ -218,16 +215,6 @@ def compute():
     if abs(exp["growth_capex_share"] - 59.3488) > 1e-4:
         raise SystemExit("expansion share drifted")
 
-    slip_sum = sum(a for _, a in SLIPS)
-    book_sum = sum(a for _, a in BOOKS)
-    if slip_sum != book_sum or slip_sum != 2450:
-        raise SystemExit("fictional registers no longer sum to the same total")
-    from collections import Counter
-    extra_books = Counter(BOOKS) - Counter(SLIPS)
-    extra_slips = Counter(SLIPS) - Counter(BOOKS)
-    if extra_books != Counter({("X01", 450): 1}) or extra_slips != Counter({("X03", 450): 1}):
-        raise SystemExit("the planted difference is no longer one duplicate and one missing slip")
-
     pieces = json.load(open(os.path.join(ROOT, "content", "pieces.json"), encoding="utf-8"))
     site = pieces["site"]
     if plain_headline(site.get("headline")) != "I make arguments you can audit.":
@@ -285,7 +272,6 @@ def compute():
             "terminal_maintenance": maint["terminal_share_of_enterprise_value"],
             "validation_percent": val["validation"]["difference_percent"],
         },
-        "registers": {"slips": SLIPS, "books": BOOKS, "total": slip_sum},
         "who": who,
         "levers": {
             "2": {
@@ -367,12 +353,6 @@ def render(data, colours, css_v, js_v):
         for q in data["quarters"]
     )
 
-    def reg_rows(pairs):
-        body = []
-        for src, amt in pairs:
-            body.append(f"<tr><td>{esc(src)}</td><td>{amt:,}</td></tr>")
-        return "\n".join(body)
-
     js_data = {
         "scale": data["scale"],
         "cutoffs": data["cutoffs"],
@@ -420,7 +400,6 @@ def render(data, colours, css_v, js_v):
     <a href="#cutoff">01 Cutoff</a>
     <a href="#lever">02 Lever</a>
     <a href="#unfiled">03 Unfiled</a>
-    <a href="#totals">04 Totals</a>
   </nav>
   <div class="tools">
     <a href="../../resume.html">Resume</a>
@@ -468,7 +447,7 @@ def render(data, colours, css_v, js_v):
           <button type="button" class="choice" data-cut="{CUTS[1]}" aria-pressed="false">{MINUS}2.22 permissive</button>
         </div>
       </div>
-      <p class="legend">Filled square, above the line. Open square, below it. Solid rule, a published cutoff. Dashed rule, a cutoff you set. Drag the axis, or use the control. The record paragraph does not change.</p>
+      <p class="legend">At {MINUS}1.78 the rule is solid and nothing is red: the screen did not flag. Leave that line, including for the other published cutoff, and the rule turns dashed and red. An open red square is a score you placed above the line you set. It is not a finding the screen produced. The record paragraph does not change.</p>
       <ul class="scorelist">
         {list_items}
         <li><span class="nm">Poseidon 2012</span><span class="mv">no score</span><span class="st"><a href="#unfiled">No annual filing</a></span></li>
@@ -489,15 +468,17 @@ def render(data, colours, css_v, js_v):
   <p class="kicker">02 &nbsp; The larger lever</p>
   <h2>The $62.02 is not one assumption.</h2>
   <p class="record">Dollarama, per share. The expansion anchor is ${money(v['expansion'])} and the maintenance anchor is ${money(v['maintenance'])}. The difference is ${money(v['spread'])}. The two cases change both terminal growth and how much of the capital programme is treated as expansion. Holding one lever still shows which difference is larger.</p>
-  <div class="lockup" aria-hidden="true">
-    <p class="lever" id="lev-exp" style="--share:{data['levers']['2']['share']}">
-      <span class="lv"><small>$</small><span id="lev-exp-n">{data['levers']['2']['figure']}</span></span>
+  <div class="lockup">
+    <div class="lever" id="lev-exp">
+      <p class="lv"><small>$</small><span id="lev-exp-n">{data['levers']['2']['figure']}</span></p>
+      <span class="measure" aria-hidden="true"><i id="lev-exp-bar" style="--share:{data['levers']['2']['share']}"></i></span>
       <span class="ll" id="lev-exp-l">{esc(data['levers']['2']['label'])}</span>
-    </p>
-    <p class="lever" style="--share:1">
-      <span class="lv"><small>$</small>{money(v['growth_59'])}</span>
+    </div>
+    <div class="lever">
+      <p class="lv"><small>$</small>{money(v['growth_59'])}</p>
+      <span class="measure" aria-hidden="true"><i style="--share:1"></i></span>
       <span class="ll">Terminal growth, 2% to 3%. Expansion held at 59%.</span>
-    </p>
+    </div>
   </div>
   <div class="controls js-only">
     <div class="choices" role="group" aria-label="Which growth rate is held fixed">
@@ -505,7 +486,7 @@ def render(data, colours, css_v, js_v):
       <button type="button" class="choice" data-hold-btn="3" aria-pressed="false">Hold growth at 3%</button>
     </div>
   </div>
-  <p class="legend">Type size is the per-share effect. The growth switch is the same number in both readings. The expansion effect is the number that moves, and it stays smaller. Held at 3%, expansion from 0% to 59% is ${money(v['expansion_3'])} against the same ${money(v['growth_59'])}.</p>
+  <p class="legend">Both figures are the same size, so both can be read. The rule under each one is the effect. The growth switch does not change when the other rate is held. The expansion effect does, and its rule stays shorter. Held at 3%, that effect is ${money(v['expansion_3'])} against the same ${money(v['growth_59'])}.</p>
   <table class="grid-table">
     <caption class="source">Lattice cells with the tax shield on capital cost allowance. The recorded expansion case, growth share {v['exact_share']}%, is ${money(v['expansion'])}, not the 59% cell at ${money(v['lattice_59_high'])}.</caption>
     <thead><tr><th scope="col">Expansion share</th><th scope="col">Growth 2%</th><th scope="col">Growth 3%</th><th scope="col">Growth switch</th></tr></thead>
@@ -522,7 +503,7 @@ def render(data, colours, css_v, js_v):
     <span class="ruler-end a">${money(v['maintenance'])} maintenance</span>
     <span class="ruler-end b">${money(v['expansion'])} expansion</span>
   </div>
-  <p class="record">The close of ${money(v['close'])} sits between the anchors, nearer the expansion case. It does not say which lever the price is paying for. At 100% expansion the lattice reads ${money(v['r100']['low'])} and ${money(v['r100']['high'])}. Substituting book depreciation for capital cost allowance moves the anchor cases by ${money(v['cca_maintenance'])} and ${money(v['cca_expansion'])} a share. Those deltas are not on the type scale: at the size of the growth figure they would be too small to read, which is the comparison.</p>
+  <p class="record">The close of ${money(v['close'])} sits between the anchors, nearer the expansion case. It does not say which lever the price is paying for. At 100% expansion the lattice reads ${money(v['r100']['low'])} and ${money(v['r100']['high'])}. Substituting book depreciation for capital cost allowance moves the anchor cases by ${money(v['cca_maintenance'])} and ${money(v['cca_expansion'])} a share. Those deltas are not drawn. Against ${money(v['growth_59'])} the rule would be a few pixels, so the comparison is stated here.</p>
   <p class="source">Read from <code>content/valuation-output.json</code>. This plate does not re-run the model. In the expansion case, terminal value is {v['terminal_expansion']:.1f}% of enterprise value; in the maintenance case, {v['terminal_maintenance']:.1f}%. The recorded current-tax check is {abs(v['validation_percent']):.2f}% below the disclosed tax on the Canadian base. The issuer does not disclose the pools. The reconstruction is the subject of <a href="../../canadian-dcf-cca.html">the tax base nobody discloses</a>.</p>
 </section>
 """)
@@ -540,61 +521,20 @@ def render(data, colours, css_v, js_v):
   <p class="source">Days computed here from the quarterly figures in Flagged in Hindsight, which cites Re MacKenzie, 2016 ABASC 161, paragraph 20. The filings are 9 May, 8 August and 14 November 2012. {esc(q_note)}. On 14 February 2013 the company said about $95 million to $106 million of the $148.1 million nine-month revenue should not have been recorded. That sentence is not in the November filing. The essay separates it from the 2016 settlement.</p>
 </section>
 """)
-    parts.append(f"""<section class="plate" id="totals">
-  <p class="fiction">Fictional. North Slip is not a client, not Taxwide, and not a filing. The rows were written by the generator in this folder so a sum can match while the set does not.</p>
-  <p class="kicker">04 &nbsp; The totals that match</p>
-  <h2>Two registers, one total, not one set.</h2>
-  <div class="sums">
-    <p class="sum"><span>Slips issued</span><b>2,450</b><span>four sources</span></p>
-    <p class="sum"><span>On the books</span><b>2,450</b><span>four rows</span></p>
-  </div>
-  <p class="record">A sum-only review sees two equal totals and would sign. X01 appears twice on the books and X03 is missing. Both amounts are 450. Replacing the extra X01 with X03 restores one row per source and changes neither total.</p>
-  <div class="view-sum">
-    <table class="reg">
-      <caption>Each register in the order it was written.</caption>
-      <thead><tr><th scope="col">Slips</th><th scope="col">Amount</th><th scope="col">Books</th><th scope="col">Amount</th></tr></thead>
-      <tbody>
-        <tr><td>X01</td><td>450</td><td>X01</td><td>450</td></tr>
-        <tr><td>X02</td><td>800</td><td>X01</td><td>450</td></tr>
-        <tr><td>X03</td><td>450</td><td>X02</td><td>800</td></tr>
-        <tr><td>X04</td><td>750</td><td>X04</td><td>750</td></tr>
-      </tbody>
-      <tfoot><tr><th scope="row">Total</th><td>2,450</td><th scope="row">Total</th><td>2,450</td></tr></tfoot>
-    </table>
-  </div>
-  <div class="view-align">
-    <table class="reg">
-      <caption>Paired by source ID. The two unmatched rows are the same amount with opposite errors.</caption>
-      <thead><tr><th scope="col">Source</th><th scope="col">Slips</th><th scope="col">Books</th><th scope="col">Reading</th></tr></thead>
-      <tbody>
-        <tr><td>X03</td><td>450</td><td class="gap">absent</td><td>On the slips, not on the books</td></tr>
-        <tr><td>X01</td><td class="gap">absent</td><td><span class="struck">450</span></td><td>Second book row, no second slip</td></tr>
-        <tr><td>X01</td><td>450</td><td>450</td><td>Matches</td></tr>
-        <tr><td>X02</td><td>800</td><td>800</td><td>Matches</td></tr>
-        <tr><td>X04</td><td>750</td><td>750</td><td>Matches</td></tr>
-      </tbody>
-      <tfoot><tr><th scope="row">Total</th><td>2,450</td><td>2,450</td><td>Unchanged</td></tr></tfoot>
-    </table>
-  </div>
-  <div class="controls js-only">
-    <button type="button" class="choice" id="pair" aria-pressed="false">Pair by source ID</button>
-  </div>
-</section>
-""")
     parts.append(f"""<section class="plate colo" id="colophon">
   <p class="kicker">Colophon</p>
   <h2>What the marks mean</h2>
   <dl>
     <dt>Colour</dt>
-    <dd><span class="swatch" aria-hidden="true"></span>Reversal is the only chromatic colour. It means a recorded score is above the line, and it means nothing else. Obsidian ink on paper measures {dark['ink']}:1, reversal {dark['reversal']}:1, the smallest text {dark['ink-3']}:1, a control edge {dark['edge']}:1. Archival light measures {light['ink']}:1, {light['reversal']}:1, {light['ink-3']}:1 and {light['edge']}:1. Text is held to 4.5:1 and a control edge to 3:1. Pressed buttons reverse paper and ink.</dd>
+    <dd><span class="swatch" aria-hidden="true"></span>Reversal is the only chromatic colour, and it is always dashed. It appears only after the reader leaves the standard cutoff of {MINUS}1.78, including when the line is set to the other published cutoff. It means a line the reader set. It does not mean the screen produced a flag. At {MINUS}1.78 there is no red on the plate. Obsidian ink on paper measures {dark['ink']}:1, reversal {dark['reversal']}:1, the smallest text {dark['ink-3']}:1, a control edge {dark['edge']}:1. Archival light measures {light['ink']}:1, {light['reversal']}:1, {light['ink-3']}:1 and {light['edge']}:1. Text is held to 4.5:1 and a control edge to 3:1. Pressed buttons reverse paper and ink.</dd>
     <dt>Type</dt>
-    <dd>One family, the site's Inter subset, on a scale that is either a reading size or a number whose size is an effect. The Dollarama lockup sets the growth switch at full size and the expansion effect at its share of that size. No second face, no italic except the verb in the sentence the homepage already prints.</dd>
+    <dd>One family, the site's Inter subset. Numerals stay at a size that can be read. On the Dollarama plate both per-share effects are the same size, and a rule under each one carries the effect. An earlier lockup scaled the type itself. The smaller figure then failed as a label, so the scale moved onto the rule. No second face, no italic except the verb in the sentence the homepage already prints.</dd>
     <dt>The rule</dt>
-    <dd>A compositor's rule is the metal strip that prints a line. Here the line is a cutoff. Solid, it is one of the two values the essay publishes. Dashed, it is a value a reader has set, and the page says so. The opening is a 12-column grid: the finding in the first five, the staff in the last seven. The columns are not numbered. A number that does not locate anything is not a mark.</dd>
+    <dd>A compositor's rule is the metal strip that prints a line. Here the line is a cutoff. Solid and in ink, it is the standard cutoff. Dashed and red, it is any other line, including {MINUS}2.22. The opening is a 12-column grid: the finding in the first five, the staff in the last seven. The columns are not numbered. A number that does not locate anything is not a mark.</dd>
     <dt>The sphere</dt>
     <dd>Replaced on this plate. The sphere places sections of documents. This plate places a conclusion relative to a line. Remembering the sphere and not the finding is the failure this study is built against. The archive is unchanged: <a href="../../atlas.html">the atlas</a> and <a href="../../index.html">the homepage</a> still carry it.</dd>
     <dt>Motion</dt>
-    <dd>The cutoff rule moves when the reader moves it, 240ms when a control sets it, and with no easing while a pointer drags. The numerator changes in the same frame as a crossing. Pairing the registers is a cut between two true pictures, not a glide. Nothing moves at rest. Reduced motion removes the 240ms. The instruments still show the same states.</dd>
+    <dd>The cutoff rule moves when the reader moves it, 240ms when a control sets it, and with no easing while a pointer drags. The numerator changes in the same frame as a crossing. Nothing moves at rest. Reduced motion removes the 240ms. The instruments still show the same states.</dd>
     <dt>What this page is</dt>
     <dd>A study, assembled with AI assistance from <code>mscore.py</code>, the essay, and <code>content/valuation-output.json</code>. It does not add a claim about which transcriptions were checked by hand. That account stays in the essay. {esc(who['short'])} directs the tools and checks what ships.</dd>
   </dl>
@@ -602,7 +542,7 @@ def render(data, colours, css_v, js_v):
 <section class="plate" id="against">
   <p class="kicker">The case against this plate</p>
   <h2>A reader may remember the line and not the work.</h2>
-  <p>Ten seconds on this page can produce a zero, a rule and a name, and still leave Taxwide as a line of type. The employment is one sentence so the finding keeps the poster. If the sentence is too small, the identity has failed the test it names, and the zero should move down. The other loss is narrower: a continuous cutoff invites the tuning the essay warns about. The dashed rule and the sentence that does not move are the defence. They are type, and a hurried reader can miss them.</p>
+  <p>Ten seconds on this page can produce a zero, a rule and a name, and still leave Taxwide as a line of type. The employment is one sentence so the finding keeps the poster. If the sentence is too small, the zero should move down. Leaving the standard cutoff turns the rule dashed and red, including at the published {MINUS}2.22, so the colour is the choice and not a second finding. A reader who never moves the line never sees that red. The lesson is in the departure, and the first screen is the finding.</p>
   <p class="source"><a href="../../flagged-in-hindsight.html">Flagged in Hindsight</a> · <a href="../../canadian-dcf-cca.html">The tax base nobody discloses</a> · <a href="../../resume.html">Resume</a> · <a href="../../index.html">Homepage</a></p>
 </section>
 </main>
