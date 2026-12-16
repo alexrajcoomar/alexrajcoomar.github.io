@@ -1,6 +1,6 @@
 {
- "version": "ecf116a1fd72",
- "bytes": 22967135,
+ "version": "5c7f30d46972",
+ "bytes": 22967573,
  "files": [
   "InterVariable-sub.woff2",
   "SYSTEM_ARCHITECTURE_AND_CREATIVE_BRIEF.md",
@@ -247,7 +247,7 @@
   "canadian-dcf-cca.html": "5431a1993685",
   "case-method.css": "9bc2c3a6e5e4",
   "colophon.html": "0dc1d010afed",
-  "controls.html": "adf57636df6b",
+  "controls.html": "707371996523",
   "coursework.html": "6aa6cf3fcd17",
   "crucible-cockpit.html": "ade8d22d73b1",
   "crucible-run-0-transcript.html": "e71f6d5bd818",
@@ -388,7 +388,7 @@
   "us-canada-legal-architecture.html": "7bb882d26c5f",
   "uw-logo.png": "01106f63bc53",
   "whose-losses-count.html": "4db4849b96ab",
-  "would-you-sign.html": "63932644d664",
+  "would-you-sign.html": "ecad6c55fa79",
   "zakaria-putin-audited.html": "04adbc3178bc"
  }
 }
