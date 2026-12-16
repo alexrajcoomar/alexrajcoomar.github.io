@@ -5662,8 +5662,12 @@ def check_site():
                 problems.append(_p("9", f"content/pieces.json: the {r['id']} lens evidence names {sl9}, which is not a listed piece"))
             elif ev9.get("anchor"):
                 url9 = next(x["url"] for x in P if x["slug"] == sl9)
-                have9 = set(re.findall(r'\bid="([^"]+)"', open(os.path.join(OUT, url9), encoding="utf-8", errors="ignore").read()))
-                if ev9["anchor"] not in have9:
+                path9 = os.path.join(OUT, url9)
+                # a listed file that does not exist is reported above; the
+                # anchor cannot be looked for in it, and must not stop the run
+                have9 = (set(re.findall(r'\bid="([^"]+)"', open(path9, encoding="utf-8", errors="ignore").read()))
+                         if os.path.exists(path9) else None)
+                if have9 is not None and ev9["anchor"] not in have9:
                     problems.append(_p("9", f"content/pieces.json: the {r['id']} lens points at #{ev9['anchor']}, which {url9} does not carry"))
 
     # 10. every character the pages show that Inter could render is in the
