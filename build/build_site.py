@@ -2228,8 +2228,7 @@ def screen_facts():
 
 
 def tax_line():
-    """What the résumé says he did at work, in the résumé's own words. The
-    count is the author's. The files are not on this site."""
+    """What the résumé says Alex did at work, in the résumé's own words."""
     for e in RESUME_D.get("experience") or []:
         pr = e.get("proof") or {}
         if not (pr.get("value") and pr.get("unit")):
@@ -2239,8 +2238,7 @@ def tax_line():
         if when:
             who += ", " + esc(when)
         line = esc(pr.get("line") or "")
-        return ('<p class="screen-did">%s. %s <a href="resume.html#sec-experience">%s %s</a>. '
-                'The figure is the one on the résumé. The files are not on this site.</p>'
+        return ('<p class="screen-did">%s. %s <a href="resume.html#sec-experience">%s %s</a>.</p>'
                 % (who, line, esc(pr["value"]), esc(pr["unit"])))
     return ""
 
@@ -2255,6 +2253,19 @@ def evidence_href(role=None):
             continue
         return hit["url"] + (("#" + ev["anchor"]) if ev.get("anchor") else "")
     return SCREEN_PIECE
+
+
+def roles_line():
+    """The case is the audit door. Every other role is named once on the
+    first screen, so a reader hiring for tax or FP&A knows the site is
+    theirs too before scrolling."""
+    ev = next((r for r in LENSES if r.get("evidence")), None)
+    others = [r["label"] for r in LENSES if r is not ev]
+    if not others:
+        return ""
+    names = ", ".join(others[:-1]) + (" or " if len(others) > 1 else "") + others[-1]
+    return (f'<p class="screen-roles">Hiring for {esc(names)}? '
+            f'<a href="#lens">Choose your role</a></p>')
 
 
 def screen_block():
@@ -2291,6 +2302,7 @@ def screen_block():
         <p class="screen-unit">company-years flagged at <span id="screen-cut">{_screen_minus(f["std_s"])}</span></p>
         <p class="screen-ask" id="screen-ask">Would you sign a screen that missed every year it could score?</p>
         <p class="screen-do"><a class="screen-go" href="{esc(href)}">Open the working paper <span aria-hidden="true">&#8594;</span></a></p>
+        {roles_line()}
       </div>
       <div class="screen-plot">
         <ol class="screen-years">{"".join(rows)}</ol>
@@ -2341,7 +2353,7 @@ def lens_block():
     # each panel follows its own button, so CSS can show the chosen one with
     # no script (:has); flex order lays the buttons out in a row, panels below
     opts = [("all", "Everything")] + [(r["id"], r["label"]) for r in LENSES]
-    panels = ['<div class="lens-panel" data-lens="all"><p class="lens-line">The case above is the one to open. '
+    panels = ['<div class="lens-panel" data-lens="all"><p class="lens-line">Open the fraud-screen case first. '
               'A role keeps the same person and changes which pieces come next.</p></div>']
     for r in LENSES:
         ps = lens_pieces(r)
@@ -2431,10 +2443,12 @@ def page_index():
     opening = screen_facts()
     body = f"""<div class="shell descent">
   <section class="stage opening" aria-label="Who this is">
+    <div class="opening-who">
     {eyebrow_chip()}
     {hero_identity()}
     <p class="display">{S["headline"]}</p>
     {tax_line()}
+    </div>
     {screen_block()}
     {lens_block()}
   </section>
@@ -3701,7 +3715,7 @@ __DOSSIER_CSS__
 <nav id="__rb" aria-label="Portfolio">
   <a class="__rb-home" href="index.html">__MARK__Alex Rajcoomar <i>portfolio</i></a>
   <span class="__rb-row dossier" data-dossier="__DOSSIER__">__ROW__</span>
-  <span class="__rb-right">__ROUTE__<a href="__UP__">__UPNAME__</a><a href="atlas.html">Atlas</a><a href="library.html">All work</a></span>
+  <span class="__rb-right"><a href="__UP__">__UPNAME__</a><a href="atlas.html">Atlas</a><a href="library.html">All work</a></span>
   __FROM__
 </nav>
 <script>
@@ -3788,6 +3802,15 @@ __FROM__
     p.classList.toggle('__on',(window.scrollY||document.documentElement.scrollTop)>TH); }
   function q(){ if(!t){ t=true; requestAnimationFrame(run); } }
   addEventListener('scroll',q,{passive:true}); run();
+  /* one way home: a reader who came here from the home page with a role
+     chosen goes back to that role, not to the shelf */
+  try{
+    var r=document.referrer?new URL(document.referrer):null, R=__LENSNAMES__;
+    if(r&&r.origin===location.origin&&/(^|\/)(index\.html)?$/.test(r.pathname)){
+      var l=r.searchParams.get('lens');
+      if(l&&R[l]){ p.href='index.html?lens='+l; p.textContent='\u2190 '+R[l]; }
+    }
+  }catch(e){}
 })();
 /* the trail, for the pages that carry only the pill (the tools) */
 (function(){
@@ -3990,17 +4013,6 @@ def own_long(path, p):
     return long_
 
 
-def route_back(p):
-    """A piece a role names as its evidence links back to that role."""
-    if not p:
-        return ""
-    for r in LENSES:
-        ev = r.get("evidence") or {}
-        if ev.get("slug") == p.get("slug"):
-            return '<a href="index.html?lens=%s">Back to %s</a>' % (esc(r["id"]), esc(r["label"]).lower())
-    return ""
-
-
 def add_return(path, up="index.html", upname="Home", bar=True, p=None):
     """Give a standalone piece a way back into the site. Any earlier injection
     is stripped first, so a page never ends up carrying two."""
@@ -4011,7 +4023,10 @@ def add_return(path, up="index.html", upname="Home", bar=True, p=None):
     before = text
     text = strip_injected(text)
 
-    pill = RETURN_PILL.replace("__UP__", up).replace("__UPNAME__", upname)
+    names = json.dumps({r["id"]: r["label"] for r in LENSES}, ensure_ascii=True,
+                       separators=(",", ":")).replace("<", "\\u003c")
+    pill = (RETURN_PILL.replace("__UP__", up).replace("__UPNAME__", upname)
+            .replace("__LENSNAMES__", names))
     # the bar carries the built_from line where there is a bar; a tool, which
     # carries the pill alone, carries the line at the foot of its document
     pill = pill.replace("__FROM__", "" if bar else piece_from(p).replace('class="__rb-from"', 'id="__rb-from"').replace("<span", "<p").replace("</span>", "</p>"))
@@ -4021,8 +4036,7 @@ def add_return(path, up="index.html", upname="Home", bar=True, p=None):
                .replace("__UP__", up).replace("__UPNAME__", upname)
                .replace("__DOSSIER__", esc(p["slug"]) if p else "")
                .replace("__DOSSIER_CSS__", dossier_chrome_css())
-               .replace("__ROW__", piece_row(p)).replace("__FROM__", piece_from(p))
-               .replace("__ROUTE__", route_back(p)))
+               .replace("__ROW__", piece_row(p)).replace("__FROM__", piece_from(p)))
         if not p:
             top = top.replace('  <span class="__rb-row dossier" data-dossier=""></span>\n', "")
         m = _body_tag(text)

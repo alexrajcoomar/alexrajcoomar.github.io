@@ -4553,3 +4553,33 @@ html.selected-review .stack-end{
   .screen-count{font-size:2.5rem}
   .screen.is-hit .screen-count{box-shadow:none;padding-left:0}
 }
+
+/* Round 2. The first screen in two columns: who on the left, the case on
+   the right, so nothing beside the headline is empty. Below 64rem the two
+   stack as before. */
+.opening-who{display:grid;grid-template-columns:minmax(0,1fr);gap:1.1rem 0;align-content:start;min-width:0}
+.opening-who .eyeb{justify-self:start;margin:0}
+.screen-roles{margin:.6rem 0 0;max-width:38rem;font-size:.95rem;color:var(--ink-2)}
+.screen-roles a{color:var(--ink);font-weight:620;white-space:nowrap}
+@media (min-width:64rem){
+  .descent > .stage.opening{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);column-gap:clamp(2.5rem,5vw,5rem);align-items:start}
+  .opening > .opening-who{grid-column:1;grid-row:1}
+  .opening > .screen{grid-column:2;grid-row:1 / span 2;margin-top:0;grid-template-columns:minmax(0,1fr)}
+  .opening > .lens{grid-column:1;grid-row:2;align-self:start}
+  .opening .screen-lead,.opening .screen-plot,.opening .screen-record,.opening .screen-src{grid-column:1;grid-row:auto}
+}
+
+/* The reader's own line. At the published cutoff the case is ink only.
+   Move the line anywhere else and it turns dashed and red, and so does any
+   year it now flags: red marks a cutoff chosen after the answer was known,
+   never a finding. The reds are the site's existing danger pair. */
+.screen{--tuned:#c0392b}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .screen{--tuned:#e66767}}
+:root[data-theme="dark"] .screen{--tuned:#e66767}
+.screen.is-tuned .screen-now{background:none;width:0;border-left:2px dashed var(--tuned)}
+.screen.is-tuned .screen-mark.is-on{background:var(--tuned);border-color:var(--tuned)}
+.screen.is-tuned.is-hit .screen-count b{color:var(--tuned)}
+.screen.is-tuned.is-hit .screen-count{box-shadow:inset 3px 0 0 var(--tuned)}
+.screen.is-tuned .screen-year.is-on .screen-call{color:var(--tuned)}
+.screen.is-tuned.is-hit .screen-ask{box-shadow:inset 3px 0 0 var(--tuned);padding-left:.7rem}
+@media print{.screen.is-tuned .screen-count b{color:inherit}}

@@ -110,6 +110,15 @@ def _set_piece(field, value, slug=None, index=None):
     return fn
 
 
+def _set_evidence(field, value):
+    """Move the first role that carries evidence, so the audit route opens
+    the working paper somewhere that does not exist."""
+    def fn(d):
+        r = next(x for x in d["lenses"]["roles"] if x.get("evidence"))
+        r["evidence"][field] = value
+    return fn
+
+
 # -------------------------------------------------------------- cases --
 def C(check, name, what, mutate):
     return {"id": "%s-%s" % (check, name), "check": check, "what": what, "mutate": mutate}
@@ -186,6 +195,10 @@ CASES = [
                       '"u": s["url"] + ("#" + s["id"] + "-gone" if s["id"] else ""),')),
     C("9", "listed-file-missing", "content/pieces.json lists a file that does not exist",
       lambda t: _json(t, "content/pieces.json", _set_piece("url", "not-there.html", index=-1))),
+    C("9", "lens-evidence-unlisted", "a role's evidence names a piece the site does not list",
+      lambda t: _json(t, "content/pieces.json", _set_evidence("slug", "not-a-listed-piece"))),
+    C("9", "lens-evidence-anchor", "a role's evidence points at an anchor its piece does not carry",
+      lambda t: _json(t, "content/pieces.json", _set_evidence("anchor", "no-such-passage"))),
     C("10", "glyph-outside-subset", "the build prints a character Inter could render that the self-hosted subset lacks",
       lambda t: _edit(t, BS, "<span>&copy; {TODAY.year} {esc(NAME)}</span>", "<span>&copy; {TODAY.year} {esc(NAME)} Ω</span>")),
     C("11", "chrome-colour-unknown", "the chrome the build writes into pieces states a colour the stylesheet does not know",

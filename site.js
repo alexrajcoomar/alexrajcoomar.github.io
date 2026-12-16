@@ -895,14 +895,19 @@
       if (cut) cut.textContent = shown(cutoff);
       if (ask) {
         ask.textContent = on.length
-          ? on.join(", ") + (on.length === 1 ? " now flags. " : " now flag. ") + "The cutoff moved. The filings did not."
+          ? on.join(", ") + (on.length === 1 ? " now flags. " : " now flag. ") +
+            "You moved the line after you knew which company was the fraud. Choosing the cutoff in hindsight is the result the paper is about."
           : "Would you sign a screen that missed every year it could score?";
       }
       if (now && data.hi !== data.lo) {
         now.style.setProperty("--at", ((cutoff - data.lo) / (data.hi - data.lo) * 100) + "%");
       }
       var live = document.getElementById("decision");
-      if (live) live.classList.toggle("is-hit", on.length > 0);
+      if (live) {
+        live.classList.toggle("is-hit", on.length > 0);
+        /* the reader's own line: anything but the published cutoff */
+        live.classList.toggle("is-tuned", Math.abs(cutoff - data.base) > 0.004);
+      }
     }
     slider.addEventListener("input", render);
     var reset = document.getElementById("screen-reset");
