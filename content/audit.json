@@ -4,7 +4,7 @@
   "tool": "build/audit.js",
   "browser": "Chromium 158.0.8127.88",
   "date": "2026-12-16",
-  "commit": "2ca6415",
+  "commit": "dded093",
   "runs": [
    {
     "commit": "21aacf2",
@@ -374,10 +374,10 @@
     "b": 644
    },
    "fit": {
-    "scrollWidth": 353,
-    "overflow": true
+    "scrollWidth": 320,
+    "overflow": false
    },
-   "inputs": "13a0f68eb543",
+   "inputs": "78ffe59c007b",
    "measured": "2026-12-16"
   },
   "afm241-study-reference.html": {
@@ -967,10 +967,10 @@
     "b": 9237
    },
    "fit": {
-    "scrollWidth": 405,
-    "overflow": true
+    "scrollWidth": 320,
+    "overflow": false
    },
-   "inputs": "191d3bb25ba7",
+   "inputs": "947a7ab5bf15",
    "measured": "2026-12-16"
   },
   "business-law-primer.html": {
@@ -1229,10 +1229,10 @@
     "b": 22248
    },
    "fit": {
-    "scrollWidth": 644,
-    "overflow": true
+    "scrollWidth": 320,
+    "overflow": false
    },
-   "inputs": "e71f6d5bd818",
+   "inputs": "8597c38058af",
    "measured": "2026-12-16"
   },
   "crucible-run-0.html": {
@@ -1269,10 +1269,10 @@
     "b": 74118
    },
    "fit": {
-    "scrollWidth": 590,
-    "overflow": true
+    "scrollWidth": 320,
+    "overflow": false
    },
-   "inputs": "04ca2c2a01f6",
+   "inputs": "8877403cb65e",
    "measured": "2026-12-16"
   },
   "crucible-run-b.html": {
@@ -1309,10 +1309,10 @@
     "b": 70442
    },
    "fit": {
-    "scrollWidth": 951,
-    "overflow": true
+    "scrollWidth": 320,
+    "overflow": false
    },
-   "inputs": "3b5757eb486f",
+   "inputs": "056f950f6d1f",
    "measured": "2026-12-16"
   },
   "crucible-run-c.html": {
@@ -1589,10 +1589,10 @@
     "b": 3946
    },
    "fit": {
-    "scrollWidth": 328,
-    "overflow": true
+    "scrollWidth": 320,
+    "overflow": false
    },
-   "inputs": "bbc878e91b9f",
+   "inputs": "5224418045d6",
    "measured": "2026-12-16"
   },
   "ifrs15-verification-memo.html": {
@@ -1968,10 +1968,10 @@
     "b": 9621
    },
    "fit": {
-    "scrollWidth": 331,
-    "overflow": true
+    "scrollWidth": 320,
+    "overflow": false
    },
-   "inputs": "0dbd87b0d507",
+   "inputs": "08ac6ea95346",
    "measured": "2026-12-16"
   },
   "price-of-divergence.html": {

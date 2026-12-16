@@ -3625,7 +3625,55 @@ MOBILE_FIT_ART = """
 </style>
 """
 
+def _fit_block(why, rules, always=""):
+    return ('\n<style id="__mobile_fit">\n/* Injected by the site build. ' + why +
+            '\n   Nothing else about the layout is touched. */\n' + always + '@media screen and (max-width:40rem){\n' +
+            rules + '\n}\n</style>\n')
+
+# Measured at 320px before these rules, document width against the viewport:
+# afm241-cheat-sheet 353, brittle-network 405, crucible-run-0-transcript 644,
+# crucible-run-b-transcript 590, crucible-run-c-transcript 951,
+# ifrs15-judgment-trainer 328, predictive-history 331. After them, 320 each.
+MOBILE_FIT_TRANSCRIPT = _fit_block(
+    "A round cites its sources as bare addresses written\n"
+    "   in the prose, not as links, so case-method.css's rule for links never\n"
+    "   reaches them; one such address has no break the browser would take and set\n"
+    "   the width of the whole transcript. It may now break inside a word; a <pre>\n"
+    "   block keeps its alignment and scrolls in its own frame.",
+    "  body{overflow-wrap:break-word}")
+
+MOBILE_FIT = {
+    "afm241-cheat-sheet.html": _fit_block(
+        "The sheet sets its stages and its numbers as single\n"
+        "   rows of equal columns, which cannot shrink below their longest word; on\n"
+        "   a phone they fold into more rows.",
+        "  .stages{grid-template-columns:repeat(3,minmax(0,1fr))}\n"
+        "  .numbers{grid-template-columns:repeat(2,minmax(0,1fr))}"),
+    "brittle-network.html": _fit_block(
+        "The programme chart is a label column and a row of\n"
+        "   time columns; on a phone it keeps that shape and scrolls inside its own\n"
+        "   frame, the same trade the page's tables make, and a bar's label may take\n"
+        "   a second line. At every width each phase's label starts its own row:\n"
+        "   left to the grid's flow, the second phase's label landed in the first\n"
+        "   row's last column.",
+        "  .gantt{overflow-x:auto;grid-template-columns:96px repeat(6,minmax(72px,1fr))}\n"
+        "  .gantt .bar{height:auto;min-height:22px;padding:3px 8px;line-height:1.3}",
+        ".gantt .gl{grid-column:1}\n"),
+    "crucible-run-0-transcript.html": MOBILE_FIT_TRANSCRIPT,
+    "crucible-run-b-transcript.html": MOBILE_FIT_TRANSCRIPT,
+    "crucible-run-c-transcript.html": MOBILE_FIT_TRANSCRIPT,
+    "ifrs15-judgment-trainer.html": _fit_block(
+        "The tabs sat on one line a little wider than a\n"
+        "   phone, which put the last one partly out of reach; they wrap.",
+        "  .tabs{flex-wrap:wrap}"),
+    "predictive-history.html": _fit_block(
+        "The reading paths in the top bar sat on one\n"
+        "   line wider than the bar's text column; they wrap.",
+        "  .paths{flex-wrap:wrap;max-width:100%}"),
+}
+
 OVERFLOWING = {
+    **MOBILE_FIT,
     "afm274-capital-structure.html": MOBILE_FIT_FULL,
     "afm291-field-manual.html": MOBILE_FIT_FULL,
     "afm291-journal-entries.html": MOBILE_FIT_FULL,
