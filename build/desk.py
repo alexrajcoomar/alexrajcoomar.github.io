@@ -294,6 +294,11 @@ CSS = r"""
   .desk-orders{font-size:.8rem}
   .desk-orders th,.desk-orders td{padding:.38rem .2rem}
 }
+@media (max-width:22rem){
+  .desk-orders{font-size:.7rem}
+  .desk-orders th,.desk-orders td{padding:.34rem .1rem}
+  .desk-orders thead th{font-size:.66rem}
+}
 @media print{.desk-ctl,.desk-picks{display:none}}
 """
 
