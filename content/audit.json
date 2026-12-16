@@ -3,8 +3,8 @@
  "meta": {
   "tool": "build/audit.js",
   "browser": "Chromium 158.0.8127.88",
-  "date": "2026-12-15",
-  "commit": "f1b99b1",
+  "date": "2026-12-16",
+  "commit": "de194a4",
   "runs": [
    {
     "commit": "21aacf2",
@@ -315,8 +315,8 @@
      "matched": true
     }
    },
-   "inputs": "302000e44c57",
-   "measured": "2026-12-15"
+   "inputs": "447c93f63093",
+   "measured": "2026-12-16"
   },
   "admin.html": {
    "ext": {
@@ -379,11 +379,11 @@
     "b": 644
    },
    "fit": {
-    "scrollWidth": 353,
-    "overflow": true
+    "scrollWidth": 320,
+    "overflow": false
    },
-   "inputs": "5366efa608b9",
-   "measured": "2026-12-15"
+   "inputs": "4a8efeb93f4e",
+   "measured": "2026-12-16"
   },
   "afm241-study-reference.html": {
    "ext": {
@@ -915,8 +915,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 15034,
-    "b": 14989
+    "a": 15032,
+    "b": 14987
    },
    "print": {
     "stickyLeft": 0,
@@ -955,8 +955,8 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "439df6c97886",
-   "measured": "2026-12-15"
+   "inputs": "becc35b23d64",
+   "measured": "2026-12-16"
   },
   "brittle-network.html": {
    "ext": {
@@ -972,11 +972,11 @@
     "b": 9237
    },
    "fit": {
-    "scrollWidth": 405,
-    "overflow": true
+    "scrollWidth": 320,
+    "overflow": false
    },
-   "inputs": "d4cb7e0e783d",
-   "measured": "2026-12-15"
+   "inputs": "6e55076fa6a1",
+   "measured": "2026-12-16"
   },
   "business-law-primer.html": {
    "ext": {
@@ -1234,11 +1234,11 @@
     "b": 22248
    },
    "fit": {
-    "scrollWidth": 628,
-    "overflow": true
+    "scrollWidth": 320,
+    "overflow": false
    },
-   "inputs": "3e6d8245a3ec",
-   "measured": "2026-09-24"
+   "inputs": "975ddf6bd177",
+   "measured": "2026-12-16"
   },
   "crucible-run-0.html": {
    "ext": {
@@ -1274,11 +1274,11 @@
     "b": 74118
    },
    "fit": {
-    "scrollWidth": 588,
-    "overflow": true
+    "scrollWidth": 320,
+    "overflow": false
    },
-   "inputs": "7a43acd74be4",
-   "measured": "2026-09-24"
+   "inputs": "3f4c6ae09aa0",
+   "measured": "2026-12-16"
   },
   "crucible-run-b.html": {
    "ext": {
@@ -1314,11 +1314,11 @@
     "b": 70442
    },
    "fit": {
-    "scrollWidth": 936,
-    "overflow": true
+    "scrollWidth": 320,
+    "overflow": false
    },
-   "inputs": "15e775db7df1",
-   "measured": "2026-09-24"
+   "inputs": "ab67a84e148e",
+   "measured": "2026-12-16"
   },
   "crucible-run-c.html": {
    "ext": {
@@ -1594,11 +1594,11 @@
     "b": 3946
    },
    "fit": {
-    "scrollWidth": 328,
-    "overflow": true
+    "scrollWidth": 320,
+    "overflow": false
    },
-   "inputs": "e3b53aab55b8",
-   "measured": "2026-12-15"
+   "inputs": "ed2f03f8f417",
+   "measured": "2026-12-16"
   },
   "ifrs15-verification-memo.html": {
    "ext": {
@@ -1723,8 +1723,8 @@
      "matched": true
     }
    },
-   "inputs": "9f3902dbb603",
-   "measured": "2026-12-15"
+   "inputs": "5c9641003257",
+   "measured": "2026-12-16"
   },
   "kennedy-dossier.html": {
    "ext": {
@@ -1973,11 +1973,11 @@
     "b": 9621
    },
    "fit": {
-    "scrollWidth": 331,
-    "overflow": true
+    "scrollWidth": 320,
+    "overflow": false
    },
-   "inputs": "985f1e892692",
-   "measured": "2026-12-15"
+   "inputs": "08ed63d5f3df",
+   "measured": "2026-12-16"
   },
   "price-of-divergence.html": {
    "ext": {
@@ -2125,8 +2125,8 @@
      "matched": true
     }
    },
-   "inputs": "6723336f6248",
-   "measured": "2026-12-15"
+   "inputs": "e207eebb6a63",
+   "measured": "2026-12-16"
   },
   "revenue-recognition.html": {
    "ext": {

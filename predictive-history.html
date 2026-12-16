@@ -394,7 +394,17 @@ figure.lens .plot{opacity:var(--figlens,1);transition:opacity var(--dur)}
 #p-practice .mig td,#p-practice .mig th{padding:.34rem .5rem;border-bottom:1px solid var(--rule);text-align:left;color:var(--ink-2)}
 #p-practice .mig th{font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
 #p-practice .mig .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
-</style><!--__meta-->
+</style>
+
+<style id="__mobile_fit">
+/* Injected by the site build. The reading paths in the top bar sat on one
+   line wider than the bar's text column; they wrap.
+   Nothing else about the layout is touched. */
+@media screen and (max-width:40rem){
+  .paths{flex-wrap:wrap;max-width:100%}
+}
+</style>
+<!--__meta-->
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Fifteen systems and 148 couplings, annotated by an audit instrument that was run against its own falsification test and failed it. Every one of eighty…">
 

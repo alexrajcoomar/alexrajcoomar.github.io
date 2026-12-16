@@ -488,6 +488,20 @@ a.act{text-decoration:none;color:inherit}
 .disc-note{max-width:66ch}
 </style>
 
+<style id="__mobile_fit">
+/* Injected by the site build. The programme chart is a label column and a row of
+   time columns; on a phone it keeps that shape and scrolls inside its own
+   frame, the same trade the page's tables make, and a bar's label may take
+   a second line. At every width each phase's label starts its own row:
+   left to the grid's flow, the second phase's label landed in the first
+   row's last column.
+   Nothing else about the layout is touched. */
+.gantt .gl{grid-column:1}
+@media screen and (max-width:40rem){
+  .gantt{overflow-x:auto;grid-template-columns:96px repeat(6,minmax(72px,1fr))}
+  .gantt .bar{height:auto;min-height:22px;padding:3px 8px;line-height:1.3}
+}
+</style>
 <!--__meta-->
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="A research protocol (methodology only, no results) for testing whether the Eastern Mediterranean collapsed around 1177 BCE because exogenous shocks struck a…">
