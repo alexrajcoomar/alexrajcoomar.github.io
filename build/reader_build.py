@@ -15,7 +15,11 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # land its output on the editor. Same list as build/build_site.py's PROTECTED.
 PROTECTED = ('admin.html',)
 
-P = json.load(open('content/pieces.json'))['pieces']
+_C = json.load(open('content/pieces.json'))
+P = _C['pieces']
+# The live address, from the one place it is written, as build_site.py reads it.
+SITE_URL = _C['site']['url'].rstrip('/')
+HOST = SITE_URL.split('//', 1)[-1]
 M = json.load(open('content/metrics.json'))
 
 _INJ = re.compile(
@@ -61,11 +65,11 @@ def piece_body(p):
         if target in embedded:
             ts = by_url[target]['slug']
             return 'href="#%s"' % (('%s--%s' % (ts, frag[1:])) if frag else ('p--' + ts))
-        return 'href="https://alexrajcoomar.github.io/%s%s"' % (target, frag)
+        return 'href="%s/%s%s"' % (SITE_URL, target, frag)
     body = re.sub(r'href="\.?/?([a-z0-9-]+\.html)(#[^"]*)?"', xlink, body)
     # non-html local assets -> live URLs
     body = re.sub(r'href="((?:[a-z0-9-]+)\.(?:pdf|md|csv|py|json|xml))"',
-                  r'href="https://alexrajcoomar.github.io/\1"', body)
+                  r'href="' + SITE_URL + r'/\1"', body)
     # images inline
     def img(m2):
         src = m2.group(1)
@@ -289,7 +293,7 @@ header.mast{padding:44px 0 20px;border-bottom:2px solid var(--ink)}
   <p>''' + str(len(P)) + ''' pieces, ''' + format(total_words, ',') + ''' measured words, embedded in a single
   document so every article opens instantly from this phone with no connection and no server.
   Interactive tools are programs, so they are listed here but run in the installed site app.
-  The live site is <a href="https://alexrajcoomar.github.io">alexrajcoomar.github.io</a>.</p>
+  The live site is <a href="''' + SITE_URL + '''">''' + HOST + '''</a>.</p>
   <input id="q" type="search" placeholder="Filter the contents by title or topic" aria-label="Filter the contents">
 </header>
 ''' + track_block + '''

@@ -157,7 +157,7 @@ kbd{font:inherit;font-size:.8em;border:1px solid var(--rule-strong);padding:0 .2
 
 <header class="ehead">
   <div class="ebar">
-    <a class="ebrand" href="index.html"><span class="mark" aria-hidden="true">E</span>Site editor <small>&middot; alexrajcoomar.github.io</small></a>
+    <a class="ebrand" href="index.html"><span class="mark" aria-hidden="true">E</span>Site editor <small>&middot; alexrajcoomar.net</small></a>
     <div class="etabs" role="tablist">
       <button class="etab" role="tab" aria-selected="true"  data-tab="pieces">Pieces</button>
       <button class="etab" role="tab" aria-selected="false" data-tab="files">Files</button>
@@ -383,11 +383,13 @@ function loadCfg() {
     if (stale.token) { delete stale.token; localStorage.setItem(KEY, JSON.stringify(stale)); }
   } catch (e) {}
   if (!cfg.owner || !cfg.repo) {
-    var h = location.hostname;               // alexrajcoomar.github.io
-    if (/\.github\.io$/.test(h)) {
-      cfg.owner = cfg.owner || h.split('.')[0];
-      cfg.repo  = cfg.repo  || h;
-    }
+    // On github.io the address names the account. On the site's own domain
+    // it does not, so the account is written here; a user site's repository
+    // is always named after its account, <owner>.github.io.
+    var h = location.hostname;
+    var owner = /\.github\.io$/.test(h) ? h.split('.')[0] : 'alexrajcoomar';
+    cfg.owner = cfg.owner || owner;
+    cfg.repo  = cfg.repo  || owner + '.github.io';
   }
   cfg.branch = cfg.branch || 'main';
 }

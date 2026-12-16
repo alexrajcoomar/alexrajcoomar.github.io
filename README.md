@@ -1,6 +1,7 @@
 # My website
 
-Live at **https://alexrajcoomar.github.io**
+Live at **https://alexrajcoomar.net**
+(the old address, `alexrajcoomar.github.io`, redirects there)
 
 This folder is the website. Adding or changing anything is done from the editor
 page, not by editing files here.
@@ -9,7 +10,7 @@ page, not by editing files here.
 
 ## The editor
 
-**https://alexrajcoomar.github.io/admin.html**
+**https://alexrajcoomar.net/admin.html**
 
 Bookmark that. It is where every routine change happens:
 
@@ -150,7 +151,7 @@ until it is fixed.
 | everything else `.html` | A piece. Self-contained, carries its own styling |
 
 Each piece is one self-contained file named after its address:
-`skill-forge.html` is live at `https://alexrajcoomar.github.io/skill-forge.html`.
+`skill-forge.html` is live at `https://alexrajcoomar.net/skill-forge.html`.
 Pieces do not use `site.css`, so changing the site's look can never break a
 piece, and a broken piece can never break the site.
 

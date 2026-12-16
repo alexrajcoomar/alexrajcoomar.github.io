@@ -4,7 +4,7 @@
   "name": "Leesharam Alexander Rajcoomar",
   "short": "Alex Rajcoomar",
   "email": "leesharamrajcoomar@gmail.com",
-  "url": "https://alexrajcoomar.github.io",
+  "url": "https://alexrajcoomar.net",
   "born": "2006-10-09",
   "headline": "I make arguments you can <em>audit</em>.",
   "eyebrow": "Portfolio · Waterloo AFM Analytics",
@@ -19,6 +19,103 @@
   "grad_year": "",
   "standing": "2B",
   "now": "Fall 2026: 2B AFM Analytics study term at Waterloo; preparing for January to April 2027 co-op recruitment."
+ },
+ "lenses": {
+  "note": "The lens on the home page: who is reading, and what to show them. Each role names the skills its pieces evidence and the pieces themselves; the first three are its flagships, and every piece named is lit on the sphere when the role is chosen. Every skill must be one a named piece shows.",
+  "roles": [
+   {
+    "id": "audit",
+    "label": "Audit",
+    "line": "Testing whether the numbers hold: materiality, sampling, fraud screens, and the evidence behind a judgment.",
+    "skills": [
+     "Materiality and audit sampling under the CAS",
+     "Screening financial statements for misstatement",
+     "Holding a claim to its evidence"
+    ],
+    "pieces": [
+     "flagged-in-hindsight",
+     "five-shall-paragraphs",
+     "ifrs15-verification-memo",
+     "crucible-run-c",
+     "crucible-cockpit",
+     "epistemic-quality-directive",
+     "ifrs15-judgment-trainer",
+     "afm291-reconciliation",
+     "afm291-inventory-gap-map"
+    ]
+   },
+   {
+    "id": "tax",
+    "label": "Tax",
+    "line": "Canadian rules applied to real numbers: capital cost allowance inside a valuation, and the legal frame around a business.",
+    "skills": [
+     "Capital cost allowance in a valuation",
+     "Working from filings and primary sources",
+     "Canadian and US business law"
+    ],
+    "pieces": [
+     "canadian-dcf-cca",
+     "us-canada-legal-architecture",
+     "business-law-primer",
+     "law-arena"
+    ]
+   },
+   {
+    "id": "fpa",
+    "label": "FP&A",
+    "line": "Turning filings into a model and a decision: valuation, capital structure, and the cost of being wrong.",
+    "skills": [
+     "Valuation built from filings",
+     "Capital structure and financial distress",
+     "Capital-cycle and credit analysis"
+    ],
+    "pieces": [
+     "canadian-dcf-cca",
+     "the-trillion-dollar-vintage",
+     "crucible-run-b",
+     "afm274-capital-structure",
+     "afm274-financial-distress",
+     "global-spending-and-wealth"
+    ]
+   },
+   {
+    "id": "data",
+    "label": "Data",
+    "line": "Questions answered with data, with the method written down before the answer is known.",
+    "skills": [
+     "Pre-registered empirical design",
+     "Portfolio and econometric data",
+     "Interactive tools that run in the browser"
+    ],
+    "pieces": [
+     "price-of-divergence",
+     "crucible-run-0",
+     "morphogenesis",
+     "global-spending-and-wealth",
+     "brittle-network",
+     "daily-learning-cockpit",
+     "transformers-study-guide"
+    ]
+   },
+   {
+    "id": "consulting",
+    "label": "Consulting",
+    "line": "A hard question broken down, argued from evidence, and written so the person deciding can act on it.",
+    "skills": [
+     "Structuring an open question",
+     "Weighing competing claims",
+     "Writing for a decision"
+    ],
+    "pieces": [
+     "crucible-cockpit",
+     "the-trillion-dollar-vintage",
+     "whose-losses-count",
+     "predictive-history",
+     "price-of-divergence",
+     "zakaria-putin-audited"
+    ]
+   }
+  ]
  },
  "pieces": [
   {

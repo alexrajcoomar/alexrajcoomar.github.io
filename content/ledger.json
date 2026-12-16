@@ -7,9 +7,9 @@
   "baseline_note": "redesign/statement at 0f31bdb, the tree delivered as portfolio-redesign-statement.zip, not yet on live main."
  },
  "summary": {
-  "copy": 50,
+  "copy": 49,
   "styling": 8,
-  "untouched": 3,
+  "untouched": 4,
   "new": 8,
   "pieces": 69
  },
@@ -216,7 +216,7 @@
   "five-shall-paragraphs": {
    "url": "five-shall-paragraphs.html",
    "title": "The Five Shall Paragraphs",
-   "class": "copy",
+   "class": "untouched",
    "changes": [
     "built_from",
     "fonts",
