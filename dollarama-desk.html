@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Dollarama desk</title>
+<meta name="author" content="Leesharam Alexander Rajcoomar">
+<link rel="preload" href="InterVariable-sub.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=f8cc615c">
+<style>
+/* The desk. No new hue: ink for the record, the accent for the close, and
+   the site's danger red only for a pick the record does not support. */
+.desk{--tuned:#c0392b}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .desk{--tuned:#e66767}}
+:root[data-theme="dark"] .desk{--tuned:#e66767}
+.desk-head{padding:2.2rem 0 0}
+.desk-kick{margin:0;font-size:var(--meta-size);letter-spacing:var(--meta-track);text-transform:uppercase;
+  font-weight:var(--meta-weight);color:var(--ink-3)}
+.desk-kick a{color:var(--ink);border-bottom:1px solid var(--rule-strong)}
+.desk h1{margin:.35rem 0 0;font-size:clamp(1.5rem,3vw,2.15rem);line-height:1.12;letter-spacing:-.02em;max-width:24ch}
+.desk-first{display:grid;gap:1rem 2.75rem;margin-top:1.1rem;min-width:0}
+.desk-a,.desk-b{min-width:0}
+.desk-count{margin:0;font-size:clamp(3rem,10vw,6rem);line-height:.86;letter-spacing:-.05em;font-weight:640;
+  font-variant-numeric:tabular-nums;color:var(--ink)}
+.desk-unit,.desk-close{margin:.55rem 0 0;max-width:36rem;line-height:1.45;color:var(--ink)}
+.desk-close{color:var(--ink-2);font-size:.95rem}
+.desk-plot{min-width:0;margin:0}
+.desk-plot svg{display:block;width:100%;height:auto;overflow:visible}
+.desk-plot .ax{stroke:var(--rule)}
+.desk-plot .ax-base{stroke:var(--ink-3)}
+.desk-plot .tk{fill:var(--ink-3);font-size:11px;font-variant-numeric:tabular-nums}
+.desk-plot .s{fill:none;stroke:var(--ink);stroke-width:2}
+.desk-plot .s2{stroke:var(--ink-2);stroke-width:1.6}
+.desk-plot .bk{stroke-dasharray:5 4;stroke-width:1.2}
+.desk-plot .lb{fill:var(--ink);font-size:12px;font-weight:600}
+.desk-plot .lb2{fill:var(--ink-2)}
+.desk-plot .px{stroke:var(--accent);stroke-width:1.5}
+.desk-plot .pxl{fill:var(--accent);font-size:12px;font-weight:600}
+.desk-plot .pt{fill:var(--ink);stroke:var(--paper);stroke-width:2}
+.desk-plot .ptl{fill:var(--ink);font-size:11.5px;font-weight:600}
+.desk-plot .now{stroke:var(--ink);stroke-width:1;stroke-dasharray:2 3}
+.desk.is-moved .desk-plot .now{stroke-width:1.5;stroke-dasharray:none}
+.desk-plot figcaption{margin-top:.4rem;font-size:.82rem;color:var(--ink-3);line-height:1.4}
+.desk-ctl{display:none}
+.js .desk-ctl{display:grid;gap:.2rem;margin-top:.6rem;font-size:var(--meta-size);letter-spacing:var(--meta-track);
+  text-transform:uppercase;font-weight:var(--meta-weight);color:var(--ink-3)}
+.desk-ctl input{width:100%;min-height:44px;margin:0;accent-color:var(--accent)}
+.desk-read{width:100%;margin-top:.4rem;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.92rem}
+.desk-read caption{text-align:left;font-size:.82rem;color:var(--ink-3);padding-bottom:.25rem}
+.desk-read th,.desk-read td{padding:.32rem .4rem;border-top:1px solid var(--rule);text-align:right}
+.desk-read th:first-child{text-align:left;font-weight:600}
+.desk-read thead th{font-weight:560;color:var(--ink-3);font-size:.78rem;border-top:0}
+.desk-ask{margin-top:1.6rem;padding-top:1rem;border-top:2px solid var(--ink)}
+.desk-q{margin:0;font-size:1.12rem;font-weight:600;color:var(--ink)}
+.desk-picks{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.7rem}
+.desk-pick{min-height:44px;padding:.5rem .9rem;border:1px solid var(--edge);background:transparent;color:var(--ink);
+  font:inherit;font-size:.92rem;text-align:left;cursor:pointer;border-radius:var(--radius)}
+.desk-pick[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--ink)}
+.desk.is-wrong .desk-pick[aria-pressed="true"]{border-color:var(--tuned);box-shadow:inset 3px 0 0 var(--tuned)}
+.js .desk-answer[data-wait]{display:none}
+.desk-answer{margin:.8rem 0 0;max-width:42rem;line-height:1.5}
+.desk-answer b{font-weight:650}
+.desk.is-wrong #desk-no{color:var(--tuned)}
+.desk-sec{margin-top:2.6rem;max-width:46rem}
+.desk-sec h2{margin:0;font-size:1.15rem;letter-spacing:-.01em}
+.desk-sec p{margin:.6rem 0 0;line-height:1.55;color:var(--ink-2)}
+.desk-bar{display:flex;height:2.1rem;margin-top:1rem;border:1px solid var(--ink)}
+.desk-bar span{display:block;height:100%}
+.desk-bar .b-g{background:var(--ink)}
+.desk-bar .b-s{background:var(--ink-3)}
+.desk-bar .b-a{background:var(--accent)}
+.desk-key{display:grid;grid-template-columns:auto 1fr auto;gap:.35rem .7rem;margin:.6rem 0 0;padding:0;list-style:none;
+  font-size:.92rem;font-variant-numeric:tabular-nums}
+.desk-key li{display:contents}
+.desk-key i{width:.8rem;height:.8rem;margin-top:.3rem;display:block}
+.desk-key b{text-align:right;font-weight:640}
+.desk-orders{width:100%;margin-top:1.2rem;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.9rem}
+.desk-orders caption{text-align:left;font-size:.82rem;color:var(--ink-3);padding-bottom:.25rem}
+.desk-orders th,.desk-orders td{padding:.42rem .45rem;border-top:1px solid var(--rule);text-align:right;vertical-align:top}
+.desk-orders th[scope=row]{text-align:left;font-weight:600}
+.desk-orders thead th{font-weight:560;color:var(--ink-3);font-size:.78rem;border-top:0}
+.desk-orders tr.avg th,.desk-orders tr.avg td{border-top:2px solid var(--ink);font-weight:650;color:var(--ink)}
+.desk-orders small{display:block;font-size:.76rem;color:var(--ink-3);font-weight:400}
+.desk-src{margin-top:2.4rem;font-size:.88rem;color:var(--ink-3);max-width:46rem;line-height:1.5}
+@media (min-width:64rem){
+  .desk-first{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:auto 1fr;align-items:start}
+  .desk-a{grid-column:1;grid-row:1}
+  .desk-b{grid-column:1;grid-row:2}
+  .desk-plot{grid-column:2;grid-row:1 / span 2}
+}
+@media (max-width:40rem){
+  .desk-plot .tk{font-size:17px}
+  .desk-plot .lb,.desk-plot .pxl,.desk-plot .ptl{font-size:18px}
+}
+@media (max-width:30rem){
+  .desk-orders{font-size:.8rem}
+  .desk-orders th,.desk-orders td{padding:.38rem .2rem}
+}
+@media print{.desk-ctl,.desk-picks{display:none}}
+</style>
+<script>
+(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}
+document.documentElement.className+=' js';})();
+</script>
+<!--__meta-->
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="The Dollarama valuation&#x27;s two published readings, read off the model&#x27;s own record: four series over every whole growth share of capital spending, the close…">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%2316150f'/><g fill='none' stroke='%23faf9f6' stroke-linecap='round' stroke-linejoin='round'><path d='M12 56 L32 6 L52 56' stroke-width='4.95'/><path d='M20 38 H44' stroke-width='4.95'/><path d='M32 36 L51 56' stroke-width='4.95'/></g></svg>">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="canonical" href="https://alexrajcoomar.net/dollarama-desk.html">
+<meta property="og:title" content="The Dollarama desk · Which lever moves a valuation: the capital programme or terminal growth">
+<meta property="og:description" content="The Dollarama valuation&#x27;s two published readings, read off the model&#x27;s own record: four series over every whole growth share of capital spending, the close…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://alexrajcoomar.net/dollarama-desk.html">
+<meta property="og:site_name" content="Alex Rajcoomar · portfolio">
+<meta property="og:image" content="https://alexrajcoomar.net/cards/dollarama-desk.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Dollarama desk · Alex Rajcoomar">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://alexrajcoomar.net/cards/dollarama-desk.png">
+<script>
+(function(){
+  var d=document.documentElement;
+  try{var t=localStorage.getItem('theme'); if(t) d.setAttribute('data-theme',t);}catch(e){}
+  new MutationObserver(function(){
+    try{
+      var v=d.getAttribute('data-theme');
+      if(v) localStorage.setItem('theme',v); else localStorage.removeItem('theme');
+    }catch(e){}
+  }).observe(d,{attributes:true,attributeFilter:['data-theme']});
+})();
+</script>
+<!--/__meta-->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true">A</span>Alex Rajcoomar <span class="sub">portfolio</span></a>
+    <nav class="main" aria-label="Sections">
+      <a href="index.html">Home</a>
+      <a href="library.html">Work</a>
+      <a href="atlas.html">Atlas</a>
+      <a href="about.html">About</a>
+      <a href="colophon.html">Notes</a>
+    </nav>
+    <div class="hbtns">
+      <button class="iconbtn searchbtn" type="button" id="searchbtn" aria-label="Search all work">
+        <span aria-hidden="true">&#9906;</span><span class="lbl">Search</span> <kbd>/</kbd>
+      </button>
+      <button class="iconbtn" type="button" id="themebtn" aria-label="Switch between light and dark">&#9686;</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="doc">
+<article class="desk" id="desk">
+<header class="desk-head">
+<p class="desk-kick">FP&amp;A · Dollarama Inc., fiscal 2026 · from <a href="canadian-dcf-cca.html">The tax base nobody discloses</a></p>
+<h1 id="the-dollarama-desk">The Dollarama desk</h1>
+</header>
+<div class="desk-first">
+<div class="desk-a">
+<p class="desk-count">$62.02</p>
+<p class="desk-unit">between the two published readings of one undisclosed line: $187.16 a share if the capital spending builds new stores, $125.14 if it only keeps the old ones trading.</p>
+</div>
+<figure class="desk-plot">
+<svg viewBox="0 0 560 330" role="img" aria-labelledby="desk-ct desk-cd">
+<title id="desk-ct">Four recorded series against the close</title>
+<desc id="desk-cd">Value per share at every growth share of capital spending from 0% to 100%. At 3% terminal growth the estimate runs from $171.01 to $198.22; at 2% from $125.14 to $143.77. The close of $183.50 is drawn across all four. The expansion reading, $187.16, and the maintenance reading, $125.14, are marked.</desc>
+<line class="ax" x1="40" x2="552" y1="296.0" y2="296.0"/>
+<text class="tk" x="34" y="300.0" text-anchor="end">$120</text>
+<line class="ax" x1="40" x2="552" y1="225.5" y2="225.5"/>
+<text class="tk" x="34" y="229.5" text-anchor="end">$140</text>
+<line class="ax" x1="40" x2="552" y1="155.0" y2="155.0"/>
+<text class="tk" x="34" y="159.0" text-anchor="end">$160</text>
+<line class="ax" x1="40" x2="552" y1="84.5" y2="84.5"/>
+<text class="tk" x="34" y="88.5" text-anchor="end">$180</text>
+<line class="ax" x1="40" x2="552" y1="14.0" y2="14.0"/>
+<text class="tk" x="34" y="18.0" text-anchor="end">$200</text>
+<line class="ax-base" x1="40" x2="552" y1="296" y2="296"/>
+<text class="tk" x="40.0" y="312" text-anchor="middle">0%</text>
+<text class="tk" x="168.0" y="312" text-anchor="middle">25%</text>
+<text class="tk" x="296.0" y="312" text-anchor="middle">50%</text>
+<text class="tk" x="424.0" y="312" text-anchor="middle">75%</text>
+<text class="tk" x="552.0" y="312" text-anchor="middle">100%</text>
+<polyline class="s" points="40.0,116.2 45.1,115.2 50.2,114.3 55.4,113.3 60.5,112.3 65.6,111.4 70.7,110.4 75.8,109.5 81.0,108.5 86.1,107.6 91.2,106.6 96.3,105.6 101.4,104.7 106.6,103.7 111.7,102.8 116.8,101.8 121.9,100.8 127.0,99.9 132.2,98.9 137.3,98.0 142.4,97.0 147.5,96.0 152.6,95.1 157.8,94.1 162.9,93.2 168.0,92.2 173.1,91.2 178.2,90.3 183.4,89.3 188.5,88.4 193.6,87.4 198.7,86.4 203.8,85.5 209.0,84.5 214.1,83.6 219.2,82.6 224.3,81.6 229.4,80.7 234.6,79.7 239.7,78.8 244.8,77.8 249.9,76.9 255.0,75.9 260.2,74.9 265.3,74.0 270.4,73.0 275.5,72.1 280.6,71.1 285.8,70.2 290.9,69.2 296.0,68.2 301.1,67.3 306.2,66.3 311.4,65.3 316.5,64.4 321.6,63.4 326.7,62.5 331.8,61.5 337.0,60.5 342.1,59.6 347.2,58.6 352.3,57.7 357.4,56.7 362.6,55.7 367.7,54.8 372.8,53.8 377.9,52.9 383.0,51.9 388.2,50.9 393.3,50.0 398.4,49.0 403.5,48.1 408.6,47.1 413.8,46.1 418.9,45.2 424.0,44.2 429.1,43.3 434.2,42.3 439.4,41.4 444.5,40.4 449.6,39.5 454.7,38.5 459.8,37.5 465.0,36.6 470.1,35.6 475.2,34.7 480.3,33.7 485.4,32.7 490.6,31.8 495.7,30.8 500.8,29.9 505.9,28.9 511.0,27.9 516.2,27.0 521.3,26.0 526.4,25.1 531.5,24.1 536.6,23.1 541.8,22.2 546.9,21.2 552.0,20.3"/>
+<polyline class="s bk" points="40.0,128.1 45.1,127.1 50.2,126.0 55.4,125.0 60.5,123.9 65.6,122.9 70.7,121.8 75.8,120.8 81.0,119.7 86.1,118.7 91.2,117.6 96.3,116.5 101.4,115.5 106.6,114.4 111.7,113.4 116.8,112.3 121.9,111.3 127.0,110.2 132.2,109.1 137.3,108.1 142.4,107.1 147.5,106.0 152.6,104.9 157.8,103.9 162.9,102.8 168.0,101.8 173.1,100.7 178.2,99.7 183.4,98.6 188.5,97.5 193.6,96.5 198.7,95.4 203.8,94.4 209.0,93.3 214.1,92.3 219.2,91.2 224.3,90.2 229.4,89.1 234.6,88.1 239.7,87.0 244.8,85.9 249.9,84.9 255.0,83.8 260.2,82.8 265.3,81.7 270.4,80.7 275.5,79.6 280.6,78.5 285.8,77.5 290.9,76.5 296.0,75.4 301.1,74.3 306.2,73.3 311.4,72.2 316.5,71.2 321.6,70.1 326.7,69.1 331.8,68.0 337.0,66.9 342.1,65.9 347.2,64.8 352.3,63.8 357.4,62.7 362.6,61.7 367.7,60.6 372.8,59.6 377.9,58.5 383.0,57.5 388.2,56.4 393.3,55.3 398.4,54.3 403.5,53.2 408.6,52.2 413.8,51.1 418.9,50.1 424.0,49.0 429.1,47.9 434.2,46.9 439.4,45.9 444.5,44.8 449.6,43.8 454.7,42.7 459.8,41.6 465.0,40.6 470.1,39.5 475.2,38.5 480.3,37.4 485.4,36.3 490.6,35.3 495.7,34.2 500.8,33.2 505.9,32.1 511.0,31.1 516.2,30.0 521.3,29.0 526.4,27.9 531.5,26.9 536.6,25.8 541.8,24.8 546.9,23.7 552.0,22.6"/>
+<polyline class="s s2" points="40.0,277.9 45.1,277.2 50.2,276.6 55.4,275.9 60.5,275.3 65.6,274.6 70.7,274.0 75.8,273.3 81.0,272.6 86.1,272.0 91.2,271.3 96.3,270.7 101.4,270.0 106.6,269.4 111.7,268.7 116.8,268.0 121.9,267.4 127.0,266.7 132.2,266.1 137.3,265.4 142.4,264.8 147.5,264.1 152.6,263.5 157.8,262.8 162.9,262.1 168.0,261.5 173.1,260.8 178.2,260.2 183.4,259.5 188.5,258.8 193.6,258.2 198.7,257.5 203.8,256.9 209.0,256.2 214.1,255.6 219.2,254.9 224.3,254.3 229.4,253.6 234.6,253.0 239.7,252.3 244.8,251.6 249.9,251.0 255.0,250.3 260.2,249.6 265.3,249.0 270.4,248.3 275.5,247.7 280.6,247.0 285.8,246.4 290.9,245.7 296.0,245.1 301.1,244.4 306.2,243.8 311.4,243.1 316.5,242.4 321.6,241.8 326.7,241.1 331.8,240.5 337.0,239.8 342.1,239.1 347.2,238.5 352.3,237.8 357.4,237.2 362.6,236.5 367.7,235.9 372.8,235.2 377.9,234.6 383.0,233.9 388.2,233.3 393.3,232.6 398.4,231.9 403.5,231.3 408.6,230.6 413.8,229.9 418.9,229.3 424.0,228.6 429.1,228.0 434.2,227.3 439.4,226.7 444.5,226.0 449.6,225.4 454.7,224.7 459.8,224.1 465.0,223.4 470.1,222.8 475.2,222.1 480.3,221.4 485.4,220.8 490.6,220.1 495.7,219.4 500.8,218.8 505.9,218.1 511.0,217.5 516.2,216.8 521.3,216.2 526.4,215.5 531.5,214.9 536.6,214.2 541.8,213.6 546.9,212.9 552.0,212.2"/>
+<polyline class="s s2 bk" points="40.0,285.9 45.1,285.2 50.2,284.4 55.4,283.7 60.5,283.0 65.6,282.3 70.7,281.5 75.8,280.8 81.0,280.1 86.1,279.4 91.2,278.7 96.3,278.0 101.4,277.2 106.6,276.5 111.7,275.8 116.8,275.1 121.9,274.4 127.0,273.7 132.2,272.9 137.3,272.2 142.4,271.5 147.5,270.8 152.6,270.0 157.8,269.3 162.9,268.6 168.0,267.9 173.1,267.2 178.2,266.4 183.4,265.7 188.5,265.0 193.6,264.3 198.7,263.5 203.8,262.8 209.0,262.1 214.1,261.4 219.2,260.7 224.3,259.9 229.4,259.2 234.6,258.5 239.7,257.8 244.8,257.0 249.9,256.3 255.0,255.6 260.2,254.9 265.3,254.2 270.4,253.5 275.5,252.7 280.6,252.0 285.8,251.3 290.9,250.6 296.0,249.9 301.1,249.1 306.2,248.4 311.4,247.7 316.5,247.0 321.6,246.3 326.7,245.5 331.8,244.8 337.0,244.1 342.1,243.4 347.2,242.6 352.3,241.9 357.4,241.2 362.6,240.5 367.7,239.8 372.8,239.0 377.9,238.3 383.0,237.6 388.2,236.9 393.3,236.1 398.4,235.4 403.5,234.7 408.6,234.0 413.8,233.3 418.9,232.6 424.0,231.8 429.1,231.1 434.2,230.4 439.4,229.7 444.5,229.0 449.6,228.2 454.7,227.5 459.8,226.8 465.0,226.1 470.1,225.4 475.2,224.6 480.3,223.9 485.4,223.2 490.6,222.5 495.7,221.8 500.8,221.0 505.9,220.3 511.0,219.6 516.2,218.9 521.3,218.1 526.4,217.4 531.5,216.7 536.6,216.0 541.8,215.3 546.9,214.5 552.0,213.8"/>
+<text class="lb" x="552" y="11.3" text-anchor="end">3% growth</text>
+<text class="lb lb2" x="552" y="203.2" text-anchor="end">2% growth</text>
+<line class="px" x1="40" x2="552" y1="72.2" y2="72.2"/>
+<text class="pxl" x="552" y="89.2" text-anchor="end">close $183.50</text>
+<rect class="pt" x="339.4" y="54.8" width="9" height="9"/>
+<text class="ptl" x="335.9" y="50.3" text-anchor="end">expansion $187.16</text>
+<rect class="pt" x="35.5" y="273.4" width="9" height="9"/>
+<text class="ptl" x="42.0" y="255.9">maintenance $125.14</text>
+<line class="now" id="desk-now" x1="342.1" x2="342.1" y1="14" y2="296"/>
+</svg>
+<figcaption>Value per share against the growth share of capital spending. Solid lines carry the tax shield on capital cost allowance; dashed lines on book depreciation. Every point is a recorded cell, one per whole growth share.</figcaption>
+<label class="desk-ctl" for="desk-g">Growth share of capital spending
+<input id="desk-g" type="range" min="0" max="100" step="1" value="59">
+</label>
+<table class="desk-read">
+<caption>Value per share at a growth share of <span id="desk-at">59%</span></caption>
+<thead><tr><th scope="col">Terminal growth</th><th scope="col">Capital cost allowance</th><th scope="col">Book depreciation</th></tr></thead>
+<tbody>
+<tr><th scope="row">3%</th><td data-v="0">$187.07</td><td data-v="1">$185.28</td></tr>
+<tr><th scope="row">2%</th><td data-v="2">$136.13</td><td data-v="3">$134.93</td></tr>
+</tbody>
+</table>
+</figure>
+<div class="desk-b">
+<p class="desk-close">The shares closed at $183.50, $3.66 below the first reading and $58.36 above the second. The readings change two things at once: the growth share of capital spending, 0% to 59.3488%, and terminal growth, 2% to 3%.</p>
+<section class="desk-ask" aria-labelledby="desk-q">
+<p class="desk-q" id="desk-q">Which is worth more?</p>
+<div class="desk-picks" role="group" aria-labelledby="desk-q">
+<button type="button" class="desk-pick" data-pick="share" aria-pressed="false">The growth share of capital spending</button>
+<button type="button" class="desk-pick" data-pick="growth" aria-pressed="false">Terminal growth, 2% or 3%</button>
+</div>
+<p class="desk-answer" id="desk-answer" aria-live="polite" data-wait><b id="desk-yes" hidden>Right.</b><b id="desk-no" hidden>No.</b> <b>Terminal growth, at every point on the record.</b> Switching it from 2% to 3% moves the estimate by at least $44.75 (at 0% growth share, book depreciation). Moving the growth share all the way from 0% to 100% moves it by at most $29.93 (3% growth, book depreciation).</p>
+</section>
+</div>
+</div>
+<script type="application/json" id="desk-geo">{"x0":40,"x1":552,"last":100}</script>
+
+<section class="desk-sec" aria-labelledby="where-it-goes">
+<h2 id="where-it-goes">Where the $62.02 goes</h2>
+<p>Walk from one reading to the other and the answer depends on which lever you move first. The growth share is worth $10.99 at 2% growth and $16.06 at 3%; terminal growth is worth $45.87 at a 0% share and $50.94 at 59%. The two orders differ by $5.07, the interaction: each lever is worth more when the other is already pulled. Averaging the two orders splits it evenly, so the split below keeps its half-cents.</p>
+<div class="desk-bar" aria-hidden="true"><span class="b-g" style="width:78.047%"></span><span class="b-s" style="width:21.807%"></span><span class="b-a" style="width:0.145%"></span></div>
+<ul class="desk-key">
+<li><i class="b-g" style="background:var(--ink)"></i><span>Terminal growth, 2% to 3%</span><b>$48.405</b></li>
+<li><i class="b-s" style="background:var(--ink-3)"></i><span>Growth share, 0% to 59%</span><b>$13.525</b></li>
+<li><i class="b-a" style="background:var(--accent)"></i><span>Published case, 59.3488% rather than 59%</span><b>$0.09</b></li>
+<li><i></i><span><b style="text-align:left">Between the readings</b></span><b>$62.02</b></li>
+</ul>
+<table class="desk-orders">
+<caption>The bridge in both orders, per share</caption>
+<thead><tr><th scope="col">Order</th><th scope="col">Growth share</th><th scope="col">Terminal growth</th><th scope="col">Published case</th><th scope="col">Total</th></tr></thead>
+<tbody>
+<tr><th scope="row">Share first</th><td>+$10.99<small>at 2%</small></td><td>+$50.94<small>at 59%</small></td><td>+$0.09</td><td>$62.02</td></tr>
+<tr><th scope="row">Growth first</th><td>+$16.06<small>at 3%</small></td><td>+$45.87<small>at 0%</small></td><td>+$0.09</td><td>$62.02</td></tr>
+<tr class="avg"><th scope="row">Order-independent</th><td>$13.525</td><td>$48.405</td><td>$0.09</td><td>$62.02</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="desk-sec" aria-labelledby="what-it-cannot-show">
+<h2 id="what-it-cannot-show">What it cannot show</h2>
+<p>Every value here is a cell the model stored at one discount rate, 5.5568%. The desk recomputes no cash flow. Whether terminal growth still outranks the capital programme at another discount rate is a question this record cannot answer, and the page does not guess.</p>
+</section>
+
+<p class="desk-src">Read from <a href="content/valuation-output.json">content/valuation-output.json</a>, which <a href="build/valuation.py">build/valuation.py</a> writes from the audited filing. The script on this page reads the same 101 rows; on every build it is run outside the browser against that file, and 423 figures must agree to the cent.</p>
+</article>
+<script type="application/json" id="desk-model">{"lattice":[[17101,16762,12514,12287],[17128,16792,12532,12307],[17156,16822,12551,12328],[17183,16852,12569,12348],[17210,16882,12588,12369],[17237,16911,12607,12389],[17265,16941,12625,12410],[17292,16971,12644,12430],[17319,17001,12663,12450],[17346,17031,12681,12471],[17373,17061,12700,12491],[17401,17091,12718,12512],[17428,17121,12737,12532],[17455,17151,12756,12553],[17482,17181,12774,12573],[17509,17211,12793,12594],[17537,17241,12812,12614],[17564,17271,12830,12634],[17591,17301,12849,12655],[17618,17330,12868,12675],[17646,17360,12886,12696],[17673,17390,12905,12716],[17700,17420,12923,12737],[17727,17450,12942,12757],[17754,17480,12961,12778],[17782,17510,12979,12798],[17809,17540,12998,12818],[17836,17570,13017,12839],[17863,17600,13035,12859],[17890,17630,13054,12880],[17918,17660,13072,12900],[17945,17690,13091,12921],[17972,17720,13110,12941],[17999,17750,13128,12962],[18026,17779,13147,12982],[18054,17809,13166,13002],[18081,17839,13184,13023],[18108,17869,13203,13043],[18135,17899,13221,13064],[18163,17929,13240,13084],[18190,17959,13259,13105],[18217,17989,13277,13125],[18244,18019,13296,13146],[18271,18049,13315,13166],[18299,18079,13333,13186],[18326,18109,13352,13207],[18353,18139,13371,13227],[18380,18169,13389,13248],[18407,18199,13408,13268],[18435,18228,13426,13289],[18462,18258,13445,13309],[18489,18288,13464,13330],[18516,18318,13482,13350],[18544,18348,13501,13370],[18571,18378,13520,13391],[18598,18408,13538,13411],[18625,18438,13557,13432],[18652,18468,13575,13452],[18680,18498,13594,13473],[18707,18528,13613,13493],[18734,18558,13631,13514],[18761,18588,13650,13534],[18788,18618,13669,13554],[18816,18647,13687,13575],[18843,18677,13706,13595],[18870,18707,13724,13616],[18897,18737,13743,13636],[18924,18767,13762,13657],[18952,18797,13780,13677],[18979,18827,13799,13698],[19006,18857,13818,13718],[19033,18887,13836,13738],[19061,18917,13855,13759],[19088,18947,13874,13779],[19115,18977,13892,13800],[19142,19007,13911,13820],[19169,19037,13929,13841],[19197,19067,13948,13861],[19224,19096,13967,13882],[19251,19126,13985,13902],[19278,19156,14004,13922],[19305,19186,14023,13943],[19333,19216,14041,13963],[19360,19246,14060,13984],[19387,19276,14078,14004],[19414,19306,14097,14025],[19442,19336,14116,14045],[19469,19366,14134,14065],[19496,19396,14153,14086],[19523,19426,14172,14106],[19550,19456,14190,14127],[19578,19486,14209,14147],[19605,19515,14227,14168],[19632,19545,14246,14188],[19659,19575,14265,14209],[19686,19605,14283,14229],[19714,19635,14302,14249],[19741,19665,14321,14270],[19768,19695,14339,14290],[19795,19725,14358,14311],[19822,19755,14377,14331]],"step":59,"exact":"59.3488","price":18350,"wacc":"5.5568","expansion":{"cca":18716,"book":18538,"share":59,"growth":3},"maintenance":{"cca":12514,"book":12287,"share":0,"growth":2}}</script>
+<script id="desk-engine">
+(function(root){
+  "use strict";
+  function cell(m,g,growth,shield){ return m.lattice[g][(growth===3?0:2)+(shield==="book"?1:0)]; }
+  function split(m){
+    var n=m.step;
+    var share2=cell(m,n,2,"cca")-cell(m,0,2,"cca"), share3=cell(m,n,3,"cca")-cell(m,0,3,"cca");
+    var growth0=cell(m,0,3,"cca")-cell(m,0,2,"cca"), growthN=cell(m,n,3,"cca")-cell(m,n,2,"cca");
+    var adj=m.expansion.cca-cell(m,n,3,"cca"), total=m.expansion.cca-m.maintenance.cca;
+    return {share2:share2,share3:share3,growth0:growth0,growthN:growthN,adj:adj,total:total,
+      interaction:share3-share2,share_x2:share2+share3,growth_x2:growth0+growthN,
+      ties:(share2+growthN+adj===total)&&(growth0+share3+adj===total)&&(share3-share2===growthN-growth0)};
+  }
+  function bounds(m){
+    var L=m.lattice, last=L.length-1, mg=null, ms=null, g, s, d;
+    for(g=0;g<L.length;g++) for(s=0;s<2;s++){ d=L[g][s]-L[g][s+2]; if(mg===null||d<mg[0]) mg=[d,g,s]; }
+    for(s=0;s<4;s++){ d=L[last][s]-L[0][s]; if(ms===null||d>ms[0]) ms=[d,s]; }
+    return {min_growth:mg[0],min_growth_g:mg[1],min_growth_book:mg[2],max_share:ms[0],max_share_series:ms[1],last:last};
+  }
+  function answer(m){ var b=bounds(m);
+    return b.min_growth>b.max_share?"growth":(b.max_share>b.min_growth?"share":"neither"); }
+  function at(m,g){ return m.lattice[g].slice(); }
+  function parity(m){ var c=[],g; for(g=0;g<m.lattice.length;g++) c.push(at(m,g));
+    return {cells:c,split:split(m),bounds:bounds(m),answer:answer(m),
+      above_maintenance:m.price-m.maintenance.cca,below_expansion:m.expansion.cca-m.price}; }
+  function money(c){ var s=c<0?"−":"", n=Math.abs(c), d=Math.floor(n/100), r=n%100;
+    return s+"$"+String(d).replace(/\B(?=(\d{3})+(?!\d))/g,",")+"."+(r<10?"0":"")+r; }
+  var api={cell:cell,split:split,bounds:bounds,answer:answer,at:at,parity:parity,money:money};
+  if(typeof module==="object"&&module.exports) module.exports=api;
+  root.DeskEngine=api;
+})(typeof globalThis!=="undefined"?globalThis:this);
+</script>
+<script>
+(function(){
+  var E=window.DeskEngine, el=document.getElementById('desk-model'); if(!E||!el) return;
+  var m=JSON.parse(el.textContent), root=document.getElementById('desk');
+  var X=JSON.parse(document.getElementById('desk-geo').textContent);
+  var r=document.getElementById('desk-g'), now=document.getElementById('desk-now');
+  var at=document.getElementById('desk-at'), v=root.querySelectorAll('[data-v]');
+  function show(g){
+    var c=E.at(m,g), x=X.x0+(X.x1-X.x0)*g/X.last;
+    now.setAttribute('x1',x.toFixed(1)); now.setAttribute('x2',x.toFixed(1));
+    at.textContent=g+'%';
+    for(var i=0;i<v.length;i++) v[i].textContent=E.money(c[+v[i].getAttribute('data-v')]);
+    root.classList.toggle('is-moved',g!==m.step);
+  }
+  r.addEventListener('input',function(){ show(+r.value); });
+  var bs=root.querySelectorAll('.desk-pick'), out=document.getElementById('desk-answer');
+  var won=E.answer(m), yes=document.getElementById('desk-yes'), no=document.getElementById('desk-no');
+  for(var j=0;j<bs.length;j++) bs[j].addEventListener('click',function(){
+    for(var k=0;k<bs.length;k++) bs[k].setAttribute('aria-pressed',bs[k]===this?'true':'false');
+    var right=this.getAttribute('data-pick')===won;
+    yes.hidden=!right; no.hidden=right; out.removeAttribute('data-wait');
+    root.classList.toggle('is-wrong',!right);
+  });
+  show(+r.value);
+})();
+</script>
+</div>
+</main>
+<!--__foot--><!--/__foot-->
+<!--__tail--><!--/__tail-->
+<script src="site.js?v=73f28208" defer></script>
+
+<!--__rbp-->
+<!-- The pill styles itself: this block used to live only with the top bar,
+     so the seven tool pages, which carry the pill alone, rendered it as an
+     unstyled link at the very end of the document. Whatever carries the
+     pill now carries its style. -->
+<style id="__rbp-style">
+#__rb-pill{
+  position:fixed;left:14px;bottom:14px;z-index:2147483000;
+  display:inline-flex;align-items:center;gap:.45rem;padding:.58rem .9rem;
+  background:rgba(22,21,15,.93);color:#faf9f6;text-decoration:none;border-radius:99px;
+  font:600 12.5px/1 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  border:1px solid rgba(255,255,255,.16);box-shadow:0 6px 22px rgba(0,0,0,.28);
+  opacity:0;transform:translateY(6px);pointer-events:none;
+  transition:opacity .2s ease,transform .2s ease;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+#__rb-pill.__on{opacity:1;transform:none;pointer-events:auto}
+#__rb-pill:hover{background:#16150f;color:#fff}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
+  :root:not([data-theme="light"]) #__rb-pill:hover{background:#fff;color:#000}
+}
+:root[data-theme="dark"] #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
+:root[data-theme="dark"] #__rb-pill:hover{background:#fff;color:#000}
+@media (prefers-reduced-motion:reduce){#__rb-pill{transition:none}}
+@media print{#__rb-pill{display:none !important}}
+/* a tool carries no bar, so what it was built from stands at the foot of the document */
+#__rb-from{margin:1.25rem 1rem;font:400 13px/1.45 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#66635a;max-width:70ch}
+#__rb-from b{font-weight:600;color:#55524a}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #__rb-from{color:#8f929a}
+  :root:not([data-theme="light"]) #__rb-from b{color:#b9bbc1}
+}
+:root[data-theme="dark"] #__rb-from{color:#8f929a}
+:root[data-theme="dark"] #__rb-from b{color:#b9bbc1}
+</style>
+<!-- With scripts off nothing ever adds the __on class, and the only way
+     back from a tool page vanished. The pill needs its script for the
+     scroll threshold, not for existing. -->
+<noscript><style>#__rb-pill{opacity:1 !important;transform:none !important;pointer-events:auto !important}</style></noscript>
+<a id="__rb-pill" href="research.html">&#8592; Research</a>
+<p id="__rb-from"><b>Built from</b> the recorded output of build/valuation.py for the Dollarama valuation, content/valuation-output.json, read as integer cents; the page is written by build/desk.py, recomputes no cash flow, and was built with AI assistance.</p>
+<script>
+(function(){
+  var p=document.getElementById('__rb-pill'); if(!p) return;
+  /* On a page with the top bar the pill waits until the bar has scrolled
+     out of reach. On a page without one (the tools carry no bar, because a
+     bar inside a full-screen application sits in the wrong place) the pill
+     is the only way back, so it is there from the first paint: a tool
+     screen shorter than the threshold used to strand the reader entirely. */
+  var TH=document.getElementById('__rb')?160:-1;
+  var t=false;
+  function run(){ t=false;
+    p.classList.toggle('__on',(window.scrollY||document.documentElement.scrollTop)>TH); }
+  function q(){ if(!t){ t=true; requestAnimationFrame(run); } }
+  addEventListener('scroll',q,{passive:true}); run();
+  /* one way home: a reader who came here from the home page with a role
+     chosen goes back to that role, not to the shelf */
+  try{
+    var r=document.referrer?new URL(document.referrer):null, R={"audit":"Audit","tax":"Tax","fpa":"FP&A","data":"Data","consulting":"Consulting"};
+    if(r&&r.origin===location.origin&&/(^|\/)(index\.html)?$/.test(r.pathname)){
+      var l=r.searchParams.get('lens');
+      if(l&&R[l]){ p.href='index.html?lens='+l; p.textContent='← '+R[l]; }
+    }
+  }catch(e){}
+})();
+/* the trail, for the pages that carry only the pill (the tools) */
+(function(){
+  if(window.__trailed) return; window.__trailed=1;
+  if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){
+    addEventListener('load',function(){setTimeout(function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});},6000);});
+  }
+  try{
+    var k='atlas.trail';
+    var u=location.pathname.split('/').pop()||'index.html';
+    var t2=JSON.parse(localStorage.getItem(k)||'{}');
+    function put(key){
+      if(t2[key]||Object.keys(t2).length<500){
+        t2[key]=(t2[key]||0)+1;
+        try{localStorage.setItem(k,JSON.stringify(t2));}catch(e){}
+      }
+    }
+    put(u+location.hash);
+    addEventListener('hashchange',function(){ put(u+location.hash); });
+  }catch(e){}
+})();
+</script>
+<!--/__rbp-->
+</body>
+</html>
