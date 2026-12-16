@@ -35,7 +35,7 @@ BS = "build/build_site.py"
 # the code a build-level falsification exercises: the checks, the modules
 # they call, this file, and the workflow the deploy gate reads
 BUILD_CODE = ["build/build_site.py", "build/claims.py", "build/atlas.py", "build/invariance.py",
-              "build/ledger.py", "build/marks.py", "build/fingerprint.py", "build/negatives.py",
+              "build/ledger.py", "build/marks.py", "build/fingerprint.py", "build/negatives.py", "build/sign_case.py",
               ".github/workflows/build.yml"]
 PIECE_SMALL = "positive-vs-normative.html"          # a short listed piece, not a record
 PIECE_CONVERTED = "afm291-ch1-theory-and-analytics.html"   # a converted document with a body
@@ -107,6 +107,15 @@ def _set_piece(field, value, slug=None, index=None):
         ps = d["pieces"]
         p = next(x for x in ps if x["slug"] == slug) if slug else ps[index]
         p[field] = value
+    return fn
+
+
+def _set_evidence(field, value):
+    """Move the first role that carries evidence, so its route opens a
+    piece, or a passage, that does not exist."""
+    def fn(d):
+        r = next(x for x in d["lenses"]["roles"] if x.get("evidence"))
+        r["evidence"][field] = value
     return fn
 
 
@@ -186,6 +195,10 @@ CASES = [
                       '"u": s["url"] + ("#" + s["id"] + "-gone" if s["id"] else ""),')),
     C("9", "listed-file-missing", "content/pieces.json lists a file that does not exist",
       lambda t: _json(t, "content/pieces.json", _set_piece("url", "not-there.html", index=-1))),
+    C("9", "lens-evidence-unlisted", "a role's evidence names a piece the site does not list",
+      lambda t: _json(t, "content/pieces.json", _set_evidence("slug", "not-a-listed-piece"))),
+    C("9", "lens-evidence-anchor", "a role's evidence points at an anchor its piece does not carry",
+      lambda t: _json(t, "content/pieces.json", _set_evidence("anchor", "no-such-passage"))),
     C("10", "glyph-outside-subset", "the build prints a character Inter could render that the self-hosted subset lacks",
       lambda t: _edit(t, BS, "<span>&copy; {TODAY.year} {esc(NAME)}</span>", "<span>&copy; {TODAY.year} {esc(NAME)} Ω</span>")),
     C("11", "chrome-colour-unknown", "the chrome the build writes into pieces states a colour the stylesheet does not know",
@@ -410,6 +423,15 @@ CASES = [
       lambda t: (_edit(t, BS, 'THUMB_SKIP = ("atlas.html", "controls.html")', 'THUMB_SKIP = ()'),
                  _edit(t, BS, "new_ctl = page_controls(register_html, instrument_html, counts, summary)",
                        'new_ctl = thumb_index(page_controls(register_html, instrument_html, counts, summary), "controls.html")'))),
+
+    C("43", "sign-case-row-moved", "a slip's amount is changed in the content and the page is not rewritten",
+      lambda t: _json(t, "content/sign-case.json",
+                      lambda d: d["envelope"][0].update({"cents": d["envelope"][0]["cents"] + 100}) or
+                                d["keyed"][0].update({"cents": d["keyed"][0]["cents"] + 100}))),
+    C("43", "sign-case-figure-typed", "a total on the page is typed over the one the rows compute",
+      lambda t: _regex(t, "would-you-sign.html", r"<strong>\$2,450\.00</strong>", "<strong>$2,540.00</strong>")),
+    C("43", "sign-case-all-outcomes-shown", "the page shows every outcome at once instead of only the reader's own",
+      lambda t: _edit(t, "would-you-sign.html", '<template id="out-withhold">', '<div id="out-withhold">')),
 ]
 
 
