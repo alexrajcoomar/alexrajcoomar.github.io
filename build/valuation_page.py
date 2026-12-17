@@ -837,13 +837,13 @@ def build():
     sched = A0["schedule"]
 
     cls_rows = "".join(
-        '<tr><td>%s</td><td class="num">%s</td><td class="num">%s</td>'
+        '<tr><td>%s</td><td class="num">%s</td><td class="num">%s</td><td class="num">%s</td>'
         '<td class="num">%s</td><td class="num">%s</td><td class="cite">%s</td></tr>'
         % (esc(c["name"]),
            "Class %s" % c["cca_class"],
            ("%s per cent declining" % p(c["cca_rate"] * 100, 0)) if c["cca_rate"]
            else "straight line",
-           n(c["canadian_net_book_value"]), n(c["opening_ucc"]), esc(auth))
+           n(c["note9_net_book_value"]), n(c["canadian_net_book_value"]), n(c["opening_ucc"]), esc(auth))
         for c, auth in zip(cls, [
             "Schedule II Class 1. The additional allowance for an eligible non "
             "residential building needs a separate class election that the filing "
@@ -859,8 +859,8 @@ def build():
     excluded = [c for c in D["classes"] if c["method"] == "none"]
     exc_rows = "".join(
         '<tr><td>%s</td><td class="num">none</td><td class="num">no allowance</td>'
-        '<td class="num">%s</td><td class="num">%s</td><td class="cite">%s</td></tr>'
-        % (esc(c["name"]), n(c["canadian_net_book_value"]), "0", esc(why))
+        '<td class="num">%s</td><td class="num">%s</td><td class="num">%s</td><td class="cite">%s</td></tr>'
+        % (esc(c["name"]), n(c["note9_net_book_value"]), n(c["canadian_net_book_value"]), "0", esc(why))
         for c, why in zip(excluded, [
             "Land is not depreciable property. Its tax cost is its cost and no "
             "allowance is ever claimed on it.",
@@ -1144,19 +1144,30 @@ addition the business makes.</figcaption>
 <p>Mapping a note's asset categories onto classes in Schedule II of the Income Tax
 Regulations is the part of this that is judgment rather than arithmetic, and it is set
 out in full so it can be disagreed with. The categories are the issuer's own column
-headings, copied verbatim from note 9, and the allocation of the temporary difference
-across them is in proportion to net book value.</p>
+headings, copied verbatim from note 9. The first value column is note 9's own closing
+net book value; the second is the Canadian share the model runs on, derived as the note
+under the table sets out, and the temporary difference is allocated across categories in
+proportion to that Canadian share.</p>
 
 <div class="tw"><table>
 <caption class="visually-hidden"></caption>
 <thead><tr><th>Category as the note names it</th><th class="num">Class</th>
-<th class="num">Rate</th><th class="num">Net book value</th>
+<th class="num">Rate</th><th class="num">Note 9 net book value</th>
+<th class="num">Canadian share (derived)</th>
 <th class="num">Opening tax base</th><th>Authority</th></tr></thead>
 <tbody>{cls_rows}{exc_rows}
 <tr class="tot"><td>Depreciable Canadian property</td><td class="num"></td>
-<td class="num"></td><td class="num">{depnbv}</td><td class="num">{opucc}</td>
+<td class="num"></td><td class="num">{dep9}</td><td class="num">{depnbv}</td><td class="num">{opucc}</td>
 <td class="cite"></td></tr>
 </tbody></table></div>
+<p class="cite">Note 9 net book value is the closing "Balance February 1, 2026" net book
+value row of note 9. The Canadian share removes the property acquired with The Reject Shop
+on 21 July 2025: for each category, note 9 net book value multiplied by closing cost less
+additions from business combination and less foreign currency translation adjustments,
+divided by closing cost. Across the depreciable categories that removes {aucarve} of cost
+and {aunbv} of net book value. The step assumes the acquired property is depreciated in the
+same proportion as its category as a whole; note 9 does not disclose its accumulated
+depreciation separately.</p>
 
 <h2><span class="rule-no">05</span>The first year rules, which a book model cannot see</h2>
 <p class="takeaway">The rate is not the whole story: the first year rules run on different clocks, Class 13 has its own, and together they produce cliffs no depreciation schedule can have.</p>
@@ -1407,8 +1418,10 @@ from.</p>
 <p>The valuation is built on the Canadian segment alone, because capital cost
 allowance is a deduction under a Canadian statute and a shield computed on consolidated
 property would be a category error. The Australian property arrived through the
-business combination and appears in note 9 only in the movement lines, which is what
-makes the carve out clean: removing them removes {aucarve} of cost from the base.
+business combination and appears in note 9 only in the movement lines, so its cost
+comes out exactly: removing them removes {aucarve} of cost from the base. Its accumulated
+depreciation is not disclosed separately, so the {aunbv} of net book value removed is a
+pro rata estimate, set out under the table in section 04.
 Reported operating income is also not a retail figure, because it is struck after
 adding {equity} of equity accounted earnings from the Dollarcity group, which trades in
 El Salvador, Guatemala, Colombia, Peru and Mexico. Those earnings are not Canadian cash
@@ -1559,7 +1572,9 @@ independently verified figure by figure against the pages cited.</p>
         vcanon=n(V["disclosed_current_tax_on_the_canadian_base"]),
         vdiffpct=p(abs(V["difference_percent"]), 1), perm=p(2.9, 1),
         tvshare=p(A0["terminal_share_of_enterprise_value"], 0),
-        stores="1,687", aucarve=n(66144 + 5428),
+        stores="1,687", aucarve=n(sum(c["australian_carve_out"] for c in D["classes"])),
+        aunbv=n(sum(c["note9_net_book_value"] - c["canadian_net_book_value"] for c in D["classes"] if c["method"] != "none")),
+        dep9=n(sum(c["note9_net_book_value"] for c in D["classes"] if c["method"] != "none")),
         equity=n(191536), eqinv=n(1285105),
         c13yrs=D["assumed"]["class13_write_off_years"]["value"],
         facegrowth=p(B["face_sales_growth"], 1),

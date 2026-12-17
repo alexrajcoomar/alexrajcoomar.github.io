@@ -94,8 +94,12 @@ lines = [
      "line on the Inputs sheet gives the window and the interval.", None),
     ("- The page's comparison of the allowance with book depreciation (the tax effect) and its value grid are not rebuilt "
      "here; they are on the page.", None),
-    ("- The Canadian property figures on the Base year sheet are derived: each note 9 category is scaled by its Canadian share "
-     "of cost. The note 9 figures as filed are on the Inputs sheet.", None),
+    ("- The Canadian net book values on the Base year sheet are derived, not filed. The Canadian share removes the property "
+     "acquired with The Reject Shop on 21 July 2025: for each category, note 9 net book value multiplied by closing cost less "
+     "additions from business combination and less foreign currency translation adjustments, divided by closing cost. The note 9 "
+     "figures as filed are beside them in column G and on the Inputs sheet, and the cost and net book value removed are lines on "
+     "the same sheet. The step assumes the acquired property is depreciated in the same proportion as its category as a whole; "
+     "note 9 does not disclose its accumulated depreciation separately.", None),
 ]
 for i, (t, f) in enumerate(lines, 1):
     c = rm.cell(row=i, column=1, value=t)
@@ -243,7 +247,7 @@ put(inp, "D%d" % r0, "")
 # property rows
 section("Property, plant and equipment by category (note 9, PDF page 32)")
 pr0 = row[0]
-heads = ["Category", "Cost, closing", "Australian carve-out", "", "Net book value", "Depreciation", "Additions",
+heads = ["Category", "Cost, closing", "Australian carve-out", "", "Net book value, as filed", "Depreciation", "Additions",
          "CCA class", "CCA rate", "Method", "First-year rule"]
 cols = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K"]
 for c, h in zip(cols, heads):
@@ -286,8 +290,9 @@ put(inp, "A%d" % row[0], "The Australian carve-out is the note's transfers colum
 by = wb.create_sheet("Base year")
 style_sheet(by, [46, 16, 16, 16, 16, 16, 16])
 put(by, "A1", "The Canadian base year, fiscal 2026 (CAD 000)", HEAD)
-for c, h in zip("ABCDEF", ["Category", "Canadian cost share", "Canadian net book value", "Canadian book depreciation",
-                           "Depreciable?", "Share of depreciable additions"]):
+for c, h in zip("ABCDEFG", ["Category", "Canadian cost share", "Canadian net book value (derived)",
+                            "Canadian book depreciation", "Depreciable?", "Share of depreciable additions",
+                            "Note 9 net book value, as filed"]):
     put(by, "%s3" % c, h, BOLD)
 B = {}
 rr = 4
@@ -297,6 +302,7 @@ for name, ir in P.items():
     put(by, "C%d" % rr, "=Inputs!E%d*B%d" % (ir, rr), GREEN, NUM)
     put(by, "D%d" % rr, "=Inputs!F%d*B%d" % (ir, rr), GREEN, NUM)
     put(by, "E%d" % rr, '=IF(Inputs!J%d="none",0,1)' % ir, GREEN, "0")
+    put(by, "G%d" % rr, "=Inputs!E%d" % ir, GREEN, NUM)
     B[name] = rr
     rr += 1
 b0, b1 = 4, rr - 1
@@ -327,6 +333,9 @@ base_line("nwc", "Net working capital", "=%s+%s+%s-%s-%s" % (I["accounts_receiva
 base_line("book_dep", "Book depreciation, Canada", "=SUM(D%d:D%d)" % (b0, b1))
 base_line("dep_nbv", "Depreciable net book value, Canada", "=SUMPRODUCT(C%d:C%d,E%d:E%d)" % (b0, b1, b0, b1))
 base_line("all_nbv", "All owned property, Canada", "=SUM(C%d:C%d)" % (b0, b1))
+base_line("dep_nbv9", "Depreciable net book value, note 9 as filed", "=SUMPRODUCT(G%d:G%d,E%d:E%d)" % (b0, b1, b0, b1))
+base_line("au_cost", "Australian cost removed (business combination and translation)", "=SUM(Inputs!C%d:C%d)" % (prow_first, prow_last))
+base_line("au_nbv", "Net book value removed (pro rata estimate)", "=%s-%s" % (BASE["dep_nbv9"], BASE["dep_nbv"]))
 base_line("margin", "EBITDA margin", "=%s/%s" % (BASE["ebitda"], I["sales"]), PCT4, GREEN)
 base_line("lease_int", "Lease payments over sales", "=%s/%s" % (BASE["lease_ca"], I["sales"]), PCT4, GREEN)
 base_line("nwc_int", "Working capital over sales", "=%s/%s" % (BASE["nwc"], I["sales"]), PCT4, GREEN)
@@ -368,8 +377,8 @@ tline(12, "tax_base", "Reading 2: tax base, book base less the difference", "=B1
 tb["A12"].font = BOLD
 tb["B12"].font = BOLD
 tline(14, "td_owned", "Difference on owned property (the right of use part has no tax base)", "=B5-B10")
-put(tb, "A16", "The owned difference split across the depreciable classes, in proportion to net book value", BOLD)
-for c, h in zip("ABCDE", ["Category", "Canadian net book value", "Weight", "Share of difference", "Opening tax base (UCC)"]):
+put(tb, "A16", "The owned difference split across the depreciable classes, in proportion to the derived Canadian net book value", BOLD)
+for c, h in zip("ABCDE", ["Category", "Canadian net book value (derived)", "Weight", "Share of difference", "Opening tax base (UCC)"]):
     put(tb, "%s17" % c, h, BOLD)
 UCC = {}
 r = 18

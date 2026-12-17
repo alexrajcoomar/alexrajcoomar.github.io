@@ -70,6 +70,15 @@ check("Capital intensity (%)", 100 * by_label("Base year", "Owned property over 
       b["capital_intensity"], 0.00005)
 check("Organic growth per week (%)", 100 * by_label("Base year", "Sales growth per week, fiscal 2026 against fiscal 2025"),
       b["organic_sales_growth_per_week"], 0.0005)
+dep = [c for c in o["classes"] if c["method"] != "none"]
+check("Depreciable net book value, Canada (derived)", by_label("Base year", "Depreciable net book value, Canada"),
+      o["depreciable_net_book_value"], 0.5)
+check("Depreciable net book value, note 9 as filed", by_label("Base year", "Depreciable net book value, note 9 as filed"),
+      sum(c["note9_net_book_value"] for c in dep), 0.5)
+check("Australian cost removed", by_label("Base year", "Australian cost removed (business combination and translation)"),
+      sum(c["australian_carve_out"] for c in o["classes"]), 0.5)
+check("Net book value removed", by_label("Base year", "Net book value removed (pro rata estimate)"),
+      sum(c["note9_net_book_value"] - c["canadian_net_book_value"] for c in dep), 0.5)
 
 # 4. cost of capital
 cc = o["cost_of_capital"]
