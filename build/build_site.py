@@ -302,9 +302,12 @@ def stamp_assets(generated):
             ASSET_V[name] = _digest(open(path, encoding="utf-8",
                                          errors="ignore").read())
 
-def hire_control():
+def hire_control(page=""):
     term = f' <span>{esc(COOP_TERM)}</span>' if COOP_TERM else ""
-    return f'<a class="hire" href="resume.html">Resume{term}</a>'
+    # On the resume itself the control names where the reader already is,
+    # the way the main navigation marks its current page.
+    cur = ' aria-current="page"' if page == "resume.html" else ""
+    return f'<a class="hire" href="resume.html"{cur}>Resume{term}</a>'
 
 
 def hire_email(named=False):
@@ -317,10 +320,13 @@ def hire_email(named=False):
 def hire_footer():
     available = f'<strong>Available for co-op {esc(COOP_TERM)}</strong>' if COOP_TERM else ""
     roles = "".join(f'<a href="/?lens={esc(r["id"])}">{esc(r["label"])}</a>' for r in LENSES)
+    # Without declared lenses there is nothing to route to, so no label either.
+    if roles:
+        roles = f'<nav aria-labelledby="hire-roles"><span class="hire-label" id="hire-roles">Work by role</span>{roles}</nav>'
     return f"""<div class="hire-row">
     {available}
     <a href="resume.html">Resume</a>{hire_email()}
-    <nav aria-label="Work by role">{roles}</nav>
+    {roles}
   </div>"""
 
 
@@ -382,7 +388,7 @@ document.documentElement.className+=' js';}})();
       {nav}
     </nav>
     <div class="hbtns">
-      {hire_control()}
+      {hire_control(page)}
       <button class="iconbtn searchbtn" type="button" id="searchbtn" aria-label="Search all work">
         <span aria-hidden="true">&#9906;</span><span class="lbl">Search</span> <kbd>/</kbd>
       </button>
@@ -3623,6 +3629,13 @@ RETURN_PILL = """
 #__rb-pill.__rb-pair{
   max-width:calc(100% - 28px);padding:0;border:0;background:none;
   box-shadow:none;border-radius:0;backdrop-filter:none;gap:6px;
+}
+/* The single pill's dark-face and hover fills outrank the rule above, and
+   showed as a light block in the gap between the two links. The pair is a
+   container, not a surface: only its links are painted. */
+:root #__rb-pill.__rb-pair,:root #__rb-pill.__rb-pair:hover{
+  background:none;border-color:transparent;box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none
 }
 #__rb-pill.__rb-pair a{
   display:block;min-width:0;box-sizing:border-box;padding:10px 8px;

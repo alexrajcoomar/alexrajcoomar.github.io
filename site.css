@@ -403,6 +403,7 @@ nav.main{display:flex;align-items:center;gap:.15rem;order:2;min-width:0}
   color:var(--accent);border:1px solid var(--edge);border-radius:var(--radius);text-decoration:none
 }
 .hbtns .hire:hover{background:var(--paper);text-decoration:underline}
+.hbtns .hire[aria-current="page"]{border-color:var(--accent)}
 .hire span{display:none}
 @media (min-width:64rem){
   .hire span{display:inline;font-size:var(--meta-size);font-weight:var(--meta-weight);
@@ -413,7 +414,9 @@ footer.site .hire-row{
   display:flex;align-items:baseline;flex-wrap:wrap;gap:.5rem 1.25rem
 }
 .hire-row strong{font-size:1rem;font-weight:600}
-.hire-row nav{display:flex;flex-wrap:wrap;gap:.35rem 1rem}
+.hire-row nav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem 1rem}
+.hire-row .hire-label{font-size:var(--meta-size);font-weight:var(--meta-weight);
+  letter-spacing:var(--meta-track);text-transform:uppercase;color:var(--ink-3)}
 footer.site .hire-row a{color:var(--accent);font-weight:var(--btn-weight);text-decoration:underline;text-underline-offset:.2em}
 footer.site .hire-row a:hover{color:var(--ink)}
 @media (min-width:64rem){.hire-row nav{margin-left:auto}}
@@ -431,15 +434,19 @@ nav.main a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accen
 .iconbtn:hover{color:var(--ink);border-color:var(--ink)}
 .searchbtn{display:inline-flex;align-items:center;gap:.45rem}
 .searchbtn kbd{border:0;padding:0;font-size:.72em;color:var(--ink-3)}
-@media (min-width:75.01rem){
-  header.top .bar{gap:.65rem;padding-inline:1.25rem}
+/* One row holds the brand, the links, the resume control with its term,
+   search and the theme pair only once the bar reaches its full shell width.
+   The room comes from the gaps and the link padding, never from the bar's
+   side padding, so the brand stays on the same left edge as the page. */
+@media (min-width:76.01rem){
+  header.top .bar{gap:.65rem}
   header.top nav.main a{padding-inline:.48rem}
 }
 /* Below this the links and controls cannot share one row. The
    brand and the buttons keep the first row; the links move to a second
    row that scrolls sideways if it has to. No JavaScript, nothing hidden
    behind a menu the reader has to discover. */
-@media (max-width:75rem){
+@media (max-width:76rem){
   header.top .bar{flex-wrap:wrap;row-gap:.15rem;gap:.5rem;padding-bottom:.35rem}
   .brand{flex:1 1 auto}
   .hbtns{order:2}
