@@ -9,9 +9,9 @@
  "summary": {
   "copy": 49,
   "styling": 8,
-  "untouched": 4,
+  "untouched": 5,
   "new": 8,
-  "pieces": 69
+  "pieces": 70
  },
  "pieces": {
   "flagged-in-hindsight": {
@@ -1733,6 +1733,20 @@
    ],
    "notes": [
     "Added a static tree of the recorded tax-base reconstruction before the original source tables: one filed ancestor, four transcribed inputs, the temporary-difference reconciliation and both tax-base readings. All original text, tables and drawings remain. The new figure is substantive content and is included in the piece measurements. No dependency claim is made for the complete per-share valuation."
+   ],
+   "text_diff": [
+    "(new in this pass: no baseline text)"
+   ]
+  },
+  "corrections": {
+   "url": "corrections.html",
+   "title": "Corrections",
+   "class": "untouched",
+   "changes": [
+    "new piece"
+   ],
+   "notes": [
+    "Added as a new piece and accepted with build/invariance.py --accept corrections. It lists the findings of the 16 December 2026 fact-check (issues 55 to 62 on the repository) without the figures involved, and lists a correction only once its fix is published and its issue closed."
    ],
    "text_diff": [
     "(new in this pass: no baseline text)"

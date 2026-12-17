@@ -1469,6 +1469,26 @@
    "pwa": false,
    "url": "canadian-dcf-cca.html",
    "built_from": "the audited annual consolidated financial statements of Dollarama Inc. for the 52 weeks ended 1 February 2026, obtained from SEDAR+ and verified figure by figure against the pages cited; the Income Tax Regulations as consolidated on the Justice Laws website on 6 September 2026; and five years of weekly closes for the share and the S&P/TSX Composite, cached in content/market-data.json, which are the only inputs from neither a filing nor a statute. The schedule, the regression and both anchors are computed by build/valuation.py and the page is written by build/valuation_page.py, so no figure on it was typed by hand."
+  },
+  {
+   "slug": "corrections",
+   "t": "Corrections",
+   "s": "What a check of the evidence found",
+   "k": "Reference",
+   "surface": "independent",
+   "c": "",
+   "d": "December 2026",
+   "url": "corrections.html",
+   "featured": false,
+   "pwa": false,
+   "tags": [
+    "Corrections",
+    "Provenance",
+    "Method audit"
+   ],
+   "blurb": "The findings from a check of Flagged in Hindsight and the Dollarama valuation against their primary sources: what was checked, what disagreed with its source, and which corrections have been published. Each finding links to its public issue.",
+   "demo": "",
+   "built_from": "a check of the figures and citations in Flagged in Hindsight and the Dollarama valuation against their primary sources, with each finding filed as a public issue on the site's repository."
   }
  ]
 }
