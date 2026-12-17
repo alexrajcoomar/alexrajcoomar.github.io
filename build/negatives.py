@@ -424,6 +424,21 @@ CASES = [
       lambda t: (_edit(t, BS, 'THUMB_SKIP = ("atlas.html", "controls.html")', 'THUMB_SKIP = ()'),
                  _edit(t, BS, "new_ctl = page_controls(register_html, instrument_html, counts, summary)",
                        'new_ctl = thumb_index(page_controls(register_html, instrument_html, counts, summary), "controls.html")'))),
+
+    C("44", "hire-brief-loses-a-lens", "the selected-work page writes no hire brief for the last lens",
+      lambda t: _edit(t, BS, "    for r in LENSES:\n        ps = lens_pieces(r)\n        briefs.append(",
+                      "    for r in LENSES[:-1]:\n        ps = lens_pieces(r)\n        briefs.append(")),
+    C("44", "hire-brief-role-shown-without-script", "every role's brief is shown with scripts off, not Everything alone",
+      lambda t: _edit(t, BS, 'hidden = "" if rid == "all" else " hidden"', 'hidden = ""')),
+    C("44", "hire-brief-proof-not-the-resume-s", "the brief restates the resume's proof figure in other words than the resume declares",
+      lambda t: _edit(t, BS, "    proof = proof_callout()\n    briefs = ",
+                      '    proof = proof_callout().replace("client files", "clients")\n    briefs = ')),
+    C("44", "matrix-key-names-the-wrong-column", "the key under the matrix gives each column number the title of another piece",
+      lambda t: _edit(t, BS, "f'<li><span class=\"num tnum\">{i:02d}</span> {esc(t)}</li>' for i, t in names)",
+                      "f'<li><span class=\"num tnum\">{i:02d}</span> {esc(t)}</li>' for (i, _x), (_y, t) in zip(names, names[::-1]))")),
+    C("44", "review-order-names-an-unplaced-piece", "a lens orders the review cards by a piece the review map does not place",
+      lambda t: _json(t, "content/pieces.json",
+                      lambda d: d["lenses"]["roles"][0].update({"review_order": ["a-piece-the-map-does-not-place"]}))),
 ]
 
 

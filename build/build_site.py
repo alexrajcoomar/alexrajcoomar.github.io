@@ -1018,7 +1018,7 @@ def resolve_practice(ref):
                 line=pr.get("line") or entry["lines"][0])
 
 
-def proof_callout(proof, cell=""):
+def practice_callout(proof, cell=""):
     attr = f' data-practice="{esc(cell)}"' if cell else ""
     detail = ", ".join(filter(None, (proof["unit"], proof["when"])))
     label = ", ".join(filter(None, (proof["role"], proof["employer"], proof.get("note"))))
@@ -1026,6 +1026,15 @@ def proof_callout(proof, cell=""):
     line = f'<p>{esc(proof["line"])}</p>' if proof["line"] else ""
     return (f'<aside class="rproof"{attr}><p class="rproof-fig"><b>{esc(proof["value"])}</b>{caption}</p>'
             f'<div class="rproof-what"><p class="rproof-role">{esc(label)}</p>{line}</div></aside>')
+
+
+def proof_callout():
+    """Use the same paid-work proof for the resume and each hire brief."""
+    for index, entry in enumerate(RESUME_D.get("experience") or []):
+        pr = entry.get("proof") or {}
+        if pr.get("value") and pr.get("unit"):
+            return practice_callout(resolve_practice({"from": "experience", "index": index}))
+    return ""
 
 
 def page_resume(summary=None):
@@ -1092,12 +1101,7 @@ def page_resume(summary=None):
         % (esc(p["d"]), esc(p["url"]), esc(p["t"]), esc(p["s"]),
            format(p["words"], ","), p["figures"], p["tables"])
         for p in feats)
-    proof = ""
-    for index, entry in enumerate(RESUME_D.get("experience") or []):
-        pr = entry.get("proof") or {}
-        if pr.get("value") and pr.get("unit"):
-            proof = proof_callout(resolve_practice({"from": "experience", "index": index}))
-            break
+    proof = proof_callout()
     w = coop_window()
     avail = esc(COOP_TERM) + ((", %s days from this build" % format(w["days"], ",")) if w and w["days"] > 0 else "")
 
@@ -1181,9 +1185,15 @@ def slot_grid(feats):
     cov = case_coverage()
     rows = {p["slug"]: {r["key"]: (r["kind"] or "gap") for r in case_rows(p["slug"])}
             for p in feats}
+    # one list for the column heads and the key printed under the matrix, so
+    # the number a reader sees over a column and the name the key gives it
+    # cannot disagree; check 44 reads both back off the page
+    names = [(i, p["t"]) for i, p in enumerate(feats, 1)]
     heads = "".join(
-        f'<th scope="col"><abbr title="{esc(p["t"])}">{i:02d}</abbr></th>'
-        for i, p in enumerate(feats, 1))
+        f'<th scope="col"><abbr title="{esc(t)}">{i:02d}</abbr></th>'
+        for i, t in names)
+    name_key = "".join(
+        f'<li><span class="num tnum">{i:02d}</span> {esc(t)}</li>' for i, t in names)
     body = []
     for key, label, _meaning in CASE_SLOTS:
         cells = []
@@ -1211,6 +1221,7 @@ def slot_grid(feats):
       </tbody>
     </table>
     </div>
+    <ol class="slotnames" aria-label="The files, by column">{name_key}</ol>
     <ul class="slotkey">{key_items}</ul>
   </aside>"""
 
@@ -1317,6 +1328,92 @@ def handoff():
   </aside>"""
 
 
+# The brief's two actions, in the handoff's own control. The labels are the
+# words a hiring reader is looking for and carry no figure.
+HIRE_ACTS = ("Read the resume", "Email Alex")
+
+
+def hire_brief():
+    """The top of selected.html, in the resume's grammar: who, the programme
+    and institution content/resume.json declares, the co-op term from
+    content/pieces.json, the resume's one proof figure from the resolver the
+    resume itself uses, and the two ways onward. One brief is written per
+    lens, the Everything brief first and the only one not hidden, so with
+    scripts off a reader gets that one; with scripts, site.js shows the brief
+    whose lens the address names. The role briefs add the role's own line and
+    the first piece it names, both read from the lens record. A field that is
+    empty renders nothing."""
+    ed = (RESUME_D.get("education") or [{}])[0]
+    cred = (ed.get("credential") or "").strip()
+    inst = (ed.get("institution") or "").strip()
+    acts = []
+    if os.path.exists(os.path.join(OUT, "resume.html")):
+        acts.append('<a class="handoff-go hb-go" href="resume.html">%s <span aria-hidden="true">&#8599;</span></a>'
+                    % esc(HIRE_ACTS[0]))
+    if EMAIL:
+        acts.append('<a class="handoff-go hb-go" href="mailto:%s">%s <span aria-hidden="true">&#8599;</span></a>'
+                    % (esc(EMAIL), esc(HIRE_ACTS[1])))
+    prog = ""
+    if cred or inst:
+        prog = ('<p class="hb-prog">%s%s</p>'
+                % (esc(cred), ('<span>%s</span>' % esc(inst)) if inst else ""))
+    avail = ('<p class="hb-avail"><b>Available for co-op</b> %s</p>' % esc(COOP_TERM)) if COOP_TERM else ""
+    proof = proof_callout()
+    briefs = [("all", "", "", None)]
+    for r in LENSES:
+        ps = lens_pieces(r)
+        briefs.append((r["id"], r.get("label") or "", (r.get("line") or "").strip(), ps[0] if ps else None))
+    out = []
+    for rid, label, line, first in briefs:
+        role = ""
+        if line or first:
+            role = ('<div class="hb-role">%s%s</div>'
+                    % (('<p class="hb-line">%s</p>' % esc(line)) if line else "",
+                       ('<p class="hb-first"><b>Open first</b> <a href="%s">%s</a></p>'
+                        % (esc(first["url"]), esc(first["t"]))) if first else ""))
+        lab = "Hire brief" + ((" &#47; %s" % esc(label)) if label else "")
+        hidden = "" if rid == "all" else " hidden"
+        out.append(
+            f'  <section class="hirebrief" data-lens="{esc(rid)}" aria-label="Hire brief"{hidden}>\n'
+            f'    <div class="hb-who">\n'
+            f'      <p class="hb-label">{lab}</p>\n'
+            f'      <p class="hb-name">{esc(SHORT)}</p>\n'
+            + (f'      {prog}\n' if prog else "")
+            + (f'      {avail}\n' if avail else "")
+            + f'    </div>\n'
+            + (f'    {role}\n' if role else "")
+            + (f'    {proof}\n' if proof else "")
+            + (f'    <p class="hb-acts">{"".join(acts)}</p>\n' if acts else "")
+            + '  </section>')
+    return "\n".join(out)
+
+
+def lens_review_order():
+    """The optional order a lens gives the review cards: content/pieces.json
+    lenses.roles[].review_order, empty by default. Only slugs the review map
+    places are kept, and only roles that name one; check 44 reports a slug
+    the map does not place. Empty everywhere, it renders nothing."""
+    placed = {p["slug"] for side in ("primary", "supporting") for _i, _d, p in review_cards(side)}
+    out = {}
+    for r in LENSES:
+        seen, order = set(), []
+        for s in (r.get("review_order") or []):
+            if s in placed and s not in seen:
+                seen.add(s)
+                order.append(s)
+        if order:
+            out[r["id"]] = order
+    return out
+
+
+def review_order_data():
+    order = lens_review_order()
+    if not order:
+        return ""
+    return ('<script type="application/json" id="review-order">%s</script>'
+            % json.dumps(order, separators=(",", ":"), ensure_ascii=False, sort_keys=True))
+
+
 def review_console():
     """The first level of the decision: three capabilities, one file each.
     The count in the label is the length of the resolved set, so the label
@@ -1375,7 +1472,11 @@ def page_selected():
     t = sum(p["tables"] for p in feats)
     audit = (REVIEW.get("consoles") or {}).get("audit") or {}
     slots = ", ".join(label for _k, label, _m in CASE_SLOTS)
+    order = review_order_data()
     body = f"""<div class="hero tight shell">
+<div class="hirebriefs">
+{hire_brief()}
+</div>
   <div class="herowrap">
   <div class="herolead">
   <p class="eyebrow accent">Selected work</p>
@@ -1389,7 +1490,7 @@ def page_selected():
   </div>
 </div>
 <section class="shell stack-end">
-{review_console()}
+{order + chr(10) if order else ""}{review_console()}
 {support_console(len(review_cards("primary")) + 1)}
 {handoff()}
   <details class="full-audit">
@@ -2161,6 +2262,10 @@ DOORS = [
     ("library.html",  "Reading the research"),
     ("colophon.html", "How this is built"),
 ]
+# The first door is the one a hiring reader came for, so it is drawn as the
+# primary control of the row: ink fill, paper text, and a second line in the
+# meta register saying what is behind it. The other two keep the row's style.
+DOOR_PRIMARY = {"selected.html": "Resume, experience, the pieces to open first"}
 
 
 def start_here():
@@ -2168,9 +2273,14 @@ def start_here():
     a description under each one wrapped the row onto three broken lines at
     every width the hero column actually takes, and each destination opens
     with a lede that says the same thing better."""
-    items = "\n        ".join(
-        '<a href="%s">%s <span aria-hidden="true">&#8594;</span></a>' % (esc(u), esc(t))
-        for u, t in DOORS)
+    def door(u, t):
+        meta = DOOR_PRIMARY.get(u, "")
+        if not meta:
+            return '<a href="%s">%s <span aria-hidden="true">&#8594;</span></a>' % (esc(u), esc(t))
+        return ('<a class="primary" href="%s"><span class="door-t">%s</span> '
+                '<span class="door-meta">%s</span> <span aria-hidden="true">&#8594;</span></a>'
+                % (esc(u), esc(t), esc(meta)))
+    items = "\n        ".join(door(u, t) for u, t in DOORS)
     return ('<nav class="startrow" aria-label="Start here">\n'
             '      <p class="startlab">Start here</p>\n'
             '      <p class="startlinks">\n        %s\n      </p>\n    </nav>' % items)
@@ -2249,7 +2359,7 @@ def lens_proofs():
             proof = resolve_practice(ref)
         except (KeyError, IndexError, TypeError, ValueError, OSError):
             continue  # Check 13 reports the bad reference by lens and cell.
-        cells[rid] = cells.get(rid, "") + proof_callout(proof, cell)
+        cells[rid] = cells.get(rid, "") + practice_callout(proof, cell)
     return cells
 
 
@@ -3410,6 +3520,20 @@ def page_colophon(summary=None):
       or focused, and a screen wide enough to hold the headings shows them at rest. The tabs are plain
       links, so they work with scripts off. The Atlas and the controls page are instruments of their
       own and carry none.</dd>
+
+      <dt>The first door</dt>
+      <dd>Of the three doors on the home page, the first is filled with ink and set in paper: the body
+      text's own pair turned over, so it spends no new hue and holds the body text's contrast. The fill
+      means one thing, the door a hiring reader came for. Its second line is in the meta register, and its
+      focus ring is the site's accent ring, drawn outside the fill. With a lens chosen, the door carries
+      the lens to the selected-work page, whose brief and card order then follow it.</dd>
+
+      <dt>The key under the matrix</dt>
+      <dd>On the selected-work page a key spells each column of the matrix out as the title of its piece,
+      written from the same list the column heads' titles are, so the number over a column and the name
+      the key gives it cannot disagree. On a touch screen the marks are drawn larger, and a slot that is
+      not carried also takes a diagonal stroke, derived from the open mark it sits in, so its meaning does
+      not rest on a dash pattern alone.</dd>
     </dl>
   </div>
   </div>
@@ -8242,6 +8366,76 @@ def check_site():
             t42["wrong"] += 1
             problems.append(_p("42", "%s: carries %d tabs for %d section heads; a tab stands for nothing"
                                      % (f, len(tabs42), len(heads42))))
+
+    # 44. the hire brief and the matrix key on selected.html, read back off
+    # the page as written. One brief per lens and one for Everything, the
+    # Everything brief the only one shown with scripts off; every brief
+    # carries the resume's own proof callout, byte for byte as the resolver
+    # the resume uses writes it, the co-op term the site records and the
+    # programme content/resume.json declares. Under the matrix, the key names
+    # the columns in the order and with the numbers the column heads carry,
+    # and with the names the heads' titles give them. A lens's optional
+    # review order names only pieces the review map places, once each.
+    t44 = T["brief"] = {"briefs": 0, "lenses": 0, "shown": 0, "proofs": 0,
+                        "columns": 0, "keyed": 0, "ordered": 0, "wrong": 0}
+    look("44", "selected.html")
+    try:
+        sel44 = open(os.path.join(OUT, "selected.html"), encoding="utf-8").read()
+    except OSError:
+        sel44 = ""
+    want44 = ["all"] + [r["id"] for r in LENSES]
+    t44["lenses"] = len(want44)
+    found44 = re.findall(r'<section class="hirebrief" data-lens="([^"]*)" aria-label="Hire brief"( hidden)?>(.*?)</section>',
+                         sel44, re.S)
+    t44["briefs"] = len(found44)
+    if [b[0] for b in found44] != want44:
+        t44["wrong"] += 1
+        problems.append(_p("44", "selected.html: carries hire briefs for %s, and the lenses are %s"
+                                 % (", ".join(b[0] for b in found44) or "nothing", ", ".join(want44))))
+    shown44 = [b[0] for b in found44 if not b[1]]
+    t44["shown"] = len(shown44)
+    if shown44 != ["all"]:
+        t44["wrong"] += 1
+        problems.append(_p("44", "selected.html: with scripts off the page shows the %s brief, not Everything alone"
+                                 % (", ".join(shown44) or "no")))
+    proof44 = proof_callout()
+    ed44 = (RESUME_D.get("education") or [{}])[0]
+    cred44 = esc((ed44.get("credential") or "").strip())
+    for rid44, _h44, body44 in found44:
+        if proof44:
+            if proof44 in body44:
+                t44["proofs"] += 1
+            else:
+                t44["wrong"] += 1
+                problems.append(_p("44", "selected.html: the %s brief does not carry the resume's proof callout "
+                                         "as content/resume.json declares it" % rid44))
+        if COOP_TERM and esc(COOP_TERM) not in body44:
+            t44["wrong"] += 1
+            problems.append(_p("44", "selected.html: the %s brief does not state the co-op term the site records" % rid44))
+        if cred44 and cred44 not in body44:
+            t44["wrong"] += 1
+            problems.append(_p("44", "selected.html: the %s brief does not state the programme content/resume.json declares" % rid44))
+    heads44 = re.findall(r'<th scope="col"><abbr title="([^"]*)">(\d+)</abbr></th>', sel44)
+    key44 = re.search(r'<ol class="slotnames"[^>]*>(.*?)</ol>', sel44, re.S)
+    keyed44 = re.findall(r'<li><span class="num tnum">(\d+)</span> ([^<]*)</li>', key44.group(1)) if key44 else []
+    t44["columns"], t44["keyed"] = len(heads44), len(keyed44)
+    if [(n, t) for t, n in heads44] != keyed44 or not heads44:
+        t44["wrong"] += 1
+        problems.append(_p("44", "selected.html: the key under the matrix names %d columns, and the matrix "
+                                 "heads %d; a number or a name disagrees" % (len(keyed44), len(heads44))))
+    placed44 = {q["slug"] for side in ("primary", "supporting") for _i, _d, q in review_cards(side)}
+    for r44 in LENSES:
+        seen44 = set()
+        for s44 in (r44.get("review_order") or []):
+            t44["ordered"] += 1
+            if s44 not in placed44:
+                t44["wrong"] += 1
+                problems.append(_p("44", "content/pieces.json: the %s lens orders %s, which the review map does not place"
+                                         % (r44["id"], s44)))
+            elif s44 in seen44:
+                t44["wrong"] += 1
+                problems.append(_p("44", "content/pieces.json: the %s lens orders %s twice" % (r44["id"], s44)))
+            seen44.add(s44)
 
     # 33. the editor. admin.html is hand-maintained and the build never
     # writes it. Held here: the file is byte-identical to the bytes this run
