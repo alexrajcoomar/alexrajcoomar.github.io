@@ -46,7 +46,7 @@ EMAIL    = S["email"]
 SITE_URL = S["url"]
 BORN     = tuple(int(x) for x in S["born"].split("-"))
 # Recruiter fields. All optional: an empty value renders nothing, so the
-# owner fills them in pieces.json (or the editor) when he has them, and no
+# owner, Alex, fills them in pieces.json (or the editor) when Alex has them, and no
 # placeholder can ever look production-ready.
 RESUME    = (S.get("resume") or "").strip()
 LINKEDIN  = (S.get("linkedin") or "").strip()
@@ -4801,7 +4801,7 @@ def page_atlas():
                % (format(pc["words"], ","), pc["figures"], pc["tables"])) if pc else ""
         meta = " &#183; ".join(x for x in (
             esc(r["k"]), esc(r["c"] or SURF_NAME[r["surface"]]), esc(r["d"]), row) if x)
-        # the author's entry carries his card as a native disclosure, reachable
+        # the author's entry carries Alex's card as a native disclosure, reachable
         # from the keyboard like everything else in the list
         extra = ("        <details class=\"acard\"><summary>The author's card</summary>\n"
                  "          <p class=\"acard-p\" id=\"author-card\">%s</p>\n"
@@ -5820,7 +5820,7 @@ def check_site():
     for pt28 in ATLAS.get("points") or []:
         for o28 in (pt28.get("o") or [pt28["s"]]):
             counts28[o28] = counts28.get(o28, 0) + 1
-    # the author is a document of the rule too, with the origin the placement gave him
+    # the author is a document of the rule too, with the origin the placement gave it
     pieces28 = [p for p in P if p["slug"] in placed_slugs]
     if "author" in placed_slugs:
         pieces28.append({"slug": "author", "surface": "author"})
@@ -6351,9 +6351,9 @@ def check_site():
                 t26["disagree"] += 1
                 problems.append(_p("26", f"{f}: {kind} prints {val}, which is no aggregate the build computes for that definition"))
 
-    # 32. the author is an entry in the register, by the rule, and his card is
+    # 32. the author is an entry in the register, by the rule, and Alex's card is
     # the build's own arithmetic. One region of origin author with one mark,
-    # linking to the heading on the about page that names him; the card on
+    # linking to the heading on the about page that names Alex; the card on
     # the Atlas and in the home sphere's payload equal to a second computation
     # of the standing, the co-op window and the featured subtotal, made here
     # without the writer's function, so a writer that drifts is caught.
@@ -6368,7 +6368,7 @@ def check_site():
         q32 = apts32[0]
         T["author"]["link"] = q32["u"]
         if q32["u"] != "about.html#author":
-            problems.append(_p("32", "atlas.html: the author's anchor links to %s, not to the heading that names him" % q32["u"]))
+            problems.append(_p("32", "atlas.html: the author's anchor links to %s, not to the heading that names Alex" % q32["u"]))
         about32 = os.path.join(OUT, "about.html")
         if not (os.path.exists(about32) and 'id="author"' in open(about32, encoding="utf-8", errors="ignore").read()):
             problems.append(_p("32", "about.html: carries no heading with the id the author's anchor links to"))
@@ -6376,7 +6376,7 @@ def check_site():
         T["author"]["zone"] = e32.get("zone", "")
         T["author"]["share"] = e32.get("share", 0.0)
         if e32.get("zone") != "author":
-            problems.append(_p("32", "atlas.html: the author's mark is not in a zone of his own"))
+            problems.append(_p("32", "atlas.html: the author's mark is not in a zone of its own"))
         # the card, a second time, without author_card()
         f32 = [p for p in P if p.get("featured")]
         bits32 = [(STANDING + ", " if STANDING else "") + "Accounting and Financial Management, Analytics stream"]
