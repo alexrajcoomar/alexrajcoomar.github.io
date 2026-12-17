@@ -754,6 +754,18 @@ def build(ctx):
             note="The tabs are read off the finished page, so they say what the headings say and nothing more; which "
                  "heading reads as a part of the page is the page's own section-head markup, not a judgment made here.")
 
+    t = T.get("cards", {})
+    checked("Every link-preview card was drawn for this site's own address and in the self-hosted face: the tool that "
+            "draws the cards records the host each one prints and the digest of the font it was set in, and the build "
+            "holds every record to the host of the site's URL and to the digest of the font file this site ships.",
+            ["43"],
+            f"{t.get('cards', 0)} cards, {t.get('recorded', 0)} recorded; {t.get('host', 0)} drawn for another host, "
+            f"{t.get('font', 0)} in another face, {t.get('unrecorded', 0)} with no record",
+            ["colophon.html"],
+            note="A card is a picture, so its text cannot be read back here; the record written by build/cards.js "
+                 "when it drew the card is the witness, and that tool refuses to record a card whose face did not load "
+                 "or that asked the network for anything.")
+
     t = T.get("editor", {})
     checked("The editor, admin.html, exists and the build never writes it: every stylesheet, script and local asset it references resolves to a file, "
             "every custom property its styles read is defined by the stylesheet it loads, every element id its script names is in its markup, "

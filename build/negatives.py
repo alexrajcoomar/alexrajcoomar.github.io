@@ -79,6 +79,11 @@ def _json(tree, rel, fn):
     json.dump(d, open(p, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 
 
+def _append_bytes(tree, rel, data):
+    with open(os.path.join(tree, rel), "ab") as fh:
+        fh.write(data)
+
+
 def _before_body_end(tree, rel, html):
     _edit(tree, rel, "</body>", html + "\n</body>")
 
@@ -410,6 +415,15 @@ CASES = [
       lambda t: (_edit(t, BS, 'THUMB_SKIP = ("atlas.html", "controls.html")', 'THUMB_SKIP = ()'),
                  _edit(t, BS, "new_ctl = page_controls(register_html, instrument_html, counts, summary)",
                        'new_ctl = thumb_index(page_controls(register_html, instrument_html, counts, summary), "controls.html")'))),
+
+    C("43", "site-moved-without-redraw", "the site's address moves to another host and no link-preview card is redrawn",
+      lambda t: _json(t, "content/pieces.json", lambda d: d["site"].update({"url": "https://moved.example"}))),
+    C("43", "face-replaced-without-redraw", "the self-hosted face is replaced by other bytes and no link-preview card is redrawn",
+      lambda t: _append_bytes(t, "InterVariable-sub.woff2", b"\0")),
+    C("34", "card-mark-not-the-geometry", "the file the cards draw their mark from is written from the header's reduction, not the card's",
+      lambda t: _edit(t, "build/marks.py", 'svg("card", src_dir=src_dir)[len("<svg"):]', 'svg("brand", src_dir=src_dir)[len("<svg"):]')),
+    C("34", "card-mark-under-its-floor", "the card's mark takes a factor that leaves its thinnest stroke under the card's one and a half device pixels, and its stated floor is lowered to match",
+      lambda t: _edit(t, "build/marks.py", '"scale": 2.4, "px": 48, "floor": 1.5', '"scale": 1.3, "px": 48, "floor": 1.0')),
 ]
 
 

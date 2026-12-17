@@ -6,7 +6,7 @@ This script never touches a piece's own HTML except to give it a way back
 into the site, and it never touches the stylesheet. Run by the GitHub
 Action on every push, so the site relists itself.
 """
-import datetime, hashlib, html, json, math, os, re, shutil, struct, subprocess, sys, tempfile
+import datetime, hashlib, html, json, math, os, re, shutil, struct, subprocess, sys, tempfile, urllib.parse
 
 ROOT    = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENT = json.load(open(os.path.join(ROOT, "content", "pieces.json"), encoding="utf-8"))
@@ -44,6 +44,7 @@ NAME     = S["name"]
 SHORT    = S["short"]
 EMAIL    = S["email"]
 SITE_URL = S["url"]
+SITE_HOST = urllib.parse.urlparse(SITE_URL).netloc
 BORN     = tuple(int(x) for x in S["born"].split("-"))
 # Recruiter fields. All optional: an empty value renders nothing, so the
 # owner fills them in pieces.json (or the editor) when he has them, and no
@@ -3066,7 +3067,8 @@ def marks_block():
                        ("favicon", "The tab icon"),
                        ("controls", "The tests of controls"),
                        ("atlas", "The Atlas"),
-                       ("author", "Beside the author's name")))
+                       ("author", "Beside the author's name"),
+                       ("card", "The link-preview card")))
     if ins:
         rows += srow("The header, under a pointer", V["brand"]["mark"],
                      share(ins["drawn"], V["brand"]["of"]), ins["scale"], V["brand"]["px"],
@@ -3113,7 +3115,8 @@ def marks_block():
     <span class="count">{F['elements'] + G['elements'] + SL.get('elements', 0)} elements in {len(F['marks']) + G['n'] + (0 if SL.get('missing') else 1)} files</span></div>
   <div class="prose measure">
     <p>The identity is drawn rather than typed: a monogram whose A and R stand on one vertical datum, in the
-    header of every generated page, on the bar at the top of every standalone piece, and in the tab icon.
+    header of every generated page, on the bar at the top of every standalone piece, in the tab icon, and
+    on the link-preview card a pasted link shows.
     In the header it holds two layers. At rest it draws the {V['brand']['drawn']} strokes of the letters;
     point at it or reach it with a keyboard and it draws the {ins.get('drawn', 0)} construction elements those
     letters were measured from, which are the circle the A sits in, the datum both letters stand on, and the
@@ -3125,7 +3128,9 @@ def marks_block():
     <p>A stroke renders at its width times the size it is drawn, over the {F['grid']} unit grid the marks are
     authored on, so a line thinner than one device pixel cannot hold an edge. Each surface therefore draws
     only what it can hold and multiplies every stroke it keeps by one factor. The thinnest line any surface
-    draws measures {thin:.2f} device pixels. Nothing is resized by the stylesheet, because a mark scaled after
+    draws measures {thin:.2f} device pixels. The link-preview card holds a floor of its own,
+    {V['card']['floor_px']:g} device pixels, because whatever shows a card shows it at well under the size it
+    is drawn. Nothing is resized by the stylesheet, because a mark scaled after
     the fact would be a mark whose arithmetic was done for another size.</p>
     {seal_p}
   </div>
@@ -3252,6 +3257,15 @@ def page_colophon(summary=None):
       reflow when the font lands. If the file fails to load, the site keeps working on the system
       stack. The build fails on any page character the subset lacks, so the number above is checked
       rather than believed.</dd>
+
+      <dt>The link-preview cards</dt>
+      <dd>The picture a pasted link shows is drawn by <code>build/cards.js</code> from
+      <code>content/pieces.json</code>, one for each listed piece and one for the site. Its type is the
+      same subset, read from this repository and embedded in the card as a data URI, so drawing a card
+      asks the network for nothing; its mark is the monogram's card reduction in the ledger of marks
+      below; its address is the host of the site's own URL, {esc(SITE_HOST)}. The tool records the host
+      and the digest of the face each card was drawn with in <code>content/cards.json</code>, and the
+      build fails on a card drawn for another host or from another font file.</dd>
 
       <dt>A number you can open</dt>
       <dd>A counted number on these pages is set with a dotted underline. Pointing at it or pressing it
@@ -6522,7 +6536,7 @@ def check_site():
             els.append(("%s#%d" % (label, seen[label]), m.group(2), a))
         return els
 
-    want34 = {}
+    want34, FLOOR34 = {}, {"card": 1.5}
     for key, spec in marks_mod.VARIANTS.items():
         src = os.path.join(OUT, "content", "marks", marks_mod.FILES[spec["mark"]])
         if not os.path.exists(src):
@@ -6556,10 +6570,17 @@ def check_site():
                 thin = min(widths) * spec["px"] / 64.0
                 t34["detail"].append({"key": label, "drawn": len(parts), "of": len(els),
                                       "scale": scale, "px": spec["px"], "thin": round(thin, 2)})
-                if thin < 1.0:
+                # one device pixel, unless the surface states a higher floor.
+                # The card's is stated here a second time on purpose: it is
+                # shown at well under the size it is drawn, and a floor this
+                # check only inherited could be lowered with the factor
+                floor = max(float(spec.get("floor", 1.0)), FLOOR34.get(key, 1.0))
+                if thin < floor:
                     t34["thin"] += 1
                     problems.append(_p("34", "the %s mark's thinnest stroke draws %.3f device pixels at %dpx, "
-                                             "under the one pixel an edge needs" % (label, thin, spec["px"])))
+                                             "under the %s an edge needs there"
+                                             % (label, thin, spec["px"],
+                                                "one pixel" if floor == 1.0 else "%g pixels" % floor)))
             return "".join(parts)
 
         body34 = _layer(spec["keep"], spec["scale"], key)
@@ -6596,6 +6617,24 @@ def check_site():
             elif drawn != want34[key]:
                 t34["mismatched"] += 1
                 problems.append(_p("34", "%s: the %s mark drawn is not the geometry content/marks holds" % (f, key)))
+    # the card's mark is a file, not a page: build/cards.js reads it before the
+    # build runs, so it is read back here against the same geometry
+    cpath34 = os.path.join(OUT, marks_mod.CARD_FILE)
+    if "card" in want34:
+        if not os.path.exists(cpath34):
+            problems.append(_p("34", "%s: missing, so the link-preview cards have no mark to draw" % marks_mod.CARD_FILE))
+        else:
+            t34["pages"] += 1
+            craw34 = open(cpath34, encoding="utf-8", errors="ignore").read()
+            cfound = re.findall(r'<svg xmlns="http://www.w3.org/2000/svg" class="[^"]*\bmk-([a-z]+)\b[^"]*"'
+                                r'[^>]*\bwidth="(\d+)" height="(\d+)"[^>]*>(.*?)</svg>', craw34, re.S)
+            if len(cfound) != 1 or cfound[0][0] != "card" or cfound[0][3] != want34["card"]:
+                t34["mismatched"] += 1
+                problems.append(_p("34", "%s: the card's mark is not the geometry content/marks holds" % marks_mod.CARD_FILE))
+            elif cfound[0][1:3] != (str(marks_mod.VARIANTS["card"]["px"]),) * 2:
+                t34["mismatched"] += 1
+                problems.append(_p("34", "%s: the card's mark is drawn at %sx%s, not the %dpx its stroke rule was computed for"
+                                         % (marks_mod.CARD_FILE, cfound[0][1], cfound[0][2], marks_mod.VARIANTS["card"]["px"])))
     # the stylesheet may not resize a mark out from under that arithmetic
     css34 = open(os.path.join(OUT, "site.css"), encoding="utf-8", errors="ignore").read()
     for m in re.finditer(r"\.mk(-[a-z]+)?\s*\{([^}]*)\}", css34):
@@ -7979,6 +8018,48 @@ def check_site():
             problems.append(_p("42", "%s: carries %d tabs for %d section heads; a tab stands for nothing"
                                      % (f, len(tabs42), len(heads42))))
 
+    # 43. the link-preview cards. build/cards.js draws them before the build
+    # runs and records, for each card, the host it printed and the digest of
+    # the face it was set in. A card is a picture, so nothing here can read
+    # its text back: that record, written by the tool that drew the card and
+    # never by hand, is the witness. Every card on disk must be recorded as
+    # drawn for the host of the site's own URL and from the
+    # InterVariable-sub.woff2 this tree ships, so a site that moves, or a face
+    # re-subset, without a redraw names every card it leaves behind. The
+    # host and the digest are worked out here from the site's URL and the
+    # file's bytes, not taken from the tool that wrote the record.
+    t43 = T["cards"] = {"cards": 0, "recorded": 0, "host": 0, "font": 0, "unrecorded": 0}
+    try:
+        rec43 = json.load(open(os.path.join(OUT, "content", "cards.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        rec43 = {}
+    cards43 = rec43.get("cards") if isinstance(rec43, dict) and isinstance(rec43.get("cards"), dict) else {}
+    host43 = urllib.parse.urlparse(S["url"]).netloc
+    fp43 = os.path.join(OUT, "InterVariable-sub.woff2")
+    font43 = hashlib.sha256(open(fp43, "rb").read()).hexdigest() if os.path.exists(fp43) else ""
+    for slug43, png43 in [(p["slug"], "cards/%s.png" % p["slug"]) for p in P] + [("__site", "og-card.png")]:
+        if not os.path.exists(os.path.join(OUT, png43)):
+            if slug43 == "__site":
+                problems.append(_p("43", "og-card.png: missing, and every page without a card of its own falls back to it"))
+            continue
+        t43["cards"] += 1
+        r43 = cards43.get(slug43)
+        if not isinstance(r43, dict):
+            t43["unrecorded"] += 1
+            problems.append(_p("43", "%s: content/cards.json holds no record of the host and face it was drawn with; "
+                                     "node build/cards.js redraws it" % png43))
+            continue
+        t43["recorded"] += 1
+        if r43.get("host") != host43:
+            t43["host"] += 1
+            problems.append(_p("43", "%s: drawn for %s, and the site is at %s; node build/cards.js redraws it"
+                                     % (png43, r43.get("host") or "no recorded host", host43)))
+        if r43.get("font") != font43:
+            t43["font"] += 1
+            problems.append(_p("43", "%s: set in a face whose digest is %s, not the shipped InterVariable-sub.woff2's %s; "
+                                     "node build/cards.js redraws it"
+                                     % (png43, (r43.get("font") or "unrecorded")[:12], font43[:12])))
+
     # 33. the editor. admin.html is hand-maintained and the build never
     # writes it. Held here: the file is byte-identical to the bytes this run
     # started from; it is a whole document (the doctype at one end, </html> at
@@ -8486,7 +8567,9 @@ def main():
              "library.html": page_library(), "about.html": page_about(),
              "404.html": page_404(),
              "sitemap.xml": page_sitemap(), "robots.txt": page_robots(),
-             "figures.css": figures_css}
+             "figures.css": figures_css,
+             # the mark build/cards.js draws on every link-preview card
+             marks_mod.CARD_FILE: marks_mod.card_svg()}
     # the thumb index, read off each page as it was written above
     for name in [k for k in pages if k.endswith(".html")]:
         pages[name] = thumb_index(pages[name], name)
