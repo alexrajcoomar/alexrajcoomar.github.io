@@ -1,6 +1,6 @@
 {
- "version": "f9454b28fb0a",
- "bytes": 23066490,
+ "version": "f44700654c53",
+ "bytes": 23078031,
  "files": [
   "InterVariable-sub.woff2",
   "SYSTEM_ARCHITECTURE_AND_CREATIVE_BRIEF.md",
@@ -245,7 +245,7 @@
   "business-law-primer.html": "82c7d067e84b",
   "canadian-dcf-cca.html": "07abff31215e",
   "case-method.css": "9bc2c3a6e5e4",
-  "colophon.html": "7fb3658368d5",
+  "colophon.html": "dc1dabdcb401",
   "controls.html": "f331c2d3f0fb",
   "coursework.html": "5ddffd61cb62",
   "crucible-cockpit.html": "54a1fff4844c",
@@ -339,7 +339,7 @@
   "heartbeat-budget.html": "d86bdfb1b66d",
   "how-to-judge-a-president.html": "d34597bb1c9b",
   "hype-cycle.html": "513c4646959d",
-  "ifrs15-judgment-trainer.html": "67addaa856a0",
+  "ifrs15-judgment-trainer.html": "4402f158bf0b",
   "ifrs15-verification-memo.html": "dd78677db628",
   "index.html": "86e287e1736f",
   "inputs-as-filed.csv": "4fd4de41aae1",
