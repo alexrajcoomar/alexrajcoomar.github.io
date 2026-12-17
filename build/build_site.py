@@ -3947,6 +3947,11 @@ def add_return(path, up="index.html", upname="Home", bar=True, p=None):
         return
     before = text
     text = inject_hire(strip_injected(text), p)
+    # Transcript appendices get the return bar but have no piece metadata
+    # pass. Give them the shared icon so Chromium never asks for favicon.ico.
+    if p is None and not re.search(r'<link\b[^>]*\brel=["\']icon["\']', text, re.I):
+        icon = f'<!--__hire--><link rel="icon" href="{FAVICON}"><!--/__hire-->'
+        text = text.replace("</head>", icon + "</head>", 1)
 
     links = '<a id="__rb-pill" href="__UP__">&#8592; __UPNAME__</a>' if bar else TOOL_PILLS
     pill = (RETURN_PILL.replace("__PILLS__", links).replace("__NAME__", esc(SHORT))
