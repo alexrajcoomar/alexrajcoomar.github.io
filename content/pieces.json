@@ -135,7 +135,7 @@
     "CAS 240",
     "Securities enforcement"
    ],
-   "blurb": "Five Canadian accounting frauds with completed regulatory or judicial findings (Sino-Forest, Nortel, Poseidon Concepts, Livent, Philip Services), put back through the Beneish M-Score on the filings that existed before each collapse. Zero of three computable test years flag at the standard cut-off, and the piece types every miss by its cause: threshold, mechanism, model scope, or archive failure. Every figure carries a provenance label, and the computation ships with the page.",
+   "blurb": "Five Canadian accounting frauds with completed regulatory or judicial findings (Sino-Forest, Nortel, Poseidon Concepts, Livent, Philip Services), put back through the Beneish M-Score on the filings that existed before each collapse. Zero of three computable test years flag at the standard cut-off under the form of the model used, though two other readings of the model put Sino-Forest's last annual filing over it, and the piece types every miss by its cause: threshold, mechanism, model scope, or archive failure. Every figure carries a provenance label, and the computation ships with the page.",
    "demo": "An interactive bench rebuilds each score from the filed figures and lets the reader drag the cut-off to watch sensitivity buy false positives.",
    "built_from": "the primary filings, the regulators' decisions and court records, and the text of the standards, with the Beneish coefficients taken from three reproductions that agree; every figure carries its label."
   },
