@@ -23,7 +23,7 @@ HOST = SITE_URL.split('//', 1)[-1]
 M = json.load(open('content/metrics.json'))
 
 _INJ = re.compile(
-    r"<!--__rb-->.*?<!--/__rb-->|<!--__rbp-->.*?<!--/__rbp-->|<!--__meta-->.*?<!--/__meta-->"
+    r"<!--__rb-->.*?<!--/__rb-->|<!--__rbp-->.*?<!--/__rbp-->|<!--__hire-->.*?<!--/__hire-->|<!--__meta-->.*?<!--/__meta-->"
     r'|<style id="__rb-style">.*?</style>|<div id="__rb">.*?</div>|<a id="__rb-pill"[^>]*>.*?</a>'
     r'|<style id="__mobile_fit">.*?</style>', re.S)
 

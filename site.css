@@ -397,6 +397,26 @@ header.top .bar{
 .brand span.sub{color:var(--ink-3);font-weight:500;font-size:.86rem;letter-spacing:0}
 nav.main{display:flex;align-items:center;gap:.15rem;order:2;min-width:0}
 .hbtns{display:flex;align-items:center;order:3;flex:none}
+.hbtns .hire{
+  display:inline-flex;align-items:center;gap:.55rem;padding:.4rem .55rem;
+  font-size:var(--btn-size);font-weight:var(--btn-weight);line-height:1;
+  color:var(--accent);border:1px solid var(--edge);border-radius:var(--radius);text-decoration:none
+}
+.hbtns .hire:hover{background:var(--paper);text-decoration:underline}
+.hire span{display:none}
+@media (min-width:64rem){
+  .hire span{display:inline;font-size:var(--meta-size);font-weight:var(--meta-weight);
+    letter-spacing:var(--meta-track);text-transform:uppercase}
+}
+footer.site .hire-row{
+  max-width:var(--shell);margin:0 auto 1.5rem;padding:0 var(--gap);
+  display:flex;align-items:baseline;flex-wrap:wrap;gap:.5rem 1.25rem
+}
+.hire-row strong{font-size:1rem;font-weight:600}
+.hire-row nav{display:flex;flex-wrap:wrap;gap:.35rem 1rem}
+footer.site .hire-row a{color:var(--accent);font-weight:var(--btn-weight);text-decoration:underline;text-underline-offset:.2em}
+footer.site .hire-row a:hover{color:var(--ink)}
+@media (min-width:64rem){.hire-row nav{margin-left:auto}}
 nav.main a{
   text-decoration:none;font-size:.92rem;font-weight:560;color:var(--ink-2);
   padding:.42rem .62rem;border-bottom:2px solid transparent
@@ -411,11 +431,15 @@ nav.main a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accen
 .iconbtn:hover{color:var(--ink);border-color:var(--ink)}
 .searchbtn{display:inline-flex;align-items:center;gap:.45rem}
 .searchbtn kbd{border:0;padding:0;font-size:.72em;color:var(--ink-3)}
-/* Below this the six links plus two buttons cannot share one row. The
+@media (min-width:75.01rem){
+  header.top .bar{gap:.65rem;padding-inline:1.25rem}
+  header.top nav.main a{padding-inline:.48rem}
+}
+/* Below this the links and controls cannot share one row. The
    brand and the buttons keep the first row; the links move to a second
    row that scrolls sideways if it has to. No JavaScript, nothing hidden
    behind a menu the reader has to discover. */
-@media (max-width:56rem){
+@media (max-width:75rem){
   header.top .bar{flex-wrap:wrap;row-gap:.15rem;gap:.5rem;padding-bottom:.35rem}
   .brand{flex:1 1 auto}
   .hbtns{order:2}
@@ -2257,6 +2281,10 @@ a.nref{position:relative;display:inline;padding:.75rem .45rem;margin:0 -.35rem 0
 @media (max-width:44rem){
   header.top nav.main{flex-basis:100%;order:3;display:flex;flex-wrap:wrap;gap:.2rem 1rem;overflow:visible;-webkit-mask-image:none;mask-image:none}
   header.top .bar{flex-wrap:wrap;gap:.3rem 1.25rem}
+}
+@media (max-width:26rem){
+  header.top nav.main{column-gap:.45rem}
+  header.top nav.main a{padding-inline:.28rem}
 }
 
 /* ==================================================================
