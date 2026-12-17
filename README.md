@@ -139,10 +139,10 @@ until it is fixed.
 | `content/invariants.json`, `content/ledger.json` | The record every piece is held to, and the change ledger |
 | `build/measure.js` | Counts what is on each page, in a real browser |
 | `build/measure_plan.py` | Works out which pieces need recounting |
-| `build/cards.js` | Draws the link-preview card for each piece |
+| `build/cards.js` | Draws the link-preview card for each piece and the site, in the self-hosted Inter subset and with no network request; `--plan` lists the stale cards without drawing |
 | `build/figures.json`, `specimens.json`, `refit.json` | The figures lifted out of pieces and shown on the site's own pages |
-| `content/cards.json` | Lets the rebuild skip cards whose text did not change |
-| `cards/`, `og-card.png` | The link-preview images. Written by the rebuild |
+| `content/cards.json` | Written by `build/cards.js`, never by hand: for each card, the key it was drawn under (its text, the site's address and co-op term, the mark and the font) and the host and font digest it was drawn with. The rebuild skips cards whose key has not changed, and check 43 fails on a card drawn for another host or font |
+| `cards/`, `og-card.png` | The link-preview images. Written by the rebuild. `cards/mark-card.svg` is the card's mark, written by the build from `build/marks.py` |
 | `sitemap.xml`, `robots.txt`, `sw.js` | Generated. Do not edit: the next rebuild overwrites them |
 | `.github/workflows/build.yml` | The instruction that runs all of the above after every change |
 | `site.css` | The look of every listing page |
