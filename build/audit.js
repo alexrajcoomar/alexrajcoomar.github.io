@@ -21,6 +21,8 @@
    On the home page:
      theme     the selector's two states, its one pulse, its settled switch
      corona    the light behind the sphere names the faced row's origin
+     figband   every lifted figure in the home page's figure band whole,
+               its frame not scrolling, at 1280, 1440 and 1920 wide
      descent   each featured row scrolled to the reading line at 1440 and
                at 390: the document the sphere faces, and the frames
                requested once the scroll has stopped
@@ -365,6 +367,22 @@ async function measurePage(browser, base, name, shell) {
       rec.descent[shape.key] = { rows: rows.length, aimed, faced, framesSettle, framesAfter, framesAtTop };
       rec.corona = rec.corona || {};
       rec.corona[shape.key] = { rows: rows.length, matched: corMatched, atTop: corTop };
+      await ctx.close();
+    }
+    // the figure band: at three desktop viewports, every lifted figure on
+    // the home page shows whole, its frame no wider in content than in box
+    // (a pixel of rounding allowed), so nothing has to be scrolled to be read
+    rec.figband = { viewports: [] };
+    for (const vp of [{ width: 1280, height: 800 }, { width: 1440, height: 900 }, { width: 1920, height: 1080 }]) {
+      const ctx = await browser.newContext({ viewport: vp });
+      const page = await ctx.newPage();
+      try { await page.goto(base + '/' + name, { waitUntil: 'networkidle', timeout: 60000 }); } catch (e) { /* measured anyway */ }
+      await page.waitForTimeout(300);
+      const got = await page.evaluate(() => [...document.querySelectorAll('.figband .frame')]
+        .map(f => ({ sw: f.scrollWidth, cw: f.clientWidth }))).catch(() => []);
+      const over = got.filter(f => f.sw > f.cw + 1);
+      rec.figband.viewports.push({ width: vp.width, height: vp.height, frames: got.length, whole: got.length - over.length,
+                                   widest: over.reduce((m, f) => Math.max(m, f.sw - f.cw), 0) });
       await ctx.close();
     }
   }
@@ -721,6 +739,8 @@ const FALSIFICATIONS = [
     apply: h => h.replace('</body>', '<script>document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".tsel"))(function f(){requestAnimationFrame(f)})()})</script></body>') },
   { key: 'corona', page: 'index.html', what: "the sphere's payload records the wrong origin for two featured documents, so the corona names an origin the row does not have",
     apply: h => h.replace('<script src="site.js', '<script>(function(){var s=document.getElementById("atlasmini-docs");if(!s)return;var d=JSON.parse(s.textContent);d.docs.forEach(function(x){if(x.u==="flagged-in-hindsight.html"||x.u==="brittle-network.html")x.o="course";});s.textContent=JSON.stringify(d);})()</script><script src="site.js') },
+  { key: 'figband', page: 'index.html', what: 'the wide figures are put back into two columns, so each frame is half the band and its figure scrolls',
+    apply: h => h.replace('</head>', '<style>.figband .spec.wide{grid-column:auto!important}</style></head>') },
   { key: 'descent', page: 'index.html', what: "the sphere's document payload names the wrong document for the first two featured rows",
     apply: h => h.replace('"u":"flagged-in-hindsight.html"', '"u":"__swap__"').replace('"u":"crucible-cockpit.html"', '"u":"flagged-in-hindsight.html"').replace('"u":"__swap__"', '"u":"crucible-cockpit.html"') },
   { key: 'inspect', page: 'about.html', what: 'the construction layer is drawn at rest, so the mark has one state and not two',

@@ -1565,6 +1565,32 @@ def _smallest_label(d):
     return min(sizes) if sizes else 16.0
 
 
+def strip_dims(fid):
+    """The two widths strip_svg() writes on a lifted figure, in CSS pixels:
+    the artboard it was drawn on (its ceiling) and the floor at which its
+    smallest label still lands at 10.5px. Read here once so the layout can
+    ask how wide a figure insists on being without re-deriving it."""
+    d = STRIP[fid]
+    w = d["vb"][2]
+    art = w * 1.10
+    return art, min(art, art * (10.5 / _smallest_label(d)))
+
+
+def _shell_px():
+    """The outer width the stylesheet declares (--shell, in rem), in CSS pixels
+    at the default root size, so a figure can be measured against the column
+    it will actually be laid out in rather than against a typed width."""
+    css = re.sub(r"/\*.*?\*/", "", open(os.path.join(OUT, "site.css"), encoding="utf-8").read(), flags=re.S)
+    m = re.search(r"(?m)^:root\{[^{}]*?--shell:\s*([\d.]+)rem", css)
+    return float(m.group(1)) * 16 if m else None
+
+
+# Every page fits a viewport this narrow with no horizontal scroll (acceptance
+# criterion 8). A lifted figure whose floor is wider than that scrolls inside
+# its frame on a phone, and only such a frame is made a focusable region.
+NARROWEST_VIEWPORT = 320
+
+
 def strip_svg(fid):
     """Keep the artboard the figure was drawn on, widen it a little so any text
     that spills past the edge still lands inside the box, and cap the display
@@ -1582,8 +1608,7 @@ def strip_svg(fid):
     # 6.2px on screen. The floor is the smallest width at which the smallest
     # label in this particular figure still lands at 10.5px, so the frame
     # scrolls sideways rather than shrinking the type below legibility.
-    art  = w * 1.10
-    floor = min(art, art * (10.5 / _smallest_label(d)))
+    art, floor = strip_dims(fid)
     svg = svg.replace("<svg ", f'<svg style="max-width:{art:.0f}px;min-width:{floor:.0f}px" ', 1)
     # The source page wires its .hit groups to a tooltip script that the
     # shell does not carry, so the lifted copy must not promise interaction
@@ -1656,8 +1681,25 @@ def lifted(fid, rule, title, note, href, glyph=None):
     d = STRIP[fid]
     gl = (f'<span class="glrule">{marks_mod.glyph_svg(glyph)}'
           f'<span class="gllab">{esc(marks_mod.GLYPHS[glyph][1])}</span></span>') if glyph else ""
-    return f"""    <figure class="spec" id="{fid}">
-      <div class="frame">{strip_svg(fid)}</div>
+    art, floor = strip_dims(fid)
+    # A figure whose floor is wider than half the shell cannot sit two-up
+    # without scrolling, so it takes the band's full width and sets its
+    # caption beside it as a rail; --art caps the frame's column at the
+    # artboard the figure was drawn on, so the figure is never blown up.
+    shell = _shell_px()
+    wide = bool(shell) and floor > shell / 2
+    cls = "spec wide" if wide else "spec"
+    style = f' style="--art:{art:.0f}px"' if wide else ""
+    # Where the floor is wider than the narrowest viewport the site fits, the
+    # frame scrolls sideways on a phone: it becomes a named, focusable region
+    # so a keyboard can scroll it, with a one-line cue under it that site.js
+    # shows only while the frame actually overflows.
+    scrolls = floor > NARROWEST_VIEWPORT
+    region = (f' tabindex="0" role="region" aria-label="Figure: {esc(title)}, scrolls sideways"'
+              if scrolls else "")
+    cue = '\n      <p class="swipecue">Swipe the figure for the rest</p>' if scrolls else ""
+    return f"""    <figure class="{cls}" id="{fid}"{style}>
+      <div class="frame"{region}>{strip_svg(fid)}</div>{cue}
       <figcaption>
         <div class="who">
           {gl}
@@ -3514,6 +3556,15 @@ RETURN_BAR = """
 :root[data-theme="dark"] #__rb .__rb-from b{color:#b9bbc1}
 :root[data-theme="dark"] #__rb a{color:#8fb6ee}
 :root[data-theme="dark"] #__rb .__mark{background:#f3f3f0;color:#0d0e11}
+/* The browser's own scrollbars and form controls follow the face in force,
+   not the operating system: the lines the site stylesheet carries, wrapped
+   in :where() so they weigh nothing. This block sits after the piece's own
+   styles, and a piece that declares its own color-scheme keeps it; a page
+   whose head declares itself light only stays light. */
+:where(:root){color-scheme:light}
+@media (prefers-color-scheme:dark){:where(:root:where(:not([data-theme="light"]))){color-scheme:dark}}
+:where(:root[data-theme="dark"]){color-scheme:dark}
+:where(:root:has(meta[name="color-scheme"][content="light"])){color-scheme:light}
 __DOSSIER_CSS__
 @media print{#__rb{display:none !important}}
 </style>
@@ -6424,7 +6475,7 @@ def check_site():
         if not os.path.exists(path):
             continue
         text = open(path, encoding="utf-8", errors="ignore").read()
-        fids = re.findall(r'<figure class="spec" id="(fs-[a-z0-9]+)">', text)
+        fids = re.findall(r'<figure class="spec(?: wide)?" id="(fs-[a-z0-9]+)"[^>]*>', text)
         if not fids:
             continue
         look("30", f)
@@ -6435,7 +6486,7 @@ def check_site():
             t30["figures"] += 1
             used = figure_colour_vars(fid)
             means = STRIP[fid].get("meanings") or {}
-            block = re.search(r'<figure class="spec" id="%s">.*?</figure>' % fid, text, re.S)
+            block = re.search(r'<figure class="spec(?: wide)?" id="%s"[^>]*>.*?</figure>' % fid, text, re.S)
             shown = set(re.findall(r'<span class="fk-item" data-var="([^"]+)">', block.group(0))) if block else set()
             t30["colours"] += len(used)
             for v in sorted(used - set(means)):
