@@ -32,6 +32,7 @@ def load(name, default):
 _INJECTED = re.compile(
     r"<!--__rb-->.*?<!--/__rb-->"
     r"|<!--__rbp-->.*?<!--/__rbp-->"
+    r"|<!--__hire-->.*?<!--/__hire-->"
     r"|<!--__meta-->.*?<!--/__meta-->"
     r"|<!-- injected by the site build.*?-->"
     r'|<style id="__rb-style">.*?</style>'

@@ -405,6 +405,9 @@ CASES = [
                       '"words": sum(q["words"] for q in items),',
                       '"words": sum(q["words"] for q in items) + 1000,')),
 
+    C("43", "return-bar-without-resume", "the standalone return bar loses its resume link",
+      lambda t: _edit(t, BS, '<a href="resume.html">Resume</a>__EMAIL__', '__EMAIL__')),
+
     C("42", "thumb-head-without-a-tab", "the thumb index leaves the last section head of every indexed page without a tab",
       lambda t: _in_block(t, BS, "def thumb_index(text, page):", "# One list, in build/claims.py",
                          r"for i, \(hid, \(_s, _e, _a, _h, words\)\) in enumerate\(zip\(ids, heads\), 1\)",

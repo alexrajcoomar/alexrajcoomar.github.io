@@ -754,6 +754,11 @@ def build(ctx):
             note="The tabs are read off the finished page, so they say what the headings say and nothing more; which "
                  "heading reads as a part of the page is the page's own section-head markup, not a judgment made here.")
 
+    t = T.get("hire", {})
+    checked("Every generated page and every piece with site navigation links to the resume.", ["43"],
+            f"{t.get('missing', 0)} of {t.get('pages', 0)} pages without a resume link",
+            ["resume.html", "controls.html"])
+
     t = T.get("editor", {})
     checked("The editor, admin.html, exists and the build never writes it: every stylesheet, script and local asset it references resolves to a file, "
             "every custom property its styles read is defined by the stylesheet it loads, every element id its script names is in its markup, "
