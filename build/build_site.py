@@ -969,7 +969,9 @@ def resolve_practice(ref):
         if type(value) not in (int, float):
             raise ValueError("expected a computed number")
         anchor = parent.get("anchor") if isinstance(parent, dict) else None
-        return dict(value=str(value), unit=parts[-1].replace("_", " "), when="",
+        # whole numbers take thousands separators, as every count on the site does
+        shown = format(value, ",") if type(value) is int else str(value)
+        return dict(value=shown, unit=parts[-1].replace("_", " "), when="",
                     role=anchor or "Valuation", employer="", line=parent.get("note", "") if anchor else "")
 
     entry = practice_entry(ref)
@@ -2328,11 +2330,12 @@ def page_index():
                   if proofs.get("all") else "")
     kickers = ""
     rules = ""
-    for i, role in enumerate(LENSES, start=2):  # Everything is the first radio
+    for role in LENSES:
         kicker = (role.get("kicker") or "").strip()
         if kicker:
-            kickers += f'<p class="lens-kicker" id="kicker-{i}">{esc(kicker)}</p>'
-            rules += f'.stage:has(.lens-opt:nth-of-type({i}) > input:checked) #kicker-{i}{{display:block}}'
+            rid = esc(role["id"])
+            kickers += f'<p class="lens-kicker" id="kicker-{rid}">{esc(kicker)}</p>'
+            rules += f'.stage:has(#lens-{rid}:checked) #kicker-{rid}{{display:block}}'
     kicker_css = f"<style>{rules}</style>" if rules else ""
     body = f"""<div class="shell descent">
   <section class="stage" aria-label="Who this is">
@@ -8447,10 +8450,6 @@ def _typed_numerals(extra_known=None):
     # what the shell quotes from pieces: the owner's own fields, and lifted captions
     quoted = set()
     _practice_captions(out, quoted)
-    for lens in LENSES:
-        kicker = lens.get("kicker") or ""
-        for m in _NUM.findall(kicker) + _SMALL.findall(kicker):
-            quoted.add(_num(m))
     for p in P:
         stated = _piece_numbers(p["url"])
         for k in ("t", "s", "blurb", "demo", "tags"):
@@ -8506,9 +8505,25 @@ def _typed_numerals(extra_known=None):
         _res_text += [_e.get("title") or "", _e.get("when") or "", _e.get("note") or ""] + list(_e.get("lines") or [])
     for _g in (_rd.get("skills") or []) + (_rd.get("service") or []):
         _res_text += [_g.get("group") or ""] + list(_g.get("items") or [])
+    _res_nums = set()
     for _t in _res_text:
         for m in _NUM.findall(str(_t)) + _SMALL.findall(str(_t)):
             quoted.add(_num(m))
+            _res_nums.add(_num(m))
+    # a kicker is Alex's own line above the headline for one lens; a number in
+    # it is held to the resume or to the pieces that lens names, as a review
+    # callout is held to its piece, so a kicker cannot license a number
+    for lens in LENSES:
+        kicker = lens.get("kicker") or ""
+        stated = set()
+        for p in lens_pieces(lens):
+            stated |= _piece_numbers(p["url"])
+        for m in _NUM.findall(kicker) + _SMALL.findall(kicker):
+            if _num(m) in _res_nums or _num(m) in stated:
+                quoted.add(_num(m))
+            else:
+                out.append("content/pieces.json: %s.kicker quotes %s, which neither "
+                           "content/resume.json nor that lens's pieces state" % (lens["id"], m))
 
     # the case map quotes each piece's own headings, so a numeral inside one is
     # the piece's, not this build's; the quote is held to the piece all the same
