@@ -796,10 +796,14 @@ def fig_grid():
         x, y = cx(a["growth_capex_share"]), cy(int(round(a["terminal"]["growth"] * 10)))
         g.append('<circle cx="%.1f" cy="%.1f" r="6" fill="none" stroke="var(--ink)" '
                  'stroke-width="2"/>' % (x, y))
+        txt = "%s $%s" % (label, dp(a["value_per_share"], 2))
+        tx = x + (6 if anc == "end" else 10)
+        ty = y + 4 + (ch if anc == "end" else 0)
+        tw = 6.8 * len(txt) + 8
+        g.append('<rect x="%.1f" y="%.1f" width="%.1f" height="16" rx="2" fill="var(--panel)" '
+                 'opacity=".88"/>' % ((tx - tw + 4) if anc == "end" else (tx - 4), ty - 12, tw))
         g.append('<text x="%.1f" y="%.1f" font-size="11" fill="var(--ink)" font-weight="600" '
-                 'text-anchor="%s">%s $%s</text>'
-                 % (x + (6 if anc == "end" else 10), y + 4 + (ch if anc == "end" else 0),
-                    anc, label, dp(a["value_per_share"], 2)))
+                 'text-anchor="%s">%s</text>' % (tx, ty, anc, txt))
     # the shading key
     ky = Hh - 26
     for k in range(10):
