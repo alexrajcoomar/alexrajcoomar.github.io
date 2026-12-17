@@ -821,10 +821,18 @@
       var c = box.querySelector('input[name="lens"]:checked');
       return c ? c.value : "all";
     }
+    /* The first door carries the chosen lens to the selected-work page, so
+       its brief and card order are the ones this reader asked for. */
+    var door = document.querySelector('.startlinks a.primary[href^="selected.html"]');
+    function carry(v) {
+      if (door) door.setAttribute("href", v === "all" ? "selected.html" : "selected.html?lens=" + encodeURIComponent(v));
+    }
     document.documentElement.setAttribute("data-lens", current());
+    carry(current());
     box.addEventListener("change", function () {
       var v = current();
       document.documentElement.setAttribute("data-lens", v);
+      carry(v);
       try {
         var u = new URL(location.href);
         if (v === "all") u.searchParams.delete("lens"); else u.searchParams.set("lens", v);
@@ -832,6 +840,41 @@
       } catch (e) {}
       document.dispatchEvent(new CustomEvent("lenschange", { detail: v }));
     });
+  })();
+
+  /* The hire brief on selected.html. One brief per lens is written into the
+     page and only Everything shows without a script; a ?lens= naming a role
+     shows that role's brief instead. If the role declares a review order, the
+     cards in each console are set in that order and renumbered by their new
+     position. Runs once, on arrival. Nothing animates. */
+  (function () {
+    var briefs = document.querySelectorAll(".hirebrief[data-lens]");
+    if (!briefs.length) return;
+    var q = null;
+    try { q = new URLSearchParams(location.search).get("lens"); } catch (e) {}
+    if (!q || q === "all") return;
+    var hit = null;
+    for (var i = 0; i < briefs.length; i++) if (briefs[i].getAttribute("data-lens") === q) hit = briefs[i];
+    if (!hit) return;
+    for (var j = 0; j < briefs.length; j++) briefs[j].hidden = briefs[j] !== hit;
+    var order = {};
+    try { order = JSON.parse((document.getElementById("review-order") || {}).textContent || "{}"); } catch (e) {}
+    var want = order[q];
+    if (!want || !want.length) return;
+    var grids = document.querySelectorAll(".primary-grid, .support-grid");
+    for (var g = 0; g < grids.length; g++) {
+      var cards = [].slice.call(grids[g].querySelectorAll(":scope > article[data-piece]"));
+      var nums = cards.map(function (c) { var n = c.querySelector(".num"); return n ? n.textContent : ""; });
+      var rank = function (c) { var k = want.indexOf(c.getAttribute("data-piece")); return k < 0 ? want.length : k; };
+      var sorted = cards.map(function (c, k) { return [c, k]; })
+        .sort(function (a, b) { return (rank(a[0]) - rank(b[0])) || (a[1] - b[1]); });
+      for (var m = 0; m < sorted.length; m++) {
+        var card = sorted[m][0];
+        grids[g].appendChild(card);
+        var num = card.querySelector(".num");
+        if (num && nums[m]) num.textContent = nums[m];
+      }
+    }
   })();
 
   (function () {

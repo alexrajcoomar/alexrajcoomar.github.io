@@ -21,7 +21,7 @@
   "now": "Fall 2026: 2B AFM Analytics study term at Waterloo; preparing for January to April 2027 co-op recruitment."
  },
  "lenses": {
-  "note": "The lens on the home page: who is reading, and what to show them. Each role names the skills its pieces evidence and the pieces themselves; the first three are its flagships, and every piece named is lit on the sphere when the role is chosen. Every skill must be one a named piece shows.",
+  "note": "The lens on the home page: who is reading, and what to show them. Each role names the skills its pieces evidence and the pieces themselves; the first three are its flagships, and every piece named is lit on the sphere when the role is chosen. Every skill must be one a named piece shows. A role may also give review_order, a list of the featured pieces the review map on selected.html places; when it names any, that page opened with the role's lens shows its review cards in that order, within each of its two consoles, and the pieces it does not name after them in their usual order. Empty, it changes nothing.",
   "roles": [
    {
     "id": "audit",
@@ -42,7 +42,8 @@
      "ifrs15-judgment-trainer",
      "afm291-reconciliation",
      "afm291-inventory-gap-map"
-    ]
+    ],
+    "review_order": []
    },
    {
     "id": "tax",
@@ -58,7 +59,8 @@
      "us-canada-legal-architecture",
      "business-law-primer",
      "law-arena"
-    ]
+    ],
+    "review_order": []
    },
    {
     "id": "fpa",
@@ -76,7 +78,8 @@
      "afm274-capital-structure",
      "afm274-financial-distress",
      "global-spending-and-wealth"
-    ]
+    ],
+    "review_order": []
    },
    {
     "id": "data",
@@ -95,7 +98,8 @@
      "brittle-network",
      "daily-learning-cockpit",
      "transformers-study-guide"
-    ]
+    ],
+    "review_order": []
    },
    {
     "id": "consulting",
@@ -113,7 +117,8 @@
      "predictive-history",
      "price-of-divergence",
      "zakaria-putin-audited"
-    ]
+    ],
+    "review_order": []
    }
   ]
  },

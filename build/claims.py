@@ -754,6 +754,19 @@ def build(ctx):
             note="The tabs are read off the finished page, so they say what the headings say and nothing more; which "
                  "heading reads as a part of the page is the page's own section-head markup, not a judgment made here.")
 
+    t = T.get("brief", {})
+    checked("The hire brief on the selected-work page is written once per lens and once for Everything, which is the "
+            "only one shown with scripts off; every brief carries the resume's own proof figure, the co-op term and the "
+            "programme the resume declares. The key under the matrix names its columns with the numbers and titles the "
+            "column heads carry, and a lens's optional review order names only pieces the review map places.",
+            ["43"],
+            f"{t.get('briefs', 0)} briefs for {t.get('lenses', 0)} lenses, {t.get('shown', 0)} shown with scripts off, "
+            f"{t.get('proofs', 0)} carrying the proof; {t.get('keyed', 0)} keyed names for {t.get('columns', 0)} columns; "
+            f"{t.get('ordered', 0)} ordered pieces; {t.get('wrong', 0)} that disagree",
+            ["selected.html", "controls.html"],
+            note="The brief restates what the resume and the lens record already hold; which piece a lens opens first "
+                 "and the order it gives the cards are readings, declared in content/pieces.json.")
+
     t = T.get("editor", {})
     checked("The editor, admin.html, exists and the build never writes it: every stylesheet, script and local asset it references resolves to a file, "
             "every custom property its styles read is defined by the stylesheet it loads, every element id its script names is in its markup, "

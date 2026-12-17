@@ -4485,3 +4485,120 @@ html.selected-review .stack-end{
 .lens-more{margin:.45rem 0 0;font-size:.8rem;color:var(--ink-3)}
 @media (max-width:560px){.lens-cols{grid-template-columns:minmax(0,1fr)}}
 @media print{.lens{display:none}}
+
+/* ---- the first door, the hire brief, and the matrix key ---------------
+   The first door is the one a hiring reader came for, so it is the row's
+   primary control: ink fill, paper text, a second line in the meta register.
+   Paper on ink is the body text's own pair turned over, 18.4:1 in the light
+   face, and the focus ring stays the site's accent ring outside the fill. The
+   other two doors keep the row's style. */
+.startlinks a.primary,
+.descent .startlinks a.primary,
+.descent .startlinks a.primary:hover,
+.descent .startlinks a.primary:focus-visible{
+  background:var(--ink);
+  color:var(--paper);
+  border-radius:var(--radius);
+  box-shadow:none;
+  align-content:start;
+}
+.startlinks a.primary::before,
+.descent .startlinks a.primary::before,
+.startlinks a.primary > span[aria-hidden="true"]{color:var(--paper)}
+.startlinks a.primary .door-t{grid-column:2}
+.startlinks a.primary .door-meta{
+  grid-column:2;
+  display:block;
+  color:var(--paper);
+  font:var(--meta-weight) .62rem/1.35 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  letter-spacing:var(--meta-track);
+  text-transform:uppercase;
+}
+.startlinks a.primary:hover .door-t,
+.startlinks a.primary:focus-visible .door-t{text-decoration:underline;text-underline-offset:.22em}
+@media screen and (max-width:44rem){
+  /* the first door takes the whole row, so its second line is read rather
+     than broken into a third of a phone's width; the other two share the next */
+  .descent .startlinks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .descent .startlinks a.primary{grid-column:1 / -1;grid-template-columns:auto minmax(0,1fr);
+    min-height:0;padding-bottom:.7rem}
+  .descent .startlinks a.primary ~ a{border-top:1px solid var(--rule)}
+  .descent .startlinks a.primary + a{border-left:0}
+}
+
+/* The brief at the top of selected work, in the resume's grammar: who, the
+   programme, the co-op term, the resume's one figure, and the two ways on.
+   One per lens is written; only the chosen one shows. */
+.hirebriefs{margin:0 0 clamp(1.4rem,3vw,2.2rem)}
+.hirebrief{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;
+  grid-template-areas:"who proof acts" "role proof acts";
+  gap:.85rem clamp(1.2rem,3vw,2.4rem);
+  align-items:start;
+  padding-top:.75rem;
+  border-top:2px solid var(--ink);
+}
+.hb-who{grid-area:who;min-width:0}
+.hb-role{grid-area:role;min-width:0}
+.hirebrief .rproof{grid-area:proof;margin:0}
+.hb-acts{grid-area:acts;display:flex;flex-direction:column;gap:.5rem;margin:0}
+.hb-label{
+  margin:0;
+  color:var(--accent);
+  font:560 .72rem/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.hb-name{margin:.4rem 0 0;color:var(--ink);font-size:clamp(1.35rem,2.4vw,1.75rem);
+  font-weight:680;line-height:1.1;letter-spacing:-.02em}
+.hb-prog{margin:.4rem 0 0;color:var(--ink-2);font-size:.88rem;line-height:1.45}
+.hb-prog span{display:block;color:var(--ink-3)}
+.hb-avail{margin:.45rem 0 0;color:var(--ink);font-size:.88rem;line-height:1.45}
+.hb-avail b,.hb-first b{
+  display:block;
+  color:var(--ink-3);
+  font:var(--meta-weight) var(--meta-size)/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  letter-spacing:var(--meta-track);
+  text-transform:uppercase;
+}
+.hb-line{margin:0;color:var(--ink-2);font-size:.88rem;line-height:1.5}
+.hb-first{margin:.45rem 0 0;font-size:.88rem;line-height:1.45}
+.hb-first a{color:var(--ink);font-weight:640;border-bottom:1px solid var(--rule-strong)}
+.hb-first a:hover,.hb-first a:focus-visible{color:var(--accent);border-bottom-color:var(--accent)}
+@media (max-width:60rem){
+  .hirebrief{
+    grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);
+    grid-template-areas:"who proof" "role proof" "acts acts";
+  }
+  .hb-acts{flex-direction:row;flex-wrap:wrap}
+}
+@media (max-width:640px){
+  .hirebrief{grid-template-columns:minmax(0,1fr);grid-template-areas:"who" "role" "proof" "acts"}
+  .hb-acts .handoff-go{flex:1 1 auto;justify-content:space-between}
+}
+@media print{.hb-acts{display:none}}
+
+/* The key under the matrix: the column numbers spelled out, from the same
+   list the column heads' titles are written from, at every width. */
+.slotnames{
+  list-style:none;
+  margin:.55rem 0 0;
+  padding:.5rem 0 0;
+  border-top:1px solid var(--rule);
+  font-size:.7rem;
+  line-height:1.55;
+  color:var(--ink-2);
+}
+.slotnames li{display:inline-block;max-width:100%}
+.slotnames li:not(:last-child)::after{content:"\00B7";margin:0 .45em;color:var(--ink-3)}
+.slotnames .num{color:var(--ink-3);font-variant-numeric:tabular-nums}
+
+/* On a touch screen the marks are larger, and an open slot carries a
+   diagonal stroke, so "not carried" does not rest on a dash pattern alone. */
+@media (pointer:coarse){
+  .slots .sk{width:14px;height:14px}
+  .sk-gap .sk{
+    background:linear-gradient(to top right,transparent calc(50% - .75px),var(--ink-3) calc(50% - .75px) calc(50% + .75px),transparent calc(50% + .75px));
+  }
+}
