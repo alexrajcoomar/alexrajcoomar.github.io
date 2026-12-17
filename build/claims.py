@@ -176,7 +176,8 @@ def page_ok(key, rec, declared_overflow=()):
     if key == "ext":
         return r.get("external", 0) == 0
     if key == "idle":
-        return r.get("frames", 0) == 0
+        # on the home page, the second after each role is chosen counts too
+        return r.get("frames", 0) == 0 and all(v == 0 for v in (r.get("lenses") or {}).values())
     if key == "keyboard":
         return r.get("noRing", 0) == 0
     if key == "print":
@@ -194,6 +195,13 @@ def page_ok(key, rec, declared_overflow=()):
     if key == "corona":
         shapes = [r.get("wide") or {}, r.get("phone") or {}]
         return all(sh.get("rows", 0) > 0 and sh.get("matched", -1) == sh.get("rows") and sh.get("atTop") == "none" for sh in shapes)
+    if key == "lens":
+        # every role chosen at every width: each beacon placed, none over
+        # another, none outside the sphere's box, the page no wider than the
+        # viewport, and no frame in the second after the turn settled
+        return (r.get("roles", 0) > 0 and len(r.get("widths") or []) > 0
+                and r.get("placed", -1) == r.get("expected", -2) and r.get("overlap", 1) == 0
+                and r.get("outside", 1) == 0 and r.get("wider", 1) == 0 and r.get("framesAfter", 1) == 0)
     if key == "theme":
         return (r.get("options") == 2 and r.get("pressed") == 1 and bool(r.get("pulsed")) and bool(r.get("pulseEnded"))
                 and not r.get("repeated", True) and bool(r.get("switched")) and r.get("framesAfterSwitch", 1) == 0 and bool(r.get("focusRing")))
@@ -239,7 +247,7 @@ def runtime_pages(key, shell, allp, aux=()):
         return shell
     if key == "chrome":
         return [p for p in allp if p not in shell]
-    if key in ("descent", "corona"):
+    if key in ("descent", "corona", "lens"):
         return ["index.html"]
     if key == "admin":
         return list(aux)
@@ -318,6 +326,13 @@ def agg(key, recs, names, declared_overflow=()):
                 f"{w.get('framesSettle', 0) + ph.get('framesSettle', 0)} frames while the spring settled (within 700ms of each stop), "
                 f"{w.get('framesAfter', 0) + ph.get('framesAfter', 0)} in the second after that, "
                 f"{w.get('framesAtTop', 0) + ph.get('framesAtTop', 0)} at the top", bool(ok))
+    if key == "lens":
+        r = rs[0] if rs else {}
+        ws = r.get("widths") or [0]
+        return (f"{r.get('roles', 0)} roles chosen at {len(r.get('widths') or [])} widths from {min(ws)} to {max(ws)}px: "
+                f"{r.get('placed', 0)} of {r.get('expected', 0)} beacons placed, {r.get('overlap', 0)} overlapping another, "
+                f"{r.get('outside', 0)} outside the sphere's box, {r.get('wider', 0)} widths scrolled sideways; "
+                f"{r.get('framesAfter', 0)} frames in the second after each turn settled", bool(page_ok("lens", {"lens": r})))
     if key == "corona":
         r = rs[0] if rs else {}
         w, ph = r.get("wide") or {}, r.get("phone") or {}
@@ -595,6 +610,10 @@ def build(ctx):
        "descent", runtime_pages("descent", shell, allp, aux), ["index.html"])
     rt("The light behind the home sphere takes the hue of the faced document's recorded origin, the field the statement sorts by, and names no origin when nothing is faced.",
        "corona", runtime_pages("corona", shell, allp, aux), ["index.html"])
+    rt("With a role chosen, the home sphere numbers that role's pieces to open first with labels joined to their discs: at every width "
+       "from a phone to a wide screen every label is placed, none covers another or leaves the sphere's box, the page does not scroll "
+       "sideways, and once the sphere has turned to the role no frame is requested.",
+       "lens", runtime_pages("lens", shell, allp, aux), ["index.html"])
     rt("The theme selector is an offer, not an icon: two named states, Obsidian and Archival light, one pressed; a single soft pulse on the first visit from a browser and none after; a switch that settles with no frame requested; a focus ring on the offer from the keyboard.",
        "theme", runtime_pages("theme", shell, allp, aux), ["index.html"])
     rt("The header mark holds two states: the letters at rest, and the construction they were measured from under a pointer or a keyboard focus. "
@@ -754,6 +773,17 @@ def build(ctx):
             note="The tabs are read off the finished page, so they say what the headings say and nothing more; which "
                  "heading reads as a part of the page is the page's own section-head markup, not a judgment made here.")
 
+    t = T.get("beacons", {})
+    checked("Over the home sphere, each role's numbered beacons link that role's pieces to open first, in the order the role "
+            "lists them, each named for the piece it opens, outside the box hidden from assistive technology; the caption "
+            "above the sphere's key counts the role's pieces from the content, and nothing stands for a role not declared.",
+            ["43"],
+            f"{t.get('roles', 0)} roles, {t.get('links', 0)} beacon links, {t.get('captions', 0)} captions; "
+            f"{t.get('wrong', 0)} that disagree",
+            ["index.html", "colophon.html"],
+            note="Which pieces a role opens with is declared in content/pieces.json under lenses. The check holds the "
+                 "links to that declaration, not the choice.")
+
     t = T.get("editor", {})
     checked("The editor, admin.html, exists and the build never writes it: every stylesheet, script and local asset it references resolves to a file, "
             "every custom property its styles read is defined by the stylesheet it loads, every element id its script names is in its markup, "
@@ -844,7 +874,7 @@ def render(rows, summary, audit_meta, neg_state=None):
 # --------------------------------------------------------- the instrument --
 GLYPH = {"held": "#", "failed": "x", "stale": "?", "declared": "~", "none": ""}
 GLYPH_CLASS = {"held": "g-h", "failed": "g-x", "stale": "g-q", "declared": "g-d", "none": "g-n"}
-RUNTIME_COLS = [("ext", "E"), ("idle", "I"), ("keyboard", "K"), ("print", "P"), ("motion", "M"), ("fit", "F"), ("chrome", "C"), ("descent", "D"), ("theme", "T"), ("corona", "H"), ("inspect", "V"), ("thumbs", "X"), ("admin", "A")]
+RUNTIME_COLS = [("ext", "E"), ("idle", "I"), ("keyboard", "K"), ("print", "P"), ("motion", "M"), ("fit", "F"), ("chrome", "C"), ("descent", "D"), ("theme", "T"), ("corona", "H"), ("inspect", "V"), ("thumbs", "X"), ("lens", "L"), ("admin", "A")]
 
 
 def _sort_key(cid):
@@ -950,7 +980,7 @@ def render_instrument(ctx, page_titles=None):
     key = ('<p class="inst-key"><code>#</code> held on that page for this build &middot; <code>x</code> failed &middot; '
            '<code>?</code> not measured for this build &middot; <code>~</code> held by a declared exception &middot; '
            'blank: the check does not look at that page. Columns: the build\'s checks by number; E requests from another origin, '
-           'I idle frames, K keyboard focus, P print media, M reduced motion, F fit at 320px, C the chrome exclusion, D the descent on the home page, T the theme selector, H the corona\'s hue, X the thumb index, A the editor, O the offline copy.</p>')
+           'I idle frames, K keyboard focus, P print media, M reduced motion, F fit at 320px, C the chrome exclusion, D the descent on the home page, T the theme selector, H the corona\'s hue, X the thumb index, L the lens and its beacons, A the editor, O the offline copy.</p>')
     return key + wall + ledg, {"pages": len(rows), "columns": len(cols), "glyphs": total_cells, "held": total_held,
                               "failed": total_failed, "stale": total_stale, "falsifications": nc, "caught": ncaught}
 

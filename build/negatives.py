@@ -231,7 +231,7 @@ CASES = [
     C("26", "number-without-record", "the footer carries a counted number whose value no record holds",
       lambda t: _edit(t, BS, "<b>{md(TOTAL_FIGS, \"figures\")}</b> figures", "<b>{md(TOTAL_FIGS + 7, \"figures\")}</b> figures")),
     C("27", "channel-unnamed", "the home sphere declares a channel the Atlas key does not name",
-      lambda t: _edit(t, "site.js", 'var CHANNELS = ["ind", "cou", "per", "too", "shr", "vis", "lnk", "dsc", "zon", "aut", "cor", "lns"];', 'var CHANNELS = ["ind", "cou", "per", "too", "shr", "vis", "lnk", "dsc", "zon", "aut", "cor", "lns", "halo"];')),
+      lambda t: _edit(t, "site.js", 'var CHANNELS = ["ind", "cou", "per", "too", "shr", "vis", "lnk", "dsc", "zon", "aut", "cor", "lns", "bcn"];', 'var CHANNELS = ["ind", "cou", "per", "too", "shr", "vis", "lnk", "dsc", "zon", "aut", "cor", "lns", "bcn", "halo"];')),
     C("28", "placed-by-lattice", "documents are spread over the sphere by the old even lattice instead of settled by their sections",
       lambda t: _edit(t, "build/atlas.py", '    cents = {p["slug"]: centroid_of(rule[p["slug"]]) for p in order}\n',
                       '    cents = dict(zip([p["slug"] for p in order], _fib_sphere(len(order))))\n')),
@@ -328,6 +328,19 @@ CASES = [
 
     C("36", "dark-palettes-disagree", "the dark ground the browser asks for and the dark ground the button sets stop agreeing",
       lambda t: _edit(t, "site.css", "    --panel-2:     #1c1d22;", "    --panel-2:     #2a2b33;")),
+
+    C("36", "beacon-on-an-unmeasured-ground", "the beacons over the home sphere drop their own ground, so the canvas's unmeasured corona shows through behind their numbers",
+      lambda t: _edit(t, "site.css", ".bcn{color:var(--accent);background:var(--paper);",
+                      ".bcn{color:var(--accent);background:transparent;")),
+    C("36", "beacon-ink-under-the-floor", "the beacons' numbers are set in the edge token, which is drawn for borders and never measured as text",
+      lambda t: _edit(t, "site.css", ".bcn{color:var(--accent);", ".bcn{color:var(--edge);")),
+
+    C("43", "beacon-swapped", "the third beacon of every role links the role's fourth piece instead of its third",
+      lambda t: _edit(t, BS, "        ps = lens_pieces(r)[:LENS_FLAGSHIPS]\n        if not ps:\n            continue\n        links = ",
+                      "        ps = lens_pieces(r)[:LENS_FLAGSHIPS - 1] + lens_pieces(r)[LENS_FLAGSHIPS:LENS_FLAGSHIPS + 1]\n"
+                      "        if not ps:\n            continue\n        links = ")),
+    C("43", "caption-miscounted", "the caption above the sphere's key counts one piece more than the role names",
+      lambda t: _edit(t, BS, "Lit: the {len(ps)} pieces for ", "Lit: the {len(ps) + 1} pieces for ")),
 
     C("37", "header-without-scope", "a generated table header no longer says which cells it heads",
       lambda t: _edit(t, "build/build_site.py", '''<thead><tr><th scope="col">Piece</th>''' + "'",

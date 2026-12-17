@@ -841,7 +841,7 @@
        on the Atlas page, which is this sphere's key; check 27 holds the two
        lists to each other. A channel drawn here and not listed there fails
        the build, and so does a key entry nothing draws. */
-    var CHANNELS = ["ind", "cou", "per", "too", "shr", "vis", "lnk", "dsc", "zon", "aut", "cor", "lns"];
+    var CHANNELS = ["ind", "cou", "per", "too", "shr", "vis", "lnk", "dsc", "zon", "aut", "cor", "lns", "bcn"];
 
     /* This block sits outside the file's main closure, so it reads the motion
        preference for itself rather than borrowing a variable that is not in
@@ -904,6 +904,41 @@
        null is Everything, and draws the sphere exactly as before. */
     var lensLit = null, lensRoles = {}, lensFirst = -1;
     try { lensRoles = JSON.parse((document.getElementById("lens-roles") || {}).textContent || "{}"); } catch (e) {}
+    /* Each document by its address, and the first of its marks, which the
+       placement puts at the centre of its disc: what a link elsewhere on the
+       page hands to the hover path to point at that document. */
+    var docAt = {}, firstMark = [];
+    docs.forEach(function (d, i) { docAt[d.u] = i; });
+    for (var fm = 0; fm < own.length; fm++) if (firstMark[own[fm]] === undefined) firstMark[own[fm]] = fm;
+    /* The beacons: the chosen role's pieces to open first, as links the build
+       laid over the sphere (one set per role, hidden). The chosen set is shown
+       and placed after each paint; the caption above the key names what is
+       lit. Everything shows neither. */
+    var bcnLayer = document.getElementById("atlasmini-bcn");
+    var bcnSets = bcnLayer ? bcnLayer.querySelectorAll(".bcn-set") : [];
+    var lensCaps = document.querySelectorAll(".stage-globe .lens-cap");
+    var flagLinks = document.querySelectorAll("#lens .lens-flag a");
+    var bcn = [], bcnW = 0, bcnH = 0, bcnPlaced = -1;
+    function setBeacons(v) {
+      for (var ci = 0; ci < lensCaps.length; ci++) {
+        lensCaps[ci].hidden = !lensLit || lensCaps[ci].getAttribute("data-lens") !== v;
+      }
+      bcn = []; bcnW = bcnH = 0;
+      if (!bcnLayer) return;
+      for (var si = 0; si < bcnSets.length; si++) {
+        var on = !!lensLit && bcnSets[si].getAttribute("data-lens") === v;
+        bcnSets[si].hidden = !on;
+        if (!on) continue;
+        var as = bcnSets[si].querySelectorAll("a.bcn");
+        for (var ai = 0; ai < as.length; ai++) {
+          var dI = docAt[as[ai].getAttribute("href")];
+          if (dI === undefined) { as[ai].hidden = true; continue; }
+          bcn.push({ el: as[ai], doc: dI, w: 0, h: 0, far: null });
+        }
+      }
+      bcnLayer.hidden = !bcn.length;
+      if (!bcn.length) { host.removeAttribute("data-beacons"); bcnPlaced = -1; }
+    }
     function setLens(v) {
       var urls = lensRoles[v];
       lensFirst = -1;
@@ -918,6 +953,7 @@
         }
       }
       host.setAttribute("data-lens-lit", lensLit ? lensLit.filter(Boolean).length : "all");
+      setBeacons(v);
     }
     var card = document.getElementById("atlasmini-card");
     var cardT = card && card.querySelector(".gc-t"), cardD = card && card.querySelector(".gc-d");
@@ -1022,6 +1058,20 @@
         : k === "p" ? rgba(C.i, a * 0.55)
         : k === "a" ? rgba(C.k, Math.min(1, a + 0.2))
         : rgba(C.i, a);
+      return (_cc[key] = s);
+    }
+    /* A lit mark on the near side, at the full strength of its own colour.
+       The personal marks keep a share of the accent so they stay apart from
+       the independent work; 0.7 is the least share that holds 3:1 against
+       the globe's ground (paper under the cool light and the limb shading)
+       in the light face, where it measures 3.25:1 (4.25:1 in the dark). */
+    var LIT_A = { i: 1, a: 1, c: 1, t: 1, p: 0.7 };
+    function litTone(k) {
+      var key = "L" + k;
+      var s = _cc[key];
+      if (s) return s;
+      var a = LIT_A[k] || 1;
+      s = k === "c" ? rgba(C.c, a) : k === "t" ? rgba(C.t, a) : k === "a" ? rgba(C.k, a) : rgba(C.i, a);
       return (_cc[key] = s);
     }
     /* Every mark's screen position and depth from the last paint, kept so a
@@ -1293,7 +1343,12 @@
       for (var di = 0; di < docs.length; di++) {
         var dd = docs[di];
         if (!(dd.r > 0) || di === hd) continue;
-        if (lensLit && lensLit[di]) ring(nrm(dd.p), dd.r, C.i, DK ? 0.6 : 0.5, 1.2);
+        /* a lit disc: a wider, fainter ring of the same accent under the
+           hairline, as a halo, so the role's documents read as lit regions */
+        if (lensLit && lensLit[di]) {
+          ring(nrm(dd.p), dd.r, C.i, DK ? 0.18 : 0.15, 4.5);
+          ring(nrm(dd.p), dd.r, C.i, DK ? 0.6 : 0.5, 1.2);
+        }
         else ring(nrm(dd.p), dd.r, C.k, lensLit ? (DK ? 0.08 : 0.07) : (DK ? 0.18 : 0.14), 1);
       }
       if (hd >= 0 && docs[hd] && docs[hd].r > 0) {
@@ -1321,21 +1376,25 @@
         var t = (z2 + 1) / 2;
         var q = (t * 12) | 0;
         var rad = (BAND_R[p.b] + 1.5 * t) * S;
-        var kin = hd >= 0 && own[i] === hd;
+        var kin = hd >= 0 && own[i] === hd, full = false;
         if (lensLit) {
-          if (lensLit[own[i]]) q = Math.min(12, q + 3);
-          else { q = (q / 4) | 0; rad *= 0.8; }
+          /* lit: on the near side, the mark at the full strength of its own
+             colour (LIT_A), which holds 3:1 against the globe's ground in
+             both faces; the far side keeps the depth ramp, lifted. Unlit:
+             one step under the quarter ramp the lens used to draw. */
+          if (lensLit[own[i]]) { q = Math.min(12, q + 3); full = z2 >= 0; }
+          else { q = Math.max(0, ((q / 4) | 0) - 1); rad *= 0.8; }
         }
         if (kin) { q = Math.min(12, q + 4); rad += 0.6 * S; }
         if (i === hover) rad += 2.4;
         ctx.beginPath();
         ctx.arc(sx, sy, rad, 0, Math.PI * 2);
         if (p.k === "c") {
-          ctx.strokeStyle = tone("c", q);
+          ctx.strokeStyle = full ? litTone("c") : tone("c", q);
           ctx.lineWidth = Math.max(1, 0.9 * S);
           ctx.stroke();
         } else {
-          ctx.fillStyle = tone(p.k, q);
+          ctx.fillStyle = full ? litTone(p.k) : tone(p.k, q);
           ctx.fill();
         }
         /* the faced document's marks on the near side carry a ring in the
@@ -1352,6 +1411,75 @@
           ctx.strokeStyle = C.k; ctx.lineWidth = 1; ctx.stroke();
         }
       }
+      placeBeacons();
+    }
+    /* The beacons, placed after the paint that just happened: each flagship's
+       disc centre through the projection this paint set up, a bearing from
+       the sphere's centre to it, and the label at the nearest registration of
+       the reference frame (every sixth of a half turn, as drawReferenceFrame
+       draws them) whose box is clear of the labels already placed, just
+       outside the limb and kept inside the canvas's box. A hairline leader
+       joins the label to the disc centre; a flagship on the far side is
+       named at the limb instead, with a short tick across the rim, a dashed
+       leader and a dashed label. Nothing here schedules a frame. */
+    function placeBeacons() {
+      if (!bcn.length) return;
+      var k, b;
+      if (bcnW !== W || bcnH !== H) {
+        bcnLayer.style.width = W + "px"; bcnLayer.style.height = H + "px";
+        bcnLayer.style.marginLeft = (-W / 2) + "px";
+        for (k = 0; k < bcn.length; k++) { bcn[k].w = bcn[k].el.offsetWidth || 28; bcn[k].h = bcn[k].el.offsetHeight || 24; }
+        bcnW = W; bcnH = H;
+      }
+      var STEP = Math.PI / 6, GAP = 6, PAD = 4, placed = [], n = 0;
+      ctx.save();
+      for (k = 0; k < bcn.length; k++) {
+        b = bcn[k];
+        var s = project(nrm(docs[b.doc].p));
+        var dx = s[0] - cx, dy = s[1] - cy, far = s[2] < 0;
+        var th = dx * dx + dy * dy > 1 ? Math.atan2(dy, dx) : -Math.PI / 3;
+        var ax = far ? cx + Math.cos(th) * R : s[0], ay = far ? cy + Math.sin(th) * R : s[1];
+        var f = th / STEP, k0 = Math.round(f), side = f >= k0 ? 1 : -1, best = null, first = null;
+        for (var t = 0; t < 12 && !best; t++) {
+          var kk = k0 + (t % 2 ? side : -side) * ((t + 1) >> 1), a = kk * STEP;
+          var ca = Math.cos(a), sa = Math.sin(a);
+          var d = R + GAP + b.w / 2 * Math.abs(ca) + b.h / 2 * Math.abs(sa);
+          var x = Math.max(1, Math.min(W - b.w - 1, cx + ca * d - b.w / 2));
+          var y = Math.max(1, Math.min(H - b.h - 1, cy + sa * d - b.h / 2));
+          var box = { x: x, y: y, w: b.w, h: b.h };
+          if (!first) first = box;
+          var clear = true;
+          for (var pi = 0; pi < placed.length && clear; pi++) {
+            var o = placed[pi];
+            if (x < o.x + o.w + PAD && x + b.w + PAD > o.x && y < o.y + o.h + PAD && y + b.h + PAD > o.y) clear = false;
+          }
+          if (clear) best = box;
+        }
+        best = best || first;
+        placed.push(best);
+        /* the leader, from the disc centre (or the limb) to the label's nearest edge */
+        var ex = Math.max(best.x, Math.min(best.x + best.w, ax)), ey = Math.max(best.y, Math.min(best.y + best.h, ay));
+        ctx.strokeStyle = rgba(C.i, DK ? 0.75 : 0.7);
+        ctx.lineWidth = 1;
+        if (far) ctx.setLineDash([2, 3]);
+        ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ex, ey); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        if (far) {
+          /* behind: a short tick across the rim, along the limb */
+          var tx = -Math.sin(th) * 4, ty = Math.cos(th) * 4;
+          ctx.moveTo(ax - tx, ay - ty); ctx.lineTo(ax + tx, ay + ty);
+          ctx.strokeStyle = C.i; ctx.lineWidth = 1.5; ctx.stroke();
+        } else {
+          ctx.arc(ax, ay, 2, 0, Math.PI * 2);
+          ctx.fillStyle = C.i; ctx.fill();
+        }
+        b.el.style.transform = "translate(" + Math.round(best.x) + "px," + Math.round(best.y) + "px)";
+        if (b.far !== far) { b.far = far; b.el.classList.toggle("far", far); b.el.setAttribute("data-far", far ? "1" : "0"); }
+        n++;
+      }
+      ctx.restore();
+      if (n !== bcnPlaced) { bcnPlaced = n; host.setAttribute("data-beacons", n); }
     }
     /* the nearest front-facing mark within reach of the pointer */
     function hit(mx, my) {
@@ -1374,11 +1502,26 @@
       y = Math.max(4, Math.min(H - h - 4, y));
       card.style.transform = "translate(" + Math.round(x) + "px," + Math.round(y) + "px)";
     }
+    /* Pointing at a lit document rules its row in the lens card, and lights
+       its beacon: both say which of the pieces to open first is pointed at. */
+    function markRow(hd) {
+      var u = hd >= 0 && lensLit && lensLit[hd] && docs[hd] ? docs[hd].u : null, r, want;
+      for (r = 0; r < flagLinks.length; r++) {
+        want = flagLinks[r].getAttribute("href") === u;
+        var li = flagLinks[r].parentNode;
+        if (li.classList.contains("on") !== want) li.classList.toggle("on", want);
+      }
+      for (r = 0; r < bcn.length; r++) {
+        want = bcn[r].doc === hd && u !== null;
+        if (bcn[r].el.classList.contains("on") !== want) bcn[r].el.classList.toggle("on", want);
+      }
+    }
     function setHover(i, lock) {
       locked = !!lock && i >= 0;
       if (i === hover) { if (card && i >= 0) card.hidden = false; return; }
       hover = i;
       var hd = i >= 0 && own.length ? own[i] : -1;
+      markRow(hd < 0 || !docs[hd] ? -1 : hd);
       if (hd < 0 || !docs[hd]) {
         hover = -1;
         if (card) card.hidden = true;
@@ -1413,6 +1556,23 @@
       host.style.cursor = "pointer";
       if (corT0) kick(); else paint();
       placeCard();
+    }
+
+    /* The other way: hovering or focusing a piece to open first, in the lens
+       card or as a beacon, points at its document through the same hover
+       path a mark under the pointer takes, so its disc and chords are drawn
+       and its card shows; leaving it lets go. One paint per change. */
+    function bindPoint(a) {
+      var d = docAt[a.getAttribute("href")];
+      if (d === undefined || firstMark[d] === undefined) return;
+      var on = function () { if (!locked && !dragT) setHover(firstMark[d]); };
+      var off = function () { if (!locked && hover >= 0 && own[hover] === d) setHover(-1); };
+      a.addEventListener("mouseenter", on); a.addEventListener("mouseleave", off);
+      a.addEventListener("focus", on); a.addEventListener("blur", off);
+    }
+    if (docs.length) {
+      for (var fl = 0; fl < flagLinks.length; fl++) bindPoint(flagLinks[fl]);
+      if (bcnLayer) { var bl = bcnLayer.querySelectorAll("a.bcn"); for (var bj = 0; bj < bl.length; bj++) bindPoint(bl[bj]); }
     }
 
     /* Idle contract, the same one the Atlas keeps: the sphere paints once
@@ -1560,6 +1720,7 @@
     if (lensFirst >= 0) { yaw = homeYaw; pitch = homePitch; }
     document.addEventListener("lenschange", function (e) {
       setLens(e.detail); lensHome();
+      markRow(hover >= 0 && own.length ? own[hover] : -1);
       if (reducedM) { yaw = homeYaw; pitch = homePitch; }
       if (rowsD.length) descend();
       paint();
