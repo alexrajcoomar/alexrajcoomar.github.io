@@ -5,10 +5,21 @@
    grey rectangle. The card is drawn from content/pieces.json in the site's own
    typography, so editing a title in the editor updates the card too.
 
-   Only cards whose text changed are redrawn, on the same principle as the
+   Only cards whose inputs changed are redrawn, on the same principle as the
    measurement step: the browser is expensive, so it opens for work that
-   actually needs doing. */
-const { chromium } = require('playwright');
+   actually needs doing.
+
+   The card is sealed like every page: the typeface is the self-hosted subset,
+   read from disk and embedded as a data URI, and the mark is the monogram's
+   card reduction, read from cards/mark-card.svg, which the build writes from
+   build/marks.py and the repository carries (this step runs before the build,
+   so it reads the file rather than the module). Any request the card page
+   tries to make is refused and the card is not recorded. A card is recorded
+   only once the embedded face has actually loaded, so a card can no longer be
+   set in a system fallback and still be called current.
+
+   usage: node build/cards.js          draw the cards that are stale
+          node build/cards.js --plan   print the stale cards as JSON, draw nothing */
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
@@ -16,20 +27,35 @@ const path = require('path');
 const ROOT  = path.dirname(__dirname);
 const CARDS = path.join(ROOT, 'cards');
 const STAMP = path.join(ROOT, 'content', 'cards.json');
+const FONT  = path.join(ROOT, 'InterVariable-sub.woff2');
+const MARK  = path.join(CARDS, 'mark-card.svg');
 
 const content = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'pieces.json'), 'utf8'));
 const site = content.site;
 const pieces = content.pieces;
+const HOST = new URL(site.url).host;
 
 function readJSON(p, fallback) {
   try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch (e) { return fallback; }
 }
-const old = readJSON(STAMP, {});
+function sha256(buf) { return crypto.createHash('sha256').update(buf).digest('hex'); }
+function readOr(p) { try { return fs.readFileSync(p); } catch (e) { return null; } }
 
-/* what a card depends on — nothing else forces a redraw */
+const fontBytes = readOr(FONT);
+const markBytes = readOr(MARK);
+const FONT_SHA = fontBytes ? sha256(fontBytes) : '';
+const MARK_SHA = markBytes ? sha256(markBytes) : '';
+
+// the record per card: the key it was drawn under, and the host and font it
+// was drawn with, which check 45 in build/build_site.py holds to the site
+const oldRec = readJSON(STAMP, {});
+const old = (oldRec && typeof oldRec.cards === 'object') ? oldRec.cards : {};
+
+/* what a card depends on, and nothing else forces a redraw */
 function key(p) {
   return crypto.createHash('sha1')
-    .update(JSON.stringify([p.t, p.s, p.k, p.c, p.d, site.short, 'v2']))
+    .update(JSON.stringify([p.t, p.s, p.k, p.c, p.d, site.short, site.url, site.coop_term,
+                            MARK_SHA, FONT_SHA, 'v3']))
     .digest('hex').slice(0, 12);
 }
 
@@ -40,6 +66,10 @@ function esc(s) {
     .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
+const FONT_B64 = fontBytes ? fontBytes.toString('base64') : '';
+// the file is a whole SVG document; inline, only the element itself is wanted
+const MARK_SVG = markBytes ? (String(markBytes).match(/<svg\b[\s\S]*<\/svg>/) || [''])[0] : '';
+
 /* The card is a page rather than an image file so the type is set by the same
    engine that sets it everywhere else, with the same fallback stack. */
 function cardHTML(p) {
@@ -49,7 +79,7 @@ function cardHTML(p) {
   return `<!DOCTYPE html><html><head><meta charset="utf-8">
 <style>
   @font-face{font-family:"InterVar";font-weight:100 900;font-display:block;
-    src:url("https://cdnjs.cloudflare.com/ajax/libs/inter-ui/4.1.1/variable/InterVariable.woff2") format("woff2")}
+    src:url("data:font/woff2;base64,${FONT_B64}") format("woff2")}
   *{box-sizing:border-box;margin:0}
   body{width:1200px;height:630px;background:#faf9f6;color:#16150f;
     font-family:"InterVar",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
@@ -60,17 +90,17 @@ function cardHTML(p) {
      letter-spacing:-.03em;font-weight:700;max-width:15ch}
   .sub{font-size:31px;line-height:1.35;color:#55524a;max-width:30ch;margin-top:26px;font-weight:400}
   .foot{display:flex;align-items:center;gap:18px;border-top:1px solid #ddd9cf;padding-top:26px}
-  .mark{display:grid;place-items:center;width:52px;height:52px;background:#16150f;color:#faf9f6;
-        font-size:30px;font-weight:700;flex:none}
+  .mark{display:block;width:48px;height:48px;background:#16150f;color:#faf9f6;flex:none}
+  .mark svg{display:block}
   .who{font-size:27px;font-weight:640}
   .host{margin-left:auto;font-size:24px;color:#6f6c63}
 </style></head><body>
   <div><p class="kicker">${kicker}</p></div>
   <div><h1>${title}</h1>${sub ? `<p class="sub">${sub}</p>` : ''}</div>
   <div class="foot">
-    <span class="mark">A</span>
+    <span class="mark">${MARK_SVG}</span>
     <span class="who">${esc(site.short)}</span>
-    <span class="host">${esc(site.url.split('//')[1] || '')}</span>
+    <span class="host">${esc(HOST)}</span>
   </div>
 </body></html>`;
 }
@@ -80,8 +110,7 @@ const siteCard = {
   k: 'Portfolio', c: '', d: '', surface: 'independent', slug: '__site'
 };
 
-(async () => {
-  fs.mkdirSync(CARDS, { recursive: true });
+function plan() {
   const wanted = {};
   const todo = [];
   for (const p of pieces.concat([siteCard])) {
@@ -90,7 +119,40 @@ const siteCard = {
     const out = p.slug === '__site'
       ? path.join(ROOT, 'og-card.png')
       : path.join(CARDS, p.slug + '.png');
-    if (old[p.slug] !== k || !fs.existsSync(out)) todo.push({ p, out });
+    const was = old[p.slug] || {};
+    if (was.key !== k || !fs.existsSync(out)) todo.push({ p, out });
+  }
+  return { wanted, todo };
+}
+
+function record(cards, order) {
+  const out = {
+    note: 'Written by build/cards.js, never by hand: for each link-preview card, the key it was drawn ' +
+          'under and the host and typeface it was drawn with. Check 45 in build/build_site.py holds ' +
+          'every host to the site address and every font digest to the shipped InterVariable-sub.woff2.',
+    cards: {}
+  };
+  // in the order the pieces are listed, so an identical run writes identical bytes
+  for (const slug of order) if (cards[slug]) out.cards[slug] = cards[slug];
+  fs.writeFileSync(STAMP, JSON.stringify(out, null, 1) + '\n');
+}
+
+(async () => {
+  const { wanted, todo } = plan();
+  if (process.argv.includes('--plan')) {
+    process.stdout.write(JSON.stringify(todo.map(x => x.p.slug)) + '\n');
+    return;
+  }
+  if (!fontBytes || !markBytes) {
+    console.log('cannot draw cards: ' + (fontBytes ? '' : 'InterVariable-sub.woff2 is missing; ') +
+                (markBytes ? '' : 'cards/mark-card.svg is missing, run python3 build/build_site.py first'));
+    process.exit(1);
+  }
+  fs.mkdirSync(CARDS, { recursive: true });
+  // a card already current keeps its record as it stands
+  const next = {};
+  for (const slug of Object.keys(wanted)) {
+    if (old[slug] && old[slug].key === wanted[slug]) next[slug] = old[slug];
   }
 
   // a card for a piece that no longer exists is dead weight in the repository
@@ -102,31 +164,44 @@ const siteCard = {
   }
 
   if (!todo.length) {
-    fs.writeFileSync(STAMP, JSON.stringify(wanted, null, 1));
+    record(next, Object.keys(wanted));
     console.log('every card is current, nothing drawn');
     return;
   }
 
+  const { chromium } = require('playwright');
   const browser = await chromium.launch(
     process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
   const ctx = await browser.newContext({
     viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1
   });
+  // the card is sealed: anything it asks the network for is refused, and
+  // a card that asked is not recorded
+  let asked = [];
+  await ctx.route('**/*', route => { asked.push(route.request().url()); return route.abort(); });
   const page = await ctx.newPage();
   let drawn = 0;
   for (const { p, out } of todo) {
     try {
+      asked = [];
       await page.setContent(cardHTML(p), { waitUntil: 'load' });
-      await page.evaluate(() => document.fonts.ready).catch(() => {});
-      await page.waitForTimeout(120);
+      await page.evaluate(() => document.fonts.ready);
+      const face = await page.evaluate(() =>
+        Array.from(document.fonts).filter(f => f.family.replace(/"/g, '') === 'InterVar').map(f => f.status));
+      if (face.length !== 1 || face[0] !== 'loaded') {
+        throw new Error('the embedded face did not load (' + (face.join(', ') || 'no face') + ')');
+      }
+      if (asked.length) throw new Error('the card asked for ' + asked[0]);
       await page.screenshot({ path: out });
+      next[p.slug] = { key: wanted[p.slug], host: HOST, font: FONT_SHA, mark: MARK_SHA };
       drawn++;
     } catch (e) {
       console.log('could not draw a card for ' + p.slug + ': ' + e.message);
-      delete wanted[p.slug];        // try again next run rather than record a lie
+      // no record: try again next run rather than record a lie
     }
   }
   await browser.close();
-  fs.writeFileSync(STAMP, JSON.stringify(wanted, null, 1));
+  record(next, Object.keys(wanted));
   console.log(`drew ${drawn} card(s) of ${pieces.length + 1}`);
+  if (drawn !== todo.length) process.exit(1);
 })();

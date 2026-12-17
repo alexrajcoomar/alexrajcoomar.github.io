@@ -85,7 +85,14 @@ VARIANTS = {
     "author":   {"mark": "datum",
                  "keep": ("Polar rings#1", "Cardinal datum ticks#1", "North Pole observer#1", "Author datum#1"),
                  "scale": 3.0, "px": 26},
+    # the tile on every link-preview card. A card is drawn at 1200 by 630 and
+    # shown by whatever pastes the link at well under half that, so its floor
+    # is one and a half device pixels at the size it is drawn, not one. The
+    # file build/cards.js reads is written from this entry (CARD_FILE).
+    "card":     {"mark": "monogram", "keep": MONO_PRIMARY, "scale": 2.4, "px": 48, "floor": 1.5},
 }
+# the thinnest stroke a surface may draw, in device pixels, unless it states its own
+FLOOR_PX = 1.0
 
 def variant_body(key, src_dir=None):
     v = VARIANTS[key]
@@ -115,6 +122,18 @@ def svg(key, cls=None, src_dir=None):
             'stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" '
             'aria-hidden="true" focusable="false">%s</svg>'
             % (cls or ("mk mk-" + key), v["px"], v["px"], inner))
+
+
+# build/cards.js draws the cards before the build runs, so it cannot import
+# this module; it reads the card's mark from this file, which the build writes
+# and the repository carries, and keys every card on the file's digest
+CARD_FILE = "cards/mark-card.svg"
+
+
+def card_svg(src_dir=None):
+    """The card's mark as a document of its own: the same element svg() puts
+    on a page, with the namespace a file standing alone needs."""
+    return '<svg xmlns="http://www.w3.org/2000/svg"' + svg("card", src_dir=src_dir)[len("<svg"):] + "\n"
 
 
 def favicon_uri(ink, paper, src_dir=None):
@@ -166,6 +185,7 @@ def facts(src_dir=None):
             "unknown": [i for i in (v["keep"] or ()) if i not in {e["id"] for e in els}],
             # the specimen's rule: rendered weight is stroke x size / 64
             "thinnest_px": round(min(ws) * v["px"] / 64.0, 3) if ws else None,
+            "floor_px": v.get("floor", FLOOR_PX),
         }
         ins = v.get("inspect")
         if ins:
