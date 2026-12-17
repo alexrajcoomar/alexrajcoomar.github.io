@@ -139,6 +139,15 @@ document.documentElement.className+=' js';})();
       stack. The build fails on any page character the subset lacks, so the number above is checked
       rather than believed.</dd>
 
+      <dt>The link-preview cards</dt>
+      <dd>The picture a pasted link shows is drawn by <code>build/cards.js</code> from
+      <code>content/pieces.json</code>, one for each listed piece and one for the site. Its type is the
+      same subset, read from this repository and embedded in the card as a data URI, so drawing a card
+      asks the network for nothing; its mark is the monogram's card reduction in the ledger of marks
+      below; its address is the host of the site's own URL, alexrajcoomar.net. The tool records the host
+      and the digest of the face each card was drawn with in <code>content/cards.json</code>, and the
+      build fails on a card drawn for another host or from another font file.</dd>
+
       <dt>A number you can open</dt>
       <dd>A counted number on these pages is set with a dotted underline. Pointing at it or pressing it
       shows the definition it was counted under, the file it was measured from, the script that measured
@@ -217,7 +226,7 @@ document.documentElement.className+=' js';})();
   <div class="prose measure">
     <p>Every sentence the generated pages say about this site is a row in a register, beside the check
     that tests it, the last result with its denominator, and what happened when the claim was
-    deliberately made false. This build: 50 claims, 36 held, 12 untested, 2 not yet measured, 0 asserted with no check, 0 failed. The register, and the same records drawn one
+    deliberately made false. This build: 51 claims, 51 held, 0 untested, 0 not yet measured, 0 asserted with no check, 0 failed. The register, and the same records drawn one
     glyph each, are on the <a href="controls.html#register">controls page</a>.</p>
   </div>
 </section>
@@ -266,7 +275,8 @@ document.documentElement.className+=' js';})();
     <span class="count">93 elements in 10 files</span></div>
   <div class="prose measure">
     <p>The identity is drawn rather than typed: a monogram whose A and R stand on one vertical datum, in the
-    header of every generated page, on the bar at the top of every standalone piece, and in the tab icon.
+    header of every generated page, on the bar at the top of every standalone piece, in the tab icon, and
+    on the link-preview card a pasted link shows.
     In the header it holds two layers. At rest it draws the 4 strokes of the letters;
     point at it or reach it with a keyboard and it draws the 5 construction elements those
     letters were measured from, which are the circle the A sits in, the datum both letters stand on, and the
@@ -278,7 +288,9 @@ document.documentElement.className+=' js';})();
     <p>A stroke renders at its width times the size it is drawn, over the 64 unit grid the marks are
     authored on, so a line thinner than one device pixel cannot hold an edge. Each surface therefore draws
     only what it can hold and multiplies every stroke it keeps by one factor. The thinnest line any surface
-    draws measures 1.01 device pixels. Nothing is resized by the stylesheet, because a mark scaled after
+    draws measures 1.01 device pixels. The link-preview card holds a floor of its own,
+    1.5 device pixels, because whatever shows a card shows it at well under the size it
+    is drawn. Nothing is resized by the stylesheet, because a mark scaled after
     the fact would be a mark whose arithmetic was done for another size.</p>
     <p>The seal is the same discipline closed into a medallion: the monogram at its centre, a type
     band on a real arc, and a calibration band of 24 stations exactly 15 degrees apart,
@@ -293,7 +305,7 @@ document.documentElement.className+=' js';})();
     The figure on a row has no file to draw a share of, so its count is what the whole statement's figures draw between them.</caption>
     <thead><tr><th scope="col">Surface</th><th scope="col">Mark</th><th scope="col">Elements</th>
     <th scope="col">Stroke factor</th><th scope="col">Drawn at</th><th scope="col">Thinnest line</th></tr></thead>
-    <tbody><tr><th scope="row">The header, at rest</th><td>monogram</td><td class="tnum">4 of 9</td><td class="tnum">2.2</td><td class="tnum">24</td><td class="tnum">1.24</td></tr><tr><th scope="row">The bar at the top of every piece</th><td>monogram</td><td class="tnum">4 of 9</td><td class="tnum">2.4</td><td class="tnum">19</td><td class="tnum">1.07</td></tr><tr><th scope="row">The tab icon</th><td>monogram</td><td class="tnum">3 of 9</td><td class="tnum">3.3</td><td class="tnum">16</td><td class="tnum">1.24</td></tr><tr><th scope="row">The tests of controls</th><td>delta</td><td class="tnum">8 of 8</td><td class="tnum">1.5</td><td class="tnum">44</td><td class="tnum">1.03</td></tr><tr><th scope="row">The Atlas</th><td>datum</td><td class="tnum">14 of 14</td><td class="tnum">1.8</td><td class="tnum">48</td><td class="tnum">1.01</td></tr><tr><th scope="row">Beside the author&#x27;s name</th><td>datum</td><td class="tnum">4 of 14</td><td class="tnum">3</td><td class="tnum">26</td><td class="tnum">1.22</td></tr><tr><th scope="row">The header, under a pointer</th><td>monogram</td><td class="tnum">5 of 9</td><td class="tnum">3.6</td><td class="tnum">24</td><td class="tnum">1.01</td></tr><tr><th scope="row">The seal, above the facts</th><td>seal</td><td class="tnum">39 of 40</td><td class="tnum">1.5</td><td class="tnum">128</td><td class="tnum">1.05</td></tr><tr><th scope="row">The figure on every statement row</th><td>fingerprint</td><td class="tnum">494 across 69 figures</td><td class="tnum">2.9</td><td class="tnum">56</td><td class="tnum">1.01</td></tr></tbody>
+    <tbody><tr><th scope="row">The header, at rest</th><td>monogram</td><td class="tnum">4 of 9</td><td class="tnum">2.2</td><td class="tnum">24</td><td class="tnum">1.24</td></tr><tr><th scope="row">The bar at the top of every piece</th><td>monogram</td><td class="tnum">4 of 9</td><td class="tnum">2.4</td><td class="tnum">19</td><td class="tnum">1.07</td></tr><tr><th scope="row">The tab icon</th><td>monogram</td><td class="tnum">3 of 9</td><td class="tnum">3.3</td><td class="tnum">16</td><td class="tnum">1.24</td></tr><tr><th scope="row">The tests of controls</th><td>delta</td><td class="tnum">8 of 8</td><td class="tnum">1.5</td><td class="tnum">44</td><td class="tnum">1.03</td></tr><tr><th scope="row">The Atlas</th><td>datum</td><td class="tnum">14 of 14</td><td class="tnum">1.8</td><td class="tnum">48</td><td class="tnum">1.01</td></tr><tr><th scope="row">Beside the author&#x27;s name</th><td>datum</td><td class="tnum">4 of 14</td><td class="tnum">3</td><td class="tnum">26</td><td class="tnum">1.22</td></tr><tr><th scope="row">The link-preview card</th><td>monogram</td><td class="tnum">4 of 9</td><td class="tnum">2.4</td><td class="tnum">48</td><td class="tnum">2.70</td></tr><tr><th scope="row">The header, under a pointer</th><td>monogram</td><td class="tnum">5 of 9</td><td class="tnum">3.6</td><td class="tnum">24</td><td class="tnum">1.01</td></tr><tr><th scope="row">The seal, above the facts</th><td>seal</td><td class="tnum">39 of 40</td><td class="tnum">1.5</td><td class="tnum">128</td><td class="tnum">1.05</td></tr><tr><th scope="row">The figure on every statement row</th><td>fingerprint</td><td class="tnum">494 across 69 figures</td><td class="tnum">2.9</td><td class="tnum">56</td><td class="tnum">1.01</td></tr></tbody>
   </table></div>
   <div class="prose measure">
     <p>Six further glyphs carry the state of a claim rather than the identity of the site. They are authored on

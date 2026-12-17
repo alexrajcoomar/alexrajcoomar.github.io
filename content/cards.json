@@ -1,72 +1,425 @@
 {
- "flagged-in-hindsight": "9d5144e74c0f",
- "crucible-cockpit": "9b6dfc4fc814",
- "crucible-run-0": "f08b06b948e7",
- "crucible-run-b": "f3aa475b9a5e",
- "crucible-run-c": "6adc521ba55d",
- "epistemic-quality-directive": "ea7b4defb895",
- "brittle-network": "4b37c8046f9b",
- "price-of-divergence": "fb7089ee1332",
- "morphogenesis": "f2ab1038bc00",
- "ifrs15-judgment-trainer": "fa68c42740fc",
- "ifrs15-verification-memo": "7eef8f5adedc",
- "five-shall-paragraphs": "964a46d38b81",
- "zakaria-putin-audited": "f990fde0ec44",
- "predictive-history": "efbb2dcf3381",
- "predictive-history-archive": "d44ff27b3146",
- "the-trillion-dollar-vintage": "aeb63201a140",
- "whose-losses-count": "22e33b9a4a34",
- "not-significant": "74400ccce7fe",
- "global-spending-and-wealth": "89935eacd929",
- "heartbeat-budget": "da328aa47044",
- "exam-day-final-load": "66c460053e31",
- "daily-learning-cockpit": "ab5ee937b18b",
- "the-delayed-test": "4f99029e903c",
- "the-calibrated-mind": "86604736d30a",
- "afm291": "4931afc2e198",
- "afm291-revenue-atlas": "ee0f62c79c89",
- "us-canada-legal-architecture": "e73723470b34",
- "business-law-primer": "61768b4f6b85",
- "law-arena": "9d65ae1995f7",
- "skill-forge": "fe09fb9acdcd",
- "afm291-study-system": "12b528225264",
- "practice-arena": "a1d8efd003c5",
- "econ102-exam-trainer": "e42c199e9b4b",
- "revenue-recognition": "64ef8b3b269c",
- "afm291-field-manual": "25f2582fc73a",
- "afm291-journal-entries": "3af2b45f1990",
- "afm291-inventory-gap-map": "b4c284026e98",
- "afm274-capital-structure": "a5ec6f7ec7f4",
- "afm274-financial-distress": "82a05338c119",
- "afm241-study-reference": "0da4469e4176",
- "afm241-cheat-sheet": "9b33406c20c5",
- "hype-cycle": "de56cb0f44ca",
- "econ102-visual-reference": "0d67991a089e",
- "positive-vs-normative": "893b0d5683d9",
- "afm291-ch1-theory-and-analytics": "a0d962b53500",
- "afm291-ch2-conceptual-frameworks": "122e37420a92",
- "afm291-ch3-accrual-accounting": "1bf2284257e2",
- "afm291-ch4-revenue-recognition": "0c804afff463",
- "afm291-ch6-inventories": "308126d90b96",
- "afm291-ch9-intangibles-and-goodwill": "247f95b0dd93",
- "afm291-ch10-fair-value": "95b94ed3bcdc",
- "afm291-key-takeaways": "d317ff515642",
- "afm291-study-plan": "78b0fee7fc16",
- "afm291-reconciliation": "316b5b22c3ad",
- "afm291-w7-financial-assets": "5425b4f9bd10",
- "afm291-w7-cases": "dcf0fa858baa",
- "afm291-w8-financial-assets": "8d1ca7210d5b",
- "afm291-w8-cases": "1e49a42663e8",
- "afm291-w9-ppe": "8b0ec4b9247c",
- "afm291-w9-cases": "2059ff1f1a13",
- "afm291-workbook": "1e13006b1bfc",
- "kennedy-dossier": "9e59409fe4f1",
- "monroe-case-file": "f6919916d061",
- "how-to-judge-a-president": "ee2a01e124e0",
- "leadership-evaluation-kit": "6fa789a2bdec",
- "transformers-study-guide": "0bb189ef47d2",
- "french-a1-cafe": "92b09fb184b8",
- "spanish-a1-cafe": "463fe835f0c7",
- "canadian-dcf-cca": "d829adecca03",
- "__site": "f5beb4ab4e78"
+ "note": "Written by build/cards.js, never by hand: for each link-preview card, the key it was drawn under and the host and typeface it was drawn with. Check 43 in build/build_site.py holds every host to the site address and every font digest to the shipped InterVariable-sub.woff2.",
+ "cards": {
+  "flagged-in-hindsight": {
+   "key": "309d36f8f168",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "crucible-cockpit": {
+   "key": "a25379828f32",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "crucible-run-0": {
+   "key": "b9a03de174bf",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "crucible-run-b": {
+   "key": "fbaeb7d632ac",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "crucible-run-c": {
+   "key": "584b87f5e53c",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "epistemic-quality-directive": {
+   "key": "85ff0b407aa3",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "brittle-network": {
+   "key": "6add31dea5bb",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "price-of-divergence": {
+   "key": "f5bd2efcec9b",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "morphogenesis": {
+   "key": "06b8708d2da0",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "ifrs15-judgment-trainer": {
+   "key": "69497f94d0b3",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "ifrs15-verification-memo": {
+   "key": "a17b74dc8f04",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "five-shall-paragraphs": {
+   "key": "75a497bd9211",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "zakaria-putin-audited": {
+   "key": "0f94a1f2acab",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "predictive-history": {
+   "key": "5abe6d714473",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "predictive-history-archive": {
+   "key": "0a2fd6ff7fc7",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "the-trillion-dollar-vintage": {
+   "key": "592c896647c2",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "whose-losses-count": {
+   "key": "6dde79179f76",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "not-significant": {
+   "key": "2581ba8cf7f5",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "global-spending-and-wealth": {
+   "key": "707e1785331c",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "heartbeat-budget": {
+   "key": "3e9669c2ab3d",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "exam-day-final-load": {
+   "key": "571496a9a3d1",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "daily-learning-cockpit": {
+   "key": "0a6e70868c1d",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "the-delayed-test": {
+   "key": "1a4134bc8838",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "the-calibrated-mind": {
+   "key": "43d322fc9abb",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "afm291": {
+   "key": "cf3deed3113a",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "afm291-revenue-atlas": {
+   "key": "f69015154c11",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "us-canada-legal-architecture": {
+   "key": "968eb71b589b",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "business-law-primer": {
+   "key": "ebaba55cf5e5",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "law-arena": {
+   "key": "86ef5382f4d3",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "skill-forge": {
+   "key": "3508582b5fd8",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "afm291-study-system": {
+   "key": "7923ecb4bee4",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "practice-arena": {
+   "key": "b90a24946d5b",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "econ102-exam-trainer": {
+   "key": "a27928410434",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "revenue-recognition": {
+   "key": "f2d8901c7ef2",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "afm291-field-manual": {
+   "key": "fd26142c780f",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "afm291-journal-entries": {
+   "key": "905382e5ce54",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "afm291-inventory-gap-map": {
+   "key": "284d4eb0ac6a",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "afm274-capital-structure": {
+   "key": "574684696189",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "afm274-financial-distress": {
+   "key": "4b30e0bbb097",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "afm241-study-reference": {
+   "key": "dfabbfe8b9b5",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "afm241-cheat-sheet": {
+   "key": "5ab28a88b42b",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "hype-cycle": {
+   "key": "6c9ce0f24c47",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "econ102-visual-reference": {
+   "key": "e1b80ce9da25",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "positive-vs-normative": {
+   "key": "a03be273cd63",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "afm291-ch1-theory-and-analytics": {
+   "key": "03e94e219e73",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "afm291-ch2-conceptual-frameworks": {
+   "key": "36abd32b7949",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "afm291-ch3-accrual-accounting": {
+   "key": "2a6da453e8c5",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "afm291-ch4-revenue-recognition": {
+   "key": "a7c0885e06e1",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "afm291-ch6-inventories": {
+   "key": "d76145db7d69",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "afm291-ch9-intangibles-and-goodwill": {
+   "key": "cefa6f29cdb8",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "afm291-ch10-fair-value": {
+   "key": "cc1fe1ce89ba",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "afm291-key-takeaways": {
+   "key": "94193821949a",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "afm291-study-plan": {
+   "key": "3a2efb3b3f4f",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "afm291-reconciliation": {
+   "key": "b8c97168fd0d",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "afm291-w7-financial-assets": {
+   "key": "1962aad875bd",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "afm291-w7-cases": {
+   "key": "552835bcb038",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "afm291-w8-financial-assets": {
+   "key": "3599c37caa85",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "afm291-w8-cases": {
+   "key": "10364a4ed14f",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "afm291-w9-ppe": {
+   "key": "279ddbfabc06",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "afm291-w9-cases": {
+   "key": "bb8aee2aaa9f",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "afm291-workbook": {
+   "key": "876e487d7e74",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "kennedy-dossier": {
+   "key": "b461750f0787",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "monroe-case-file": {
+   "key": "ef7c3eadd897",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "how-to-judge-a-president": {
+   "key": "46f50a7af6de",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "leadership-evaluation-kit": {
+   "key": "542d4a99fa81",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "transformers-study-guide": {
+   "key": "1e19f355f8ac",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "french-a1-cafe": {
+   "key": "a870d76fe03e",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "spanish-a1-cafe": {
+   "key": "2f5f02f23fd5",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "canadian-dcf-cca": {
+   "key": "169c042c7de9",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  },
+  "__site": {
+   "key": "911de62332b7",
+   "host": "alexrajcoomar.net",
+   "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
+   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+  }
+ }
 }

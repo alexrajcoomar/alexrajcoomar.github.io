@@ -3,8 +3,8 @@
  "meta": {
   "tool": "build/audit.js",
   "browser": "Chromium 158.0.8127.88",
-  "date": "2026-12-15",
-  "commit": "f1b99b1",
+  "date": "2026-12-17",
+  "commit": "de194a4",
   "runs": [
    {
     "commit": "21aacf2",
@@ -185,6 +185,11 @@
     "commit": "b5e0dfe",
     "date": "2026-12-16",
     "audit": "kept"
+   },
+   {
+    "commit": "de194a4",
+    "date": "2026-12-17",
+    "audit": "ran"
    }
   ]
  },
@@ -315,8 +320,8 @@
      "matched": true
     }
    },
-   "inputs": "302000e44c57",
-   "measured": "2026-12-15"
+   "inputs": "4823f85d3f36",
+   "measured": "2026-12-17"
   },
   "admin.html": {
    "ext": {
@@ -915,8 +920,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 15034,
-    "b": 14989
+    "a": 15033,
+    "b": 14988
    },
    "print": {
     "stickyLeft": 0,
@@ -955,8 +960,8 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "439df6c97886",
-   "measured": "2026-12-15"
+   "inputs": "32c61fa74a71",
+   "measured": "2026-12-17"
   },
   "brittle-network.html": {
    "ext": {
@@ -1028,8 +1033,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 4345,
-    "b": 4300
+    "a": 4495,
+    "b": 4450
    },
    "print": {
     "stickyLeft": 0,
@@ -1091,8 +1096,8 @@
      "matched": true
     }
    },
-   "inputs": "bce10df1a5f7",
-   "measured": "2026-12-15"
+   "inputs": "bc7f7eeff7f7",
+   "measured": "2026-12-17"
   },
   "controls.html": {
    "ext": {
@@ -1723,8 +1728,8 @@
      "matched": true
     }
    },
-   "inputs": "9f3902dbb603",
-   "measured": "2026-12-15"
+   "inputs": "ad35a4af86b6",
+   "measured": "2026-12-17"
   },
   "kennedy-dossier.html": {
    "ext": {
@@ -2125,8 +2130,8 @@
      "matched": true
     }
    },
-   "inputs": "6723336f6248",
-   "measured": "2026-12-15"
+   "inputs": "5251e10e6aaf",
+   "measured": "2026-12-17"
   },
   "revenue-recognition.html": {
    "ext": {
