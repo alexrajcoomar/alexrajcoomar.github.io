@@ -525,7 +525,7 @@ def levers():
 # ========================================================== figure three ====
 def fig_fork():
     """The fork, drawn as a fork. Two anchors, no midpoint, and the market
-    price standing outside both."""
+    price standing between them."""
     lo = A1["value_per_share"]
     hi = A0["value_per_share"]
     mk = C["share_price"]
@@ -538,7 +538,7 @@ def fig_fork():
          '<title id="f3t">The valuation fork, left open</title>',
          '<desc id="f3d">Two horizontal bars of different length, one for each anchor, '
          'with no midpoint drawn between them, and a vertical rule further right marking '
-         'the traded price, which stands beyond both.</desc>']
+         'the traded price, which falls between them.</desc>']
     g.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="var(--rule-2)"/>'
              % (ml, 268, W - mr, 268))
     for v, lab in ((0, "0"), (mk, None)):
@@ -572,6 +572,254 @@ def fig_fork():
              % (X(mk), 64, dp(mk, 2)))
     g.append("</svg>")
     return "\n".join(g)
+
+
+# ====================================================== the new exhibits ====
+def fig_taxbase():
+    """From the one disclosed balance to the tax base, and the reading that fails.
+
+    The deferred tax liability is the only disclosed figure in the chain. Divided
+    by the statutory rate it gives a temporary difference, and that difference
+    can only be taken out of one of two book bases. One leaves a tax base above
+    nil; the other leaves a base the Income Tax Act does not allow to exist."""
+    dtl = T["deferred_tax_liability_property"]
+    rate = T["statutory_rate"]
+    td = T["temporary_difference"]
+    nbv = T["owned_net_book_value"]
+    rou = T["right_of_use_net_book_value"]
+    both = nbv + rou
+    base = T["reading_with_right_of_use_ucc"]
+    neg = T["reading_owned_only_ucc"]
+    rows = [
+        ("Deferred tax liability", "note 16(b), on property", dtl, "var(--book)", None),
+        ("Temporary difference", "divided by %s per cent" % p(rate, 1), td, "var(--s3)", None),
+        ("Book base, both readings", "owned plus right of use", both, "var(--s5)", None),
+        ("Tax base", "book base less the difference", base, "var(--accent)", "kept"),
+        ("Owned property alone", "less the same difference", neg, "var(--warn)", "fails"),
+    ]
+    W, ml, mr, mt, rh = 760, 236, 104, 44, 46
+    Hh = mt + rh * len(rows) + 46
+    lo = min(0.0, neg) * 1.08
+    hi = max(both, td) * 1.04
+    def X(v): return ml + (W - ml - mr) * ((v - lo) / (hi - lo))
+    g = ['<svg viewBox="0 0 %d %d" role="img" width="%d" aria-labelledby="f5t f5d">'
+         % (W, Hh, W),
+         '<title id="f5t">From the deferred tax liability to the tax base</title>',
+         '<desc id="f5d">Five horizontal bars on one scale. The deferred tax liability '
+         'on property is divided by the statutory rate to give the temporary difference. '
+         'Taken out of the book base that includes right of use assets, it leaves a tax '
+         'base above nil. Taken out of owned property alone, it leaves a negative base, '
+         'drawn to the left of zero, which the Income Tax Act does not allow.</desc>']
+    g.append('<text x="%d" y="%d" font-size="10.5" fill="var(--ink-3)" '
+             'letter-spacing="1.4">CAD THOUSANDS, CANADIAN AND CONSOLIDATED PROPERTY</text>'
+             % (ml - 220, 18))
+    for i, (lab, sub, v, col, tag) in enumerate(rows):
+        y = mt + rh * i
+        x0, x1 = (X(0), X(v)) if v >= 0 else (X(v), X(0))
+        g.append('<rect x="%.1f" y="%d" width="%.1f" height="22" fill="%s" opacity="%s"/>'
+                 % (x0, y, max(2.0, x1 - x0), col, "1" if tag else ".88"))
+        g.append('<text x="%d" y="%d" font-size="11.5" fill="var(--ink)" '
+                 'font-weight="600">%s</text>' % (ml - 222, y + 10, esc(lab)))
+        g.append('<text x="%d" y="%d" font-size="10" fill="var(--ink-3)">%s</text>'
+                 % (ml - 222, y + 24, esc(sub)))
+        if v >= 0:
+            g.append('<text x="%.1f" y="%d" font-size="12.5" fill="var(--ink)" '
+                     'font-weight="600">%s</text>' % (x1 + 8, y + 16, dn(v)))
+        else:
+            g.append('<text x="%.1f" y="%d" font-size="12.5" fill="var(--warn)" '
+                     'font-weight="600" text-anchor="start">less %s, below nil</text>'
+                     % (X(0) + 8, y + 16, dn(abs(v))))
+    g.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" stroke="var(--ink-3)"/>'
+             % (X(0), mt - 8, X(0), mt + rh * len(rows) - 14))
+    g.append('<text x="%.1f" y="%d" font-size="10" fill="var(--ink-3)" '
+             'text-anchor="middle">nil</text>' % (X(0), mt + rh * len(rows) + 2))
+    g.append('<text x="%.1f" y="%d" font-size="11" fill="var(--ink-3)" '
+             'text-anchor="middle">only the reading with right of use assets leaves a base '
+             'the statute allows</text>' % (W / 2.0, Hh - 10))
+    g.append("</svg>")
+    table = ('<details><summary>The numbers in figure 2</summary><div class="tw"><table>'
+             '<caption>From the deferred tax liability to the tax base, thousands of '
+             'Canadian dollars</caption><thead><tr><th>Step</th><th class="num">Amount</th>'
+             '</tr></thead><tbody>%s</tbody></table></div></details>'
+             % "".join('<tr><td>%s, %s</td><td class="num">%s%s</td></tr>'
+                       % (esc(lab), esc(sub), "negative " if v < 0 else "", n(abs(v)))
+                       for lab, sub, v, _c, _t in rows))
+    return "\n".join(g), table
+
+
+def fig_gapbridge():
+    """The gap between the readings, split between the two levers that open it."""
+    Bd = D["bridge"]
+    lo, hi = Bd["from_value"], Bd["to_value"]
+    sh, tg, adj = Bd["growth_share_average"], Bd["terminal_growth_average"], Bd["adjustment"]
+    steps = [
+        (A1["anchor"], ["growth share nil", "%s per cent terminal" % p(A1["terminal"]["growth"], 1)],
+         lo, "total", "var(--book)"),
+        ("Growth share", ["nil to %s per cent" % Bd["corner_growth_share_percent"],
+                          "both orders averaged"], sh, "up", "var(--s2)"),
+        ("Terminal growth", ["%s to %s per cent" % (p(A1["terminal"]["growth"], 1),
+                                                    p(A0["terminal"]["growth"], 1)),
+                             "both orders averaged"], tg, "up", "var(--s3)"),
+        ("Adjustment", ["lattice cell %s" % Bd["corner_growth_share_percent"],
+                        "to published share"], adj, "up", "var(--s5)"),
+        (A0["anchor"], ["growth share %s per cent" % p(A0["growth_capex_share"], 1),
+                        "%s per cent terminal" % p(A0["terminal"]["growth"], 1)], hi, "total",
+         "var(--accent)"),
+    ]
+    floor = 20.0 * int((lo - 15.0) / 20.0)
+    W, Hh, ml, mr, mt, mb = 760, 330, 40, 30, 60, 76
+    top = hi * 1.06
+    plot = Hh - mt - mb
+    def Y(v): return mt + plot * (1 - (v - floor) / (top - floor))
+    n_ = len(steps)
+    slot = (W - ml - mr) / float(n_)
+    bw = slot * 0.52
+    g = ['<svg viewBox="0 0 %d %d" role="img" width="%d" aria-labelledby="f6t f6d">'
+         % (W, Hh, W),
+         '<title id="f6t">What opens the gap between the two readings</title>',
+         '<desc id="f6d">A bridge from the maintenance reading to the expansion reading. '
+         'The growth share of the capital programme adds a short step, the terminal '
+         'growth rate adds a step about three times as tall, and a sliver of adjustment '
+         'carries the lattice cell to the published share. The axis starts above zero '
+         'and says so.</desc>']
+    g.append('<text x="%d" y="%d" font-size="10.5" fill="var(--ink-3)" '
+             'letter-spacing="1.4">CANADIAN DOLLARS PER SHARE, AXIS STARTS AT $%s</text>'
+             % (ml, 18, n(floor)))
+    g.append('<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="var(--rule-2)"/>'
+             % (ml, Y(floor), W - mr, Y(floor)))
+    run = 0.0
+    for i, (lab, sub, v, kind, col) in enumerate(steps):
+        cx = ml + slot * (i + 0.5)
+        if kind == "total":
+            b0, b1 = floor, v
+            run = v
+        else:
+            b0, b1 = run, run + v
+            run += v
+        y0, y1 = Y(b1), Y(b0)
+        g.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s" opacity="%s"/>'
+                 % (cx - bw / 2, y0, bw, max(2.0, y1 - y0), col,
+                    "1" if kind == "total" else ".92"))
+        txt = ("$" + dp(v, 2)) if kind == "total" else ("plus " + dp(v, 2))
+        g.append('<text x="%.1f" y="%.1f" font-size="12.5" text-anchor="middle" '
+                 'fill="var(--ink)" font-weight="600">%s</text>' % (cx, y0 - 9, txt))
+        g.append('<text x="%.1f" y="%.1f" font-size="11.5" text-anchor="middle" '
+                 'fill="var(--ink)">%s</text>' % (cx, Y(floor) + 20, esc(lab)))
+        for k, w in enumerate(sub):
+            g.append('<text x="%.1f" y="%.1f" font-size="9.5" text-anchor="middle" '
+                     'fill="var(--ink-3)">%s</text>' % (cx, Y(floor) + 35 + 13 * k, esc(w)))
+        if i < n_ - 1:
+            nxt = ml + slot * (i + 1.5)
+            g.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="var(--rule-2)" '
+                     'stroke-dasharray="3 3"/>' % (cx + bw / 2, Y(run), nxt - bw / 2, Y(run)))
+    g.append("</svg>")
+    a, b = Bd["growth_share_first"], Bd["terminal_growth_first"]
+    table = ('<details><summary>The numbers in figure 6, both orders</summary>'
+             '<div class="tw"><table><caption>The gap between the readings split between '
+             'the two levers, dollars per share</caption><thead><tr><th>Order</th>'
+             '<th class="num">Growth share</th><th class="num">Terminal growth</th>'
+             '<th class="num">Adjustment</th><th class="num">Total</th></tr></thead><tbody>'
+             '<tr><td>Growth share moved first</td><td class="num">%s</td><td class="num">%s</td>'
+             '<td class="num">%s</td><td class="num">%s</td></tr>'
+             '<tr><td>Terminal growth moved first</td><td class="num">%s</td><td class="num">%s</td>'
+             '<td class="num">%s</td><td class="num">%s</td></tr>'
+             '<tr class="tot"><td>Average of the two orders</td><td class="num">%s</td>'
+             '<td class="num">%s</td><td class="num">%s</td><td class="num">%s</td></tr>'
+             '</tbody></table></div></details>'
+             % (p(a["growth_share"], 2), p(a["terminal_growth"], 2), p(adj, 2),
+                p(a["growth_share"] + a["terminal_growth"] + adj, 2),
+                p(b["growth_share"], 2), p(b["terminal_growth"], 2), p(adj, 2),
+                p(b["growth_share"] + b["terminal_growth"] + adj, 2),
+                p(sh, 2), p(tg, 2), p(adj, 2), p(sh + tg + adj, 2)))
+    return "\n".join(g), table
+
+
+def fig_grid():
+    """Value per share across both levers, with the traded price drawn through it."""
+    G = D["grid"]
+    gs = G["growth_capex_share_percent"]
+    ts = G["terminal_growth_tenths_of_a_percent"]
+    rows = G["rows"]
+    price = G["price"]
+    cross = G["price_crossing_growth_share_percent"]
+    vmin = min(min(r) for r in rows)
+    vmax = max(max(r) for r in rows)
+    W, ml, mr, mt = 760, 96, 24, 52
+    cw = (W - ml - mr) / float(len(gs))
+    ch = 24
+    Hh = mt + ch * len(ts) + 92
+    def cx(gpct):  # centre of the column for a growth share in per cent
+        return ml + cw * (gpct / float(gs[1] - gs[0]) + 0.5)
+    def cy(t10):   # centre of the row, highest terminal growth on top
+        return mt + ch * (ts[-1] - t10 + 0.5)
+    g = ['<svg viewBox="0 0 %d %d" role="img" width="%d" aria-labelledby="f7t f7d">'
+         % (W, Hh, W),
+         '<title id="f7t">Value per share across the growth share and terminal growth</title>',
+         '<desc id="f7d">A grid of shaded cells. Growth share of the capital programme runs '
+         'left to right from nil to all of it; terminal growth runs bottom to top from two '
+         'to three per cent. Darker cells are worth more. A line marks where value equals '
+         'the traded price, and it crosses the grid only in the top three rows, so no '
+         'growth share reaches the price unless terminal growth is high. Two circles mark '
+         'the published readings.</desc>']
+    g.append('<text x="%d" y="%d" font-size="10.5" fill="var(--ink-3)" '
+             'letter-spacing="1.4">TERMINAL GROWTH, PER CENT</text>' % (ml - 86, 18))
+    for t10, cells in zip(ts, rows):
+        y = cy(t10) - ch / 2.0
+        for gi, v in zip(gs, cells):
+            x = cx(gi) - cw / 2.0
+            op = 0.10 + 0.85 * (v - vmin) / (vmax - vmin)
+            g.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%d" fill="var(--accent)" '
+                     'opacity="%.2f"/>' % (x + 0.5, y + 0.5, cw - 1, ch - 1, op))
+        g.append('<text x="%d" y="%.1f" font-size="11" fill="var(--ink-2)" '
+                 'text-anchor="end">%s</text>' % (ml - 8, cy(t10) + 4, p(t10 / 10.0, 1)))
+    for gi in gs:
+        if gi % 25 == 0:
+            g.append('<text x="%.1f" y="%.1f" font-size="11" fill="var(--ink-2)" '
+                     'text-anchor="middle">%s</text>' % (cx(gi), mt + ch * len(ts) + 16, gi))
+    g.append('<text x="%.1f" y="%.1f" font-size="10.5" fill="var(--ink-3)" '
+             'letter-spacing="1.4" text-anchor="middle">GROWTH SHARE OF THE CAPITAL '
+             'PROGRAMME, PER CENT</text>' % ((ml + W - mr) / 2.0, mt + ch * len(ts) + 36))
+    pts = [(cx(c), cy(t)) for c, t in zip(cross, ts) if c is not None]
+    if len(pts) > 1:
+        g.append('<polyline points="%s" fill="none" stroke="var(--warn)" stroke-width="2.5"/>'
+                 % " ".join("%.1f,%.1f" % q for q in pts))
+    for q in pts:
+        g.append('<circle cx="%.1f" cy="%.1f" r="2.6" fill="var(--warn)"/>' % q)
+    if pts:
+        top = min(pts, key=lambda q: q[1])
+        g.append('<text x="%.1f" y="%.1f" font-size="11.5" fill="var(--warn)" '
+                 'font-weight="600" text-anchor="middle">traded at $%s</text>'
+                 % (top[0], mt - 8, dp(price, 2)))
+        g.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="var(--warn)" '
+                 'stroke-width="1" stroke-dasharray="2 3"/>' % (top[0], mt - 4, top[0], top[1]))
+    for a, label, anc in ((A0, "expansion", "end"), (A1, "maintenance", "start")):
+        x, y = cx(a["growth_capex_share"]), cy(int(round(a["terminal"]["growth"] * 10)))
+        g.append('<circle cx="%.1f" cy="%.1f" r="6" fill="none" stroke="var(--ink)" '
+                 'stroke-width="2"/>' % (x, y))
+        g.append('<text x="%.1f" y="%.1f" font-size="11" fill="var(--ink)" font-weight="600" '
+                 'text-anchor="%s">%s $%s</text>'
+                 % (x + (6 if anc == "end" else 10), y + 4 + (ch if anc == "end" else 0),
+                    anc, label, dp(a["value_per_share"], 2)))
+    # the shading key
+    ky = Hh - 26
+    for k in range(10):
+        g.append('<rect x="%.1f" y="%d" width="18" height="10" fill="var(--accent)" '
+                 'opacity="%.2f"/>' % (ml + 64 + 18 * k, ky, 0.10 + 0.85 * k / 9.0))
+    g.append('<text x="%d" y="%d" font-size="10.5" fill="var(--ink-3)" text-anchor="end">$%s'
+             '</text>' % (ml + 58, ky + 9, dp(vmin, 2)))
+    g.append('<text x="%d" y="%d" font-size="10.5" fill="var(--ink-3)">$%s per share</text>'
+             % (ml + 64 + 180 + 6, ky + 9, dp(vmax, 2)))
+    g.append("</svg>")
+    head = "".join('<th class="num">%s</th>' % gi for gi in gs)
+    body = "".join('<tr><td>%s per cent</td>%s</tr>'
+                   % (p(t10 / 10.0, 1), "".join('<td class="num">%s</td>' % p(v, 2) for v in cells))
+                   for t10, cells in zip(ts[::-1], rows[::-1]))
+    table = ('<details><summary>The numbers in figure 7, every cell</summary>'
+             '<div class="tw"><table><caption>Value per share in Canadian dollars. Rows are '
+             'terminal growth; columns are the growth share of the capital programme in per '
+             'cent.</caption><thead><tr><th>Terminal growth</th>%s</tr></thead><tbody>%s'
+             '</tbody></table></div></details>' % (head, body))
+    return "\n".join(g), table
 
 
 # ================================================================= prose ====
@@ -662,8 +910,34 @@ def build():
                             tax_s=tax_s, bk_s=bk_s, taxr=taxr)
 
 
+BR, GR = D["bridge"], D["grid"]
+
+
+def grid_sentence():
+    """Where the traded price crosses the grid, said in words from the grid itself."""
+    hits = [(t, c) for t, c in zip(GR["terminal_growth_tenths_of_a_percent"],
+                                   GR["price_crossing_growth_share_percent"]) if c is not None]
+    px = p(C["share_price"], 2)
+    if not hits:
+        return "The traded price of $%s is not reached anywhere on the grid." % px
+    hits = hits[::-1]
+    parts = ["at %s per cent terminal growth it needs a growth share of %s per cent"
+             % (p(t / 10.0, 1), p(c, 0)) for t, c in hits[:1]]
+    parts += ["at %s per cent, %s per cent" % (p(t / 10.0, 1), p(c, 0)) for t, c in hits[1:]]
+    low = min(t for t, _ in hits)
+    tail = ""
+    if low > GR["terminal_growth_tenths_of_a_percent"][0]:
+        tail = (" Below %s per cent no share of the capital programme gets there, however "
+                "much of it is growth." % p(low / 10.0, 1))
+    return ("The traded price of $%s is reached only where terminal growth is high: %s."
+            % (px, "; ".join(parts))) + tail
+
+
 def page():
     f0, f1, f2, f3, key2, X = build()
+    f5, t5 = fig_taxbase()
+    f6, t6 = fig_gapbridge()
+    f7, t7 = fig_grid()
     S = X
     fy = I["issuer"]["fiscal_year_label"]
     doc = I["filing"]["document_title"]
@@ -693,12 +967,12 @@ present them, except amounts marked per share</div>
 
 <div class="verdict">
 <h2 style="margin:0 0 .3rem;font-size:1.05rem"><span class="rule-no">The result</span>
-Two readings of one capital programme, and the price outside both</h2>
+Two readings of one capital programme, and the price between them</h2>
 <p class="measure" style="font-size:.94rem;margin:.5rem 0 0">The filing does not say
 whether the capital spending of {capex} thousand in fiscal {fyshort} bought new stores or merely kept
 the existing ones trading. That single undisclosed split is worth more than every tax
 question in this piece put together, so it is carried through as two separate
-valuations and the space between them is left empty.</p>
+valuations rather than averaged, and figure 7 maps the space between them.</p>
 <div class="fork">
   <div>
     <h3>{a0name}</h3>
@@ -713,9 +987,10 @@ valuations and the space between them is left empty.</p>
   </div>
 </div>
 <p class="against">The shares closed at ${px} on the last trading day of the fiscal
-year, which is above both. Getting the tax right was worth ${gap0} per share on the
-first reading and ${gap1} on the second. Getting the capital programme right is worth
-${forkwidth}. Reconciling either reading to the traded price takes a discount rate of
+year, which lies between them. Getting the tax right was worth ${gap0} per share on the
+first reading and ${gap1} on the second. The two readings are ${forkwidth} apart, and the
+undisclosed capital split explains only about ${brshare} of that: about ${brtg} comes
+from the terminal growth rate each reading is paired with. Reconciling either reading to the traded price takes a discount rate of
 {iw0} or {iw1} per cent against the {wacc} per cent this model derives, or terminal
 growth of {ig0} or {ig1} per cent against the {tg0} and {tg1} per cent it assumes.
 The tax work is the part of this that is verifiable. It is not the part that decides
@@ -727,9 +1002,10 @@ its own sensitivity.</p>
 <h2>What actually moves the answer</h2>
 <p class="lead">Getting the statutory tax computation exactly right is worth ${gap0} to
 ${gap1} per share. Deciding whether the capital programme is growth or replacement is
-worth ${forkwidth}.</p>
-<p>That ratio is roughly one to thirty, and it is the reason this piece is organised the
-way it is. The capital cost allowance schedule is the part that can be computed from a
+worth ${shlo} to ${shhi}, and the terminal growth rate paired with each reading is worth
+about ${brtg}.</p>
+<p>Even the smaller of those two levers is worth about {ratio} times the tax effect, and
+that is the reason this piece is organised the way it is. The capital cost allowance schedule is the part that can be computed from a
 statute and checked against a disclosed figure, so it is done properly and it is done
 first. It is not the part that decides the valuation. A reader who takes one thing from
 this page should take the ordering, not the schedule: precision in the part you can
@@ -746,9 +1022,9 @@ a book base of {bothbase}. The owned property residual is {owntd}.</span></div>
 <div class="kpi"><b>Tax shield, done properly</b><span class="v">${gap0} to ${gap1}</span>
 <span class="u">Per share, the difference between the statutory allowance and the book
 depreciation a conventional model would have used.</span></div>
-<div class="kpi"><b>Capital programme split</b><span class="v">${forkwidth}</span>
-<span class="u">Per share, between the two readings of one undisclosed line. Thirty
-times the tax effect.</span></div>
+<div class="kpi"><b>Between the two readings</b><span class="v">${forkwidth}</span>
+<span class="u">Per share. About ${brshare} of it is the undisclosed capital split and
+about ${brtg} the terminal growth rate paired with each reading.</span></div>
 </div>
 
 <h2><span class="rule-no">01</span>The hypothesis</h2>
@@ -807,6 +1083,22 @@ the same difference out of owned property alone would leave negative {negucc}, w
 the reading the Income Tax Act forbids.</figcaption>
 </figure>
 
+<p>The same arithmetic can be laid out from the other end, starting from the one
+balance the issuer actually discloses. The deferred tax liability of {dtl} is divided by
+the statutory rate of {statrate} per cent to give the temporary difference of {td}, and
+that difference has to come out of a book base. Out of the {bothbase} that includes the
+right of use assets it leaves a tax base of {ucc}. Out of owned property alone it leaves
+negative {negucc}, which is not a base at all.</p>
+
+<figure>
+<div class="figbox">{f5}</div>
+<figcaption><b>Figure 2</b>From the deferred tax liability of {dtl} to the tax base of
+{ucc}, on one scale. Dividing by {statrate} per cent gives {td}; the book base with right
+of use assets is {bothbase}; taking the difference out of owned property alone would put
+the base {negucc} below nil.</figcaption>
+</figure>
+{t5}
+
 <details>
 <summary>Where every figure in this section comes from</summary>
 <p class="cite">Note 16(b), deferred income tax, PDF page 46 of the audited annual
@@ -836,7 +1128,7 @@ is larger than a book model shows.</p>
 
 <figure>
 <div class="figbox">{f1}</div>
-<figcaption><b>Figure 2</b>The tax base against the book base, both rolled forward on
+<figcaption><b>Figure 3</b>The tax base against the book base, both rolled forward on
 the same capital spending. The tax base opens at {t0} against a book base of {b0} and
 closes at {t1} against {b1}. The gap widens from {gap0y} to {gap5y}
 rather than closing, because the allowance runs ahead of depreciation on every
@@ -863,37 +1155,54 @@ across them is in proportion to net book value.</p>
 </tbody></table></div>
 
 <h2><span class="rule-no">05</span>The first year rules, which a book model cannot see</h2>
-<p class="takeaway">The rate is not the whole story: three first year rules run on three different clocks and produce cliffs no depreciation schedule can have.</p>
+<p class="takeaway">The rate is not the whole story: the first year rules run on different clocks, Class 13 has its own, and together they produce cliffs no depreciation schedule can have.</p>
 <p>The rate is only part of what a class does in the year an asset arrives. Subsection
 1100(2) of the Income Tax Regulations adjusts the pool before the rate is applied, and
 the adjustment is not one rule but several running on different clocks. Ordinary
 additions are halved. Property that qualifies as reaccelerated investment incentive
 property, meaning property acquired after 2024 and available for use before 2034 under
-subsection 1104(4.01), escapes the halving and takes an extra half again, so a general
-class claims one and a half times the ordinary amount, until that too falls away for
-property available for use after 2029. Class 50 is treated separately and generously:
-an extra nine elevenths of the addition, which against a {c50rate} per cent rate is a
+subsection 1104(4.01), escapes the halving, and before 2030 it takes an extra half
+again under paragraph (a) of the description of A.1, so a general class claims one and
+a half times the ordinary amount. The extra half falls away for property available for
+use after 2029, but the halving does not come back until 2034, because subparagraph
+(a)(i) of the description of F, inside C, leaves reaccelerated property out of the half
+year base. Class 50 is treated separately and generously: paragraph (e) of A.1 adds an
+extra nine elevenths of the addition, which against a {c50rate} per cent rate is a
 complete write off in the first year, and which expires for property available for use
-after 2026. Class 13 sits outside all of it, because paragraph (b)(ii) of the
-description of C in subsection 1100(2) excludes leasehold interests from the half year
-base and the incentive provisions exclude them too, so a leasehold improvement takes a
-full year's claim in the year it is made.</p>
-<p>Two secondary sources consulted while writing this disagreed on that last point,
-one saying Class 13 escapes the half year rule and one saying it does not. The
-regulation decides it, and the regulation is quoted above. This is worth stating
-because it is the ordinary condition of tax research rather than an unusual one.</p>
+after 2026, leaving a full year's claim on additions until 2034.</p>
+<p>Class 13 sits outside subsection 1100(2) altogether. Subparagraph (b)(ii) of the
+description of F excludes it from the half year base and paragraph (a) of A.1 excludes
+it from the incentive, but a leasehold interest has a first year rule of its own, in
+subparagraph 1100(1)(b)(i). For property whose cost was incurred in the year, clause (A)
+allows, where it is "a reaccelerated investment incentive property and the capital cost
+of the property was incurred before 2030, the lesser of (I) 150 per cent of the amount
+for the year calculated in accordance with Schedule III, and (II) the amount determined
+for paragraph 1(b) of Schedule III", and clause (B) allows "50 per cent of the amount
+for the year calculated in accordance with Schedule III" for property that is neither
+kind of incentive property. So a leasehold improvement made before 2030 claims one and
+a half times its straight line amount in the year it is made, from 2030 to 2033 it
+claims the plain amount, and after that it is halved like everything else.</p>
+<div class="limit"><b>A correction, and why it is on the page</b>An earlier version of
+this section said that a leasehold improvement takes a full year's claim in the year it
+is made, and that the regulation settled a disagreement between two secondary sources in
+favour of that reading. It did not. The exclusion from the half year base in subsection
+1100(2) is real, but Class 13 is governed by subparagraph 1100(1)(b)(i), quoted above,
+and the source that said Class 13 does not escape the half year rule was right. The same
+version let the general classes and Class 50 fall back to the half year rule after the
+incentive expired, rather than in 2034. Both are corrected in the schedule and in every
+figure below.</div>
 <p>The consequence is a schedule with cliffs in it that no depreciation schedule
 could produce. In fiscal {c50year} the computer equipment class claims {c50claim}
-against additions of {c50add}, which very nearly empties the pool. The following year,
-with the incentive expired, the same class claims {c50next} on a larger balance. In
-fiscal {genyear} the general classes lose their extra half and the store and warehouse
-equipment claim falls from {gen1} to {gen2} even though its pool grew. A model built on
-useful lives sees a smooth curve where the statute has a staircase.</p>
+against additions of {c50add}, leaving {c50close} in the pool. The following year, with
+the extra nine elevenths gone, the same class claims {c50next}. In fiscal {genyear} the
+general classes lose their extra half and the store and warehouse equipment claim falls
+from {gen1} to {gen2}. A model built on useful lives sees a smooth curve where the
+statute has a staircase.</p>
 
 <figure>
 <div class="figbox">{f2}</div>
 {key2}
-<figcaption><b>Figure 3</b>The tax shield each year at the {taxr} per cent statutory
+<figcaption><b>Figure 4</b>The tax shield each year at the {taxr} per cent statutory
 rate, stacked by class, against the dashed line a book depreciation model would have
 claimed. The shield opens at {sh0} against {bk0} and closes at {sh4} against {bk4}.
 Over the five forecast years the allowance produces {pvcca} of shield in present
@@ -908,8 +1217,9 @@ value against {pvbook} on book depreciation, which is {shieldpct} per cent more.
 <tbody>{sched_rows}</tbody></table></div>
 <p class="cite">Class 13 is the leasehold interest and is the only column here on a
 straight line: the opening pool is written off over the derived {c13yrs} year term and
-each year's additions over a fresh term of the same length, so its claim is the sum of
-the tranches still running. Every other column is a declining balance at its prescribed
+each year's additions over a fresh term of the same length, with the first year's
+amount on each addition scaled by the factor in subparagraph 1100(1)(b)(i), so its claim
+is the sum of the tranches still running. Every other column is a declining balance at its prescribed
 rate, adjusted in the year of addition by the first year factor set out above.</p>
 </details>
 
@@ -998,7 +1308,7 @@ around and reports what discount rate the market is already using, which needs n
 at all.</p>
 
 <h2><span class="rule-no">08</span>Why the range is not averaged</h2>
-<p class="takeaway">The two anchors are two readings of a line the issuer does not split, so the space between them is left empty rather than averaged.</p>
+<p class="takeaway">The two anchors are two readings of a line the issuer does not split, so the space between them is mapped in figure 7 rather than averaged.</p>
 <p>The two anchors are not a bull case and a bear case, and they are not two
 sentiments about the same facts. They are two readings of a disclosure the issuer does
 not make. Capital spending of {capex} thousand appears as a single line in the investing
@@ -1017,10 +1327,28 @@ drawn as a gap.</p>
 
 <figure>
 <div class="figbox">{f3}</div>
-<figcaption><b>Figure 4</b>The fork, left open. The expansion reading gives ${a0ps} per
+<figcaption><b>Figure 5</b>The fork, left open. The expansion reading gives ${a0ps} per
 share and the maintenance reading ${a1ps}, against a traded price of ${px}. No midpoint
 is drawn between them because none is supported.</figcaption>
 </figure>
+
+<p>The fork is not one lever, though. The two readings differ in two inputs at once:
+the share of the programme that is growth, and the terminal growth rate each reading is
+paired with. Moving from the maintenance reading at ${a1ps} to the expansion reading at
+${a0ps} one lever at a time, the growth share adds {bsh0} if it moves first and {bsh1} if
+it moves second, and terminal growth adds {btg1} or {btg0}. Averaging the two orders
+gives {brsh} for the growth share and {brtgx} for terminal growth, and {badj} more
+carries the lattice cell at {bgx} per cent to the published share. The disclosure gap
+this piece is about, the split of the capital programme, is the smaller of the two.</p>
+
+<figure>
+<div class="figbox">{f6}</div>
+<figcaption><b>Figure 6</b>What opens the gap. From the maintenance reading of
+${a1ps}, the growth share adds {brsh} per share and the terminal growth rate {brtgx},
+each the average of the two orders, and an adjustment of {badj} reaches the expansion
+reading of ${a0ps}.</figcaption>
+</figure>
+{t6}
 
 {levers}
 
@@ -1031,13 +1359,27 @@ weaker result than it looks. It does not mean the model agrees with the market. 
 means the fork is wide enough to contain the market, which is a statement about the
 width of the fork. Inverting the model says it more precisely: the expansion reading
 reaches ${px} at a weighted average cost of capital of {iw0} per cent against the
-{wacc} per cent derived here, a difference of five hundredths of a point, or at the
+{wacc} per cent derived here, a difference of {iwdiff} of a percentage point, or at the
 derived rate with terminal growth of {ig0} per cent against the {tg0} per cent
 assumed. The maintenance reading needs {iw1} per cent, or terminal growth of {ig1}
 per cent against the {tg1} per cent assumed. So on one reading of the capital
 programme the market and this model are within rounding of each other, and on the
 other they are more than a point of discount rate apart, and the filing does not say
 which reading is right.</p>
+
+<p>Laying the two levers out as a grid shows where the price can come from. With every
+other input as published, value per share runs from ${gmin} in the bottom left corner,
+no growth share and terminal growth of {gtglo} per cent, to ${gmax} in the top right.
+{gridcross}</p>
+
+<figure>
+<div class="figbox">{f7}</div>
+<figcaption><b>Figure 7</b>Value per share across the growth share of the capital
+programme and the terminal growth rate. Shading runs from ${gmin} to ${gmax}. The line is
+the traded price of ${px}; the circles are the two published readings, ${a0ps} and
+${a1ps}.</figcaption>
+</figure>
+{t7}
 <p>That is the finding, and it cuts against the piece's own subject. The
 capital cost allowance work is correct, checkable and worth doing, and it is worth
 ${gap0} to ${gap1} a share on a stock trading near ${pxr}. The terminal value is
@@ -1112,7 +1454,9 @@ audited annual consolidated financial statements for {fy}, obtained from
 <a href="{acc}">SEDAR+</a>, and each is recorded in
 <code>content/valuation-inputs.json</code> with the statement, note number and PDF page
 it was read from. Rates and first year rules were read from the Income Tax Regulations
-as consolidated on the Justice Laws website on 6 September 2026, not from memory. The
+as consolidated on the <a href="https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._945/">Justice
+Laws website</a> on 6 September 2026, not from memory, and the first year rules in
+section 1100 were read again in the version current to 29 November 2026. The
 risk free rate is the OECD long term government bond yield for Canada, monthly average
 for January 2026, and is a monthly average rather than a closing yield because the
 daily series was not reachable. The share price is a Toronto Stock Exchange close and
@@ -1209,6 +1553,25 @@ independently verified figure by figure against the pages cited.</p>
         facegrowth=p(B["face_sales_growth"], 1),
         organic=p(B["organic_sales_growth_per_week"], 2),
         f0=f0, f1=f1, f2=f2, f3=f3, key2=key2, levers=levers(),
+        f5=f5, t5=t5, f6=f6, t6=t6, f7=f7, t7=t7,
+        brshare=p(BR["growth_share_average"], 2), brtg=p(BR["terminal_growth_average"], 2),
+        brsh=p(BR["growth_share_average"], 2), brtgx=p(BR["terminal_growth_average"], 2),
+        shlo=p(min(BR["growth_share_first"]["growth_share"],
+                   BR["terminal_growth_first"]["growth_share"]), 2),
+        shhi=p(max(BR["growth_share_first"]["growth_share"],
+                   BR["terminal_growth_first"]["growth_share"]), 2),
+        bsh0=p(BR["growth_share_first"]["growth_share"], 2),
+        bsh1=p(BR["terminal_growth_first"]["growth_share"], 2),
+        btg0=p(BR["terminal_growth_first"]["terminal_growth"], 2),
+        btg1=p(BR["growth_share_first"]["terminal_growth"], 2),
+        badj=p(BR["adjustment"], 2), bgx=BR["corner_growth_share_percent"],
+        ratio=int(round(BR["growth_share_average"]
+                        / ((A0["cca_versus_book_per_share"] + A1["cca_versus_book_per_share"]) / 2.0))),
+        iwdiff=p(abs(R0["implied_wacc"] - C["wacc"]), 2),
+        c50close=n(A0["schedule"][0]["classes"][2]["closing_ucc"]),
+        gmin=p(min(min(r) for r in GR["rows"]), 2), gmax=p(max(max(r) for r in GR["rows"]), 2),
+        gtglo=p(GR["terminal_growth_tenths_of_a_percent"][0] / 10.0, 1),
+        gridcross=grid_sentence(),
         cls_rows=S["cls_rows"], exc_rows=S["exc_rows"],
         sched_rows=S["sched_rows"], sched_head=S["sched_head"],
         tr_rows=S["tr_rows"], base_rows=S["base_rows"],
