@@ -22,6 +22,7 @@
   <!--fig:ifrs-style-->
 <style>
 .ex-figs{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s6);max-width:760px;margin:0 0 var(--s7)}
+.ex-top{margin:var(--s5) 0 var(--s6)}
 .ex-fig{margin:0;padding-bottom:var(--s5);border-bottom:1px solid var(--rule)}
 .ex-fig .label{display:block;margin-bottom:var(--s2)}
 .ex-fig svg{display:block;max-width:100%;height:auto;margin:var(--s4) 0 var(--s3)}
@@ -415,64 +416,8 @@ tr:hover td{background:var(--surface)}
 
   <!-- ============ DRILL ============ -->
   <div id="view-drill" role="tabpanel" aria-labelledby="tab-drill">
-    <div class="layout">
-      <main id="stage" aria-live="polite"></main>
-
-      <aside class="rail">
-        <section class="railsec">
-          <span class="label">Scope</span>
-          <select id="scope" aria-label="Choose which items to drill"></select>
-          <div class="queue" id="queue" aria-hidden="true"></div>
-          <p class="rail-note" id="queuenote" style="margin-top:12px"></p>
-        </section>
-
-        <section class="railsec score">
-          <span class="label">Determinate items</span>
-          <div class="metric">
-            <div class="top"><span class="big" id="detScore">0 / 0</span><span class="cap" id="detPct">—</span></div>
-            <div class="bar"><span id="detBar"></span></div>
-            <p class="rail-note">Scored. One answer follows from the stated facts.</p>
-          </div>
-        </section>
-
-        <section class="railsec score">
-          <span class="label">Judgment items</span>
-          <div class="metric">
-            <div class="top"><span class="big" id="judScore">0 / 0</span><span class="cap">reasoned</span></div>
-            <div class="bar j"><span id="judBar"></span></div>
-            <p class="rail-note">Not scored right or wrong. Tracked on whether you cited the governing paragraph and named the fact that would flip the answer.</p>
-          </div>
-        </section>
-
-        <section class="railsec">
-          <span class="label">Requeued</span>
-          <div class="metric">
-            <div class="top"><span class="big num" id="reqCount">0</span><span class="cap">items</span></div>
-            <p class="rail-note">A missed item returns five items later. Miss it twice and it returns again.</p>
-          </div>
-        </section>
-
-        <section class="railsec" id="recSec" hidden>
-          <span class="label">On record</span>
-          <div class="metric">
-            <div class="top"><span class="big num" id="recCount">0</span><span class="cap">missed before</span></div>
-            <p class="rail-note">Items missed in earlier sessions, kept in this browser. Drill them with the Previously missed scope, or <button class="linkbtn" id="recClear">clear the record</button>.</p>
-          </div>
-        </section>
-
-        <section class="railsec keys">
-          <span class="label">Keys</span>
-          <p class="rail-note"><kbd>Space</kbd> reveal &nbsp; <kbd>1</kbd>/<kbd>2</kbd> got it / missed, or the two ticks &nbsp; <kbd>N</kbd> next</p>
-        </section>
-      </aside>
-    </div>
-  </div>
-
-  <!-- ============ REFERENCE ============ -->
-  <div id="view-ref" role="tabpanel" aria-labelledby="tab-ref" class="hidden">
-    <div style="padding:var(--s6) 0 var(--s8)">
-<!--fig:ifrs-figures-->
-<div class="ex-figs">
+<!--fig:ifrs-steps-->
+<div class="ex-figs ex-top">
 <figure class="ex-fig" aria-labelledby="ifs-h"><span class="label" id="ifs-h">The bank by step</span>
 <p class="ex-point">55 of the 62 items test the five steps and seven sit beside them. Step 5, recognise revenue, carries the most, 19. Step 4, allocate the transaction price, leans most on judgment: 3 of its 4 items turn on judgment rather than one answer from the stated facts.</p>
 <svg viewBox="0 0 640 376" width="640" role="img" aria-labelledby="ifs-t ifs-d">
@@ -537,6 +482,66 @@ tr:hover td{background:var(--surface)}
 <div class="ex-legend"><span><span class="ex-sw" style="background:var(--accent)"></span>Determinate, 29</span><span><span class="ex-sw" style="background:var(--judgment)"></span>Judgment, 33</span></div>
 <details class="ex-det"><summary>The numbers in this figure</summary><div class="tablewrap"><table><thead><tr><th>Step</th><th class="num">Determinate</th><th class="num">Judgment</th><th class="num">Items</th></tr></thead><tbody><tr><td>Step 1 · Identify the contract</td><td class="num">5</td><td class="num">5</td><td class="num">10</td></tr><tr><td>Step 2 · Identify the performance obligations</td><td class="num">4</td><td class="num">8</td><td class="num">12</td></tr><tr><td>Step 3 · Determine the transaction price</td><td class="num">6</td><td class="num">4</td><td class="num">10</td></tr><tr><td>Step 4 · Allocate the transaction price</td><td class="num">1</td><td class="num">3</td><td class="num">4</td></tr><tr><td>Step 5 · Recognise revenue</td><td class="num">9</td><td class="num">10</td><td class="num">19</td></tr><tr><td>Contract costs · outside the five steps</td><td class="num">2</td><td class="num">3</td><td class="num">5</td></tr><tr><td>Presentation and disclosure · outside the five steps</td><td class="num">2</td><td class="num">0</td><td class="num">2</td></tr><tr><td>All items</td><td class="num">29</td><td class="num">33</td><td class="num">62</td></tr></tbody></table></div></details>
 </figure>
+</div>
+<!--/fig:ifrs-steps-->
+    <div class="layout">
+      <main id="stage" aria-live="polite"></main>
+
+      <aside class="rail">
+        <section class="railsec">
+          <span class="label">Scope</span>
+          <select id="scope" aria-label="Choose which items to drill"></select>
+          <div class="queue" id="queue" aria-hidden="true"></div>
+          <p class="rail-note" id="queuenote" style="margin-top:12px"></p>
+        </section>
+
+        <section class="railsec score">
+          <span class="label">Determinate items</span>
+          <div class="metric">
+            <div class="top"><span class="big" id="detScore">0 / 0</span><span class="cap" id="detPct">—</span></div>
+            <div class="bar"><span id="detBar"></span></div>
+            <p class="rail-note">Scored. One answer follows from the stated facts.</p>
+          </div>
+        </section>
+
+        <section class="railsec score">
+          <span class="label">Judgment items</span>
+          <div class="metric">
+            <div class="top"><span class="big" id="judScore">0 / 0</span><span class="cap">reasoned</span></div>
+            <div class="bar j"><span id="judBar"></span></div>
+            <p class="rail-note">Not scored right or wrong. Tracked on whether you cited the governing paragraph and named the fact that would flip the answer.</p>
+          </div>
+        </section>
+
+        <section class="railsec">
+          <span class="label">Requeued</span>
+          <div class="metric">
+            <div class="top"><span class="big num" id="reqCount">0</span><span class="cap">items</span></div>
+            <p class="rail-note">A missed item returns five items later. Miss it twice and it returns again.</p>
+          </div>
+        </section>
+
+        <section class="railsec" id="recSec" hidden>
+          <span class="label">On record</span>
+          <div class="metric">
+            <div class="top"><span class="big num" id="recCount">0</span><span class="cap">missed before</span></div>
+            <p class="rail-note">Items missed in earlier sessions, kept in this browser. Drill them with the Previously missed scope, or <button class="linkbtn" id="recClear">clear the record</button>.</p>
+          </div>
+        </section>
+
+        <section class="railsec keys">
+          <span class="label">Keys</span>
+          <p class="rail-note"><kbd>Space</kbd> reveal &nbsp; <kbd>1</kbd>/<kbd>2</kbd> got it / missed, or the two ticks &nbsp; <kbd>N</kbd> next</p>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ============ REFERENCE ============ -->
+  <div id="view-ref" role="tabpanel" aria-labelledby="tab-ref" class="hidden">
+    <div style="padding:var(--s6) 0 var(--s8)">
+<!--fig:ifrs-figures-->
+<div class="ex-figs">
 <figure class="ex-fig" aria-labelledby="ifm-h"><span class="label" id="ifm-h">Worked: a cumulative catch-up</span>
 <p class="ex-point">In item MOD-04 the change to the floor plan is not a separate contract, so revenue to date is recomputed at the new price and the new progress, and the difference is recognised at once: 51.2% of CU1,350,000 is CU691,200, less the CU600,000 already recognised, a catch-up of CU91,200.</p>
 <svg viewBox="0 0 640 172" width="640" role="img" aria-labelledby="ifm-t ifm-d">

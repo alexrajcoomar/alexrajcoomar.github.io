@@ -3,7 +3,8 @@
 
 The bank is the JSON block <script id="bank"> inside ifrs15-judgment-trainer.html.
 This module reads it, computes every number it draws, and writes two inline SVG
-figures into the Reference tab between marker comments, each with a title, a
+figures between marker comments (the five-step figure at the top of the Drill tab,
+the worked catch-up in the Reference tab), each with a title, a
 description and a table of its numbers:
 
   ifrs-steps   How many of the bank's items test each of the five steps, split
@@ -248,6 +249,7 @@ def fig_mod04(bank):
 
 STYLE = """<style>
 .ex-figs{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s6);max-width:760px;margin:0 0 var(--s7)}
+.ex-top{margin:var(--s5) 0 var(--s6)}
 .ex-fig{margin:0;padding-bottom:var(--s5);border-bottom:1px solid var(--rule)}
 .ex-fig .label{display:block;margin-bottom:var(--s2)}
 .ex-fig svg{display:block;max-width:100%;height:auto;margin:var(--s4) 0 var(--s3)}
@@ -283,9 +285,13 @@ def main():
     page = open(PAGE, encoding="utf-8").read()
     before = page
     bank, names, order = load(page)
-    figs = '<div class="ex-figs">\n' + fig_steps(bank, names, order) + "\n" + fig_mod04(bank) + "\n</div>"
+    # The five-step figure opens the Drill tab, so a reader sees it before the first item;
+    # the worked catch-up stays with the reference material.
+    steps = '<div class="ex-figs ex-top">\n' + fig_steps(bank, names, order) + "\n</div>"
+    worked = '<div class="ex-figs">\n' + fig_mod04(bank) + "\n</div>"
     page = put(page, "ifrs-style", STYLE, anchor_before="</head>")
-    page = put(page, "ifrs-figures", figs, anchor_before='      <div class="filters">')
+    page = put(page, "ifrs-steps", steps, anchor_before='    <div class="layout">')
+    page = put(page, "ifrs-figures", worked, anchor_before='      <div class="filters">')
     gen = "".join(re.findall(r"(?s)<!--fig:.*?<!--/fig:[^>]*-->", page))
     if "\u2014" in gen:
         sys.exit("ifrs15_figures: an em dash in generated text")
