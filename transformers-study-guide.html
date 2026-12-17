@@ -965,6 +965,13 @@
   max-width:calc(100% - 28px);padding:0;border:0;background:none;
   box-shadow:none;border-radius:0;backdrop-filter:none;gap:6px;
 }
+/* The single pill's dark-face and hover fills outrank the rule above, and
+   showed as a light block in the gap between the two links. The pair is a
+   container, not a surface: only its links are painted. */
+:root #__rb-pill.__rb-pair,:root #__rb-pill.__rb-pair:hover{
+  background:none;border-color:transparent;box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none
+}
 #__rb-pill.__rb-pair a{
   display:block;min-width:0;box-sizing:border-box;padding:10px 8px;
   font:inherit;line-height:1.25;text-align:center;overflow-wrap:anywhere;

@@ -824,7 +824,9 @@
     function carryLens(value) {
       document.querySelectorAll("a[href]").forEach(function (link) {
         var url = new URL(link.href, location.href);
-        if (url.origin !== location.origin || url.pathname !== "/resume.html") return;
+        /* Same origin, any folder: the site is served from a domain root,
+           a project subpath or a local copy, and the link is relative. */
+        if (url.origin !== location.origin || !/(^|\/)resume\.html$/.test(url.pathname)) return;
         if (value === "all") url.searchParams.delete("lens");
         else url.searchParams.set("lens", value);
         link.setAttribute("href", "resume.html" + url.search + url.hash);
