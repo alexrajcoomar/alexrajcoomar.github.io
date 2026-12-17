@@ -376,7 +376,7 @@ CASES = [
       expect="fpa.practice[0]"),
     C("13", "lens-proof-team", "the callout drops the project team credit",
       lambda t: _edit(t, BS, 'proof["employer"], proof.get("note")', 'proof["employer"], ""'),
-      expect="data.practice[0]"),
+      expect="fpa.practice[0]"),
     C("13", "lens-kicker-number", "a lens kicker states a number neither the resume nor its pieces state",
       lambda t: _json(t, "content/pieces.json",
                       lambda d: d["lenses"]["roles"][0].update({"kicker": "Read 7,777 files"})),

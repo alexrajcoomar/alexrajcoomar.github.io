@@ -100,7 +100,7 @@
     "label": "Data",
     "kicker": "",
     "practice": [
-     {"from": "projects", "title": "UW CISA Interactive Business Dashboard Competition"}
+     {"from": "experience", "index": 0}
     ],
     "line": "Questions answered with data, with the method written down before the answer is known.",
     "skills": [
