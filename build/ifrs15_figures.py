@@ -126,7 +126,7 @@ def fig_steps(bank, names, order):
     det_all = sum(cnt[k]["determinate"] for k in order)
     jud_all = n_all - det_all
     para = ("<p class=\"ex-point\">%s of the %d items test the five steps and %s sit beside them. %s, %s, "
-            "carries the most, %d. %s, %s, leans most on judgment: %d of its %d items turn on judgment rather than one answer from the stated facts.</p>"
+            "carries the most, %d. %s, %s, has the largest share of items the bank types as judgment: %d of its %d.</p>"
             % (word(n_in).capitalize() if n_in < len(WORDS) else n_in, n_all, word(n_all - n_in),
                split(most)[0], split(most)[1].lower(), tot[most],
                split(jshare)[0], split(jshare)[1].lower(), cnt[jshare]["judgment"], tot[jshare]))
