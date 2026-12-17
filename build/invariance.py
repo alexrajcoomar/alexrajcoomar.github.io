@@ -48,6 +48,7 @@ LEDGER_PATH = os.path.join(ROOT, "content", "ledger.json")
 _OWNED = re.compile(
     r"<!--__rb-->.*?<!--/__rb-->"
     r"|<!--__rbp-->.*?<!--/__rbp-->"
+    r"|<!--__hire-->.*?<!--/__hire-->"
     r"|<!--__meta-->.*?<!--/__meta-->"
     r"|<!--__docend[^>]*-->.*?<!--/__docend-->"
     r"|<!--__foot-->.*?<!--/__foot-->"

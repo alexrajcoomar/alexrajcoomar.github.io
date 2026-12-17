@@ -821,6 +821,17 @@
       var c = box.querySelector('input[name="lens"]:checked');
       return c ? c.value : "all";
     }
+    function carryLens(value) {
+      document.querySelectorAll("a[href]").forEach(function (link) {
+        var url = new URL(link.href, location.href);
+        if (url.origin !== location.origin || url.pathname !== "/resume.html") return;
+        if (value === "all") url.searchParams.delete("lens");
+        else url.searchParams.set("lens", value);
+        link.setAttribute("href", "resume.html" + url.search + url.hash);
+      });
+    }
+    carryLens(current());
+    document.addEventListener("lenschange", function (event) { carryLens(event.detail); });
     document.documentElement.setAttribute("data-lens", current());
     box.addEventListener("change", function () {
       var v = current();
