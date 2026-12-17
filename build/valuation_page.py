@@ -1470,6 +1470,14 @@ computed by <code>build/valuation.py</code> from the inputs file, and this page 
 written by <code>build/valuation_page.py</code> from that output. No number on this page
 was typed by hand. Running the two modules again reproduces every figure above or the
 page changes, which is the only guarantee worth offering.</p>
+<p><b>The model as a workbook.</b> The same valuation is also
+<a href="dollarama-model.xlsx" download>an Excel workbook with live formulas</a>: the tax
+base, the cost of capital and both readings, built from the same inputs file by
+<code>build/dollarama_model.py</code>, with every derived cell a formula, so changing an
+input such as the terminal growth rate or the growth share moves both readings. Its
+results are compared with the figures on this page by
+<code>build/check_dollarama_model.py</code>. It leaves out the value grid and the
+comparison with book depreciation, which are on this page only.</p>
 <p><b>Disclosure.</b> This is an exercise in method, not investment advice, and the
 author holds no position in the security. The analysis was carried out with AI
 assistance: the extraction, the model and this page were built in collaboration with a
