@@ -1881,3 +1881,25 @@
   addEventListener("resize", pick);
   pick();
 })();
+
+/* ------------------------------------------- figures that scroll --
+   A lifted figure keeps its type at the size it was drawn at, so on a
+   narrow screen its frame scrolls sideways. The build makes such a frame a
+   focusable region and writes a one-line cue under it; this marks the
+   frames that actually overflow, so the cue shows only where there is more
+   to see. Once when the page has loaded and again on resize; it asks for
+   no frame and sets one class, so nothing moves while the reader is idle. */
+(function () {
+  "use strict";
+  var frames = [].slice.call(document.querySelectorAll('.spec .frame[role="region"]'));
+  if (!frames.length) return;
+  function mark() {
+    frames.forEach(function (f) {
+      var over = f.scrollWidth > f.clientWidth + 1;
+      if (over !== f.classList.contains("scrolls")) f.classList.toggle("scrolls", over);
+    });
+  }
+  mark();
+  addEventListener("load", mark);
+  addEventListener("resize", mark);
+})();

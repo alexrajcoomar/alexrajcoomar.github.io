@@ -66,6 +66,18 @@ main table, [role="main"] table { font-variant-numeric: tabular-nums; }
 :root[data-theme="dark"] #__long-list a { color: #f7f5ef; }
 :root[data-theme="dark"] #__long-list li.l3 a { color: #c0bcb1; }
 :root[data-theme="dark"] #__long-list a:hover, :root[data-theme="dark"] #__long-list a[aria-current="true"] { background: #26261f; border-left-color: #85adea; }
+/* The browser's own scrollbars and form controls follow the face the reader
+   chose, not the operating system: the same lines the site stylesheet
+   carries. Wrapped in :where() so they weigh nothing, because this sheet
+   loads after the piece's own styles and a piece that declares its own
+   color-scheme keeps it; and a page whose head declares itself light only
+   stays light whatever the reader's face. */
+:where(:root) { color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :where(:root:where(:not([data-theme="light"]))) { color-scheme: dark; }
+}
+:where(:root[data-theme="dark"]) { color-scheme: dark; }
+:where(:root:has(meta[name="color-scheme"][content="light"])) { color-scheme: light; }
 /* the return pill sits bottom-left; the index bottom-right: they never meet */
 @media (max-width: 30rem) { #__long-idx { bottom: 60px; } }
 @media (prefers-reduced-motion: reduce) { #__long-idx * { transition: none; } }

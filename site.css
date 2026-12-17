@@ -132,6 +132,10 @@
      way a turned object comes to rest, rather than the symmetric ease of
      a default transition */
   --ease-weight:  cubic-bezier(.16,.84,.24,1);
+  /* the browser's own scrollbars and form controls are painted for the
+     face in force, not the operating system's setting; the two dark rules
+     below follow it, and come later in the sheet so they win */
+  color-scheme:light;
 }
 /* Dark is a deeper, cooler ground than the warm paper it replaces: a
    near-black the sphere and the panels can stand off, rather than a dim
@@ -166,6 +170,9 @@
     --lamp-cool:    radial-gradient(60% 53% at 52% 38%, rgba(143,182,238,.095) 0%, rgba(143,182,238,.039) 42%, rgba(143,182,238,.013) 64%, rgba(143,182,238,0) 88%);
     --lamp-warm:    radial-gradient(76% 64% at 24% 42%, rgba(28,29,34,.8) 0%, rgba(28,29,34,.32) 48%, rgba(28,29,34,0) 88%);
   }
+  /* the browser's own scrollbars and form controls follow the face the
+     reader is in, not the operating system's setting */
+  :root:where(:not([data-theme="light"])){color-scheme:dark}
 }
 :root[data-theme="dark"]{
   --paper:       #0d0e11;
@@ -191,6 +198,14 @@
   --lamp-cool:    radial-gradient(60% 53% at 52% 38%, rgba(143,182,238,.095) 0%, rgba(143,182,238,.039) 42%, rgba(143,182,238,.013) 64%, rgba(143,182,238,0) 88%);
   --lamp-warm:    radial-gradient(76% 64% at 24% 42%, rgba(28,29,34,.8) 0%, rgba(28,29,34,.32) 48%, rgba(28,29,34,0) 88%);
 }
+/* Native scrollbars and form controls are painted for the face in force.
+   The head's meta says the page can do both; left there, the browser picked
+   by the operating system, so a reader who pressed Obsidian on a light
+   system scrolled a dark page with a white scrollbar. The light face
+   declares color-scheme in the first :root block, which the build reads as
+   the light palette; a separate :root rule ahead of it would be read in
+   its place. */
+:root[data-theme="dark"]{color-scheme:dark}
 
 /* ------------------------------ base ------------------------------ */
 *{box-sizing:border-box}
@@ -257,7 +272,7 @@ kbd{
    underneath say what they change and why; nothing else may restate
    these five properties. */
 .sechead .count,.grouphead .gcount,.rail .rm,.row .side,.sig,.sig .dens,
-.surf,.kind,.pwa,.tag,.metadate,.tease-key,.spec .rule,.rail-app h3,
+.surf,.kind,.pwa,.tag,.metadate,.tease-key,.spec .rule,.spec .swipecue,.rail-app h3,
 .lead .demo b,.flagship .demo b,.facts dt,.facts b,.ft-cap > span,
 .docmast .kick,.cal .cw,.toc h2,.cmdk-list .cmdk-group,
 .docmeta .mchip,.pv,details.cal-q > summary::after,.sysitem .sys-m,
@@ -2492,6 +2507,39 @@ section.band.ground .pane{background:var(--panel-2);border-color:var(--rule-stro
   .figband .spec{padding-inline:.75rem}
 }
 .figband .spec figcaption{grid-template-columns:minmax(0,1fr)}
+/* A figure whose floor is wider than half the shell (the build decides, and
+   writes "wide" and the artboard as --art) cannot sit two-up without
+   scrolling, so it takes the band's whole width. At desktop width the frame
+   gets a column capped at the artboard and the caption becomes a rail beside
+   it; the frame's column is sized first, so the rail takes what is left and
+   the figure shows whole. Figures that fit two-up keep the two-up layout. */
+.figband .spec.wide{grid-column:1/-1}
+/* a figure in the band is a grid item framed by its own border and padding;
+   the browser's default 40px either side of a figure was taking 80px from
+   every frame at every width, and at 1280 that was the difference between
+   the figure whole and the figure scrolling */
+.figband .spec{margin-inline:0}
+@media (min-width:64rem){
+  /* the second row holds the cue and takes no height of its own: with two
+     auto rows the browser sized the spanning caption at its narrowest and
+     left a band of empty paper under the figure */
+  .figband .spec.wide{display:grid;grid-template-columns:minmax(0,var(--art,100%)) minmax(13rem,1fr);
+    grid-template-rows:auto 1fr;column-gap:clamp(1.2rem,2.4vw,2rem);align-items:start}
+  .figband .spec.wide > .frame{grid-column:1;grid-row:1}
+  .figband .spec.wide > .swipecue{grid-column:1;grid-row:2}
+  .figband .spec.wide > figcaption{grid-column:2;grid-row:1 / span 2;padding-top:1.1rem;max-width:18rem}
+}
+/* Anything that still scrolls sideways carries a thin scrollbar in the
+   face's own colours: the thumb is a control, so it takes the control
+   border, on the raised surface. */
+.spec .frame,.specimen .fig,.slotscroll{scrollbar-width:thin;scrollbar-color:var(--edge) var(--panel)}
+/* The one-line cue under a frame that scrolls. site.js marks a frame that
+   overflows, on load and on resize, and only then is the cue shown; with no
+   script it shows wherever the band is one column, which is where the
+   frames scroll. The phone fade mask above is unchanged. */
+.spec .swipecue{display:none;margin:.5rem 0 0;color:var(--ink-3)}
+.spec .frame.scrolls + .swipecue{display:block}
+@media (max-width:63.99rem){html:not(.js) .spec .swipecue{display:block}}
 /* the tools as a ledger: one row each, the index, the title and its line,
    the origin and whether it installs; two columns at desktop width */
 .toolledger{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
