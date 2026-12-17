@@ -279,87 +279,87 @@
    "lines": [
     {
      "book_net_book_value": 1057997,
-     "tax_base_closing": 645319,
+     "tax_base_closing": 598967,
      "fiscal_year": 2027,
      "sales": 7281673,
      "ebitda": 2299761,
      "lease_payments": 398648,
-     "cca": 179407,
+     "cca": 167437,
      "book_depreciation": 101119,
-     "taxable_income": 1721706,
-     "cash_tax": 456252,
+     "taxable_income": 1733676,
+     "cash_tax": 459424,
      "capex": 266330,
      "change_in_working_capital": 46234,
-     "free_cash_flow": 1132297,
-     "tax_shield_on_cca": 47543,
+     "free_cash_flow": 1129125,
+     "tax_shield_on_cca": 44371,
      "tax_shield_on_book_depreciation": 26796
     },
     {
      "book_net_book_value": 1166111,
-     "tax_base_closing": 761075,
+     "tax_base_closing": 656554,
      "fiscal_year": 2028,
      "sales": 7722332,
      "ebitda": 2438934,
      "lease_payments": 422773,
-     "cca": 166691,
+     "cca": 163010,
      "book_depreciation": 112483,
-     "taxable_income": 1849471,
-     "cash_tax": 490110,
+     "taxable_income": 1853152,
+     "cash_tax": 491085,
      "capex": 282448,
      "change_in_working_capital": 42379,
-     "free_cash_flow": 1201225,
-     "tax_shield_on_cca": 44173,
+     "free_cash_flow": 1200250,
+     "tax_shield_on_cca": 43198,
      "tax_shield_on_book_depreciation": 29808
     },
     {
      "book_net_book_value": 1273837,
-     "tax_base_closing": 853630,
+     "tax_base_closing": 702580,
      "fiscal_year": 2029,
      "sales": 8111106,
      "ebitda": 2561720,
      "lease_payments": 444057,
-     "cca": 204113,
+     "cca": 185677,
      "book_depreciation": 123977,
-     "taxable_income": 1913550,
-     "cash_tax": 507091,
+     "taxable_income": 1931986,
+     "cash_tax": 511976,
      "capex": 296667,
      "change_in_working_capital": 37389,
-     "free_cash_flow": 1276516,
-     "tax_shield_on_cca": 54090,
+     "free_cash_flow": 1271631,
+     "tax_shield_on_cca": 49204,
      "tax_shield_on_book_depreciation": 32854
     },
     {
      "book_net_book_value": 1379417,
-     "tax_base_closing": 926646,
+     "tax_base_closing": 736807,
      "fiscal_year": 2030,
      "sales": 8436946,
      "ebitda": 2664630,
      "lease_payments": 461895,
-     "cca": 235569,
+     "cca": 206783,
      "book_depreciation": 135430,
-     "taxable_income": 1967165,
-     "cash_tax": 521299,
+     "taxable_income": 1995951,
+     "cash_tax": 528927,
      "capex": 308585,
      "change_in_working_capital": 31336,
-     "free_cash_flow": 1341514,
-     "tax_shield_on_cca": 62426,
+     "free_cash_flow": 1333886,
+     "tax_shield_on_cca": 54797,
      "tax_shield_on_book_depreciation": 35889
     },
     {
      "book_net_book_value": 1481003,
-     "tax_base_closing": 1003120,
+     "tax_base_closing": 774689,
      "fiscal_year": 2031,
      "sales": 8690054,
      "ebitda": 2744569,
      "lease_payments": 475752,
-     "cca": 241369,
+     "cca": 210360,
      "book_depreciation": 146655,
-     "taxable_income": 2027447,
-     "cash_tax": 537274,
+     "taxable_income": 2058456,
+     "cash_tax": 545491,
      "capex": 317843,
      "change_in_working_capital": 24342,
-     "free_cash_flow": 1389358,
-     "tax_shield_on_cca": 63963,
+     "free_cash_flow": 1381141,
+     "tax_shield_on_cca": 55745,
      "tax_shield_on_book_depreciation": 38864
     }
    ],
@@ -373,9 +373,9 @@
        "cca_class": "1",
        "rate": 0.04,
        "method": "declining",
-       "additions": 374,
-       "cca": 1843,
-       "closing_ucc": 44050,
+       "additions": 292,
+       "cca": 1838,
+       "closing_ucc": 43972,
        "first_year_factor": 1.5
       },
       {
@@ -383,9 +383,9 @@
        "cca_class": "8",
        "rate": 0.2,
        "method": "declining",
-       "additions": 87472,
-       "cca": 71276,
-       "closing_ucc": 241369,
+       "additions": 68317,
+       "cca": 65530,
+       "closing_ucc": 227960,
        "first_year_factor": 1.5
       },
       {
@@ -393,8 +393,8 @@
        "cca_class": "50",
        "rate": 0.55,
        "method": "declining",
-       "additions": 39261,
-       "cca": 54012,
+       "additions": 30663,
+       "cca": 45415,
        "closing_ucc": 12069,
        "first_year_factor": 1.8182
       },
@@ -403,9 +403,9 @@
        "cca_class": "10",
        "rate": 0.3,
        "method": "declining",
-       "additions": 5053,
-       "cca": 3336,
-       "closing_ucc": 5257,
+       "additions": 3947,
+       "cca": 2838,
+       "closing_ucc": 4648,
        "first_year_factor": 1.5
       },
       {
@@ -413,14 +413,14 @@
        "cca_class": "13",
        "rate": null,
        "method": "straight",
-       "additions": 134170,
-       "cca": 48939,
-       "closing_ucc": 342574,
-       "first_year_factor": 1.0
+       "additions": 104789,
+       "cca": 51816,
+       "closing_ucc": 310317,
+       "first_year_factor": 1.5
       }
      ],
-     "total_cca": 179407,
-     "closing_ucc_total": 645319
+     "total_cca": 167437,
+     "closing_ucc_total": 598967
     },
     {
      "fiscal_year": 2028,
@@ -431,9 +431,9 @@
        "cca_class": "1",
        "rate": 0.04,
        "method": "declining",
-       "additions": 397,
-       "cca": 1786,
-       "closing_ucc": 42661,
+       "additions": 310,
+       "cca": 1777,
+       "closing_ucc": 42505,
        "first_year_factor": 1.5
       },
       {
@@ -441,9 +441,9 @@
        "cca_class": "8",
        "rate": 0.2,
        "method": "declining",
-       "additions": 92766,
-       "cca": 76103,
-       "closing_ucc": 258031,
+       "additions": 72452,
+       "cca": 67328,
+       "closing_ucc": 233085,
        "first_year_factor": 1.5
       },
       {
@@ -451,19 +451,19 @@
        "cca_class": "50",
        "rate": 0.55,
        "method": "declining",
-       "additions": 41637,
-       "cca": 18088,
-       "closing_ucc": 35618,
-       "first_year_factor": 0.5
+       "additions": 32519,
+       "cca": 24524,
+       "closing_ucc": 20065,
+       "first_year_factor": 1.0
       },
       {
        "name": "Vehicles",
        "cca_class": "10",
        "rate": 0.3,
        "method": "declining",
-       "additions": 5359,
-       "cca": 3989,
-       "closing_ucc": 6627,
+       "additions": 4185,
+       "cca": 3278,
+       "closing_ucc": 5556,
        "first_year_factor": 1.5
       },
       {
@@ -471,14 +471,14 @@
        "cca_class": "13",
        "rate": null,
        "method": "straight",
-       "additions": 142290,
-       "cca": 66725,
-       "closing_ucc": 418138,
-       "first_year_factor": 1.0
+       "additions": 111131,
+       "cca": 66104,
+       "closing_ucc": 355344,
+       "first_year_factor": 1.5
       }
      ],
-     "total_cca": 166691,
-     "closing_ucc_total": 761075
+     "total_cca": 163010,
+     "closing_ucc_total": 656554
     },
     {
      "fiscal_year": 2029,
@@ -489,9 +489,9 @@
        "cca_class": "1",
        "rate": 0.04,
        "method": "declining",
-       "additions": 417,
-       "cca": 1731,
-       "closing_ucc": 41346,
+       "additions": 326,
+       "cca": 1720,
+       "closing_ucc": 41111,
        "first_year_factor": 1.5
       },
       {
@@ -499,9 +499,9 @@
        "cca_class": "8",
        "rate": 0.2,
        "method": "declining",
-       "additions": 97436,
-       "cca": 80837,
-       "closing_ucc": 274630,
+       "additions": 76099,
+       "cca": 69447,
+       "closing_ucc": 239737,
        "first_year_factor": 1.5
       },
       {
@@ -509,19 +509,19 @@
        "cca_class": "50",
        "rate": 0.55,
        "method": "declining",
-       "additions": 43733,
-       "cca": 31616,
-       "closing_ucc": 47734,
-       "first_year_factor": 0.5
+       "additions": 34156,
+       "cca": 29822,
+       "closing_ucc": 24399,
+       "first_year_factor": 1.0
       },
       {
        "name": "Vehicles",
        "cca_class": "10",
        "rate": 0.3,
        "method": "declining",
-       "additions": 5629,
-       "cca": 4521,
-       "closing_ucc": 7735,
+       "additions": 4396,
+       "cca": 3645,
+       "closing_ucc": 6307,
        "first_year_factor": 1.5
       },
       {
@@ -529,14 +529,14 @@
        "cca_class": "13",
        "rate": null,
        "method": "straight",
-       "additions": 149453,
-       "cca": 85407,
-       "closing_ucc": 482184,
-       "first_year_factor": 1.0
+       "additions": 116726,
+       "cca": 81044,
+       "closing_ucc": 391025,
+       "first_year_factor": 1.5
       }
      ],
-     "total_cca": 204113,
-     "closing_ucc_total": 853630
+     "total_cca": 185677,
+     "closing_ucc_total": 702580
     },
     {
      "fiscal_year": 2030,
@@ -547,9 +547,9 @@
        "cca_class": "1",
        "rate": 0.04,
        "method": "declining",
-       "additions": 434,
-       "cca": 1680,
-       "closing_ucc": 40100,
+       "additions": 339,
+       "cca": 1665,
+       "closing_ucc": 39785,
        "first_year_factor": 1.5
       },
       {
@@ -557,9 +557,9 @@
        "cca_class": "8",
        "rate": 0.2,
        "method": "declining",
-       "additions": 101350,
-       "cca": 85331,
-       "closing_ucc": 290649,
+       "additions": 79156,
+       "cca": 71694,
+       "closing_ucc": 247199,
        "first_year_factor": 1.5
       },
       {
@@ -567,19 +567,19 @@
        "cca_class": "50",
        "rate": 0.55,
        "method": "declining",
-       "additions": 45490,
-       "cca": 38764,
-       "closing_ucc": 54461,
-       "first_year_factor": 0.5
+       "additions": 35528,
+       "cca": 32960,
+       "closing_ucc": 26968,
+       "first_year_factor": 1.0
       },
       {
        "name": "Vehicles",
        "cca_class": "10",
        "rate": 0.3,
        "method": "declining",
-       "additions": 5855,
-       "cca": 4955,
-       "closing_ucc": 8634,
+       "additions": 4573,
+       "cca": 3950,
+       "closing_ucc": 6930,
        "first_year_factor": 1.5
       },
       {
@@ -587,14 +587,14 @@
        "cca_class": "13",
        "rate": null,
        "method": "straight",
-       "additions": 155457,
-       "cca": 104839,
-       "closing_ucc": 532802,
-       "first_year_factor": 1.0
+       "additions": 121415,
+       "cca": 96514,
+       "closing_ucc": 415926,
+       "first_year_factor": 1.5
       }
      ],
-     "total_cca": 235569,
-     "closing_ucc_total": 926646
+     "total_cca": 206783,
+     "closing_ucc_total": 736807
     },
     {
      "fiscal_year": 2031,
@@ -605,54 +605,54 @@
        "cca_class": "1",
        "rate": 0.04,
        "method": "declining",
-       "additions": 447,
-       "cca": 1613,
-       "closing_ucc": 38934,
-       "first_year_factor": 0.5
+       "additions": 349,
+       "cca": 1605,
+       "closing_ucc": 38528,
+       "first_year_factor": 1.0
       },
       {
        "name": "Store and warehouse equipment",
        "cca_class": "8",
        "rate": 0.2,
        "method": "declining",
-       "additions": 104391,
-       "cca": 68569,
-       "closing_ucc": 326471,
-       "first_year_factor": 0.5
+       "additions": 81531,
+       "cca": 65746,
+       "closing_ucc": 262984,
+       "first_year_factor": 1.0
       },
       {
        "name": "Computer equipment",
        "cca_class": "50",
        "rate": 0.55,
        "method": "declining",
-       "additions": 46854,
-       "cca": 42838,
-       "closing_ucc": 58477,
-       "first_year_factor": 0.5
+       "additions": 36594,
+       "cca": 34959,
+       "closing_ucc": 28603,
+       "first_year_factor": 1.0
       },
       {
        "name": "Vehicles",
        "cca_class": "10",
        "rate": 0.3,
        "method": "declining",
-       "additions": 6030,
-       "cca": 3495,
-       "closing_ucc": 11170,
-       "first_year_factor": 0.5
+       "additions": 4710,
+       "cca": 3492,
+       "closing_ucc": 8148,
+       "first_year_factor": 1.0
       },
       {
        "name": "Leasehold improvements",
        "cca_class": "13",
        "rate": null,
        "method": "straight",
-       "additions": 160121,
-       "cca": 124854,
-       "closing_ucc": 568069,
+       "additions": 125057,
+       "cca": 104558,
+       "closing_ucc": 436426,
        "first_year_factor": 1.0
       }
      ],
-     "total_cca": 241369,
-     "closing_ucc_total": 1003120
+     "total_cca": 210360,
+     "closing_ucc_total": 774689
     }
    ],
    "terminal": {
@@ -660,31 +660,31 @@
     "sales": 8950756,
     "ebitda": 2826906,
     "capex": 181405,
-    "allowance": 164438,
-    "cash_tax": 575697,
-    "free_cash_flow": 1554707,
+    "allowance": 127530,
+    "cash_tax": 585478,
+    "free_cash_flow": 1544926,
     "growth": 3.0,
     "capex_intensity": 2.0267,
-    "settled_allowance_over_capex": 90.6471,
+    "settled_allowance_over_capex": 70.3012,
     "converged_over_years": 30,
-    "value": 60806641
+    "value": 60424104
    },
-   "present_value_of_forecast": 5376868,
-   "present_value_of_terminal": 46400199,
-   "terminal_share_of_enterprise_value": 89.6153,
-   "enterprise_value": 51777067,
+   "present_value_of_forecast": 5356420,
+   "present_value_of_terminal": 46108293,
+   "terminal_share_of_enterprise_value": 89.5921,
+   "enterprise_value": 51464713,
    "wacc": 5.5568,
    "note": "The fiscal 2026 programme is buying new stores. Once it stops, capital spending falls to what replaces the existing base plus what the terminal growth rate itself requires, and the growth it bought is real.",
    "growth_capex_share": 59.3488,
    "non_operating_assets": 1930293,
    "borrowings": 2625121,
-   "equity_value": 51082239,
-   "value_per_share": 187.16,
+   "equity_value": 50769885,
+   "value_per_share": 186.02,
    "equity_value_on_book_depreciation": 50596144,
    "value_per_share_on_book_depreciation": 185.38,
    "enterprise_value_on_book_depreciation": 51290972,
-   "cca_versus_book_per_share": 1.78,
-   "present_value_of_cca_shield": 229766,
+   "cca_versus_book_per_share": 0.64,
+   "present_value_of_cca_shield": 209316,
    "present_value_of_book_shield": 138636
   },
   {
@@ -692,87 +692,87 @@
    "lines": [
     {
      "book_net_book_value": 1057609,
-     "tax_base_closing": 644979,
+     "tax_base_closing": 598714,
      "fiscal_year": 2027,
      "sales": 7268071,
      "ebitda": 2295465,
      "lease_payments": 397903,
-     "cca": 179249,
+     "cca": 167301,
      "book_depreciation": 101119,
-     "taxable_income": 1718313,
-     "cash_tax": 455353,
+     "taxable_income": 1730261,
+     "cash_tax": 458519,
      "capex": 265833,
      "change_in_working_capital": 44926,
-     "free_cash_flow": 1131451,
-     "tax_shield_on_cca": 47501,
+     "free_cash_flow": 1128284,
+     "tax_shield_on_cca": 44335,
      "tax_shield_on_book_depreciation": 26796
     },
     {
      "book_net_book_value": 1164522,
-     "tax_base_closing": 759536,
+     "tax_base_closing": 655453,
      "fiscal_year": 2028,
      "sales": 7678835,
      "ebitda": 2425196,
      "lease_payments": 420391,
-     "cca": 166301,
+     "cca": 162615,
      "book_depreciation": 112442,
-     "taxable_income": 1838504,
-     "cash_tax": 487204,
+     "taxable_income": 1842190,
+     "cash_tax": 488180,
      "capex": 280857,
      "change_in_working_capital": 39504,
-     "free_cash_flow": 1197241,
-     "tax_shield_on_cca": 44070,
+     "free_cash_flow": 1196264,
+     "tax_shield_on_cca": 43093,
      "tax_shield_on_book_depreciation": 29797
     },
     {
      "book_net_book_value": 1269795,
-     "tax_base_closing": 849764,
+     "tax_base_closing": 699823,
      "fiscal_year": 2029,
      "sales": 8019346,
      "ebitda": 2532740,
      "lease_payments": 439033,
-     "cca": 203083,
+     "cca": 184712,
      "book_depreciation": 123808,
-     "taxable_income": 1890624,
-     "cash_tax": 501015,
+     "taxable_income": 1908995,
+     "cash_tax": 505884,
      "capex": 293311,
      "change_in_working_capital": 32747,
-     "free_cash_flow": 1266633,
-     "tax_shield_on_cca": 53817,
+     "free_cash_flow": 1261764,
+     "tax_shield_on_cca": 48949,
      "tax_shield_on_book_depreciation": 32809
     },
     {
      "book_net_book_value": 1371246,
-     "tax_base_closing": 918997,
+     "tax_base_closing": 731354,
      "fiscal_year": 2030,
      "sales": 8277345,
      "ebitda": 2614223,
      "lease_payments": 453158,
-     "cca": 233514,
+     "cca": 204921,
      "book_depreciation": 135001,
-     "taxable_income": 1927551,
-     "cash_tax": 510801,
+     "taxable_income": 1956144,
+     "cash_tax": 518378,
      "capex": 302748,
      "change_in_working_capital": 24812,
-     "free_cash_flow": 1322705,
-     "tax_shield_on_cca": 61881,
+     "free_cash_flow": 1315127,
+     "tax_shield_on_cca": 54304,
      "tax_shield_on_book_depreciation": 35775
     },
     {
      "book_net_book_value": 1466640,
-     "tax_base_closing": 989330,
+     "tax_base_closing": 764844,
      "fiscal_year": 2031,
      "sales": 8442892,
      "ebitda": 2666508,
      "lease_payments": 462221,
-     "cca": 238470,
+     "cca": 207690,
      "book_depreciation": 145787,
-     "taxable_income": 1965817,
-     "cash_tax": 520941,
+     "taxable_income": 1996597,
+     "cash_tax": 529098,
      "capex": 308803,
      "change_in_working_capital": 15921,
-     "free_cash_flow": 1358622,
-     "tax_shield_on_cca": 63195,
+     "free_cash_flow": 1350465,
+     "tax_shield_on_cca": 55038,
      "tax_shield_on_book_depreciation": 38633
     }
    ],
@@ -786,9 +786,9 @@
        "cca_class": "1",
        "rate": 0.04,
        "method": "declining",
-       "additions": 374,
-       "cca": 1843,
-       "closing_ucc": 44049,
+       "additions": 292,
+       "cca": 1838,
+       "closing_ucc": 43972,
        "first_year_factor": 1.5
       },
       {
@@ -796,9 +796,9 @@
        "cca_class": "8",
        "rate": 0.2,
        "method": "declining",
-       "additions": 87309,
-       "cca": 71227,
-       "closing_ucc": 241254,
+       "additions": 68190,
+       "cca": 65492,
+       "closing_ucc": 227871,
        "first_year_factor": 1.5
       },
       {
@@ -806,8 +806,8 @@
        "cca_class": "50",
        "rate": 0.55,
        "method": "declining",
-       "additions": 39188,
-       "cca": 53939,
+       "additions": 30606,
+       "cca": 45358,
        "closing_ucc": 12069,
        "first_year_factor": 1.8182
       },
@@ -816,9 +816,9 @@
        "cca_class": "10",
        "rate": 0.3,
        "method": "declining",
-       "additions": 5044,
-       "cca": 3331,
-       "closing_ucc": 5252,
+       "additions": 3939,
+       "cca": 2834,
+       "closing_ucc": 4644,
        "first_year_factor": 1.5
       },
       {
@@ -826,14 +826,14 @@
        "cca_class": "13",
        "rate": null,
        "method": "straight",
-       "additions": 133919,
-       "cca": 48908,
-       "closing_ucc": 342355,
-       "first_year_factor": 1.0
+       "additions": 104594,
+       "cca": 51779,
+       "closing_ucc": 310158,
+       "first_year_factor": 1.5
       }
      ],
-     "total_cca": 179249,
-     "closing_ucc_total": 644979
+     "total_cca": 167301,
+     "closing_ucc_total": 598714
     },
     {
      "fiscal_year": 2028,
@@ -844,9 +844,9 @@
        "cca_class": "1",
        "rate": 0.04,
        "method": "declining",
-       "additions": 395,
-       "cca": 1786,
-       "closing_ucc": 42658,
+       "additions": 308,
+       "cca": 1777,
+       "closing_ucc": 42503,
        "first_year_factor": 1.5
       },
       {
@@ -854,9 +854,9 @@
        "cca_class": "8",
        "rate": 0.2,
        "method": "declining",
-       "additions": 92243,
-       "cca": 75924,
-       "closing_ucc": 257574,
+       "additions": 72044,
+       "cca": 67187,
+       "closing_ucc": 232727,
        "first_year_factor": 1.5
       },
       {
@@ -864,19 +864,19 @@
        "cca_class": "50",
        "rate": 0.55,
        "method": "declining",
-       "additions": 41402,
-       "cca": 18024,
-       "closing_ucc": 35448,
-       "first_year_factor": 0.5
+       "additions": 32336,
+       "cca": 24423,
+       "closing_ucc": 19982,
+       "first_year_factor": 1.0
       },
       {
        "name": "Vehicles",
        "cca_class": "10",
        "rate": 0.3,
        "method": "declining",
-       "additions": 5329,
-       "cca": 3973,
-       "closing_ucc": 6607,
+       "additions": 4162,
+       "cca": 3266,
+       "closing_ucc": 5540,
        "first_year_factor": 1.5
       },
       {
@@ -884,14 +884,14 @@
        "cca_class": "13",
        "rate": null,
        "method": "straight",
-       "additions": 141488,
-       "cca": 66594,
-       "closing_ucc": 417249,
-       "first_year_factor": 1.0
+       "additions": 110505,
+       "cca": 65962,
+       "closing_ucc": 354701,
+       "first_year_factor": 1.5
       }
      ],
-     "total_cca": 166301,
-     "closing_ucc_total": 759536
+     "total_cca": 162615,
+     "closing_ucc_total": 655453
     },
     {
      "fiscal_year": 2029,
@@ -902,9 +902,9 @@
        "cca_class": "1",
        "rate": 0.04,
        "method": "declining",
-       "additions": 412,
-       "cca": 1731,
-       "closing_ucc": 41339,
+       "additions": 322,
+       "cca": 1719,
+       "closing_ucc": 41105,
        "first_year_factor": 1.5
       },
       {
@@ -912,9 +912,9 @@
        "cca_class": "8",
        "rate": 0.2,
        "method": "declining",
-       "additions": 96334,
-       "cca": 80415,
-       "closing_ucc": 273493,
+       "additions": 75238,
+       "cca": 69117,
+       "closing_ucc": 238849,
        "first_year_factor": 1.5
       },
       {
@@ -922,19 +922,19 @@
        "cca_class": "50",
        "rate": 0.55,
        "method": "declining",
-       "additions": 43238,
-       "cca": 31387,
-       "closing_ucc": 47299,
-       "first_year_factor": 0.5
+       "additions": 33770,
+       "cca": 29564,
+       "closing_ucc": 24189,
+       "first_year_factor": 1.0
       },
       {
        "name": "Vehicles",
        "cca_class": "10",
        "rate": 0.3,
        "method": "declining",
-       "additions": 5565,
-       "cca": 4486,
-       "closing_ucc": 7686,
+       "additions": 4346,
+       "cca": 3618,
+       "closing_ucc": 6268,
        "first_year_factor": 1.5
       },
       {
@@ -942,14 +942,14 @@
        "cca_class": "13",
        "rate": null,
        "method": "straight",
-       "additions": 147762,
-       "cca": 85064,
-       "closing_ucc": 479947,
-       "first_year_factor": 1.0
+       "additions": 115405,
+       "cca": 80694,
+       "closing_ucc": 389412,
+       "first_year_factor": 1.5
       }
      ],
-     "total_cca": 203083,
-     "closing_ucc_total": 849764
+     "total_cca": 184712,
+     "closing_ucc_total": 699823
     },
     {
      "fiscal_year": 2030,
@@ -960,9 +960,9 @@
        "cca_class": "1",
        "rate": 0.04,
        "method": "declining",
-       "additions": 425,
-       "cca": 1679,
-       "closing_ucc": 40085,
+       "additions": 332,
+       "cca": 1664,
+       "closing_ucc": 39773,
        "first_year_factor": 1.5
       },
       {
@@ -970,9 +970,9 @@
        "cca_class": "8",
        "rate": 0.2,
        "method": "declining",
-       "additions": 99433,
-       "cca": 84528,
-       "closing_ucc": 288397,
+       "additions": 77659,
+       "cca": 71067,
+       "closing_ucc": 245440,
        "first_year_factor": 1.5
       },
       {
@@ -980,19 +980,19 @@
        "cca_class": "50",
        "rate": 0.55,
        "method": "declining",
-       "additions": 44629,
-       "cca": 38288,
-       "closing_ucc": 53641,
-       "first_year_factor": 0.5
+       "additions": 34856,
+       "cca": 32475,
+       "closing_ucc": 26570,
+       "first_year_factor": 1.0
       },
       {
        "name": "Vehicles",
        "cca_class": "10",
        "rate": 0.3,
        "method": "declining",
-       "additions": 5744,
-       "cca": 4890,
-       "closing_ucc": 8539,
+       "additions": 4486,
+       "cca": 3899,
+       "closing_ucc": 6855,
        "first_year_factor": 1.5
       },
       {
@@ -1000,14 +1000,14 @@
        "cca_class": "13",
        "rate": null,
        "method": "straight",
-       "additions": 152516,
-       "cca": 104129,
-       "closing_ucc": 528335,
-       "first_year_factor": 1.0
+       "additions": 119118,
+       "cca": 95815,
+       "closing_ucc": 412715,
+       "first_year_factor": 1.5
       }
      ],
-     "total_cca": 233514,
-     "closing_ucc_total": 918997
+     "total_cca": 204921,
+     "closing_ucc_total": 731354
     },
     {
      "fiscal_year": 2031,
@@ -1018,54 +1018,54 @@
        "cca_class": "1",
        "rate": 0.04,
        "method": "declining",
-       "additions": 434,
-       "cca": 1612,
-       "closing_ucc": 38907,
-       "first_year_factor": 0.5
+       "additions": 339,
+       "cca": 1604,
+       "closing_ucc": 38508,
+       "first_year_factor": 1.0
       },
       {
        "name": "Store and warehouse equipment",
        "cca_class": "8",
        "rate": 0.2,
        "method": "declining",
-       "additions": 101422,
-       "cca": 67822,
-       "closing_ucc": 321997,
-       "first_year_factor": 0.5
+       "additions": 79212,
+       "cca": 64930,
+       "closing_ucc": 259722,
+       "first_year_factor": 1.0
       },
       {
        "name": "Computer equipment",
        "cca_class": "50",
        "rate": 0.55,
        "method": "declining",
-       "additions": 45522,
-       "cca": 42021,
-       "closing_ucc": 57142,
-       "first_year_factor": 0.5
+       "additions": 35553,
+       "cca": 34168,
+       "closing_ucc": 27956,
+       "first_year_factor": 1.0
       },
       {
        "name": "Vehicles",
        "cca_class": "10",
        "rate": 0.3,
        "method": "declining",
-       "additions": 5859,
-       "cca": 3441,
-       "closing_ucc": 10957,
-       "first_year_factor": 0.5
+       "additions": 4576,
+       "cca": 3429,
+       "closing_ucc": 8002,
+       "first_year_factor": 1.0
       },
       {
        "name": "Leasehold improvements",
        "cca_class": "13",
        "rate": null,
        "method": "straight",
-       "additions": 155566,
-       "cca": 123574,
-       "closing_ucc": 560327,
+       "additions": 121500,
+       "cca": 103558,
+       "closing_ucc": 430657,
        "first_year_factor": 1.0
       }
      ],
-     "total_cca": 238470,
-     "closing_ucc_total": 989330
+     "total_cca": 207690,
+     "closing_ucc_total": 764844
     }
    ],
    "terminal": {
@@ -1073,31 +1073,31 @@
     "sales": 8611750,
     "ebitda": 2719838,
     "capex": 345973,
-    "allowance": 323556,
-    "cash_tax": 510076,
-    "free_cash_flow": 1376084,
+    "allowance": 251507,
+    "cash_tax": 529169,
+    "free_cash_flow": 1356991,
     "growth": 2.0,
     "capex_intensity": 4.0175,
-    "settled_allowance_over_capex": 93.5206,
+    "settled_allowance_over_capex": 72.6955,
     "converged_over_years": 30,
-    "value": 38688771
+    "value": 38151968
    },
-   "present_value_of_forecast": 5325484,
-   "present_value_of_terminal": 29522543,
-   "terminal_share_of_enterprise_value": 84.718,
-   "enterprise_value": 34848026,
+   "present_value_of_forecast": 5305139,
+   "present_value_of_terminal": 29112921,
+   "terminal_share_of_enterprise_value": 84.5862,
+   "enterprise_value": 34418059,
    "wacc": 5.5568,
    "note": "The fiscal 2026 programme is what it costs to keep the existing stores trading. There is no separable growth capital, so the spending never falls and the growth it can support is lower.",
    "growth_capex_share": 0.0,
    "non_operating_assets": 1930293,
    "borrowings": 2625121,
-   "equity_value": 34153198,
-   "value_per_share": 125.14,
+   "equity_value": 33723231,
+   "value_per_share": 123.56,
    "equity_value_on_book_depreciation": 33534630,
    "value_per_share_on_book_depreciation": 122.87,
    "enterprise_value_on_book_depreciation": 34229458,
-   "cca_versus_book_per_share": 2.27,
-   "present_value_of_cca_shield": 228377,
+   "cca_versus_book_per_share": 0.69,
+   "present_value_of_cca_shield": 208034,
    "present_value_of_book_shield": 138319
   }
  ],
@@ -1105,32 +1105,32 @@
   "what": "The reconstructed opening tax base is run over fiscal 2026 and asked to reproduce the current tax expense the issuer disclosed.",
   "prior_year_opening_ucc": 452759,
   "additions": 194276,
-  "modelled_cca": 136286,
-  "modelled_taxable_income": 1555863,
-  "modelled_current_tax": 412304,
+  "modelled_cca": 142403,
+  "modelled_taxable_income": 1549746,
+  "modelled_current_tax": 410683,
   "disclosed_current_tax_expense": 463583,
   "less_pillar_two_top_up": 27229,
   "disclosed_current_tax_on_the_canadian_base": 436354,
-  "difference": -24050,
-  "difference_percent": -5.5117
+  "difference": -25671,
+  "difference_percent": -5.8831
  },
  "reverse": [
   {
    "anchor": "Expansion reading",
    "market_equity_value": 50082542,
-   "implied_wacc": 5.6065,
+   "implied_wacc": 5.591,
    "declared_wacc": 5.5568,
-   "implied_cost_of_equity": 5.7783,
-   "implied_terminal_growth_at_declared_wacc": 2.9472,
+   "implied_cost_of_equity": 5.7619,
+   "implied_terminal_growth_at_declared_wacc": 2.9637,
    "declared_terminal_growth": 3.0
   },
   {
    "anchor": "Maintenance reading",
    "market_equity_value": 50082542,
-   "implied_wacc": 4.4451,
+   "implied_wacc": 4.4139,
    "declared_wacc": 5.5568,
-   "implied_cost_of_equity": 4.556,
-   "implied_terminal_growth_at_declared_wacc": 3.182,
+   "implied_cost_of_equity": 4.5231,
+   "implied_terminal_growth_at_declared_wacc": 3.2157,
    "declared_terminal_growth": 2.0
   }
  ],
@@ -1242,719 +1242,1053 @@
   "rows": [
    {
     "g": 0,
-    "high": 171.01,
+    "high": 168.72,
     "high_book": 167.62,
-    "low": 125.14,
+    "low": 123.56,
     "low_book": 122.87
    },
    {
     "g": 1,
-    "high": 171.28,
+    "high": 169.01,
     "high_book": 167.92,
-    "low": 125.32,
+    "low": 123.76,
     "low_book": 123.07
    },
    {
     "g": 2,
-    "high": 171.56,
+    "high": 169.31,
     "high_book": 168.22,
-    "low": 125.51,
+    "low": 123.96,
     "low_book": 123.28
    },
    {
     "g": 3,
-    "high": 171.83,
+    "high": 169.6,
     "high_book": 168.52,
-    "low": 125.69,
+    "low": 124.16,
     "low_book": 123.48
    },
    {
     "g": 4,
-    "high": 172.1,
+    "high": 169.89,
     "high_book": 168.82,
-    "low": 125.88,
+    "low": 124.36,
     "low_book": 123.69
    },
    {
     "g": 5,
-    "high": 172.37,
+    "high": 170.18,
     "high_book": 169.11,
-    "low": 126.07,
+    "low": 124.56,
     "low_book": 123.89
    },
    {
     "g": 6,
-    "high": 172.65,
+    "high": 170.47,
     "high_book": 169.41,
-    "low": 126.25,
+    "low": 124.76,
     "low_book": 124.1
    },
    {
     "g": 7,
-    "high": 172.92,
+    "high": 170.76,
     "high_book": 169.71,
-    "low": 126.44,
+    "low": 124.96,
     "low_book": 124.3
    },
    {
     "g": 8,
-    "high": 173.19,
+    "high": 171.05,
     "high_book": 170.01,
-    "low": 126.63,
+    "low": 125.16,
     "low_book": 124.5
    },
    {
     "g": 9,
-    "high": 173.46,
+    "high": 171.35,
     "high_book": 170.31,
-    "low": 126.81,
+    "low": 125.36,
     "low_book": 124.71
    },
    {
     "g": 10,
-    "high": 173.73,
+    "high": 171.64,
     "high_book": 170.61,
-    "low": 127.0,
+    "low": 125.56,
     "low_book": 124.91
    },
    {
     "g": 11,
-    "high": 174.01,
+    "high": 171.93,
     "high_book": 170.91,
-    "low": 127.18,
+    "low": 125.76,
     "low_book": 125.12
    },
    {
     "g": 12,
-    "high": 174.28,
+    "high": 172.22,
     "high_book": 171.21,
-    "low": 127.37,
+    "low": 125.96,
     "low_book": 125.32
    },
    {
     "g": 13,
-    "high": 174.55,
+    "high": 172.51,
     "high_book": 171.51,
-    "low": 127.56,
+    "low": 126.16,
     "low_book": 125.53
    },
    {
     "g": 14,
-    "high": 174.82,
+    "high": 172.8,
     "high_book": 171.81,
-    "low": 127.74,
+    "low": 126.36,
     "low_book": 125.73
    },
    {
     "g": 15,
-    "high": 175.09,
+    "high": 173.09,
     "high_book": 172.11,
-    "low": 127.93,
+    "low": 126.56,
     "low_book": 125.94
    },
    {
     "g": 16,
-    "high": 175.37,
+    "high": 173.39,
     "high_book": 172.41,
-    "low": 128.12,
+    "low": 126.76,
     "low_book": 126.14
    },
    {
     "g": 17,
-    "high": 175.64,
+    "high": 173.68,
     "high_book": 172.71,
-    "low": 128.3,
+    "low": 126.96,
     "low_book": 126.34
    },
    {
     "g": 18,
-    "high": 175.91,
+    "high": 173.97,
     "high_book": 173.01,
-    "low": 128.49,
+    "low": 127.16,
     "low_book": 126.55
    },
    {
     "g": 19,
-    "high": 176.18,
+    "high": 174.26,
     "high_book": 173.3,
-    "low": 128.68,
+    "low": 127.36,
     "low_book": 126.75
    },
    {
     "g": 20,
-    "high": 176.46,
+    "high": 174.55,
     "high_book": 173.6,
-    "low": 128.86,
+    "low": 127.56,
     "low_book": 126.96
    },
    {
     "g": 21,
-    "high": 176.73,
+    "high": 174.84,
     "high_book": 173.9,
-    "low": 129.05,
+    "low": 127.76,
     "low_book": 127.16
    },
    {
     "g": 22,
-    "high": 177.0,
+    "high": 175.13,
     "high_book": 174.2,
-    "low": 129.23,
+    "low": 127.96,
     "low_book": 127.37
    },
    {
     "g": 23,
-    "high": 177.27,
+    "high": 175.43,
     "high_book": 174.5,
-    "low": 129.42,
+    "low": 128.16,
     "low_book": 127.57
    },
    {
     "g": 24,
-    "high": 177.54,
+    "high": 175.72,
     "high_book": 174.8,
-    "low": 129.61,
+    "low": 128.36,
     "low_book": 127.78
    },
    {
     "g": 25,
-    "high": 177.82,
+    "high": 176.01,
     "high_book": 175.1,
-    "low": 129.79,
+    "low": 128.56,
     "low_book": 127.98
    },
    {
     "g": 26,
-    "high": 178.09,
+    "high": 176.3,
     "high_book": 175.4,
-    "low": 129.98,
+    "low": 128.76,
     "low_book": 128.18
    },
    {
     "g": 27,
-    "high": 178.36,
+    "high": 176.59,
     "high_book": 175.7,
-    "low": 130.17,
+    "low": 128.96,
     "low_book": 128.39
    },
    {
     "g": 28,
-    "high": 178.63,
+    "high": 176.88,
     "high_book": 176.0,
-    "low": 130.35,
+    "low": 129.16,
     "low_book": 128.59
    },
    {
     "g": 29,
-    "high": 178.9,
+    "high": 177.17,
     "high_book": 176.3,
-    "low": 130.54,
+    "low": 129.36,
     "low_book": 128.8
    },
    {
     "g": 30,
-    "high": 179.18,
+    "high": 177.47,
     "high_book": 176.6,
-    "low": 130.72,
+    "low": 129.56,
     "low_book": 129.0
    },
    {
     "g": 31,
-    "high": 179.45,
+    "high": 177.76,
     "high_book": 176.9,
-    "low": 130.91,
+    "low": 129.76,
     "low_book": 129.21
    },
    {
     "g": 32,
-    "high": 179.72,
+    "high": 178.05,
     "high_book": 177.2,
-    "low": 131.1,
+    "low": 129.96,
     "low_book": 129.41
    },
    {
     "g": 33,
-    "high": 179.99,
+    "high": 178.34,
     "high_book": 177.5,
-    "low": 131.28,
+    "low": 130.16,
     "low_book": 129.62
    },
    {
     "g": 34,
-    "high": 180.26,
+    "high": 178.63,
     "high_book": 177.79,
-    "low": 131.47,
+    "low": 130.36,
     "low_book": 129.82
    },
    {
     "g": 35,
-    "high": 180.54,
+    "high": 178.92,
     "high_book": 178.09,
-    "low": 131.66,
+    "low": 130.56,
     "low_book": 130.02
    },
    {
     "g": 36,
-    "high": 180.81,
+    "high": 179.21,
     "high_book": 178.39,
-    "low": 131.84,
+    "low": 130.76,
     "low_book": 130.23
    },
    {
     "g": 37,
-    "high": 181.08,
+    "high": 179.51,
     "high_book": 178.69,
-    "low": 132.03,
+    "low": 130.96,
     "low_book": 130.43
    },
    {
     "g": 38,
-    "high": 181.35,
+    "high": 179.8,
     "high_book": 178.99,
-    "low": 132.21,
+    "low": 131.16,
     "low_book": 130.64
    },
    {
     "g": 39,
-    "high": 181.63,
+    "high": 180.09,
     "high_book": 179.29,
-    "low": 132.4,
+    "low": 131.36,
     "low_book": 130.84
    },
    {
     "g": 40,
-    "high": 181.9,
+    "high": 180.38,
     "high_book": 179.59,
-    "low": 132.59,
+    "low": 131.56,
     "low_book": 131.05
    },
    {
     "g": 41,
-    "high": 182.17,
+    "high": 180.67,
     "high_book": 179.89,
-    "low": 132.77,
+    "low": 131.76,
     "low_book": 131.25
    },
    {
     "g": 42,
-    "high": 182.44,
+    "high": 180.96,
     "high_book": 180.19,
-    "low": 132.96,
+    "low": 131.96,
     "low_book": 131.46
    },
    {
     "g": 43,
-    "high": 182.71,
+    "high": 181.25,
     "high_book": 180.49,
-    "low": 133.15,
+    "low": 132.16,
     "low_book": 131.66
    },
    {
     "g": 44,
-    "high": 182.99,
+    "high": 181.55,
     "high_book": 180.79,
-    "low": 133.33,
+    "low": 132.36,
     "low_book": 131.86
    },
    {
     "g": 45,
-    "high": 183.26,
+    "high": 181.84,
     "high_book": 181.09,
-    "low": 133.52,
+    "low": 132.56,
     "low_book": 132.07
    },
    {
     "g": 46,
-    "high": 183.53,
+    "high": 182.13,
     "high_book": 181.39,
-    "low": 133.71,
+    "low": 132.76,
     "low_book": 132.27
    },
    {
     "g": 47,
-    "high": 183.8,
+    "high": 182.42,
     "high_book": 181.69,
-    "low": 133.89,
+    "low": 132.96,
     "low_book": 132.48
    },
    {
     "g": 48,
-    "high": 184.07,
+    "high": 182.71,
     "high_book": 181.99,
-    "low": 134.08,
+    "low": 133.16,
     "low_book": 132.68
    },
    {
     "g": 49,
-    "high": 184.35,
+    "high": 183.0,
     "high_book": 182.28,
-    "low": 134.26,
+    "low": 133.36,
     "low_book": 132.89
    },
    {
     "g": 50,
-    "high": 184.62,
+    "high": 183.29,
     "high_book": 182.58,
-    "low": 134.45,
+    "low": 133.56,
     "low_book": 133.09
    },
    {
     "g": 51,
-    "high": 184.89,
+    "high": 183.59,
     "high_book": 182.88,
-    "low": 134.64,
+    "low": 133.76,
     "low_book": 133.3
    },
    {
     "g": 52,
-    "high": 185.16,
+    "high": 183.88,
     "high_book": 183.18,
-    "low": 134.82,
+    "low": 133.96,
     "low_book": 133.5
    },
    {
     "g": 53,
-    "high": 185.44,
+    "high": 184.17,
     "high_book": 183.48,
-    "low": 135.01,
+    "low": 134.16,
     "low_book": 133.7
    },
    {
     "g": 54,
-    "high": 185.71,
+    "high": 184.46,
     "high_book": 183.78,
-    "low": 135.2,
+    "low": 134.36,
     "low_book": 133.91
    },
    {
     "g": 55,
-    "high": 185.98,
+    "high": 184.75,
     "high_book": 184.08,
-    "low": 135.38,
+    "low": 134.56,
     "low_book": 134.11
    },
    {
     "g": 56,
-    "high": 186.25,
+    "high": 185.04,
     "high_book": 184.38,
-    "low": 135.57,
+    "low": 134.76,
     "low_book": 134.32
    },
    {
     "g": 57,
-    "high": 186.52,
+    "high": 185.33,
     "high_book": 184.68,
-    "low": 135.75,
+    "low": 134.96,
     "low_book": 134.52
    },
    {
     "g": 58,
-    "high": 186.8,
+    "high": 185.63,
     "high_book": 184.98,
-    "low": 135.94,
+    "low": 135.16,
     "low_book": 134.73
    },
    {
     "g": 59,
-    "high": 187.07,
+    "high": 185.92,
     "high_book": 185.28,
-    "low": 136.13,
+    "low": 135.36,
     "low_book": 134.93
    },
    {
     "g": 60,
-    "high": 187.34,
+    "high": 186.21,
     "high_book": 185.58,
-    "low": 136.31,
+    "low": 135.56,
     "low_book": 135.14
    },
    {
     "g": 61,
-    "high": 187.61,
+    "high": 186.5,
     "high_book": 185.88,
-    "low": 136.5,
+    "low": 135.76,
     "low_book": 135.34
    },
    {
     "g": 62,
-    "high": 187.88,
+    "high": 186.79,
     "high_book": 186.18,
-    "low": 136.69,
+    "low": 135.96,
     "low_book": 135.54
    },
    {
     "g": 63,
-    "high": 188.16,
+    "high": 187.08,
     "high_book": 186.47,
-    "low": 136.87,
+    "low": 136.16,
     "low_book": 135.75
    },
    {
     "g": 64,
-    "high": 188.43,
+    "high": 187.37,
     "high_book": 186.77,
-    "low": 137.06,
+    "low": 136.36,
     "low_book": 135.95
    },
    {
     "g": 65,
-    "high": 188.7,
+    "high": 187.67,
     "high_book": 187.07,
-    "low": 137.24,
+    "low": 136.56,
     "low_book": 136.16
    },
    {
     "g": 66,
-    "high": 188.97,
+    "high": 187.96,
     "high_book": 187.37,
-    "low": 137.43,
+    "low": 136.76,
     "low_book": 136.36
    },
    {
     "g": 67,
-    "high": 189.24,
+    "high": 188.25,
     "high_book": 187.67,
-    "low": 137.62,
+    "low": 136.96,
     "low_book": 136.57
    },
    {
     "g": 68,
-    "high": 189.52,
+    "high": 188.54,
     "high_book": 187.97,
-    "low": 137.8,
+    "low": 137.16,
     "low_book": 136.77
    },
    {
     "g": 69,
-    "high": 189.79,
+    "high": 188.83,
     "high_book": 188.27,
-    "low": 137.99,
+    "low": 137.36,
     "low_book": 136.98
    },
    {
     "g": 70,
-    "high": 190.06,
+    "high": 189.12,
     "high_book": 188.57,
-    "low": 138.18,
+    "low": 137.56,
     "low_book": 137.18
    },
    {
     "g": 71,
-    "high": 190.33,
+    "high": 189.41,
     "high_book": 188.87,
-    "low": 138.36,
+    "low": 137.76,
     "low_book": 137.38
    },
    {
     "g": 72,
-    "high": 190.61,
+    "high": 189.71,
     "high_book": 189.17,
-    "low": 138.55,
+    "low": 137.96,
     "low_book": 137.59
    },
    {
     "g": 73,
-    "high": 190.88,
+    "high": 190.0,
     "high_book": 189.47,
-    "low": 138.74,
+    "low": 138.16,
     "low_book": 137.79
    },
    {
     "g": 74,
-    "high": 191.15,
+    "high": 190.29,
     "high_book": 189.77,
-    "low": 138.92,
+    "low": 138.36,
     "low_book": 138.0
    },
    {
     "g": 75,
-    "high": 191.42,
+    "high": 190.58,
     "high_book": 190.07,
-    "low": 139.11,
+    "low": 138.56,
     "low_book": 138.2
    },
    {
     "g": 76,
-    "high": 191.69,
+    "high": 190.87,
     "high_book": 190.37,
-    "low": 139.29,
+    "low": 138.76,
     "low_book": 138.41
    },
    {
     "g": 77,
-    "high": 191.97,
+    "high": 191.16,
     "high_book": 190.67,
-    "low": 139.48,
+    "low": 138.96,
     "low_book": 138.61
    },
    {
     "g": 78,
-    "high": 192.24,
+    "high": 191.45,
     "high_book": 190.96,
-    "low": 139.67,
+    "low": 139.16,
     "low_book": 138.82
    },
    {
     "g": 79,
-    "high": 192.51,
+    "high": 191.75,
     "high_book": 191.26,
-    "low": 139.85,
+    "low": 139.36,
     "low_book": 139.02
    },
    {
     "g": 80,
-    "high": 192.78,
+    "high": 192.04,
     "high_book": 191.56,
-    "low": 140.04,
+    "low": 139.56,
     "low_book": 139.22
    },
    {
     "g": 81,
-    "high": 193.05,
+    "high": 192.33,
     "high_book": 191.86,
-    "low": 140.23,
+    "low": 139.76,
     "low_book": 139.43
    },
    {
     "g": 82,
-    "high": 193.33,
+    "high": 192.62,
     "high_book": 192.16,
-    "low": 140.41,
+    "low": 139.96,
     "low_book": 139.63
    },
    {
     "g": 83,
-    "high": 193.6,
+    "high": 192.91,
     "high_book": 192.46,
-    "low": 140.6,
+    "low": 140.16,
     "low_book": 139.84
    },
    {
     "g": 84,
-    "high": 193.87,
+    "high": 193.2,
     "high_book": 192.76,
-    "low": 140.78,
+    "low": 140.36,
     "low_book": 140.04
    },
    {
     "g": 85,
-    "high": 194.14,
+    "high": 193.49,
     "high_book": 193.06,
-    "low": 140.97,
+    "low": 140.56,
     "low_book": 140.25
    },
    {
     "g": 86,
-    "high": 194.42,
+    "high": 193.79,
     "high_book": 193.36,
-    "low": 141.16,
+    "low": 140.76,
     "low_book": 140.45
    },
    {
     "g": 87,
-    "high": 194.69,
+    "high": 194.08,
     "high_book": 193.66,
-    "low": 141.34,
+    "low": 140.96,
     "low_book": 140.65
    },
    {
     "g": 88,
-    "high": 194.96,
+    "high": 194.37,
     "high_book": 193.96,
-    "low": 141.53,
+    "low": 141.16,
     "low_book": 140.86
    },
    {
     "g": 89,
-    "high": 195.23,
+    "high": 194.66,
     "high_book": 194.26,
-    "low": 141.72,
+    "low": 141.36,
     "low_book": 141.06
    },
    {
     "g": 90,
-    "high": 195.5,
+    "high": 194.95,
     "high_book": 194.56,
-    "low": 141.9,
+    "low": 141.56,
     "low_book": 141.27
    },
    {
     "g": 91,
-    "high": 195.78,
+    "high": 195.24,
     "high_book": 194.86,
-    "low": 142.09,
+    "low": 141.76,
     "low_book": 141.47
    },
    {
     "g": 92,
-    "high": 196.05,
+    "high": 195.53,
     "high_book": 195.15,
-    "low": 142.27,
+    "low": 141.96,
     "low_book": 141.68
    },
    {
     "g": 93,
-    "high": 196.32,
+    "high": 195.83,
     "high_book": 195.45,
-    "low": 142.46,
+    "low": 142.16,
     "low_book": 141.88
    },
    {
     "g": 94,
-    "high": 196.59,
+    "high": 196.12,
     "high_book": 195.75,
-    "low": 142.65,
+    "low": 142.36,
     "low_book": 142.09
    },
    {
     "g": 95,
-    "high": 196.86,
+    "high": 196.41,
     "high_book": 196.05,
-    "low": 142.83,
+    "low": 142.56,
     "low_book": 142.29
    },
    {
     "g": 96,
-    "high": 197.14,
+    "high": 196.7,
     "high_book": 196.35,
-    "low": 143.02,
+    "low": 142.76,
     "low_book": 142.49
    },
    {
     "g": 97,
-    "high": 197.41,
+    "high": 196.99,
     "high_book": 196.65,
-    "low": 143.21,
+    "low": 142.96,
     "low_book": 142.7
    },
    {
     "g": 98,
-    "high": 197.68,
+    "high": 197.28,
     "high_book": 196.95,
-    "low": 143.39,
+    "low": 143.16,
     "low_book": 142.9
    },
    {
     "g": 99,
-    "high": 197.95,
+    "high": 197.57,
     "high_book": 197.25,
-    "low": 143.58,
+    "low": 143.36,
     "low_book": 143.11
    },
    {
     "g": 100,
-    "high": 198.22,
+    "high": 197.86,
     "high_book": 197.55,
-    "low": 143.77,
+    "low": 143.56,
     "low_book": 143.31
    }
   ],
   "what": "Value per share against the share of the fiscal 2026 capital programme that is growth rather than replacement, at each of the two terminal growth rates, with the tax shield computed both ways."
  },
+ "grid": {
+  "growth_capex_share_percent": [
+   0,
+   5,
+   10,
+   15,
+   20,
+   25,
+   30,
+   35,
+   40,
+   45,
+   50,
+   55,
+   60,
+   65,
+   70,
+   75,
+   80,
+   85,
+   90,
+   95,
+   100
+  ],
+  "terminal_growth_tenths_of_a_percent": [
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30
+  ],
+  "rows": [
+   [
+    123.56,
+    124.56,
+    125.56,
+    126.56,
+    127.56,
+    128.56,
+    129.56,
+    130.56,
+    131.56,
+    132.56,
+    133.56,
+    134.56,
+    135.56,
+    136.56,
+    137.56,
+    138.56,
+    139.56,
+    140.56,
+    141.56,
+    142.56,
+    143.56
+   ],
+   [
+    126.91,
+    127.94,
+    128.97,
+    130.01,
+    131.04,
+    132.07,
+    133.11,
+    134.14,
+    135.17,
+    136.21,
+    137.24,
+    138.27,
+    139.31,
+    140.34,
+    141.38,
+    142.41,
+    143.44,
+    144.48,
+    145.51,
+    146.54,
+    147.58
+   ],
+   [
+    130.45,
+    131.52,
+    132.59,
+    133.66,
+    134.73,
+    135.8,
+    136.87,
+    137.93,
+    139.0,
+    140.07,
+    141.14,
+    142.21,
+    143.28,
+    144.35,
+    145.42,
+    146.49,
+    147.56,
+    148.63,
+    149.7,
+    150.77,
+    151.84
+   ],
+   [
+    134.21,
+    135.32,
+    136.42,
+    137.53,
+    138.64,
+    139.75,
+    140.85,
+    141.96,
+    143.07,
+    144.18,
+    145.28,
+    146.39,
+    147.5,
+    148.6,
+    149.71,
+    150.82,
+    151.93,
+    153.03,
+    154.14,
+    155.25,
+    156.36
+   ],
+   [
+    138.21,
+    139.35,
+    140.5,
+    141.65,
+    142.8,
+    143.95,
+    145.09,
+    146.24,
+    147.39,
+    148.54,
+    149.68,
+    150.83,
+    151.98,
+    153.13,
+    154.27,
+    155.42,
+    156.57,
+    157.72,
+    158.87,
+    160.01,
+    161.16
+   ],
+   [
+    142.46,
+    143.65,
+    144.85,
+    146.04,
+    147.23,
+    148.42,
+    149.61,
+    150.8,
+    151.99,
+    153.18,
+    154.37,
+    155.56,
+    156.75,
+    157.94,
+    159.14,
+    160.33,
+    161.52,
+    162.71,
+    163.9,
+    165.09,
+    166.28
+   ],
+   [
+    147.01,
+    148.24,
+    149.48,
+    150.72,
+    151.95,
+    153.19,
+    154.43,
+    155.67,
+    156.9,
+    158.14,
+    159.38,
+    160.61,
+    161.85,
+    163.09,
+    164.32,
+    165.56,
+    166.8,
+    168.03,
+    169.27,
+    170.51,
+    171.74
+   ],
+   [
+    151.87,
+    153.15,
+    154.44,
+    155.73,
+    157.01,
+    158.3,
+    159.59,
+    160.87,
+    162.16,
+    163.44,
+    164.73,
+    166.02,
+    167.3,
+    168.59,
+    169.87,
+    171.16,
+    172.45,
+    173.73,
+    175.02,
+    176.3,
+    177.59
+   ],
+   [
+    157.08,
+    158.42,
+    159.76,
+    161.1,
+    162.44,
+    163.78,
+    165.11,
+    166.45,
+    167.79,
+    169.13,
+    170.47,
+    171.81,
+    173.15,
+    174.49,
+    175.83,
+    177.16,
+    178.5,
+    179.84,
+    181.18,
+    182.52,
+    183.86
+   ],
+   [
+    162.68,
+    164.08,
+    165.47,
+    166.87,
+    168.27,
+    169.66,
+    171.06,
+    172.45,
+    173.85,
+    175.25,
+    176.64,
+    178.04,
+    179.43,
+    180.83,
+    182.22,
+    183.62,
+    185.02,
+    186.41,
+    187.81,
+    189.2,
+    190.6
+   ],
+   [
+    168.72,
+    170.18,
+    171.64,
+    173.09,
+    174.55,
+    176.01,
+    177.47,
+    178.92,
+    180.38,
+    181.84,
+    183.29,
+    184.75,
+    186.21,
+    187.67,
+    189.12,
+    190.58,
+    192.04,
+    193.49,
+    194.95,
+    196.41,
+    197.86
+   ]
+  ],
+  "what": "Value per share across the growth share of the fiscal 2026 capital programme, 0 to 100 per cent, and the terminal growth rate, 2.0 to 3.0 per cent, with every other input as published.",
+  "price": 183.5,
+  "price_crossing_growth_share_percent": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   98.66,
+   74.57,
+   50.72
+  ]
+ },
+ "bridge": {
+  "what": "The gap between the two anchors, split into the part the growth share explains and the part the terminal growth rate explains. Each lever is measured both before and after the other and the two are averaged.",
+  "from_anchor": "Maintenance reading",
+  "to_anchor": "Expansion reading",
+  "from_value": 123.56,
+  "to_value": 186.02,
+  "gap": 62.46,
+  "corner_growth_share_percent": 59,
+  "corners": {
+   "g0_tg2": 123.56,
+   "g59_tg2": 135.36,
+   "g0_tg3": 168.72,
+   "g59_tg3": 185.92
+  },
+  "growth_share_first": {
+   "growth_share": 11.8,
+   "terminal_growth": 50.56
+  },
+  "terminal_growth_first": {
+   "terminal_growth": 45.16,
+   "growth_share": 17.2
+  },
+  "growth_share_average": 14.5,
+  "terminal_growth_average": 47.86,
+  "adjustment": 0.1
+ },
  "allocation_sensitivity": {
   "what": "The whole temporary difference pushed onto the fastest classes, then onto the slowest, against the published allocation in proportion to net book value. Every possible allocation lies between the two.",
   "cases": {
    "pro rata to net book value": {
-    "value_per_share": 187.16,
+    "value_per_share": 186.02,
     "opening_ucc_by_class": {
      "Buildings and roofs": 45518,
      "Store and warehouse equipment": 225173,
@@ -1962,10 +2296,10 @@
      "Vehicles": 3539,
      "Leasehold improvements": 257343
     },
-    "present_value_of_shield": 229766
+    "present_value_of_shield": 209316
    },
    "the fastest pools first": {
-    "value_per_share": 187.14,
+    "value_per_share": 185.99,
     "opening_ucc_by_class": {
      "Buildings and roofs": 77531,
      "Store and warehouse equipment": 42535,
@@ -1973,10 +2307,10 @@
      "Vehicles": 0,
      "Leasehold improvements": 438329
     },
-    "present_value_of_shield": 221208
+    "present_value_of_shield": 200760
    },
    "the slowest pools first": {
-    "value_per_share": 187.19,
+    "value_per_share": 186.04,
     "opening_ucc_by_class": {
      "Buildings and roofs": 0,
      "Store and warehouse equipment": 383534,
@@ -1984,11 +2318,11 @@
      "Vehicles": 6029,
      "Leasehold improvements": 123148
     },
-    "present_value_of_shield": 238495
+    "present_value_of_shield": 218047
    }
   },
   "spread_per_share": 0.05,
-  "published": 187.16
+  "published": 186.02
  },
  "expansion_growth_capex_share": 59.3488
 }

@@ -64,21 +64,37 @@ CLASSES = {
 }
 
 def first_year_factor(rule, calendar_year):
-    """The multiple of a net addition that enters the class for the year's
-    claim, under Reg 1100(2). 1.0 means the addition enters at cost with no
-    adjustment; 1.5 means the reaccelerated incentive adds another half."""
+    """The multiple of a year's addition that counts toward that year's claim.
+
+    Read from the Income Tax Regulations, C.R.C., c. 945, section 1100, as
+    consolidated on the Justice Laws website, current to 2026-11-29.
+
+    1.5 means the reaccelerated incentive adds another half. 1.0 means the
+    addition counts at cost: the property is outside the half-year base, F(a)(i)
+    of C in Reg 1100(2), because it is reaccelerated investment incentive
+    property, which Reg 1104(4.01) limits to property available for use before
+    2034. 0.5 is the ordinary half-year rule that applies after that."""
     if rule == "general":
-        # A.1(a): 1/2 before 2030, nil after 2029. C excludes nothing here, but
-        # an addition that gets the incentive is out of the half-year base.
-        return 1.5 if calendar_year < 2030 else 0.5
+        # A.1(a): 1/2 before 2030, nil after 2029. From 2030 to 2033 the
+        # property is still out of the half-year base, F(a)(i) of C.
+        if calendar_year < 2030:
+            return 1.5
+        return 1.0 if calendar_year < 2034 else 0.5
     if rule == "class50":
-        # A.1(e): 9/11 before 2027, nil after 2026. After that the ordinary
-        # half-year rule applies again.
-        return 1.0 + 9.0 / 11.0 if calendar_year < 2027 else 0.5
+        # A.1(e): 9/11 before 2027, nil after 2026, then out of the half-year
+        # base to 2033 like any other reaccelerated property.
+        if calendar_year < 2027:
+            return 1.0 + 9.0 / 11.0
+        return 1.0 if calendar_year < 2034 else 0.5
     if rule == "class13":
-        # Class 13 is out of the half-year base entirely, Reg 1100(2) C(b)(ii),
-        # and out of the incentive, A.1(a). A full year's claim in year one.
-        return 1.0
+        # Class 13 is out of C, F(b)(ii), and out of A.1(a), but its own first
+        # year rule is in Reg 1100(1)(b)(i): 150 per cent of the Schedule III
+        # amount for reaccelerated property incurred before 2030, 50 per cent
+        # for property that is neither kind, and the plain Schedule III amount
+        # in any other case, which is reaccelerated property from 2030 to 2033.
+        if calendar_year < 2030:
+            return 1.5
+        return 1.0 if calendar_year < 2034 else 0.5
     return 0.0
 
 # ------------------------------------------------------- declared inputs ----
@@ -316,19 +332,24 @@ def run_cca(rows, years, additions_by_year, class13_years):
                 claim = min(claim, ucc[r["name"]] + add)   # cannot exceed the pool
                 ucc[r["name"]] = ucc[r["name"]] + add - claim
             else:
-                # Class 13: the opening pool plus one tranche per addition year
+                # Class 13: the opening pool plus one tranche per addition year.
+                # A tranche's claim in its first year is the Schedule III amount
+                # times the Reg 1100(1)(b)(i) factor, and in later years the
+                # Schedule III amount, until the tranche's cost is used up.
                 if i == 0:
-                    c13.append([r["opening_ucc"], class13_years])
-                c13.append([add, class13_years])
+                    c13.append({"cost": r["opening_ucc"], "left": r["opening_ucc"],
+                                "factor": 1.0})
+                c13.append({"cost": add, "left": add,
+                            "factor": first_year_factor(r["first_year_rule"], cal)})
                 claim = 0.0
                 for t in c13:
-                    if t[1] > 0:
-                        step = t[0] / float(class13_years)
-                        step = min(step, t[0] - 0)
-                        claim += step
-                        t[1] -= 1
+                    step = t["cost"] / float(class13_years) * t["factor"]
+                    t["factor"] = 1.0
+                    step = min(step, t["left"])
+                    t["left"] -= step
+                    claim += step
                 # the remaining balance of every running tranche
-                ucc[r["name"]] = sum(t[0] * (t[1] / float(class13_years)) for t in c13)
+                ucc[r["name"]] = sum(t["left"] for t in c13)
             row["classes"].append({
                 "name": r["name"], "cca_class": r["cca_class"],
                 "rate": r["cca_rate"], "method": r["method"],
@@ -412,7 +433,13 @@ def forecast(name, base, years, growth_path, capex_intensity, terminal_growth,
         sales = sales * (1.0 + g)
         sales_path.append(sales)
         adds.append(sales * capex_intensity)
-    sched = run_cca(rows, years, adds, class13_years)
+    # Land and work in progress take a share of every year's spending, and
+    # neither enters a class: land is not depreciable property and work in
+    # progress is not available for use, ITA 13(26). The book base below
+    # receives the same depreciable share, so the two bases see the same
+    # additions and the comparison between them is like for like.
+    share = base["depreciable_addition_share"]
+    sched = run_cca(rows, years, [a * share for a in adds], class13_years)
 
     # the book base rolled forward beside the tax base, so the two can be
     # drawn against each other: cost less accumulated depreciation, moving by
@@ -466,7 +493,8 @@ def forecast(name, base, years, growth_path, capex_intensity, terminal_growth,
         cal += 1
         long_years.append((years[-1][0] + 1 + k, cal))
         long_adds.append(s_run * terminal_capex_intensity)
-    long_sched = run_cca([dict(r) for r in rows], long_years, long_adds, class13_years)
+    long_sched = run_cca([dict(r) for r in rows], long_years,
+                         [a * share for a in long_adds], class13_years)
 
     s = sales_path[-1] * (1.0 + terminal_growth)
     ebitda = s * base["ebitda_margin"]
@@ -797,6 +825,77 @@ def main():
         lattice["growth_capex_share"].append(i)
         lattice["rows"].append(row)
 
+    # ---- the two levers on one grid -----------------------------------------
+    # The two anchors differ in two inputs at once: the growth share of the
+    # capital programme and the terminal growth rate. This grid holds value per
+    # share across both, so a reader can see which one carries the gap, and
+    # where on it the traded price sits.
+    GRID_G = list(range(0, 101, 5))
+    GRID_TG = [20 + k for k in range(11)]          # tenths of a per cent
+    grid = {"growth_capex_share_percent": GRID_G,
+            "terminal_growth_tenths_of_a_percent": GRID_TG,
+            "rows": [],
+            "what": ("Value per share across the growth share of the fiscal 2026 "
+                     "capital programme, 0 to 100 per cent, and the terminal growth "
+                     "rate, 2.0 to 3.0 per cent, with every other input as published.")}
+    for t10 in GRID_TG:
+        tg = t10 / 1000.0
+        cells = []
+        for gi in GRID_G:
+            g = gi / 100.0
+            f = forecast("grid", base, years, fade(organic, tg), capex_intensity, tg,
+                         terminal_capex(g, tg), [dict(r) for r in rows], c13, tax, wacc)
+            eq = f["enterprise_value"] + non_op_total - borrowings
+            cells.append(round(eq * 1000.0 / shares, 2))
+        grid["rows"].append(cells)
+    # where the traded price crosses each row, by straight line interpolation
+    # between the two grid points either side of it
+    crossing = []
+    for t10, cells in zip(GRID_TG, grid["rows"]):
+        hit = None
+        for k in range(len(GRID_G) - 1):
+            a, b = cells[k], cells[k + 1]
+            if (a - price) * (b - price) <= 0 and a != b:
+                hit = GRID_G[k] + (price - a) / (b - a) * (GRID_G[k + 1] - GRID_G[k])
+                break
+        crossing.append(None if hit is None else round(hit, 2))
+    grid["price"] = price
+    grid["price_crossing_growth_share_percent"] = crossing
+
+    # ---- the $62 gap, split between the two levers ----------------------------
+    # Moving from the maintenance anchor to the expansion anchor changes both
+    # levers, and the split depends on which is moved first, so both orders are
+    # computed and averaged. The corners are lattice cells at the whole per cent
+    # nearest the expansion share; the step from that cell to the published
+    # anchor is carried as its own small adjustment rather than hidden.
+    LR = {r["g"]: r for r in lattice["rows"]}
+    gx = int(round(SPECS[0][2] * 100))
+    lo0, lox = LR[0]["low"], LR[gx]["low"]
+    hi0, hix = LR[0]["high"], LR[gx]["high"]
+    a_exp = anchors[0]["value_per_share"]
+    a_mnt = anchors[1]["value_per_share"]
+    share_at_low, share_at_high = round(lox - lo0, 2), round(hix - hi0, 2)
+    tg_at_zero, tg_at_gx = round(hi0 - lo0, 2), round(hix - lox, 2)
+    bridge = {
+        "what": ("The gap between the two anchors, split into the part the growth "
+                 "share explains and the part the terminal growth rate explains. "
+                 "Each lever is measured both before and after the other and the "
+                 "two are averaged."),
+        "from_anchor": anchors[1]["anchor"], "to_anchor": anchors[0]["anchor"],
+        "from_value": a_mnt, "to_value": a_exp,
+        "gap": round(a_exp - a_mnt, 2),
+        "corner_growth_share_percent": gx,
+        "corners": {"g0_tg2": lo0, "g%d_tg2" % gx: lox, "g0_tg3": hi0,
+                    "g%d_tg3" % gx: hix},
+        "growth_share_first": {"growth_share": share_at_low,
+                               "terminal_growth": tg_at_gx},
+        "terminal_growth_first": {"terminal_growth": tg_at_zero,
+                                  "growth_share": share_at_high},
+        "growth_share_average": round((share_at_low + share_at_high) / 2.0, 3),
+        "terminal_growth_average": round((tg_at_zero + tg_at_gx) / 2.0, 3),
+        "adjustment": round(a_exp - hix, 2),
+    }
+
     # ---- how much the allocation across classes is worth --------------------
     # The temporary difference is split across classes in proportion to net book
     # value, which is a convenience with no evidence behind it. The aggregate is
@@ -909,6 +1008,8 @@ def main():
         "validation": validation,
         "reverse": reverse,
         "lattice": lattice,
+        "grid": grid,
+        "bridge": bridge,
         "allocation_sensitivity": allocation_sensitivity,
         "expansion_growth_capex_share": pct(SPECS[0][2] * 100),
     }
