@@ -22,10 +22,19 @@
  },
  "lenses": {
   "note": "The lens on the home page: who is reading, and what to show them. Each role names the skills its pieces evidence and the pieces themselves; the first three are its flagships, and every piece named is lit on the sphere when the role is chosen. Every skill must be one a named piece shows.",
+  "all": {
+   "practice": [
+    {"from": "experience", "index": 0}
+   ]
+  },
   "roles": [
    {
     "id": "audit",
     "label": "Audit",
+    "kicker": "",
+    "practice": [
+     {"from": "experience", "index": 0}
+    ],
     "line": "Testing whether the numbers hold: materiality, sampling, fraud screens, and the evidence behind a judgment.",
     "skills": [
      "Materiality and audit sampling under the CAS",
@@ -47,6 +56,10 @@
    {
     "id": "tax",
     "label": "Tax",
+    "kicker": "",
+    "practice": [
+     {"from": "experience", "index": 0}
+    ],
     "line": "Canadian rules applied to real numbers: capital cost allowance inside a valuation, and the legal frame around a business.",
     "skills": [
      "Capital cost allowance in a valuation",
@@ -63,6 +76,10 @@
    {
     "id": "fpa",
     "label": "FP&A",
+    "kicker": "",
+    "practice": [
+     {"from": "projects", "title": "Pet Valu Strategic Growth Case"}
+    ],
     "line": "Turning filings into a model and a decision: valuation, capital structure, and the cost of being wrong.",
     "skills": [
      "Valuation built from filings",
@@ -81,6 +98,10 @@
    {
     "id": "data",
     "label": "Data",
+    "kicker": "",
+    "practice": [
+     {"from": "experience", "index": 0}
+    ],
     "line": "Questions answered with data, with the method written down before the answer is known.",
     "skills": [
      "Pre-registered empirical design",
@@ -100,6 +121,10 @@
    {
     "id": "consulting",
     "label": "Consulting",
+    "kicker": "",
+    "practice": [
+     {"from": "projects", "title": "Pet Valu Strategic Growth Case"}
+    ],
     "line": "A hard question broken down, argued from evidence, and written so the person deciding can act on it.",
     "skills": [
      "Structuring an open question",

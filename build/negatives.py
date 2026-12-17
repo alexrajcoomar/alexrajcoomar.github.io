@@ -111,8 +111,8 @@ def _set_piece(field, value, slug=None, index=None):
 
 
 # -------------------------------------------------------------- cases --
-def C(check, name, what, mutate):
-    return {"id": "%s-%s" % (check, name), "check": check, "what": what, "mutate": mutate}
+def C(check, name, what, mutate, expect=""):
+    return {"id": "%s-%s" % (check, name), "check": check, "what": what, "mutate": mutate, "expect": expect}
 
 
 def _strip_figure_name(d):
@@ -370,6 +370,17 @@ CASES = [
     C("38", "resume-proof-figure-its-own-entry-does-not-carry", "the resume prints a figure the entry's own lines never state",
       lambda t: _json(t, "content/resume.json",
                       lambda d: d["experience"][0]["proof"].update({"value": "900+"}))),
+    C("13", "lens-proof-value", "a project proof changes to an amount absent from its own resume entry",
+      lambda t: _json(t, "content/resume.json",
+                      lambda d: d["projects"][0]["proof"].update({"value": "$576M"})),
+      expect="fpa.practice[0]"),
+    C("13", "lens-proof-team", "the callout drops the project team credit",
+      lambda t: _edit(t, BS, 'proof["employer"], proof.get("note")', 'proof["employer"], ""'),
+      expect="fpa.practice[0]"),
+    C("13", "lens-kicker-number", "a lens kicker states a number neither the resume nor its pieces state",
+      lambda t: _json(t, "content/pieces.json",
+                      lambda d: d["lenses"]["roles"][0].update({"kicker": "Read 7,777 files"})),
+      expect="audit.kicker"),
     C("13", "callout-quotes-a-number-the-piece-does-not-state",
       "a review callout states a count the piece it describes never states",
       lambda t: _json(t, "content/review.json",
@@ -434,8 +445,10 @@ def run_case(case, keep=False):
         out = (r.stdout or "") + (r.stderr or "")
         m = re.search(r"^checks that failed: (.*)$", out, re.M)
         fired = [x.strip() for x in m.group(1).split(",")] if m else []
-        line = next((ln.strip() for ln in out.splitlines() if ln.strip().startswith("check %s:" % case["check"])), "")
-        rec.update({"exit": r.returncode, "fired": fired, "caught": r.returncode != 0 and case["check"] in fired,
+        line = next((ln.strip() for ln in out.splitlines() if ln.strip().startswith("check %s:" % case["check"])
+                     and case["expect"] in ln), "")
+        rec.update({"exit": r.returncode, "fired": fired, "caught": r.returncode != 0 and case["check"] in fired
+                    and (not case["expect"] or bool(line)),
                     "line": line[:240]})
         if r.returncode != 0 and not fired:
             # the build fell over before its checks ran: a refusal, not a catch

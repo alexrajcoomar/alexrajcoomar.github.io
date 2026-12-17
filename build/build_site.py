@@ -969,6 +969,65 @@ def resume_evidence():
     return rows
 
 
+def practice_entry(ref):
+    if ref["from"] == "experience":
+        index = ref["index"]
+        if type(index) is int and index >= 0:
+            return RESUME_D["experience"][index]
+    elif ref["from"] == "projects":
+        entry, = [p for p in RESUME_D["projects"] if p["title"] == ref["title"]]
+        return entry
+    raise ValueError("unknown resume reference")
+
+
+def resolve_practice(ref):
+    """A project without a separate figure leads with its recorded year."""
+    if ref["from"] == "valuation-output":
+        # Dotted paths use list indices, e.g. anchors.0.value_per_share.
+        with open(os.path.join(ROOT, "content", "valuation-output.json"), encoding="utf-8") as f:
+            value = json.load(f)
+        key = ref["key"]
+        if not isinstance(key, str) or not key:
+            raise ValueError("expected a valuation key")
+        parts = key.split(".")
+        for part in parts:
+            parent = value
+            if isinstance(parent, list):
+                if not part.isdecimal():
+                    raise ValueError("expected a list index")
+                value = parent[int(part)]
+            else:
+                value = parent[part]
+        if type(value) not in (int, float):
+            raise ValueError("expected a computed number")
+        anchor = parent.get("anchor") if isinstance(parent, dict) else None
+        # whole numbers take thousands separators, as every count on the site does
+        shown = format(value, ",") if type(value) is int else str(value)
+        return dict(value=shown, unit=parts[-1].replace("_", " "), when="",
+                    role=anchor or "Valuation", employer="", line=parent.get("note", "") if anchor else "")
+
+    entry = practice_entry(ref)
+    pr = entry.get("proof") or {}
+    year = entry.get("when", "")
+    value = pr.get("value") or year
+    if not value:
+        raise ValueError("missing proof value")
+    return dict(value=value, unit=pr.get("unit", ""),
+                when=pr.get("when", year) if pr.get("value") else "",
+                role=entry["title"], employer=entry.get("employer", ""), note=entry.get("note", ""),
+                line=pr.get("line") or entry["lines"][0])
+
+
+def proof_callout(proof, cell=""):
+    attr = f' data-practice="{esc(cell)}"' if cell else ""
+    detail = ", ".join(filter(None, (proof["unit"], proof["when"])))
+    label = ", ".join(filter(None, (proof["role"], proof["employer"], proof.get("note"))))
+    caption = f'<span>{esc(detail)}</span>' if detail else ""
+    line = f'<p>{esc(proof["line"])}</p>' if proof["line"] else ""
+    return (f'<aside class="rproof"{attr}><p class="rproof-fig"><b>{esc(proof["value"])}</b>{caption}</p>'
+            f'<div class="rproof-what"><p class="rproof-role">{esc(label)}</p>{line}</div></aside>')
+
+
 def page_resume(summary=None):
     """A resume native to this site: the identity and the availability it
     already records, the education and employment declared in
@@ -1034,15 +1093,10 @@ def page_resume(summary=None):
            format(p["words"], ","), p["figures"], p["tables"])
         for p in feats)
     proof = ""
-    for e in (RESUME_D.get("experience") or []):
-        pr = e.get("proof") or {}
+    for index, entry in enumerate(RESUME_D.get("experience") or []):
+        pr = entry.get("proof") or {}
         if pr.get("value") and pr.get("unit"):
-            proof = ('<aside class="rproof"><p class="rproof-fig"><b>%s</b><span>%s%s</span></p>'
-                     '<div class="rproof-what"><p class="rproof-role">%s</p><p>%s</p></div></aside>'
-                     % (esc(pr["value"]), esc(pr["unit"]),
-                        (", " + esc(pr["when"])) if (pr.get("when") or "").strip() else "",
-                        esc(", ".join(x for x in (e.get("title") or "", e.get("employer") or "") if x)),
-                        esc(pr.get("line") or "")))
+            proof = proof_callout(resolve_practice({"from": "experience", "index": index}))
             break
     w = coop_window()
     avail = esc(COOP_TERM) + ((", %s days from this build" % format(w["days"], ",")) if w and w["days"] > 0 else "")
@@ -2177,7 +2231,26 @@ def sect_head(num, title, note="", count="", hid=None):
 # can link straight to the version of the site made for its reader, and the
 # sphere lights that role's documents. Nothing moves until the reader chooses.
 LENSES = [r for r in (CONTENT.get("lenses") or {}).get("roles", []) if r.get("id")]
+LENS_ALL = (CONTENT.get("lenses") or {}).get("all") or {}
 LENS_FLAGSHIPS = 3
+
+
+def practice_cells():
+    if LENSES:
+        for rid, lens in [("all", LENS_ALL)] + [(r["id"], r) for r in LENSES]:
+            for i, ref in enumerate(lens.get("practice") or []):
+                yield rid, f"{rid}.practice[{i}]", ref
+
+
+def lens_proofs():
+    cells = {}
+    for rid, cell, ref in practice_cells():
+        try:
+            proof = resolve_practice(ref)
+        except (KeyError, IndexError, TypeError, ValueError, OSError):
+            continue  # Check 13 reports the bad reference by lens and cell.
+        cells[rid] = cells.get(rid, "") + proof_callout(proof, cell)
+    return cells
 
 
 def lens_pieces(role):
@@ -2187,9 +2260,8 @@ def lens_pieces(role):
     return [by[s] for s in role.get("pieces", []) if s in by]
 
 
-def lens_block():
-    """The chooser and one panel per role, plus Everything, which is the
-    site as it was: no panel text claims anything the role's pieces do not."""
+def lens_block(proofs):
+    """The chooser and the panels for Everything and each hiring role."""
     if not LENSES:
         return ""
     # each panel follows its own button, so CSS can show the chosen one with
@@ -2208,6 +2280,7 @@ def lens_block():
         panels.append(
             f'<div class="lens-panel" data-lens="{esc(r["id"])}">'
             f'<p class="lens-line">{esc(r.get("line", ""))}</p>'
+            f'{proofs.get(r["id"], "")}'
             f'<div class="lens-cols"><div><p class="lens-h">Skills</p><ul class="lens-skills">{skills}</ul></div>'
             f'<div><p class="lens-h">Open first</p><ol class="lens-flag">{flags}</ol>{tail}</div></div></div>')
     parts = []
@@ -2282,12 +2355,27 @@ def page_index():
         for i, p in enumerate(tools, 1))
     lifts_count = (f'{len(LIFTS)} lifted on the <a class="inlink" href="research.html">research shelf</a>')
 
+    proofs = lens_proofs()
+    # Everything has a slot immediately after the contact links. The other
+    # panels carry their evidence just before Skills.
+    everything = (f'<div class="lens-everything" data-lens="all">{proofs["all"]}</div>'
+                  if proofs.get("all") else "")
+    kickers = ""
+    rules = ""
+    for role in LENSES:
+        kicker = (role.get("kicker") or "").strip()
+        if kicker:
+            rid = esc(role["id"])
+            kickers += f'<p class="lens-kicker" id="kicker-{rid}">{esc(kicker)}</p>'
+            rules += f'.stage:has(#lens-{rid}:checked) #kicker-{rid}{{display:block}}'
+    kicker_css = f"<style>{rules}</style>" if rules else ""
     body = f"""<div class="shell descent">
   <section class="stage" aria-label="Who this is">
     {eyebrow_chip()}
     {hero_identity()}
+    {everything}{kickers}
     <p class="display">{S["headline"]}</p>
-    {lens_block()}
+    {lens_block(proofs)}
     <p class="method">Every figure below is counted from the published files by the build, never typed. The notes define each column and state every exception.</p>
     {corpus_line()}
     {start_here()}
@@ -2399,7 +2487,7 @@ def page_index():
                 f"Research, study tools and references by Alex Rajcoomar, Accounting "
                 f"and Financial Management at Waterloo. {len(P)} pieces, "
                 f"{TOTAL_WORDS:,} words, all of them running.",
-                "index.html", extra="\n" + jsonld_site()) + body + foot()
+                "index.html", extra="\n" + jsonld_site() + kicker_css) + body + foot()
 
 # The specimen figure shown beside the lead belongs to one particular piece,
 # so it is registered against that piece rather than against the slot. Adding
@@ -3293,6 +3381,10 @@ def page_colophon(summary=None):
       what its dialog would say is the row's own link and the definition above. With scripts off the
       number stands as text and the definitions are the list above; nothing about the number itself
       depends on the script.</dd>
+
+      <dt>Evidence by role</dt>
+      <dd>Each hiring lens selects a resume callout from the employment or project record.
+      A team project keeps its team credit beside the title.</dd>
 
       <dt>Surfaces</dt>
       <dd>Warm paper in light, a near-black ground in dark, hairline rules, no rounded corners. The
@@ -8479,12 +8571,58 @@ def _known_numbers():
     return vals
 
 
+# Check 13 also reads small numbers, dates, T1 and amounts like $575M
+# within each cell. A match elsewhere on the page cannot clear a cell.
+_PROOF_NUMBER = re.compile(r"[$]?\d+(?:,\d{3})*(?:\.\d+)?[KMB%+]?")
+
+
+def _practice_captions(out, quoted):
+    with open(os.path.join(OUT, "index.html"), encoding="utf-8") as f:
+        raw = f.read()
+    cells = {}
+    for key, body in re.findall(r'<aside class="rproof" data-practice="([^"]+)">(.*?)</aside>', raw, re.S):
+        cells.setdefault(html.unescape(key), []).append(html.unescape(re.sub(r"<[^>]+>", " ", body)))
+    for _, cell, ref in practice_cells():
+        name = f"index.html: {cell}"
+        rendered = cells.pop(cell, [])
+        try:
+            proof = resolve_practice(ref)
+        except (KeyError, IndexError, TypeError, ValueError, OSError) as error:
+            out.append(f"{name} cannot resolve {ref}: {error}")
+            continue
+        if len(rendered) != 1:
+            out.append(f"{name} expected one proof, found {len(rendered)}")
+            continue
+        text = rendered[0]
+        fields = ("value", "unit", "when", "role", "employer", "note", "line")
+        source = " ".join(proof.get(k) or "" for k in fields)
+        actual, expected = _PROOF_NUMBER.findall(text), _PROOF_NUMBER.findall(source)
+        if actual != expected:
+            out.append(f"{name} prints {actual}, expected {expected} from {ref['from']}")
+        if ref["from"] != "valuation-output":
+            entry = practice_entry(ref)
+            # A changed proof is rendered immediately. Hold it independently
+            # to the underlying entry, excluding the proof itself.
+            evidence = " ".join([entry.get(k, "") for k in ("title", "employer", "when", "note")]
+                                + entry["lines"])
+            missing = set(actual) - set(_PROOF_NUMBER.findall(evidence))
+            if missing:
+                out.append(f"{name} quotes {sorted(missing)} absent from {entry['title']} in content/resume.json")
+            if entry.get("note") and entry["note"] not in text:
+                out.append(f"{name} omits the project credit from content/resume.json")
+        for token in expected:
+            quoted.add(_num(token.strip("$KMB%+")))
+    for cell in cells:
+        out.append(f"index.html: unconfigured proof {cell}")
+
+
 def _typed_numerals(extra_known=None):
     out = []
     known = _known_numbers() | set(extra_known or ())
     years = {float(y) for y in range(1900, 2031)}
     # what the shell quotes from pieces: the owner's own fields, and lifted captions
     quoted = set()
+    _practice_captions(out, quoted)
     for p in P:
         stated = _piece_numbers(p["url"])
         for k in ("t", "s", "blurb", "demo", "tags"):
@@ -8540,9 +8678,25 @@ def _typed_numerals(extra_known=None):
         _res_text += [_e.get("title") or "", _e.get("when") or "", _e.get("note") or ""] + list(_e.get("lines") or [])
     for _g in (_rd.get("skills") or []) + (_rd.get("service") or []):
         _res_text += [_g.get("group") or ""] + list(_g.get("items") or [])
+    _res_nums = set()
     for _t in _res_text:
         for m in _NUM.findall(str(_t)) + _SMALL.findall(str(_t)):
             quoted.add(_num(m))
+            _res_nums.add(_num(m))
+    # a kicker is Alex's own line above the headline for one lens; a number in
+    # it is held to the resume or to the pieces that lens names, as a review
+    # callout is held to its piece, so a kicker cannot license a number
+    for lens in LENSES:
+        kicker = lens.get("kicker") or ""
+        stated = set()
+        for p in lens_pieces(lens):
+            stated |= _piece_numbers(p["url"])
+        for m in _NUM.findall(kicker) + _SMALL.findall(kicker):
+            if _num(m) in _res_nums or _num(m) in stated:
+                quoted.add(_num(m))
+            else:
+                out.append("content/pieces.json: %s.kicker quotes %s, which neither "
+                           "content/resume.json nor that lens's pieces state" % (lens["id"], m))
 
     # the case map quotes each piece's own headings, so a numeral inside one is
     # the piece's, not this build's; the quote is held to the piece all the same
