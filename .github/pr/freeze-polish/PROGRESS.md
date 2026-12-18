@@ -113,3 +113,22 @@ for builds to match the CI date. The only HTML changes from the timing
 fix were 37 site.js cache keys. Start from this commit for the browser
 checks. Local logs under /workspace/work use native-final, dark-final,
 light-final and falsify-final with .log and .status extensions.
+
+## Screenshot checkpoint on 9a176de
+
+The timing fix was pushed as 9a176de. 4448574 and 9a176de have identical
+build checks and page prose. Native browser checks and both theme passes
+are running on 9a176de. The original suite is still running on 4448574.
+The prior runtime falsification on the old animation was stopped. Run
+`node build/audit.js --falsify` on 9a176de for its replacement. If resuming
+from GitHub, check both --stale commands and repeat unrecorded tests.
+
+The 168 after crops captured on 4448574 were checked for missing images.
+Recaptured the home views on 9a176de. The original 1280 crop for the
+Brittle Network mode missed the text, so jobs.json now targets the lab
+heading directly. Added end views for both Not Significant charts on both
+phone widths. Both changes apply to baseline and after. Each side now
+has 176 images. The final Controls screenshots need refreshing after the
+register is rebuilt. Use the same commands with the revised jobs.json.
+No reader.html or build/reader_build.py remains, and git grep found no
+reader references in HTML or build Python. Historical ledger notes remain.
