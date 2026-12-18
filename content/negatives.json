@@ -4,7 +4,7 @@
   "meta": {
    "tool": "build/negatives.py",
    "date": "2026-12-18",
-   "commit": "7227a7d",
+   "commit": "7b4c1f5",
    "code": "02b974ef7a41",
    "code_files": [
     "build/build_site.py",
@@ -255,7 +255,7 @@
     ],
     "caught": true,
     "line": "check 9: content/pieces.json: canadian-dcf-cca points at not-there.html, which does not exist",
-    "seconds": 60.6
+    "seconds": 70.5
    },
    {
     "id": "10-glyph-outside-subset",
@@ -886,7 +886,7 @@
     ],
     "caught": true,
     "line": "check 36: site.css: ink-3 on panel in Obsidian (system) is 4.19:1, under the 4.5:1 a reader needs to read it",
-    "seconds": 59.5
+    "seconds": 68.8
    },
    {
     "id": "36-light-strong-enough-to-matter",
@@ -898,7 +898,7 @@
     ],
     "caught": true,
     "line": "check 36: site.css: accent on paper under --lamp-cool in Obsidian (system) is 2.99:1, under the 4.5:1 a reader needs to read it",
-    "seconds": 57.6
+    "seconds": 70.1
    },
    {
     "id": "36-lamp-syntax-outside-the-parser",
@@ -910,7 +910,7 @@
     ],
     "caught": true,
     "line": "check 36: site.css: --lamp-warm at line 85: unsupported lamp syntax; use only numeric rgba(...) percentage stops",
-    "seconds": 59.4
+    "seconds": 72.5
    },
    {
     "id": "36-lamp-name-outside-the-inventory",
@@ -922,7 +922,7 @@
     ],
     "caught": true,
     "line": "check 36: site.css: --lamp-warm must be the whole background of its existing measured box",
-    "seconds": 59.7
+    "seconds": 71.2
    },
    {
     "id": "36-lamp-override-outside-the-palette",
@@ -934,7 +934,7 @@
     ],
     "caught": true,
     "line": "check 36: site.css: --lamp-warm at line 2356 has an unsupported name or declaration scope",
-    "seconds": 60.2
+    "seconds": 69.2
    },
    {
     "id": "36-lamp-gradient-with-an-extra-layer",
@@ -946,7 +946,7 @@
     ],
     "caught": true,
     "line": "check 36: site.css: --lamp-warm at line 85: unsupported lamp syntax; use only numeric rgba(...) percentage stops",
-    "seconds": 57.1
+    "seconds": 69.1
    },
    {
     "id": "36-lamp-rendered-twice",
@@ -958,7 +958,7 @@
     ],
     "caught": true,
     "line": "check 36: site.css: --lamp-warm must be the whole background of its existing measured box",
-    "seconds": 59.4
+    "seconds": 67.5
    },
    {
     "id": "36-dark-palettes-disagree",
@@ -970,7 +970,7 @@
     ],
     "caught": true,
     "line": "check 36: site.css: the two dark palettes disagree on panel-2, #2a2b33 where the browser asks for dark and #1c1d22 where the button sets it",
-    "seconds": 57.1
+    "seconds": 71.3
    },
    {
     "id": "37-header-without-scope",
@@ -1235,7 +1235,7 @@
     ],
     "caught": true,
     "line": "check 42: about.html: the section head 'Why the site exists' has no tab",
-    "seconds": 58.2
+    "seconds": 83.3
    },
    {
     "id": "42-thumb-tab-in-another-head-s-words",
@@ -1247,7 +1247,7 @@
     ],
     "caught": true,
     "line": "check 42: about.html: tab 1 says 'What this portfolio demonstrates', and the head it lands on says 'The short version'",
-    "seconds": 58.5
+    "seconds": 74.9
    },
    {
     "id": "42-thumb-tab-lands-nowhere",
@@ -1259,7 +1259,7 @@
     ],
     "caught": true,
     "line": "check 42: about.html: tab 1 lands on #sec-the-short-version, and the head it stands for is #sec-the-short-version-h",
-    "seconds": 58.6
+    "seconds": 73.9
    },
    {
     "id": "42-thumb-index-on-a-short-page",
@@ -1271,7 +1271,7 @@
     ],
     "caught": true,
     "line": "check 42: coursework.html: carries a thumb index over 2 section heads; an index needs 3",
-    "seconds": 58.9
+    "seconds": 73.5
    },
    {
     "id": "42-thumb-index-on-an-instrument",
@@ -1283,7 +1283,7 @@
     ],
     "caught": true,
     "line": "check 42: controls.html: carries a thumb index, and its page is one of the two finished instruments that carry none",
-    "seconds": 59.5
+    "seconds": 71.7
    },
    {
     "id": "44-hire-brief-loses-a-lens",
@@ -1412,8 +1412,8 @@
   "meta": {
    "tool": "build/audit.js --falsify",
    "date": "2026-12-18",
-   "commit": "7227a7d",
-   "code": "3a3e52eff7f0"
+   "commit": "7b4c1f5",
+   "code": "f05942837c5f"
   },
   "cases": [
    {
@@ -1511,9 +1511,9 @@
        "rows": 7,
        "aimed": 7,
        "faced": 7,
-       "framesSettle": 15540,
-       "framesAfter": 22308,
-       "framesAtTop": 3420
+       "framesSettle": 3570,
+       "framesAfter": 5109,
+       "framesAtTop": 1020
       }
      }
     }
@@ -1685,7 +1685,7 @@
      "inspect": {
       "layers": 2,
       "rest": 0,
-      "hover": 0.666571,
+      "hover": 0.685172,
       "focus": 1,
       "ms": 900,
       "moved": 0,
@@ -1744,7 +1744,7 @@
        "positions": 9,
        "matched": 9,
        "landed": 8,
-       "covered": 39,
+       "covered": 14,
        "framesAfter": 0
       },
       "reduced": {
@@ -1805,7 +1805,7 @@
        "matched": 9,
        "landed": 8,
        "covered": 0,
-       "framesAfter": 2160
+       "framesAfter": 2146
       },
       "reduced": {
        "animations": 0,
