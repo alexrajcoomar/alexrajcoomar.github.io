@@ -2359,35 +2359,22 @@ a.nref{position:relative;display:inline;padding:.75rem .45rem;margin:0 -.35rem 0
 .descent > .stage .method{margin:0;font-size:.95rem;line-height:1.55;color:var(--ink-2);max-width:34rem}
 .descent > .stage .corpusline{margin:.35rem 0 0}
 .descent > .statement{padding-top:clamp(1.5rem,3vw,2.5rem)}
-/* the sphere: sticky under the header, on paper so the rows pass beneath it
-   cleanly. The header's height is set by how its rows wrap (89px at 390, 129px
-   at 320, 94px at 768), so the script measures it and hands it over as
-   --pin-top; the block then meets the header's edge with no gap for the rows
-   to show through. Without the script the rem fallbacks hold. */
+/* The header height varies as its rows wrap. The script measures it
+   and hands it over as --pin-top. */
 .descent-globe{position:sticky;top:var(--pin-top,var(--stick));z-index:3;align-self:start;
   background:var(--paper);padding-block:.25rem .5rem;
   -webkit-print-color-adjust:exact;print-color-adjust:exact}
-/* The cool field follows the instrument bounds on the inner wrapper.
-   Its transparent perimeter leaves the surrounding paper untouched. */
-.descent-globe .stage-globe{position:relative;isolation:isolate;
+/* A canvas sized for the previous viewport must not widen this grid
+   item when the layout switches from one column to two. */
+.descent-globe .stage-globe{position:relative;isolation:isolate;min-width:0;
   background:var(--lamp-cool)}
-/* min-height:0, or the canvas's last pixel height holds the box open after
-   the sphere steps back and the square becomes a tall rectangle */
+/* Keep the square independent of the canvas's last pixel height. */
 .descent-globe .tease-globe.hero-globe{aspect-ratio:1/1;max-height:none;min-height:0;overflow:hidden;width:100%;max-width:min(100%,42rem);
   margin-inline:auto;cursor:grab;touch-action:pan-y;transition:max-width var(--t-weight) var(--ease-weight)}
-/* Between phone and desktop the sphere steps back above the rows. */
-@media (min-width:44.01rem) and (max-width:63.99rem){
-  .descent-globe{top:var(--pin-top,6.35rem);border-bottom:1px solid var(--rule)}
-  /* a tablet: the pinned sphere steps back to 17rem so the rows keep more than
-     half the viewport (at 768 x 1024 the full sphere left them 30px) */
-  .descent-globe.stuck .tease-globe.hero-globe{max-width:17rem}
-  .descent-globe.stuck .globe-hint,.descent-globe.stuck .globe-hint-touch,.descent-globe.stuck .globe-key{display:none}
-  .descent-globe.stuck .globe-cap{margin-top:0}
-}
-/* On phones let the full globe scroll away. Its bottom edge stops at
+/* In one column the full globe scrolls away. Its bottom edge stops at
    the header so the existing reading line still follows the visible rows.
    Reserve space for the live title so changing it cannot shift the table. */
-@media screen and (max-width:44rem){
+@media screen and (max-width:63.99rem){
   .descent-globe{top:calc(var(--pin-top,8rem) - var(--globe-height,100vh))}
   .descent-globe .stage-globe .facing{display:block;min-height:4.5em}
   .descent-globe .stage-globe .facing:empty{visibility:hidden}
