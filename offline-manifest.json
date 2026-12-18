@@ -1,6 +1,6 @@
 {
- "version": "82b89f3f42d6",
- "bytes": 23165914,
+ "version": "47a9345d1832",
+ "bytes": 23170329,
  "files": [
   "InterVariable-sub.woff2",
   "SYSTEM_ARCHITECTURE_AND_CREATIVE_BRIEF.md",
@@ -246,7 +246,7 @@
   "canadian-dcf-cca.html": "4640c5e60006",
   "case-method.css": "9bc2c3a6e5e4",
   "colophon.html": "3ab24e127c7f",
-  "controls.html": "a5f34734d3fc",
+  "controls.html": "9dc3e82915fb",
   "coursework.html": "7ff42f53ca30",
   "crucible-cockpit.html": "953be01b9ab2",
   "crucible-run-0-transcript.html": "047ec0844d6e",
@@ -266,7 +266,7 @@
   "exam-day-final-load.html": "ebfd9344b1bb",
   "figures.css": "6b6db02a93d5",
   "five-shall-paragraphs.html": "c50f84165e38",
-  "flagged-in-hindsight.html": "e58b8a161d04",
+  "flagged-in-hindsight.html": "66bf890d7898",
   "fonts/OFL-bricolagegrotesque.txt": "f63c11ad3638",
   "fonts/OFL-fraunces.txt": "6b423eeae149",
   "fonts/OFL-ibmplexmono.txt": "cc979ca316ff",

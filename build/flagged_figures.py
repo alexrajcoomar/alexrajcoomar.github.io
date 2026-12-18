@@ -15,13 +15,21 @@ a title, a description and a table of its numbers:
                2012. This replaces the chart the page's script used to draw
                from numbers typed into it.
 
+It also writes one block that is not a figure but feeds one:
+
+  fh-cutoff    the scores and both cut-offs the detection bench's slider
+               reads, from mscore-results.csv, and the danger pair the line
+               is drawn in once a reader moves it off the standard cut-off,
+               from site.css, with its contrast measured on every surface it
+               sits on. The page's script types no score of its own.
+
 Nothing here is typed: the coefficients are the model's, the inputs are the
 CSV's, and every sentence that carries a number is written from the numbers.
 Running it twice changes nothing the second time.
 
 Run:  python3 build/flagged_figures.py      (then build/build_site.py)
 """
-import csv, html, os, re, sys
+import csv, html, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = os.path.join(ROOT, "flagged-in-hindsight.html")
@@ -329,6 +337,149 @@ def fig_poseidon(pos):
     return "\n".join(g), table
 
 
+# ================================================================ the cut-off ==
+RESULTS = os.path.join(ROOT, "mscore-results.csv")
+SITE_CSS = os.path.join(ROOT, "site.css")
+CASE_CSS = os.path.join(ROOT, "case-method.css")
+SOFT = (0.12, 0.16)  # the moved flag zone: the danger ink at this opacity, light and dark
+
+
+def load_results():
+    """The scored test years and the two cut-offs, from mscore-results.csv.
+    The cut-offs are read from its flag columns, and every YES or no in them
+    must agree with the score, or nothing is written."""
+    with open(RESULTS, newline="", encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    cols = [c for c in rows[0] if c.startswith("flag_at_")]
+    cuts = sorted((float(c[len("flag_at_"):]) for c in cols), reverse=True)
+    if tuple(cuts) != CUTS:
+        sys.exit("flagged_figures: mscore-results.csv flags at %s; this module draws %s" % (cuts, CUTS))
+    scores = {}
+    for r in rows:
+        key = "%s %s" % (r["case"], r["test_year"])
+        try:
+            m = float(r["M_score"])
+        except ValueError:
+            scores[key] = None
+            continue
+        for c in cols:
+            want = "YES" if m > float(c[len("flag_at_"):]) else "no"
+            if r[c] != want:
+                sys.exit("flagged_figures: %s says %s at %s for M = %s" % (key, r[c], c, r["M_score"]))
+        scores[key] = m
+    return scores
+
+
+def hexes(css, selector):
+    """Every colour a rule whose selector begins with `selector` sets, in order."""
+    out = []
+    for m in re.finditer(r"([^{}]*)\{([^{}]*)\}", css):
+        if m.group(1).strip().startswith(selector):
+            out += re.findall(r"#[0-9a-fA-F]{6}\b", m.group(2))
+    return out
+
+
+def danger_pair():
+    """The site's danger ink, light then dark, as site.css gives it to the
+    danger callout. Nothing here picks a red of its own."""
+    css = open(SITE_CSS, encoding="utf-8").read()
+    light = hexes(css, ".cal-danger,.cal-bug")
+    dark = hexes(css, ':root[data-theme="dark"] .cal-danger,')
+    if not light or not dark:
+        sys.exit("flagged_figures: site.css no longer carries the danger callout's pair")
+    return light[0].lower(), dark[0].lower()
+
+
+def surfaces():
+    """The bench's panel and the tab strip's panel-2, light then dark, from
+    case-method.css, the sheet this page draws its tokens from."""
+    css = open(CASE_CSS, encoding="utf-8").read()
+    def tok(block, name):
+        m = re.search(r"--%s:(#[0-9a-fA-F]{6})" % name, block)
+        if not m:
+            sys.exit("flagged_figures: case-method.css has no --%s" % name)
+        return m.group(1).lower()
+    light = re.search(r":root\{(.*?)\}", css, re.S).group(1)
+    dark = re.search(r':root\[data-theme="dark"\]\{(.*?)\}', css, re.S).group(1)
+    return {"light": (tok(light, "panel"), tok(light, "panel-2"), tok(light, "paper")),
+            "dark": (tok(dark, "panel"), tok(dark, "panel-2"), tok(dark, "paper"))}
+
+
+def rgb(h):
+    return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
+
+
+def over(fg, a, bg):
+    return tuple(round(a * f + (1 - a) * b) for f, b in zip(rgb(fg), rgb(bg)))
+
+
+def lum(c):
+    c = rgb(c) if isinstance(c, str) else c
+    def ch(v):
+        v /= 255.0
+        return v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
+    r, g, b = (ch(v) for v in c)
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def ratio(a, b):
+    x, y = sorted((lum(a), lum(b)), reverse=True)
+    return (x + 0.05) / (y + 0.05)
+
+
+def fig_cutoff():
+    """What the bench's slider needs to say what moving it means: the scores
+    and cut-offs it reads, and the danger pair the moved line is drawn in,
+    proved against every surface it sits on before it is written."""
+    scores = load_results()
+    page = open(PAGE, encoding="utf-8").read()
+    tabs = [t.replace("<br>", " ") for t in re.findall(r'\btab:"([^"]+)"', page)]
+    missing = [t for t in tabs if t not in scores]
+    if not tabs or missing:
+        sys.exit("flagged_figures: the bench's cases %s have no row in mscore-results.csv" % missing)
+    static = re.search(r'<input id="thr" type="range"[^>]*\bvalue="([^"]+)"', page)
+    if not static or float(static.group(1)) != CUTS[0]:
+        sys.exit("flagged_figures: the slider does not start at the standard cut-off of %s" % num(CUTS[0]))
+    d_light, d_dark = danger_pair()
+    surf = surfaces()
+    proof = []
+    for face, ink, alpha in (("light", d_light, SOFT[0]), ("dark", d_dark, SOFT[1])):
+        panel, panel2, paper = surf[face]
+        zone = over(ink, alpha, panel)
+        for what, bg, floor in (("text on the bench", panel, 4.5), ("a mark on the tab strip", panel2, 3.0),
+                                ("a mark on the moved flag zone", zone, 3.0), ("a mark against its paper ring", paper, 3.0)):
+            r = ratio(ink, bg)
+            if r < floor:
+                sys.exit("flagged_figures: the danger ink %s is %.2f:1 as %s in the %s face, under %.1f:1"
+                         % (ink, r, what, face, floor))
+            proof.append("%s %s %.2f:1" % (face, what, r))
+    data = {"standard": CUTS[0], "loose": CUTS[1],
+            "scores": {k: scores[k] for k in sorted(scores)}}
+    soft = lambda h, a: "rgba(%d,%d,%d,%s)" % (rgb(h) + (("%.2f" % a).rstrip("0"),))
+    dark_rule = "--danger:%s;--danger-soft:%s" % (d_dark, soft(d_dark, SOFT[1]))
+    style = (
+        "<style>\n"
+        "/* The moved cut-off. Generated by build/flagged_figures.py from site.css's danger pair;\n"
+        "   measured: %s. */\n"
+        ".bench{--danger:%s;--danger-soft:%s}\n"
+        '@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .bench{%s}}\n'
+        ':root[data-theme="dark"] .bench{%s}\n'
+        ".bench.moved input[type=range]{accent-color:var(--danger)}\n"
+        ".bench .verdict.v-moved{border-color:var(--danger);color:var(--danger);border-style:dashed}\n"
+        ".bench .verdict.v-moved::before{background:var(--danger)}\n"
+        ".bench-tabs button.moved{text-decoration:underline dashed var(--danger);text-decoration-thickness:2px;text-underline-offset:5px}\n"
+        ".bench .thr-off{fill:var(--danger)}\n"
+        ".thr-back{font:inherit;letter-spacing:inherit;color:var(--ink);background:transparent;border:1px solid var(--edge);"
+        "border-radius:0;padding:4px 10px;cursor:pointer}\n"
+        ".thr-back:hover{color:var(--accent)}\n"
+        ".thr-note{border-left:3px dashed var(--danger);padding:2px 0 2px 12px;margin:12px 0 0;font-size:.95rem;color:var(--ink)}\n"
+        ".thr-note:empty{display:none}\n"
+        "</style>"
+        % ("; ".join(proof), d_light, soft(d_light, SOFT[0]), dark_rule, dark_rule))
+    blob = '<script type="application/json" id="fh-cut">%s</script>' % json.dumps(data, sort_keys=True)
+    return style + "\n" + blob
+
+
 # ============================================================== the writing ==
 def put(page, key, content, anchor_before=None, anchor_after=None):
     """Write content between <!--fig:key--> and <!--/fig:key-->. On the first
@@ -358,6 +509,7 @@ def main():
     svg, table = fig_poseidon(pos)
     page = put(page, "fh-poseidon", '<div class="fh-fig">' + svg + "</div>",
                anchor_after='<div id="pos-chart">')
+    page = put(page, "fh-cutoff", fig_cutoff(), anchor_before='   <div class="bench">')
     page = put(page, "fh-poseidon-table", table,
                anchor_before='   <p class="src"><b>Figures</b> <span class="tag">VERIFIED</span> Re MacKenzie')
     if "\u2014" in re.sub(r"(?s)<!--fig:.*?-->", "", "".join(re.findall(r"(?s)<!--fig:.*?<!--/fig:[^>]*-->", page))):

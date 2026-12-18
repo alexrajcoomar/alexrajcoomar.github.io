@@ -4,18 +4,8 @@
   "tool": "build/audit.js",
   "browser": "Chromium 158.0.8127.88",
   "date": "2026-12-18",
-  "commit": "7227a7d",
+  "commit": "b003d3a",
   "runs": [
-   {
-    "commit": "c7cc767",
-    "date": "2026-09-04",
-    "audit": "kept"
-   },
-   {
-    "commit": "9e220a1",
-    "date": "2026-09-04",
-    "audit": "kept"
-   },
    {
     "commit": "c1c434e",
     "date": "2026-09-04",
@@ -205,6 +195,16 @@
     "commit": "6134f74",
     "date": "2026-12-18",
     "audit": "kept"
+   },
+   {
+    "commit": "b003d3a",
+    "date": "2026-12-18",
+    "audit": "ran"
+   },
+   {
+    "commit": "b003d3a",
+    "date": "2026-12-18",
+    "audit": "ran"
    }
   ]
  },
@@ -1490,14 +1490,14 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 5719,
-    "b": 5719
+    "a": 5722,
+    "b": 5722
    },
    "fit": {
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "5d9c49a3c81e",
+   "inputs": "9175bfcf129b",
    "measured": "2026-12-18"
   },
   "french-a1-cafe.html": {
