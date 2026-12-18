@@ -82,3 +82,34 @@ Cloud scratch logs under /workspace may disappear in another session.
 - /workspace/{merge,merged-build,measure,dash,build,preflight}.log are local
   setup/build logs. site.log and before.log are loopback server logs. pr.md
   holds the original PR text. No tests have been marked passed from a PID.
+
+## Resumed from 4448574
+
+Used /usr/bin/chromium with Playwright. The old process records did not
+survive the move. At 4448574, --stale reported 6239f100a392 and both new
+check 23 cases missing. Restarted all 114 cases in the original checkout
+(log /workspace/work/neg.log). The emdash dry run was clean. A full native
+audit measured all 85 pages, zero external requests, idle frames, errors
+or 320px overflow. Offline held 192 files before and after. The seven rows
+all faced correctly, but both widths recorded four frames at the top.
+This failed the descent claim. The original audit is in the scratch file
+/workspace/work/audit-initial.json. Discard the earlier partial runtime
+falsification because site.js changed.
+
+The fix is confined to the home globe in site.js. Its exact spring now
+uses elapsed time across dropped frames. Drag inertia retains its cap.
+The damping rate allows the longest turn to finish before the unchanged
+700ms check. No change to the atlas, the seven rows or the audit bounds.
+Use a separate worktree for the revised site while the build cases finish.
+Only site.js and generated assets change, so the build case digest stays
+the same. Repeat the native audit, both theme audits and runtime falsification
+on the rebuilt checkpoint. Merge only the build section of negatives.json
+from the original suite after its successful completion. Then run the claims
+record and both builds as above. The old screenshots are being replaced
+using the 28 committed jobs per viewport and theme.
+
+The rebuild passed, including all 72 invariance records. Export TZ=UTC
+for builds to match the CI date. The only HTML changes from the timing
+fix were 37 site.js cache keys. Start from this commit for the browser
+checks. Local logs under /workspace/work use native-final, dark-final,
+light-final and falsify-final with .log and .status extensions.
