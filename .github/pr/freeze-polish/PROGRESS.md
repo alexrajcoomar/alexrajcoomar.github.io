@@ -161,3 +161,27 @@ Before starting a fresh run from GitHub, check both --stale commands.
 Complete the 114 build cases, theme audits and runtime cases before
 recording the run once and generating the final register. Run the build
 twice and recapture i13-controls in both themes at all widths.
+
+## Base changed to main after PR 74 merged
+
+This supersedes the earlier base and test instructions. Alex requested
+a normal merge of the latest origin/main, retargeting PR 76 to main and
+a complete new test run. Do not push to main or merge PR 76. The site
+tree at the squash of PR 74 (6152fbc) is byte-identical to 75df4a1.
+The subsequent CI commit 56abccb only touched generated results. Its
+three updated exhibit measurements match the draft exactly. Kept the
+polished sources and reader removal, incorporated the new audit history
+entry and regenerated outputs. Both build/atlas.py and the entire atlas.js
+are unchanged in the timing patch (4448574 to 9a176de) and against main.
+The earlier in-progress tests were superseded. Only results from the new
+merge count for final verification. Use TZ=UTC and PW_CHROMIUM=/usr/bin/chromium.
+Run both builds, the emdash dry run, negatives.py --all --jobs 3, the full
+native audit, both theme audits and the runtime cases on the merge. Record
+the run once, rebuild twice and refresh the Controls screenshots. Keep the
+original screenshot baseline at 4b39bbc. Local logs are in /workspace/work/merged.
+
+The conflict-resolution build passed 72/72. node build/measure.js opened
+25 of 72 documents, updated only content/fingerprints.json and left the
+metrics unchanged. The measure_plan.py estimate was 48 because its list
+of ignored generated blocks differs from the one in measure.js. The
+listed totals remain 514,544 words, 213 figures and 864 tables.
