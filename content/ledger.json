@@ -9,9 +9,9 @@
  "summary": {
   "copy": 48,
   "styling": 7,
-  "untouched": 6,
+  "untouched": 8,
   "new": 8,
-  "pieces": 69
+  "pieces": 71
  },
  "pieces": {
   "flagged-in-hindsight": {
@@ -512,6 +512,22 @@
     "Table headers: in 1 tables whose header row opens with an empty cell, 3 row-label cells became th scope=\"row\" (tag only; the text is unchanged) so every data cell has a header; a rule keeps them looking as they did.",
     "Em dashes, this phase: 2 replaced by rule (commas 1, comma 1). The rule is build/emdash.py; a dash inside quotation marks was converted like any other, and no word moved."
    ],
+   "text_diff": [
+    "(new in this pass: no baseline text)"
+   ]
+  },
+  "afm321-baby-us-investing": {
+   "url": "afm321-baby-us-investing.html",
+   "title": "AFM 321 Data Assignment",
+   "class": "untouched",
+   "text_diff": [
+    "(new in this pass: no baseline text)"
+   ]
+  },
+  "afm321-retirement-plan": {
+   "url": "afm321-retirement-plan.html",
+   "title": "AFM 321 Assignment 4",
+   "class": "untouched",
    "text_diff": [
     "(new in this pass: no baseline text)"
    ]

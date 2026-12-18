@@ -4,7 +4,7 @@
   "meta": {
    "tool": "build/negatives.py",
    "date": "2026-12-18",
-   "commit": "313baf2",
+   "commit": "4b39bbc",
    "code": "c46fe994845e",
    "code_files": [
     "build/build_site.py",
@@ -177,7 +177,7 @@
     ],
     "caught": true,
     "line": "check 3: positive-vs-normative.html: links to no-such-page.html, which does not exist",
-    "seconds": 117.1
+    "seconds": 64.8
    },
    {
     "id": "4-icon-missing",
@@ -255,7 +255,7 @@
     ],
     "caught": true,
     "line": "check 9: content/pieces.json: canadian-dcf-cca points at not-there.html, which does not exist",
-    "seconds": 129.7
+    "seconds": 64.2
    },
    {
     "id": "10-glyph-outside-subset",
@@ -355,7 +355,7 @@
     ],
     "caught": true,
     "line": "check 15: positive-vs-normative.html: numerals gained, not declared in the ledger: 12,344, 12,345",
-    "seconds": 105.3
+    "seconds": 70.8
    },
    {
     "id": "16-ledger-class-stale",
@@ -367,7 +367,7 @@
     ],
     "caught": true,
     "line": "check 16: content/ledger.json: flagged-in-hindsight is styling, the files say untouched; run build/ledger.py",
-    "seconds": 105.3
+    "seconds": 62.0
    },
    {
     "id": "17-built-from-empty",
@@ -379,7 +379,7 @@
     ],
     "caught": true,
     "line": "check 17: content/pieces.json: flagged-in-hindsight has no built_from line",
-    "seconds": 115.9
+    "seconds": 60.9
    },
    {
     "id": "18-font-digest-wrong",
@@ -451,7 +451,7 @@
     ],
     "caught": true,
     "line": "check 23: 404.html: carries 1 em dash(es) in its prose",
-    "seconds": 100.2
+    "seconds": 61.5
    },
    {
     "id": "23-dash-in-piece-prose",
@@ -463,7 +463,7 @@
     ],
     "caught": true,
     "line": "check 23: positive-vs-normative.html: carries 1 em dash(es) in its prose",
-    "seconds": 77.5
+    "seconds": 60.2
    },
    {
     "id": "24-idempotence-step-gone",

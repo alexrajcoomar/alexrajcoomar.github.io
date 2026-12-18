@@ -71,7 +71,8 @@
      "canadian-dcf-cca",
      "us-canada-legal-architecture",
      "business-law-primer",
-     "law-arena"
+     "law-arena",
+     "afm321-retirement-plan"
     ],
     "review_order": []
    },
@@ -94,7 +95,9 @@
      "crucible-run-b",
      "afm274-capital-structure",
      "afm274-financial-distress",
-     "global-spending-and-wealth"
+     "global-spending-and-wealth",
+     "afm321-baby-us-investing",
+     "afm321-retirement-plan"
     ],
     "review_order": []
    },
@@ -118,7 +121,8 @@
      "global-spending-and-wealth",
      "brittle-network",
      "daily-learning-cockpit",
-     "transformers-study-guide"
+     "transformers-study-guide",
+     "afm321-baby-us-investing"
     ],
     "review_order": []
    },
@@ -631,6 +635,46 @@
    "pwa": false,
    "url": "the-calibrated-mind.html",
    "built_from": "Not declared on file."
+  },
+  {
+   "slug": "afm321-baby-us-investing",
+   "t": "AFM 321 Data Assignment",
+   "s": "Investing $700 a month for “baby us”: nine options, 2006 to 2026",
+   "k": "Essay",
+   "surface": "course",
+   "c": "AFM 321",
+   "d": "December 2026",
+   "tags": [
+    "Personal finance",
+    "Portfolio analysis",
+    "Canadian tax"
+   ],
+   "blurb": "Team of four. $174,300 of monthly deposits run through seven stocks, an S&P 500 index fund and a seven-stock portfolio on Capital IQ prices, ranked on return, risk, downside and consistency, with takeovers, tax and hindsight handled.",
+   "demo": "",
+   "featured": false,
+   "pwa": false,
+   "url": "afm321-baby-us-investing.html",
+   "built_from": "The team's submitted comparison document and Excel workbook (AFM 321, December 2026), with daily closing prices from S&P Capital IQ; every figure on the page is read from the workbook."
+  },
+  {
+   "slug": "afm321-retirement-plan",
+   "t": "AFM 321 Assignment 4",
+   "s": "A retirement plan for an Ontario couple",
+   "k": "Essay",
+   "surface": "course",
+   "c": "AFM 321",
+   "d": "December 2026",
+   "tags": [
+    "Personal finance",
+    "Retirement planning",
+    "Canadian tax"
+   ],
+   "blurb": "Written alone. Can a couple aged 67 and 65 retire on CPP, OAS and an $875,000 RRSP? Budget, pension splitting, RRIF minimums, a thirty-year forecast, a market stress test and a check of a ChatGPT answer on OAS recovery tax.",
+   "demo": "",
+   "featured": false,
+   "pwa": false,
+   "url": "afm321-retirement-plan.html",
+   "built_from": "The submitted planning report and its eight-schedule Excel workbook (AFM 321, December 2026), using indexed 2026 CRA and Service Canada figures; every figure on the page is read from the workbook."
   },
   {
    "slug": "afm291",
