@@ -49,3 +49,36 @@ Cloud scratch logs under /workspace may disappear in another session.
    current claims and no missed cases. Commit records and evidence. Push to
    claude/freeze-polish and update the existing PR description with a
    ## CODEX REPORT section. No publication. Save cloud setup instructions.
+
+## Browser and cloud checkpoint
+
+- Pushed 428bfd0 with the initial log. Cloud onboarding draft saved start_skill
+  only, with local startup, Chromium and checks. No new installation, secrets,
+  network changes or publication. For the environment to persist, review and
+  save in settings and publish. This is independent of merging PR 76.
+- Screen capture jobs in jobs.json cover 28 crops per theme and width,
+  including both Study System charts. The seed in shot.js only makes the drill
+  amounts comparable for those screenshots. Run from the repo root, with
+  PW_CHROMIUM exported. Serve a fresh git archive of 4b39bbc at 8766 and
+  the tested site at 8765, using python3 -m http.server PORT --bind 127.0.0.1
+  in each directory. The archive is a disposable file export, no Git worktree.
+  Capture with these commands. On the first run output is being staged under
+  /workspace/shots/{before,after} before copying back. Inspect for FAIL lines,
+  empty or hidden targets and missing pairs. Scratch scripts jobs.py and
+  probe.js were used to choose selectors. The committed jobs are authoritative.
+
+      D=.github/pr/freeze-polish
+      PORT=8766 node "$D/shot.js" "$D/jobs.json" "$D/before"
+      PORT=8765 node "$D/shot.js" "$D/jobs.json" "$D/after"
+
+- Supplemental theme runs use an unmodified git archive of 361972e in
+  /workspace/theme-site. Set PW_MODULE to the absolute path of theme-browser.js
+  here. Run AUDIT_THEME=light node build/audit.js --all and repeat with dark
+  in that export. Save content/audit.json separately after each. The adapter
+  supplies Chromium color preference and the site's theme choice, plus a fresh
+  390-wide phone visit on each 320 check. Native 1280 and 320 checks remain.
+  Scratch output /workspace/audit-{light,dark}.{log,json}, themes.status.
+  Use the normal Playwright module for the canonical repo audit and falsification.
+- /workspace/{merge,merged-build,measure,dash,build,preflight}.log are local
+  setup/build logs. site.log and before.log are loopback server logs. pr.md
+  holds the original PR text. No tests have been marked passed from a PID.

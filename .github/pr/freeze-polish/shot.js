@@ -13,10 +13,14 @@ fs.mkdirSync(outDir, { recursive: true });
       for (const w of j.widths || [1280]) {
         const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, deviceScaleFactor: j.dpr || 1, colorScheme: theme, reducedMotion: 'reduce' });
         await ctx.addInitScript(t => { try { localStorage.setItem('theme', t); localStorage.setItem('theme.seen', '1'); } catch (e) {} }, theme);
+        // Reproduce the same randomized exercise in both Study System captures.
+        if (j.seed) await ctx.addInitScript(seed => {
+          Math.random = () => ((seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296);
+        }, j.seed);
         const page = await ctx.newPage();
         await page.goto('http://127.0.0.1:' + (process.env.PORT || '8765') + '/' + j.page, { waitUntil: 'load' });
         await page.evaluate(t => document.documentElement.setAttribute('data-theme', t), theme).catch(() => {});
-        if (j.before) await page.evaluate(j.before).catch(e => console.error('before', e.message));
+        if (j.before) await page.evaluate(j.before);
         await page.waitForTimeout(j.wait || 600);
         const file = path.join(outDir, `${j.name}-${theme}-${w}.png`);
         try {
@@ -39,7 +43,7 @@ fs.mkdirSync(outDir, { recursive: true });
             await page.screenshot({ path: file, fullPage: !!j.full });
           }
           console.log('ok', file);
-        } catch (e) { console.log('FAIL', file, e.message.split('\n')[0]); }
+        } catch (e) { process.exitCode = 1; console.log('FAIL', file, e.message.split('\n')[0]); }
         await ctx.close();
       }
     }
