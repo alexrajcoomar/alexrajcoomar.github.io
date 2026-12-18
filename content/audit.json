@@ -4,18 +4,8 @@
   "tool": "build/audit.js",
   "browser": "Chromium 158.0.8127.88",
   "date": "2026-12-18",
-  "commit": "7227a7d",
+  "commit": "a5ed981",
   "runs": [
-   {
-    "commit": "d0dd487",
-    "date": "2026-09-04",
-    "audit": "kept"
-   },
-   {
-    "commit": "c7cc767",
-    "date": "2026-09-04",
-    "audit": "kept"
-   },
    {
     "commit": "9e220a1",
     "date": "2026-09-04",
@@ -205,6 +195,16 @@
     "commit": "d5d89c8",
     "date": "2026-12-18",
     "audit": "kept"
+   },
+   {
+    "commit": "6134f74",
+    "date": "2026-12-18",
+    "audit": "kept"
+   },
+   {
+    "commit": "aae03a9",
+    "date": "2026-12-18",
+    "audit": "kept"
    }
   ]
  },
@@ -219,8 +219,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 89,
-    "b": 44
+    "a": 98,
+    "b": 53
    },
    "print": {
     "stickyLeft": 0,
@@ -233,7 +233,7 @@
     "overflow": false
    },
    "keyboard": {
-    "stops": 34,
+    "stops": 35,
     "noRing": 0
    },
    "theme": {
@@ -259,7 +259,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "281c21a3d4a8",
+   "inputs": "4116ab5e81cd",
    "measured": "2026-12-18"
   },
   "about.html": {
@@ -335,7 +335,7 @@
      "matched": true
     }
    },
-   "inputs": "a18a9a8abd0c",
+   "inputs": "53041fa0e2c2",
    "measured": "2026-12-18"
   },
   "admin.html": {
@@ -482,7 +482,7 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "de7a60f21e4f",
+   "inputs": "42bef4efcac6",
    "measured": "2026-12-18"
   },
   "afm291-ch10-fair-value.html": {
@@ -502,7 +502,7 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "e412410340d2",
+   "inputs": "8775f188b984",
    "measured": "2026-12-18"
   },
   "afm291-ch2-conceptual-frameworks.html": {
@@ -522,7 +522,7 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "1babd670d9dc",
+   "inputs": "1faa44369159",
    "measured": "2026-12-18"
   },
   "afm291-ch3-accrual-accounting.html": {
@@ -542,7 +542,7 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "eca394796f2a",
+   "inputs": "c88c18ce4395",
    "measured": "2026-12-18"
   },
   "afm291-ch4-revenue-recognition.html": {
@@ -562,7 +562,7 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "4ae0fc96a403",
+   "inputs": "0c55c028bd98",
    "measured": "2026-12-18"
   },
   "afm291-ch6-inventories.html": {
@@ -582,7 +582,7 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "76d3249853a1",
+   "inputs": "f19226e7a496",
    "measured": "2026-12-18"
   },
   "afm291-ch9-intangibles-and-goodwill.html": {
@@ -602,7 +602,7 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "107a8be5a1af",
+   "inputs": "24fde0051c69",
    "measured": "2026-12-18"
   },
   "afm291-field-manual.html": {
@@ -682,7 +682,7 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "a0cd6f5b456c",
+   "inputs": "48f2b12da605",
    "measured": "2026-12-18"
   },
   "afm291-reconciliation.html": {
@@ -702,7 +702,7 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "61c4dcf12ac7",
+   "inputs": "23986da6e2a5",
    "measured": "2026-12-18"
   },
   "afm291-revenue-atlas.html": {
@@ -742,7 +742,7 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "b859fbf4c0dc",
+   "inputs": "617f55bc399f",
    "measured": "2026-12-18"
   },
   "afm291-study-system.html": {
@@ -782,7 +782,7 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "178a444486b1",
+   "inputs": "5061d2e69a06",
    "measured": "2026-12-18"
   },
   "afm291-w7-financial-assets.html": {
@@ -802,7 +802,7 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "c1bd68f50d71",
+   "inputs": "3337779dcadf",
    "measured": "2026-12-18"
   },
   "afm291-w8-cases.html": {
@@ -822,7 +822,7 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "3c075b2e578c",
+   "inputs": "8a1fe47fe081",
    "measured": "2026-12-18"
   },
   "afm291-w8-financial-assets.html": {
@@ -842,7 +842,7 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "188877255d4c",
+   "inputs": "6e8255bd61ea",
    "measured": "2026-12-18"
   },
   "afm291-w9-cases.html": {
@@ -862,7 +862,7 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "afb755d8ff49",
+   "inputs": "49fd3541f363",
    "measured": "2026-12-18"
   },
   "afm291-w9-ppe.html": {
@@ -882,7 +882,7 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "1dbd45d4a586",
+   "inputs": "be0832309667",
    "measured": "2026-12-18"
   },
   "afm291-workbook.html": {
@@ -922,7 +922,7 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "aacd9dd358e0",
+   "inputs": "3c311fd0b14a",
    "measured": "2026-12-18"
   },
   "atlas.html": {
@@ -975,7 +975,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "662574eccfa1",
+   "inputs": "11075a121641",
    "measured": "2026-12-18"
   },
   "brittle-network.html": {
@@ -1111,7 +1111,7 @@
      "matched": true
     }
    },
-   "inputs": "d7e1d64bc1bb",
+   "inputs": "51417ceb75d7",
    "measured": "2026-12-18"
   },
   "controls.html": {
@@ -1124,8 +1124,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 8599,
-    "b": 8554
+    "a": 8484,
+    "b": 8439
    },
    "print": {
     "stickyLeft": 0,
@@ -1164,7 +1164,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "e6b14ad5e2b9",
+   "inputs": "0ce32d9bc52d",
    "measured": "2026-12-18"
   },
   "coursework.html": {
@@ -1217,7 +1217,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "274bdbb79afb",
+   "inputs": "de27eb842874",
    "measured": "2026-12-18"
   },
   "crucible-cockpit.html": {
@@ -1437,7 +1437,7 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "17a12458cea4",
+   "inputs": "5a7eb7c05c53",
    "measured": "2026-12-18"
   },
   "exam-day-final-load.html": {
@@ -1490,14 +1490,14 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 5719,
-    "b": 5719
+    "a": 5824,
+    "b": 5824
    },
    "fit": {
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "5d9c49a3c81e",
+   "inputs": "067c34f6e1c3",
    "measured": "2026-12-18"
   },
   "french-a1-cafe.html": {
@@ -1517,7 +1517,7 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "13e84c3e1544",
+   "inputs": "32bd4436100b",
    "measured": "2026-12-18"
   },
   "global-spending-and-wealth.html": {
@@ -1577,7 +1577,7 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "d6500443cbbe",
+   "inputs": "1b3a410f5aee",
    "measured": "2026-12-18"
   },
   "hype-cycle.html": {
@@ -1768,7 +1768,7 @@
      "matched": true
     }
    },
-   "inputs": "c3682b053c2c",
+   "inputs": "10895d1da10d",
    "measured": "2026-12-18"
   },
   "kennedy-dossier.html": {
@@ -1828,7 +1828,7 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "b41c0318847c",
+   "inputs": "5e3914c1e88a",
    "measured": "2026-12-18"
   },
   "library.html": {
@@ -1881,7 +1881,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "2eab596676af",
+   "inputs": "6360d5ceb611",
    "measured": "2026-12-18"
   },
   "monroe-case-file.html": {
@@ -2119,7 +2119,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "f4b2ff397d4b",
+   "inputs": "02cb3740d680",
    "measured": "2026-12-18"
   },
   "resume.html": {
@@ -2195,7 +2195,7 @@
      "matched": true
     }
    },
-   "inputs": "05e397a80a70",
+   "inputs": "4124dafb7d4c",
    "measured": "2026-12-18"
   },
   "revenue-recognition.html": {
@@ -2268,7 +2268,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "ffc0b2e9243b",
+   "inputs": "99375f73b6b2",
    "measured": "2026-12-18"
   },
   "skill-forge.html": {
@@ -2328,7 +2328,7 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "8733d5c8de20",
+   "inputs": "c4d9ecb1a9ae",
    "measured": "2026-12-18"
   },
   "the-delayed-test.html": {
@@ -2348,7 +2348,7 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "26563521624c",
+   "inputs": "0501881cb8e3",
    "measured": "2026-12-18"
   },
   "the-trillion-dollar-vintage.html": {
@@ -2421,7 +2421,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "c65596fc2b52",
+   "inputs": "9cf830a6103e",
    "measured": "2026-12-18"
   },
   "transformers-study-guide.html": {
@@ -2461,7 +2461,7 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "dd700f2cec61",
+   "inputs": "9c42a8aea05f",
    "measured": "2026-12-18"
   },
   "whose-losses-count.html": {
