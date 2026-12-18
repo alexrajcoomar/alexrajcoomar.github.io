@@ -24,19 +24,19 @@
   "details": 0
  },
  "afm291": {
-  "words": 1154,
+  "words": 1153,
   "figures": 0,
   "tables": 5,
   "details": 0
  },
  "afm291-ch1-theory-and-analytics": {
-  "words": 11099,
+  "words": 11096,
   "figures": 0,
   "tables": 28,
   "details": 15
  },
  "afm291-ch10-fair-value": {
-  "words": 19010,
+  "words": 19000,
   "figures": 0,
   "tables": 45,
   "details": 19
@@ -48,25 +48,25 @@
   "details": 14
  },
  "afm291-ch3-accrual-accounting": {
-  "words": 12438,
+  "words": 12436,
   "figures": 0,
   "tables": 34,
   "details": 12
  },
  "afm291-ch4-revenue-recognition": {
-  "words": 11917,
+  "words": 11916,
   "figures": 0,
   "tables": 31,
   "details": 17
  },
  "afm291-ch6-inventories": {
-  "words": 14106,
+  "words": 14090,
   "figures": 0,
   "tables": 32,
   "details": 16
  },
  "afm291-ch9-intangibles-and-goodwill": {
-  "words": 12749,
+  "words": 12747,
   "figures": 0,
   "tables": 31,
   "details": 13
@@ -102,7 +102,7 @@
   "details": 0
  },
  "afm291-revenue-atlas": {
-  "words": 18870,
+  "words": 18868,
   "figures": 17,
   "tables": 57,
   "details": 40
@@ -114,7 +114,7 @@
   "details": 10
  },
  "afm291-study-system": {
-  "words": 14208,
+  "words": 14072,
   "figures": 6,
   "tables": 38,
   "details": 1
@@ -174,10 +174,10 @@
   "details": 0
  },
  "canadian-dcf-cca": {
-  "words": 5781,
-  "figures": 5,
-  "tables": 4,
-  "details": 3
+  "words": 7345,
+  "figures": 8,
+  "tables": 7,
+  "details": 6
  },
  "crucible-cockpit": {
   "words": 612,
@@ -252,16 +252,16 @@
   "details": 0
  },
  "five-shall-paragraphs": {
-  "words": 19112,
+  "words": 19111,
   "figures": 0,
   "tables": 13,
   "details": 1
  },
  "flagged-in-hindsight": {
-  "words": 5008,
-  "figures": 4,
-  "tables": 6,
-  "details": 0
+  "words": 5719,
+  "figures": 6,
+  "tables": 9,
+  "details": 3
  },
  "french-a1-cafe": {
   "words": 4675,
@@ -294,13 +294,13 @@
   "details": 0
  },
  "ifrs15-judgment-trainer": {
-  "words": 3946,
-  "figures": 0,
-  "tables": 1,
-  "details": 0
+  "words": 4404,
+  "figures": 2,
+  "tables": 3,
+  "details": 2
  },
  "ifrs15-verification-memo": {
-  "words": 2986,
+  "words": 2983,
   "figures": 0,
   "tables": 3,
   "details": 0
@@ -360,7 +360,7 @@
   "details": 10
  },
  "predictive-history-archive": {
-  "words": 11697,
+  "words": 11695,
   "figures": 17,
   "tables": 19,
   "details": 18
@@ -408,7 +408,7 @@
   "details": 15
  },
  "transformers-study-guide": {
-  "words": 2100,
+  "words": 2102,
   "figures": 1,
   "tables": 7,
   "details": 7

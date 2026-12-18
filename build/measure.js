@@ -21,12 +21,12 @@ const ROOT = path.dirname(__dirname);
    the build and to the register and not to this set, so this pass measured
    them into content/metrics.json, where anything measured and not a listed
    piece is a transcript, and the build then demanded an invariance record for
-   two pages it writes itself. reader.html and admin.html are hand-maintained
-   and are named by claims.py as the pages it holds beside the generated set. */
+   two pages it writes itself. admin.html is hand-maintained and is named by
+   claims.py as the page it holds beside the generated set. */
 const SHELL = (() => {
   const dig = JSON.parse(execFileSync('python3', [path.join(ROOT, 'build', 'claims.py'), '--digests'],
                                       { encoding: 'utf8' }));
-  return new Set([...dig.shell, ...(dig.aux || []), 'reader.html']);
+  return new Set([...dig.shell, ...(dig.aux || [])]);
 })();
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript',
                 '.json': 'application/json', '.webmanifest': 'application/manifest+json',

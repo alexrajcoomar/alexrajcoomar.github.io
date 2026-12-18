@@ -782,7 +782,7 @@ function pick(list,el){ list.forEach(function(b){ b.classList.toggle('on', b===e
     $('m1mpnv').textContent=MPN.toFixed(2);
     $('m1w').textContent=MPN.toFixed(2);
     $('m1v').innerHTML='At <b>N = '+N+'</b> the curve rises by <b>'+MPN.toFixed(2)+
-      '</b> for the next worker. That number is the height of the right-hand curve — and it is the highest real wage a firm would pay the '+N+
+      '</b> for the next worker. That number is the height of the right-hand curve, and it is the highest real wage a firm would pay the '+N+
       'th worker. Slide N right and the tangent visibly flattens: <b>diminishing returns</b>. Slide A and the tangent steepens at every N, which is a <b>shift</b> of labour demand, not a movement along it.';
   }
   on(nS,draw); on(aS,draw); draw();
@@ -829,9 +829,9 @@ function pick(list,el){ list.forEach(function(b){ b.classList.toggle('on', b===e
     $('m2ubox').className = U>0 ? 'read bad' : 'read';
     var v;
     if(mode==='clear'){
-      v='The wage moves to <b>'+w.toFixed(1)+'</b> and clears the market. Supply equals demand at every setting of this slider, so <b>unemployment is zero by construction</b> — there is no setting that produces a gap. That is not a result of the model; it is an assumption of it.';
+      v='The wage moves to <b>'+w.toFixed(1)+'</b> and clears the market. Supply equals demand at every setting of this slider, so <b>unemployment is zero by construction</b>, there is no setting that produces a gap. That is not a result of the model; it is an assumption of it.';
     } else if(clears && s>0){
-      v='Demand shifted <b>right</b>, so the wage is no longer stuck — rigidity only binds <b>above</b> w*. The wage rises to '+w.toFixed(1)+' and the market clears. This is the trap in the sticky-wage model: it is rigid <b>downward only</b>.';
+      v='Demand shifted <b>right</b>, so the wage is no longer stuck, rigidity only binds <b>above</b> w*. The wage rises to '+w.toFixed(1)+' and the market clears. This is the trap in the sticky-wage model: it is rigid <b>downward only</b>.';
     } else if(clears){
       v='At this wage supply and demand happen to match, so no gap opens. Push the demand slider <b>left</b> to strand the wage above the new clearing level.';
     } else {
@@ -869,7 +869,7 @@ function pick(list,el){ list.forEach(function(b){ b.classList.toggle('on', b===e
     var shortcut=1/r;
     var err=Math.abs(shortcut-mm)/mm*100;
     $('m3v').innerHTML='<b>mm = '+mm.toFixed(3)+'</b>. The shortcut <span class="m">1/res</span> would give <b>'+shortcut.toFixed(3)+
-      '</b> — off by '+err.toFixed(0)+'%. It is only right when <span class="m">cu = 0</span>. '+
+      '</b>, off by '+err.toFixed(0)+'%. It is only right when <span class="m">cu = 0</span>. '+
       'Cross-check the identity: <span class="m">BASE = CU + RES = '+money(CU)+' + '+money(RES)+' = '+money(CU+RES)+'</span> ✓';
   }
   $('m3p1').onclick=function(){ cu.value=0.667; res.value=0.3; base.value=580000; draw(); };
@@ -882,13 +882,13 @@ function pick(list,el){ list.forEach(function(b){ b.classList.toggle('on', b===e
 (function(){
   var SHOCKS={
     aDown:{ btn:'A ↓  supply', fw:'clearing', wageKey:'w*',
-      verdict:'<b>Recessionary.</b> Output falls, prices rise. Money is neutral here — nothing the central bank does changes N or Y in this framework, which is precisely the first criticism levelled at real business cycle theory.',
+      verdict:'<b>Recessionary.</b> Output falls, prices rise. Money is neutral here, nothing the central bank does changes N or Y in this framework, which is precisely the first criticism levelled at real business cycle theory.',
       dirs:{N:'down',w:'down',Y:'down',r:'up',P:'up'},
       steps:[
-        {lane:'Labour',t:'A ↓ ⇒ MPN falls at every N',b:'Lower productivity means each worker adds less output, so the whole MPN curve drops — and since labour demand <em>is</em> the MPN curve, N&#8202;ᴰ shifts left. Both w* and N* fall. Note this is a genuine shift, not a movement along.',give:['N','w']},
+        {lane:'Labour',t:'A ↓ ⇒ MPN falls at every N',b:'Lower productivity means each worker adds less output, so the whole MPN curve drops, and since labour demand <em>is</em> the MPN curve, N&#8202;ᴰ shifts left. Both w* and N* fall. Note this is a genuine shift, not a movement along.',give:['N','w']},
         {lane:'Labour',t:'Y* = A·F(K, N*) falls twice over',b:'Output takes the hit from both sides: A itself is lower, and the lower A has driven employment down as well. Full-employment output falls by more than the productivity change alone.',give:['Y']},
-        {lane:'Goods',t:'S&#8202;ᴰ = Y − C&#8202;ᴰ − G shifts left ⇒ r* ↑',b:'Lower income means less saving at every interest rate. Saving supply shifts left against an unchanged investment demand, so the real rate rises. <b>This market is unambiguous — r is pinned here.</b>',give:['r']},
-        {lane:'Asset',t:'Ambiguous alone — the goods market decides',b:'Output fell so supply is short of demand: P rises, M/P falls, which pushes r <em>up</em>. But Y fell so money demand L(·) shifts left, pushing r <em>down</em>. Two opposing forces. Because r* must be the same economy-wide and the goods market already pinned it upward, the M/P effect <b>must</b> dominate.',give:['P']}
+        {lane:'Goods',t:'S&#8202;ᴰ = Y − C&#8202;ᴰ − G shifts left ⇒ r* ↑',b:'Lower income means less saving at every interest rate. Saving supply shifts left against an unchanged investment demand, so the real rate rises. <b>This market is unambiguous, r is pinned here.</b>',give:['r']},
+        {lane:'Asset',t:'Ambiguous alone, the goods market decides',b:'Output fell so supply is short of demand: P rises, M/P falls, which pushes r <em>up</em>. But Y fell so money demand L(·) shifts left, pushing r <em>down</em>. Two opposing forces. Because r* must be the same economy-wide and the goods market already pinned it upward, the M/P effect <b>must</b> dominate.',give:['P']}
       ]},
     aUp:{ btn:'A ↑  supply', fw:'clearing', wageKey:'w*',
       verdict:'<b>Expansionary.</b> The mirror image throughout. Watch the price direction: output rose against an unchanged money supply, so P <em>falls</em>. Under market clearing, P always moves opposite to output.',
@@ -896,36 +896,36 @@ function pick(list,el){ list.forEach(function(b){ b.classList.toggle('on', b===e
       steps:[
         {lane:'Labour',t:'A ↑ ⇒ MPN rises at every N',b:'N&#8202;ᴰ shifts right along an upward-sloping N&#8202;ˢ, so N* rises and w* rises with it. (The Q47 solution text says w* falls; the geometry and its own graph say it rises. Flag it, do not memorise it.)',give:['N','w']},
         {lane:'Labour',t:'Y* = A·F(K, N*) rises twice over',b:'Higher A, and higher N* as well. Output gains on both counts.',give:['Y']},
-        {lane:'Goods',t:'S&#8202;ᴰ shifts right ⇒ r* ↓',b:'More income means more saving at every rate. Saving supply shifts right, so the real rate falls — and investment rises by a <b>movement along</b> I&#8202;ᴰ, not a shift of it.',give:['r']},
+        {lane:'Goods',t:'S&#8202;ᴰ shifts right ⇒ r* ↓',b:'More income means more saving at every rate. Saving supply shifts right, so the real rate falls, and investment rises by a <b>movement along</b> I&#8202;ᴰ, not a shift of it.',give:['r']},
         {lane:'Asset',t:'Goods market pins it again',b:'More goods chasing the same money supply, so P falls and M/P rises, pushing r down. Y↑ shifts L(·) right, pushing r up. The goods market already signed r downward, so the M/P effect dominates.',give:['P']}
       ]},
     gUp:{ btn:'G ↑  fiscal', fw:'sticky', wageKey:'W/P',
-      verdict:'<b>Expansionary — and non-neutral.</b> Fiscal policy has real effects here only because the wage is rigid. Run the same shock under market clearing and employment would not move at all.',
+      verdict:'<b>Expansionary, and non-neutral.</b> Fiscal policy has real effects here only because the wage is rigid. Run the same shock under market clearing and employment would not move at all.',
       dirs:{N:'up',w:'down',Y:'up',r:'up',P:'up'},
       steps:[
         {lane:'Goods',t:'G ↑ ⇒ S&#8202;ᴰ = Y − C − G shifts left ⇒ r* ↑',b:'The shock enters right here. Government spending subtracts directly from national saving at every interest rate, so the saving curve shifts left and the real rate rises. Nothing ambiguous about it.',give:['r']},
         {lane:'Prices',t:'Aggregate demand exceeds supply ⇒ P ↑',b:'Demand has risen but output cannot jump instantly, so the price level does the adjusting. This is the demand-shock-plus-rigidity case, where P and Y end up moving in the <em>same</em> direction.',give:['P']},
         {lane:'Asset',t:'P ↑ ⇒ M/P falls ⇒ r ↑ again',b:'The nominal money supply is unchanged but the price level rose, so real balances shrink. The real money supply curve shifts left, reinforcing the rate rise that the goods market already gave you.',give:[]},
         {lane:'Labour',t:'W is stuck but P rose ⇒ W/P falls ⇒ N ↑',b:'This is the engine. The nominal wage is fixed by contract; prices rose; so the <b>real</b> wage fell without anyone renegotiating anything. Labour is now cheaper in real terms, so firms move <b>DOWN ALONG</b> an unchanged N&#8202;ᴰ. Employment rises, and Y rises with it.',give:['N','w','Y']},
-        {lane:'Labour',t:'Feedback — but it never overrides',b:'Higher Y now shifts L(·) right and pushes S&#8202;ᴰ partly back to the right. Both are genuine second-round effects and both are <em>partial</em>: neither reverses the original shift. Say this in an answer and you have shown you understand the sequence.',give:[]}
+        {lane:'Labour',t:'Feedback, but it never overrides',b:'Higher Y now shifts L(·) right and pushes S&#8202;ᴰ partly back to the right. Both are genuine second-round effects and both are <em>partial</em>: neither reverses the original shift. Say this in an answer and you have shown you understand the sequence.',give:[]}
       ]},
     gDown:{ btn:'G ↓  fiscal', fw:'sticky', wageKey:'W/P',
-      verdict:'<b>Contractionary.</b> Every arrow is the mirror of G ↑. Same logic runs deflation with a stuck wage: falling P raises W/P, so employment falls — which is exactly why deflation is contractionary under rigidity.',
+      verdict:'<b>Contractionary.</b> Every arrow is the mirror of G ↑. Same logic runs deflation with a stuck wage: falling P raises W/P, so employment falls, which is exactly why deflation is contractionary under rigidity.',
       dirs:{N:'down',w:'up',Y:'down',r:'down',P:'down'},
       steps:[
         {lane:'Goods',t:'G ↓ ⇒ S&#8202;ᴰ shifts right ⇒ r* ↓',b:'Less government spending leaves more national saving at every rate. The saving curve shifts right and the real rate falls.',give:['r']},
         {lane:'Prices',t:'Demand falls short of supply ⇒ P ↓',b:'Aggregate demand has dropped while output cannot instantly contract, so the price level falls.',give:['P']},
         {lane:'Asset',t:'P ↓ ⇒ M/P rises ⇒ r ↓ again',b:'Real balances expand because prices fell. M/P shifts right, reinforcing the fall in the real rate.',give:[]},
-        {lane:'Labour',t:'W stuck but P fell ⇒ W/P RISES ⇒ N ↓',b:'The real wage rises even though no worker got a raise — prices fell underneath a fixed nominal wage. Labour is now more expensive in real terms, so firms move <b>UP ALONG</b> N&#8202;ᴰ and employment falls.',give:['N','w','Y']}
+        {lane:'Labour',t:'W stuck but P fell ⇒ W/P RISES ⇒ N ↓',b:'The real wage rises even though no worker got a raise, prices fell underneath a fixed nominal wage. Labour is now more expensive in real terms, so firms move <b>UP ALONG</b> N&#8202;ᴰ and employment falls.',give:['N','w','Y']}
       ]},
     mUp:{ btn:'M ↑  monetary', fw:'sticky', wageKey:'W/P',
-      verdict:'<b>Expansionary — money is NOT neutral here.</b> This is the single sharpest contrast in the course: under market clearing this shock would change nothing real at all.',
+      verdict:'<b>Expansionary, money is NOT neutral here.</b> This is the single sharpest contrast in the course: under market clearing this shock would change nothing real at all.',
       dirs:{N:'up',w:'down',Y:'up',r:'down',P:'up'},
       steps:[
         {lane:'Asset',t:'M ↑ ⇒ M/P shifts right ⇒ r* ↓',b:'This is the one shock that enters through the asset market. More real balances at the existing price level, so the real money supply curve shifts right and the real rate falls immediately.',give:['r']},
-        {lane:'Goods',t:'Lower r ⇒ investment rises ALONG I&#8202;ᴰ',b:'Careful here: I&#8202;ᴰ does <b>not</b> shift. Nothing changed the user cost fundamentals or MPK&#8202;ᶠ — the cheaper rate simply moves you down an unchanged investment demand curve.',give:[]},
+        {lane:'Goods',t:'Lower r ⇒ investment rises ALONG I&#8202;ᴰ',b:'Careful here: I&#8202;ᴰ does <b>not</b> shift. Nothing changed the user cost fundamentals or MPK&#8202;ᶠ, the cheaper rate simply moves you down an unchanged investment demand curve.',give:[]},
         {lane:'Prices',t:'More money chasing goods ⇒ P ↑',b:'Higher demand pushes the price level up. In the short run it rises less than proportionally, because the stuck nominal wage anchors part of the cost structure.',give:['P']},
-        {lane:'Labour',t:'W stuck, P up ⇒ W/P falls ⇒ N ↑',b:'The same engine as the fiscal case. The real wage falls without renegotiation, firms move down along N&#8202;ᴰ, employment and output both rise. The nominal wage never moved — only the price level did.',give:['N','w','Y']}
+        {lane:'Labour',t:'W stuck, P up ⇒ W/P falls ⇒ N ↑',b:'The same engine as the fiscal case. The real wage falls without renegotiation, firms move down along N&#8202;ᴰ, employment and output both rise. The nominal wage never moved, only the price level did.',give:['N','w','Y']}
       ]}
   };
   var VARS=['N','w','Y','r','P'];
@@ -943,7 +943,7 @@ function pick(list,el){ list.forEach(function(b){ b.classList.toggle('on', b===e
     Array.prototype.forEach.call(box.children,function(b){ b.classList.toggle('on', b.dataset.k===cur); });
     var isC = S.fw==='clearing';
     $('m4pill').innerHTML='<span class="pill '+(isC?'clear':'sticky')+'">'+
-      (isC?'market clearing — U = 0 throughout':'sticky wage — the real wage is the engine')+'</span>';
+      (isC?'market clearing: U = 0 throughout':'sticky wage, the real wage is the engine')+'</span>';
     var st=S.steps[step];
     document.querySelectorAll('#m4lanes .lane').forEach(function(L){
       L.classList.toggle('act', L.dataset.lane===st.lane);
@@ -991,7 +991,7 @@ function pick(list,el){ list.forEach(function(b){ b.classList.toggle('on', b===e
       line($('m5dem'),X(0),Y(30),X(120),Y(0));
       Nstar=(30-sh/2)/0.75; wstar=(Nstar+sh)/2;
       which='N&#8202;ˢ'; kind='SHIFT';
-      txt='Wealth enters the <b>intercept</b>, so the whole supply line slides <b>left</b> — parallel, slope unchanged. '+
+      txt='Wealth enters the <b>intercept</b>, so the whole supply line slides <b>left</b>, parallel, slope unchanged. '+
         'Direction matters: leisure is a normal good, so wealthier households supply <em>less</em> labour at any given wage. '+
         'Result: N* falls to <b>'+Nstar.toFixed(1)+'</b> and w* rises to <b>'+wstar.toFixed(1)+'</b>.';
     } else if(mode===2){
@@ -1001,7 +1001,7 @@ function pick(list,el){ list.forEach(function(b){ b.classList.toggle('on', b===e
       line($('m5dem'),X(0),Y(30),X(120),Y(0));
       Nstar=30/(1/(2*(1-t))+0.25); wstar=Nstar/(2*(1-t));
       which='N&#8202;ˢ'; kind='PIVOT'; anch=[0,0];
-      txt='<span class="m">N&#8202;ˢ = (1−t)w</span> <b>multiplies</b> the wage, so supply rotates about the <b>origin</b> — the anchor never moves, however hard you drag. '+
+      txt='<span class="m">N&#8202;ˢ = (1−t)w</span> <b>multiplies</b> the wage, so supply rotates about the <b>origin</b>, the anchor never moves, however hard you drag. '+
         'Firms now pay <b>'+wstar.toFixed(1)+'</b> while workers take home <b>'+((1-t)*wstar).toFixed(1)+'</b>, and employment falls to <b>'+Nstar.toFixed(1)+'</b>.';
     } else {
       var tau=v*0.05;
@@ -1011,7 +1011,7 @@ function pick(list,el){ list.forEach(function(b){ b.classList.toggle('on', b===e
       Nstar=30/((1+tau)/2+0.25); wstar=Nstar/2;
       which='N&#8202;ᴰ'; kind='PIVOT'; anch=[120,0];
       txt='<span class="m">MPN = (1+τ)w</span> multiplies the wage too, so demand rotates about its <b>N-intercept</b>. '+
-        'Set w = 0 and N stays at <b>120</b> for any τ — that is the anchor, and it is the giveaway that this is a pivot. '+
+        'Set w = 0 and N stays at <b>120</b> for any τ, that is the anchor, and it is the giveaway that this is a pivot. '+
         'Employment falls to <b>'+Nstar.toFixed(1)+'</b> and the wage workers receive falls to <b>'+wstar.toFixed(1)+'</b>.';
     }
     $('m5eq').setAttribute('cx',X(Nstar)); $('m5eq').setAttribute('cy',Y(wstar));
@@ -1069,15 +1069,15 @@ function pick(list,el){ list.forEach(function(b){ b.classList.toggle('on', b===e
     if(C>1.001){
       v='Response of <b>'+C.toFixed(1)+'</b> is greater than 1, so the rule <b>out-runs</b> inflation. At π = '+P.toFixed(1)+
         '% it sets i = '+i.toFixed(1)+'%, leaving a real rate of <b>'+r.toFixed(1)+
-        '%</b>. The green gap is the extra real-rate response — that gap is the whole point of the rule.';
+        '%</b>. The green gap is the extra real-rate response, that gap is the whole point of the rule.';
     } else if(C<0.999){
-      v='<b>Response of '+C.toFixed(1)+' is below 1 — this rule is destabilising.</b> Inflation is '+P.toFixed(1)+
+      v='<b>Response of '+C.toFixed(1)+' is below 1, this rule is destabilising.</b> Inflation is '+P.toFixed(1)+
         '% and the real rate is only '+r.toFixed(1)+'%. Above target the rule is now <em>cutting</em> the real rate as inflation climbs, which is pouring fuel on the fire. Nominal rates went up and policy still got looser.';
     } else {
-      v='At exactly 1 the nominal rate tracks inflation one-for-one, so the real rate <b>never moves</b> — it sits at '+r.toFixed(1)+
+      v='At exactly 1 the nominal rate tracks inflation one-for-one, so the real rate <b>never moves</b>, it sits at '+r.toFixed(1)+
         '% whatever inflation does. The bank has been pulling the lever and achieving nothing. This is the knife edge the Taylor principle sits above.';
     }
-    if(i<0) v+=' <b style="color:var(--flag)">The rule is asking for a negative nominal rate</b> — it cannot be delivered, because holding cash pays zero. This is the zero lower bound, and it is one of the effectiveness constraints on monetary policy.';
+    if(i<0) v+=' <b style="color:var(--flag)">The rule is asking for a negative nominal rate</b>, it cannot be delivered, because holding cash pays zero. This is the zero lower bound, and it is one of the effectiveness constraints on monetary policy.';
     $('m6v').innerHTML=v;
   }
   on(pi,draw); on(y,draw); on(c,draw); draw();
@@ -1099,7 +1099,7 @@ function pick(list,el){ list.forEach(function(b){ b.classList.toggle('on', b===e
     $('m7bd').textContent = (rec>recB+0.001)?'this number rising':((rec<recB-0.001)?'this number falling':'unchanged');
     $('m7v1').innerHTML = (up||dn) ?
       'One event, two numbers moving in <b>opposite</b> directions. The CAD is '+(up?'stronger':'weaker')+
-      ' than baseline: 1 CAD now buys '+v.toFixed(2)+' foreign units instead of 1.10. Read the same event off the reciprocal and your instinct says the opposite — which is how a whole FX section gets inverted.' :
+      ' than baseline: 1 CAD now buys '+v.toFixed(2)+' foreign units instead of 1.10. Read the same event off the reciprocal and your instinct says the opposite, which is how a whole FX section gets inverted.' :
       'Drag the slider. Watch both numbers: they always move in opposite directions for the same underlying event.';
   }
   on(e,d1); d1();
@@ -1118,12 +1118,12 @@ function pick(list,el){ list.forEach(function(b){ b.classList.toggle('on', b===e
     $('m7rvd').textContent = realApp?'real appreciation':(realDep?'real depreciation':'roughly unchanged');
     var clash = (D>0 && realDep) || (D<0 && realApp);
     $('m7v2').innerHTML = (clash ?
-      '<b>The nominal and real answers disagree — this is the exam trap.</b> ' : '') +
+      '<b>The nominal and real answers disagree, this is the exam trap.</b> ' : '') +
       'Real <span class="m">e = e_nom × P/P_for</span>, so the change is '+
       '(1'+(D>=0?'+':'')+(D/100).toFixed(2)+') × '+(1+PD/100).toFixed(2)+' ÷ '+(1+PF/100).toFixed(2)+' = <b>'+f.toFixed(3)+'</b>. '+
       (realDep ? 'Canadian goods got relatively <b>cheaper</b>: foreign inflation outran the currency move, so the foreign country is now more expensive in real terms even though its currency fell.' :
-       realApp ? 'Canadian goods got relatively <b>dearer</b> — real appreciation, so Canadian exporters lose competitiveness.' :
-       'Price levels and the currency move cancelled out — nominal change, no real change. This is the pure purchasing-power-parity case.');
+       realApp ? 'Canadian goods got relatively <b>dearer</b>, real appreciation, so Canadian exporters lose competitiveness.' :
+       'Price levels and the currency move cancelled out, nominal change, no real change. This is the pure purchasing-power-parity case.');
   }
   $('m7q62').onclick=function(){ dd.value=50; pd.value=50; pf.value=200; d2(); };
   on(dd,d2); on(pd,d2); on(pf,d2); d2();
@@ -1164,7 +1164,7 @@ function pick(list,el){ list.forEach(function(b){ b.classList.toggle('on', b===e
       '</span>. Trapezoid sum = <b>'+money(trap)+'</b>, so Gini = (5000 − '+money(trap)+') ÷ 5000 = <b>'+gini.toFixed(3)+'</b>.';
     if(gini<0.005) v+=' Perfect equality: the Lorenz curve lies exactly on the 45° line and area A vanishes.';
     if(adj) v+=' <b style="color:var(--flag)">Shares rescaled to sum to 100%.</b>';
-    if(reordered) v+=' <b style="color:var(--flag)">Shares re-sorted poorest to richest</b> — a Lorenz curve is built on a population ranked by income, so it can only ever get steeper as you move right.';
+    if(reordered) v+=' <b style="color:var(--flag)">Shares re-sorted poorest to richest</b>, a Lorenz curve is built on a population ranked by income, so it can only ever get steeper as you move right.';
     $('m8v').innerHTML=v;
   }
   function set(a,b,cc,d,btn){
