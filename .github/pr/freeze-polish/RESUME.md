@@ -9,7 +9,8 @@
   found 0 files.
 - Commit 7227a7d updates only that anchor in build/negatives.py, keeping the
   same falsification. On 7227a7d the single case was caught (check 38).
-- **The exact commit to test is now `7227a7d`**, not 81a692c, because
+- **Superseded by [the final report](#final-report-full-suite-passed) at the end of this file.**
+  Earlier note: the exact commit to test became `7227a7d`, not 81a692c, because
   negatives.py is part of the build code digest. Use the commands below
   with `sha=$(git rev-parse 7227a7d)`. Later commits under
   .github/pr/ do not change the site.
@@ -193,3 +194,80 @@ Report the tested SHA separately from the evidence commit. Keep PR 76 a draft.
 4. Review the circled numerals with a system font that covers them and
    read through the mechanical punctuation conversions. These are review
    suggestions, not new edits authorized by the pause.
+
+## Final report: full suite passed
+
+**Tested commit: the commit that adds this section, which is the PR 76 head.**
+A commit cannot contain its own hash, so its full SHA is in the PR description
+under `## CODEX REPORT`. Before it was pushed, that exact commit was checked
+out in a fresh worktree and verified (see "Head verification" below).
+
+The long-running suite ran on `7227a7d` (2026-12-18, UTC, TZ=UTC). The only
+code change after the 81a692c merge is the case 38 anchor in build/negatives.py.
+The commit that adds this section differs from `7227a7d` only in the outputs that
+suite and the claims run wrote (content/audit.json, content/negatives.json,
+controls.html, colophon.html, resume.html, offline-manifest.json, sw.js) and in
+files under .github/pr/freeze-polish/. Browser: Chromium 158.0.8127.88
+(Playwright headless shell); Node 22.23.5; Python 3.13.18; 4 CPUs.
+
+| Check | Count | Result |
+|---|---|---|
+| Em dash dry run (`emdash.py --dry`) | 0 files, 0 em dashes | pass |
+| Build falsifications (`negatives.py --all --jobs 3`) | 114 of 114 caught, all current (code `02b974ef7a41`) | pass ([log](runs/7227a7d-negatives.log)) |
+| Native audit (`audit.js --all`, 320 and 1280) | 85 of 85 pages; 393 of 393 applicable page records hold under `claims.page_ok`; offline 192/192, refreshed, editor not cached | pass ([log](runs/7227a7d-native.log), [record](runs/7227a7d-audit-native.json)) |
+| Light audit (theme adapter, 320, 390 and 1280) | 85 of 85 pages, 393 of 393 records hold, offline holds; 85 of 85 phone records at 390: HTTP 200, no errors, no overflow, light theme on the 82 pages that set one | pass ([log](runs/7227a7d-light.log), [record](runs/7227a7d-audit-light.json)) |
+| Dark audit (theme adapter, 320, 390 and 1280) | Same counts as light, dark theme on the 82 pages that set one | pass ([log](runs/7227a7d-dark.log), [record](runs/7227a7d-audit-dark.json)) |
+| Home descent and theme selector (all three audits) | 7/7 rows faced at 1440 and 390; framesAfter 0, framesAtTop 0; theme: 2 options, 1 pressed, pulse ran and ended, no repeat, switch with 0 frames after, focus ring | pass |
+| Runtime falsifications (`audit.js --falsify`) | 25 of 25 caught under `negatives_state()`, all current (code `3a3e52eff7f0`) | pass ([log](runs/7227a7d-falsify.log)) |
+| Claims run (`claims.py --record-run 1`) | "audit ran, 40 runs on record" | pass |
+| Register after the run | 54 claims: 54 held, 0 untested, 0 failed, 0 asserted | pass |
+| Rebuild 1 (`build_site.py`) | exit 0; invariance 72 of 72; rewrote controls.html, colophon.html, resume.html, offline-manifest.json, sw.js | pass ([log](runs/final-build-1.log)) |
+| Rebuild 2 | exit 0; invariance 72 of 72; printed `rewrote: nothing, pages already current` | pass ([log](runs/final-build-2.log)) |
+| `negatives.py --stale` / `claims.py --stale` | `"stale": false`, nothing missing / 0 stale pages, offline and falsify current | pass |
+| `git diff --check` | clean | pass |
+
+**Earlier dark-theme failures on Atlas and Controls.** They did not recur. In
+both the light and the dark run, atlas.html and controls.html recorded 2
+options, 1 pressed, the first-visit pulse and its end, no repeat, a switch with
+0 frames after, and a focus ring. The earlier failures happened while
+falsification rebuilds were loading the CPU; no code was changed for them, and
+the thresholds are unchanged.
+
+**Fixed, and why.** Negative case `38-review-card-prints-another-piece-s-count`
+reported MISSED on 81a692c (113 of 114, [log](runs/81a692c-negatives.log))
+because its anchor still named the `measures` line that d946158 rewrote for
+singular counts, so the falsification was never applied. Commit 7227a7d points
+it at the current line with the same edit (the card prints the first piece's
+word count instead of its own). Check 38 catches it. Nothing else was changed.
+
+**Screenshots.** The six i13-controls after captures (320, 390, 1280, light and
+dark) were retaken from the final tree and show the check 37 row as HELD. No
+other screenshot content changed, so the other 170 after captures were not retaken.
+
+**Atlas.** `build/atlas.py` (blob `f88f733643c6da2837bd0bdf54b80421939501db`)
+and all of `atlas.js` (blob `bbc1309307150418cbaf926b198d8edbe564f48f`) are
+byte-identical on 56abccb (main), 4448574, 7227a7d and the head:
+`git diff --exit-code 56abccb HEAD -- build/atlas.py atlas.js` is empty, so the
+placement code is unchanged.
+
+**Skipped or unsure.**
+- The two theme audits ran at the same time as the native audit and the runtime
+  falsifications, in separate worktrees with their own ports. The load average
+  stayed below 1 because the audits wait on timers; no rebuilds ran alongside them.
+- The browser was Chromium 158 here, not the 156 recorded earlier.
+- Three of the 85 pages do not set `data-theme`, so the phone theme check does
+  not apply to them; they still passed status, errors and width.
+- Item 16 (The Delayed Test) is left for Alex. The review suggestions in
+  "Ideas for later" are not started.
+- PR 76 stays a draft. Nothing was merged, pushed to main or deployed.
+
+### Head verification
+
+On a fresh worktree of the commit that adds this section, before pushing:
+`git diff --exit-code 7227a7d HEAD -- . ':!.github' ':!content/audit.json'
+':!content/negatives.json' ':!controls.html' ':!colophon.html' ':!resume.html'
+':!offline-manifest.json' ':!sw.js'`, two consecutive builds (the second
+printing `rewrote: nothing`), `negatives.py --stale`, `claims.py --stale`, the
+same grading of content/audit.json and `negatives_state()`, and the Atlas diff
+above. The results are in the PR description.
+
