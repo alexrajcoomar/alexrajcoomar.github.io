@@ -3,8 +3,8 @@
  "meta": {
   "tool": "build/audit.js",
   "browser": "Chromium 158.0.8127.88",
-  "date": "2026-12-15",
-  "commit": "f1b99b1",
+  "date": "2026-12-18",
+  "commit": "480e042",
   "runs": [
    {
     "commit": "21aacf2",
@@ -185,6 +185,16 @@
     "commit": "b5e0dfe",
     "date": "2026-12-16",
     "audit": "kept"
+   },
+   {
+    "commit": "480e042",
+    "date": "2026-12-18",
+    "audit": "ran"
+   },
+   {
+    "commit": "480e042",
+    "date": "2026-12-18",
+    "audit": "ran"
    }
   ]
  },
@@ -239,8 +249,8 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "2d74fb1c16d1",
-   "measured": "2026-12-15"
+   "inputs": "9619552c72a4",
+   "measured": "2026-12-17"
   },
   "about.html": {
    "ext": {
@@ -315,8 +325,8 @@
      "matched": true
     }
    },
-   "inputs": "302000e44c57",
-   "measured": "2026-12-15"
+   "inputs": "39fd9d229559",
+   "measured": "2026-12-18"
   },
   "admin.html": {
    "ext": {
@@ -362,8 +372,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "8057affbc3e6",
-   "measured": "2026-12-15"
+   "inputs": "1f46a60b10a2",
+   "measured": "2026-12-17"
   },
   "afm241-cheat-sheet.html": {
    "ext": {
@@ -915,8 +925,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 15034,
-    "b": 14989
+    "a": 15103,
+    "b": 15058
    },
    "print": {
     "stickyLeft": 0,
@@ -955,8 +965,8 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "439df6c97886",
-   "measured": "2026-12-15"
+   "inputs": "091cefa9354c",
+   "measured": "2026-12-18"
   },
   "brittle-network.html": {
    "ext": {
@@ -1028,8 +1038,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 4345,
-    "b": 4300
+    "a": 4538,
+    "b": 4493
    },
    "print": {
     "stickyLeft": 0,
@@ -1091,8 +1101,8 @@
      "matched": true
     }
    },
-   "inputs": "bce10df1a5f7",
-   "measured": "2026-12-15"
+   "inputs": "ab874f11624e",
+   "measured": "2026-12-17"
   },
   "controls.html": {
    "ext": {
@@ -1104,8 +1114,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 7339,
-    "b": 7294
+    "a": 7649,
+    "b": 7604
    },
    "print": {
     "stickyLeft": 0,
@@ -1144,8 +1154,8 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "2b8009ec1b56",
-   "measured": "2026-12-15"
+   "inputs": "ead3a1f17728",
+   "measured": "2026-12-17"
   },
   "coursework.html": {
    "ext": {
@@ -1197,8 +1207,8 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "3614db42f1b3",
-   "measured": "2026-12-15"
+   "inputs": "7dbe1c77be08",
+   "measured": "2026-12-17"
   },
   "crucible-cockpit.html": {
    "ext": {
@@ -1626,12 +1636,19 @@
     "external": 0
    },
    "idle": {
-    "frames": 0
+    "frames": 0,
+    "lenses": {
+     "audit": 0,
+     "tax": 0,
+     "fpa": 0,
+     "data": 0,
+     "consulting": 0
+    }
    },
    "errors": 0,
    "chrome": {
-    "a": 2781,
-    "b": 2736
+    "a": 2857,
+    "b": 2812
    },
    "print": {
     "stickyLeft": 0,
@@ -1672,6 +1689,25 @@
      "matched": 6,
      "atTop": "none"
     }
+   },
+   "lens": {
+    "roles": 5,
+    "widths": [
+     320,
+     360,
+     390,
+     768,
+     1024,
+     1280,
+     1440,
+     1920
+    ],
+    "expected": 120,
+    "placed": 120,
+    "overlap": 0,
+    "outside": 0,
+    "wider": 0,
+    "framesAfter": 0
    },
    "keyboard": {
     "stops": 153,
@@ -1723,8 +1759,8 @@
      "matched": true
     }
    },
-   "inputs": "9f3902dbb603",
-   "measured": "2026-12-15"
+   "inputs": "1a204b24b095",
+   "measured": "2026-12-18"
   },
   "kennedy-dossier.html": {
    "ext": {
@@ -1836,8 +1872,8 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "de3d467ba7e5",
-   "measured": "2026-12-15"
+   "inputs": "e3469ab70efb",
+   "measured": "2026-12-17"
   },
   "monroe-case-file.html": {
    "ext": {
@@ -2049,8 +2085,8 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "d5150dc38631",
-   "measured": "2026-12-15"
+   "inputs": "bcd13ec63c35",
+   "measured": "2026-12-17"
   },
   "resume.html": {
    "ext": {
@@ -2125,8 +2161,8 @@
      "matched": true
     }
    },
-   "inputs": "6723336f6248",
-   "measured": "2026-12-15"
+   "inputs": "4ca8a292725c",
+   "measured": "2026-12-18"
   },
   "revenue-recognition.html": {
    "ext": {
@@ -2198,8 +2234,8 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "0cacadae21b4",
-   "measured": "2026-12-15"
+   "inputs": "213723d3ac9f",
+   "measured": "2026-12-17"
   },
   "skill-forge.html": {
    "ext": {
@@ -2351,8 +2387,8 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "3fdaf85f5580",
-   "measured": "2026-12-15"
+   "inputs": "b412c1dc480a",
+   "measured": "2026-12-17"
   },
   "transformers-study-guide.html": {
    "ext": {
