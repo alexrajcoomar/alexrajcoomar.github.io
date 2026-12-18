@@ -1,5 +1,21 @@
 # Resume PR 76 after the main merge
 
+## Latest progress (read before the rest)
+
+- On 81a692c, `negatives.py --all --jobs 3` caught 113 of 114. The miss was
+  `38-review-card-prints-another-piece-s-count`: its anchor still named the
+  pre-d946158 `measures` line in `priority_card`, so the falsification was
+  never applied ([log](runs/81a692c-negatives.log)). The em dash dry run
+  found 0 files.
+- Commit 7227a7d updates only that anchor in build/negatives.py, keeping the
+  same falsification. On 7227a7d the single case was caught (check 38).
+- **The exact commit to test is now `7227a7d`**, not 81a692c, because
+  negatives.py is part of the build code digest. Use the commands below
+  with `sha=$(git rev-parse 7227a7d)`. Later commits under
+  .github/pr/ do not change the site.
+- Results of the fresh suite on 7227a7d are added under `runs/` as each
+  stage finishes.
+
 This is the current handoff. [PROGRESS.md](PROGRESS.md) is the historical log.
 [HANDOFF.md](HANDOFF.md) describes the original task. The earlier rehearsal
 base and instructions to merge into PR 74 are obsolete.
