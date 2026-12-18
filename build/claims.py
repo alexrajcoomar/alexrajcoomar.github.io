@@ -242,8 +242,10 @@ def runtime_pages(key, shell, allp, aux=()):
         return shell
     if key == "chrome":
         return [p for p in allp if p not in shell]
-    if key in ("descent", "corona", "figband"):
+    if key in ("descent", "corona"):
         return ["index.html"]
+    if key == "figband":
+        return ["index.html", "research.html"]
     if key == "admin":
         return list(aux)
     if key == "thumbs":
@@ -328,12 +330,13 @@ def agg(key, recs, names, declared_overflow=()):
         return (f"{w.get('matched', 0)} of {w.get('rows', 0)} stops at 1440 and {ph.get('matched', 0)} of {ph.get('rows', 0)} at 390 show the faced row's recorded origin; "
                 f"at the top the corona names {w.get('atTop')!s} and {ph.get('atTop')!s}", bool(ok))
     if key == "figband":
-        vps = (rs[0] if rs else {}).get("viewports") or []
+        vps = [v for r in rs for v in (r.get("viewports") or [])]
         frames = sum(v.get("frames", 0) for v in vps); whole = sum(v.get("whole", 0) for v in vps)
-        at = ", ".join("%dx%d" % (v.get("width", 0), v.get("height", 0)) for v in vps)
+        at = ", ".join(sorted({"%dx%d" % (v.get("width", 0), v.get("height", 0)) for v in vps}, key=lambda x: int(x.split("x")[0])))
         widest = max([v.get("widest", 0) for v in vps] or [0])
-        return (f"{whole} of {frames} frames in the figure band show their figure whole, measured at {at or 'no viewport'}"
-                + (f"; the widest overflow is {widest}px" if widest else ""), page_ok("figband", {"figband": rs[0] if rs else {}}) is True)
+        ok = bool(rs) and all(page_ok("figband", {"figband": r}) is True for r in rs)
+        return (f"{whole} of {frames} figure frames on {len(rs)} pages show their figure whole, measured at {at or 'no viewport'}"
+                + (f"; the widest overflow is {widest}px" if widest else ""), ok)
     if key == "theme":
         two = sum(1 for r in rs if r.get("options") == 2 and r.get("pressed") == 1)
         pulsed = sum(1 for r in rs if r.get("pulsed") and r.get("pulseEnded"))
@@ -605,9 +608,9 @@ def build(ctx):
        "descent", runtime_pages("descent", shell, allp, aux), ["index.html"])
     rt("The light behind the home sphere takes the hue of the faced document's recorded origin, the field the statement sorts by, and names no origin when nothing is faced.",
        "corona", runtime_pages("corona", shell, allp, aux), ["index.html"])
-    rt("At desktop widths the figures lifted onto the home page show whole: no frame in the figure band scrolls sideways, "
-       "and a figure too wide to sit two-up takes the band's full width with its caption beside it.",
-       "figband", runtime_pages("figband", shell, allp, aux), ["index.html"])
+    rt("At desktop widths the figures lifted onto the home page and the research shelf show whole: no figure frame on either page "
+       "scrolls sideways, and on the home page a figure too wide to sit two-up takes the band's full width with its caption beside it.",
+       "figband", runtime_pages("figband", shell, allp, aux), ["index.html", "research.html"])
     rt("The theme selector is an offer, not an icon: two named states, Obsidian and Archival light, one pressed; a single soft pulse on the first visit from a browser and none after; a switch that settles with no frame requested; a focus ring on the offer from the keyboard.",
        "theme", runtime_pages("theme", shell, allp, aux), ["index.html"])
     rt("The header mark holds two states: the letters at rest, and the construction they were measured from under a pointer or a keyboard focus. "
@@ -963,7 +966,7 @@ def render_instrument(ctx, page_titles=None):
     key = ('<p class="inst-key"><code>#</code> held on that page for this build &middot; <code>x</code> failed &middot; '
            '<code>?</code> not measured for this build &middot; <code>~</code> held by a declared exception &middot; '
            'blank: the check does not look at that page. Columns: the build\'s checks by number; E requests from another origin, '
-           'I idle frames, K keyboard focus, P print media, M reduced motion, F fit at 320px, C the chrome exclusion, D the descent on the home page, T the theme selector, H the corona\'s hue, B the figure band whole at desktop widths, X the thumb index, A the editor, O the offline copy.</p>')
+           'I idle frames, K keyboard focus, P print media, M reduced motion, F fit at 320px, C the chrome exclusion, D the descent on the home page, T the theme selector, H the corona\'s hue, B the lifted figures whole at desktop widths, X the thumb index, A the editor, O the offline copy.</p>')
     return key + wall + ledg, {"pages": len(rows), "columns": len(cols), "glyphs": total_cells, "held": total_held,
                               "failed": total_failed, "stale": total_stale, "falsifications": nc, "caught": ncaught}
 

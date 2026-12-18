@@ -3,8 +3,8 @@
  "meta": {
   "tool": "build/audit.js",
   "browser": "Chromium 158.0.8127.88",
-  "date": "2026-12-17",
-  "commit": "de194a4",
+  "date": "2026-12-18",
+  "commit": "ed5e1b2",
   "runs": [
    {
     "commit": "21aacf2",
@@ -190,6 +190,16 @@
     "commit": "de194a4",
     "date": "2026-12-17",
     "audit": "ran"
+   },
+   {
+    "commit": "ed5e1b2",
+    "date": "2026-12-18",
+    "audit": "ran"
+   },
+   {
+    "commit": "ed5e1b2",
+    "date": "2026-12-18",
+    "audit": "ran"
    }
   ]
  },
@@ -244,7 +254,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "fbb52e479c8d",
+   "inputs": "fac29b9088fd",
    "measured": "2026-12-17"
   },
   "about.html": {
@@ -320,8 +330,8 @@
      "matched": true
     }
    },
-   "inputs": "e447c272265b",
-   "measured": "2026-12-17"
+   "inputs": "f9af5d6ab74f",
+   "measured": "2026-12-18"
   },
   "admin.html": {
    "ext": {
@@ -367,7 +377,7 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "04bff010edaf",
+   "inputs": "bb8002827d3b",
    "measured": "2026-12-17"
   },
   "afm241-cheat-sheet.html": {
@@ -920,8 +930,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 15033,
-    "b": 14988
+    "a": 15037,
+    "b": 14992
    },
    "print": {
     "stickyLeft": 0,
@@ -960,8 +970,8 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "8a653b9dae30",
-   "measured": "2026-12-17"
+   "inputs": "86742d40075c",
+   "measured": "2026-12-18"
   },
   "brittle-network.html": {
    "ext": {
@@ -1096,7 +1106,7 @@
      "matched": true
     }
    },
-   "inputs": "2a3d02932ba6",
+   "inputs": "8e874df0bb03",
    "measured": "2026-12-17"
   },
   "controls.html": {
@@ -1109,8 +1119,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 7398,
-    "b": 7353
+    "a": 7433,
+    "b": 7388
    },
    "print": {
     "stickyLeft": 0,
@@ -1149,7 +1159,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "dc3eceef5526",
+   "inputs": "f3290f01980b",
    "measured": "2026-12-17"
   },
   "coursework.html": {
@@ -1202,7 +1212,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "507e6c577a1c",
+   "inputs": "776c68f1795b",
    "measured": "2026-12-17"
   },
   "crucible-cockpit.html": {
@@ -1753,8 +1763,8 @@
      "matched": true
     }
    },
-   "inputs": "5ea975dd6323",
-   "measured": "2026-12-17"
+   "inputs": "b57b54c3541c",
+   "measured": "2026-12-18"
   },
   "kennedy-dossier.html": {
    "ext": {
@@ -1866,7 +1876,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "6b275758bea1",
+   "inputs": "3f5c64cf3472",
    "measured": "2026-12-17"
   },
   "monroe-case-file.html": {
@@ -2052,6 +2062,31 @@
     "scrollWidth": 320,
     "overflow": false
    },
+   "figband": {
+    "viewports": [
+     {
+      "width": 1280,
+      "height": 800,
+      "frames": 5,
+      "whole": 5,
+      "widest": 0
+     },
+     {
+      "width": 1440,
+      "height": 900,
+      "frames": 5,
+      "whole": 5,
+      "widest": 0
+     },
+     {
+      "width": 1920,
+      "height": 1080,
+      "frames": 5,
+      "whole": 5,
+      "widest": 0
+     }
+    ]
+   },
    "keyboard": {
     "stops": 78,
     "noRing": 0
@@ -2079,7 +2114,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "6a955e9d17b5",
+   "inputs": "1a2b45d58fc8",
    "measured": "2026-12-17"
   },
   "resume.html": {
@@ -2155,8 +2190,8 @@
      "matched": true
     }
    },
-   "inputs": "213932027dcb",
-   "measured": "2026-12-17"
+   "inputs": "5a06f7eadacd",
+   "measured": "2026-12-18"
   },
   "revenue-recognition.html": {
    "ext": {
@@ -2228,7 +2263,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "fe1c0d85444f",
+   "inputs": "3fe06edeb931",
    "measured": "2026-12-17"
   },
   "skill-forge.html": {
@@ -2381,7 +2416,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "2fbcdbbaddb8",
+   "inputs": "463964a27075",
    "measured": "2026-12-17"
   },
   "transformers-study-guide.html": {
