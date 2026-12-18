@@ -305,7 +305,7 @@
     ],
     "caught": true,
     "line": "check 11a2: atlas.html: mark weights add to 515,179, the corpus line says 515,108",
-    "seconds": 60.0
+    "seconds": 60
    },
    {
     "id": "12-corpus-line-off",
@@ -355,7 +355,7 @@
     ],
     "caught": true,
     "line": "check 15: positive-vs-normative.html: numerals gained, not declared in the ledger: 12,344, 12,345",
-    "seconds": 54.0
+    "seconds": 54
    },
    {
     "id": "16-ledger-class-stale",
@@ -379,7 +379,7 @@
     ],
     "caught": true,
     "line": "check 17: content/pieces.json: flagged-in-hindsight has no built_from line",
-    "seconds": 54.0
+    "seconds": 54
    },
    {
     "id": "18-font-digest-wrong",
@@ -451,7 +451,7 @@
     ],
     "caught": true,
     "line": "check 23: 404.html: carries 1 em dash(es) in its prose",
-    "seconds": 53.0
+    "seconds": 53
    },
    {
     "id": "23-dash-in-piece-prose",
@@ -559,7 +559,7 @@
     ],
     "caught": true,
     "line": "check 28: atlas.html: afm291 is course work and its disc crosses out of its zone",
-    "seconds": 54.0
+    "seconds": 54
    },
    {
     "id": "28-marks-off-the-spiral",
@@ -729,7 +729,7 @@
     ],
     "caught": true,
     "line": "check 33: sw.js: the worker the build writes does not name admin.html among the files it never stores",
-    "seconds": 54.0
+    "seconds": 54
    },
    {
     "id": "33-truncated",
@@ -801,7 +801,7 @@
     ],
     "caught": true,
     "line": "check 35: colophon.html: the gl-evidence drawn is not the geometry content/marks holds",
-    "seconds": 58.0
+    "seconds": 58
    },
    {
     "id": "35-glyph-drawn-too-small",
@@ -946,7 +946,7 @@
     ],
     "caught": true,
     "line": "check 36: site.css: --lamp-warm at line 85: unsupported lamp syntax; use only numeric rgba(...) percentage stops",
-    "seconds": 61.0
+    "seconds": 61
    },
    {
     "id": "36-lamp-rendered-twice",
@@ -1115,7 +1115,7 @@
     ],
     "caught": true,
     "line": "check 38: content/resume.json: the proof on Taxwide Inc. prints 900+, which that entry's own lines do not carry",
-    "seconds": 58.0
+    "seconds": 58
    },
    {
     "id": "13-lens-proof-value",
@@ -1187,7 +1187,7 @@
     ],
     "caught": true,
     "line": "check 39: content/capabilities.json: canadian names no piece at all",
-    "seconds": 57.0
+    "seconds": 57
    },
    {
     "id": "39-capability-names-an-unlisted-piece",
@@ -1430,7 +1430,7 @@
     ],
     "caught": true,
     "line": "check 49: would-you-pass.html: the page differs from what content/journal-case.json computes; run python3 build/journal_case.py",
-    "seconds": 63.0
+    "seconds": 63
    },
    {
     "id": "49-journal-case-outcome-shown",
@@ -1463,8 +1463,8 @@
   "meta": {
    "tool": "build/audit.js --falsify",
    "date": "2026-12-18",
-   "commit": "7227a7d",
-   "code": "3a3e52eff7f0"
+   "commit": "c09c5aa",
+   "code": "a3dca90a4d07"
   },
   "cases": [
    {
@@ -1555,16 +1555,16 @@
        "aimed": 7,
        "faced": 7,
        "framesSettle": 2016,
-       "framesAfter": 2880,
+       "framesAfter": 2891,
        "framesAtTop": 720
       },
       "phone": {
        "rows": 7,
        "aimed": 7,
        "faced": 7,
-       "framesSettle": 15540,
-       "framesAfter": 22308,
-       "framesAtTop": 3420
+       "framesSettle": 14070,
+       "framesAfter": 20147,
+       "framesAtTop": 3120
       }
      }
     }
@@ -1736,7 +1736,7 @@
      "inspect": {
       "layers": 2,
       "rest": 0,
-      "hover": 0.666571,
+      "hover": 0.66669,
       "focus": 1,
       "ms": 900,
       "moved": 0,
@@ -1887,7 +1887,7 @@
       "tokenInSession": false,
       "tokenInLocal": false,
       "rows": 0,
-      "pieces": 69,
+      "pieces": 70,
       "searched": 0,
       "searchExpected": 26,
       "editorOpened": false,
@@ -1896,7 +1896,7 @@
       "forgotten": true,
       "guardHeld": false,
       "files": 0,
-      "filesExpected": 136,
+      "filesExpected": 137,
       "siteFields": 0,
       "scrollWidth": 320,
       "overflow": false
@@ -1924,8 +1924,8 @@
       "cfgSaved": true,
       "tokenInSession": true,
       "tokenInLocal": false,
-      "rows": 69,
-      "pieces": 69,
+      "rows": 70,
+      "pieces": 70,
       "searched": 26,
       "searchExpected": 26,
       "editorOpened": true,
@@ -1933,8 +1933,8 @@
       "promptShown": true,
       "forgotten": true,
       "guardHeld": true,
-      "files": 136,
-      "filesExpected": 136,
+      "files": 137,
+      "filesExpected": 137,
       "siteFields": 13,
       "scrollWidth": 320,
       "overflow": false
@@ -1962,8 +1962,8 @@
       "cfgSaved": true,
       "tokenInSession": true,
       "tokenInLocal": true,
-      "rows": 69,
-      "pieces": 69,
+      "rows": 70,
+      "pieces": 70,
       "searched": 26,
       "searchExpected": 26,
       "editorOpened": true,
@@ -1971,8 +1971,8 @@
       "promptShown": true,
       "forgotten": true,
       "guardHeld": true,
-      "files": 136,
-      "filesExpected": 136,
+      "files": 137,
+      "filesExpected": 137,
       "siteFields": 13,
       "scrollWidth": 320,
       "overflow": false
@@ -1984,8 +1984,8 @@
     "page": "sw.js",
     "what": "the new worker neither carries the saved copy across nor syncs it, so a publish empties it",
     "rec": {
-     "before": 192,
-     "of": 192,
+     "before": 193,
+     "of": 193,
      "after": 0,
      "refreshed": false,
      "editor": {
@@ -1999,9 +1999,9 @@
     "page": "sw.js",
     "what": "the worker stores the editor like any other page, so a visit leaves it in the cache",
     "rec": {
-     "before": 192,
-     "of": 192,
-     "after": 192,
+     "before": 193,
+     "of": 193,
+     "after": 193,
      "refreshed": true,
      "editor": {
       "stored": true,
