@@ -4,13 +4,8 @@
   "tool": "build/audit.js",
   "browser": "Chromium 158.0.8127.88",
   "date": "2026-12-18",
-  "commit": "6134f74",
+  "commit": "317ef6f",
   "runs": [
-   {
-    "commit": "9e220a1",
-    "date": "2026-09-04",
-    "audit": "kept"
-   },
    {
     "commit": "c1c434e",
     "date": "2026-09-04",
@@ -203,6 +198,11 @@
    },
    {
     "commit": "0b1b085",
+    "date": "2026-12-18",
+    "audit": "ran"
+   },
+   {
+    "commit": "0c2b8fc",
     "date": "2026-12-18",
     "audit": "ran"
    }

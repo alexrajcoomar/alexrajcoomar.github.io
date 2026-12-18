@@ -128,7 +128,7 @@
     ],
     "caught": true,
     "line": "check 40: site.css: unsupported dossier declaration color:var(--ink)",
-    "seconds": 53.0
+    "seconds": 53
    },
    {
     "id": "40-dossier-counted-as-prose",
@@ -178,7 +178,7 @@
     ],
     "caught": true,
     "line": "check 3: positive-vs-normative.html: links to no-such-page.html, which does not exist",
-    "seconds": 57.0
+    "seconds": 57
    },
    {
     "id": "4-icon-missing",
@@ -279,7 +279,7 @@
     ],
     "caught": true,
     "line": "check 11: injected chrome: #123456 is not a colour site.css knows; the chrome palette in build_site.py has drifted from the stylesheet",
-    "seconds": 53.0
+    "seconds": 53
    },
    {
     "id": "11a-stray-mark",
@@ -293,7 +293,7 @@
     ],
     "caught": true,
     "line": "check 11a: atlas.html: 1827 marks and 1827 links read back, 1756 points placed",
-    "seconds": 53.0
+    "seconds": 53
    },
    {
     "id": "11a2-weight-inflated",
@@ -427,7 +427,7 @@
     ],
     "caught": true,
     "line": "check 21: index.html: a figure carries no accessible name",
-    "seconds": 54.0
+    "seconds": 54
    },
    {
     "id": "22-script-from-elsewhere",
@@ -487,7 +487,7 @@
     ],
     "caught": true,
     "line": "check 23: positive-vs-normative.html: em dash in 1 script text segment(s)",
-    "seconds": 54.0
+    "seconds": 54
    },
    {
     "id": "24-idempotence-step-gone",
@@ -559,7 +559,7 @@
     ],
     "caught": true,
     "line": "check 28: atlas.html: afm291 is course work and its disc crosses out of its zone",
-    "seconds": 51.0
+    "seconds": 51
    },
    {
     "id": "28-marks-off-the-spiral",
@@ -631,7 +631,7 @@
     ],
     "caught": true,
     "line": "check 31: index.html: a figure draws 0.24, 0.8, 190, 5.6, 7.5, which the page's text does not restate",
-    "seconds": 50.0
+    "seconds": 50
    },
    {
     "id": "32-author-unplaced",
@@ -1006,7 +1006,7 @@
     ],
     "caught": true,
     "line": "check 38: selected.html: prints '01 A hypothesis' at #s-01-the-hypothesis of canadian-dcf-cca.html, and the invariance record holds no such heading there",
-    "seconds": 51.0
+    "seconds": 51
    },
    {
     "id": "38-document-that-is-not-linked",
@@ -1163,7 +1163,7 @@
     ],
     "caught": true,
     "line": "check 13: content/review.json: the callout of brittle-network quotes 150, which brittle-network.html does not state",
-    "seconds": 51.0
+    "seconds": 51
    },
    {
     "id": "32-now-block-stale-by-a-day",
@@ -1307,7 +1307,7 @@
     ],
     "caught": true,
     "line": "check 44: selected.html: with scripts off the page shows the all, audit, tax, fpa, data, consulting brief, not Everything alone",
-    "seconds": 49.0
+    "seconds": 49
    },
    {
     "id": "44-hire-brief-proof-not-the-resume-s",
@@ -1499,8 +1499,8 @@
   "meta": {
    "tool": "build/audit.js --falsify",
    "date": "2026-12-18",
-   "commit": "6134f74",
-   "code": "979faec7392e"
+   "commit": "0c2b8fc",
+   "code": "b0670dee9655"
   },
   "cases": [
    {
@@ -1590,7 +1590,7 @@
        "rows": 7,
        "aimed": 7,
        "faced": 7,
-       "framesSettle": 2025,
+       "framesSettle": 2016,
        "framesAfter": 2880,
        "framesAtTop": 720
       },
@@ -1598,9 +1598,9 @@
        "rows": 7,
        "aimed": 7,
        "faced": 7,
-       "framesSettle": 15540,
-       "framesAfter": 22200,
-       "framesAtTop": 3420
+       "framesSettle": 14114,
+       "framesAfter": 20100,
+       "framesAtTop": 3120
       }
      }
     }
@@ -1772,7 +1772,7 @@
      "inspect": {
       "layers": 2,
       "rest": 0,
-      "hover": 0.66672,
+      "hover": 0.666614,
       "focus": 1,
       "ms": 900,
       "moved": 0,
@@ -1831,7 +1831,7 @@
        "positions": 9,
        "matched": 9,
        "landed": 8,
-       "covered": 40,
+       "covered": 39,
        "framesAfter": 0
       },
       "reduced": {
