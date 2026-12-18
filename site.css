@@ -2283,6 +2283,11 @@ a.nref{position:relative;display:inline;padding:.75rem .45rem;margin:0 -.35rem 0
 .stmt-list > li.sr-sub{border-top:1px solid var(--edge);border-bottom:3px double var(--ink)}
 .stmt-list .sr-sub a{color:inherit;text-decoration:none}
 .stmt-list .spec,.stmt-list .specimen{margin-top:1rem}
+/* a lifted figure on a shelf is framed by its own border and padding; the
+   browser's default 40px either side of a figure cost each frame 80px, so at
+   desktop width three of the four scrolled by 22 to 44px. The specimen is a
+   div and never carried the margin. */
+.stmt-list .spec{margin-inline:0}
 /* Only the whole statement carries the per document figure, so only it takes
    the third column. The other shelves are excerpts of it and stay as they were. */
 .stmt-fig .srow{grid-template-columns:minmax(0,1fr) auto auto}

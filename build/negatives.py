@@ -438,6 +438,8 @@ CASES = [
     C("44", "hire-brief-proof-not-the-resume-s", "the brief restates the resume's proof figure in other words than the resume declares",
       lambda t: _edit(t, BS, "    proof = proof_callout()\n    briefs = ",
                       '    proof = proof_callout().replace("client files", "clients")\n    briefs = ')),
+    C("44", "hire-brief-writes-to-another-address", "the brief's Email Alex button writes to an address the resume page does not show",
+      lambda t: _edit(t, BS, "% (esc(EMAIL), esc(HIRE_ACTS[1])))", "% (esc(EMAIL.replace('@', '+brief@')), esc(HIRE_ACTS[1])))")),
     C("44", "matrix-key-names-the-wrong-column", "the key under the matrix gives each column number the title of another piece",
       lambda t: _edit(t, BS, "f'<li><span class=\"num tnum\">{i:02d}</span> {esc(t)}</li>' for i, t in names)",
                       "f'<li><span class=\"num tnum\">{i:02d}</span> {esc(t)}</li>' for (i, _x), (_y, t) in zip(names, names[::-1]))")),
