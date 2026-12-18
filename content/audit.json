@@ -4,7 +4,7 @@
   "tool": "build/audit.js",
   "browser": "Chromium 158.0.8127.88",
   "date": "2026-12-18",
-  "commit": "7227a7d",
+  "commit": "8df3f8c",
   "runs": [
    {
     "commit": "c7cc767",
@@ -1490,14 +1490,14 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 5719,
-    "b": 5719
+    "a": 5722,
+    "b": 5722
    },
    "fit": {
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "5d9c49a3c81e",
+   "inputs": "9175bfcf129b",
    "measured": "2026-12-18"
   },
   "french-a1-cafe.html": {
