@@ -5371,6 +5371,10 @@ def page_404():
   <h1 class="display lost-h">That page is not here.</h1>
   <p class="lede">The address may have a typo, or the piece may have been renamed. The library holds
   all {len(P)} pieces<span class="jsonly">, and pressing <kbd>/</kbd> searches them from anywhere</span>.</p>
+  <p>Following an old reader link? Open <a id="reader-target" class="inlink" href="flagged-in-hindsight.html">Flagged in Hindsight</a>.</p>
+  <script>
+    if (location.pathname === "/reader.html") location.replace(document.getElementById("reader-target").href);
+  </script>
   <p class="plate-nav">
     <a class="pbtn pbtn-go" href="library.html">Open the library <span aria-hidden="true">&#8594;</span></a>
     <a class="pbtn" href="index.html">&#8592; Home</a>
