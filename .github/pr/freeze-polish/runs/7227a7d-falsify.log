@@ -1,0 +1,27 @@
+falsified ext on about.html: {"requests":7,"external":1}
+falsified idle on about.html: {"frames":60}
+falsified keyboard on about.html: {"stops":57,"noRing":57}
+falsified print on index.html: {"stickyLeft":1,"hidden":0,"figures":3,"figuresBreakable":3}
+falsified motion on about.html: {"animations":1}
+falsified fit on about.html: {"scrollWidth":900,"overflow":true}
+falsified chrome on positive-vs-normative.html: {"a":603,"b":597}
+falsified descent on index.html: {"wide":{"rows":7,"aimed":7,"faced":7,"framesSettle":2016,"framesAfter":2880,"framesAtTop":720},"phone":{"rows":7,"aimed":7,"faced":7,"framesSettle":15540,"framesAfter":22308,"framesAtTop":3420}}
+falsified theme on index.html: {"options":2,"pressed":1,"pulsed":true,"pulseEnded":true,"repeated":true,"switched":true,"framesAfterSwitch":0,"focusRing":true}
+falsified theme on index.html: {"options":2,"pressed":1,"pulsed":true,"pulseEnded":true,"repeated":false,"switched":true,"framesAfterSwitch":60,"focusRing":true}
+falsified corona on index.html: {"wide":{"rows":7,"matched":5,"atTop":"none"},"phone":{"rows":7,"matched":5,"atTop":"none"}}
+falsified figband on index.html: {"viewports":[{"width":1280,"height":800,"frames":2,"whole":0,"widest":563},{"width":1440,"height":900,"frames":2,"whole":0,"widest":565},{"width":1920,"height":1080,"frames":2,"whole":0,"widest":565}]}
+falsified figband on research.html: {"viewports":[{"width":1280,"height":800,"frames":5,"whole":2,"widest":44},{"width":1440,"height":900,"frames":5,"whole":2,"widest":44},{"width":1920,"height":1080,"frames":5,"whole":2,"widest":44}]}
+falsified descent on index.html: {"wide":{"rows":7,"aimed":7,"faced":5,"framesSettle":0,"framesAfter":0,"framesAtTop":0},"phone":{"rows":7,"aimed":7,"faced":5,"framesSettle":0,"framesAfter":0,"framesAtTop":0}}
+falsified inspect on about.html: {"layers":2,"rest":1,"hover":1,"focus":1,"ms":220,"moved":0,"framesAfter":0,"reducedMs":0}
+falsified inspect on about.html: {"layers":2,"rest":0,"hover":0.666571,"focus":1,"ms":900,"moved":0,"framesAfter":0,"reducedMs":900}
+falsified thumbs on resume.html: {"tabs":8,"wide":{"stops":8,"positions":9,"matched":2,"landed":8,"covered":0,"framesAfter":0},"phone":{"stops":8,"positions":9,"matched":2,"landed":8,"covered":0,"framesAfter":0},"reduced":{"animations":0,"matched":false}}
+falsified thumbs on resume.html: {"tabs":8,"wide":{"stops":8,"positions":9,"matched":9,"landed":8,"covered":0,"framesAfter":0},"phone":{"stops":8,"positions":9,"matched":9,"landed":8,"covered":39,"framesAfter":0},"reduced":{"animations":0,"matched":true}}
+falsified thumbs on resume.html: {"tabs":8,"wide":{"stops":8,"positions":9,"matched":9,"landed":8,"covered":0,"framesAfter":0},"phone":{"stops":8,"positions":9,"matched":9,"landed":8,"covered":0,"framesAfter":0},"reduced":{"animations":2,"matched":true}}
+falsified thumbs on resume.html: {"tabs":8,"wide":{"stops":8,"positions":9,"matched":9,"landed":8,"covered":0,"framesAfter":2160},"phone":{"stops":8,"positions":9,"matched":9,"landed":8,"covered":0,"framesAfter":2160},"reduced":{"animations":0,"matched":true}}
+falsified admin on admin.html: {"errors":1,"failed":0,"requests":3,"external":0,"stubbed":0,"writes":0,"idleFrames":0,"tabs":4,"switched":1,"threwUnconnected":0,"themeSwitched":false,"themeStored":false,"cfgSaved":false,"tokenInSession":false,"tokenInLocal":false,"rows":0,"pieces":69,"searched":0,"searchExpected":26,"editorOpened":false,"editEnabledPublish":false,"promptShown":false,"forgotten":true,"guardHeld":false,"files":0,"filesExpected":136,"siteFields":0,"scrollWidth":320,"overflow":false}
+falsified admin on admin.html: {"errors":1,"failed":2,"requests":6,"external":0,"stubbed":4,"writes":0,"idleFrames":0,"tabs":4,"switched":4,"threwUnconnected":0,"themeSwitched":true,"themeStored":true,"cfgSaved":true,"tokenInSession":true,"tokenInLocal":false,"rows":69,"pieces":69,"searched":26,"searchExpected":26,"editorOpened":true,"editEnabledPublish":true,"promptShown":true,"forgotten":true,"guardHeld":true,"files":136,"filesExpected":136,"siteFields":13,"scrollWidth":320,"overflow":false}
+falsified admin on admin.html: {"errors":0,"failed":0,"requests":7,"external":0,"stubbed":4,"writes":0,"idleFrames":0,"tabs":4,"switched":4,"threwUnconnected":0,"themeSwitched":true,"themeStored":true,"cfgSaved":true,"tokenInSession":true,"tokenInLocal":true,"rows":69,"pieces":69,"searched":26,"searchExpected":26,"editorOpened":true,"editEnabledPublish":true,"promptShown":true,"forgotten":true,"guardHeld":true,"files":136,"filesExpected":136,"siteFields":13,"scrollWidth":320,"overflow":false}
+falsified offline: 192 held before, 0 after, the editor not stored, fresh
+falsified offline: 192 held before, 192 after, the editor stored, fresh
+falsified 25 runtime claims; the register grades them by the rule it grades the pages by
+exit 0

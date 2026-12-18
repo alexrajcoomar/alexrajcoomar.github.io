@@ -1,0 +1,88 @@
+measured index.html: 5 requests, 0 external, 0 idle frames, fit yes, 162 stops, 0 without a ring
+measured research.html: 5 requests, 0 external, 0 idle frames, fit yes, 86 stops, 0 without a ring
+measured coursework.html: 5 requests, 0 external, 0 idle frames, fit yes, 80 stops, 0 without a ring
+measured tools.html: 5 requests, 0 external, 0 idle frames, fit yes, 44 stops, 0 without a ring
+measured selected.html: 5 requests, 0 external, 0 idle frames, fit yes, 47 stops, 0 without a ring
+measured library.html: 5 requests, 0 external, 0 idle frames, fit yes, 113 stops, 0 without a ring
+measured atlas.html: 6 requests, 0 external, 0 idle frames, fit yes, 41 stops, 0 without a ring
+measured about.html: 6 requests, 0 external, 0 idle frames, fit yes, 57 stops, 0 without a ring
+measured resume.html: 5 requests, 0 external, 0 idle frames, fit yes, 78 stops, 0 without a ring
+measured colophon.html: 5 requests, 0 external, 0 idle frames, fit yes, 69 stops, 0 without a ring
+measured controls.html: 5 requests, 0 external, 0 idle frames, fit yes, 123 stops, 0 without a ring
+measured 404.html: 5 requests, 0 external, 0 idle frames, fit yes, 34 stops, 0 without a ring
+measured admin.html: 7 requests, 0 external, 0 idle frames, fit yes
+measured flagged-in-hindsight.html: 5 requests, 0 external, 0 idle frames, fit yes
+measured crucible-cockpit.html: 3 requests, 0 external, 0 idle frames, fit yes
+measured crucible-run-0.html: 5 requests, 0 external, 0 idle frames, fit yes
+measured crucible-run-b.html: 5 requests, 0 external, 0 idle frames, fit yes
+measured crucible-run-c.html: 5 requests, 0 external, 0 idle frames, fit yes
+measured epistemic-quality-directive.html: 4 requests, 0 external, 0 idle frames, fit yes
+measured brittle-network.html: 5 requests, 0 external, 0 idle frames, fit yes
+measured price-of-divergence.html: 5 requests, 0 external, 0 idle frames, fit yes
+measured morphogenesis.html: 5 requests, 0 external, 0 idle frames, fit yes
+measured ifrs15-judgment-trainer.html: 7 requests, 0 external, 0 idle frames, fit yes
+measured ifrs15-verification-memo.html: 1 requests, 0 external, 0 idle frames, fit yes
+measured five-shall-paragraphs.html: 8 requests, 0 external, 0 idle frames, fit yes
+measured zakaria-putin-audited.html: 8 requests, 0 external, 0 idle frames, fit yes
+measured predictive-history.html: 3 requests, 0 external, 0 idle frames, fit yes
+measured predictive-history-archive.html: 4 requests, 0 external, 0 idle frames, fit yes
+measured the-trillion-dollar-vintage.html: 4 requests, 0 external, 0 idle frames, fit yes
+measured whose-losses-count.html: 4 requests, 0 external, 0 idle frames, fit yes
+measured not-significant.html: 4 requests, 0 external, 0 idle frames, fit yes
+measured global-spending-and-wealth.html: 4 requests, 0 external, 0 idle frames, fit yes
+measured heartbeat-budget.html: 1 requests, 0 external, 0 idle frames, fit yes
+measured exam-day-final-load.html: 1 requests, 0 external, 0 idle frames, fit yes
+measured daily-learning-cockpit.html: 1 requests, 0 external, 0 idle frames, fit yes
+measured the-delayed-test.html: 6 requests, 0 external, 0 idle frames, fit yes
+measured the-calibrated-mind.html: 4 requests, 0 external, 0 idle frames, fit yes
+measured afm291.html: 4 requests, 0 external, 0 idle frames, fit yes
+measured afm291-revenue-atlas.html: 4 requests, 0 external, 0 idle frames, fit yes
+measured us-canada-legal-architecture.html: 4 requests, 0 external, 0 idle frames, fit yes
+measured business-law-primer.html: 3 requests, 0 external, 0 idle frames, fit yes
+measured law-arena.html: 1 requests, 0 external, 0 idle frames, fit yes
+measured skill-forge.html: 1 requests, 0 external, 0 idle frames, fit yes
+measured afm291-study-system.html: 3 requests, 0 external, 0 idle frames, fit yes
+measured practice-arena.html: 1 requests, 0 external, 0 idle frames, fit yes
+measured econ102-exam-trainer.html: 1 requests, 0 external, 0 idle frames, fit yes
+measured revenue-recognition.html: 7 requests, 0 external, 0 idle frames, fit yes
+measured afm291-field-manual.html: 1 requests, 0 external, 0 idle frames, fit yes
+measured afm291-journal-entries.html: 5 requests, 0 external, 0 idle frames, fit yes
+measured afm291-inventory-gap-map.html: 3 requests, 0 external, 0 idle frames, fit yes
+measured afm274-capital-structure.html: 1 requests, 0 external, 0 idle frames, fit yes
+measured afm274-financial-distress.html: 1 requests, 0 external, 0 idle frames, fit yes
+measured afm241-study-reference.html: 1 requests, 0 external, 0 idle frames, fit yes
+measured afm241-cheat-sheet.html: 1 requests, 0 external, 0 idle frames, fit yes
+measured hype-cycle.html: 1 requests, 0 external, 0 idle frames, fit yes
+measured econ102-visual-reference.html: 3 requests, 0 external, 0 idle frames, fit yes
+measured positive-vs-normative.html: 1 requests, 0 external, 0 idle frames, fit yes
+measured afm291-ch1-theory-and-analytics.html: 6 requests, 0 external, 0 idle frames, fit yes
+measured afm291-ch2-conceptual-frameworks.html: 6 requests, 0 external, 0 idle frames, fit yes
+measured afm291-ch3-accrual-accounting.html: 6 requests, 0 external, 0 idle frames, fit yes
+measured afm291-ch4-revenue-recognition.html: 6 requests, 0 external, 0 idle frames, fit yes
+measured afm291-ch6-inventories.html: 6 requests, 0 external, 0 idle frames, fit yes
+measured afm291-ch9-intangibles-and-goodwill.html: 6 requests, 0 external, 0 idle frames, fit yes
+measured afm291-ch10-fair-value.html: 6 requests, 0 external, 0 idle frames, fit yes
+measured afm291-key-takeaways.html: 6 requests, 0 external, 0 idle frames, fit yes
+measured afm291-study-plan.html: 4 requests, 0 external, 0 idle frames, fit yes
+measured afm291-reconciliation.html: 4 requests, 0 external, 0 idle frames, fit yes
+measured afm291-w7-financial-assets.html: 4 requests, 0 external, 0 idle frames, fit yes
+measured afm291-w7-cases.html: 4 requests, 0 external, 0 idle frames, fit yes
+measured afm291-w8-financial-assets.html: 5 requests, 0 external, 0 idle frames, fit yes
+measured afm291-w8-cases.html: 4 requests, 0 external, 0 idle frames, fit yes
+measured afm291-w9-ppe.html: 4 requests, 0 external, 0 idle frames, fit yes
+measured afm291-w9-cases.html: 5 requests, 0 external, 0 idle frames, fit yes
+measured afm291-workbook.html: 6 requests, 0 external, 0 idle frames, fit yes
+measured kennedy-dossier.html: 4 requests, 0 external, 0 idle frames, fit yes
+measured monroe-case-file.html: 5 requests, 0 external, 0 idle frames, fit yes
+measured how-to-judge-a-president.html: 6 requests, 0 external, 0 idle frames, fit yes
+measured leadership-evaluation-kit.html: 4 requests, 0 external, 0 idle frames, fit yes
+measured transformers-study-guide.html: 10 requests, 0 external, 0 idle frames, fit yes
+measured french-a1-cafe.html: 4 requests, 0 external, 0 idle frames, fit yes
+measured spanish-a1-cafe.html: 1 requests, 0 external, 0 idle frames, fit yes
+measured canadian-dcf-cca.html: 4 requests, 0 external, 0 idle frames, fit yes
+measured crucible-run-0-transcript.html: 3 requests, 0 external, 0 idle frames, fit yes
+measured crucible-run-b-transcript.html: 3 requests, 0 external, 0 idle frames, fit yes
+measured crucible-run-c-transcript.html: 3 requests, 0 external, 0 idle frames, fit yes
+offline: 192 files held before a publish, 192 after, the changed page refreshed; the editor held in no cache, fresh after the publish
+audited 85 of 85 pages (0 kept from the record); 0 external requests, 0 idle frames over all; 0 page(s) wider than 320px
+exit 0

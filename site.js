@@ -1148,11 +1148,11 @@
     /* One curve for everything that settles here: the response of a
        critically damped spring, 1 - (1 + wt) e^(-wt). No overshoot, zero
        velocity at the start, and it decelerates into the end state the way
-       a weight settles rather than the way a panel slides. w = 17 settles
-       the camera within 1% by 390ms; w = 30 draws a chord within 1% by
-       220ms. */
+       a weight settles rather than the way a panel slides. w = 24 brings
+       even a half-turn home below both springStep thresholds in 550ms,
+       leaving room for the scroll and paint before the 700ms bound. */
     function damped(t, w) { if (t <= 0) return 0; var x = w * t; return 1 - (1 + x) * Math.exp(-x); }
-    var SPRING_W = 17, CHORD_W = 30;
+    var SPRING_W = 24, CHORD_W = 30;
     var chordT0 = 0, corT0 = 0;
     /* The corona: the light behind the sphere takes the hue of the faced
        document's recorded origin, the field the statement sorts by. On
@@ -1502,7 +1502,10 @@
     function kick() { if (!raf) raf = requestAnimationFrame(frame); }
     function frame(now) {
       raf = 0;
-      var dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 0.016;
+      /* Cap drag inertia across dropped frames. The spring has an exact
+         solution and needs the full elapsed time to finish on schedule. */
+      var elapsed = lastT ? (now - lastT) / 1000 : 0.016;
+      var dt = Math.min(0.05, elapsed);
       lastT = now;
       if (!dragT) {
         yaw += vy * dt; offYaw += vy * dt;
@@ -1510,7 +1513,7 @@
         vy *= 0.94; vp *= 0.94;
         if (Math.abs(vy) < 0.0006) vy = 0;
         if (Math.abs(vp) < 0.0006) vp = 0;
-        if (springOn && vy === 0 && vp === 0) springStep(dt);
+        if (springOn && vy === 0 && vp === 0) springStep(elapsed);
       }
       paint();
       host.setAttribute("data-yaw", yaw.toFixed(3));
@@ -1581,8 +1584,8 @@
        come forward and the chords its prose records are drawn. The scroll
        position sets where the camera should be; a critically damped spring
        carries it there, so a change of document reads as a weight settling
-       and not a panel sliding, and once it has settled (within half a
-       second) no frame is requested until the next scroll. With reduced
+       and not a panel sliding, and once it has settled
+       no frame is requested until the next scroll. With reduced
        motion the camera holds and only the lighting follows the rows. */
     var wrap = host.closest(".descent-globe");
     var hdrEl = document.querySelector("header.top"), lastPin = "";
