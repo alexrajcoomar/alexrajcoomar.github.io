@@ -1,0 +1,173 @@
+phone {"page":"/index.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured index.html: 5 requests, 0 external, 0 idle frames, fit yes, 162 stops, 0 without a ring
+phone {"page":"/research.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured research.html: 5 requests, 0 external, 0 idle frames, fit yes, 86 stops, 0 without a ring
+phone {"page":"/coursework.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured coursework.html: 5 requests, 0 external, 0 idle frames, fit yes, 80 stops, 0 without a ring
+phone {"page":"/tools.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured tools.html: 5 requests, 0 external, 0 idle frames, fit yes, 44 stops, 0 without a ring
+phone {"page":"/selected.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured selected.html: 5 requests, 0 external, 0 idle frames, fit yes, 47 stops, 0 without a ring
+phone {"page":"/library.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured library.html: 5 requests, 0 external, 0 idle frames, fit yes, 113 stops, 0 without a ring
+phone {"page":"/atlas.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured atlas.html: 6 requests, 0 external, 0 idle frames, fit yes, 41 stops, 0 without a ring
+phone {"page":"/about.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured about.html: 6 requests, 0 external, 0 idle frames, fit yes, 57 stops, 0 without a ring
+phone {"page":"/resume.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured resume.html: 5 requests, 0 external, 0 idle frames, fit yes, 78 stops, 0 without a ring
+phone {"page":"/colophon.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured colophon.html: 5 requests, 0 external, 0 idle frames, fit yes, 69 stops, 0 without a ring
+phone {"page":"/controls.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured controls.html: 5 requests, 0 external, 0 idle frames, fit yes, 123 stops, 0 without a ring
+phone {"page":"/404.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured 404.html: 5 requests, 0 external, 0 idle frames, fit yes, 34 stops, 0 without a ring
+phone {"page":"/admin.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured admin.html: 7 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/flagged-in-hindsight.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured flagged-in-hindsight.html: 5 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/crucible-cockpit.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured crucible-cockpit.html: 3 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/crucible-run-0.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured crucible-run-0.html: 5 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/crucible-run-b.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured crucible-run-b.html: 5 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/crucible-run-c.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured crucible-run-c.html: 5 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/epistemic-quality-directive.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured epistemic-quality-directive.html: 4 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/brittle-network.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured brittle-network.html: 5 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/price-of-divergence.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured price-of-divergence.html: 5 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/morphogenesis.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured morphogenesis.html: 5 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/ifrs15-judgment-trainer.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured ifrs15-judgment-trainer.html: 7 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/ifrs15-verification-memo.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured ifrs15-verification-memo.html: 1 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/five-shall-paragraphs.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured five-shall-paragraphs.html: 8 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/zakaria-putin-audited.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured zakaria-putin-audited.html: 8 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/predictive-history.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured predictive-history.html: 3 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/predictive-history-archive.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured predictive-history-archive.html: 4 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/the-trillion-dollar-vintage.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured the-trillion-dollar-vintage.html: 4 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/whose-losses-count.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured whose-losses-count.html: 4 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/not-significant.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured not-significant.html: 4 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/global-spending-and-wealth.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured global-spending-and-wealth.html: 4 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/heartbeat-budget.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured heartbeat-budget.html: 1 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/exam-day-final-load.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured exam-day-final-load.html: 1 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/daily-learning-cockpit.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured daily-learning-cockpit.html: 1 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/the-delayed-test.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured the-delayed-test.html: 6 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/the-calibrated-mind.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured the-calibrated-mind.html: 4 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/afm291.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured afm291.html: 4 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/afm291-revenue-atlas.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured afm291-revenue-atlas.html: 4 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/us-canada-legal-architecture.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured us-canada-legal-architecture.html: 4 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/business-law-primer.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured business-law-primer.html: 3 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/law-arena.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured law-arena.html: 1 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/skill-forge.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured skill-forge.html: 1 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/afm291-study-system.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured afm291-study-system.html: 3 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/practice-arena.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured practice-arena.html: 1 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/econ102-exam-trainer.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured econ102-exam-trainer.html: 1 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/revenue-recognition.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured revenue-recognition.html: 7 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/afm291-field-manual.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured afm291-field-manual.html: 1 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/afm291-journal-entries.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured afm291-journal-entries.html: 5 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/afm291-inventory-gap-map.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured afm291-inventory-gap-map.html: 3 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/afm274-capital-structure.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured afm274-capital-structure.html: 1 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/afm274-financial-distress.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured afm274-financial-distress.html: 1 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/afm241-study-reference.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured afm241-study-reference.html: 1 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/afm241-cheat-sheet.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured afm241-cheat-sheet.html: 1 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/hype-cycle.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured hype-cycle.html: 1 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/econ102-visual-reference.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured econ102-visual-reference.html: 3 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/positive-vs-normative.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured positive-vs-normative.html: 1 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/afm291-ch1-theory-and-analytics.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured afm291-ch1-theory-and-analytics.html: 6 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/afm291-ch2-conceptual-frameworks.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured afm291-ch2-conceptual-frameworks.html: 6 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/afm291-ch3-accrual-accounting.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured afm291-ch3-accrual-accounting.html: 6 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/afm291-ch4-revenue-recognition.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured afm291-ch4-revenue-recognition.html: 6 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/afm291-ch6-inventories.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured afm291-ch6-inventories.html: 6 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/afm291-ch9-intangibles-and-goodwill.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured afm291-ch9-intangibles-and-goodwill.html: 6 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/afm291-ch10-fair-value.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured afm291-ch10-fair-value.html: 6 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/afm291-key-takeaways.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured afm291-key-takeaways.html: 6 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/afm291-study-plan.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured afm291-study-plan.html: 4 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/afm291-reconciliation.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured afm291-reconciliation.html: 4 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/afm291-w7-financial-assets.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured afm291-w7-financial-assets.html: 4 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/afm291-w7-cases.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured afm291-w7-cases.html: 4 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/afm291-w8-financial-assets.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured afm291-w8-financial-assets.html: 5 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/afm291-w8-cases.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured afm291-w8-cases.html: 4 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/afm291-w9-ppe.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured afm291-w9-ppe.html: 4 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/afm291-w9-cases.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured afm291-w9-cases.html: 5 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/afm291-workbook.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured afm291-workbook.html: 6 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/kennedy-dossier.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured kennedy-dossier.html: 4 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/monroe-case-file.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured monroe-case-file.html: 5 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/how-to-judge-a-president.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured how-to-judge-a-president.html: 6 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/leadership-evaluation-kit.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured leadership-evaluation-kit.html: 4 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/transformers-study-guide.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured transformers-study-guide.html: 10 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/french-a1-cafe.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured french-a1-cafe.html: 4 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/spanish-a1-cafe.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured spanish-a1-cafe.html: 1 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/canadian-dcf-cca.html","theme":"dark","scheme":"dark","width":390,"errors":[],"status":200}
+measured canadian-dcf-cca.html: 4 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/crucible-run-0-transcript.html","theme":"dark","width":390,"errors":[],"status":200}
+measured crucible-run-0-transcript.html: 3 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/crucible-run-b-transcript.html","theme":"dark","width":390,"errors":[],"status":200}
+measured crucible-run-b-transcript.html: 3 requests, 0 external, 0 idle frames, fit yes
+phone {"page":"/crucible-run-c-transcript.html","theme":"dark","width":390,"errors":[],"status":200}
+measured crucible-run-c-transcript.html: 3 requests, 0 external, 0 idle frames, fit yes
+offline: 192 files held before a publish, 192 after, the changed page refreshed; the editor held in no cache, fresh after the publish
+audited 85 of 85 pages (0 kept from the record); 0 external requests, 0 idle frames over all; 0 page(s) wider than 320px
+exit 0

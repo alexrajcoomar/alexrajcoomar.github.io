@@ -27,6 +27,16 @@ punctuation removed, so a converted page holds its record; a dash that was
 set tight between two words becomes a comma and a space, which the word
 count sees as one word more, so converted pieces are measured again.
 
+The same rule reaches two places the first pass did not look. A dash
+written as an entity (&mdash;, &#8212;, &#x2014;) in a text node is a dash
+in the prose like any other. And a page's scripts write prose too: a string
+literal in a script that carries a dash in its text (outside any tag it
+builds, and not a dash standing alone as a nil cell) puts that dash on the
+page as surely as the markup does. Those are converted by the same rules,
+with one addition: a dash that ends its literal is followed by whatever the
+script joins on next, so it becomes a colon and keeps its spacing. Comments
+and regular expressions in scripts are not prose and are left alone.
+
 usage: python3 build/emdash.py --dry [files...]     report only
        python3 build/emdash.py --write [files...]   convert, print a summary
        (no files: every listed piece that is not a declared record)
@@ -43,6 +53,14 @@ OPAQUE = re.compile(r"<(script|style|textarea)\b", re.I)
 TAG = re.compile(r"<(/?)([A-Za-z][A-Za-z0-9-]*)")
 CURRENCY = "$€£¥"
 OPENERS = "\"“‘'([‘"
+# a dash written as an entity in markup, or as an entity or escape in a
+# script's string literal
+ENTITY = re.compile(r"&(?:mdash|#8212|#x2014);", re.I)
+SCRIPT_DASH = re.compile(r"—|\\u2014|\\u\{2014\}|&(?:mdash|#8212|#x2014);", re.I)
+SCRIPT_BLOCK = re.compile(r"(<script\b([^>]*)>)(.*?)(</script\s*>)", re.S | re.I)
+DATA_TYPE = re.compile(r"""\btype\s*=\s*["']?(?!["'])(?!(?:text/javascript|module|application/javascript)\b)""", re.I)
+LIT_TAG = re.compile(r"(<[^>]*>)")
+REGEX_PREV = set("(,=:[!&|?{};+-*%<>~^")
 
 
 def declared_records():
@@ -132,12 +150,16 @@ def convert_html(raw):
             elif not part.endswith("/>") and name not in ("br", "hr", "img", "input", "meta", "link", "wbr", "source", "col"):
                 stack.append(name)
             continue
-        if DASH not in part:
+        if DASH not in part and not ENTITY.search(part):
             continue
         if in_head or (set(stack) & SKIP):
             stats["kept in code"] += part.count(DASH)
             continue
-        parts[i] = convert_text(part, set(stack), stats)
+        norm = ENTITY.sub(DASH, part)
+        if norm.strip("  \t\n") == DASH:
+            stats["kept alone"] += 1
+            continue
+        parts[i] = convert_text(norm, set(stack), stats)
     return "".join(parts), stats
 
 
@@ -168,16 +190,147 @@ def prose_dashes(raw):
             elif not part.endswith("/>") and name not in ("br", "hr", "img", "input", "meta", "link", "wbr", "source", "col"):
                 stack.append(name)
             continue
-        c = part.count(DASH)
+        c = part.count(DASH) + len(ENTITY.findall(part))
         if not c:
             continue
         if in_head or (set(stack) & SKIP):
             code += c
-        elif part.strip("  \t\n") == DASH:
+        elif ENTITY.sub(DASH, part).strip("  \t\n") == DASH:
             alone += 1
         else:
             prose += c
     return prose, alone, code
+
+
+def js_literals(src):
+    """The string literals of a script, as (start, end) spans of their bodies,
+    with comments and regular expressions passed over. A slash opens a regular
+    expression where an operand is expected: at the start, after an operator
+    or an opening bracket, or after one of the keywords that take one."""
+    i, n, prev, word = 0, len(src), "", ""
+    while i < n:
+        c = src[i]
+        if c == "/" and src.startswith("//", i):
+            j = src.find("\n", i)
+            i = n if j < 0 else j
+            continue
+        if c == "/" and src.startswith("/*", i):
+            j = src.find("*/", i + 2)
+            i = n if j < 0 else j + 2
+            continue
+        if c == "/" and (prev == "" or prev in REGEX_PREV or word in ("return", "typeof", "case", "in", "of", "void", "yield")):
+            j, cls = i + 1, False
+            while j < n and src[j] != "\n":
+                d = src[j]
+                if d == "\\":
+                    j += 2
+                    continue
+                if d == "[":
+                    cls = True
+                elif d == "]":
+                    cls = False
+                elif d == "/" and not cls:
+                    break
+                j += 1
+            i, prev, word = j + 1, "r", ""
+            continue
+        if c in "\"'`":
+            j = i + 1
+            while j < n:
+                d = src[j]
+                if d == "\\":
+                    j += 2
+                    continue
+                if d == c or (c != "`" and d == "\n"):
+                    break
+                j += 1
+            yield i + 1, min(j, n)
+            i, prev, word = j + 1, "s", ""
+            continue
+        if c.isalnum() or c in "_$":
+            word = (word + c) if (prev and (prev.isalnum() or prev in "_$")) else c
+            prev = c
+        elif not c.isspace():
+            prev, word = c, ""
+        i += 1
+
+
+def _script_bodies(raw):
+    """(start, end) of each script body that runs: data blocks (JSON, templates
+    of another type) are not code and carry no prose the rule reads."""
+    for m in SCRIPT_BLOCK.finditer(raw):
+        if DATA_TYPE.search(m.group(2)):
+            continue
+        yield m.start(3), m.end(3)
+
+
+def _lit_prose(lit):
+    """The text segments of a literal, between the tags it builds, that carry
+    a dash in prose rather than a dash standing alone."""
+    out = []
+    for seg in LIT_TAG.split(lit):
+        if not seg or seg.startswith("<"):
+            continue
+        norm = SCRIPT_DASH.sub(DASH, seg)
+        if DASH not in norm or norm == DASH:
+            continue
+        out.append(seg)
+    return out
+
+
+def script_dashes(raw):
+    """The dashes a page's scripts write into its prose, as the text segments
+    that carry them."""
+    hits = []
+    for a, b in _script_bodies(raw):
+        src = raw[a:b]
+        for x, y in js_literals(src):
+            lit = src[x:y]
+            if SCRIPT_DASH.search(lit):
+                hits.extend(_lit_prose(lit))
+    return hits
+
+
+def _convert_lit_text(seg, stats):
+    norm = SCRIPT_DASH.sub(DASH, seg)
+    if DASH not in norm or norm == DASH:
+        return seg
+    def en(m):
+        stats["en dash"] += 1
+        return m.group(1) + EN + m.group(2)
+    norm = re.sub(r"(\d)\s?%s\s?(\d)" % DASH, en, norm)
+    # a dash that ends the literal: the script joins something on next
+    def tail(m):
+        stats["colon"] += 1
+        return ":" + m.group(1)
+    norm = re.sub(r"\s*%s(\s*)$" % DASH, tail, norm)
+    if DASH in norm:
+        norm = convert_text(norm, set(), stats)
+    return norm
+
+
+def convert_scripts(raw, stats=None):
+    """Convert the dashes a page's scripts write into prose. Returns the new
+    page and the stats."""
+    if stats is None:
+        stats = {k: 0 for k in ("en dash", "commas", "parentheses", "colon", "colon in a heading", "comma",
+                                "dropped at end", "kept alone", "kept in code")}
+    out, last = [], 0
+    for a, b in _script_bodies(raw):
+        src = raw[a:b]
+        spans = [(x, y) for x, y in js_literals(src) if SCRIPT_DASH.search(src[x:y])]
+        if not spans:
+            continue
+        pieces, at = [], 0
+        for x, y in spans:
+            lit = src[x:y]
+            parts = LIT_TAG.split(lit)
+            parts = [p if (not p or p.startswith("<")) else _convert_lit_text(p, stats) for p in parts]
+            pieces.append(src[at:x]); pieces.append("".join(parts)); at = y
+        pieces.append(src[at:])
+        out.append(raw[last:a]); out.append("".join(pieces)); last = b
+    out.append(raw[last:])
+    return "".join(out), stats
 
 
 def main(argv):
@@ -193,6 +346,7 @@ def main(argv):
         path = os.path.join(ROOT, f)
         raw = open(path, encoding="utf-8").read()
         new, stats = convert_html(raw)
+        new, stats = convert_scripts(new, stats)
         changed = sum(v for k, v in stats.items() if not k.startswith("kept"))
         if changed == 0 and new == raw:
             continue

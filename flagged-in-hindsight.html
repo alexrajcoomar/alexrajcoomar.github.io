@@ -888,7 +888,7 @@ var CASES = [
   v:{DSRI:0.904963,GMI:1.146987,AQI:0.870182,SGI:1.381834,DEPI:0.837927,SGAI:0.874399,LVGI:0.849106,TATA:-0.125671},
   verdict:"miss",
   vlabel:"Missed at both cut-offs",
-  read:"<p>One year earlier, inside the same fraud, the screen is quiet. Receivables actually fell relative to revenue, which drives the largest variable below 1.0 and removes the only signal that would fire in 2010. Every element the Tribunal later found — plantation rights certificates that were never issued, suppliers under undisclosed control, settlement letters written by the company and shown to the auditors as third-party confirmations — is invisible to a ratio set, because none of it changes the arithmetic relationship between two filed years.</p>",
+  read:"<p>One year earlier, inside the same fraud, the screen is quiet. Receivables actually fell relative to revenue, which drives the largest variable below 1.0 and removes the only signal that would fire in 2010. Every element the Tribunal later found (plantation rights certificates that were never issued, suppliers under undisclosed control, settlement letters written by the company and shown to the auditors as third-party confirmations) is invisible to a ratio set, because none of it changes the arithmetic relationship between two filed years.</p>",
   inputs:[
    ["Revenue","1,238,185","896,045"],
    ["Cost of sales","797,292","530,083"],
@@ -913,7 +913,7 @@ var CASES = [
   v:{DSRI:1.083557,GMI:0.559079,AQI:1.176994,SGI:0.603050,DEPI:0.668333,SGAI:0.750429,LVGI:1.045115,TATA:-0.187590},
   verdict:"miss",
   vlabel:"Missed at both cut-offs, by a wide margin",
-  read:"<p>Nortel is the clearest structural failure in the set. Fiscal 2002 is the year the OSC says accrued liabilities were being recorded so they could be released into later earnings — and the screen rates it as one of the safest firms it could look at. Every variable that should carry information points the wrong way. Gross margin improved sharply as the business shrank, which the model reads as benign. Revenue fell 40%, so the sales-growth term, designed to catch companies under pressure to sustain a run, treats collapse as reassurance. And the accrual term, worth five times any other coefficient, is deeply negative because the company reported a US$3.6bn loss. <span class='tag inf'>INFERRED</span> A screen calibrated to detect earnings inflation cannot see a reserve being built, because building one looks exactly like a bad year.</p>",
+  read:"<p>Nortel is the clearest structural failure in the set. Fiscal 2002 is the year the OSC says accrued liabilities were being recorded so they could be released into later earnings, and the screen rates it as one of the safest firms it could look at. Every variable that should carry information points the wrong way. Gross margin improved sharply as the business shrank, which the model reads as benign. Revenue fell 40%, so the sales-growth term, designed to catch companies under pressure to sustain a run, treats collapse as reassurance. And the accrual term, worth five times any other coefficient, is deeply negative because the company reported a US$3.6bn loss. <span class='tag inf'>INFERRED</span> A screen calibrated to detect earnings inflation cannot see a reserve being built, because building one looks exactly like a bad year.</p>",
   inputs:[
    ["Revenues","10,560","17,511"],
    ["Cost of revenues","6,953","14,167"],
@@ -928,20 +928,20 @@ var CASES = [
    ["Total current liabilities","6,982","9,457"],
    ["Long-term debt","3,719","4,094"]
   ],
-  src:"<b>Inputs</b> <span class='tag'>VERIFIED</span> Nortel Networks Corporation, Form 8-K filed 23 January 2003, exhibit 99.1 (press release of 23 January 2003), consolidated statements of operations, balance sheets and cash flows as filed; figures re-verified against the same exhibit. These are the figures as reported, before the December 2003 restatement. The 2001 operating cash flow is not shown in that exhibit and is not used: the accrual variable takes the test year only. Securities are not itemised in the release, so the asset-quality variable is computed on current assets and plant and equipment alone — the published variant that omits securities. <span class='tag inf'>INFERRED</span> One input is not settled: the 2001 amortization and depreciation figure of 722 in the press release is not the full-year figure. The fiscal 2002 Form 10-K, filed 10 March 2003, gives 5,699 for 2001, of which 4,148 is amortization of goodwill and 807 amortization of acquired technology. The score above keeps 722 until it is settled which of these the depreciation index should take: 5,699 gives −3.64, 5,699 less goodwill gives −3.75, and less both gives −3.80. Every version stays well below both cutoffs, so the verdict holds."
+  src:"<b>Inputs</b> <span class='tag'>VERIFIED</span> Nortel Networks Corporation, Form 8-K filed 23 January 2003, exhibit 99.1 (press release of 23 January 2003), consolidated statements of operations, balance sheets and cash flows as filed; figures re-verified against the same exhibit. These are the figures as reported, before the December 2003 restatement. The 2001 operating cash flow is not shown in that exhibit and is not used: the accrual variable takes the test year only. Securities are not itemised in the release, so the asset-quality variable is computed on current assets and plant and equipment alone, the published variant that omits securities. <span class='tag inf'>INFERRED</span> One input is not settled: the 2001 amortization and depreciation figure of 722 in the press release is not the full-year figure. The fiscal 2002 Form 10-K, filed 10 March 2003, gives 5,699 for 2001, of which 4,148 is amortization of goodwill and 807 amortization of acquired technology. The score above keeps 722 until it is settled which of these the depreciation index should take: 5,699 gives −3.64, 5,699 less goodwill gives −3.75, and less both gives −3.80. Every version stays well below both cutoffs, so the verdict holds."
 },
 {
   id:"poseidon", tab:"Poseidon<br>2012", name:"Poseidon Concepts Corp.",
   meta:"Manipulated period Q1–Q3 2012 · IFRS · $ millions as stated",
-  m:null, verdict:"na", vlabel:"Model inapplicable — no annual filing for the manipulated year",
-  read:"<p>The M-Score compares a fiscal year with the one before it. Poseidon's manipulation ran through the first three quarters of 2012, the restatement was announced on 14 February 2013, and the company entered creditor protection on 9 April 2013 — no audited annual statements covering 2012 were ever filed. The model has no year to score. What the filings did contain is in § 6: receivables per quarter of revenue rising from 145 days to 279 days across three consecutive interim reports, while revenue fell. The input the screen weights most heavily on the revenue side was moving hard, in public, in the right direction, in the wrong reporting period.</p>",
+  m:null, verdict:"na", vlabel:"Model inapplicable, no annual filing for the manipulated year",
+  read:"<p>The M-Score compares a fiscal year with the one before it. Poseidon's manipulation ran through the first three quarters of 2012, the restatement was announced on 14 February 2013, and the company entered creditor protection on 9 April 2013, no audited annual statements covering 2012 were ever filed. The model has no year to score. What the filings did contain is in § 6: receivables per quarter of revenue rising from 145 days to 279 days across three consecutive interim reports, while revenue fell. The input the screen weights most heavily on the revenue side was moving hard, in public, in the right direction, in the wrong reporting period.</p>",
   inputs:[
-   ["Revenue — Q1 2012 (filed 9 May)","52.129",""],
-   ["Accounts receivable — Q1 2012","83.018",""],
-   ["Revenue — Q2 2012 (filed 8 Aug)","54.875",""],
-   ["Accounts receivable — Q2 2012","118.641",""],
-   ["Revenue — Q3 2012 (filed 14 Nov)","41.116",""],
-   ["Accounts receivable — Q3 2012","125.516",""],
+   ["Revenue: Q1 2012 (filed 9 May)","52.129",""],
+   ["Accounts receivable: Q1 2012","83.018",""],
+   ["Revenue: Q2 2012 (filed 8 Aug)","54.875",""],
+   ["Accounts receivable: Q2 2012","118.641",""],
+   ["Revenue: Q3 2012 (filed 14 Nov)","41.116",""],
+   ["Accounts receivable: Q3 2012","125.516",""],
    ["Bad debt provision carried","9.500",""],
    ["Revenue that should not have been recorded","95 – 106",""],
    ["Receivables that should not have been recorded","94 – 102",""]
@@ -952,15 +952,15 @@ var CASES = [
 {
   id:"livent", tab:"Livent<br>FY1997", name:"Livent Inc.",
   meta:"Test year FY1997 · Pre-changeover Canadian GAAP · CDN$",
-  m:null, verdict:"na", vlabel:"Not computable — inputs not retrievable",
-  read:"<p>Livent filed with the SEC — Forms 20-F, F-1, 6-K, F-4 and a 40-F for fiscal 1997 — so its statements exist in the EDGAR archive. They could not be found from here: full-text search covers only 2001 onward, the company-name search endpoint is disallowed to automated clients, and the quarterly index files are served in a form that cannot be read. <span class='tag inf'>INFERRED</span> This is a limitation of my retrieval, not a result about the screen, and it is recorded as such. What is on the record is the size of the correction: reported 1996 net income of CDN$11.1m became a loss of CDN$18.0m, and the 1997 loss of CDN$44.1m became CDN$98.7m.</p>",
+  m:null, verdict:"na", vlabel:"Not computable, inputs not retrievable",
+  read:"<p>Livent filed with the SEC (Forms 20-F, F-1, 6-K, F-4 and a 40-F for fiscal 1997) so its statements exist in the EDGAR archive. They could not be found from here: full-text search covers only 2001 onward, the company-name search endpoint is disallowed to automated clients, and the quarterly index files are served in a form that cannot be read. <span class='tag inf'>INFERRED</span> This is a limitation of my retrieval, not a result about the screen, and it is recorded as such. What is on the record is the size of the correction: reported 1996 net income of CDN$11.1m became a loss of CDN$18.0m, and the 1997 loss of CDN$44.1m became CDN$98.7m.</p>",
   inputs:[
-   ["Net income 1996 — as reported","11.1",""],
-   ["Net income 1996 — as restated","(18.0)",""],
-   ["Net loss 1997 — as reported","(44.1)",""],
-   ["Net loss 1997 — as restated","(98.7)",""],
-   ["Retained earnings 1997 — as reported","(27.6)",""],
-   ["Retained earnings 1997 — as restated","(124.3)",""]
+   ["Net income 1996, as reported","11.1",""],
+   ["Net income 1996, as restated","(18.0)",""],
+   ["Net loss 1997, as reported","(44.1)",""],
+   ["Net loss 1997, as restated","(98.7)",""],
+   ["Retained earnings 1997, as reported","(27.6)",""],
+   ["Retained earnings 1997, as restated","(124.3)",""]
   ],
   inputHead:["Restatement, CDN$ millions","Amount",""],
   src:"<b>Figures</b> <span class='tag'>VERIFIED</span> OSC Statement of Allegations, In the Matter of Livent Inc. et al., 3 July 2001, ¶23."
@@ -968,15 +968,15 @@ var CASES = [
 {
   id:"philip", tab:"Philip Services<br>FY1996", name:"Philip Services Corp.",
   meta:"Test year FY1996 · Pre-changeover Canadian GAAP · US$ thousands",
-  m:null, verdict:"na", vlabel:"Not computable — inputs not retrievable",
+  m:null, verdict:"na", vlabel:"Not computable, inputs not retrievable",
   read:"<p>Philip's annual reports are on EDGAR, but as single documents of a size that cuts off well before the financial statements: the fiscal 1997 Form 10-K405 stops in Item 5, and no annual results release carrying the statements could be found on EDGAR. <span class='tag inf'>INFERRED</span> Again, an archive problem rather than a finding. What could be recovered is more interesting than a score: the same balance-sheet date, filed twice, seven months apart, with the receivable balance US$26.9m lower the second time.</p>",
   inputs:[
-   ["Accounts receivable at 31 Dec 1996 — as filed Sept 1997","199,921",""],
-   ["Accounts receivable at 31 Dec 1996 — as restated Mar 1998","173,021",""],
-   ["Total assets at 31 Dec 1996 — as filed","977,236",""],
-   ["Total assets at 31 Dec 1996 — as restated","953,761",""],
-   ["Total current liabilities — as filed","178,060",""],
-   ["Total current liabilities — as restated","256,709",""]
+   ["Accounts receivable at 31 Dec 1996, as filed Sept 1997","199,921",""],
+   ["Accounts receivable at 31 Dec 1996, as restated Mar 1998","173,021",""],
+   ["Total assets at 31 Dec 1996, as filed","977,236",""],
+   ["Total assets at 31 Dec 1996, as restated","953,761",""],
+   ["Total current liabilities, as filed","178,060",""],
+   ["Total current liabilities, as restated","256,709",""]
   ],
   inputHead:["The same date, filed twice","US$000",""],
   src:"<b>Figures</b> <span class='tag'>VERIFIED</span> Philip Services Corp., Form 8-K filed 8 September 1997 (interim report to 30 June 1997, with 31 December 1996 comparatives); Form 10-Q/A for the quarter ended 30 September 1997, filed 31 March 1998 (restated 31 December 1996 comparatives)."
@@ -1058,7 +1058,7 @@ function drawLine(host,m,thr){
     ml.textContent="M = "+fmt(m); s.appendChild(ml);
   } else {
     var na=svg("text",{x:sx(-3),y:112,"class":"tick","text-anchor":"middle"});
-    na.textContent="no score — see below"; s.appendChild(na);
+    na.textContent="no score, see below"; s.appendChild(na);
   }
   host.appendChild(s);
 }
@@ -1066,7 +1066,7 @@ function drawLine(host,m,thr){
 /* ---------------- contribution bars ---------------- */
 function drawBars(host,v){
   while(host.firstChild) host.removeChild(host.firstChild);
-  if(!v){ host.appendChild(el("p","axis-note","No variables — the model cannot be run on this case.")); return; }
+  if(!v){ host.appendChild(el("p","axis-note","No variables, the model cannot be run on this case.")); return; }
   var W0=470,rowH=30,H=ORDER.length*rowH+34,L=150,R=54;
   var vals=ORDER.map(function(k){return W[k]*v[k];});
   var max=Math.max.apply(null,vals.map(Math.abs));
@@ -1086,7 +1086,7 @@ function drawBars(host,v){
     var r=svg("rect",{x:c>=0?zero:zero+w,y:y+3,width:Math.abs(w),height:15,rx:3,
       fill:c>=0?"var(--warm)":"var(--cool)"});
     r.appendChild(svg("title",{}));
-    r.lastChild.textContent=LONG[k]+" — index "+fmt(v[k])+" × weight "+W[k]+" = "+fmt(c);
+    r.lastChild.textContent=LONG[k]+", index "+fmt(v[k])+" × weight "+W[k]+" = "+fmt(c);
     s.appendChild(r);
     var n=svg("text",{x:c>=0?(zero+Math.abs(w)+7):(zero+w-7),y:y+15,"class":"varnum",
       "text-anchor":c>=0?"start":"end"});
@@ -1135,7 +1135,7 @@ function render(){
     return "<tr><td>"+r[0]+"</td><td class='num'>"+r[1]+"</td><td class='num'>"+(r[2]||"")+"</td></tr>";
   }).join("");
   var varRows = current.v ? ORDER.map(function(k){
-      return "<tr><td>"+k+" — "+LONG[k]+"</td><td class='num'>"+fmt(current.v[k],4)+"</td><td class='num'>"+fmt(W[k]*current.v[k],4)+"</td></tr>";
+      return "<tr><td>"+k+": "+LONG[k]+"</td><td class='num'>"+fmt(current.v[k],4)+"</td><td class='num'>"+fmt(W[k]*current.v[k],4)+"</td></tr>";
     }).join("")+"<tr class='total'><td>Constant −4.84 and sum</td><td class='num'>—</td><td class='num'>"+fmt(current.m,4)+"</td></tr>" : "";
   wrap.innerHTML =
     "<table><caption>Inputs as filed</caption><thead><tr><th>"+head[0]+"</th><th class='num'>"+head[1]+"</th><th class='num'>"+head[2]+"</th></tr></thead><tbody>"+rows+"</tbody></table>";
