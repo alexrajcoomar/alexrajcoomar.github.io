@@ -4,13 +4,8 @@
   "tool": "build/audit.js",
   "browser": "Chromium 158.0.8127.88",
   "date": "2026-12-18",
-  "commit": "7227a7d",
+  "commit": "8df3f8c",
   "runs": [
-   {
-    "commit": "c7cc767",
-    "date": "2026-09-04",
-    "audit": "kept"
-   },
    {
     "commit": "9e220a1",
     "date": "2026-09-04",
@@ -205,6 +200,11 @@
     "commit": "6134f74",
     "date": "2026-12-18",
     "audit": "kept"
+   },
+   {
+    "commit": "8df3f8c",
+    "date": "2026-12-18",
+    "audit": "ran"
    }
   ]
  },
@@ -1881,7 +1881,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "2eab596676af",
+   "inputs": "1b5d7095e82e",
    "measured": "2026-12-18"
   },
   "monroe-case-file.html": {
@@ -2119,7 +2119,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "f4b2ff397d4b",
+   "inputs": "56084cfe227b",
    "measured": "2026-12-18"
   },
   "resume.html": {
@@ -2268,7 +2268,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "ffc0b2e9243b",
+   "inputs": "3b06738132ea",
    "measured": "2026-12-18"
   },
   "skill-forge.html": {
