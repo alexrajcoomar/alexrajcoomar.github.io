@@ -2,9 +2,9 @@
  "note": "Written by build/audit.js: what a headless browser measured on each page, with the fingerprint of the inputs it measured. The register on the controls page prints these results; a page whose inputs moved since is not yet measured for that build. meta.runs is appended by build/claims.py --record-run on every publish.",
  "meta": {
   "tool": "build/audit.js",
-  "browser": "Chromium 158.0.8127.88",
+  "browser": "Chromium 156.0.8078.79",
   "date": "2026-12-18",
-  "commit": "7227a7d",
+  "commit": "5c6b45a",
   "runs": [
    {
     "commit": "d0dd487",
@@ -1490,14 +1490,14 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 5719,
-    "b": 5719
+    "a": 5824,
+    "b": 5824
    },
    "fit": {
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "5d9c49a3c81e",
+   "inputs": "067c34f6e1c3",
    "measured": "2026-12-18"
   },
   "french-a1-cafe.html": {
