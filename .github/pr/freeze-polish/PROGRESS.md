@@ -148,3 +148,16 @@ lines from the build suite on 4448574. The suite writes its record only
 after all 114 builds.
 - 23-dash-entity-in-piece flagged one prose dash in positive-vs-normative.html.
 - 23-dash-in-script-text flagged one script text segment in the same test file.
+
+## Native audit checkpoint
+
+The full native audit at 9a176de passed on the repaired home animation.
+85 of 85 pages measured, zero page errors, external requests, idle frames
+and 320px overflow. Seven rows aimed and faced on both wide and phone,
+with framesAfter and framesAtTop both zero. All 192 files cached before
+and after, changed page refreshed, editor fresh and never stored.
+The audit record is saved in content/audit.json. No --record-run yet.
+Before starting a fresh run from GitHub, check both --stale commands.
+Complete the 114 build cases, theme audits and runtime cases before
+recording the run once and generating the final register. Run the build
+twice and recapture i13-controls in both themes at all widths.

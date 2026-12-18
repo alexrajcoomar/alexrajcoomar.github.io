@@ -1,6 +1,6 @@
 {
- "version": "13c0ea0ff551",
- "bytes": 23167777,
+ "version": "9a87d6c5e105",
+ "bytes": 23170217,
  "files": [
   "InterVariable-sub.woff2",
   "SYSTEM_ARCHITECTURE_AND_CREATIVE_BRIEF.md",
@@ -245,8 +245,8 @@
   "business-law-primer.html": "6712f975f29d",
   "canadian-dcf-cca.html": "4640c5e60006",
   "case-method.css": "9bc2c3a6e5e4",
-  "colophon.html": "ac59e483d1f6",
-  "controls.html": "ce577f8a53e8",
+  "colophon.html": "c943ef116fec",
+  "controls.html": "0f5c0f92ec2a",
   "coursework.html": "7ff42f53ca30",
   "crucible-cockpit.html": "953be01b9ab2",
   "crucible-run-0-transcript.html": "047ec0844d6e",
@@ -365,7 +365,7 @@
   "predictive-history.html": "4ff80cdbb9aa",
   "price-of-divergence.html": "8ac8b77acdbe",
   "research.html": "3cc16c1cf1e6",
-  "resume.html": "840e232f8a10",
+  "resume.html": "91a6ab611afd",
   "revenue-recognition.html": "58cee3d93aca",
   "selected.html": "b262cf4768f0",
   "site-192.png": "dbad8f0bc626",
