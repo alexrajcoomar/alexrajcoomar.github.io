@@ -79,6 +79,11 @@ def _json(tree, rel, fn):
     json.dump(d, open(p, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 
 
+def _append_bytes(tree, rel, data):
+    with open(os.path.join(tree, rel), "ab") as fh:
+        fh.write(data)
+
+
 def _before_body_end(tree, rel, html):
     _edit(tree, rel, "</body>", html + "\n</body>")
 
@@ -111,8 +116,8 @@ def _set_piece(field, value, slug=None, index=None):
 
 
 # -------------------------------------------------------------- cases --
-def C(check, name, what, mutate):
-    return {"id": "%s-%s" % (check, name), "check": check, "what": what, "mutate": mutate}
+def C(check, name, what, mutate, expect=""):
+    return {"id": "%s-%s" % (check, name), "check": check, "what": what, "mutate": mutate, "expect": expect}
 
 
 def _strip_figure_name(d):
@@ -370,6 +375,17 @@ CASES = [
     C("38", "resume-proof-figure-its-own-entry-does-not-carry", "the resume prints a figure the entry's own lines never state",
       lambda t: _json(t, "content/resume.json",
                       lambda d: d["experience"][0]["proof"].update({"value": "900+"}))),
+    C("13", "lens-proof-value", "a project proof changes to an amount absent from its own resume entry",
+      lambda t: _json(t, "content/resume.json",
+                      lambda d: d["projects"][0]["proof"].update({"value": "$576M"})),
+      expect="fpa.practice[0]"),
+    C("13", "lens-proof-team", "the callout drops the project team credit",
+      lambda t: _edit(t, BS, 'proof["employer"], proof.get("note")', 'proof["employer"], ""'),
+      expect="fpa.practice[0]"),
+    C("13", "lens-kicker-number", "a lens kicker states a number neither the resume nor its pieces state",
+      lambda t: _json(t, "content/pieces.json",
+                      lambda d: d["lenses"]["roles"][0].update({"kicker": "Read 7,777 files"})),
+      expect="audit.kicker"),
     C("13", "callout-quotes-a-number-the-piece-does-not-state",
       "a review callout states a count the piece it describes never states",
       lambda t: _json(t, "content/review.json",
@@ -413,6 +429,32 @@ CASES = [
       lambda t: (_edit(t, BS, 'THUMB_SKIP = ("atlas.html", "controls.html")', 'THUMB_SKIP = ()'),
                  _edit(t, BS, "new_ctl = page_controls(register_html, instrument_html, counts, summary)",
                        'new_ctl = thumb_index(page_controls(register_html, instrument_html, counts, summary), "controls.html")'))),
+
+    C("44", "hire-brief-loses-a-lens", "the selected-work page writes no hire brief for the last lens",
+      lambda t: _edit(t, BS, "    for r in LENSES:\n        ps = lens_pieces(r)\n        briefs.append(",
+                      "    for r in LENSES[:-1]:\n        ps = lens_pieces(r)\n        briefs.append(")),
+    C("44", "hire-brief-role-shown-without-script", "every role's brief is shown with scripts off, not Everything alone",
+      lambda t: _edit(t, BS, 'hidden = "" if rid == "all" else " hidden"', 'hidden = ""')),
+    C("44", "hire-brief-proof-not-the-resume-s", "the brief restates the resume's proof figure in other words than the resume declares",
+      lambda t: _edit(t, BS, "    proof = proof_callout()\n    briefs = ",
+                      '    proof = proof_callout().replace("client files", "clients")\n    briefs = ')),
+    C("44", "hire-brief-writes-to-another-address", "the brief's Email Alex button writes to an address the resume page does not show",
+      lambda t: _edit(t, BS, "% (esc(EMAIL), esc(HIRE_ACTS[1])))", "% (esc(EMAIL.replace('@', '+brief@')), esc(HIRE_ACTS[1])))")),
+    C("44", "matrix-key-names-the-wrong-column", "the key under the matrix gives each column number the title of another piece",
+      lambda t: _edit(t, BS, "f'<li><span class=\"num tnum\">{i:02d}</span> {esc(t)}</li>' for i, t in names)",
+                      "f'<li><span class=\"num tnum\">{i:02d}</span> {esc(t)}</li>' for (i, _x), (_y, t) in zip(names, names[::-1]))")),
+    C("44", "review-order-names-an-unplaced-piece", "a lens orders the review cards by a piece the review map does not place",
+      lambda t: _json(t, "content/pieces.json",
+                      lambda d: d["lenses"]["roles"][0].update({"review_order": ["a-piece-the-map-does-not-place"]}))),
+
+    C("45", "site-moved-without-redraw", "the site's address moves to another host and no link-preview card is redrawn",
+      lambda t: _json(t, "content/pieces.json", lambda d: d["site"].update({"url": "https://moved.example"}))),
+    C("45", "face-replaced-without-redraw", "the self-hosted face is replaced by other bytes and no link-preview card is redrawn",
+      lambda t: _append_bytes(t, "InterVariable-sub.woff2", b"\0")),
+    C("34", "card-mark-not-the-geometry", "the file the cards draw their mark from is written from the header's reduction, not the card's",
+      lambda t: _edit(t, "build/marks.py", 'svg("card", src_dir=src_dir)[len("<svg"):]', 'svg("brand", src_dir=src_dir)[len("<svg"):]')),
+    C("34", "card-mark-under-its-floor", "the card's mark takes a factor that leaves its thinnest stroke under the card's one and a half device pixels, and its stated floor is lowered to match",
+      lambda t: _edit(t, "build/marks.py", '"scale": 2.4, "px": 48, "floor": 1.5', '"scale": 1.3, "px": 48, "floor": 1.0')),
 ]
 
 
@@ -434,8 +476,10 @@ def run_case(case, keep=False):
         out = (r.stdout or "") + (r.stderr or "")
         m = re.search(r"^checks that failed: (.*)$", out, re.M)
         fired = [x.strip() for x in m.group(1).split(",")] if m else []
-        line = next((ln.strip() for ln in out.splitlines() if ln.strip().startswith("check %s:" % case["check"])), "")
-        rec.update({"exit": r.returncode, "fired": fired, "caught": r.returncode != 0 and case["check"] in fired,
+        line = next((ln.strip() for ln in out.splitlines() if ln.strip().startswith("check %s:" % case["check"])
+                     and case["expect"] in ln), "")
+        rec.update({"exit": r.returncode, "fired": fired, "caught": r.returncode != 0 and case["check"] in fired
+                    and (not case["expect"] or bool(line)),
                     "line": line[:240]})
         if r.returncode != 0 and not fired:
             # the build fell over before its checks ran: a refusal, not a catch

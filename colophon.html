@@ -22,7 +22,7 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="InterVariable-sub.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=f957b64f">
+<link rel="stylesheet" href="site.css?v=2c643166">
 <link rel="stylesheet" href="figures.css?v=6b6db02a">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%2316150f'/><g fill='none' stroke='%23faf9f6' stroke-linecap='round' stroke-linejoin='round'><path d='M12 56 L32 6 L52 56' stroke-width='4.95'/><path d='M20 38 H44' stroke-width='4.95'/><path d='M32 36 L51 56' stroke-width='4.95'/></g></svg>">
 <script>
@@ -37,7 +37,7 @@ document.documentElement.className+=' js';})();
 <!-- A control that can do nothing is worse than no control: with scripts
      off, the script-driven surfaces hide rather than sit dead. Everything
      they reach remains reachable as plain links and server-rendered lists. -->
-<noscript><style>.hbtns,#keysbtn,.tools-bar,#corpusread,#atlasmini,.jsonly,.offline-controls{display:none !important}</style></noscript>
+<noscript><style>.hbtns .searchbtn,.hbtns .themesel,#keysbtn,.tools-bar,#corpusread,#atlasmini,.jsonly,.offline-controls{display:none !important}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -52,6 +52,7 @@ document.documentElement.className+=' js';})();
       <a href="colophon.html" aria-current="page">Notes</a>
     </nav>
     <div class="hbtns">
+      <a class="hire" href="resume.html">Resume <span>January to April 2027</span></a>
       <button class="iconbtn searchbtn" type="button" id="searchbtn" aria-label="Search all work">
         <span aria-hidden="true">&#9906;</span><span class="lbl">Search</span> <kbd>/</kbd>
       </button>
@@ -139,6 +140,15 @@ document.documentElement.className+=' js';})();
       stack. The build fails on any page character the subset lacks, so the number above is checked
       rather than believed.</dd>
 
+      <dt>The link-preview cards</dt>
+      <dd>The picture a pasted link shows is drawn by <code>build/cards.js</code> from
+      <code>content/pieces.json</code>, one for each listed piece and one for the site. Its type is the
+      same subset, read from this repository and embedded in the card as a data URI, so drawing a card
+      asks the network for nothing; its mark is the monogram's card reduction in the ledger of marks
+      below; its address is the host of the site's own URL, alexrajcoomar.net. The tool records the host
+      and the digest of the face each card was drawn with in <code>content/cards.json</code>, and the
+      build fails on a card drawn for another host or from another font file.</dd>
+
       <dt>A number you can open</dt>
       <dd>A counted number on these pages is set with a dotted underline. Pointing at it or pressing it
       shows the definition it was counted under, the file it was measured from, the script that measured
@@ -147,6 +157,10 @@ document.documentElement.className+=' js';})();
       what its dialog would say is the row's own link and the definition above. With scripts off the
       number stands as text and the definitions are the list above; nothing about the number itself
       depends on the script.</dd>
+
+      <dt>Evidence by role</dt>
+      <dd>Each hiring lens selects a resume callout from the employment or project record.
+      A team project keeps its team credit beside the title.</dd>
 
       <dt>Surfaces</dt>
       <dd>Warm paper in light, a near-black ground in dark, hairline rules, no rounded corners. The
@@ -172,6 +186,20 @@ document.documentElement.className+=' js';})();
       or focused, and a screen wide enough to hold the headings shows them at rest. The tabs are plain
       links, so they work with scripts off. The Atlas and the controls page are instruments of their
       own and carry none.</dd>
+
+      <dt>The first door</dt>
+      <dd>Of the three doors on the home page, the first is filled with ink and set in paper: the body
+      text's own pair turned over, so it spends no new hue and holds the body text's contrast. The fill
+      means one thing, the door a hiring reader came for. Its second line is in the meta register, and its
+      focus ring is the site's accent ring, drawn outside the fill. With a lens chosen, the door carries
+      the lens to the selected-work page, whose brief and card order then follow it.</dd>
+
+      <dt>The key under the matrix</dt>
+      <dd>On the selected-work page a key spells each column of the matrix out as the title of its piece,
+      written from the same list the column heads' titles are, so the number over a column and the name
+      the key gives it cannot disagree. On a touch screen the marks are drawn larger, and a slot that is
+      not carried also takes a diagonal stroke, derived from the open mark it sits in, so its meaning does
+      not rest on a dash pattern alone.</dd>
     </dl>
   </div>
   </div>
@@ -205,7 +233,7 @@ document.documentElement.className+=' js';})();
     saves. Nothing is converted at build time. The build does own the sentence at the foot of each
     converted piece that says so, and the footer under it, and it proves on every run that the text
     outside those two blocks is byte for byte what it was.</p>
-    <p id="pass">The content pass that began on 2 September 2026 was carried out by an AI assistant under a check that holds every numeral, citation, provenance label, anchor and result sentence of every piece to a record. Of the 69 pieces it could touch, 49 received copy edits, 8 received styling only, 4 were left untouched, and 8 were added in the pass. The ledger of every change is <code>content/ledger.json</code>.</p>
+    <p id="pass">The content pass that began on 2 September 2026 was carried out by an AI assistant under a check that holds every numeral, citation, provenance label, anchor and result sentence of every piece to a record. Of the 69 pieces it could touch, 48 received copy edits, 7 received styling only, 6 were left untouched, and 8 were added in the pass. The ledger of every change is <code>content/ledger.json</code>.</p>
     <p>The corpus as of this build: <data class="m" value="69" data-m="pieces">69</data> pieces, <data class="m" value="511988" data-m="words">511,988</data> words, <data class="m" value="206" data-m="figures">206</data> figures,
     <data class="m" value="856" data-m="tables">856</data> tables and <data class="m" value="359" data-m="checkpoints">359</data> checkpoint questions. <data class="m" value="268124" data-m="words">268,124</data> of those words
     were not assigned by anyone.</p>
@@ -217,7 +245,7 @@ document.documentElement.className+=' js';})();
   <div class="prose measure">
     <p>Every sentence the generated pages say about this site is a row in a register, beside the check
     that tests it, the last result with its denominator, and what happened when the claim was
-    deliberately made false. This build: 50 claims, 36 held, 12 untested, 2 not yet measured, 0 asserted with no check, 0 failed. The register, and the same records drawn one
+    deliberately made false. This build: 54 claims, 54 held, 0 untested, 0 not yet measured, 0 asserted with no check, 0 failed. The register, and the same records drawn one
     glyph each, are on the <a href="controls.html#register">controls page</a>.</p>
   </div>
 </section>
@@ -266,7 +294,8 @@ document.documentElement.className+=' js';})();
     <span class="count">93 elements in 10 files</span></div>
   <div class="prose measure">
     <p>The identity is drawn rather than typed: a monogram whose A and R stand on one vertical datum, in the
-    header of every generated page, on the bar at the top of every standalone piece, and in the tab icon.
+    header of every generated page, on the bar at the top of every standalone piece, in the tab icon, and
+    on the link-preview card a pasted link shows.
     In the header it holds two layers. At rest it draws the 4 strokes of the letters;
     point at it or reach it with a keyboard and it draws the 5 construction elements those
     letters were measured from, which are the circle the A sits in, the datum both letters stand on, and the
@@ -278,7 +307,9 @@ document.documentElement.className+=' js';})();
     <p>A stroke renders at its width times the size it is drawn, over the 64 unit grid the marks are
     authored on, so a line thinner than one device pixel cannot hold an edge. Each surface therefore draws
     only what it can hold and multiplies every stroke it keeps by one factor. The thinnest line any surface
-    draws measures 1.01 device pixels. Nothing is resized by the stylesheet, because a mark scaled after
+    draws measures 1.01 device pixels. The link-preview card holds a floor of its own,
+    1.5 device pixels, because whatever shows a card shows it at well under the size it
+    is drawn. Nothing is resized by the stylesheet, because a mark scaled after
     the fact would be a mark whose arithmetic was done for another size.</p>
     <p>The seal is the same discipline closed into a medallion: the monogram at its centre, a type
     band on a real arc, and a calibration band of 24 stations exactly 15 degrees apart,
@@ -293,7 +324,7 @@ document.documentElement.className+=' js';})();
     The figure on a row has no file to draw a share of, so its count is what the whole statement's figures draw between them.</caption>
     <thead><tr><th scope="col">Surface</th><th scope="col">Mark</th><th scope="col">Elements</th>
     <th scope="col">Stroke factor</th><th scope="col">Drawn at</th><th scope="col">Thinnest line</th></tr></thead>
-    <tbody><tr><th scope="row">The header, at rest</th><td>monogram</td><td class="tnum">4 of 9</td><td class="tnum">2.2</td><td class="tnum">24</td><td class="tnum">1.24</td></tr><tr><th scope="row">The bar at the top of every piece</th><td>monogram</td><td class="tnum">4 of 9</td><td class="tnum">2.4</td><td class="tnum">19</td><td class="tnum">1.07</td></tr><tr><th scope="row">The tab icon</th><td>monogram</td><td class="tnum">3 of 9</td><td class="tnum">3.3</td><td class="tnum">16</td><td class="tnum">1.24</td></tr><tr><th scope="row">The tests of controls</th><td>delta</td><td class="tnum">8 of 8</td><td class="tnum">1.5</td><td class="tnum">44</td><td class="tnum">1.03</td></tr><tr><th scope="row">The Atlas</th><td>datum</td><td class="tnum">14 of 14</td><td class="tnum">1.8</td><td class="tnum">48</td><td class="tnum">1.01</td></tr><tr><th scope="row">Beside the author&#x27;s name</th><td>datum</td><td class="tnum">4 of 14</td><td class="tnum">3</td><td class="tnum">26</td><td class="tnum">1.22</td></tr><tr><th scope="row">The header, under a pointer</th><td>monogram</td><td class="tnum">5 of 9</td><td class="tnum">3.6</td><td class="tnum">24</td><td class="tnum">1.01</td></tr><tr><th scope="row">The seal, above the facts</th><td>seal</td><td class="tnum">39 of 40</td><td class="tnum">1.5</td><td class="tnum">128</td><td class="tnum">1.05</td></tr><tr><th scope="row">The figure on every statement row</th><td>fingerprint</td><td class="tnum">494 across 69 figures</td><td class="tnum">2.9</td><td class="tnum">56</td><td class="tnum">1.01</td></tr></tbody>
+    <tbody><tr><th scope="row">The header, at rest</th><td>monogram</td><td class="tnum">4 of 9</td><td class="tnum">2.2</td><td class="tnum">24</td><td class="tnum">1.24</td></tr><tr><th scope="row">The bar at the top of every piece</th><td>monogram</td><td class="tnum">4 of 9</td><td class="tnum">2.4</td><td class="tnum">19</td><td class="tnum">1.07</td></tr><tr><th scope="row">The tab icon</th><td>monogram</td><td class="tnum">3 of 9</td><td class="tnum">3.3</td><td class="tnum">16</td><td class="tnum">1.24</td></tr><tr><th scope="row">The tests of controls</th><td>delta</td><td class="tnum">8 of 8</td><td class="tnum">1.5</td><td class="tnum">44</td><td class="tnum">1.03</td></tr><tr><th scope="row">The Atlas</th><td>datum</td><td class="tnum">14 of 14</td><td class="tnum">1.8</td><td class="tnum">48</td><td class="tnum">1.01</td></tr><tr><th scope="row">Beside the author&#x27;s name</th><td>datum</td><td class="tnum">4 of 14</td><td class="tnum">3</td><td class="tnum">26</td><td class="tnum">1.22</td></tr><tr><th scope="row">The link-preview card</th><td>monogram</td><td class="tnum">4 of 9</td><td class="tnum">2.4</td><td class="tnum">48</td><td class="tnum">2.70</td></tr><tr><th scope="row">The header, under a pointer</th><td>monogram</td><td class="tnum">5 of 9</td><td class="tnum">3.6</td><td class="tnum">24</td><td class="tnum">1.01</td></tr><tr><th scope="row">The seal, above the facts</th><td>seal</td><td class="tnum">39 of 40</td><td class="tnum">1.5</td><td class="tnum">128</td><td class="tnum">1.05</td></tr><tr><th scope="row">The figure on every statement row</th><td>fingerprint</td><td class="tnum">494 across 69 figures</td><td class="tnum">2.9</td><td class="tnum">56</td><td class="tnum">1.01</td></tr></tbody>
   </table></div>
   <div class="prose measure">
     <p>Six further glyphs carry the state of a claim rather than the identity of the site. They are authored on
@@ -380,6 +411,11 @@ document.documentElement.className+=' js';})();
 </nav>
 </main>
 <footer class="site">
+  <div class="hire-row">
+    <strong>Available for co-op January to April 2027</strong>
+    <a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email</a>
+    <nav aria-labelledby="hire-roles"><span class="hire-label" id="hire-roles">Work by role</span><a href="/?lens=audit">Audit</a><a href="/?lens=tax">Tax</a><a href="/?lens=fpa">FP&amp;A</a><a href="/?lens=data">Data</a><a href="/?lens=consulting">Consulting</a></nav>
+  </div>
   <div class="cols">
     <div>
       <h2>Alex Rajcoomar</h2>
@@ -458,6 +494,6 @@ document.documentElement.className+=' js';})();
 <script>
 window.WORK = [{"t":"Flagged in Hindsight","s":"Five Canadian frauds, put back through the forensic screen ex ante","u":"flagged-in-hindsight.html","k":"Essay","c":"","d":"August 2026"},{"t":"Crucible Cockpit","s":"Adversarial claim auditing: decompose, attack, grade what survives","u":"crucible-cockpit.html","k":"Essay","c":"","d":"August 2026"},{"t":"Crucible Run 0: the Bank of Canada backtest","s":"Evidence locked at January 2023; the engine says what was knowable","u":"crucible-run-0.html","k":"Reference","c":"","d":"August 2026"},{"t":"Crucible Run B: the maturity-wall thesis","s":"The 2026 coupon step-up claim, audited and refuted","u":"crucible-run-b.html","k":"Reference","c":"","d":"August 2026"},{"t":"Crucible Run C: the goodwill-impairment thesis","s":"The too-little-too-late critique, audited against TSX issuers","u":"crucible-run-c.html","k":"Reference","c":"","d":"August 2026"},{"t":"Epistemic Quality Directive","s":"The evidentiary standard distilled from the claim-audit engine, in four modes","u":"epistemic-quality-directive.html","k":"Reference","c":"","d":"September 2026"},{"t":"The Brittle Network","s":"A pre-registered protocol on the Late Bronze Age collapse","u":"brittle-network.html","k":"Reference","c":"","d":"August 2026"},{"t":"The Price of Divergence","s":"A pre-registered protocol on ESG-rating disagreement and portfolios","u":"price-of-divergence.html","k":"Reference","c":"","d":"August 2026"},{"t":"Morphogenesis","s":"A laboratory of emergent pattern, computed live","u":"morphogenesis.html","k":"Tool","c":"","d":"September 2026"},{"t":"IFRS 15 Judgment Trainer","s":"Sixty-two revenue scenarios, every answer anchored to the Handbook","u":"ifrs15-judgment-trainer.html","k":"Tool","c":"","d":"August 2026"},{"t":"IFRS 15 Item Bank: Verification and Backfill","s":"The verification memo behind the trainer","u":"ifrs15-verification-memo.html","k":"Reference","c":"","d":"August 2026"},{"t":"The Five Shall Paragraphs","s":"Materiality and sampling under the CAS, requirements separated from habit","u":"five-shall-paragraphs.html","k":"Reference","c":"","d":"August 2026"},{"t":"Zakaria's Putin, Audited","s":"A 2022 documentary, claim by claim, against the 2026 record","u":"zakaria-putin-audited.html","k":"Essay","c":"","d":"August 2026"},{"t":"Predictive History","s":"The map, and the method that audits it","u":"predictive-history.html","k":"Essay","c":"","d":"August 2026"},{"t":"Predictive History: the withdrawn first edition","s":"Kept uncorrected, with the divergence computed rather than described","u":"predictive-history-archive.html","k":"Reference","c":"","d":"August 2026"},{"t":"The Trillion-Dollar Vintage","s":"A study edition of the AI capital-cycle adjudication","u":"the-trillion-dollar-vintage.html","k":"Essay","c":"","d":"August 2026"},{"t":"Whose Losses Count","s":"Corporate ethics and the micro/macro foundations of strategy","u":"whose-losses-count.html","k":"Essay","c":"","d":"August 2026"},{"t":"Not Significant","s":"An essay on the accounting of harm","u":"not-significant.html","k":"Essay","c":"","d":"August 2026"},{"t":"Global Spending and Wealth","s":"Scale, structure, concentration","u":"global-spending-and-wealth.html","k":"Essay","c":"","d":"August 2026"},{"t":"Does chronic caffeine spend your heartbeat budget faster?","s":"A question taken seriously","u":"heartbeat-budget.html","k":"Essay","c":"","d":"August 2026"},{"t":"Exam Day Final Load","s":"The last hour","u":"exam-day-final-load.html","k":"Reference","c":"","d":"August 2026"},{"t":"Daily Learning Cockpit","s":"Prediction log, spaced rotation, calibration","u":"daily-learning-cockpit.html","k":"Tool","c":"","d":"August 2026"},{"t":"The Delayed Test","s":"Learning, judgment, and seeing clearly","u":"the-delayed-test.html","k":"Essay","c":"","d":"August 2026"},{"t":"The Calibrated Mind","s":"Operating principles for being right on purpose","u":"the-calibrated-mind.html","k":"Reference","c":"","d":"August 2026"},{"t":"AFM 291 Vault","s":"Map of content","u":"afm291.html","k":"Reference","c":"AFM 291","d":"July 2026"},{"t":"AFM 291 Revenue Atlas","s":"Revenue recognition as one connected system","u":"afm291-revenue-atlas.html","k":"Reference","c":"AFM 291","d":"September 2026"},{"t":"US and Canada Legal Architecture","s":"One page, two systems","u":"us-canada-legal-architecture.html","k":"Reference","c":"","d":"August 2026"},{"t":"Business Law for Accountants","s":"Canada and the United States","u":"business-law-primer.html","k":"Reference","c":"Business law","d":"August 2026"},{"t":"Law Arena","s":"Business law for accountants","u":"law-arena.html","k":"Tool","c":"Business law","d":"August 2026"},{"t":"Skill Forge","s":"AFM 291 drill engine","u":"skill-forge.html","k":"Tool","c":"AFM 291","d":"August 2026"},{"t":"AFM 291 Interactive Study System","s":"Intermediate Financial Accounting 1","u":"afm291-study-system.html","k":"Tool","c":"AFM 291","d":"August 2026"},{"t":"AFM 291 Practice Arena","s":"Timed question practice","u":"practice-arena.html","k":"Tool","c":"AFM 291","d":"August 2026"},{"t":"ECON 102 Interactive Exam Trainer","s":"Macroeconomics practice","u":"econ102-exam-trainer.html","k":"Tool","c":"ECON 102","d":"August 2026"},{"t":"Revenue Recognition","s":"Complete study guide","u":"revenue-recognition.html","k":"Reference","c":"AFM 291","d":"May 2026"},{"t":"AFM 291 Midterm Field Manual","s":"Revision C","u":"afm291-field-manual.html","k":"Reference","c":"AFM 291","d":"June 2026"},{"t":"AFM 291 Journal Entry Reference","s":"Every entry, one page","u":"afm291-journal-entries.html","k":"Reference","c":"AFM 291","d":"June 2026"},{"t":"AFM 291 Inventory and Gap Map","s":"What is covered, what is missing","u":"afm291-inventory-gap-map.html","k":"Reference","c":"AFM 291","d":"August 2026"},{"t":"AFM 274 Chapter 17","s":"Capital structure in a perfect market","u":"afm274-capital-structure.html","k":"Reference","c":"AFM 274","d":"June 2026"},{"t":"AFM 274 Chapter 19","s":"Financial distress, agency costs and information","u":"afm274-financial-distress.html","k":"Reference","c":"AFM 274","d":"June 2026"},{"t":"AFM 241 Exam Study Reference","s":"Full course reference","u":"afm241-study-reference.html","k":"Reference","c":"AFM 241","d":"June 2026"},{"t":"AFM 241 Two-Page Cheat Sheet","s":"Compressed to what fits","u":"afm241-cheat-sheet.html","k":"Reference","c":"AFM 241","d":"June 2026"},{"t":"The Gartner Hype Cycle","s":"The complete picture","u":"hype-cycle.html","k":"Reference","c":"AFM 241","d":"June 2026"},{"t":"ECON 102 Master Visual Reference","s":"Every model in one place","u":"econ102-visual-reference.html","k":"Reference","c":"ECON 102","d":"August 2026"},{"t":"Positive vs Normative","s":"ECON 102, slides 5 to 6","u":"positive-vs-normative.html","k":"Reference","c":"ECON 102","d":"August 2026"},{"t":"AFM 291 Chapter 1","s":"Financial accounting theory and data analytics","u":"afm291-ch1-theory-and-analytics.html","k":"Reference","c":"AFM 291","d":"July 2026"},{"t":"AFM 291 Chapter 2","s":"Conceptual frameworks for financial reporting","u":"afm291-ch2-conceptual-frameworks.html","k":"Reference","c":"AFM 291","d":"July 2026"},{"t":"AFM 291 Chapter 3","s":"Accrual accounting, changes and statement structure","u":"afm291-ch3-accrual-accounting.html","k":"Reference","c":"AFM 291","d":"July 2026"},{"t":"AFM 291 Chapter 4","s":"Revenue recognition, in course-week order","u":"afm291-ch4-revenue-recognition.html","k":"Reference","c":"AFM 291","d":"July 2026"},{"t":"AFM 291 Chapter 6","s":"Inventories: costing, cost flow, measurement and errors","u":"afm291-ch6-inventories.html","k":"Reference","c":"AFM 291","d":"July 2026"},{"t":"AFM 291 Chapter 9","s":"Intangibles, goodwill, mineral resources and grants","u":"afm291-ch9-intangibles-and-goodwill.html","k":"Reference","c":"AFM 291","d":"July 2026"},{"t":"AFM 291 Chapter 10","s":"Applications of fair value to non-current assets","u":"afm291-ch10-fair-value.html","k":"Reference","c":"AFM 291","d":"July 2026"},{"t":"AFM 291 Key Takeaways","s":"One reference map for the whole course","u":"afm291-key-takeaways.html","k":"Reference","c":"AFM 291","d":"August 2026"},{"t":"AFM 291 Study Plan","s":"What to do, in what order","u":"afm291-study-plan.html","k":"Reference","c":"AFM 291","d":"August 2026"},{"t":"AFM 291 Reconciliation","s":"Two indexes of the same course, reconciled","u":"afm291-reconciliation.html","k":"Reference","c":"AFM 291","d":"August 2026"},{"t":"AFM 291 Financial Assets I","s":"Equity investments and receivables","u":"afm291-w7-financial-assets.html","k":"Reference","c":"AFM 291","d":"July 2026"},{"t":"AFM 291 Case Guide: Equity Investments","s":"Week 7 problem-solving companion","u":"afm291-w7-cases.html","k":"Reference","c":"AFM 291","d":"July 2026"},{"t":"AFM 291 Financial Assets II","s":"Non-strategic debt investments","u":"afm291-w8-financial-assets.html","k":"Reference","c":"AFM 291","d":"July 2026"},{"t":"AFM 291 Case Guide: Debt Investments","s":"Week 8 problem-solving companion","u":"afm291-w8-cases.html","k":"Reference","c":"AFM 291","d":"July 2026"},{"t":"AFM 291 Property, Plant and Equipment","s":"Acquisition, cost and components","u":"afm291-w9-ppe.html","k":"Reference","c":"AFM 291","d":"July 2026"},{"t":"AFM 291 Case Guide: AceSpin Inc.","s":"Week 9 problem-solving companion","u":"afm291-w9-cases.html","k":"Reference","c":"AFM 291","d":"July 2026"},{"t":"AFM 291 Watch-Along Workbook","s":"One sheet per pre-lecture recording, in the order the videos run","u":"afm291-workbook.html","k":"Reference","c":"AFM 291","d":"September 2026"},{"t":"The Kennedys","s":"A dossier","u":"kennedy-dossier.html","k":"Reference","c":"","d":"August 2026"},{"t":"Case file: 4 to 5 August 1962","s":"One night, sourced","u":"monroe-case-file.html","k":"Reference","c":"","d":"August 2026"},{"t":"How to Judge a President","s":"A teaching companion, not a verdict","u":"how-to-judge-a-president.html","k":"Essay","c":"","d":"August 2026"},{"t":"The Portable Kit","s":"A five-stage audit of an evaluation framework","u":"leadership-evaluation-kit.html","k":"Reference","c":"","d":"August 2026"},{"t":"Attention, Worked on Paper","s":"The transformer's one mechanism, worked by hand, with the mask as the real difference between models","u":"transformers-study-guide.html","k":"Reference","c":"","d":"September 2026"},{"t":"Unit\u00e9 1: Au Caf\u00e9","s":"Essential caf\u00e9 interactions and ordering, at CEFR A1","u":"french-a1-cafe.html","k":"Reference","c":"","d":"September 2026"},{"t":"Unidad 1: En el Caf\u00e9","s":"The same caf\u00e9 in Spanish, read against the French unit","u":"spanish-a1-cafe.html","k":"Reference","c":"","d":"September 2026"},{"t":"The tax base nobody discloses","s":"A Dollarama valuation built on capital cost allowance","u":"canadian-dcf-cca.html","k":"Reference","c":"","d":"September 2026"}];
 </script>
-<script src="site.js?v=70165020" defer></script>
+<script src="site.js?v=15d326b1" defer></script>
 </body>
 </html>

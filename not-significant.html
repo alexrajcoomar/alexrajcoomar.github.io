@@ -368,6 +368,15 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 :root[data-theme="dark"] #__rb .__rb-from b{color:#b9bbc1}
 :root[data-theme="dark"] #__rb a{color:#8fb6ee}
 :root[data-theme="dark"] #__rb .__mark{background:#f3f3f0;color:#0d0e11}
+/* The browser's own scrollbars and form controls follow the face in force,
+   not the operating system: the lines the site stylesheet carries, wrapped
+   in :where() so they weigh nothing. This block sits after the piece's own
+   styles, and a piece that declares its own color-scheme keeps it; a page
+   whose head declares itself light only stays light. */
+:where(:root){color-scheme:light}
+@media (prefers-color-scheme:dark){:where(:root:where(:not([data-theme="light"]))){color-scheme:dark}}
+:where(:root[data-theme="dark"]){color-scheme:dark}
+:where(:root:has(meta[name="color-scheme"][content="light"])){color-scheme:light}
 /* dossier-chrome:start */
 #__rb{--meta-size:.72rem;--meta-track:.08em;--meta-weight:560;--thead-weight:670;--radius:0px;--ink-2:#55524a;--ink-3:#66635a;--rule:#ddd9cf;--rule-strong:#bfb9aa;}
 @media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) #__rb{--meta-size:.72rem;--meta-track:.08em;--meta-weight:560;--thead-weight:670;--radius:0px;--ink-2:#b9bbc1;--ink-3:#8f929a;--rule:#26282d;--rule-strong:#3c3e45;}}
@@ -394,7 +403,7 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 <nav id="__rb" aria-label="Portfolio">
   <a class="__rb-home" href="index.html"><svg class="__mark mk-bar" viewBox="0 0 64 64" width="19" height="19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 56 L32 6 L52 56" stroke-width="3.6"/><path d="M20 38 H44" stroke-width="3.6"/><path d="M32 18 H42 C51 18 51 35 42 36 H32" stroke-width="3.6"/><path d="M32 36 L51 56" stroke-width="3.6"/></svg>Alex Rajcoomar <i>portfolio</i></a>
   <span class="__rb-row dossier" data-dossier="not-significant"><span class="dossier-origin">Origin / Independent</span><span class="dossier-counts">6,319 words / 10 figures / 1 tables</span><span class="dossier-cites">Citation chords / 0</span><span class="dossier-status">Metadata verified by build</span></span>
-  <span class="__rb-right"><a href="research.html">Research</a><a href="atlas.html">Atlas</a><a href="library.html">All work</a></span>
+  <span class="__rb-right"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email Alex</a><a href="research.html">Research</a><a href="atlas.html">Atlas</a><a href="library.html">All work</a></span>
   <span class="__rb-from"><b>Built from</b> an audited research dossier compiled on 6 August 2026, with no new research; the source spine at the foot of the page traces every figure and quotation.</span>
 </nav>
 <script>
@@ -1417,8 +1426,34 @@ function svgEl(n, a){
 })();
 </script>
 
-<!--__long--><link rel="stylesheet" href="long.css?v=0b99e235"><script src="long.js?v=98a5c23b" defer></script><!--/__long-->
-
+<!--__long--><link rel="stylesheet" href="long.css?v=9fcfb8a8"><script src="long.js?v=98a5c23b" defer></script><!--/__long-->
+<!--__hire-->
+<style>
+#__rb-hire{
+  display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;
+  padding:1.25rem clamp(1rem,4vw,2rem);margin:1.5rem auto 0;
+  border-block:1px solid #ddd9cf;background:#faf9f6;color:#16150f;
+  font:500 15px/1.5 InterVar,system-ui,sans-serif;letter-spacing:normal;
+  text-align:left;text-transform:none;white-space:normal;overflow-wrap:anywhere
+}
+#__rb-hire > div{max-width:70ch;margin:auto}
+#__rb-hire .hire-links{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-block:.65rem}
+#__rb-hire a{color:#14509b;font:inherit;text-decoration:underline;text-underline-offset:.2em}
+#__rb-hire a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#__rb-hire .hire-source{font-size:13px;font-weight:400}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #__rb-hire{background:#0d0e11;color:#f3f3f0;border-color:#26282d}
+  :root:not([data-theme="light"]) #__rb-hire a{color:#8fb6ee}
+}
+:root[data-theme="dark"] #__rb-hire{background:#0d0e11;color:#f3f3f0;border-color:#26282d}
+:root[data-theme="dark"] #__rb-hire a{color:#8fb6ee}
+</style>
+<nav id="__rb-hire" aria-label="Contact Alex Rajcoomar">
+  <div>Alex Rajcoomar, Bachelor of Accounting and Financial Management (Honours, Co-op), Analytics stream. Available for co-op January to April 2027.
+    <div class="hire-links"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email</a></div>
+    <div class="hire-source"><b>Built from</b> an audited research dossier compiled on 6 August 2026, with no new research; the source spine at the foot of the page traces every figure and quotation.</div>
+  </div>
+</nav><!--/__hire-->
 <!--__rbp-->
 <!-- The pill styles itself: this block used to live only with the top bar,
      so the seven tool pages, which carry the pill alone, rendered it as an
@@ -1445,8 +1480,31 @@ function svgEl(n, a){
 :root[data-theme="dark"] #__rb-pill:hover{background:#fff;color:#000}
 @media (prefers-reduced-motion:reduce){#__rb-pill{transition:none}}
 @media print{#__rb-pill{display:none !important}}
-/* a tool carries no bar, so what it was built from stands at the foot of the document */
-#__rb-from{margin:1.25rem 1rem;font:400 13px/1.45 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#66635a;max-width:70ch}
+#__rb-pill.__rb-pair{
+  max-width:calc(100% - 28px);padding:0;border:0;background:none;
+  box-shadow:none;border-radius:0;backdrop-filter:none;gap:6px;
+}
+/* The single pill's dark-face and hover fills outrank the rule above, and
+   showed as a light block in the gap between the two links. The pair is a
+   container, not a surface: only its links are painted. */
+:root #__rb-pill.__rb-pair,:root #__rb-pill.__rb-pair:hover{
+  background:none;border-color:transparent;box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none
+}
+#__rb-pill.__rb-pair a{
+  display:block;min-width:0;box-sizing:border-box;padding:10px 8px;
+  font:inherit;line-height:1.25;text-align:center;overflow-wrap:anywhere;
+  background:#16150f;color:#faf9f6;border:1px solid #8a847c;border-radius:0;text-decoration:none
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
+}
+:root[data-theme="dark"] #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
+#__rb-pill.__rb-pair a:hover{ text-decoration:underline }
+#__rb-pill.__rb-pair a:focus-visible,#__rb a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
+/* A tool keeps its original provenance line in the end card. */
+#__rb-from{margin:0;font:400 13px/1.45 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#66635a;max-width:70ch}
 #__rb-from b{font-weight:600;color:#55524a}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) #__rb-from{color:#8f929a}
@@ -1460,7 +1518,6 @@ function svgEl(n, a){
      scroll threshold, not for existing. -->
 <noscript><style>#__rb-pill{opacity:1 !important;transform:none !important;pointer-events:auto !important}</style></noscript>
 <a id="__rb-pill" href="research.html">&#8592; Research</a>
-
 <script>
 (function(){
   var p=document.getElementById('__rb-pill'); if(!p) return;

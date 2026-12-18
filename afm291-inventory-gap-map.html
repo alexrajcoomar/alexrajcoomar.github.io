@@ -163,6 +163,15 @@ footer{margin-top:52px;padding-top:16px;border-top:1px solid var(--bd);font-size
 :root[data-theme="dark"] #__rb .__rb-from b{color:#b9bbc1}
 :root[data-theme="dark"] #__rb a{color:#8fb6ee}
 :root[data-theme="dark"] #__rb .__mark{background:#f3f3f0;color:#0d0e11}
+/* The browser's own scrollbars and form controls follow the face in force,
+   not the operating system: the lines the site stylesheet carries, wrapped
+   in :where() so they weigh nothing. This block sits after the piece's own
+   styles, and a piece that declares its own color-scheme keeps it; a page
+   whose head declares itself light only stays light. */
+:where(:root){color-scheme:light}
+@media (prefers-color-scheme:dark){:where(:root:where(:not([data-theme="light"]))){color-scheme:dark}}
+:where(:root[data-theme="dark"]){color-scheme:dark}
+:where(:root:has(meta[name="color-scheme"][content="light"])){color-scheme:light}
 /* dossier-chrome:start */
 #__rb{--meta-size:.72rem;--meta-track:.08em;--meta-weight:560;--thead-weight:670;--radius:0px;--ink-2:#55524a;--ink-3:#66635a;--rule:#ddd9cf;--rule-strong:#bfb9aa;}
 @media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) #__rb{--meta-size:.72rem;--meta-track:.08em;--meta-weight:560;--thead-weight:670;--radius:0px;--ink-2:#b9bbc1;--ink-3:#8f929a;--rule:#26282d;--rule-strong:#3c3e45;}}
@@ -189,7 +198,7 @@ footer{margin-top:52px;padding-top:16px;border-top:1px solid var(--bd);font-size
 <nav id="__rb" aria-label="Portfolio">
   <a class="__rb-home" href="index.html"><svg class="__mark mk-bar" viewBox="0 0 64 64" width="19" height="19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 56 L32 6 L52 56" stroke-width="3.6"/><path d="M20 38 H44" stroke-width="3.6"/><path d="M32 18 H42 C51 18 51 35 42 36 H32" stroke-width="3.6"/><path d="M32 36 L51 56" stroke-width="3.6"/></svg>Alex Rajcoomar <i>portfolio</i></a>
   <span class="__rb-row dossier" data-dossier="afm291-inventory-gap-map"><span class="dossier-origin">Origin / Coursework</span><span class="dossier-counts">7,032 words / 0 figures / 2 tables</span><span class="dossier-cites">Citation chords / 0</span><span class="dossier-status">Metadata verified by build</span></span>
-  <span class="__rb-right"><a href="afm291.html">The vault</a><a href="atlas.html">Atlas</a><a href="library.html">All work</a></span>
+  <span class="__rb-right"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email Alex</a><a href="afm291.html">The vault</a><a href="atlas.html">Atlas</a><a href="library.html">All work</a></span>
   <span class="__rb-from"><b>Built from</b> an audit of my course folder against the syllabus: every pre-lecture recording, lecture deck, PBL scenario and sample solution assigned for Weeks 1 through 11, with the gaps listed.</span>
 </nav>
 <script>
@@ -292,7 +301,7 @@ function draw(){
 [fw,fv,fk].forEach(e=>e.onchange=draw); fq.oninput=draw; draw();
 </script>
 
-<!--__long--><link rel="stylesheet" href="long.css?v=0b99e235"><script src="long.js?v=98a5c23b" defer></script><!--/__long-->
+<!--__long--><link rel="stylesheet" href="long.css?v=9fcfb8a8"><script src="long.js?v=98a5c23b" defer></script><!--/__long-->
 
 <!--__rbp-->
 <!-- The pill styles itself: this block used to live only with the top bar,
@@ -320,8 +329,31 @@ function draw(){
 :root[data-theme="dark"] #__rb-pill:hover{background:#fff;color:#000}
 @media (prefers-reduced-motion:reduce){#__rb-pill{transition:none}}
 @media print{#__rb-pill{display:none !important}}
-/* a tool carries no bar, so what it was built from stands at the foot of the document */
-#__rb-from{margin:1.25rem 1rem;font:400 13px/1.45 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#66635a;max-width:70ch}
+#__rb-pill.__rb-pair{
+  max-width:calc(100% - 28px);padding:0;border:0;background:none;
+  box-shadow:none;border-radius:0;backdrop-filter:none;gap:6px;
+}
+/* The single pill's dark-face and hover fills outrank the rule above, and
+   showed as a light block in the gap between the two links. The pair is a
+   container, not a surface: only its links are painted. */
+:root #__rb-pill.__rb-pair,:root #__rb-pill.__rb-pair:hover{
+  background:none;border-color:transparent;box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none
+}
+#__rb-pill.__rb-pair a{
+  display:block;min-width:0;box-sizing:border-box;padding:10px 8px;
+  font:inherit;line-height:1.25;text-align:center;overflow-wrap:anywhere;
+  background:#16150f;color:#faf9f6;border:1px solid #8a847c;border-radius:0;text-decoration:none
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
+}
+:root[data-theme="dark"] #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
+#__rb-pill.__rb-pair a:hover{ text-decoration:underline }
+#__rb-pill.__rb-pair a:focus-visible,#__rb a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
+/* A tool keeps its original provenance line in the end card. */
+#__rb-from{margin:0;font:400 13px/1.45 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#66635a;max-width:70ch}
 #__rb-from b{font-weight:600;color:#55524a}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) #__rb-from{color:#8f929a}
@@ -335,7 +367,6 @@ function draw(){
      scroll threshold, not for existing. -->
 <noscript><style>#__rb-pill{opacity:1 !important;transform:none !important;pointer-events:auto !important}</style></noscript>
 <a id="__rb-pill" href="afm291.html">&#8592; The vault</a>
-
 <script>
 (function(){
   var p=document.getElementById('__rb-pill'); if(!p) return;

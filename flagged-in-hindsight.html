@@ -136,6 +136,7 @@ input[type=range]{accent-color:var(--warm);width:min(320px,100%)}
 .ghost{color:var(--ink-3)}
 
 svg{display:block;max-width:100%;height:auto}
+.fh-fig{margin:20px 0 8px}
 .tick{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;fill:var(--ink-3);letter-spacing:.04em}
 .tick-strong{fill:var(--ink-2)}
 .varlab{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;fill:var(--ink-2)}
@@ -271,6 +272,15 @@ footer p{max-width:78ch}
 :root[data-theme="dark"] #__rb .__rb-from b{color:#b9bbc1}
 :root[data-theme="dark"] #__rb a{color:#8fb6ee}
 :root[data-theme="dark"] #__rb .__mark{background:#f3f3f0;color:#0d0e11}
+/* The browser's own scrollbars and form controls follow the face in force,
+   not the operating system: the lines the site stylesheet carries, wrapped
+   in :where() so they weigh nothing. This block sits after the piece's own
+   styles, and a piece that declares its own color-scheme keeps it; a page
+   whose head declares itself light only stays light. */
+:where(:root){color-scheme:light}
+@media (prefers-color-scheme:dark){:where(:root:where(:not([data-theme="light"]))){color-scheme:dark}}
+:where(:root[data-theme="dark"]){color-scheme:dark}
+:where(:root:has(meta[name="color-scheme"][content="light"])){color-scheme:light}
 /* dossier-chrome:start */
 #__rb{--meta-size:.72rem;--meta-track:.08em;--meta-weight:560;--thead-weight:670;--radius:0px;--ink-2:#55524a;--ink-3:#66635a;--rule:#ddd9cf;--rule-strong:#bfb9aa;}
 @media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) #__rb{--meta-size:.72rem;--meta-track:.08em;--meta-weight:560;--thead-weight:670;--radius:0px;--ink-2:#b9bbc1;--ink-3:#8f929a;--rule:#26282d;--rule-strong:#3c3e45;}}
@@ -297,7 +307,7 @@ footer p{max-width:78ch}
 <nav id="__rb" aria-label="Portfolio">
   <a class="__rb-home" href="index.html"><svg class="__mark mk-bar" viewBox="0 0 64 64" width="19" height="19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 56 L32 6 L52 56" stroke-width="3.6"/><path d="M20 38 H44" stroke-width="3.6"/><path d="M32 18 H42 C51 18 51 35 42 36 H32" stroke-width="3.6"/><path d="M32 36 L51 56" stroke-width="3.6"/></svg>Alex Rajcoomar <i>portfolio</i></a>
   <span class="__rb-row dossier" data-dossier="flagged-in-hindsight"><span class="dossier-origin">Origin / Independent</span><span class="dossier-counts">5,008 words / 4 figures / 6 tables</span><span class="dossier-cites">Citation chords / 2</span><span class="dossier-status">Metadata verified by build</span></span>
-  <span class="__rb-right"><a href="research.html">Research</a><a href="atlas.html">Atlas</a><a href="library.html">All work</a></span>
+  <span class="__rb-right"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email Alex</a><a href="research.html">Research</a><a href="atlas.html">Atlas</a><a href="library.html">All work</a></span>
   <span class="__rb-from"><b>Built from</b> the primary filings, the regulators&#x27; decisions and court records, and the text of the standards, with the Beneish coefficients taken from three reproductions that agree; every figure carries its label.</span>
 </nav>
 <script>
@@ -335,8 +345,8 @@ footer p{max-width:78ch}
   <h1>Flagged in<br><em>Hindsight</em></h1>
   <p class="standfirst">Five Canadian accounting frauds with a completed regulatory or judicial finding. For each one: the mechanism the regulator actually found, and whether the standard forensic screen, a Beneish M-Score built from the filings that existed before the collapse, would have said anything at all.</p>
   <div class="mast-result">
-    <div class="big-stat">0 / 3<small>Test years flagged at the<br>standard cut-off of −1.78</small></div>
-    <p>Two of the five cases could be scored from filed figures, across three test years. None crossed the threshold normally used to call a company a likely manipulator. One (Sino-Forest’s last annual filing, the largest fraud in the set) crosses only if the cut-off is loosened to −2.22. The remaining three cases could not be scored at all: one because the manipulated year never produced an annual filing, two because their filings could not be retrieved.</p>
+    <div class="big-stat">0 / 3<small>Test years flagged at the<br>standard cut-off of −1.78,<br>under one form of the model</small></div>
+    <p>Two of the five cases could be scored from filed figures, across three test years. Under the form of the model used here, none crossed the threshold normally used to call a company a likely manipulator, and one (Sino-Forest’s last annual filing, the largest fraud in the set) crosses only if the cut-off is loosened to −2.22. Under two other readings of the model, that filing crosses the standard threshold too (§ 5). The remaining three cases could not be scored at all: one because the manipulated year never produced an annual filing, two because their filings could not be retrieved.</p>
   </div>
 </header>
 <main>
@@ -486,9 +496,135 @@ footer p{max-width:78ch}
      </div>
    </div>
 
+<!--fig:fh-contrib-->
+<p>The bars below start from a firm whose ratios did not move at all, every index at 1 and no accruals, which scores −2.48. From there each variable pushes the score toward a flag or away from one. Sales growth and days sales in receivables push it up by 0.49 and 0.42; total accruals to assets pulls it back by 0.36; the rest are small. The score stops at −1.93, between the two cut-offs.</p>
+<div class="fh-fig"><svg viewBox="0 0 640 336" width="640" role="img" aria-labelledby="fhc-t fhc-d">
+<title id="fhc-t">What pushed Sino-Forest's fiscal 2010 score, variable by variable</title>
+<desc id="fhc-d">A bridge along the M-Score axis. It starts at −2.48, the score of a firm whose ratios did not change at all, and adds each variable's push in turn: sales growth +0.49; days sales in receivables +0.42; depreciation rate +0.04; asset quality +0.04; SG&amp;A intensity +0.02; gross margin +0.01; leverage −0.09; total accruals to assets −0.36. It ends at −1.93, above the looser cut-off of −2.22 and below the standard cut-off of −1.78.</desc>
+<rect x="446.3" y="40" width="153.7" height="266" fill="var(--warm-soft)"/>
+<line x1="446.3" x2="446.3" y1="36" y2="310" stroke="var(--warm)" stroke-width="2"/>
+<text x="446.3" y="30" class="tick tick-strong" text-anchor="middle">cut-off −1.78</text>
+<line x1="329.7" x2="329.7" y1="36" y2="310" stroke="var(--warm)" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="329.7" y="30" class="tick tick-strong" text-anchor="middle">cut-off −2.22</text>
+<line x1="176" x2="600" y1="310" y2="310" stroke="var(--rule-strong)" stroke-width="1.5"/>
+<line x1="176.0" x2="176.0" y1="310" y2="315" stroke="var(--rule-strong)"/>
+<text x="176.0" y="328" class="tick" text-anchor="middle">−2.8</text>
+<line x1="229.0" x2="229.0" y1="310" y2="315" stroke="var(--rule-strong)"/>
+<text x="229.0" y="328" class="tick" text-anchor="middle">−2.6</text>
+<line x1="282.0" x2="282.0" y1="310" y2="315" stroke="var(--rule-strong)"/>
+<text x="282.0" y="328" class="tick" text-anchor="middle">−2.4</text>
+<line x1="335.0" x2="335.0" y1="310" y2="315" stroke="var(--rule-strong)"/>
+<text x="335.0" y="328" class="tick" text-anchor="middle">−2.2</text>
+<line x1="388.0" x2="388.0" y1="310" y2="315" stroke="var(--rule-strong)"/>
+<text x="388.0" y="328" class="tick" text-anchor="middle">−2.0</text>
+<line x1="441.0" x2="441.0" y1="310" y2="315" stroke="var(--rule-strong)"/>
+<text x="441.0" y="328" class="tick" text-anchor="middle">−1.8</text>
+<line x1="494.0" x2="494.0" y1="310" y2="315" stroke="var(--rule-strong)"/>
+<text x="494.0" y="328" class="tick" text-anchor="middle">−1.6</text>
+<line x1="547.0" x2="547.0" y1="310" y2="315" stroke="var(--rule-strong)"/>
+<text x="547.0" y="328" class="tick" text-anchor="middle">−1.4</text>
+<line x1="600.0" x2="600.0" y1="310" y2="315" stroke="var(--rule-strong)"/>
+<text x="600.0" y="328" class="tick" text-anchor="middle">−1.2</text>
+<text x="166" y="59" class="varlab" text-anchor="end">no ratio moved</text>
+<circle cx="260.8" cy="56" r="5" fill="var(--ink-3)"/>
+<text x="251.8" y="60" class="varnum" text-anchor="end">−2.48</text>
+<line x1="260.8" x2="260.8" y1="61" y2="75" stroke="var(--rule-strong)" stroke-dasharray="2 2"/>
+<text x="166" y="85" class="varlab" text-anchor="end">SGI  sales growth</text>
+<rect x="260.8" y="75" width="130.8" height="15" rx="3" fill="var(--warm)"/>
+<text x="397.6" y="87" class="varnum">+0.49</text>
+<line x1="391.6" x2="391.6" y1="87" y2="101" stroke="var(--rule-strong)" stroke-dasharray="2 2"/>
+<text x="166" y="111" class="varlab" text-anchor="end">DSRI  receivables</text>
+<rect x="391.6" y="101" width="110.1" height="15" rx="3" fill="var(--warm)"/>
+<text x="507.7" y="113" class="varnum">+0.42</text>
+<line x1="501.7" x2="501.7" y1="113" y2="127" stroke="var(--rule-strong)" stroke-dasharray="2 2"/>
+<text x="166" y="137" class="varlab" text-anchor="end">DEPI  depreciation</text>
+<rect x="501.7" y="127" width="9.6" height="15" rx="3" fill="var(--warm)"/>
+<text x="517.3" y="139" class="varnum">+0.04</text>
+<line x1="511.3" x2="511.3" y1="139" y2="153" stroke="var(--rule-strong)" stroke-dasharray="2 2"/>
+<text x="166" y="163" class="varlab" text-anchor="end">AQI  asset quality</text>
+<rect x="511.3" y="153" width="9.4" height="15" rx="3" fill="var(--warm)"/>
+<text x="526.7" y="165" class="varnum">+0.04</text>
+<line x1="520.7" x2="520.7" y1="165" y2="179" stroke="var(--rule-strong)" stroke-dasharray="2 2"/>
+<text x="166" y="189" class="varlab" text-anchor="end">SGAI  SG&amp;A</text>
+<rect x="520.7" y="179" width="4.4" height="15" rx="3" fill="var(--warm)"/>
+<text x="531.2" y="191" class="varnum">+0.02</text>
+<line x1="525.2" x2="525.2" y1="191" y2="205" stroke="var(--rule-strong)" stroke-dasharray="2 2"/>
+<text x="166" y="215" class="varlab" text-anchor="end">GMI  gross margin</text>
+<rect x="525.2" y="205" width="2.6" height="15" rx="3" fill="var(--warm)"/>
+<text x="533.8" y="217" class="varnum">+0.01</text>
+<line x1="527.8" x2="527.8" y1="217" y2="231" stroke="var(--rule-strong)" stroke-dasharray="2 2"/>
+<text x="166" y="241" class="varlab" text-anchor="end">LVGI  leverage</text>
+<rect x="503.0" y="231" width="24.8" height="15" rx="3" fill="var(--cool)"/>
+<text x="497.0" y="243" class="varnum" text-anchor="end">−0.09</text>
+<line x1="503.0" x2="503.0" y1="243" y2="257" stroke="var(--rule-strong)" stroke-dasharray="2 2"/>
+<text x="166" y="267" class="varlab" text-anchor="end">TATA  accruals</text>
+<rect x="406.7" y="257" width="96.2" height="15" rx="3" fill="var(--cool)"/>
+<text x="400.7" y="269" class="varnum" text-anchor="end">−0.36</text>
+<line x1="406.7" x2="406.7" y1="269" y2="283" stroke="var(--rule-strong)" stroke-dasharray="2 2"/>
+<text x="166" y="293" class="varlab" text-anchor="end">Sino-Forest FY2010</text>
+<circle cx="406.7" cy="290" r="7" fill="var(--cool)" stroke="var(--paper)" stroke-width="2"/>
+<text x="394.7" y="294" class="tick tick-strong" text-anchor="end">M = −1.93</text>
+</svg></div>
+<div class="legend"><span><span class="swatch" style="background:var(--warm)"></span>Pushes toward a flag</span><span><span class="swatch" style="background:var(--cool)"></span>Pushes away</span><span><span class="swatch" style="background:var(--warm-soft)"></span>Above the standard cut-off</span></div>
+<details><summary>The numbers in this figure</summary><div class="tbl-wrap"><table><caption>Each variable's push from a firm whose ratios did not move</caption><thead><tr><th>Variable</th><th class="num">Index</th><th class="num">Weight</th><th class="num">Push</th></tr></thead><tbody><tr><td>Starting point: every index 1, no accruals</td><td class="num"></td><td class="num"></td><td class="num">−2.4800</td></tr><tr><td>SGI, Sales growth</td><td class="num">1.5535</td><td class="num">0.892</td><td class="num">+0.4937</td></tr><tr><td>DSRI, Days sales in receivables</td><td class="num">1.4516</td><td class="num">0.920</td><td class="num">+0.4155</td></tr><tr><td>DEPI, Depreciation rate</td><td class="num">1.3148</td><td class="num">0.115</td><td class="num">+0.0362</td></tr><tr><td>AQI, Asset quality</td><td class="num">1.0876</td><td class="num">0.404</td><td class="num">+0.0354</td></tr><tr><td>SGAI, SG&amp;A intensity</td><td class="num">0.9026</td><td class="num">−0.172</td><td class="num">+0.0168</td></tr><tr><td>GMI, Gross margin</td><td class="num">1.0188</td><td class="num">0.528</td><td class="num">+0.0099</td></tr><tr><td>LVGI, Leverage</td><td class="num">1.2863</td><td class="num">−0.327</td><td class="num">−0.0936</td></tr><tr><td>TATA, Total accruals to assets</td><td class="num">−0.0776</td><td class="num">4.679</td><td class="num">−0.3632</td></tr><tr class="total"><td>Score</td><td class="num"></td><td class="num"></td><td class="num">−1.9293</td></tr></tbody></table></div></details>
+<!--/fig:fh-contrib-->
    <h3 id="the-specification-used-and-its-one-weakness">The specification used, and its one weakness</h3>
    <p><span class="tag rep">REPRODUCED</span> M = −4.84 + 0.920·DSRI + 0.528·GMI + 0.404·AQI + 0.892·SGI + 0.115·DEPI − 0.172·SGAI + 4.679·TATA − 0.327·LVGI, with total accruals taken in their cash-flow form, (income from continuing operations − cash from operations) ÷ total assets.</p>
    <p>Beneish (1999), <em>Financial Analysts Journal</em> 55(5):24–36 is closed-access: Unpaywall reports no open version and OpenAlex finds no open-access location; a third-party mirror of the manuscript refused the request. The coefficients above were taken from three independent reproductions that agree to the digit. Two of the three define total accruals from the cash-flow statement, as used here; the third defines them from the change in non-cash working capital less depreciation, which for a company that capitalises aggressively can produce a materially different answer. The asset-quality variable is likewise published in two forms, one including securities and one not. <span class="tag inf">INFERRED</span> That divergence is not trivia: it means "the Beneish M-Score" names a family of scores, and a practitioner who reports one without saying which is reporting an unfalsifiable number.</p>
+<!--fig:fh-specs-->
+<p>Sino-Forest's fiscal 2010 score of −1.93 is the answer of one form of the model. The reproductions cited below describe total accruals in a second form, built from the change in working capital, and asset quality can be read with timber holdings counted as a hard asset beside property. The same filing run through each reading lands on both sides of the standard cut-off:</p>
+<div class="fh-fig"><svg viewBox="0 0 640 236" width="640" role="img" aria-labelledby="fhs-t fhs-d">
+<title id="fhs-t">Sino-Forest's fiscal 2010 score under four readings of the model</title>
+<desc id="fhs-d">One dot per form of the M-Score, on the same axis as the cut-offs. Cash-flow accruals, the form used on this page: −1.93; Working-capital accruals, timber depletion left out: −1.50; Working-capital accruals, timber depletion counted with it: −2.11; Timber as a hard asset, in asset quality, beside property: −1.37. Two of the four readings put the score above the standard cut-off of −1.78.</desc>
+<rect x="422.5" y="40" width="177.5" height="166" fill="var(--warm-soft)"/>
+<line x1="422.5" x2="422.5" y1="36" y2="210" stroke="var(--warm)" stroke-width="2"/>
+<text x="422.5" y="30" class="tick tick-strong" text-anchor="middle">cut-off −1.78</text>
+<line x1="322.4" x2="322.4" y1="36" y2="210" stroke="var(--warm)" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="322.4" y="30" class="tick tick-strong" text-anchor="middle">cut-off −2.22</text>
+<line x1="236" x2="600" y1="210" y2="210" stroke="var(--rule-strong)" stroke-width="1.5"/>
+<line x1="236.0" x2="236.0" y1="210" y2="215" stroke="var(--rule-strong)"/>
+<text x="236.0" y="228" class="tick" text-anchor="middle">−2.6</text>
+<line x1="281.5" x2="281.5" y1="210" y2="215" stroke="var(--rule-strong)"/>
+<text x="281.5" y="228" class="tick" text-anchor="middle">−2.4</text>
+<line x1="327.0" x2="327.0" y1="210" y2="215" stroke="var(--rule-strong)"/>
+<text x="327.0" y="228" class="tick" text-anchor="middle">−2.2</text>
+<line x1="372.5" x2="372.5" y1="210" y2="215" stroke="var(--rule-strong)"/>
+<text x="372.5" y="228" class="tick" text-anchor="middle">−2.0</text>
+<line x1="418.0" x2="418.0" y1="210" y2="215" stroke="var(--rule-strong)"/>
+<text x="418.0" y="228" class="tick" text-anchor="middle">−1.8</text>
+<line x1="463.5" x2="463.5" y1="210" y2="215" stroke="var(--rule-strong)"/>
+<text x="463.5" y="228" class="tick" text-anchor="middle">−1.6</text>
+<line x1="509.0" x2="509.0" y1="210" y2="215" stroke="var(--rule-strong)"/>
+<text x="509.0" y="228" class="tick" text-anchor="middle">−1.4</text>
+<line x1="554.5" x2="554.5" y1="210" y2="215" stroke="var(--rule-strong)"/>
+<text x="554.5" y="228" class="tick" text-anchor="middle">−1.2</text>
+<line x1="600.0" x2="600.0" y1="210" y2="215" stroke="var(--rule-strong)"/>
+<text x="600.0" y="228" class="tick" text-anchor="middle">−1.0</text>
+<line x1="236" x2="600" y1="60" y2="60" stroke="var(--grid)"/>
+<text x="226" y="59" class="varlab" text-anchor="end">Cash-flow accruals</text>
+<text x="226" y="72" class="varnum" text-anchor="end">the form used on this page</text>
+<circle cx="388.6" cy="60" r="7" fill="var(--cool)" stroke="var(--paper)" stroke-width="2"/>
+<text x="376.6" y="64" class="tick tick-strong" text-anchor="end">−1.93</text>
+<line x1="236" x2="600" y1="100" y2="100" stroke="var(--grid)"/>
+<text x="226" y="99" class="varlab" text-anchor="end">Working-capital accruals</text>
+<text x="226" y="112" class="varnum" text-anchor="end">timber depletion left out</text>
+<circle cx="485.2" cy="100" r="7" fill="var(--warm)" stroke="var(--paper)" stroke-width="2"/>
+<text x="497.2" y="104" class="tick tick-strong" text-anchor="start">−1.50</text>
+<line x1="236" x2="600" y1="140" y2="140" stroke="var(--grid)"/>
+<text x="226" y="139" class="varlab" text-anchor="end">Working-capital accruals</text>
+<text x="226" y="152" class="varnum" text-anchor="end">timber depletion counted with it</text>
+<circle cx="346.5" cy="140" r="7" fill="var(--cool)" stroke="var(--paper)" stroke-width="2"/>
+<text x="358.5" y="144" class="tick tick-strong" text-anchor="start">−2.11</text>
+<line x1="236" x2="600" y1="180" y2="180" stroke="var(--grid)"/>
+<text x="226" y="179" class="varlab" text-anchor="end">Timber as a hard asset</text>
+<text x="226" y="192" class="varnum" text-anchor="end">in asset quality, beside property</text>
+<circle cx="515.1" cy="180" r="7" fill="var(--warm)" stroke="var(--paper)" stroke-width="2"/>
+<text x="527.1" y="184" class="tick tick-strong" text-anchor="start">−1.37</text>
+</svg></div>
+<p>Two of the four readings put fiscal 2010 above −1.78. The result in the masthead, that no test year flags at the standard cut-off, holds under the cash-flow form used on this page, not under every form of the model.</p>
+<details><summary>The numbers in this figure</summary><div class="tbl-wrap"><table><caption>Sino-Forest fiscal 2010 under each reading, with the two variables the readings change</caption><thead><tr><th>Reading</th><th class="num">TATA</th><th class="num">AQI</th><th class="num">M</th><th class="num">Above −1.78</th><th class="num">Above −2.22</th></tr></thead><tbody><tr><td>Cash-flow accruals, the form used on this page</td><td class="num">−0.0776</td><td class="num">1.0876</td><td class="num">−1.9293</td><td class="num">no</td><td class="num">yes</td></tr><tr><td>Working-capital accruals, timber depletion left out</td><td class="num">0.0131</td><td class="num">1.0876</td><td class="num">−1.5046</td><td class="num">yes</td><td class="num">yes</td></tr><tr><td>Working-capital accruals, timber depletion counted with it</td><td class="num">−0.1171</td><td class="num">1.0876</td><td class="num">−2.1143</td><td class="num">no</td><td class="num">yes</td></tr><tr><td>Timber as a hard asset, in asset quality, beside property</td><td class="num">−0.0776</td><td class="num">2.4640</td><td class="num">−1.3732</td><td class="num">yes</td><td class="num">yes</td></tr></tbody></table></div></details>
+<p class="src"><b>Inputs.</b> Sino-Forest results release of 15 March 2011, every line in <a href="inputs-as-filed.csv">the inputs file</a>. The working-capital form is the one the reproductions give: change in current assets less change in cash, less the change in current liabilities net of current debt and income tax payable, less depreciation, over total assets. It is read from those reproductions, not from the 1999 paper, which remains closed.</p>
+<!--/fig:fh-specs-->
    <p class="src"><b>Reproductions cross-checked.</b> Wikipedia's Beneish M-score entry (citing Beneish 1999, Beneish–Lee–Nichols 2013 and Beneish–Vorst 2020); AAII Journal, "Detecting Earnings Manipulation with the M-Score"; GMT Research, "Beneish's M-Score". Publication details confirmed against Beneish's own CV at Indiana University's Kelley School. <span class="tag">VERIFIED</span> for the citation; <span class="tag rep">REPRODUCED</span> for the coefficients.</p>
   </div>
  </div>
@@ -502,8 +638,36 @@ footer p{max-width:78ch}
    <h2 id="poseidon-the-signal-was-in-the-filings-the-model">Poseidon: the signal was in the filings; the model was in the wrong period</h2>
    <p class="lede">The M-Score is an annual model. It compares a fiscal year with the year before it. Poseidon's manipulation began and ended inside 2012, the restatement was announced in February 2013, and the company was in creditor protection by April, no audited annual statements covering the manipulated year were ever filed. There is no year <em>t</em>, so there is no score.</p>
    <p>What there is, in three consecutive interim filings a public investor could read, is the single input the model weights most heavily on the revenue side. Receivables per dollar of quarterly revenue nearly doubled while revenue itself fell.</p>
-   <div id="pos-chart"></div>
+   <div id="pos-chart">
+<!--fig:fh-poseidon-->
+<div class="fh-fig"><svg viewBox="0 0 620 250" width="620" role="img" aria-labelledby="fhp-t fhp-d">
+<title id="fhp-t">Poseidon receivables as days of quarterly revenue, 2012</title>
+<desc id="fhp-d">Three bars: Q1 2012, 145 days; Q2 2012, 197 days; Q3 2012, 279 days. Receivables rose from 145 to 279 days of revenue while quarterly revenue fell from 52.1 million to 41.1 million dollars.</desc>
+<line x1="64" x2="500" y1="206.0" y2="206.0" stroke="var(--grid)" stroke-width="1"/>
+<text x="54" y="210.0" class="tick" text-anchor="end">0</text>
+<line x1="64" x2="500" y1="144.7" y2="144.7" stroke="var(--grid)" stroke-width="1"/>
+<text x="54" y="148.7" class="tick" text-anchor="end">100</text>
+<line x1="64" x2="500" y1="83.3" y2="83.3" stroke="var(--grid)" stroke-width="1"/>
+<text x="54" y="87.3" class="tick" text-anchor="end">200</text>
+<line x1="64" x2="500" y1="22.0" y2="22.0" stroke="var(--grid)" stroke-width="1"/>
+<text x="54" y="26.0" class="tick" text-anchor="end">300</text>
+<rect x="125.0" y="116.9" width="64" height="89.1" rx="4" fill="var(--warm)"/>
+<text x="157.0" y="108.9" class="tick tick-strong" text-anchor="middle">145 d</text>
+<text x="157.0" y="224" class="tick" text-anchor="middle">Q1 2012</text>
+<rect x="250.0" y="85.0" width="64" height="121.0" rx="4" fill="var(--warm)"/>
+<text x="282.0" y="77.0" class="tick tick-strong" text-anchor="middle">197 d</text>
+<text x="282.0" y="224" class="tick" text-anchor="middle">Q2 2012</text>
+<rect x="375.0" y="35.1" width="64" height="170.9" rx="4" fill="var(--warm)"/>
+<text x="407.0" y="27.1" class="tick tick-strong" text-anchor="middle">279 d</text>
+<text x="407.0" y="224" class="tick" text-anchor="middle">Q3 2012</text>
+<text x="512" y="39.1" class="varnum">+92% vs Q1</text>
+<text x="64" y="13" class="tick">days</text>
+</svg></div>
+<!--/fig:fh-poseidon--></div>
    <div class="legend"><span><span class="swatch" style="background:var(--warm)"></span>Receivables expressed as days of that quarter's revenue</span></div>
+<!--fig:fh-poseidon-table-->
+<details><summary>The numbers in this figure</summary><div class="tbl-wrap"><table><caption>Poseidon Concepts 2012, Canadian dollars in millions; days are receivables over quarterly revenue times 91.25</caption><thead><tr><th>Quarter</th><th class="num">Revenue</th><th class="num">Receivables</th><th class="num">Days</th></tr></thead><tbody><tr><td>Q1 2012</td><td class="num">52.129</td><td class="num">83.018</td><td class="num">145.3</td></tr><tr><td>Q2 2012</td><td class="num">54.875</td><td class="num">118.641</td><td class="num">197.3</td></tr><tr><td>Q3 2012</td><td class="num">41.116</td><td class="num">125.516</td><td class="num">278.6</td></tr></tbody></table></div></details>
+<!--/fig:fh-poseidon-table-->
    <p class="src"><b>Figures</b> <span class="tag">VERIFIED</span> Re MacKenzie, 2016 ABASC 161, ¶20 (revenue and accounts receivable as filed for Q1, Q2 and Q3 2012). Days are computed as receivables ÷ quarterly revenue × 91.25. <span class="tag inf">INFERRED</span> The trajectory, not the level, is the tell: a rental business whose customers stop paying keeps booking revenue and stops converting it.</p>
    <p><span class="tag inf">INFERRED</span> This is the sharpest result in the set. The screen did not fail on Poseidon because its variables were blind, its most diagnostic variable was moving hard and in the right direction. It failed because the model only knows how to look at years, and this fraud never lived long enough to become one.</p>
    <p>Poseidon's revenue was recognised under IAS 18, the standard IFRS 15 replaced. The collectability question that sank it, whether consideration will actually be received, is the question IFRS 15 moved to the front of the analysis, into the test of whether a contract exists at all. <span class="tag rep">FROM MEMORY</span>, general concept, no paragraph cited. <span class="tag inf">INFERRED</span> Readers working through the <a href="ifrs15-judgment-trainer.html">IFRS 15 five-step trainer</a> elsewhere on this site should read Poseidon as its worked counterexample.</p>
@@ -532,7 +696,7 @@ footer p{max-width:78ch}
        </tbody>
      </table>
    </div>
-   <p>The distinction in the last column is the one thing this piece refuses to blur. An analyst holding Sino-Forest's 2010 annual report in March 2011 had every input used in § 5, the score is low because of what the numbers say, not because of what I could reach. For Livent and Philip Services the opposite is true: those two say nothing about the screen, only about the archive.</p>
+   <p>The distinction in the last column is the one thing this piece refuses to blur. An analyst holding Sino-Forest's 2010 annual report in March 2011 had every input used in § 5, the score is low because of what the numbers say under the form of the model used here, not because of what I could reach. For Livent and Philip Services the opposite is true: those two say nothing about the screen, only about the archive.</p>
 
    <h3 id="what-the-accrual-variable-did-and-why-it-matters">What the accrual variable did, and why it matters most</h3>
    <p>TATA carries the largest coefficient in the model by a factor of five. In both computable frauds it pointed the wrong way. Sino-Forest reported US$840 million of cash from operations against US$395 million of net income, because the timber it was buying was capitalised, the spending left through investing activities while the depletion charge came back as a non-cash add-back. Nortel reported a US$3.6 billion loss against a US$589 million operating outflow, so its accruals also read negative. <span class="tag inf">INFERRED</span> A model that treats "earnings above cash" as the signature of manipulation is structurally blind to manipulation performed by moving cash into the asset side of the balance sheet, and to manipulation that suppresses this year's earnings in order to lift next year's.</p>
@@ -605,7 +769,7 @@ footer p{max-width:78ch}
      </li>
    </ol>
    <h3 id="illustrative-only-one-case-each">Illustrative only: one case each</h3>
-   <p><strong>The cut-off decides the answer.</strong> Sino-Forest's fiscal 2010 score of −1.93 is a clean miss at −1.78 and a clean hit at −2.22. No other case in the set is near enough to either line for the choice to matter. <span class="tag inf">INFERRED</span> One case is not a pattern, but it is a warning about how easily a screen's reported accuracy can be tuned after the fact.</p>
+   <p><strong>The cut-off decides the answer.</strong> Sino-Forest's fiscal 2010 score of −1.93 is a miss at −1.78 and a hit at −2.22 under the cash-flow accrual form, and a hit at both under two other readings: the working-capital form with timber depletion left out of depreciation, and timber counted as a hard asset (§ 5). No other case in the set is near enough to either line for the choice to matter. <span class="tag inf">INFERRED</span> One case is not a pattern, but it is a warning about how easily a screen's reported accuracy can be tuned after the fact.</p>
    <p><strong>Two filed versions of one balance sheet.</strong> Philip Services filed December 31, 1996 receivables of US$199.9m in September 1997 and US$173.0m for the same date in March 1998. <span class="tag inf">INFERRED</span> Where a company restates a comparative without restating the year, the comparative is the disclosure.</p>
   </div>
  </div>
@@ -642,7 +806,33 @@ footer p{max-width:78ch}
 </section>
 
 </main>
-<footer>
+<!--__hire-->
+<style>
+#__rb-hire{
+  display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;
+  padding:1.25rem clamp(1rem,4vw,2rem);margin:1.5rem auto 0;
+  border-block:1px solid #ddd9cf;background:#faf9f6;color:#16150f;
+  font:500 15px/1.5 InterVar,system-ui,sans-serif;letter-spacing:normal;
+  text-align:left;text-transform:none;white-space:normal;overflow-wrap:anywhere
+}
+#__rb-hire > div{max-width:70ch;margin:auto}
+#__rb-hire .hire-links{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-block:.65rem}
+#__rb-hire a{color:#14509b;font:inherit;text-decoration:underline;text-underline-offset:.2em}
+#__rb-hire a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#__rb-hire .hire-source{font-size:13px;font-weight:400}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #__rb-hire{background:#0d0e11;color:#f3f3f0;border-color:#26282d}
+  :root:not([data-theme="light"]) #__rb-hire a{color:#8fb6ee}
+}
+:root[data-theme="dark"] #__rb-hire{background:#0d0e11;color:#f3f3f0;border-color:#26282d}
+:root[data-theme="dark"] #__rb-hire a{color:#8fb6ee}
+</style>
+<nav id="__rb-hire" aria-label="Contact Alex Rajcoomar">
+  <div>Alex Rajcoomar, Bachelor of Accounting and Financial Management (Honours, Co-op), Analytics stream. Available for co-op January to April 2027.
+    <div class="hire-links"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email</a><a href="/?lens=audit">More Audit work</a></div>
+    <div class="hire-source"><b>Built from</b> the primary filings, the regulators&#x27; decisions and court records, and the text of the standards, with the Beneish coefficients taken from three reproductions that agree; every figure carries its label.</div>
+  </div>
+</nav><!--/__hire--><footer>
   <p><strong>Least confident.</strong> The Beneish coefficients. Three independent reproductions agreeing to the digit is good evidence and poor provenance, and the two definitional forks (total accruals from the cash-flow statement or from working capital, asset quality with securities or without) are exactly the kind of choice that moves a borderline score like Sino-Forest's −1.93 across a threshold. Everything in § 5 should be read as conditional on the specification stated there until the 1999 paper itself is in hand.</p>
   <p>Case outcomes, figures and standard references are labelled throughout. Nothing on this page characterises anyone's intent beyond what a regulator or court actually found.</p>
 </footer>
@@ -965,40 +1155,6 @@ thrEl.addEventListener("input",function(){
   render();
 });
 
-/* ---------------- Poseidon chart ---------------- */
-function drawPoseidon(){
-  var host=document.getElementById("pos-chart"); if(!host) return;
-  var d=[{q:"Q1 2012",dso:145.3,rev:52.129,ar:83.018},
-         {q:"Q2 2012",dso:197.3,rev:54.875,ar:118.641},
-         {q:"Q3 2012",dso:278.6,rev:41.116,ar:125.516}];
-  var W0=620,H=250,L=64,R=120,T=22,B=44;
-  var s=document.createElementNS("http://www.w3.org/2000/svg","svg");
-  s.setAttribute("viewBox","0 0 "+W0+" "+H); s.setAttribute("width",W0); s.setAttribute("height",H);
-  s.setAttribute("role","img");
-  s.setAttribute("aria-label","Poseidon receivables expressed as days of quarterly revenue: 145 days in Q1 2012, 197 in Q2, 279 in Q3.");
-  var max=300;
-  var sy=function(v){return H-B-(v/max)*(H-T-B);};
-  [0,100,200,300].forEach(function(g){
-    s.appendChild(svg("line",{x1:L,x2:W0-R,y1:sy(g),y2:sy(g),stroke:"var(--grid)","stroke-width":1}));
-    var t=svg("text",{x:L-10,y:sy(g)+4,"class":"tick","text-anchor":"end"}); t.textContent=g; s.appendChild(t);
-  });
-  var bw=64, gap=(W0-R-L-d.length*bw)/(d.length+1);
-  d.forEach(function(r,i){
-    var x=L+gap+i*(bw+gap);
-    var rect=svg("rect",{x:x,y:sy(r.dso),width:bw,height:H-B-sy(r.dso),rx:4,fill:"var(--warm)"});
-    rect.appendChild(svg("title",{}));
-    rect.lastChild.textContent=r.q+": receivables $"+r.ar+"m on revenue $"+r.rev+"m";
-    s.appendChild(rect);
-    var v=svg("text",{x:x+bw/2,y:sy(r.dso)-8,"class":"tick tick-strong","text-anchor":"middle"});
-    v.textContent=Math.round(r.dso)+" d"; s.appendChild(v);
-    var q=svg("text",{x:x+bw/2,y:H-B+18,"class":"tick","text-anchor":"middle"});
-    q.textContent=r.q; s.appendChild(q);
-  });
-  var note=svg("text",{x:W0-R+12,y:sy(278.6)+4,"class":"varnum"}); note.textContent="+92% vs Q1"; s.appendChild(note);
-  var yl=svg("text",{x:L-10,y:T-6,"class":"tick","text-anchor":"end"}); yl.textContent="days"; s.appendChild(yl);
-  host.appendChild(s);
-}
-
 /* ---------------- theme toggle ---------------- */
 var btn=document.getElementById("themeBtn");
 try{ var saved=localStorage.getItem("fih-theme"); if(saved) document.documentElement.setAttribute("data-theme",saved); }catch(e){}
@@ -1009,14 +1165,14 @@ btn.addEventListener("click",function(){
   else next = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "light":"dark";
   document.documentElement.setAttribute("data-theme",next);
   try{ localStorage.setItem("fih-theme",next); }catch(e){}
-  drawTimeline(); render(); document.getElementById("pos-chart").innerHTML=""; drawPoseidon();
+  drawTimeline(); render();
 });
 
-drawTimeline(); drawPoseidon(); render();
+drawTimeline(); render();
 })();
 </script>
 
-<!--__long--><link rel="stylesheet" href="long.css?v=0b99e235"><script src="long.js?v=98a5c23b" defer></script><!--/__long-->
+<!--__long--><link rel="stylesheet" href="long.css?v=9fcfb8a8"><script src="long.js?v=98a5c23b" defer></script><!--/__long-->
 
 <!--__rbp-->
 <!-- The pill styles itself: this block used to live only with the top bar,
@@ -1044,8 +1200,31 @@ drawTimeline(); drawPoseidon(); render();
 :root[data-theme="dark"] #__rb-pill:hover{background:#fff;color:#000}
 @media (prefers-reduced-motion:reduce){#__rb-pill{transition:none}}
 @media print{#__rb-pill{display:none !important}}
-/* a tool carries no bar, so what it was built from stands at the foot of the document */
-#__rb-from{margin:1.25rem 1rem;font:400 13px/1.45 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#66635a;max-width:70ch}
+#__rb-pill.__rb-pair{
+  max-width:calc(100% - 28px);padding:0;border:0;background:none;
+  box-shadow:none;border-radius:0;backdrop-filter:none;gap:6px;
+}
+/* The single pill's dark-face and hover fills outrank the rule above, and
+   showed as a light block in the gap between the two links. The pair is a
+   container, not a surface: only its links are painted. */
+:root #__rb-pill.__rb-pair,:root #__rb-pill.__rb-pair:hover{
+  background:none;border-color:transparent;box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none
+}
+#__rb-pill.__rb-pair a{
+  display:block;min-width:0;box-sizing:border-box;padding:10px 8px;
+  font:inherit;line-height:1.25;text-align:center;overflow-wrap:anywhere;
+  background:#16150f;color:#faf9f6;border:1px solid #8a847c;border-radius:0;text-decoration:none
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
+}
+:root[data-theme="dark"] #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
+#__rb-pill.__rb-pair a:hover{ text-decoration:underline }
+#__rb-pill.__rb-pair a:focus-visible,#__rb a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
+/* A tool keeps its original provenance line in the end card. */
+#__rb-from{margin:0;font:400 13px/1.45 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#66635a;max-width:70ch}
 #__rb-from b{font-weight:600;color:#55524a}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) #__rb-from{color:#8f929a}
@@ -1059,7 +1238,6 @@ drawTimeline(); drawPoseidon(); render();
      scroll threshold, not for existing. -->
 <noscript><style>#__rb-pill{opacity:1 !important;transform:none !important;pointer-events:auto !important}</style></noscript>
 <a id="__rb-pill" href="research.html">&#8592; Research</a>
-
 <script>
 (function(){
   var p=document.getElementById('__rb-pill'); if(!p) return;

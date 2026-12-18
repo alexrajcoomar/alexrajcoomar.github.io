@@ -21,11 +21,20 @@
   "now": "Fall 2026: 2B AFM Analytics study term at Waterloo; preparing for January to April 2027 co-op recruitment."
  },
  "lenses": {
-  "note": "The lens on the home page: who is reading, and what to show them. Each role names the skills its pieces evidence and the pieces themselves; the first three are its flagships, and every piece named is lit on the sphere when the role is chosen. Every skill must be one a named piece shows.",
+  "note": "The lens on the home page: who is reading, and what to show them. Each role names the skills its pieces evidence and the pieces themselves; the first three are its flagships, and every piece named is lit on the sphere when the role is chosen. Every skill must be one a named piece shows. A role may also give review_order, a list of the featured pieces the review map on selected.html places; when it names any, that page opened with the role's lens shows its review cards in that order, within each of its two consoles, and the pieces it does not name after them in their usual order. Empty, it changes nothing.",
+  "all": {
+   "practice": [
+    {"from": "experience", "index": 0}
+   ]
+  },
   "roles": [
    {
     "id": "audit",
     "label": "Audit",
+    "kicker": "",
+    "practice": [
+     {"from": "experience", "index": 0}
+    ],
     "line": "Testing whether the numbers hold: materiality, sampling, fraud screens, and the evidence behind a judgment.",
     "skills": [
      "Materiality and audit sampling under the CAS",
@@ -42,11 +51,16 @@
      "ifrs15-judgment-trainer",
      "afm291-reconciliation",
      "afm291-inventory-gap-map"
-    ]
+    ],
+    "review_order": []
    },
    {
     "id": "tax",
     "label": "Tax",
+    "kicker": "",
+    "practice": [
+     {"from": "experience", "index": 0}
+    ],
     "line": "Canadian rules applied to real numbers: capital cost allowance inside a valuation, and the legal frame around a business.",
     "skills": [
      "Capital cost allowance in a valuation",
@@ -58,11 +72,16 @@
      "us-canada-legal-architecture",
      "business-law-primer",
      "law-arena"
-    ]
+    ],
+    "review_order": []
    },
    {
     "id": "fpa",
     "label": "FP&A",
+    "kicker": "",
+    "practice": [
+     {"from": "projects", "title": "Pet Valu Strategic Growth Case"}
+    ],
     "line": "Turning filings into a model and a decision: valuation, capital structure, and the cost of being wrong.",
     "skills": [
      "Valuation built from filings",
@@ -76,11 +95,16 @@
      "afm274-capital-structure",
      "afm274-financial-distress",
      "global-spending-and-wealth"
-    ]
+    ],
+    "review_order": []
    },
    {
     "id": "data",
     "label": "Data",
+    "kicker": "",
+    "practice": [
+     {"from": "experience", "index": 0}
+    ],
     "line": "Questions answered with data, with the method written down before the answer is known.",
     "skills": [
      "Pre-registered empirical design",
@@ -95,11 +119,16 @@
      "brittle-network",
      "daily-learning-cockpit",
      "transformers-study-guide"
-    ]
+    ],
+    "review_order": []
    },
    {
     "id": "consulting",
     "label": "Consulting",
+    "kicker": "",
+    "practice": [
+     {"from": "projects", "title": "Pet Valu Strategic Growth Case"}
+    ],
     "line": "A hard question broken down, argued from evidence, and written so the person deciding can act on it.",
     "skills": [
      "Structuring an open question",
@@ -113,7 +142,8 @@
      "predictive-history",
      "price-of-divergence",
      "zakaria-putin-audited"
-    ]
+    ],
+    "review_order": []
    }
   ]
  },
@@ -135,7 +165,7 @@
     "CAS 240",
     "Securities enforcement"
    ],
-   "blurb": "Five Canadian accounting frauds with completed regulatory or judicial findings (Sino-Forest, Nortel, Poseidon Concepts, Livent, Philip Services), put back through the Beneish M-Score on the filings that existed before each collapse. Zero of three computable test years flag at the standard cut-off, and the piece types every miss by its cause: threshold, mechanism, model scope, or archive failure. Every figure carries a provenance label, and the computation ships with the page.",
+   "blurb": "Five Canadian accounting frauds with completed regulatory or judicial findings (Sino-Forest, Nortel, Poseidon Concepts, Livent, Philip Services), put back through the Beneish M-Score on the filings that existed before each collapse. Zero of three computable test years flag at the standard cut-off under the form of the model used, though two other readings of the model put Sino-Forest's last annual filing over it, and the piece types every miss by its cause: threshold, mechanism, model scope, or archive failure. Every figure carries a provenance label, and the computation ships with the page.",
    "demo": "An interactive bench rebuilds each score from the filed figures and lets the reader drag the cut-off to watch sensitivity buy false positives.",
    "built_from": "the primary filings, the regulators' decisions and court records, and the text of the standards, with the Beneish coefficients taken from three reproductions that agree; every figure carries its label."
   },
@@ -1463,7 +1493,7 @@
     "CCA",
     "SEDAR+"
    ],
-   "blurb": "No Canadian issuer publishes the undepreciated capital cost of its property, so a valuation that wants the real tax shield has to reconstruct it. This one backs Dollarama's tax base out of a deferred tax balance, proves the alternative reading implies a negative base the Income Tax Act forbids, runs the allowance under the rates and first year rules actually in force, and then reports that the tax work moves the answer by about two dollars a share against a fork worth sixty, which is the more useful of the two findings.",
+   "blurb": "No Canadian issuer publishes the undepreciated capital cost of its property, so a valuation that wants the real tax shield has to reconstruct it. This one backs Dollarama's tax base out of a deferred tax balance, proves the alternative reading implies a negative base the Income Tax Act forbids, runs the allowance under the rates and first year rules actually in force, and then reports that the tax work moves the answer by less than a dollar a share against a fork worth about sixty, most of which is the terminal growth rate, which is the more useful of the two findings.",
    "demo": "Two things are tested rather than asserted. The reconstructed tax base is run forward over a year it was not fitted to and asked to reproduce the current tax expense the issuer disclosed, and it lands 5.5 per cent short, which the page reports as a miss rather than tuning an input to close it. The beta is regressed from five years of weekly returns instead of assumed, correcting an earlier draft that had asserted a figure outside the interval the data supports. The valuation range is two anchors with no midpoint, because the disclosure that would justify a midpoint does not exist.",
    "featured": true,
    "pwa": false,

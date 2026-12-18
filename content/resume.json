@@ -71,6 +71,11 @@
    "title": "Pet Valu Strategic Growth Case",
    "when": "2025",
    "note": "Team of four",
+   "proof": {
+    "value": "$575M",
+    "unit": "expansion decision",
+    "line": "Built three-year pro forma models for two capital deployment strategies, stress-testing ROA, debt to EBITDA and net profit margin under aggressive and conservative growth assumptions."
+   },
    "lines": [
     "Built three-year pro forma models for two capital deployment strategies behind a $575M expansion decision, stress-testing ROA, debt to EBITDA and net profit margin under aggressive and conservative growth assumptions.",
     "Recommended conservative expansion to a simulated CEO and CFO panel on a sustained 16% ROA against a decline from 17% to 10% under the aggressive case, benchmarked against PetSmart and Petco."

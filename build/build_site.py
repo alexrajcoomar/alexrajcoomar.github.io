@@ -8,7 +8,7 @@ Action on every push, so the site relists itself.
 """
 from html.parser import HTMLParser
 
-import datetime, hashlib, html, json, math, os, re, shutil, struct, subprocess, sys, tempfile
+import datetime, hashlib, html, json, math, os, re, shutil, struct, subprocess, sys, tempfile, urllib.parse
 
 ROOT    = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENT = json.load(open(os.path.join(ROOT, "content", "pieces.json"), encoding="utf-8"))
@@ -46,6 +46,7 @@ NAME     = S["name"]
 SHORT    = S["short"]
 EMAIL    = S["email"]
 SITE_URL = S["url"]
+SITE_HOST = urllib.parse.urlparse(SITE_URL).netloc
 BORN     = tuple(int(x) for x in S["born"].split("-"))
 # Recruiter fields. All optional: an empty value renders nothing, so the
 # owner fills them in pieces.json (or the editor) when he has them, and no
@@ -969,6 +970,74 @@ def resume_evidence():
     return rows
 
 
+def practice_entry(ref):
+    if ref["from"] == "experience":
+        index = ref["index"]
+        if type(index) is int and index >= 0:
+            return RESUME_D["experience"][index]
+    elif ref["from"] == "projects":
+        entry, = [p for p in RESUME_D["projects"] if p["title"] == ref["title"]]
+        return entry
+    raise ValueError("unknown resume reference")
+
+
+def resolve_practice(ref):
+    """A project without a separate figure leads with its recorded year."""
+    if ref["from"] == "valuation-output":
+        # Dotted paths use list indices, e.g. anchors.0.value_per_share.
+        with open(os.path.join(ROOT, "content", "valuation-output.json"), encoding="utf-8") as f:
+            value = json.load(f)
+        key = ref["key"]
+        if not isinstance(key, str) or not key:
+            raise ValueError("expected a valuation key")
+        parts = key.split(".")
+        for part in parts:
+            parent = value
+            if isinstance(parent, list):
+                if not part.isdecimal():
+                    raise ValueError("expected a list index")
+                value = parent[int(part)]
+            else:
+                value = parent[part]
+        if type(value) not in (int, float):
+            raise ValueError("expected a computed number")
+        anchor = parent.get("anchor") if isinstance(parent, dict) else None
+        # whole numbers take thousands separators, as every count on the site does
+        shown = format(value, ",") if type(value) is int else str(value)
+        return dict(value=shown, unit=parts[-1].replace("_", " "), when="",
+                    role=anchor or "Valuation", employer="", line=parent.get("note", "") if anchor else "")
+
+    entry = practice_entry(ref)
+    pr = entry.get("proof") or {}
+    year = entry.get("when", "")
+    value = pr.get("value") or year
+    if not value:
+        raise ValueError("missing proof value")
+    return dict(value=value, unit=pr.get("unit", ""),
+                when=pr.get("when", year) if pr.get("value") else "",
+                role=entry["title"], employer=entry.get("employer", ""), note=entry.get("note", ""),
+                line=pr.get("line") or entry["lines"][0])
+
+
+def practice_callout(proof, cell=""):
+    attr = f' data-practice="{esc(cell)}"' if cell else ""
+    detail = ", ".join(filter(None, (proof["unit"], proof["when"])))
+    label = ", ".join(filter(None, (proof["role"], proof["employer"], proof.get("note"))))
+    caption = f'<span>{esc(detail)}</span>' if detail else ""
+    line = f'<p>{esc(proof["line"])}</p>' if proof["line"] else ""
+    return (f'<aside class="rproof"{attr}><p class="rproof-fig"><b>{esc(proof["value"])}</b>{caption}</p>'
+            f'<div class="rproof-what"><p class="rproof-role">{esc(label)}</p>{line}</div></aside>')
+
+
+def proof_callout():
+    """Use the same paid-work proof for the resume and each hire brief."""
+    for index, entry in enumerate(RESUME_D.get("experience") or []):
+        pr = entry.get("proof") or {}
+        if pr.get("value") and pr.get("unit"):
+            return practice_callout(resolve_practice({"from": "experience", "index": index}))
+    return ""
+
+
 def page_resume(summary=None):
     """A resume native to this site: the identity and the availability it
     already records, the education and employment declared in
@@ -1033,17 +1102,7 @@ def page_resume(summary=None):
         % (esc(p["d"]), esc(p["url"]), esc(p["t"]), esc(p["s"]),
            format(p["words"], ","), p["figures"], p["tables"])
         for p in feats)
-    proof = ""
-    for e in (RESUME_D.get("experience") or []):
-        pr = e.get("proof") or {}
-        if pr.get("value") and pr.get("unit"):
-            proof = ('<aside class="rproof"><p class="rproof-fig"><b>%s</b><span>%s%s</span></p>'
-                     '<div class="rproof-what"><p class="rproof-role">%s</p><p>%s</p></div></aside>'
-                     % (esc(pr["value"]), esc(pr["unit"]),
-                        (", " + esc(pr["when"])) if (pr.get("when") or "").strip() else "",
-                        esc(", ".join(x for x in (e.get("title") or "", e.get("employer") or "") if x)),
-                        esc(pr.get("line") or "")))
-            break
+    proof = proof_callout()
     w = coop_window()
     avail = esc(COOP_TERM) + ((", %s days from this build" % format(w["days"], ",")) if w and w["days"] > 0 else "")
 
@@ -1127,9 +1186,15 @@ def slot_grid(feats):
     cov = case_coverage()
     rows = {p["slug"]: {r["key"]: (r["kind"] or "gap") for r in case_rows(p["slug"])}
             for p in feats}
+    # one list for the column heads and the key printed under the matrix, so
+    # the number a reader sees over a column and the name the key gives it
+    # cannot disagree; check 44 reads both back off the page
+    names = [(i, p["t"]) for i, p in enumerate(feats, 1)]
     heads = "".join(
-        f'<th scope="col"><abbr title="{esc(p["t"])}">{i:02d}</abbr></th>'
-        for i, p in enumerate(feats, 1))
+        f'<th scope="col"><abbr title="{esc(t)}">{i:02d}</abbr></th>'
+        for i, t in names)
+    name_key = "".join(
+        f'<li><span class="num tnum">{i:02d}</span> {esc(t)}</li>' for i, t in names)
     body = []
     for key, label, _meaning in CASE_SLOTS:
         cells = []
@@ -1157,6 +1222,7 @@ def slot_grid(feats):
       </tbody>
     </table>
     </div>
+    <ol class="slotnames" aria-label="The files, by column">{name_key}</ol>
     <ul class="slotkey">{key_items}</ul>
   </aside>"""
 
@@ -1263,6 +1329,92 @@ def handoff():
   </aside>"""
 
 
+# The brief's two actions, in the handoff's own control. The labels are the
+# words a hiring reader is looking for and carry no figure.
+HIRE_ACTS = ("Read the resume", "Email Alex")
+
+
+def hire_brief():
+    """The top of selected.html, in the resume's grammar: who, the programme
+    and institution content/resume.json declares, the co-op term from
+    content/pieces.json, the resume's one proof figure from the resolver the
+    resume itself uses, and the two ways onward. One brief is written per
+    lens, the Everything brief first and the only one not hidden, so with
+    scripts off a reader gets that one; with scripts, site.js shows the brief
+    whose lens the address names. The role briefs add the role's own line and
+    the first piece it names, both read from the lens record. A field that is
+    empty renders nothing."""
+    ed = (RESUME_D.get("education") or [{}])[0]
+    cred = (ed.get("credential") or "").strip()
+    inst = (ed.get("institution") or "").strip()
+    acts = []
+    if os.path.exists(os.path.join(OUT, "resume.html")):
+        acts.append('<a class="handoff-go hb-go" href="resume.html">%s <span aria-hidden="true">&#8599;</span></a>'
+                    % esc(HIRE_ACTS[0]))
+    if EMAIL:
+        acts.append('<a class="handoff-go hb-go" href="mailto:%s">%s <span aria-hidden="true">&#8599;</span></a>'
+                    % (esc(EMAIL), esc(HIRE_ACTS[1])))
+    prog = ""
+    if cred or inst:
+        prog = ('<p class="hb-prog">%s%s</p>'
+                % (esc(cred), ('<span>%s</span>' % esc(inst)) if inst else ""))
+    avail = ('<p class="hb-avail"><b>Available for co-op</b> %s</p>' % esc(COOP_TERM)) if COOP_TERM else ""
+    proof = proof_callout()
+    briefs = [("all", "", "", None)]
+    for r in LENSES:
+        ps = lens_pieces(r)
+        briefs.append((r["id"], r.get("label") or "", (r.get("line") or "").strip(), ps[0] if ps else None))
+    out = []
+    for rid, label, line, first in briefs:
+        role = ""
+        if line or first:
+            role = ('<div class="hb-role">%s%s</div>'
+                    % (('<p class="hb-line">%s</p>' % esc(line)) if line else "",
+                       ('<p class="hb-first"><b>Open first</b> <a href="%s">%s</a></p>'
+                        % (esc(first["url"]), esc(first["t"]))) if first else ""))
+        lab = "Hire brief" + ((" &#47; %s" % esc(label)) if label else "")
+        hidden = "" if rid == "all" else " hidden"
+        out.append(
+            f'  <section class="hirebrief" data-lens="{esc(rid)}" aria-label="Hire brief"{hidden}>\n'
+            f'    <div class="hb-who">\n'
+            f'      <p class="hb-label">{lab}</p>\n'
+            f'      <p class="hb-name">{esc(SHORT)}</p>\n'
+            + (f'      {prog}\n' if prog else "")
+            + (f'      {avail}\n' if avail else "")
+            + f'    </div>\n'
+            + (f'    {role}\n' if role else "")
+            + (f'    {proof}\n' if proof else "")
+            + (f'    <p class="hb-acts">{"".join(acts)}</p>\n' if acts else "")
+            + '  </section>')
+    return "\n".join(out)
+
+
+def lens_review_order():
+    """The optional order a lens gives the review cards: content/pieces.json
+    lenses.roles[].review_order, empty by default. Only slugs the review map
+    places are kept, and only roles that name one; check 44 reports a slug
+    the map does not place. Empty everywhere, it renders nothing."""
+    placed = {p["slug"] for side in ("primary", "supporting") for _i, _d, p in review_cards(side)}
+    out = {}
+    for r in LENSES:
+        seen, order = set(), []
+        for s in (r.get("review_order") or []):
+            if s in placed and s not in seen:
+                seen.add(s)
+                order.append(s)
+        if order:
+            out[r["id"]] = order
+    return out
+
+
+def review_order_data():
+    order = lens_review_order()
+    if not order:
+        return ""
+    return ('<script type="application/json" id="review-order">%s</script>'
+            % json.dumps(order, separators=(",", ":"), ensure_ascii=False, sort_keys=True))
+
+
 def review_console():
     """The first level of the decision: three capabilities, one file each.
     The count in the label is the length of the resolved set, so the label
@@ -1321,7 +1473,11 @@ def page_selected():
     t = sum(p["tables"] for p in feats)
     audit = (REVIEW.get("consoles") or {}).get("audit") or {}
     slots = ", ".join(label for _k, label, _m in CASE_SLOTS)
+    order = review_order_data()
     body = f"""<div class="hero tight shell">
+<div class="hirebriefs">
+{hire_brief()}
+</div>
   <div class="herowrap">
   <div class="herolead">
   <p class="eyebrow accent">Selected work</p>
@@ -1335,7 +1491,7 @@ def page_selected():
   </div>
 </div>
 <section class="shell stack-end">
-{review_console()}
+{order + chr(10) if order else ""}{review_console()}
 {support_console(len(review_cards("primary")) + 1)}
 {handoff()}
   <details class="full-audit">
@@ -1597,6 +1753,32 @@ def _smallest_label(d):
     return min(sizes) if sizes else 16.0
 
 
+def strip_dims(fid):
+    """The two widths strip_svg() writes on a lifted figure, in CSS pixels:
+    the artboard it was drawn on (its ceiling) and the floor at which its
+    smallest label still lands at 10.5px. Read here once so the layout can
+    ask how wide a figure insists on being without re-deriving it."""
+    d = STRIP[fid]
+    w = d["vb"][2]
+    art = w * 1.10
+    return art, min(art, art * (10.5 / _smallest_label(d)))
+
+
+def _shell_px():
+    """The outer width the stylesheet declares (--shell, in rem), in CSS pixels
+    at the default root size, so a figure can be measured against the column
+    it will actually be laid out in rather than against a typed width."""
+    css = re.sub(r"/\*.*?\*/", "", open(os.path.join(OUT, "site.css"), encoding="utf-8").read(), flags=re.S)
+    m = re.search(r"(?m)^:root\{[^{}]*?--shell:\s*([\d.]+)rem", css)
+    return float(m.group(1)) * 16 if m else None
+
+
+# Every page fits a viewport this narrow with no horizontal scroll (acceptance
+# criterion 8). A lifted figure whose floor is wider than that scrolls inside
+# its frame on a phone, and only such a frame is made a focusable region.
+NARROWEST_VIEWPORT = 320
+
+
 def strip_svg(fid):
     """Keep the artboard the figure was drawn on, widen it a little so any text
     that spills past the edge still lands inside the box, and cap the display
@@ -1614,8 +1796,7 @@ def strip_svg(fid):
     # 6.2px on screen. The floor is the smallest width at which the smallest
     # label in this particular figure still lands at 10.5px, so the frame
     # scrolls sideways rather than shrinking the type below legibility.
-    art  = w * 1.10
-    floor = min(art, art * (10.5 / _smallest_label(d)))
+    art, floor = strip_dims(fid)
     svg = svg.replace("<svg ", f'<svg style="max-width:{art:.0f}px;min-width:{floor:.0f}px" ', 1)
     # The source page wires its .hit groups to a tooltip script that the
     # shell does not carry, so the lifted copy must not promise interaction
@@ -1688,8 +1869,25 @@ def lifted(fid, rule, title, note, href, glyph=None):
     d = STRIP[fid]
     gl = (f'<span class="glrule">{marks_mod.glyph_svg(glyph)}'
           f'<span class="gllab">{esc(marks_mod.GLYPHS[glyph][1])}</span></span>') if glyph else ""
-    return f"""    <figure class="spec" id="{fid}">
-      <div class="frame">{strip_svg(fid)}</div>
+    art, floor = strip_dims(fid)
+    # A figure whose floor is wider than half the shell cannot sit two-up
+    # without scrolling, so it takes the band's full width and sets its
+    # caption beside it as a rail; --art caps the frame's column at the
+    # artboard the figure was drawn on, so the figure is never blown up.
+    shell = _shell_px()
+    wide = bool(shell) and floor > shell / 2
+    cls = "spec wide" if wide else "spec"
+    style = f' style="--art:{art:.0f}px"' if wide else ""
+    # Where the floor is wider than the narrowest viewport the site fits, the
+    # frame scrolls sideways on a phone: it becomes a named, focusable region
+    # so a keyboard can scroll it, with a one-line cue under it that site.js
+    # shows only while the frame actually overflows.
+    scrolls = floor > NARROWEST_VIEWPORT
+    region = (f' tabindex="0" role="region" aria-label="Figure: {esc(title)}, scrolls sideways"'
+              if scrolls else "")
+    cue = '\n      <p class="swipecue">Swipe the figure for the rest</p>' if scrolls else ""
+    return f"""    <figure class="{cls}" id="{fid}"{style}>
+      <div class="frame"{region}>{strip_svg(fid)}</div>{cue}
       <figcaption>
         <div class="who">
           {gl}
@@ -2107,6 +2305,10 @@ DOORS = [
     ("library.html",  "Reading the research"),
     ("colophon.html", "How this is built"),
 ]
+# The first door is the one a hiring reader came for, so it is drawn as the
+# primary control of the row: ink fill, paper text, and a second line in the
+# meta register saying what is behind it. The other two keep the row's style.
+DOOR_PRIMARY = {"selected.html": "Resume, experience, the pieces to open first"}
 
 
 def start_here():
@@ -2114,9 +2316,14 @@ def start_here():
     a description under each one wrapped the row onto three broken lines at
     every width the hero column actually takes, and each destination opens
     with a lede that says the same thing better."""
-    items = "\n        ".join(
-        '<a href="%s">%s <span aria-hidden="true">&#8594;</span></a>' % (esc(u), esc(t))
-        for u, t in DOORS)
+    def door(u, t):
+        meta = DOOR_PRIMARY.get(u, "")
+        if not meta:
+            return '<a href="%s">%s <span aria-hidden="true">&#8594;</span></a>' % (esc(u), esc(t))
+        return ('<a class="primary" href="%s"><span class="door-t">%s</span> '
+                '<span class="door-meta">%s</span> <span aria-hidden="true">&#8594;</span></a>'
+                % (esc(u), esc(t), esc(meta)))
+    items = "\n        ".join(door(u, t) for u, t in DOORS)
     return ('<nav class="startrow" aria-label="Start here">\n'
             '      <p class="startlab">Start here</p>\n'
             '      <p class="startlinks">\n        %s\n      </p>\n    </nav>' % items)
@@ -2177,7 +2384,26 @@ def sect_head(num, title, note="", count="", hid=None):
 # can link straight to the version of the site made for its reader, and the
 # sphere lights that role's documents. Nothing moves until the reader chooses.
 LENSES = [r for r in (CONTENT.get("lenses") or {}).get("roles", []) if r.get("id")]
+LENS_ALL = (CONTENT.get("lenses") or {}).get("all") or {}
 LENS_FLAGSHIPS = 3
+
+
+def practice_cells():
+    if LENSES:
+        for rid, lens in [("all", LENS_ALL)] + [(r["id"], r) for r in LENSES]:
+            for i, ref in enumerate(lens.get("practice") or []):
+                yield rid, f"{rid}.practice[{i}]", ref
+
+
+def lens_proofs():
+    cells = {}
+    for rid, cell, ref in practice_cells():
+        try:
+            proof = resolve_practice(ref)
+        except (KeyError, IndexError, TypeError, ValueError, OSError):
+            continue  # Check 13 reports the bad reference by lens and cell.
+        cells[rid] = cells.get(rid, "") + practice_callout(proof, cell)
+    return cells
 
 
 def lens_pieces(role):
@@ -2187,9 +2413,8 @@ def lens_pieces(role):
     return [by[s] for s in role.get("pieces", []) if s in by]
 
 
-def lens_block():
-    """The chooser and one panel per role, plus Everything, which is the
-    site as it was: no panel text claims anything the role's pieces do not."""
+def lens_block(proofs):
+    """The chooser and the panels for Everything and each hiring role."""
     if not LENSES:
         return ""
     # each panel follows its own button, so CSS can show the chosen one with
@@ -2208,6 +2433,7 @@ def lens_block():
         panels.append(
             f'<div class="lens-panel" data-lens="{esc(r["id"])}">'
             f'<p class="lens-line">{esc(r.get("line", ""))}</p>'
+            f'{proofs.get(r["id"], "")}'
             f'<div class="lens-cols"><div><p class="lens-h">Skills</p><ul class="lens-skills">{skills}</ul></div>'
             f'<div><p class="lens-h">Open first</p><ol class="lens-flag">{flags}</ol>{tail}</div></div></div>')
     parts = []
@@ -2282,12 +2508,27 @@ def page_index():
         for i, p in enumerate(tools, 1))
     lifts_count = (f'{len(LIFTS)} lifted on the <a class="inlink" href="research.html">research shelf</a>')
 
+    proofs = lens_proofs()
+    # Everything has a slot immediately after the contact links. The other
+    # panels carry their evidence just before Skills.
+    everything = (f'<div class="lens-everything" data-lens="all">{proofs["all"]}</div>'
+                  if proofs.get("all") else "")
+    kickers = ""
+    rules = ""
+    for role in LENSES:
+        kicker = (role.get("kicker") or "").strip()
+        if kicker:
+            rid = esc(role["id"])
+            kickers += f'<p class="lens-kicker" id="kicker-{rid}">{esc(kicker)}</p>'
+            rules += f'.stage:has(#lens-{rid}:checked) #kicker-{rid}{{display:block}}'
+    kicker_css = f"<style>{rules}</style>" if rules else ""
     body = f"""<div class="shell descent">
   <section class="stage" aria-label="Who this is">
     {eyebrow_chip()}
     {hero_identity()}
+    {everything}{kickers}
     <p class="display">{S["headline"]}</p>
-    {lens_block()}
+    {lens_block(proofs)}
     <p class="method">Every figure below is counted from the published files by the build, never typed. The notes define each column and state every exception.</p>
     {corpus_line()}
     {start_here()}
@@ -2399,7 +2640,7 @@ def page_index():
                 f"Research, study tools and references by Alex Rajcoomar, Accounting "
                 f"and Financial Management at Waterloo. {len(P)} pieces, "
                 f"{TOTAL_WORDS:,} words, all of them running.",
-                "index.html", extra="\n" + jsonld_site()) + body + foot()
+                "index.html", extra="\n" + jsonld_site() + kicker_css) + body + foot()
 
 # The specimen figure shown beside the lead belongs to one particular piece,
 # so it is registered against that piece rather than against the slot. Adding
@@ -3098,7 +3339,8 @@ def marks_block():
                        ("favicon", "The tab icon"),
                        ("controls", "The tests of controls"),
                        ("atlas", "The Atlas"),
-                       ("author", "Beside the author's name")))
+                       ("author", "Beside the author's name"),
+                       ("card", "The link-preview card")))
     if ins:
         rows += srow("The header, under a pointer", V["brand"]["mark"],
                      share(ins["drawn"], V["brand"]["of"]), ins["scale"], V["brand"]["px"],
@@ -3145,7 +3387,8 @@ def marks_block():
     <span class="count">{F['elements'] + G['elements'] + SL.get('elements', 0)} elements in {len(F['marks']) + G['n'] + (0 if SL.get('missing') else 1)} files</span></div>
   <div class="prose measure">
     <p>The identity is drawn rather than typed: a monogram whose A and R stand on one vertical datum, in the
-    header of every generated page, on the bar at the top of every standalone piece, and in the tab icon.
+    header of every generated page, on the bar at the top of every standalone piece, in the tab icon, and
+    on the link-preview card a pasted link shows.
     In the header it holds two layers. At rest it draws the {V['brand']['drawn']} strokes of the letters;
     point at it or reach it with a keyboard and it draws the {ins.get('drawn', 0)} construction elements those
     letters were measured from, which are the circle the A sits in, the datum both letters stand on, and the
@@ -3157,7 +3400,9 @@ def marks_block():
     <p>A stroke renders at its width times the size it is drawn, over the {F['grid']} unit grid the marks are
     authored on, so a line thinner than one device pixel cannot hold an edge. Each surface therefore draws
     only what it can hold and multiplies every stroke it keeps by one factor. The thinnest line any surface
-    draws measures {thin:.2f} device pixels. Nothing is resized by the stylesheet, because a mark scaled after
+    draws measures {thin:.2f} device pixels. The link-preview card holds a floor of its own,
+    {V['card']['floor_px']:g} device pixels, because whatever shows a card shows it at well under the size it
+    is drawn. Nothing is resized by the stylesheet, because a mark scaled after
     the fact would be a mark whose arithmetic was done for another size.</p>
     {seal_p}
   </div>
@@ -3285,6 +3530,15 @@ def page_colophon(summary=None):
       stack. The build fails on any page character the subset lacks, so the number above is checked
       rather than believed.</dd>
 
+      <dt>The link-preview cards</dt>
+      <dd>The picture a pasted link shows is drawn by <code>build/cards.js</code> from
+      <code>content/pieces.json</code>, one for each listed piece and one for the site. Its type is the
+      same subset, read from this repository and embedded in the card as a data URI, so drawing a card
+      asks the network for nothing; its mark is the monogram's card reduction in the ledger of marks
+      below; its address is the host of the site's own URL, {esc(SITE_HOST)}. The tool records the host
+      and the digest of the face each card was drawn with in <code>content/cards.json</code>, and the
+      build fails on a card drawn for another host or from another font file.</dd>
+
       <dt>A number you can open</dt>
       <dd>A counted number on these pages is set with a dotted underline. Pointing at it or pressing it
       shows the definition it was counted under, the file it was measured from, the script that measured
@@ -3293,6 +3547,10 @@ def page_colophon(summary=None):
       what its dialog would say is the row's own link and the definition above. With scripts off the
       number stands as text and the definitions are the list above; nothing about the number itself
       depends on the script.</dd>
+
+      <dt>Evidence by role</dt>
+      <dd>Each hiring lens selects a resume callout from the employment or project record.
+      A team project keeps its team credit beside the title.</dd>
 
       <dt>Surfaces</dt>
       <dd>Warm paper in light, a near-black ground in dark, hairline rules, no rounded corners. The
@@ -3318,6 +3576,20 @@ def page_colophon(summary=None):
       or focused, and a screen wide enough to hold the headings shows them at rest. The tabs are plain
       links, so they work with scripts off. The Atlas and the controls page are instruments of their
       own and carry none.</dd>
+
+      <dt>The first door</dt>
+      <dd>Of the three doors on the home page, the first is filled with ink and set in paper: the body
+      text's own pair turned over, so it spends no new hue and holds the body text's contrast. The fill
+      means one thing, the door a hiring reader came for. Its second line is in the meta register, and its
+      focus ring is the site's accent ring, drawn outside the fill. With a lens chosen, the door carries
+      the lens to the selected-work page, whose brief and card order then follow it.</dd>
+
+      <dt>The key under the matrix</dt>
+      <dd>On the selected-work page a key spells each column of the matrix out as the title of its piece,
+      written from the same list the column heads' titles are, so the number over a column and the name
+      the key gives it cannot disagree. On a touch screen the marks are drawn larger, and a slot that is
+      not carried also takes a diagonal stroke, derived from the open mark it sits in, so its meaning does
+      not rest on a dash pattern alone.</dd>
     </dl>
   </div>
   </div>
@@ -3559,6 +3831,15 @@ RETURN_BAR = """
 :root[data-theme="dark"] #__rb .__rb-from b{color:#b9bbc1}
 :root[data-theme="dark"] #__rb a{color:#8fb6ee}
 :root[data-theme="dark"] #__rb .__mark{background:#f3f3f0;color:#0d0e11}
+/* The browser's own scrollbars and form controls follow the face in force,
+   not the operating system: the lines the site stylesheet carries, wrapped
+   in :where() so they weigh nothing. This block sits after the piece's own
+   styles, and a piece that declares its own color-scheme keeps it; a page
+   whose head declares itself light only stays light. */
+:where(:root){color-scheme:light}
+@media (prefers-color-scheme:dark){:where(:root:where(:not([data-theme="light"]))){color-scheme:dark}}
+:where(:root[data-theme="dark"]){color-scheme:dark}
+:where(:root:has(meta[name="color-scheme"][content="light"])){color-scheme:light}
 __DOSSIER_CSS__
 @media print{#__rb{display:none !important}}
 </style>
@@ -6596,7 +6877,7 @@ def check_site():
         if not os.path.exists(path):
             continue
         text = open(path, encoding="utf-8", errors="ignore").read()
-        fids = re.findall(r'<figure class="spec" id="(fs-[a-z0-9]+)">', text)
+        fids = re.findall(r'<figure class="spec(?: wide)?" id="(fs-[a-z0-9]+)"[^>]*>', text)
         if not fids:
             continue
         look("30", f)
@@ -6607,7 +6888,7 @@ def check_site():
             t30["figures"] += 1
             used = figure_colour_vars(fid)
             means = STRIP[fid].get("meanings") or {}
-            block = re.search(r'<figure class="spec" id="%s">.*?</figure>' % fid, text, re.S)
+            block = re.search(r'<figure class="spec(?: wide)?" id="%s"[^>]*>.*?</figure>' % fid, text, re.S)
             shown = set(re.findall(r'<span class="fk-item" data-var="([^"]+)">', block.group(0))) if block else set()
             t30["colours"] += len(used)
             for v in sorted(used - set(means)):
@@ -6694,7 +6975,7 @@ def check_site():
             els.append(("%s#%d" % (label, seen[label]), m.group(2), a))
         return els
 
-    want34 = {}
+    want34, FLOOR34 = {}, {"card": 1.5}
     for key, spec in marks_mod.VARIANTS.items():
         src = os.path.join(OUT, "content", "marks", marks_mod.FILES[spec["mark"]])
         if not os.path.exists(src):
@@ -6728,10 +7009,17 @@ def check_site():
                 thin = min(widths) * spec["px"] / 64.0
                 t34["detail"].append({"key": label, "drawn": len(parts), "of": len(els),
                                       "scale": scale, "px": spec["px"], "thin": round(thin, 2)})
-                if thin < 1.0:
+                # one device pixel, unless the surface states a higher floor.
+                # The card's is stated here a second time on purpose: it is
+                # shown at well under the size it is drawn, and a floor this
+                # check only inherited could be lowered with the factor
+                floor = max(float(spec.get("floor", 1.0)), FLOOR34.get(key, 1.0))
+                if thin < floor:
                     t34["thin"] += 1
                     problems.append(_p("34", "the %s mark's thinnest stroke draws %.3f device pixels at %dpx, "
-                                             "under the one pixel an edge needs" % (label, thin, spec["px"])))
+                                             "under the %s an edge needs there"
+                                             % (label, thin, spec["px"],
+                                                "one pixel" if floor == 1.0 else "%g pixels" % floor)))
             return "".join(parts)
 
         body34 = _layer(spec["keep"], spec["scale"], key)
@@ -6768,6 +7056,24 @@ def check_site():
             elif drawn != want34[key]:
                 t34["mismatched"] += 1
                 problems.append(_p("34", "%s: the %s mark drawn is not the geometry content/marks holds" % (f, key)))
+    # the card's mark is a file, not a page: build/cards.js reads it before the
+    # build runs, so it is read back here against the same geometry
+    cpath34 = os.path.join(OUT, marks_mod.CARD_FILE)
+    if "card" in want34:
+        if not os.path.exists(cpath34):
+            problems.append(_p("34", "%s: missing, so the link-preview cards have no mark to draw" % marks_mod.CARD_FILE))
+        else:
+            t34["pages"] += 1
+            craw34 = open(cpath34, encoding="utf-8", errors="ignore").read()
+            cfound = re.findall(r'<svg xmlns="http://www.w3.org/2000/svg" class="[^"]*\bmk-([a-z]+)\b[^"]*"'
+                                r'[^>]*\bwidth="(\d+)" height="(\d+)"[^>]*>(.*?)</svg>', craw34, re.S)
+            if len(cfound) != 1 or cfound[0][0] != "card" or cfound[0][3] != want34["card"]:
+                t34["mismatched"] += 1
+                problems.append(_p("34", "%s: the card's mark is not the geometry content/marks holds" % marks_mod.CARD_FILE))
+            elif cfound[0][1:3] != (str(marks_mod.VARIANTS["card"]["px"]),) * 2:
+                t34["mismatched"] += 1
+                problems.append(_p("34", "%s: the card's mark is drawn at %sx%s, not the %dpx its stroke rule was computed for"
+                                         % (marks_mod.CARD_FILE, cfound[0][1], cfound[0][2], marks_mod.VARIANTS["card"]["px"])))
     # the stylesheet may not resize a mark out from under that arithmetic
     css34 = open(os.path.join(OUT, "site.css"), encoding="utf-8", errors="ignore").read()
     for m in re.finditer(r"\.mk(-[a-z]+)?\s*\{([^}]*)\}", css34):
@@ -8151,6 +8457,134 @@ def check_site():
             problems.append(_p("42", "%s: carries %d tabs for %d section heads; a tab stands for nothing"
                                      % (f, len(tabs42), len(heads42))))
 
+    # 44. the hire brief and the matrix key on selected.html, read back off
+    # the page as written. One brief per lens and one for Everything, the
+    # Everything brief the only one shown with scripts off; every brief
+    # carries the resume's own proof callout, byte for byte as the resolver
+    # the resume uses writes it, the co-op term the site records, the
+    # programme content/resume.json declares, and the address resume.html
+    # shows. Under the matrix, the key names
+    # the columns in the order and with the numbers the column heads carry,
+    # and with the names the heads' titles give them. A lens's optional
+    # review order names only pieces the review map places, once each.
+    t44 = T["brief"] = {"briefs": 0, "lenses": 0, "shown": 0, "proofs": 0, "mail": 0,
+                        "columns": 0, "keyed": 0, "ordered": 0, "wrong": 0}
+    look("44", "selected.html")
+    try:
+        sel44 = open(os.path.join(OUT, "selected.html"), encoding="utf-8").read()
+    except OSError:
+        sel44 = ""
+    want44 = ["all"] + [r["id"] for r in LENSES]
+    t44["lenses"] = len(want44)
+    found44 = re.findall(r'<section class="hirebrief" data-lens="([^"]*)" aria-label="Hire brief"( hidden)?>(.*?)</section>',
+                         sel44, re.S)
+    t44["briefs"] = len(found44)
+    if [b[0] for b in found44] != want44:
+        t44["wrong"] += 1
+        problems.append(_p("44", "selected.html: carries hire briefs for %s, and the lenses are %s"
+                                 % (", ".join(b[0] for b in found44) or "nothing", ", ".join(want44))))
+    shown44 = [b[0] for b in found44 if not b[1]]
+    t44["shown"] = len(shown44)
+    if shown44 != ["all"]:
+        t44["wrong"] += 1
+        problems.append(_p("44", "selected.html: with scripts off the page shows the %s brief, not Everything alone"
+                                 % (", ".join(shown44) or "no")))
+    proof44 = proof_callout()
+    try:
+        res_mail44 = set(re.findall(r'href="mailto:([^"]*)"',
+                                    open(os.path.join(OUT, "resume.html"), encoding="utf-8").read()))
+    except OSError:
+        res_mail44 = set()
+    ed44 = (RESUME_D.get("education") or [{}])[0]
+    cred44 = esc((ed44.get("credential") or "").strip())
+    for rid44, _h44, body44 in found44:
+        if proof44:
+            if proof44 in body44:
+                t44["proofs"] += 1
+            else:
+                t44["wrong"] += 1
+                problems.append(_p("44", "selected.html: the %s brief does not carry the resume's proof callout "
+                                         "as content/resume.json declares it" % rid44))
+        if COOP_TERM and esc(COOP_TERM) not in body44:
+            t44["wrong"] += 1
+            problems.append(_p("44", "selected.html: the %s brief does not state the co-op term the site records" % rid44))
+        # the brief's address is the one the resume page shows, read off
+        # that page as written rather than from the field both are built from
+        mail44 = re.findall(r'href="mailto:([^"]*)"', body44)
+        if EMAIL and (not mail44 or set(mail44) != res_mail44):
+            t44["wrong"] += 1
+            problems.append(_p("44", "selected.html: the %s brief writes to %s, and resume.html shows %s"
+                                     % (rid44, ", ".join(sorted(set(mail44))) or "no address",
+                                        ", ".join(sorted(res_mail44)) or "no address")))
+        elif mail44:
+            t44["mail"] += 1
+        if cred44 and cred44 not in body44:
+            t44["wrong"] += 1
+            problems.append(_p("44", "selected.html: the %s brief does not state the programme content/resume.json declares" % rid44))
+    heads44 = re.findall(r'<th scope="col"><abbr title="([^"]*)">(\d+)</abbr></th>', sel44)
+    key44 = re.search(r'<ol class="slotnames"[^>]*>(.*?)</ol>', sel44, re.S)
+    keyed44 = re.findall(r'<li><span class="num tnum">(\d+)</span> ([^<]*)</li>', key44.group(1)) if key44 else []
+    t44["columns"], t44["keyed"] = len(heads44), len(keyed44)
+    if [(n, t) for t, n in heads44] != keyed44 or not heads44:
+        t44["wrong"] += 1
+        problems.append(_p("44", "selected.html: the key under the matrix names %d columns, and the matrix "
+                                 "heads %d; a number or a name disagrees" % (len(keyed44), len(heads44))))
+    placed44 = {q["slug"] for side in ("primary", "supporting") for _i, _d, q in review_cards(side)}
+    for r44 in LENSES:
+        seen44 = set()
+        for s44 in (r44.get("review_order") or []):
+            t44["ordered"] += 1
+            if s44 not in placed44:
+                t44["wrong"] += 1
+                problems.append(_p("44", "content/pieces.json: the %s lens orders %s, which the review map does not place"
+                                         % (r44["id"], s44)))
+            elif s44 in seen44:
+                t44["wrong"] += 1
+                problems.append(_p("44", "content/pieces.json: the %s lens orders %s twice" % (r44["id"], s44)))
+            seen44.add(s44)
+
+    # 45. the link-preview cards. build/cards.js draws them before the build
+    # runs and records, for each card, the host it printed and the digest of
+    # the face it was set in. A card is a picture, so nothing here can read
+    # its text back: that record, written by the tool that drew the card and
+    # never by hand, is the witness. Every card on disk must be recorded as
+    # drawn for the host of the site's own URL and from the
+    # InterVariable-sub.woff2 this tree ships, so a site that moves, or a face
+    # re-subset, without a redraw names every card it leaves behind. The
+    # host and the digest are worked out here from the site's URL and the
+    # file's bytes, not taken from the tool that wrote the record.
+    t45 = T["cards"] = {"cards": 0, "recorded": 0, "host": 0, "font": 0, "unrecorded": 0}
+    try:
+        rec45 = json.load(open(os.path.join(OUT, "content", "cards.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        rec45 = {}
+    cards45 = rec45.get("cards") if isinstance(rec45, dict) and isinstance(rec45.get("cards"), dict) else {}
+    host45 = urllib.parse.urlparse(S["url"]).netloc
+    fp45 = os.path.join(OUT, "InterVariable-sub.woff2")
+    font45 = hashlib.sha256(open(fp45, "rb").read()).hexdigest() if os.path.exists(fp45) else ""
+    for slug45, png45 in [(p["slug"], "cards/%s.png" % p["slug"]) for p in P] + [("__site", "og-card.png")]:
+        if not os.path.exists(os.path.join(OUT, png45)):
+            if slug45 == "__site":
+                problems.append(_p("45", "og-card.png: missing, and every page without a card of its own falls back to it"))
+            continue
+        t45["cards"] += 1
+        r45 = cards45.get(slug45)
+        if not isinstance(r45, dict):
+            t45["unrecorded"] += 1
+            problems.append(_p("45", "%s: content/cards.json holds no record of the host and face it was drawn with; "
+                                     "node build/cards.js redraws it" % png45))
+            continue
+        t45["recorded"] += 1
+        if r45.get("host") != host45:
+            t45["host"] += 1
+            problems.append(_p("45", "%s: drawn for %s, and the site is at %s; node build/cards.js redraws it"
+                                     % (png45, r45.get("host") or "no recorded host", host45)))
+        if r45.get("font") != font45:
+            t45["font"] += 1
+            problems.append(_p("45", "%s: set in a face whose digest is %s, not the shipped InterVariable-sub.woff2's %s; "
+                                     "node build/cards.js redraws it"
+                                     % (png45, (r45.get("font") or "unrecorded")[:12], font45[:12])))
+
     # 33. the editor. admin.html is hand-maintained and the build never
     # writes it. Held here: the file is byte-identical to the bytes this run
     # started from; it is a whole document (the doctype at one end, </html> at
@@ -8479,12 +8913,58 @@ def _known_numbers():
     return vals
 
 
+# Check 13 also reads small numbers, dates, T1 and amounts like $575M
+# within each cell. A match elsewhere on the page cannot clear a cell.
+_PROOF_NUMBER = re.compile(r"[$]?\d+(?:,\d{3})*(?:\.\d+)?[KMB%+]?")
+
+
+def _practice_captions(out, quoted):
+    with open(os.path.join(OUT, "index.html"), encoding="utf-8") as f:
+        raw = f.read()
+    cells = {}
+    for key, body in re.findall(r'<aside class="rproof" data-practice="([^"]+)">(.*?)</aside>', raw, re.S):
+        cells.setdefault(html.unescape(key), []).append(html.unescape(re.sub(r"<[^>]+>", " ", body)))
+    for _, cell, ref in practice_cells():
+        name = f"index.html: {cell}"
+        rendered = cells.pop(cell, [])
+        try:
+            proof = resolve_practice(ref)
+        except (KeyError, IndexError, TypeError, ValueError, OSError) as error:
+            out.append(f"{name} cannot resolve {ref}: {error}")
+            continue
+        if len(rendered) != 1:
+            out.append(f"{name} expected one proof, found {len(rendered)}")
+            continue
+        text = rendered[0]
+        fields = ("value", "unit", "when", "role", "employer", "note", "line")
+        source = " ".join(proof.get(k) or "" for k in fields)
+        actual, expected = _PROOF_NUMBER.findall(text), _PROOF_NUMBER.findall(source)
+        if actual != expected:
+            out.append(f"{name} prints {actual}, expected {expected} from {ref['from']}")
+        if ref["from"] != "valuation-output":
+            entry = practice_entry(ref)
+            # A changed proof is rendered immediately. Hold it independently
+            # to the underlying entry, excluding the proof itself.
+            evidence = " ".join([entry.get(k, "") for k in ("title", "employer", "when", "note")]
+                                + entry["lines"])
+            missing = set(actual) - set(_PROOF_NUMBER.findall(evidence))
+            if missing:
+                out.append(f"{name} quotes {sorted(missing)} absent from {entry['title']} in content/resume.json")
+            if entry.get("note") and entry["note"] not in text:
+                out.append(f"{name} omits the project credit from content/resume.json")
+        for token in expected:
+            quoted.add(_num(token.strip("$KMB%+")))
+    for cell in cells:
+        out.append(f"index.html: unconfigured proof {cell}")
+
+
 def _typed_numerals(extra_known=None):
     out = []
     known = _known_numbers() | set(extra_known or ())
     years = {float(y) for y in range(1900, 2031)}
     # what the shell quotes from pieces: the owner's own fields, and lifted captions
     quoted = set()
+    _practice_captions(out, quoted)
     for p in P:
         stated = _piece_numbers(p["url"])
         for k in ("t", "s", "blurb", "demo", "tags"):
@@ -8540,9 +9020,25 @@ def _typed_numerals(extra_known=None):
         _res_text += [_e.get("title") or "", _e.get("when") or "", _e.get("note") or ""] + list(_e.get("lines") or [])
     for _g in (_rd.get("skills") or []) + (_rd.get("service") or []):
         _res_text += [_g.get("group") or ""] + list(_g.get("items") or [])
+    _res_nums = set()
     for _t in _res_text:
         for m in _NUM.findall(str(_t)) + _SMALL.findall(str(_t)):
             quoted.add(_num(m))
+            _res_nums.add(_num(m))
+    # a kicker is Alex's own line above the headline for one lens; a number in
+    # it is held to the resume or to the pieces that lens names, as a review
+    # callout is held to its piece, so a kicker cannot license a number
+    for lens in LENSES:
+        kicker = lens.get("kicker") or ""
+        stated = set()
+        for p in lens_pieces(lens):
+            stated |= _piece_numbers(p["url"])
+        for m in _NUM.findall(kicker) + _SMALL.findall(kicker):
+            if _num(m) in _res_nums or _num(m) in stated:
+                quoted.add(_num(m))
+            else:
+                out.append("content/pieces.json: %s.kicker quotes %s, which neither "
+                           "content/resume.json nor that lens's pieces state" % (lens["id"], m))
 
     # the case map quotes each piece's own headings, so a numeral inside one is
     # the piece's, not this build's; the quote is held to the piece all the same
@@ -8659,7 +9155,9 @@ def main():
              "library.html": page_library(), "about.html": page_about(),
              "404.html": page_404(),
              "sitemap.xml": page_sitemap(), "robots.txt": page_robots(),
-             "figures.css": figures_css}
+             "figures.css": figures_css,
+             # the mark build/cards.js draws on every link-preview card
+             marks_mod.CARD_FILE: marks_mod.card_svg()}
     # the thumb index, read off each page as it was written above
     for name in [k for k in pages if k.endswith(".html")]:
         pages[name] = thumb_index(pages[name], name)

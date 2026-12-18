@@ -194,6 +194,9 @@ def page_ok(key, rec, declared_overflow=()):
     if key == "corona":
         shapes = [r.get("wide") or {}, r.get("phone") or {}]
         return all(sh.get("rows", 0) > 0 and sh.get("matched", -1) == sh.get("rows") and sh.get("atTop") == "none" for sh in shapes)
+    if key == "figband":
+        vps = r.get("viewports") or []
+        return bool(vps) and all(v.get("frames", 0) > 0 and v.get("whole", -1) == v.get("frames") for v in vps)
     if key == "theme":
         return (r.get("options") == 2 and r.get("pressed") == 1 and bool(r.get("pulsed")) and bool(r.get("pulseEnded"))
                 and not r.get("repeated", True) and bool(r.get("switched")) and r.get("framesAfterSwitch", 1) == 0 and bool(r.get("focusRing")))
@@ -241,6 +244,8 @@ def runtime_pages(key, shell, allp, aux=()):
         return [p for p in allp if p not in shell]
     if key in ("descent", "corona"):
         return ["index.html"]
+    if key == "figband":
+        return ["index.html", "research.html"]
     if key == "admin":
         return list(aux)
     if key == "thumbs":
@@ -324,6 +329,14 @@ def agg(key, recs, names, declared_overflow=()):
         ok = page_ok("corona", {"corona": r})
         return (f"{w.get('matched', 0)} of {w.get('rows', 0)} stops at 1440 and {ph.get('matched', 0)} of {ph.get('rows', 0)} at 390 show the faced row's recorded origin; "
                 f"at the top the corona names {w.get('atTop')!s} and {ph.get('atTop')!s}", bool(ok))
+    if key == "figband":
+        vps = [v for r in rs for v in (r.get("viewports") or [])]
+        frames = sum(v.get("frames", 0) for v in vps); whole = sum(v.get("whole", 0) for v in vps)
+        at = ", ".join(sorted({"%dx%d" % (v.get("width", 0), v.get("height", 0)) for v in vps}, key=lambda x: int(x.split("x")[0])))
+        widest = max([v.get("widest", 0) for v in vps] or [0])
+        ok = bool(rs) and all(page_ok("figband", {"figband": r}) is True for r in rs)
+        return (f"{whole} of {frames} figure frames on {len(rs)} pages show their figure whole, measured at {at or 'no viewport'}"
+                + (f"; the widest overflow is {widest}px" if widest else ""), ok)
     if key == "theme":
         two = sum(1 for r in rs if r.get("options") == 2 and r.get("pressed") == 1)
         pulsed = sum(1 for r in rs if r.get("pulsed") and r.get("pulseEnded"))
@@ -595,6 +608,9 @@ def build(ctx):
        "descent", runtime_pages("descent", shell, allp, aux), ["index.html"])
     rt("The light behind the home sphere takes the hue of the faced document's recorded origin, the field the statement sorts by, and names no origin when nothing is faced.",
        "corona", runtime_pages("corona", shell, allp, aux), ["index.html"])
+    rt("At desktop widths the figures lifted onto the home page and the research shelf show whole: no figure frame on either page "
+       "scrolls sideways, and on the home page a figure too wide to sit two-up takes the band's full width with its caption beside it.",
+       "figband", runtime_pages("figband", shell, allp, aux), ["index.html", "research.html"])
     rt("The theme selector is an offer, not an icon: two named states, Obsidian and Archival light, one pressed; a single soft pulse on the first visit from a browser and none after; a switch that settles with no frame requested; a focus ring on the offer from the keyboard.",
        "theme", runtime_pages("theme", shell, allp, aux), ["index.html"])
     rt("The header mark holds two states: the letters at rest, and the construction they were measured from under a pointer or a keyboard focus. "
@@ -759,6 +775,31 @@ def build(ctx):
             f"{t.get('missing', 0)} of {t.get('pages', 0)} pages without a resume link",
             ["resume.html", "controls.html"])
 
+    t = T.get("brief", {})
+    checked("The hire brief on the selected-work page is written once per lens and once for Everything, which is the "
+            "only one shown with scripts off; every brief carries the resume's own proof figure, the co-op term, the "
+            "programme the resume declares and the email address the resume page shows. The key under the matrix names its columns with the numbers and titles the "
+            "column heads carry, and a lens's optional review order names only pieces the review map places.",
+            ["44"],
+            f"{t.get('briefs', 0)} briefs for {t.get('lenses', 0)} lenses, {t.get('shown', 0)} shown with scripts off, "
+            f"{t.get('proofs', 0)} carrying the proof, {t.get('mail', 0)} writing to the resume's address; {t.get('keyed', 0)} keyed names for {t.get('columns', 0)} columns; "
+            f"{t.get('ordered', 0)} ordered pieces; {t.get('wrong', 0)} that disagree",
+            ["selected.html", "controls.html"],
+            note="The brief restates what the resume and the lens record already hold; which piece a lens opens first "
+                 "and the order it gives the cards are readings, declared in content/pieces.json.")
+
+    t = T.get("cards", {})
+    checked("Every link-preview card was drawn for this site's own address and in the self-hosted face: the tool that "
+            "draws the cards records the host each one prints and the digest of the font it was set in, and the build "
+            "holds every record to the host of the site's URL and to the digest of the font file this site ships.",
+            ["45"],
+            f"{t.get('cards', 0)} cards, {t.get('recorded', 0)} recorded; {t.get('host', 0)} drawn for another host, "
+            f"{t.get('font', 0)} in another face, {t.get('unrecorded', 0)} with no record",
+            ["colophon.html"],
+            note="A card is a picture, so its text cannot be read back here; the record written by build/cards.js "
+                 "when it drew the card is the witness, and that tool refuses to record a card whose face did not load "
+                 "or that asked the network for anything.")
+
     t = T.get("editor", {})
     checked("The editor, admin.html, exists and the build never writes it: every stylesheet, script and local asset it references resolves to a file, "
             "every custom property its styles read is defined by the stylesheet it loads, every element id its script names is in its markup, "
@@ -849,7 +890,7 @@ def render(rows, summary, audit_meta, neg_state=None):
 # --------------------------------------------------------- the instrument --
 GLYPH = {"held": "#", "failed": "x", "stale": "?", "declared": "~", "none": ""}
 GLYPH_CLASS = {"held": "g-h", "failed": "g-x", "stale": "g-q", "declared": "g-d", "none": "g-n"}
-RUNTIME_COLS = [("ext", "E"), ("idle", "I"), ("keyboard", "K"), ("print", "P"), ("motion", "M"), ("fit", "F"), ("chrome", "C"), ("descent", "D"), ("theme", "T"), ("corona", "H"), ("inspect", "V"), ("thumbs", "X"), ("admin", "A")]
+RUNTIME_COLS = [("ext", "E"), ("idle", "I"), ("keyboard", "K"), ("print", "P"), ("motion", "M"), ("fit", "F"), ("chrome", "C"), ("descent", "D"), ("theme", "T"), ("corona", "H"), ("figband", "B"), ("inspect", "V"), ("thumbs", "X"), ("admin", "A")]
 
 
 def _sort_key(cid):
@@ -955,7 +996,7 @@ def render_instrument(ctx, page_titles=None):
     key = ('<p class="inst-key"><code>#</code> held on that page for this build &middot; <code>x</code> failed &middot; '
            '<code>?</code> not measured for this build &middot; <code>~</code> held by a declared exception &middot; '
            'blank: the check does not look at that page. Columns: the build\'s checks by number; E requests from another origin, '
-           'I idle frames, K keyboard focus, P print media, M reduced motion, F fit at 320px, C the chrome exclusion, D the descent on the home page, T the theme selector, H the corona\'s hue, X the thumb index, A the editor, O the offline copy.</p>')
+           'I idle frames, K keyboard focus, P print media, M reduced motion, F fit at 320px, C the chrome exclusion, D the descent on the home page, T the theme selector, H the corona\'s hue, B the lifted figures whole at desktop widths, X the thumb index, A the editor, O the offline copy.</p>')
     return key + wall + ledg, {"pages": len(rows), "columns": len(cols), "glyphs": total_cells, "held": total_held,
                               "failed": total_failed, "stale": total_stale, "falsifications": nc, "caught": ncaught}
 

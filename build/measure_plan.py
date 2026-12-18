@@ -62,26 +62,19 @@ def stale():
 
 def cards_stale():
     """The link-preview cards are drawn from the text in content/pieces.json,
-    not from the piece files, so they go stale on a title edit that changes no
-    file at all. They are fingerprinted separately for that reason."""
-    content = load("pieces.json", {"site": {}, "pieces": []})
-    site = content.get("site", {})
-    old  = load("cards.json", {})
-    want = []
-    for p in content.get("pieces", []):
-        # separators must match JSON.stringify in build/cards.js exactly, or
-        # the two sides disagree about what is stale and the browser opens on
-        # every build for nothing
-        key = hashlib.sha1(json.dumps(
-            [p.get("t"), p.get("s"), p.get("k"), p.get("c"), p.get("d"),
-             site.get("short"), "v2"],
-            separators=(",", ":"), ensure_ascii=False).encode("utf-8")).hexdigest()[:12]
-        card = os.path.join(ROOT, "cards", p["slug"] + ".png")
-        if old.get(p["slug"]) != key or not os.path.exists(card):
-            want.append(p["slug"])
-    if not os.path.exists(os.path.join(ROOT, "og-card.png")) or "__site" not in old:
-        want.append("__site")
-    return want
+    the self-hosted face and the card's mark, not from the piece files, so
+    they go stale on a title edit that changes no file at all. They are
+    fingerprinted separately for that reason, by build/cards.js itself: this
+    plan used to recompute the card key here, and a second copy of a key is
+    one that can disagree with the first about what is stale."""
+    import subprocess
+    try:
+        r = subprocess.run(["node", os.path.join(ROOT, "build", "cards.js"), "--plan"],
+                           capture_output=True, text=True, check=True, timeout=120)
+        return json.loads(r.stdout.strip().splitlines()[-1])
+    except Exception:
+        # without an answer, draw: build/cards.js redraws only what is stale
+        return ["__site"]
 
 
 def audit_stale():

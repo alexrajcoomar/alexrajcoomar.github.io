@@ -132,6 +132,10 @@
      way a turned object comes to rest, rather than the symmetric ease of
      a default transition */
   --ease-weight:  cubic-bezier(.16,.84,.24,1);
+  /* the browser's own scrollbars and form controls are painted for the
+     face in force, not the operating system's setting; the two dark rules
+     below follow it, and come later in the sheet so they win */
+  color-scheme:light;
 }
 /* Dark is a deeper, cooler ground than the warm paper it replaces: a
    near-black the sphere and the panels can stand off, rather than a dim
@@ -166,6 +170,9 @@
     --lamp-cool:    radial-gradient(60% 53% at 52% 38%, rgba(143,182,238,.095) 0%, rgba(143,182,238,.039) 42%, rgba(143,182,238,.013) 64%, rgba(143,182,238,0) 88%);
     --lamp-warm:    radial-gradient(76% 64% at 24% 42%, rgba(28,29,34,.8) 0%, rgba(28,29,34,.32) 48%, rgba(28,29,34,0) 88%);
   }
+  /* the browser's own scrollbars and form controls follow the face the
+     reader is in, not the operating system's setting */
+  :root:where(:not([data-theme="light"])){color-scheme:dark}
 }
 :root[data-theme="dark"]{
   --paper:       #0d0e11;
@@ -191,6 +198,14 @@
   --lamp-cool:    radial-gradient(60% 53% at 52% 38%, rgba(143,182,238,.095) 0%, rgba(143,182,238,.039) 42%, rgba(143,182,238,.013) 64%, rgba(143,182,238,0) 88%);
   --lamp-warm:    radial-gradient(76% 64% at 24% 42%, rgba(28,29,34,.8) 0%, rgba(28,29,34,.32) 48%, rgba(28,29,34,0) 88%);
 }
+/* Native scrollbars and form controls are painted for the face in force.
+   The head's meta says the page can do both; left there, the browser picked
+   by the operating system, so a reader who pressed Obsidian on a light
+   system scrolled a dark page with a white scrollbar. The light face
+   declares color-scheme in the first :root block, which the build reads as
+   the light palette; a separate :root rule ahead of it would be read in
+   its place. */
+:root[data-theme="dark"]{color-scheme:dark}
 
 /* ------------------------------ base ------------------------------ */
 *{box-sizing:border-box}
@@ -257,7 +272,7 @@ kbd{
    underneath say what they change and why; nothing else may restate
    these five properties. */
 .sechead .count,.grouphead .gcount,.rail .rm,.row .side,.sig,.sig .dens,
-.surf,.kind,.pwa,.tag,.metadate,.tease-key,.spec .rule,.rail-app h3,
+.surf,.kind,.pwa,.tag,.metadate,.tease-key,.spec .rule,.spec .swipecue,.rail-app h3,
 .lead .demo b,.flagship .demo b,.facts dt,.facts b,.ft-cap > span,
 .docmast .kick,.cal .cw,.toc h2,.cmdk-list .cmdk-group,
 .docmeta .mchip,.pv,details.cal-q > summary::after,.sysitem .sys-m,
@@ -2268,6 +2283,11 @@ a.nref{position:relative;display:inline;padding:.75rem .45rem;margin:0 -.35rem 0
 .stmt-list > li.sr-sub{border-top:1px solid var(--edge);border-bottom:3px double var(--ink)}
 .stmt-list .sr-sub a{color:inherit;text-decoration:none}
 .stmt-list .spec,.stmt-list .specimen{margin-top:1rem}
+/* a lifted figure on a shelf is framed by its own border and padding; the
+   browser's default 40px either side of a figure cost each frame 80px, so at
+   desktop width three of the four scrolled by 22 to 44px. The specimen is a
+   div and never carried the margin. */
+.stmt-list .spec{margin-inline:0}
 /* Only the whole statement carries the per document figure, so only it takes
    the third column. The other shelves are excerpts of it and stay as they were. */
 .stmt-fig .srow{grid-template-columns:minmax(0,1fr) auto auto}
@@ -2492,6 +2512,39 @@ section.band.ground .pane{background:var(--panel-2);border-color:var(--rule-stro
   .figband .spec{padding-inline:.75rem}
 }
 .figband .spec figcaption{grid-template-columns:minmax(0,1fr)}
+/* A figure whose floor is wider than half the shell (the build decides, and
+   writes "wide" and the artboard as --art) cannot sit two-up without
+   scrolling, so it takes the band's whole width. At desktop width the frame
+   gets a column capped at the artboard and the caption becomes a rail beside
+   it; the frame's column is sized first, so the rail takes what is left and
+   the figure shows whole. Figures that fit two-up keep the two-up layout. */
+.figband .spec.wide{grid-column:1/-1}
+/* a figure in the band is a grid item framed by its own border and padding;
+   the browser's default 40px either side of a figure was taking 80px from
+   every frame at every width, and at 1280 that was the difference between
+   the figure whole and the figure scrolling */
+.figband .spec{margin-inline:0}
+@media (min-width:64rem){
+  /* the second row holds the cue and takes no height of its own: with two
+     auto rows the browser sized the spanning caption at its narrowest and
+     left a band of empty paper under the figure */
+  .figband .spec.wide{display:grid;grid-template-columns:minmax(0,var(--art,100%)) minmax(13rem,1fr);
+    grid-template-rows:auto 1fr;column-gap:clamp(1.2rem,2.4vw,2rem);align-items:start}
+  .figband .spec.wide > .frame{grid-column:1;grid-row:1}
+  .figband .spec.wide > .swipecue{grid-column:1;grid-row:2}
+  .figband .spec.wide > figcaption{grid-column:2;grid-row:1 / span 2;padding-top:1.1rem;max-width:18rem}
+}
+/* Anything that still scrolls sideways carries a thin scrollbar in the
+   face's own colours: the thumb is a control, so it takes the control
+   border, on the raised surface. */
+.spec .frame,.specimen .fig,.slotscroll{scrollbar-width:thin;scrollbar-color:var(--edge) var(--panel)}
+/* The one-line cue under a frame that scrolls. site.js marks a frame that
+   overflows, on load and on resize, and only then is the cue shown; with no
+   script it shows wherever the band is one column, which is where the
+   frames scroll. The phone fade mask above is unchanged. */
+.spec .swipecue{display:none;margin:.5rem 0 0;color:var(--ink-3)}
+.spec .frame.scrolls + .swipecue{display:block}
+@media (max-width:63.99rem){html:not(.js) .spec .swipecue{display:block}}
 /* the tools as a ledger: one row each, the index, the title and its line,
    the origin and whether it installs; two columns at desktop width */
 .toolledger{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
@@ -3876,7 +3929,7 @@ html.selected-review .stack-end{
   color:var(--paper);
 }
 
-/* The one figure from paid work, where a recruiter reads first. */
+/* The resume and the hiring lenses share one evidence callout. */
 .rproof{
   display:grid;
   grid-template-columns:auto minmax(0,1fr);
@@ -4494,6 +4547,13 @@ html.selected-review .stack-end{
    Radio buttons, so it works with no script; the panel shown is CSS's
    choice, and nothing animates. */
 .lens{margin:1.3rem 0 0;padding:0;border:0;min-width:0;max-width:36rem}
+.lens-everything,.lens-kicker{display:none}
+.stage:has(#lens-all:checked) .lens-everything{display:block;max-width:36rem}
+.lens-everything .rproof{margin:0}
+.lens-panel .rproof{margin-top:.85rem;background:var(--paper)}
+.lens-everything .rproof + .rproof{margin-top:.85rem}
+.lens-kicker{margin:0;color:var(--ink-2);letter-spacing:var(--meta-track);
+  font:var(--meta-weight) var(--meta-size)/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .lens-lab{padding:0;margin:0 0 .5rem;font-size:var(--meta-size);letter-spacing:var(--meta-track);
   text-transform:uppercase;font-weight:var(--meta-weight);color:var(--ink-3)}
 .lens-opts{display:flex;flex-wrap:wrap;gap:.4rem}
@@ -4505,7 +4565,7 @@ html.selected-review .stack-end{
   border-radius:var(--radius);cursor:pointer}
 .lens-opt > input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .lens-opt > label{display:inline-flex;align-items:center;min-height:44px;padding:.45rem .85rem;
-  border:1px solid var(--rule-strong);border-radius:var(--radius);background:var(--panel);
+  border:1px solid var(--edge);border-radius:var(--radius);background:var(--panel);
   color:var(--ink-2);font-size:.88rem;font-weight:620;line-height:1.2;
   user-select:none;-webkit-user-select:none}
 .lens-opt:hover > label{border-color:var(--ink-2);color:var(--ink)}
@@ -4530,3 +4590,120 @@ html.selected-review .stack-end{
 .lens-more{margin:.45rem 0 0;font-size:.8rem;color:var(--ink-3)}
 @media (max-width:560px){.lens-cols{grid-template-columns:minmax(0,1fr)}}
 @media print{.lens{display:none}}
+
+/* ---- the first door, the hire brief, and the matrix key ---------------
+   The first door is the one a hiring reader came for, so it is the row's
+   primary control: ink fill, paper text, a second line in the meta register.
+   Paper on ink is the body text's own pair turned over, 18.4:1 in the light
+   face, and the focus ring stays the site's accent ring outside the fill. The
+   other two doors keep the row's style. */
+.startlinks a.primary,
+.descent .startlinks a.primary,
+.descent .startlinks a.primary:hover,
+.descent .startlinks a.primary:focus-visible{
+  background:var(--ink);
+  color:var(--paper);
+  border-radius:var(--radius);
+  box-shadow:none;
+  align-content:start;
+}
+.startlinks a.primary::before,
+.descent .startlinks a.primary::before,
+.startlinks a.primary > span[aria-hidden="true"]{color:var(--paper)}
+.startlinks a.primary .door-t{grid-column:2}
+.startlinks a.primary .door-meta{
+  grid-column:2;
+  display:block;
+  color:var(--paper);
+  font:var(--meta-weight) .62rem/1.35 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  letter-spacing:var(--meta-track);
+  text-transform:uppercase;
+}
+.startlinks a.primary:hover .door-t,
+.startlinks a.primary:focus-visible .door-t{text-decoration:underline;text-underline-offset:.22em}
+@media screen and (max-width:44rem){
+  /* the first door takes the whole row, so its second line is read rather
+     than broken into a third of a phone's width; the other two share the next */
+  .descent .startlinks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .descent .startlinks a.primary{grid-column:1 / -1;grid-template-columns:auto minmax(0,1fr);
+    min-height:0;padding-bottom:.7rem}
+  .descent .startlinks a.primary ~ a{border-top:1px solid var(--rule)}
+  .descent .startlinks a.primary + a{border-left:0}
+}
+
+/* The brief at the top of selected work, in the resume's grammar: who, the
+   programme, the co-op term, the resume's one figure, and the two ways on.
+   One per lens is written; only the chosen one shows. */
+.hirebriefs{margin:0 0 clamp(1.4rem,3vw,2.2rem)}
+.hirebrief{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;
+  grid-template-areas:"who proof acts" "role proof acts";
+  gap:.85rem clamp(1.2rem,3vw,2.4rem);
+  align-items:start;
+  padding-top:.75rem;
+  border-top:2px solid var(--ink);
+}
+.hb-who{grid-area:who;min-width:0}
+.hb-role{grid-area:role;min-width:0}
+.hirebrief .rproof{grid-area:proof;margin:0}
+.hb-acts{grid-area:acts;display:flex;flex-direction:column;gap:.5rem;margin:0}
+.hb-label{
+  margin:0;
+  color:var(--accent);
+  font:560 .72rem/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.hb-name{margin:.4rem 0 0;color:var(--ink);font-size:clamp(1.35rem,2.4vw,1.75rem);
+  font-weight:680;line-height:1.1;letter-spacing:-.02em}
+.hb-prog{margin:.4rem 0 0;color:var(--ink-2);font-size:.88rem;line-height:1.45}
+.hb-prog span{display:block;color:var(--ink-3)}
+.hb-avail{margin:.45rem 0 0;color:var(--ink);font-size:.88rem;line-height:1.45}
+.hb-avail b,.hb-first b{
+  display:block;
+  color:var(--ink-3);
+  font:var(--meta-weight) var(--meta-size)/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  letter-spacing:var(--meta-track);
+  text-transform:uppercase;
+}
+.hb-line{margin:0;color:var(--ink-2);font-size:.88rem;line-height:1.5}
+.hb-first{margin:.45rem 0 0;font-size:.88rem;line-height:1.45}
+.hb-first a{color:var(--ink);font-weight:640;border-bottom:1px solid var(--rule-strong)}
+.hb-first a:hover,.hb-first a:focus-visible{color:var(--accent);border-bottom-color:var(--accent)}
+@media (max-width:60rem){
+  .hirebrief{
+    grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);
+    grid-template-areas:"who proof" "role proof" "acts acts";
+  }
+  .hb-acts{flex-direction:row;flex-wrap:wrap}
+}
+@media (max-width:640px){
+  .hirebrief{grid-template-columns:minmax(0,1fr);grid-template-areas:"who" "role" "proof" "acts"}
+  .hb-acts .handoff-go{flex:1 1 auto;justify-content:space-between}
+}
+@media print{.hb-acts{display:none}}
+
+/* The key under the matrix: the column numbers spelled out, from the same
+   list the column heads' titles are written from, at every width. */
+.slotnames{
+  list-style:none;
+  margin:.55rem 0 0;
+  padding:.5rem 0 0;
+  border-top:1px solid var(--rule);
+  font-size:.7rem;
+  line-height:1.55;
+  color:var(--ink-2);
+}
+.slotnames li{display:inline-block;max-width:100%}
+.slotnames li:not(:last-child)::after{content:"\00B7";margin:0 .45em;color:var(--ink-3)}
+.slotnames .num{color:var(--ink-3);font-variant-numeric:tabular-nums}
+
+/* On a touch screen the marks are larger, and an open slot carries a
+   diagonal stroke, so "not carried" does not rest on a dash pattern alone. */
+@media (pointer:coarse){
+  .slots .sk{width:14px;height:14px}
+  .sk-gap .sk{
+    background:linear-gradient(to top right,transparent calc(50% - .75px),var(--ink-3) calc(50% - .75px) calc(50% + .75px),transparent calc(50% + .75px));
+  }
+}
