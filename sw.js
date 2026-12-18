@@ -26,8 +26,8 @@
 // so that a publish which only changes what is cached does not read as a
 // change to how it caches; fold either digest into an expression and every
 // build looks like new behaviour, which never settles.
-const VERSION  = "1d9e95b09e0a";
-const PAGES    = "f6f09db86333";
+const VERSION  = "a45423d176bc";
+const PAGES    = "69b2d74bdea0";
 const SCOPE    = new URL(self.registration.scope).pathname;
 const NS       = "site[" + SCOPE + "]";
 const CORE     = NS + "core-" + VERSION;

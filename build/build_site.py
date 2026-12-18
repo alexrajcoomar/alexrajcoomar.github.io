@@ -6,6 +6,8 @@ This script never touches a piece's own HTML except to give it a way back
 into the site, and it never touches the stylesheet. Run by the GitHub
 Action on every push, so the site relists itself.
 """
+from html.parser import HTMLParser
+
 import datetime, hashlib, html, json, math, os, re, shutil, struct, subprocess, sys, tempfile
 
 ROOT    = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -300,6 +302,28 @@ def stamp_assets(generated):
             ASSET_V[name] = _digest(open(path, encoding="utf-8",
                                          errors="ignore").read())
 
+def hire_control():
+    term = f' <span>{esc(COOP_TERM)}</span>' if COOP_TERM else ""
+    return f'<a class="hire" href="resume.html">Resume{term}</a>'
+
+
+def hire_email(named=False):
+    if not EMAIL:
+        return ""
+    label = "Email " + SHORT.split()[0] if named else "Email"
+    return f'<a href="mailto:{esc(EMAIL)}">{esc(label)}</a>'
+
+
+def hire_footer():
+    available = f'<strong>Available for co-op {esc(COOP_TERM)}</strong>' if COOP_TERM else ""
+    roles = "".join(f'<a href="/?lens={esc(r["id"])}">{esc(r["label"])}</a>' for r in LENSES)
+    return f"""<div class="hire-row">
+    {available}
+    <a href="resume.html">Resume</a>{hire_email()}
+    <nav aria-label="Work by role">{roles}</nav>
+  </div>"""
+
+
 def head(title, desc, page, extra="", cls=""):
     CUR = ' aria-current="page"'
     nav = "\n      ".join(
@@ -347,7 +371,7 @@ document.documentElement.className+=' js';}})();
 <!-- A control that can do nothing is worse than no control: with scripts
      off, the script-driven surfaces hide rather than sit dead. Everything
      they reach remains reachable as plain links and server-rendered lists. -->
-<noscript><style>.hbtns,#keysbtn,.tools-bar,#corpusread,#atlasmini,.jsonly,.offline-controls{{display:none !important}}</style></noscript>{extra}
+<noscript><style>.hbtns .searchbtn,.hbtns .themesel,#keysbtn,.tools-bar,#corpusread,#atlasmini,.jsonly,.offline-controls{{display:none !important}}</style></noscript>{extra}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -358,6 +382,7 @@ document.documentElement.className+=' js';}})();
       {nav}
     </nav>
     <div class="hbtns">
+      {hire_control()}
       <button class="iconbtn searchbtn" type="button" id="searchbtn" aria-label="Search all work">
         <span aria-hidden="true">&#9906;</span><span class="lbl">Search</span> <kbd>/</kbd>
       </button>
@@ -395,6 +420,7 @@ def _defs_json():
 def foot():
     return f"""</main>
 <footer class="site">
+  {hire_footer()}
   <div class="cols">
     <div>
       <h2>{esc(SHORT)}</h2>
@@ -1113,7 +1139,7 @@ def slot_grid(feats):
             for p in feats}
     # one list for the column heads and the key printed under the matrix, so
     # the number a reader sees over a column and the name the key gives it
-    # cannot disagree; check 43 reads both back off the page
+    # cannot disagree; check 44 reads both back off the page
     names = [(i, p["t"]) for i, p in enumerate(feats, 1)]
     heads = "".join(
         f'<th scope="col"><abbr title="{esc(t)}">{i:02d}</abbr></th>'
@@ -1317,7 +1343,7 @@ def hire_brief():
 def lens_review_order():
     """The optional order a lens gives the review cards: content/pieces.json
     lenses.roles[].review_order, empty by default. Only slugs the review map
-    places are kept, and only roles that name one; check 43 reports a slug
+    places are kept, and only roles that name one; check 44 reports a slug
     the map does not place. Empty everywhere, it renders nothing."""
     placed = {p["slug"] for side in ("primary", "supporting") for _i, _d, p in review_cards(side)}
     out = {}
@@ -3566,7 +3592,15 @@ MOBILE_FIT_ART = """
 </style>
 """
 
+def narrow_fit(rules):
+    return f'\n<style id="__mobile_fit">@media screen and (max-width:48rem){{{rules}}}</style>'
+
+
 OVERFLOWING = {
+    "afm241-cheat-sheet.html": narrow_fit(".numbers,.stages{grid-template-columns:repeat(2,minmax(0,1fr));overflow-wrap:anywhere}"),
+    "brittle-network.html": narrow_fit(".gantt{max-width:100%;overflow-x:auto}"),
+    "ifrs15-judgment-trainer.html": narrow_fit(".tabs{flex-wrap:wrap}"),
+    "predictive-history.html": narrow_fit(".paths{flex-wrap:wrap}"),
     "afm274-capital-structure.html": MOBILE_FIT_FULL,
     "afm291-field-manual.html": MOBILE_FIT_FULL,
     "afm291-journal-entries.html": MOBILE_FIT_FULL,
@@ -3583,10 +3617,15 @@ def fit_mobile(path, css):
     text = open(path, encoding="utf-8", errors="ignore").read()
     before = text
     text = re.sub(r'\s*<style id="__mobile_fit">.*?</style>', "", text, flags=re.S)
-    i = text.lower().rfind("</head>")
+    # normalise_head replaces metadata up to the next newline. Keep the
+    # stylesheet before that block, including on its first insertion.
+    i = text.find(_HEAD_START)
+    if i < 0:
+        i = text.lower().rfind("</head>")
     if i == -1:
         return
-    text = text[:i] + css + text[i:]
+    # Match the leading whitespace consumed when replacing the block.
+    text = text[:i].rstrip() + css + text[i:]
     if text != before:
         open(path, "w", encoding="utf-8").write(text)
 
@@ -3656,7 +3695,7 @@ __DOSSIER_CSS__
 <nav id="__rb" aria-label="Portfolio">
   <a class="__rb-home" href="index.html">__MARK__Alex Rajcoomar <i>portfolio</i></a>
   <span class="__rb-row dossier" data-dossier="__DOSSIER__">__ROW__</span>
-  <span class="__rb-right"><a href="__UP__">__UPNAME__</a><a href="atlas.html">Atlas</a><a href="library.html">All work</a></span>
+  <span class="__rb-right"><a href="resume.html">Resume</a>__EMAIL__<a href="__UP__">__UPNAME__</a><a href="atlas.html">Atlas</a><a href="library.html">All work</a></span>
   __FROM__
 </nav>
 <script>
@@ -3686,6 +3725,10 @@ __DOSSIER_CSS__
 <!--/__rb-->
 """
 
+TOOL_PILLS = """<div id="__rb-pill" class="__rb-pair">
+<a href="__UP__">&#8592; __UPNAME__</a><a href="resume.html">__NAME__ · Resume</a>
+</div>"""
+
 RETURN_PILL = """
 <!--__rbp-->
 <!-- The pill styles itself: this block used to live only with the top bar,
@@ -3713,8 +3756,24 @@ RETURN_PILL = """
 :root[data-theme="dark"] #__rb-pill:hover{background:#fff;color:#000}
 @media (prefers-reduced-motion:reduce){#__rb-pill{transition:none}}
 @media print{#__rb-pill{display:none !important}}
-/* a tool carries no bar, so what it was built from stands at the foot of the document */
-#__rb-from{margin:1.25rem 1rem;font:400 13px/1.45 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#66635a;max-width:70ch}
+#__rb-pill.__rb-pair{
+  max-width:calc(100% - 28px);padding:0;border:0;background:none;
+  box-shadow:none;border-radius:0;backdrop-filter:none;gap:6px;
+}
+#__rb-pill.__rb-pair a{
+  display:block;min-width:0;box-sizing:border-box;padding:10px 8px;
+  font:inherit;line-height:1.25;text-align:center;overflow-wrap:anywhere;
+  background:#16150f;color:#faf9f6;border:1px solid #8a847c;border-radius:0;text-decoration:none
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
+}
+:root[data-theme="dark"] #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
+#__rb-pill.__rb-pair a:hover{ text-decoration:underline }
+#__rb-pill.__rb-pair a:focus-visible,#__rb a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
+/* A tool keeps its original provenance line in the end card. */
+#__rb-from{margin:0;font:400 13px/1.45 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#66635a;max-width:70ch}
 #__rb-from b{font-weight:600;color:#55524a}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) #__rb-from{color:#8f929a}
@@ -3727,8 +3786,7 @@ RETURN_PILL = """
      back from a tool page vanished. The pill needs its script for the
      scroll threshold, not for existing. -->
 <noscript><style>#__rb-pill{opacity:1 !important;transform:none !important;pointer-events:auto !important}</style></noscript>
-<a id="__rb-pill" href="__UP__">&#8592; __UPNAME__</a>
-__FROM__
+__PILLS__
 <script>
 (function(){
   var p=document.getElementById('__rb-pill'); if(!p) return;
@@ -3773,7 +3831,9 @@ __FROM__
 # cleaned against all of them before a fresh bar goes in, so running the
 # build twice leaves the page exactly as running it once did. Without this
 # the injections stacked: the second run left a stray half-bar behind.
+_HIRE_BLOCK = r"<!--__hire-->.*?<!--/__hire-->"
 _SENTINEL = [
+    _HIRE_BLOCK,
     r"\n?<!--__rb-->.*?<!--/__rb-->\n?",
     r"\n?<!--__rbp-->.*?<!--/__rbp-->\n?",
 ]
@@ -3945,6 +4005,75 @@ def own_long(path, p):
     return long_
 
 
+# Standalone documents do not necessarily load site.css. Keep their contact
+# panel self-contained, using the same paper, text and link pairs as the bar.
+HIRE_STYLE = """
+<style>
+#__rb-hire{
+  display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;
+  padding:1.25rem clamp(1rem,4vw,2rem);margin:1.5rem auto 0;
+  border-block:1px solid #ddd9cf;background:#faf9f6;color:#16150f;
+  font:500 15px/1.5 InterVar,system-ui,sans-serif;letter-spacing:normal;
+  text-align:left;text-transform:none;white-space:normal;overflow-wrap:anywhere
+}
+#__rb-hire > div{max-width:70ch;margin:auto}
+#__rb-hire .hire-links{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-block:.65rem}
+#__rb-hire a{color:#14509b;font:inherit;text-decoration:underline;text-underline-offset:.2em}
+#__rb-hire a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#__rb-hire .hire-source{font-size:13px;font-weight:400}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #__rb-hire{background:#0d0e11;color:#f3f3f0;border-color:#26282d}
+  :root:not([data-theme="light"]) #__rb-hire a{color:#8fb6ee}
+}
+:root[data-theme="dark"] #__rb-hire{background:#0d0e11;color:#f3f3f0;border-color:#26282d}
+:root[data-theme="dark"] #__rb-hire a{color:#8fb6ee}
+</style>
+"""
+
+
+def hire_end(p):
+    if not p or (p["surface"] != "independent" and p["k"] != "Tool"):
+        return ""
+    degree = next((e["credential"] for e in RESUME_D.get("education", []) if e.get("credential")), "")
+    intro = esc(SHORT) + (", " + esc(degree) if degree else "") + "."
+    if COOP_TERM:
+        intro += f" Available for co-op {esc(COOP_TERM)}."
+    role = next((r for r in LENSES if p["slug"] in r.get("pieces", [])), None)
+    more = f'<a href="/?lens={esc(role["id"])}">More {esc(role["label"])} work</a>' if role else ""
+    source = ""
+    if (p.get("built_from") or "").strip():
+        source_id = ' id="__rb-from"' if p["k"] == "Tool" else ""
+        source = f'<div class="hire-source"{source_id}>{from_line(p)}</div>'
+    return f"""{HIRE_STYLE}<nav id="__rb-hire" aria-label="Contact {esc(SHORT)}">
+  <div>{intro}
+    <div class="hire-links"><a href="resume.html">Resume</a>{hire_email()}{more}</div>
+    {source}
+  </div>
+</nav>"""
+
+
+def inject_hire(text, p):
+    # Converted documents keep their original header. Insert only the
+    # control, with no whitespace outside the markers in the authored bytes.
+    buttons = '<div class="hbtns">'
+    if buttons in text:
+        text = text.replace(buttons, buttons + "<!--__hire-->" + hire_control() + "<!--/__hire-->", 1)
+    # Some tools carry the shared footer without a conversion note, so
+    # own_tail() does not rebuild it. Preserve the rest of that footer.
+    footer = '<footer class="site">'
+    if footer in text and 'class="hire-row"' not in text:
+        text = text.replace(footer, footer + "<!--__hire-->" + hire_footer() + "<!--/__hire-->", 1)
+    card = hire_end(p)
+    if card:
+        # Stay outside the converted footer's owned block.
+        foot = re.search(r'<!--__foot-->|<footer\b', text, re.I)
+        i = foot.start() if foot else text.lower().rfind("</body>")
+        if i < 0:
+            i = len(text)
+        text = text[:i] + "<!--__hire-->" + card + "<!--/__hire-->" + text[i:]
+    return text
+
+
 def add_return(path, up="index.html", upname="Home", bar=True, p=None):
     """Give a standalone piece a way back into the site. Any earlier injection
     is stripped first, so a page never ends up carrying two."""
@@ -3953,18 +4082,23 @@ def add_return(path, up="index.html", upname="Home", bar=True, p=None):
     except Exception:
         return
     before = text
-    text = strip_injected(text)
+    text = inject_hire(strip_injected(text), p)
+    # Transcript appendices get the return bar but have no piece metadata
+    # pass. Give them the shared icon so Chromium never asks for favicon.ico.
+    if p is None and not re.search(r'<link\b[^>]*\brel=["\']icon["\']', text, re.I):
+        icon = f'<!--__hire--><link rel="icon" href="{FAVICON}"><!--/__hire-->'
+        text = text.replace("</head>", icon + "</head>", 1)
 
-    pill = RETURN_PILL.replace("__UP__", up).replace("__UPNAME__", upname)
-    # the bar carries the built_from line where there is a bar; a tool, which
-    # carries the pill alone, carries the line at the foot of its document
-    pill = pill.replace("__FROM__", "" if bar else piece_from(p).replace('class="__rb-from"', 'id="__rb-from"').replace("<span", "<p").replace("</span>", "</p>"))
+    links = '<a id="__rb-pill" href="__UP__">&#8592; __UPNAME__</a>' if bar else TOOL_PILLS
+    pill = (RETURN_PILL.replace("__PILLS__", links).replace("__NAME__", esc(SHORT))
+            .replace("__UP__", up).replace("__UPNAME__", upname))
     if bar:
         top = (RETURN_BAR.replace("__MARKPX__", str(marks_mod.VARIANTS["bar"]["px"]))
                .replace("__MARK__", marks_mod.svg("bar", cls="__mark mk-bar"))
                .replace("__UP__", up).replace("__UPNAME__", upname)
                .replace("__DOSSIER__", esc(p["slug"]) if p else "")
                .replace("__DOSSIER_CSS__", dossier_chrome_css())
+               .replace("__EMAIL__", hire_email(named=True))
                .replace("__ROW__", piece_row(p)).replace("__FROM__", piece_from(p)))
         if not p:
             top = top.replace('  <span class="__rb-row dossier" data-dossier=""></span>\n', "")
@@ -4541,6 +4675,10 @@ def add_returns_everywhere():
         longs += own_long(path, by_url.get(f))
         if 'class="docbar"' in open(path, encoding="utf-8", errors="ignore").read():
             own_from(path, by_url.get(f))
+            original = open(path, encoding="utf-8").read()
+            updated = inject_hire(re.sub(_HIRE_BLOCK, "", original, flags=re.S), by_url.get(f))
+            if updated != original:
+                open(path, "w", encoding="utf-8").write(updated)
             continue                      # converted notes already carry full navigation
         up, upname = where.get(f, ("index.html", "Home"))
         add_return(path, up, upname, bar=f not in tools, p=by_url.get(f))
@@ -5553,6 +5691,15 @@ def _p(cid, msg):
     return "check %s: %s" % (cid, msg)
 
 
+class ResumeLinks(HTMLParser):
+    """Count real links, ignoring commented markup and JavaScript strings."""
+    found = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a" and re.fullmatch(r"/?resume\.html(?:[?#].*)?", dict(attrs).get("href") or ""):
+            self.found = True
+
+
 def check_site():
     problems, files = [], set(os.listdir(OUT))
     # every check tallies what it looked at, so the register on the colophon
@@ -5622,6 +5769,18 @@ def check_site():
                 tl["n"] += 1
                 if u not in files:
                     problems.append(_p("3", f"{f}: links to {u}, which does not exist"))
+
+        # 43. The shell, converted documents and standalone pieces (including
+        # transcripts) must offer a route even when scripts are disabled.
+        if f not in PROTECTED and f != "reader.html":
+            look("43", f)
+            routes = T.setdefault("hire", {"pages": 0, "missing": 0})
+            routes["pages"] += 1
+            links = ResumeLinks()
+            links.feed(prose)
+            if not links.found:
+                routes["missing"] += 1
+                problems.append(_p("43", f"{f}: no link to resume.html"))
 
     # 4. every manifest icon resolves
     for f in sorted(os.listdir(OUT)):
@@ -8115,75 +8274,91 @@ def check_site():
             problems.append(_p("42", "%s: carries %d tabs for %d section heads; a tab stands for nothing"
                                      % (f, len(tabs42), len(heads42))))
 
-    # 43. the hire brief and the matrix key on selected.html, read back off
+    # 44. the hire brief and the matrix key on selected.html, read back off
     # the page as written. One brief per lens and one for Everything, the
     # Everything brief the only one shown with scripts off; every brief
     # carries the resume's own proof callout, byte for byte as the resolver
-    # the resume uses writes it, the co-op term the site records and the
-    # programme content/resume.json declares. Under the matrix, the key names
+    # the resume uses writes it, the co-op term the site records, the
+    # programme content/resume.json declares, and the address resume.html
+    # shows. Under the matrix, the key names
     # the columns in the order and with the numbers the column heads carry,
     # and with the names the heads' titles give them. A lens's optional
     # review order names only pieces the review map places, once each.
-    t43 = T["brief"] = {"briefs": 0, "lenses": 0, "shown": 0, "proofs": 0,
+    t44 = T["brief"] = {"briefs": 0, "lenses": 0, "shown": 0, "proofs": 0, "mail": 0,
                         "columns": 0, "keyed": 0, "ordered": 0, "wrong": 0}
-    look("43", "selected.html")
+    look("44", "selected.html")
     try:
-        sel43 = open(os.path.join(OUT, "selected.html"), encoding="utf-8").read()
+        sel44 = open(os.path.join(OUT, "selected.html"), encoding="utf-8").read()
     except OSError:
-        sel43 = ""
-    want43 = ["all"] + [r["id"] for r in LENSES]
-    t43["lenses"] = len(want43)
-    found43 = re.findall(r'<section class="hirebrief" data-lens="([^"]*)" aria-label="Hire brief"( hidden)?>(.*?)</section>',
-                         sel43, re.S)
-    t43["briefs"] = len(found43)
-    if [b[0] for b in found43] != want43:
-        t43["wrong"] += 1
-        problems.append(_p("43", "selected.html: carries hire briefs for %s, and the lenses are %s"
-                                 % (", ".join(b[0] for b in found43) or "nothing", ", ".join(want43))))
-    shown43 = [b[0] for b in found43 if not b[1]]
-    t43["shown"] = len(shown43)
-    if shown43 != ["all"]:
-        t43["wrong"] += 1
-        problems.append(_p("43", "selected.html: with scripts off the page shows the %s brief, not Everything alone"
-                                 % (", ".join(shown43) or "no")))
-    proof43 = proof_callout()
-    ed43 = (RESUME_D.get("education") or [{}])[0]
-    cred43 = esc((ed43.get("credential") or "").strip())
-    for rid43, _h43, body43 in found43:
-        if proof43:
-            if proof43 in body43:
-                t43["proofs"] += 1
+        sel44 = ""
+    want44 = ["all"] + [r["id"] for r in LENSES]
+    t44["lenses"] = len(want44)
+    found44 = re.findall(r'<section class="hirebrief" data-lens="([^"]*)" aria-label="Hire brief"( hidden)?>(.*?)</section>',
+                         sel44, re.S)
+    t44["briefs"] = len(found44)
+    if [b[0] for b in found44] != want44:
+        t44["wrong"] += 1
+        problems.append(_p("44", "selected.html: carries hire briefs for %s, and the lenses are %s"
+                                 % (", ".join(b[0] for b in found44) or "nothing", ", ".join(want44))))
+    shown44 = [b[0] for b in found44 if not b[1]]
+    t44["shown"] = len(shown44)
+    if shown44 != ["all"]:
+        t44["wrong"] += 1
+        problems.append(_p("44", "selected.html: with scripts off the page shows the %s brief, not Everything alone"
+                                 % (", ".join(shown44) or "no")))
+    proof44 = proof_callout()
+    try:
+        res_mail44 = set(re.findall(r'href="mailto:([^"]*)"',
+                                    open(os.path.join(OUT, "resume.html"), encoding="utf-8").read()))
+    except OSError:
+        res_mail44 = set()
+    ed44 = (RESUME_D.get("education") or [{}])[0]
+    cred44 = esc((ed44.get("credential") or "").strip())
+    for rid44, _h44, body44 in found44:
+        if proof44:
+            if proof44 in body44:
+                t44["proofs"] += 1
             else:
-                t43["wrong"] += 1
-                problems.append(_p("43", "selected.html: the %s brief does not carry the resume's proof callout "
-                                         "as content/resume.json declares it" % rid43))
-        if COOP_TERM and esc(COOP_TERM) not in body43:
-            t43["wrong"] += 1
-            problems.append(_p("43", "selected.html: the %s brief does not state the co-op term the site records" % rid43))
-        if cred43 and cred43 not in body43:
-            t43["wrong"] += 1
-            problems.append(_p("43", "selected.html: the %s brief does not state the programme content/resume.json declares" % rid43))
-    heads43 = re.findall(r'<th scope="col"><abbr title="([^"]*)">(\d+)</abbr></th>', sel43)
-    key43 = re.search(r'<ol class="slotnames"[^>]*>(.*?)</ol>', sel43, re.S)
-    keyed43 = re.findall(r'<li><span class="num tnum">(\d+)</span> ([^<]*)</li>', key43.group(1)) if key43 else []
-    t43["columns"], t43["keyed"] = len(heads43), len(keyed43)
-    if [(n, t) for t, n in heads43] != keyed43 or not heads43:
-        t43["wrong"] += 1
-        problems.append(_p("43", "selected.html: the key under the matrix names %d columns, and the matrix "
-                                 "heads %d; a number or a name disagrees" % (len(keyed43), len(heads43))))
-    placed43 = {q["slug"] for side in ("primary", "supporting") for _i, _d, q in review_cards(side)}
-    for r43 in LENSES:
-        seen43 = set()
-        for s43 in (r43.get("review_order") or []):
-            t43["ordered"] += 1
-            if s43 not in placed43:
-                t43["wrong"] += 1
-                problems.append(_p("43", "content/pieces.json: the %s lens orders %s, which the review map does not place"
-                                         % (r43["id"], s43)))
-            elif s43 in seen43:
-                t43["wrong"] += 1
-                problems.append(_p("43", "content/pieces.json: the %s lens orders %s twice" % (r43["id"], s43)))
-            seen43.add(s43)
+                t44["wrong"] += 1
+                problems.append(_p("44", "selected.html: the %s brief does not carry the resume's proof callout "
+                                         "as content/resume.json declares it" % rid44))
+        if COOP_TERM and esc(COOP_TERM) not in body44:
+            t44["wrong"] += 1
+            problems.append(_p("44", "selected.html: the %s brief does not state the co-op term the site records" % rid44))
+        # the brief's address is the one the resume page shows, read off
+        # that page as written rather than from the field both are built from
+        mail44 = re.findall(r'href="mailto:([^"]*)"', body44)
+        if EMAIL and (not mail44 or set(mail44) != res_mail44):
+            t44["wrong"] += 1
+            problems.append(_p("44", "selected.html: the %s brief writes to %s, and resume.html shows %s"
+                                     % (rid44, ", ".join(sorted(set(mail44))) or "no address",
+                                        ", ".join(sorted(res_mail44)) or "no address")))
+        elif mail44:
+            t44["mail"] += 1
+        if cred44 and cred44 not in body44:
+            t44["wrong"] += 1
+            problems.append(_p("44", "selected.html: the %s brief does not state the programme content/resume.json declares" % rid44))
+    heads44 = re.findall(r'<th scope="col"><abbr title="([^"]*)">(\d+)</abbr></th>', sel44)
+    key44 = re.search(r'<ol class="slotnames"[^>]*>(.*?)</ol>', sel44, re.S)
+    keyed44 = re.findall(r'<li><span class="num tnum">(\d+)</span> ([^<]*)</li>', key44.group(1)) if key44 else []
+    t44["columns"], t44["keyed"] = len(heads44), len(keyed44)
+    if [(n, t) for t, n in heads44] != keyed44 or not heads44:
+        t44["wrong"] += 1
+        problems.append(_p("44", "selected.html: the key under the matrix names %d columns, and the matrix "
+                                 "heads %d; a number or a name disagrees" % (len(keyed44), len(heads44))))
+    placed44 = {q["slug"] for side in ("primary", "supporting") for _i, _d, q in review_cards(side)}
+    for r44 in LENSES:
+        seen44 = set()
+        for s44 in (r44.get("review_order") or []):
+            t44["ordered"] += 1
+            if s44 not in placed44:
+                t44["wrong"] += 1
+                problems.append(_p("44", "content/pieces.json: the %s lens orders %s, which the review map does not place"
+                                         % (r44["id"], s44)))
+            elif s44 in seen44:
+                t44["wrong"] += 1
+                problems.append(_p("44", "content/pieces.json: the %s lens orders %s twice" % (r44["id"], s44)))
+            seen44.add(s44)
 
     # 33. the editor. admin.html is hand-maintained and the build never
     # writes it. Held here: the file is byte-identical to the bytes this run
@@ -8401,8 +8576,8 @@ _NUM = re.compile(r"(?<![\w.])(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+|\d{3,})(?![
 _SMALL = re.compile(r"(?<![\w.,])(\d{2})(?![\w.,%])")
 
 
-def _readable_text(path):
-    raw = open(path, encoding="utf-8", errors="ignore").read()
+def _readable_text(raw):
+    raw = re.sub(_HIRE_BLOCK, "", raw, flags=re.S)
     raw = re.sub(r"<(script|style|svg)\b[^>]*>.*?</\1>", " ", raw, flags=re.S | re.I)
     return html.unescape(re.sub(r"<[^>]+>", " ", raw))
 
@@ -8419,8 +8594,9 @@ def _piece_numbers(url):
     path = os.path.join(OUT, url)
     if not os.path.exists(path):
         return set()
-    text = _readable_text(path)
     raw = open(path, encoding="utf-8", errors="ignore").read()
+    # Contact details are not evidence for a number quoted from a piece.
+    text = _readable_text(raw)
     for sv in re.findall(r"<svg\b.*?</svg>", raw, flags=re.S | re.I):
         text += " " + " ".join(figure_numbers(sv))
     return {_num(x) for x in _NUM.findall(text)} | \
@@ -8704,7 +8880,9 @@ def main():
             open(path, "w", encoding="utf-8").write(text)
             changed.append(name)
 
-    for f, css in OVERFLOWING.items():
+    transcript_fit = {slug + ".html": narrow_fit(".claim-body-html{overflow-wrap:anywhere}")
+                      for slug in exceptions()["transcripts"]}
+    for f, css in {**OVERFLOWING, **transcript_fit}.items():
         path = os.path.join(OUT, f)
         if os.path.exists(path) and f not in PROTECTED:
             fit_mobile(path, css)
