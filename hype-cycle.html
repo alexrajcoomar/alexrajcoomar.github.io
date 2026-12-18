@@ -49,6 +49,10 @@ body{background:var(--page-ground)}
 :root:not([data-theme="light"]) .head{color:#2b2b2b}
 :root:not([data-theme="light"]) .head .s{color:#1c1827}
 :root:not([data-theme="light"]) .dia{background:#202035}
+:root:not([data-theme="light"]) .dia text:is([fill="#475569"],[fill="#64748b"]){fill:var(--mut)}
+:root:not([data-theme="light"]) .dia text:is([fill="#5b3fa8"],[fill="#7c3aed"]):not([text-anchor="middle"]){fill:var(--violet)}
+:root:not([data-theme="light"]) .dia text[fill="#0d9488"]{fill:var(--teal)}
+:root:not([data-theme="light"]) .dia text[fill="#dc2626"]{fill:var(--red)}
 :root:not([data-theme="light"]) th{color:#2b2b2b}
 :root:not([data-theme="light"]) .mem{color:#2b2b2b}
 :root:not([data-theme="light"]) .mem b{color:#615734}
@@ -82,6 +86,10 @@ body{background:var(--page-ground)}
 :root[data-theme="dark"] .head{color:#2b2b2b}
 :root[data-theme="dark"] .head .s{color:#1c1827}
 :root[data-theme="dark"] .dia{background:#202035}
+:root[data-theme="dark"] .dia text:is([fill="#475569"],[fill="#64748b"]){fill:var(--mut)}
+:root[data-theme="dark"] .dia text:is([fill="#5b3fa8"],[fill="#7c3aed"]):not([text-anchor="middle"]){fill:var(--violet)}
+:root[data-theme="dark"] .dia text[fill="#0d9488"]{fill:var(--teal)}
+:root[data-theme="dark"] .dia text[fill="#dc2626"]{fill:var(--red)}
 :root[data-theme="dark"] th{color:#2b2b2b}
 :root[data-theme="dark"] .mem{color:#2b2b2b}
 :root[data-theme="dark"] .mem b{color:#615734}
@@ -342,7 +350,7 @@ body{background:var(--page-ground)}
   <path d="M84,244 C148,244 198,58 226,48 C260,37 350,228 396,240 C450,254 502,176 534,154 C598,124 654,116 700,112" stroke="#5b3fa8" stroke-width="3" fill="none"/>
   <!-- beyond dashed tail -->
   <path d="M700,112 C710,150 712,200 706,250" stroke="#5b3fa8" stroke-width="2" stroke-dasharray="5,4" fill="none"/>
-  <text x="650" y="262" font-size="7.6" fill="#5b3fa8">Beyond → Swamp → Cliff</text>
+  <text x="688" y="256" text-anchor="end" font-size="7.6" fill="#5b3fa8">Beyond → Swamp → Cliff</text>
 
   <!-- trough divider -->
   <line x1="396" y1="56" x2="396" y2="276" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3"/>

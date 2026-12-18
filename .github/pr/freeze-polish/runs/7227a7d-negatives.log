@@ -1,0 +1,117 @@
+negatives: running 114 of 114 cases with 3 jobs (code 02b974ef7a41)
+  41     41-lineage-wrong-value       caught   59.1s  check 41: canadian-dcf-cca.html: drawn value or source path disagrees with the recorded difference
+  41     41-lineage-missing-ancestor  caught   59.7s  check 41: canadian-dcf-cca.html: a filed input has lost its provenance record
+  41     41-lineage-unrecorded-edge   caught   59.8s  check 41: canadian-dcf-cca.html: a lineage edge does not reach the ancestor and output it names
+  41     41-lineage-unmeasured-fill   caught   62.0s  check 41: canadian-dcf-cca.html: the lineage omits a required visible, measured mark style
+  40     40-dossier-invented-citation caught   62.1s  check 40: afm241-cheat-sheet.html: afm241-cheat-sheet has an incorrect or duplicate dossier-cites
+  40     40-dossier-unmeasured-text   caught   62.2s  check 40: site.css: unsupported dossier declaration color:var(--rule)
+  40     40-dossier-duplicate-status  caught   61.5s  check 40: afm241-cheat-sheet.html: afm241-cheat-sheet exceeds the dossier's flat, recorded field budget
+  40     40-dossier-uncopied-token    caught   61.3s  check 40: site.css: unsupported dossier declaration color:var(--ink)
+  40     40-dossier-faded-ink         caught   61.6s  check 40: site.css: unsupported dossier declaration opacity:.25
+  40     40-dossier-counted-as-prose  caught   60.8s  check 40: afm291-ch1-theory-and-analytics.html: converted header metadata lacks the existing chrome-count excl
+  2      2-other-host-named           caught   60.6s  check 2: 404.html: mentions someone-else.github.io, which is not this site
+  1      1-canonical-offsite          caught   61.1s  check 1: 404.html: canonical points off-site, https://elsewhere.invalid/404.html
+  3      3-dead-link                  caught   61.2s  check 3: positive-vs-normative.html: links to no-such-page.html, which does not exist
+  4      4-icon-missing               caught   60.7s  check 4: site.webmanifest: names icon site-192-gone.png, which does not exist
+  5      5-figure-scope-missing       caught   60.6s  check 5: index.html: shows figure fs-tv1, which has no colour scope in figures.css
+  6      6-second-h1                  caught   60.7s  check 6: afm291-ch1-theory-and-analytics.html: 2 top-level headings in a document body; all but the first are 
+  7      7-head-ended-early           caught   61.2s  check 7: 404.html: </div> inside <head> ends the head early; everything after it is parsed into the body
+  8      8-atlas-anchor-dead          caught   61.5s  check 8: atlas.html: 1 mark(s) point at anchors about.html does not carry, first is #author-gone
+  9      9-listed-file-missing        caught   60.6s  check 9: content/pieces.json: canadian-dcf-cca points at not-there.html, which does not exist
+  10     10-glyph-outside-subset      caught   61.0s  check 10: font subset: U+03A9 ('Ω') in 404.html renders in the fallback, not Inter; re-subset InterVariable-su
+  11     11-chrome-colour-unknown     caught   61.2s  check 11: injected chrome: #123456 is not a colour site.css knows; the chrome palette in build_site.py has dri
+  11a    11a-stray-mark               caught   60.0s  check 11a: atlas.html: 1825 marks and 1825 links read back, 1755 points placed
+  11a2   11a2-weight-inflated         caught   59.5s  check 11a2: atlas.html: mark weights add to 514,614, the corpus line says 514,544
+  12     12-corpus-line-off           caught   60.1s  check 12: origin totals: words add to 514544, the corpus line says 514545
+  13     13-typed-numeral             caught   59.9s  check 13: 404.html: prints 1,234, which the build did not compute and no piece states
+  14     14-false-superlative         caught   60.1s  check 14: content/pieces.json: heartbeat-budget calls itself the largest essay; the-trillion-dollar-vintage is
+  15     15-result-sentence-added     caught   60.2s  check 15: positive-vs-normative.html: numerals gained, not declared in the ledger: 12,344, 12,345
+  16     16-ledger-class-stale        caught   59.3s  check 16: content/ledger.json: flagged-in-hindsight is copy, the files say styling; run build/ledger.py
+  17     17-built-from-empty          caught   60.1s  check 17: content/pieces.json: flagged-in-hindsight has no built_from line
+  18     18-font-digest-wrong         caught   59.2s  check 18: fonts/manifest.json: fonts/bricolagegrotesque-afm291-journal-entries.woff2 does not match its record
+  19     19-heading-skips             caught   61.2s  check 19: 404.html: a heading skips from h2 to h4
+  20     20-skip-link-gone            caught   60.2s  check 20: 404.html: has no skip link to #main
+  21     21-figure-unnamed            caught   60.4s  check 21: index.html: a figure carries no accessible name
+  22     22-script-from-elsewhere     caught   61.5s  check 22: 404.html: loads https://cdn.elsewhere.invalid/x.js from another origin
+  23     23-dash-in-piece-prose       caught   60.5s  check 23: positive-vs-normative.html: carries 1 em dash(es) in its prose
+  23     23-dash-on-generated-page    caught   61.4s  check 23: 404.html: carries 1 em dash(es) in its prose
+  23     23-dash-in-script-text       caught   61.0s  check 23: positive-vs-normative.html: em dash in 1 script text segment(s)
+  23     23-dash-entity-in-piece      caught   61.7s  check 23: positive-vs-normative.html: carries 1 em dash(es) in its prose
+  24     24-idempotence-step-gone     caught   61.3s  check 24: .github/workflows/build.yml: the gate lacks, in order, idempotence
+  24     24-deploy-ungated            caught   61.8s  check 24: .github/workflows/build.yml: no deploy job needs the build job
+  26     26-number-without-record     caught   62.2s  check 26: 404.html: figures prints 220, which is no aggregate the build computes for that definition
+  25     25-american-spelling         caught   62.7s  check 25: 404.html: spells color the American way
+  27     27-channel-unnamed           caught   60.2s  check 27: index.html: site.js draws the channel 'halo', which the Atlas key does not name
+  28     28-marks-off-the-spiral      caught   61.2s  check 28: atlas.html: a mark of five-shall-paragraphs lies 0.33 rad from its centre, outside its disc of 0.31
+  28     28-placed-by-lattice         caught   61.6s  check 28: atlas.html: afm291 is course work and its disc crosses out of its zone
+  28     28-discs-left-overlapping    caught   58.0s  check 28: atlas.html: afm241-cheat-sheet is course work and its disc crosses out of its zone
+  29     29-stale-drawn-as-held       caught   61.5s  check 29: controls.html: 404.html under E shows '#', the record says '?'
+  28     28-discs-drawn-too-large     caught   62.2s  check 28: atlas.html: the discs of afm241-cheat-sheet and afm291-workbook overlap
+  30     30-colour-unnamed            caught   61.6s  check 30: index.html: fs-wlc draws with --outside, which carries no declared meaning
+  31     31-numbers-not-restated      caught   57.1s  check 31: index.html: a figure draws 0.24, 0.8, 190, 5.6, 7.5, which the page's text does not restate
+  32     32-author-unplaced           caught   61.0s  check 32: atlas.html: the author is not one entry of the register (0 regions, 0 marks)
+  32     32-author-card-inflated      caught   59.9s  check 32: atlas.html: the author's card reads '2B, Accounting and Financial Management, Analytics stream · co-
+  33     33-asset-missing             caught   61.0s  check 33: admin.html: reads --accent, which no stylesheet it loads defines
+  33     33-editor-overwritten        caught   60.6s  check 33: admin.html: carries no noindex
+  33     33-token-undefined           caught   61.0s  check 33: admin.html: reads --edge-2, which no stylesheet it loads defines
+  33     33-id-missing                caught   60.3s  check 33: admin.html: its script asks for #save-setup, which its markup does not carry
+  33     33-script-broken             caught   59.8s  check 33: admin.html: script block 2 does not parse: SyntaxError: Unexpected identifier 'is'
+  33     33-worker-stores-the-editor  caught   60.3s  check 33: sw.js: the worker the build writes does not name admin.html among the files it never stores
+  33     33-truncated                 caught   60.1s  check 33: admin.html: is not a whole document; it must open with the doctype and close with </html>
+  34     34-mark-element-invented     caught   59.3s  check 34: 404.html: the brand mark drawn is not the geometry content/marks holds
+  34     34-mark-stroke-unscaled      caught   60.0s  check 34: the favicon mark's thinnest stroke draws 0.375 device pixels at 16px, under the one pixel an edge ne
+  34     34-mark-source-missing       caught   58.8s  check 34: content/marks/02_forensic_audit_delta.svg: missing, so the controls mark cannot be drawn
+  34     34-inspection-unscaled       caught   59.8s  check 34: the brand inspected mark's thinnest stroke draws 0.619 device pixels at 24px, under the one pixel an
+  35     35-glyph-element-invented    caught   59.3s  check 35: colophon.html: the gl-evidence drawn is not the geometry content/marks holds
+  35     35-glyph-drawn-too-small     caught   60.2s  check 35: the evidence glyph draws 0.938 device pixels at 18px, under the one pixel an edge needs
+  35     35-glyph-source-missing      caught   59.6s  check 35: content/marks/glyphs/04_tested.svg: missing, so the tested glyph cannot be drawn
+  35     35-seal-keeps-the-ring-it-cannot-hold caught   58.6s  check 35: the seal drops 0 element(s) at stroke 0.0; the rule drops exactly the one its finest stroke cannot h
+  35     35-figure-of-another-document caught   58.7s  check 35: library.html: the figure on afm241-cheat-sheet is not the geometry its 644 words, 2 figures, 0 table
+  35     35-figure-resized-by-the-stylesheet caught   59.7s  check 35: site.css: a rule on the instruments sets width to 40px; each one is drawn at the size its stroke rul
+  35     35-figure-resized-through-its-frame caught   59.7s  check 35: site.css: a rule on the instruments sets height to 3rem; each one is drawn at the size its stroke ru
+  36     36-ink-under-the-floor       caught   59.5s  check 36: site.css: ink-3 on panel in Obsidian (system) is 4.19:1, under the 4.5:1 a reader needs to read it
+  36     36-light-strong-enough-to-matter caught   57.6s  check 36: site.css: accent on paper under --lamp-cool in Obsidian (system) is 2.99:1, under the 4.5:1 a reader
+  36     36-lamp-syntax-outside-the-parser caught   59.4s  check 36: site.css: --lamp-warm at line 85: unsupported lamp syntax; use only numeric rgba(...) percentage sto
+  36     36-lamp-name-outside-the-inventory caught   59.7s  check 36: site.css: --lamp-warm must be the whole background of its existing measured box
+  36     36-lamp-override-outside-the-palette caught   60.2s  check 36: site.css: --lamp-warm at line 2356 has an unsupported name or declaration scope
+  36     36-lamp-gradient-with-an-extra-layer caught   57.1s  check 36: site.css: --lamp-warm at line 85: unsupported lamp syntax; use only numeric rgba(...) percentage sto
+  36     36-lamp-rendered-twice       caught   59.4s  check 36: site.css: --lamp-warm must be the whole background of its existing measured box
+  36     36-dark-palettes-disagree    caught   57.1s  check 36: site.css: the two dark palettes disagree on panel-2, #2a2b33 where the browser asks for dark and #1c
+  37     37-header-without-scope      caught   58.1s  check 37: index.html: a table header carries no scope, so nothing says which cells it heads
+  38     38-anchor-that-is-not-there  caught   57.6s  check 38: content/cases.json: predictive-history names #the-finding-nobody-wrote for finding, and predictive-h
+  38     38-heading-quoted-loosely    caught   57.8s  check 38: selected.html: prints '01 A hypothesis' at #s-01-the-hypothesis of canadian-dcf-cca.html, and the in
+  38     38-document-that-is-not-linked caught   56.2s  check 38: content/cases.json: crucible-cockpit names not-significant for finding, and the corpus records no li
+  38     38-case-for-a-piece-nothing-features caught   56.4s  check 38: content/cases.json: not-significant carries a case but is not recorded as featured, so nothing on th
+  38     38-coverage-counted-generously caught   57.7s  check 38: selected.html: the page counts 0 gap and the files hold 8
+  38     38-review-leads-with-an-unfeatured-piece caught   57.4s  check 38: content/review.json: brittle-network is featured and the review map does not place it, so the page w
+  38     38-review-places-a-piece-twice caught   58.3s  check 38: content/review.json: brittle-network is named under primary and under supporting; a piece leads or i
+  38     38-review-card-prints-another-piece-s-count caught   58.9s  check 38: selected.html: the brittle-network card does not print the words the files hold for it, which is 9,2
+  38     38-review-routes-to-a-section-that-is-not-there caught   57.0s  check 38: content/review.json: brittle-network routes to #the-section-nobody-wrote, and brittle-network.html c
+  38     38-review-route-dropped-from-the-page caught   57.7s  check 38: selected.html: the brittle-network card does not open at #systems-modelling-and-network-vulnerabilit
+  38     38-resume-proof-figure-its-own-entry-does-not-carry caught   57.1s  check 38: content/resume.json: the proof on Taxwide Inc. prints 900+, which that entry's own lines do not carr
+  13     13-lens-proof-value          caught   60.5s  check 13: index.html: fpa.practice[0] quotes ['$576M'] absent from Pet Valu Strategic Growth Case in content/r
+  13     13-lens-proof-team           caught   59.4s  check 13: index.html: fpa.practice[0] omits the project credit from content/resume.json
+  13     13-lens-kicker-number        caught   59.3s  check 13: content/pieces.json: audit.kicker quotes 7,777, which neither content/resume.json nor that lens's pi
+  13     13-callout-quotes-a-number-the-piece-does-not-state caught   59.1s  check 13: content/review.json: the callout of brittle-network quotes 150, which brittle-network.html does not 
+  32     32-now-block-stale-by-a-day  caught   59.1s  check 32: about.html: the Now block does not read 'January to April 2027, 14 days from this build', which is t
+  39     39-capability-evidenced-by-nothing caught   59.0s  check 39: content/capabilities.json: canadian names no piece at all
+  39     39-capability-names-an-unlisted-piece caught   58.5s  check 39: content/capabilities.json: reporting names a-piece-nobody-wrote, which is not a listed piece
+  39     39-capability-total-that-is-not-the-sum caught   58.7s  check 39: about.html: building prints 23865 words and its own pieces measure 22865
+  43     43-return-bar-without-resume caught   58.6s  check 43: afm241-cheat-sheet.html: no link to resume.html
+  42     42-thumb-head-without-a-tab  caught   58.2s  check 42: about.html: the section head 'Why the site exists' has no tab
+  42     42-thumb-tab-in-another-head-s-words caught   58.5s  check 42: about.html: tab 1 says 'What this portfolio demonstrates', and the head it lands on says 'The short 
+  42     42-thumb-tab-lands-nowhere   caught   58.6s  check 42: about.html: tab 1 lands on #sec-the-short-version, and the head it stands for is #sec-the-short-vers
+  42     42-thumb-index-on-a-short-page caught   58.9s  check 42: coursework.html: carries a thumb index over 2 section heads; an index needs 3
+  42     42-thumb-index-on-an-instrument caught   59.5s  check 42: controls.html: carries a thumb index, and its page is one of the two finished instruments that carry
+  44     44-hire-brief-loses-a-lens   caught   59.0s  check 44: selected.html: carries hire briefs for all, audit, tax, fpa, data, and the lenses are all, audit, ta
+  44     44-hire-brief-role-shown-without-script caught   59.5s  check 44: selected.html: with scripts off the page shows the all, audit, tax, fpa, data, consulting brief, not
+  44     44-hire-brief-proof-not-the-resume-s caught   58.8s  check 44: selected.html: the all brief does not carry the resume's proof callout as content/resume.json declar
+  44     44-hire-brief-writes-to-another-address caught   58.9s  check 44: selected.html: the all brief writes to leesharamrajcoomar+brief@gmail.com, and resume.html shows lee
+  44     44-matrix-key-names-the-wrong-column caught   59.2s  check 44: selected.html: the key under the matrix names 7 columns, and the matrix heads 7; a number or a name 
+  44     44-review-order-names-an-unplaced-piece caught   58.3s  check 44: content/pieces.json: the audit lens orders a-piece-the-map-does-not-place, which the review map does
+  45     45-site-moved-without-redraw caught   58.9s  check 45: cards/afm241-cheat-sheet.png: drawn for alexrajcoomar.net, and the site is at moved.example; node bu
+  45     45-face-replaced-without-redraw caught   60.4s  check 45: cards/afm241-cheat-sheet.png: set in a face whose digest is 9733a4c6d5a6, not the shipped InterVaria
+  34     34-card-mark-not-the-geometry caught   60.0s  check 34: cards/mark-card.svg: the card's mark is not the geometry content/marks holds
+  34     34-card-mark-under-its-floor caught   59.5s  check 34: the card mark's thinnest stroke draws 1.463 device pixels at 48px, under the 1.5 pixels an edge need
+negatives: 114 of 114 falsifications caught; record written to content/negatives.json
+exit 0
