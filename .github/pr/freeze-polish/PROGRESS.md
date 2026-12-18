@@ -132,3 +132,19 @@ has 176 images. The final Controls screenshots need refreshing after the
 register is rebuilt. Use the same commands with the revised jobs.json.
 No reader.html or build/reader_build.py remains, and git grep found no
 reader references in HTML or build Python. Historical ledger notes remain.
+
+## Paired baseline and check 23
+
+1b69fbb pushed the after set. The baseline export at 4b39bbc completed
+all 176 captures too. [Comparisons](COMPARISONS.md) links all 352 PNGs.
+Each image decoded and passed dimension and nonblank checks. Spot checks
+included the phone scroll positions, desktop mode label, heading and memo,
+Hype Cycle, dark chart labels and source lines. This Chromium setup draws
+the circled digits in the Hype Cycle as fallback boxes in both versions.
+The tail text fits and clears the annotation above it.
+
+Observed all four check 23 cases caught, including these new diagnostic
+lines from the build suite on 4448574. The suite writes its record only
+after all 114 builds.
+- 23-dash-entity-in-piece flagged one prose dash in positive-vs-normative.html.
+- 23-dash-in-script-text flagged one script text segment in the same test file.
