@@ -20,6 +20,13 @@
   A resumed session can restore that record into content/negatives.json of a
   clean 7227a7d checkout instead of rerunning, after confirming `--stale` says
   `"stale": false`. Next: native audit, theme audits, runtime falsifications.
+- Stage 2 done: native `audit.js --all` on 7227a7d measured 85 of 85 pages;
+  page_ok held on all 393 applicable records, offline_ok held (192/192, refreshed,
+  editor not stored), descent 7/7 faced with framesAfter 0 and framesAtTop 0 at
+  both sizes ([log](runs/7227a7d-native.log), [record](runs/7227a7d-audit-native.json)).
+  The browser here was Chromium 158.0.8127.88 (Playwright's headless shell).
+  The theme audits ran in parallel with it; the machine was idle otherwise
+  (load average under 1, since the audit waits on timers).
 
 This is the current handoff. [PROGRESS.md](PROGRESS.md) is the historical log.
 [HANDOFF.md](HANDOFF.md) describes the original task. The earlier rehearsal
