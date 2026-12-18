@@ -15,6 +15,11 @@
   .github/pr/ do not change the site.
 - Results of the fresh suite on 7227a7d are added under `runs/` as each
   stage finishes.
+- Stage 1 done: on 7227a7d `negatives.py --all --jobs 3` caught **114 of 114**
+  ([log](runs/7227a7d-negatives.log), [record](runs/7227a7d-negatives-build.json)).
+  A resumed session can restore that record into content/negatives.json of a
+  clean 7227a7d checkout instead of rerunning, after confirming `--stale` says
+  `"stale": false`. Next: native audit, theme audits, runtime falsifications.
 
 This is the current handoff. [PROGRESS.md](PROGRESS.md) is the historical log.
 [HANDOFF.md](HANDOFF.md) describes the original task. The earlier rehearsal
