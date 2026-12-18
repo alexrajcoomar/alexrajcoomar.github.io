@@ -8466,12 +8466,13 @@ def check_site():
     # the page as written. One brief per lens and one for Everything, the
     # Everything brief the only one shown with scripts off; every brief
     # carries the resume's own proof callout, byte for byte as the resolver
-    # the resume uses writes it, the co-op term the site records and the
-    # programme content/resume.json declares. Under the matrix, the key names
+    # the resume uses writes it, the co-op term the site records, the
+    # programme content/resume.json declares, and the address resume.html
+    # shows. Under the matrix, the key names
     # the columns in the order and with the numbers the column heads carry,
     # and with the names the heads' titles give them. A lens's optional
     # review order names only pieces the review map places, once each.
-    t44 = T["brief"] = {"briefs": 0, "lenses": 0, "shown": 0, "proofs": 0,
+    t44 = T["brief"] = {"briefs": 0, "lenses": 0, "shown": 0, "proofs": 0, "mail": 0,
                         "columns": 0, "keyed": 0, "ordered": 0, "wrong": 0}
     look("44", "selected.html")
     try:
@@ -8494,6 +8495,11 @@ def check_site():
         problems.append(_p("44", "selected.html: with scripts off the page shows the %s brief, not Everything alone"
                                  % (", ".join(shown44) or "no")))
     proof44 = proof_callout()
+    try:
+        res_mail44 = set(re.findall(r'href="mailto:([^"]*)"',
+                                    open(os.path.join(OUT, "resume.html"), encoding="utf-8").read()))
+    except OSError:
+        res_mail44 = set()
     ed44 = (RESUME_D.get("education") or [{}])[0]
     cred44 = esc((ed44.get("credential") or "").strip())
     for rid44, _h44, body44 in found44:
@@ -8507,6 +8513,16 @@ def check_site():
         if COOP_TERM and esc(COOP_TERM) not in body44:
             t44["wrong"] += 1
             problems.append(_p("44", "selected.html: the %s brief does not state the co-op term the site records" % rid44))
+        # the brief's address is the one the resume page shows, read off
+        # that page as written rather than from the field both are built from
+        mail44 = re.findall(r'href="mailto:([^"]*)"', body44)
+        if EMAIL and (not mail44 or set(mail44) != res_mail44):
+            t44["wrong"] += 1
+            problems.append(_p("44", "selected.html: the %s brief writes to %s, and resume.html shows %s"
+                                     % (rid44, ", ".join(sorted(set(mail44))) or "no address",
+                                        ", ".join(sorted(res_mail44)) or "no address")))
+        elif mail44:
+            t44["mail"] += 1
         if cred44 and cred44 not in body44:
             t44["wrong"] += 1
             problems.append(_p("44", "selected.html: the %s brief does not state the programme content/resume.json declares" % rid44))
