@@ -18,7 +18,7 @@ fall on either side of it.
 The page is generated between <!--__case--> and <!--/__case-->. The build
 writes its own blocks (the head metadata, the bar, the pill) around that
 region, so this module rewrites only the region when the page exists, and
-the two can run in either order. Check 46 in build/build_site.py renders
+the two can run in either order. Check 49 in build/build_site.py renders
 the region again and refuses the build when the page differs from it.
 
 The case is adapted from Grok's study "The file" (branch
@@ -391,7 +391,7 @@ def _outcomes(f):
 
 
 def region(d=None):
-    """The generated region of the page, exactly as check 46 expects it."""
+    """The generated region of the page, exactly as check 49 expects it."""
     f = facts(d)
     d = f["d"]
     outs = _outcomes(f)
@@ -687,7 +687,7 @@ def write():
 
 
 def stale():
-    """What check 46 asks: is the page's region the one this content produces?"""
+    """What check 49 asks: is the page's region the one this content produces?"""
     if not os.path.exists(OUT):
         return "the page does not exist"
     s = open(OUT, encoding="utf-8").read()

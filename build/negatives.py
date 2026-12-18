@@ -460,13 +460,13 @@ CASES = [
     C("34", "card-mark-under-its-floor", "the card's mark takes a factor that leaves its thinnest stroke under the card's one and a half device pixels, and its stated floor is lowered to match",
       lambda t: _edit(t, "build/marks.py", '"scale": 2.4, "px": 48, "floor": 1.5', '"scale": 1.3, "px": 48, "floor": 1.0')),
 
-    C("46", "journal-case-content-moved", "a vendor's amounts are changed in the content and the page is not rewritten",
+    C("49", "journal-case-content-moved", "a vendor's amounts are changed in the content and the page is not rewritten",
       lambda t: _json(t, "content/journal-case.json", lambda d: d["vendors"][0].update({"median": d["vendors"][0]["median"] + 100}))),
-    C("46", "journal-case-figure-typed", "the trial balance on the page is typed over the one the journal computes",
+    C("49", "journal-case-figure-typed", "the trial balance on the page is typed over the one the journal computes",
       lambda t: _regex(t, "would-you-pass.html", r"<strong>\$0\.00</strong>", "<strong>$0.01</strong>")),
-    C("46", "journal-case-outcome-shown", "the page shows an outcome before the reader marks instead of keeping it in a template",
+    C("49", "journal-case-outcome-shown", "the page shows an outcome before the reader marks instead of keeping it in a template",
       lambda t: _edit(t, "would-you-pass.html", '<template id="out-pass-1">', '<div id="out-pass-1">')),
-    C("46", "journal-case-sample-misses", "the sample is cut to a size whose draw no longer reaches the entry in the wrong account",
+    C("49", "journal-case-sample-misses", "the sample is cut to a size whose draw no longer reaches the entry in the wrong account",
       lambda t: _json(t, "content/journal-case.json", lambda d: d["sample"].update({"picks": 10}))),
 ]
 

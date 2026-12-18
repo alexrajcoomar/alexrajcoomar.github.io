@@ -8593,7 +8593,7 @@ def check_site():
                                      "node build/cards.js redraws it"
                                      % (png45, (r45.get("font") or "unrecorded")[:12], font45[:12])))
 
-    # 46. the Audit lens case. Every amount on would-you-pass.html is the
+    # 49. the Audit lens case. Every amount on would-you-pass.html is the
     # arithmetic of the fictional journal content/journal-case.json seeds:
     # the module that writes the page generates the entries, draws the
     # sample and renders its region again here, and the page must be that
@@ -8602,20 +8602,20 @@ def check_site():
     # rewritten, is refused; so is content under which the sample no longer
     # finds the one entry in the wrong account.
     import journal_case
-    t46 = T["journalcase"] = {"entries": 0, "picked": 0, "exceptions": 0, "outcomes": 0, "wrong": 0}
-    file46 = journal_case.PAGE
-    look("46", file46)
+    t49 = T["journalcase"] = {"entries": 0, "picked": 0, "exceptions": 0, "outcomes": 0, "wrong": 0}
+    file49 = journal_case.PAGE
+    look("49", file49)
     try:
-        f46 = journal_case.facts()
-        t46["entries"], t46["picked"] = f46["N"], len(f46["sample"])
-        t46["exceptions"] = sum(1 for r46 in f46["sample"] if r46["booked"] != r46["belongs"])
-        t46["outcomes"] = len(journal_case._outcomes(f46))
-        why46 = journal_case.stale()
-    except SystemExit as e46:
-        why46 = str(e46)
-    if why46:
-        t46["wrong"] += 1
-        problems.append(_p("46", file46 + ": " + why46))
+        f49 = journal_case.facts()
+        t49["entries"], t49["picked"] = f49["N"], len(f49["sample"])
+        t49["exceptions"] = sum(1 for r49 in f49["sample"] if r49["booked"] != r49["belongs"])
+        t49["outcomes"] = len(journal_case._outcomes(f49))
+        why49 = journal_case.stale()
+    except SystemExit as e49:
+        why49 = str(e49)
+    if why49:
+        t49["wrong"] += 1
+        problems.append(_p("49", file49 + ": " + why49))
 
     # 33. the editor. admin.html is hand-maintained and the build never
     # writes it. Held here: the file is byte-identical to the bytes this run

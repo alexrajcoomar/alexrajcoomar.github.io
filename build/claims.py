@@ -805,7 +805,7 @@ def build(ctx):
             "test and effect on the page is generated again from the seed and rows in content/journal-case.json by the "
             "module that wrote it, and the page must match; the module refuses content under which the sample no "
             "longer finds the one entry in the wrong account.",
-            ["46"],
+            ["49"],
             f"{t.get('entries', 0)} entries, {t.get('picked', 0)} picked and read against their documents, "
             f"{t.get('exceptions', 0)} found in the wrong account; {t.get('outcomes', 0)} outcomes of which the reader "
             f"is shown one; {t.get('wrong', 0)} pages that differ from the computation",

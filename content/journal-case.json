@@ -1,5 +1,5 @@
 {
- "note": "The Audit lens case, would-you-pass.html. Vireo Slips, its vendors, its entries and its documents are fictional. Amounts are in cents. build/journal_case.py generates the quarter's entries from the seed below, draws the sample, computes every total, test and effect, and writes the page; check 46 holds the page to that computation. The case is adapted from Grok's study 'The file' (branch grok/explore-investigation, file 02, 'Would you pass the journal?'), rebuilt with seeded amounts, a sample and a hidden outcome.",
+ "note": "The Audit lens case, would-you-pass.html. Vireo Slips, its vendors, its entries and its documents are fictional. Amounts are in cents. build/journal_case.py generates the quarter's entries from the seed below, draws the sample, computes every total, test and effect, and writes the page; check 49 holds the page to that computation. The case is adapted from Grok's study 'The file' (branch grok/explore-investigation, file 02, 'Would you pass the journal?'), rebuilt with seeded amounts, a sample and a hidden outcome.",
  "seed": 20261215,
  "entity": "Vireo Slips",
  "period": {"label": "the quarter to 31 March 2026", "year": 2026, "months": [1, 2, 3]},
