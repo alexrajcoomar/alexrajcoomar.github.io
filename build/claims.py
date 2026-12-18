@@ -800,6 +800,19 @@ def build(ctx):
                  "when it drew the card is the witness, and that tool refuses to record a card whose face did not load "
                  "or that asked the network for anything.")
 
+    t = T.get("signcase", {})
+    checked("The Tax lens case is the arithmetic of its fictional slips. Every total, test result and line effect on the "
+            "page is rendered again from content/sign-case.json by the module that wrote it, and the page must match; "
+            "every form, box and line it names cites a source the page lists, and a lens that names its evidence opens "
+            "with a listed piece that carries the anchor it points at.",
+            ["46"],
+            f"{t.get('slips', 0)} slips and {t.get('rows', 0)} keyed rows, {t.get('outcomes', 0)} outcomes of which the "
+            f"reader is shown one, {t.get('sources', 0)} sources cited, {t.get('evidence', 0)} lens evidence links; "
+            f"{t.get('wrong', 0)} that disagree",
+            ["would-you-sign.html", "controls.html"],
+            note="The slips, issuers and amounts are fictional, and the page says so. The check holds the arithmetic and "
+                 "that each citation exists, not the judgment of which mark is right, and not what the CRA pages say today.")
+
     t = T.get("editor", {})
     checked("The editor, admin.html, exists and the build never writes it: every stylesheet, script and local asset it references resolves to a file, "
             "every custom property its styles read is defined by the stylesheet it loads, every element id its script names is in its markup, "

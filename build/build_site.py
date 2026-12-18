@@ -1364,18 +1364,18 @@ def hire_brief():
                 % (esc(cred), ('<span>%s</span>' % esc(inst)) if inst else ""))
     avail = ('<p class="hb-avail"><b>Available for co-op</b> %s</p>' % esc(COOP_TERM)) if COOP_TERM else ""
     proof = proof_callout()
-    briefs = [("all", "", "", None)]
+    briefs = [("all", "", "", None, None)]
     for r in LENSES:
         ps = lens_pieces(r)
-        briefs.append((r["id"], r.get("label") or "", (r.get("line") or "").strip(), ps[0] if ps else None))
+        briefs.append((r["id"], r.get("label") or "", (r.get("line") or "").strip(), ps[0] if ps else None, r))
     out = []
-    for rid, label, line, first in briefs:
+    for rid, label, line, first, lens in briefs:
         role = ""
         if line or first:
             role = ('<div class="hb-role">%s%s</div>'
                     % (('<p class="hb-line">%s</p>' % esc(line)) if line else "",
                        ('<p class="hb-first"><b>Open first</b> <a href="%s">%s</a></p>'
-                        % (esc(first["url"]), esc(first["t"]))) if first else ""))
+                        % (esc(evidence_href(lens, first)), esc(first["t"]))) if first else ""))
         lab = "Hire brief" + ((" &#47; %s" % esc(label)) if label else "")
         hidden = "" if rid == "all" else " hidden"
         out.append(
@@ -2417,6 +2417,17 @@ def lens_pieces(role):
     return [by[s] for s in role.get("pieces", []) if s in by]
 
 
+def evidence_href(role, piece):
+    """Where a role's first piece opens. A role in content/pieces.json may
+    name its evidence {slug, anchor}: that piece then opens at the anchor,
+    from the lens panel and from the hire brief alike. Check 46 holds that
+    the evidence is a listed piece and that it carries the anchor."""
+    ev = (role or {}).get("evidence") or {}
+    if piece and ev.get("slug") == piece["slug"] and ev.get("anchor"):
+        return piece["url"] + "#" + ev["anchor"]
+    return piece["url"] if piece else ""
+
+
 def lens_block(proofs):
     """The chooser and the panels for Everything and each hiring role."""
     if not LENSES:
@@ -2430,7 +2441,7 @@ def lens_block(proofs):
         ps = lens_pieces(r)
         skills = "".join(f"<li>{esc(k)}</li>" for k in r.get("skills", []))
         flags = "".join(
-            f'<li><a href="{esc(p["url"])}">{esc(p["t"])}</a><span>{esc(p["s"])}</span></li>'
+            f'<li><a href="{esc(evidence_href(r, p))}">{esc(p["t"])}</a><span>{esc(p["s"])}</span></li>'
             for p in ps[:LENS_FLAGSHIPS])
         more = len(ps) - min(len(ps), LENS_FLAGSHIPS)
         tail = (f'<p class="lens-more">{more} more lit on the sphere.</p>' if more > 0 else "")
@@ -2709,10 +2720,14 @@ def page_tools():
     # bank, so it is counted apart from the drill engines it would otherwise
     # join; the tag in content/pieces.json says which is which.
     n_lab   = sum(1 for p in items if not p["is_doc"] and "Simulation" in p["tags"])
-    n_drill = sum(1 for p in items if not p["is_doc"]) - n_lab
-    n_full  = len(items) - n_drill - n_lab
+    # a case file is marked once, not drilled: counted apart the same way
+    n_case  = sum(1 for p in items if not p["is_doc"] and "Case file" in p["tags"])
+    n_drill = sum(1 for p in items if not p["is_doc"]) - n_lab - n_case
+    n_full  = len(items) - n_drill - n_lab - n_case
     lab = (f" {n_lab} {'is a laboratory that computes its specimens' if n_lab == 1 else 'are laboratories that compute their specimens'}"
            f" live, and carr{'ies' if n_lab == 1 else 'y'} no reading time either." if n_lab else "")
+    lab += (f" {n_case} {'is a case file' if n_case == 1 else 'are case files'} the reader marks once rather than drills,"
+            f" and carr{'ies' if n_case == 1 else 'y'} no reading time either." if n_case else "")
     rows = [shelf_list_head()] + [shelf_row(k, p) for k, p in enumerate(items, 1)]
     rows.append(shelf_subtotal(f"Tools, {len(items)} pieces, counted once on their own shelves", items))
     body = f"""<div class="hero tight shell">
@@ -8593,6 +8608,52 @@ def check_site():
                                      "node build/cards.js redraws it"
                                      % (png45, (r45.get("font") or "unrecorded")[:12], font45[:12])))
 
+    # 46. the Tax lens case. Every amount on would-you-sign.html is the
+    # arithmetic of the fictional rows in content/sign-case.json: the module
+    # that writes the page renders its region again here, and the page must
+    # be that region byte for byte. A figure typed on the page, a row edited
+    # in the content without the page being rewritten, an outcome put on the
+    # page before the reader marks, or a form, box or line the page names
+    # without a source it lists, is refused (the module raises on the last).
+    # A role that names its evidence must name a listed piece that carries
+    # the anchor, since the lens panel and the hire brief both open it there.
+    import sign_case
+    t46 = T["signcase"] = {"slips": 0, "rows": 0, "outcomes": 0, "sources": 0, "evidence": 0, "wrong": 0}
+    look("46", sign_case.PAGE)
+    try:
+        f46 = sign_case.facts()
+        t46["slips"], t46["rows"] = len(f46["env"]), len(f46["key"])
+        t46["outcomes"], t46["sources"] = len(sign_case._outcomes(f46)), len(f46["sources"])
+        why46 = sign_case.stale()
+    except SystemExit as e46:
+        why46 = str(e46)
+    if why46:
+        t46["wrong"] += 1
+        problems.append(_p("46", sign_case.PAGE + ": " + why46))
+    listed46 = {x["slug"]: x for x in P}
+    for r46 in LENSES:
+        ev46 = r46.get("evidence") or {}
+        if not ev46:
+            continue
+        t46["evidence"] += 1
+        hit46 = listed46.get(ev46.get("slug"))
+        if not hit46:
+            t46["wrong"] += 1
+            problems.append(_p("46", "content/pieces.json: the %s lens names %s as its evidence, which is not a listed piece"
+                                     % (r46["id"], ev46.get("slug"))))
+            continue
+        if (r46.get("pieces") or [None])[0] != hit46["slug"]:
+            t46["wrong"] += 1
+            problems.append(_p("46", "content/pieces.json: the %s lens names %s as its evidence and does not open with it"
+                                     % (r46["id"], hit46["slug"])))
+        path46 = os.path.join(OUT, hit46["url"])
+        if ev46.get("anchor") and os.path.exists(path46):
+            ids46 = set(re.findall(r'\bid="([^"]+)"', open(path46, encoding="utf-8", errors="ignore").read()))
+            if ev46["anchor"] not in ids46:
+                t46["wrong"] += 1
+                problems.append(_p("46", "content/pieces.json: the %s lens opens %s at #%s, which the page does not carry"
+                                         % (r46["id"], hit46["url"], ev46["anchor"])))
+
     # 33. the editor. admin.html is hand-maintained and the build never
     # writes it. Held here: the file is byte-identical to the bytes this run
     # started from; it is a whole document (the doctype at one end, </html> at
@@ -8918,6 +8979,11 @@ def _known_numbers():
     # register on the page was printed from the previous round of the
     # fixpoint, and the round that settles is the one whose numbers agree.
     add(getattr(check_site, "tally", {}))
+    # the check identifiers the register and the instrument print ("check
+    # 43"): the ids the checks recorded on this run. Until a check was added
+    # alongside a new piece, they passed only where some count happened to
+    # share the numeral
+    add(sorted(getattr(check_site, "records", {}) or {}))
     return vals
 
 
