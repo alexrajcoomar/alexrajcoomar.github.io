@@ -1,3 +1,5 @@
+> **Paused after merging main at 81a692c.** Start with [RESUME.md](RESUME.md) for the current status and commands. Earlier base and test instructions below are historical.
+
 # Freeze polish: handoff
 
 Branch `claude/freeze-polish`, cut from `codex/freeze-rehearsal` at `4b39bbc`.
