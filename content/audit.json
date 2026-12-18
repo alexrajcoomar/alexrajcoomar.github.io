@@ -4,7 +4,7 @@
   "tool": "build/audit.js",
   "browser": "Chromium 158.0.8127.88",
   "date": "2026-12-18",
-  "commit": "7227a7d",
+  "commit": "8df3f8c",
   "runs": [
    {
     "commit": "c7cc767",
@@ -335,7 +335,7 @@
      "matched": true
     }
    },
-   "inputs": "a18a9a8abd0c",
+   "inputs": "c5b5bef5365f",
    "measured": "2026-12-18"
   },
   "admin.html": {
@@ -1768,7 +1768,7 @@
      "matched": true
     }
    },
-   "inputs": "c3682b053c2c",
+   "inputs": "5bf9c88fb693",
    "measured": "2026-12-18"
   },
   "kennedy-dossier.html": {
@@ -2268,7 +2268,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "ffc0b2e9243b",
+   "inputs": "1bb0bb1ab362",
    "measured": "2026-12-18"
   },
   "skill-forge.html": {

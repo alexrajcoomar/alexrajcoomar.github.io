@@ -1043,6 +1043,40 @@ def proof_callout():
     return ""
 
 
+# The link preview. A link to this site pasted into a message, a post or a
+# search result is read before anyone clicks it, and it is the only part of
+# the site that reader sees. It says what the site already records and
+# nothing more: the eyebrow and the co-op term from content/pieces.json, and
+# the first paid-work proof content/resume.json declares, in the resume's own
+# words. build/cards.js draws the same lines onto og-card.png from the same
+# two files, and check 46 holds the card's record and every shell page's
+# description to what is derived here.
+def preview_says():
+    """The four lines the site card draws, as plain text: kicker, title,
+    the availability line, and the paid-work proof (empty when the resume
+    declares none)."""
+    kicker = html.unescape(re.sub(r"<[^>]+>", "", S.get("eyebrow") or "")).strip() or "Portfolio"
+    sub = ("Available for co-op, %s" % COOP_TERM) if COOP_TERM else "Research, interactive study tools and references"
+    proof = ""
+    for entry in (RESUME_D.get("experience") or []):
+        pr = entry.get("proof") or {}
+        if pr.get("value") and pr.get("unit"):
+            role = ", ".join(x for x in ((entry.get("title") or "").strip(), (entry.get("employer") or "").strip()) if x)
+            fig = " ".join((pr["value"].strip(), pr["unit"].strip()))
+            if (pr.get("when") or "").strip():
+                fig += ", " + pr["when"].strip()
+            proof = " \u00b7 ".join(x for x in (role, fig) if x)
+            break
+    return [kicker, SHORT, sub, proof]
+
+
+def preview_hire():
+    """The availability and the proof as one sentence pair for a page's
+    description, or nothing when the site records neither."""
+    _k, _t, sub, proof = preview_says()
+    return " ".join(x + "." for x in ((sub if COOP_TERM else ""), proof) if x)
+
+
 def page_resume(summary=None):
     """A resume native to this site: the identity and the availability it
     already records, the education and employment declared in
@@ -1527,8 +1561,9 @@ def page_selected():
 </section>
 """
     return head(f"Selected work · {SHORT}",
-                f"{len(feats)} featured pieces by Alex Rajcoomar read against one shape: question, context, approach, "
-                f"evidence, build, finding, limitation, artifact, every slot pointing at the piece's own record.",
+                f"{preview_hire()} {len(feats)} featured pieces by Alex Rajcoomar read against one shape: question, "
+                f"context, approach, evidence, build, finding, limitation, artifact, every slot pointing at the "
+                f"piece's own record.".strip(),
                 "selected.html", cls="selected-review") + body + foot()
 
 
@@ -2642,9 +2677,9 @@ def page_index():
 </section>
 """
     return head(f"{SHORT} · portfolio",
-                f"Research, study tools and references by Alex Rajcoomar, Accounting "
-                f"and Financial Management at Waterloo. {len(P)} pieces, "
-                f"{TOTAL_WORDS:,} words, all of them running.",
+                f"Alex Rajcoomar, Accounting and Financial Management at Waterloo. "
+                f"{preview_hire()} Research, study tools and references: {len(P)} pieces, "
+                f"{TOTAL_WORDS:,} words, all of them running.".replace("  ", " "),
                 "index.html", extra="\n" + jsonld_site() + kicker_css) + body + foot()
 
 # The specimen figure shown beside the lead belongs to one particular piece,
@@ -3080,7 +3115,8 @@ def page_about():
 </section>
 """
     return head(f"About · {SHORT}",
-                "Alex Rajcoomar, Accounting and Financial Management student in the Analytics stream at the University of Waterloo.",
+                ("Alex Rajcoomar, Accounting and Financial Management student in the Analytics stream at the "
+                 "University of Waterloo. " + preview_hire()).strip(),
                 "about.html", extra="\n" + jsonld_person(), cls="about-page") + body + foot()
 
 # One selection rule for the full-offline copy, stated once: the colophon's
@@ -8592,6 +8628,50 @@ def check_site():
             problems.append(_p("45", "%s: set in a face whose digest is %s, not the shipped InterVariable-sub.woff2's %s; "
                                      "node build/cards.js redraws it"
                                      % (png45, (r45.get("font") or "unrecorded")[:12], font45[:12])))
+
+    # 46. the link preview says what the site records. The site card is a
+    # picture, so its words are held through the record build/cards.js wrote
+    # when it drew them: they must be the four lines preview_says() derives
+    # from the eyebrow and co-op term in content/pieces.json and the first
+    # paid-work proof in content/resume.json, so a term or a proof that moves
+    # without a redraw is named. Each shell page that describes the person
+    # (home, about, selected work) gives search and link previews one
+    # description, the same in both tags, and it carries the availability and
+    # the proof sentence exactly as derived.
+    t46 = T["preview"] = {"cards": 0, "lines": 0, "pages": 0, "held": 0, "wrong": 0}
+    says46 = preview_says()
+    hire46 = preview_hire()
+    rec46 = cards45.get("__site") if isinstance(cards45.get("__site"), dict) else None
+    if rec46 is not None and os.path.exists(os.path.join(OUT, "og-card.png")):
+        t46["cards"] += 1
+        t46["lines"] = len([x for x in says46 if x])
+        got46 = rec46.get("says")
+        if got46 != says46:
+            t46["wrong"] += 1
+            problems.append(_p("46", "og-card.png: drawn saying %s, and the site and resume now say %s; "
+                                     "node build/cards.js redraws it"
+                                     % (" | ".join(x for x in (got46 or []) if x) or "nothing recorded",
+                                        " | ".join(x for x in says46 if x))))
+    for f46 in ("index.html", "about.html", "selected.html"):
+        look("46", f46)
+        try:
+            raw46 = open(os.path.join(OUT, f46), encoding="utf-8").read()
+        except OSError:
+            continue
+        t46["pages"] += 1
+        d46 = re.findall(r'<meta name="description" content="([^"]*)">', raw46)
+        o46 = re.findall(r'<meta property="og:description" content="([^"]*)">', raw46)
+        if len(d46) != 1 or len(o46) != 1 or d46 != o46:
+            t46["wrong"] += 1
+            problems.append(_p("46", "%s: carries %d description and %d og:description tags, and a link preview "
+                                     "and a search result must read the same one" % (f46, len(d46), len(o46))))
+            continue
+        if hire46 and hire46 not in html.unescape(d46[0]):
+            t46["wrong"] += 1
+            problems.append(_p("46", "%s: its description does not say %r, which the site and the resume record"
+                                     % (f46, hire46)))
+            continue
+        t46["held"] += 1
 
     # 33. the editor. admin.html is hand-maintained and the build never
     # writes it. Held here: the file is byte-identical to the bytes this run
