@@ -1,0 +1,42 @@
+Tested merge 81a692c3c60b9b1ca5736f89f91288d16010aa76
+Parents d0a683f102d8e44170e8d71e0238ddcdbe0bcbd6 56abccbe5750a5159408790e9b24ffa641ec4628
+TZ=UTC
+PW_CHROMIUM=/usr/bin/chromium
+node build/measure.js during merge resolution
+opened 25 of 72 pages · 681,352 words on the site
+python3 build/emdash.py --dry
+0 files; em dashes 0 before, 0 after (dry run, nothing written)
+Pass 1 with python3 -u build/build_site.py
+69 pieces · 514,544 words · 213 figures · 864 tables
+rewrote: nothing, pages already current
+return navigation checked on 48 standalone pieces, head metadata written on 69
+page title owned on 58 pieces; the title alone on 10; left as written on 1:
+  spanish-a1-cafe: Unidad 1: En el Café, the Spanish A1 café unit read against the French one
+reading kit (section index, reading position, 66ch measure, print rules) on 30 pieces over 5,000 words
+conversion sentence, footer and search block owned on 24 converted pieces; text outside the blocks byte-identical on 24 of 24
+invariance: 72 of 72 records hold every numeral, reference, label, anchor and result sentence (69 listed pieces and 3 transcripts); 20 carry declared strikes
+checks passed: every link, canonical, icon and listed file resolves
+Pass 2 with python3 -u build/build_site.py
+69 pieces · 514,544 words · 213 figures · 864 tables
+rewrote: nothing, pages already current
+return navigation checked on 48 standalone pieces, head metadata written on 69
+page title owned on 58 pieces; the title alone on 10; left as written on 1:
+  spanish-a1-cafe: Unidad 1: En el Café, the Spanish A1 café unit read against the French one
+reading kit (section index, reading position, 66ch measure, print rules) on 30 pieces over 5,000 words
+conversion sentence, footer and search block owned on 24 converted pieces; text outside the blocks byte-identical on 24 of 24
+invariance: 72 of 72 records hold every numeral, reference, label, anchor and result sentence (69 listed pieces and 3 transcripts); 20 carry declared strikes
+checks passed: every link, canonical, icon and listed file resolves
+git diff --exit-code was clean after both builds.
+Git blobs for the protected files, in order
+4448574
+100644 blob bbc1309307150418cbaf926b198d8edbe564f48f	atlas.js
+100644 blob f88f733643c6da2837bd0bdf54b80421939501db	build/atlas.py
+9a176de
+100644 blob bbc1309307150418cbaf926b198d8edbe564f48f	atlas.js
+100644 blob f88f733643c6da2837bd0bdf54b80421939501db	build/atlas.py
+56abccb
+100644 blob bbc1309307150418cbaf926b198d8edbe564f48f	atlas.js
+100644 blob f88f733643c6da2837bd0bdf54b80421939501db	build/atlas.py
+81a692c
+100644 blob bbc1309307150418cbaf926b198d8edbe564f48f	atlas.js
+100644 blob f88f733643c6da2837bd0bdf54b80421939501db	build/atlas.py

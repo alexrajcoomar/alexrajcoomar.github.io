@@ -1854,8 +1854,8 @@ function mulberry(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t =
   function cls(v){ return v === '+' ? 'p-yes' : (v === '−' ? 'p-no' : 'p-sil'); }
   function render(){
     buildSeg(segA, 'a'); buildSeg(segB, 'b');
-    names.innerHTML = '<strong style="color:var(--accent-ink)">' + H[a].id + ' · ' + H[a].name + '</strong> — ' + H[a].note +
-                      '<br><strong style="color:var(--ferrous)">' + H[b].id + ' · ' + H[b].name + '</strong> — ' + H[b].note;
+    names.innerHTML = '<strong style="color:var(--accent-ink)">' + H[a].id + ' · ' + H[a].name + '</strong>: ' + H[a].note +
+                      '<br><strong style="color:var(--ferrous)">' + H[b].id + ' · ' + H[b].name + '</strong>: ' + H[b].note;
     var n = 0, html = '<div class="hd">Observable</div><div class="hd">' + H[a].id + '</div><div class="hd">' + H[b].id + '</div>';
     OBS.forEach(function(o){
       var va = o.v[a], vb = o.v[b], diff = va !== vb;
@@ -2173,7 +2173,7 @@ function mulberry(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t =
     var firstOrder = bimodal >= 0.15;
     el.order.textContent = firstOrder ? 'Discontinuous' : 'Continuous';
     el.order.className = 'verdict ' + (firstOrder ? 'no' : 'ok');
-    el.mode.textContent = firstOrder ? 'Bimodal near threshold — the warning interval closes' : 'Decline tracks damage — runs agree';
+    el.mode.textContent = firstOrder ? 'Bimodal near threshold: the warning interval closes' : 'Decline tracks damage: runs agree';
     drawNet(); drawCurves();
   }
 

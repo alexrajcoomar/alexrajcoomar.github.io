@@ -1,0 +1,2515 @@
+{
+ "note": "Written by build/audit.js: what a headless browser measured on each page, with the fingerprint of the inputs it measured. The register on the controls page prints these results; a page whose inputs moved since is not yet measured for that build. meta.runs is appended by build/claims.py --record-run on every publish.",
+ "meta": {
+  "tool": "build/audit.js",
+  "browser": "Chromium 158.0.8127.88",
+  "date": "2026-12-18",
+  "commit": "7227a7d",
+  "runs": [
+   {
+    "commit": "21aacf2",
+    "date": "2026-09-04",
+    "audit": "kept"
+   },
+   {
+    "commit": "d0dd487",
+    "date": "2026-09-04",
+    "audit": "kept"
+   },
+   {
+    "commit": "c7cc767",
+    "date": "2026-09-04",
+    "audit": "kept"
+   },
+   {
+    "commit": "9e220a1",
+    "date": "2026-09-04",
+    "audit": "kept"
+   },
+   {
+    "commit": "c1c434e",
+    "date": "2026-09-04",
+    "audit": "kept"
+   },
+   {
+    "commit": "ec309d4",
+    "date": "2026-09-05",
+    "audit": "ran"
+   },
+   {
+    "commit": "ec309d4",
+    "date": "2026-09-05",
+    "audit": "ran"
+   },
+   {
+    "commit": "6749022",
+    "date": "2026-09-05",
+    "audit": "kept"
+   },
+   {
+    "commit": "10b705a",
+    "date": "2026-09-05",
+    "audit": "ran"
+   },
+   {
+    "commit": "4358988",
+    "date": "2026-09-05",
+    "audit": "ran"
+   },
+   {
+    "commit": "6dd1106",
+    "date": "2026-09-05",
+    "audit": "ran"
+   },
+   {
+    "commit": "5695406",
+    "date": "2026-09-05",
+    "audit": "ran"
+   },
+   {
+    "commit": "1ced695",
+    "date": "2026-09-05",
+    "audit": "ran"
+   },
+   {
+    "commit": "7b3fecd",
+    "date": "2026-09-06",
+    "audit": "ran"
+   },
+   {
+    "commit": "cfd8b47",
+    "date": "2026-09-06",
+    "audit": "kept"
+   },
+   {
+    "commit": "3be0dc7",
+    "date": "2026-09-06",
+    "audit": "ran"
+   },
+   {
+    "commit": "557a5fa",
+    "date": "2026-09-06",
+    "audit": "ran"
+   },
+   {
+    "commit": "747cec5",
+    "date": "2026-09-06",
+    "audit": "kept"
+   },
+   {
+    "commit": "26414c8",
+    "date": "2026-09-07",
+    "audit": "kept"
+   },
+   {
+    "commit": "e0b8a21",
+    "date": "2026-09-07",
+    "audit": "ran"
+   },
+   {
+    "commit": "b6a3785",
+    "date": "2026-09-08",
+    "audit": "ran"
+   },
+   {
+    "commit": "5fafc96",
+    "date": "2026-09-08",
+    "audit": "kept"
+   },
+   {
+    "commit": "bcc9114",
+    "date": "2026-09-09",
+    "audit": "kept"
+   },
+   {
+    "commit": "9a67c9e",
+    "date": "2026-09-12",
+    "audit": "ran"
+   },
+   {
+    "commit": "a89052e",
+    "date": "2026-09-13",
+    "audit": "ran"
+   },
+   {
+    "commit": "5684e91",
+    "date": "2026-09-13",
+    "audit": "kept"
+   },
+   {
+    "commit": "4a5f44d",
+    "date": "2026-09-14",
+    "audit": "kept"
+   },
+   {
+    "commit": "f23bcdc",
+    "date": "2026-09-24",
+    "audit": "ran"
+   },
+   {
+    "commit": "ddfe71f",
+    "date": "2026-09-24",
+    "audit": "kept"
+   },
+   {
+    "commit": "6c908c8",
+    "date": "2026-09-24",
+    "audit": "ran"
+   },
+   {
+    "commit": "aab42be",
+    "date": "2026-09-27",
+    "audit": "ran"
+   },
+   {
+    "commit": "6b4e31c",
+    "date": "2026-09-27",
+    "audit": "kept"
+   },
+   {
+    "commit": "93966c5",
+    "date": "2026-10-07",
+    "audit": "kept"
+   },
+   {
+    "commit": "89c3ef6",
+    "date": "2026-10-07",
+    "audit": "ran"
+   },
+   {
+    "commit": "1586121",
+    "date": "2026-11-30",
+    "audit": "kept"
+   },
+   {
+    "commit": "b5e0dfe",
+    "date": "2026-12-16",
+    "audit": "kept"
+   },
+   {
+    "commit": "de194a4",
+    "date": "2026-12-17",
+    "audit": "ran"
+   },
+   {
+    "commit": "2f1ae14",
+    "date": "2026-12-18",
+    "audit": "ran"
+   },
+   {
+    "commit": "6152fbc",
+    "date": "2026-12-18",
+    "audit": "kept"
+   }
+  ]
+ },
+ "pages": {
+  "404.html": {
+   "ext": {
+    "requests": 5,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 89,
+    "b": 44
+   },
+   "print": {
+    "stickyLeft": 0,
+    "hidden": 0,
+    "figures": 0,
+    "figuresBreakable": 0
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "keyboard": {
+    "stops": 34,
+    "noRing": 0
+   },
+   "theme": {
+    "options": 2,
+    "pressed": 1,
+    "pulsed": true,
+    "pulseEnded": true,
+    "repeated": false,
+    "switched": true,
+    "framesAfterSwitch": 0,
+    "focusRing": true
+   },
+   "inspect": {
+    "layers": 2,
+    "rest": 0,
+    "hover": 1,
+    "focus": 1,
+    "ms": 220,
+    "moved": 0,
+    "framesAfter": 0,
+    "reducedMs": 0
+   },
+   "motion": {
+    "animations": 0
+   },
+   "inputs": "281c21a3d4a8",
+   "measured": "2026-12-18"
+  },
+  "about.html": {
+   "ext": {
+    "requests": 6,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 1289,
+    "b": 1244
+   },
+   "print": {
+    "stickyLeft": 0,
+    "hidden": 0,
+    "figures": 1,
+    "figuresBreakable": 0
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "keyboard": {
+    "stops": 57,
+    "noRing": 0
+   },
+   "theme": {
+    "options": 2,
+    "pressed": 1,
+    "pulsed": true,
+    "pulseEnded": true,
+    "repeated": false,
+    "switched": true,
+    "framesAfterSwitch": 0,
+    "focusRing": true
+   },
+   "inspect": {
+    "layers": 2,
+    "rest": 0,
+    "hover": 1,
+    "focus": 1,
+    "ms": 220,
+    "moved": 0,
+    "framesAfter": 0,
+    "reducedMs": 0
+   },
+   "motion": {
+    "animations": 0
+   },
+   "thumbs": {
+    "tabs": 3,
+    "wide": {
+     "stops": 3,
+     "positions": 4,
+     "matched": 4,
+     "landed": 3,
+     "covered": 0,
+     "framesAfter": 0
+    },
+    "phone": {
+     "stops": 3,
+     "positions": 4,
+     "matched": 4,
+     "landed": 3,
+     "covered": 0,
+     "framesAfter": 0
+    },
+    "reduced": {
+     "animations": 0,
+     "matched": true
+    }
+   },
+   "inputs": "a18a9a8abd0c",
+   "measured": "2026-12-18"
+  },
+  "admin.html": {
+   "ext": {
+    "requests": 7,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "admin": {
+    "errors": 0,
+    "failed": 0,
+    "requests": 7,
+    "external": 0,
+    "stubbed": 4,
+    "writes": 0,
+    "idleFrames": 0,
+    "tabs": 4,
+    "switched": 4,
+    "threwUnconnected": 0,
+    "themeSwitched": true,
+    "themeStored": true,
+    "cfgSaved": true,
+    "tokenInSession": true,
+    "tokenInLocal": false,
+    "rows": 69,
+    "pieces": 69,
+    "searched": 26,
+    "searchExpected": 26,
+    "editorOpened": true,
+    "editEnabledPublish": true,
+    "promptShown": true,
+    "forgotten": true,
+    "guardHeld": true,
+    "files": 136,
+    "filesExpected": 136,
+    "siteFields": 13,
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "c7a9a7c36140",
+   "measured": "2026-12-18"
+  },
+  "afm241-cheat-sheet.html": {
+   "ext": {
+    "requests": 1,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 644,
+    "b": 644
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "643abcf2155b",
+   "measured": "2026-12-18"
+  },
+  "afm241-study-reference.html": {
+   "ext": {
+    "requests": 1,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 3141,
+    "b": 3141
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "ea8dca5869ae",
+   "measured": "2026-12-18"
+  },
+  "afm274-capital-structure.html": {
+   "ext": {
+    "requests": 1,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 1230,
+    "b": 1230
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "a726e4542a10",
+   "measured": "2026-12-18"
+  },
+  "afm274-financial-distress.html": {
+   "ext": {
+    "requests": 1,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 958,
+    "b": 958
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "72b90d593b01",
+   "measured": "2026-12-18"
+  },
+  "afm291-ch1-theory-and-analytics.html": {
+   "ext": {
+    "requests": 6,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 11096,
+    "b": 11096
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "de7a60f21e4f",
+   "measured": "2026-12-18"
+  },
+  "afm291-ch10-fair-value.html": {
+   "ext": {
+    "requests": 6,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 19000,
+    "b": 19000
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "e412410340d2",
+   "measured": "2026-12-18"
+  },
+  "afm291-ch2-conceptual-frameworks.html": {
+   "ext": {
+    "requests": 6,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 13383,
+    "b": 13383
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "1babd670d9dc",
+   "measured": "2026-12-18"
+  },
+  "afm291-ch3-accrual-accounting.html": {
+   "ext": {
+    "requests": 6,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 12436,
+    "b": 12436
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "eca394796f2a",
+   "measured": "2026-12-18"
+  },
+  "afm291-ch4-revenue-recognition.html": {
+   "ext": {
+    "requests": 6,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 11916,
+    "b": 11916
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "4ae0fc96a403",
+   "measured": "2026-12-18"
+  },
+  "afm291-ch6-inventories.html": {
+   "ext": {
+    "requests": 6,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 14090,
+    "b": 14090
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "76d3249853a1",
+   "measured": "2026-12-18"
+  },
+  "afm291-ch9-intangibles-and-goodwill.html": {
+   "ext": {
+    "requests": 6,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 12747,
+    "b": 12747
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "107a8be5a1af",
+   "measured": "2026-12-18"
+  },
+  "afm291-field-manual.html": {
+   "ext": {
+    "requests": 1,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 2470,
+    "b": 2470
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "0f9017b3563f",
+   "measured": "2026-12-18"
+  },
+  "afm291-inventory-gap-map.html": {
+   "ext": {
+    "requests": 3,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 7032,
+    "b": 7032
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "da5453c6b017",
+   "measured": "2026-12-18"
+  },
+  "afm291-journal-entries.html": {
+   "ext": {
+    "requests": 5,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 1329,
+    "b": 1329
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "52dfb3800ff0",
+   "measured": "2026-12-18"
+  },
+  "afm291-key-takeaways.html": {
+   "ext": {
+    "requests": 6,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 14480,
+    "b": 14480
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "a0cd6f5b456c",
+   "measured": "2026-12-18"
+  },
+  "afm291-reconciliation.html": {
+   "ext": {
+    "requests": 4,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 3932,
+    "b": 3932
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "61c4dcf12ac7",
+   "measured": "2026-12-18"
+  },
+  "afm291-revenue-atlas.html": {
+   "ext": {
+    "requests": 4,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 18868,
+    "b": 18868
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "5851d6684738",
+   "measured": "2026-12-18"
+  },
+  "afm291-study-plan.html": {
+   "ext": {
+    "requests": 4,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 4000,
+    "b": 4000
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "b859fbf4c0dc",
+   "measured": "2026-12-18"
+  },
+  "afm291-study-system.html": {
+   "ext": {
+    "requests": 3,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 14134,
+    "b": 14134
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "4178bfe189be",
+   "measured": "2026-12-18"
+  },
+  "afm291-w7-cases.html": {
+   "ext": {
+    "requests": 4,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 3121,
+    "b": 3121
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "178a444486b1",
+   "measured": "2026-12-18"
+  },
+  "afm291-w7-financial-assets.html": {
+   "ext": {
+    "requests": 4,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 3959,
+    "b": 3959
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "c1bd68f50d71",
+   "measured": "2026-12-18"
+  },
+  "afm291-w8-cases.html": {
+   "ext": {
+    "requests": 4,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 3368,
+    "b": 3368
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "3c075b2e578c",
+   "measured": "2026-12-18"
+  },
+  "afm291-w8-financial-assets.html": {
+   "ext": {
+    "requests": 5,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 4507,
+    "b": 4507
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "188877255d4c",
+   "measured": "2026-12-18"
+  },
+  "afm291-w9-cases.html": {
+   "ext": {
+    "requests": 5,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 3547,
+    "b": 3547
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "afb755d8ff49",
+   "measured": "2026-12-18"
+  },
+  "afm291-w9-ppe.html": {
+   "ext": {
+    "requests": 4,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 4442,
+    "b": 4442
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "1dbd45d4a586",
+   "measured": "2026-12-18"
+  },
+  "afm291-workbook.html": {
+   "ext": {
+    "requests": 6,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 4287,
+    "b": 4287
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "7292678f84c7",
+   "measured": "2026-12-18"
+  },
+  "afm291.html": {
+   "ext": {
+    "requests": 4,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 1153,
+    "b": 1153
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "aacd9dd358e0",
+   "measured": "2026-12-18"
+  },
+  "atlas.html": {
+   "ext": {
+    "requests": 6,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 15035,
+    "b": 14990
+   },
+   "print": {
+    "stickyLeft": 0,
+    "hidden": 0,
+    "figures": 0,
+    "figuresBreakable": 0
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "keyboard": {
+    "stops": 41,
+    "noRing": 0
+   },
+   "theme": {
+    "options": 2,
+    "pressed": 1,
+    "pulsed": true,
+    "pulseEnded": true,
+    "repeated": false,
+    "switched": true,
+    "framesAfterSwitch": 0,
+    "focusRing": true
+   },
+   "inspect": {
+    "layers": 2,
+    "rest": 0,
+    "hover": 1,
+    "focus": 1,
+    "ms": 220,
+    "moved": 0,
+    "framesAfter": 0,
+    "reducedMs": 0
+   },
+   "motion": {
+    "animations": 0
+   },
+   "inputs": "662574eccfa1",
+   "measured": "2026-12-18"
+  },
+  "brittle-network.html": {
+   "ext": {
+    "requests": 5,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 9237,
+    "b": 9237
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "5b9372e9ac55",
+   "measured": "2026-12-18"
+  },
+  "business-law-primer.html": {
+   "ext": {
+    "requests": 3,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 10196,
+    "b": 10196
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "4de7e36273fe",
+   "measured": "2026-12-18"
+  },
+  "canadian-dcf-cca.html": {
+   "ext": {
+    "requests": 4,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 7345,
+    "b": 7345
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "591a0cdc9a92",
+   "measured": "2026-12-18"
+  },
+  "colophon.html": {
+   "ext": {
+    "requests": 5,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 4704,
+    "b": 4659
+   },
+   "print": {
+    "stickyLeft": 0,
+    "hidden": 0,
+    "figures": 0,
+    "figuresBreakable": 0
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "keyboard": {
+    "stops": 69,
+    "noRing": 0
+   },
+   "theme": {
+    "options": 2,
+    "pressed": 1,
+    "pulsed": true,
+    "pulseEnded": true,
+    "repeated": false,
+    "switched": true,
+    "framesAfterSwitch": 0,
+    "focusRing": true
+   },
+   "inspect": {
+    "layers": 2,
+    "rest": 0,
+    "hover": 1,
+    "focus": 1,
+    "ms": 220,
+    "moved": 0,
+    "framesAfter": 0,
+    "reducedMs": 0
+   },
+   "motion": {
+    "animations": 0
+   },
+   "thumbs": {
+    "tabs": 8,
+    "wide": {
+     "stops": 8,
+     "positions": 9,
+     "matched": 9,
+     "landed": 8,
+     "covered": 0,
+     "framesAfter": 0
+    },
+    "phone": {
+     "stops": 8,
+     "positions": 9,
+     "matched": 9,
+     "landed": 8,
+     "covered": 0,
+     "framesAfter": 0
+    },
+    "reduced": {
+     "animations": 0,
+     "matched": true
+    }
+   },
+   "inputs": "d7e1d64bc1bb",
+   "measured": "2026-12-18"
+  },
+  "controls.html": {
+   "ext": {
+    "requests": 5,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 8599,
+    "b": 8554
+   },
+   "print": {
+    "stickyLeft": 0,
+    "hidden": 0,
+    "figures": 0,
+    "figuresBreakable": 0
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "keyboard": {
+    "stops": 123,
+    "noRing": 0
+   },
+   "theme": {
+    "options": 2,
+    "pressed": 1,
+    "pulsed": true,
+    "pulseEnded": true,
+    "repeated": false,
+    "switched": true,
+    "framesAfterSwitch": 0,
+    "focusRing": true
+   },
+   "inspect": {
+    "layers": 2,
+    "rest": 0,
+    "hover": 1,
+    "focus": 1,
+    "ms": 220,
+    "moved": 0,
+    "framesAfter": 0,
+    "reducedMs": 0
+   },
+   "motion": {
+    "animations": 0
+   },
+   "inputs": "e6b14ad5e2b9",
+   "measured": "2026-12-18"
+  },
+  "coursework.html": {
+   "ext": {
+    "requests": 5,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 1343,
+    "b": 1298
+   },
+   "print": {
+    "stickyLeft": 0,
+    "hidden": 0,
+    "figures": 0,
+    "figuresBreakable": 0
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "keyboard": {
+    "stops": 80,
+    "noRing": 0
+   },
+   "theme": {
+    "options": 2,
+    "pressed": 1,
+    "pulsed": true,
+    "pulseEnded": true,
+    "repeated": false,
+    "switched": true,
+    "framesAfterSwitch": 0,
+    "focusRing": true
+   },
+   "inspect": {
+    "layers": 2,
+    "rest": 0,
+    "hover": 1,
+    "focus": 1,
+    "ms": 220,
+    "moved": 0,
+    "framesAfter": 0,
+    "reducedMs": 0
+   },
+   "motion": {
+    "animations": 0
+   },
+   "inputs": "274bdbb79afb",
+   "measured": "2026-12-18"
+  },
+  "crucible-cockpit.html": {
+   "ext": {
+    "requests": 3,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 612,
+    "b": 612
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "953be01b9ab2",
+   "measured": "2026-12-18"
+  },
+  "crucible-run-0-transcript.html": {
+   "ext": {
+    "requests": 3,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 22248,
+    "b": 22248
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "047ec0844d6e",
+   "measured": "2026-12-18"
+  },
+  "crucible-run-0.html": {
+   "ext": {
+    "requests": 5,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 18597,
+    "b": 18597
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "df6aa37b201d",
+   "measured": "2026-12-18"
+  },
+  "crucible-run-b-transcript.html": {
+   "ext": {
+    "requests": 3,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 74118,
+    "b": 74118
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "89ab8efb795c",
+   "measured": "2026-12-18"
+  },
+  "crucible-run-b.html": {
+   "ext": {
+    "requests": 5,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 60153,
+    "b": 60153
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "dd7efe7e6ad3",
+   "measured": "2026-12-18"
+  },
+  "crucible-run-c-transcript.html": {
+   "ext": {
+    "requests": 3,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 70442,
+    "b": 70442
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "354bab3c26e6",
+   "measured": "2026-12-18"
+  },
+  "crucible-run-c.html": {
+   "ext": {
+    "requests": 5,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 53066,
+    "b": 53066
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "00672b473686",
+   "measured": "2026-12-18"
+  },
+  "daily-learning-cockpit.html": {
+   "ext": {
+    "requests": 1,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 251,
+    "b": 251
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "6b8dd1525fe1",
+   "measured": "2026-12-18"
+  },
+  "econ102-exam-trainer.html": {
+   "ext": {
+    "requests": 1,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 2614,
+    "b": 2614
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "29ddab606fb1",
+   "measured": "2026-12-18"
+  },
+  "econ102-visual-reference.html": {
+   "ext": {
+    "requests": 3,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 5908,
+    "b": 5908
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "9e0b1d75b16b",
+   "measured": "2026-12-18"
+  },
+  "epistemic-quality-directive.html": {
+   "ext": {
+    "requests": 4,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 2549,
+    "b": 2549
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "17a12458cea4",
+   "measured": "2026-12-18"
+  },
+  "exam-day-final-load.html": {
+   "ext": {
+    "requests": 1,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 476,
+    "b": 476
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "ebfd9344b1bb",
+   "measured": "2026-12-18"
+  },
+  "five-shall-paragraphs.html": {
+   "ext": {
+    "requests": 8,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 19111,
+    "b": 19111
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "0b3e9ab67caa",
+   "measured": "2026-12-18"
+  },
+  "flagged-in-hindsight.html": {
+   "ext": {
+    "requests": 5,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 5719,
+    "b": 5719
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "5d9c49a3c81e",
+   "measured": "2026-12-18"
+  },
+  "french-a1-cafe.html": {
+   "ext": {
+    "requests": 4,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 4675,
+    "b": 4675
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "13e84c3e1544",
+   "measured": "2026-12-18"
+  },
+  "global-spending-and-wealth.html": {
+   "ext": {
+    "requests": 4,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 6521,
+    "b": 6521
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "da2791d10ee5",
+   "measured": "2026-12-18"
+  },
+  "heartbeat-budget.html": {
+   "ext": {
+    "requests": 1,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 1434,
+    "b": 1434
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "fefa7c7d5f9d",
+   "measured": "2026-12-18"
+  },
+  "how-to-judge-a-president.html": {
+   "ext": {
+    "requests": 6,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 7043,
+    "b": 7043
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "d6500443cbbe",
+   "measured": "2026-12-18"
+  },
+  "hype-cycle.html": {
+   "ext": {
+    "requests": 1,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 830,
+    "b": 830
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "78f0198cdaa7",
+   "measured": "2026-12-18"
+  },
+  "ifrs15-judgment-trainer.html": {
+   "ext": {
+    "requests": 7,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 4404,
+    "b": 4404
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "df214820ed3f",
+   "measured": "2026-12-18"
+  },
+  "ifrs15-verification-memo.html": {
+   "ext": {
+    "requests": 1,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 2983,
+    "b": 2983
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "447fd2af9275",
+   "measured": "2026-12-18"
+  },
+  "index.html": {
+   "ext": {
+    "requests": 5,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 2992,
+    "b": 2947
+   },
+   "print": {
+    "stickyLeft": 0,
+    "hidden": 0,
+    "figures": 3,
+    "figuresBreakable": 0
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "descent": {
+    "wide": {
+     "rows": 7,
+     "aimed": 7,
+     "faced": 7,
+     "framesSettle": 0,
+     "framesAfter": 0,
+     "framesAtTop": 0
+    },
+    "phone": {
+     "rows": 7,
+     "aimed": 7,
+     "faced": 7,
+     "framesSettle": 0,
+     "framesAfter": 0,
+     "framesAtTop": 0
+    }
+   },
+   "corona": {
+    "wide": {
+     "rows": 7,
+     "matched": 7,
+     "atTop": "none"
+    },
+    "phone": {
+     "rows": 7,
+     "matched": 7,
+     "atTop": "none"
+    }
+   },
+   "figband": {
+    "viewports": [
+     {
+      "width": 1280,
+      "height": 800,
+      "frames": 2,
+      "whole": 2,
+      "widest": 0
+     },
+     {
+      "width": 1440,
+      "height": 900,
+      "frames": 2,
+      "whole": 2,
+      "widest": 0
+     },
+     {
+      "width": 1920,
+      "height": 1080,
+      "frames": 2,
+      "whole": 2,
+      "widest": 0
+     }
+    ]
+   },
+   "keyboard": {
+    "stops": 162,
+    "noRing": 0
+   },
+   "theme": {
+    "options": 2,
+    "pressed": 1,
+    "pulsed": true,
+    "pulseEnded": true,
+    "repeated": false,
+    "switched": true,
+    "framesAfterSwitch": 0,
+    "focusRing": true
+   },
+   "inspect": {
+    "layers": 2,
+    "rest": 0,
+    "hover": 1,
+    "focus": 1,
+    "ms": 220,
+    "moved": 0,
+    "framesAfter": 0,
+    "reducedMs": 0
+   },
+   "motion": {
+    "animations": 0
+   },
+   "thumbs": {
+    "tabs": 5,
+    "wide": {
+     "stops": 5,
+     "positions": 6,
+     "matched": 6,
+     "landed": 5,
+     "covered": 0,
+     "framesAfter": 0
+    },
+    "phone": {
+     "stops": 5,
+     "positions": 6,
+     "matched": 6,
+     "landed": 5,
+     "covered": 0,
+     "framesAfter": 0
+    },
+    "reduced": {
+     "animations": 0,
+     "matched": true
+    }
+   },
+   "inputs": "c3682b053c2c",
+   "measured": "2026-12-18"
+  },
+  "kennedy-dossier.html": {
+   "ext": {
+    "requests": 4,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 712,
+    "b": 712
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "e56d5bfeacba",
+   "measured": "2026-12-18"
+  },
+  "law-arena.html": {
+   "ext": {
+    "requests": 1,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 316,
+    "b": 316
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "6eae5265229a",
+   "measured": "2026-12-18"
+  },
+  "leadership-evaluation-kit.html": {
+   "ext": {
+    "requests": 4,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 4241,
+    "b": 4241
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "b41c0318847c",
+   "measured": "2026-12-18"
+  },
+  "library.html": {
+   "ext": {
+    "requests": 5,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 2818,
+    "b": 2773
+   },
+   "print": {
+    "stickyLeft": 0,
+    "hidden": 0,
+    "figures": 0,
+    "figuresBreakable": 0
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "keyboard": {
+    "stops": 113,
+    "noRing": 0
+   },
+   "theme": {
+    "options": 2,
+    "pressed": 1,
+    "pulsed": true,
+    "pulseEnded": true,
+    "repeated": false,
+    "switched": true,
+    "framesAfterSwitch": 0,
+    "focusRing": true
+   },
+   "inspect": {
+    "layers": 2,
+    "rest": 0,
+    "hover": 1,
+    "focus": 1,
+    "ms": 220,
+    "moved": 0,
+    "framesAfter": 0,
+    "reducedMs": 0
+   },
+   "motion": {
+    "animations": 0
+   },
+   "inputs": "2eab596676af",
+   "measured": "2026-12-18"
+  },
+  "monroe-case-file.html": {
+   "ext": {
+    "requests": 5,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 332,
+    "b": 332
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "78d4c95cf094",
+   "measured": "2026-12-18"
+  },
+  "morphogenesis.html": {
+   "ext": {
+    "requests": 5,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 484,
+    "b": 484
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "fc6270d8714e",
+   "measured": "2026-12-18"
+  },
+  "not-significant.html": {
+   "ext": {
+    "requests": 4,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 6319,
+    "b": 6319
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "28d10107442e",
+   "measured": "2026-12-18"
+  },
+  "positive-vs-normative.html": {
+   "ext": {
+    "requests": 1,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 597,
+    "b": 597
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "7dbe6c19285a",
+   "measured": "2026-12-18"
+  },
+  "practice-arena.html": {
+   "ext": {
+    "requests": 1,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 221,
+    "b": 221
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "9491ceec5329",
+   "measured": "2026-12-18"
+  },
+  "predictive-history-archive.html": {
+   "ext": {
+    "requests": 4,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 11695,
+    "b": 11695
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "5e3437279060",
+   "measured": "2026-12-18"
+  },
+  "predictive-history.html": {
+   "ext": {
+    "requests": 3,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 9621,
+    "b": 9621
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "220bd8f5b3be",
+   "measured": "2026-12-18"
+  },
+  "price-of-divergence.html": {
+   "ext": {
+    "requests": 5,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 11964,
+    "b": 11964
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "4cae394d9c63",
+   "measured": "2026-12-18"
+  },
+  "research.html": {
+   "ext": {
+    "requests": 5,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 2534,
+    "b": 2489
+   },
+   "print": {
+    "stickyLeft": 0,
+    "hidden": 0,
+    "figures": 4,
+    "figuresBreakable": 0
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "figband": {
+    "viewports": [
+     {
+      "width": 1280,
+      "height": 800,
+      "frames": 5,
+      "whole": 5,
+      "widest": 0
+     },
+     {
+      "width": 1440,
+      "height": 900,
+      "frames": 5,
+      "whole": 5,
+      "widest": 0
+     },
+     {
+      "width": 1920,
+      "height": 1080,
+      "frames": 5,
+      "whole": 5,
+      "widest": 0
+     }
+    ]
+   },
+   "keyboard": {
+    "stops": 86,
+    "noRing": 0
+   },
+   "theme": {
+    "options": 2,
+    "pressed": 1,
+    "pulsed": true,
+    "pulseEnded": true,
+    "repeated": false,
+    "switched": true,
+    "framesAfterSwitch": 0,
+    "focusRing": true
+   },
+   "inspect": {
+    "layers": 2,
+    "rest": 0,
+    "hover": 1,
+    "focus": 1,
+    "ms": 220,
+    "moved": 0,
+    "framesAfter": 0,
+    "reducedMs": 0
+   },
+   "motion": {
+    "animations": 0
+   },
+   "inputs": "f4b2ff397d4b",
+   "measured": "2026-12-18"
+  },
+  "resume.html": {
+   "ext": {
+    "requests": 5,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 841,
+    "b": 796
+   },
+   "print": {
+    "stickyLeft": 0,
+    "hidden": 0,
+    "figures": 0,
+    "figuresBreakable": 0
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "keyboard": {
+    "stops": 78,
+    "noRing": 0
+   },
+   "theme": {
+    "options": 2,
+    "pressed": 1,
+    "pulsed": true,
+    "pulseEnded": true,
+    "repeated": false,
+    "switched": true,
+    "framesAfterSwitch": 0,
+    "focusRing": true
+   },
+   "inspect": {
+    "layers": 2,
+    "rest": 0,
+    "hover": 1,
+    "focus": 1,
+    "ms": 220,
+    "moved": 0,
+    "framesAfter": 0,
+    "reducedMs": 0
+   },
+   "motion": {
+    "animations": 0
+   },
+   "thumbs": {
+    "tabs": 8,
+    "wide": {
+     "stops": 8,
+     "positions": 9,
+     "matched": 9,
+     "landed": 8,
+     "covered": 0,
+     "framesAfter": 0
+    },
+    "phone": {
+     "stops": 8,
+     "positions": 9,
+     "matched": 9,
+     "landed": 8,
+     "covered": 0,
+     "framesAfter": 0
+    },
+    "reduced": {
+     "animations": 0,
+     "matched": true
+    }
+   },
+   "inputs": "05e397a80a70",
+   "measured": "2026-12-18"
+  },
+  "revenue-recognition.html": {
+   "ext": {
+    "requests": 7,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 5323,
+    "b": 5323
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "a8473b1b30f2",
+   "measured": "2026-12-18"
+  },
+  "selected.html": {
+   "ext": {
+    "requests": 5,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 3497,
+    "b": 3452
+   },
+   "print": {
+    "stickyLeft": 0,
+    "hidden": 0,
+    "figures": 0,
+    "figuresBreakable": 0
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "keyboard": {
+    "stops": 47,
+    "noRing": 0
+   },
+   "theme": {
+    "options": 2,
+    "pressed": 1,
+    "pulsed": true,
+    "pulseEnded": true,
+    "repeated": false,
+    "switched": true,
+    "framesAfterSwitch": 0,
+    "focusRing": true
+   },
+   "inspect": {
+    "layers": 2,
+    "rest": 0,
+    "hover": 1,
+    "focus": 1,
+    "ms": 220,
+    "moved": 0,
+    "framesAfter": 0,
+    "reducedMs": 0
+   },
+   "motion": {
+    "animations": 0
+   },
+   "inputs": "ffc0b2e9243b",
+   "measured": "2026-12-18"
+  },
+  "skill-forge.html": {
+   "ext": {
+    "requests": 1,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 375,
+    "b": 375
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "965888206042",
+   "measured": "2026-12-18"
+  },
+  "spanish-a1-cafe.html": {
+   "ext": {
+    "requests": 1,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 3000,
+    "b": 3000
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "355b3daa7151",
+   "measured": "2026-12-18"
+  },
+  "the-calibrated-mind.html": {
+   "ext": {
+    "requests": 4,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 1876,
+    "b": 1876
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "8733d5c8de20",
+   "measured": "2026-12-18"
+  },
+  "the-delayed-test.html": {
+   "ext": {
+    "requests": 6,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 5377,
+    "b": 5377
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "26563521624c",
+   "measured": "2026-12-18"
+  },
+  "the-trillion-dollar-vintage.html": {
+   "ext": {
+    "requests": 4,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 18610,
+    "b": 18610
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "5f3285a7fa10",
+   "measured": "2026-12-18"
+  },
+  "tools.html": {
+   "ext": {
+    "requests": 5,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 462,
+    "b": 417
+   },
+   "print": {
+    "stickyLeft": 0,
+    "hidden": 0,
+    "figures": 0,
+    "figuresBreakable": 0
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "keyboard": {
+    "stops": 44,
+    "noRing": 0
+   },
+   "theme": {
+    "options": 2,
+    "pressed": 1,
+    "pulsed": true,
+    "pulseEnded": true,
+    "repeated": false,
+    "switched": true,
+    "framesAfterSwitch": 0,
+    "focusRing": true
+   },
+   "inspect": {
+    "layers": 2,
+    "rest": 0,
+    "hover": 1,
+    "focus": 1,
+    "ms": 220,
+    "moved": 0,
+    "framesAfter": 0,
+    "reducedMs": 0
+   },
+   "motion": {
+    "animations": 0
+   },
+   "inputs": "c65596fc2b52",
+   "measured": "2026-12-18"
+  },
+  "transformers-study-guide.html": {
+   "ext": {
+    "requests": 10,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 2102,
+    "b": 2102
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "c0cc943313e7",
+   "measured": "2026-12-18"
+  },
+  "us-canada-legal-architecture.html": {
+   "ext": {
+    "requests": 4,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 1342,
+    "b": 1342
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "dd700f2cec61",
+   "measured": "2026-12-18"
+  },
+  "whose-losses-count.html": {
+   "ext": {
+    "requests": 4,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 6960,
+    "b": 6960
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "f981e5044473",
+   "measured": "2026-12-18"
+  },
+  "zakaria-putin-audited.html": {
+   "ext": {
+    "requests": 8,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 4145,
+    "b": 4145
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "f7bfe28d1748",
+   "measured": "2026-12-18"
+  }
+ },
+ "offline": {
+  "before": 192,
+  "of": 192,
+  "after": 192,
+  "refreshed": true,
+  "editor": {
+   "stored": false,
+   "fresh": true
+  },
+  "inputs": "f401bb5b3b76",
+  "measured": "2026-12-18"
+ }
+}

@@ -49,7 +49,7 @@ SITE_URL = S["url"]
 SITE_HOST = urllib.parse.urlparse(SITE_URL).netloc
 BORN     = tuple(int(x) for x in S["born"].split("-"))
 # Recruiter fields. All optional: an empty value renders nothing, so the
-# owner fills them in pieces.json (or the editor) when he has them, and no
+# owner fills them in pieces.json (or the editor) when Alex has them, and no
 # placeholder can ever look production-ready.
 RESUME    = (S.get("resume") or "").strip()
 LINKEDIN  = (S.get("linkedin") or "").strip()
@@ -520,6 +520,11 @@ window.WORK = {WORKJSON};
 def n(x):
     return f"{x:,}"
 
+def cn(x, noun):
+    """A count and its noun, singular when the count is one: "1 table",
+    "2 tables", "1,082 words"."""
+    return f"{x:,} {noun}" + ("" if x == 1 else "s")
+
 def stmt_cells(w, f, t, mins=None, of=None):
     # Minutes sit under the word count rather than in a column of their own:
     # a fifth column does not fit a 390px phone, and the two belong together
@@ -637,13 +642,13 @@ CASE_BY_SLUG = {p["slug"]: p for p in P}
 # The home page's statement band is a shelf of fixed depth. The number is
 # not decoration: the sphere swings to face each row as it reaches the
 # reading line, and the register holds that the spring settles within 700ms
-# of the last scroll and then asks for no frame. A seventh row was measured
-# at one frame past that bound on the return to the top, at 1440 and at 390,
-# where six rows measure nought on the same machine. The camera is not being
-# retuned to fit a longer band and the bound is not being widened to fit the
-# camera, so the band keeps its depth and the rest of the featured set is one
-# link away on the selected page.
-HOME_ROWS = 6
+# of the last scroll and then asks for no frame. The band carries the whole
+# featured set, seven rows, so the home page states the same count as the
+# selected page, the resume and the hiring page. A seventh row was once
+# measured at one frame past that bound on the return to the top; the audit
+# measures the return on every run, so the band's depth is held by that
+# measurement rather than by this number.
+HOME_ROWS = 7
 
 
 def featured_pieces():
@@ -765,7 +770,7 @@ def case_entry(k, p):
       <p class="csub">{esc(p["s"])}</p>
       <div class="cfig" aria-hidden="true">{piece_fingerprint(p)}</div>
     </div>
-    <p class="cmeasure"><span>{p["words"]:,} words</span><span>{p["figures"]} figures</span><span>{p["tables"]} tables</span><span>{link_degree(p["slug"])} recorded links</span><span>{esc(mins)}</span></p>
+    <p class="cmeasure"><span>{cn(p["words"], "word")}</span><span>{cn(p["figures"], "figure")}</span><span>{cn(p["tables"], "table")}</span><span>{cn(link_degree(p["slug"]), "recorded link")}</span><span>{esc(mins)}</span></p>
     <p class="cblurb">{esc(p["blurb"])}</p>
     <table class="ctable">
       <caption class="csr">The eight slots for {esc(p["t"])}, {held} of {len(CASE_SLOTS)} carried</caption>
@@ -913,10 +918,10 @@ def cap_block(i, cap_id, title, prose):
     list is folded away, so the page a reader meets is the page that was here
     before and the evidence is one disclosure below it."""
     e = capability_evidence(cap_id)
-    cells = "".join(["<span>%d pieces</span>" % e["n"],
-                     "<span>%s words</span>" % format(e["words"], ","),
-                     "<span>%d figures</span>" % e["figures"],
-                     "<span>%d tables</span>" % e["tables"]]
+    cells = "".join(["<span>%s</span>" % cn(e["n"], "piece"),
+                     "<span>%s</span>" % cn(e["words"], "word"),
+                     "<span>%s</span>" % cn(e["figures"], "figure"),
+                     "<span>%s</span>" % cn(e["tables"], "table")]
                     + (["<span>%d %s</span>" % (e["tools"], "tool" if e["tools"] == 1 else "tools")]
                        if e["tools"] else []))
     lst = ", ".join('<a href="%s">%s</a>' % (esc(q["url"]), esc(q["t"])) for q in e["items"])
@@ -1086,21 +1091,21 @@ def page_resume(summary=None):
     evid = "".join(
         '<div class="rrow"><p class="rwhen">%s</p><div class="rwhat">'
         '<p class="rlist">%s</p></div><p class="rmeasure">'
-        '<span>%d pieces</span><span>%s words</span><span>%d figures</span><span>%d tables</span>%s</p></div>'
+        '<span>%s</span><span>%s</span><span>%s</span><span>%s</span>%s</p></div>'
         % (esc(title),
            ", ".join('<a href="%s">%s</a>' % (esc(q["url"]), esc(q["t"]))
                      for q in sorted(e["items"], key=lambda x: -x["words"])[:4])
            + (", and %d more on <a href=\"about.html\">about</a>" % (e["n"] - 4) if e["n"] > 4 else ""),
-           e["n"], format(e["words"], ","), e["figures"], e["tables"],
+           cn(e["n"], "piece"), cn(e["words"], "word"), cn(e["figures"], "figure"), cn(e["tables"], "table"),
            ("<span>%d %s</span>" % (e["tools"], "tool" if e["tools"] == 1 else "tools")) if e["tools"] else "")
         for title, e in resume_evidence())
     feats = featured_pieces()
     sel = "".join(
         '<div class="rrow"><p class="rwhen">%s</p><div class="rwhat"><h3><a href="%s">%s</a></h3>'
-        '<p class="rwhere">%s</p></div><p class="rmeasure"><span>%s words</span>'
-        '<span>%d figures</span><span>%d tables</span></p></div>'
+        '<p class="rwhere">%s</p></div><p class="rmeasure"><span>%s</span>'
+        '<span>%s</span><span>%s</span></p></div>'
         % (esc(p["d"]), esc(p["url"]), esc(p["t"]), esc(p["s"]),
-           format(p["words"], ","), p["figures"], p["tables"])
+           cn(p["words"], "word"), cn(p["figures"], "figure"), cn(p["tables"], "table"))
         for p in feats)
     proof = proof_callout()
     w = coop_window()
@@ -1253,10 +1258,9 @@ def priority_card(i, d, p):
     """One primary card: the position and the archetype, the piece's own
     title, subtitle and figure, the declared callout, the three measured
     figures, the declared note, and the piece itself at the end of it."""
-    measures = (("words", f'{p["words"]:,}'), ("figures", str(p["figures"])),
-                ("tables", str(p["tables"])))
+    measures = (("word", p["words"]), ("figure", p["figures"]), ("table", p["tables"]))
     metrics = "".join(
-        f'<div class="priority-metric"><b>{v}</b><span>{lab.title()}</span></div>'
+        f'<div class="priority-metric"><b>{v:,}</b><span>{(lab if v == 1 else lab + "s").title()}</span></div>'
         for lab, v in measures)
     # A card whose action opened the front door asked a reader to scroll twenty
     # thousand pixels for the thing the card had just promised. The route is a
@@ -1287,8 +1291,8 @@ def support_card(i, d, p, first):
     """One supporting card, in the quieter register: the same measured
     figures on one line, and the piece's own title carrying the link."""
     measures = " ".join(
-        f'<span>{v} {lab}</span>' for lab, v in
-        (("words", f'{p["words"]:,}'), ("figures", str(p["figures"])), ("tables", str(p["tables"]))))
+        f'<span>{cn(v, lab)}</span>' for lab, v in
+        (("word", p["words"]), ("figure", p["figures"]), ("table", p["tables"])))
     return f"""      <article class="support-card" data-piece="{esc(p["slug"])}">
         <p class="support-sequence"><b>{review_seq(i, first)}</b> {esc(d["archetype"])}</p>
         <h3 class="support-title-card"><a href="{esc(p["url"])}">{esc(p["t"])}</a></h3>
@@ -2597,9 +2601,10 @@ def page_index():
         <span><i class="open" aria-hidden="true"></i>Open outline: coursework</span>
         <span><i class="half" aria-hidden="true"></i>Solid, lighter: personal interest</span>
       </div>
-      <p>Of the words drawn here, {gt['course']:,} were written for a course, most of it one course
-      rebuilt end to end, and {gt['independent']:,} because I wanted the answer and nobody asked for
-      them. The {n_undrawn} pieces under the floor are counted in the statement above and not drawn.</p>
+      <p>Of the words drawn here, counting only the pieces of {DOC_MIN:,} words or more, {gt['course']:,}
+      were written for a course, most of it one course rebuilt end to end, and {gt['independent']:,} because
+      I wanted the answer and nobody asked for them. The statement above counts every piece, so its
+      totals run higher: the {n_undrawn} pieces under the floor are in it and not drawn.</p>
       <p><a class="openlink" href="colophon.html">How every number here is measured &#8594;</a></p>
     </aside>
   </div>
@@ -3086,7 +3091,7 @@ def page_about():
 # offline reader (mscore.py stays: a piece ships it on purpose).
 OFFLINE_EXT  = (".html", ".css", ".js", ".woff2", ".webmanifest",
                 ".pdf", ".md", ".csv", ".py", ".png")
-OFFLINE_SKIP = {"og-card.png", "sw.js", "admin.html", "404.html", "reader.html",
+OFFLINE_SKIP = {"og-card.png", "sw.js", "admin.html", "404.html",
                 "HANDOFF.md", "README.md"}
 
 # The editor is hand-maintained and the build never writes it: not a
@@ -4045,7 +4050,7 @@ def piece_row(p):
     if not p:
         return ""
     return (f'<span class="dossier-origin">Origin / {SURF_LABEL[p["surface"]]}</span>'
-            f'<span class="dossier-counts">{p["words"]:,} words / {p["figures"]} figures / {p["tables"]} tables</span>'
+            f'<span class="dossier-counts">{cn(p["words"], "word")} / {cn(p["figures"], "figure")} / {cn(p["tables"], "table")}</span>'
             f'<span class="dossier-cites">Citation chords / {link_degree(p["slug"])}</span>'
             '<span class="dossier-status">Metadata verified by build</span>')
 
@@ -4771,9 +4776,9 @@ def add_returns_everywhere():
     navigation, and the tools get the floating pill only, because a bar inside a
     full-screen application sits in the wrong place. The head is normalised on
     every piece regardless, including the converted notes."""
-    # the generated pages carry full navigation; the reader edition and the
-    # editor are the two other pages that are not pieces
-    shell = set(SHELL_PAGES) | {"reader.html"} | set(PROTECTED)
+    # the generated pages carry full navigation; the editor is the other
+    # page that is not a piece
+    shell = set(SHELL_PAGES) | set(PROTECTED)
     where, by_url = {}, {}
     for p in P:
         by_url[p["url"]] = p
@@ -4787,10 +4792,9 @@ def add_returns_everywhere():
             where[p["url"]] = ("coursework.html", "Coursework")
     tools = {p["url"] for p in P if p["k"] == "Tool"}
     n = heads = navs = figs_named = tails = titles = longs = 0
-    # The nav runs over every hand-maintained page but the protected editor,
-    # reader.html included though it carries its own navigation and is skipped
-    # below. A page the reader can land on and cannot leave for the Atlas is
-    # the defect being fixed, and reader.html is exactly such a page.
+    # The nav runs over every hand-maintained page but the protected editor.
+    # A page the reader can land on and cannot leave for the Atlas is the
+    # defect being fixed.
     for f in sorted(os.listdir(OUT)):
         if f.endswith(".html") and f not in SHELL_PAGES and f not in PROTECTED and f not in VERIFICATION:
             if normalise_nav(os.path.join(OUT, f)):
@@ -4801,9 +4805,8 @@ def add_returns_everywhere():
                 titles += 1
             # The typeface is self-hosted: any page still preloading it from
             # the CDN is rewritten to the local subset, so no request leaves
-            # the origin. Runs on every hand-maintained page, reader.html
-            # included, because the CDN preload was hand-copied the same way
-            # the nav was.
+            # the origin. Runs on every hand-maintained page, because the CDN
+            # preload was hand-copied the same way the nav was.
             fp = os.path.join(OUT, f)
             try:
                 _t = open(fp, encoding="utf-8", errors="ignore").read()
@@ -4897,7 +4900,7 @@ ATLAS_BODY = r"""<section class="band atlas-band" id="atlas">
             <li class="akey-wide"><i class="ak ak-lnk"></i><span class="dossier-term">Citation chords</span><span class="dossier-detail">Point at any mark and chords join its document to the documents its text links, or that link it; each chord's tick sits nearer the linked one</span></li>
             <li class="akey-wide"><i class="ak ak-dsc"></i><span class="dossier-term">Document discs</span><span class="dossier-detail">A document's disc, a hairline: two thirds of its share of the sphere, settled clear of every other disc; the document under the pointer, or faced by the home sphere, has its disc drawn in the chord colour</span></li>
             <li class="akey-wide"><i class="ak ak-zon"></i><span class="dossier-term">Origin zones</span><span class="dossier-detail">The two parallels that bound the origins' zones: independent work north of the first, coursework between them, personal interest south of the second</span></li>
-            <li class="akey-wide"><i class="ak ak-aut"></i><span class="dossier-term">Author datum</span><span class="dossier-detail">The author, one anchor at the north pole, above his own independent work: an origin of his own, its zone, disc and position by the rule every document follows; its card is the recorded standing, the recorded co-op term counted from this build's date, and the featured pieces' subtotal</span></li>
+            <li class="akey-wide"><i class="ak ak-aut"></i><span class="dossier-term">Author datum</span><span class="dossier-detail">The author, one anchor at the north pole, above Alex&#8217;s own independent work: an origin of its own, its zone, disc and position by the rule every document follows; its card is the recorded standing, the recorded co-op term counted from this build's date, and the featured pieces' subtotal</span></li>
             <li class="akey-wide"><i class="ak ak-lns"></i><span class="dossier-term">Lens</span><span class="dossier-detail">On the home sphere only: when the reader chooses a role above it, that role&#8217;s documents are lit and every other mark dims; Everything lights them all</span></li>
             <li class="akey-wide"><i class="ak ak-cor"></i><span class="dossier-term">Recorded origin light</span><span class="dossier-detail">The light behind the home sphere takes the hue of the faced document's recorded origin: indigo over slate for independent work, cobalt for coursework, bronze over slate for personal interest; parchment, ivory and bone on paper</span></li>
           </ul>
@@ -5169,11 +5172,11 @@ def page_atlas():
             for q in items)
         word = "section" if len(items) == 1 else "sections"
         pc = _by_slug_all.get(r["s"])
-        row = ("%s words &#183; %d figures &#183; %d tables"
-               % (format(pc["words"], ","), pc["figures"], pc["tables"])) if pc else ""
+        row = ("%s &#183; %s &#183; %s"
+               % (cn(pc["words"], "word"), cn(pc["figures"], "figure"), cn(pc["tables"], "table"))) if pc else ""
         meta = " &#183; ".join(x for x in (
             esc(r["k"]), esc(r["c"] or SURF_NAME[r["surface"]]), esc(r["d"]), row) if x)
-        # the author's entry carries his card as a native disclosure, reachable
+        # the author's entry carries the author's card as a native disclosure, reachable
         # from the keyboard like everything else in the list
         extra = ("        <details class=\"acard\"><summary>The author's card</summary>\n"
                  "          <p class=\"acard-p\" id=\"author-card\">%s</p>\n"
@@ -5922,7 +5925,7 @@ def check_site():
         tl["pages"] += 1
         for m in re.finditer(r'(?:href|src)="([^"]+)"', prose):
             u = local(m.group(1))
-            # reader.html builds a couple of URLs in script; those are not links
+            # a URL a script assembles is not a link
             if u and "' +" not in u:
                 tl["n"] += 1
                 if u not in files:
@@ -5930,7 +5933,7 @@ def check_site():
 
         # 43. The shell, converted documents and standalone pieces (including
         # transcripts) must offer a route even when scripts are disabled.
-        if f not in PROTECTED and f != "reader.html":
+        if f not in PROTECTED:
             look("43", f)
             routes = T.setdefault("hire", {"pages": 0, "missing": 0})
             routes["pages"] += 1
@@ -6213,7 +6216,7 @@ def check_site():
     for pt28 in ATLAS.get("points") or []:
         for o28 in (pt28.get("o") or [pt28["s"]]):
             counts28[o28] = counts28.get(o28, 0) + 1
-    # the author is a document of the rule too, with the origin the placement gave him
+    # the author is a document of the rule too, with the origin the placement gave it
     pieces28 = [p for p in P if p["slug"] in placed_slugs]
     if "author" in placed_slugs:
         pieces28.append({"slug": "author", "surface": "author"})
@@ -6624,13 +6627,13 @@ def check_site():
     # 23. no em dash in the prose of any page, except the records declared in
     # content/declared.json (transcripts and run reports kept as written). A
     # dash standing alone as a cell or a chip is a symbol, not prose, and
-    # dashes inside script, style, code and data are counted and reported,
-    # not held. A declared record that no longer carries one is stale.
+    # inline script literals that write prose are checked separately.
+    # A declared record that no longer carries a prose dash is stale.
     td = T["emdash"] = {"pages": 0, "prose": 0, "alone": 0, "code": 0, "records": 0, "in_records": 0,
                         "generated_pages": 0}
     records = set(DECLARED.get("records") or [])
     for f in html_files:
-        if f in ("reader.html", "admin.html"):
+        if f == "admin.html":
             continue
         text = open(os.path.join(OUT, f), encoding="utf-8", errors="ignore").read()
         pr, al, co = emdash.prose_dashes(text)
@@ -6646,6 +6649,9 @@ def check_site():
             td["generated_pages"] += 1
         td["alone"] += al
         td["code"] += co
+        script_hits = emdash.script_dashes(text)
+        if script_hits:
+            problems.append(_p("23", f"{f}: em dash in {len(script_hits)} script text segment(s)"))
         if pr:
             td["prose"] += pr
             problems.append(_p("23", f"{f}: carries {pr} em dash(es) in its prose"))
@@ -6744,9 +6750,9 @@ def check_site():
                 t26["disagree"] += 1
                 problems.append(_p("26", f"{f}: {kind} prints {val}, which is no aggregate the build computes for that definition"))
 
-    # 32. the author is an entry in the register, by the rule, and his card is
+    # 32. the author is an entry in the register, by the rule, and Alex's card is
     # the build's own arithmetic. One region of origin author with one mark,
-    # linking to the heading on the about page that names him; the card on
+    # linking to the heading on the about page that names Alex; the card on
     # the Atlas and in the home sphere's payload equal to a second computation
     # of the standing, the co-op window and the featured subtotal, made here
     # without the writer's function, so a writer that drifts is caught.
@@ -6761,7 +6767,7 @@ def check_site():
         q32 = apts32[0]
         T["author"]["link"] = q32["u"]
         if q32["u"] != "about.html#author":
-            problems.append(_p("32", "atlas.html: the author's anchor links to %s, not to the heading that names him" % q32["u"]))
+            problems.append(_p("32", "atlas.html: the author's anchor links to %s, not to the heading that names Alex" % q32["u"]))
         about32 = os.path.join(OUT, "about.html")
         if not (os.path.exists(about32) and 'id="author"' in open(about32, encoding="utf-8", errors="ignore").read()):
             problems.append(_p("32", "about.html: carries no heading with the id the author's anchor links to"))
@@ -6769,7 +6775,7 @@ def check_site():
         T["author"]["zone"] = e32.get("zone", "")
         T["author"]["share"] = e32.get("share", 0.0)
         if e32.get("zone") != "author":
-            problems.append(_p("32", "atlas.html: the author's mark is not in a zone of his own"))
+            problems.append(_p("32", "atlas.html: the author's mark is not in a zone of its own"))
         # the card, a second time, without author_card()
         f32 = [p for p in P if p.get("featured")]
         bits32 = [(STANDING + ", " if STANDING else "") + "Accounting and Financial Management, Analytics stream"]
@@ -7797,7 +7803,9 @@ def check_site():
                 r"<svg\b[^>]*>.*?</svg>", " ", _inner38, flags=re.S)))
             for _v38, _lab38 in ((_pc38["words"], "words"), (_pc38["figures"], "figures"),
                                  (_pc38["tables"], "tables")):
-                if not re.search(r"(?<![\d,])%s\s+%s\b" % (re.escape(format(_v38, ",")), _lab38),
+                # the noun agrees with its count: "1 table", "2 tables"
+                _noun38 = _lab38[:-1] if _v38 == 1 else _lab38
+                if not re.search(r"(?<![\d,])%s\s+%s\b" % (re.escape(format(_v38, ",")), _noun38),
                                  _txt38, re.I):
                     t38r["mismeasured"] += 1
                     problems.append(_p("38", "selected.html: the %s card does not print the %s the files "
@@ -8028,7 +8036,7 @@ def check_site():
                       "dossier-cites": "Citation chords / %d" % degree40.get(slug40, 0),
                       "dossier-status": "Metadata verified by build"}
             if not shelf40:
-                want40["dossier-counts"] = "{:,} words / {} figures / {} tables".format(p40["words"], p40["figures"], p40["tables"])
+                want40["dossier-counts"] = "%s / %s / %s" % (cn(p40["words"], "word"), cn(p40["figures"], "figure"), cn(p40["tables"], "table"))
             else:
                 want40["kind"] = p40["k"]
                 if p40["k"] != "Tool" and p40["words"] >= DOC_MIN:
