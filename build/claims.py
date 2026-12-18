@@ -805,7 +805,7 @@ def build(ctx):
             "eyebrow and co-op term content/pieces.json records and the first paid-work proof content/resume.json "
             "declares, in the resume's own words, and the home, about and selected-work pages each give search and "
             "link previews one description that carries the same availability and proof.",
-            ["46"],
+            ["48"],
             f"{t.get('cards', 0)} site card of {t.get('lines', 0)} lines and {t.get('pages', 0)} page descriptions, "
             f"{t.get('held', 0)} holding; {t.get('wrong', 0)} that disagree",
             ["index.html", "about.html", "selected.html"],

@@ -116,7 +116,7 @@ function cardHTML(p) {
    co-op term from content/pieces.json, the first experience carrying a proof
    in content/resume.json, in the resume's own words. Nothing is typed here.
    The same four lines are derived by preview_says() in build/build_site.py,
-   and check 46 holds the record written below to them, so a term or a proof
+   and check 48 holds the record written below to them, so a term or a proof
    that moves without a redraw is named. */
 const resume = readJSON(path.join(ROOT, 'content', 'resume.json'), {});
 function siteSays() {
@@ -226,7 +226,7 @@ function record(cards, order) {
       if (asked.length) throw new Error('the card asked for ' + asked[0]);
       await page.screenshot({ path: out });
       next[p.slug] = { key: wanted[p.slug], host: HOST, font: FONT_SHA, mark: MARK_SHA };
-      // the site card records the words it drew, which check 46 reads back
+      // the site card records the words it drew, which check 48 reads back
       if (p.says) next[p.slug].says = p.says;
       drawn++;
     } catch (e) {

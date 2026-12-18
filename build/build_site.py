@@ -1049,7 +1049,7 @@ def proof_callout():
 # nothing more: the eyebrow and the co-op term from content/pieces.json, and
 # the first paid-work proof content/resume.json declares, in the resume's own
 # words. build/cards.js draws the same lines onto og-card.png from the same
-# two files, and check 46 holds the card's record and every shell page's
+# two files, and check 48 holds the card's record and every shell page's
 # description to what is derived here.
 def preview_says():
     """The four lines the site card draws, as plain text: kicker, title,
@@ -8629,7 +8629,7 @@ def check_site():
                                      "node build/cards.js redraws it"
                                      % (png45, (r45.get("font") or "unrecorded")[:12], font45[:12])))
 
-    # 46. the link preview says what the site records. The site card is a
+    # 48. the link preview says what the site records. The site card is a
     # picture, so its words are held through the record build/cards.js wrote
     # when it drew them: they must be the four lines preview_says() derives
     # from the eyebrow and co-op term in content/pieces.json and the first
@@ -8638,40 +8638,40 @@ def check_site():
     # (home, about, selected work) gives search and link previews one
     # description, the same in both tags, and it carries the availability and
     # the proof sentence exactly as derived.
-    t46 = T["preview"] = {"cards": 0, "lines": 0, "pages": 0, "held": 0, "wrong": 0}
-    says46 = preview_says()
-    hire46 = preview_hire()
-    rec46 = cards45.get("__site") if isinstance(cards45.get("__site"), dict) else None
-    if rec46 is not None and os.path.exists(os.path.join(OUT, "og-card.png")):
-        t46["cards"] += 1
-        t46["lines"] = len([x for x in says46 if x])
-        got46 = rec46.get("says")
-        if got46 != says46:
-            t46["wrong"] += 1
-            problems.append(_p("46", "og-card.png: drawn saying %s, and the site and resume now say %s; "
+    t48 = T["preview"] = {"cards": 0, "lines": 0, "pages": 0, "held": 0, "wrong": 0}
+    says48 = preview_says()
+    hire48 = preview_hire()
+    rec48 = cards45.get("__site") if isinstance(cards45.get("__site"), dict) else None
+    if rec48 is not None and os.path.exists(os.path.join(OUT, "og-card.png")):
+        t48["cards"] += 1
+        t48["lines"] = len([x for x in says48 if x])
+        got48 = rec48.get("says")
+        if got48 != says48:
+            t48["wrong"] += 1
+            problems.append(_p("48", "og-card.png: drawn saying %s, and the site and resume now say %s; "
                                      "node build/cards.js redraws it"
-                                     % (" | ".join(x for x in (got46 or []) if x) or "nothing recorded",
-                                        " | ".join(x for x in says46 if x))))
-    for f46 in ("index.html", "about.html", "selected.html"):
-        look("46", f46)
+                                     % (" | ".join(x for x in (got48 or []) if x) or "nothing recorded",
+                                        " | ".join(x for x in says48 if x))))
+    for f48 in ("index.html", "about.html", "selected.html"):
+        look("48", f48)
         try:
-            raw46 = open(os.path.join(OUT, f46), encoding="utf-8").read()
+            raw48 = open(os.path.join(OUT, f48), encoding="utf-8").read()
         except OSError:
             continue
-        t46["pages"] += 1
-        d46 = re.findall(r'<meta name="description" content="([^"]*)">', raw46)
-        o46 = re.findall(r'<meta property="og:description" content="([^"]*)">', raw46)
-        if len(d46) != 1 or len(o46) != 1 or d46 != o46:
-            t46["wrong"] += 1
-            problems.append(_p("46", "%s: carries %d description and %d og:description tags, and a link preview "
-                                     "and a search result must read the same one" % (f46, len(d46), len(o46))))
+        t48["pages"] += 1
+        d48 = re.findall(r'<meta name="description" content="([^"]*)">', raw48)
+        o48 = re.findall(r'<meta property="og:description" content="([^"]*)">', raw48)
+        if len(d48) != 1 or len(o48) != 1 or d48 != o48:
+            t48["wrong"] += 1
+            problems.append(_p("48", "%s: carries %d description and %d og:description tags, and a link preview "
+                                     "and a search result must read the same one" % (f48, len(d48), len(o48))))
             continue
-        if hire46 and hire46 not in html.unescape(d46[0]):
-            t46["wrong"] += 1
-            problems.append(_p("46", "%s: its description does not say %r, which the site and the resume record"
-                                     % (f46, hire46)))
+        if hire48 and hire48 not in html.unescape(d48[0]):
+            t48["wrong"] += 1
+            problems.append(_p("48", "%s: its description does not say %r, which the site and the resume record"
+                                     % (f48, hire48)))
             continue
-        t46["held"] += 1
+        t48["held"] += 1
 
     # 33. the editor. admin.html is hand-maintained and the build never
     # writes it. Held here: the file is byte-identical to the bytes this run
