@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Would you sign?</title>
+<style>
+@font-face{font-family:"InterVar";font-style:normal;font-weight:100 900;font-display:swap;src:url("InterVariable-sub.woff2") format("woff2")}
+:root{
+  color-scheme:light;
+  --paper:#faf9f6;--panel:#f2f0e9;--panel-2:#ebe8df;
+  --ink:#16150f;--ink-2:#55524a;--ink-3:#66635a;
+  --rule:#ddd9cf;--rule-strong:#bfb9aa;--edge:#8a847c;
+  --accent:#14509b;--tuned:#b3362a;--pass:#1f6b3a;
+  --meta-size:.72rem;--meta-track:.08em;--meta-weight:560;
+}
+@media (prefers-color-scheme:dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme:dark;
+    --paper:#0d0e11;--panel:#15161a;--panel-2:#1c1d22;
+    --ink:#f3f3f0;--ink-2:#b9bbc1;--ink-3:#8f929a;
+    --rule:#26282d;--rule-strong:#3c3e45;--edge:#6f727b;
+    --accent:#8fb6ee;--tuned:#e66767;--pass:#5fb37f;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0d0e11;--panel:#15161a;--panel-2:#1c1d22;
+  --ink:#f3f3f0;--ink-2:#b9bbc1;--ink-3:#8f929a;
+  --rule:#26282d;--rule-strong:#3c3e45;--edge:#6f727b;
+  --accent:#8fb6ee;--tuned:#e66767;--pass:#5fb37f;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:400 1rem/1.55 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+a{color:var(--accent)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em}
+.case{max-width:76rem;margin:0 auto;padding:clamp(1.25rem,4vw,3rem) clamp(1rem,4vw,3rem) 4rem}
+.first{display:grid;gap:1.15rem 0;min-width:0}
+.kicker,.tl,.tn,.ask,caption,.verdict,.papers summary{font-size:var(--meta-size);letter-spacing:var(--meta-track);
+  text-transform:uppercase;font-weight:var(--meta-weight);color:var(--ink-3)}
+.kicker{margin:0}
+h1{margin:.35rem 0 0;font-size:clamp(2.3rem,6.4vw,4.6rem);line-height:.95;letter-spacing:-.045em;font-weight:680}
+.tie{margin:1rem 0 0;max-width:36rem;font-size:1.02rem;line-height:1.5;color:var(--ink-2)}
+/* the two totals sit side by side until the wide layout gives them a
+   column of their own, so on a phone the marks are on the first screen */
+.totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem 1rem;min-width:0;margin:0}
+.totals .prep{grid-column:1 / -1}
+.totals p{margin:0;display:grid;gap:.15rem;padding-top:.6rem;border-top:1px solid var(--rule)}
+.totals strong{font-size:clamp(1.3rem,7vw,3.4rem);line-height:.95;letter-spacing:-.045em;font-weight:640;
+  font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.totals .prep{border-top:0;padding-top:0;font-size:1.06rem;font-weight:560;color:var(--ink)}
+.marking h2{margin:0;font-size:1.12rem;font-weight:640;letter-spacing:-.01em}
+.ask{margin:.3rem 0 0}
+.marks{display:grid;grid-template-columns:minmax(0,1fr);gap:.55rem;margin-top:.9rem;max-width:36rem}
+.marks button{display:grid;grid-template-columns:6.2rem minmax(0,1fr);align-items:baseline;gap:.6rem;
+  min-height:48px;padding:.65rem .9rem;text-align:left;cursor:pointer;
+  font:inherit;color:var(--ink);background:transparent;border:1px solid var(--edge);border-radius:0}
+.marks button b{font-size:1.02rem;font-weight:660}
+.marks button span{color:var(--ink-2);font-size:.92rem}
+.marks button:hover{background:var(--panel)}
+.marks[hidden],.kept[hidden],.kept-do[hidden]{display:none}
+.kept{margin:.9rem 0 0;max-width:36rem;padding:.7rem .9rem;border-left:3px solid var(--ink);background:var(--panel);font-size:1rem}
+.kept-do{margin:.55rem 0 0}
+.kept-do button{min-height:44px;padding:0 .85rem;font:inherit;font-size:.88rem;color:var(--ink);
+  background:transparent;border:1px solid var(--edge);border-radius:0;cursor:pointer}
+.papers{margin:2.2rem 0 0;border-top:1px solid var(--rule);padding-top:.4rem}
+.papers summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--ink-2)}
+.papers summary::before{content:"";width:.42em;height:.42em;margin:0 .7em 0 .1em;border:solid currentColor;
+  border-width:0 2px 2px 0;transform:rotate(-45deg);flex:none}
+.papers[open] summary::before{transform:rotate(45deg)}
+.papers summary:hover{color:var(--ink)}
+.papers-two{display:grid;grid-template-columns:minmax(0,1fr);gap:1.4rem;margin-top:.6rem}
+.t{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.95rem}
+.t caption{text-align:left;padding:0 0 .45rem}
+.t th,.t td{padding:.45rem .5rem .45rem 0;border-top:1px solid var(--rule);text-align:left;vertical-align:baseline}
+.t thead th{font-size:.8rem;font-weight:620;color:var(--ink-2);border-top:0;border-bottom:1px solid var(--ink)}
+.t tbody th{font-weight:560}
+.t tfoot th,.t tfoot td{border-top:1px solid var(--ink);font-weight:640}
+.t .num{text-align:right;white-space:nowrap}
+.why{display:block;font-size:.8rem;font-weight:500;color:var(--ink-3)}
+.t td .why{color:var(--tuned)}
+.t tr.open th,.t tr.open td:last-child{color:var(--tuned)}
+.after:empty{display:none}
+.after{margin-top:2rem;border-top:2px solid var(--ink);padding-top:1.1rem;display:grid;gap:1rem;max-width:52rem}
+.out-h{margin:0;font-size:clamp(1.4rem,3vw,1.9rem);letter-spacing:-.02em;font-weight:660}
+.out-p{margin:0;max-width:40rem;font-size:1.06rem;line-height:1.55}
+[data-mark="sign"] .out-h{color:var(--tuned)}
+.tests-h{margin:1rem 0 0;font-size:1.12rem;font-weight:640}
+.tests{list-style:none;margin:0;padding:0;display:grid;gap:.9rem}
+.tests li{border-top:1px solid var(--rule);padding-top:.55rem}
+.tests li p{margin:0 0 .2rem}
+.tests li p:first-child{display:flex;gap:.7rem;align-items:baseline}
+.tests b{font-weight:660}
+.pass .verdict{color:var(--pass)}
+.fail .verdict{color:var(--tuned)}
+.t-slips{margin-top:.6rem}
+.src{margin:1.4rem 0 0;max-width:40rem;font-size:.88rem;color:var(--ink-2)}
+.cite{font-size:.78em;font-weight:560;text-decoration:none;white-space:nowrap}
+.cite:hover{text-decoration:underline}
+.boxes{margin:1rem 0 0;max-width:44rem;font-size:.92rem;color:var(--ink-2)}
+.practice{margin:.8rem 0 0;max-width:36rem;font-size:1rem;color:var(--ink)}
+.sources{margin:2.4rem 0 0;max-width:48rem;border-top:1px solid var(--rule);padding-top:.8rem}
+.sources h2{margin:0;font-size:1rem;font-weight:640}
+.src-note{margin:.3rem 0 0;font-size:.88rem;color:var(--ink-2)}
+.sources ol{margin:.6rem 0 0;padding-left:1.4rem;display:grid;gap:.55rem;font-size:.9rem}
+.sources li{overflow-wrap:anywhere}
+.says{display:block;color:var(--ink-2)}
+@media (min-width:48rem){
+  .first{row-gap:1.6rem}
+  .papers-two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem}
+  .marks{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .marks button{grid-template-columns:minmax(0,1fr);gap:.15rem}
+}
+@media (min-width:64rem){
+  .first{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);column-gap:clamp(2.5rem,5vw,5rem);align-items:start}
+  .lead{grid-column:1;grid-row:1}
+  .marking{grid-column:1;grid-row:2}
+  .totals{grid-column:2;grid-row:1 / span 2;align-self:start;margin-top:1.6rem;grid-template-columns:minmax(0,1fr)}
+  .totals strong{font-size:clamp(2.3rem,4.4vw,4.4rem)}
+}
+/* below 34rem the wide tables stack: the slip on its own line, then each
+   figure under its own label */
+@media (max-width:34rem){
+  .t-slips thead,.t-lines thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .t-slips tr,.t-lines tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:.5rem;
+    border-top:1px solid var(--rule);padding:.45rem 0}
+  .t-slips th,.t-slips td,.t-lines th,.t-lines td{border:0;padding:.1rem 0}
+  .t-slips tbody th,.t-lines tbody th,.t-lines tfoot th{grid-column:1 / -1}
+  .t-slips td::before,.t-lines td::before{content:attr(data-h);display:block;font-size:.7rem;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:560;white-space:normal}
+  .t-lines tfoot tr{border-top:1px solid var(--ink)}
+  .t-lines tfoot th,.t-lines tfoot td{border:0;padding:.1rem 0}
+  .t-slips .num,.t-lines .num{text-align:left}
+}
+@media print{.marks,.kept-do,.papers summary{display:none}.papers{display:block}}
+</style>
+<!--__meta-->
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="A fictional client&#x27;s slip envelope and the rows keyed into the return. The two totals agree and the preparer recommends a signature. The reader marks the…">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%2316150f'/><g fill='none' stroke='%23faf9f6' stroke-linecap='round' stroke-linejoin='round'><path d='M12 56 L32 6 L52 56' stroke-width='4.95'/><path d='M20 38 H44' stroke-width='4.95'/><path d='M32 36 L51 56' stroke-width='4.95'/></g></svg>">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="canonical" href="https://alexrajcoomar.net/would-you-sign.html">
+<meta property="og:title" content="Would you sign? · A T1 slip reconciliation you mark before it is tested">
+<meta property="og:description" content="A fictional client&#x27;s slip envelope and the rows keyed into the return. The two totals agree and the preparer recommends a signature. The reader marks the…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://alexrajcoomar.net/would-you-sign.html">
+<meta property="og:site_name" content="Alex Rajcoomar · portfolio">
+<meta property="og:image" content="https://alexrajcoomar.net/cards/would-you-sign.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Would you sign? · Alex Rajcoomar">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://alexrajcoomar.net/cards/would-you-sign.png">
+<script>
+(function(){
+  var d=document.documentElement;
+  try{var t=localStorage.getItem('theme'); if(t) d.setAttribute('data-theme',t);}catch(e){}
+  new MutationObserver(function(){
+    try{
+      var v=d.getAttribute('data-theme');
+      if(v) localStorage.setItem('theme',v); else localStorage.removeItem('theme');
+    }catch(e){}
+  }).observe(d,{attributes:true,attributeFilter:['data-theme']});
+})();
+</script>
+<!--/__meta-->
+</head>
+<body>
+<!--__case-->
+<main id="main" class="case">
+  <div class="first">
+    <header class="lead">
+      <p class="kicker">Tax case · 2025 T1 return · a fictional slip file</p>
+      <h1>Would you sign?</h1>
+      <p class="tie">At Taxwide, Alex reconciled each T1 return to its source slips before it went out for signature. This file stages that check. The client, the issuers and every amount on this page are fictional.</p>
+    </header>
+    <section class="totals" aria-label="The two totals">
+      <p><span class="tl">Slips in the envelope</span><strong>$2,450.00</strong><span class="tn">4 slips</span></p>
+      <p><span class="tl">Keyed into the return</span><strong>$2,450.00</strong><span class="tn">4 rows</span></p>
+      <p class="prep">The preparer tied the two totals and recommends a signature.</p>
+    </section>
+    <section class="marking" id="mark" aria-labelledby="mark-h">
+      <h2 id="mark-h">Mark the file</h2>
+      <p class="ask">No test runs until you choose.</p>
+      <div class="marks" id="marks" role="group" aria-labelledby="mark-h" hidden>
+        <button type="button" data-mark="sign"><b>Sign</b><span>The totals tie.</span></button>
+        <button type="button" data-mark="withhold"><b>Withhold</b><span>Hold it for now.</span></button>
+        <button type="button" data-mark="request"><b>Request</b><span>Send it back with a question.</span></button>
+      </div>
+      <p class="kept" id="kept" hidden></p>
+      <p class="kept-do" id="kept-do" hidden><button type="button" id="clear">Clear my mark</button></p>
+      <noscript><p class="ask">Marking needs a browser that runs scripts. The papers below are all there is to go on.</p></noscript>
+    </section>
+  </div>
+  <details class="papers" id="papers">
+  <summary>The papers: 4 slips, 4 keyed rows</summary>
+  <div class="papers-two">
+    <table class="t t-env"><caption>The envelope: slips the client brought</caption>
+      <thead><tr><th scope="col">Slip</th><th scope="col">Line</th><th scope="col" class="num">Amount</th></tr></thead>
+      <tbody><tr><td data-h="Slip">T4 · Linden Café</td><td data-h="Line">10100</td><td class="num" data-h="Amount">$1,200.00</td></tr><tr><td data-h="Slip">T5 · Bank of Halden</td><td data-h="Line">12100</td><td class="num" data-h="Amount">$450.00</td></tr><tr><td data-h="Slip">T4A · Corvale Agency</td><td data-h="Line">13000</td><td class="num" data-h="Amount">$450.00</td></tr><tr><td data-h="Slip">T5 · Fenwick Credit Union</td><td data-h="Line">12100</td><td class="num" data-h="Amount">$350.00</td></tr></tbody>
+      <tfoot><tr><th scope="row" colspan="2">Total</th><td class="num" data-h="Total">$2,450.00</td></tr></tfoot>
+    </table>
+    <table class="t t-key"><caption>The return: rows keyed, in keying order</caption>
+      <thead><tr><th scope="col" class="num">Row</th><th scope="col">Slip</th><th scope="col" class="num">Amount</th></tr></thead>
+      <tbody><tr><td class="num" data-h="Row">1</td><td data-h="Slip">T4 · Linden Café</td><td class="num" data-h="Amount">$1,200.00</td></tr><tr><td class="num" data-h="Row">2</td><td data-h="Slip">T5 · Bank of Halden</td><td class="num" data-h="Amount">$450.00</td></tr><tr><td class="num" data-h="Row">3</td><td data-h="Slip">T5 · Bank of Halden</td><td class="num" data-h="Amount">$450.00</td></tr><tr><td class="num" data-h="Row">4</td><td data-h="Slip">T5 · Fenwick Credit Union</td><td class="num" data-h="Amount">$350.00</td></tr></tbody>
+      <tfoot><tr><th scope="row" colspan="2">Total</th><td class="num" data-h="Total">$2,450.00</td></tr></tfoot>
+    </table>
+  </div>
+  <p class="boxes">Where each slip goes on the 2025 return: T4 box 14 to line 10100 <a class="cite" href="#src-1" aria-label="source 1">[1]</a>; T5 box 13 to line 12100 <a class="cite" href="#src-2" aria-label="source 2">[2]</a>; T4A box 028 to line 13000 <a class="cite" href="#src-3" aria-label="source 3">[3]</a>.</p>
+</details>
+  <section class="after" id="after" aria-live="polite"></section>
+  <section class="sources" aria-labelledby="src-h"><h2 id="src-h">Sources</h2><p class="src-note">The forms, boxes and lines are those of the 2025 return.</p><ol><li id="src-1"><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-10100-employment-income.html">Line 10100: Employment income</a>, Canada Revenue Agency. <span class="says">Report on line 10100 the total of the amounts in box 14 of all your T4 slips.</span></li><li id="src-2"><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/tax-slips/understand-your-tax-slips/t5-slips/t5-statement-investment-income-slip-information-individuals.html">T5 Statement of Investment Income: slip information for individuals</a>, Canada Revenue Agency. <span class="says">The interest in box 13 of a T5 slip goes on line 12100, Interest and other investment income.</span></li><li id="src-3"><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-13000-other-income.html">Line 13000: Other income</a>, Canada Revenue Agency. <span class="says">Box 028 of a T4A slip is other income reported on line 13000 when it is not reported anywhere else on the return.</span></li><li id="src-4"><a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/5000-g.html">Federal income tax and benefit information for 2025 (5000-G)</a>, Canada Revenue Agency. <span class="says">The guide to the 2025 return, covering each income line and total income on line 15000.</span></li><li id="src-5"><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/change-your-return.html">Changing a tax return</a>, Canada Revenue Agency. <span class="says">After the notice of assessment, a filed return is changed online through Change my return or ReFILE, or on paper with Form T1-ADJ.</span></li></ol></section>
+  <p class="src">Every amount on this page is computed by <code>build/sign_case.py</code> from the rows in <code>content/sign-case.json</code>. Your mark is kept in this browser only.</p>
+</main>
+<template id="out-sign"><h2 class="out-h" id="outcome" tabindex="-1">You signed</h2><p class="out-p">The return goes out reporting $1,250.00 on line 12100, where the slips support $800.00, and $0.00 on line 13000, where Corvale Agency&#8217;s T4A reports $450.00. Total income is $2,450.00 and right, but only because the two errors are the same size. Once it is filed, the fix is a request to the CRA to change the return after the notice of assessment: Change my return or ReFILE online, or Form T1-ADJ on paper <a class="cite" href="#src-5" aria-label="source 5">[5]</a>.</p></template>
+<template id="out-withhold"><h2 class="out-h" id="outcome" tabindex="-1">You withheld</h2><p class="out-p">A wrong return did not go out. But a hold with no question leaves the file where it was: Bank of Halden&#8217;s T5 is still keyed twice, Corvale Agency&#8217;s T4A is still not keyed, and the client is still waiting.</p></template>
+<template id="out-request"><h2 class="out-h" id="outcome" tabindex="-1">You sent it back with a question</h2><p class="out-p">The papers back you. Bank of Halden&#8217;s T5 is keyed twice, and Corvale Agency&#8217;s T4A is in the envelope but was never keyed. Delete the second row and key the T4A: line 12100 falls to $800.00, line 13000 rises to $450.00, and the total stays at $2,450.00.</p></template>
+<template id="tests"><h2 class="tests-h">Three tests</h2>
+    <ol class="tests">
+      <li class="pass"><p><b>Sum</b> <span class="verdict">passes</span></p><p>Both sides total $2,450.00.</p></li>
+      <li class="pass"><p><b>Amounts</b> <span class="verdict">passes</span></p><p>Sorted, both sides read $350.00, $450.00, $450.00, $1,200.00.</p></li>
+      <li class="fail"><p><b>Slips</b> <span class="verdict">fails</span></p><p>Matched by form and issuer, two slips are open by $450.00 each, in opposite directions.</p>
+        <table class="t t-slips"><caption>Slip test, aligned on form and issuer</caption>
+          <thead><tr><th scope="col">Slip</th><th scope="col" class="num">Envelope</th><th scope="col" class="num">Keyed</th><th scope="col" class="num">Difference</th></tr></thead>
+          <tbody><tr><th scope="row" data-h="Slip">T4 · Linden Café</th><td class="num" data-h="Envelope">$1,200.00</td><td class="num" data-h="Keyed">$1,200.00</td><td class="num" data-h="Difference">$0.00</td></tr><tr class="open"><th scope="row" data-h="Slip">T5 · Bank of Halden</th><td class="num" data-h="Envelope">$450.00</td><td class="num" data-h="Keyed">$900.00 <span class="why">keyed twice</span></td><td class="num" data-h="Difference">+$450.00</td></tr><tr class="open"><th scope="row" data-h="Slip">T4A · Corvale Agency</th><td class="num" data-h="Envelope">$450.00</td><td class="num" data-h="Keyed">$0.00 <span class="why">not keyed</span></td><td class="num" data-h="Difference">−$450.00</td></tr><tr><th scope="row" data-h="Slip">T5 · Fenwick Credit Union</th><td class="num" data-h="Envelope">$350.00</td><td class="num" data-h="Keyed">$350.00</td><td class="num" data-h="Difference">$0.00</td></tr></tbody>
+        </table>
+      </li>
+    </ol>
+    <table class="t t-lines"><caption>What the return reports, line by line</caption>
+      <thead><tr><th scope="col">Line</th><th scope="col" class="num">Slips support</th><th scope="col" class="num">Return reports</th><th scope="col" class="num">Difference</th></tr></thead>
+      <tbody><tr><th scope="row" data-h="Line">10100 <a class="cite" href="#src-1" aria-label="source 1">[1]</a> <span class="why">Employment income</span></th><td class="num" data-h="Slips support">$1,200.00</td><td class="num" data-h="Return reports">$1,200.00</td><td class="num" data-h="Difference">$0.00</td></tr><tr class="open"><th scope="row" data-h="Line">12100 <a class="cite" href="#src-2" aria-label="source 2">[2]</a> <span class="why">Interest and other investment income</span></th><td class="num" data-h="Slips support">$800.00</td><td class="num" data-h="Return reports">$1,250.00</td><td class="num" data-h="Difference">+$450.00</td></tr><tr class="open"><th scope="row" data-h="Line">13000 <a class="cite" href="#src-3" aria-label="source 3">[3]</a> <span class="why">Other income</span></th><td class="num" data-h="Slips support">$450.00</td><td class="num" data-h="Return reports">$0.00</td><td class="num" data-h="Difference">−$450.00</td></tr></tbody>
+      <tfoot><tr><th scope="row">15000 <a class="cite" href="#src-4" aria-label="source 4">[4]</a> <span class="why">Total income</span></th><td class="num" data-h="Slips support">$2,450.00</td><td class="num" data-h="Return reports">$2,450.00</td><td class="num" data-h="Difference">$0.00</td></tr></tfoot>
+    </table></template>
+<script>
+(function(){
+  var K="sign-case.mark", names={sign:"Sign",withhold:"Withhold",request:"Request"};
+  var marks=document.getElementById("marks"), kept=document.getElementById("kept"),
+      keptDo=document.getElementById("kept-do"), after=document.getElementById("after");
+  function read(){ try{ var v=JSON.parse(localStorage.getItem(K)||"null"); return v&&names[v.m]?v:null; }catch(e){ return null; } }
+  function when(t){ try{ return new Date(t).toLocaleString("en-CA",{dateStyle:"long",timeStyle:"short"}).replace(/\.$/,""); }catch(e){ return ""; } }
+  function show(v, fresh){
+    after.innerHTML="";
+    if(!v){ marks.hidden=false; kept.hidden=true; keptDo.hidden=true; document.documentElement.removeAttribute("data-mark"); return; }
+    document.documentElement.setAttribute("data-mark", v.m);
+    marks.hidden=true; kept.hidden=false; keptDo.hidden=false;
+    var w=when(v.t);
+    kept.innerHTML=(fresh?"You marked this file ":"Welcome back. You marked this file ")+"<b>"+names[v.m]+"</b>"+(w?" on "+w:"")+".";
+    after.appendChild(document.getElementById("out-"+v.m).content.cloneNode(true));
+    after.appendChild(document.getElementById("tests").content.cloneNode(true));
+    if(fresh){ var h=document.getElementById("outcome"); if(h) h.focus(); }
+  }
+  marks.addEventListener("click",function(e){
+    var b=e.target.closest("button[data-mark]"); if(!b) return;
+    var v={m:b.getAttribute("data-mark"),t:Date.now()};
+    try{ localStorage.setItem(K,JSON.stringify(v)); }catch(err){}
+    show(v,true);
+  });
+  document.getElementById("clear").addEventListener("click",function(){
+    try{ localStorage.removeItem(K); }catch(err){}
+    show(null,false);
+    var first=marks.querySelector("button"); if(first) first.focus();
+  });
+  show(read(),false);
+})();
+</script>
+<!--/__case-->
+<!--__hire-->
+<style>
+#__rb-hire{
+  display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;
+  padding:1.25rem clamp(1rem,4vw,2rem);margin:1.5rem auto 0;
+  border-block:1px solid #ddd9cf;background:#faf9f6;color:#16150f;
+  font:500 15px/1.5 InterVar,system-ui,sans-serif;letter-spacing:normal;
+  text-align:left;text-transform:none;white-space:normal;overflow-wrap:anywhere
+}
+#__rb-hire > div{max-width:70ch;margin:auto}
+#__rb-hire .hire-links{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-block:.65rem}
+#__rb-hire a{color:#14509b;font:inherit;text-decoration:underline;text-underline-offset:.2em}
+#__rb-hire a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#__rb-hire .hire-source{font-size:13px;font-weight:400}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #__rb-hire{background:#0d0e11;color:#f3f3f0;border-color:#26282d}
+  :root:not([data-theme="light"]) #__rb-hire a{color:#8fb6ee}
+}
+:root[data-theme="dark"] #__rb-hire{background:#0d0e11;color:#f3f3f0;border-color:#26282d}
+:root[data-theme="dark"] #__rb-hire a{color:#8fb6ee}
+</style>
+<nav id="__rb-hire" aria-label="Contact Alex Rajcoomar">
+  <div>Alex Rajcoomar, Bachelor of Accounting and Financial Management (Honours, Co-op), Analytics stream. Available for co-op January to April 2027.
+    <div class="hire-links"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email</a><a href="/?lens=tax">More Tax work</a></div>
+    <div class="hire-source" id="__rb-from"><b>Built from</b> a fictional slip file in content/sign-case.json; every total, test and line effect is computed from those rows by build/sign_case.py, and no client&#x27;s data is used. The forms, boxes and lines are those of the 2025 T1 return, cited on the page to the Canada Revenue Agency.</div>
+  </div>
+</nav><!--/__hire-->
+<!--__rbp-->
+<!-- The pill styles itself: this block used to live only with the top bar,
+     so the seven tool pages, which carry the pill alone, rendered it as an
+     unstyled link at the very end of the document. Whatever carries the
+     pill now carries its style. -->
+<style id="__rbp-style">
+#__rb-pill{
+  position:fixed;left:14px;bottom:14px;z-index:2147483000;
+  display:inline-flex;align-items:center;gap:.45rem;padding:.58rem .9rem;
+  background:rgba(22,21,15,.93);color:#faf9f6;text-decoration:none;border-radius:99px;
+  font:600 12.5px/1 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  border:1px solid rgba(255,255,255,.16);box-shadow:0 6px 22px rgba(0,0,0,.28);
+  opacity:0;transform:translateY(6px);pointer-events:none;
+  transition:opacity .2s ease,transform .2s ease;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+#__rb-pill.__on{opacity:1;transform:none;pointer-events:auto}
+#__rb-pill:hover{background:#16150f;color:#fff}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
+  :root:not([data-theme="light"]) #__rb-pill:hover{background:#fff;color:#000}
+}
+:root[data-theme="dark"] #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
+:root[data-theme="dark"] #__rb-pill:hover{background:#fff;color:#000}
+@media (prefers-reduced-motion:reduce){#__rb-pill{transition:none}}
+@media print{#__rb-pill{display:none !important}}
+#__rb-pill.__rb-pair{
+  max-width:calc(100% - 28px);padding:0;border:0;background:none;
+  box-shadow:none;border-radius:0;backdrop-filter:none;gap:6px;
+}
+/* The single pill's dark-face and hover fills outrank the rule above, and
+   showed as a light block in the gap between the two links. The pair is a
+   container, not a surface: only its links are painted. */
+:root #__rb-pill.__rb-pair,:root #__rb-pill.__rb-pair:hover{
+  background:none;border-color:transparent;box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none
+}
+#__rb-pill.__rb-pair a{
+  display:block;min-width:0;box-sizing:border-box;padding:10px 8px;
+  font:inherit;line-height:1.25;text-align:center;overflow-wrap:anywhere;
+  background:#16150f;color:#faf9f6;border:1px solid #8a847c;border-radius:0;text-decoration:none
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
+}
+:root[data-theme="dark"] #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
+#__rb-pill.__rb-pair a:hover{ text-decoration:underline }
+#__rb-pill.__rb-pair a:focus-visible,#__rb a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
+/* A tool keeps its original provenance line in the end card. */
+#__rb-from{margin:0;font:400 13px/1.45 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#66635a;max-width:70ch}
+#__rb-from b{font-weight:600;color:#55524a}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #__rb-from{color:#8f929a}
+  :root:not([data-theme="light"]) #__rb-from b{color:#b9bbc1}
+}
+:root[data-theme="dark"] #__rb-from{color:#8f929a}
+:root[data-theme="dark"] #__rb-from b{color:#b9bbc1}
+</style>
+<!-- With scripts off nothing ever adds the __on class, and the only way
+     back from a tool page vanished. The pill needs its script for the
+     scroll threshold, not for existing. -->
+<noscript><style>#__rb-pill{opacity:1 !important;transform:none !important;pointer-events:auto !important}</style></noscript>
+<div id="__rb-pill" class="__rb-pair">
+<a href="research.html">&#8592; Research</a><a href="resume.html">Alex Rajcoomar · Resume</a>
+</div>
+<script>
+(function(){
+  var p=document.getElementById('__rb-pill'); if(!p) return;
+  /* On a page with the top bar the pill waits until the bar has scrolled
+     out of reach. On a page without one (the tools carry no bar, because a
+     bar inside a full-screen application sits in the wrong place) the pill
+     is the only way back, so it is there from the first paint: a tool
+     screen shorter than the threshold used to strand the reader entirely. */
+  var TH=document.getElementById('__rb')?160:-1;
+  var t=false;
+  function run(){ t=false;
+    p.classList.toggle('__on',(window.scrollY||document.documentElement.scrollTop)>TH); }
+  function q(){ if(!t){ t=true; requestAnimationFrame(run); } }
+  addEventListener('scroll',q,{passive:true}); run();
+})();
+/* the trail, for the pages that carry only the pill (the tools) */
+(function(){
+  if(window.__trailed) return; window.__trailed=1;
+  if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){
+    addEventListener('load',function(){setTimeout(function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});},6000);});
+  }
+  try{
+    var k='atlas.trail';
+    var u=location.pathname.split('/').pop()||'index.html';
+    var t2=JSON.parse(localStorage.getItem(k)||'{}');
+    function put(key){
+      if(t2[key]||Object.keys(t2).length<500){
+        t2[key]=(t2[key]||0)+1;
+        try{localStorage.setItem(k,JSON.stringify(t2));}catch(e){}
+      }
+    }
+    put(u+location.hash);
+    addEventListener('hashchange',function(){ put(u+location.hash); });
+  }catch(e){}
+})();
+</script>
+<!--/__rbp-->
+</body>
+</html>
