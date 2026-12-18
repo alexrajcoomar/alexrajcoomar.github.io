@@ -2,15 +2,10 @@
  "note": "Written by build/audit.js: what a headless browser measured on each page, with the fingerprint of the inputs it measured. The register on the controls page prints these results; a page whose inputs moved since is not yet measured for that build. meta.runs is appended by build/claims.py --record-run on every publish.",
  "meta": {
   "tool": "build/audit.js",
-  "browser": "Chromium 158.0.8127.88",
+  "browser": "Chromium 156.0.8078.79",
   "date": "2026-12-18",
-  "commit": "7227a7d",
+  "commit": "bc6f70b",
   "runs": [
-   {
-    "commit": "c7cc767",
-    "date": "2026-09-04",
-    "audit": "kept"
-   },
    {
     "commit": "9e220a1",
     "date": "2026-09-04",
@@ -205,6 +200,11 @@
     "commit": "6134f74",
     "date": "2026-12-18",
     "audit": "kept"
+   },
+   {
+    "commit": "bc6f70b",
+    "date": "2026-12-18",
+    "audit": "ran"
    }
   ]
  },
@@ -259,7 +259,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "281c21a3d4a8",
+   "inputs": "5ef0c248c5c0",
    "measured": "2026-12-18"
   },
   "about.html": {
@@ -272,8 +272,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 1289,
-    "b": 1244
+    "a": 1284,
+    "b": 1239
    },
    "print": {
     "stickyLeft": 0,
@@ -335,7 +335,7 @@
      "matched": true
     }
    },
-   "inputs": "a18a9a8abd0c",
+   "inputs": "f03dd5b05c55",
    "measured": "2026-12-18"
   },
   "admin.html": {
@@ -376,13 +376,13 @@
     "promptShown": true,
     "forgotten": true,
     "guardHeld": true,
-    "files": 136,
-    "filesExpected": 136,
+    "files": 137,
+    "filesExpected": 137,
     "siteFields": 13,
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "c7a9a7c36140",
+   "inputs": "743e99ccaf3f",
    "measured": "2026-12-18"
   },
   "afm241-cheat-sheet.html": {
@@ -935,8 +935,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 15035,
-    "b": 14990
+    "a": 15024,
+    "b": 14979
    },
    "print": {
     "stickyLeft": 0,
@@ -975,7 +975,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "662574eccfa1",
+   "inputs": "e7a895694a5d",
    "measured": "2026-12-18"
   },
   "brittle-network.html": {
@@ -1111,7 +1111,7 @@
      "matched": true
     }
    },
-   "inputs": "d7e1d64bc1bb",
+   "inputs": "7e1a712d75ac",
    "measured": "2026-12-18"
   },
   "controls.html": {
@@ -1124,8 +1124,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 8599,
-    "b": 8554
+    "a": 5436,
+    "b": 5391
    },
    "print": {
     "stickyLeft": 0,
@@ -1164,7 +1164,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "e6b14ad5e2b9",
+   "inputs": "5e592216e313",
    "measured": "2026-12-18"
   },
   "coursework.html": {
@@ -1217,7 +1217,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "274bdbb79afb",
+   "inputs": "3fe20789b9dc",
    "measured": "2026-12-18"
   },
   "crucible-cockpit.html": {
@@ -1768,7 +1768,7 @@
      "matched": true
     }
    },
-   "inputs": "c3682b053c2c",
+   "inputs": "22c869bb9887",
    "measured": "2026-12-18"
   },
   "kennedy-dossier.html": {
@@ -1881,7 +1881,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "2eab596676af",
+   "inputs": "ab32c2fbcb55",
    "measured": "2026-12-18"
   },
   "monroe-case-file.html": {
@@ -2119,7 +2119,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "f4b2ff397d4b",
+   "inputs": "d84921e34568",
    "measured": "2026-12-18"
   },
   "resume.html": {
@@ -2132,8 +2132,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 841,
-    "b": 796
+    "a": 807,
+    "b": 762
    },
    "print": {
     "stickyLeft": 0,
@@ -2146,7 +2146,7 @@
     "overflow": false
    },
    "keyboard": {
-    "stops": 78,
+    "stops": 79,
     "noRing": 0
    },
    "theme": {
@@ -2195,7 +2195,7 @@
      "matched": true
     }
    },
-   "inputs": "05e397a80a70",
+   "inputs": "8ad82f3a2485",
    "measured": "2026-12-18"
   },
   "revenue-recognition.html": {
@@ -2268,7 +2268,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "ffc0b2e9243b",
+   "inputs": "85b9f5c498bf",
    "measured": "2026-12-18"
   },
   "skill-forge.html": {
@@ -2421,7 +2421,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "c65596fc2b52",
+   "inputs": "6c3192e81bd7",
    "measured": "2026-12-18"
   },
   "transformers-study-guide.html": {
