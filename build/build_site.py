@@ -8593,6 +8593,30 @@ def check_site():
                                      "node build/cards.js redraws it"
                                      % (png45, (r45.get("font") or "unrecorded")[:12], font45[:12])))
 
+    # 46. the Audit lens case. Every amount on would-you-pass.html is the
+    # arithmetic of the fictional journal content/journal-case.json seeds:
+    # the module that writes the page generates the entries, draws the
+    # sample and renders its region again here, and the page must be that
+    # region byte for byte. A figure edited on the page, an outcome shown
+    # before the reader marks, or a content edit without the page being
+    # rewritten, is refused; so is content under which the sample no longer
+    # finds the one entry in the wrong account.
+    import journal_case
+    t46 = T["journalcase"] = {"entries": 0, "picked": 0, "exceptions": 0, "outcomes": 0, "wrong": 0}
+    file46 = journal_case.PAGE
+    look("46", file46)
+    try:
+        f46 = journal_case.facts()
+        t46["entries"], t46["picked"] = f46["N"], len(f46["sample"])
+        t46["exceptions"] = sum(1 for r46 in f46["sample"] if r46["booked"] != r46["belongs"])
+        t46["outcomes"] = len(journal_case._outcomes(f46))
+        why46 = journal_case.stale()
+    except SystemExit as e46:
+        why46 = str(e46)
+    if why46:
+        t46["wrong"] += 1
+        problems.append(_p("46", file46 + ": " + why46))
+
     # 33. the editor. admin.html is hand-maintained and the build never
     # writes it. Held here: the file is byte-identical to the bytes this run
     # started from; it is a whole document (the doctype at one end, </html> at
@@ -9079,6 +9103,13 @@ def _typed_numerals(extra_known=None):
         # the statement rows are numbered by position, which is a count of
         # the list, not a quantity; the number is cut out before the scan
         raw = re.sub(r'<span class="num tnum">\d+</span>', " ", raw)
+        # a check's number on the controls page names the check; it is an
+        # identifier, not a quantity, and is cut out the same way: the
+        # register's "check N" cells, the instrument's row heads and its
+        # column heads. Nothing else in those cells is exempt.
+        raw = re.sub(r'(<td class="rg-by">)checks? [0-9a-z, ]+(</td>)', r"\1\2", raw)
+        raw = re.sub(r'(<th scope="row" class="ip">)check [0-9a-z]+(</th>)', r"\1\2", raw)
+        raw = re.sub(r'(<th scope="col" class="ic[^"]*"><span>)[0-9a-z]+(</span>)', r"\1\2", raw)
         text = html.unescape(re.sub(r"<[^>]+>", " ", raw))
         for m in _NUM.findall(text) + _SMALL.findall(text):
             checked += 1

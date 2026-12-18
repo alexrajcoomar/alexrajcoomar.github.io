@@ -1,0 +1,42 @@
+{
+ "note": "The Audit lens case, would-you-pass.html. Vireo Slips, its vendors, its entries and its documents are fictional. Amounts are in cents. build/journal_case.py generates the quarter's entries from the seed below, draws the sample, computes every total, test and effect, and writes the page; check 46 holds the page to that computation. The case is adapted from Grok's study 'The file' (branch grok/explore-investigation, file 02, 'Would you pass the journal?'), rebuilt with seeded amounts, a sample and a hidden outcome.",
+ "seed": 20261215,
+ "entity": "Vireo Slips",
+ "period": {"label": "the quarter to 31 March 2026", "year": 2026, "months": [1, 2, 3]},
+ "entries": 180,
+ "bank": {"code": "1060", "name": "Bank"},
+ "accounts": {
+  "1060": "Bank",
+  "1500": "Equipment",
+  "6100": "Office supplies",
+  "6150": "Software subscriptions",
+  "6200": "Courier and postage",
+  "6300": "Repairs and maintenance",
+  "6400": "Cleaning"
+ },
+ "policy": {
+  "account": "1500",
+  "cents": 100000,
+  "text": "an item that costs $1,000.00 or more and lasts longer than a year is equipment, not an expense"
+ },
+ "vendors": [
+  {"name": "Harrow Paper Co.", "account": "6100", "doc": "Invoice", "items": ["Copy paper, 10 cases", "Toner, two cartridges", "Envelopes and labels", "Binders and dividers"], "median": 16500, "spread": 0.55, "weight": 5},
+  {"name": "Quillfield Stationers", "account": "6100", "doc": "Invoice", "items": ["Pens, pads and folders", "Desk supplies", "Filing boxes"], "median": 7400, "spread": 0.6, "weight": 4},
+  {"name": "Tessel Software", "account": "6150", "doc": "Invoice", "items": ["Accounting software, monthly seats", "File storage, monthly plan"], "median": 41000, "spread": 0.25, "weight": 2},
+  {"name": "Larchmont Courier", "account": "6200", "doc": "Statement", "items": ["Courier runs", "Postage and returns"], "median": 5800, "spread": 0.7, "weight": 4},
+  {"name": "Fennick Repairs", "account": "6300", "doc": "Work order", "items": ["Printer service call", "Door lock repair", "Lighting repair"], "median": 26000, "spread": 0.6, "weight": 2},
+  {"name": "Brightwell Cleaning", "account": "6400", "doc": "Invoice", "items": ["Office cleaning, weekly"], "median": 31000, "spread": 0.12, "weight": 2}
+ ],
+ "exception": {
+  "vendor": "Quillfield Stationers",
+  "doc": "Invoice",
+  "item": "Laptop, 14-inch, with a three-year warranty",
+  "booked": "6100",
+  "belongs": "1500",
+  "low": 120000,
+  "high": 190000
+ },
+ "sample": {"picks": 15},
+ "lines": [5000, 50000, 500000],
+ "line_default": 1
+}
