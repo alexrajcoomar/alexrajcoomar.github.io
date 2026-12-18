@@ -6627,8 +6627,8 @@ def check_site():
     # 23. no em dash in the prose of any page, except the records declared in
     # content/declared.json (transcripts and run reports kept as written). A
     # dash standing alone as a cell or a chip is a symbol, not prose, and
-    # dashes inside script, style, code and data are counted and reported,
-    # not held. A declared record that no longer carries one is stale.
+    # inline script literals that write prose are checked separately.
+    # A declared record that no longer carries a prose dash is stale.
     td = T["emdash"] = {"pages": 0, "prose": 0, "alone": 0, "code": 0, "records": 0, "in_records": 0,
                         "generated_pages": 0}
     records = set(DECLARED.get("records") or [])
@@ -6649,6 +6649,9 @@ def check_site():
             td["generated_pages"] += 1
         td["alone"] += al
         td["code"] += co
+        script_hits = emdash.script_dashes(text)
+        if script_hits:
+            problems.append(_p("23", f"{f}: em dash in {len(script_hits)} script text segment(s)"))
         if pr:
             td["prose"] += pr
             problems.append(_p("23", f"{f}: carries {pr} em dash(es) in its prose"))

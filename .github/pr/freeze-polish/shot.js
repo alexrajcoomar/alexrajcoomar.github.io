@@ -7,7 +7,7 @@ const [, , jobsFile, outDir] = process.argv;
 const jobs = JSON.parse(fs.readFileSync(jobsFile, 'utf8'));
 fs.mkdirSync(outDir, { recursive: true });
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM });
   for (const j of jobs) {
     for (const theme of j.themes || ['light', 'dark']) {
       for (const w of j.widths || [1280]) {
