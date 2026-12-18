@@ -805,7 +805,7 @@ def build(ctx):
             "page is rendered again from content/sign-case.json by the module that wrote it, and the page must match; "
             "every form, box and line it names cites a source the page lists, and a lens that names its evidence opens "
             "with a listed piece that carries the anchor it points at.",
-            ["46"],
+            ["47"],
             f"{t.get('slips', 0)} slips and {t.get('rows', 0)} keyed rows, {t.get('outcomes', 0)} outcomes of which the "
             f"reader is shown one, {t.get('sources', 0)} sources cited, {t.get('evidence', 0)} lens evidence links; "
             f"{t.get('wrong', 0)} that disagree",

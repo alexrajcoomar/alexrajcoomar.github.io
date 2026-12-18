@@ -2420,7 +2420,7 @@ def lens_pieces(role):
 def evidence_href(role, piece):
     """Where a role's first piece opens. A role in content/pieces.json may
     name its evidence {slug, anchor}: that piece then opens at the anchor,
-    from the lens panel and from the hire brief alike. Check 46 holds that
+    from the lens panel and from the hire brief alike. Check 47 holds that
     the evidence is a listed piece and that it carries the anchor."""
     ev = (role or {}).get("evidence") or {}
     if piece and ev.get("slug") == piece["slug"] and ev.get("anchor"):
@@ -8608,7 +8608,7 @@ def check_site():
                                      "node build/cards.js redraws it"
                                      % (png45, (r45.get("font") or "unrecorded")[:12], font45[:12])))
 
-    # 46. the Tax lens case. Every amount on would-you-sign.html is the
+    # 47. the Tax lens case. Every amount on would-you-sign.html is the
     # arithmetic of the fictional rows in content/sign-case.json: the module
     # that writes the page renders its region again here, and the page must
     # be that region byte for byte. A figure typed on the page, a row edited
@@ -8618,41 +8618,41 @@ def check_site():
     # A role that names its evidence must name a listed piece that carries
     # the anchor, since the lens panel and the hire brief both open it there.
     import sign_case
-    t46 = T["signcase"] = {"slips": 0, "rows": 0, "outcomes": 0, "sources": 0, "evidence": 0, "wrong": 0}
-    look("46", sign_case.PAGE)
+    t47 = T["signcase"] = {"slips": 0, "rows": 0, "outcomes": 0, "sources": 0, "evidence": 0, "wrong": 0}
+    look("47", sign_case.PAGE)
     try:
-        f46 = sign_case.facts()
-        t46["slips"], t46["rows"] = len(f46["env"]), len(f46["key"])
-        t46["outcomes"], t46["sources"] = len(sign_case._outcomes(f46)), len(f46["sources"])
-        why46 = sign_case.stale()
-    except SystemExit as e46:
-        why46 = str(e46)
-    if why46:
-        t46["wrong"] += 1
-        problems.append(_p("46", sign_case.PAGE + ": " + why46))
-    listed46 = {x["slug"]: x for x in P}
-    for r46 in LENSES:
-        ev46 = r46.get("evidence") or {}
-        if not ev46:
+        f47 = sign_case.facts()
+        t47["slips"], t47["rows"] = len(f47["env"]), len(f47["key"])
+        t47["outcomes"], t47["sources"] = len(sign_case._outcomes(f47)), len(f47["sources"])
+        why47 = sign_case.stale()
+    except SystemExit as e47:
+        why47 = str(e47)
+    if why47:
+        t47["wrong"] += 1
+        problems.append(_p("47", sign_case.PAGE + ": " + why47))
+    listed47 = {x["slug"]: x for x in P}
+    for r47 in LENSES:
+        ev47 = r47.get("evidence") or {}
+        if not ev47:
             continue
-        t46["evidence"] += 1
-        hit46 = listed46.get(ev46.get("slug"))
-        if not hit46:
-            t46["wrong"] += 1
-            problems.append(_p("46", "content/pieces.json: the %s lens names %s as its evidence, which is not a listed piece"
-                                     % (r46["id"], ev46.get("slug"))))
+        t47["evidence"] += 1
+        hit47 = listed47.get(ev47.get("slug"))
+        if not hit47:
+            t47["wrong"] += 1
+            problems.append(_p("47", "content/pieces.json: the %s lens names %s as its evidence, which is not a listed piece"
+                                     % (r47["id"], ev47.get("slug"))))
             continue
-        if (r46.get("pieces") or [None])[0] != hit46["slug"]:
-            t46["wrong"] += 1
-            problems.append(_p("46", "content/pieces.json: the %s lens names %s as its evidence and does not open with it"
-                                     % (r46["id"], hit46["slug"])))
-        path46 = os.path.join(OUT, hit46["url"])
-        if ev46.get("anchor") and os.path.exists(path46):
-            ids46 = set(re.findall(r'\bid="([^"]+)"', open(path46, encoding="utf-8", errors="ignore").read()))
-            if ev46["anchor"] not in ids46:
-                t46["wrong"] += 1
-                problems.append(_p("46", "content/pieces.json: the %s lens opens %s at #%s, which the page does not carry"
-                                         % (r46["id"], hit46["url"], ev46["anchor"])))
+        if (r47.get("pieces") or [None])[0] != hit47["slug"]:
+            t47["wrong"] += 1
+            problems.append(_p("47", "content/pieces.json: the %s lens names %s as its evidence and does not open with it"
+                                     % (r47["id"], hit47["slug"])))
+        path47 = os.path.join(OUT, hit47["url"])
+        if ev47.get("anchor") and os.path.exists(path47):
+            ids47 = set(re.findall(r'\bid="([^"]+)"', open(path47, encoding="utf-8", errors="ignore").read()))
+            if ev47["anchor"] not in ids47:
+                t47["wrong"] += 1
+                problems.append(_p("47", "content/pieces.json: the %s lens opens %s at #%s, which the page does not carry"
+                                         % (r47["id"], hit47["url"], ev47["anchor"])))
 
     # 33. the editor. admin.html is hand-maintained and the build never
     # writes it. Held here: the file is byte-identical to the bytes this run

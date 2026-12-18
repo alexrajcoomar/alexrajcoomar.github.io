@@ -15,7 +15,7 @@ differences of the same size on two different lines.
 The page is generated between <!--__case--> and <!--/__case-->. The build
 writes its own blocks (the head metadata, the bar, the pill) around that
 region, so this module rewrites only the region when the page exists, and
-the two can run in either order. Check 46 in build/build_site.py renders
+the two can run in either order. Check 47 in build/build_site.py renders
 the region again and refuses the build when the page differs from it.
 
 Every form, box and line the page names is cited on the page to the CRA
@@ -256,7 +256,7 @@ def _tests(f):
 
 
 def region(d=None):
-    """The generated region of the page, exactly as check 43 expects it."""
+    """The generated region of the page, exactly as check 47 expects it."""
     f = facts(d)
     outs = _outcomes(f)
     tpl = "".join(
@@ -504,7 +504,7 @@ def write():
 
 
 def stale():
-    """What check 43 asks: is the page's region the one these rows produce?"""
+    """What check 47 asks: is the page's region the one these rows produce?"""
     if not os.path.exists(OUT):
         return "the page does not exist"
     s = open(OUT, encoding="utf-8").read()
