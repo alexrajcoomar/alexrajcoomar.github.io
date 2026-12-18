@@ -636,7 +636,7 @@ footer p{max-width:78ch}
   <div class="rail"><b>§ 6</b>The input<br>without the model</div>
   <div>
    <h2 id="poseidon-the-signal-was-in-the-filings-the-model">Poseidon: the signal was in the filings; the model was in the wrong period</h2>
-   <p class="lede">The M-Score is an annual model. It compares a fiscal year with the year before it. Poseidon's manipulation began and ended inside 2012, the restatement was announced in February 2013, and the company was in creditor protection by April, no audited annual statements covering the manipulated year were ever filed. There is no year <em>t</em>, so there is no score.</p>
+   <p class="lede">The M-Score is an annual model. It compares a fiscal year with the year before it. Poseidon's manipulation began and ended inside 2012, the restatement was announced in February 2013, and the company was in creditor protection by April 2013. The ASC settlement lists no audited annual statements for 2012 (see § 9). There is no year <em>t</em>, so there is no score.</p>
    <p>What there is, in three consecutive interim filings a public investor could read, is the single input the model weights most heavily on the revenue side. Receivables per dollar of quarterly revenue nearly doubled while revenue itself fell.</p>
    <div id="pos-chart">
 <!--fig:fh-poseidon-->
@@ -690,7 +690,7 @@ footer p{max-width:78ch}
          <tr><td>Sino-Forest FY2010</td><td class="num">M = −1.93</td><td>Threshold, plus mechanism: capitalising purchases into timber holdings put the cash outflow in investing, so accruals read conservative</td><td>The screen's</td></tr>
          <tr><td>Sino-Forest FY2009</td><td class="num">M = −2.74</td><td>Mechanism: nothing in the ratio set registers a counterparty that is secretly controlled</td><td>The screen's</td></tr>
          <tr><td>Nortel FY2002</td><td class="num">M = −3.81</td><td>Mechanism: the model detects income inflation; building a reserve deflates income in the year it is built</td><td>The screen's</td></tr>
-         <tr><td>Poseidon 2012</td><td class="num">n/a</td><td>Model inapplicable: annual model, interim-only manipulation, no annual filing ever made</td><td>The screen's</td></tr>
+         <tr><td>Poseidon 2012</td><td class="num">n/a</td><td>Model inapplicable: annual model, interim-only manipulation, no 2012 annual statements in the record</td><td>The screen's</td></tr>
          <tr><td>Livent FY1997</td><td class="num">n/a</td><td>Inputs not retrievable: pre-2001 EDGAR cannot be searched by name here, so the filings could not be located</td><td>Mine</td></tr>
          <tr><td>Philip Services FY1996</td><td class="num">n/a</td><td>Inputs not retrievable: the annual filings exceed the retrieval window and cut off before the statements</td><td>Mine</td></tr>
        </tbody>
@@ -753,7 +753,7 @@ footer p{max-width:78ch}
      </li>
      <li>
        <p><strong>Screen the quarters, because the manipulation often lives there and may never reach an annual statement.</strong></p>
-       <p class="trace">Poseidon: no annual statements covering the manipulated year were ever filed: 2016 ABASC 161 ¶27; CCAA filing 9 April 2013. Nortel: the material time is quarters, Q3–Q4 2002 and Q1–Q2 2003, OSC Statement of Allegations ¶4.</p>
+       <p class="trace">Poseidon: <span class="tag inf">INFERRED</span> no annual statements for 2012 appear in the record. The ASC settlement lists the 2011 annual statements, the planned restatement of the three 2012 interims and creditor protection on 9 April 2013 (2016 ABASC 161 ¶16, ¶27, ¶10). Nortel: the material time is quarters, Q3–Q4 2002 and Q1–Q2 2003, OSC Statement of Allegations ¶4.</p>
      </li>
      <li>
        <p><strong>Treat income-decreasing periods as in scope.</strong> A screen calibrated on inflation will rate a company at its most dangerous moment as low risk, because the reserve is being built rather than released.</p>
@@ -933,8 +933,8 @@ var CASES = [
 {
   id:"poseidon", tab:"Poseidon<br>2012", name:"Poseidon Concepts Corp.",
   meta:"Manipulated period Q1–Q3 2012 · IFRS · $ millions as stated",
-  m:null, verdict:"na", vlabel:"Model inapplicable — no annual filing for the manipulated year",
-  read:"<p>The M-Score compares a fiscal year with the one before it. Poseidon's manipulation ran through the first three quarters of 2012, the restatement was announced on 14 February 2013, and the company entered creditor protection on 9 April 2013 — no audited annual statements covering 2012 were ever filed. The model has no year to score. What the filings did contain is in § 6: receivables per quarter of revenue rising from 145 days to 279 days across three consecutive interim reports, while revenue fell. The input the screen weights most heavily on the revenue side was moving hard, in public, in the right direction, in the wrong reporting period.</p>",
+  m:null, verdict:"na", vlabel:"Model inapplicable: no 2012 annual statements in the record",
+  read:"<p>The M-Score compares a fiscal year with the one before it. Poseidon's manipulation ran through the first three quarters of 2012, the restatement was announced on 14 February 2013, and the company entered creditor protection on 9 April 2013. The ASC settlement lists no audited annual statements for 2012, so the model has no year to score. What the filings did contain is in § 6: receivables per quarter of revenue rising from 145 days to 279 days across three consecutive interim reports, while revenue fell. The input the screen weights most heavily on the revenue side was moving hard, in public, in the right direction, in the wrong reporting period.</p>",
   inputs:[
    ["Revenue — Q1 2012 (filed 9 May)","52.129",""],
    ["Accounts receivable — Q1 2012","83.018",""],
