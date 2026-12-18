@@ -225,6 +225,7 @@ def canadian_base(d):
             "cost_closing": cost,
             "australian_carve_out": au,
             "canadian_cost": can_cost,
+            "note9_net_book_value": c["net_book_value_closing"],
             "canadian_net_book_value": c["net_book_value_closing"] * share,
             "book_depreciation": c["depreciation_charge"] * share,
             "cca_class": CLASSES[c["name"]][0],
