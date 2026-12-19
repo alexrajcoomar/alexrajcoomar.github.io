@@ -146,6 +146,8 @@ def five_shall(page):
                    s0, "five-shall: the A4 extract in section 00"))
     a4q = one(r'(A percentage is often applied to a chosen benchmark as a starting point[^.]*\.)', a4, "five-shall: A4 sentence")
     s2 = one(r'(<h3 id="s-2-3-the-requirements-verbatim">.*?)<h3 ', page, "five-shall: section 2.3")
+    s2_num = one(r'<h3 id="s-2-3-the-requirements-verbatim">([\d.]+) The requirements, verbatim</h3>', page,
+                 "five-shall: section 2.3 heading")
     cells = []
     for n in ("10", "11", "12", "13", "14"):
         block = one(r'<blockquote class="ex ex--req">\s*<div class="ex__bar">\s*<span class="ex__cite">CAS 320, paragraph %s</span>'
@@ -160,7 +162,8 @@ def five_shall(page):
     return (
         '<figure class="shelf-open" aria-labelledby="sp-cap">\n'
         '  <figcaption id="sp-cap"><span class="sp-k">The framing check, in one drawing</span> %s</figcaption>\n'
-        '  <p class="sp-shelf sp-shelf--req"><span class="sp-tag">Requirement</span> CAS 320, paragraphs 10 to 14</p>\n'
+        '  <p class="sp-shelf sp-shelf--req"><span class="sp-tag">Requirement</span> CAS 320, paragraphs 10 to 14, '
+        'paraphrased; <a href="#s-2-3-the-requirements-verbatim">verbatim in section %s</a></p>\n'
         '  <ol class="sp-five">\n%s  </ol>\n'
         '  <p class="sp-shelf sp-shelf--app"><span class="sp-tag">Application material</span> one shelf below</p>\n'
         '  <div class="sp-app">\n'
@@ -168,7 +171,7 @@ def five_shall(page):
         '    <p><a href="#cas320-a8"><span class="sp-n">A8</span></a> <q>%s</q>, for %s; <q>%s</q>, for %s.</p>\n'
         '  </div>\n'
         '</figure>'
-        % (e(claim), "".join(cells), e(a4q), e(five), e(who5), e(one_), e(who1)))
+        % (e(claim), s2_num, "".join(cells), e(a4q), e(five), e(who5), e(one_), e(who1)))
 
 
 # ------------------------------------------------------------------ zakaria
