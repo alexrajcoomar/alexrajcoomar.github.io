@@ -870,6 +870,7 @@ var CASES = [
    ["Selling, general and administration","89,712","63,980"],
    ["Depreciation and amortization","5,145","4,693"],
    ["Net income","395,426","286,370"],
+   /*in:Sino-Forest,FY2010 vs FY2009,Income from continuing operations*/["Income from continuing operations","383,924","278,787"],/*/in*/
    ["Cash flows from operating activities","840,085","784,517"],
    ["Accounts receivable","636,626","282,306"],
    ["Short-term deposits","32,101","70,387"],
@@ -879,7 +880,7 @@ var CASES = [
    ["Total current liabilities","755,784","373,780"],
    ["Long-term debt","1,659,682","925,466"]
   ],
-  src:"<b>Inputs</b> <span class='tag'>VERIFIED</span> Sino-Forest Corporation, \"Reports Double-Digit Growth in Fourth Quarter &amp; Annual 2010 Results\", 15 March 2011, consolidated statements of income, balance sheets and cash flows as reproduced in the release; figures re-verified line by line against the same document. Statements are pre-changeover Canadian GAAP. Substituting timber depletion for depreciation in the depreciation-rate variable moves the score only to −1.97."
+  src:"<b>Inputs</b> <span class='tag'>VERIFIED</span> Sino-Forest Corporation, \"Reports Double-Digit Growth in Fourth Quarter &amp; Annual 2010 Results\", 15 March 2011, consolidated statements of income, balance sheets and cash flows as reproduced in the release; figures re-verified line by line against the same document. Statements are pre-changeover Canadian GAAP. The accrual variable takes income from continuing operations, not net income, and the asset-quality variable leaves out the short-term deposits, which already sit inside total current assets. Substituting timber depletion for depreciation in the depreciation-rate variable moves the score only to −1.97."
 },
 {
   id:"sino09", tab:"Sino-Forest<br>FY2009", name:"Sino-Forest Corporation",
@@ -895,6 +896,7 @@ var CASES = [
    ["Selling, general and administration","64,488","53,372"],
    ["Depreciation and amortization","4,693","3,206"],
    ["Net income","286,370","228,593"],
+   /*in:Sino-Forest,FY2009 vs FY2008,Income from continuing operations*/["Income from continuing operations","278,787","not used"],/*/in*/
    ["Cash flows from operating activities","784,517","487,183"],
    ["Accounts receivable","282,306","225,753"],
    ["Short-term deposits","70,387","45,784"],
@@ -904,7 +906,7 @@ var CASES = [
    ["Total current liabilities","373,780","290,692"],
    ["Long-term debt","925,466","714,468"]
   ],
-  src:"<b>Inputs</b> <span class='tag'>VERIFIED</span> Sino-Forest Corporation, \"Achieves Strong Fourth Quarter and Annual 2009 Results\", 16 March 2010, consolidated statements as reproduced in the release. Pre-changeover Canadian GAAP; this audit predates the CASs."
+  src:"<b>Inputs</b> <span class='tag'>VERIFIED</span> Sino-Forest Corporation, \"Achieves Strong Fourth Quarter and Annual 2009 Results\", 16 March 2010, consolidated statements as reproduced in the release. Pre-changeover Canadian GAAP; this audit predates the CASs. The accrual variable takes income from continuing operations, read from the prior-year column of the 15 March 2011 release, not net income, and the asset-quality variable leaves out the short-term deposits, which already sit inside total current assets."
 },
 {
   id:"nortel", tab:"Nortel<br>FY2002", name:"Nortel Networks Corporation",
