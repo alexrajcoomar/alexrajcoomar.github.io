@@ -1,6 +1,6 @@
 {
- "version": "f23d2fc2d66b",
- "bytes": 24005930,
+ "version": "35f93c48022a",
+ "bytes": 23999664,
  "files": [
   "Alex-Rajcoomar-Resume.pdf",
   "InterVariable-sub.woff2",
@@ -256,8 +256,8 @@
   "business-law-primer.html": "4e8dccbac704",
   "canadian-dcf-cca.html": "36477ce1c51b",
   "case-method.css": "9bc2c3a6e5e4",
-  "colophon.html": "9cfb8442cbc8",
-  "controls.html": "0bb8b1bc3bfe",
+  "colophon.html": "ec5e8c6aee89",
+  "controls.html": "f427c06354ff",
   "coursework.html": "8e13661178b9",
   "crucible-cockpit.html": "361b67d59d2e",
   "crucible-run-0-transcript.html": "047ec0844d6e",
@@ -379,7 +379,7 @@
   "predictive-history.html": "d841b4182b7b",
   "price-of-divergence.html": "d4c78bb386eb",
   "research.html": "57ad611b26b5",
-  "resume.html": "9070fc3158e6",
+  "resume.html": "f643dded3a15",
   "revenue-recognition.html": "31aa94c78152",
   "selected.html": "6bbcaac5786e",
   "site-192.png": "dbad8f0bc626",
