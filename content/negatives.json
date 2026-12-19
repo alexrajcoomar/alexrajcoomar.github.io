@@ -470,7 +470,7 @@
     ],
     "caught": true,
     "line": "check 22: 404.html: loads https://cdn.elsewhere.invalid/x.js from another origin",
-    "seconds": 72.0
+    "seconds": 72
    },
    {
     "id": "23-dash-on-generated-page",
@@ -893,7 +893,7 @@
     ],
     "caught": true,
     "line": "check 35: site.css: a rule on the instruments sets width to 40px; each one is drawn at the size its stroke rule was computed for and is never resized",
-    "seconds": 71.0
+    "seconds": 71
    },
    {
     "id": "35-figure-resized-through-its-frame",
@@ -1220,7 +1220,7 @@
     ],
     "caught": true,
     "line": "check 32: about.html: the Now block must give the recorded co-op term alone",
-    "seconds": 67.0
+    "seconds": 67
    },
    {
     "id": "39-capability-evidenced-by-nothing",
@@ -1280,7 +1280,7 @@
     ],
     "caught": true,
     "line": "check 42: about.html: the section head 'Why the site exists' has no tab",
-    "seconds": 63.0
+    "seconds": 63
    },
    {
     "id": "42-thumb-tab-in-another-head-s-words",
@@ -1316,7 +1316,7 @@
     ],
     "caught": true,
     "line": "check 42: coursework.html: carries a thumb index over 2 section heads; an index needs 3",
-    "seconds": 63.0
+    "seconds": 63
    },
    {
     "id": "42-thumb-index-on-an-instrument",
@@ -1605,7 +1605,7 @@
     ],
     "caught": true,
     "line": "check 47: would-you-sign.html: sign_case: the page cites no-such-source, which content/sign-case.json does not list",
-    "seconds": 65.0
+    "seconds": 65
    },
    {
     "id": "47-sign-case-slip-on-wrong-line",
@@ -1827,7 +1827,7 @@
     ],
     "caught": true,
     "line": "check 50: atlas.js: a document's lk is added to outside the FACTS.lk harvest (1 place), so a chord could be drawn that no document records",
-    "seconds": 66.0
+    "seconds": 66
    },
    {
     "id": "57-shelf-rail-rate-moved",
@@ -1890,7 +1890,7 @@
     ],
     "caught": true,
     "line": "check 57: zakaria-putin-audited.html: refused, zakaria: the chips count {'holds': 5, 'wrong': 1, 'qual': 3, 'gone': 9} and the tally prints {'holds': 4, 'qual': 4, 'wrong': 1, 'gone': 9}",
-    "seconds": 67.0
+    "seconds": 67
    },
    {
     "id": "34-card-mark-not-the-geometry",
@@ -2015,7 +2015,7 @@
   "meta": {
    "tool": "build/audit.js --falsify",
    "date": "2026-12-19",
-   "commit": "ee09e56",
+   "commit": "5725d87",
    "code": "0aea9eef3d17"
   },
   "cases": [
@@ -2288,7 +2288,7 @@
      "inspect": {
       "layers": 2,
       "rest": 0,
-      "hover": 0.666583,
+      "hover": 0.666664,
       "focus": 1,
       "ms": 900,
       "moved": 0,
