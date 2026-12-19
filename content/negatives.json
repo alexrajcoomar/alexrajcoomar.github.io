@@ -2125,7 +2125,7 @@
   "meta": {
    "tool": "build/audit.js --falsify",
    "date": "2026-12-19",
-   "commit": "ee09e56",
+   "commit": "5725d87",
    "code": "0aea9eef3d17"
   },
   "cases": [
@@ -2398,7 +2398,7 @@
      "inspect": {
       "layers": 2,
       "rest": 0,
-      "hover": 0.666583,
+      "hover": 0.666664,
       "focus": 1,
       "ms": 900,
       "moved": 0,
