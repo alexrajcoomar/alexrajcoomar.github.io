@@ -10,8 +10,8 @@
   "copy": 52,
   "styling": 5,
   "untouched": 9,
-  "new": 8,
-  "pieces": 74
+  "new": 9,
+  "pieces": 75
  },
  "pieces": {
   "flagged-in-hindsight": {
@@ -2607,6 +2607,14 @@
    "url": "would-you-pass.html",
    "title": "Would you pass the journal?",
    "class": "untouched",
+   "text_diff": [
+    "(new in this pass: no baseline text)"
+   ]
+  },
+  "t1-review-diagnostic": {
+   "url": "t1-review-diagnostic.html",
+   "title": "T1 second review",
+   "class": "new",
    "text_diff": [
     "(new in this pass: no baseline text)"
    ]

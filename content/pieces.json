@@ -1609,6 +1609,27 @@
    "blurb": "A fictional business's quarter of payments. Every entry balances, the trial balance is zero, and the preparer recommends a pass. The reader marks the journal Pass, Hold or Propose an adjustment before any test is shown, and only then sees the tests in order: the journal balances, a value-weighted sample read against its documents does not agree, and the exception is a laptop booked to office supplies. The page shows how the sample was drawn and how often a draw of that size would have missed the entry.",
    "demo": "The mark and the reader's line for amounts too small to pursue are kept in the reader's browser. The outcome of each mark is rewritten for the line the reader sets.",
    "built_from": "a fictional journal generated from a seed in content/journal-case.json; every entry, the sample, every total, test and effect is computed by build/journal_case.py, and no client's data is used."
+  },
+  {
+   "slug": "t1-review-diagnostic",
+   "t": "T1 second review",
+   "s": "Questions to ask before filing an Ontario return",
+   "k": "Tool",
+   "surface": "independent",
+   "c": "",
+   "d": "December 2026",
+   "tags": [
+    "T1 returns",
+    "Ontario",
+    "Personal tax",
+    "Second review"
+   ],
+   "blurb": "A return shows a pension split. Did both partners sign the election? Open a fictional Ontario return, see what needs a second look and follow each question to the Canada Revenue Agency.",
+   "demo": "Switch returns or change a slip, a deduction or a supporting amount. The review questions update in the browser. No client data is used or saved.",
+   "featured": false,
+   "pwa": false,
+   "url": "t1-review-diagnostic.html",
+   "built_from": "fictional Ontario returns and dated Canada Revenue Agency sources in content/t1-review.json. The same comparisons run in the browser and in the build."
   }
  ]
 }
