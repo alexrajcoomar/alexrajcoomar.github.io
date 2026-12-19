@@ -72,7 +72,7 @@
     ],
     "caught": true,
     "line": "check 41: canadian-dcf-cca.html: the lineage omits a required visible, measured mark style",
-    "seconds": 79.0
+    "seconds": 79
    },
    {
     "id": "40-dossier-invented-citation",
@@ -144,7 +144,7 @@
     ],
     "caught": true,
     "line": "check 40: afm291-ch1-theory-and-analytics.html: converted header metadata lacks the existing chrome-count exclusion",
-    "seconds": 74.0
+    "seconds": 74
    },
    {
     "id": "1-canonical-offsite",
@@ -309,7 +309,7 @@
     ],
     "caught": true,
     "line": "check 11: injected chrome: #123456 is not a colour site.css knows; the chrome palette in build_site.py has drifted from the stylesheet",
-    "seconds": 68.0
+    "seconds": 68
    },
    {
     "id": "11a-stray-mark",
@@ -361,7 +361,7 @@
     ],
     "caught": true,
     "line": "check 13: 404.html: prints 1,234, which the build did not compute and no piece states",
-    "seconds": 70.0
+    "seconds": 70
    },
    {
     "id": "14-false-superlative",
@@ -517,7 +517,7 @@
     ],
     "caught": true,
     "line": "check 23: positive-vs-normative.html: em dash in 1 script text segment(s)",
-    "seconds": 76.0
+    "seconds": 76
    },
    {
     "id": "24-idempotence-step-gone",
@@ -529,7 +529,7 @@
     ],
     "caught": true,
     "line": "check 24: .github/workflows/build.yml: the gate lacks, in order, idempotence",
-    "seconds": 70.0
+    "seconds": 70
    },
    {
     "id": "24-deploy-ungated",
@@ -541,7 +541,7 @@
     ],
     "caught": true,
     "line": "check 24: .github/workflows/build.yml: no deploy job needs the build job",
-    "seconds": 68.0
+    "seconds": 68
    },
    {
     "id": "25-american-spelling",
@@ -577,7 +577,7 @@
     ],
     "caught": true,
     "line": "check 27: index.html: site.js draws the channel 'halo', which the Atlas key does not name",
-    "seconds": 66.0
+    "seconds": 66
    },
    {
     "id": "28-placed-by-lattice",
@@ -686,7 +686,7 @@
     ],
     "caught": true,
     "line": "check 32: atlas.html: the author's card reads '2B, Accounting and Financial Management, Analytics stream · co-op term January to April 2027 · 7 featured pieces: 55,716 words, 48 figures, 66 tables'; the build's own arithmetic says '2B, Acco",
-    "seconds": 66.0
+    "seconds": 66
    },
    {
     "id": "33-asset-missing",
@@ -771,7 +771,7 @@
     ],
     "caught": true,
     "line": "check 33: admin.html: is not a whole document; it must open with the doctype and close with </html>",
-    "seconds": 70.0
+    "seconds": 70
    },
    {
     "id": "34-mark-element-invented",
@@ -879,7 +879,7 @@
     ],
     "caught": true,
     "line": "check 35: library.html: the figure on afm241-cheat-sheet is not the geometry its 644 words, 2 figures, 0 tables and 0 recorded links produce",
-    "seconds": 63.0
+    "seconds": 63
    },
    {
     "id": "35-figure-resized-by-the-stylesheet",
@@ -903,7 +903,7 @@
     ],
     "caught": true,
     "line": "check 35: site.css: a rule on the instruments sets height to 3rem; each one is drawn at the size its stroke rule was computed for and is never resized",
-    "seconds": 64.0
+    "seconds": 64
    },
    {
     "id": "36-ink-under-the-floor",
@@ -1012,7 +1012,7 @@
     ],
     "caught": true,
     "line": "check 37: index.html: a table header carries no scope, so nothing says which cells it heads",
-    "seconds": 74.0
+    "seconds": 74
    },
    {
     "id": "38-anchor-that-is-not-there",
@@ -1266,7 +1266,7 @@
     ],
     "caught": true,
     "line": "check 43: afm241-cheat-sheet.html: no link to resume.html",
-    "seconds": 66.0
+    "seconds": 66
    },
    {
     "id": "42-thumb-head-without-a-tab",
@@ -1603,7 +1603,7 @@
     ],
     "caught": true,
     "line": "check 47: would-you-sign.html: sign_case: the page cites no-such-source, which content/sign-case.json does not list",
-    "seconds": 65.0
+    "seconds": 65
    },
    {
     "id": "47-sign-case-slip-on-wrong-line",
@@ -1741,7 +1741,7 @@
     ],
     "caught": true,
     "line": "check 49: would-you-pass.html: the page differs from what content/journal-case.json computes; run python3 build/journal_case.py",
-    "seconds": 68.0
+    "seconds": 68
    },
    {
     "id": "49-journal-case-figure-typed",
@@ -1755,7 +1755,7 @@
     ],
     "caught": true,
     "line": "check 49: would-you-pass.html: the page differs from what content/journal-case.json computes; run python3 build/journal_case.py",
-    "seconds": 66.0
+    "seconds": 66
    },
    {
     "id": "49-journal-case-outcome-shown",
@@ -1830,8 +1830,8 @@
   "meta": {
    "tool": "build/audit.js --falsify",
    "date": "2026-12-19",
-   "commit": "7459cb8",
-   "code": "62f1d4aa1d4a"
+   "commit": "0fa1956",
+   "code": "f2d2f2681183"
   },
   "cases": [
    {
@@ -1921,7 +1921,7 @@
        "rows": 7,
        "aimed": 7,
        "faced": 7,
-       "framesSettle": 2060,
+       "framesSettle": 2058,
        "framesAfter": 2940,
        "framesAtTop": 780
       },
@@ -2103,7 +2103,7 @@
      "inspect": {
       "layers": 2,
       "rest": 0,
-      "hover": 0.666568,
+      "hover": 0.666631,
       "focus": 1,
       "ms": 900,
       "moved": 0,
@@ -2162,7 +2162,7 @@
        "positions": 9,
        "matched": 9,
        "landed": 8,
-       "covered": 12,
+       "covered": 13,
        "framesAfter": 0
       },
       "reduced": {
@@ -2263,7 +2263,7 @@
       "forgotten": true,
       "guardHeld": false,
       "files": 0,
-      "filesExpected": 144,
+      "filesExpected": 146,
       "siteFields": 0,
       "scrollWidth": 320,
       "overflow": false
@@ -2300,8 +2300,8 @@
       "promptShown": true,
       "forgotten": true,
       "guardHeld": true,
-      "files": 144,
-      "filesExpected": 144,
+      "files": 146,
+      "filesExpected": 146,
       "siteFields": 13,
       "scrollWidth": 320,
       "overflow": false
@@ -2338,8 +2338,8 @@
       "promptShown": true,
       "forgotten": true,
       "guardHeld": true,
-      "files": 144,
-      "filesExpected": 144,
+      "files": 146,
+      "filesExpected": 146,
       "siteFields": 13,
       "scrollWidth": 325,
       "overflow": true
@@ -2351,8 +2351,8 @@
     "page": "sw.js",
     "what": "the new worker neither carries the saved copy across nor syncs it, so a publish empties it",
     "rec": {
-     "before": 198,
-     "of": 198,
+     "before": 200,
+     "of": 200,
      "after": 0,
      "refreshed": false,
      "editor": {
@@ -2366,9 +2366,9 @@
     "page": "sw.js",
     "what": "the worker stores the editor like any other page, so a visit leaves it in the cache",
     "rec": {
-     "before": 198,
-     "of": 198,
-     "after": 198,
+     "before": 200,
+     "of": 200,
+     "after": 200,
      "refreshed": true,
      "editor": {
       "stored": true,
