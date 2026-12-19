@@ -8902,6 +8902,34 @@ def check_site():
             continue
         t48["held"] += 1
 
+    # 51. the opening plate on the valuation page. canadian-dcf-cca.html
+    # opens on one scale that runs from the maintenance reading to the
+    # expansion reading, with the close marked on it and both tax effects
+    # drawn from the same origin. build/valuation_page.py holds the plate
+    # when it writes the page; this holds the page as published, read back
+    # here against content/valuation-output.json as it stands now, through
+    # the module's own check_plate, which parses the finished plate rather
+    # than asking the formatter that drew it. Every label must print the
+    # recorded amount to the cent, in order, with no other text or number on
+    # the plate; every bar and the close line must sit at its amount over
+    # the gap; the bridge must close and each tax effect must equal its
+    # reading less the same reading on book depreciation. A figure retyped
+    # on the plate, a bar stretched, or a record that moves without the page
+    # being written again is named.
+    t51 = T["plate"] = {"values": 0, "marks": 0, "wrong": 0}
+    file51 = "canadian-dcf-cca.html"
+    look("51", file51)
+    try:
+        import valuation_page
+        with open(os.path.join(OUT, file51), encoding="utf-8") as fh51:
+            doc51 = fh51.read()
+        with open(os.path.join(OUT, "content", "valuation-output.json"), encoding="utf-8") as fh51:
+            out51 = json.load(fh51)
+        t51["values"], t51["marks"] = valuation_page.check_plate(doc51, out51)
+    except (OSError, ValueError, KeyError, TypeError, IndexError, AttributeError) as e51:
+        t51["wrong"] += 1
+        problems.append(_p("51", "%s: %s" % (file51, re.sub(r"^check 51: ", "", str(e51)))))
+
     # 33. the editor. admin.html is hand-maintained and the build never
     # writes it. Held here: the file is byte-identical to the bytes this run
     # started from; it is a whole document (the doctype at one end, </html> at

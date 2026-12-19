@@ -35,7 +35,7 @@ BS = "build/build_site.py"
 # the code a build-level falsification exercises: the checks, the modules
 # they call, this file, and the workflow the deploy gate reads
 BUILD_CODE = ["build/build_site.py", "build/claims.py", "build/atlas.py", "build/invariance.py",
-              "build/ledger.py", "build/marks.py", "build/fingerprint.py", "build/negatives.py", "build/desk.py", "build/sign_case.py",
+              "build/ledger.py", "build/marks.py", "build/fingerprint.py", "build/negatives.py", "build/desk.py", "build/sign_case.py", "build/valuation_page.py",
               ".github/workflows/build.yml"]
 PIECE_SMALL = "positive-vs-normative.html"          # a short listed piece, not a record
 PIECE_CONVERTED = "afm291-ch1-theory-and-analytics.html"   # a converted document with a body
@@ -532,6 +532,13 @@ CASES = [
     C("48", "about-preview-drops-the-availability", "the about page's description stops carrying the availability and the proof",
       lambda t: _edit(t, BS, '"University of Waterloo. " + preview_hire()).strip(),', '"University of Waterloo.").strip(),'),
       expect="about.html"),
+    C("51", "plate-close-moves-a-cent", "the recorded close moves a cent and the opening plate on the valuation page is not written again",
+      lambda t: _json(t, "content/valuation-output.json", _bump(["cost_of_capital", "share_price"])),
+      expect="Close label"),
+    C("51", "plate-growth-bar-stretched", "the terminal growth bar on the opening plate is drawn at half the scale instead of its share of the gap",
+      lambda t: _in_block(t, "canadian-dcf-cca.html", '<figure class="v-plate">', "</figure>",
+                          r'(<rect class="growth" [^>]*width=")[^"]+', r"\g<1>50%"),
+      expect="growth width"),
     C("34", "card-mark-not-the-geometry", "the file the cards draw their mark from is written from the header's reduction, not the card's",
       lambda t: _edit(t, "build/marks.py", 'svg("card", src_dir=src_dir)[len("<svg"):]', 'svg("brand", src_dir=src_dir)[len("<svg"):]')),
     C("34", "card-mark-under-its-floor", "the card's mark takes a factor that leaves its thinnest stroke under the card's one and a half device pixels, and its stated floor is lowered to match",

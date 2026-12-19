@@ -841,6 +841,20 @@ def build(ctx):
             note="The card's words are read from the record build/cards.js wrote when it drew them, as check 45 reads "
                  "its host and face; which proof leads is content/resume.json's order, not a judgment made here.")
 
+    t = T.get("plate", {})
+    checked("The opening plate on the Dollarama valuation draws the close, the gap between the two readings and both "
+            "tax effects on one scale from the recorded valuation. Every label prints the recorded amount to the cent "
+            "in order, with no other text or number on the plate; every bar and the close line sits at its amount over "
+            "the gap; the bridge closes; and each tax effect equals its reading less the same reading on book "
+            "depreciation.",
+            ["51"],
+            f"{t.get('values', 0)} labelled values and {t.get('marks', 0)} drawn marks read back against the record; "
+            f"{t.get('wrong', 0)} that disagree",
+            ["canadian-dcf-cca.html", "controls.html"],
+            note="The plate is read off the finished page against content/valuation-output.json, not against the "
+                 "formatter that drew it. It holds that the plate states the recorded amounts at their proportions. "
+                 "It gives neither reading a probability and does not hold that the close endorses either one.")
+
     t = T.get("editor", {})
     checked("The editor, admin.html, exists and the build never writes it: every stylesheet, script and local asset it references resolves to a file, "
             "every custom property its styles read is defined by the stylesheet it loads, every element id its script names is in its markup, "
