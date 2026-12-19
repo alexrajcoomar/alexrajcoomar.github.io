@@ -153,6 +153,8 @@ h1{font:600 clamp(1.45rem,4vw,2.65rem)/1.15 var(--f-display);letter-spacing:-.03
 .guide:not([open]) summary{text-align:right}
 .guide[open]{flex-basis:100%}
 .sub{font:1.05rem/1.5 var(--f-display);max-width:70ch;margin:.7rem 0}
+/* The standfirst stays in view at every width: it says what the bank covers, what it was verified against and that judgment is not scored. On a wide screen the guide sits beside the title and the standfirst runs under both. */
+.masthead .sub{flex-basis:100%;order:1;margin:0 0 .2rem}
 .mast-meta{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
 .tabs{display:flex;border-block:1px solid var(--rule-strong)}
 .tab{padding:.75rem 1.25rem;font-weight:600;font-size:.875rem;border:0;background:none;color:var(--ink-2)}
@@ -255,8 +257,9 @@ textarea::placeholder{color:var(--ink-3);opacity:1}
   .layout{grid-template-columns:minmax(0,1fr);gap:1.25rem}
   .rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
   .railsec:first-child,.keys{grid-column:1/-1}
-  .masthead{padding:.9rem 0 .6rem}
+  .masthead{padding:.65rem 0 .45rem;row-gap:.35rem}
   .guide:not([open]) summary{text-align:left}
+  .masthead .sub{order:0;font-size:.94rem;line-height:1.4;margin:0}
   .tab{padding:.68rem .35rem;flex:1;font-size:.82rem;min-height:42px}
   .bank{padding:.5rem 0}
   #stage{padding:.85rem}
@@ -329,9 +332,9 @@ select,.pip{border-color:var(--edge)}
 <div class="wrap">
   <header class="masthead">
     <h1>IFRS 15 Judgment Trainer</h1>
+    <p class="sub">Sixty-two items on revenue from contracts with customers. Every answer is tied to a paragraph or a numbered illustrative example, verified against Part I of the CPA Canada Handbook. The judgment calls are deliberately not scored.</p>
     <details class="guide">
       <summary>About the trainer</summary>
-      <p class="sub">Sixty-two items on revenue from contracts with customers. Every answer is tied to a paragraph or a numbered illustrative example, verified against Part I of the CPA Canada Handbook. The judgment calls are deliberately not scored.</p>
       <div class="mast-meta">
       <span class="label">Built</span>
       <span class="cite">21 Aug 2026</span>
