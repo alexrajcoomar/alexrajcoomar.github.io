@@ -713,7 +713,7 @@ CASES = [
       lambda t: _json(t, "content/chip-ledger.json", lambda d: d["quarter"].update({"cost": 28168})),
       expect="do not add to its net income"),
     C("60", "chip-verdict-flipped", "the claim about the cost of a B200's parts is marked confirmed on the page",
-      lambda t: _regex(t, "chip-ledger.html", r'<p class="cp-v no">Does not hold</p>(<h3>The parts in a B200)',
+      lambda t: _regex(t, "chip-ledger.html", r'<p class="cp-v no">Does not hold</p>(<h3 id="[^"]+">The parts in a B200)',
                        r'<p class="cp-v ok">Confirmed</p>\1'),
       expect="differs from what its content computes"),
     C("60", "chip-low-quarter-raised", "the one quarter below 45% is raised above it, so the forecast the page calls broken would have held",
