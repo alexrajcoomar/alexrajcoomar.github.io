@@ -43,7 +43,7 @@
     ],
     "caught": true,
     "line": "check 41: canadian-dcf-cca.html: drawn value or source path disagrees with the recorded difference",
-    "seconds": 55.0
+    "seconds": 55
    },
    {
     "id": "41-lineage-unrecorded-edge",
@@ -189,7 +189,7 @@
     ],
     "caught": true,
     "line": "check 4: site.webmanifest: names icon site-192-gone.png, which does not exist",
-    "seconds": 52.0
+    "seconds": 52
    },
    {
     "id": "5-figure-scope-missing",
@@ -255,7 +255,7 @@
     ],
     "caught": true,
     "line": "check 9: content/pieces.json: canadian-dcf-cca points at not-there.html, which does not exist",
-    "seconds": 50.0
+    "seconds": 50
    },
    {
     "id": "10-glyph-outside-subset",
@@ -331,7 +331,7 @@
     ],
     "caught": true,
     "line": "check 13: 404.html: prints 1,234, which the build did not compute and no piece states",
-    "seconds": 52.0
+    "seconds": 52
    },
    {
     "id": "14-false-superlative",
@@ -355,7 +355,7 @@
     ],
     "caught": true,
     "line": "check 15: positive-vs-normative.html: numerals gained, not declared in the ledger: 12,344, 12,345",
-    "seconds": 53.0
+    "seconds": 53
    },
    {
     "id": "16-ledger-class-stale",
@@ -559,7 +559,7 @@
     ],
     "caught": true,
     "line": "check 28: atlas.html: afm291 is course work and its disc crosses out of its zone",
-    "seconds": 53.0
+    "seconds": 53
    },
    {
     "id": "28-marks-off-the-spiral",
@@ -717,7 +717,7 @@
     ],
     "caught": true,
     "line": "check 33: admin.html: script block 2 does not parse: SyntaxError: Unexpected identifier 'is'",
-    "seconds": 52.0
+    "seconds": 52
    },
    {
     "id": "33-worker-stores-the-editor",
@@ -946,7 +946,7 @@
     ],
     "caught": true,
     "line": "check 36: site.css: --lamp-warm at line 85: unsupported lamp syntax; use only numeric rgba(...) percentage stops",
-    "seconds": 53.0
+    "seconds": 53
    },
    {
     "id": "36-lamp-rendered-twice",
@@ -1078,7 +1078,7 @@
     ],
     "caught": true,
     "line": "check 38: selected.html: the brittle-network card does not print the words the files hold for it, which is 9,237",
-    "seconds": 52.0
+    "seconds": 52
    },
    {
     "id": "38-review-routes-to-a-section-that-is-not-there",
@@ -1163,7 +1163,7 @@
     ],
     "caught": true,
     "line": "check 13: content/review.json: the callout of brittle-network quotes 150, which brittle-network.html does not state",
-    "seconds": 52.0
+    "seconds": 52
    },
    {
     "id": "32-now-block-stale-by-a-day",
@@ -1283,7 +1283,7 @@
     ],
     "caught": true,
     "line": "check 42: controls.html: carries a thumb index, and its page is one of the two finished instruments that carry none",
-    "seconds": 52.0
+    "seconds": 52
    },
    {
     "id": "44-hire-brief-loses-a-lens",
@@ -1355,7 +1355,7 @@
     ],
     "caught": true,
     "line": "check 44: content/pieces.json: the audit lens orders a-piece-the-map-does-not-place, which the review map does not place",
-    "seconds": 51.0
+    "seconds": 51
    },
    {
     "id": "45-site-moved-without-redraw",
@@ -1411,8 +1411,8 @@
  "runtime": {
   "meta": {
    "tool": "build/audit.js --falsify",
-   "date": "2026-12-18",
-   "commit": "7227a7d",
+   "date": "2026-12-19",
+   "commit": "90f0f6e",
    "code": "3a3e52eff7f0"
   },
   "cases": [
@@ -1503,17 +1503,17 @@
        "rows": 7,
        "aimed": 7,
        "faced": 7,
-       "framesSettle": 2016,
-       "framesAfter": 2880,
-       "framesAtTop": 720
+       "framesSettle": 2058,
+       "framesAfter": 2940,
+       "framesAtTop": 780
       },
       "phone": {
        "rows": 7,
        "aimed": 7,
        "faced": 7,
-       "framesSettle": 15540,
-       "framesAfter": 22308,
-       "framesAtTop": 3420
+       "framesSettle": 13230,
+       "framesAfter": 18900,
+       "framesAtTop": 2940
       }
      }
     }
@@ -1685,7 +1685,7 @@
      "inspect": {
       "layers": 2,
       "rest": 0,
-      "hover": 0.666571,
+      "hover": 0.666598,
       "focus": 1,
       "ms": 900,
       "moved": 0,
@@ -1744,7 +1744,7 @@
        "positions": 9,
        "matched": 9,
        "landed": 8,
-       "covered": 39,
+       "covered": 36,
        "framesAfter": 0
       },
       "reduced": {
@@ -1923,8 +1923,8 @@
       "files": 136,
       "filesExpected": 136,
       "siteFields": 13,
-      "scrollWidth": 320,
-      "overflow": false
+      "scrollWidth": 325,
+      "overflow": true
      }
     }
    },
