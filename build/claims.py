@@ -816,6 +816,18 @@ def build(ctx):
                  "the valuation page agree with those surfaces. It does not hold that another rate would rank the "
                  "drivers the same way.")
 
+    t = T.get("preview", {})
+    checked("A link to the site says what the site records before anyone clicks it: the site card was drawn saying the "
+            "eyebrow and co-op term content/pieces.json records and the first paid-work proof content/resume.json "
+            "declares, in the resume's own words, and the home, about and selected-work pages each give search and "
+            "link previews one description that carries the same availability and proof.",
+            ["48"],
+            f"{t.get('cards', 0)} site card of {t.get('lines', 0)} lines and {t.get('pages', 0)} page descriptions, "
+            f"{t.get('held', 0)} holding; {t.get('wrong', 0)} that disagree",
+            ["index.html", "about.html", "selected.html"],
+            note="The card's words are read from the record build/cards.js wrote when it drew them, as check 45 reads "
+                 "its host and face; which proof leads is content/resume.json's order, not a judgment made here.")
+
     t = T.get("editor", {})
     checked("The editor, admin.html, exists and the build never writes it: every stylesheet, script and local asset it references resolves to a file, "
             "every custom property its styles read is defined by the stylesheet it loads, every element id its script names is in its markup, "

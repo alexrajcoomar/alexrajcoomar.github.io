@@ -1420,26 +1420,6 @@
    "inputs": "6b8dd1525fe1",
    "measured": "2026-12-18"
   },
-  "dollarama-desk.html": {
-   "ext": {
-    "requests": 4,
-    "external": 0
-   },
-   "idle": {
-    "frames": 0
-   },
-   "errors": 0,
-   "chrome": {
-    "a": 758,
-    "b": 758
-   },
-   "fit": {
-    "scrollWidth": 320,
-    "overflow": false
-   },
-   "inputs": "ec5982e71077",
-   "measured": "2026-12-18"
-  },
   "econ102-exam-trainer.html": {
    "ext": {
     "requests": 1,
@@ -2562,6 +2542,26 @@
     "overflow": false
    },
    "inputs": "f7bfe28d1748",
+   "measured": "2026-12-18"
+  },
+  "dollarama-desk.html": {
+   "ext": {
+    "requests": 4,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 758,
+    "b": 758
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "ec5982e71077",
    "measured": "2026-12-18"
   }
  },
