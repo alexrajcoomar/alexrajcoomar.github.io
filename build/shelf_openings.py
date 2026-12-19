@@ -15,7 +15,9 @@ to write a plate that would contradict the page:
 
   predictive-history     the two rates, read from "The two rates" rail; the
                          plate requires the intervals not to overlap, because
-                         the rail says they do not.
+                         the rail says they do not. The finding sentence's
+                         "He" is replaced by the name the page introduces him
+                         with, because the plate comes before that paragraph.
   five-shall-paragraphs  CAS 320 paragraphs 10 to 14, read from the verbatim
                          extracts in section 2.3; the plate requires each to
                          carry "shall" and no percentage, because section 00
@@ -82,6 +84,14 @@ def predictive_history(page):
                         rail, "predictive-history: the overlap sentence"))
     claim = plain(one(r'<div class="pull key"><p><strong>(He is far more reliable[^<]*)</strong>', page,
                       "predictive-history: the finding sentence"))
+    # On the page the sentence follows the paragraph that names its subject, so
+    # "He" is clear there. The plate sits above that paragraph, on a portfolio
+    # whose author is someone else, so the plate names him, with the name read
+    # from the paragraph that introduces him.
+    who = one(r'<p>In May 2024, in a Beijing classroom, a former high-school teacher named\s+([A-Z]\w+ [A-Z]\w+)\s',
+              page, "predictive-history: the subject's name")
+    need(claim.startswith("He "), "predictive-history: the finding sentence no longer opens on \"He\"")
+    claim = who + claim[2:]
     (r1, l1, k1, n1, lo1, hi1), (r2, l2, k2, n2, lo2, hi2) = rows
     for r, k, n, lo, hi in ((r1, k1, n1, lo1, hi1), (r2, k2, n2, lo2, hi2)):
         need(int(lo) <= int(r) <= int(hi), "predictive-history: a rate outside its own interval")

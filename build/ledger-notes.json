@@ -1165,12 +1165,12 @@
    ],
    "additions": [
     {
-     "text": "The two rates He is far more reliable about what a document says than about why anything happened.\n58% predicate-asserting claims confirmed, 14 of 24\n95% interval 39–76%\n12% conclusion-bearing claims confirmed, 6 of 49\n95% interval 6–24%\nThese two intervals do not overlap. Scale: share of the claims in each class confirmed, none at the left edge, all at the right.",
+     "text": "The two rates Jiang Xueqin is far more reliable about what a document says than about why anything happened.\n58% predicate-asserting claims confirmed, 14 of 24\n95% interval 39–76%\n12% conclusion-bearing claims confirmed, 6 of 49\n95% interval 6–24%\nThese two intervals do not overlap. Scale: share of the claims in each class confirmed, none at the left edge, all at the right.",
      "ids": [
       "so-cap"
      ],
      "urls": [],
-     "why": "The opening plate written by build/shelf_openings.py: every numeral, quotation and label on it is read from this page's own text further down, and nothing is removed."
+     "why": "The opening plate written by build/shelf_openings.py: every numeral, quotation and label on it is read from this page's own text further down, and nothing is removed. One word differs from its source: the finding sentence names Jiang Xueqin where the page's own sentence says \"He\", because the plate sits above the paragraph that introduces him, and on Alex's portfolio a bare \"He\" could be read as Alex."
     }
    ]
   },
