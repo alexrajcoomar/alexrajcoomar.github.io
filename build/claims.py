@@ -902,6 +902,19 @@ def build(ctx):
                  "whether a spoken answer is right and whether a phone installs the Cockpit are behaviour in a "
                  "browser, not held here.")
 
+    t = T.get("chords", {})
+    checked("The Atlas draws only the links the documents record. Every chord it can draw is a link one document's "
+            "prose makes to another, read back from the page and harvested again from the documents, as a set, in "
+            "count and in direction; the index under the sphere names the same links, both ways, for a reader with "
+            "no JavaScript; and the script draws a chord from one place only, the lit or pointed document's own "
+            "links, filled from that harvest alone.",
+            ["50"],
+            f"{t.get('drawable', 0)} chords drawable of {t.get('recorded', 0)} recorded links, {t.get('lines', 0)} "
+            f"index lines, {t.get('calls', 0)} place that draws a chord; {t.get('wrong', 0)} that disagree",
+            ["atlas.html", "controls.html"],
+            note="The script half reads atlas.js as source rather than counting chords in a browser, so it holds where "
+                 "a chord can come from, not that every chord drawn is seen.")
+
     t = T.get("editor", {})
     checked("The editor, admin.html, exists and the build never writes it: every stylesheet, script and local asset it references resolves to a file, "
             "every custom property its styles read is defined by the stylesheet it loads, every element id its script names is in its markup, "

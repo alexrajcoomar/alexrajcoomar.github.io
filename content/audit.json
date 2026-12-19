@@ -2,7 +2,7 @@
  "note": "Written by build/audit.js: what a headless browser measured on each page, with the fingerprint of the inputs it measured. The register on the controls page prints these results; a page whose inputs moved since is not yet measured for that build. meta.runs is appended by build/claims.py --record-run on every publish.",
  "meta": {
   "tool": "build/audit.js",
-  "browser": "Chromium 161.0.8219.4",
+  "browser": "Chromium 158.0.8127.88",
   "date": "2026-12-19",
   "commit": "2258f99",
   "runs": [
@@ -2544,26 +2544,6 @@
    "inputs": "f981e5044473",
    "measured": "2026-12-18"
   },
-  "would-you-pass.html": {
-   "ext": {
-    "requests": 2,
-    "external": 0
-   },
-   "idle": {
-    "frames": 0
-   },
-   "errors": 0,
-   "chrome": {
-    "a": 564,
-    "b": 564
-   },
-   "fit": {
-    "scrollWidth": 320,
-    "overflow": false
-   },
-   "inputs": "62c744a45457",
-   "measured": "2026-12-18"
-  },
   "would-you-sign.html": {
    "ext": {
     "requests": 2,
@@ -2602,6 +2582,26 @@
     "overflow": false
    },
    "inputs": "f7bfe28d1748",
+   "measured": "2026-12-18"
+  },
+  "would-you-pass.html": {
+   "ext": {
+    "requests": 2,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 564,
+    "b": 564
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "62c744a45457",
    "measured": "2026-12-18"
   }
  },

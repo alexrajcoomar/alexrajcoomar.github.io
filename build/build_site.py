@@ -3651,6 +3651,7 @@ def page_colophon(summary=None):
           'subset to the characters each piece shows, and the build fails on any character a subset lacks.</li>')
     OFF_MB = round(sum(
         os.path.getsize(os.path.join(OUT, f)) for f in offline_files()) / 1048576)
+    LREC = atlas_light_recession()
     body = f"""<div class="hero tight shell">
   <p class="eyebrow accent">Colophon</p>
   <h1 class="h1">How this site is built, and how it counts.</h1>
@@ -3763,6 +3764,15 @@ def page_colophon(summary=None):
       the key gives it cannot disagree. On a touch screen the marks are drawn larger, and a slot that is
       not carried also takes a diagonal stroke, derived from the open mark it sits in, so its meaning does
       not rest on a dash pattern alone.</dd>
+
+      <dt>The light on the Atlas</dt>
+      <dd>A reader can carry a light across the Atlas sphere with the pointer, a tap or the arrow keys, and
+      both of its sizes come from the corpus. Its one hard rim is the disc of the document it lights. Its
+      pool is full across one median document's disc and falls away to nothing by the width of the largest.
+      Outside it the marks recede, to {LREC['dark']:g} of their strength in Obsidian and {LREC['light']:g} in Archival light; in
+      Obsidian the pool spills past the rim, and in Archival light it stops at the rim. It draws only the
+      chords of the document it lights, and it names their far ends only when that document has three
+      links or fewer and the screen is wider than 40rem. At rest it draws nothing that moves.</dd>
     </dl>
   </div>
   </div>
@@ -5071,6 +5081,7 @@ ATLAS_BODY = r"""<section class="band atlas-band" id="atlas">
             <li class="akey-wide"><i class="ak ak-aut"></i><span class="dossier-term">Author datum</span><span class="dossier-detail">The author, one anchor at the north pole, above Alex&#8217;s own independent work: an origin of its own, its zone, disc and position by the rule every document follows; its card is the recorded standing, the recorded co-op term, and the featured pieces' subtotal</span></li>
             <li class="akey-wide"><i class="ak ak-lns"></i><span class="dossier-term">Lens</span><span class="dossier-detail">On the home sphere only: when the reader chooses a role above it, that role&#8217;s documents are lit and every other mark dims; Everything lights them all</span></li>
             <li class="akey-wide"><i class="ak ak-cor"></i><span class="dossier-term">Recorded origin light</span><span class="dossier-detail">The light behind the home sphere takes the hue of the faced document's recorded origin: indigo over slate for independent work, cobalt for coursework, bronze over slate for personal interest; parchment, ivory and bone on paper</span></li>
+            <li class="akey-wide"><i class="ak ak-lgt"></i><span class="dossier-term">The light</span><span class="dossier-detail">The reader's own: point, tap or use the arrow keys and a light falls on the sphere. Its hard rim is the lit document's disc; its full pool is one median document's disc and it fades out by the largest's; the marks outside it recede. It draws the chords of the lit document and names their far ends when it has three links or fewer, on a screen wider than a phone's</span></li>
           </ul>
           <p class="akey-note">A mark's area is apportioned from its document's measured word count by
           the share of the document's static text under that heading; it is not a per-section
@@ -5285,6 +5296,17 @@ def atlas_facts():
         ATLAS["facts"] = atlas_mod.facts(ATLAS["points"], ATLAS["regions"])
     return ATLAS["facts"]
 
+def atlas_light_recession():
+    """The two factors the Atlas's light multiplies the marks outside it by,
+    Obsidian's and Archival light's, read from atlas.js itself, so the
+    colophon can only print what the sphere draws with."""
+    src = open(os.path.join(OUT, "atlas.js"), encoding="utf-8").read()
+    m = re.search(r"rec: \(focus \|\| \(staged && staged\.lit\)\) \? 1 : \(dk \? ([0-9.]+) : ([0-9.]+)\)", src)
+    if not m:
+        raise SystemExit("atlas.js: the light's recession factors are not where the colophon reads them")
+    return {"dark": float(m.group(1)), "light": float(m.group(2))}
+
+
 def page_atlas():
     pts, regs = ATLAS["points"], ATLAS["regions"]
     F = atlas_facts()
@@ -5301,6 +5323,26 @@ def page_atlas():
     ordered = sorted((r for r in regs if by.get(r["s"])),
                      key=lambda r: (RANK.get(r["surface"], 3),
                                     -len(by[r["s"]]), r["t"]))
+
+    # The links each document's prose records, both ways, so the readout's
+    # "Cites" and "Cited by" lists can be reached with JavaScript off. Check
+    # 50 holds these lines to the same harvest the chords are drawn from.
+    reg_of = {r["s"]: r for r in regs}
+    cites, cited = {}, {}
+    for a, b in ATLAS.get("edges", []):
+        cites.setdefault(a, []).append(b)
+        cited.setdefault(b, []).append(a)
+
+    def _lk_line(slug):
+        def names(slugs):
+            return ", ".join('<a href="%s">%s</a>' % (reg_of[x]["u"], esc(reg_of[x]["t"]))
+                             for x in sorted(slugs, key=lambda x: reg_of[x]["t"].lower()) if x in reg_of)
+        parts = []
+        if cites.get(slug):
+            parts.append('<span class="areg-xc">Cites: %s</span>' % names(cites[slug]))
+        if cited.get(slug):
+            parts.append('<span class="areg-xb">Cited by: %s</span>' % names(cited[slug]))
+        return ('        <p class="areg-x">%s</p>\n' % " &#183; ".join(parts)) if parts else ""
 
     blocks = []
     for r in ordered:
@@ -5334,11 +5376,12 @@ def page_atlas():
             '        <h2 class="areg-h"><a href="%s">%s</a>\n'
             '          <span class="areg-n">%d %s</span></h2>\n'
             '        <p class="areg-m">%s</p>\n'
+            '%s'
             '        <ol class="areg-l">\n%s\n        </ol>\n%s'
             '      </section>'
             % (r["s"], r["k"], r["surface"], r["p"][0], r["p"][1], r["p"][2], r["r"],
                esc(r["t"]), r["u"], r["u"], esc(r["t"]), len(items), word,
-               meta, lis, extra))
+               meta, _lk_line(r["s"]), lis, extra))
 
     plates, guide = [], []
     for i, L in enumerate(LABELS, 1):
@@ -8113,7 +8156,7 @@ def check_site():
     terms40 = {"ind": "Origin / independent", "per": "Origin / personal", "cou": "Origin / coursework",
                "too": "Tool marks", "shr": "Shared headings", "vis": "Reading record", "lnk": "Citation chords",
                "dsc": "Document discs", "zon": "Origin zones", "aut": "Author datum", "cor": "Recorded origin light",
-               "lns": "Lens"}
+               "lns": "Lens", "lgt": "The light"}
     common40 = re.search(r"/\* dossier-type:start \*/(.*?)/\* dossier-type:end \*/", css34, re.S)
     scoped40 = []
     if common40:
@@ -9278,6 +9321,93 @@ def check_site():
                 else:
                     t56["offline"] += 1
 
+    # 50. the Atlas draws only links the corpus records. The chords a reader
+    # can see are read from the payload atlas.html carries (afacts.lk), and
+    # that payload must be, as a set, in count and in direction, the links
+    # atlas_mod.edges() harvests again here from the documents' prose. The
+    # "Cites / Cited by" lines the index prints under each document, which
+    # are what a page with no JavaScript shows, are held to the same harvest.
+    # In atlas.js, a chord is drawn from one place only, the attended
+    # document's own lk, and lk is filled in one place only, the harvest of
+    # FACTS.lk; any other call or push is refused, because it could draw a
+    # string the corpus does not hold.
+    t50 = T["chords"] = {"recorded": 0, "drawable": 0, "lines": 0, "calls": 0, "pushes": 0, "wrong": 0}
+    look("50", "atlas.html")
+    apath50 = os.path.join(OUT, "atlas.html")
+    jpath50 = os.path.join(OUT, "atlas.js")
+
+    def fail50(msg):
+        t50["wrong"] += 1
+        problems.append(_p("50", msg))
+
+    want50 = [tuple(e) for e in atlas_mod.edges(OUT, P)]
+    t50["recorded"] = len(want50)
+    if os.path.exists(apath50):
+        atext50 = open(apath50, encoding="utf-8", errors="ignore").read()
+        m50 = re.search(r'<script type="application/json" id="afacts">(.*?)</script>', atext50, re.S)
+        try:
+            lk50 = [tuple(e) for e in json.loads(m50.group(1).replace("<\\/", "</")).get("lk", [])] if m50 else None
+        except (ValueError, TypeError):
+            lk50 = None
+        if lk50 is None:
+            fail50("atlas.html: the chord payload (afacts.lk) is missing or unreadable")
+        else:
+            t50["drawable"] = len(lk50)
+            if len(lk50) != len(set(lk50)):
+                fail50("atlas.html: the chord payload lists a link twice")
+            if len(lk50) != len(want50) or set(lk50) != set(want50):
+                gone50 = sorted(set(want50) - set(lk50))
+                more50 = sorted(set(lk50) - set(want50))
+                fail50("atlas.html: %d chords drawable of %d recorded links; %s"
+                       % (len(lk50), len(want50), "; ".join(
+                           ["missing %s -> %s" % e for e in gone50[:2]] +
+                           ["not recorded %s -> %s" % e for e in more50[:2]]) or "a count differs"))
+        # the index's own lines, document by document
+        url_slug50 = {r["u"]: r["s"] for r in (ATLAS.get("regions") or [])}
+        got50 = set()
+        for sm in re.finditer(r'<section class="areg" data-s="([^"]+)".*?</section>', atext50, re.S):
+            slug50 = sm.group(1)
+            lm = re.search(r'<p class="areg-x">(.*?)</p>', sm.group(0), re.S)
+            if not lm:
+                continue
+            t50["lines"] += 1
+            for kind50, part50 in re.findall(r'<span class="areg-x([cb])">(.*?)</span>', lm.group(1), re.S):
+                for href50 in re.findall(r'<a href="([^"]+)"', part50):
+                    other50 = url_slug50.get(href50)
+                    if not other50:
+                        fail50("atlas.html: %s's link line names %s, which is not a placed document" % (slug50, href50))
+                        continue
+                    got50.add((slug50, other50) if kind50 == "c" else (other50, slug50))
+        if got50 != set(want50):
+            fail50("atlas.html: the index's Cites and Cited by lines hold %d links and the documents record %d%s"
+                   % (len(got50), len(want50), "".join(
+                       "; %s %s -> %s" % (w, a, b) for w, (a, b) in
+                       ([("missing", e) for e in sorted(set(want50) - got50)[:1]] +
+                        [("not recorded", e) for e in sorted(got50 - set(want50))[:1]]))))
+    if os.path.exists(jpath50):
+        js50 = open(jpath50, encoding="utf-8").read()
+        calls50 = [m.start() for m in re.finditer(r"(?<![\w.])drawChord\s*\(", js50)
+                   if not js50[max(0, m.start() - 9):m.start()].endswith("function ")]
+        t50["calls"] = len(calls50)
+        sanctioned50 = re.search(r"var (\w+) = att\.lk\[(\w+)\];\s*drawChord\(att, \1\.g, \1\.out, \1\.into\);", js50)
+        if not sanctioned50 or len(calls50) != 1 or calls50[0] != sanctioned50.start() + sanctioned50.group(0).index("drawChord"):
+            fail50("atlas.js: drawChord( is called %d time(s), and the only call allowed draws the attended document's own lk"
+                   % len(calls50))
+        hs50 = js50.find("(FACTS.lk || []).forEach(function (e) {")
+        he50 = js50.find("\n  });", hs50) if hs50 >= 0 else -1
+        if hs50 < 0 or he50 < 0:
+            fail50("atlas.js: the harvest of FACTS.lk into each document's lk is not where the check reads it")
+        else:
+            pushes50 = [m.start() for m in re.finditer(r"\.lk\s*\.\s*(?:push|unshift|splice)\s*\(", js50)]
+            t50["pushes"] = len(pushes50)
+            stray50 = [x for x in pushes50 if not (hs50 < x < he50)]
+            if stray50:
+                fail50("atlas.js: a document's lk is added to outside the FACTS.lk harvest (%d place%s), so a chord could be drawn that no document records"
+                       % (len(stray50), "" if len(stray50) == 1 else "s"))
+            for am in re.finditer(r"\.lk\s*=(?!=)\s*([^;]*);", js50):
+                if am.group(1).strip() not in ("[]", "{}"):
+                    fail50("atlas.js: a document's lk is assigned (%s) rather than harvested" % am.group(1).strip()[:40])
+
     # 33. the editor. admin.html is hand-maintained and the build never
     # writes it. Held here: the file is byte-identical to the bytes this run
     # started from; it is a whole document (the doctype at one end, </html> at
@@ -9618,6 +9748,7 @@ def _known_numbers():
     add(sum(p["words"] for p in cru))
     add(len(ATLAS.get("points") or [])); add(ATLAS.get("facts") or {})
     add(len(ATLAS.get("edges") or []))
+    add(atlas_light_recession())
     for r in ATLAS.get("regions") or []:
         add(r.get("n"))
     off = offline_files()
