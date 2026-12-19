@@ -1472,7 +1472,7 @@ yield is the rate that discounts that tranche's remaining coupons and principal 
 fair value note 13 discloses for it.</p>
 </details>
 
-<p>Capital structure is taken at market: {mcap} of equity against {borrow} of
+<p>Equity is taken at market and debt at its carrying amount: {mcap} of equity against {borrow} of
 borrowings, which is {we} per cent equity. Lease liabilities are deliberately not
 treated as debt here, and the reason is a tax reason. Under IFRS 16 the reported
 EBITDA excludes lease costs entirely, while the Income Tax Act allows the lessee the

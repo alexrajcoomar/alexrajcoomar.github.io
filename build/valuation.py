@@ -28,9 +28,10 @@ MARKET_PATH = os.path.join(ROOT, "content", "market-data.json")
 # Rates and first-year rules read from the Income Tax Regulations as
 # consolidated on the Justice Laws website on 2026-09-06, not from memory.
 #
-#   Reg 1100(2)          the first-year adjustment. Variable C, paragraph
-#                        (b)(ii), excludes Class 13 from the half-year base, so
-#                        leasehold improvements take a full first-year claim.
+#   Reg 1100(2)          the first-year adjustment. F(b)(ii) of C excludes
+#                        Class 13 from the half-year base; its own first-year
+#                        rule is Reg 1100(1)(b)(i): 150 per cent before 2030,
+#                        the plain amount to 2033, 50 per cent after.
 #   Reg 1100(2) A.1(a)   reaccelerated investment incentive property, general
 #                        classes: an extra 1/2 of the net addition for property
 #                        available for use before 2030, nil after 2029.
@@ -140,9 +141,9 @@ ASSUMED = {
         "source": ("Derived, then rounded. Right of use assets of 2,109,445 at "
                    "2 February 2025 against right of use depreciation of "
                    "268,843 for that year implies an average remaining lease "
-                   "term of 7.8 years, and IFRS 16 measures that term on the "
-                   "same basis Class 13 uses, being the lease term plus "
-                   "renewals reasonably certain to be exercised."),
+                   "term of 7.8 years, used as a proxy: Schedule III s.3(b) "
+                   "instead deems the lease to run to the end of the next "
+                   "renewal term, within 5 to 40 years under s.2."),
         "caveat": ("The filing does not disclose lease terms. Sensitivity at "
                    "5 and 10 years is reported."),
     },
