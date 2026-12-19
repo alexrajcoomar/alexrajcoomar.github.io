@@ -800,6 +800,47 @@ def build(ctx):
                  "when it drew the card is the witness, and that tool refuses to record a card whose face did not load "
                  "or that asked the network for anything.")
 
+    t = T.get("desk", {})
+    checked("The Dollarama desk prints only what the recorded valuation holds. The model inside the page is the one "
+            "the valuation wrote; the page's own script, run outside the browser on every build, returns every figure "
+            "the build computes from that record; the bridge the desk derives from the lattice equals the one the "
+            "valuation recorded by its own route; every dollar figure it shares with the valuation page is printed "
+            "there too; the workbook it links still labels the cells it names; and every numeral the reader sees is "
+            "one a fresh render prints.",
+            ["46"],
+            f"{t.get('compared', 0)} figures compared between the page's engine and the build, {t.get('bridge', 0)} "
+            f"bridge figures against the record, {t.get('shared', 0)} shared with the valuation page, "
+            f"{t.get('labels', 0)} workbook labels, {t.get('numerals', 0)} numerals read back; {t.get('wrong', 0)} disagreements",
+            ["dollarama-desk.html", "controls.html"],
+            note="The desk reads surfaces computed at one discount rate. The check holds that the page, its script and "
+                 "the valuation page agree with those surfaces. It does not hold that another rate would rank the "
+                 "drivers the same way.")
+
+    t = T.get("signcase", {})
+    checked("The Tax lens case is the arithmetic of its fictional slips. Every total, test result and line effect on the "
+            "page is rendered again from content/sign-case.json by the module that wrote it, and the page must match; "
+            "every form, box and line it names cites a source the page lists, and a lens that names its evidence opens "
+            "with a listed piece that carries the anchor it points at.",
+            ["47"],
+            f"{t.get('slips', 0)} slips and {t.get('rows', 0)} keyed rows, {t.get('outcomes', 0)} outcomes of which the "
+            f"reader is shown one, {t.get('sources', 0)} sources cited, {t.get('evidence', 0)} lens evidence links; "
+            f"{t.get('wrong', 0)} that disagree",
+            ["would-you-sign.html", "controls.html"],
+            note="The slips, issuers and amounts are fictional, and the page says so. The check holds the arithmetic and "
+                 "that each citation exists, not the judgment of which mark is right, and not what the CRA pages say today.")
+
+    t = T.get("preview", {})
+    checked("A link to the site says what the site records before anyone clicks it: the site card was drawn saying the "
+            "eyebrow and co-op term content/pieces.json records and the first paid-work proof content/resume.json "
+            "declares, in the resume's own words, and the home, about and selected-work pages each give search and "
+            "link previews one description that carries the same availability and proof.",
+            ["48"],
+            f"{t.get('cards', 0)} site card of {t.get('lines', 0)} lines and {t.get('pages', 0)} page descriptions, "
+            f"{t.get('held', 0)} holding; {t.get('wrong', 0)} that disagree",
+            ["index.html", "about.html", "selected.html"],
+            note="The card's words are read from the record build/cards.js wrote when it drew them, as check 45 reads "
+                 "its host and face; which proof leads is content/resume.json's order, not a judgment made here.")
+
     t = T.get("journalcase", {})
     checked("The Audit lens case is the arithmetic of its fictional journal. Every entry, the sample, and every total, "
             "test and effect on the page is generated again from the seed and rows in content/journal-case.json by the "
