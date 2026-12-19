@@ -394,7 +394,41 @@ figure.lens .plot{opacity:var(--figlens,1);transition:opacity var(--dur)}
 #p-practice .mig td,#p-practice .mig th{padding:.34rem .5rem;border-bottom:1px solid var(--rule);text-align:left;color:var(--ink-2)}
 #p-practice .mig th{font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
 #p-practice .mig .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+</style><style id="shelf-opening">
+/* shelf opening: the two rates, in the first screen. Written by hand; the
+   plate's markup is written by build/shelf_openings.py from the "Two rates"
+   rail further down. Blue solid is the record, as everywhere on this page:
+   a confirmation rate is what the record shows. The hatched band is the
+   stretch neither interval reaches. */
+figure.shelf-open{margin:0 0 1.7rem;border-top:0;max-width:40rem;font-family:var(--sans)}
+.shelf-open figcaption{font-family:var(--serif);font-size:clamp(1.02rem,2.1vw,1.2rem);line-height:1.38;color:var(--ink);margin:0 0 .85rem;max-width:42ch}
+.shelf-open .so-k{display:block;font-family:var(--sans);font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:0 0 .35rem}
+.so-plot{list-style:none;margin:0;border-top:1px solid var(--ink);padding:.75rem 0 0}
+.so-row{margin:0 0 .75rem}
+.so-lab{margin:0 0 .35rem;display:flex;align-items:baseline;gap:.65rem;font-size:.78rem;line-height:1.35;color:var(--ink-2);max-width:none}
+.so-rate{font-family:var(--serif);font-size:1.75rem;line-height:1;font-weight:600;color:var(--ink);min-width:3.1ch;font-variant-numeric:tabular-nums}
+.so-track{display:block;position:relative;height:14px;border-left:1px solid var(--ink-3);border-right:1px solid var(--ink-3);
+  background:linear-gradient(var(--rule-2),var(--rule-2)) 0 50%/100% 1px no-repeat}
+.so-track i{position:absolute;display:block}
+.so-gap{top:0;bottom:0;background:repeating-linear-gradient(135deg,transparent 0 3px,var(--rule-2) 3px 4px)}
+.so-iv{top:3px;height:8px;background:var(--rec)}
+.so-pt{top:0;height:14px;width:2px;margin-left:-1px;background:var(--ink)}
+.so-iv-t{margin:.3rem 0 0;font-size:.68rem;color:var(--ink-3);font-variant-numeric:tabular-nums;max-width:none}
+.so-foot{margin:.1rem 0 0;font-size:.76rem;line-height:1.45;color:var(--ink-2);max-width:none}
+.so-mk{display:inline-block;width:1.1rem;height:.6rem;margin-right:.45rem;border:1px solid var(--ink-3);
+  background:repeating-linear-gradient(135deg,transparent 0 2px,var(--ink-3) 2px 3px)}
+.so-scale{display:block;margin-top:.2rem;font-size:.68rem;color:var(--ink-3)}
+@media(max-width:600px){
+  .mast{padding-top:1.6rem}
+  .mast .kicker{margin-bottom:.8rem}
+  .mast h1{margin-bottom:.9rem}
+  .so-rate{font-size:1.5rem}
+}
+@media print{.so-iv{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
+<!-- With scripts off nothing chooses a reading path, so every path reads in order, the way the
+     print rule already lays them out, and the path buttons, which need a script, step aside. -->
+<noscript><style>.path,.path[hidden]{display:block!important}.bar .paths{display:none}</style></noscript>
 <style id="__mobile_fit">@media screen and (max-width:48rem){.paths{flex-wrap:wrap}}</style><!--__meta-->
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Fifteen systems and 148 couplings, annotated by an audit instrument that was run against its own falsification test and failed it. Every one of eighty…">
@@ -521,7 +555,7 @@ figure.lens .plot{opacity:var(--figlens,1);transition:opacity var(--dur)}
 </style>
 <nav id="__rb" aria-label="Portfolio">
   <a class="__rb-home" href="index.html"><svg class="__mark mk-bar" viewBox="0 0 64 64" width="19" height="19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 56 L32 6 L52 56" stroke-width="3.6"/><path d="M20 38 H44" stroke-width="3.6"/><path d="M32 18 H42 C51 18 51 35 42 36 H32" stroke-width="3.6"/><path d="M32 36 L51 56" stroke-width="3.6"/></svg>Alex Rajcoomar <i>portfolio</i></a>
-  <span class="__rb-row dossier" data-dossier="predictive-history"><span class="dossier-origin">Origin / Independent</span><span class="dossier-counts">9,621 words / 11 figures / 14 tables</span><span class="dossier-cites">Citation chords / 1</span><span class="dossier-status">Metadata verified by build</span></span>
+  <span class="__rb-row dossier" data-dossier="predictive-history"><span class="dossier-origin">Origin / Independent</span><span class="dossier-counts">9,678 words / 11 figures / 14 tables</span><span class="dossier-cites">Citation chords / 1</span><span class="dossier-status">Metadata verified by build</span></span>
   <span class="__rb-right"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email Alex</a><a href="research.html">Research</a><a href="atlas.html">Atlas</a><a href="library.html">All work</a></span>
   <span class="__rb-from"><b>Built from</b> the source document&#x27;s claims, each carrying a verdict graded by three independent raters, with the audit instrument run against its own falsification test.</span>
 </nav>
@@ -568,6 +602,24 @@ figure.lens .plot{opacity:var(--figlens,1);transition:opacity var(--dur)}
 <header class="mast"><div class="masthead-grid"><div>
   <p class="kicker">Fifteen systems · eighty adjudicated claims · one instrument that failed its own test</p>
   <h1 id="the-map-and-the-method-that-audits-it">The map, and the method that audits it</h1>
+<!--shelf:opening-->
+<figure class="shelf-open" aria-labelledby="so-cap">
+  <figcaption id="so-cap"><span class="so-k">The two rates</span> He is far more reliable about what a document says than about why anything happened.</figcaption>
+  <ol class="so-plot">
+  <li class="so-row">
+    <p class="so-lab"><b class="so-rate">58%</b> <span>predicate-asserting claims confirmed, 14 of 24</span></p>
+    <span class="so-track" aria-hidden="true"><i class="so-gap" style="left:24.00%;width:15.00%"></i><i class="so-iv" style="left:39.00%;width:37.00%"></i><i class="so-pt" style="left:58.00%"></i></span>
+    <p class="so-iv-t">95% interval 39&#8211;76%</p>
+  </li>
+  <li class="so-row">
+    <p class="so-lab"><b class="so-rate">12%</b> <span>conclusion-bearing claims confirmed, 6 of 49</span></p>
+    <span class="so-track" aria-hidden="true"><i class="so-gap" style="left:24.00%;width:15.00%"></i><i class="so-iv" style="left:6.00%;width:18.00%"></i><i class="so-pt" style="left:12.00%"></i></span>
+    <p class="so-iv-t">95% interval 6&#8211;24%</p>
+  </li>
+  </ol>
+  <p class="so-foot"><span class="so-mk" aria-hidden="true"></span>These two intervals do not overlap. <span class="so-scale">Scale: share of the claims in each class confirmed, none at the left edge, all at the right.</span></p>
+</figure>
+<!--/shelf:opening-->
   <p class="sub">How the world's systems couple, written so that every claim about them carries the verdict an independent panel gave it, and the evidence it does or does not rest on.</p>
   <div class="status"><b>Status</b> Complete with stated limitations · rates provisional</div>
   <p class="byline"><span>18 August 2026</span><span>80 claims · 80 rated</span><span>15 systems · 148 couplings</span><span><button class="linkish" id="valBtn" type="button">validator: 123 checks, 0 failures, 5 known blind spots</button></span></p>
@@ -864,7 +916,7 @@ not be read as a rank order.</p>
 <p>These are marked distinctly because asserting a coupling that is not there is the most common way a confident map goes wrong. The struck line is the assertion; beneath it is what the evidence supports instead.</p>
 <div class="noncoup"><div class="as">Interdependence prevents war.</div><div class="co">The 1990s formulation, that trade linkage makes conflict prohibitively costly, was substantially falsified by 2022. What interdependence actually does is raise the cost of conflict and change its form, shifting it toward economic coercion, chokepoint leverage and sub-threshold action. It does not prevent it. The corrected version is more useful than the original and is what §16&#x27;s shift from military to supply-chain leverage describes.</div></div>
 <div class="noncoup"><div class="as">Resource scarcity causes war.</div><div class="co">The empirical literature is much weaker than the intuition. Resource revenues correlate strongly with civil conflict (the resource curse); resource scarcity correlates weakly with interstate conflict, and shared-basin water disputes have historically produced far more treaties than wars. The mechanism that actually operates runs through state capacity and institutional quality, not through the resource, which means the intervening variable, not the resource, is what to watch.</div></div>
-<div class="noncoup"><div class="as">Migration surges are engineered.</div><div class="co">Sometimes they are, weaponised migration is a real instrument with documented cases. But the base rate strongly favours the boring generator: a legal change, an economic shock, a network effect, or a smuggling-price change. The Ceuta case is the specimen: a real, documented, US-linked political project to transfer the enclaves existed, and it did not cause the surge. Both facts are true. Holding them simultaneously is the entire skill. --- # PART IV · READING THE FUTURE</div></div>
+<div class="noncoup"><div class="as">Migration surges are engineered.</div><div class="co">Sometimes they are, weaponised migration is a real instrument with documented cases. But the base rate strongly favours the boring generator: a legal change, an economic shock, a network effect, or a smuggling-price change. The Ceuta case is the specimen: a real, documented, US-linked political project to transfer the enclaves existed, and it did not cause the surge. Both facts are true. Holding them simultaneously is the entire skill.</div></div>
 </section>
 
 <section class="blk"><p class="pnum">The join</p><h2 id="how-the-method-annotates-the-map">How the method annotates the map</h2>

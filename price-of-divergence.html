@@ -61,15 +61,15 @@ main{min-width:0; padding:0 clamp(20px,4.2vw,72px) 140px}
 .railhead .rt{font-weight:700; font-size:15px; letter-spacing:.005em; line-height:1.2}
 .railhead .rs{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); margin-top:7px}
 
-nav{display:flex; flex-direction:column; gap:1px; font-family:"InterVar",ui-sans-serif,system-ui,sans-serif}
-nav a{text-decoration:none; color:var(--ink-2); display:block; border-left:2px solid transparent; transition:color .12s,border-color .12s}
-nav a.t1{font-weight:600; font-size:13.5px; line-height:1.25; letter-spacing:.005em; color:var(--ink); padding:11px 0 5px 11px; margin-top:12px; border-top:1px solid var(--rule-2)}
-nav a.t1:first-child{margin-top:0;border-top:0}
-nav a.t2{font-size:12.5px; line-height:1.35; padding:3.5px 0 3.5px 11px}
-nav a.t2 b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-weight:500; font-size:10.5px; color:var(--ink-3); margin-right:5px}
-nav a:hover{color:var(--pa)}
-nav a.on{color:var(--pa); border-left-color:var(--pa)}
-nav a.on b{color:var(--pa)}
+.rail nav{display:flex; flex-direction:column; gap:1px; font-family:"InterVar",ui-sans-serif,system-ui,sans-serif}
+.rail nav a{text-decoration:none; color:var(--ink-2); display:block; border-left:2px solid transparent; transition:color .12s,border-color .12s}
+.rail nav a.t1{font-weight:600; font-size:13.5px; line-height:1.25; letter-spacing:.005em; color:var(--ink); padding:11px 0 5px 11px; margin-top:12px; border-top:1px solid var(--rule-2)}
+.rail nav a.t1:first-child{margin-top:0;border-top:0}
+.rail nav a.t2{font-size:12.5px; line-height:1.35; padding:3.5px 0 3.5px 11px}
+.rail nav a.t2 b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-weight:500; font-size:10.5px; color:var(--ink-3); margin-right:5px}
+.rail nav a:hover{color:var(--pa)}
+.rail nav a.on{color:var(--pa); border-left-color:var(--pa)}
+.rail nav a.on b{color:var(--pa)}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--focus); outline-offset:3px; border-radius:2px}
 
 /* ---------- masthead ---------- */
@@ -204,9 +204,9 @@ footer{margin-top:110px; padding-top:22px; border-top:1px solid var(--rule); max
   .shell{grid-template-columns:1fr}
   .rail{position:static; height:auto; border-right:0; border-bottom:1px solid var(--rule);
     padding:20px clamp(20px,4.2vw,72px) 22px}
-  nav{max-height:210px; overflow-y:auto; flex-flow:row wrap; gap:0 18px}
-  nav a.t1{border-top:0; margin-top:0; padding:5px 0}
-  nav a.t2{display:none}
+  .rail nav{max-height:210px; overflow-y:auto; flex-flow:row wrap; gap:0 18px}
+  .rail nav a.t1{border-top:0; margin-top:0; padding:5px 0}
+  .rail nav a.t2{display:none}
 }
 @media (max-width:560px){ body{font-size:16px} .eq{gap:9px} .eqn{display:none} }
 
@@ -2141,7 +2141,7 @@ slider.addEventListener('input', e => draw(parseFloat(e.target.value)));
 draw(parseFloat(slider.value));
 
 /* scroll-spy */
-const links = [...document.querySelectorAll('nav a')];
+const links = [...document.querySelectorAll('.rail nav a')];
 const targets = links.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
 const io = new IntersectionObserver(entries => {
   entries.forEach(en => {
