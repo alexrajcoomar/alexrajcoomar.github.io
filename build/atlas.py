@@ -748,7 +748,10 @@ def facts(points, regions):
     # The line has two kinds of error and the label used to report only one.
     # A boundary that names its false positives and hides its false negatives
     # is arguing rather than describing.
-    F["indBelow"] = len(ind) - (len(above) - len(exc))
+    # Counted directly: the author's anchor is above the line by rule and is
+    # not independent work, so subtracting it from the marks above the line
+    # once printed "Another -1 independent marks".
+    F["indBelow"] = sum(1 for p in ind if p["p"][1] < besty)
     F["excUrls"] = [p["u"] for p in exc]
     if ec:
         top = max(ec, key=lambda k2: ec[k2])
@@ -794,6 +797,48 @@ def facts(points, regions):
 
 def _n(x):
     return "{:,}".format(x)
+
+
+def _north_misses(F):
+    """The parallel's two kinds of error, each named only when it occurs and
+    each counted in the right number, so a zero never prints as a count."""
+    nexc, nbelow = F["nExc"], F["indBelow"]
+    if not nexc and not nbelow:
+        return ("Nothing crosses it: no mark above the line belongs to a "
+                "course or personal document, and no independent mark sits "
+                "below it. ")
+    out = []
+    if nexc and nbelow:
+        out.append("The line misses in both directions, and both are drawn.")
+    else:
+        out.append("The line misses in one direction, and that miss is drawn.")
+    if nexc:
+        verb = "is" if nexc == 1 else "are"
+        they = "it comes" if nexc == 1 else "they come"
+        if F["excDocs"] == 1 and F.get("excTop"):
+            src = ("<span class=\"lw\" data-reg=\"{}\" tabindex=\"0\">{}</span>, "
+                   "which is not independent".format(F["excTopS"], _esc(F["excTop"])))
+        else:
+            src = "{} that are not independent{}".format(
+                _count(F["excDocs"], "document"),
+                (", {} of them from <span class=\"lw\" data-reg=\"{}\" tabindex=\"0\">{}</span>"
+                 .format(_n(F["excTopN"]), F["excTopS"], _esc(F["excTop"])))
+                if F.get("excTop") else "")
+        out.append("{} above it {} ringed, because {} from {}."
+                   .format(_count(nexc, "mark"), verb, they, src))
+    else:
+        out.append("No mark above it belongs to a course or personal document.")
+    if nbelow:
+        out.append("{} independent {} below it."
+                   .format("One" if nbelow == 1 else _n(nbelow),
+                           "mark sits" if nbelow == 1 else "marks sit"))
+    else:
+        out.append("No independent mark sits below it.")
+    return " ".join(out) + " "
+
+
+def _count(k, word):
+    return "{} {}{}".format(_n(k), word, "" if k == 1 else "s")
 
 
 def labels(F):
@@ -901,18 +946,7 @@ def labels(F):
                 .format(F["parDeg"], _n(F["nAbove"]), _n(F["nIndAbove"]),
                         ("; {} at the pole is the author's own anchor".format(F["authorAbove"])
                          if F.get("authorAbove") else "")),
-                (("The line misses in both directions, and both are drawn. {} "
-                  "marks above it are ringed, because they come from {} "
-                  "documents that are not independent{}. "
-                  "Another {} independent marks sit below it. ")
-                 .format(F["nExc"], F["excDocs"],
-                         (", {} of them from <span class=\"lw\" data-reg=\"{}\" tabindex=\"0\">{}</span>"
-                          .format(F["excTopN"], F["excTopS"], _esc(F["excTop"]))) if F.get("excTop") else "",
-                         F["indBelow"])
-                 if (F["nExc"] or F["indBelow"]) else
-                 "Nothing crosses it: no mark above the line belongs to a "
-                 "course or personal document, and no independent mark sits "
-                 "below it. ") +
+                _north_misses(F) +
                 "The zone is designed, not inherited: each origin owns the "
                 "zone of latitude whose area is its share of the sections, "
                 "every document's disc is held inside its zone, and the only "

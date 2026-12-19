@@ -38,7 +38,7 @@
      check 27 holds this list and the key on the page to each other, so a
      channel drawn without a key entry, or a key entry nothing draws, fails
      the build. The label stages carry their own keys beside them. */
-  var CHANNELS = ["ind", "per", "cou", "too", "shr", "vis", "lnk", "dsc", "zon", "aut", "cor"];
+  var CHANNELS = ["ind", "per", "cou", "too", "shr", "vis", "lnk", "dsc", "zon", "aut", "cor", "lgt"];
   /* Narrow: the sphere leads and the index follows. Tiny: there is no clear
      ring around the sphere to put type in at all. A tablet is the first and
      not the second. */
@@ -1584,6 +1584,11 @@
     /* A caption chosen when it was clear drifts into type as the sphere
        turns, so the test is part of the frame and the caption stands down. */
     var rboxes = labelBoxes.slice();
+    /* The readout card is placed off every caption that stands (capBoxes),
+       and a caption the card still covers stands down; the card's place is
+       read from captions alone, so the two never chase each other. */
+    var onCard = cardBox && !card.hidden && card.parentNode === stage ? cardBox : null;
+    capBoxes = [];
     for (var n2 = 0; n2 < rlabels.length; n2++) {
       var L = rlabels[n2];
       if (!L.w) L.w = L.el.offsetWidth || 120;
@@ -1595,13 +1600,18 @@
         if (!(rb[2] < ob[0] - 10 || rb[0] > ob[2] + 10 ||
               rb[3] < ob[1] - 6 || rb[1] > ob[3] + 6)) bad = true;
       }
+      if (!bad) { rboxes.push(rb); capBoxes.push(rb); }
+      var under = !bad && onCard && !(rb[2] < onCard[0] - 4 || rb[0] > onCard[2] + 4 ||
+                                      rb[3] < onCard[1] - 3 || rb[1] > onCard[3] + 3);
       L.el.style.transform = "translate(" + bx + "px," + byy + "px)";
-      L.el.style.opacity = bad ? 0
+      /* under the card it goes at once, not over the caption's fade */
+      L.el.style.transition = under ? "none" : "";
+      L.el.style.opacity = (bad || under) ? 0
         : Math.max(0, Math.min(0.95, (L.r.sz - 0.3) * 2.8));
       L.el.classList.toggle("cur", !!(hover && hover.r === L.r));
-      if (!bad) rboxes.push(rb);
     }
   }
+  var capBoxes = [];
 
   /* --------------------------------------------------------- hover ---- */
   function hit(mx, my) {
@@ -1657,6 +1667,13 @@
       avoid.push([o.sx - orad, o.sy - 12, o.sx + orad, o.sy + 12]);
     }
     avoid.push([cx0 - rx, cy0 - rx, cx0 + rx, cy0 + rx]);
+    /* a region caption weighs far more than the area it shares: the card
+       goes where no caption stands if any of the four places allows it */
+    var nAvoid = avoid.length;
+    for (var cb = 0; cb < capBoxes.length; cb++) {
+      var B = capBoxes[cb];
+      avoid.push([B[0] - 4, B[1] - 3, B[2] + 4, B[3] + 3]);
+    }
     var cands = [[cx0 + gap, ay - h / 2], [cx0 - gap - w, ay - h / 2],
                  [ax - w / 2, cy0 + gap], [ax - w / 2, cy0 - gap - h]];
     var best = null, bs = Infinity;
@@ -1668,7 +1685,7 @@
         var A = avoid[k];
         var ox = Math.min(cxl + w, A[2]) - Math.max(cxl, A[0]);
         var oy = Math.min(cyl + h, A[3]) - Math.max(cyl, A[1]);
-        if (ox > 0 && oy > 0) sc += ox * oy;
+        if (ox > 0 && oy > 0) sc += ox * oy * (k >= nAvoid ? 60 : 1);
       }
       sc += c * 40;
       if (sc < bs) { bs = sc; best = [cxl, cyl]; }
