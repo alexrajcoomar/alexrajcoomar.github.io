@@ -32,7 +32,7 @@
     ],
     "caught": true,
     "line": "check 41: canadian-dcf-cca.html: a filed input has lost its provenance record",
-    "seconds": 59.0
+    "seconds": 59
    },
    {
     "id": "41-lineage-wrong-value",
@@ -69,7 +69,7 @@
     ],
     "caught": true,
     "line": "check 41: canadian-dcf-cca.html: the lineage omits a required visible, measured mark style",
-    "seconds": 58.0
+    "seconds": 58
    },
    {
     "id": "40-dossier-invented-citation",
@@ -320,7 +320,7 @@
     ],
     "caught": true,
     "line": "check 11a: atlas.html: 1860 marks and 1860 links read back, 1786 points placed",
-    "seconds": 60.0
+    "seconds": 60
    },
    {
     "id": "11a2-weight-inflated",
@@ -430,7 +430,7 @@
     ],
     "caught": true,
     "line": "check 19: 404.html: a heading skips from h2 to h4",
-    "seconds": 57.0
+    "seconds": 57
    },
    {
     "id": "20-skip-link-gone",
@@ -490,7 +490,7 @@
     ],
     "caught": true,
     "line": "check 23: positive-vs-normative.html: carries 1 em dash(es) in its prose",
-    "seconds": 60.0
+    "seconds": 60
    },
    {
     "id": "23-dash-entity-in-piece",
@@ -673,7 +673,7 @@
     ],
     "caught": true,
     "line": "check 32: atlas.html: the author is not one entry of the register (0 regions, 0 marks)",
-    "seconds": 57.0
+    "seconds": 57
    },
    {
     "id": "32-author-card-inflated",
@@ -782,7 +782,7 @@
     ],
     "caught": true,
     "line": "check 34: 404.html: the brand mark drawn is not the geometry content/marks holds",
-    "seconds": 58.0
+    "seconds": 58
    },
    {
     "id": "34-mark-stroke-unscaled",
@@ -794,7 +794,7 @@
     ],
     "caught": true,
     "line": "check 34: the favicon mark's thinnest stroke draws 0.375 device pixels at 16px, under the one pixel an edge needs there",
-    "seconds": 58.0
+    "seconds": 58
    },
    {
     "id": "34-mark-source-missing",
@@ -1059,7 +1059,7 @@
     ],
     "caught": true,
     "line": "check 38: content/cases.json: not-significant carries a case but is not recorded as featured, so nothing on the site shows it",
-    "seconds": 59.0
+    "seconds": 59
    },
    {
     "id": "38-coverage-counted-generously",
@@ -1083,7 +1083,7 @@
     ],
     "caught": true,
     "line": "check 38: content/review.json: brittle-network is featured and the review map does not place it, so the page would lose it",
-    "seconds": 59.0
+    "seconds": 59
    },
    {
     "id": "38-review-places-a-piece-twice",
@@ -1181,7 +1181,7 @@
     ],
     "caught": true,
     "line": "check 13: content/pieces.json: audit.kicker quotes 7,777, which neither content/resume.json nor that lens's pieces state",
-    "seconds": 59.0
+    "seconds": 59
    },
    {
     "id": "13-callout-quotes-a-number-the-piece-does-not-state",
@@ -1645,9 +1645,9 @@
  "runtime": {
   "meta": {
    "tool": "build/audit.js --falsify",
-   "date": "2026-12-18",
-   "commit": "7227a7d",
-   "code": "3a3e52eff7f0"
+   "date": "2026-12-19",
+   "commit": "ced270c",
+   "code": "1767a8679b17"
   },
   "cases": [
    {
@@ -1737,17 +1737,17 @@
        "rows": 7,
        "aimed": 7,
        "faced": 7,
-       "framesSettle": 2016,
-       "framesAfter": 2880,
-       "framesAtTop": 720
+       "framesSettle": 2058,
+       "framesAfter": 2940,
+       "framesAtTop": 780
       },
       "phone": {
        "rows": 7,
        "aimed": 7,
        "faced": 7,
-       "framesSettle": 15540,
-       "framesAfter": 22308,
-       "framesAtTop": 3420
+       "framesSettle": 14658,
+       "framesAfter": 20940,
+       "framesAtTop": 3240
       }
      }
     }
@@ -1919,7 +1919,7 @@
      "inspect": {
       "layers": 2,
       "rest": 0,
-      "hover": 0.666571,
+      "hover": 0.666654,
       "focus": 1,
       "ms": 900,
       "moved": 0,
@@ -1978,7 +1978,7 @@
        "positions": 9,
        "matched": 9,
        "landed": 8,
-       "covered": 39,
+       "covered": 36,
        "framesAfter": 0
       },
       "reduced": {
@@ -2070,7 +2070,7 @@
       "tokenInSession": false,
       "tokenInLocal": false,
       "rows": 0,
-      "pieces": 69,
+      "pieces": 73,
       "searched": 0,
       "searchExpected": 26,
       "editorOpened": false,
@@ -2079,7 +2079,7 @@
       "forgotten": true,
       "guardHeld": false,
       "files": 0,
-      "filesExpected": 136,
+      "filesExpected": 142,
       "siteFields": 0,
       "scrollWidth": 320,
       "overflow": false
@@ -2107,8 +2107,8 @@
       "cfgSaved": true,
       "tokenInSession": true,
       "tokenInLocal": false,
-      "rows": 69,
-      "pieces": 69,
+      "rows": 73,
+      "pieces": 73,
       "searched": 26,
       "searchExpected": 26,
       "editorOpened": true,
@@ -2116,8 +2116,8 @@
       "promptShown": true,
       "forgotten": true,
       "guardHeld": true,
-      "files": 136,
-      "filesExpected": 136,
+      "files": 142,
+      "filesExpected": 142,
       "siteFields": 13,
       "scrollWidth": 320,
       "overflow": false
@@ -2145,8 +2145,8 @@
       "cfgSaved": true,
       "tokenInSession": true,
       "tokenInLocal": true,
-      "rows": 69,
-      "pieces": 69,
+      "rows": 73,
+      "pieces": 73,
       "searched": 26,
       "searchExpected": 26,
       "editorOpened": true,
@@ -2154,11 +2154,11 @@
       "promptShown": true,
       "forgotten": true,
       "guardHeld": true,
-      "files": 136,
-      "filesExpected": 136,
+      "files": 142,
+      "filesExpected": 142,
       "siteFields": 13,
-      "scrollWidth": 320,
-      "overflow": false
+      "scrollWidth": 325,
+      "overflow": true
      }
     }
    },
@@ -2167,8 +2167,8 @@
     "page": "sw.js",
     "what": "the new worker neither carries the saved copy across nor syncs it, so a publish empties it",
     "rec": {
-     "before": 192,
-     "of": 192,
+     "before": 196,
+     "of": 196,
      "after": 0,
      "refreshed": false,
      "editor": {
@@ -2182,9 +2182,9 @@
     "page": "sw.js",
     "what": "the worker stores the editor like any other page, so a visit leaves it in the cache",
     "rec": {
-     "before": 192,
-     "of": 192,
-     "after": 192,
+     "before": 196,
+     "of": 196,
+     "after": 196,
      "refreshed": true,
      "editor": {
       "stored": true,
