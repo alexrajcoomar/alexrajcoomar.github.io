@@ -41,7 +41,8 @@ LONG = {"DSRI": "Days sales in receivables", "GMI": "Gross margin", "AQI": "Asse
 
 ITEMS = {  # line item as filed -> field
     "Revenue": "sales", "Cost of sales": "cogs", "SG&A": "sga",
-    "Depreciation and amortization": "dep", "Net income": "ico",
+    "Depreciation and amortization": "dep", "Net income": "ni",
+    "Income from continuing operations": "ico",
     "Cash from operating activities": "cfo", "Accounts receivable": "ar",
     "Short-term deposits": "sec", "Total current assets": "ca",
     "Capital assets net": "ppe", "Total assets": "ta",
@@ -85,7 +86,7 @@ def load():
     return sf_t, sf_p, pos
 
 
-def indices(t, p, sec=True, timber=False, tata=None):
+def indices(t, p, sec=False, timber=False, tata=None):
     def aq(y):
         hard = y["ca"] + y["ppe"] + (y["sec"] if sec else 0.0) + (y["timber"] if timber else 0.0)
         return 1 - hard / y["ta"]
@@ -218,7 +219,7 @@ def fig_specs(t, p):
         ("Working-capital accruals", "timber depletion counted with it",
          indices(t, p, tata=wc_accruals(t, p, t["dep"] + t["depletion"]))),
         ("Timber as a hard asset", "in asset quality, beside property",
-         indices(t, p, sec=False, timber=True)),
+         indices(t, p, timber=True)),
     ]
     words = {0: "none", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
     ms = [f[2]["M"] for f in forms]

@@ -28,9 +28,10 @@ MARKET_PATH = os.path.join(ROOT, "content", "market-data.json")
 # Rates and first-year rules read from the Income Tax Regulations as
 # consolidated on the Justice Laws website on 2026-09-06, not from memory.
 #
-#   Reg 1100(2)          the first-year adjustment. Variable C, paragraph
-#                        (b)(ii), excludes Class 13 from the half-year base, so
-#                        leasehold improvements take a full first-year claim.
+#   Reg 1100(2)          the first-year adjustment. F(b)(ii) of C excludes
+#                        Class 13 from the half-year base; its own first-year
+#                        rule is Reg 1100(1)(b)(i): 150 per cent before 2030,
+#                        the plain amount to 2033, 50 per cent after.
 #   Reg 1100(2) A.1(a)   reaccelerated investment incentive property, general
 #                        classes: an extra 1/2 of the net addition for property
 #                        available for use before 2030, nil after 2029.
@@ -140,9 +141,9 @@ ASSUMED = {
         "source": ("Derived, then rounded. Right of use assets of 2,109,445 at "
                    "2 February 2025 against right of use depreciation of "
                    "268,843 for that year implies an average remaining lease "
-                   "term of 7.8 years, and IFRS 16 measures that term on the "
-                   "same basis Class 13 uses, being the lease term plus "
-                   "renewals reasonably certain to be exercised."),
+                   "term of 7.8 years, used as a proxy: Schedule III s.3(b) "
+                   "instead deems the lease to run to the end of the next "
+                   "renewal term, within 5 to 40 years under s.2."),
         "caveat": ("The filing does not disclose lease terms. Sensitivity at "
                    "5 and 10 years is reported."),
     },
@@ -759,6 +760,28 @@ def main():
         "difference": money(modelled_tax - disclosed_current),
         "difference_percent": pct(100.0 * (modelled_tax - disclosed_current) / disclosed_current),
     }
+    # The test is only worth something if it can tell the reconstruction from
+    # the obvious alternatives, so the same year is run from two other opening
+    # bases: nil, and net book value (no temporary difference at all).
+    def tax_from_opening(opening_by_cat):
+        alt = []
+        for r in rows:
+            if r["method"] == "none":
+                continue
+            q = dict(r)
+            q["opening_ucc"] = opening_by_cat(r["name"])
+            alt.append(q)
+        cca_alt = run_cca(alt, [(2026, 2025)], [dep_add], c13)[0]["total_cca"]
+        return tax * (ca_ebitda - ca_lease_paid - cca_alt - ca_finance)
+    validation["alternatives"] = []
+    for label, opening in (("opening base of nil", lambda nm: 0.0),
+                           ("opening base at net book value", lambda nm: float(prior_by_cat[nm]))):
+        alt_tax = tax_from_opening(opening)
+        validation["alternatives"].append({
+            "opening": label,
+            "modelled_current_tax": money(alt_tax),
+            "difference_percent": pct(100.0 * (alt_tax - disclosed_current) / disclosed_current),
+        })
 
     # ---- what the market has to be assuming -------------------------------
     # The model disagrees with the price. Rather than tune an input until it
@@ -786,6 +809,14 @@ def main():
             else:
                 hi = m
         return (lo + hi) / 2.0
+
+    # the expansion reading at the beta an earlier draft asserted, to show
+    # which way that input was wrong
+    ASSERTED_BETA = 0.75
+    ke_asserted = (ASSUMED["risk_free_rate"]["value"]
+                   + ASSERTED_BETA * ASSUMED["equity_risk_premium"]["value"]) / 100.0
+    wacc_asserted = we * ke_asserted + wd * kd * (1.0 - tax)
+    expansion_at_asserted_beta = round(equity_at(wacc_asserted, SPECS[0]) * 1000.0 / shares, 2)
 
     market_equity = mcap
     reverse = []
@@ -1004,6 +1035,8 @@ def main():
             "cost_of_equity_at_beta_high": pct(
                 (ASSUMED["risk_free_rate"]["value"]
                  + mb["high"] * ASSUMED["equity_risk_premium"]["value"])),
+            "asserted_beta": ASSERTED_BETA,
+            "expansion_value_per_share_at_asserted_beta": expansion_at_asserted_beta,
         },
         "anchors": anchors,
         "validation": validation,

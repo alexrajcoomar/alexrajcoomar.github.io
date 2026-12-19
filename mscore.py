@@ -14,6 +14,7 @@ from dataclasses import dataclass, field
 class Y:
     sales: float; cogs: float; ar: float; ca: float; ppe: float; sec: float
     ta: float; dep: float; sga: float; cl: float; ltd: float; ico: float; cfo: float
+    dep_base_extra: float = 0.0  # added to the depreciation-rate base only (DEPI), never to AQI
 
 def mscore(t: Y, p: Y, include_sec=True, label=""):
     DSRI = (t.ar/t.sales)/(p.ar/p.sales)
@@ -24,7 +25,7 @@ def mscore(t: Y, p: Y, include_sec=True, label=""):
     aq_p = 1-((p.ca+p.ppe+sec_p)/p.ta)
     AQI  = aq_t/aq_p
     SGI  = t.sales/p.sales
-    DEPI = (p.dep/(p.dep+p.ppe))/(t.dep/(t.dep+t.ppe))
+    DEPI = (p.dep/(p.dep+p.ppe+p.dep_base_extra))/(t.dep/(t.dep+t.ppe+t.dep_base_extra))
     SGAI = (t.sga/t.sales)/(p.sga/p.sales)
     LVGI = ((t.cl+t.ltd)/t.ta)/((p.cl+p.ltd)/p.ta)
     TATA = (t.ico-t.cfo)/t.ta
@@ -38,22 +39,28 @@ def mscore(t: Y, p: Y, include_sec=True, label=""):
     return v
 
 # ---------------- Sino-Forest, Canadian GAAP, US$000 ----------------
+# ico is income from continuing operations, as the TATA definition above states
+# (net income was 395,426 in FY2010 and 286,370 in FY2009). sf09c carries the
+# FY2009 comparatives as presented in the FY2010 release; its ico is not used.
+# AQI is run without securities, the same variant used for Nortel: the
+# short-term deposits already sit inside total current assets.
 sf10 = Y(sales=1_923_536, cogs=1_252_023, ar=636_626, ca=2_079_295, ppe=113_150, sec=32_101,
-         ta=5_729_033, dep=5_145, sga=89_712, cl=755_784, ltd=1_659_682, ico=395_426, cfo=840_085)
+         ta=5_729_033, dep=5_145, sga=89_712, cl=755_784, ltd=1_659_682, ico=383_924, cfo=840_085)
 sf09c= Y(sales=1_238_185, cogs=797_800,  ar=282_306, ca=1_586_761, ppe=77_377,  sec=70_387,
          ta=3_963_899, dep=4_693, sga=63_980, cl=373_780, ltd=925_466, ico=286_370, cfo=784_517)
 sf09 = Y(sales=1_238_185, cogs=797_292,  ar=282_306, ca=1_586_761, ppe=77_377,  sec=70_387,
-         ta=3_963_899, dep=4_693, sga=64_488, cl=373_780, ltd=925_466, ico=286_370, cfo=784_517)
+         ta=3_963_899, dep=4_693, sga=64_488, cl=373_780, ltd=925_466, ico=278_787, cfo=784_517)
 sf08 = Y(sales=896_045,  cogs=530_083,  ar=225_753, ca=811_457,  ppe=63_704,  sec=45_784,
          ta=2_603_924, dep=3_206, sga=53_372, cl=290_692, ltd=714_468, ico=228_593, cfo=487_183)
 
-mscore(sf10, sf09c, True,  "Sino-Forest FY2010 vs FY2009")
-mscore(sf09, sf08,  True,  "Sino-Forest FY2009 vs FY2008")
+mscore(sf10, sf09c, False,  "Sino-Forest FY2010 vs FY2009")
+mscore(sf09, sf08,  False,  "Sino-Forest FY2009 vs FY2008")
 
-# depletion sensitivity for Sino-Forest FY2010 (timber depletion treated as depreciation)
-sf10d = Y(**{**sf10.__dict__, 'dep':754_393})
-sf09d = Y(**{**sf09c.__dict__, 'dep':527_090})
-mscore(sf10d, sf09d, True, "Sino-Forest FY2010 [DEPI incl. timber depletion]")
+# depletion sensitivity for Sino-Forest FY2010 (timber depletion treated as depreciation,
+# so the timber it is charged on joins the depreciation-rate base; AQI is unchanged)
+sf10d = Y(**{**sf10.__dict__, 'dep':754_393, 'dep_base_extra':3_122_517})
+sf09d = Y(**{**sf09c.__dict__, 'dep':527_090, 'dep_base_extra':2_183_489})
+mscore(sf10d, sf09d, False, "Sino-Forest FY2010 [DEPI incl. timber depletion]")
 
 # ---------------- Nortel, US GAAP, US$M ----------------
 nt02 = Y(sales=10_560, cogs=6_953, ar=1_910, ca=8_476, ppe=1_444, sec=0,

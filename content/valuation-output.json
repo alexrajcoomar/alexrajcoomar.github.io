@@ -34,7 +34,7 @@
    "value": 8,
    "unit": "years",
    "what": "Straight line period for Class 13 leasehold improvements",
-   "source": "Derived, then rounded. Right of use assets of 2,109,445 at 2 February 2025 against right of use depreciation of 268,843 for that year implies an average remaining lease term of 7.8 years, and IFRS 16 measures that term on the same basis Class 13 uses, being the lease term plus renewals reasonably certain to be exercised.",
+   "source": "Derived, then rounded. Right of use assets of 2,109,445 at 2 February 2025 against right of use depreciation of 268,843 for that year implies an average remaining lease term of 7.8 years, used as a proxy: Schedule III s.3(b) instead deems the lease to run to the end of the next renewal term, within 5 to 40 years under s.2.",
    "caveat": "The filing does not disclose lease terms. Sensitivity at 5 and 10 years is reported."
   }
  },
@@ -278,7 +278,9 @@
    "retrieved": "2026-09-06"
   },
   "cost_of_equity_at_beta_low": 4.7369,
-  "cost_of_equity_at_beta_high": 6.7149
+  "cost_of_equity_at_beta_high": 6.7149,
+  "asserted_beta": 0.75,
+  "expansion_value_per_share_at_asserted_beta": 109.6
  },
  "anchors": [
   {
@@ -1119,7 +1121,19 @@
   "less_pillar_two_top_up": 27229,
   "disclosed_current_tax_on_the_canadian_base": 436354,
   "difference": -25671,
-  "difference_percent": -5.8831
+  "difference_percent": -5.8831,
+  "alternatives": [
+   {
+    "opening": "opening base of nil",
+    "modelled_current_tax": 430451,
+    "difference_percent": -1.3529
+   },
+   {
+    "opening": "opening base at net book value",
+    "modelled_current_tax": 394294,
+    "difference_percent": -9.6389
+   }
+  ]
  },
  "reverse": [
   {
