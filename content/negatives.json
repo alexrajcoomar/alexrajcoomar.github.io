@@ -120,7 +120,7 @@
     ],
     "caught": true,
     "line": "check 40: site.css: unsupported dossier declaration opacity:.25",
-    "seconds": 75.0
+    "seconds": 75
    },
    {
     "id": "40-dossier-uncopied-token",
@@ -244,7 +244,7 @@
     ],
     "caught": true,
     "line": "check 8: atlas.html: 1 mark(s) point at anchors about.html does not carry, first is #author-gone",
-    "seconds": 71.0
+    "seconds": 71
    },
    {
     "id": "9-listed-file-missing",
@@ -309,7 +309,7 @@
     ],
     "caught": true,
     "line": "check 11: injected chrome: #123456 is not a colour site.css knows; the chrome palette in build_site.py has drifted from the stylesheet",
-    "seconds": 70.0
+    "seconds": 70
    },
    {
     "id": "11a-stray-mark",
@@ -385,7 +385,7 @@
     ],
     "caught": true,
     "line": "check 15: positive-vs-normative.html: numerals gained, not declared in the ledger: 12,344, 12,345",
-    "seconds": 79.0
+    "seconds": 79
    },
    {
     "id": "16-ledger-class-stale",
@@ -397,7 +397,7 @@
     ],
     "caught": true,
     "line": "check 16: content/ledger.json: flagged-in-hindsight is styling, the files say untouched; run build/ledger.py",
-    "seconds": 79.0
+    "seconds": 79
    },
    {
     "id": "17-built-from-empty",
@@ -457,7 +457,7 @@
     ],
     "caught": true,
     "line": "check 21: index.html: a figure carries no accessible name",
-    "seconds": 70.0
+    "seconds": 70
    },
    {
     "id": "22-script-from-elsewhere",
@@ -469,7 +469,7 @@
     ],
     "caught": true,
     "line": "check 22: 404.html: loads https://cdn.elsewhere.invalid/x.js from another origin",
-    "seconds": 72.0
+    "seconds": 72
    },
    {
     "id": "23-dash-on-generated-page",
@@ -553,7 +553,7 @@
     ],
     "caught": true,
     "line": "check 25: 404.html: spells color the American way",
-    "seconds": 72.0
+    "seconds": 72
    },
    {
     "id": "26-number-without-record",
@@ -601,7 +601,7 @@
     ],
     "caught": true,
     "line": "check 28: atlas.html: a mark of five-shall-paragraphs lies 0.32 rad from its centre, outside its disc of 0.31",
-    "seconds": 70.0
+    "seconds": 70
    },
    {
     "id": "28-discs-left-overlapping",
@@ -613,7 +613,7 @@
     ],
     "caught": true,
     "line": "check 28: atlas.html: afm241-cheat-sheet is course work and its disc crosses out of its zone",
-    "seconds": 68.0
+    "seconds": 68
    },
    {
     "id": "28-discs-drawn-too-large",
@@ -891,7 +891,7 @@
     ],
     "caught": true,
     "line": "check 35: site.css: a rule on the instruments sets width to 40px; each one is drawn at the size its stroke rule was computed for and is never resized",
-    "seconds": 72.0
+    "seconds": 72
    },
    {
     "id": "35-figure-resized-through-its-frame",
@@ -1182,7 +1182,7 @@
     ],
     "caught": true,
     "line": "check 13: content/pieces.json: audit.kicker quotes 7,777, which neither content/resume.json nor that lens's pieces state",
-    "seconds": 72.0
+    "seconds": 72
    },
    {
     "id": "13-demo-figure-held-by-a-coincidence",
@@ -1386,7 +1386,7 @@
     ],
     "caught": true,
     "line": "check 44: selected.html: the key under the matrix names 7 columns, and the matrix heads 7; a number or a name disagrees",
-    "seconds": 67.0
+    "seconds": 67
    },
    {
     "id": "44-review-order-names-an-unplaced-piece",
@@ -1398,7 +1398,7 @@
     ],
     "caught": true,
     "line": "check 44: content/pieces.json: the audit lens orders a-piece-the-map-does-not-place, which the review map does not place",
-    "seconds": 67.0
+    "seconds": 67
    },
    {
     "id": "54-resume-countdown",
@@ -1813,7 +1813,7 @@
     ],
     "caught": true,
     "line": "check 50: atlas.js: drawChord( is called 2 time(s), and the only call allowed draws the attended document's own lk",
-    "seconds": 64.0
+    "seconds": 64
    },
    {
     "id": "50-atlas-chord-fabricated-link",
@@ -1875,7 +1875,7 @@
     ],
     "caught": true,
     "line": "check 49: would-you-pass.html: the page differs from what content/journal-case.json computes; run python3 build/journal_case.py",
-    "seconds": 60.0
+    "seconds": 60
    },
    {
     "id": "49-journal-case-outcome-shown",
@@ -1900,7 +1900,7 @@
     ],
     "caught": true,
     "line": "check 49: would-you-pass.html: journal_case: the sample should find the one entry in the wrong account; with this seed it does not",
-    "seconds": 62.0
+    "seconds": 62
    },
    {
     "id": "55-crucible-card-verdict-flipped",
@@ -1950,8 +1950,8 @@
   "meta": {
    "tool": "build/audit.js --falsify",
    "date": "2026-12-19",
-   "commit": "2258f99",
-   "code": "37fe30d46628"
+   "commit": "30a2035",
+   "code": "ebabd16c63d0"
   },
   "cases": [
    {
@@ -2042,7 +2042,7 @@
        "aimed": 7,
        "faced": 7,
        "framesSettle": 2058,
-       "framesAfter": 2940,
+       "framesAfter": 2944,
        "framesAtTop": 780
       },
       "phone": {
@@ -2085,7 +2085,7 @@
       "pulseEnded": true,
       "repeated": false,
       "switched": true,
-      "framesAfterSwitch": 61,
+      "framesAfterSwitch": 60,
       "focusRing": true
      }
     }
@@ -2223,7 +2223,7 @@
      "inspect": {
       "layers": 2,
       "rest": 0,
-      "hover": 0.666714,
+      "hover": 0.666556,
       "focus": 1,
       "ms": 900,
       "moved": 0,
@@ -2461,8 +2461,8 @@
       "files": 146,
       "filesExpected": 146,
       "siteFields": 13,
-      "scrollWidth": 325,
-      "overflow": true
+      "scrollWidth": 320,
+      "overflow": false
      }
     }
    },
