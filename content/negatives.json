@@ -207,7 +207,7 @@
     ],
     "caught": true,
     "line": "check 5: index.html: shows figure fs-tv1, which has no colour scope in figures.css",
-    "seconds": 66.0
+    "seconds": 66
    },
    {
     "id": "6-second-h1",
@@ -260,7 +260,7 @@
     ],
     "caught": true,
     "line": "check 9: content/pieces.json: would-you-pass points at not-there.html, which does not exist",
-    "seconds": 63.0
+    "seconds": 63
    },
    {
     "id": "9-lens-evidence-not-its-piece",
@@ -542,7 +542,7 @@
     ],
     "caught": true,
     "line": "check 24: .github/workflows/build.yml: no deploy job needs the build job",
-    "seconds": 63.0
+    "seconds": 63
    },
    {
     "id": "25-american-spelling",
@@ -823,7 +823,7 @@
     ],
     "caught": true,
     "line": "check 34: the brand inspected mark's thinnest stroke draws 0.619 device pixels at 24px, under the one pixel an edge needs there",
-    "seconds": 63.0
+    "seconds": 63
    },
    {
     "id": "35-glyph-element-invented",
@@ -847,7 +847,7 @@
     ],
     "caught": true,
     "line": "check 35: the evidence glyph draws 0.938 device pixels at 18px, under the one pixel an edge needs",
-    "seconds": 63.0
+    "seconds": 63
    },
    {
     "id": "35-glyph-source-missing",
@@ -956,7 +956,7 @@
     ],
     "caught": true,
     "line": "check 36: site.css: --lamp-warm must be the whole background of its existing measured box",
-    "seconds": 65.0
+    "seconds": 65
    },
    {
     "id": "36-lamp-override-outside-the-palette",
@@ -1028,7 +1028,7 @@
     ],
     "caught": true,
     "line": "check 38: content/cases.json: predictive-history names #the-finding-nobody-wrote for finding, and predictive-history.html carries no heading with that id",
-    "seconds": 63.0
+    "seconds": 63
    },
    {
     "id": "38-heading-quoted-loosely",
@@ -1282,7 +1282,7 @@
     ],
     "caught": true,
     "line": "check 42: about.html: the section head 'Why the site exists' has no tab",
-    "seconds": 59.0
+    "seconds": 59
    },
    {
     "id": "42-thumb-tab-in-another-head-s-words",
@@ -1504,7 +1504,7 @@
     ],
     "caught": true,
     "line": "check 46: dollarama-desk.html: the engine disagrees with the build on 1 of 507 figures, first parity.split.share_x2: engine 2901, build 2900",
-    "seconds": 59.0
+    "seconds": 59
    },
    {
     "id": "46-desk-stale-record",
@@ -1516,7 +1516,7 @@
     ],
     "caught": true,
     "line": "check 46: dollarama-desk.html: the embedded model is not the one content/valuation-output.json records; run build/desk.py",
-    "seconds": 59.0
+    "seconds": 59
    },
    {
     "id": "46-desk-bridge-unrecorded",
@@ -1607,7 +1607,7 @@
     ],
     "caught": true,
     "line": "check 47: would-you-sign.html: sign_case: the page cites no-such-source, which content/sign-case.json does not list",
-    "seconds": 59.0
+    "seconds": 59
    },
    {
     "id": "47-sign-case-slip-on-wrong-line",
@@ -1672,7 +1672,7 @@
     ],
     "caught": true,
     "line": "check 48: og-card.png: drawn saying Portfolio · Waterloo AFM Analytics | Alex Rajcoomar | Available for co-op, January to April 2027 | Tax Associate (Co-op), Taxwide Inc. · 200+ client files, 2026 filing season, and the site and resume now ",
-    "seconds": 60.0
+    "seconds": 60
    },
    {
     "id": "48-about-preview-drops-the-availability",
@@ -1733,7 +1733,7 @@
     ],
     "caught": true,
     "line": "check 56: ifrs15-judgment-trainer.html: the page's own styles hide the standfirst with .masthead .sub",
-    "seconds": 62.0
+    "seconds": 62
    },
    {
     "id": "56-ifrs-bank-loses-an-item",
@@ -1817,7 +1817,7 @@
     ],
     "caught": true,
     "line": "check 50: atlas.js: drawChord( is called 2 time(s), and the only call allowed draws the attended document's own lk",
-    "seconds": 61.0
+    "seconds": 61
    },
    {
     "id": "50-atlas-chord-fabricated-link",
@@ -2033,7 +2033,7 @@
     ],
     "caught": true,
     "line": "check 52: library.html: the profile draws afm241-cheat-sheet at 0.21 of the full height, and its words put it at 0.43",
-    "seconds": 62.0
+    "seconds": 62
    },
    {
     "id": "52-register-result-flipped",
@@ -2057,7 +2057,7 @@
     ],
     "caught": true,
     "line": "check 52: atlas.html: label 1 shows its place as 01 of 06 with 0 of 6 strokes filled, and it is 1 of 6",
-    "seconds": 62.0
+    "seconds": 62
    },
    {
     "id": "52-polar-links-the-wrong-label",
@@ -2125,8 +2125,8 @@
   "meta": {
    "tool": "build/audit.js --falsify",
    "date": "2026-12-19",
-   "commit": "5725d87",
-   "code": "0aea9eef3d17"
+   "commit": "ba765e1",
+   "code": "2d2d0554f6c6"
   },
   "cases": [
    {
@@ -2156,8 +2156,8 @@
     "what": "a stylesheet removes the focus ring from every element",
     "rec": {
      "keyboard": {
-      "stops": 57,
-      "noRing": 57
+      "stops": 58,
+      "noRing": 58
      }
     }
    },
@@ -2374,6 +2374,75 @@
     }
    },
    {
+    "key": "lens",
+    "page": "index.html",
+    "what": "a stylesheet stacks every beacon at the corner of the sphere's box, one over another",
+    "rec": {
+     "lens": {
+      "roles": 5,
+      "widths": [
+       320,
+       360,
+       390,
+       768,
+       1024,
+       1280,
+       1440,
+       1920
+      ],
+      "expected": 60,
+      "placed": 60,
+      "overlap": 60,
+      "outside": 0,
+      "wider": 0,
+      "framesAfter": 0
+     }
+    }
+   },
+   {
+    "key": "lens",
+    "page": "index.html",
+    "what": "choosing a role starts a loop that keeps requesting frames after the turn",
+    "rec": {
+     "lens": {
+      "roles": 5,
+      "widths": [
+       320,
+       360,
+       390,
+       768,
+       1024,
+       1280,
+       1440,
+       1920
+      ],
+      "expected": 60,
+      "placed": 60,
+      "overlap": 0,
+      "outside": 0,
+      "wider": 0,
+      "framesAfter": 2400
+     }
+    }
+   },
+   {
+    "key": "idle",
+    "page": "index.html",
+    "what": "choosing a role starts a loop that keeps requesting frames while the reader is idle",
+    "rec": {
+     "idle": {
+      "frames": 0,
+      "lenses": {
+       "audit": 60,
+       "tax": 60,
+       "fpa": 60,
+       "data": 60,
+       "consulting": 60
+      }
+     }
+    }
+   },
+   {
     "key": "inspect",
     "page": "about.html",
     "what": "the construction layer is drawn at rest, so the mark has one state and not two",
@@ -2398,7 +2467,7 @@
      "inspect": {
       "layers": 2,
       "rest": 0,
-      "hover": 0.666664,
+      "hover": 0.666618,
       "focus": 1,
       "ms": 900,
       "moved": 0,
