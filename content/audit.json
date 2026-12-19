@@ -2,9 +2,9 @@
  "note": "Written by build/audit.js: what a headless browser measured on each page, with the fingerprint of the inputs it measured. The register on the controls page prints these results; a page whose inputs moved since is not yet measured for that build. meta.runs is appended by build/claims.py --record-run on every publish.",
  "meta": {
   "tool": "build/audit.js",
-  "browser": "Chromium 158.0.8127.88",
+  "browser": "Chromium 161.0.8219.4",
   "date": "2026-12-19",
-  "commit": "2258f99",
+  "commit": "6205b5b",
   "runs": [
    {
     "commit": "557a5fa",
@@ -259,7 +259,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "5d9d8d390e8d",
+   "inputs": "1af6524c583d",
    "measured": "2026-12-19"
   },
   "about.html": {
@@ -335,7 +335,7 @@
      "matched": true
     }
    },
-   "inputs": "637aaed30c58",
+   "inputs": "bff3e6123749",
    "measured": "2026-12-19"
   },
   "admin.html": {
@@ -376,13 +376,13 @@
     "promptShown": true,
     "forgotten": true,
     "guardHeld": true,
-    "files": 144,
-    "filesExpected": 144,
+    "files": 146,
+    "filesExpected": 146,
     "siteFields": 13,
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "8e85e7fc92ea",
+   "inputs": "985a07a5f6e3",
    "measured": "2026-12-19"
   },
   "afm241-cheat-sheet.html": {
@@ -975,8 +975,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 15275,
-    "b": 15230
+    "a": 16234,
+    "b": 16189
    },
    "print": {
     "stickyLeft": 0,
@@ -989,7 +989,7 @@
     "overflow": false
    },
    "keyboard": {
-    "stops": 41,
+    "stops": 42,
     "noRing": 0
    },
    "theme": {
@@ -1015,7 +1015,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "c2d76637dc3a",
+   "inputs": "425a955b7cf8",
    "measured": "2026-12-19"
   },
   "brittle-network.html": {
@@ -1088,8 +1088,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 4704,
-    "b": 4659
+    "a": 4842,
+    "b": 4797
    },
    "print": {
     "stickyLeft": 0,
@@ -1151,7 +1151,7 @@
      "matched": true
     }
    },
-   "inputs": "9ebbda2b9a34",
+   "inputs": "8af59fbb2a8c",
    "measured": "2026-12-19"
   },
   "controls.html": {
@@ -1164,8 +1164,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 10241,
-    "b": 10196
+    "a": 10343,
+    "b": 10298
    },
    "print": {
     "stickyLeft": 0,
@@ -1204,7 +1204,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "f1886c0f2a0a",
+   "inputs": "7df27f2f10a1",
    "measured": "2026-12-19"
   },
   "coursework.html": {
@@ -1257,7 +1257,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "7f4fe1b38f8e",
+   "inputs": "93887cb1ab27",
    "measured": "2026-12-19"
   },
   "crucible-cockpit.html": {
@@ -1828,7 +1828,7 @@
      "matched": true
     }
    },
-   "inputs": "78ee2a43691a",
+   "inputs": "6cd7fde2c964",
    "measured": "2026-12-19"
   },
   "kennedy-dossier.html": {
@@ -1941,7 +1941,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "bb17109e5f3e",
+   "inputs": "0d8d2303f1d3",
    "measured": "2026-12-19"
   },
   "monroe-case-file.html": {
@@ -2179,7 +2179,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "6e60194c338f",
+   "inputs": "7c0045944ca6",
    "measured": "2026-12-19"
   },
   "resume.html": {
@@ -2255,7 +2255,7 @@
      "matched": true
     }
    },
-   "inputs": "94bac0448b6b",
+   "inputs": "5bef2202b1fb",
    "measured": "2026-12-19"
   },
   "revenue-recognition.html": {
@@ -2328,7 +2328,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "2c94c02f7596",
+   "inputs": "669bf75fd5c2",
    "measured": "2026-12-19"
   },
   "skill-forge.html": {
@@ -2481,7 +2481,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "335829ad7bf2",
+   "inputs": "f375ee876129",
    "measured": "2026-12-19"
   },
   "transformers-study-guide.html": {
@@ -2544,6 +2544,26 @@
    "inputs": "f981e5044473",
    "measured": "2026-12-18"
   },
+  "would-you-pass.html": {
+   "ext": {
+    "requests": 2,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 564,
+    "b": 564
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "62c744a45457",
+   "measured": "2026-12-18"
+  },
   "would-you-sign.html": {
    "ext": {
     "requests": 2,
@@ -2582,26 +2602,6 @@
     "overflow": false
    },
    "inputs": "f7bfe28d1748",
-   "measured": "2026-12-18"
-  },
-  "would-you-pass.html": {
-   "ext": {
-    "requests": 2,
-    "external": 0
-   },
-   "idle": {
-    "frames": 0
-   },
-   "errors": 0,
-   "chrome": {
-    "a": 564,
-    "b": 564
-   },
-   "fit": {
-    "scrollWidth": 320,
-    "overflow": false
-   },
-   "inputs": "62c744a45457",
    "measured": "2026-12-18"
   }
  },
