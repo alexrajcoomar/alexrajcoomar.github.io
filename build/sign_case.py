@@ -215,6 +215,58 @@ def _outcomes(f):
     }
 
 
+def _figure(f):
+    """A single scale ties source slips, keying and return lines together."""
+    scale = 0.0006
+    marks, links = [], []
+    o, s = f["over"], f["short"]
+    for kind, rows, x in (("env", f["env"], 0), ("key", f["key"], 160)):
+        for i, r in enumerate(rows):
+            y = 39 + i * 70
+            note = ""
+            if kind == "env" and _slipname(r) == _slipname(o):
+                note = '<text class="tie-note" x="0" y="%s">keyed twice</text>' % (y + 43)
+            elif kind == "env" and _slipname(r) == _slipname(s):
+                note = '<text class="tie-note missing" x="0" y="%s">not keyed</text>' % (y + 43)
+                links.append(f'<path class="tie-gap" d="M 100 {y + 39} H 145"/>')
+            repeat = ' data-repeat=""' if kind == "key" and r in rows[:i] else ""
+            marks.append(f'''<g class="tie-{kind}-mark" data-index="{i}"{repeat}>
+      <text x="{x}" y="{y}">{esc(r['form'])}</text><text x="{x}" y="{y + 14}"{(' textLength="120" lengthAdjust="spacingAndGlyphs"' if len(r['issuer']) > 16 else '')}>{esc(r['issuer'])}</text>
+      <text class="tie-amount" x="{x}" y="{y + 29}">{money(r['cents'])}</text>
+      <rect class="tie-{'slip' if kind == 'env' else 'key'}" x="{100 - r['cents'] * scale if kind == 'env' else x:.2f}" y="{y + 34}" width="{r['cents'] * scale:.2f}" height="10"/>{note}</g>''')
+    for i, e in enumerate(f["env"]):
+        for j, k in enumerate(f["key"]):
+            if _slipname(e) == _slipname(k):
+                a, b = 78 + i * 70, 78 + j * 70
+                links.append(f'<path class="tie-connector" data-env="{i}" data-key="{j}" d="M 100 {a} C 130 {a}, 130 {b}, 160 {b}"/>')
+    lines = []
+    line_data = f["lines"] + [{"line": f["total"]["line"], "env": f["env_sum"],
+                               "key": f["key_sum"], "diff": f["key_sum"] - f["env_sum"]}]
+    for i, x in enumerate(line_data):
+        y = 39 + i * 70
+        start = min(x["env"], x["key"]) * scale
+        lines.append(f'''<g class="tie-line" data-line="{esc(x['line'])}">
+      <text class="tie-line-title" x="0" y="{y}">Line {esc(x['line'])}</text>
+      <text x="0" y="{y + 15}">Slips support</text><text class="tie-amount" x="280" y="{y + 15}" text-anchor="end">{money(x['env'])}</text>
+      <rect class="tie-line-env" x="0" y="{y + 19}" width="{x['env'] * scale:.2f}" height="6"/>
+      <text x="0" y="{y + 38}">Return reports</text><text class="tie-amount" x="280" y="{y + 38}" text-anchor="end">{money(x['key'])}</text>
+      <rect class="tie-line-key" x="0" y="{y + 42}" width="{x['key'] * scale:.2f}" height="6"/>
+      <rect class="tie-diff {'tie-over' if x['diff'] > 0 else 'tie-short'}" data-diff="{x['diff']}" x="{start:.2f}" y="{y + (42 if x['diff'] >= 0 else 19)}" width="{abs(x['diff']) * scale:.2f}" height="6"/>
+      <text class="tie-note" x="280" y="{y}" text-anchor="end">{money(x['diff'], signed=True)} {'over' if x['diff'] > 0 else 'short' if x['diff'] < 0 else 'difference'}</text></g>''')
+    return f'''<figure class="tieout">
+  <div class="tie-panels"><svg viewBox="0 0 280 302" role="img" aria-labelledby="tie-title tie-desc" xmlns="http://www.w3.org/2000/svg">
+    <title id="tie-title">The tie-out</title>
+    <desc id="tie-desc">{esc(_slipname(o))} is keyed twice and {esc(_slipname(s))} is not keyed. Line {esc(o['line'])} is over by {money(o['diff'])} and line {esc(s['line'])} is short by {money(-s['diff'])}, so the errors cancel on line {esc(f['total']['line'])}.</desc>
+    <text class="tie-heading" x="0" y="15">Envelope</text><text class="tie-heading" x="160" y="15">Return rows</text>
+    {''.join(links)}{''.join(marks)}
+  </svg><svg viewBox="0 0 280 302" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <text class="tie-heading" x="0" y="15">Line differences</text>
+    {''.join(lines)}
+  </svg></div>
+  <figcaption><strong>{money(o['diff'], signed=True)} {money(s['diff'], signed=True)} = {money(f['key_sum'] - f['env_sum'])}</strong> The slip errors cancel in total income. The tables below give the same figures for each slip and return line.</figcaption>
+</figure>'''
+
+
 def _tests(f):
     amts = ", ".join(money(a) for a in f["amts"])
     rows = []
@@ -294,7 +346,7 @@ def region(d=None):
   {_sources(f)}
   <p class="src">Every amount on this page is computed by <code>build/sign_case.py</code> from the rows in <code>content/sign-case.json</code>. Your mark is kept in this browser only.</p>
 </main>{tpl}
-<template id="tests"><h2 class="tests-h">Three tests</h2>
+<template id="tests">{_figure(f)}<h2 class="tests-h">Three tests</h2>
     {_tests(f)}</template>
 <script>
 (function(){{
@@ -416,6 +468,32 @@ h1{margin:.35rem 0 0;font-size:clamp(2.3rem,6.4vw,4.6rem);line-height:.95;letter
 .out-h{margin:0;font-size:clamp(1.4rem,3vw,1.9rem);letter-spacing:-.02em;font-weight:660}
 .out-p{margin:0;max-width:40rem;font-size:1.06rem;line-height:1.55}
 [data-mark="sign"] .out-h{color:var(--tuned)}
+.tieout{margin:1rem 0 0;max-width:52rem;break-inside:avoid;border-top:2px solid currentColor;padding-top:.6rem}
+.tie-panels{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem}
+.tieout svg{display:block;width:100%;height:auto;overflow:visible;color:var(--ink);font-variant-numeric:tabular-nums}
+.tie-panels svg{max-width:300px}
+.tieout svg text{fill:var(--ink);font-family:inherit;font-size:12px}
+.tieout svg .tie-heading{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;font-weight:650;fill:var(--ink-2)}
+.tieout svg .tie-line-title,.tieout svg g:not(.tie-line) text:first-child{font-weight:680}
+.tieout svg .tie-amount{fill:var(--ink-2)}
+.tieout svg .tie-note{fill:var(--ink-2);font-weight:650}
+.tieout svg .tie-env-mark .tie-note{font-size:11.5px}
+.tie-slip,.tie-line-env{fill:var(--ink-2)}
+.tie-key,.tie-line-key{fill:var(--ink)}
+.tie-connector,.tie-gap{fill:none;stroke:var(--ink-2);stroke-width:1.5}
+.tie-gap{stroke-dasharray:4 3}
+.tieout svg .tie-env-mark .tie-note,.tieout svg .tie-line:has([data-diff]:not([data-diff="0"])) .tie-note{fill:var(--tuned)}
+.tie-env-mark:has(.tie-note) .tie-slip,.tie-key-mark[data-repeat] .tie-key{fill:var(--tuned)}
+.tie-env-mark:has(.missing) .tie-slip{fill:var(--paper);stroke:var(--tuned);stroke-dasharray:3 2;stroke-width:1.5}
+.tie-over{fill:var(--tuned)}
+.tie-short{fill:var(--panel);stroke:var(--tuned);stroke-width:1.5;stroke-dasharray:3 2}
+.tieout figcaption strong{display:block;font-size:1.05rem;font-variant-numeric:tabular-nums;color:var(--ink);margin-bottom:.3rem}
+.tieout figcaption{border-top:1px solid var(--rule-strong);padding-top:.65rem;color:var(--ink-2);font-size:.85rem;line-height:1.45}
+@media (min-width:42rem),print{.tie-panels{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}.tie-panels svg{max-width:none}}
+@media print{
+  .tieout{--ink:black;--ink-2:black;--tuned:black;--panel:white;--paper:white;color:black}
+  .tie-diff.tie-over{stroke:white;stroke-width:1}
+}
 .tests-h{margin:1rem 0 0;font-size:1.12rem;font-weight:640}
 .tests{list-style:none;margin:0;padding:0;display:grid;gap:.9rem}
 .tests li{border-top:1px solid var(--rule);padding-top:.55rem}
@@ -516,6 +594,158 @@ def stale():
     if ("<style>" + CSS + "</style>") not in s:
         return "the page's stylesheet differs from build/sign_case.py"
     return ""
+
+
+def check_figure(doc, f):
+    """Check 58: read the figure on the finished page against the slip facts."""
+    import xml.etree.ElementTree as ET
+
+    def require(ok, message):
+        if not ok:
+            raise ValueError(message)
+
+    figures = re.findall(r'<figure\b[^>]*class="[^"]*\btieout\b[^"]*"[^>]*>.*?</figure>', doc, re.S)
+    templates = re.findall(r'<template\b[^>]*\bid="tests"[^>]*>(.*?)</template>', doc, re.S)
+    require(len(figures) == len(templates) == 1 and templates[0].lstrip().startswith(figures[0]), "figure placement")
+    try:
+        figure = ET.fromstring(figures[0])
+    except ET.ParseError as error:
+        raise ValueError("malformed figure") from error
+    for node in figure.iter():
+        node.tag = node.tag.rsplit('}', 1)[-1]
+    svgs = figure.findall('.//svg')
+    require(len(svgs) == 2 and svgs[1].get("aria-hidden") == "true", "figure placement")
+    require([s.get("viewBox") for s in svgs] == ["0 0 280 302", "0 0 280 302"], "bar geometry")
+    outside = doc.replace(figures[0], "", 1)
+    require(not re.search(r'<(?:svg|g|rect|path)\b[^>]*\btie-', outside), "figure placement")
+    svg = svgs[0]
+    titles, descs = svg.findall('./title'), svg.findall('./desc')
+    ids = svg.get('aria-labelledby', '').split()
+    require(svg.get('role') == 'img' and len(titles) == len(descs) == 1
+            and titles[0].get('id') and descs[0].get('id')
+            and ids == [titles[0].get('id'), descs[0].get('id')]
+            and ''.join(titles[0].itertext()).strip() and ''.join(descs[0].itertext()).strip(),
+            "accessible name")
+
+    description = ''.join(descs[0].itertext())
+    require(_slipname(f['over']) in description and _slipname(f['short']) in description
+            and 'keyed twice' in description and 'not keyed' in description and 'cancel' in description, 'accessible name')
+    require(all(len(re.findall(r'\bid="' + re.escape(ident) + r'"', doc)) == 1 for ident in ids), "accessible name")
+    require(len(figure.findall('./figcaption')) == 1, "accessible name")
+    equation = "%s %s = %s" % (money(f["over_line"]["diff"], signed=True),
+                              money(f["short_line"]["diff"], signed=True),
+                              money(f["key_sum"] - f["env_sum"]))
+    require(figure.findtext("./figcaption/strong") == equation, "line difference")
+
+    # Only values sourced from the case may appear in SVG text. Form and line
+    # identifiers are separately admitted as identifiers, not money amounts.
+    allowed = {money(r["cents"]) for r in f["env"] + f["key"]}
+    allowed.update(money(x[k]) for x in f["lines"] for k in ("env", "key"))
+    allowed.update(money(x["diff"], signed=True) for x in f["lines"])
+    allowed.update([money(f["env_sum"]), money(f["key_sum"]), money(f["key_sum"] - f["env_sum"])])
+    identifiers = {r['form'] for r in f['env'] + f['key']} | {x['line'] for x in f['lines']} | {f['total']['line']}
+    for node in figure.iter():
+        if node.tag not in ('text', 'title', 'desc'):
+            continue
+        value = ''.join(node.itertext())
+        amounts = re.findall(r'[+−-]?\$[\d,]+\.\d{2}', value)
+        require(all(a in allowed for a in amounts), "SVG numbers")
+        remainder = re.sub(r'[+−-]?\$[\d,]+\.\d{2}', '', value)
+        for ident in identifiers:
+            remainder = re.sub(r'\b' + re.escape(ident) + r'\b', '', remainder)
+        require(not re.search(r'\d', remainder), "SVG numbers")
+
+    def members(root, tag, cls):
+        return [n for n in root.iter(tag) if cls in n.get('class', '').split()]
+
+    def coord(node, attr, expected, reason):
+        try:
+            actual = float(node.get(attr, ''))
+        except ValueError:
+            raise ValueError(reason) from None
+        require(abs(actual - expected) <= .01, reason)
+
+    require(not any(n.get('transform') or n.get('style') for n in figure.iter()), "bar geometry")
+    # Compare every bar with the same unit, including both total bars.
+    scale = .0006
+    measured = 0
+    labels = 0
+    for kind, rows, x, rect_class in (('env', f['env'], 0, 'tie-slip'), ('key', f['key'], 160, 'tie-key')):
+        groups = members(figure, 'g', 'tie-' + kind + '-mark')
+        require(len(groups) == len(rows), "slip marks")
+        require(len(members(figure, 'rect', rect_class)) == len(rows), "slip marks")
+        for i, (group, row) in enumerate(zip(groups, rows)):
+            require(group.get('data-index') == str(i), "slip marks")
+            rects = members(group, 'rect', rect_class)
+            texts = group.findall('./text')
+            require(len(rects) == 1 and len(texts) >= 3 and
+                    ''.join(texts[0].itertext()) == row['form'] and
+                    ''.join(texts[1].itertext()) == row['issuer'] and
+                    ''.join(texts[2].itertext()) == money(row['cents']), "slip marks")
+            y = 39 + i * 70
+            for attr, expected in (('x', 100 - row['cents'] * scale if kind == 'env' else x), ('y', y + 34), ('height', 10), ('width', row['cents'] * scale)):
+                coord(rects[0], attr, expected, "bar geometry")
+            for node, ty in ((texts[0], y), (texts[1], y + 14), (texts[2], y + 29)):
+                coord(node, 'x', x, "slip marks")
+                coord(node, 'y', ty, "slip marks")
+            if kind == 'env':
+                notes = members(group, 'text', 'tie-note')
+                expected_note = ('keyed twice' if (row['form'], row['issuer']) == (f['over']['form'], f['over']['issuer'])
+                                 else 'not keyed' if (row['form'], row['issuer']) == (f['short']['form'], f['short']['issuer']) else None)
+                require([n.text for n in notes] == ([expected_note] if expected_note else []), "slip marks")
+            measured += 1
+            labels += 3
+
+    expected_links = [(i, j) for i, e in enumerate(f['env']) for j, k in enumerate(f['key'])
+                      if (e['form'], e['issuer']) == (k['form'], k['issuer'])]
+    links = members(figure, 'path', 'tie-connector')
+    require(len(links) == len(expected_links), "connectors")
+    for link, (i, j) in zip(links, expected_links):
+        require(link.get('data-env') == str(i) and link.get('data-key') == str(j), "connectors")
+        a, b = 78 + i * 70, 78 + j * 70
+        require(link.get('d') == f'M 100 {a} C 130 {a}, 130 {b}, 160 {b}', "connectors")
+        measured += 1
+    require(len(list(figure.iter('path'))) == len(expected_links) + 1, 'connectors')
+    short_i = next(i for i, r in enumerate(f['env'])
+                   if (r['form'], r['issuer']) == (f['short']['form'], f['short']['issuer']))
+    gaps = members(figure, 'path', 'tie-gap')
+    require(len(gaps) == 1 and gaps[0].get('d') == f'M 100 {78 + short_i * 70} H 145', "connectors")
+
+    line_data = f['lines'] + [{'line': f['total']['line'], 'env': f['env_sum'],
+                               'key': f['key_sum'], 'diff': f['key_sum'] - f['env_sum']}]
+    groups = members(figure, 'g', 'tie-line')
+    require(len(groups) == len(line_data), "line difference")
+    for cls in ('tie-line-env', 'tie-line-key', 'tie-diff'):
+        require(len(members(figure, 'rect', cls)) == len(line_data), 'line difference')
+    for i, (group, line) in enumerate(zip(groups, line_data)):
+        require(group.get('data-line') == line['line'], "line difference")
+        y = 39 + i * 70
+        texts = group.findall('./text')
+        require(len(texts) == 6 and ''.join(texts[0].itertext()) == 'Line ' + line['line']
+                and ''.join(texts[2].itertext()) == money(line['env'])
+                and ''.join(texts[4].itertext()) == money(line['key'])
+                and ''.join(texts[5].itertext()) == money(line['diff'], signed=True) +
+                (' over' if line['diff'] > 0 else ' short' if line['diff'] < 0 else ' difference'), "line difference")
+        for node, tx, ty in ((texts[0], 0, y), (texts[2], 280, y + 15), (texts[4], 280, y + 38), (texts[5], 280, y)):
+            coord(node, 'x', tx, 'line difference')
+            coord(node, 'y', ty, 'line difference')
+        for cls, value, ry in (('tie-line-env', line['env'], y + 19), ('tie-line-key', line['key'], y + 42),
+                               ('tie-diff', abs(line['diff']), y + (42 if line['diff'] >= 0 else 19))):
+            rects = members(group, 'rect', cls)
+            require(len(rects) == 1, "line difference")
+            rect = rects[0]
+            if cls == 'tie-diff':
+                require(rect.get('data-diff') == str(line['diff']) and
+                        ('tie-over' if line['diff'] > 0 else 'tie-short') in rect.get('class', '').split(), "line difference")
+            for attr, expected in (('x', min(line['env'], line['key']) * scale if cls == 'tie-diff' else 0),
+                                   ('y', ry), ('height', 6), ('width', value * scale)):
+                coord(rect, attr, expected, "line difference")
+            measured += 1
+        labels += 4
+    require(len(list(figure.iter('rect'))) == len(f['env']) + len(f['key']) + 3 * len(line_data), 'bar geometry')
+    require(f['over_line']['diff'] == f['over']['diff'] and f['short_line']['diff'] == f['short']['diff']
+            and f['over']['diff'] == -f['short']['diff'] and line_data[-1]['diff'] == 0, "line difference")
+    return {'labels': labels, 'marks': measured}
 
 
 if __name__ == "__main__":
