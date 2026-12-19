@@ -800,6 +800,22 @@ def build(ctx):
                  "when it drew the card is the witness, and that tool refuses to record a card whose face did not load "
                  "or that asked the network for anything.")
 
+    t = T.get("desk", {})
+    checked("The Dollarama desk prints only what the recorded valuation holds. The model inside the page is the one "
+            "the valuation wrote; the page's own script, run outside the browser on every build, returns every figure "
+            "the build computes from that record; the bridge the desk derives from the lattice equals the one the "
+            "valuation recorded by its own route; every dollar figure it shares with the valuation page is printed "
+            "there too; the workbook it links still labels the cells it names; and every numeral the reader sees is "
+            "one a fresh render prints.",
+            ["46"],
+            f"{t.get('compared', 0)} figures compared between the page's engine and the build, {t.get('bridge', 0)} "
+            f"bridge figures against the record, {t.get('shared', 0)} shared with the valuation page, "
+            f"{t.get('labels', 0)} workbook labels, {t.get('numerals', 0)} numerals read back; {t.get('wrong', 0)} disagreements",
+            ["dollarama-desk.html", "controls.html"],
+            note="The desk reads surfaces computed at one discount rate. The check holds that the page, its script and "
+                 "the valuation page agree with those surfaces. It does not hold that another rate would rank the "
+                 "drivers the same way.")
+
     t = T.get("preview", {})
     checked("A link to the site says what the site records before anyone clicks it: the site card was drawn saying the "
             "eyebrow and co-op term content/pieces.json records and the first paid-work proof content/resume.json "
