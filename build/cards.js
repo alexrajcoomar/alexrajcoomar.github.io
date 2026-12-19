@@ -53,9 +53,11 @@ const old = (oldRec && typeof oldRec.cards === 'object') ? oldRec.cards : {};
 
 /* what a card depends on, and nothing else forces a redraw */
 function key(p) {
+  // the site card's proof line joins the key only where there is one, so
+  // every piece's card keeps the key it was drawn under
   return crypto.createHash('sha1')
     .update(JSON.stringify([p.t, p.s, p.k, p.c, p.d, site.short, site.url, site.coop_term,
-                            MARK_SHA, FONT_SHA, 'v3']))
+                            MARK_SHA, FONT_SHA, 'v3'].concat(p.proof ? [p.proof] : [])))
     .digest('hex').slice(0, 12);
 }
 
@@ -73,9 +75,10 @@ const MARK_SVG = markBytes ? (String(markBytes).match(/<svg\b[\s\S]*<\/svg>/) ||
 /* The card is a page rather than an image file so the type is set by the same
    engine that sets it everywhere else, with the same fallback stack. */
 function cardHTML(p) {
-  const kicker = [p.k, p.c || SURFACE[p.surface], p.d].filter(Boolean).join(' &middot; ');
+  const kicker = [p.k, p.c || SURFACE[p.surface], p.d].filter(Boolean).map(esc).join(' &middot; ');
   const title = esc(p.t || site.short);
   const sub = esc(p.s || '');
+  const proof = esc(p.proof || '');
   return `<!DOCTYPE html><html><head><meta charset="utf-8">
 <style>
   @font-face{font-family:"InterVar";font-weight:100 900;font-display:block;
@@ -89,6 +92,8 @@ function cardHTML(p) {
   h1{font-size:${title.length > 46 ? 68 : title.length > 28 ? 82 : 96}px;line-height:1.04;
      letter-spacing:-.03em;font-weight:700;max-width:15ch}
   .sub{font-size:31px;line-height:1.35;color:#55524a;max-width:30ch;margin-top:26px;font-weight:400}
+  .proof{font-size:25px;line-height:1.35;color:#16150f;margin-top:18px;padding-left:18px;
+    border-left:4px solid #16150f;font-weight:520}
   .foot{display:flex;align-items:center;gap:18px;border-top:1px solid #ddd9cf;padding-top:26px}
   .mark{display:block;width:48px;height:48px;background:#16150f;color:#faf9f6;flex:none}
   .mark svg{display:block}
@@ -96,7 +101,7 @@ function cardHTML(p) {
   .host{margin-left:auto;font-size:24px;color:#6f6c63}
 </style></head><body>
   <div><p class="kicker">${kicker}</p></div>
-  <div><h1>${title}</h1>${sub ? `<p class="sub">${sub}</p>` : ''}</div>
+  <div><h1>${title}</h1>${sub ? `<p class="sub">${sub}</p>` : ''}${proof ? `<p class="proof">${proof}</p>` : ''}</div>
   <div class="foot">
     <span class="mark">${MARK_SVG}</span>
     <span class="who">${esc(site.short)}</span>
@@ -105,9 +110,36 @@ function cardHTML(p) {
 </body></html>`;
 }
 
+/* The site card is what a link to the home page, the about page or the
+   selected work shows before anyone clicks it, so it says who is available
+   and for when, and the paid work the resume leads with: the eyebrow and the
+   co-op term from content/pieces.json, the first experience carrying a proof
+   in content/resume.json, in the resume's own words. Nothing is typed here.
+   The same four lines are derived by preview_says() in build/build_site.py,
+   and check 48 holds the record written below to them, so a term or a proof
+   that moves without a redraw is named. */
+const resume = readJSON(path.join(ROOT, 'content', 'resume.json'), {});
+function siteSays() {
+  const kicker = String(site.eyebrow || '').replace(/<[^>]+>/g, '').trim() || 'Portfolio';
+  const term = String(site.coop_term || '').trim();
+  const sub = term ? 'Available for co-op, ' + term : 'Research, interactive study tools and references';
+  let proof = '';
+  for (const e of (resume.experience || [])) {
+    const pr = e.proof || {};
+    if (pr.value && pr.unit) {
+      const role = [String(e.title || '').trim(), String(e.employer || '').trim()].filter(Boolean).join(', ');
+      let fig = String(pr.value).trim() + ' ' + String(pr.unit).trim();
+      if (String(pr.when || '').trim()) fig += ', ' + String(pr.when).trim();
+      proof = [role, fig].filter(Boolean).join(' \u00b7 ');
+      break;
+    }
+  }
+  return [kicker, site.short, sub, proof];
+}
+const SAYS = siteSays();
 const siteCard = {
-  t: site.short, s: 'Research, interactive study tools and references',
-  k: 'Portfolio', c: '', d: '', surface: 'independent', slug: '__site'
+  t: SAYS[1], s: SAYS[2], proof: SAYS[3], says: SAYS,
+  k: SAYS[0], c: '', d: '', surface: '', slug: '__site'
 };
 
 function plan() {
@@ -194,6 +226,8 @@ function record(cards, order) {
       if (asked.length) throw new Error('the card asked for ' + asked[0]);
       await page.screenshot({ path: out });
       next[p.slug] = { key: wanted[p.slug], host: HOST, font: FONT_SHA, mark: MARK_SHA };
+      // the site card records the words it drew, which check 48 reads back
+      if (p.says) next[p.slug].says = p.says;
       drawn++;
     } catch (e) {
       console.log('could not draw a card for ' + p.slug + ': ' + e.message);
