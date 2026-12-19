@@ -9,7 +9,7 @@
       columns; running text keeps proportional figures.
    3. Print. Sticky and fixed elements are released by the script; here the
       page keeps figures and tables whole, hides the section index and the
-      return bar, and lets colour print as set. */
+      return bar, and identifies the source on paper. */
 main p, [role="main"] p,
 main li, [role="main"] li,
 main dd, [role="main"] dd,
@@ -30,42 +30,47 @@ main table, [role="main"] table { font-variant-numeric: tabular-nums; }
 #__long-idx {
   position: fixed; right: 14px; bottom: 14px; z-index: 2147482000;
   font: 500 12.5px/1.35 InterVar, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --sheet: #faf9f6; --type: #16150f; --wash: #ebe8df; --nav: #14509b;
+  max-width: calc(100vw - 28px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) #__long-idx {
+    --sheet: #1a1a19; --type: #f7f5ef; --wash: #26261f; --nav: #85adea;
+  }
+}
+:root[data-theme="dark"] #__long-idx {
+  --sheet: #1a1a19; --type: #f7f5ef; --wash: #26261f; --nav: #85adea;
+}
+#__long-btn, #__long-list, #__long-list a {
+  box-sizing: border-box; border-radius: 0; box-shadow: none;
+  color: var(--type); background: var(--sheet); border: 1px solid var(--nav);
+  font: inherit; overflow-wrap: anywhere;
 }
 #__long-btn {
-  display: inline-flex; align-items: center; min-height: 32px; padding: .55rem .9rem;
-  background: rgba(22,21,15,.93); color: #faf9f6; border: 1px solid rgba(255,255,255,.16); border-radius: 99px;
-  font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 6px 22px rgba(0,0,0,.28);
-  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  display: inline-flex; align-items: center; gap: .8rem; min-height: 44px;
+  padding: .6rem .9rem; cursor: pointer; font-weight: 650;
+  font-variant-numeric: tabular-nums; color: var(--nav);
 }
-#__long-btn:hover { background: #16150f; }
-#__long-btn:focus-visible { outline: 2px solid #faf9f6; outline-offset: 2px; }
+#__long-btn::after { content: "+"; font-size: 1rem; }
+#__long-btn[aria-expanded="true"]::after { content: "−"; }
 #__long-list {
-  position: absolute; right: 0; bottom: calc(100% + 8px); width: min(22rem, calc(100vw - 28px));
-  max-height: min(60vh, 32rem); overflow-y: auto; padding: .6rem .35rem;
-  background: #faf9f6; color: #16150f; border: 1px solid #ddd9cf; border-radius: 6px; box-shadow: 0 10px 30px rgba(0,0,0,.22);
+  position: absolute; right: 0; bottom: calc(100% + 6px);
+  width: min(22rem, calc(100vw - 28px)); padding: .35rem;
+  max-height: min(60vh, 32rem, calc(100dvh - 130px)); overflow-y: auto;
+  overscroll-behavior: contain;
 }
-#__long-list ol { list-style: none; margin: 0; padding: 0; }
-#__long-list li.l3 a { padding-left: 1.4rem; font-size: 12px; color: #55524a; }
+#__long-list[hidden] { display: none; }
+#__long-list ol, #__long-list li { list-style: none; margin: 0; padding: 0; }
 #__long-list a {
-  display: block; padding: .32rem .6rem; color: #16150f; text-decoration: none; border-left: 2px solid transparent; border-radius: 3px;
+  display: block; padding: .6rem; text-decoration: none;
+  border: 0; border-left: 3px solid transparent;
 }
-#__long-list a:hover { background: #f0ede6; }
-#__long-list a[aria-current="true"] { border-left-color: #14509b; background: #f0ede6; font-weight: 600; }
-#__long-list a:focus-visible { outline: 2px solid #14509b; outline-offset: -2px; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) #__long-btn { background: rgba(247,245,239,.95); color: #131310; border-color: rgba(0,0,0,.2); }
-  :root:not([data-theme="light"]) #__long-btn:hover { background: #fff; color: #000; }
-  :root:not([data-theme="light"]) #__long-list { background: #1a1a19; color: #f7f5ef; border-color: #2c2b24; }
-  :root:not([data-theme="light"]) #__long-list a { color: #f7f5ef; }
-  :root:not([data-theme="light"]) #__long-list li.l3 a { color: #c0bcb1; }
-  :root:not([data-theme="light"]) #__long-list a:hover, :root:not([data-theme="light"]) #__long-list a[aria-current="true"] { background: #26261f; border-left-color: #85adea; }
+#__long-list .l3 a { padding-left: 1.6rem; }
+#__long-btn:hover, #__long-list a:hover, #__long-list a[aria-current] {
+  background: var(--wash); color: var(--nav);
 }
-:root[data-theme="dark"] #__long-btn { background: rgba(247,245,239,.95); color: #131310; border-color: rgba(0,0,0,.2); }
-:root[data-theme="dark"] #__long-btn:hover { background: #fff; color: #000; }
-:root[data-theme="dark"] #__long-list { background: #1a1a19; color: #f7f5ef; border-color: #2c2b24; }
-:root[data-theme="dark"] #__long-list a { color: #f7f5ef; }
-:root[data-theme="dark"] #__long-list li.l3 a { color: #c0bcb1; }
-:root[data-theme="dark"] #__long-list a:hover, :root[data-theme="dark"] #__long-list a[aria-current="true"] { background: #26261f; border-left-color: #85adea; }
+#__long-list a[aria-current] { border-left-color: currentColor; font-weight: 700; }
+#__long-idx :focus-visible { outline: 2px solid var(--nav); outline-offset: -3px; }
 /* The browser's own scrollbars and form controls follow the face the reader
    chose, not the operating system: the same lines the site stylesheet
    carries. Wrapped in :where() so they weigh nothing, because this sheet
@@ -89,4 +94,56 @@ main table, [role="main"] table { font-variant-numeric: tabular-nums; }
   h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
   main p, [role="main"] p { max-width: none; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+@page {
+  margin: 17mm 15mm;
+  @top-left { content: var(--report-title); font: 600 9pt sans-serif; }
+  @bottom-left { content: var(--report-author); font: 9pt sans-serif; }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 9pt monospace; }
+}
+@page :first { @top-left { content: none; } }
+@media print {
+  :root, body {
+    color-scheme: light !important; background: white !important; color: #16150f !important;
+    --lamp-warm: transparent !important; --lamp-cool: transparent !important;
+  }
+  body { margin: 0 !important; padding: 0 !important; }
+  #__report {
+    display: block; border-block: 1pt solid; padding: 10pt 0; margin-bottom: 16pt;
+    font: 10pt/1.5 sans-serif; overflow-wrap: anywhere; break-inside: avoid; break-after: avoid;
+  }
+  #__report strong { display: block; font: 650 18pt/1.15 sans-serif; margin-bottom: 6pt; }
+  #__report small { display: block; font: 9pt/1.5 monospace; }
+  body :is(figure, table, tr, .fig, .figure, svg, img) { break-inside: avoid !important; }
+  body figure { margin-block: 10pt !important; zoom: .76; }
+  body :is(svg, img) { max-width: 100% !important; min-width: 0 !important; }
+  body :is(.tw, .plot, .figbox, .fig-plot) { overflow: visible !important; min-width: 0 !important; }
+  body table { width: 100% !important; min-width: 0 !important; }
+  body table :is(th, td, caption) {
+    white-space: normal !important; overflow-wrap: anywhere; min-width: 0 !important;
+    font-size: 9pt !important; line-height: 1.25 !important; padding: 3pt !important;
+  }
+  body figure :is(p, li, summary, figcaption) { line-height: 1.3; margin-block: .4em; }
+  body pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  body a[href^="http"]::after {
+    content: " [" attr(href) "]"; font: 8pt/1.3 monospace;
+    text-transform: none; letter-spacing: normal; overflow-wrap: anywhere; white-space: normal;
+  }
+
+  body figure svg[viewBox] { height: auto !important; max-height: 185mm !important; }
+  body figure:has(details) svg[viewBox] { max-height: 105mm !important; }
+  body figure .fig-body { grid-template-columns: minmax(0, 1fr) 19rem; gap: 1rem; }
+  body figure:has(details) { zoom: .7; }
+  body figure table :is(th, td) { padding: 2pt !important; }
+  /* Keep dense registers on one sheet, including the full claims ledger. */
+  body table:has(tr:nth-child(60)) { zoom: .54; }
+  body table:has(tr:nth-child(60)) :is(th, td) {
+    padding: 0 2px !important; font-size: 9pt !important; line-height: 1.05 !important;
+  }
+
+  /* Keep the apparatus alongside the plot even at paper widths. */
+  body figure .a-row { padding-block: .2rem; line-height: 1.2; }
+  body figure .rul { padding: .35rem; }
+  body figure .rul-line, body figure .rul-axis { margin-top: .2rem; line-height: 1.2; }
+  body figure:has(.ledger, tr:nth-child(12)) { zoom: .61; }
 }

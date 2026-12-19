@@ -529,7 +529,7 @@ def build(ctx):
             f"{t.get('documents', 0)} documents in {t.get('zones', 0)} zones; {t.get('read_back', 0)} centres and radii read back from {t.get('pages', 0)} pages against the rule, 0 out of place; {t.get('overlap', 0)} of {n(t.get('pairs', 0))} disc pairs overlap; {n(t.get('marks', 0))} marks held at their spiral positions and inside their discs, {t.get('off', 0)} off, {t.get('outside', 0)} outside; {t.get('shared', 0)} shared marks placed between their owners",
             ["atlas.html", "index.html"])
     t = T.get("author", {})
-    checked("The author is an entry in the section register, placed by the rule every document follows: one mark in an origin of its own, in a zone of latitude with the area of its share, linking to the passage that names Alex; Alex's card is the recorded standing, the recorded co-op term counted from the build's date, and the featured pieces' subtotal, and the pages carry the build's own arithmetic. The Now block on the about page is held to the same two values.", ["32"],
+    checked("The author is an entry in the section register, placed by the rule every document follows: one mark in an origin of its own, in a zone of latitude with the area of its share, linking to the passage that names Alex; Alex's card is the recorded standing, the recorded co-op term and the featured pieces' subtotal. The Now block on the about page gives that term and the date of measurement.", ["32"],
             f"{t.get('marks', 0)} mark of {n(t.get('total', 0))}, zone {t.get('zone') or 'none'} of {t.get('share', 0.0):.3%} of the sphere, linked to {t.get('link') or 'nothing'}; the card read back from {t.get('cards', 0)} pages, {t.get('off', 0)} off: {t.get('card') or ''}",
             ["atlas.html", "index.html", "about.html"])
     t = T.get("channels", {})
@@ -788,6 +788,12 @@ def build(ctx):
             note="The brief restates what the resume and the lens record already hold; which piece a lens opens first "
                  "and the order it gives the cards are readings, declared in content/pieces.json.")
 
+    checked("The downloadable resume is built from the current entries and print layout.",
+            ["54"],
+            "The PDF and page give the recorded name, contact details, co-op term, employer, dates and degree.",
+            ["resume.html"],
+            note="The build checks the print inputs against their digest in the file and reads the text back from the PDF.")
+
     t = T.get("cards", {})
     checked("Every link-preview card was drawn for this site's own address and in the self-hosted face: the tool that "
             "draws the cards records the host each one prints and the digest of the font it was set in, and the build "
@@ -840,6 +846,19 @@ def build(ctx):
             ["index.html", "about.html", "selected.html"],
             note="The card's words are read from the record build/cards.js wrote when it drew them, as check 45 reads "
                  "its host and face; which proof leads is content/resume.json's order, not a judgment made here.")
+
+    t = T.get("journalcase", {})
+    checked("The Audit lens case is the arithmetic of its fictional journal. Every entry, the sample, and every total, "
+            "test and effect on the page is generated again from the seed and rows in content/journal-case.json by the "
+            "module that wrote it, and the page must match; the module refuses content under which the sample no "
+            "longer finds the one entry in the wrong account.",
+            ["49"],
+            f"{t.get('entries', 0)} entries, {t.get('picked', 0)} picked and read against their documents, "
+            f"{t.get('exceptions', 0)} found in the wrong account; {t.get('outcomes', 0)} outcomes of which the reader "
+            f"is shown one; {t.get('wrong', 0)} pages that differ from the computation",
+            ["would-you-pass.html", "controls.html"],
+            note="The business, its vendors, entries and documents are fictional, and the page says so. The check "
+                 "holds the arithmetic, not the judgment of which mark is right.")
 
     t = T.get("plate", {})
     checked("The opening plate on the Dollarama valuation draws the close, the gap between the two readings and both "
