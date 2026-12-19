@@ -52,7 +52,8 @@ LONG = {"DSRI": "Days sales in receivables", "GMI": "Gross margin", "AQI": "Asse
 
 ITEMS = {  # line item as filed -> field
     "Revenue": "sales", "Cost of sales": "cogs", "SG&A": "sga",
-    "Depreciation and amortization": "dep", "Net income": "ico",
+    "Depreciation and amortization": "dep", "Net income": "net_income",
+    "Income from continuing operations": "ico",
     "Cash from operating activities": "cfo", "Accounts receivable": "ar",
     "Short-term deposits": "sec", "Total current assets": "ca",
     "Capital assets net": "ppe", "Total assets": "ta",
@@ -96,7 +97,9 @@ def load():
     return sf_t, sf_p, pos
 
 
-def indices(t, p, sec=True, timber=False, tata=None):
+def indices(t, p, sec=False, timber=False, tata=None):
+    # short-term deposits already sit in current assets, so by default they are
+    # not added to the hard assets a second time; mscore.py does the same
     def aq(y):
         hard = y["ca"] + y["ppe"] + (y["sec"] if sec else 0.0) + (y["timber"] if timber else 0.0)
         return 1 - hard / y["ta"]

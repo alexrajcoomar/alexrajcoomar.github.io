@@ -39,17 +39,19 @@ def mscore(t: Y, p: Y, include_sec=True, label=""):
     return v
 
 # ---------------- Sino-Forest, Canadian GAAP, US$000 ----------------
+# ico is income from continuing operations. Short-term deposits already sit in current
+# assets, so the two scores leave them out of the asset-quality variable (include_sec=False).
 sf10 = Y(sales=1_923_536, cogs=1_252_023, ar=636_626, ca=2_079_295, ppe=113_150, sec=32_101,
-         ta=5_729_033, dep=5_145, sga=89_712, cl=755_784, ltd=1_659_682, ico=395_426, cfo=840_085)
+         ta=5_729_033, dep=5_145, sga=89_712, cl=755_784, ltd=1_659_682, ico=383_924, cfo=840_085)
 sf09c= Y(sales=1_238_185, cogs=797_800,  ar=282_306, ca=1_586_761, ppe=77_377,  sec=70_387,
          ta=3_963_899, dep=4_693, sga=63_980, cl=373_780, ltd=925_466, ico=286_370, cfo=784_517)
 sf09 = Y(sales=1_238_185, cogs=797_292,  ar=282_306, ca=1_586_761, ppe=77_377,  sec=70_387,
-         ta=3_963_899, dep=4_693, sga=64_488, cl=373_780, ltd=925_466, ico=286_370, cfo=784_517)
+         ta=3_963_899, dep=4_693, sga=64_488, cl=373_780, ltd=925_466, ico=278_787, cfo=784_517)
 sf08 = Y(sales=896_045,  cogs=530_083,  ar=225_753, ca=811_457,  ppe=63_704,  sec=45_784,
          ta=2_603_924, dep=3_206, sga=53_372, cl=290_692, ltd=714_468, ico=228_593, cfo=487_183)
 
-r_sf10 = mscore(sf10, sf09c, True,  "Sino-Forest FY2010 vs FY2009")
-r_sf09 = mscore(sf09, sf08,  True,  "Sino-Forest FY2009 vs FY2008")
+r_sf10 = mscore(sf10, sf09c, False, "Sino-Forest FY2010 vs FY2009")
+r_sf09 = mscore(sf09, sf08,  False, "Sino-Forest FY2009 vs FY2008")
 
 # depletion sensitivity for Sino-Forest FY2010 (timber depletion treated as depreciation)
 sf10d = Y(**{**sf10.__dict__, 'dep':754_393})
