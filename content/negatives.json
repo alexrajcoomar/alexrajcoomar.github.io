@@ -2221,8 +2221,8 @@
   "meta": {
    "tool": "build/audit.js --falsify",
    "date": "2026-12-19",
-   "commit": "5725d87",
-   "code": "0aea9eef3d17"
+   "commit": "ba765e1",
+   "code": "2d2d0554f6c6"
   },
   "cases": [
    {
@@ -2252,8 +2252,8 @@
     "what": "a stylesheet removes the focus ring from every element",
     "rec": {
      "keyboard": {
-      "stops": 57,
-      "noRing": 57
+      "stops": 58,
+      "noRing": 58
      }
     }
    },
@@ -2470,6 +2470,75 @@
     }
    },
    {
+    "key": "lens",
+    "page": "index.html",
+    "what": "a stylesheet stacks every beacon at the corner of the sphere's box, one over another",
+    "rec": {
+     "lens": {
+      "roles": 5,
+      "widths": [
+       320,
+       360,
+       390,
+       768,
+       1024,
+       1280,
+       1440,
+       1920
+      ],
+      "expected": 60,
+      "placed": 60,
+      "overlap": 60,
+      "outside": 0,
+      "wider": 0,
+      "framesAfter": 0
+     }
+    }
+   },
+   {
+    "key": "lens",
+    "page": "index.html",
+    "what": "choosing a role starts a loop that keeps requesting frames after the turn",
+    "rec": {
+     "lens": {
+      "roles": 5,
+      "widths": [
+       320,
+       360,
+       390,
+       768,
+       1024,
+       1280,
+       1440,
+       1920
+      ],
+      "expected": 60,
+      "placed": 60,
+      "overlap": 0,
+      "outside": 0,
+      "wider": 0,
+      "framesAfter": 2400
+     }
+    }
+   },
+   {
+    "key": "idle",
+    "page": "index.html",
+    "what": "choosing a role starts a loop that keeps requesting frames while the reader is idle",
+    "rec": {
+     "idle": {
+      "frames": 0,
+      "lenses": {
+       "audit": 60,
+       "tax": 60,
+       "fpa": 60,
+       "data": 60,
+       "consulting": 60
+      }
+     }
+    }
+   },
+   {
     "key": "inspect",
     "page": "about.html",
     "what": "the construction layer is drawn at rest, so the mark has one state and not two",
@@ -2494,7 +2563,7 @@
      "inspect": {
       "layers": 2,
       "rest": 0,
-      "hover": 0.666664,
+      "hover": 0.666618,
       "focus": 1,
       "ms": 900,
       "moved": 0,
