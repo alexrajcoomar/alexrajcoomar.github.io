@@ -854,6 +854,19 @@ def build(ctx):
             note="The business, its vendors, entries and documents are fictional, and the page says so. The check "
                  "holds the arithmetic, not the judgment of which mark is right.")
 
+    t = T.get("shelf", {})
+    checked("The plates that open three research pieces say what their pages say. Each is written again on every "
+            "build from its own page's text, and the page must carry exactly that plate: Predictive History's two "
+            "rates and intervals as its rail states them, Five Shall's requirement paragraphs as their verbatim "
+            "extracts read, and Zakaria's verdict cells as its claims' chips, which must add to the tally the page "
+            "prints.",
+            ["57"],
+            f"{t.get('plates', 0)} plates read, {t.get('current', 0)} current; {t.get('stale', 0)} stale, "
+            f"{t.get('refused', 0)} refused",
+            ["predictive-history.html", "five-shall-paragraphs.html", "zakaria-putin-audited.html"],
+            note="The check holds each plate to its own page, not the page to the record behind it: whether a rate or "
+                 "a verdict is right is the piece's own argument, held by its own sources.")
+
     t = T.get("editor", {})
     checked("The editor, admin.html, exists and the build never writes it: every stylesheet, script and local asset it references resolves to a file, "
             "every custom property its styles read is defined by the stylesheet it loads, every element id its script names is in its markup, "

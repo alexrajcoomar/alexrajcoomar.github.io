@@ -293,7 +293,7 @@ def _declared(ledger, slug):
             for k, v in extract_text_sets(back)["sentences"].items():
                 lost["sentences"][k] = max(lost["sentences"].get(k, 0), v)
     # an addition may also bring a chip, an id or a heading with it
-    for cat in ("chips", "ids", "headings"):
+    for cat in ("chips", "ids", "headings", "urls"):
         gained[cat] = Counter()
         for a in entry.get("additions") or []:
             for tok in a.get(cat) or []:
