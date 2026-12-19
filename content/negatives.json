@@ -458,7 +458,7 @@
     ],
     "caught": true,
     "line": "check 21: index.html: a figure carries no accessible name",
-    "seconds": 56.0
+    "seconds": 56
    },
    {
     "id": "22-script-from-elsewhere",
@@ -542,7 +542,7 @@
     ],
     "caught": true,
     "line": "check 24: .github/workflows/build.yml: no deploy job needs the build job",
-    "seconds": 55.0
+    "seconds": 55
    },
    {
     "id": "25-american-spelling",
@@ -821,7 +821,7 @@
     ],
     "caught": true,
     "line": "check 34: the brand inspected mark's thinnest stroke draws 0.619 device pixels at 24px, under the one pixel an edge needs there",
-    "seconds": 56.0
+    "seconds": 56
    },
    {
     "id": "35-glyph-element-invented",
@@ -1002,7 +1002,7 @@
     ],
     "caught": true,
     "line": "check 36: site.css: the two dark palettes disagree on panel-2, #2a2b33 where the browser asks for dark and #1c1d22 where the button sets it",
-    "seconds": 55.0
+    "seconds": 55
    },
    {
     "id": "37-header-without-scope",
@@ -1038,7 +1038,7 @@
     ],
     "caught": true,
     "line": "check 38: selected.html: prints '01 A hypothesis' at #s-01-the-hypothesis of canadian-dcf-cca.html, and the invariance record holds no such heading there",
-    "seconds": 56.0
+    "seconds": 56
    },
    {
     "id": "38-document-that-is-not-linked",
@@ -1062,7 +1062,7 @@
     ],
     "caught": true,
     "line": "check 38: content/cases.json: not-significant carries a case but is not recorded as featured, so nothing on the site shows it",
-    "seconds": 56.0
+    "seconds": 56
    },
    {
     "id": "38-coverage-counted-generously",
@@ -1196,7 +1196,7 @@
     ],
     "caught": true,
     "line": "check 13: content/pieces.json: canadian-dcf-cca.demo quotes 5.5, which canadian-dcf-cca.html states only away from it: no 5.5 per cent in the piece sits beside a word the field uses",
-    "seconds": 56.0
+    "seconds": 56
    },
    {
     "id": "13-callout-quotes-a-number-the-piece-does-not-state",
@@ -1364,7 +1364,7 @@
     ],
     "caught": true,
     "line": "check 44: selected.html: the all brief does not carry the resume's proof callout as content/resume.json declares it",
-    "seconds": 55.0
+    "seconds": 55
    },
    {
     "id": "44-hire-brief-writes-to-another-address",
@@ -1412,7 +1412,7 @@
     ],
     "caught": true,
     "line": "check 54: resume.html: the resume carries a countdown",
-    "seconds": 56.0
+    "seconds": 56
    },
    {
     "id": "54-resume-pdf-missing",
@@ -1743,7 +1743,7 @@
     ],
     "caught": true,
     "line": "check 56: ifrs15-judgment-trainer.html: the standfirst counts 62 items, the bank holds 61 and its meta says 61",
-    "seconds": 56.0
+    "seconds": 56
    },
    {
     "id": "56-econ-drill-source-dropped",
@@ -1791,7 +1791,7 @@
     ],
     "caught": true,
     "line": "check 56: daily-learning-cockpit.webmanifest: declares daily-learning-cockpit-180.png at 192x192, and the file is 180x180",
-    "seconds": 56.0
+    "seconds": 56
    },
    {
     "id": "50-atlas-chord-payload-drops-a-link",
@@ -1840,7 +1840,7 @@
     ],
     "caught": true,
     "line": "check 57: predictive-history.html: the opening plate is not the one its page's own text writes; python3 build/shelf_openings.py rewrites it",
-    "seconds": 56.0
+    "seconds": 56
    },
    {
     "id": "57-shelf-plate-says-he-again",
@@ -1852,7 +1852,7 @@
     ],
     "caught": true,
     "line": "check 57: predictive-history.html: the opening plate is not the one its page's own text writes; python3 build/shelf_openings.py rewrites it",
-    "seconds": 56.0
+    "seconds": 56
    },
    {
     "id": "57-shelf-requirement-names-a-percentage",
@@ -1865,7 +1865,7 @@
     ],
     "caught": true,
     "line": "check 57: five-shall-paragraphs.html: refused, five-shall: paragraph 11 names a percentage, and section 00 says it names none",
-    "seconds": 56.0
+    "seconds": 56
    },
    {
     "id": "57-shelf-plate-label-reworded",
@@ -2015,8 +2015,8 @@
   "meta": {
    "tool": "build/audit.js --falsify",
    "date": "2026-12-19",
-   "commit": "30a2035",
-   "code": "ebabd16c63d0"
+   "commit": "ee09e56",
+   "code": "0aea9eef3d17"
   },
   "cases": [
    {
@@ -2107,7 +2107,7 @@
        "aimed": 7,
        "faced": 7,
        "framesSettle": 2058,
-       "framesAfter": 2944,
+       "framesAfter": 2940,
        "framesAtTop": 780
       },
       "phone": {
@@ -2288,7 +2288,7 @@
      "inspect": {
       "layers": 2,
       "rest": 0,
-      "hover": 0.666556,
+      "hover": 0.666583,
       "focus": 1,
       "ms": 900,
       "moved": 0,
