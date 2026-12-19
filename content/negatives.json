@@ -1762,8 +1762,8 @@
   "meta": {
    "tool": "build/audit.js --falsify",
    "date": "2026-12-19",
-   "commit": "06788f9",
-   "code": "1fa96a01cec3"
+   "commit": "8706aa7",
+   "code": "5da09c8b6af1"
   },
   "cases": [
    {
@@ -1854,16 +1854,16 @@
        "aimed": 7,
        "faced": 7,
        "framesSettle": 2058,
-       "framesAfter": 2940,
+       "framesAfter": 2949,
        "framesAtTop": 780
       },
       "phone": {
        "rows": 7,
        "aimed": 7,
        "faced": 7,
-       "framesSettle": 13818,
-       "framesAfter": 19740,
-       "framesAtTop": 3060
+       "framesSettle": 3612,
+       "framesAfter": 5160,
+       "framesAtTop": 1080
       }
      }
     }
@@ -2035,7 +2035,7 @@
      "inspect": {
       "layers": 2,
       "rest": 0,
-      "hover": 0.666639,
+      "hover": 0.666676,
       "focus": 1,
       "ms": 900,
       "moved": 0,
@@ -2094,7 +2094,7 @@
        "positions": 9,
        "matched": 9,
        "landed": 8,
-       "covered": 34,
+       "covered": 12,
        "framesAfter": 0
       },
       "reduced": {
