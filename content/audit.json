@@ -376,13 +376,13 @@
     "promptShown": true,
     "forgotten": true,
     "guardHeld": true,
-    "files": 136,
-    "filesExpected": 136,
+    "files": 137,
+    "filesExpected": 137,
     "siteFields": 13,
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "c7a9a7c36140",
+   "inputs": "743e99ccaf3f",
    "measured": "2026-12-18"
   },
   "afm241-cheat-sheet.html": {
@@ -925,46 +925,6 @@
    "inputs": "9058f31792d4",
    "measured": "2026-12-19"
   },
-  "afm321-baby-us-investing.html": {
-   "ext": {
-    "requests": 1,
-    "external": 0
-   },
-   "idle": {
-    "frames": 0
-   },
-   "errors": 0,
-   "chrome": {
-    "a": 1907,
-    "b": 1907
-   },
-   "fit": {
-    "scrollWidth": 320,
-    "overflow": false
-   },
-   "inputs": "aa29d51f41ca",
-   "measured": "2026-12-19"
-  },
-  "afm321-retirement-plan.html": {
-   "ext": {
-    "requests": 1,
-    "external": 0
-   },
-   "idle": {
-    "frames": 0
-   },
-   "errors": 0,
-   "chrome": {
-    "a": 2056,
-    "b": 2056
-   },
-   "fit": {
-    "scrollWidth": 320,
-    "overflow": false
-   },
-   "inputs": "5007c5c71724",
-   "measured": "2026-12-19"
-  },
   "atlas.html": {
    "ext": {
     "requests": 6,
@@ -1418,26 +1378,6 @@
     "overflow": false
    },
    "inputs": "6b8dd1525fe1",
-   "measured": "2026-12-18"
-  },
-  "dollarama-desk.html": {
-   "ext": {
-    "requests": 4,
-    "external": 0
-   },
-   "idle": {
-    "frames": 0
-   },
-   "errors": 0,
-   "chrome": {
-    "a": 758,
-    "b": 758
-   },
-   "fit": {
-    "scrollWidth": 320,
-    "overflow": false
-   },
-   "inputs": "ec5982e71077",
    "measured": "2026-12-18"
   },
   "econ102-exam-trainer.html": {
@@ -2544,6 +2484,26 @@
    "inputs": "f981e5044473",
    "measured": "2026-12-18"
   },
+  "zakaria-putin-audited.html": {
+   "ext": {
+    "requests": 8,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 4145,
+    "b": 4145
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "f7bfe28d1748",
+   "measured": "2026-12-18"
+  },
   "would-you-pass.html": {
    "ext": {
     "requests": 2,
@@ -2584,9 +2544,9 @@
    "inputs": "a4558e35abf3",
    "measured": "2026-12-18"
   },
-  "zakaria-putin-audited.html": {
+  "dollarama-desk.html": {
    "ext": {
-    "requests": 8,
+    "requests": 4,
     "external": 0
    },
    "idle": {
@@ -2594,15 +2554,55 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 4145,
-    "b": 4145
+    "a": 758,
+    "b": 758
    },
    "fit": {
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "f7bfe28d1748",
+   "inputs": "ec5982e71077",
    "measured": "2026-12-18"
+  },
+  "afm321-baby-us-investing.html": {
+   "ext": {
+    "requests": 1,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 1907,
+    "b": 1907
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "aa29d51f41ca",
+   "measured": "2026-12-19"
+  },
+  "afm321-retirement-plan.html": {
+   "ext": {
+    "requests": 1,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 2056,
+    "b": 2056
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "5007c5c71724",
+   "measured": "2026-12-19"
   }
  },
  "offline": {
