@@ -227,7 +227,7 @@
     ],
     "caught": true,
     "line": "check 7: 404.html: </div> inside <head> ends the head early; everything after it is parsed into the body",
-    "seconds": 61.0
+    "seconds": 61
    },
    {
     "id": "8-atlas-anchor-dead",
@@ -267,7 +267,7 @@
     ],
     "caught": true,
     "line": "check 9: content/pieces.json: the fpa lens names not-a-listed-piece as its evidence, which is not a listed piece the lens names",
-    "seconds": 60.0
+    "seconds": 60
    },
    {
     "id": "9-lens-evidence-anchor-missing",
@@ -719,7 +719,7 @@
     ],
     "caught": true,
     "line": "check 33: admin.html: reads --edge-2, which no stylesheet it loads defines",
-    "seconds": 59.0
+    "seconds": 59
    },
    {
     "id": "33-id-missing",
@@ -827,7 +827,7 @@
     ],
     "caught": true,
     "line": "check 35: colophon.html: the gl-evidence drawn is not the geometry content/marks holds",
-    "seconds": 59.0
+    "seconds": 59
    },
    {
     "id": "35-glyph-drawn-too-small",
@@ -875,7 +875,7 @@
     ],
     "caught": true,
     "line": "check 35: library.html: the figure on afm241-cheat-sheet is not the geometry its 644 words, 2 figures, 0 tables and 0 recorded links produce",
-    "seconds": 56.0
+    "seconds": 56
    },
    {
     "id": "35-figure-resized-by-the-stylesheet",
@@ -924,7 +924,7 @@
     ],
     "caught": true,
     "line": "check 36: site.css: accent on paper under --lamp-cool in Obsidian (system) is 2.99:1, under the 4.5:1 a reader needs to read it",
-    "seconds": 57.0
+    "seconds": 57
    },
    {
     "id": "36-lamp-syntax-outside-the-parser",
@@ -1128,7 +1128,7 @@
     ],
     "caught": true,
     "line": "check 38: selected.html: the brittle-network card does not open at #systems-modelling-and-network-vulnerability-test, which the review map routes it to",
-    "seconds": 57.0
+    "seconds": 57
    },
    {
     "id": "38-resume-proof-figure-its-own-entry-does-not-carry",
@@ -1142,7 +1142,7 @@
     ],
     "caught": true,
     "line": "check 38: content/resume.json: the proof on Taxwide Inc. prints 900+, which that entry's own lines do not carry",
-    "seconds": 58.0
+    "seconds": 58
    },
    {
     "id": "13-lens-proof-value",
@@ -1250,7 +1250,7 @@
     ],
     "caught": true,
     "line": "check 43: afm241-cheat-sheet.html: no link to resume.html",
-    "seconds": 57.0
+    "seconds": 57
    },
    {
     "id": "42-thumb-head-without-a-tab",
@@ -1370,7 +1370,7 @@
     ],
     "caught": true,
     "line": "check 44: selected.html: the key under the matrix names 7 columns, and the matrix heads 7; a number or a name disagrees",
-    "seconds": 61.0
+    "seconds": 61
    },
    {
     "id": "44-review-order-names-an-unplaced-piece",
@@ -1394,7 +1394,7 @@
     ],
     "caught": true,
     "line": "check 45: cards/afm241-cheat-sheet.png: drawn for alexrajcoomar.net, and the site is at moved.example; node build/cards.js redraws it",
-    "seconds": 60.0
+    "seconds": 60
    },
    {
     "id": "45-face-replaced-without-redraw",
@@ -1458,7 +1458,7 @@
     ],
     "caught": true,
     "line": "check 46: dollarama-desk.html: derives the growth share on average, in half-cents as 2900 cents from the lattice, and build/valuation.py recorded 2902",
-    "seconds": 57.0
+    "seconds": 57
    },
    {
     "id": "46-desk-sibling-disagrees",
@@ -1484,7 +1484,7 @@
     ],
     "caught": true,
     "line": "check 46: dollarama-desk.html: links dollarama-model.xlsx, which is missing or is not a workbook",
-    "seconds": 56.0
+    "seconds": 56
    },
    {
     "id": "48-site-card-drawn-before-the-term-moved",
@@ -1553,9 +1553,9 @@
  "runtime": {
   "meta": {
    "tool": "build/audit.js --falsify",
-   "date": "2026-12-18",
-   "commit": "7227a7d",
-   "code": "3a3e52eff7f0"
+   "date": "2026-12-19",
+   "commit": "56f6e91",
+   "code": "ea04493064d0"
   },
   "cases": [
    {
@@ -1645,17 +1645,17 @@
        "rows": 7,
        "aimed": 7,
        "faced": 7,
-       "framesSettle": 2016,
-       "framesAfter": 2880,
-       "framesAtTop": 720
+       "framesSettle": 2058,
+       "framesAfter": 2940,
+       "framesAtTop": 780
       },
       "phone": {
        "rows": 7,
        "aimed": 7,
        "faced": 7,
-       "framesSettle": 15540,
-       "framesAfter": 22308,
-       "framesAtTop": 3420
+       "framesSettle": 14112,
+       "framesAfter": 20160,
+       "framesAtTop": 3120
       }
      }
     }
@@ -1827,7 +1827,7 @@
      "inspect": {
       "layers": 2,
       "rest": 0,
-      "hover": 0.666571,
+      "hover": 0.666594,
       "focus": 1,
       "ms": 900,
       "moved": 0,
@@ -1886,7 +1886,7 @@
        "positions": 9,
        "matched": 9,
        "landed": 8,
-       "covered": 39,
+       "covered": 36,
        "framesAfter": 0
       },
       "reduced": {
@@ -1978,7 +1978,7 @@
       "tokenInSession": false,
       "tokenInLocal": false,
       "rows": 0,
-      "pieces": 69,
+      "pieces": 72,
       "searched": 0,
       "searchExpected": 26,
       "editorOpened": false,
@@ -1987,7 +1987,7 @@
       "forgotten": true,
       "guardHeld": false,
       "files": 0,
-      "filesExpected": 136,
+      "filesExpected": 141,
       "siteFields": 0,
       "scrollWidth": 320,
       "overflow": false
@@ -2015,8 +2015,8 @@
       "cfgSaved": true,
       "tokenInSession": true,
       "tokenInLocal": false,
-      "rows": 69,
-      "pieces": 69,
+      "rows": 72,
+      "pieces": 72,
       "searched": 26,
       "searchExpected": 26,
       "editorOpened": true,
@@ -2024,8 +2024,8 @@
       "promptShown": true,
       "forgotten": true,
       "guardHeld": true,
-      "files": 136,
-      "filesExpected": 136,
+      "files": 141,
+      "filesExpected": 141,
       "siteFields": 13,
       "scrollWidth": 320,
       "overflow": false
@@ -2053,8 +2053,8 @@
       "cfgSaved": true,
       "tokenInSession": true,
       "tokenInLocal": true,
-      "rows": 69,
-      "pieces": 69,
+      "rows": 72,
+      "pieces": 72,
       "searched": 26,
       "searchExpected": 26,
       "editorOpened": true,
@@ -2062,11 +2062,11 @@
       "promptShown": true,
       "forgotten": true,
       "guardHeld": true,
-      "files": 136,
-      "filesExpected": 136,
+      "files": 141,
+      "filesExpected": 141,
       "siteFields": 13,
-      "scrollWidth": 320,
-      "overflow": false
+      "scrollWidth": 325,
+      "overflow": true
      }
     }
    },
@@ -2075,8 +2075,8 @@
     "page": "sw.js",
     "what": "the new worker neither carries the saved copy across nor syncs it, so a publish empties it",
     "rec": {
-     "before": 192,
-     "of": 192,
+     "before": 195,
+     "of": 195,
      "after": 0,
      "refreshed": false,
      "editor": {
@@ -2090,9 +2090,9 @@
     "page": "sw.js",
     "what": "the worker stores the editor like any other page, so a visit leaves it in the cache",
     "rec": {
-     "before": 192,
-     "of": 192,
-     "after": 192,
+     "before": 195,
+     "of": 195,
+     "after": 195,
      "refreshed": true,
      "editor": {
       "stored": true,
