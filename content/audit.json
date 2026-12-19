@@ -4,18 +4,8 @@
   "tool": "build/audit.js",
   "browser": "Chromium 161.0.8219.4",
   "date": "2026-12-19",
-  "commit": "4c84cc1",
+  "commit": "8706aa7",
   "runs": [
-   {
-    "commit": "6dd1106",
-    "date": "2026-09-05",
-    "audit": "ran"
-   },
-   {
-    "commit": "5695406",
-    "date": "2026-09-05",
-    "audit": "ran"
-   },
    {
     "commit": "1ced695",
     "date": "2026-09-05",
@@ -205,6 +195,16 @@
     "commit": "4c84cc1",
     "date": "2026-12-19",
     "audit": "ran"
+   },
+   {
+    "commit": "06788f9",
+    "date": "2026-12-19",
+    "audit": "ran"
+   },
+   {
+    "commit": "8706aa7",
+    "date": "2026-12-19",
+    "audit": "ran"
    }
   ]
  },
@@ -259,7 +259,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "13df2d2f7173",
+   "inputs": "903976ac3645",
    "measured": "2026-12-19"
   },
   "about.html": {
@@ -272,8 +272,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 1289,
-    "b": 1244
+    "a": 1284,
+    "b": 1239
    },
    "print": {
     "stickyLeft": 0,
@@ -335,7 +335,7 @@
      "matched": true
     }
    },
-   "inputs": "b58edaf4dfa2",
+   "inputs": "3a3ef8895ac7",
    "measured": "2026-12-19"
   },
   "admin.html": {
@@ -367,8 +367,8 @@
     "cfgSaved": true,
     "tokenInSession": true,
     "tokenInLocal": false,
-    "rows": 69,
-    "pieces": 69,
+    "rows": 74,
+    "pieces": 74,
     "searched": 26,
     "searchExpected": 26,
     "editorOpened": true,
@@ -376,14 +376,14 @@
     "promptShown": true,
     "forgotten": true,
     "guardHeld": true,
-    "files": 137,
-    "filesExpected": 137,
+    "files": 144,
+    "filesExpected": 144,
     "siteFields": 13,
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "743e99ccaf3f",
-   "measured": "2026-12-18"
+   "inputs": "8e85e7fc92ea",
+   "measured": "2026-12-19"
   },
   "afm241-cheat-sheet.html": {
    "ext": {
@@ -925,6 +925,46 @@
    "inputs": "9058f31792d4",
    "measured": "2026-12-19"
   },
+  "afm321-baby-us-investing.html": {
+   "ext": {
+    "requests": 1,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 1907,
+    "b": 1907
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "aa29d51f41ca",
+   "measured": "2026-12-19"
+  },
+  "afm321-retirement-plan.html": {
+   "ext": {
+    "requests": 1,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 2056,
+    "b": 2056
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "5007c5c71724",
+   "measured": "2026-12-19"
+  },
   "atlas.html": {
    "ext": {
     "requests": 6,
@@ -935,8 +975,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 15286,
-    "b": 15241
+    "a": 15275,
+    "b": 15230
    },
    "print": {
     "stickyLeft": 0,
@@ -975,7 +1015,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "f2150f16c2fe",
+   "inputs": "075e37175273",
    "measured": "2026-12-19"
   },
   "brittle-network.html": {
@@ -1111,7 +1151,7 @@
      "matched": true
     }
    },
-   "inputs": "a9af142b681c",
+   "inputs": "bb4b971ceaf1",
    "measured": "2026-12-19"
   },
   "controls.html": {
@@ -1124,8 +1164,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 9316,
-    "b": 9271
+    "a": 9276,
+    "b": 9231
    },
    "print": {
     "stickyLeft": 0,
@@ -1164,7 +1204,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "1dea280aff32",
+   "inputs": "4e034aed8e6c",
    "measured": "2026-12-19"
   },
   "coursework.html": {
@@ -1217,7 +1257,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "eff455c8d5e8",
+   "inputs": "b9276c2b6f0b",
    "measured": "2026-12-19"
   },
   "crucible-cockpit.html": {
@@ -1378,6 +1418,26 @@
     "overflow": false
    },
    "inputs": "6b8dd1525fe1",
+   "measured": "2026-12-18"
+  },
+  "dollarama-desk.html": {
+   "ext": {
+    "requests": 4,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 758,
+    "b": 758
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "ec5982e71077",
    "measured": "2026-12-18"
   },
   "econ102-exam-trainer.html": {
@@ -1768,7 +1828,7 @@
      "matched": true
     }
    },
-   "inputs": "571411fb0bbb",
+   "inputs": "585f416ffba1",
    "measured": "2026-12-19"
   },
   "kennedy-dossier.html": {
@@ -1881,7 +1941,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "5a25995c795b",
+   "inputs": "eec8fa3f18c0",
    "measured": "2026-12-19"
   },
   "monroe-case-file.html": {
@@ -2119,7 +2179,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "f590f6459e26",
+   "inputs": "328ecdd3eb3e",
    "measured": "2026-12-19"
   },
   "resume.html": {
@@ -2132,8 +2192,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 841,
-    "b": 796
+    "a": 807,
+    "b": 762
    },
    "print": {
     "stickyLeft": 0,
@@ -2146,7 +2206,7 @@
     "overflow": false
    },
    "keyboard": {
-    "stops": 78,
+    "stops": 79,
     "noRing": 0
    },
    "theme": {
@@ -2195,7 +2255,7 @@
      "matched": true
     }
    },
-   "inputs": "0d232e166a12",
+   "inputs": "d6ab933fc3c4",
    "measured": "2026-12-19"
   },
   "revenue-recognition.html": {
@@ -2268,7 +2328,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "23167ce4c949",
+   "inputs": "e17ed7a85a50",
    "measured": "2026-12-19"
   },
   "skill-forge.html": {
@@ -2421,7 +2481,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "e6ac2ef1e4d5",
+   "inputs": "fa15943061de",
    "measured": "2026-12-19"
   },
   "transformers-study-guide.html": {
@@ -2484,26 +2544,6 @@
    "inputs": "f981e5044473",
    "measured": "2026-12-18"
   },
-  "zakaria-putin-audited.html": {
-   "ext": {
-    "requests": 8,
-    "external": 0
-   },
-   "idle": {
-    "frames": 0
-   },
-   "errors": 0,
-   "chrome": {
-    "a": 4145,
-    "b": 4145
-   },
-   "fit": {
-    "scrollWidth": 320,
-    "overflow": false
-   },
-   "inputs": "f7bfe28d1748",
-   "measured": "2026-12-18"
-  },
   "would-you-pass.html": {
    "ext": {
     "requests": 2,
@@ -2544,9 +2584,9 @@
    "inputs": "a4558e35abf3",
    "measured": "2026-12-18"
   },
-  "dollarama-desk.html": {
+  "zakaria-putin-audited.html": {
    "ext": {
-    "requests": 4,
+    "requests": 8,
     "external": 0
    },
    "idle": {
@@ -2554,55 +2594,15 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 758,
-    "b": 758
+    "a": 4145,
+    "b": 4145
    },
    "fit": {
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "ec5982e71077",
+   "inputs": "f7bfe28d1748",
    "measured": "2026-12-18"
-  },
-  "afm321-baby-us-investing.html": {
-   "ext": {
-    "requests": 1,
-    "external": 0
-   },
-   "idle": {
-    "frames": 0
-   },
-   "errors": 0,
-   "chrome": {
-    "a": 1907,
-    "b": 1907
-   },
-   "fit": {
-    "scrollWidth": 320,
-    "overflow": false
-   },
-   "inputs": "aa29d51f41ca",
-   "measured": "2026-12-19"
-  },
-  "afm321-retirement-plan.html": {
-   "ext": {
-    "requests": 1,
-    "external": 0
-   },
-   "idle": {
-    "frames": 0
-   },
-   "errors": 0,
-   "chrome": {
-    "a": 2056,
-    "b": 2056
-   },
-   "fit": {
-    "scrollWidth": 320,
-    "overflow": false
-   },
-   "inputs": "5007c5c71724",
-   "measured": "2026-12-19"
   }
  },
  "offline": {
