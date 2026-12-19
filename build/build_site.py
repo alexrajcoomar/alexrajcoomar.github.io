@@ -2756,10 +2756,14 @@ def page_tools():
     # bank, so it is counted apart from the drill engines it would otherwise
     # join; the tag in content/pieces.json says which is which.
     n_lab   = sum(1 for p in items if not p["is_doc"] and "Simulation" in p["tags"])
-    n_drill = sum(1 for p in items if not p["is_doc"]) - n_lab
-    n_full  = len(items) - n_drill - n_lab
+    # a case file is marked once, not drilled: counted apart the same way
+    n_case  = sum(1 for p in items if not p["is_doc"] and "Case file" in p["tags"])
+    n_drill = sum(1 for p in items if not p["is_doc"]) - n_lab - n_case
+    n_full  = len(items) - n_drill - n_lab - n_case
     lab = (f" {n_lab} {'is a laboratory that computes its specimens' if n_lab == 1 else 'are laboratories that compute their specimens'}"
            f" live, and carr{'ies' if n_lab == 1 else 'y'} no reading time either." if n_lab else "")
+    lab += (f" {n_case} {'is a case file' if n_case == 1 else 'are case files'} the reader marks once rather than drills,"
+            f" and carr{'ies' if n_case == 1 else 'y'} no reading time either." if n_case else "")
     rows = [shelf_list_head()] + [shelf_row(k, p) for k, p in enumerate(items, 1)]
     rows.append(shelf_subtotal(f"Tools, {len(items)} pieces, counted once on their own shelves", items))
     body = f"""<div class="hero tight shell">
@@ -8808,6 +8812,52 @@ def check_site():
                     fail46("prints numerals a fresh render of the record does not (%s); run build/desk.py"
                            % ", ".join(extra46[:4] or ["a count differs"]))
 
+    # 47. the Tax lens case. Every amount on would-you-sign.html is the
+    # arithmetic of the fictional rows in content/sign-case.json: the module
+    # that writes the page renders its region again here, and the page must
+    # be that region byte for byte. A figure typed on the page, a row edited
+    # in the content without the page being rewritten, an outcome put on the
+    # page before the reader marks, or a form, box or line the page names
+    # without a source it lists, is refused (the module raises on the last).
+    # A role that names its evidence must name a listed piece that carries
+    # the anchor, since the lens panel and the hire brief both open it there.
+    import sign_case
+    t47 = T["signcase"] = {"slips": 0, "rows": 0, "outcomes": 0, "sources": 0, "evidence": 0, "wrong": 0}
+    look("47", sign_case.PAGE)
+    try:
+        f47 = sign_case.facts()
+        t47["slips"], t47["rows"] = len(f47["env"]), len(f47["key"])
+        t47["outcomes"], t47["sources"] = len(sign_case._outcomes(f47)), len(f47["sources"])
+        why47 = sign_case.stale()
+    except SystemExit as e47:
+        why47 = str(e47)
+    if why47:
+        t47["wrong"] += 1
+        problems.append(_p("47", sign_case.PAGE + ": " + why47))
+    listed47 = {x["slug"]: x for x in P}
+    for r47 in LENSES:
+        ev47 = r47.get("evidence") or {}
+        if not ev47:
+            continue
+        t47["evidence"] += 1
+        hit47 = listed47.get(ev47.get("slug"))
+        if not hit47:
+            t47["wrong"] += 1
+            problems.append(_p("47", "content/pieces.json: the %s lens names %s as its evidence, which is not a listed piece"
+                                     % (r47["id"], ev47.get("slug"))))
+            continue
+        if (r47.get("pieces") or [None])[0] != hit47["slug"]:
+            t47["wrong"] += 1
+            problems.append(_p("47", "content/pieces.json: the %s lens names %s as its evidence and does not open with it"
+                                     % (r47["id"], hit47["slug"])))
+        path47 = os.path.join(OUT, hit47["url"])
+        if ev47.get("anchor") and os.path.exists(path47):
+            ids47 = set(re.findall(r'\bid="([^"]+)"', open(path47, encoding="utf-8", errors="ignore").read()))
+            if ev47["anchor"] not in ids47:
+                t47["wrong"] += 1
+                problems.append(_p("47", "content/pieces.json: the %s lens opens %s at #%s, which the page does not carry"
+                                         % (r47["id"], hit47["url"], ev47["anchor"])))
+
     # 48. the link preview says what the site records. The site card is a
     # picture, so its words are held through the record build/cards.js wrote
     # when it drew them: they must be the four lines preview_says() derives
@@ -9177,6 +9227,11 @@ def _known_numbers():
     # register on the page was printed from the previous round of the
     # fixpoint, and the round that settles is the one whose numbers agree.
     add(getattr(check_site, "tally", {}))
+    # the check identifiers the register and the instrument print ("check
+    # 43"): the ids the checks recorded on this run. Until a check was added
+    # alongside a new piece, they passed only where some count happened to
+    # share the numeral
+    add(sorted(getattr(check_site, "records", {}) or {}))
     return vals
 
 

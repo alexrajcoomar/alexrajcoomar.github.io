@@ -2544,6 +2544,26 @@
    "inputs": "f981e5044473",
    "measured": "2026-12-18"
   },
+  "would-you-sign.html": {
+   "ext": {
+    "requests": 2,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 337,
+    "b": 337
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "a4558e35abf3",
+   "measured": "2026-12-18"
+  },
   "zakaria-putin-audited.html": {
    "ext": {
     "requests": 8,

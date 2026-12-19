@@ -35,7 +35,7 @@ BS = "build/build_site.py"
 # the code a build-level falsification exercises: the checks, the modules
 # they call, this file, and the workflow the deploy gate reads
 BUILD_CODE = ["build/build_site.py", "build/claims.py", "build/atlas.py", "build/invariance.py",
-              "build/ledger.py", "build/marks.py", "build/fingerprint.py", "build/negatives.py", "build/desk.py",
+              "build/ledger.py", "build/marks.py", "build/fingerprint.py", "build/negatives.py", "build/desk.py", "build/sign_case.py",
               ".github/workflows/build.yml"]
 PIECE_SMALL = "positive-vs-normative.html"          # a short listed piece, not a record
 PIECE_CONVERTED = "afm291-ch1-theory-and-analytics.html"   # a converted document with a body
@@ -104,6 +104,15 @@ def _set_case(slug, slot, value):
     resolves to nothing."""
     def fn(d):
         d["cases"][slug][slot] = value
+    return fn
+
+
+def _set_evidence(field, value):
+    """Move the first role that names its evidence, so its route opens a
+    piece, or a passage, that does not exist."""
+    def fn(d):
+        r = next(x for x in d["lenses"]["roles"] if x.get("evidence"))
+        r["evidence"][field] = value
     return fn
 
 
@@ -498,6 +507,22 @@ CASES = [
       lambda t: _edit(t, "canadian-dcf-cca.html", "47.86", "47.87", count=7), expect="one of the two pages"),
     C("46", "desk-workbook-gone", "the workbook the desk sends a reader to is not in the tree",
       lambda t: _remove(t, "dollarama-model.xlsx"), expect="not a workbook"),
+    C("47", "sign-case-row-moved", "a slip's amount is changed in the content and the page is not rewritten",
+      lambda t: _json(t, "content/sign-case.json",
+                      lambda d: d["envelope"][0].update({"cents": d["envelope"][0]["cents"] + 100}) or
+                                d["keyed"][0].update({"cents": d["keyed"][0]["cents"] + 100}))),
+    C("47", "sign-case-figure-typed", "a total on the case page is typed over the one the rows compute",
+      lambda t: _regex(t, "would-you-sign.html", r"<strong>\$2,450\.00</strong>", "<strong>$2,540.00</strong>")),
+    C("47", "sign-case-all-outcomes-shown", "the case page shows an outcome before the reader marks instead of keeping it in a template",
+      lambda t: _edit(t, "would-you-sign.html", '<template id="out-withhold">', '<div id="out-withhold">')),
+    C("47", "sign-case-line-uncited", "a line the case page names loses the source that says which slip box goes on it",
+      lambda t: _json(t, "content/sign-case.json", lambda d: d["lines"]["13000"].update({"src": "no-such-source"}))),
+    C("47", "sign-case-slip-on-wrong-line", "a slip is keyed to a line the case reads from another form's box",
+      lambda t: _json(t, "content/sign-case.json", lambda d: d["keyed"][-1].update({"line": "13000"}))),
+    C("47", "lens-evidence-unlisted", "a role's evidence names a piece the site does not list",
+      lambda t: _json(t, "content/pieces.json", _set_evidence("slug", "not-a-listed-piece"))),
+    C("47", "lens-evidence-anchor", "a role's evidence points at an anchor its piece does not carry",
+      lambda t: _json(t, "content/pieces.json", _set_evidence("anchor", "no-such-passage"))),
     C("48", "site-card-drawn-before-the-term-moved", "the co-op term moves and the site card still shows the term it was drawn with",
       lambda t: _json(t, "content/pieces.json", lambda d: d["site"].update({"coop_term": "May to August 2027"})),
       expect="og-card.png"),
