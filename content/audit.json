@@ -4,7 +4,7 @@
   "tool": "build/audit.js",
   "browser": "Chromium 158.0.8127.88",
   "date": "2026-12-19",
-  "commit": "2258f99",
+  "commit": "98d54e2",
   "runs": [
    {
     "commit": "557a5fa",
@@ -259,7 +259,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "5d9d8d390e8d",
+   "inputs": "835431ff4b6e",
    "measured": "2026-12-19"
   },
   "about.html": {
@@ -272,13 +272,13 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 1284,
-    "b": 1239
+    "a": 1304,
+    "b": 1259
    },
    "print": {
     "stickyLeft": 0,
     "hidden": 0,
-    "figures": 1,
+    "figures": 2,
     "figuresBreakable": 0
    },
    "fit": {
@@ -286,7 +286,7 @@
     "overflow": false
    },
    "keyboard": {
-    "stops": 57,
+    "stops": 58,
     "noRing": 0
    },
    "theme": {
@@ -335,7 +335,7 @@
      "matched": true
     }
    },
-   "inputs": "637aaed30c58",
+   "inputs": "c40f965d1748",
    "measured": "2026-12-19"
   },
   "admin.html": {
@@ -376,13 +376,13 @@
     "promptShown": true,
     "forgotten": true,
     "guardHeld": true,
-    "files": 144,
-    "filesExpected": 144,
+    "files": 146,
+    "filesExpected": 146,
     "siteFields": 13,
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "8e85e7fc92ea",
+   "inputs": "836536b587cd",
    "measured": "2026-12-19"
   },
   "afm241-cheat-sheet.html": {
@@ -975,8 +975,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 15275,
-    "b": 15230
+    "a": 16309,
+    "b": 16264
    },
    "print": {
     "stickyLeft": 0,
@@ -989,7 +989,7 @@
     "overflow": false
    },
    "keyboard": {
-    "stops": 41,
+    "stops": 42,
     "noRing": 0
    },
    "theme": {
@@ -1015,7 +1015,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "c2d76637dc3a",
+   "inputs": "107903cc948b",
    "measured": "2026-12-19"
   },
   "brittle-network.html": {
@@ -1088,8 +1088,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 4704,
-    "b": 4659
+    "a": 5098,
+    "b": 5053
    },
    "print": {
     "stickyLeft": 0,
@@ -1102,7 +1102,7 @@
     "overflow": false
    },
    "keyboard": {
-    "stops": 69,
+    "stops": 72,
     "noRing": 0
    },
    "theme": {
@@ -1151,7 +1151,7 @@
      "matched": true
     }
    },
-   "inputs": "9ebbda2b9a34",
+   "inputs": "8d8ee050360f",
    "measured": "2026-12-19"
   },
   "controls.html": {
@@ -1164,8 +1164,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 10241,
-    "b": 10196
+    "a": 10967,
+    "b": 10922
    },
    "print": {
     "stickyLeft": 0,
@@ -1204,7 +1204,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "f1886c0f2a0a",
+   "inputs": "792bfbbfce4f",
    "measured": "2026-12-19"
   },
   "coursework.html": {
@@ -1257,7 +1257,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "7f4fe1b38f8e",
+   "inputs": "eaec62bb3acb",
    "measured": "2026-12-19"
   },
   "crucible-cockpit.html": {
@@ -1706,12 +1706,19 @@
     "external": 0
    },
    "idle": {
-    "frames": 0
+    "frames": 0,
+    "lenses": {
+     "audit": 0,
+     "tax": 0,
+     "fpa": 0,
+     "data": 0,
+     "consulting": 0
+    }
    },
    "errors": 0,
    "chrome": {
-    "a": 3094,
-    "b": 3049
+    "a": 3170,
+    "b": 3125
    },
    "print": {
     "stickyLeft": 0,
@@ -1752,6 +1759,25 @@
      "matched": 7,
      "atTop": "none"
     }
+   },
+   "lens": {
+    "roles": 5,
+    "widths": [
+     320,
+     360,
+     390,
+     768,
+     1024,
+     1280,
+     1440,
+     1920
+    ],
+    "expected": 60,
+    "placed": 60,
+    "overlap": 0,
+    "outside": 0,
+    "wider": 0,
+    "framesAfter": 0
    },
    "figband": {
     "viewports": [
@@ -1828,7 +1854,7 @@
      "matched": true
     }
    },
-   "inputs": "78ee2a43691a",
+   "inputs": "d4c7c79148b8",
    "measured": "2026-12-19"
   },
   "kennedy-dossier.html": {
@@ -1901,13 +1927,13 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 3089,
-    "b": 3044
+    "a": 3488,
+    "b": 3443
    },
    "print": {
     "stickyLeft": 0,
     "hidden": 0,
-    "figures": 0,
+    "figures": 1,
     "figuresBreakable": 0
    },
    "fit": {
@@ -1915,7 +1941,7 @@
     "overflow": false
    },
    "keyboard": {
-    "stops": 118,
+    "stops": 121,
     "noRing": 0
    },
    "theme": {
@@ -1941,7 +1967,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "bb17109e5f3e",
+   "inputs": "88b8309885eb",
    "measured": "2026-12-19"
   },
   "monroe-case-file.html": {
@@ -2179,7 +2205,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "6e60194c338f",
+   "inputs": "a45726ae4751",
    "measured": "2026-12-19"
   },
   "resume.html": {
@@ -2255,7 +2281,7 @@
      "matched": true
     }
    },
-   "inputs": "94bac0448b6b",
+   "inputs": "4fea90d886ac",
    "measured": "2026-12-19"
   },
   "revenue-recognition.html": {
@@ -2328,7 +2354,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "2c94c02f7596",
+   "inputs": "6b569e6d1595",
    "measured": "2026-12-19"
   },
   "skill-forge.html": {
@@ -2481,7 +2507,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "335829ad7bf2",
+   "inputs": "a250f897fc83",
    "measured": "2026-12-19"
   },
   "transformers-study-guide.html": {
@@ -2544,6 +2570,26 @@
    "inputs": "f981e5044473",
    "measured": "2026-12-18"
   },
+  "would-you-pass.html": {
+   "ext": {
+    "requests": 2,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 564,
+    "b": 564
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "62c744a45457",
+   "measured": "2026-12-18"
+  },
   "would-you-sign.html": {
    "ext": {
     "requests": 2,
@@ -2582,26 +2628,6 @@
     "overflow": false
    },
    "inputs": "f7bfe28d1748",
-   "measured": "2026-12-18"
-  },
-  "would-you-pass.html": {
-   "ext": {
-    "requests": 2,
-    "external": 0
-   },
-   "idle": {
-    "frames": 0
-   },
-   "errors": 0,
-   "chrome": {
-    "a": 564,
-    "b": 564
-   },
-   "fit": {
-    "scrollWidth": 320,
-    "overflow": false
-   },
-   "inputs": "62c744a45457",
    "measured": "2026-12-18"
   }
  },
