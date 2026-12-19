@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investing $700 a month for “baby us” · AFM 321 Data Assignment</title>
+<style>
+:root{
+  --bg:#ffffff;--fg:#16181d;--muted:#5d6470;--line:#dfe3e9;--panel:#f6f7f9;
+  --accent:#0f5bd8;--accent-bg:#eaf2fe;--accent-line:#a8c8f5;
+  --val:#0f5bd8;--dep:#8a919c;--bar:#9fb6d6;--grid:#e3e6eb;--ax:#5d6470;--hl:#f2f6fd;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#101216;--fg:#e8eaee;--muted:#a1a8b3;--line:#2c313a;--panel:#171a20;
+    --accent:#7fb2fa;--accent-bg:#13233c;--accent-line:#2f4f80;
+    --val:#7fb2fa;--dep:#8a919c;--bar:#3a5578;--grid:#2c313a;--ax:#a1a8b3;--hl:#15202f;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101216;--fg:#e8eaee;--muted:#a1a8b3;--line:#2c313a;--panel:#171a20;
+  --accent:#7fb2fa;--accent-bg:#13233c;--accent-line:#2f4f80;
+  --val:#7fb2fa;--dep:#8a919c;--bar:#3a5578;--grid:#2c313a;--ax:#a1a8b3;--hl:#15202f;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:40px 24px 72px;background:var(--bg);color:var(--fg);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto}
+header{border-bottom:2px solid var(--fg);padding-bottom:16px;margin-bottom:28px}
+.kicker{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;font-weight:600}
+h1{font-size:clamp(24px,5vw,32px);line-height:1.2;margin:0 0 8px;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:14.5px;margin:0 0 6px}
+h2{font-size:20px;margin:44px 0 10px;letter-spacing:-.01em;line-height:1.3}
+p{margin:0 0 14px}
+.answer{border:1px solid var(--accent-line);background:var(--accent-bg);border-radius:10px;padding:18px 20px;margin:0 0 20px}
+.answer p{margin:0;font-size:17px}
+.answer b{color:var(--accent)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 8px;padding:0;list-style:none}
+.tiles li{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--panel)}
+.tiles .big{display:block;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.25}
+.tiles .lab{display:block;font-size:13px;color:var(--muted);line-height:1.4;margin-top:4px}
+ul.plain{padding-left:20px;margin:0 0 14px}
+ul.plain li{margin-bottom:6px}
+.scroll{overflow-x:auto;margin:14px 0 18px;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+caption{text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;padding-bottom:8px}
+th,td{padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+thead th{font-size:12.5px;color:var(--muted);font-weight:600;border-bottom:1.5px solid var(--line)}
+tbody th{font-weight:400}
+.n{text-align:right;white-space:nowrap;padding-left:10px}
+tr.hl th,tr.hl td{background:var(--hl);font-weight:700}
+figure{margin:16px 0 22px}
+figure>svg{display:block;width:100%;height:auto}
+.fignote{font-size:13.5px;color:var(--muted);margin-top:6px}
+.g{stroke:var(--grid);stroke-width:1}
+.ax{fill:var(--ax);font-size:12px;font-family:inherit}
+.val{fill:none;stroke:var(--val);stroke-width:2;stroke-linejoin:round}
+.dep{fill:none;stroke:var(--dep);stroke-width:1.5;stroke-dasharray:5 4}
+.bars{list-style:none;margin:0;padding:0}
+.bars li{display:grid;grid-template-columns:170px 1fr 96px;gap:4px 12px;align-items:center;padding:5px 0;font-size:14px}
+.bars .bt{position:relative;height:16px}
+.bars .bt::after{content:"";position:absolute;left:var(--d);top:-5px;bottom:-5px;border-left:2px dashed var(--dep)}
+.bars .bf{display:block;height:100%;border-radius:2px;background:var(--bar)}
+.bars li.idx .bf{background:var(--accent)}
+.bars li.idx .bn,.bars li.idx .bv{font-weight:700}
+.bars .bv{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:560px){ .bars li{grid-template-columns:1fr auto} .bars .bt{grid-column:1 / -1;grid-row:2} }
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px 18px;margin:16px 0 6px}
+.sm{margin:0;border:1px solid var(--line);border-radius:10px;padding:10px 10px 4px;background:var(--panel)}
+.sm figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;font-size:13.5px;margin-bottom:4px}
+.sm figcaption span{color:var(--muted);font-variant-numeric:tabular-nums}
+.sm svg{display:block;width:100%;height:auto}
+.legend{list-style:none;padding:0;margin:4px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px}
+.legend li{display:flex;align-items:center;gap:8px}
+.sw{display:inline-block;width:26px;height:0;border-top:3px solid var(--val)}
+.sw.dep{border-top:2px dashed var(--dep)}
+.note{font-size:14px;color:var(--muted)}
+.dl{display:inline-block;margin:6px 0 12px;padding:10px 16px;border:1.5px solid var(--fg);border-radius:8px;color:var(--fg);text-decoration:none;font-weight:600}
+.dl:hover{background:var(--panel)}
+.dl:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+@media (max-width:700px){ .tiles{grid-template-columns:1fr 1fr} body{padding:28px 16px 64px} }
+@media (max-width:380px){ table{font-size:13.5px} .tiles .big{font-size:19px} }
+@media print{ body{padding:0;font-size:11pt} tr,figure,.answer,.tiles li{break-inside:avoid} }
+</style>
+<!--__meta-->
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Team of four. $174,300 of monthly deposits run through seven stocks, an S&amp;P 500 index fund and a seven-stock portfolio on Capital IQ prices, ranked on…">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%2316150f'/><g fill='none' stroke='%23faf9f6' stroke-linecap='round' stroke-linejoin='round'><path d='M12 56 L32 6 L52 56' stroke-width='4.95'/><path d='M20 38 H44' stroke-width='4.95'/><path d='M32 36 L51 56' stroke-width='4.95'/></g></svg>">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="canonical" href="https://alexrajcoomar.net/afm321-baby-us-investing.html">
+<meta property="og:title" content="AFM 321 Data Assignment · Investing $700 a month for “baby us”: nine options, 2006 to 2026">
+<meta property="og:description" content="Team of four. $174,300 of monthly deposits run through seven stocks, an S&amp;P 500 index fund and a seven-stock portfolio on Capital IQ prices, ranked on…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://alexrajcoomar.net/afm321-baby-us-investing.html">
+<meta property="og:site_name" content="Alex Rajcoomar · portfolio">
+<meta property="og:image" content="https://alexrajcoomar.net/cards/afm321-baby-us-investing.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AFM 321 Data Assignment · Alex Rajcoomar">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://alexrajcoomar.net/cards/afm321-baby-us-investing.png">
+<script>
+(function(){
+  var d=document.documentElement;
+  try{var t=localStorage.getItem('theme'); if(t) d.setAttribute('data-theme',t);}catch(e){}
+  new MutationObserver(function(){
+    try{
+      var v=d.getAttribute('data-theme');
+      if(v) localStorage.setItem('theme',v); else localStorage.removeItem('theme');
+    }catch(e){}
+  }).observe(d,{attributes:true,attributeFilter:['data-theme']});
+})();
+</script>
+<!--/__meta-->
+</head>
+<body>
+<!--__rb-->
+<!-- injected by the site build: a way back into the site from a standalone
+     piece. A static bar at the top, so it is visible on arrival, and a pill
+     that appears once you have scrolled past it, so there is always a way out.
+     Self-contained, because these pages do not load the site stylesheet. -->
+<style id="__rb-style">
+#__rb{
+  box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.25rem;
+  padding:.6rem clamp(1rem,4vw,2rem);border-bottom:1px solid #ddd9cf;background:#faf9f6;
+  font:500 13px/1.35 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  color:#55524a;
+}
+#__rb a{color:#14509b;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem}
+#__rb a:hover{text-decoration:underline}
+#__rb .__rb-home{font-weight:640;color:#16150f}
+#__rb .__rb-home i{font-style:normal;font-weight:400;color:#66635a}
+#__rb .__rb-right{margin-left:auto;display:flex;gap:1.1rem;flex-wrap:wrap}
+/* the piece's own row of the statement: origin, words, figures, tables, the
+   same figures the home page prints for it, from the same measurement */
+#__rb .__rb-row{flex-basis:100%;order:3;color:#66635a;font-variant-numeric:tabular-nums;white-space:normal}
+#__rb .__rb-row b{font-weight:600;color:#55524a}
+@media (max-width:44rem){#__rb .__rb-row{flex-basis:100%;order:3;white-space:normal}}
+/* what the piece was built from, in the owner's words, from pieces.json */
+#__rb .__rb-from{flex-basis:100%;order:5;font-weight:400;color:#66635a;line-height:1.4;max-width:70ch}
+#__rb .__rb-from b{font-weight:600;color:#55524a}
+#__rb .__mark{
+  flex:none;align-self:center;color:inherit;
+  /* pinned: six pieces give every svg a width of 100 per cent, and this
+     mark's stroke factor was computed for the size named here. Check 34
+     holds the two to each other. */
+  width:19px;height:19px;
+}
+/* Dark has to answer to two things: the reader's system setting, and the
+   theme button on the page, which sets data-theme on <html>. Keyed to the
+   media query alone, the bar stayed paper-white across the top of an essay
+   the reader had just switched to dark, and read as a rendering fault. The
+   media query is scoped so an explicit light choice wins, and the attribute
+   selector is repeated so an explicit dark choice wins on a light system. */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #__rb{background:#0d0e11;border-bottom-color:#26282d;color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb .__rb-home{color:#f3f3f0}
+  :root:not([data-theme="light"]) #__rb .__rb-home i{color:#8f929a}
+  :root:not([data-theme="light"]) #__rb .__rb-row{color:#8f929a}
+  :root:not([data-theme="light"]) #__rb .__rb-row b{color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb .__rb-from{color:#8f929a}
+  :root:not([data-theme="light"]) #__rb .__rb-from b{color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb a{color:#8fb6ee}
+  :root:not([data-theme="light"]) #__rb .__mark{background:#f3f3f0;color:#0d0e11}
+}
+:root[data-theme="dark"] #__rb{background:#0d0e11;border-bottom-color:#26282d;color:#b9bbc1}
+:root[data-theme="dark"] #__rb .__rb-home{color:#f3f3f0}
+:root[data-theme="dark"] #__rb .__rb-home i{color:#8f929a}
+:root[data-theme="dark"] #__rb .__rb-row{color:#8f929a}
+:root[data-theme="dark"] #__rb .__rb-row b{color:#b9bbc1}
+:root[data-theme="dark"] #__rb .__rb-from{color:#8f929a}
+:root[data-theme="dark"] #__rb .__rb-from b{color:#b9bbc1}
+:root[data-theme="dark"] #__rb a{color:#8fb6ee}
+:root[data-theme="dark"] #__rb .__mark{background:#f3f3f0;color:#0d0e11}
+/* The browser's own scrollbars and form controls follow the face in force,
+   not the operating system: the lines the site stylesheet carries, wrapped
+   in :where() so they weigh nothing. This block sits after the piece's own
+   styles, and a piece that declares its own color-scheme keeps it; a page
+   whose head declares itself light only stays light. */
+:where(:root){color-scheme:light}
+@media (prefers-color-scheme:dark){:where(:root:where(:not([data-theme="light"]))){color-scheme:dark}}
+:where(:root[data-theme="dark"]){color-scheme:dark}
+:where(:root:has(meta[name="color-scheme"][content="light"])){color-scheme:light}
+/* dossier-chrome:start */
+#__rb{--meta-size:.72rem;--meta-track:.08em;--meta-weight:560;--thead-weight:670;--radius:0px;--ink-2:#55524a;--ink-3:#66635a;--rule:#ddd9cf;--rule-strong:#bfb9aa;}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) #__rb{--meta-size:.72rem;--meta-track:.08em;--meta-weight:560;--thead-weight:670;--radius:0px;--ink-2:#b9bbc1;--ink-3:#8f929a;--rule:#26282d;--rule-strong:#3c3e45;}}
+:root[data-theme="dark"] #__rb{--meta-size:.72rem;--meta-track:.08em;--meta-weight:560;--thead-weight:670;--radius:0px;--ink-2:#b9bbc1;--ink-3:#8f929a;--rule:#26282d;--rule-strong:#3c3e45;}
+#__rb .dossier{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem .75rem;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:max(var(--meta-size),11.52px);letter-spacing:var(--meta-track);
+  font-weight:var(--meta-weight);line-height:1.5;text-transform:uppercase;
+  font-variant-numeric:tabular-nums;color:var(--ink-3);
+  border-top:1px solid var(--rule);padding-top:.5rem;
+}
+#__rb .dossier > *{min-width:0;white-space:normal;overflow-wrap:anywhere}
+#__rb .dossier .dossier-origin,#__rb .dossier .dossier-counts{color:var(--ink-2)}
+#__rb .dossier .kind,#__rb .dossier .surf{font-family:inherit;color:var(--ink-2)}
+#__rb .dossier .tag,#__rb .dossier .metadate{text-transform:none;letter-spacing:.01em}
+#__rb .dossier .dossier-status{
+  display:inline-block;border:1px solid var(--rule-strong);border-radius:var(--radius);
+  padding:.12rem .4rem;color:var(--ink-2);font-weight:var(--thead-weight);
+}
+/* dossier-chrome:end */
+@media print{#__rb{display:none !important}}
+</style>
+<nav id="__rb" aria-label="Portfolio">
+  <a class="__rb-home" href="index.html"><svg class="__mark mk-bar" viewBox="0 0 64 64" width="19" height="19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 56 L32 6 L52 56" stroke-width="3.6"/><path d="M20 38 H44" stroke-width="3.6"/><path d="M32 18 H42 C51 18 51 35 42 36 H32" stroke-width="3.6"/><path d="M32 36 L51 56" stroke-width="3.6"/></svg>Alex Rajcoomar <i>portfolio</i></a>
+  <span class="__rb-row dossier" data-dossier="afm321-baby-us-investing"><span class="dossier-origin">Origin / Coursework</span><span class="dossier-counts">1,907 words / 9 figures / 3 tables</span><span class="dossier-cites">Citation chords / 0</span><span class="dossier-status">Metadata verified by build</span></span>
+  <span class="__rb-right"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email Alex</a><a href="coursework.html">Coursework</a><a href="atlas.html">Atlas</a><a href="library.html">All work</a></span>
+  <span class="__rb-from"><b>Built from</b> The team&#x27;s submitted comparison document and Excel workbook (AFM 321, December 2026), with daily closing prices from S&amp;P Capital IQ; every figure on the page is read from the workbook.</span>
+</nav>
+<script>
+/* the trail: which passages this browser has opened. The atlas reads it and
+   rings them; the record lives in localStorage and never leaves the machine. */
+(function(){
+  if(window.__trailed) return; window.__trailed=1;
+  if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){
+    addEventListener('load',function(){setTimeout(function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});},6000);});
+  }
+  try{
+    var k='atlas.trail';
+    var u=location.pathname.split('/').pop()||'index.html';
+    var t2=JSON.parse(localStorage.getItem(k)||'{}');
+    function put(key){
+      if(t2[key]||Object.keys(t2).length<500){
+        t2[key]=(t2[key]||0)+1;
+        try{localStorage.setItem(k,JSON.stringify(t2));}catch(e){}
+      }
+    }
+    put(u+location.hash);
+    addEventListener('hashchange',function(){ put(u+location.hash); });
+  }catch(e){}
+})();
+</script>
+<!--/__rb-->
+
+<main class="wrap">
+<header>
+<p class="kicker">AFM 321 Personal Financial Planning · Data Assignment</p>
+<h1 id="investing-700-a-month-for-baby-us-nine-options-f">Investing $700 a month for “baby us”: nine options from 2006 to 2026</h1>
+<p class="sub">A course assignment for AFM 321, University of Waterloo, December 2026, by a team of four: a comparison document and a monthly workbook built from S&amp;P Capital IQ prices.</p>
+<p class="sub">Alex Rajcoomar's part: modelling Goldman Sachs and Viatris from Capital IQ data, contributing to the seven-stock portfolio analysis, and helping integrate and validate the team's Excel workbook.</p>
+</header>
+
+<section aria-labelledby="answer">
+<h2 id="answer">The question and the answer</h2>
+<p>If the team could go back to around when its members were born, knowing what they know now about personal finance, how should $700 a month be invested for “baby us” from January 2006 to September 2026? Nine options were compared on return, risk, downside, consistency, ESG and tax.</p>
+<div class="answer"><p><b>Buy the Schwab S&amp;P 500 Index Fund, held in an RESP and an in-trust account for the child,</b> moving the trust savings into the child's TFSA from age 18. It had the lowest risk and the second-best consistency, and turned $174,300 of deposits into $668,633. Two single stocks did better, but only hindsight picks them.</p></div>
+<ul class="tiles">
+<li><span class="big">$174,300</span><span class="lab">deposited in every option: 249 monthly deposits of $700</span></li>
+<li><span class="big">$668,633</span><span class="lab">the index fund at September 30, 2026: 11.6% a year</span></li>
+<li><span class="big">15.2%</span><span class="lab">the index fund's volatility, the lowest of the nine</span></li>
+<li><span class="big">4 of 5</span><span class="lab">companies on the 2005 list that an investor could pick did worse than the index</span></li>
+</ul>
+</section>
+
+<section aria-labelledby="results">
+<h2 id="results">What $700 a month became</h2>
+<p>The same $174,300 produced very different results. Microsoft grew to $1,784,337 (19.2% a year) and Costco to $1,303,682. Goldman Sachs reached $794,708, ahead of the index fund. The takeover chains trailed, Mylan and Viatris roughly broke even at $171,715, and Harley-Davidson lost money, ending at $116,115.</p>
+<figure>
+<ol class="bars" aria-label="Value at September 30, 2026 of each option, highest first"><li><span class="bn">Microsoft</span><span class="bt" style="--d:9.77%"><span class="bf" style="width:100.00%"></span></span><span class="bv">$1,784,337</span></li><li><span class="bn">Costco</span><span class="bt" style="--d:9.77%"><span class="bf" style="width:73.06%"></span></span><span class="bv">$1,303,682</span></li><li><span class="bn">Goldman Sachs</span><span class="bt" style="--d:9.77%"><span class="bf" style="width:44.54%"></span></span><span class="bv">$794,708</span></li><li><span class="bn">Seven-stock portfolio</span><span class="bt" style="--d:9.77%"><span class="bf" style="width:39.76%"></span></span><span class="bv">$709,473</span></li><li class="idx"><span class="bn">S&amp;P 500 index fund</span><span class="bt" style="--d:9.77%"><span class="bf" style="width:37.47%"></span></span><span class="bv">$668,633</span></li><li><span class="bn">APC, then Emerson</span><span class="bt" style="--d:9.77%"><span class="bf" style="width:25.79%"></span></span><span class="bv">$460,232</span></li><li><span class="bn">Lexmark, then HP Inc.</span><span class="bt" style="--d:9.77%"><span class="bf" style="width:18.80%"></span></span><span class="bv">$335,520</span></li><li><span class="bn">Mylan, then Viatris</span><span class="bt" style="--d:9.77%"><span class="bf" style="width:9.62%"></span></span><span class="bv">$171,715</span></li><li><span class="bn">Harley-Davidson</span><span class="bt" style="--d:9.77%"><span class="bf" style="width:6.51%"></span></span><span class="bv">$116,115</span></li></ol>
+<figcaption class="fignote">Value at September 30, 2026, highest first, with the index fund highlighted. The dashed line marks the $174,300 deposited. Summary tab of the workbook.</figcaption>
+</figure>
+<div class="scroll"><table>
+<caption>Exhibit 1: $174,300 deposited in each option, January 2006 to September 2026 (US$)</caption>
+<thead><tr><th scope="col">Option</th><th scope="col" class="n">Value at Sep 30, 2026</th><th scope="col" class="n">Gain (loss)</th><th scope="col" class="n">Annual return</th><th scope="col" class="n">Volatility</th><th scope="col" class="n">Worst 12 months</th><th scope="col" class="n">12-month periods with a gain</th></tr></thead>
+<tbody><tr><th scope="row">Goldman Sachs (GS)</th><td class="n">$794,708</td><td class="n">$620,408</td><td class="n">12.9%</td><td class="n">30.3%</td><td class="n">−65.1%</td><td class="n">63.5%</td></tr><tr><th scope="row">Mylan / Viatris (VTRS)</th><td class="n">$171,715</td><td class="n">($2,585)</td><td class="n">−0.1%</td><td class="n">32.2%</td><td class="n">−56.3%</td><td class="n">45.4%</td></tr><tr><th scope="row">Harley-Davidson (HOG)</th><td class="n">$116,115</td><td class="n">($58,185)</td><td class="n">−4.1%</td><td class="n">40.7%</td><td class="n">−72.8%</td><td class="n">47.4%</td></tr><tr><th scope="row">APC, then Emerson (APCC / EMR)</th><td class="n">$460,232</td><td class="n">$285,932</td><td class="n">8.5%</td><td class="n">27.9%</td><td class="n">−47.5%</td><td class="n">64.7%</td></tr><tr><th scope="row">Lexmark, then HP Inc. (LXK / HPQ)</th><td class="n">$335,520</td><td class="n">$161,220</td><td class="n">5.9%</td><td class="n">35.2%</td><td class="n">−58.7%</td><td class="n">48.6%</td></tr><tr><th scope="row">Microsoft (MSFT)</th><td class="n">$1,784,337</td><td class="n">$1,610,037</td><td class="n">19.2%</td><td class="n">23.9%</td><td class="n">−47.5%</td><td class="n">75.5%</td></tr><tr><th scope="row">Costco (COST)</th><td class="n">$1,303,682</td><td class="n">$1,129,382</td><td class="n">16.8%</td><td class="n">19.2%</td><td class="n">−34.7%</td><td class="n">87.1%</td></tr><tr class="hl"><th scope="row">Schwab S&amp;P 500 Index Fund (SWPPX)</th><td class="n">$668,633</td><td class="n">$494,333</td><td class="n">11.6%</td><td class="n">15.2%</td><td class="n">−44.7%</td><td class="n">80.7%</td></tr><tr><th scope="row">Seven-stock portfolio ($100 in each stock)</th><td class="n">$709,473</td><td class="n">$535,173</td><td class="n">12.0%</td><td class="n">18.7%</td><td class="n">−42.9%</td><td class="n">74.8%</td></tr></tbody>
+</table></div>
+<p class="note">Annual return is the internal rate of return on the 249 deposits. Volatility is the standard deviation of monthly returns times the square root of 12. Prices only, so dividends are not included. The workbook also holds the average monthly return and the best 12 months for each option.</p>
+</section>
+
+<section aria-labelledby="paths">
+<h2 id="paths">How each option got there</h2>
+<p>The index fund and Costco grew steadily and stayed above the money put in. Microsoft was worth about what had been deposited at the end of 2012, so most of its growth came late. Mylan peaked at $282,291 in May 2015 and fell below the deposits in May 2019. Harley-Davidson has gone nowhere since 2014. Every option fell sharply in the 2008 to 2009 financial crisis and recovered in 2009 to 2010, and deposits made during the crash bought more shares at low prices.</p>
+<div class="grid">
+<figure class="sm">
+<figcaption><b>Goldman Sachs</b><span>$794,708 · 12.9% a year</span></figcaption>
+<svg viewBox="0 0 300 150" role="img" aria-label="Goldman Sachs: monthly value from January 2006 to September 2026, ending at $794,708 against $174,300 deposited.">
+<line class="g" x1="46" x2="290" y1="128.0" y2="128.0"/><text class="ax" x="40" y="132.0" text-anchor="end">$0</text><line class="g" x1="46" x2="290" y1="105.2" y2="105.2"/><text class="ax" x="40" y="109.2" text-anchor="end">$200k</text><line class="g" x1="46" x2="290" y1="82.4" y2="82.4"/><text class="ax" x="40" y="86.4" text-anchor="end">$400k</text><line class="g" x1="46" x2="290" y1="59.6" y2="59.6"/><text class="ax" x="40" y="63.6" text-anchor="end">$600k</text><line class="g" x1="46" x2="290" y1="36.8" y2="36.8"/><text class="ax" x="40" y="40.8" text-anchor="end">$800k</text><line class="g" x1="46" x2="290" y1="14.0" y2="14.0"/><text class="ax" x="40" y="18.0" text-anchor="end">$1M</text><text class="ax" x="46.0" y="144" text-anchor="start">2006</text><text class="ax" x="164.1" y="144" text-anchor="middle">2016</text><text class="ax" x="282.1" y="144" text-anchor="end">2026</text>
+<path class="dep" d="M46.0,127.9 L290.0,108.1"/>
+<path class="val" d="M46.0,127.9 L47.0,127.8 L48.0,127.7 L49.0,127.6 L49.9,127.6 L50.9,127.5 L51.9,127.4 L52.9,127.4 L53.9,127.2 L54.9,127.0 L55.8,126.9 L56.8,126.8 L57.8,126.6 L58.8,126.6 L59.8,126.5 L60.8,126.3 L61.7,126.1 L62.7,126.2 L63.7,126.3 L64.7,126.4 L65.7,125.9 L66.7,125.5 L67.6,125.7 L68.6,125.7 L69.6,125.8 L70.6,126.1 L71.6,126.0 L72.6,125.6 L73.5,125.7 L74.5,125.7 L75.5,125.5 L76.5,125.7 L77.5,126.1 L78.5,126.6 L79.5,126.7 L80.4,126.5 L81.4,126.5 L82.4,126.2 L83.4,125.9 L84.4,125.3 L85.4,124.9 L86.3,124.7 L87.3,124.3 L88.3,124.2 L89.3,123.7 L90.3,123.9 L91.3,123.8 L92.2,123.8 L93.2,124.2 L94.2,123.9 L95.2,123.5 L96.2,124.1 L97.2,124.0 L98.1,124.3 L99.1,123.7 L100.1,124.0 L101.1,123.7 L102.1,123.1 L103.1,123.2 L104.0,122.7 L105.0,122.8 L106.0,122.7 L107.0,122.8 L108.0,123.0 L109.0,123.3 L110.0,123.4 L110.9,123.3 L111.9,123.9 L112.9,124.6 L113.9,123.9 L114.9,124.4 L115.9,124.5 L116.8,123.6 L117.8,123.4 L118.8,122.9 L119.8,123.2 L120.8,124.0 L121.8,123.9 L122.7,123.6 L123.7,123.3 L124.7,122.8 L125.7,122.4 L126.7,122.5 L127.7,121.9 L128.6,120.9 L129.6,120.7 L130.6,120.8 L131.6,120.7 L132.6,119.9 L133.6,120.3 L134.5,119.6 L135.5,120.1 L136.5,119.7 L137.5,119.5 L138.5,119.0 L139.5,118.5 L140.5,119.1 L141.4,118.9 L142.4,119.0 L143.4,119.1 L144.4,119.0 L145.4,118.5 L146.4,118.1 L147.3,117.7 L148.3,117.3 L149.3,116.9 L150.3,116.9 L151.3,116.5 L152.3,117.7 L153.2,116.6 L154.2,116.6 L155.2,116.0 L156.2,115.3 L157.2,115.1 L158.2,115.3 L159.1,116.2 L160.1,117.1 L161.1,116.1 L162.1,115.9 L163.1,116.4 L164.1,117.5 L165.0,118.2 L166.0,117.7 L167.0,117.1 L168.0,117.4 L169.0,118.0 L170.0,117.2 L171.0,116.4 L171.9,116.9 L172.9,115.7 L173.9,112.7 L174.9,111.2 L175.9,111.9 L176.9,110.5 L177.8,111.7 L178.8,112.0 L179.8,112.8 L180.8,112.0 L181.8,111.7 L182.8,111.7 L183.7,110.6 L184.7,110.2 L185.7,109.7 L186.7,109.1 L187.7,108.1 L188.7,108.3 L189.6,109.1 L190.6,110.0 L191.6,110.9 L192.6,111.2 L193.6,109.9 L194.6,109.7 L195.5,110.7 L196.5,110.5 L197.5,113.2 L198.5,114.9 L199.5,112.4 L200.5,112.4 L201.5,112.7 L202.4,111.5 L203.4,113.3 L204.4,111.5 L205.4,110.1 L206.4,111.4 L207.4,111.0 L208.3,110.4 L209.3,109.7 L210.3,108.9 L211.3,108.2 L212.3,111.2 L213.3,115.0 L214.2,112.5 L215.2,111.3 L216.2,111.1 L217.2,111.0 L218.2,110.3 L219.2,110.6 L220.1,111.5 L221.1,107.8 L222.1,104.8 L223.1,104.1 L224.1,99.8 L225.1,99.0 L226.0,97.0 L227.0,94.8 L228.0,94.1 L229.0,94.4 L230.0,90.9 L231.0,94.0 L232.0,90.7 L232.9,93.6 L233.9,93.4 L234.9,95.8 L235.9,96.9 L236.9,97.9 L237.9,100.1 L238.8,98.0 L239.8,100.7 L240.8,97.2 L241.8,97.2 L242.8,100.8 L243.8,96.0 L244.7,92.0 L245.7,95.9 L246.7,93.7 L247.7,95.0 L248.7,97.2 L249.7,95.6 L250.6,97.4 L251.6,97.4 L252.6,94.2 L253.6,96.8 L254.6,97.1 L255.6,98.9 L256.5,95.2 L257.5,90.9 L258.5,90.9 L259.5,90.4 L260.5,87.5 L261.5,86.6 L262.5,83.6 L263.4,83.9 L264.4,78.3 L265.4,78.1 L266.4,79.5 L267.4,77.2 L268.4,68.2 L269.3,71.6 L270.3,64.9 L271.3,66.6 L272.3,74.0 L273.3,73.8 L274.3,68.5 L275.2,57.8 L276.2,56.1 L277.2,53.9 L278.2,48.7 L279.2,49.3 L280.2,45.6 L281.1,40.2 L282.1,34.5 L283.1,42.0 L284.1,43.3 L285.1,35.4 L286.1,25.1 L287.0,26.5 L288.0,25.7 L289.0,24.9 L290.0,37.4"/>
+</svg>
+</figure>
+<figure class="sm">
+<figcaption><b>Mylan, then Viatris</b><span>$171,715 · −0.1% a year</span></figcaption>
+<svg viewBox="0 0 300 150" role="img" aria-label="Mylan, then Viatris: monthly value from January 2006 to September 2026, ending at $171,715 against $174,300 deposited.">
+<line class="g" x1="46" x2="290" y1="128.0" y2="128.0"/><text class="ax" x="40" y="132.0" text-anchor="end">$0</text><line class="g" x1="46" x2="290" y1="90.0" y2="90.0"/><text class="ax" x="40" y="94.0" text-anchor="end">$100k</text><line class="g" x1="46" x2="290" y1="52.0" y2="52.0"/><text class="ax" x="40" y="56.0" text-anchor="end">$200k</text><line class="g" x1="46" x2="290" y1="14.0" y2="14.0"/><text class="ax" x="40" y="18.0" text-anchor="end">$300k</text><text class="ax" x="46.0" y="144" text-anchor="start">2006</text><text class="ax" x="164.1" y="144" text-anchor="middle">2016</text><text class="ax" x="282.1" y="144" text-anchor="end">2026</text>
+<path class="dep" d="M46.0,127.7 L290.0,61.8"/>
+<path class="val" d="M46.0,127.7 L47.0,127.4 L48.0,127.1 L49.0,126.9 L49.9,126.7 L50.9,126.5 L51.9,126.1 L52.9,126.0 L53.9,125.7 L54.9,125.4 L55.8,125.2 L56.8,125.0 L57.8,124.3 L58.8,124.3 L59.8,124.0 L60.8,123.6 L61.7,123.8 L62.7,123.8 L63.7,124.1 L64.7,124.1 L65.7,123.6 L66.7,123.6 L67.6,123.5 L68.6,123.4 L69.6,122.8 L70.6,123.7 L71.6,123.5 L72.6,122.6 L73.5,122.2 L74.5,122.5 L75.5,121.9 L76.5,121.6 L77.5,122.1 L78.5,123.4 L79.5,122.6 L80.4,122.1 L81.4,120.9 L82.4,119.9 L83.4,119.0 L84.4,118.8 L85.4,118.6 L86.3,118.4 L87.3,118.1 L88.3,116.7 L89.3,115.3 L90.3,114.9 L91.3,113.3 L92.2,112.5 L93.2,112.4 L94.2,109.5 L95.2,108.0 L96.2,108.4 L97.2,110.4 L98.1,112.4 L99.1,111.8 L100.1,111.7 L101.1,109.9 L102.1,108.1 L103.1,108.6 L104.0,106.8 L105.0,104.4 L106.0,104.5 L107.0,104.4 L108.0,101.8 L109.0,103.0 L110.0,101.5 L110.9,103.3 L111.9,105.3 L112.9,109.2 L113.9,106.0 L114.9,105.7 L115.9,103.2 L116.8,103.8 L117.8,100.4 L118.8,100.1 L119.8,102.0 L120.8,101.7 L121.8,101.8 L122.7,99.5 L123.7,98.6 L124.7,97.3 L125.7,95.8 L126.7,93.2 L127.7,92.6 L128.6,91.2 L129.6,89.2 L130.6,89.8 L131.6,89.3 L132.6,87.2 L133.6,86.2 L134.5,82.5 L135.5,79.8 L136.5,75.7 L137.5,75.9 L138.5,66.9 L139.5,67.7 L140.5,64.6 L141.4,50.1 L142.4,59.3 L143.4,56.3 L144.4,57.3 L145.4,54.6 L146.4,57.5 L147.3,58.3 L148.3,62.5 L149.3,50.6 L150.3,43.0 L151.3,46.0 L152.3,50.4 L153.2,44.1 L154.2,40.8 L155.2,21.5 L156.2,20.7 L157.2,27.5 L158.2,44.9 L159.1,54.2 L160.1,67.8 L161.1,61.8 L162.1,50.7 L163.1,46.2 L164.1,48.1 L165.0,59.4 L166.0,57.2 L167.0,64.0 L168.0,61.3 L169.0,61.2 L170.0,55.4 L171.0,62.0 L171.9,68.4 L172.9,70.7 L173.9,70.2 L174.9,67.5 L175.9,67.4 L176.9,61.1 L177.8,65.4 L178.8,67.8 L179.8,64.9 L180.8,64.9 L181.8,64.4 L182.8,76.4 L183.7,76.3 L184.7,68.9 L185.7,67.2 L186.7,57.3 L187.7,56.2 L188.7,60.2 L189.6,58.5 L190.6,62.3 L191.6,62.5 L192.6,66.2 L193.6,63.9 L194.6,60.5 L195.5,64.7 L196.5,73.7 L197.5,68.9 L198.5,79.9 L199.5,75.2 L200.5,81.2 L201.5,77.5 L202.4,79.7 L203.4,97.7 L204.4,93.4 L205.4,89.8 L206.4,92.1 L207.4,91.3 L208.3,92.2 L209.3,92.6 L210.3,89.8 L211.3,87.1 L212.3,94.9 L213.3,99.1 L214.2,95.2 L215.2,94.3 L216.2,96.0 L217.2,95.7 L218.2,94.9 L219.2,97.7 L220.1,98.1 L221.1,93.1 L222.1,88.8 L223.1,92.2 L224.1,96.5 L225.1,98.1 L226.0,99.3 L227.0,94.8 L228.0,96.6 L229.0,96.9 L230.0,95.4 L231.0,97.5 L232.0,97.7 L232.9,99.8 L233.9,96.7 L234.9,93.1 L235.9,102.2 L236.9,102.2 L237.9,103.2 L238.8,98.3 L239.8,102.4 L240.8,104.1 L241.8,104.1 L242.8,106.5 L243.8,102.1 L244.7,99.5 L245.7,99.0 L246.7,96.0 L247.7,97.8 L248.7,102.3 L249.7,102.8 L250.6,103.0 L251.6,100.5 L252.6,98.7 L253.6,97.8 L254.6,100.0 L255.6,102.5 L256.5,101.4 L257.5,96.4 L258.5,93.3 L259.5,91.3 L260.5,92.3 L261.5,93.2 L262.5,95.8 L263.4,95.5 L264.4,90.8 L265.4,90.5 L266.4,91.7 L267.4,91.4 L268.4,86.4 L269.3,88.2 L270.3,91.7 L271.3,98.1 L272.3,99.5 L273.3,100.2 L274.3,98.7 L275.2,98.0 L276.2,98.4 L277.2,91.9 L278.2,93.9 L279.2,92.0 L280.2,90.6 L281.1,84.1 L282.1,81.6 L283.1,74.8 L284.1,79.6 L285.1,74.2 L286.1,69.2 L287.0,70.3 L288.0,63.9 L289.0,67.5 L290.0,62.7"/>
+</svg>
+</figure>
+<figure class="sm">
+<figcaption><b>Harley-Davidson</b><span>$116,115 · −4.1% a year</span></figcaption>
+<svg viewBox="0 0 300 150" role="img" aria-label="Harley-Davidson: monthly value from January 2006 to September 2026, ending at $116,115 against $174,300 deposited.">
+<line class="g" x1="46" x2="290" y1="128.0" y2="128.0"/><text class="ax" x="40" y="132.0" text-anchor="end">$0</text><line class="g" x1="46" x2="290" y1="99.5" y2="99.5"/><text class="ax" x="40" y="103.5" text-anchor="end">$50k</text><line class="g" x1="46" x2="290" y1="71.0" y2="71.0"/><text class="ax" x="40" y="75.0" text-anchor="end">$100k</text><line class="g" x1="46" x2="290" y1="42.5" y2="42.5"/><text class="ax" x="40" y="46.5" text-anchor="end">$150k</text><line class="g" x1="46" x2="290" y1="14.0" y2="14.0"/><text class="ax" x="40" y="18.0" text-anchor="end">$200k</text><text class="ax" x="46.0" y="144" text-anchor="start">2006</text><text class="ax" x="164.1" y="144" text-anchor="middle">2016</text><text class="ax" x="282.1" y="144" text-anchor="end">2026</text>
+<path class="dep" d="M46.0,127.6 L290.0,28.6"/>
+<path class="val" d="M46.0,127.6 L47.0,127.2 L48.0,126.8 L49.0,126.4 L49.9,126.1 L50.9,125.4 L51.9,124.9 L52.9,124.4 L53.9,123.8 L54.9,122.9 L55.8,122.1 L56.8,122.0 L57.8,121.8 L58.8,121.6 L59.8,122.0 L60.8,121.1 L61.7,120.9 L62.7,120.7 L63.7,120.6 L64.7,120.7 L65.7,121.4 L66.7,120.2 L67.6,120.3 L68.6,120.1 L69.6,120.8 L70.6,121.1 L71.6,120.6 L72.6,120.1 L73.5,118.9 L74.5,119.7 L75.5,119.0 L76.5,118.1 L77.5,118.3 L78.5,121.4 L79.5,123.1 L80.4,122.7 L81.4,123.9 L82.4,124.3 L83.4,122.5 L84.4,118.2 L85.4,120.2 L86.3,120.2 L87.3,116.5 L88.3,115.4 L89.3,115.6 L90.3,114.1 L91.3,111.2 L92.2,113.1 L93.2,114.2 L94.2,112.7 L95.2,110.1 L96.2,105.9 L97.2,108.0 L98.1,112.9 L99.1,109.1 L100.1,110.7 L101.1,107.4 L102.1,105.3 L103.1,104.5 L104.0,101.5 L105.0,97.2 L106.0,95.9 L107.0,94.2 L108.0,98.0 L109.0,97.7 L110.0,94.1 L110.9,91.7 L111.9,95.3 L112.9,98.6 L113.9,94.2 L114.9,95.7 L115.9,93.4 L116.8,88.2 L117.8,85.7 L118.8,83.0 L119.8,79.6 L120.8,83.1 L121.8,85.0 L122.7,86.9 L123.7,87.7 L124.7,86.9 L125.7,82.2 L126.7,81.7 L127.7,79.4 L128.6,75.4 L129.6,74.8 L130.6,73.7 L131.6,71.9 L132.6,71.6 L133.6,70.9 L134.5,68.5 L135.5,64.7 L136.5,59.8 L137.5,59.6 L138.5,56.0 L139.5,53.2 L140.5,61.0 L141.4,55.8 L142.4,54.8 L143.4,46.3 L144.4,48.9 L145.4,50.1 L146.4,58.7 L147.3,56.3 L148.3,62.0 L149.3,53.1 L150.3,48.1 L151.3,52.0 L152.3,56.5 L153.2,53.9 L154.2,56.9 L155.2,61.8 L156.2,64.6 L157.2,60.8 L158.2,58.1 L159.1,60.4 L160.1,61.4 L161.1,67.6 L162.1,67.9 L163.1,71.8 L164.1,78.2 L165.0,73.8 L166.0,63.1 L167.0,67.1 L168.0,68.6 L169.0,69.6 L170.0,59.4 L171.0,59.2 L171.9,59.0 L172.9,52.7 L173.9,47.2 L174.9,50.2 L175.9,51.5 L176.9,52.0 L177.8,46.1 L178.8,50.7 L179.8,55.5 L180.8,53.7 L181.8,60.7 L182.8,62.6 L183.7,60.5 L184.7,61.4 L185.7,56.9 L186.7,55.6 L187.7,58.6 L188.7,62.7 L189.6,65.9 L190.6,68.0 L191.6,67.7 L192.6,65.8 L193.6,64.2 L194.6,64.2 L195.5,59.8 L196.5,70.1 L197.5,63.5 L198.5,75.7 L199.5,71.0 L200.5,70.2 L201.5,72.1 L202.4,69.3 L203.4,76.0 L204.4,70.6 L205.4,70.3 L206.4,76.2 L207.4,69.1 L208.3,63.9 L209.3,67.7 L210.3,65.9 L211.3,71.9 L212.3,76.5 L213.3,95.7 L214.2,90.3 L215.2,90.7 L216.2,86.1 L217.2,81.6 L218.2,78.2 L219.2,83.6 L220.1,67.9 L221.1,53.9 L222.1,60.2 L223.1,53.5 L224.1,61.3 L225.1,52.6 L226.0,36.6 L227.0,36.0 L228.0,40.6 L229.0,52.1 L230.0,51.9 L231.0,57.1 L232.0,57.0 L232.9,56.3 L233.9,53.9 L234.9,59.6 L235.9,45.9 L236.9,49.2 L237.9,54.8 L238.8,56.9 L239.8,63.7 L240.8,50.7 L241.8,48.7 L242.8,56.0 L243.8,38.7 L244.7,29.7 L245.7,40.9 L246.7,31.2 L247.7,27.6 L248.7,47.5 L249.7,48.9 L250.6,61.4 L251.6,52.1 L252.6,44.4 L253.6,54.6 L254.6,55.7 L255.6,68.9 L256.5,61.6 L257.5,45.9 L258.5,55.4 L259.5,46.4 L260.5,29.1 L261.5,49.9 L262.5,46.1 L263.4,51.1 L264.4,41.6 L265.4,41.3 L266.4,38.4 L267.4,53.3 L268.4,49.0 L269.3,56.8 L270.3,63.7 L271.3,66.4 L272.3,67.2 L273.3,73.7 L274.3,68.9 L275.2,70.0 L276.2,67.9 L277.2,55.5 L278.2,58.2 L279.2,60.1 L280.2,66.0 L281.1,75.8 L282.1,77.2 L283.1,81.4 L284.1,75.2 L285.1,65.2 L286.1,64.0 L287.0,62.9 L288.0,62.3 L289.0,53.6 L290.0,61.8"/>
+</svg>
+</figure>
+<figure class="sm">
+<figcaption><b>APC, then Emerson</b><span>$460,232 · 8.5% a year</span></figcaption>
+<svg viewBox="0 0 300 150" role="img" aria-label="APC, then Emerson: monthly value from January 2006 to September 2026, ending at $460,232 against $174,300 deposited.">
+<line class="g" x1="46" x2="290" y1="128.0" y2="128.0"/><text class="ax" x="40" y="132.0" text-anchor="end">$0</text><line class="g" x1="46" x2="290" y1="105.2" y2="105.2"/><text class="ax" x="40" y="109.2" text-anchor="end">$100k</text><line class="g" x1="46" x2="290" y1="82.4" y2="82.4"/><text class="ax" x="40" y="86.4" text-anchor="end">$200k</text><line class="g" x1="46" x2="290" y1="59.6" y2="59.6"/><text class="ax" x="40" y="63.6" text-anchor="end">$300k</text><line class="g" x1="46" x2="290" y1="36.8" y2="36.8"/><text class="ax" x="40" y="40.8" text-anchor="end">$400k</text><line class="g" x1="46" x2="290" y1="14.0" y2="14.0"/><text class="ax" x="40" y="18.0" text-anchor="end">$500k</text><text class="ax" x="46.0" y="144" text-anchor="start">2006</text><text class="ax" x="164.1" y="144" text-anchor="middle">2016</text><text class="ax" x="282.1" y="144" text-anchor="end">2026</text>
+<path class="dep" d="M46.0,127.8 L290.0,88.3"/>
+<path class="val" d="M46.0,127.8 L47.0,127.7 L48.0,127.5 L49.0,127.4 L49.9,127.3 L50.9,127.1 L51.9,127.1 L52.9,126.9 L53.9,126.4 L54.9,125.6 L55.8,125.5 L56.8,125.3 L57.8,125.1 L58.8,124.9 L59.8,124.8 L60.8,124.3 L61.7,124.0 L62.7,124.0 L63.7,123.8 L64.7,123.5 L65.7,122.9 L66.7,122.9 L67.6,122.2 L68.6,122.1 L69.6,122.6 L70.6,122.4 L71.6,122.2 L72.6,121.9 L73.5,121.1 L74.5,122.0 L75.5,121.9 L76.5,122.0 L77.5,122.6 L78.5,123.5 L79.5,122.9 L80.4,122.6 L81.4,123.1 L82.4,123.8 L83.4,123.4 L84.4,122.3 L85.4,122.5 L86.3,122.3 L87.3,121.4 L88.3,121.2 L89.3,120.4 L90.3,120.7 L91.3,119.8 L92.2,119.4 L93.2,119.4 L94.2,118.1 L95.2,117.3 L96.2,116.7 L97.2,117.8 L98.1,118.3 L99.1,116.8 L100.1,117.3 L101.1,115.7 L102.1,115.1 L103.1,114.9 L104.0,114.2 L105.0,113.6 L106.0,113.3 L107.0,113.4 L108.0,112.7 L109.0,114.1 L110.0,113.5 L110.9,115.2 L111.9,115.7 L112.9,117.0 L113.9,114.9 L114.9,113.6 L115.9,115.1 L116.8,113.6 L117.8,113.7 L118.8,113.0 L119.8,112.7 L120.8,114.3 L121.8,114.2 L122.7,113.6 L123.7,112.6 L124.7,113.2 L125.7,113.0 L126.7,112.2 L127.7,111.2 L128.6,109.7 L129.6,109.7 L130.6,109.8 L131.6,109.8 L132.6,109.0 L133.6,109.8 L134.5,107.3 L135.5,107.5 L136.5,105.9 L137.5,104.9 L138.5,104.8 L139.5,103.5 L140.5,104.8 L141.4,104.9 L142.4,104.2 L143.4,103.5 L144.4,103.9 L145.4,103.9 L146.4,104.7 L147.3,104.4 L148.3,104.8 L149.3,104.1 L150.3,104.0 L151.3,104.6 L152.3,106.3 L153.2,105.8 L154.2,106.1 L155.2,105.1 L156.2,104.3 L157.2,106.1 L158.2,107.4 L159.1,108.9 L160.1,110.1 L161.1,108.7 L162.1,107.4 L163.1,108.2 L164.1,108.8 L165.0,107.4 L166.0,104.9 L167.0,104.6 L168.0,105.6 L169.0,105.4 L170.0,103.6 L171.0,104.8 L171.9,103.9 L172.9,105.4 L173.9,102.7 L174.9,102.8 L175.9,101.4 L176.9,100.5 L177.8,100.5 L178.8,100.1 L179.8,100.5 L180.8,100.1 L181.8,100.0 L182.8,100.1 L183.7,98.1 L184.7,97.2 L185.7,96.8 L186.7,94.3 L187.7,92.9 L188.7,93.4 L189.6,94.5 L190.6,95.3 L191.6,93.0 L192.6,93.7 L193.6,91.9 L194.6,89.5 L195.5,89.4 L196.5,93.7 L197.5,93.7 L198.5,97.5 L199.5,94.4 L200.5,92.9 L201.5,92.6 L202.4,91.1 L203.4,96.6 L204.4,93.0 L205.4,93.8 L206.4,96.4 L207.4,92.4 L208.3,90.5 L209.3,88.3 L210.3,86.9 L211.3,89.2 L212.3,93.2 L213.3,102.0 L214.2,96.7 L215.2,94.3 L216.2,93.6 L217.2,93.4 L218.2,89.1 L219.2,91.1 L220.1,91.4 L221.1,84.4 L222.1,82.2 L223.1,82.7 L224.1,78.8 L225.1,76.1 L226.0,75.8 L227.0,72.6 L228.0,72.2 L229.0,69.3 L230.0,66.4 L231.0,72.9 L232.0,71.1 L232.9,76.3 L233.9,73.1 L234.9,73.6 L235.9,72.8 L236.9,69.6 L237.9,74.2 L238.8,74.9 L239.8,80.2 L240.8,73.7 L241.8,78.6 L242.8,83.6 L243.8,75.3 L244.7,69.5 L245.7,69.2 L246.7,72.6 L247.7,77.1 L248.7,74.2 L249.7,76.4 L250.6,79.8 L251.6,71.7 L252.6,70.9 L253.6,66.4 L254.6,67.3 L255.6,72.0 L256.5,71.8 L257.5,66.4 L258.5,69.7 L259.5,60.0 L260.5,55.6 L261.5,59.1 L262.5,56.1 L263.4,57.2 L264.4,52.6 L265.4,60.0 L266.4,57.2 L267.4,57.8 L268.4,41.8 L269.3,47.3 L270.3,43.2 L271.3,48.5 L272.3,56.2 L273.3,59.0 L274.3,49.4 L275.2,40.1 L276.2,31.9 L277.2,40.7 L278.2,41.0 L279.2,35.3 L280.2,39.3 L281.1,39.5 L282.1,29.9 L283.1,27.2 L284.1,40.2 L285.1,33.8 L286.1,31.3 L287.0,31.6 L288.0,27.0 L289.0,25.0 L290.0,23.1"/>
+</svg>
+</figure>
+<figure class="sm">
+<figcaption><b>Lexmark, then HP Inc.</b><span>$335,520 · 5.9% a year</span></figcaption>
+<svg viewBox="0 0 300 150" role="img" aria-label="Lexmark, then HP Inc.: monthly value from January 2006 to September 2026, ending at $335,520 against $174,300 deposited.">
+<line class="g" x1="46" x2="290" y1="128.0" y2="128.0"/><text class="ax" x="40" y="132.0" text-anchor="end">$0</text><line class="g" x1="46" x2="290" y1="99.5" y2="99.5"/><text class="ax" x="40" y="103.5" text-anchor="end">$100k</text><line class="g" x1="46" x2="290" y1="71.0" y2="71.0"/><text class="ax" x="40" y="75.0" text-anchor="end">$200k</text><line class="g" x1="46" x2="290" y1="42.5" y2="42.5"/><text class="ax" x="40" y="46.5" text-anchor="end">$300k</text><line class="g" x1="46" x2="290" y1="14.0" y2="14.0"/><text class="ax" x="40" y="18.0" text-anchor="end">$400k</text><text class="ax" x="46.0" y="144" text-anchor="start">2006</text><text class="ax" x="164.1" y="144" text-anchor="middle">2016</text><text class="ax" x="282.1" y="144" text-anchor="end">2026</text>
+<path class="dep" d="M46.0,127.8 L290.0,78.3"/>
+<path class="val" d="M46.0,127.8 L47.0,127.6 L48.0,127.4 L49.0,127.2 L49.9,126.8 L50.9,126.6 L51.9,126.5 L52.9,126.2 L53.9,126.0 L54.9,125.5 L55.8,125.1 L56.8,124.7 L57.8,125.0 L58.8,124.9 L59.8,124.8 L60.8,124.9 L61.7,124.8 L62.7,124.8 L63.7,125.3 L64.7,125.2 L65.7,124.7 L66.7,124.5 L67.6,124.9 L68.6,124.7 L69.6,124.4 L70.6,124.5 L71.6,124.6 L72.6,124.3 L73.5,123.4 L74.5,123.7 L75.5,123.2 L76.5,122.9 L77.5,123.2 L78.5,124.0 L79.5,123.8 L80.4,123.5 L81.4,123.8 L82.4,124.8 L83.4,124.7 L84.4,123.9 L85.4,124.4 L86.3,124.4 L87.3,124.5 L88.3,123.2 L89.3,122.3 L90.3,121.0 L91.3,120.9 L92.2,120.4 L93.2,120.3 L94.2,117.7 L95.2,116.7 L96.2,116.2 L97.2,115.9 L98.1,117.1 L99.1,115.7 L100.1,116.1 L101.1,112.6 L102.1,114.7 L103.1,115.1 L104.0,115.5 L105.0,115.3 L106.0,114.1 L107.0,114.1 L108.0,115.7 L109.0,116.4 L110.0,116.4 L110.9,114.5 L111.9,115.0 L112.9,116.8 L113.9,114.6 L114.9,113.7 L115.9,113.6 L116.8,112.6 L117.8,111.6 L118.8,113.0 L119.8,114.2 L120.8,116.4 L121.8,115.5 L122.7,119.6 L123.7,117.3 L124.7,116.9 L125.7,117.2 L126.7,115.4 L127.7,115.8 L128.6,115.1 L129.6,116.0 L130.6,113.4 L131.6,111.0 L132.6,110.7 L133.6,110.5 L134.5,106.3 L135.5,108.0 L136.5,108.5 L137.5,106.8 L138.5,106.7 L139.5,106.4 L140.5,104.0 L141.4,101.9 L142.4,99.1 L143.4,101.0 L144.4,100.4 L145.4,97.3 L146.4,97.2 L147.3,95.4 L148.3,100.4 L149.3,99.8 L150.3,99.8 L151.3,100.6 L152.3,101.3 L153.2,99.3 L154.2,99.3 L155.2,97.7 L156.2,96.4 L157.2,97.4 L158.2,104.3 L159.1,107.0 L160.1,107.4 L161.1,104.7 L162.1,103.2 L163.1,104.4 L164.1,107.3 L165.0,105.0 L166.0,103.0 L167.0,98.9 L168.0,99.3 L169.0,99.2 L170.0,99.8 L171.0,100.3 L171.9,96.8 L172.9,96.8 L173.9,96.0 L174.9,97.0 L175.9,96.3 L176.9,91.2 L177.8,89.9 L178.8,87.7 L179.8,87.6 L180.8,90.2 L181.8,86.5 L182.8,86.3 L183.7,84.2 L184.7,80.5 L185.7,80.5 L186.7,81.3 L187.7,76.0 L188.7,75.6 L189.6,78.7 L190.6,79.5 L191.6,78.0 L192.6,76.3 L193.6,75.3 L194.6,71.5 L195.5,68.7 L196.5,72.2 L197.5,74.7 L198.5,80.4 L199.5,76.5 L200.5,81.7 L201.5,82.2 L202.4,80.8 L203.4,83.6 L204.4,78.4 L205.4,77.6 L206.4,84.0 L207.4,82.3 L208.3,85.9 L209.3,79.1 L210.3,77.7 L211.3,75.6 L212.3,76.7 L213.3,85.0 L214.2,89.4 L215.2,90.1 L216.2,84.1 L217.2,83.6 L218.2,78.4 L219.2,79.6 L220.1,82.0 L221.1,71.6 L222.1,64.6 L223.1,65.0 L224.1,52.8 L225.1,45.4 L226.0,39.0 L227.0,51.6 L228.0,48.9 L229.0,52.1 L230.0,49.6 L231.0,55.7 L232.0,47.7 L232.9,34.3 L233.9,27.8 L234.9,30.1 L235.9,36.2 L236.9,30.8 L237.9,29.7 L238.8,23.6 L239.8,39.7 L240.8,37.9 L241.8,50.3 L242.8,60.4 L243.8,52.9 L244.7,46.1 L245.7,54.5 L246.7,48.1 L247.7,46.9 L248.7,47.1 L249.7,46.0 L250.6,47.6 L251.6,42.8 L252.6,36.7 L253.6,45.2 L254.6,56.2 L255.6,54.2 L256.5,45.6 L257.5,43.3 L258.5,47.0 L259.5,47.8 L260.5,42.3 L261.5,48.1 L262.5,24.0 L263.4,28.0 L264.4,24.7 L265.4,24.3 L266.4,25.0 L267.4,25.8 L268.4,25.8 L269.3,33.7 L270.3,33.9 L271.3,38.4 L272.3,47.5 L273.3,53.4 L274.3,55.2 L275.2,56.3 L276.2,55.1 L277.2,43.9 L278.2,47.5 L279.2,46.0 L280.2,55.5 L281.1,61.7 L282.1,69.9 L283.1,71.1 L284.1,70.2 L285.1,65.0 L286.1,46.1 L287.0,61.4 L288.0,45.0 L289.0,36.4 L290.0,32.4"/>
+</svg>
+</figure>
+<figure class="sm">
+<figcaption><b>Microsoft</b><span>$1,784,337 · 19.2% a year</span></figcaption>
+<svg viewBox="0 0 300 150" role="img" aria-label="Microsoft: monthly value from January 2006 to September 2026, ending at $1,784,337 against $174,300 deposited.">
+<line class="g" x1="46" x2="290" y1="128.0" y2="128.0"/><text class="ax" x="40" y="132.0" text-anchor="end">$0</text><line class="g" x1="46" x2="290" y1="99.5" y2="99.5"/><text class="ax" x="40" y="103.5" text-anchor="end">$500k</text><line class="g" x1="46" x2="290" y1="71.0" y2="71.0"/><text class="ax" x="40" y="75.0" text-anchor="end">$1M</text><line class="g" x1="46" x2="290" y1="42.5" y2="42.5"/><text class="ax" x="40" y="46.5" text-anchor="end">$1.5M</text><line class="g" x1="46" x2="290" y1="14.0" y2="14.0"/><text class="ax" x="40" y="18.0" text-anchor="end">$2M</text><text class="ax" x="46.0" y="144" text-anchor="start">2006</text><text class="ax" x="164.1" y="144" text-anchor="middle">2016</text><text class="ax" x="282.1" y="144" text-anchor="end">2026</text>
+<path class="dep" d="M46.0,128.0 L290.0,118.1"/>
+<path class="val" d="M46.0,128.0 L47.0,127.9 L48.0,127.9 L49.0,127.9 L49.9,127.8 L50.9,127.8 L51.9,127.7 L52.9,127.7 L53.9,127.6 L54.9,127.6 L55.8,127.5 L56.8,127.5 L57.8,127.4 L58.8,127.4 L59.8,127.4 L60.8,127.3 L61.7,127.2 L62.7,127.2 L63.7,127.2 L64.7,127.2 L65.7,127.1 L66.7,126.8 L67.6,126.9 L68.6,126.8 L69.6,126.8 L70.6,127.0 L71.6,126.9 L72.6,126.9 L73.5,126.8 L74.5,126.8 L75.5,126.9 L76.5,126.8 L77.5,126.8 L78.5,126.9 L79.5,127.0 L80.4,127.0 L81.4,127.1 L82.4,127.1 L83.4,126.9 L84.4,126.8 L85.4,126.7 L86.3,126.5 L87.3,126.4 L88.3,126.3 L89.3,126.2 L90.3,126.0 L91.3,125.9 L92.2,125.7 L93.2,125.9 L94.2,125.8 L95.2,125.7 L96.2,125.6 L97.2,125.9 L98.1,126.1 L99.1,125.8 L100.1,126.0 L101.1,125.9 L102.1,125.6 L103.1,125.7 L104.0,125.4 L105.0,125.4 L106.0,125.5 L107.0,125.6 L108.0,125.5 L109.0,125.5 L110.0,125.4 L110.9,125.2 L111.9,125.2 L112.9,125.4 L113.9,125.1 L114.9,125.2 L115.9,125.1 L116.8,124.7 L117.8,124.4 L118.8,124.3 L119.8,124.3 L120.8,124.6 L121.8,124.4 L122.7,124.5 L123.7,124.3 L124.7,124.4 L125.7,124.5 L126.7,124.7 L127.7,124.6 L128.6,124.5 L129.6,124.4 L130.6,124.3 L131.6,123.6 L132.6,123.3 L133.6,123.4 L134.5,123.7 L135.5,123.4 L136.5,123.4 L137.5,123.1 L138.5,122.6 L139.5,122.7 L140.5,122.6 L141.4,122.5 L142.4,122.1 L143.4,122.1 L144.4,122.0 L145.4,121.8 L146.4,121.6 L147.3,121.2 L148.3,121.0 L149.3,120.9 L150.3,120.7 L151.3,120.9 L152.3,121.8 L153.2,121.2 L154.2,121.7 L155.2,120.4 L156.2,120.6 L157.2,121.0 L158.2,120.6 L159.1,121.0 L160.1,120.9 L161.1,119.5 L162.1,119.2 L163.1,118.9 L164.1,119.0 L165.0,119.6 L166.0,118.8 L167.0,119.7 L168.0,119.1 L169.0,119.4 L170.0,118.4 L171.0,118.3 L171.9,118.2 L172.9,117.8 L173.9,117.7 L174.9,117.3 L175.9,116.8 L176.9,116.9 L177.8,116.5 L178.8,116.0 L179.8,115.8 L180.8,115.9 L181.8,115.2 L182.8,114.8 L183.7,114.8 L184.7,113.2 L185.7,113.0 L186.7,112.7 L187.7,111.0 L188.7,111.1 L189.6,111.5 L190.6,111.1 L191.6,110.1 L192.6,110.1 L193.6,108.7 L194.6,107.5 L195.5,107.1 L196.5,108.5 L197.5,107.7 L198.5,109.3 L199.5,108.8 L200.5,107.3 L201.5,106.2 L202.4,103.8 L203.4,105.1 L204.4,103.1 L205.4,102.6 L206.4,102.3 L207.4,102.0 L208.3,101.2 L209.3,99.6 L210.3,98.4 L211.3,96.0 L212.3,97.5 L213.3,98.3 L214.2,94.2 L215.2,93.4 L216.2,89.5 L217.2,89.2 L218.2,85.3 L219.2,88.1 L220.1,89.6 L221.1,87.3 L222.1,85.7 L223.1,83.9 L224.1,83.7 L225.1,83.1 L226.0,79.9 L227.0,80.3 L228.0,76.2 L229.0,73.5 L230.0,70.2 L231.0,74.0 L232.0,64.4 L232.9,64.6 L233.9,63.5 L234.9,68.3 L235.9,70.6 L236.9,68.7 L237.9,74.6 L238.8,75.6 L239.8,78.5 L240.8,73.9 L241.8,77.5 L242.8,83.0 L243.8,83.1 L244.7,78.6 L245.7,81.6 L246.7,80.0 L247.7,79.6 L248.7,72.0 L249.7,68.3 L250.6,64.2 L251.6,61.7 L252.6,62.6 L253.6,64.2 L254.6,66.5 L255.6,62.1 L256.5,54.1 L257.5,54.6 L258.5,50.3 L259.5,47.2 L260.5,45.7 L261.5,51.8 L262.5,46.7 L263.4,40.5 L264.4,46.0 L265.4,46.2 L266.4,43.6 L267.4,48.3 L268.4,44.9 L269.3,45.2 L270.3,46.4 L271.3,50.0 L272.3,54.2 L273.3,50.2 L274.3,37.4 L275.2,30.0 L276.2,22.9 L277.2,28.1 L278.2,25.8 L279.2,25.8 L280.2,30.9 L281.1,32.5 L282.1,43.0 L283.1,50.4 L284.1,54.8 L285.1,47.3 L286.1,38.9 L287.0,54.1 L288.0,35.9 L289.0,27.4 L290.0,26.3"/>
+</svg>
+</figure>
+<figure class="sm">
+<figcaption><b>Costco</b><span>$1,303,682 · 16.8% a year</span></figcaption>
+<svg viewBox="0 0 300 150" role="img" aria-label="Costco: monthly value from January 2006 to September 2026, ending at $1,303,682 against $174,300 deposited.">
+<line class="g" x1="46" x2="290" y1="128.0" y2="128.0"/><text class="ax" x="40" y="132.0" text-anchor="end">$0</text><line class="g" x1="46" x2="290" y1="90.0" y2="90.0"/><text class="ax" x="40" y="94.0" text-anchor="end">$500k</text><line class="g" x1="46" x2="290" y1="52.0" y2="52.0"/><text class="ax" x="40" y="56.0" text-anchor="end">$1M</text><line class="g" x1="46" x2="290" y1="14.0" y2="14.0"/><text class="ax" x="40" y="18.0" text-anchor="end">$1.5M</text><text class="ax" x="46.0" y="144" text-anchor="start">2006</text><text class="ax" x="164.1" y="144" text-anchor="middle">2016</text><text class="ax" x="282.1" y="144" text-anchor="end">2026</text>
+<path class="dep" d="M46.0,127.9 L290.0,114.8"/>
+<path class="val" d="M46.0,127.9 L47.0,127.9 L48.0,127.8 L49.0,127.8 L49.9,127.7 L50.9,127.7 L51.9,127.6 L52.9,127.6 L53.9,127.5 L54.9,127.5 L55.8,127.4 L56.8,127.4 L57.8,127.3 L58.8,127.2 L59.8,127.2 L60.8,127.1 L61.7,127.0 L62.7,126.9 L63.7,126.9 L64.7,126.8 L65.7,126.7 L66.7,126.5 L67.6,126.5 L68.6,126.4 L69.6,126.4 L70.6,126.5 L71.6,126.3 L72.6,126.1 L73.5,126.1 L74.5,126.0 L75.5,126.2 L76.5,126.0 L77.5,126.0 L78.5,126.2 L79.5,126.3 L80.4,126.3 L81.4,126.5 L82.4,126.5 L83.4,126.3 L84.4,126.2 L85.4,126.1 L86.3,126.2 L87.3,126.0 L88.3,125.8 L89.3,125.6 L90.3,125.5 L91.3,125.3 L92.2,125.3 L93.2,125.3 L94.2,125.1 L95.2,125.1 L96.2,125.1 L97.2,125.1 L98.1,125.2 L99.1,125.0 L100.1,125.0 L101.1,124.5 L102.1,124.5 L103.1,124.2 L104.0,123.9 L105.0,123.9 L106.0,123.6 L107.0,123.7 L108.0,123.2 L109.0,123.0 L110.0,123.1 L110.9,123.2 L111.9,123.1 L112.9,122.8 L113.9,122.7 L114.9,122.5 L115.9,122.6 L116.8,122.6 L117.8,122.3 L118.8,121.9 L119.8,122.1 L120.8,122.1 L121.8,121.5 L122.7,121.4 L123.7,121.2 L124.7,121.0 L125.7,121.0 L126.7,120.6 L127.7,120.9 L128.6,120.6 L129.6,120.6 L130.6,120.2 L131.6,120.0 L132.6,119.9 L133.6,119.7 L134.5,119.2 L135.5,119.5 L136.5,119.2 L137.5,119.0 L138.5,118.3 L139.5,118.8 L140.5,119.2 L141.4,118.8 L142.4,119.2 L143.4,118.8 L144.4,118.7 L145.4,118.7 L146.4,118.5 L147.3,118.2 L148.3,117.8 L149.3,117.0 L150.3,116.3 L151.3,116.2 L152.3,116.1 L153.2,115.7 L154.2,115.3 L155.2,115.9 L156.2,115.9 L157.2,116.5 L158.2,115.6 L159.1,116.0 L160.1,115.5 L161.1,114.3 L162.1,114.0 L163.1,113.9 L164.1,114.8 L165.0,114.8 L166.0,114.1 L167.0,114.9 L168.0,114.8 L169.0,114.0 L170.0,113.0 L171.0,113.4 L171.9,114.2 L172.9,114.6 L173.9,114.3 L174.9,113.4 L175.9,113.0 L176.9,111.7 L177.8,112.5 L178.8,111.5 L179.8,111.2 L180.8,113.1 L181.8,113.2 L182.8,113.3 L183.7,112.5 L184.7,112.8 L185.7,110.5 L186.7,110.3 L187.7,109.4 L188.7,109.7 L189.6,109.9 L190.6,109.0 L191.6,108.8 L192.6,107.8 L193.6,106.8 L194.6,105.3 L195.5,105.1 L196.5,105.6 L197.5,105.3 L198.5,108.0 L199.5,106.8 L200.5,106.4 L201.5,104.0 L202.4,103.6 L203.4,104.2 L204.4,101.6 L205.4,100.5 L206.4,98.5 L207.4,99.1 L208.3,98.1 L209.3,97.8 L210.3,98.4 L211.3,97.1 L212.3,99.5 L213.3,99.1 L214.2,97.2 L215.2,96.6 L216.2,97.1 L217.2,94.8 L218.2,92.5 L219.2,91.7 L220.1,91.3 L221.1,87.8 L222.1,89.3 L223.1,91.7 L224.1,93.9 L225.1,91.6 L226.0,89.5 L227.0,88.8 L228.0,87.0 L229.0,83.4 L230.0,80.6 L231.0,81.2 L232.0,76.8 L232.9,71.7 L233.9,68.7 L234.9,75.2 L235.9,73.7 L236.9,67.7 L237.9,72.3 L238.8,79.1 L239.8,77.7 L240.8,71.1 L241.8,73.1 L242.8,78.3 L243.8,75.1 L244.7,71.1 L245.7,79.8 L246.7,73.9 L247.7,76.7 L248.7,75.3 L249.7,74.6 L250.6,73.7 L251.6,70.8 L252.6,68.3 L253.6,69.5 L254.6,67.8 L255.6,69.1 L256.5,64.7 L257.5,57.5 L258.5,53.7 L259.5,48.4 L260.5,49.5 L261.5,50.5 L262.5,41.1 L263.4,36.8 L264.4,39.7 L265.4,32.1 L266.4,32.7 L267.4,34.0 L268.4,23.4 L269.3,29.3 L270.3,22.4 L271.3,15.0 L272.3,26.0 L273.3,20.7 L274.3,15.7 L275.2,21.1 L276.2,26.5 L277.2,26.0 L278.2,27.9 L279.2,29.4 L280.2,29.1 L281.1,34.6 L282.1,26.1 L283.1,18.4 L284.1,19.9 L285.1,17.9 L286.1,24.1 L287.0,26.3 L288.0,24.5 L289.0,25.3 L290.0,28.9"/>
+</svg>
+</figure>
+<figure class="sm">
+<figcaption><b>S&amp;P 500 index fund</b><span>$668,633 · 11.6% a year</span></figcaption>
+<svg viewBox="0 0 300 150" role="img" aria-label="S&amp;P 500 index fund: monthly value from January 2006 to September 2026, ending at $668,633 against $174,300 deposited.">
+<line class="g" x1="46" x2="290" y1="128.0" y2="128.0"/><text class="ax" x="40" y="132.0" text-anchor="end">$0</text><line class="g" x1="46" x2="290" y1="99.5" y2="99.5"/><text class="ax" x="40" y="103.5" text-anchor="end">$200k</text><line class="g" x1="46" x2="290" y1="71.0" y2="71.0"/><text class="ax" x="40" y="75.0" text-anchor="end">$400k</text><line class="g" x1="46" x2="290" y1="42.5" y2="42.5"/><text class="ax" x="40" y="46.5" text-anchor="end">$600k</text><line class="g" x1="46" x2="290" y1="14.0" y2="14.0"/><text class="ax" x="40" y="18.0" text-anchor="end">$800k</text><text class="ax" x="46.0" y="144" text-anchor="start">2006</text><text class="ax" x="164.1" y="144" text-anchor="middle">2016</text><text class="ax" x="282.1" y="144" text-anchor="end">2026</text>
+<path class="dep" d="M46.0,127.9 L290.0,103.2"/>
+<path class="val" d="M46.0,127.9 L47.0,127.8 L48.0,127.7 L49.0,127.6 L49.9,127.5 L50.9,127.4 L51.9,127.3 L52.9,127.2 L53.9,127.1 L54.9,126.9 L55.8,126.8 L56.8,126.7 L57.8,126.6 L58.8,126.5 L59.8,126.4 L60.8,126.2 L61.7,126.1 L62.7,126.0 L63.7,126.0 L64.7,125.8 L65.7,125.6 L66.7,125.5 L67.6,125.5 L68.6,125.5 L69.6,125.5 L70.6,125.5 L71.6,125.4 L72.6,125.2 L73.5,125.1 L74.5,125.2 L75.5,125.1 L76.5,125.0 L77.5,125.2 L78.5,125.6 L79.5,125.6 L80.4,125.6 L81.4,125.7 L82.4,125.9 L83.4,125.6 L84.4,125.2 L85.4,125.0 L86.3,124.8 L87.3,124.5 L88.3,124.3 L89.3,124.0 L90.3,124.0 L91.3,123.7 L92.2,123.5 L93.2,123.6 L94.2,123.4 L95.2,123.0 L96.2,122.8 L97.2,123.1 L98.1,123.3 L99.1,122.9 L100.1,123.0 L101.1,122.4 L102.1,122.1 L103.1,122.0 L104.0,121.6 L105.0,121.4 L106.0,121.1 L107.0,121.0 L108.0,120.7 L109.0,120.6 L110.0,120.7 L110.9,120.7 L111.9,121.0 L112.9,121.4 L113.9,120.6 L114.9,120.5 L115.9,120.5 L116.8,120.0 L117.8,119.6 L118.8,119.2 L119.8,119.2 L120.8,119.6 L121.8,119.4 L122.7,118.9 L123.7,118.6 L124.7,118.3 L125.7,118.4 L126.7,118.2 L127.7,118.2 L128.6,117.6 L129.6,117.4 L130.6,116.9 L131.6,116.6 L132.6,116.2 L133.6,116.3 L134.5,115.6 L135.5,115.8 L136.5,115.3 L137.5,114.7 L138.5,114.1 L139.5,113.9 L140.5,114.3 L141.4,113.6 L142.4,113.4 L143.4,113.2 L144.4,112.7 L145.4,112.3 L146.4,112.4 L147.3,111.7 L148.3,111.8 L149.3,111.3 L150.3,110.8 L151.3,111.0 L152.3,111.5 L153.2,110.4 L154.2,110.6 L155.2,110.3 L156.2,110.0 L157.2,110.2 L158.2,109.8 L159.1,110.8 L160.1,111.1 L161.1,109.6 L162.1,109.4 L163.1,110.2 L164.1,111.0 L165.0,110.9 L166.0,109.7 L167.0,109.5 L168.0,109.0 L169.0,108.9 L170.0,108.1 L171.0,108.0 L171.9,107.9 L172.9,108.1 L173.9,107.3 L174.9,107.3 L175.9,106.8 L176.9,105.9 L177.8,105.8 L178.8,105.4 L179.8,105.0 L180.8,104.8 L181.8,104.2 L182.8,104.0 L183.7,103.4 L184.7,102.7 L185.7,101.9 L186.7,101.9 L187.7,100.4 L188.7,101.3 L189.6,101.9 L190.6,101.6 L191.6,100.9 L192.6,100.7 L193.6,99.5 L194.6,98.5 L195.5,98.2 L196.5,100.2 L197.5,99.5 L198.5,102.7 L199.5,100.6 L200.5,99.6 L201.5,98.9 L202.4,97.6 L203.4,99.5 L204.4,97.4 L205.4,96.8 L206.4,97.2 L207.4,96.5 L208.3,95.8 L209.3,94.5 L210.3,94.0 L211.3,93.9 L212.3,96.7 L213.3,100.4 L214.2,96.8 L215.2,95.2 L216.2,94.4 L217.2,92.5 L218.2,89.8 L219.2,91.2 L220.1,92.0 L221.1,88.0 L222.1,87.1 L223.1,87.4 L224.1,86.2 L225.1,84.3 L226.0,81.8 L227.0,81.4 L228.0,80.2 L229.0,79.0 L230.0,77.4 L231.0,79.6 L232.0,76.2 L232.9,76.4 L233.9,74.7 L234.9,77.3 L235.9,78.8 L236.9,76.8 L237.9,81.2 L238.8,81.0 L239.8,84.8 L240.8,80.7 L241.8,82.6 L242.8,86.6 L243.8,83.2 L244.7,80.6 L245.7,83.9 L246.7,81.1 L247.7,82.1 L248.7,80.3 L249.7,79.5 L250.6,79.2 L251.6,75.9 L252.6,74.1 L253.6,74.8 L254.6,77.3 L255.6,78.2 L256.5,73.6 L257.5,71.9 L258.5,70.8 L259.5,67.7 L260.5,65.6 L261.5,68.1 L262.5,65.0 L263.4,62.6 L264.4,61.7 L265.4,60.0 L266.4,58.5 L267.4,59.0 L268.4,54.9 L269.3,57.4 L270.3,55.3 L271.3,56.1 L272.3,60.1 L273.3,60.5 L274.3,56.1 L275.2,52.3 L276.2,50.5 L277.2,48.9 L278.2,45.9 L279.2,43.9 L280.2,43.6 L281.1,44.3 L282.1,43.0 L283.1,43.6 L284.1,47.7 L285.1,39.2 L286.1,34.4 L287.0,35.2 L288.0,35.1 L289.0,32.5 L290.0,32.7"/>
+</svg>
+</figure>
+<figure class="sm">
+<figcaption><b>Seven-stock portfolio</b><span>$709,473 · 12.0% a year</span></figcaption>
+<svg viewBox="0 0 300 150" role="img" aria-label="Seven-stock portfolio: monthly value from January 2006 to September 2026, ending at $709,473 against $174,300 deposited.">
+<line class="g" x1="46" x2="290" y1="128.0" y2="128.0"/><text class="ax" x="40" y="132.0" text-anchor="end">$0</text><line class="g" x1="46" x2="290" y1="99.5" y2="99.5"/><text class="ax" x="40" y="103.5" text-anchor="end">$200k</text><line class="g" x1="46" x2="290" y1="71.0" y2="71.0"/><text class="ax" x="40" y="75.0" text-anchor="end">$400k</text><line class="g" x1="46" x2="290" y1="42.5" y2="42.5"/><text class="ax" x="40" y="46.5" text-anchor="end">$600k</text><line class="g" x1="46" x2="290" y1="14.0" y2="14.0"/><text class="ax" x="40" y="18.0" text-anchor="end">$800k</text><text class="ax" x="46.0" y="144" text-anchor="start">2006</text><text class="ax" x="164.1" y="144" text-anchor="middle">2016</text><text class="ax" x="282.1" y="144" text-anchor="end">2026</text>
+<path class="dep" d="M46.0,127.9 L290.0,103.2"/>
+<path class="val" d="M46.0,127.9 L47.0,127.8 L48.0,127.7 L49.0,127.6 L49.9,127.5 L50.9,127.4 L51.9,127.3 L52.9,127.2 L53.9,127.0 L54.9,126.8 L55.8,126.7 L56.8,126.6 L57.8,126.4 L58.8,126.4 L59.8,126.3 L60.8,126.2 L61.7,126.1 L62.7,126.0 L63.7,126.1 L64.7,126.0 L65.7,125.8 L66.7,125.5 L67.6,125.5 L68.6,125.4 L69.6,125.5 L70.6,125.7 L71.6,125.5 L72.6,125.3 L73.5,125.1 L74.5,125.2 L75.5,125.1 L76.5,125.0 L77.5,125.2 L78.5,125.7 L79.5,125.8 L80.4,125.6 L81.4,125.7 L82.4,125.8 L83.4,125.4 L84.4,124.9 L85.4,124.9 L86.3,124.8 L87.3,124.5 L88.3,124.1 L89.3,123.7 L90.3,123.5 L91.3,123.1 L92.2,123.0 L93.2,123.2 L94.2,122.5 L95.2,122.1 L96.2,122.0 L97.2,122.3 L98.1,122.9 L99.1,122.2 L100.1,122.5 L101.1,121.6 L102.1,121.4 L103.1,121.3 L104.0,120.8 L105.0,120.5 L106.0,120.3 L107.0,120.3 L108.0,120.2 L109.0,120.4 L110.0,120.2 L110.9,120.1 L111.9,120.5 L112.9,121.2 L113.9,120.3 L114.9,120.2 L115.9,120.2 L116.8,119.5 L117.8,118.9 L118.8,118.6 L119.8,118.8 L120.8,119.4 L121.8,119.2 L122.7,119.3 L123.7,118.8 L124.7,118.7 L125.7,118.4 L126.7,118.0 L127.7,117.8 L128.6,117.1 L129.6,117.0 L130.6,116.6 L131.6,116.1 L132.6,115.6 L133.6,115.6 L134.5,114.6 L135.5,114.6 L136.5,113.9 L137.5,113.5 L138.5,112.4 L139.5,112.3 L140.5,112.6 L141.4,111.3 L142.4,111.4 L143.4,111.0 L144.4,111.0 L145.4,110.6 L146.4,110.9 L147.3,110.4 L148.3,111.0 L149.3,109.6 L150.3,108.7 L151.3,109.1 L152.3,110.2 L153.2,109.1 L154.2,109.1 L155.2,107.6 L156.2,107.5 L157.2,108.2 L158.2,109.3 L159.1,110.6 L160.1,111.5 L161.1,110.1 L162.1,109.0 L163.1,109.1 L164.1,110.1 L165.0,110.6 L166.0,109.2 L167.0,109.8 L168.0,109.6 L169.0,109.6 L170.0,108.1 L171.0,108.5 L171.9,108.8 L172.9,108.5 L173.9,107.4 L174.9,106.8 L175.9,106.5 L176.9,105.2 L177.8,105.4 L178.8,105.1 L179.8,105.1 L180.8,105.6 L181.8,105.2 L182.8,105.9 L183.7,105.1 L184.7,103.8 L185.7,102.7 L186.7,101.7 L187.7,100.2 L188.7,100.8 L189.6,101.4 L190.6,101.6 L191.6,101.1 L192.6,100.9 L193.6,99.5 L194.6,98.0 L195.5,97.8 L196.5,99.9 L197.5,99.7 L198.5,103.1 L199.5,101.1 L200.5,101.0 L201.5,99.9 L202.4,98.5 L203.4,101.3 L204.4,98.5 L205.4,97.6 L206.4,98.2 L207.4,97.4 L208.3,96.7 L209.3,95.4 L210.3,94.6 L211.3,93.4 L212.3,96.1 L213.3,99.2 L214.2,96.3 L215.2,95.4 L216.2,93.6 L217.2,92.6 L218.2,89.5 L219.2,91.0 L220.1,91.2 L221.1,86.7 L222.1,85.2 L223.1,85.1 L224.1,84.2 L225.1,82.2 L226.0,79.2 L227.0,79.1 L228.0,77.0 L229.0,75.6 L230.0,72.5 L231.0,75.9 L232.0,69.9 L232.9,68.8 L233.9,66.5 L234.9,70.6 L235.9,71.6 L236.9,68.9 L237.9,73.2 L238.8,74.5 L239.8,77.7 L240.8,72.6 L241.8,75.7 L242.8,81.2 L243.8,77.4 L244.7,72.6 L245.7,77.6 L246.7,74.4 L247.7,75.5 L248.7,73.6 L249.7,72.0 L250.6,71.4 L251.6,68.2 L252.6,66.4 L253.6,68.3 L254.6,69.7 L255.6,69.7 L256.5,64.1 L257.5,60.1 L258.5,58.3 L259.5,54.4 L260.5,52.3 L261.5,56.1 L262.5,49.3 L263.4,46.5 L264.4,47.0 L265.4,45.6 L266.4,44.8 L267.4,47.1 L268.4,39.6 L269.3,43.3 L270.3,40.8 L271.3,41.6 L272.3,48.8 L273.3,46.9 L274.3,39.0 L275.2,35.2 L276.2,32.9 L277.2,33.4 L278.2,32.7 L279.2,32.6 L280.2,34.8 L281.1,36.3 L282.1,36.4 L283.1,38.0 L284.1,41.3 L285.1,35.1 L286.1,30.1 L287.0,37.5 L288.0,28.4 L289.0,24.5 L290.0,26.9"/>
+</svg>
+</figure>
+</div>
+<ul class="legend">
+<li><span class="sw"></span>Value at each month end</li>
+<li><span class="sw dep"></span>Total deposited</li>
+</ul>
+<p class="fignote">Each panel has its own scale. Exhibits 8 to 16 of the workbook hold the monthly schedules.</p>
+</section>
+
+<section aria-labelledby="rank">
+<h2 id="rank">How the nine rank</h2>
+<p>Exhibit 2 ranks each option from 1 to 9 on four equally weighted measures: annual return, volatility, worst 12 months and the share of 12-month periods with a gain. Costco comes first because it paired a high return with the mildest worst year (−34.7%) and gains in 87.1% of 12-month periods. The index fund is second.</p>
+<div class="scroll"><table>
+<caption>Exhibit 2: rank on each measure, 1 is best</caption>
+<thead><tr><th scope="col" class="n">Overall</th><th scope="col">Option</th><th scope="col" class="n">Return</th><th scope="col" class="n">Risk</th><th scope="col" class="n">Downside</th><th scope="col" class="n">Consistency</th><th scope="col" class="n">Average</th></tr></thead>
+<tbody><tr><td class="n">1</td><th scope="row">Costco</th><td class="n">2</td><td class="n">3</td><td class="n">1</td><td class="n">1</td><td class="n">1.75</td></tr><tr class="hl"><td class="n">2</td><th scope="row">S&amp;P 500 index fund</th><td class="n">5</td><td class="n">1</td><td class="n">3</td><td class="n">2</td><td class="n">2.75</td></tr><tr><td class="n">3</td><th scope="row">Seven-stock portfolio</th><td class="n">4</td><td class="n">2</td><td class="n">2</td><td class="n">4</td><td class="n">3.00</td></tr><tr><td class="n">4</td><th scope="row">Microsoft</th><td class="n">1</td><td class="n">4</td><td class="n">5</td><td class="n">3</td><td class="n">3.25</td></tr><tr><td class="n">5</td><th scope="row">APC, then Emerson</th><td class="n">6</td><td class="n">5</td><td class="n">4</td><td class="n">5</td><td class="n">5.00</td></tr><tr><td class="n">6</td><th scope="row">Goldman Sachs</th><td class="n">3</td><td class="n">6</td><td class="n">8</td><td class="n">6</td><td class="n">5.75</td></tr><tr><td class="n">7</td><th scope="row">Lexmark, then HP Inc.</th><td class="n">7</td><td class="n">8</td><td class="n">7</td><td class="n">7</td><td class="n">7.25</td></tr><tr><td class="n">8</td><th scope="row">Mylan, then Viatris</th><td class="n">8</td><td class="n">7</td><td class="n">6</td><td class="n">9</td><td class="n">7.50</td></tr><tr><td class="n">9</td><th scope="row">Harley-Davidson</th><td class="n">9</td><td class="n">9</td><td class="n">9</td><td class="n">8</td><td class="n">8.75</td></tr></tbody>
+</table></div>
+</section>
+
+<section aria-labelledby="risk">
+<h2 id="risk">Risk, and why not Costco</h2>
+<p>For most single stocks, a higher return came with higher risk. The index fund's volatility of 15.2% reflects a spread across 500 companies. The single stocks ranged from 19.2% (Costco) to 40.7% (Harley-Davidson), whose worst year was −72.8%. Goldman Sachs' worst year was −65.1%, against −44.7% for the index fund.</p>
+<p>Microsoft and Costco were chosen in 2026 because they had done well, which is hindsight. Of the five companies an investor could have picked from the 2005 list, four did worse than the index fund and two lost money. Putting $100 a month into each of those five would have given about $268,000, against about $478,000 in the index fund. Knowing personal finance rather than the future, the index fund is the choice that could have been made and kept in 2006.</p>
+</section>
+
+<section aria-labelledby="takeovers">
+<h2 id="takeovers">When a company stops trading</h2>
+<p>Three of the companies changed during the twenty years, and the schedules follow each one.</p>
+<ul class="plain">
+<li><b>American Power Conversion to Emerson Electric.</b> Schneider Electric bought APC for $31.00 cash a share in February 2007. The cash was moved at the end of that month into Emerson Electric, a similar company that still trades, and every later deposit went there. The chain ended at $460,232.</li>
+<li><b>Lexmark to HP Inc.</b> A group led by Apex Technology and PAG Asia Capital bought Lexmark for $40.50 cash a share in November 2016. The cash moved into HP Inc. the same way, and the chain ended at $335,520.</li>
+<li><b>Mylan to Viatris.</b> Mylan combined with Pfizer's Upjohn business in November 2020 to form Viatris, and each Mylan share became one Viatris share, so the holding simply continued.</li>
+</ul>
+<p>The cash takeovers matter for tax: each counts as a sale. The APC gain of $3,689 was taxable in 2007 and the Lexmark gain of $20,600 in 2016, even though the money stayed invested. The Mylan share exchange would generally be tax-deferred.</p>
+</section>
+
+<section aria-labelledby="ninth">
+<h2 id="ninth">The ninth option: a seven-stock portfolio</h2>
+<p>Splitting the $700 into $100 for each of the seven stocks reached $709,473, a 12.0% annual return against 11.6% for the index fund. Its volatility of 18.7% was lower than any single stock's and its worst year (−42.9%) was slightly better than the index fund's, because winners offset losers. It was still riskier than the index fund, gained in fewer 12-month periods (74.8% against 80.7%) and relied on Microsoft and Costco for 62% of its final value.</p>
+</section>
+
+<section aria-labelledby="tax">
+<h2 id="tax">Tax: what to buy, and where to hold it</h2>
+<p>The assignment treats every asset as Canadian. Capital gains are taxed only on a sale, at a 50% inclusion rate. Eligible dividends are grossed up by 38% and earn the federal dividend tax credit, and index fund distributions are taxed each year even when reinvested. Holding defers tax: selling the index fund on September 30, 2026 in a non-registered account would realise a $494,333 gain, of which $247,167 is taxable.</p>
+<div class="scroll"><table>
+<caption>Exhibit 7: tax if everything were sold on September 30, 2026 in a non-registered account (US$)</caption>
+<thead><tr><th scope="col">Option</th><th scope="col" class="n">Value</th><th scope="col" class="n">Adjusted cost base</th><th scope="col" class="n">Gain on sale</th><th scope="col" class="n">Taxable gain</th><th scope="col" class="n">Gain at takeover</th><th scope="col" class="n">Taxed in</th></tr></thead>
+<tbody><tr><th scope="row">Goldman Sachs</th><td class="n">$794,708</td><td class="n">$174,300</td><td class="n">$620,408</td><td class="n">$310,204</td><td class="n">None</td><td class="n"></td></tr><tr><th scope="row">Mylan, then Viatris</th><td class="n">$171,715</td><td class="n">$174,300</td><td class="n">($2,585)</td><td class="n">($1,293)</td><td class="n">None</td><td class="n"></td></tr><tr><th scope="row">Harley-Davidson</th><td class="n">$116,115</td><td class="n">$174,300</td><td class="n">($58,185)</td><td class="n">($29,093)</td><td class="n">None</td><td class="n"></td></tr><tr><th scope="row">APC, then Emerson</th><td class="n">$460,232</td><td class="n">$177,989</td><td class="n">$282,242</td><td class="n">$141,121</td><td class="n">$3,689</td><td class="n">2007</td></tr><tr><th scope="row">Lexmark, then HP Inc.</th><td class="n">$335,520</td><td class="n">$194,900</td><td class="n">$140,620</td><td class="n">$70,310</td><td class="n">$20,600</td><td class="n">2016</td></tr><tr><th scope="row">Microsoft</th><td class="n">$1,784,337</td><td class="n">$174,300</td><td class="n">$1,610,037</td><td class="n">$805,018</td><td class="n">None</td><td class="n"></td></tr><tr><th scope="row">Costco</th><td class="n">$1,303,682</td><td class="n">$174,300</td><td class="n">$1,129,382</td><td class="n">$564,691</td><td class="n">None</td><td class="n"></td></tr><tr><th scope="row">S&amp;P 500 index fund</th><td class="n">$668,633</td><td class="n">$174,300</td><td class="n">$494,333</td><td class="n">$247,167</td><td class="n">None</td><td class="n"></td></tr></tbody>
+</table></div>
+<ul class="plain">
+<li><b>RESP.</b> Put $2,500 a year in to collect the full Canada Education Savings Grant of 20%, up to $500 a year and $7,200 per child, within the $50,000 lifetime limit. Growth and grants are taxed to the student on withdrawal, usually at a low rate.</li>
+<li><b>In-trust account for the rest.</b> When a parent gives money to a child under 18, interest and dividends are attributed back to the parent, but capital gains are taxed to the child. A low-dividend index fund shifts most of the tax to the child.</li>
+<li><b>TFSA from 18.</b> From 2024 the trust savings can move gradually into the child's TFSA, where growth is tax-free. An RRSP does not fit, because its room depends on earned income.</li>
+</ul>
+</section>
+
+<section aria-labelledby="esg">
+<h2 id="esg">ESG</h2>
+<p>ESG investing adds environmental, social and governance factors to the usual risk and return analysis, through negative screening, best-in-class selection or integration. Ratings need care: one study found correlations of only 0.38 to 0.71 between six agencies' ratings, so the underlying data is worth checking. The options show why it matters. Goldman Sachs agreed in 2020 to pay more than $2.9 billion to settle the 1MDB foreign bribery case, while Microsoft has pledged to be carbon negative by 2030. An index fund limits the damage any one company's ESG failure can do, and an ESG index fund is also possible.</p>
+</section>
+
+<section aria-labelledby="limits">
+<h2 id="limits">What the numbers leave out</h2>
+<ul class="plain">
+<li><b>Prices only.</b> Returns exclude dividends, so every value is understated, most for the dividend payers.</li>
+<li><b>Hindsight.</b> Microsoft and Costco were picked in 2026 for their success, so their results cannot be read as a choice anyone could have made in 2006.</li>
+<li><b>Costs.</b> The index fund's 0.02% expense ratio is already in its price, but commissions on single stocks were ignored.</li>
+<li><b>Currency.</b> Everything is in U.S. dollars, so a Canadian family would also carry currency risk.</li>
+</ul>
+</section>
+
+<section aria-labelledby="workbook">
+<h2 id="workbook">The workbook</h2>
+<p>Every figure on this page comes from the team's workbook or its comparison document. The workbook holds the daily closing prices and a month-by-month schedule for each option: the purchase price on the first trading day, the shares bought and held, the month-end value and the rolling 12-month return.</p>
+<a class="dl" href="afm321-baby-us-investing.xlsx" download>Download the workbook (.xlsx)</a>
+<ul class="plain">
+<li><b>Summary.</b> Exhibits 1 and 2, with the method notes.</li>
+<li><b>Charts and Tax.</b> The value and 12-month return charts, and the Exhibit 7 tax illustration.</li>
+<li><b>Portfolio.</b> Exhibit 8, the seven-stock portfolio month by month.</li>
+<li><b>GS, VTRS, HOG, APC-EMR, LXK-HPQ, MSFT, COST and SWPPX.</b> Exhibits 9 to 16, each with its own tab of daily prices.</li>
+</ul>
+<p class="note">The workbook is the submitted version with the author name and file location removed from its properties.</p>
+</section>
+
+<section aria-labelledby="ai">
+<h2 id="ai">Use of generative AI</h2>
+<p>The team used Claude for advice on two parts, and the comparison document records why both answers were wrong. Asked whether a new deposit could be added to the previous balance and given the full month's return, Claude said yes, but the deposit buys at the first trading day's close and misses the movement before it, so the team tracked the shares bought with each deposit instead. Asked whether twelve monthly returns could be added to get a 12-month return, Claude again said yes, overlooking compounding, so the team multiplied the twelve growth factors and subtracted one. The workbook notes that its schedules, formulas and charts were built with help from Claude.</p>
+<p class="note">This web edition was laid out from the submitted document and workbook with AI assistance. No figure was added or changed.</p>
+</section>
+
+<section aria-labelledby="sources">
+<h2 id="sources">Sources</h2>
+<ul class="plain note">
+<li>S&amp;P Global Market Intelligence, S&amp;P Capital IQ: daily share prices, downloaded November 7 to December 5, 2026.</li>
+<li>Charles Schwab: Schwab S&amp;P 500 Index Fund (SWPPX) fees and expenses.</li>
+<li>Schneider Electric (February 14, 2007) and Lexmark International (November 29, 2016): takeover completion press releases. The Irish Times (November 16, 2020): the Mylan and Upjohn merger.</li>
+<li>Canada Revenue Agency: Guide T4037, Capital gains 2025; Budget 2013 dividend tax credit; Canada Education Savings Grant; RESP contributions; RRSP deduction limit; TFSA contributions. Income Tax Act, ss. 74.1(2) and 85.1. Prime Minister of Canada (March 21, 2025): cancellation of the proposed capital gains increase.</li>
+<li>Berg, Kölbel and Rigobon (2022), “Aggregate confusion: The divergence of ESG ratings,” Review of Finance 26(6). U.S. Department of Justice (October 22, 2020) on Goldman Sachs and 1MDB. Smith (2020) on Microsoft's carbon pledge.</li>
+</ul>
+</section>
+
+<footer>
+<p>AFM 321 Personal Financial Planning, University of Waterloo. Data Assignment comparison document and workbook, December 6, 2026, prepared by a team of four.</p>
+</footer>
+</main>
+
+<!--__rbp-->
+<!-- The pill styles itself: this block used to live only with the top bar,
+     so the seven tool pages, which carry the pill alone, rendered it as an
+     unstyled link at the very end of the document. Whatever carries the
+     pill now carries its style. -->
+<style id="__rbp-style">
+#__rb-pill{
+  position:fixed;left:14px;bottom:14px;z-index:2147483000;
+  display:inline-flex;align-items:center;gap:.45rem;padding:.58rem .9rem;
+  background:rgba(22,21,15,.93);color:#faf9f6;text-decoration:none;border-radius:99px;
+  font:600 12.5px/1 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  border:1px solid rgba(255,255,255,.16);box-shadow:0 6px 22px rgba(0,0,0,.28);
+  opacity:0;transform:translateY(6px);pointer-events:none;
+  transition:opacity .2s ease,transform .2s ease;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+#__rb-pill.__on{opacity:1;transform:none;pointer-events:auto}
+#__rb-pill:hover{background:#16150f;color:#fff}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
+  :root:not([data-theme="light"]) #__rb-pill:hover{background:#fff;color:#000}
+}
+:root[data-theme="dark"] #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
+:root[data-theme="dark"] #__rb-pill:hover{background:#fff;color:#000}
+@media (prefers-reduced-motion:reduce){#__rb-pill{transition:none}}
+@media print{#__rb-pill{display:none !important}}
+#__rb-pill.__rb-pair{
+  max-width:calc(100% - 28px);padding:0;border:0;background:none;
+  box-shadow:none;border-radius:0;backdrop-filter:none;gap:6px;
+}
+/* The single pill's dark-face and hover fills outrank the rule above, and
+   showed as a light block in the gap between the two links. The pair is a
+   container, not a surface: only its links are painted. */
+:root #__rb-pill.__rb-pair,:root #__rb-pill.__rb-pair:hover{
+  background:none;border-color:transparent;box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none
+}
+#__rb-pill.__rb-pair a{
+  display:block;min-width:0;box-sizing:border-box;padding:10px 8px;
+  font:inherit;line-height:1.25;text-align:center;overflow-wrap:anywhere;
+  background:#16150f;color:#faf9f6;border:1px solid #8a847c;border-radius:0;text-decoration:none
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
+}
+:root[data-theme="dark"] #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
+#__rb-pill.__rb-pair a:hover{ text-decoration:underline }
+#__rb-pill.__rb-pair a:focus-visible,#__rb a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
+/* A tool keeps its original provenance line in the end card. */
+#__rb-from{margin:0;font:400 13px/1.45 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#66635a;max-width:70ch}
+#__rb-from b{font-weight:600;color:#55524a}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #__rb-from{color:#8f929a}
+  :root:not([data-theme="light"]) #__rb-from b{color:#b9bbc1}
+}
+:root[data-theme="dark"] #__rb-from{color:#8f929a}
+:root[data-theme="dark"] #__rb-from b{color:#b9bbc1}
+</style>
+<!-- With scripts off nothing ever adds the __on class, and the only way
+     back from a tool page vanished. The pill needs its script for the
+     scroll threshold, not for existing. -->
+<noscript><style>#__rb-pill{opacity:1 !important;transform:none !important;pointer-events:auto !important}</style></noscript>
+<a id="__rb-pill" href="coursework.html">&#8592; Coursework</a>
+<script>
+(function(){
+  var p=document.getElementById('__rb-pill'); if(!p) return;
+  /* On a page with the top bar the pill waits until the bar has scrolled
+     out of reach. On a page without one (the tools carry no bar, because a
+     bar inside a full-screen application sits in the wrong place) the pill
+     is the only way back, so it is there from the first paint: a tool
+     screen shorter than the threshold used to strand the reader entirely. */
+  var TH=document.getElementById('__rb')?160:-1;
+  var t=false;
+  function run(){ t=false;
+    p.classList.toggle('__on',(window.scrollY||document.documentElement.scrollTop)>TH); }
+  function q(){ if(!t){ t=true; requestAnimationFrame(run); } }
+  addEventListener('scroll',q,{passive:true}); run();
+})();
+/* the trail, for the pages that carry only the pill (the tools) */
+(function(){
+  if(window.__trailed) return; window.__trailed=1;
+  if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){
+    addEventListener('load',function(){setTimeout(function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});},6000);});
+  }
+  try{
+    var k='atlas.trail';
+    var u=location.pathname.split('/').pop()||'index.html';
+    var t2=JSON.parse(localStorage.getItem(k)||'{}');
+    function put(key){
+      if(t2[key]||Object.keys(t2).length<500){
+        t2[key]=(t2[key]||0)+1;
+        try{localStorage.setItem(k,JSON.stringify(t2));}catch(e){}
+      }
+    }
+    put(u+location.hash);
+    addEventListener('hashchange',function(){ put(u+location.hash); });
+  }catch(e){}
+})();
+</script>
+<!--/__rbp-->
+</body>
+</html>
