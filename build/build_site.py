@@ -9172,6 +9172,52 @@ def _piece_numbers(url):
         {_num(x) for x in re.findall(r"(?<![\w.])(\d{1,2}(?:\.\d+)?)(?![\w])", text)}
 
 
+# A figure an owner's field quotes from its piece is held to the place the
+# piece says it, not only to the value: "5.5 per cent short" is not licensed
+# by an equity risk premium of 5.50 per cent elsewhere on the same page. The
+# piece must state the value with the same unit, and the forty characters on
+# either side must share a word with the forty on either side in the field.
+_CTX_SPAN = 40
+_CTX_NUMERAL = re.compile(r"(?<![\w.])(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?![\w])")
+_CTX_PERCENT = re.compile(r"\s*(?:%|per\s*cent\b)", re.I)
+_CTX_WORD = re.compile(r"[a-z][a-z'&-]{2,}")
+_CTX_COMMON = frozenset("""
+    the and for are was but not its all one two any can our out who how has had
+    that this with from than into over under which where when what were their there
+    them they have been being also only more most such each other these those about
+    after before between across within without upon onto your ours here then just
+    very will would could should does done make made page piece rather because while
+    per cent percent""".split())
+
+
+def _ctx_words(s):
+    return {w[:5] for w in _CTX_WORD.findall(s.lower()) if w not in _CTX_COMMON}
+
+
+def _piece_flat_text(url):
+    """A piece's readable text with its whitespace run together, so a span of
+    characters around a numeral means the same thing in any piece."""
+    path = os.path.join(OUT, url)
+    if not os.path.exists(path):
+        return ""
+    return re.sub(r"\s+", " ", _readable_text(open(path, encoding="utf-8", errors="ignore").read()))
+
+
+def _stated_in_context(field, m, url):
+    """True when the piece states the numeral the match m found in field
+    with the same unit and beside a word the field also uses."""
+    value, start, end = _num(m.group(1)), m.start(1), m.end(1)
+    percent = bool(_CTX_PERCENT.match(field, end))
+    near = _ctx_words(field[max(0, start - _CTX_SPAN):end + _CTX_SPAN])
+    text = _piece_flat_text(url)
+    for q in _CTX_NUMERAL.finditer(text):
+        if _num(q.group(1)) != value or bool(_CTX_PERCENT.match(text, q.end(1))) != percent:
+            continue
+        if near & _ctx_words(text[max(0, q.start(1) - _CTX_SPAN):q.end(1) + _CTX_SPAN]):
+            return True
+    return False
+
+
 def _known_numbers():
     vals = set()
     def add(x):
@@ -9317,13 +9363,21 @@ def _typed_numerals(extra_known=None):
     for p in P:
         stated = _piece_numbers(p["url"])
         for k in ("t", "s", "blurb", "demo", "tags"):
-            field = " ".join(p.get(k) or []) if k == "tags" else str(p.get(k) or "")
-            for m in _NUM.findall(field) + _SMALL.findall(field):
-                if _num(m) in stated:
-                    quoted.add(_num(m))
-                else:
-                    out.append("content/pieces.json: %s.%s quotes %s, which %s does not state"
-                               % (p["slug"], k, m, p["url"]))
+            # each tag is its own label, so its words are its own context
+            fields = (p.get(k) or []) if k == "tags" else [str(p.get(k) or "")]
+            for field in fields:
+                for m in list(_NUM.finditer(field)) + list(_SMALL.finditer(field)):
+                    n = m.group(1)
+                    if _num(n) not in stated:
+                        out.append("content/pieces.json: %s.%s quotes %s, which %s does not state"
+                                   % (p["slug"], k, n, p["url"]))
+                    elif not _stated_in_context(field, m, p["url"]):
+                        out.append("content/pieces.json: %s.%s quotes %s, which %s states only "
+                                   "away from it: no %s%s in the piece sits beside a word the field uses"
+                                   % (p["slug"], k, n, p["url"], n,
+                                      " per cent" if _CTX_PERCENT.match(field, m.end(1)) else ""))
+                    else:
+                        quoted.add(_num(n))
     for text, href in CAPTIONS:
         stated = _piece_numbers(href)
         for m in _NUM.findall(text) + _SMALL.findall(text):
