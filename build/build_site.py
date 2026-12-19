@@ -937,6 +937,9 @@ def cap_block(i, cap_id, title, prose):
 def _res_dates(e):
     f, t = (e.get("from") or "").strip(), (e.get("to") or "").strip()
     if f and t:
+        start, end = _res_month(f), _res_month(t)
+        if e.get("employer") and start and end and start.year == end.year:
+            return f"{start:%B} to {end:%B %Y}"
         return "%s to %s" % (f, t)
     if f:
         return "%s to present" % f
@@ -1078,18 +1081,123 @@ def preview_hire():
     return " ".join(x + "." for x in ((sub if COOP_TERM else ""), proof) if x)
 
 
-def page_resume(summary=None):
-    """A resume native to this site: the identity and the availability it
-    already records, the education and employment declared in
-    content/resume.json, and then the part no other resume can carry, which is
-    the corpus itself, measured. Everything countable on this page is counted
-    by the build that writes it. It prints to one document, and that is the
-    PDF: nothing here is a second file that could disagree with the page."""
-    aff = S.get("affiliation") or []
-    # the register's own tallies, which exist only after the checks have run;
-    # this page is written inside the same fixpoint the colophon is, so the
-    # numbers it prints are the numbers that page prints
-    reg = summary or {}
+RESUME_PDF = "Alex-Rajcoomar-Resume.pdf"
+
+
+def resume_download():
+    return (f'<a class="resume-download" href="{RESUME_PDF}" download>'
+            '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" '
+            'stroke-width="1.6" aria-hidden="true"><path d="M9 1v11m-5-5 5 5 5-5M2 12v4h14v-4"/></svg>'
+            'Download resume (PDF)</a>')
+
+
+def resume_links(e):
+    """Keep the four longest by default. For each role, promote its own
+    evidence in declaration order, including pieces below the cutoff."""
+    items = sorted(e["items"], key=lambda p: -p["words"])
+
+    def links(order):
+        return ", ".join('<a href="%s">%s</a>' % (esc(p["url"]), esc(p["t"])) for p in order[:4])
+
+    default = links(items)
+    variants = []
+    for role in LENSES:
+        rank = {slug: i for i, slug in enumerate(role["pieces"])}
+        variant = links(sorted(items, key=lambda p: rank.get(p["slug"], len(rank))))
+        if variant != default:
+            variants.append(f'<template data-role="{esc(role["id"])}">{variant}</template>')
+    return '<span class="resume-links">' + default + "".join(variants) + '</span>'
+
+
+def resume_pdf_source():
+    """Only the shared resume entries go on paper. The register and other
+    page furniture cannot invalidate a PDF whose contents did not change."""
+    import base64
+    font = open(os.path.join(ROOT, "InterVariable-sub.woff2"), "rb").read()
+    css = open(os.path.join(ROOT, "site.css"), encoding="utf-8").read()
+    style = css.split("/* Resume PDF */", 1)[1].split("/* End resume PDF */", 1)[0]
+    sections = "".join(f'<section><h2>{title}</h2>{rows}</section>'
+                       for title, rows in zip(("Education", "Experience", "Projects", "Skills", "Service"),
+                                              resume_entries()) if rows)
+    return f"""<!doctype html><html lang="en"><meta charset="utf-8">
+<title>{esc(SHORT)} | Resume</title>
+<style>@font-face{{font-family:InterVar;font-weight:100 900;src:url(data:font/woff2;base64,{base64.b64encode(font).decode()})}}
+{style}</style>
+<body class="resume-pdf"><h1>{esc(NAME)}</h1>
+<p><a href="mailto:{esc(EMAIL)}">{esc(EMAIL)}</a> · <a href="{esc(SITE_URL)}">{esc(HOST)}</a></p>
+<p>Available for co-op, {esc(COOP_TERM)}</p>{sections}</body></html>"""
+
+
+def resume_stamp(source):
+    return b"% resume-inputs-sha256 " + hashlib.sha256(source.encode()).hexdigest().encode()
+
+
+def write_resume_pdf():
+    """CI before the site checks. Preserve the original bytes (including
+    Chromium's timestamp) across runs with identical print inputs."""
+    source = resume_pdf_source()
+    path = os.path.join(OUT, RESUME_PDF)
+    stamp = resume_stamp(source)
+    if os.path.exists(path) and stamp in open(path, "rb").read():
+        return
+    script = """
+    const {chromium} = require(process.env.PW_MODULE || 'playwright');
+    (async () => {
+      const browser = await chromium.launch({executablePath:process.env.PW_CHROMIUM});
+      try {
+        const page = await browser.newPage();
+        await page.route('**/*', route => route.abort());
+        await page.setContent(require('fs').readFileSync(0, 'utf8'));
+        await page.evaluate(async () => {
+          await document.fonts.ready;
+          if (!(await document.fonts.load('10pt InterVar')).length) throw Error('Missing resume font');
+        });
+        process.stdout.write(await page.pdf({format:'Letter', tagged:true}));
+      } finally { await browser.close(); }
+    })().catch(error => { console.error(error); process.exitCode = 1; });
+    """
+    pdf = subprocess.check_output(["node", "-e", script], input=source.encode(), cwd=ROOT)
+    # Insert a PDF comment after the trailer, preserving all object offsets
+    # and the required final startxref / offset / EOF sequence.
+    body, marker, tail = pdf.rpartition(b"startxref")
+    if not marker:
+        raise ValueError("Chromium produced an incomplete PDF")
+    with open(path, "wb") as out:
+        out.write(body + stamp + b"\n" + marker + tail)
+
+
+def check_resume_pdf():
+    """Check the actual text as well as provenance. A digest alone cannot
+    catch a broken print rule that hides a job or clips a date."""
+    path = os.path.join(OUT, RESUME_PDF)
+    if not os.path.isfile(path):
+        return "missing " + RESUME_PDF
+    if resume_stamp(resume_pdf_source()) not in open(path, "rb").read():
+        return "stale resume PDF inputs"
+    page = open(os.path.join(OUT, "resume.html"), encoding="utf-8").read()
+    if re.search(r"\bdays? from this build\b", page):
+        return "the resume carries a countdown"
+    if resume_download() not in page:
+        return "missing PDF download"
+    result = subprocess.run(["pdftotext", "-enc", "UTF-8", path, "-"], capture_output=True)
+    text = result.stdout.decode()
+    if result.returncode or not 1 <= text.count("\f") <= 2:
+        return "expected a readable one or two page resume PDF"
+    fields = [NAME, EMAIL, HOST, COOP_TERM]
+    for entry in RESUME_D.get("experience", []):
+        fields.extend([entry["employer"], _res_dates(entry)])
+    for entry in RESUME_D.get("education", []):
+        fields.extend([entry["credential"], _res_dates(entry)])
+    for copy, raw in (("PDF", text), ("page", _readable_text(page))):
+        flat = " ".join(raw.split())
+        for field in fields:
+            if field not in flat:
+                return f"{copy} omits {field}"
+    return ""
+
+
+def resume_entries():
+    """The same education, work, project, skills and service rows in both formats."""
     ed = "".join(
         '<div class="rrow"><p class="rwhen">%s</p><div class="rwhat"><h3>%s</h3>'
         '<p class="rwhere">%s</p>%s%s%s%s</div></div>'
@@ -1123,16 +1231,22 @@ def page_resume(summary=None):
         '<div class="rrow"><p class="rwhen">%s</p><div class="rwhat"><p class="rlist">%s</p></div></div>'
         % (esc(g.get("group") or ""), esc(", ".join(g.get("items") or [])))
         for g in (RESUME_D.get("skills") or []) if (g.get("items") or []))
+    return ed, ex, pj, sk, sv
+
+
+def page_resume(summary=None):
+    aff = S.get("affiliation") or []
+    reg = summary or {}
+    ed, ex, pj, sk, sv = resume_entries()
     evid = "".join(
         '<div class="rrow"><p class="rwhen">%s</p><div class="rwhat">'
         '<p class="rlist">%s</p></div><p class="rmeasure">'
         '<span>%s</span><span>%s</span><span>%s</span><span>%s</span>%s</p></div>'
         % (esc(title),
-           ", ".join('<a href="%s">%s</a>' % (esc(q["url"]), esc(q["t"]))
-                     for q in sorted(e["items"], key=lambda x: -x["words"])[:4])
+           resume_links(e)
            + (", and %d more on <a href=\"about.html\">about</a>" % (e["n"] - 4) if e["n"] > 4 else ""),
            cn(e["n"], "piece"), cn(e["words"], "word"), cn(e["figures"], "figure"), cn(e["tables"], "table"),
-           ("<span>%d %s</span>" % (e["tools"], "tool" if e["tools"] == 1 else "tools")) if e["tools"] else "")
+           ("<span>%s</span>" % cn(e["tools"], "tool")) if e["tools"] else "")
         for title, e in resume_evidence())
     feats = featured_pieces()
     sel = "".join(
@@ -1143,9 +1257,6 @@ def page_resume(summary=None):
            cn(p["words"], "word"), cn(p["figures"], "figure"), cn(p["tables"], "table"))
         for p in feats)
     proof = proof_callout()
-    w = coop_window()
-    avail = esc(COOP_TERM) + ((", %s days from this build" % format(w["days"], ",")) if w and w["days"] > 0 else "")
-
     def sect(title, body, count=""):
         return ('<section class="band shell rsec">\n'
                 '  <div class="sechead"><h2>%s</h2>%s</div>\n%s\n</section>'
@@ -1188,17 +1299,26 @@ def page_resume(summary=None):
   <p class="eyebrow accent">Resume</p>
   <h1 class="h1">{esc(NAME)}</h1>
   <p class="lede">{esc(", ".join(x for x in ("Accounting and Financial Management, Analytics stream", aff[0] if aff else "") if x))}.
-  Standing {esc(STANDING)}. Available for co-op {avail}.</p>
+  Standing {esc(STANDING)}. Available for co-op, {esc(COOP_TERM)}.</p>
+  {resume_download()}
   <p class="rcontact"><a href="mailto:{esc(EMAIL)}">{esc(EMAIL)}</a> <a href="{SITE_URL}">{esc(HOST)}</a>
   {" ".join(profile_links(resume=False))}</p>
-  <p class="rprint">Every number below is counted by the build that wrote this page. For a PDF, print this page:
-  it is laid out for paper and carries no navigation there.</p>
 {proof}
   </div>
 {resume_timeline_block()}
   </div>
 </div>
 {chr(10).join(blocks)}
+<script>
+(function () {{
+  const lens = new URLSearchParams(location.search).get("lens");
+  if (!lens) return;
+  for (const row of document.querySelectorAll(".resume-links")) {{
+    const match = Array.from(row.querySelectorAll("template")).find(t => t.dataset.role === lens);
+    if (match) row.replaceChildren(match.content);
+  }}
+}})();
+</script>
 """
     return head(f"Resume · {SHORT}",
                 f"Resume of {NAME}: Accounting and Financial Management, Analytics stream at Waterloo, with the "
@@ -2371,18 +2491,14 @@ def start_here():
 
 def now_line():
     """Where the author is, from values the site already records: the standing
-    in content/pieces.json, the co-op term counted from this build's date, and
+    in content/pieces.json, the co-op term, and
     the day the corpus was last measured. The optional sentence renders only
     when it has been written, so nothing here can read as a placeholder."""
     bits = []
     if STANDING:
         bits.append("<div><b>Term</b><span>%s, %s</span></div>"
                     % (esc(STANDING), esc(TODAY.strftime("%B %Y"))))
-    w = coop_window()
-    if w:
-        bits.append("<div><b>Next co-op</b><span>%s, %s day%s from this build</span></div>"
-                    % (esc(COOP_TERM), format(w["days"], ","), "" if w["days"] == 1 else "s"))
-    elif COOP_TERM:
+    if COOP_TERM:
         bits.append("<div><b>Next co-op</b><span>%s</span></div>" % esc(COOP_TERM))
     bits.append('<div><b>Last measured</b><span>%s, %s pieces and %s words, by the build that '
                 'wrote this page</span></div>'
@@ -4952,7 +5068,7 @@ ATLAS_BODY = r"""<section class="band atlas-band" id="atlas">
             <li class="akey-wide"><i class="ak ak-lnk"></i><span class="dossier-term">Citation chords</span><span class="dossier-detail">Point at any mark and chords join its document to the documents its text links, or that link it; each chord's tick sits nearer the linked one</span></li>
             <li class="akey-wide"><i class="ak ak-dsc"></i><span class="dossier-term">Document discs</span><span class="dossier-detail">A document's disc, a hairline: two thirds of its share of the sphere, settled clear of every other disc; the document under the pointer, or faced by the home sphere, has its disc drawn in the chord colour</span></li>
             <li class="akey-wide"><i class="ak ak-zon"></i><span class="dossier-term">Origin zones</span><span class="dossier-detail">The two parallels that bound the origins' zones: independent work north of the first, coursework between them, personal interest south of the second</span></li>
-            <li class="akey-wide"><i class="ak ak-aut"></i><span class="dossier-term">Author datum</span><span class="dossier-detail">The author, one anchor at the north pole, above Alex&#8217;s own independent work: an origin of its own, its zone, disc and position by the rule every document follows; its card is the recorded standing, the recorded co-op term counted from this build's date, and the featured pieces' subtotal</span></li>
+            <li class="akey-wide"><i class="ak ak-aut"></i><span class="dossier-term">Author datum</span><span class="dossier-detail">The author, one anchor at the north pole, above Alex&#8217;s own independent work: an origin of its own, its zone, disc and position by the rule every document follows; its card is the recorded standing, the recorded co-op term, and the featured pieces' subtotal</span></li>
             <li class="akey-wide"><i class="ak ak-lns"></i><span class="dossier-term">Lens</span><span class="dossier-detail">On the home sphere only: when the reader chooses a role above it, that role&#8217;s documents are lit and every other mark dims; Everything lights them all</span></li>
             <li class="akey-wide"><i class="ak ak-cor"></i><span class="dossier-term">Recorded origin light</span><span class="dossier-detail">The light behind the home sphere takes the hue of the faced document's recorded origin: indigo over slate for independent work, cobalt for coursework, bronze over slate for personal interest; parchment, ivory and bone on paper</span></li>
           </ul>
@@ -5024,9 +5140,7 @@ SURF_NAME = {"independent": "Independent", "course": "Coursework",
 
 
 def coop_window():
-    """The recorded co-op term ("January to April 2027") as dates, and the
-    days from this build's date to its first day. None when the term is not
-    recorded in that form, and then nothing about it is printed."""
+    """Return the recorded co-op term's dates for the resume timeline."""
     m = re.match(r"^\s*([A-Z][a-z]+)\s+to\s+([A-Z][a-z]+)\s+(\d{4})\s*$", COOP_TERM or "")
     if not m:
         return None
@@ -5037,7 +5151,7 @@ def coop_window():
     y = int(m.group(3)); a = months.index(m.group(1)) + 1; b = months.index(m.group(2)) + 1
     start = datetime.date(y, a, 1)
     end = (datetime.date(y + (b // 12), (b % 12) + 1, 1) - datetime.timedelta(days=1))
-    return {"start": start, "end": end, "days": (start - TODAY).days}
+    return {"start": start, "end": end}
 
 
 _RES_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
@@ -5059,14 +5173,8 @@ def _month_end(d):
 
 
 def resume_timeline():
-    """The degree, the terms already worked, and the window that is open,
-    on one dated axis. The lede already carries the number a co-op recruiter
-    reads first and sets it as the last clause of a sentence; this puts it on
-    a scale. Every date is declared in content/resume.json or in the site
-    record, and the countdown is the same one the lede prints, worked out
-    from this build's date. Drawn in ink alone: a block that is filled has
-    been worked and a block that is outlined is open, so the reading does not
-    depend on colour. Static, with no listener and no script."""
+    """Draw declared terms on the degree axis. Filled blocks are worked
+    terms and the outlined block is the advertised term."""
     eds = [e for e in (RESUME_D.get("education") or []) if _res_month(e.get("from"))]
     if not eds:
         return ""
@@ -5108,15 +5216,9 @@ def resume_timeline():
     if win and start <= win["start"] <= end:
         xa, xb = at(win["start"]), at(win["end"])
         parts.append(f'<rect class="rt-open" x="{xa:.1f}" y="34" width="{max(3.0, xb - xa):.1f}" height="12"/>')
-    # where this build stands on the axis
-    if start <= TODAY <= end:
-        x = at(TODAY)
-        parts.append(f'<line class="rt-now" x1="{x:.1f}" y1="24" x2="{x:.1f}" y2="46"/>'
-                     f'<path class="rt-nowh" d="M{x - 3:.1f} 24 L{x + 3:.1f} 24 L{x:.1f} 29 Z"/>')
     label = (f"Degree from {start.strftime('%B %Y')} to {end.strftime('%B %Y')}. "
              f"{worked} co-op term{'' if worked == 1 else 's'} already worked. "
-             + (f"The {esc(COOP_TERM)} window is open, {win['days']} days from this build."
-                if win and win["days"] > 0 else ""))
+             + (f"Available for co-op, {COOP_TERM}." if win else ""))
     return (f'<svg class="rtl" viewBox="0 0 272 70" role="img" aria-label="{esc(label)}">'
             + "".join(parts) + "</svg>")
 
@@ -5129,8 +5231,7 @@ def resume_timeline_block():
     worked = sum(1 for e in (RESUME_D.get("experience") or [])
                  if _res_month(e.get("from")) and _res_month(e.get("to")))
     open_line = (f'<li class="rt-k-open"><span class="rt-s" aria-hidden="true"></span>'
-                 f'{esc(COOP_TERM)} <b>{format(win["days"], ",")} days</b></li>'
-                 if win and win["days"] > 0 else "")
+                 f'{esc(COOP_TERM)}</li>' if win else "")
     eds = [e for e in (RESUME_D.get("education") or []) if _res_month(e.get("from"))]
     a = min(_res_month(e["from"]) for e in eds)
     b = _month_end(max(_res_month(e["to"]) for e in eds if _res_month(e.get("to"))))
@@ -5155,21 +5256,15 @@ def featured_subtotal():
 
 def author_card():
     """The author's card, one line, from the recorded standing, the recorded
-    co-op term counted from this build's date, and the featured subtotal.
+    co-op term, and the featured subtotal.
     check 32 recomputes each figure on its own and holds both pages to it."""
     bits = []
     if STANDING:
         bits.append(f"{STANDING}, Accounting and Financial Management, Analytics stream")
     else:
         bits.append("Accounting and Financial Management, Analytics stream")
-    w = coop_window()
-    if w:
-        if w["days"] > 0:
-            bits.append(f"co-op term {COOP_TERM}, {w['days']:,} days from this build ({TODAY.isoformat()})")
-        elif w["end"] >= TODAY:
-            bits.append(f"co-op term {COOP_TERM}, under way at this build ({TODAY.isoformat()})")
-        else:
-            bits.append(f"co-op term {COOP_TERM}, past at this build ({TODAY.isoformat()})")
+    if COOP_TERM:
+        bits.append(f"co-op term {COOP_TERM}")
     f = featured_subtotal()
     bits.append(f"{f['n']} featured pieces: {f['words']:,} words, {f['figures']} figures, {f['tables']} tables")
     return " \u00b7 ".join(bits)
@@ -6853,19 +6948,8 @@ def check_site():
         # the card, a second time, without author_card()
         f32 = [p for p in P if p.get("featured")]
         bits32 = [(STANDING + ", " if STANDING else "") + "Accounting and Financial Management, Analytics stream"]
-        m32 = re.match(r"^\s*([A-Z][a-z]+)\s+to\s+([A-Z][a-z]+)\s+(\d{4})\s*$", COOP_TERM or "")
-        months32 = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
-        if m32 and m32.group(1) in months32 and m32.group(2) in months32:
-            y32, a32, b32 = int(m32.group(3)), months32.index(m32.group(1)) + 1, months32.index(m32.group(2)) + 1
-            start32 = datetime.date(y32, a32, 1)
-            end32 = datetime.date(y32 + (b32 // 12), (b32 % 12) + 1, 1) - datetime.timedelta(days=1)
-            days32 = (start32 - TODAY).days
-            if days32 > 0:
-                bits32.append("co-op term %s, %s days from this build (%s)" % (COOP_TERM, format(days32, ","), TODAY.isoformat()))
-            elif end32 >= TODAY:
-                bits32.append("co-op term %s, under way at this build (%s)" % (COOP_TERM, TODAY.isoformat()))
-            else:
-                bits32.append("co-op term %s, past at this build (%s)" % (COOP_TERM, TODAY.isoformat()))
+        if COOP_TERM:
+            bits32.append("co-op term " + COOP_TERM)
         bits32.append("%d featured pieces: %s words, %d figures, %d tables" % (len(f32), format(sum(p["words"] for p in f32), ","),
                                                                               sum(p["figures"] for p in f32), sum(p["tables"] for p in f32)))
         want32 = " \u00b7 ".join(bits32)
@@ -6897,10 +6981,7 @@ def check_site():
                 T["author"]["off"] += 1
                 problems.append(_p("32", "index.html: the author's card reads %r; the build's own arithmetic says %r" % (_norm32(card32), want32)))
 
-        # the same two recorded values on the about page's Now block, which is
-        # the only part of that page that goes stale on its own. The day count
-        # is held to the arithmetic just done, not to the writer that printed
-        # it, and the measurement date is held to this build's date.
+        # The term stays absolute. Only the measurement date follows the build.
         atx32 = os.path.join(OUT, "about.html")
         if os.path.exists(atx32):
             nraw32 = open(atx32, encoding="utf-8", errors="ignore").read()
@@ -6910,12 +6991,10 @@ def check_site():
                 problems.append(_p("32", "about.html: carries no Now block, and the page claims one"))
             else:
                 T["author"]["cards"] += 1
-                if m32 and days32 > 0:
-                    want_days32 = "%s, %s days from this build" % (COOP_TERM, format(days32, ","))
-                    if want_days32 not in nblk32:
-                        T["author"]["off"] += 1
-                        problems.append(_p("32", "about.html: the Now block does not read %r, which is the "
-                                                 "co-op window this build computes" % want_days32))
+                term32 = re.search(r"<b>Next co-op</b>\s*<span>(.*?)</span>", nm32.group(1), re.S)
+                if (_norm32(term32.group(1)) if term32 else "") != COOP_TERM:
+                    T["author"]["off"] += 1
+                    problems.append(_p("32", "about.html: the Now block must give the recorded co-op term alone"))
                 if TODAY.isoformat() not in nblk32:
                     T["author"]["off"] += 1
                     problems.append(_p("32", "about.html: the Now block does not carry this build's date, %s"
@@ -8539,6 +8618,11 @@ def check_site():
             problems.append(_p("42", "%s: carries %d tabs for %d section heads; a tab stands for nothing"
                                      % (f, len(tabs42), len(heads42))))
 
+    look("54", "resume.html")
+    pdf_error = check_resume_pdf()
+    if pdf_error:
+        problems.append(_p("54", "resume.html: " + pdf_error))
+
     # 44. the hire brief and the matrix key on selected.html, read back off
     # the page as written. One brief per lens and one for Everything, the
     # Everything brief the only one shown with scripts off; every brief
@@ -9928,6 +10012,9 @@ def main():
     print("checks passed: every link, canonical, icon and listed file resolves")
 
 if __name__ == "__main__":
+    if "--resume-pdf" in sys.argv:
+        write_resume_pdf()
+        sys.exit(0)
     if "--offline-only" in sys.argv:
         _ch = []
         write_offline(_ch)

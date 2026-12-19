@@ -453,12 +453,9 @@ CASES = [
                       lambda d: d["primary"][0].update(
                           {"callout": "Contains a 150-node interactive cascade laboratory"}))),
 
-    C("32", "now-block-stale-by-a-day", "the Now block counts the co-op window from the day before this build",
-      lambda t: _edit(t, "build/build_site.py",
-                      'bits.append("<div><b>Next co-op</b><span>%s, %s day%s from this build</span></div>"\n'
-                      '                    % (esc(COOP_TERM), format(w["days"], ","), "" if w["days"] == 1 else "s"))',
-                      'bits.append("<div><b>Next co-op</b><span>%s, %s day%s from this build</span></div>"\n'
-                      '                    % (esc(COOP_TERM), format(w["days"] + 1, ","), "" if w["days"] == 1 else "s"))')),
+    C("32", "now-block-countdown", "the Now block adds a frozen countdown to the co-op term",
+      lambda t: _edit(t, BS, '<b>Next co-op</b><span>%s</span>',
+                      '<b>Next co-op</b><span>%s, 7 days from this build</span>')),
 
     C("39", "capability-evidenced-by-nothing", "a capability the page claims is left with no work behind it",
       lambda t: _json(t, "content/capabilities.json",
@@ -508,6 +505,16 @@ CASES = [
       lambda t: _json(t, "content/pieces.json",
                       lambda d: d["lenses"]["roles"][0].update({"review_order": ["a-piece-the-map-does-not-place"]}))),
 
+    C("54", "resume-countdown", "the resume announces a frozen countdown to screen readers",
+      lambda t: _edit(t, BS, 'f"Available for co-op, {COOP_TERM}."',
+                      'f"Available for co-op, {COOP_TERM}, 7 days from this build."')),
+    C("54", "resume-pdf-missing", "the downloadable resume file is missing",
+      lambda t: os.remove(os.path.join(t, "Alex-Rajcoomar-Resume.pdf"))),
+    C("54", "resume-pdf-stale", "a skill changes after the PDF was printed",
+      lambda t: _json(t, "content/resume.json", lambda d: d["skills"][0]["items"].append("Example"))),
+    C("54", "resume-page-loses-dates", "the web resume drops the employment dates printed in the PDF",
+      lambda t: _edit(t, BS, 'ed, ex, pj, sk, sv = resume_entries()',
+                      'ed, ex, pj, sk, sv = resume_entries()\n    ex = ex.replace(_res_dates(RESUME_D["experience"][0]), "")')),
     C("45", "site-moved-without-redraw", "the site's address moves to another host and no link-preview card is redrawn",
       lambda t: _json(t, "content/pieces.json", lambda d: d["site"].update({"url": "https://moved.example"}))),
     C("45", "face-replaced-without-redraw", "the self-hosted face is replaced by other bytes and no link-preview card is redrawn",
