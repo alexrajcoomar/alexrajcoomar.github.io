@@ -2015,8 +2015,8 @@
   "meta": {
    "tool": "build/audit.js --falsify",
    "date": "2026-12-19",
-   "commit": "2258f99",
-   "code": "37fe30d46628"
+   "commit": "30a2035",
+   "code": "ebabd16c63d0"
   },
   "cases": [
    {
@@ -2107,7 +2107,7 @@
        "aimed": 7,
        "faced": 7,
        "framesSettle": 2058,
-       "framesAfter": 2940,
+       "framesAfter": 2944,
        "framesAtTop": 780
       },
       "phone": {
@@ -2150,7 +2150,7 @@
       "pulseEnded": true,
       "repeated": false,
       "switched": true,
-      "framesAfterSwitch": 61,
+      "framesAfterSwitch": 60,
       "focusRing": true
      }
     }
@@ -2288,7 +2288,7 @@
      "inspect": {
       "layers": 2,
       "rest": 0,
-      "hover": 0.666714,
+      "hover": 0.666556,
       "focus": 1,
       "ms": 900,
       "moved": 0,
@@ -2526,8 +2526,8 @@
       "files": 146,
       "filesExpected": 146,
       "siteFields": 13,
-      "scrollWidth": 325,
-      "overflow": true
+      "scrollWidth": 320,
+      "overflow": false
      }
     }
    },

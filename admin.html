@@ -56,6 +56,9 @@ body{margin:0}
 .notice{
   border-left:3px solid var(--accent);background:var(--panel);
   padding:.85rem 1rem;font-size:.9rem;color:var(--ink-2);margin:0 0 1.25rem;
+  /* the repository's name and file paths have no break of their own; on a
+     phone they wrap inside the notice instead of pushing the page wide */
+  overflow-wrap:anywhere;
 }
 .notice b{color:var(--ink)}
 .notice.bad{border-left-color:#a1341c}
@@ -445,7 +448,7 @@ function connect() {
                                 .map(function (n) { return n.path; });
       connected = true;
       var who = cfg.token ? '' : ' You are not signed in, so changes cannot be published yet — paste a token on the <b>Connection</b> tab.';
-      say('Connected to <b>' + cfg.owner + '/' + cfg.repo + '</b> · ' + doc.pieces.length +
+      say('Connected to <b>' + cfg.owner + '/<wbr>' + cfg.repo + '</b> · ' + doc.pieces.length +
           ' pieces.' + who, cfg.token ? 'good' : '');
       renderAll();
     })
