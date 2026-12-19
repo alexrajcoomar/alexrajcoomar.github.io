@@ -881,6 +881,41 @@ def build(ctx):
             note="The business, its vendors, entries and documents are fictional, and the page says so. The check "
                  "holds the arithmetic, not the judgment of which mark is right.")
 
+    t = T.get("potterledger", {})
+    checked("The Potter Ledger's answers are computed, not typed. Every worked answer, and every reported figure beside it, "
+            "is rendered again from content/potter-ledger.json by the module that wrote the page, and the page must match; "
+            "the two years of spending add to the reported total, and every source cited is listed and every source listed "
+            "is cited.",
+            ["59"],
+            f"{t.get('cards', 0)} worked cards and {t.get('sources', 0)} sources; {t.get('wrong', 0)} pages that differ from the "
+            f"computation",
+            ["potter-ledger.html", "controls.html"],
+            note="The practice numbers are invented, and the page says so. The check holds the arithmetic and that each "
+                 "citation exists, not what the sources say today.")
+
+    t = T.get("chipledger", {})
+    checked("The Chip Ledger's figures are its inputs and their arithmetic. The quarter's lines add to its net income, the "
+            "margin series ends on that quarter's own margin, the supplier rows add to the total the claim names, and every "
+            "figure on the page is rendered again from content/chip-ledger.json by the module that wrote it.",
+            ["60"],
+            f"{t.get('claims', 0)} statements tested, {t.get('held', 0)} confirmed, {t.get('part', 0)} in part, "
+            f"{t.get('failed', 0)} not; {t.get('quarters', 0)} quarterly margins, {t.get('sources', 0)} sources; "
+            f"{t.get('wrong', 0)} pages that differ from the computation",
+            ["chip-ledger.html", "controls.html"],
+            note="The check holds the arithmetic and that the figures agree with each other. It does not read the filings, "
+                 "and which verdict a statement earns is a judgment made on the page.")
+
+    t = T.get("exceptioncase", {})
+    checked("The disappearing exception is what its synthetic file produces. The products and price lines are generated again "
+            "from the seed in content/exception-case.json, the test is run four ways in exact fractions, and the page and the "
+            "file it offers for download must both match; the module refuses a file in which rounding early hides nothing.",
+            ["61"],
+            f"{t.get('products', 0)} synthetic products, {t.get('lines', 0)} price lines, {t.get('methods', 0)} methods; "
+            f"{t.get('hidden', 0)} products hidden by rounding first; {t.get('wrong', 0)} pages or files that differ",
+            ["disappearing-exception.html", "controls.html"],
+            note="The file is synthetic, its seed was chosen to show every effect, and the page says both. The check holds "
+                 "the computation, not that a real file would behave this way.")
+
     t = T.get("plate", {})
     checked("The opening plate on the Dollarama valuation draws the close, the gap between the two readings and both "
             "tax effects on one scale from the recorded valuation. Every label prints the recorded amount to the cent "

@@ -9630,6 +9630,44 @@ def check_site():
                 else:
                     t56["offline"] += 1
 
+    # 59, 60 and 61. three pieces computed from their inputs. Every figure on
+    # potter-ledger.html, chip-ledger.html and disappearing-exception.html is
+    # an input in the piece's content file or the arithmetic of those inputs:
+    # the module that writes each page renders its region again here, and the
+    # page must be that region byte for byte. The modules refuse, by name,
+    # inputs under which the page would say something untrue: spending that
+    # no longer adds to its total, a quarter that does not add to its net
+    # income, a margin series that parts from the quarter it ends on, a file
+    # in which early rounding hides nothing, or a source cited and not
+    # listed. Check 61 also holds the price lines the reader can download to
+    # the file the seed generates.
+    import potter_ledger, chip_ledger, exception_case
+    t59 = T["potterledger"] = {"cards": 0, "sources": 0, "wrong": 0}
+    t60 = T["chipledger"] = {"claims": 0, "held": 0, "part": 0, "failed": 0, "quarters": 0, "sources": 0, "wrong": 0}
+    t61 = T["exceptioncase"] = {"products": 0, "lines": 0, "methods": 0, "hidden": 0, "wrong": 0}
+    for cid59, mod59 in (("59", potter_ledger), ("60", chip_ledger), ("61", exception_case)):
+        look(cid59, mod59.PAGE)
+        tally59 = {"59": t59, "60": t60, "61": t61}[cid59]
+        try:
+            f59 = mod59.facts()
+            if cid59 == "59":
+                t59["cards"], t59["sources"] = mod59.count(f59), len(f59["d"]["sources"])
+            elif cid59 == "60":
+                said59 = [c59[0] for c59 in mod59._claims(f59)]
+                t60["claims"], t60["held"] = len(said59), said59.count("ok")
+                t60["part"], t60["failed"] = said59.count("part"), said59.count("no")
+                t60["quarters"] = sum(len(s59) for s59 in f59["d"]["margins"].values())
+                t60["sources"] = len(f59["d"]["sources"])
+            else:
+                t61["products"], t61["lines"] = len(f59["P"]), f59["lines"]
+                t61["methods"], t61["hidden"] = len(f59["res"]), len(f59["lost"])
+            why59 = mod59.stale()
+        except (SystemExit, KeyError, TypeError, ValueError, ZeroDivisionError) as e59:
+            why59 = "its content no longer computes: %s" % e59
+        if why59:
+            tally59["wrong"] += 1
+            problems.append(_p(cid59, mod59.PAGE + ": " + why59))
+
     # 50. the Atlas draws only links the corpus records. The chords a reader
     # can see are read from the payload atlas.html carries (afacts.lk), and
     # that payload must be, as a set, in count and in direction, the links
