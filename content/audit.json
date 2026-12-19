@@ -925,46 +925,6 @@
    "inputs": "20a10067f236",
    "measured": "2026-12-19"
   },
-  "afm321-baby-us-investing.html": {
-   "ext": {
-    "requests": 1,
-    "external": 0
-   },
-   "idle": {
-    "frames": 0
-   },
-   "errors": 0,
-   "chrome": {
-    "a": 1907,
-    "b": 1907
-   },
-   "fit": {
-    "scrollWidth": 320,
-    "overflow": false
-   },
-   "inputs": "aa29d51f41ca",
-   "measured": "2026-12-19"
-  },
-  "afm321-retirement-plan.html": {
-   "ext": {
-    "requests": 1,
-    "external": 0
-   },
-   "idle": {
-    "frames": 0
-   },
-   "errors": 0,
-   "chrome": {
-    "a": 2056,
-    "b": 2056
-   },
-   "fit": {
-    "scrollWidth": 320,
-    "overflow": false
-   },
-   "inputs": "5007c5c71724",
-   "measured": "2026-12-19"
-  },
   "atlas.html": {
    "ext": {
     "requests": 6,
@@ -1075,7 +1035,7 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "591a0cdc9a92",
+   "inputs": "e4ff6c6efed8",
    "measured": "2026-12-18"
   },
   "colophon.html": {
@@ -1418,6 +1378,26 @@
     "overflow": false
    },
    "inputs": "6b8dd1525fe1",
+   "measured": "2026-12-18"
+  },
+  "dollarama-desk.html": {
+   "ext": {
+    "requests": 4,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 758,
+    "b": 758
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "ec5982e71077",
    "measured": "2026-12-18"
   },
   "econ102-exam-trainer.html": {
@@ -2094,8 +2074,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 2534,
-    "b": 2489
+    "a": 2607,
+    "b": 2562
    },
    "print": {
     "stickyLeft": 0,
@@ -2133,7 +2113,7 @@
     ]
    },
    "keyboard": {
-    "stops": 86,
+    "stops": 87,
     "noRing": 0
    },
    "theme": {
@@ -2268,8 +2248,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 3497,
-    "b": 3452
+    "a": 3495,
+    "b": 3450
    },
    "print": {
     "stickyLeft": 0,
@@ -2543,6 +2523,46 @@
    },
    "inputs": "f7bfe28d1748",
    "measured": "2026-12-18"
+  },
+  "afm321-baby-us-investing.html": {
+   "ext": {
+    "requests": 1,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 1907,
+    "b": 1907
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "aa29d51f41ca",
+   "measured": "2026-12-19"
+  },
+  "afm321-retirement-plan.html": {
+   "ext": {
+    "requests": 1,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 2056,
+    "b": 2056
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "5007c5c71724",
+   "measured": "2026-12-19"
   }
  },
  "offline": {
