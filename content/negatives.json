@@ -141,7 +141,7 @@
     ],
     "caught": true,
     "line": "check 40: afm291-ch1-theory-and-analytics.html: converted header metadata lacks the existing chrome-count exclusion",
-    "seconds": 61.0
+    "seconds": 61
    },
    {
     "id": "1-canonical-offsite",
@@ -442,7 +442,7 @@
     ],
     "caught": true,
     "line": "check 20: 404.html: has no skip link to #main",
-    "seconds": 62.0
+    "seconds": 62
    },
    {
     "id": "21-figure-unnamed",
@@ -660,7 +660,7 @@
     ],
     "caught": true,
     "line": "check 31: index.html: a figure draws 0.24, 0.8, 190, 5.6, 7.5, which the page's text does not restate",
-    "seconds": 54.0
+    "seconds": 54
    },
    {
     "id": "32-author-unplaced",
@@ -878,7 +878,7 @@
     ],
     "caught": true,
     "line": "check 35: library.html: the figure on afm241-cheat-sheet is not the geometry its 644 words, 2 figures, 0 tables and 0 recorded links produce",
-    "seconds": 57.0
+    "seconds": 57
    },
    {
     "id": "35-figure-resized-by-the-stylesheet",
@@ -963,7 +963,7 @@
     ],
     "caught": true,
     "line": "check 36: site.css: --lamp-warm at line 2356 has an unsupported name or declaration scope",
-    "seconds": 57.0
+    "seconds": 57
    },
    {
     "id": "36-lamp-gradient-with-an-extra-layer",
@@ -1277,7 +1277,7 @@
     ],
     "caught": true,
     "line": "check 42: about.html: the section head 'Why the site exists' has no tab",
-    "seconds": 61.0
+    "seconds": 61
    },
    {
     "id": "42-thumb-tab-in-another-head-s-words",
@@ -1461,7 +1461,7 @@
     ],
     "caught": true,
     "line": "check 46: dollarama-desk.html: the embedded model is not the one content/valuation-output.json records; run build/desk.py",
-    "seconds": 59.0
+    "seconds": 59
    },
    {
     "id": "46-desk-bridge-unrecorded",
@@ -1486,7 +1486,7 @@
     ],
     "caught": true,
     "line": "check 46: dollarama-desk.html: prints $47.86, which canadian-dcf-cca.html does not; one of the two pages is stale",
-    "seconds": 59.0
+    "seconds": 59
    },
    {
     "id": "46-desk-workbook-gone",
@@ -1538,7 +1538,7 @@
     ],
     "caught": true,
     "line": "check 47: would-you-sign.html: the page differs from what content/sign-case.json computes; run python3 build/sign_case.py",
-    "seconds": 60.0
+    "seconds": 60
    },
    {
     "id": "47-sign-case-line-uncited",
@@ -1657,9 +1657,9 @@
  "runtime": {
   "meta": {
    "tool": "build/audit.js --falsify",
-   "date": "2026-12-18",
-   "commit": "7227a7d",
-   "code": "3a3e52eff7f0"
+   "date": "2026-12-19",
+   "commit": "7cdfe5e",
+   "code": "1767a8679b17"
   },
   "cases": [
    {
@@ -1749,17 +1749,17 @@
        "rows": 7,
        "aimed": 7,
        "faced": 7,
-       "framesSettle": 2016,
-       "framesAfter": 2880,
-       "framesAtTop": 720
+       "framesSettle": 2058,
+       "framesAfter": 2940,
+       "framesAtTop": 780
       },
       "phone": {
        "rows": 7,
        "aimed": 7,
        "faced": 7,
-       "framesSettle": 15540,
-       "framesAfter": 22308,
-       "framesAtTop": 3420
+       "framesSettle": 14070,
+       "framesAfter": 20100,
+       "framesAtTop": 3120
       }
      }
     }
@@ -1931,7 +1931,7 @@
      "inspect": {
       "layers": 2,
       "rest": 0,
-      "hover": 0.666571,
+      "hover": 0.666658,
       "focus": 1,
       "ms": 900,
       "moved": 0,
@@ -1990,7 +1990,7 @@
        "positions": 9,
        "matched": 9,
        "landed": 8,
-       "covered": 39,
+       "covered": 37,
        "framesAfter": 0
       },
       "reduced": {
@@ -2082,7 +2082,7 @@
       "tokenInSession": false,
       "tokenInLocal": false,
       "rows": 0,
-      "pieces": 69,
+      "pieces": 73,
       "searched": 0,
       "searchExpected": 26,
       "editorOpened": false,
@@ -2091,7 +2091,7 @@
       "forgotten": true,
       "guardHeld": false,
       "files": 0,
-      "filesExpected": 136,
+      "filesExpected": 142,
       "siteFields": 0,
       "scrollWidth": 320,
       "overflow": false
@@ -2119,8 +2119,8 @@
       "cfgSaved": true,
       "tokenInSession": true,
       "tokenInLocal": false,
-      "rows": 69,
-      "pieces": 69,
+      "rows": 73,
+      "pieces": 73,
       "searched": 26,
       "searchExpected": 26,
       "editorOpened": true,
@@ -2128,8 +2128,8 @@
       "promptShown": true,
       "forgotten": true,
       "guardHeld": true,
-      "files": 136,
-      "filesExpected": 136,
+      "files": 142,
+      "filesExpected": 142,
       "siteFields": 13,
       "scrollWidth": 320,
       "overflow": false
@@ -2157,8 +2157,8 @@
       "cfgSaved": true,
       "tokenInSession": true,
       "tokenInLocal": true,
-      "rows": 69,
-      "pieces": 69,
+      "rows": 73,
+      "pieces": 73,
       "searched": 26,
       "searchExpected": 26,
       "editorOpened": true,
@@ -2166,11 +2166,11 @@
       "promptShown": true,
       "forgotten": true,
       "guardHeld": true,
-      "files": 136,
-      "filesExpected": 136,
+      "files": 142,
+      "filesExpected": 142,
       "siteFields": 13,
-      "scrollWidth": 320,
-      "overflow": false
+      "scrollWidth": 325,
+      "overflow": true
      }
     }
    },
@@ -2179,8 +2179,8 @@
     "page": "sw.js",
     "what": "the new worker neither carries the saved copy across nor syncs it, so a publish empties it",
     "rec": {
-     "before": 192,
-     "of": 192,
+     "before": 196,
+     "of": 196,
      "after": 0,
      "refreshed": false,
      "editor": {
@@ -2194,9 +2194,9 @@
     "page": "sw.js",
     "what": "the worker stores the editor like any other page, so a visit leaves it in the cache",
     "rec": {
-     "before": 192,
-     "of": 192,
-     "after": 192,
+     "before": 196,
+     "of": 196,
+     "after": 196,
      "refreshed": true,
      "editor": {
       "stored": true,
