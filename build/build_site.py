@@ -9038,6 +9038,33 @@ def check_site():
         t51["wrong"] += 1
         problems.append(_p("51", "%s: %s" % (file51, re.sub(r"^check 51: ", "", str(e51)))))
 
+    # 55. the Crucible claim matrices. Each run page opens with a matrix of
+    # its claims and the cockpit draws one strip per run, both written by
+    # build/crucible_figures.py from the header of every claim card in the
+    # docket. Held here: on each run, the cards number what "claims filed"
+    # says, their verdicts and evidence tiers count to the "verdicts" and
+    # "evidence tiers" cells, every claim the verdict rests on is a card, and
+    # the cockpit's total and verdict counts are the run's own; and each page
+    # carries exactly the matrix and strips those cards produce, so a card
+    # whose verdict or tier moves, or a cell dropped from a matrix, is named.
+    import crucible_figures
+    t55 = T["crucible"] = {"runs": 0, "claims": 0, "basis": 0, "pages": 0, "wrong": 0}
+    try:
+        pages55 = crucible_figures.runs()
+    except (OSError, IndexError) as e55:
+        pages55 = []
+        t55["wrong"] += 1
+        problems.append(_p("55", "crucible-cockpit.html: its run table cannot be read: %s" % e55))
+    for f55 in pages55:
+        look("55", f55)
+    if pages55:
+        why55, tally55 = crucible_figures.stale()
+        t55.update(tally55)
+        t55["pages"] = len(pages55)
+        for w55 in why55:
+            t55["wrong"] += 1
+            problems.append(_p("55", w55))
+
     # 33. the editor. admin.html is hand-maintained and the build never
     # writes it. Held here: the file is byte-identical to the bytes this run
     # started from; it is a whole document (the doctype at one end, </html> at

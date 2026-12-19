@@ -874,6 +874,17 @@ def build(ctx):
                  "formatter that drew it. It holds that the plate states the recorded amounts at their proportions. "
                  "It gives neither reading a probability and does not hold that the close endorses either one.")
 
+    t = T.get("crucible", {})
+    checked("Each Crucible run's claim matrix is its own docket: every claim card's verdict and evidence tier counts "
+            "to the totals the run page states, every claim the verdict rests on is a card on that page, the cockpit's "
+            "counts are each run's own, and the matrix and the cockpit's strips are exactly what the cards produce.",
+            ["55"],
+            f"{t.get('claims', 0)} claim cards in {t.get('runs', 0)} runs, {t.get('basis', 0)} verdict basis links, "
+            f"{t.get('pages', 0)} pages compared; {t.get('wrong', 0)} that disagree",
+            ["crucible-cockpit.html", "crucible-run-0.html", "crucible-run-b.html", "crucible-run-c.html"],
+            note="The check holds the counts and the order to the cards. It does not judge a verdict, or whether "
+                 "the claims a verdict rests on survived the audit.")
+
     t = T.get("editor", {})
     checked("The editor, admin.html, exists and the build never writes it: every stylesheet, script and local asset it references resolves to a file, "
             "every custom property its styles read is defined by the stylesheet it loads, every element id its script names is in its markup, "
