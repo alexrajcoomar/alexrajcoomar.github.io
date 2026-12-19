@@ -161,6 +161,18 @@
   "tables": 0,
   "details": 0
  },
+ "afm321-baby-us-investing": {
+  "words": 1907,
+  "figures": 9,
+  "tables": 3,
+  "details": 0
+ },
+ "afm321-retirement-plan": {
+  "words": 2056,
+  "figures": 1,
+  "tables": 6,
+  "details": 0
+ },
  "brittle-network": {
   "words": 9237,
   "figures": 4,
@@ -225,6 +237,12 @@
   "words": 251,
   "figures": 0,
   "tables": 0,
+  "details": 0
+ },
+ "dollarama-desk": {
+  "words": 758,
+  "figures": 0,
+  "tables": 2,
   "details": 0
  },
  "econ102-exam-trainer": {
@@ -431,22 +449,16 @@
   "tables": 1,
   "details": 1
  },
- "zakaria-putin-audited": {
-  "words": 4145,
-  "figures": 0,
-  "tables": 0,
-  "details": 1
- },
- "dollarama-desk": {
-  "words": 758,
-  "figures": 0,
-  "tables": 2,
-  "details": 0
- },
  "would-you-sign": {
   "words": 337,
   "figures": 0,
   "tables": 2,
+  "details": 1
+ },
+ "zakaria-putin-audited": {
+  "words": 4145,
+  "figures": 0,
+  "tables": 0,
   "details": 1
  }
 }
