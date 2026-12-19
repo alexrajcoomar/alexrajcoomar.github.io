@@ -7,12 +7,12 @@
 <style>
 :root{
   color-scheme: light;
-  --plane:#fbfbf9; --panel:#ffffff; --sunk:#f4f4f0;
-  --ink:#080808; --ink-2:#3d3c39; --ink-3:#6b6963;
+  --plane:#faf9f6; --panel:#ffffff; --sunk:#f2f0e9;
+  --ink:#16150f; --ink-2:#3d3c39; --ink-3:#615e56;
   --rule:#dcdbd3; --rule-2:#c2c0b6; --hair:rgba(8,8,8,.09);
   --accent:#14509b;  /* the site's accent, used for the tax basis */
   --accent-2:#0047ab;
-  --book:#8a8880;    /* the book basis, deliberately inert */
+  --book:#615e56; --edge:#807b72;    /* the book basis, deliberately inert */
   --warn:#a8391f;
   --good:#1f6b3a;
   --grid:#e7e6df;
@@ -21,172 +21,205 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     color-scheme: dark;
-    --plane:#080808; --panel:#111110; --sunk:#161615;
-    --ink:#f3f3ef; --ink-2:#c0bfb8; --ink-3:#8b8983;
+    --plane:#0d0e11; --panel:#15161a; --sunk:#1b1c21;
+    --ink:#f3f3ef; --ink-2:#c0bfb8; --ink-3:#9a9ca4;
     --rule:#2a2a27; --rule-2:#3a3a36; --hair:rgba(243,243,239,.10);
     --accent:#7fb0e8; --accent-2:#9cc4f0;
-    --book:#6e6c66; --warn:#e08163; --good:#5fb37f;
+    --book:#a6a6a0; --edge:#777982; --warn:#e08163; --good:#5fb37f;
     --grid:#1e1e1c;
     --s1:#7fb0e8; --s2:#4fb5c0; --s3:#e08a5a; --s4:#5fb37f; --s5:#ab9ce8;
   }
 }
 :root[data-theme="dark"]{
   color-scheme: dark;
-  --plane:#080808; --panel:#111110; --sunk:#161615;
-  --ink:#f3f3ef; --ink-2:#c0bfb8; --ink-3:#8b8983;
+  --plane:#0d0e11; --panel:#15161a; --sunk:#1b1c21;
+  --ink:#f3f3ef; --ink-2:#c0bfb8; --ink-3:#9a9ca4;
   --rule:#2a2a27; --rule-2:#3a3a36; --hair:rgba(243,243,239,.10);
   --accent:#7fb0e8; --accent-2:#9cc4f0;
-  --book:#6e6c66; --warn:#e08163; --good:#5fb37f;
+  --book:#a6a6a0; --edge:#777982; --warn:#e08163; --good:#5fb37f;
   --grid:#1e1e1c;
   --s1:#7fb0e8; --s2:#4fb5c0; --s3:#e08a5a; --s4:#5fb37f; --s5:#ab9ce8;
 }
+/* Reuse the manifest's OFL subsets. All glyphs used by this piece are
+   already in the revenue-recognition cuts, including the tabular figures. */
+@font-face{font-family:"Source Serif 4";font-weight:200 900;font-display:swap;src:url("fonts/sourceserif4-revenue-recognition.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:100 800;font-display:swap;src:url("fonts/jetbrainsmono-revenue-recognition.woff2") format("woff2")}
+@font-face{font-family:"Article Sans";font-weight:100 900;font-display:swap;src:url("InterVariable-sub.woff2") format("woff2")}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{
-  background:var(--plane); color:var(--ink);
-  font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-  font-size:17px; line-height:1.62; -webkit-font-smoothing:antialiased;
+  --code:"JetBrains Mono",monospace;--sans:"Article Sans",sans-serif;
+  background:var(--plane);color:var(--ink);font:1.125rem/1.62 "Source Serif 4",serif;
+  -webkit-font-smoothing:antialiased;accent-color:var(--accent)
 }
-.mono,code,th,.lab,.num,.rule-no{
-  font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
-  font-variant-numeric:tabular-nums;
-}
-.wrap{max-width:60rem;margin:0 auto;padding:3rem 1.5rem 6rem}
-.measure{max-width:36rem}
+.wrap{max-width:63rem;margin:auto;padding:clamp(1rem,3vw,2rem) clamp(1rem,4vw,2.5rem) 5rem;
+  overflow-wrap:anywhere}
+.wrap > p,.foot p,.limit,.against,.measure,.stakes p{max-width:38rem;margin-inline:auto}
 p{margin:0 0 1.15em}
 a{color:var(--accent);text-underline-offset:.18em}
-a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
-
-/* ---------------- masthead ---------------- */
-.eyebrow{
-  font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--ink-3);margin:0 0 1.1rem;display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;
+.wrap :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+code,.mono,svg text,.num,.rule-no,.big,.v,.readout .n{
+  font-family:var(--code);font-variant-numeric:tabular-nums}
+code{font-size:.86em}
+.eyebrow,.byline b,.fork h3,.rule-no,figcaption b,.kpi b,.limit b,.lever legend,.slab,.readout b,
+.v-plate figcaption,thead th{
+  display:block;font:600 .72rem/1.4 var(--code);letter-spacing:.075em;text-transform:uppercase;
+  color:var(--ink-2);margin:0 0 .45rem
 }
-h1{font-size:clamp(1.9rem,4.2vw,2.9rem);line-height:1.14;letter-spacing:-.018em;
-   margin:0 0 .7rem;font-weight:600;max-width:22ch}
-.dek{font-size:1.14rem;color:var(--ink-2);margin:0 0 1.6rem;max-width:44rem}
-.byline{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
-  padding:.8rem 0;margin:0 0 2.6rem;display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1rem 2rem}
-.byline div{font-size:.78rem;line-height:1.45}
-.byline b{display:block;font-family:ui-monospace,Menlo,monospace;font-size:.62rem;
-  letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:500;margin-bottom:.22rem}
 
-/* ---------------- the verdict ---------------- */
-.verdict{border:1px solid var(--rule-2);background:var(--panel);padding:1.6rem 1.7rem;margin:0 0 2.8rem}
-.fork{display:grid;grid-template-columns:1fr;gap:1.2rem;margin:1.2rem 0 0}
-@media (min-width:44rem){.fork{grid-template-columns:1fr 1px 1fr;gap:0 2rem}}
-.fork .sep{background:var(--rule);width:1px}
-.fork h3{margin:0 0 .35rem;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
-  font-family:ui-monospace,Menlo,monospace;color:var(--ink-3);font-weight:600}
-.big{font-size:clamp(2rem,5vw,2.7rem);font-weight:600;letter-spacing:-.02em;line-height:1;
-  font-family:ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
-.big small{font-size:.4em;font-weight:500;color:var(--ink-3);letter-spacing:0}
-.forknote{font-size:.86rem;color:var(--ink-2);margin:.5rem 0 0;max-width:26rem}
-.against{margin:1.4rem 0 0;padding-top:1.1rem;border-top:1px solid var(--rule);
-  font-size:.92rem;color:var(--ink-2)}
+/* Opening plate. The gap bridge's three inks keep their meanings here.
+   The labels reflow in HTML while the marks share one continuous scale. */
+.wrap > .eyebrow{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;max-width:none;margin-bottom:.6rem}
+h1,h2,h3{font-weight:620;line-height:1.08;letter-spacing:-.032em;text-wrap:balance}
+h1{font-size:clamp(2.1rem,9.5vw,4.3rem);margin:0 0 .34em}
+.v-plate{border-block:2px solid var(--ink);margin:0 0 .55rem;padding:1rem 0;
+  font:520 clamp(.8rem,1.5vw,1rem)/1.4 var(--sans);font-variant-numeric:tabular-nums}
+.v-plate figcaption{display:flex;justify-content:space-between;max-width:none;margin:0 0 .9rem;
+  padding-bottom:.6rem;border-bottom:1px solid var(--rule-2)}
+.v-plate figcaption span{font-weight:480}
+.readings,.parts,.kpis,.readout{display:grid;grid-template-columns:1fr auto 1fr;gap:.5rem}
+.readings div,.parts div{display:grid;gap:.18rem}
+.readings div:nth-child(2),.parts :where(div:nth-child(2)){text-align:center}
+.readings div:last-child,.parts :where(div:last-child){text-align:right}
+.readings{color:var(--ink-2);margin-bottom:.4rem}
+.readings b,.parts b,.scale-plot b{font:600 1.08em/1.2 var(--code);letter-spacing:-.035em}
+.readings b{font-size:clamp(1.2rem,6vw,3.25rem);line-height:1;color:var(--ink);letter-spacing:-.06em}
+.readings div:nth-child(2) b{color:var(--ink-2)}
+.scale-plot{position:relative}
+.scale-plot svg{display:block;width:100%;height:72px}
+.scale-plot line{stroke:var(--ink);stroke-width:2}
+.scale-plot span{position:absolute;top:53px;white-space:nowrap}
+.scale-plot .close{transform:translate(-100%,-50%);padding-right:.6rem}
+.scale-plot span.tax{left:calc(1.25% + .55rem);transform:translateY(-50%);color:var(--accent)}
+.v-plate .tax{--part:var(--accent)}
+.v-plate .capital{--part:var(--s2)}
+.v-plate .growth{--part:var(--s3)}
+.v-plate .adjust{--part:var(--s5)}
+.v-plate rect{fill:var(--part)}
+.parts{margin-top:.65rem;padding-top:.75rem;border-top:1px solid var(--rule)}
+.parts div{display:block;white-space:nowrap}
+.parts div::before{content:"";display:inline-block;width:.6em;height:.6em;background:var(--part);margin-right:.42em}
+.parts b{margin-left:.3em}
+.wrap > .trace{display:flex;gap:1.5rem;max-width:none;margin:0 0 1.1rem;
+  font:560 .875rem/1.45 var(--sans)}
+.trace a{padding-block:.35rem}
+#gap-arithmetic,.wrap > h2{scroll-margin-top:1.25rem}
+.wrap > .finding{font-size:clamp(1.2rem,2.5vw,1.65rem);line-height:1.32;letter-spacing:-.018em;
+  font-weight:540;max-width:46rem;text-wrap:pretty;margin:1.3rem auto 1rem}
+.wrap > .dek{color:var(--ink-2);max-width:46rem}
+.byline{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:1rem 2rem;
+  padding:1.15rem 0;border-block:1px solid var(--rule-2);font:.825rem/1.5 var(--sans)}
+.byline div:nth-child(4){grid-column:span 2}
 
-/* ---------------- structure ---------------- */
-h2{font-size:1.36rem;letter-spacing:-.01em;margin:3.2rem 0 .2rem;font-weight:600;max-width:30ch}
-h2 .rule-no{display:block;font-size:.62rem;letter-spacing:.16em;color:var(--ink-3);
-  text-transform:uppercase;font-weight:500;margin-bottom:.5rem}
-h3{font-size:1.02rem;margin:2rem 0 .6rem;font-weight:600}
-.kicker{color:var(--ink-3);font-size:.8rem;font-family:ui-monospace,Menlo,monospace;
-  letter-spacing:.06em;margin:0 0 1.4rem}
+/* The two readings, then the relative importance of their assumptions. */
+h2{margin:3.4rem 0 1rem;font-size:clamp(1.78rem,4vw,2.65rem)}
+.wrap > h2,.verdict h2{border-top:2px solid var(--ink);padding-top:.8rem}
+.rule-no{color:var(--accent);font-size:.88rem}
+.verdict h2{margin-top:2.5rem}
+.fork{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin:1.5rem 0}
+.fork > div,.kpi{border-top:1px solid var(--rule-2);padding-top:.85rem}
+.big{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:580;letter-spacing:-.045em;line-height:1.1;margin:0}
+.big small{font:500 .8rem var(--sans);color:var(--ink-2);letter-spacing:0}
+.forknote,.kpi .u,.lever .hint,.readout .s,.noscript-note{
+  font:.925rem/1.55 var(--sans);color:var(--ink-2);margin:.65rem 0 0}
+.stakes{border-top:2px solid var(--ink);padding:1.2rem 0 0;margin:2.6rem 0 1.75rem}
+.stakes h2,.lever h3{margin:0 0 1rem;font-size:clamp(1.65rem,3.5vw,2.2rem)}
+.stakes .lead{font-weight:600}
+.kpis,.readout{grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.kpi .v,.readout .n{font-size:clamp(1.25rem,2.35vw,1.5rem);font-weight:600;letter-spacing:-.04em;line-height:1.15}
+.kpi .u,.readout .s{display:block;font-size:.86rem}
+.wrap > .takeaway{font:520 1rem/1.5 var(--sans);color:var(--ink-2);
+  border-left:2px solid var(--accent);padding-left:1rem;margin-bottom:1.6rem}
+.kicker{font:500 .88rem/1.6 var(--code);color:var(--ink-2)}
 
-/* ---------------- figures ---------------- */
-figure{margin:2.2rem 0;padding:0}
-.figbox{border:1px solid var(--rule);background:var(--panel);padding:1.2rem 1rem .9rem;overflow-x:auto}
-figcaption{font-size:.84rem;color:var(--ink-2);margin:.8rem 0 0;max-width:40rem;line-height:1.5}
-.key{display:flex;flex-wrap:wrap;gap:.35rem 1.2rem;margin:.7rem 0 0;
-  font-family:ui-monospace,Menlo,monospace;font-size:.72rem;color:var(--ink-2)}
+/* Full-width evidence, then a return to the text measure. */
+figure{margin:2rem 0}
+.figbox,.tw{overflow-x:auto;border-block:1px solid var(--rule-2);background:var(--panel)}
+.figbox{padding:.85rem 0}
+.figbox svg{width:100%;min-width:47.5rem;height:auto;display:block}
+.wrap #fs-vroot :is(text,.vr-title){font-family:var(--code)}
+.wrap #fs-vroot{display:grid;gap:1.25rem;align-items:center}
+@media(min-width:48rem){.wrap #fs-vroot{grid-template-columns:1fr 1fr;padding:2rem}}
+figcaption,.cite,.foot,.limit,.key,.scale,.lever,.tw,details{
+  font:.91rem/1.55 var(--sans);color:var(--ink-2)}
+figcaption{margin:1rem auto 0}
+.key{display:flex;flex-wrap:wrap;gap:.35rem 1.2rem;font-size:.82rem;margin:.8rem 0}
 .key span{display:inline-flex;align-items:center;gap:.4rem}
-.key i{width:10px;height:10px;display:inline-block;border-radius:1px}
+.key i{width:10px;height:10px;display:inline-block}
 .key .dash{width:16px;height:0;border-top:2px dashed var(--book)}
-figcaption b{font-family:ui-monospace,Menlo,monospace;font-size:.68rem;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--ink-3);font-weight:600;display:block;margin-bottom:.3rem}
-svg{display:block;max-width:100%;height:auto}
-svg text{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
-
-/* ---------------- tables ---------------- */
-.tw{overflow-x:auto;margin:1.6rem 0;border:1px solid var(--rule)}
-table{border-collapse:collapse;width:100%;font-size:.82rem;background:var(--panel)}
-th,td{padding:.5rem .7rem;text-align:right;border-bottom:1px solid var(--hair);white-space:nowrap}
-th:first-child,td:first-child{text-align:left;white-space:normal;min-width:11rem}
-thead th{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);
-  font-weight:600;border-bottom:1px solid var(--rule-2);vertical-align:bottom}
+.tw{margin:1.4rem 0}
+table{border-collapse:collapse;width:100%;font-size:.84rem;line-height:1.45;color:var(--ink)}
+caption{text-align:left;padding:.7rem}
+th,td{padding:.65rem .6rem;text-align:right;border-bottom:1px solid var(--rule);vertical-align:top}
+th:first-child,td:first-child{text-align:left;min-width:9rem}
+thead th{display:table-cell;font-size:.69rem;letter-spacing:.045em;background:var(--sunk);
+  border-bottom:1px solid var(--rule-2);vertical-align:bottom;overflow-wrap:normal}
+td.num{white-space:nowrap}
+td.cite{min-width:16rem;text-align:left;font-size:.81rem}
+table:has(td.cite) th:last-child{text-align:left}
 tbody tr:last-child td{border-bottom:0}
-tr.tot td{border-top:1px solid var(--rule-2);font-weight:600}
-td.num,th.num{font-family:ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
-.cite{font-size:.74rem;color:var(--ink-3);white-space:normal}
+tr.tot td{border-top:2px solid var(--rule-2);font-weight:600}
+tbody tr:hover{background:var(--sunk)}
 
-/* ---------------- stakes callout and KPI cards ---------------- */
-.stakes{border:1px solid var(--accent);border-left-width:3px;background:var(--sunk);
-  padding:1.2rem 1.4rem;margin:0 0 2rem}
-.stakes h2{margin:0 0 .6rem;font-size:1.06rem;max-width:none}
-.stakes p{margin:0 0 .7rem;font-size:.95rem}
-.stakes p:last-child{margin-bottom:0}
-.stakes .lead{font-weight:600;color:var(--ink)}
-.kpis{display:grid;grid-template-columns:1fr;gap:.9rem;margin:0 0 2.6rem}
-@media (min-width:44rem){.kpis{grid-template-columns:repeat(3,1fr)}}
-.kpi{border:1px solid var(--rule-2);background:var(--panel);padding:1rem 1.1rem}
-.kpi b{display:block;font-family:ui-monospace,Menlo,monospace;font-size:.6rem;
-  letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:.5rem}
-.kpi .v{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums;
-  font-size:1.5rem;font-weight:600;letter-spacing:-.02em;line-height:1.1;display:block}
-.kpi .u{font-size:.76rem;color:var(--ink-3);display:block;margin-top:.3rem;line-height:1.45}
-.takeaway{color:var(--ink-2);font-size:.95rem;margin:.1rem 0 1.3rem;max-width:38rem;
-  border-left:2px solid var(--rule-2);padding-left:.8rem}
-
-/* ---------------- the levers ---------------- */
-.lever{border:1px solid var(--rule-2);background:var(--panel);padding:1.3rem 1.4rem;margin:2rem 0}
-.lever > h3{margin:0 0 .3rem;font-size:1rem}
-.lever .hint{font-size:.84rem;color:var(--ink-3);margin:0 0 1.1rem}
-.lever fieldset{border:0;padding:0;margin:0 0 1.2rem}
-.lever legend{font-family:ui-monospace,Menlo,monospace;font-size:.6rem;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--ink-3);font-weight:600;padding:0;margin-bottom:.5rem}
+/* The levers and their static readout. */
+.lever,.limit{border-top:2px solid var(--ink);padding:1.3rem;margin-block:2rem;background:var(--panel)}
+.lever h3,.readout .n{color:var(--ink)}
+.lever h3{font-family:"Source Serif 4",serif}
+.lever .hint,.lever fieldset,.scale{margin:0 0 1.1rem}
+.lever fieldset{border:0;padding:0;min-width:0}
+.lever legend{padding:0}
 .lever .radios{display:flex;flex-wrap:wrap;gap:.4rem .9rem}
-.lever .radios label{display:inline-flex;align-items:center;gap:.4rem;font-size:.88rem;cursor:pointer}
-.lever input[type=range]{width:100%;margin:.5rem 0 .2rem;accent-color:var(--accent)}
-.lever label.slab{font-family:ui-monospace,Menlo,monospace;font-size:.6rem;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--ink-3);font-weight:600;display:block}
-.scale{display:flex;justify-content:space-between;font-family:ui-monospace,Menlo,monospace;
-  font-size:.68rem;color:var(--ink-3);margin-bottom:1.1rem}
-.readout{display:grid;grid-template-columns:1fr;gap:.9rem;border-top:1px solid var(--rule);padding-top:1rem}
-@media (min-width:38rem){.readout{grid-template-columns:1fr 1fr 1fr}}
-.readout div b{display:block;font-family:ui-monospace,Menlo,monospace;font-size:.6rem;
-  letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:.35rem}
-.readout .n{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums;
-  font-size:1.32rem;font-weight:600;letter-spacing:-.015em}
-.readout .s{font-size:.76rem;color:var(--ink-3);display:block;margin-top:.22rem}
-.noscript-note{font-size:.82rem;color:var(--ink-3);border-top:1px solid var(--rule);
-  margin-top:1rem;padding-top:.7rem}
+.lever .radios label{display:inline-flex;align-items:center;gap:.4rem;cursor:pointer}
+.lever input[type=range]{width:100%;margin:.5rem 0 .2rem}
+.scale{display:flex;justify-content:space-between;gap:1rem;font-size:.78rem}
+.scale span:last-child{text-align:right}
+.readout,.noscript-note{border-top:1px solid var(--rule);padding-top:1rem}
 :root.js .noscript-note{display:none}
-
-/* ---------------- apparatus ---------------- */
-.src{border-left:2px solid var(--accent);padding:.15rem 0 .15rem .9rem;margin:1.4rem 0;
-  font-size:.85rem;color:var(--ink-2)}
-.src b{font-family:ui-monospace,Menlo,monospace;font-size:.64rem;letter-spacing:.13em;
-  text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:.25rem;font-weight:600}
-.limit{border-left:2px solid var(--warn);padding:.15rem 0 .15rem .9rem;margin:1.4rem 0;
-  font-size:.85rem;color:var(--ink-2)}
-.limit b{font-family:ui-monospace,Menlo,monospace;font-size:.64rem;letter-spacing:.13em;
-  text-transform:uppercase;color:var(--warn);display:block;margin-bottom:.25rem;font-weight:600}
-details{border:1px solid var(--rule);padding:.7rem .9rem;margin:1.4rem 0;background:var(--panel)}
+.limit{border-color:var(--warn);font-size:.96rem}
+.limit b{color:var(--warn)}
+details{border:1px solid var(--edge);padding:.75rem .95rem;margin:1.3rem 0;background:var(--panel)}
 details + details{margin-top:-1px}
-summary{cursor:pointer;font-size:.86rem;color:var(--ink-2);font-family:ui-monospace,Menlo,monospace;
-  letter-spacing:.03em}
-summary::marker{color:var(--ink-3)}
+summary{cursor:pointer;font-weight:560;color:var(--ink)}
+summary::marker{color:var(--accent)}
 details[open] summary{margin-bottom:.7rem}
-.foot{margin-top:4rem;border-top:1px solid var(--rule-2);padding-top:1.2rem;
-  font-size:.8rem;color:var(--ink-3);line-height:1.55}
-.foot a{color:var(--accent)}
-ol.notes{padding-left:1.2rem;font-size:.85rem;color:var(--ink-2)}
-ol.notes li{margin-bottom:.55rem}
+.foot{margin-top:4rem;border-top:2px solid var(--ink);padding-top:1.5rem}
+@media(max-width:48rem){
+  .parts b{display:block;margin:.18rem 0 0}
+  .byline{grid-template-columns:1fr 1fr;gap:1rem}
+  .byline div:nth-child(n+3){grid-column:span 2}
+  .kpis,.readout{grid-template-columns:1fr}
+  .kpi .v{font-size:1.55rem}
+}
+@media(max-width:36rem){
+  .wrap > .eyebrow{font-size:.655rem;gap:.18rem 1rem}
+  .v-plate{padding:.65rem 0}
+  .wrap > .trace{font-size:.82rem;gap:1.15rem}
+  .wrap > .finding{margin-top:1rem}
+  .v-plate figcaption{margin-bottom:.65rem;padding-bottom:.45rem}
+  .scale-plot b{display:block;margin-top:.08rem;font-size:1.14em}
+  .scale-plot .close{text-align:right}
+  .parts{font-size:clamp(.69rem,3.13vw,.8rem);gap:.18rem;padding-top:.6rem;margin-top:.45rem}
+  .parts b{font-size:1.16em}
+  .fork{grid-template-columns:1fr;gap:1.15rem}
+  .lever,.limit{padding:1rem}
+  .wrap > h2{margin-top:2.5rem}
+}
+@media(max-width:23.5rem){
+  .parts{grid-template-columns:max-content;font-size:.8rem;gap:.4rem}
+  .parts div{display:grid;grid-template-columns:.75rem 7.5rem auto;
+    gap:.3rem;text-align:left;align-items:center}
+  .parts b{margin:0;text-align:right;font-size:1.05em}
+}
 @media print{
-  body{background:#fff;color:#000;font-size:11pt}
-  .figbox,table{background:#fff}
+  .wrap{padding-inline:0}
+  .tw:has(th:nth-child(20)) :is(td,th){font-size:5.2pt;padding:.2rem .04rem}
+  body{background:white;color:black;font-size:11pt}
+  .figbox svg{min-width:0}
+  .wrap > .trace{display:none}
+  table,td.cite,thead th{font-size:7pt}
+  th,td{padding:.25rem}
+  th:first-child,td:first-child,td.cite{min-width:0}
+  .figbox,table{background:white}
   details{display:block}
   details > *{display:block !important}
 }
@@ -317,7 +350,7 @@ ol.notes li{margin-bottom:.55rem}
 </style>
 <nav id="__rb" aria-label="Portfolio">
   <a class="__rb-home" href="index.html"><svg class="__mark mk-bar" viewBox="0 0 64 64" width="19" height="19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 56 L32 6 L52 56" stroke-width="3.6"/><path d="M20 38 H44" stroke-width="3.6"/><path d="M32 18 H42 C51 18 51 35 42 36 H32" stroke-width="3.6"/><path d="M32 36 L51 56" stroke-width="3.6"/></svg>Alex Rajcoomar <i>portfolio</i></a>
-  <span class="__rb-row dossier" data-dossier="canadian-dcf-cca"><span class="dossier-origin">Origin / Independent</span><span class="dossier-counts">7,345 words / 8 figures / 7 tables</span><span class="dossier-cites">Citation chords / 1</span><span class="dossier-status">Metadata verified by build</span></span>
+  <span class="__rb-row dossier" data-dossier="canadian-dcf-cca"><span class="dossier-origin">Origin / Independent</span><span class="dossier-counts">7,406 words / 9 figures / 7 tables</span><span class="dossier-cites">Citation chords / 1</span><span class="dossier-status">Metadata verified by build</span></span>
   <span class="__rb-right"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email Alex</a><a href="research.html">Research</a><a href="atlas.html">Atlas</a><a href="library.html">All work</a></span>
   <span class="__rb-from"><b>Built from</b> the audited annual consolidated financial statements of Dollarama Inc. for the 52 weeks ended 1 February 2026, obtained from SEDAR+ and verified figure by figure against the pages cited; the Income Tax Regulations as consolidated on the Justice Laws website on 6 September 2026; and five years of weekly closes for the share and the S&amp;P/TSX Composite, cached in content/market-data.json, which are the only inputs from neither a filing nor a statute. The schedule, the regression and both anchors are computed by build/valuation.py and the page is written by build/valuation_page.py, so no figure on it was typed by hand.</span>
 </nav>
@@ -349,15 +382,44 @@ ol.notes li{margin-bottom:.55rem}
 
 <main class="wrap" id="main">
 
-<p class="eyebrow"><span>Independent research</span><span>Valuation</span>
-<span>Canadian tax</span><span>Primary source: SEDAR+</span></p>
-
 <h1>The tax base nobody discloses</h1>
+<figure class="v-plate">
+<figcaption>Dollarama <span>CAD per share</span></figcaption>
+<div class="readings">
+  <div>Maintenance <b>$123.56</b></div>
+  <div>Gap <b>$62.46</b></div>
+  <div>Expansion <b>$186.02</b></div>
+</div>
+<div class="scale-plot">
+  <svg width="100%" height="72" aria-hidden="true">
+    <rect class="capital" x="0%" width="23.214858%" y="6" height="22"/>
+    <rect class="growth" x="23.214858%" width="76.625040%" y="6" height="22"/>
+    <rect class="adjust" x="99.839898%" width="0.160102%" y="6" height="22"/>
+    <line x1="95.965418%" x2="95.965418%" y1="0" y2="53"/>
+    <rect class="tax" x="0%" width="1.024656%" y="43" height="8"/>
+    <rect class="tax" x="0%" width="1.104707%" y="55" height="8"/>
+  </svg>
+  <span class="close" style="left:95.965418%">Close <b>$183.50</b></span>
+  <span class="tax">Tax effect <b>$0.64 to $0.69</b></span>
+</div>
+<div class="parts">
+  <div class="capital">Capital split <b>$14.50</b></div>
+  <div class="growth">Terminal growth <b>$47.86</b></div>
+  <div class="adjust">Adjustment <b>$0.10</b></div>
+</div>
+</figure>
+<p class="trace"><a href="#gap-arithmetic">Trace the gap</a><a href="#s-06-the-test">Check the tax</a></p>
+<p class="finding">Dollarama closed between two readings of an undisclosed capital split.
+Terminal growth explains most of the gap. Getting the tax right moves either
+valuation by less than a dollar a share.</p>
 <p class="dek">Dollarama does not publish the undepreciated capital cost of its
 property, and no Canadian issuer has to. This piece backs that base out of a
 deferred tax balance, runs a capital cost allowance schedule against it under the
 rates and first year rules actually in force, and then asks the only question
 that matters: how much of the answer does the tax work move?</p>
+
+<p class="eyebrow"><span>Independent research</span><span>Valuation</span>
+<span>Canadian tax</span><span>Primary source: SEDAR+</span></p>
 
 <div class="byline">
 <div><b>Issuer</b>Dollarama Inc., TSX: DOL</div>
@@ -371,9 +433,9 @@ present them, except amounts marked per share</div>
 </div>
 
 <div class="verdict">
-<h2 id="the-result-two-readings-of-one-capital-programme" style="margin:0 0 .3rem;font-size:1.05rem"><span class="rule-no">The result</span>
+<h2 id="the-result-two-readings-of-one-capital-programme"><span class="rule-no">The result</span>
 Two readings of one capital programme, and the price between them</h2>
-<p class="measure" style="font-size:.94rem;margin:.5rem 0 0">The filing does not say
+<p class="measure">The filing does not say
 whether the capital spending of 248,747 thousand in fiscal 2026 bought new stores or merely kept
 the existing ones trading. That single undisclosed split is worth more than every tax
 question in this piece put together, so it is carried through as two separate
@@ -384,7 +446,6 @@ valuations rather than averaged, and figure 7 maps the space between them.</p>
     <p class="big">$186.02<small> per share</small></p>
     <p class="forknote">The fiscal 2026 programme is buying new stores. Once it stops, capital spending falls to what replaces the existing base plus what the terminal growth rate itself requires, and the growth it bought is real.</p>
   </div>
-  <div class="sep" aria-hidden="true"></div>
   <div>
     <h3 id="maintenance-reading">Maintenance reading</h3>
     <p class="big">$123.56<small> per share</small></p>
@@ -395,7 +456,8 @@ valuations rather than averaged, and figure 7 maps the space between them.</p>
 year, which lies between them. Getting the tax right was worth $0.64 per share on the
 first reading and $0.69 on the second. The two readings are $62.46 apart, and the
 undisclosed capital split explains only about $14.50 of that: about $47.86 comes
-from the terminal growth rate each reading is paired with. Reconciling either reading to the traded price takes a discount rate of
+from the terminal growth rate each reading is paired with.</p>
+<p class="against">Reconciling either reading to the traded price takes a discount rate of
 5.59 or 4.41 per cent against the 5.56 per cent this model derives, or terminal
 growth of 2.96 or 3.22 per cent against the 3.0 and 2.0 per cent it assumes.
 The tax work is the part of this that is verifiable. It is not the part that decides
@@ -539,7 +601,7 @@ right of use balance back out leaves a temporary difference on owned property of
 392,712, and that is the number the schedule is built on.</p>
 
 <figure>
-<div class="figbox"><svg viewBox="0 0 760 330" role="img" width="760" aria-labelledby="f0t f0d">
+<div class="figbox" tabindex="0" role="group" aria-label="Scrollable figure"><svg viewBox="0 0 760 330" role="img" width="760" aria-labelledby="f0t f0d">
 <title id="f0t">The tax base reconstructed from the deferred tax note</title>
 <desc id="f0d">A bridge of four columns. Owned net book value and right of use assets stack upward, the temporary difference implied by the deferred tax liability is taken back down, and what remains is the undepreciated capital cost the schedule runs on.</desc>
 <line x1="34" y1="242.0" x2="726" y2="242.0" stroke="var(--rule-2)"/>
@@ -580,7 +642,7 @@ right of use assets it leaves a tax base of 865,787. Out of owned property alone
 negative 1,531,422, which is not a base at all.</p>
 
 <figure>
-<div class="figbox"><svg viewBox="0 0 760 320" role="img" width="760" aria-labelledby="f5t f5d">
+<div class="figbox" tabindex="0" role="group" aria-label="Scrollable figure"><svg viewBox="0 0 760 320" role="img" width="760" aria-labelledby="f5t f5d">
 <title id="f5t">From the deferred tax liability to the tax base</title>
 <desc id="f5d">Five horizontal bars on one scale. The deferred tax liability on property is divided by the statutory rate to give the temporary difference. Taken out of the book base that includes right of use assets, it leaves a tax base above nil. Taken out of owned property alone, it leaves a negative base, drawn to the left of zero, which the Income Tax Act does not allow.</desc>
 <text x="16" y="18" font-size="10.5" fill="var(--ink-3)" letter-spacing="1.4">CAD THOUSANDS, CANADIAN AND CONSOLIDATED PROPERTY</text>
@@ -613,7 +675,7 @@ negative 1,531,422, which is not a base at all.</p>
 of use assets is 3,655,708; taking the difference out of owned property alone would put
 the base 1,531,422 below nil.</figcaption>
 </figure>
-<details><summary>The numbers in figure 2</summary><div class="tw"><table><caption>From the deferred tax liability to the tax base, thousands of Canadian dollars</caption><thead><tr><th>Step</th><th class="num">Amount</th></tr></thead><tbody><tr><td>Deferred tax liability, note 16(b), on property</td><td class="num">739,329</td></tr><tr><td>Temporary difference, divided by 26.5 per cent</td><td class="num">2,789,921</td></tr><tr><td>Book base, both readings, owned plus right of use</td><td class="num">3,655,708</td></tr><tr><td>Tax base, book base less the difference</td><td class="num">865,787</td></tr><tr><td>Owned property alone, less the same difference</td><td class="num">negative 1,531,422</td></tr></tbody></table></div></details>
+<details><summary>The numbers in figure 2</summary><div class="tw" tabindex="0" role="group" aria-label="Scrollable table"><table><caption>From the deferred tax liability to the tax base, thousands of Canadian dollars</caption><thead><tr><th>Step</th><th class="num">Amount</th></tr></thead><tbody><tr><td>Deferred tax liability, note 16(b), on property</td><td class="num">739,329</td></tr><tr><td>Temporary difference, divided by 26.5 per cent</td><td class="num">2,789,921</td></tr><tr><td>Book base, both readings, owned plus right of use</td><td class="num">3,655,708</td></tr><tr><td>Tax base, book base less the difference</td><td class="num">865,787</td></tr><tr><td>Owned property alone, less the same difference</td><td class="num">negative 1,531,422</td></tr></tbody></table></div></details>
 
 <details>
 <summary>Where every figure in this section comes from</summary>
@@ -643,7 +705,7 @@ statute has given over management's own depreciation, and it is the reason the s
 is larger than a book model shows.</p>
 
 <figure>
-<div class="figbox"><svg viewBox="0 0 760 340" role="img" width="760" aria-labelledby="f1t f1d">
+<div class="figbox" tabindex="0" role="group" aria-label="Scrollable figure"><svg viewBox="0 0 760 340" role="img" width="760" aria-labelledby="f1t f1d">
 <title id="f1t">The tax base against the book base, fiscal 2026 to fiscal 2031</title>
 <desc id="f1d">Two lines rising together, the tax base persistently below the book base, with the gap between them widening across the forecast.</desc>
 <line x1="150" y1="294.0" x2="642" y2="294.0" stroke="var(--rule-2)" stroke-width="1"/>
@@ -700,7 +762,7 @@ net book value; the second is the Canadian share the model runs on, derived as t
 under the table sets out, and the temporary difference is allocated across categories in
 proportion to that Canadian share.</p>
 
-<div class="tw"><table>
+<div class="tw" tabindex="0" role="group" aria-label="Scrollable table"><table>
 
 <thead><tr><th>Category as the note names it</th><th class="num">Class</th>
 <th class="num">Rate</th><th class="num">Note 9 net book value</th>
@@ -766,7 +828,7 @@ from 71,694 to 65,746. A model built on useful lives sees a smooth curve where t
 statute has a staircase.</p>
 
 <figure>
-<div class="figbox"><svg viewBox="0 0 760 300" role="img" width="760" aria-labelledby="f2t f2d">
+<div class="figbox" tabindex="0" role="group" aria-label="Scrollable figure"><svg viewBox="0 0 760 300" role="img" width="760" aria-labelledby="f2t f2d">
 <title id="f2t">The annual tax shield, by capital cost allowance class</title>
 <desc id="f2d">Stacked bars of the shield each class produces, against a dashed line for the shield book depreciation would have produced. The bars stand well above the line in every year.</desc>
 <line x1="152" y1="266.0" x2="642" y2="266.0" stroke="var(--rule-2)"/>
@@ -826,7 +888,7 @@ value against 138,636 on book depreciation, which is 51 per cent more.</figcapti
 
 <details>
 <summary>The allowance year by year, class by class</summary>
-<div class="tw"><table>
+<div class="tw" tabindex="0" role="group" aria-label="Scrollable table"><table>
 <thead><tr><th>Year</th><th class="num">Class 1</th><th class="num">Class 8</th><th class="num">Class 50</th><th class="num">Class 10</th><th class="num">Class 13</th><th class="num">Total allowance</th>
 <th class="num">Shield at 26.5 per cent</th><th class="num">Book shield</th></tr></thead>
 <tbody><tr><td>fiscal 2027</td><td class="num">1,838</td><td class="num">65,530</td><td class="num">45,415</td><td class="num">2,838</td><td class="num">51,816</td><td class="num">167,437</td><td class="num">44,371</td><td class="num">26,797</td></tr><tr><td>fiscal 2028</td><td class="num">1,777</td><td class="num">67,328</td><td class="num">24,524</td><td class="num">3,278</td><td class="num">66,104</td><td class="num">163,010</td><td class="num">43,198</td><td class="num">29,808</td></tr><tr><td>fiscal 2029</td><td class="num">1,720</td><td class="num">69,447</td><td class="num">29,822</td><td class="num">3,645</td><td class="num">81,044</td><td class="num">185,677</td><td class="num">49,204</td><td class="num">32,854</td></tr><tr><td>fiscal 2030</td><td class="num">1,665</td><td class="num">71,694</td><td class="num">32,960</td><td class="num">3,950</td><td class="num">96,514</td><td class="num">206,783</td><td class="num">54,797</td><td class="num">35,889</td></tr><tr><td>fiscal 2031</td><td class="num">1,605</td><td class="num">65,746</td><td class="num">34,959</td><td class="num">3,492</td><td class="num">104,558</td><td class="num">210,360</td><td class="num">55,745</td><td class="num">38,864</td></tr></tbody></table></div>
@@ -874,7 +936,7 @@ against 2,600,000 of face, and a bond above par yields less than it pays.</p>
 
 <details>
 <summary>Every tranche, its fair value and the yield that prices it</summary>
-<div class="tw"><table>
+<div class="tw" tabindex="0" role="group" aria-label="Scrollable table"><table>
 <thead><tr><th>Tranche</th><th class="num">Face</th><th class="num">Fair value</th>
 <th class="num">Years</th><th class="num">Implied yield</th></tr></thead>
 <tbody><tr><td>3.850 per cent notes due 2030-12-16</td><td class="num">600,000</td><td class="num">607,116</td><td class="num">4.91</td><td class="num">3.587</td></tr><tr><td>5.165 per cent notes due 2030-04-26</td><td class="num">450,000</td><td class="num">478,751</td><td class="num">4.25</td><td class="num">3.429</td></tr><tr><td>2.443 per cent notes due 2029-07-09</td><td class="num">375,000</td><td class="num">365,606</td><td class="num">3.50</td><td class="num">3.334</td></tr><tr><td>5.533 per cent notes due 2028-09-26</td><td class="num">500,000</td><td class="num">528,830</td><td class="num">2.66</td><td class="num">3.476</td></tr><tr><td>1.505 per cent notes due 2027-09-20</td><td class="num">300,000</td><td class="num">294,495</td><td class="num">1.66</td><td class="num">2.456</td></tr><tr><td>1.871 per cent notes due 2026-07-08</td><td class="num">375,000</td><td class="num">374,048</td><td class="num">0.50</td><td class="num">2.130</td></tr>
@@ -941,7 +1003,7 @@ would convert an honest absence of information into a false precision. The gap i
 drawn as a gap.</p>
 
 <figure>
-<div class="figbox"><svg viewBox="0 0 760 300" role="img" width="760" aria-labelledby="f3t f3d">
+<div class="figbox" tabindex="0" role="group" aria-label="Scrollable figure"><svg viewBox="0 0 760 300" role="img" width="760" aria-labelledby="f3t f3d">
 <title id="f3t">The valuation fork, left open</title>
 <desc id="f3d">Two horizontal bars of different length, one for each anchor, with no midpoint drawn between them, and a vertical rule further right marking the traded price, which falls between them.</desc>
 <line x1="236" y1="268" x2="642" y2="268" stroke="var(--rule-2)"/>
@@ -967,7 +1029,7 @@ share and the maintenance reading $123.56, against a traded price of $183.50. No
 is drawn between them because none is supported.</figcaption>
 </figure>
 
-<p>The fork is not one lever, though. The two readings differ in two inputs at once:
+<p id="gap-arithmetic">The fork is not one lever, though. The two readings differ in two inputs at once:
 the share of the programme that is growth, and the terminal growth rate each reading is
 paired with. Moving from the maintenance reading at $123.56 to the expansion reading at
 $186.02 one lever at a time, the growth share adds 11.80 if it moves first and 17.20 if
@@ -977,7 +1039,7 @@ carries the lattice cell at 59 per cent to the published share. The disclosure g
 this piece is about, the split of the capital programme, is the smaller of the two.</p>
 
 <figure>
-<div class="figbox"><svg viewBox="0 0 760 330" role="img" width="760" aria-labelledby="f6t f6d">
+<div class="figbox" tabindex="0" role="group" aria-label="Scrollable figure"><svg viewBox="0 0 760 330" role="img" width="760" aria-labelledby="f6t f6d">
 <title id="f6t">What opens the gap between the two readings</title>
 <desc id="f6d">A bridge from the maintenance reading to the expansion reading. The growth share of the capital programme adds a short step, the terminal growth rate adds a step about three times as tall, and a sliver of adjustment carries the lattice cell to the published share. The axis starts above zero and says so.</desc>
 <text x="40" y="18" font-size="10.5" fill="var(--ink-3)" letter-spacing="1.4">CANADIAN DOLLARS PER SHARE, AXIS STARTS AT $100</text>
@@ -1017,7 +1079,7 @@ $123.56, the growth share adds 14.50 per share and the terminal growth rate 47.8
 each the average of the two orders, and an adjustment of 0.10 reaches the expansion
 reading of $186.02.</figcaption>
 </figure>
-<details><summary>The numbers in figure 6, both orders</summary><div class="tw"><table><caption>The gap between the readings split between the two levers, dollars per share</caption><thead><tr><th>Order</th><th class="num">Growth share</th><th class="num">Terminal growth</th><th class="num">Adjustment</th><th class="num">Total</th></tr></thead><tbody><tr><td>Growth share moved first</td><td class="num">11.80</td><td class="num">50.56</td><td class="num">0.10</td><td class="num">62.46</td></tr><tr><td>Terminal growth moved first</td><td class="num">17.20</td><td class="num">45.16</td><td class="num">0.10</td><td class="num">62.46</td></tr><tr class="tot"><td>Average of the two orders</td><td class="num">14.50</td><td class="num">47.86</td><td class="num">0.10</td><td class="num">62.46</td></tr></tbody></table></div></details>
+<details><summary>The numbers in figure 6, both orders</summary><div class="tw" tabindex="0" role="group" aria-label="Scrollable table"><table><caption>The gap between the readings split between the two levers, dollars per share</caption><thead><tr><th>Order</th><th class="num">Growth share</th><th class="num">Terminal growth</th><th class="num">Adjustment</th><th class="num">Total</th></tr></thead><tbody><tr><td>Growth share moved first</td><td class="num">11.80</td><td class="num">50.56</td><td class="num">0.10</td><td class="num">62.46</td></tr><tr><td>Terminal growth moved first</td><td class="num">17.20</td><td class="num">45.16</td><td class="num">0.10</td><td class="num">62.46</td></tr><tr class="tot"><td>Average of the two orders</td><td class="num">14.50</td><td class="num">47.86</td><td class="num">0.10</td><td class="num">62.46</td></tr></tbody></table></div></details>
 
 <div class="lever">
 <h3 id="levers">Move the two things that matter</h3>
@@ -1107,7 +1169,7 @@ no growth share and terminal growth of 2.0 per cent, to $197.86 in the top right
 The traded price of $183.50 is reached only where terminal growth is high: at 3.0 per cent terminal growth it needs a growth share of 51 per cent; at 2.9 per cent, 75 per cent; at 2.8 per cent, 99 per cent. Below 2.8 per cent no share of the capital programme gets there, however much of it is growth.</p>
 
 <figure>
-<div class="figbox"><svg viewBox="0 0 760 408" role="img" width="760" aria-labelledby="f7t f7d">
+<div class="figbox" tabindex="0" role="group" aria-label="Scrollable figure"><svg viewBox="0 0 760 408" role="img" width="760" aria-labelledby="f7t f7d">
 <title id="f7t">Value per share across the growth share and terminal growth</title>
 <desc id="f7d">A grid of shaded cells. Growth share of the capital programme runs left to right from nil to all of it; terminal growth runs bottom to top from two to three per cent. Darker cells are worth more. A line marks where value equals the traded price, and it crosses the grid only in the top three rows, so no growth share reaches the price unless terminal growth is high. Two circles mark the published readings.</desc>
 <text x="10" y="18" font-size="10.5" fill="var(--ink-3)" letter-spacing="1.4">TERMINAL GROWTH, PER CENT</text>
@@ -1389,7 +1451,7 @@ programme and the terminal growth rate. Shading runs from $123.56 to $197.86. Th
 the traded price of $183.50; the circles are the two published readings, $186.02 and
 $123.56.</figcaption>
 </figure>
-<details><summary>The numbers in figure 7, every cell</summary><div class="tw"><table><caption>Value per share in Canadian dollars. Rows are terminal growth; columns are the growth share of the capital programme in per cent.</caption><thead><tr><th>Terminal growth</th><th class="num">0</th><th class="num">5</th><th class="num">10</th><th class="num">15</th><th class="num">20</th><th class="num">25</th><th class="num">30</th><th class="num">35</th><th class="num">40</th><th class="num">45</th><th class="num">50</th><th class="num">55</th><th class="num">60</th><th class="num">65</th><th class="num">70</th><th class="num">75</th><th class="num">80</th><th class="num">85</th><th class="num">90</th><th class="num">95</th><th class="num">100</th></tr></thead><tbody><tr><td>3.0 per cent</td><td class="num">168.72</td><td class="num">170.18</td><td class="num">171.64</td><td class="num">173.09</td><td class="num">174.55</td><td class="num">176.01</td><td class="num">177.47</td><td class="num">178.92</td><td class="num">180.38</td><td class="num">181.84</td><td class="num">183.29</td><td class="num">184.75</td><td class="num">186.21</td><td class="num">187.67</td><td class="num">189.12</td><td class="num">190.58</td><td class="num">192.04</td><td class="num">193.49</td><td class="num">194.95</td><td class="num">196.41</td><td class="num">197.86</td></tr><tr><td>2.9 per cent</td><td class="num">162.68</td><td class="num">164.08</td><td class="num">165.47</td><td class="num">166.87</td><td class="num">168.27</td><td class="num">169.66</td><td class="num">171.06</td><td class="num">172.45</td><td class="num">173.85</td><td class="num">175.25</td><td class="num">176.64</td><td class="num">178.04</td><td class="num">179.43</td><td class="num">180.83</td><td class="num">182.22</td><td class="num">183.62</td><td class="num">185.02</td><td class="num">186.41</td><td class="num">187.81</td><td class="num">189.20</td><td class="num">190.60</td></tr><tr><td>2.8 per cent</td><td class="num">157.08</td><td class="num">158.42</td><td class="num">159.76</td><td class="num">161.10</td><td class="num">162.44</td><td class="num">163.78</td><td class="num">165.11</td><td class="num">166.45</td><td class="num">167.79</td><td class="num">169.13</td><td class="num">170.47</td><td class="num">171.81</td><td class="num">173.15</td><td class="num">174.49</td><td class="num">175.83</td><td class="num">177.16</td><td class="num">178.50</td><td class="num">179.84</td><td class="num">181.18</td><td class="num">182.52</td><td class="num">183.86</td></tr><tr><td>2.7 per cent</td><td class="num">151.87</td><td class="num">153.15</td><td class="num">154.44</td><td class="num">155.73</td><td class="num">157.01</td><td class="num">158.30</td><td class="num">159.59</td><td class="num">160.87</td><td class="num">162.16</td><td class="num">163.44</td><td class="num">164.73</td><td class="num">166.02</td><td class="num">167.30</td><td class="num">168.59</td><td class="num">169.87</td><td class="num">171.16</td><td class="num">172.45</td><td class="num">173.73</td><td class="num">175.02</td><td class="num">176.30</td><td class="num">177.59</td></tr><tr><td>2.6 per cent</td><td class="num">147.01</td><td class="num">148.24</td><td class="num">149.48</td><td class="num">150.72</td><td class="num">151.95</td><td class="num">153.19</td><td class="num">154.43</td><td class="num">155.67</td><td class="num">156.90</td><td class="num">158.14</td><td class="num">159.38</td><td class="num">160.61</td><td class="num">161.85</td><td class="num">163.09</td><td class="num">164.32</td><td class="num">165.56</td><td class="num">166.80</td><td class="num">168.03</td><td class="num">169.27</td><td class="num">170.51</td><td class="num">171.74</td></tr><tr><td>2.5 per cent</td><td class="num">142.46</td><td class="num">143.65</td><td class="num">144.85</td><td class="num">146.04</td><td class="num">147.23</td><td class="num">148.42</td><td class="num">149.61</td><td class="num">150.80</td><td class="num">151.99</td><td class="num">153.18</td><td class="num">154.37</td><td class="num">155.56</td><td class="num">156.75</td><td class="num">157.94</td><td class="num">159.14</td><td class="num">160.33</td><td class="num">161.52</td><td class="num">162.71</td><td class="num">163.90</td><td class="num">165.09</td><td class="num">166.28</td></tr><tr><td>2.4 per cent</td><td class="num">138.21</td><td class="num">139.35</td><td class="num">140.50</td><td class="num">141.65</td><td class="num">142.80</td><td class="num">143.95</td><td class="num">145.09</td><td class="num">146.24</td><td class="num">147.39</td><td class="num">148.54</td><td class="num">149.68</td><td class="num">150.83</td><td class="num">151.98</td><td class="num">153.13</td><td class="num">154.27</td><td class="num">155.42</td><td class="num">156.57</td><td class="num">157.72</td><td class="num">158.87</td><td class="num">160.01</td><td class="num">161.16</td></tr><tr><td>2.3 per cent</td><td class="num">134.21</td><td class="num">135.32</td><td class="num">136.42</td><td class="num">137.53</td><td class="num">138.64</td><td class="num">139.75</td><td class="num">140.85</td><td class="num">141.96</td><td class="num">143.07</td><td class="num">144.18</td><td class="num">145.28</td><td class="num">146.39</td><td class="num">147.50</td><td class="num">148.60</td><td class="num">149.71</td><td class="num">150.82</td><td class="num">151.93</td><td class="num">153.03</td><td class="num">154.14</td><td class="num">155.25</td><td class="num">156.36</td></tr><tr><td>2.2 per cent</td><td class="num">130.45</td><td class="num">131.52</td><td class="num">132.59</td><td class="num">133.66</td><td class="num">134.73</td><td class="num">135.80</td><td class="num">136.87</td><td class="num">137.93</td><td class="num">139.00</td><td class="num">140.07</td><td class="num">141.14</td><td class="num">142.21</td><td class="num">143.28</td><td class="num">144.35</td><td class="num">145.42</td><td class="num">146.49</td><td class="num">147.56</td><td class="num">148.63</td><td class="num">149.70</td><td class="num">150.77</td><td class="num">151.84</td></tr><tr><td>2.1 per cent</td><td class="num">126.91</td><td class="num">127.94</td><td class="num">128.97</td><td class="num">130.01</td><td class="num">131.04</td><td class="num">132.07</td><td class="num">133.11</td><td class="num">134.14</td><td class="num">135.17</td><td class="num">136.21</td><td class="num">137.24</td><td class="num">138.27</td><td class="num">139.31</td><td class="num">140.34</td><td class="num">141.38</td><td class="num">142.41</td><td class="num">143.44</td><td class="num">144.48</td><td class="num">145.51</td><td class="num">146.54</td><td class="num">147.58</td></tr><tr><td>2.0 per cent</td><td class="num">123.56</td><td class="num">124.56</td><td class="num">125.56</td><td class="num">126.56</td><td class="num">127.56</td><td class="num">128.56</td><td class="num">129.56</td><td class="num">130.56</td><td class="num">131.56</td><td class="num">132.56</td><td class="num">133.56</td><td class="num">134.56</td><td class="num">135.56</td><td class="num">136.56</td><td class="num">137.56</td><td class="num">138.56</td><td class="num">139.56</td><td class="num">140.56</td><td class="num">141.56</td><td class="num">142.56</td><td class="num">143.56</td></tr></tbody></table></div></details>
+<details><summary>The numbers in figure 7, every cell</summary><div class="tw" tabindex="0" role="group" aria-label="Scrollable table"><table><caption>Value per share in Canadian dollars. Rows are terminal growth; columns are the growth share of the capital programme in per cent.</caption><thead><tr><th>Terminal growth</th><th class="num">0</th><th class="num">5</th><th class="num">10</th><th class="num">15</th><th class="num">20</th><th class="num">25</th><th class="num">30</th><th class="num">35</th><th class="num">40</th><th class="num">45</th><th class="num">50</th><th class="num">55</th><th class="num">60</th><th class="num">65</th><th class="num">70</th><th class="num">75</th><th class="num">80</th><th class="num">85</th><th class="num">90</th><th class="num">95</th><th class="num">100</th></tr></thead><tbody><tr><td>3.0 per cent</td><td class="num">168.72</td><td class="num">170.18</td><td class="num">171.64</td><td class="num">173.09</td><td class="num">174.55</td><td class="num">176.01</td><td class="num">177.47</td><td class="num">178.92</td><td class="num">180.38</td><td class="num">181.84</td><td class="num">183.29</td><td class="num">184.75</td><td class="num">186.21</td><td class="num">187.67</td><td class="num">189.12</td><td class="num">190.58</td><td class="num">192.04</td><td class="num">193.49</td><td class="num">194.95</td><td class="num">196.41</td><td class="num">197.86</td></tr><tr><td>2.9 per cent</td><td class="num">162.68</td><td class="num">164.08</td><td class="num">165.47</td><td class="num">166.87</td><td class="num">168.27</td><td class="num">169.66</td><td class="num">171.06</td><td class="num">172.45</td><td class="num">173.85</td><td class="num">175.25</td><td class="num">176.64</td><td class="num">178.04</td><td class="num">179.43</td><td class="num">180.83</td><td class="num">182.22</td><td class="num">183.62</td><td class="num">185.02</td><td class="num">186.41</td><td class="num">187.81</td><td class="num">189.20</td><td class="num">190.60</td></tr><tr><td>2.8 per cent</td><td class="num">157.08</td><td class="num">158.42</td><td class="num">159.76</td><td class="num">161.10</td><td class="num">162.44</td><td class="num">163.78</td><td class="num">165.11</td><td class="num">166.45</td><td class="num">167.79</td><td class="num">169.13</td><td class="num">170.47</td><td class="num">171.81</td><td class="num">173.15</td><td class="num">174.49</td><td class="num">175.83</td><td class="num">177.16</td><td class="num">178.50</td><td class="num">179.84</td><td class="num">181.18</td><td class="num">182.52</td><td class="num">183.86</td></tr><tr><td>2.7 per cent</td><td class="num">151.87</td><td class="num">153.15</td><td class="num">154.44</td><td class="num">155.73</td><td class="num">157.01</td><td class="num">158.30</td><td class="num">159.59</td><td class="num">160.87</td><td class="num">162.16</td><td class="num">163.44</td><td class="num">164.73</td><td class="num">166.02</td><td class="num">167.30</td><td class="num">168.59</td><td class="num">169.87</td><td class="num">171.16</td><td class="num">172.45</td><td class="num">173.73</td><td class="num">175.02</td><td class="num">176.30</td><td class="num">177.59</td></tr><tr><td>2.6 per cent</td><td class="num">147.01</td><td class="num">148.24</td><td class="num">149.48</td><td class="num">150.72</td><td class="num">151.95</td><td class="num">153.19</td><td class="num">154.43</td><td class="num">155.67</td><td class="num">156.90</td><td class="num">158.14</td><td class="num">159.38</td><td class="num">160.61</td><td class="num">161.85</td><td class="num">163.09</td><td class="num">164.32</td><td class="num">165.56</td><td class="num">166.80</td><td class="num">168.03</td><td class="num">169.27</td><td class="num">170.51</td><td class="num">171.74</td></tr><tr><td>2.5 per cent</td><td class="num">142.46</td><td class="num">143.65</td><td class="num">144.85</td><td class="num">146.04</td><td class="num">147.23</td><td class="num">148.42</td><td class="num">149.61</td><td class="num">150.80</td><td class="num">151.99</td><td class="num">153.18</td><td class="num">154.37</td><td class="num">155.56</td><td class="num">156.75</td><td class="num">157.94</td><td class="num">159.14</td><td class="num">160.33</td><td class="num">161.52</td><td class="num">162.71</td><td class="num">163.90</td><td class="num">165.09</td><td class="num">166.28</td></tr><tr><td>2.4 per cent</td><td class="num">138.21</td><td class="num">139.35</td><td class="num">140.50</td><td class="num">141.65</td><td class="num">142.80</td><td class="num">143.95</td><td class="num">145.09</td><td class="num">146.24</td><td class="num">147.39</td><td class="num">148.54</td><td class="num">149.68</td><td class="num">150.83</td><td class="num">151.98</td><td class="num">153.13</td><td class="num">154.27</td><td class="num">155.42</td><td class="num">156.57</td><td class="num">157.72</td><td class="num">158.87</td><td class="num">160.01</td><td class="num">161.16</td></tr><tr><td>2.3 per cent</td><td class="num">134.21</td><td class="num">135.32</td><td class="num">136.42</td><td class="num">137.53</td><td class="num">138.64</td><td class="num">139.75</td><td class="num">140.85</td><td class="num">141.96</td><td class="num">143.07</td><td class="num">144.18</td><td class="num">145.28</td><td class="num">146.39</td><td class="num">147.50</td><td class="num">148.60</td><td class="num">149.71</td><td class="num">150.82</td><td class="num">151.93</td><td class="num">153.03</td><td class="num">154.14</td><td class="num">155.25</td><td class="num">156.36</td></tr><tr><td>2.2 per cent</td><td class="num">130.45</td><td class="num">131.52</td><td class="num">132.59</td><td class="num">133.66</td><td class="num">134.73</td><td class="num">135.80</td><td class="num">136.87</td><td class="num">137.93</td><td class="num">139.00</td><td class="num">140.07</td><td class="num">141.14</td><td class="num">142.21</td><td class="num">143.28</td><td class="num">144.35</td><td class="num">145.42</td><td class="num">146.49</td><td class="num">147.56</td><td class="num">148.63</td><td class="num">149.70</td><td class="num">150.77</td><td class="num">151.84</td></tr><tr><td>2.1 per cent</td><td class="num">126.91</td><td class="num">127.94</td><td class="num">128.97</td><td class="num">130.01</td><td class="num">131.04</td><td class="num">132.07</td><td class="num">133.11</td><td class="num">134.14</td><td class="num">135.17</td><td class="num">136.21</td><td class="num">137.24</td><td class="num">138.27</td><td class="num">139.31</td><td class="num">140.34</td><td class="num">141.38</td><td class="num">142.41</td><td class="num">143.44</td><td class="num">144.48</td><td class="num">145.51</td><td class="num">146.54</td><td class="num">147.58</td></tr><tr><td>2.0 per cent</td><td class="num">123.56</td><td class="num">124.56</td><td class="num">125.56</td><td class="num">126.56</td><td class="num">127.56</td><td class="num">128.56</td><td class="num">129.56</td><td class="num">130.56</td><td class="num">131.56</td><td class="num">132.56</td><td class="num">133.56</td><td class="num">134.56</td><td class="num">135.56</td><td class="num">136.56</td><td class="num">137.56</td><td class="num">138.56</td><td class="num">139.56</td><td class="num">140.56</td><td class="num">141.56</td><td class="num">142.56</td><td class="num">143.56</td></tr></tbody></table></div></details>
 <p>That is the finding, and it cuts against the piece's own subject. The
 capital cost allowance work is correct, checkable and worth doing, and it is worth
 $0.64 to $0.69 a share on a stock trading near $184. The terminal value is
@@ -1424,7 +1486,7 @@ flow and are not taxable on this base, so they are removed from the forecast and
 investment is carried at its balance sheet amount of 1,285,105 among the non operating
 assets instead.</p>
 
-<div class="tw"><table>
+<div class="tw" tabindex="0" role="group" aria-label="Scrollable table"><table>
 <thead><tr><th>Base year input</th><th class="num">Fiscal 2026</th>
 <th>Source</th></tr></thead><tbody><tr><td>Canadian segment sales</td><td class="num">6,800,927</td><td class="cite">Note 21, segment information, PDF page 60</td></tr><tr><td>Canadian retail EBITDA</td><td class="num">2,147,928</td><td class="cite">Segment operating income less the equity accounted earnings, plus segment depreciation and amortisation of both kinds</td></tr><tr><td>EBITDA margin</td><td class="num">31.58 per cent</td><td class="cite">Derived</td></tr><tr><td>Cash lease payments, Canadian share</td><td class="num">372,329</td><td class="cite">Consolidated payment of 390,333 less an Australian share of 4.61 per cent</td></tr><tr><td>Capital spending</td><td class="num">248,747</td><td class="cite">Consolidated statements of cash flows, PDF page 11</td></tr><tr><td>Book depreciation on owned Canadian property</td><td class="num">101,119</td><td class="cite">Note 9, PDF page 32, less the Australian carve out</td></tr><tr><td>Net working capital</td><td class="num">654,052</td><td class="cite">Statement of financial position, PDF page 8</td></tr><tr><td>Organic sales growth per week</td><td class="num">8.09 per cent</td><td class="cite">Canadian sales per week against the prior year, which had 53 weeks</td></tr></tbody></table></div>
 
@@ -1494,7 +1556,7 @@ independently verified figure by figure against the pages cited.</p>
 </div>
 </main>
 
-<!--__long--><link rel="stylesheet" href="long.css?v=9fcfb8a8"><script src="long.js?v=98a5c23b" defer></script><!--/__long-->
+<!--__long--><link rel="stylesheet" href="long.css?v=3a121535"><script src="long.js?v=47f64e4b" defer></script><!--/__long-->
 <!--__hire-->
 <style>
 #__rb-hire{

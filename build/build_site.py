@@ -9010,6 +9010,61 @@ def check_site():
         t49["wrong"] += 1
         problems.append(_p("49", file49 + ": " + why49))
 
+    # 51. the opening plate on the valuation page. canadian-dcf-cca.html
+    # opens on one scale that runs from the maintenance reading to the
+    # expansion reading, with the close marked on it and both tax effects
+    # drawn from the same origin. build/valuation_page.py holds the plate
+    # when it writes the page; this holds the page as published, read back
+    # here against content/valuation-output.json as it stands now, through
+    # the module's own check_plate, which parses the finished plate rather
+    # than asking the formatter that drew it. Every label must print the
+    # recorded amount to the cent, in order, with no other text or number on
+    # the plate; every bar and the close line must sit at its amount over
+    # the gap; the bridge must close and each tax effect must equal its
+    # reading less the same reading on book depreciation. A figure retyped
+    # on the plate, a bar stretched, or a record that moves without the page
+    # being written again is named.
+    t51 = T["plate"] = {"values": 0, "marks": 0, "wrong": 0}
+    file51 = "canadian-dcf-cca.html"
+    look("51", file51)
+    try:
+        import valuation_page
+        with open(os.path.join(OUT, file51), encoding="utf-8") as fh51:
+            doc51 = fh51.read()
+        with open(os.path.join(OUT, "content", "valuation-output.json"), encoding="utf-8") as fh51:
+            out51 = json.load(fh51)
+        t51["values"], t51["marks"] = valuation_page.check_plate(doc51, out51)
+    except (OSError, ValueError, KeyError, TypeError, IndexError, AttributeError) as e51:
+        t51["wrong"] += 1
+        problems.append(_p("51", "%s: %s" % (file51, re.sub(r"^check 51: ", "", str(e51)))))
+
+    # 55. the Crucible claim matrices. Each run page opens with a matrix of
+    # its claims and the cockpit draws one strip per run, both written by
+    # build/crucible_figures.py from the header of every claim card in the
+    # docket. Held here: on each run, the cards number what "claims filed"
+    # says, their verdicts and evidence tiers count to the "verdicts" and
+    # "evidence tiers" cells, every claim the verdict rests on is a card, and
+    # the cockpit's total and verdict counts are the run's own; and each page
+    # carries exactly the matrix and strips those cards produce, so a card
+    # whose verdict or tier moves, or a cell dropped from a matrix, is named.
+    import crucible_figures
+    t55 = T["crucible"] = {"runs": 0, "claims": 0, "basis": 0, "pages": 0, "wrong": 0}
+    try:
+        pages55 = crucible_figures.runs()
+    except (OSError, IndexError) as e55:
+        pages55 = []
+        t55["wrong"] += 1
+        problems.append(_p("55", "crucible-cockpit.html: its run table cannot be read: %s" % e55))
+    for f55 in pages55:
+        look("55", f55)
+    if pages55:
+        why55, tally55 = crucible_figures.stale()
+        t55.update(tally55)
+        t55["pages"] = len(pages55)
+        for w55 in why55:
+            t55["wrong"] += 1
+            problems.append(_p("55", w55))
+
     # 56. the tool bench. Three practice tools share one set of controls and
     # each keeps its own measure, and what each one rests on is held here.
     # The IFRS 15 trainer: the standfirst that says what the bank covers, what

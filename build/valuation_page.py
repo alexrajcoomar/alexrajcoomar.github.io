@@ -6,10 +6,14 @@ read from the model's output, so the page cannot drift from the computation
 that produced it. Re-running build/valuation.py and then this module rewrites
 the page from the filing.
 
-Run:  python3 build/valuation.py && python3 build/valuation_page.py
+Write: python3 build/valuation_page.py
+Check the generated article and both falsifications: python3 build/valuation_page.py --check-51
 """
 import html as H
-import json, os
+import json
+import os
+import re
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "canadian-dcf-cca.html")
@@ -46,12 +50,12 @@ def esc(s):
 CSS = """
 :root{
   color-scheme: light;
-  --plane:#fbfbf9; --panel:#ffffff; --sunk:#f4f4f0;
-  --ink:#080808; --ink-2:#3d3c39; --ink-3:#6b6963;
+  --plane:#faf9f6; --panel:#ffffff; --sunk:#f2f0e9;
+  --ink:#16150f; --ink-2:#3d3c39; --ink-3:#615e56;
   --rule:#dcdbd3; --rule-2:#c2c0b6; --hair:rgba(8,8,8,.09);
   --accent:#14509b;  /* the site's accent, used for the tax basis */
   --accent-2:#0047ab;
-  --book:#8a8880;    /* the book basis, deliberately inert */
+  --book:#615e56; --edge:#807b72;    /* the book basis, deliberately inert */
   --warn:#a8391f;
   --good:#1f6b3a;
   --grid:#e7e6df;
@@ -60,172 +64,205 @@ CSS = """
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     color-scheme: dark;
-    --plane:#080808; --panel:#111110; --sunk:#161615;
-    --ink:#f3f3ef; --ink-2:#c0bfb8; --ink-3:#8b8983;
+    --plane:#0d0e11; --panel:#15161a; --sunk:#1b1c21;
+    --ink:#f3f3ef; --ink-2:#c0bfb8; --ink-3:#9a9ca4;
     --rule:#2a2a27; --rule-2:#3a3a36; --hair:rgba(243,243,239,.10);
     --accent:#7fb0e8; --accent-2:#9cc4f0;
-    --book:#6e6c66; --warn:#e08163; --good:#5fb37f;
+    --book:#a6a6a0; --edge:#777982; --warn:#e08163; --good:#5fb37f;
     --grid:#1e1e1c;
     --s1:#7fb0e8; --s2:#4fb5c0; --s3:#e08a5a; --s4:#5fb37f; --s5:#ab9ce8;
   }
 }
 :root[data-theme="dark"]{
   color-scheme: dark;
-  --plane:#080808; --panel:#111110; --sunk:#161615;
-  --ink:#f3f3ef; --ink-2:#c0bfb8; --ink-3:#8b8983;
+  --plane:#0d0e11; --panel:#15161a; --sunk:#1b1c21;
+  --ink:#f3f3ef; --ink-2:#c0bfb8; --ink-3:#9a9ca4;
   --rule:#2a2a27; --rule-2:#3a3a36; --hair:rgba(243,243,239,.10);
   --accent:#7fb0e8; --accent-2:#9cc4f0;
-  --book:#6e6c66; --warn:#e08163; --good:#5fb37f;
+  --book:#a6a6a0; --edge:#777982; --warn:#e08163; --good:#5fb37f;
   --grid:#1e1e1c;
   --s1:#7fb0e8; --s2:#4fb5c0; --s3:#e08a5a; --s4:#5fb37f; --s5:#ab9ce8;
 }
+/* Reuse the manifest's OFL subsets. All glyphs used by this piece are
+   already in the revenue-recognition cuts, including the tabular figures. */
+@font-face{font-family:"Source Serif 4";font-weight:200 900;font-display:swap;src:url("fonts/sourceserif4-revenue-recognition.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:100 800;font-display:swap;src:url("fonts/jetbrainsmono-revenue-recognition.woff2") format("woff2")}
+@font-face{font-family:"Article Sans";font-weight:100 900;font-display:swap;src:url("InterVariable-sub.woff2") format("woff2")}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{
-  background:var(--plane); color:var(--ink);
-  font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-  font-size:17px; line-height:1.62; -webkit-font-smoothing:antialiased;
+  --code:"JetBrains Mono",monospace;--sans:"Article Sans",sans-serif;
+  background:var(--plane);color:var(--ink);font:1.125rem/1.62 "Source Serif 4",serif;
+  -webkit-font-smoothing:antialiased;accent-color:var(--accent)
 }
-.mono,code,th,.lab,.num,.rule-no{
-  font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
-  font-variant-numeric:tabular-nums;
-}
-.wrap{max-width:60rem;margin:0 auto;padding:3rem 1.5rem 6rem}
-.measure{max-width:36rem}
+.wrap{max-width:63rem;margin:auto;padding:clamp(1rem,3vw,2rem) clamp(1rem,4vw,2.5rem) 5rem;
+  overflow-wrap:anywhere}
+.wrap > p,.foot p,.limit,.against,.measure,.stakes p{max-width:38rem;margin-inline:auto}
 p{margin:0 0 1.15em}
 a{color:var(--accent);text-underline-offset:.18em}
-a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
-
-/* ---------------- masthead ---------------- */
-.eyebrow{
-  font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--ink-3);margin:0 0 1.1rem;display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;
+.wrap :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+code,.mono,svg text,.num,.rule-no,.big,.v,.readout .n{
+  font-family:var(--code);font-variant-numeric:tabular-nums}
+code{font-size:.86em}
+.eyebrow,.byline b,.fork h3,.rule-no,figcaption b,.kpi b,.limit b,.lever legend,.slab,.readout b,
+.v-plate figcaption,thead th{
+  display:block;font:600 .72rem/1.4 var(--code);letter-spacing:.075em;text-transform:uppercase;
+  color:var(--ink-2);margin:0 0 .45rem
 }
-h1{font-size:clamp(1.9rem,4.2vw,2.9rem);line-height:1.14;letter-spacing:-.018em;
-   margin:0 0 .7rem;font-weight:600;max-width:22ch}
-.dek{font-size:1.14rem;color:var(--ink-2);margin:0 0 1.6rem;max-width:44rem}
-.byline{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
-  padding:.8rem 0;margin:0 0 2.6rem;display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1rem 2rem}
-.byline div{font-size:.78rem;line-height:1.45}
-.byline b{display:block;font-family:ui-monospace,Menlo,monospace;font-size:.62rem;
-  letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:500;margin-bottom:.22rem}
 
-/* ---------------- the verdict ---------------- */
-.verdict{border:1px solid var(--rule-2);background:var(--panel);padding:1.6rem 1.7rem;margin:0 0 2.8rem}
-.fork{display:grid;grid-template-columns:1fr;gap:1.2rem;margin:1.2rem 0 0}
-@media (min-width:44rem){.fork{grid-template-columns:1fr 1px 1fr;gap:0 2rem}}
-.fork .sep{background:var(--rule);width:1px}
-.fork h3{margin:0 0 .35rem;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
-  font-family:ui-monospace,Menlo,monospace;color:var(--ink-3);font-weight:600}
-.big{font-size:clamp(2rem,5vw,2.7rem);font-weight:600;letter-spacing:-.02em;line-height:1;
-  font-family:ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
-.big small{font-size:.4em;font-weight:500;color:var(--ink-3);letter-spacing:0}
-.forknote{font-size:.86rem;color:var(--ink-2);margin:.5rem 0 0;max-width:26rem}
-.against{margin:1.4rem 0 0;padding-top:1.1rem;border-top:1px solid var(--rule);
-  font-size:.92rem;color:var(--ink-2)}
+/* Opening plate. The gap bridge's three inks keep their meanings here.
+   The labels reflow in HTML while the marks share one continuous scale. */
+.wrap > .eyebrow{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;max-width:none;margin-bottom:.6rem}
+h1,h2,h3{font-weight:620;line-height:1.08;letter-spacing:-.032em;text-wrap:balance}
+h1{font-size:clamp(2.1rem,9.5vw,4.3rem);margin:0 0 .34em}
+.v-plate{border-block:2px solid var(--ink);margin:0 0 .55rem;padding:1rem 0;
+  font:520 clamp(.8rem,1.5vw,1rem)/1.4 var(--sans);font-variant-numeric:tabular-nums}
+.v-plate figcaption{display:flex;justify-content:space-between;max-width:none;margin:0 0 .9rem;
+  padding-bottom:.6rem;border-bottom:1px solid var(--rule-2)}
+.v-plate figcaption span{font-weight:480}
+.readings,.parts,.kpis,.readout{display:grid;grid-template-columns:1fr auto 1fr;gap:.5rem}
+.readings div,.parts div{display:grid;gap:.18rem}
+.readings div:nth-child(2),.parts :where(div:nth-child(2)){text-align:center}
+.readings div:last-child,.parts :where(div:last-child){text-align:right}
+.readings{color:var(--ink-2);margin-bottom:.4rem}
+.readings b,.parts b,.scale-plot b{font:600 1.08em/1.2 var(--code);letter-spacing:-.035em}
+.readings b{font-size:clamp(1.2rem,6vw,3.25rem);line-height:1;color:var(--ink);letter-spacing:-.06em}
+.readings div:nth-child(2) b{color:var(--ink-2)}
+.scale-plot{position:relative}
+.scale-plot svg{display:block;width:100%;height:72px}
+.scale-plot line{stroke:var(--ink);stroke-width:2}
+.scale-plot span{position:absolute;top:53px;white-space:nowrap}
+.scale-plot .close{transform:translate(-100%,-50%);padding-right:.6rem}
+.scale-plot span.tax{left:calc(1.25% + .55rem);transform:translateY(-50%);color:var(--accent)}
+.v-plate .tax{--part:var(--accent)}
+.v-plate .capital{--part:var(--s2)}
+.v-plate .growth{--part:var(--s3)}
+.v-plate .adjust{--part:var(--s5)}
+.v-plate rect{fill:var(--part)}
+.parts{margin-top:.65rem;padding-top:.75rem;border-top:1px solid var(--rule)}
+.parts div{display:block;white-space:nowrap}
+.parts div::before{content:"";display:inline-block;width:.6em;height:.6em;background:var(--part);margin-right:.42em}
+.parts b{margin-left:.3em}
+.wrap > .trace{display:flex;gap:1.5rem;max-width:none;margin:0 0 1.1rem;
+  font:560 .875rem/1.45 var(--sans)}
+.trace a{padding-block:.35rem}
+#gap-arithmetic,.wrap > h2{scroll-margin-top:1.25rem}
+.wrap > .finding{font-size:clamp(1.2rem,2.5vw,1.65rem);line-height:1.32;letter-spacing:-.018em;
+  font-weight:540;max-width:46rem;text-wrap:pretty;margin:1.3rem auto 1rem}
+.wrap > .dek{color:var(--ink-2);max-width:46rem}
+.byline{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:1rem 2rem;
+  padding:1.15rem 0;border-block:1px solid var(--rule-2);font:.825rem/1.5 var(--sans)}
+.byline div:nth-child(4){grid-column:span 2}
 
-/* ---------------- structure ---------------- */
-h2{font-size:1.36rem;letter-spacing:-.01em;margin:3.2rem 0 .2rem;font-weight:600;max-width:30ch}
-h2 .rule-no{display:block;font-size:.62rem;letter-spacing:.16em;color:var(--ink-3);
-  text-transform:uppercase;font-weight:500;margin-bottom:.5rem}
-h3{font-size:1.02rem;margin:2rem 0 .6rem;font-weight:600}
-.kicker{color:var(--ink-3);font-size:.8rem;font-family:ui-monospace,Menlo,monospace;
-  letter-spacing:.06em;margin:0 0 1.4rem}
+/* The two readings, then the relative importance of their assumptions. */
+h2{margin:3.4rem 0 1rem;font-size:clamp(1.78rem,4vw,2.65rem)}
+.wrap > h2,.verdict h2{border-top:2px solid var(--ink);padding-top:.8rem}
+.rule-no{color:var(--accent);font-size:.88rem}
+.verdict h2{margin-top:2.5rem}
+.fork{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin:1.5rem 0}
+.fork > div,.kpi{border-top:1px solid var(--rule-2);padding-top:.85rem}
+.big{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:580;letter-spacing:-.045em;line-height:1.1;margin:0}
+.big small{font:500 .8rem var(--sans);color:var(--ink-2);letter-spacing:0}
+.forknote,.kpi .u,.lever .hint,.readout .s,.noscript-note{
+  font:.925rem/1.55 var(--sans);color:var(--ink-2);margin:.65rem 0 0}
+.stakes{border-top:2px solid var(--ink);padding:1.2rem 0 0;margin:2.6rem 0 1.75rem}
+.stakes h2,.lever h3{margin:0 0 1rem;font-size:clamp(1.65rem,3.5vw,2.2rem)}
+.stakes .lead{font-weight:600}
+.kpis,.readout{grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.kpi .v,.readout .n{font-size:clamp(1.25rem,2.35vw,1.5rem);font-weight:600;letter-spacing:-.04em;line-height:1.15}
+.kpi .u,.readout .s{display:block;font-size:.86rem}
+.wrap > .takeaway{font:520 1rem/1.5 var(--sans);color:var(--ink-2);
+  border-left:2px solid var(--accent);padding-left:1rem;margin-bottom:1.6rem}
+.kicker{font:500 .88rem/1.6 var(--code);color:var(--ink-2)}
 
-/* ---------------- figures ---------------- */
-figure{margin:2.2rem 0;padding:0}
-.figbox{border:1px solid var(--rule);background:var(--panel);padding:1.2rem 1rem .9rem;overflow-x:auto}
-figcaption{font-size:.84rem;color:var(--ink-2);margin:.8rem 0 0;max-width:40rem;line-height:1.5}
-.key{display:flex;flex-wrap:wrap;gap:.35rem 1.2rem;margin:.7rem 0 0;
-  font-family:ui-monospace,Menlo,monospace;font-size:.72rem;color:var(--ink-2)}
+/* Full-width evidence, then a return to the text measure. */
+figure{margin:2rem 0}
+.figbox,.tw{overflow-x:auto;border-block:1px solid var(--rule-2);background:var(--panel)}
+.figbox{padding:.85rem 0}
+.figbox svg{width:100%;min-width:47.5rem;height:auto;display:block}
+.wrap #fs-vroot :is(text,.vr-title){font-family:var(--code)}
+.wrap #fs-vroot{display:grid;gap:1.25rem;align-items:center}
+@media(min-width:48rem){.wrap #fs-vroot{grid-template-columns:1fr 1fr;padding:2rem}}
+figcaption,.cite,.foot,.limit,.key,.scale,.lever,.tw,details{
+  font:.91rem/1.55 var(--sans);color:var(--ink-2)}
+figcaption{margin:1rem auto 0}
+.key{display:flex;flex-wrap:wrap;gap:.35rem 1.2rem;font-size:.82rem;margin:.8rem 0}
 .key span{display:inline-flex;align-items:center;gap:.4rem}
-.key i{width:10px;height:10px;display:inline-block;border-radius:1px}
+.key i{width:10px;height:10px;display:inline-block}
 .key .dash{width:16px;height:0;border-top:2px dashed var(--book)}
-figcaption b{font-family:ui-monospace,Menlo,monospace;font-size:.68rem;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--ink-3);font-weight:600;display:block;margin-bottom:.3rem}
-svg{display:block;max-width:100%;height:auto}
-svg text{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
-
-/* ---------------- tables ---------------- */
-.tw{overflow-x:auto;margin:1.6rem 0;border:1px solid var(--rule)}
-table{border-collapse:collapse;width:100%;font-size:.82rem;background:var(--panel)}
-th,td{padding:.5rem .7rem;text-align:right;border-bottom:1px solid var(--hair);white-space:nowrap}
-th:first-child,td:first-child{text-align:left;white-space:normal;min-width:11rem}
-thead th{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);
-  font-weight:600;border-bottom:1px solid var(--rule-2);vertical-align:bottom}
+.tw{margin:1.4rem 0}
+table{border-collapse:collapse;width:100%;font-size:.84rem;line-height:1.45;color:var(--ink)}
+caption{text-align:left;padding:.7rem}
+th,td{padding:.65rem .6rem;text-align:right;border-bottom:1px solid var(--rule);vertical-align:top}
+th:first-child,td:first-child{text-align:left;min-width:9rem}
+thead th{display:table-cell;font-size:.69rem;letter-spacing:.045em;background:var(--sunk);
+  border-bottom:1px solid var(--rule-2);vertical-align:bottom;overflow-wrap:normal}
+td.num{white-space:nowrap}
+td.cite{min-width:16rem;text-align:left;font-size:.81rem}
+table:has(td.cite) th:last-child{text-align:left}
 tbody tr:last-child td{border-bottom:0}
-tr.tot td{border-top:1px solid var(--rule-2);font-weight:600}
-td.num,th.num{font-family:ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
-.cite{font-size:.74rem;color:var(--ink-3);white-space:normal}
+tr.tot td{border-top:2px solid var(--rule-2);font-weight:600}
+tbody tr:hover{background:var(--sunk)}
 
-/* ---------------- stakes callout and KPI cards ---------------- */
-.stakes{border:1px solid var(--accent);border-left-width:3px;background:var(--sunk);
-  padding:1.2rem 1.4rem;margin:0 0 2rem}
-.stakes h2{margin:0 0 .6rem;font-size:1.06rem;max-width:none}
-.stakes p{margin:0 0 .7rem;font-size:.95rem}
-.stakes p:last-child{margin-bottom:0}
-.stakes .lead{font-weight:600;color:var(--ink)}
-.kpis{display:grid;grid-template-columns:1fr;gap:.9rem;margin:0 0 2.6rem}
-@media (min-width:44rem){.kpis{grid-template-columns:repeat(3,1fr)}}
-.kpi{border:1px solid var(--rule-2);background:var(--panel);padding:1rem 1.1rem}
-.kpi b{display:block;font-family:ui-monospace,Menlo,monospace;font-size:.6rem;
-  letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:.5rem}
-.kpi .v{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums;
-  font-size:1.5rem;font-weight:600;letter-spacing:-.02em;line-height:1.1;display:block}
-.kpi .u{font-size:.76rem;color:var(--ink-3);display:block;margin-top:.3rem;line-height:1.45}
-.takeaway{color:var(--ink-2);font-size:.95rem;margin:.1rem 0 1.3rem;max-width:38rem;
-  border-left:2px solid var(--rule-2);padding-left:.8rem}
-
-/* ---------------- the levers ---------------- */
-.lever{border:1px solid var(--rule-2);background:var(--panel);padding:1.3rem 1.4rem;margin:2rem 0}
-.lever > h3{margin:0 0 .3rem;font-size:1rem}
-.lever .hint{font-size:.84rem;color:var(--ink-3);margin:0 0 1.1rem}
-.lever fieldset{border:0;padding:0;margin:0 0 1.2rem}
-.lever legend{font-family:ui-monospace,Menlo,monospace;font-size:.6rem;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--ink-3);font-weight:600;padding:0;margin-bottom:.5rem}
+/* The levers and their static readout. */
+.lever,.limit{border-top:2px solid var(--ink);padding:1.3rem;margin-block:2rem;background:var(--panel)}
+.lever h3,.readout .n{color:var(--ink)}
+.lever h3{font-family:"Source Serif 4",serif}
+.lever .hint,.lever fieldset,.scale{margin:0 0 1.1rem}
+.lever fieldset{border:0;padding:0;min-width:0}
+.lever legend{padding:0}
 .lever .radios{display:flex;flex-wrap:wrap;gap:.4rem .9rem}
-.lever .radios label{display:inline-flex;align-items:center;gap:.4rem;font-size:.88rem;cursor:pointer}
-.lever input[type=range]{width:100%;margin:.5rem 0 .2rem;accent-color:var(--accent)}
-.lever label.slab{font-family:ui-monospace,Menlo,monospace;font-size:.6rem;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--ink-3);font-weight:600;display:block}
-.scale{display:flex;justify-content:space-between;font-family:ui-monospace,Menlo,monospace;
-  font-size:.68rem;color:var(--ink-3);margin-bottom:1.1rem}
-.readout{display:grid;grid-template-columns:1fr;gap:.9rem;border-top:1px solid var(--rule);padding-top:1rem}
-@media (min-width:38rem){.readout{grid-template-columns:1fr 1fr 1fr}}
-.readout div b{display:block;font-family:ui-monospace,Menlo,monospace;font-size:.6rem;
-  letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:.35rem}
-.readout .n{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums;
-  font-size:1.32rem;font-weight:600;letter-spacing:-.015em}
-.readout .s{font-size:.76rem;color:var(--ink-3);display:block;margin-top:.22rem}
-.noscript-note{font-size:.82rem;color:var(--ink-3);border-top:1px solid var(--rule);
-  margin-top:1rem;padding-top:.7rem}
+.lever .radios label{display:inline-flex;align-items:center;gap:.4rem;cursor:pointer}
+.lever input[type=range]{width:100%;margin:.5rem 0 .2rem}
+.scale{display:flex;justify-content:space-between;gap:1rem;font-size:.78rem}
+.scale span:last-child{text-align:right}
+.readout,.noscript-note{border-top:1px solid var(--rule);padding-top:1rem}
 :root.js .noscript-note{display:none}
-
-/* ---------------- apparatus ---------------- */
-.src{border-left:2px solid var(--accent);padding:.15rem 0 .15rem .9rem;margin:1.4rem 0;
-  font-size:.85rem;color:var(--ink-2)}
-.src b{font-family:ui-monospace,Menlo,monospace;font-size:.64rem;letter-spacing:.13em;
-  text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:.25rem;font-weight:600}
-.limit{border-left:2px solid var(--warn);padding:.15rem 0 .15rem .9rem;margin:1.4rem 0;
-  font-size:.85rem;color:var(--ink-2)}
-.limit b{font-family:ui-monospace,Menlo,monospace;font-size:.64rem;letter-spacing:.13em;
-  text-transform:uppercase;color:var(--warn);display:block;margin-bottom:.25rem;font-weight:600}
-details{border:1px solid var(--rule);padding:.7rem .9rem;margin:1.4rem 0;background:var(--panel)}
+.limit{border-color:var(--warn);font-size:.96rem}
+.limit b{color:var(--warn)}
+details{border:1px solid var(--edge);padding:.75rem .95rem;margin:1.3rem 0;background:var(--panel)}
 details + details{margin-top:-1px}
-summary{cursor:pointer;font-size:.86rem;color:var(--ink-2);font-family:ui-monospace,Menlo,monospace;
-  letter-spacing:.03em}
-summary::marker{color:var(--ink-3)}
+summary{cursor:pointer;font-weight:560;color:var(--ink)}
+summary::marker{color:var(--accent)}
 details[open] summary{margin-bottom:.7rem}
-.foot{margin-top:4rem;border-top:1px solid var(--rule-2);padding-top:1.2rem;
-  font-size:.8rem;color:var(--ink-3);line-height:1.55}
-.foot a{color:var(--accent)}
-ol.notes{padding-left:1.2rem;font-size:.85rem;color:var(--ink-2)}
-ol.notes li{margin-bottom:.55rem}
+.foot{margin-top:4rem;border-top:2px solid var(--ink);padding-top:1.5rem}
+@media(max-width:48rem){
+  .parts b{display:block;margin:.18rem 0 0}
+  .byline{grid-template-columns:1fr 1fr;gap:1rem}
+  .byline div:nth-child(n+3){grid-column:span 2}
+  .kpis,.readout{grid-template-columns:1fr}
+  .kpi .v{font-size:1.55rem}
+}
+@media(max-width:36rem){
+  .wrap > .eyebrow{font-size:.655rem;gap:.18rem 1rem}
+  .v-plate{padding:.65rem 0}
+  .wrap > .trace{font-size:.82rem;gap:1.15rem}
+  .wrap > .finding{margin-top:1rem}
+  .v-plate figcaption{margin-bottom:.65rem;padding-bottom:.45rem}
+  .scale-plot b{display:block;margin-top:.08rem;font-size:1.14em}
+  .scale-plot .close{text-align:right}
+  .parts{font-size:clamp(.69rem,3.13vw,.8rem);gap:.18rem;padding-top:.6rem;margin-top:.45rem}
+  .parts b{font-size:1.16em}
+  .fork{grid-template-columns:1fr;gap:1.15rem}
+  .lever,.limit{padding:1rem}
+  .wrap > h2{margin-top:2.5rem}
+}
+@media(max-width:23.5rem){
+  .parts{grid-template-columns:max-content;font-size:.8rem;gap:.4rem}
+  .parts div{display:grid;grid-template-columns:.75rem 7.5rem auto;
+    gap:.3rem;text-align:left;align-items:center}
+  .parts b{margin:0;text-align:right;font-size:1.05em}
+}
 @media print{
-  body{background:#fff;color:#000;font-size:11pt}
-  .figbox,table{background:#fff}
+  .wrap{padding-inline:0}
+  .tw:has(th:nth-child(20)) :is(td,th){font-size:5.2pt;padding:.2rem .04rem}
+  body{background:white;color:black;font-size:11pt}
+  .figbox svg{min-width:0}
+  .wrap > .trace{display:none}
+  table,td.cite,thead th{font-size:7pt}
+  th,td{padding:.25rem}
+  th:first-child,td:first-child,td.cite{min-width:0}
+  .figbox,table{background:white}
   details{display:block}
   details > *{display:block !important}
 }
@@ -637,7 +674,7 @@ def fig_taxbase():
              'text-anchor="middle">only the reading with right of use assets leaves a base '
              'the statute allows</text>' % (W / 2.0, Hh - 10))
     g.append("</svg>")
-    table = ('<details><summary>The numbers in figure 2</summary><div class="tw"><table>'
+    table = ('<details><summary>The numbers in figure 2</summary><div class="tw" tabindex="0" role="group" aria-label="Scrollable table"><table>'
              '<caption>From the deferred tax liability to the tax base, thousands of '
              'Canadian dollars</caption><thead><tr><th>Step</th><th class="num">Amount</th>'
              '</tr></thead><tbody>%s</tbody></table></div></details>'
@@ -715,7 +752,7 @@ def fig_gapbridge():
     g.append("</svg>")
     a, b = Bd["growth_share_first"], Bd["terminal_growth_first"]
     table = ('<details><summary>The numbers in figure 6, both orders</summary>'
-             '<div class="tw"><table><caption>The gap between the readings split between '
+             '<div class="tw" tabindex="0" role="group" aria-label="Scrollable table"><table><caption>The gap between the readings split between '
              'the two levers, dollars per share</caption><thead><tr><th>Order</th>'
              '<th class="num">Growth share</th><th class="num">Terminal growth</th>'
              '<th class="num">Adjustment</th><th class="num">Total</th></tr></thead><tbody>'
@@ -819,7 +856,7 @@ def fig_grid():
                    % (p(t10 / 10.0, 1), "".join('<td class="num">%s</td>' % p(v, 2) for v in cells))
                    for t10, cells in zip(ts[::-1], rows[::-1]))
     table = ('<details><summary>The numbers in figure 7, every cell</summary>'
-             '<div class="tw"><table><caption>Value per share in Canadian dollars. Rows are '
+             '<div class="tw" tabindex="0" role="group" aria-label="Scrollable table"><table><caption>Value per share in Canadian dollars. Rows are '
              'terminal growth; columns are the growth share of the capital programme in per '
              'cent.</caption><thead><tr><th>Terminal growth</th>%s</tr></thead><tbody>%s'
              '</tbody></table></div></details>' % (head, body))
@@ -917,6 +954,135 @@ def build():
 BR, GR = D["bridge"], D["grid"]
 
 
+def price_plate():
+    """One horizontal scale, from maintenance to expansion. The tax bars
+    start afresh at the left edge: neither is part of the bridge."""
+    gap = BR["gap"]
+    capital, growth = BR["growth_share_average"], BR["terminal_growth_average"]
+
+    def pos(amount):
+        return f"{100 * amount / gap:.6f}%"
+
+    close = pos(C["share_price"] - BR["from_value"])
+    return f"""<figure class="v-plate">
+<figcaption>Dollarama <span>CAD per share</span></figcaption>
+<div class="readings">
+  <div>Maintenance <b>${dp(BR['from_value'], 2)}</b></div>
+  <div>Gap <b>${dp(gap, 2)}</b></div>
+  <div>Expansion <b>${dp(BR['to_value'], 2)}</b></div>
+</div>
+<div class="scale-plot">
+  <svg width="100%" height="72" aria-hidden="true">
+    <rect class="capital" x="0%" width="{pos(capital)}" y="6" height="22"/>
+    <rect class="growth" x="{pos(capital)}" width="{pos(growth)}" y="6" height="22"/>
+    <rect class="adjust" x="{pos(capital + growth)}" width="{pos(BR['adjustment'])}" y="6" height="22"/>
+    <line x1="{close}" x2="{close}" y1="0" y2="53"/>
+    <rect class="tax" x="0%" width="{pos(A0['cca_versus_book_per_share'])}" y="43" height="8"/>
+    <rect class="tax" x="0%" width="{pos(A1['cca_versus_book_per_share'])}" y="55" height="8"/>
+  </svg>
+  <span class="close" style="left:{close}">Close <b>${dp(C['share_price'], 2)}</b></span>
+  <span class="tax">Tax effect <b>${dp(A0['cca_versus_book_per_share'], 2)} to ${dp(A1['cca_versus_book_per_share'], 2)}</b></span>
+</div>
+<div class="parts">
+  <div class="capital">Capital split <b>${dp(capital, 2)}</b></div>
+  <div class="growth">Terminal growth <b>${dp(growth, 2)}</b></div>
+  <div class="adjust">Adjustment <b>${dp(BR['adjustment'], 2)}</b></div>
+</div>
+</figure>"""
+
+
+def check_plate(doc, data):
+    """Check 51. Inspect the actual page, independently of the formatter.
+    Return the two denominators or raise a named failure for the register."""
+    import xml.etree.ElementTree as ET
+
+    def require(ok, why):
+        if not ok:
+            raise ValueError("check 51: " + why)
+
+    plates = re.findall(r'<figure class="v-plate">.*?</figure>', doc, re.S)
+    require(len(plates) == 1, "expected one opening plate")
+    try:
+        plate = ET.fromstring(plates[0])
+    except ET.ParseError as error:
+        raise ValueError(f"check 51: malformed plate: {error}") from error
+
+    expansion, maintenance = data["anchors"]
+    low, high = maintenance["value_per_share"], expansion["value_per_share"]
+    price = data["cost_of_capital"]["share_price"]
+    bridge = data["bridge"]
+    gap = round(high - low, 2)
+    cap, growth = bridge["growth_share_average"], bridge["terminal_growth_average"]
+    adj = bridge["adjustment"]
+    tax = [a["cca_versus_book_per_share"] for a in (expansion, maintenance)]
+    require(low < price < high, "closing price outside the two readings")
+    require((low, high, gap) == (bridge["from_value"], bridge["to_value"], bridge["gap"]),
+            "bridge endpoints or gap disagree with the anchors")
+    require(round(cap + growth + adj, 2) == gap, "bridge does not close")
+    for anchor, effect in zip((expansion, maintenance), tax):
+        require(round(anchor["value_per_share"] - anchor["value_per_share_on_book_depreciation"], 2)
+                == effect, anchor["anchor"] + " tax effect disagrees with book value")
+
+    labels = [("Maintenance", low), ("Gap", gap), ("Expansion", high), ("Close", price),
+              ("Tax effect", tax[0]), ("to", tax[1]), ("Capital split", cap),
+              ("Terminal growth", growth), ("Adjustment", adj)]
+    text = " ".join(" ".join(plate.itertext()).split())
+    expected = "Dollarama CAD per share"
+    for name, value in labels:
+        expected += f" {name} ${value:.2f}"
+        require(text.startswith(expected), f"{name} label should read ${value:.2f}")
+    require(text == expected, "unexpected text or number on plate")
+
+    # Read the SVG geometry itself. A rounded percentage can differ by at
+    # most half a unit in the final decimal place of the printed coordinate.
+    svg = plate.find("./div[@class='scale-plot']/svg")
+    require(len(plate.findall(".//svg")) == 1 and svg is not None
+            and svg.attrib == {"width": "100%", "height": "72", "aria-hidden": "true"},
+            "missing or rescaled plot")
+    marks = [("capital", 0, cap, "6", "22"), ("growth", cap, growth, "6", "22"),
+             ("adjust", cap + growth, adj, "6", "22"), ("close", price - low, None, "0", "53"),
+             ("expansion tax", 0, tax[0], "43", "8"), ("maintenance tax", 0, tax[1], "55", "8")]
+    require(len(svg) == len(marks), "wrong mark count")
+    for mark, (name, start, length, y, height) in zip(svg, marks):
+        if length is None:
+            require(mark.tag == "line" and mark.get("y1") == y and mark.get("y2") == height
+                    and set(mark.attrib) == {"x1", "x2", "y1", "y2"},
+                    "missing or transformed closing price")
+            coords = {"x1": start, "x2": start}
+            label = plate.find(".//span[@class='close']")
+            require(label is not None and label.get("style") == "left:" + mark.get("x1"),
+                    "close label detached from price")
+        else:
+            require(mark.tag == "rect" and mark.get("class") == name.split()[-1]
+                    and mark.get("y") == y and mark.get("height") == height
+                    and set(mark.attrib) == {"class", "x", "width", "y", "height"},
+                    name + " bar missing or transformed")
+            coords = {"x": start, "width": length}
+        for attr, value in coords.items():
+            raw = mark.get(attr)
+            require(re.fullmatch(r"[0-9]+(?:\.[0-9]+)?%", raw)
+                    and abs(float(raw[:-1]) - 100 * value / gap) <= 0.0000005,
+                    f"{name} {attr} {raw} out of proportion to {value:.2f} / {gap:.2f}")
+    return len(labels), len(marks)
+
+
+def falsify_plate(doc):
+    """Local until the shared negatives runner can take both cases."""
+    import copy
+    wrong = copy.deepcopy(D)
+    wrong["cost_of_capital"]["share_price"] += 0.01
+    stretched = re.sub(r'(<rect class="growth" [^>]*width=")[^"]+', r'\g<1>50%', doc, count=1)
+    for page_text, record, reason in ((doc, wrong, "Close label"), (stretched, D, "growth width")):
+        try:
+            check_plate(page_text, record)
+        except ValueError as error:
+            if reason not in str(error):
+                raise
+            print("caught", error)
+        else:
+            raise AssertionError("check 51 missed " + reason)
+
+
 def grid_sentence():
     """Where the traded price crosses the grid, said in words from the grid itself."""
     hits = [(t, c) for t, c in zip(GR["terminal_growth_tenths_of_a_percent"],
@@ -948,15 +1114,20 @@ def page():
 
     body = """<main class="wrap" id="main">
 
-<p class="eyebrow"><span>Independent research</span><span>Valuation</span>
-<span>Canadian tax</span><span>Primary source: SEDAR+</span></p>
-
 <h1>The tax base nobody discloses</h1>
+{plate}
+<p class="trace"><a href="#gap-arithmetic">Trace the gap</a><a href="#s-06-the-test">Check the tax</a></p>
+<p class="finding">Dollarama closed between two readings of an undisclosed capital split.
+Terminal growth explains most of the gap. Getting the tax right moves either
+valuation by less than a dollar a share.</p>
 <p class="dek">Dollarama does not publish the undepreciated capital cost of its
 property, and no Canadian issuer has to. This piece backs that base out of a
 deferred tax balance, runs a capital cost allowance schedule against it under the
 rates and first year rules actually in force, and then asks the only question
 that matters: how much of the answer does the tax work move?</p>
+
+<p class="eyebrow"><span>Independent research</span><span>Valuation</span>
+<span>Canadian tax</span><span>Primary source: SEDAR+</span></p>
 
 <div class="byline">
 <div><b>Issuer</b>Dollarama Inc., TSX: DOL</div>
@@ -970,9 +1141,9 @@ present them, except amounts marked per share</div>
 </div>
 
 <div class="verdict">
-<h2 style="margin:0 0 .3rem;font-size:1.05rem"><span class="rule-no">The result</span>
+<h2><span class="rule-no">The result</span>
 Two readings of one capital programme, and the price between them</h2>
-<p class="measure" style="font-size:.94rem;margin:.5rem 0 0">The filing does not say
+<p class="measure">The filing does not say
 whether the capital spending of {capex} thousand in fiscal {fyshort} bought new stores or merely kept
 the existing ones trading. That single undisclosed split is worth more than every tax
 question in this piece put together, so it is carried through as two separate
@@ -983,7 +1154,6 @@ valuations rather than averaged, and figure 7 maps the space between them.</p>
     <p class="big">${a0ps}<small> per share</small></p>
     <p class="forknote">{a0note}</p>
   </div>
-  <div class="sep" aria-hidden="true"></div>
   <div>
     <h3>{a1name}</h3>
     <p class="big">${a1ps}<small> per share</small></p>
@@ -994,7 +1164,8 @@ valuations rather than averaged, and figure 7 maps the space between them.</p>
 year, which lies between them. Getting the tax right was worth ${gap0} per share on the
 first reading and ${gap1} on the second. The two readings are ${forkwidth} apart, and the
 undisclosed capital split explains only about ${brshare} of that: about ${brtg} comes
-from the terminal growth rate each reading is paired with. Reconciling either reading to the traded price takes a discount rate of
+from the terminal growth rate each reading is paired with.</p>
+<p class="against">Reconciling either reading to the traded price takes a discount rate of
 {iw0} or {iw1} per cent against the {wacc} per cent this model derives, or terminal
 growth of {ig0} or {ig1} per cent against the {tg0} and {tg1} per cent it assumes.
 The tax work is the part of this that is verifiable. It is not the part that decides
@@ -1079,7 +1250,7 @@ right of use balance back out leaves a temporary difference on owned property of
 {owntd}, and that is the number the schedule is built on.</p>
 
 <figure>
-<div class="figbox">{f0}</div>
+<div class="figbox" tabindex="0" role="group" aria-label="Scrollable figure">{f0}</div>
 <figcaption><b>Figure 1</b>The reconstruction as a bridge. Owned net book value of {nbv}
 and right of use assets of {rou} give a book base of {bothbase}; the temporary difference
 of {td} implied by note 16(b) comes back out; what is left is a tax base of {ucc}. Taking
@@ -1095,7 +1266,7 @@ right of use assets it leaves a tax base of {ucc}. Out of owned property alone i
 negative {negucc}, which is not a base at all.</p>
 
 <figure>
-<div class="figbox">{f5}</div>
+<div class="figbox" tabindex="0" role="group" aria-label="Scrollable figure">{f5}</div>
 <figcaption><b>Figure 2</b>From the deferred tax liability of {dtl} to the tax base of
 {ucc}, on one scale. Dividing by {statrate} per cent gives {td}; the book base with right
 of use assets is {bothbase}; taking the difference out of owned property alone would put
@@ -1131,7 +1302,7 @@ statute has given over management's own depreciation, and it is the reason the s
 is larger than a book model shows.</p>
 
 <figure>
-<div class="figbox">{f1}</div>
+<div class="figbox" tabindex="0" role="group" aria-label="Scrollable figure">{f1}</div>
 <figcaption><b>Figure 3</b>The tax base against the book base, both rolled forward on
 the same capital spending. The tax base opens at {t0} against a book base of {b0} and
 closes at {t1} against {b1}. The gap widens from {gap0y} to {gap5y}
@@ -1149,7 +1320,7 @@ net book value; the second is the Canadian share the model runs on, derived as t
 under the table sets out, and the temporary difference is allocated across categories in
 proportion to that Canadian share.</p>
 
-<div class="tw"><table>
+<div class="tw" tabindex="0" role="group" aria-label="Scrollable table"><table>
 <caption class="visually-hidden"></caption>
 <thead><tr><th>Category as the note names it</th><th class="num">Class</th>
 <th class="num">Rate</th><th class="num">Note 9 net book value</th>
@@ -1215,7 +1386,7 @@ from {gen1} to {gen2}. A model built on useful lives sees a smooth curve where t
 statute has a staircase.</p>
 
 <figure>
-<div class="figbox">{f2}</div>
+<div class="figbox" tabindex="0" role="group" aria-label="Scrollable figure">{f2}</div>
 {key2}
 <figcaption><b>Figure 4</b>The tax shield each year at the {taxr} per cent statutory
 rate, stacked by class, against the dashed line a book depreciation model would have
@@ -1226,7 +1397,7 @@ value against {pvbook} on book depreciation, which is {shieldpct} per cent more.
 
 <details>
 <summary>The allowance year by year, class by class</summary>
-<div class="tw"><table>
+<div class="tw" tabindex="0" role="group" aria-label="Scrollable table"><table>
 <thead><tr><th>Year</th>{sched_head}<th class="num">Total allowance</th>
 <th class="num">Shield at {taxr} per cent</th><th class="num">Book shield</th></tr></thead>
 <tbody>{sched_rows}</tbody></table></div>
@@ -1238,7 +1409,7 @@ is the sum of the tranches still running. Every other column is a declining bala
 rate, adjusted in the year of addition by the first year factor set out above.</p>
 </details>
 
-<h2><span class="rule-no">06</span>The test</h2>
+<h2 id="s-06-the-test"><span class="rule-no">06</span>The test</h2>
 <p class="takeaway">The reconstruction is run forward over a year it was not fitted to and asked to reproduce a figure the issuer disclosed. It misses by {vdiffpct} per cent.</p>
 <p>A reconstruction backed out of a disclosed balance is worth nothing until it
 predicts something it was not fitted to. This one was fitted to the closing balance
@@ -1274,7 +1445,7 @@ against {face} of face, and a bond above par yields less than it pays.</p>
 
 <details>
 <summary>Every tranche, its fair value and the yield that prices it</summary>
-<div class="tw"><table>
+<div class="tw" tabindex="0" role="group" aria-label="Scrollable table"><table>
 <thead><tr><th>Tranche</th><th class="num">Face</th><th class="num">Fair value</th>
 <th class="num">Years</th><th class="num">Implied yield</th></tr></thead>
 <tbody>{tr_rows}
@@ -1341,13 +1512,13 @@ would convert an honest absence of information into a false precision. The gap i
 drawn as a gap.</p>
 
 <figure>
-<div class="figbox">{f3}</div>
+<div class="figbox" tabindex="0" role="group" aria-label="Scrollable figure">{f3}</div>
 <figcaption><b>Figure 5</b>The fork, left open. The expansion reading gives ${a0ps} per
 share and the maintenance reading ${a1ps}, against a traded price of ${px}. No midpoint
 is drawn between them because none is supported.</figcaption>
 </figure>
 
-<p>The fork is not one lever, though. The two readings differ in two inputs at once:
+<p id="gap-arithmetic">The fork is not one lever, though. The two readings differ in two inputs at once:
 the share of the programme that is growth, and the terminal growth rate each reading is
 paired with. Moving from the maintenance reading at ${a1ps} to the expansion reading at
 ${a0ps} one lever at a time, the growth share adds {bsh0} if it moves first and {bsh1} if
@@ -1357,7 +1528,7 @@ carries the lattice cell at {bgx} per cent to the published share. The disclosur
 this piece is about, the split of the capital programme, is the smaller of the two.</p>
 
 <figure>
-<div class="figbox">{f6}</div>
+<div class="figbox" tabindex="0" role="group" aria-label="Scrollable figure">{f6}</div>
 <figcaption><b>Figure 6</b>What opens the gap. From the maintenance reading of
 ${a1ps}, the growth share adds {brsh} per share and the terminal growth rate {brtgx},
 each the average of the two orders, and an adjustment of {badj} reaches the expansion
@@ -1388,7 +1559,7 @@ no growth share and terminal growth of {gtglo} per cent, to ${gmax} in the top r
 {gridcross}</p>
 
 <figure>
-<div class="figbox">{f7}</div>
+<div class="figbox" tabindex="0" role="group" aria-label="Scrollable figure">{f7}</div>
 <figcaption><b>Figure 7</b>Value per share across the growth share of the capital
 programme and the terminal growth rate. Shading runs from ${gmin} to ${gmax}. The line is
 the traded price of ${px}; the circles are the two published readings, ${a0ps} and
@@ -1429,7 +1600,7 @@ flow and are not taxable on this base, so they are removed from the forecast and
 investment is carried at its balance sheet amount of {eqinv} among the non operating
 assets instead.</p>
 
-<div class="tw"><table>
+<div class="tw" tabindex="0" role="group" aria-label="Scrollable table"><table>
 <thead><tr><th>Base year input</th><th class="num">Fiscal {fyshort}</th>
 <th>Source</th></tr></thead><tbody>{base_rows}</tbody></table></div>
 
@@ -1500,6 +1671,7 @@ independently verified figure by figure against the pages cited.</p>
 </main>"""
 
     fmt = dict(
+        plate=price_plate(),
         fy=esc(fy), doc=esc(doc[:70]), filed=esc(I["filing"]["filed_date"]),
         fyshort="2026", weeks=I["issuer"]["weeks_in_fiscal_year"], pweeks=53,
         acc=esc(ACC),
@@ -1632,8 +1804,10 @@ work actually moves.">
     # every numeral a figure draws has to be restated in the page's text
     # outside the drawing, or the drawing is asserting something the reader
     # cannot check
-    import re
-    outside = re.sub(r"<svg\b.*?</svg>", " ", doc, flags=re.S)
+    check_plate(doc, D)
+    # The plate's HTML labels must have independent witnesses too.
+    outside = re.sub(r'<figure class="v-plate">.*?</figure>', " ", doc, flags=re.S)
+    outside = re.sub(r"<svg\b.*?</svg>", " ", outside, flags=re.S)
     outside = re.sub(r"<(script|style)\b[^>]*>.*?</\1>", " ", outside, flags=re.S | re.I)
     outside = re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", " ", outside)))
     lost = sorted({x for x in DRAWN if x not in outside})
@@ -1652,4 +1826,10 @@ work actually moves.">
 
 
 if __name__ == "__main__":
-    raise SystemExit(write())
+    if sys.argv[1:] == ["--check-51"]:
+        with open(OUT, encoding="utf-8") as source:
+            doc = source.read()
+        print("check 51: %d values and %d marks held" % check_plate(doc, D))
+        falsify_plate(doc)
+    else:
+        raise SystemExit(write())
