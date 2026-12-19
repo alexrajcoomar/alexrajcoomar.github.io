@@ -34,8 +34,9 @@ usage: python3 build/shelf_openings.py             rewrite the three plates
                                                    build/ledger-notes.json
 
 The markers are placed by hand, once; this script never decides where a plate
-goes. Registering it with the build, and the check that holds it (check 57),
-are a follow-up after the merge queue.
+goes. The build does not run it: check 57 renders each plate again from its
+page and refuses the build when the page does not already carry that plate,
+or when this script refuses.
 """
 import html, os, re, sys
 
