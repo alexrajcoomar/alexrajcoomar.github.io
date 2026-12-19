@@ -1674,8 +1674,21 @@
       var B = capBoxes[cb];
       avoid.push([B[0] - 4, B[1] - 3, B[2] + 4, B[3] + 3]);
     }
+    /* at desktop widths the hint, caption and stage key sit on paper over
+       the stage's foot, so the card weighs each as it weighs a caption */
+    if (aunderEl) {
+      var sr = stage.getBoundingClientRect();
+      for (var fi = 0; fi < aunderEl.children.length; fi++) {
+        var fe = aunderEl.children[fi];
+        if (fe === card || fe.hidden || !fe.offsetHeight) continue;
+        var fr = fe.getBoundingClientRect();
+        avoid.push([fr.left - sr.left - 4, fr.top - sr.top - 4, fr.right - sr.left + 4, fr.bottom - sr.top + 4]);
+      }
+    }
+    /* and, when all four are taken, the stage's two upper corners */
     var cands = [[cx0 + gap, ay - h / 2], [cx0 - gap - w, ay - h / 2],
-                 [ax - w / 2, cy0 + gap], [ax - w / 2, cy0 - gap - h]];
+                 [ax - w / 2, cy0 + gap], [ax - w / 2, cy0 - gap - h],
+                 [W - w - 6, 6], [6, 6]];
     var best = null, bs = Infinity;
     for (var c = 0; c < cands.length; c++) {
       var x = cands[c][0], y = cands[c][1], sc = 0;
@@ -1687,7 +1700,7 @@
         var oy = Math.min(cyl + h, A[3]) - Math.max(cyl, A[1]);
         if (ox > 0 && oy > 0) sc += ox * oy * (k >= nAvoid ? 60 : 1);
       }
-      sc += c * 40;
+      sc += c < 4 ? c * 40 : 4000 + c * 40;
       if (sc < bs) { bs = sc; best = [cxl, cyl]; }
     }
     var x1 = best[0], y1 = best[1];

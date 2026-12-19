@@ -2061,7 +2061,7 @@ body.atlas-indoc .atlas-key,body.atlas-indoc .replay{display:none}
 .arlab.on{opacity:.95}
 .arlab.cur,.arlab:hover,.arlab:focus-visible{color:var(--accent)}
 
-.atlas-card{position:absolute;top:0;left:0;pointer-events:none;max-width:19rem;
+.atlas-card{position:absolute;top:0;left:0;z-index:2;pointer-events:none;max-width:19rem;
   background:var(--panel);border:1px solid var(--rule-strong);padding:.5rem .65rem}
 .atlas-card .ac-t{margin:0;font-size:.88rem;font-weight:600;color:var(--ink);line-height:1.3}
 .atlas-card .ac-d{margin:.22rem 0 0;font-size:.72rem;color:var(--ink-3);
