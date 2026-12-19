@@ -273,7 +273,7 @@
    ],
    "additions": [
     {
-     "text": "The framing check, in one drawing The requirements of CAS 320 prescribe no benchmark, but the standard is not silent on numbers: its application material names two, as illustrations, and practice converted the illustration into the rule.\nRequirement CAS 320, paragraphs 10 to 14, paraphrased; verbatim in section 2.3\n10 shall determine materiality no percentage\n11 shall determine performance materiality no percentage\n12 shall revise materiality no percentage\n13 shall decide whether to revise performance materiality no percentage\n14 shall document the amounts and the factors considered no percentage\nApplication material one shelf below\nA4 A percentage is often applied to a chosen benchmark as a starting point in determining materiality for the financial statements as a whole.\nA8 five percent of profit before tax from continuing operations , for a profit-oriented entity in a manufacturing industry; one percent of total revenue or total expenses , for a not-for-profit entity.",
+     "text": "The framing check, in one drawing The requirements of CAS 320 prescribe no benchmark, but the standard is not silent on numbers: its application material names two, as illustrations, and practice treats the illustration as a rule.\nRequirement CAS 320, paragraphs 10 to 14, paraphrased; verbatim in section 2.3\n10 shall determine materiality no percentage\n11 shall determine performance materiality no percentage\n12 shall revise materiality no percentage\n13 shall decide whether to revise performance materiality no percentage\n14 shall document the amounts and the factors considered no percentage\nApplication material one shelf below\nA4 A percentage is often applied to a chosen benchmark as a starting point in determining materiality for the financial statements as a whole.\nA8 five percent of profit before tax from continuing operations , for a profit-oriented entity in a manufacturing industry; one percent of total revenue or total expenses , for a not-for-profit entity.",
      "ids": [
       "sp-cap"
      ],
@@ -302,6 +302,11 @@
     {
      "from": "If you build the piece on  everyone just",
      "to": "If the piece is built on  everyone just"
+    },
+    {
+     "from": "practice converted the illustration into the rule",
+     "to": "practice treats the illustration as a rule",
+     "why": "A content change, not a spelling: substance audit finding FS-O11. SEC SAB 99 (1999) already treated five per cent as a rule of thumb before CAS 320's application material, so 'converted' overclaimed. The section 00 finding and the For the piece note now say 'practice treats the illustration as a rule', the wording PR 95 gives both sentences, and the opening plate, which quotes the finding, follows it."
     }
    ],
    "notes": [
