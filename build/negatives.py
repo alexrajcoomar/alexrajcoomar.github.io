@@ -149,6 +149,22 @@ def _remove(tree, rel):
     os.remove(os.path.join(tree, rel))
 
 
+def _ifrs_drop_item(tree):
+    """The IFRS 15 bank loses its last item, as a pass that cut one would,
+    and nobody changes the standfirst that counts them."""
+    rel = "ifrs15-judgment-trainer.html"
+    p = os.path.join(tree, rel)
+    s = open(p, encoding="utf-8").read()
+    m = re.search(r'(<script id="bank" type="application/json">)(.*?)(</script>)', s, re.S)
+    if not m:
+        raise Falsifier("no item bank in %s" % rel)
+    d = json.loads(m.group(2))
+    d["items"].pop()
+    d["meta"]["item_count"] = len(d["items"])
+    body = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
+    open(p, "w", encoding="utf-8").write(s[:m.start(2)] + body + s[m.end(2):])
+
+
 # -------------------------------------------------------------- cases --
 def C(check, name, what, mutate, expect=""):
     return {"id": "%s-%s" % (check, name), "check": check, "what": what, "mutate": mutate, "expect": expect}
@@ -551,6 +567,28 @@ CASES = [
       lambda t: _in_block(t, "canadian-dcf-cca.html", '<figure class="v-plate">', "</figure>",
                           r'(<rect class="growth" [^>]*width=")[^"]+', r"\g<1>50%"),
       expect="growth width"),
+
+    C("56", "ifrs-standfirst-folded", "the IFRS 15 standfirst is folded back inside About the trainer, so a phone opens on a question",
+      lambda t: _regex(t, "ifrs15-judgment-trainer.html",
+                       r'(    <p class="sub">.*?</p>\n)(    <details class="guide">\n      <summary>About the trainer</summary>\n)',
+                       r'\2\1', flags=re.S), expect="folded"),
+    C("56", "ifrs-standfirst-hidden-on-phones", "a phone rule in the IFRS 15 trainer's own styles hides the standfirst",
+      lambda t: _edit(t, "ifrs15-judgment-trainer.html", "  .masthead .sub{order:0;",
+                      "  .masthead .sub{display:none}\n  .masthead .sub{order:0;"), expect="hide the standfirst"),
+    C("56", "ifrs-bank-loses-an-item", "the IFRS 15 bank loses an item and the standfirst still counts sixty-two",
+      _ifrs_drop_item, expect="the standfirst counts"),
+    C("56", "econ-drill-source-dropped", "the ECON 102 spoken drill drops the source of its last prompt row",
+      lambda t: _edit(t, "econ102-exam-trainer.html", "'.answer-tax','.wy','.tk','.answer-poverty'",
+                      "'.answer-tax','.wy','.tk'"), expect="sources for"),
+    C("56", "econ-drill-source-wrong-module", "the ECON 102 tax prompt reveals a passage from the poverty module instead of its own",
+      lambda t: _edit(t, "econ102-exam-trainer.html", "'.answer-tax','.wy'", "'.answer-poverty','.wy'"),
+      expect="is not in that module"),
+    C("56", "cockpit-links-the-site-manifest", "the Cockpit links the site's manifest instead of its own, so it installs as the site",
+      lambda t: _edit(t, "daily-learning-cockpit.html", '<link rel="manifest" href="daily-learning-cockpit.webmanifest">',
+                      '<link rel="manifest" href="site.webmanifest">'), expect="not its own"),
+    C("56", "cockpit-icon-not-its-size", "the Cockpit manifest's 192 pixel icon points at the 180 pixel touch icon",
+      lambda t: _json(t, "daily-learning-cockpit.webmanifest",
+                      lambda d: d["icons"][0].update({"src": "daily-learning-cockpit-180.png"})), expect="declares"),
     C("34", "card-mark-not-the-geometry", "the file the cards draw their mark from is written from the header's reduction, not the card's",
       lambda t: _edit(t, "build/marks.py", 'svg("card", src_dir=src_dir)[len("<svg"):]', 'svg("brand", src_dir=src_dir)[len("<svg"):]')),
     C("34", "card-mark-under-its-floor", "the card's mark takes a factor that leaves its thinnest stroke under the card's one and a half device pixels, and its stated floor is lowered to match",

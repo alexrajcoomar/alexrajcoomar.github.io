@@ -9065,6 +9065,219 @@ def check_site():
             t55["wrong"] += 1
             problems.append(_p("55", w55))
 
+    # 56. the tool bench. Three practice tools share one set of controls and
+    # each keeps its own measure, and what each one rests on is held here.
+    # The IFRS 15 trainer: the standfirst that says what the bank covers, what
+    # it was verified against and that judgment is not scored stands in the
+    # masthead ahead of the tab list, outside any folded <details>, and no
+    # rule in the page's own styles hides it at any width; the number it opens
+    # with is the count of items in the embedded bank and the bank's own
+    # item_count. The ECON 102 trainer: the spoken drill keeps one source per
+    # row of its prompt table, in order, and every source it names by class
+    # stands in the module that row cites. The Cockpit: the page links its own
+    # manifest, the manifest starts at the page, every icon is the size the
+    # manifest declares, the page registers the worker, and the worker the
+    # build writes keeps the page, the manifest and every icon offline.
+    t56 = T["bench"] = {"pages": 0, "standfirst": 0, "items": 0, "rows": 0, "sources": 0, "named": 0,
+                        "icons": 0, "offline": 0, "wrong": 0}
+
+    def _bad56(f, msg):
+        t56["wrong"] += 1
+        problems.append(_p("56", "%s: %s" % (f, msg)))
+
+    _UNITS56 = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+                "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen",
+                "nineteen"]
+    _TENS56 = {"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70,
+               "eighty": 80, "ninety": 90}
+
+    def _count_word56(w):
+        w = w.lower()
+        if w in _UNITS56:
+            return _UNITS56.index(w)
+        head, _, tail = w.partition("-")
+        if head in _TENS56 and (not tail or tail in _UNITS56[1:10]):
+            return _TENS56[head] + (_UNITS56.index(tail) if tail else 0)
+        return None
+
+    def _hides56(text):
+        """The selectors in a page's own style blocks that hide the masthead or
+        its standfirst, at any width."""
+        out = []
+        for css in re.findall(r"<style\b[^>]*>(.*?)</style>", text, re.S | re.I):
+            css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+            for sel, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+                if not re.search(r"display\s*:\s*none|visibility\s*:\s*hidden|content-visibility\s*:\s*hidden",
+                                 body, re.I):
+                    continue
+                for part in sel.split(","):
+                    if re.search(r"\.sub\b|\.masthead(?![\w-])", part):
+                        out.append(part.strip())
+        return out
+
+    def _top_level56(src):
+        """The entries of a JavaScript array literal's body, split on the
+        commas that stand outside brackets and strings."""
+        items, depth, cur, quote, i = [], 0, "", None, 0
+        while i < len(src):
+            ch = src[i]
+            if quote:
+                cur += ch
+                if ch == "\\" and i + 1 < len(src):
+                    cur += src[i + 1]; i += 2; continue
+                if ch == quote:
+                    quote = None
+            elif ch in "'\"`":
+                quote = ch; cur += ch
+            elif ch in "([{":
+                depth += 1; cur += ch
+            elif ch in ")]}":
+                depth -= 1; cur += ch
+            elif ch == "," and depth == 0:
+                items.append(cur.strip()); cur = ""
+            else:
+                cur += ch
+            i += 1
+        if cur.strip():
+            items.append(cur.strip())
+        return items
+
+    def _read56(f):
+        look("56", f)
+        try:
+            text = open(os.path.join(OUT, f), encoding="utf-8").read()
+        except OSError:
+            _bad56(f, "missing, and the tool bench lists it")
+            return None
+        t56["pages"] += 1
+        return text
+
+    # the IFRS 15 trainer's standfirst
+    f56 = "ifrs15-judgment-trainer.html"
+    raw56 = _read56(f56)
+    if raw56 is not None:
+        head56 = re.search(r'<header class="masthead">(.*?)</header>', raw56, re.S)
+        tabs56 = raw56.find('role="tablist"')
+        subs56 = list(re.finditer(r'<p class="sub"([^>]*)>(.*?)</p>', raw56, re.S))
+        if not head56:
+            _bad56(f56, "has no masthead for the standfirst to stand in")
+        elif len(subs56) != 1:
+            _bad56(f56, "carries %d standfirsts, and the masthead holds one" % len(subs56))
+        else:
+            m56 = subs56[0]
+            words56 = re.sub(r"<[^>]+>", "", m56.group(2)).strip()
+            before56 = raw56[head56.start(1):m56.start()]
+            folded56 = len(re.findall(r"<details\b", before56)) - len(re.findall(r"</details>", before56))
+            if not (head56.start(1) <= m56.start() < head56.end(1)):
+                _bad56(f56, "the standfirst stands outside the masthead")
+            elif tabs56 < 0 or m56.start() > tabs56:
+                _bad56(f56, "the standfirst stands after the tab list, so the drill opens before a reader is told what it covers")
+            elif folded56 > 0:
+                _bad56(f56, "the standfirst is folded inside a <details>, so a reader sees a question before what the bank is and that judgment is not scored")
+            elif re.search(r"\b(hidden|aria-hidden)\b", m56.group(1)):
+                _bad56(f56, "the standfirst carries %s and is not shown" % m56.group(1).strip())
+            elif _hides56(raw56):
+                _bad56(f56, "the page's own styles hide the standfirst with %s" % ", ".join(_hides56(raw56)))
+            elif "deliberately not scored" not in words56:
+                _bad56(f56, "the standfirst no longer says the judgment calls are deliberately not scored")
+            else:
+                bank56 = re.search(r'<script id="bank" type="application/json">(.*?)</script>', raw56, re.S)
+                try:
+                    data56 = json.loads(bank56.group(1)) if bank56 else None
+                except ValueError:
+                    data56 = None
+                n56 = _count_word56(words56.split()[0]) if words56 else None
+                if data56 is None:
+                    _bad56(f56, "the embedded item bank cannot be read")
+                elif n56 is None:
+                    _bad56(f56, "the standfirst does not open with the count of items")
+                elif not (n56 == len(data56.get("items") or []) == (data56.get("meta") or {}).get("item_count")):
+                    _bad56(f56, "the standfirst counts %d items, the bank holds %d and its meta says %s"
+                                % (n56, len(data56.get("items") or []), (data56.get("meta") or {}).get("item_count")))
+                else:
+                    t56["standfirst"] += 1
+                    t56["items"] = n56
+
+    # the ECON 102 trainer's spoken drill
+    f56 = "econ102-exam-trainer.html"
+    raw56 = _read56(f56)
+    if raw56 is not None:
+        sec56 = {m.group(1): m.start() for m in re.finditer(r'<section class="mod" id="(\w+)">', raw56)}
+        drill56 = re.search(r'<section class="mod" id="drill">.*?<tbody>(.*?)</tbody>', raw56, re.S)
+        rows56 = re.findall(r"<tr><td>.*?</td><td class=\"m\">(\d+)</td></tr>", drill56.group(1)) if drill56 else []
+        arr56 = re.search(r"const prompts=\[(.*?)\n  \];", raw56, re.S)
+        t56["rows"] = len(rows56)
+        if not rows56:
+            _bad56(f56, "the final drill has no prompt rows")
+        elif not arr56:
+            _bad56(f56, "the spoken drill names no source for its prompts")
+        else:
+            srcs56 = _top_level56(arr56.group(1))
+            t56["sources"] = len(srcs56)
+            if len(srcs56) != len(rows56):
+                _bad56(f56, "the spoken drill names %d sources for %d prompt rows, and each row needs its own"
+                            % (len(srcs56), len(rows56)))
+            for i56, (mod56, src56) in enumerate(zip(rows56, srcs56), 1):
+                key56 = "m" + mod56
+                if key56 not in sec56:
+                    _bad56(f56, "prompt row %d cites module %s, which the page does not carry" % (i56, mod56))
+                    continue
+                ends56 = sorted(v for v in sec56.values() if v > sec56[key56]) + [len(raw56)]
+                body56 = raw56[sec56[key56]:ends56[0]]
+                lit56 = re.fullmatch(r"'(\.[\w-]+)'", src56)
+                if lit56:
+                    if not re.search(r'class="(?:[^"]*\s)?%s(?:\s[^"]*)?"' % re.escape(lit56.group(1)[1:]), body56):
+                        _bad56(f56, "prompt row %d cites module %s, and its source %s is not in that module"
+                                    % (i56, mod56, lit56.group(1)))
+                        continue
+                    t56["named"] += 1
+                else:
+                    other56 = set(re.findall(r"\$\('(m\d+)'\)", src56)) - {key56}
+                    if other56:
+                        _bad56(f56, "prompt row %d cites module %s, and its source reads %s"
+                                    % (i56, mod56, ", ".join(sorted(other56))))
+
+    # the Cockpit's offline copy
+    f56 = "daily-learning-cockpit.html"
+    man56 = "daily-learning-cockpit.webmanifest"
+    raw56 = _read56(f56)
+    if raw56 is not None:
+        links56 = re.findall(r'<link rel="manifest" href="([^"]+)">', raw56)
+        try:
+            mdata56 = json.load(open(os.path.join(OUT, man56), encoding="utf-8"))
+        except (OSError, ValueError):
+            mdata56 = None
+        try:
+            sw56 = open(os.path.join(OUT, "sw.js"), encoding="utf-8").read()
+        except OSError:
+            sw56 = ""
+        if links56 != [man56]:
+            _bad56(f56, "links the manifest%s %s, not its own %s"
+                        % ("s" if len(links56) != 1 else "", ", ".join(links56) or "nothing", man56))
+        elif mdata56 is None:
+            _bad56(man56, "cannot be read, and the Cockpit installs from it")
+        elif re.sub(r"^\./", "", mdata56.get("start_url") or "") != f56:
+            _bad56(man56, "starts at %s, not the Cockpit" % mdata56.get("start_url"))
+        elif "serviceWorker.register(" not in raw56:
+            _bad56(f56, "registers no worker, so nothing keeps it offline")
+        else:
+            keep56 = [f56, man56]
+            for icon56 in mdata56.get("icons") or []:
+                src56 = icon56.get("src") or ""
+                keep56.append(src56)
+                size56 = _png_size(os.path.join(OUT, src56)) if os.path.exists(os.path.join(OUT, src56)) else None
+                want56 = icon56.get("sizes") or ""
+                if not size56 or "%dx%d" % tuple(size56) != want56:
+                    _bad56(man56, "declares %s at %s, and the file is %s"
+                                  % (src56, want56, "%dx%d" % tuple(size56) if size56 else "not a PNG here"))
+                    continue
+                t56["icons"] += 1
+            for k56 in keep56:
+                if '"%s"' % k56 not in sw56:
+                    _bad56(f56, "the worker the build writes does not keep %s offline" % k56)
+                else:
+                    t56["offline"] += 1
+
     # 33. the editor. admin.html is hand-maintained and the build never
     # writes it. Held here: the file is byte-identical to the bytes this run
     # started from; it is a whole document (the doctype at one end, </html> at
