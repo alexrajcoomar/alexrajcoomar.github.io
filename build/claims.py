@@ -529,7 +529,7 @@ def build(ctx):
             f"{t.get('documents', 0)} documents in {t.get('zones', 0)} zones; {t.get('read_back', 0)} centres and radii read back from {t.get('pages', 0)} pages against the rule, 0 out of place; {t.get('overlap', 0)} of {n(t.get('pairs', 0))} disc pairs overlap; {n(t.get('marks', 0))} marks held at their spiral positions and inside their discs, {t.get('off', 0)} off, {t.get('outside', 0)} outside; {t.get('shared', 0)} shared marks placed between their owners",
             ["atlas.html", "index.html"])
     t = T.get("author", {})
-    checked("The author is an entry in the section register, placed by the rule every document follows: one mark in an origin of its own, in a zone of latitude with the area of its share, linking to the passage that names Alex; Alex's card is the recorded standing, the recorded co-op term counted from the build's date, and the featured pieces' subtotal, and the pages carry the build's own arithmetic. The Now block on the about page is held to the same two values.", ["32"],
+    checked("The author is an entry in the section register, placed by the rule every document follows: one mark in an origin of its own, in a zone of latitude with the area of its share, linking to the passage that names Alex; Alex's card is the recorded standing, the recorded co-op term and the featured pieces' subtotal. The Now block on the about page gives that term and the date of measurement.", ["32"],
             f"{t.get('marks', 0)} mark of {n(t.get('total', 0))}, zone {t.get('zone') or 'none'} of {t.get('share', 0.0):.3%} of the sphere, linked to {t.get('link') or 'nothing'}; the card read back from {t.get('cards', 0)} pages, {t.get('off', 0)} off: {t.get('card') or ''}",
             ["atlas.html", "index.html", "about.html"])
     t = T.get("channels", {})
@@ -788,6 +788,12 @@ def build(ctx):
             note="The brief restates what the resume and the lens record already hold; which piece a lens opens first "
                  "and the order it gives the cards are readings, declared in content/pieces.json.")
 
+    checked("The downloadable resume is built from the current entries and print layout.",
+            ["54"],
+            "The PDF and page give the recorded name, contact details, co-op term, employer, dates and degree.",
+            ["resume.html"],
+            note="The build checks the print inputs against their digest in the file and reads the text back from the PDF.")
+
     t = T.get("cards", {})
     checked("Every link-preview card was drawn for this site's own address and in the self-hosted face: the tool that "
             "draws the cards records the host each one prints and the digest of the font it was set in, and the build "
@@ -799,6 +805,60 @@ def build(ctx):
             note="A card is a picture, so its text cannot be read back here; the record written by build/cards.js "
                  "when it drew the card is the witness, and that tool refuses to record a card whose face did not load "
                  "or that asked the network for anything.")
+
+    t = T.get("desk", {})
+    checked("The Dollarama desk prints only what the recorded valuation holds. The model inside the page is the one "
+            "the valuation wrote; the page's own script, run outside the browser on every build, returns every figure "
+            "the build computes from that record; the bridge the desk derives from the lattice equals the one the "
+            "valuation recorded by its own route; every dollar figure it shares with the valuation page is printed "
+            "there too; the workbook it links still labels the cells it names; and every numeral the reader sees is "
+            "one a fresh render prints.",
+            ["46"],
+            f"{t.get('compared', 0)} figures compared between the page's engine and the build, {t.get('bridge', 0)} "
+            f"bridge figures against the record, {t.get('shared', 0)} shared with the valuation page, "
+            f"{t.get('labels', 0)} workbook labels, {t.get('numerals', 0)} numerals read back; {t.get('wrong', 0)} disagreements",
+            ["dollarama-desk.html", "controls.html"],
+            note="The desk reads surfaces computed at one discount rate. The check holds that the page, its script and "
+                 "the valuation page agree with those surfaces. It does not hold that another rate would rank the "
+                 "drivers the same way.")
+
+    t = T.get("signcase", {})
+    checked("The Tax lens case is the arithmetic of its fictional slips. Every total, test result and line effect on the "
+            "page is rendered again from content/sign-case.json by the module that wrote it, and the page must match; "
+            "every form, box and line it names cites a source the page lists, and a lens that names its evidence opens "
+            "with a listed piece that carries the anchor it points at.",
+            ["47"],
+            f"{t.get('slips', 0)} slips and {t.get('rows', 0)} keyed rows, {t.get('outcomes', 0)} outcomes of which the "
+            f"reader is shown one, {t.get('sources', 0)} sources cited, {t.get('evidence', 0)} lens evidence links; "
+            f"{t.get('wrong', 0)} that disagree",
+            ["would-you-sign.html", "controls.html"],
+            note="The slips, issuers and amounts are fictional, and the page says so. The check holds the arithmetic and "
+                 "that each citation exists, not the judgment of which mark is right, and not what the CRA pages say today.")
+
+    t = T.get("preview", {})
+    checked("A link to the site says what the site records before anyone clicks it: the site card was drawn saying the "
+            "eyebrow and co-op term content/pieces.json records and the first paid-work proof content/resume.json "
+            "declares, in the resume's own words, and the home, about and selected-work pages each give search and "
+            "link previews one description that carries the same availability and proof.",
+            ["48"],
+            f"{t.get('cards', 0)} site card of {t.get('lines', 0)} lines and {t.get('pages', 0)} page descriptions, "
+            f"{t.get('held', 0)} holding; {t.get('wrong', 0)} that disagree",
+            ["index.html", "about.html", "selected.html"],
+            note="The card's words are read from the record build/cards.js wrote when it drew them, as check 45 reads "
+                 "its host and face; which proof leads is content/resume.json's order, not a judgment made here.")
+
+    t = T.get("journalcase", {})
+    checked("The Audit lens case is the arithmetic of its fictional journal. Every entry, the sample, and every total, "
+            "test and effect on the page is generated again from the seed and rows in content/journal-case.json by the "
+            "module that wrote it, and the page must match; the module refuses content under which the sample no "
+            "longer finds the one entry in the wrong account.",
+            ["49"],
+            f"{t.get('entries', 0)} entries, {t.get('picked', 0)} picked and read against their documents, "
+            f"{t.get('exceptions', 0)} found in the wrong account; {t.get('outcomes', 0)} outcomes of which the reader "
+            f"is shown one; {t.get('wrong', 0)} pages that differ from the computation",
+            ["would-you-pass.html", "controls.html"],
+            note="The business, its vendors, entries and documents are fictional, and the page says so. The check "
+                 "holds the arithmetic, not the judgment of which mark is right.")
 
     t = T.get("editor", {})
     checked("The editor, admin.html, exists and the build never writes it: every stylesheet, script and local asset it references resolves to a file, "

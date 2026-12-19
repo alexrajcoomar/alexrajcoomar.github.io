@@ -217,6 +217,7 @@ try:
 except (OSError, ValueError):
     DECLARED = {}
 import emdash
+import desk as desk_mod
 
 # American spellings the build's own words must not use. Whole words, any
 # case; -ize forms are Canadian and are not listed, and "dialog" is the HTML
@@ -936,6 +937,9 @@ def cap_block(i, cap_id, title, prose):
 def _res_dates(e):
     f, t = (e.get("from") or "").strip(), (e.get("to") or "").strip()
     if f and t:
+        start, end = _res_month(f), _res_month(t)
+        if e.get("employer") and start and end and start.year == end.year:
+            return f"{start:%B} to {end:%B %Y}"
         return "%s to %s" % (f, t)
     if f:
         return "%s to present" % f
@@ -1043,18 +1047,157 @@ def proof_callout():
     return ""
 
 
-def page_resume(summary=None):
-    """A resume native to this site: the identity and the availability it
-    already records, the education and employment declared in
-    content/resume.json, and then the part no other resume can carry, which is
-    the corpus itself, measured. Everything countable on this page is counted
-    by the build that writes it. It prints to one document, and that is the
-    PDF: nothing here is a second file that could disagree with the page."""
-    aff = S.get("affiliation") or []
-    # the register's own tallies, which exist only after the checks have run;
-    # this page is written inside the same fixpoint the colophon is, so the
-    # numbers it prints are the numbers that page prints
-    reg = summary or {}
+# The link preview. A link to this site pasted into a message, a post or a
+# search result is read before anyone clicks it, and it is the only part of
+# the site that reader sees. It says what the site already records and
+# nothing more: the eyebrow and the co-op term from content/pieces.json, and
+# the first paid-work proof content/resume.json declares, in the resume's own
+# words. build/cards.js draws the same lines onto og-card.png from the same
+# two files, and check 48 holds the card's record and every shell page's
+# description to what is derived here.
+def preview_says():
+    """The four lines the site card draws, as plain text: kicker, title,
+    the availability line, and the paid-work proof (empty when the resume
+    declares none)."""
+    kicker = html.unescape(re.sub(r"<[^>]+>", "", S.get("eyebrow") or "")).strip() or "Portfolio"
+    sub = ("Available for co-op, %s" % COOP_TERM) if COOP_TERM else "Research, interactive study tools and references"
+    proof = ""
+    for entry in (RESUME_D.get("experience") or []):
+        pr = entry.get("proof") or {}
+        if pr.get("value") and pr.get("unit"):
+            role = ", ".join(x for x in ((entry.get("title") or "").strip(), (entry.get("employer") or "").strip()) if x)
+            fig = " ".join((pr["value"].strip(), pr["unit"].strip()))
+            if (pr.get("when") or "").strip():
+                fig += ", " + pr["when"].strip()
+            proof = " \u00b7 ".join(x for x in (role, fig) if x)
+            break
+    return [kicker, SHORT, sub, proof]
+
+
+def preview_hire():
+    """The availability and the proof as one sentence pair for a page's
+    description, or nothing when the site records neither."""
+    _k, _t, sub, proof = preview_says()
+    return " ".join(x + "." for x in ((sub if COOP_TERM else ""), proof) if x)
+
+
+RESUME_PDF = "Alex-Rajcoomar-Resume.pdf"
+
+
+def resume_download():
+    return (f'<a class="resume-download" href="{RESUME_PDF}" download>'
+            '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" '
+            'stroke-width="1.6" aria-hidden="true"><path d="M9 1v11m-5-5 5 5 5-5M2 12v4h14v-4"/></svg>'
+            'Download resume (PDF)</a>')
+
+
+def resume_links(e):
+    """Keep the four longest by default. For each role, promote its own
+    evidence in declaration order, including pieces below the cutoff."""
+    items = sorted(e["items"], key=lambda p: -p["words"])
+
+    def links(order):
+        return ", ".join('<a href="%s">%s</a>' % (esc(p["url"]), esc(p["t"])) for p in order[:4])
+
+    default = links(items)
+    variants = []
+    for role in LENSES:
+        rank = {slug: i for i, slug in enumerate(role["pieces"])}
+        variant = links(sorted(items, key=lambda p: rank.get(p["slug"], len(rank))))
+        if variant != default:
+            variants.append(f'<template data-role="{esc(role["id"])}">{variant}</template>')
+    return '<span class="resume-links">' + default + "".join(variants) + '</span>'
+
+
+def resume_pdf_source():
+    """Only the shared resume entries go on paper. The register and other
+    page furniture cannot invalidate a PDF whose contents did not change."""
+    import base64
+    font = open(os.path.join(ROOT, "InterVariable-sub.woff2"), "rb").read()
+    css = open(os.path.join(ROOT, "site.css"), encoding="utf-8").read()
+    style = css.split("/* Resume PDF */", 1)[1].split("/* End resume PDF */", 1)[0]
+    sections = "".join(f'<section><h2>{title}</h2>{rows}</section>'
+                       for title, rows in zip(("Education", "Experience", "Projects", "Skills", "Service"),
+                                              resume_entries()) if rows)
+    return f"""<!doctype html><html lang="en"><meta charset="utf-8">
+<title>{esc(SHORT)} | Resume</title>
+<style>@font-face{{font-family:InterVar;font-weight:100 900;src:url(data:font/woff2;base64,{base64.b64encode(font).decode()})}}
+{style}</style>
+<body class="resume-pdf"><h1>{esc(NAME)}</h1>
+<p><a href="mailto:{esc(EMAIL)}">{esc(EMAIL)}</a> · <a href="{esc(SITE_URL)}">{esc(HOST)}</a></p>
+<p>Available for co-op, {esc(COOP_TERM)}</p>{sections}</body></html>"""
+
+
+def resume_stamp(source):
+    return b"% resume-inputs-sha256 " + hashlib.sha256(source.encode()).hexdigest().encode()
+
+
+def write_resume_pdf():
+    """CI before the site checks. Preserve the original bytes (including
+    Chromium's timestamp) across runs with identical print inputs."""
+    source = resume_pdf_source()
+    path = os.path.join(OUT, RESUME_PDF)
+    stamp = resume_stamp(source)
+    if os.path.exists(path) and stamp in open(path, "rb").read():
+        return
+    script = """
+    const {chromium} = require(process.env.PW_MODULE || 'playwright');
+    (async () => {
+      const browser = await chromium.launch({executablePath:process.env.PW_CHROMIUM});
+      try {
+        const page = await browser.newPage();
+        await page.route('**/*', route => route.abort());
+        await page.setContent(require('fs').readFileSync(0, 'utf8'));
+        await page.evaluate(async () => {
+          await document.fonts.ready;
+          if (!(await document.fonts.load('10pt InterVar')).length) throw Error('Missing resume font');
+        });
+        process.stdout.write(await page.pdf({format:'Letter', tagged:true}));
+      } finally { await browser.close(); }
+    })().catch(error => { console.error(error); process.exitCode = 1; });
+    """
+    pdf = subprocess.check_output(["node", "-e", script], input=source.encode(), cwd=ROOT)
+    # Insert a PDF comment after the trailer, preserving all object offsets
+    # and the required final startxref / offset / EOF sequence.
+    body, marker, tail = pdf.rpartition(b"startxref")
+    if not marker:
+        raise ValueError("Chromium produced an incomplete PDF")
+    with open(path, "wb") as out:
+        out.write(body + stamp + b"\n" + marker + tail)
+
+
+def check_resume_pdf():
+    """Check the actual text as well as provenance. A digest alone cannot
+    catch a broken print rule that hides a job or clips a date."""
+    path = os.path.join(OUT, RESUME_PDF)
+    if not os.path.isfile(path):
+        return "missing " + RESUME_PDF
+    if resume_stamp(resume_pdf_source()) not in open(path, "rb").read():
+        return "stale resume PDF inputs"
+    page = open(os.path.join(OUT, "resume.html"), encoding="utf-8").read()
+    if re.search(r"\bdays? from this build\b", page):
+        return "the resume carries a countdown"
+    if resume_download() not in page:
+        return "missing PDF download"
+    result = subprocess.run(["pdftotext", "-enc", "UTF-8", path, "-"], capture_output=True)
+    text = result.stdout.decode()
+    if result.returncode or not 1 <= text.count("\f") <= 2:
+        return "expected a readable one or two page resume PDF"
+    fields = [NAME, EMAIL, HOST, COOP_TERM]
+    for entry in RESUME_D.get("experience", []):
+        fields.extend([entry["employer"], _res_dates(entry)])
+    for entry in RESUME_D.get("education", []):
+        fields.extend([entry["credential"], _res_dates(entry)])
+    for copy, raw in (("PDF", text), ("page", _readable_text(page))):
+        flat = " ".join(raw.split())
+        for field in fields:
+            if field not in flat:
+                return f"{copy} omits {field}"
+    return ""
+
+
+def resume_entries():
+    """The same education, work, project, skills and service rows in both formats."""
     ed = "".join(
         '<div class="rrow"><p class="rwhen">%s</p><div class="rwhat"><h3>%s</h3>'
         '<p class="rwhere">%s</p>%s%s%s%s</div></div>'
@@ -1088,16 +1231,22 @@ def page_resume(summary=None):
         '<div class="rrow"><p class="rwhen">%s</p><div class="rwhat"><p class="rlist">%s</p></div></div>'
         % (esc(g.get("group") or ""), esc(", ".join(g.get("items") or [])))
         for g in (RESUME_D.get("skills") or []) if (g.get("items") or []))
+    return ed, ex, pj, sk, sv
+
+
+def page_resume(summary=None):
+    aff = S.get("affiliation") or []
+    reg = summary or {}
+    ed, ex, pj, sk, sv = resume_entries()
     evid = "".join(
         '<div class="rrow"><p class="rwhen">%s</p><div class="rwhat">'
         '<p class="rlist">%s</p></div><p class="rmeasure">'
         '<span>%s</span><span>%s</span><span>%s</span><span>%s</span>%s</p></div>'
         % (esc(title),
-           ", ".join('<a href="%s">%s</a>' % (esc(q["url"]), esc(q["t"]))
-                     for q in sorted(e["items"], key=lambda x: -x["words"])[:4])
+           resume_links(e)
            + (", and %d more on <a href=\"about.html\">about</a>" % (e["n"] - 4) if e["n"] > 4 else ""),
            cn(e["n"], "piece"), cn(e["words"], "word"), cn(e["figures"], "figure"), cn(e["tables"], "table"),
-           ("<span>%d %s</span>" % (e["tools"], "tool" if e["tools"] == 1 else "tools")) if e["tools"] else "")
+           ("<span>%s</span>" % cn(e["tools"], "tool")) if e["tools"] else "")
         for title, e in resume_evidence())
     feats = featured_pieces()
     sel = "".join(
@@ -1108,9 +1257,6 @@ def page_resume(summary=None):
            cn(p["words"], "word"), cn(p["figures"], "figure"), cn(p["tables"], "table"))
         for p in feats)
     proof = proof_callout()
-    w = coop_window()
-    avail = esc(COOP_TERM) + ((", %s days from this build" % format(w["days"], ",")) if w and w["days"] > 0 else "")
-
     def sect(title, body, count=""):
         return ('<section class="band shell rsec">\n'
                 '  <div class="sechead"><h2>%s</h2>%s</div>\n%s\n</section>'
@@ -1153,17 +1299,26 @@ def page_resume(summary=None):
   <p class="eyebrow accent">Resume</p>
   <h1 class="h1">{esc(NAME)}</h1>
   <p class="lede">{esc(", ".join(x for x in ("Accounting and Financial Management, Analytics stream", aff[0] if aff else "") if x))}.
-  Standing {esc(STANDING)}. Available for co-op {avail}.</p>
+  Standing {esc(STANDING)}. Available for co-op, {esc(COOP_TERM)}.</p>
+  {resume_download()}
   <p class="rcontact"><a href="mailto:{esc(EMAIL)}">{esc(EMAIL)}</a> <a href="{SITE_URL}">{esc(HOST)}</a>
   {" ".join(profile_links(resume=False))}</p>
-  <p class="rprint">Every number below is counted by the build that wrote this page. For a PDF, print this page:
-  it is laid out for paper and carries no navigation there.</p>
 {proof}
   </div>
 {resume_timeline_block()}
   </div>
 </div>
 {chr(10).join(blocks)}
+<script>
+(function () {{
+  const lens = new URLSearchParams(location.search).get("lens");
+  if (!lens) return;
+  for (const row of document.querySelectorAll(".resume-links")) {{
+    const match = Array.from(row.querySelectorAll("template")).find(t => t.dataset.role === lens);
+    if (match) row.replaceChildren(match.content);
+  }}
+}})();
+</script>
 """
     return head(f"Resume · {SHORT}",
                 f"Resume of {NAME}: Accounting and Financial Management, Analytics stream at Waterloo, with the "
@@ -1364,18 +1519,18 @@ def hire_brief():
                 % (esc(cred), ('<span>%s</span>' % esc(inst)) if inst else ""))
     avail = ('<p class="hb-avail"><b>Available for co-op</b> %s</p>' % esc(COOP_TERM)) if COOP_TERM else ""
     proof = proof_callout()
-    briefs = [("all", "", "", None)]
+    briefs = [("all", "", "", None, None)]
     for r in LENSES:
         ps = lens_pieces(r)
-        briefs.append((r["id"], r.get("label") or "", (r.get("line") or "").strip(), ps[0] if ps else None))
+        briefs.append((r["id"], r.get("label") or "", (r.get("line") or "").strip(), ps[0] if ps else None, r))
     out = []
-    for rid, label, line, first in briefs:
+    for rid, label, line, first, lens in briefs:
         role = ""
         if line or first:
             role = ('<div class="hb-role">%s%s</div>'
                     % (('<p class="hb-line">%s</p>' % esc(line)) if line else "",
                        ('<p class="hb-first"><b>Open first</b> <a href="%s">%s</a></p>'
-                        % (esc(first["url"]), esc(first["t"]))) if first else ""))
+                        % (esc(evidence_href(lens, first)), esc(first["t"]))) if first else ""))
         lab = "Hire brief" + ((" &#47; %s" % esc(label)) if label else "")
         hidden = "" if rid == "all" else " hidden"
         out.append(
@@ -1527,8 +1682,9 @@ def page_selected():
 </section>
 """
     return head(f"Selected work · {SHORT}",
-                f"{len(feats)} featured pieces by Alex Rajcoomar read against one shape: question, context, approach, "
-                f"evidence, build, finding, limitation, artifact, every slot pointing at the piece's own record.",
+                f"{preview_hire()} {len(feats)} featured pieces by Alex Rajcoomar read against one shape: question, "
+                f"context, approach, evidence, build, finding, limitation, artifact, every slot pointing at the "
+                f"piece's own record.".strip(),
                 "selected.html", cls="selected-review") + body + foot()
 
 
@@ -2335,18 +2491,14 @@ def start_here():
 
 def now_line():
     """Where the author is, from values the site already records: the standing
-    in content/pieces.json, the co-op term counted from this build's date, and
+    in content/pieces.json, the co-op term, and
     the day the corpus was last measured. The optional sentence renders only
     when it has been written, so nothing here can read as a placeholder."""
     bits = []
     if STANDING:
         bits.append("<div><b>Term</b><span>%s, %s</span></div>"
                     % (esc(STANDING), esc(TODAY.strftime("%B %Y"))))
-    w = coop_window()
-    if w:
-        bits.append("<div><b>Next co-op</b><span>%s, %s day%s from this build</span></div>"
-                    % (esc(COOP_TERM), format(w["days"], ","), "" if w["days"] == 1 else "s"))
-    elif COOP_TERM:
+    if COOP_TERM:
         bits.append("<div><b>Next co-op</b><span>%s</span></div>" % esc(COOP_TERM))
     bits.append('<div><b>Last measured</b><span>%s, %s pieces and %s words, by the build that '
                 'wrote this page</span></div>'
@@ -2417,6 +2569,17 @@ def lens_pieces(role):
     return [by[s] for s in role.get("pieces", []) if s in by]
 
 
+def evidence_href(role, p):
+    """Where a role's link to one of its pieces opens. A role may name one
+    piece as its evidence, in content/pieces.json as evidence {slug, anchor};
+    that piece's link opens at the anchor, and every other piece's link at
+    its top. Check 9 holds that the piece is listed and carries the anchor."""
+    ev = (role or {}).get("evidence") or {}
+    if p["slug"] == ev.get("slug") and ev.get("anchor"):
+        return p["url"] + "#" + ev["anchor"]
+    return p["url"]
+
+
 def lens_block(proofs):
     """The chooser and the panels for Everything and each hiring role."""
     if not LENSES:
@@ -2430,7 +2593,7 @@ def lens_block(proofs):
         ps = lens_pieces(r)
         skills = "".join(f"<li>{esc(k)}</li>" for k in r.get("skills", []))
         flags = "".join(
-            f'<li><a href="{esc(p["url"])}">{esc(p["t"])}</a><span>{esc(p["s"])}</span></li>'
+            f'<li><a href="{esc(evidence_href(r, p))}">{esc(p["t"])}</a><span>{esc(p["s"])}</span></li>'
             for p in ps[:LENS_FLAGSHIPS])
         more = len(ps) - min(len(ps), LENS_FLAGSHIPS)
         tail = (f'<p class="lens-more">{more} more lit on the sphere.</p>' if more > 0 else "")
@@ -2642,9 +2805,9 @@ def page_index():
 </section>
 """
     return head(f"{SHORT} · portfolio",
-                f"Research, study tools and references by Alex Rajcoomar, Accounting "
-                f"and Financial Management at Waterloo. {len(P)} pieces, "
-                f"{TOTAL_WORDS:,} words, all of them running.",
+                f"Alex Rajcoomar, Accounting and Financial Management at Waterloo. "
+                f"{preview_hire()} Research, study tools and references: {len(P)} pieces, "
+                f"{TOTAL_WORDS:,} words, all of them running.".replace("  ", " "),
                 "index.html", extra="\n" + jsonld_site() + kicker_css) + body + foot()
 
 # The specimen figure shown beside the lead belongs to one particular piece,
@@ -2709,10 +2872,14 @@ def page_tools():
     # bank, so it is counted apart from the drill engines it would otherwise
     # join; the tag in content/pieces.json says which is which.
     n_lab   = sum(1 for p in items if not p["is_doc"] and "Simulation" in p["tags"])
-    n_drill = sum(1 for p in items if not p["is_doc"]) - n_lab
-    n_full  = len(items) - n_drill - n_lab
+    # a case file is marked once, not drilled: counted apart the same way
+    n_case  = sum(1 for p in items if not p["is_doc"] and "Case file" in p["tags"])
+    n_drill = sum(1 for p in items if not p["is_doc"]) - n_lab - n_case
+    n_full  = len(items) - n_drill - n_lab - n_case
     lab = (f" {n_lab} {'is a laboratory that computes its specimens' if n_lab == 1 else 'are laboratories that compute their specimens'}"
            f" live, and carr{'ies' if n_lab == 1 else 'y'} no reading time either." if n_lab else "")
+    lab += (f" {n_case} {'is a case file' if n_case == 1 else 'are case files'} the reader marks once rather than drills,"
+            f" and carr{'ies' if n_case == 1 else 'y'} no reading time either." if n_case else "")
     rows = [shelf_list_head()] + [shelf_row(k, p) for k, p in enumerate(items, 1)]
     rows.append(shelf_subtotal(f"Tools, {len(items)} pieces, counted once on their own shelves", items))
     body = f"""<div class="hero tight shell">
@@ -3080,7 +3247,8 @@ def page_about():
 </section>
 """
     return head(f"About · {SHORT}",
-                "Alex Rajcoomar, Accounting and Financial Management student in the Analytics stream at the University of Waterloo.",
+                ("Alex Rajcoomar, Accounting and Financial Management student in the Analytics stream at the "
+                 "University of Waterloo. " + preview_hire()).strip(),
                 "about.html", extra="\n" + jsonld_person(), cls="about-page") + body + foot()
 
 # One selection rule for the full-offline copy, stated once: the colophon's
@@ -4900,7 +5068,7 @@ ATLAS_BODY = r"""<section class="band atlas-band" id="atlas">
             <li class="akey-wide"><i class="ak ak-lnk"></i><span class="dossier-term">Citation chords</span><span class="dossier-detail">Point at any mark and chords join its document to the documents its text links, or that link it; each chord's tick sits nearer the linked one</span></li>
             <li class="akey-wide"><i class="ak ak-dsc"></i><span class="dossier-term">Document discs</span><span class="dossier-detail">A document's disc, a hairline: two thirds of its share of the sphere, settled clear of every other disc; the document under the pointer, or faced by the home sphere, has its disc drawn in the chord colour</span></li>
             <li class="akey-wide"><i class="ak ak-zon"></i><span class="dossier-term">Origin zones</span><span class="dossier-detail">The two parallels that bound the origins' zones: independent work north of the first, coursework between them, personal interest south of the second</span></li>
-            <li class="akey-wide"><i class="ak ak-aut"></i><span class="dossier-term">Author datum</span><span class="dossier-detail">The author, one anchor at the north pole, above Alex&#8217;s own independent work: an origin of its own, its zone, disc and position by the rule every document follows; its card is the recorded standing, the recorded co-op term counted from this build's date, and the featured pieces' subtotal</span></li>
+            <li class="akey-wide"><i class="ak ak-aut"></i><span class="dossier-term">Author datum</span><span class="dossier-detail">The author, one anchor at the north pole, above Alex&#8217;s own independent work: an origin of its own, its zone, disc and position by the rule every document follows; its card is the recorded standing, the recorded co-op term, and the featured pieces' subtotal</span></li>
             <li class="akey-wide"><i class="ak ak-lns"></i><span class="dossier-term">Lens</span><span class="dossier-detail">On the home sphere only: when the reader chooses a role above it, that role&#8217;s documents are lit and every other mark dims; Everything lights them all</span></li>
             <li class="akey-wide"><i class="ak ak-cor"></i><span class="dossier-term">Recorded origin light</span><span class="dossier-detail">The light behind the home sphere takes the hue of the faced document's recorded origin: indigo over slate for independent work, cobalt for coursework, bronze over slate for personal interest; parchment, ivory and bone on paper</span></li>
           </ul>
@@ -4972,9 +5140,7 @@ SURF_NAME = {"independent": "Independent", "course": "Coursework",
 
 
 def coop_window():
-    """The recorded co-op term ("January to April 2027") as dates, and the
-    days from this build's date to its first day. None when the term is not
-    recorded in that form, and then nothing about it is printed."""
+    """Return the recorded co-op term's dates for the resume timeline."""
     m = re.match(r"^\s*([A-Z][a-z]+)\s+to\s+([A-Z][a-z]+)\s+(\d{4})\s*$", COOP_TERM or "")
     if not m:
         return None
@@ -4985,7 +5151,7 @@ def coop_window():
     y = int(m.group(3)); a = months.index(m.group(1)) + 1; b = months.index(m.group(2)) + 1
     start = datetime.date(y, a, 1)
     end = (datetime.date(y + (b // 12), (b % 12) + 1, 1) - datetime.timedelta(days=1))
-    return {"start": start, "end": end, "days": (start - TODAY).days}
+    return {"start": start, "end": end}
 
 
 _RES_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
@@ -5007,14 +5173,8 @@ def _month_end(d):
 
 
 def resume_timeline():
-    """The degree, the terms already worked, and the window that is open,
-    on one dated axis. The lede already carries the number a co-op recruiter
-    reads first and sets it as the last clause of a sentence; this puts it on
-    a scale. Every date is declared in content/resume.json or in the site
-    record, and the countdown is the same one the lede prints, worked out
-    from this build's date. Drawn in ink alone: a block that is filled has
-    been worked and a block that is outlined is open, so the reading does not
-    depend on colour. Static, with no listener and no script."""
+    """Draw declared terms on the degree axis. Filled blocks are worked
+    terms and the outlined block is the advertised term."""
     eds = [e for e in (RESUME_D.get("education") or []) if _res_month(e.get("from"))]
     if not eds:
         return ""
@@ -5056,15 +5216,9 @@ def resume_timeline():
     if win and start <= win["start"] <= end:
         xa, xb = at(win["start"]), at(win["end"])
         parts.append(f'<rect class="rt-open" x="{xa:.1f}" y="34" width="{max(3.0, xb - xa):.1f}" height="12"/>')
-    # where this build stands on the axis
-    if start <= TODAY <= end:
-        x = at(TODAY)
-        parts.append(f'<line class="rt-now" x1="{x:.1f}" y1="24" x2="{x:.1f}" y2="46"/>'
-                     f'<path class="rt-nowh" d="M{x - 3:.1f} 24 L{x + 3:.1f} 24 L{x:.1f} 29 Z"/>')
     label = (f"Degree from {start.strftime('%B %Y')} to {end.strftime('%B %Y')}. "
              f"{worked} co-op term{'' if worked == 1 else 's'} already worked. "
-             + (f"The {esc(COOP_TERM)} window is open, {win['days']} days from this build."
-                if win and win["days"] > 0 else ""))
+             + (f"Available for co-op, {COOP_TERM}." if win else ""))
     return (f'<svg class="rtl" viewBox="0 0 272 70" role="img" aria-label="{esc(label)}">'
             + "".join(parts) + "</svg>")
 
@@ -5077,8 +5231,7 @@ def resume_timeline_block():
     worked = sum(1 for e in (RESUME_D.get("experience") or [])
                  if _res_month(e.get("from")) and _res_month(e.get("to")))
     open_line = (f'<li class="rt-k-open"><span class="rt-s" aria-hidden="true"></span>'
-                 f'{esc(COOP_TERM)} <b>{format(win["days"], ",")} days</b></li>'
-                 if win and win["days"] > 0 else "")
+                 f'{esc(COOP_TERM)}</li>' if win else "")
     eds = [e for e in (RESUME_D.get("education") or []) if _res_month(e.get("from"))]
     a = min(_res_month(e["from"]) for e in eds)
     b = _month_end(max(_res_month(e["to"]) for e in eds if _res_month(e.get("to"))))
@@ -5103,21 +5256,15 @@ def featured_subtotal():
 
 def author_card():
     """The author's card, one line, from the recorded standing, the recorded
-    co-op term counted from this build's date, and the featured subtotal.
+    co-op term, and the featured subtotal.
     check 32 recomputes each figure on its own and holds both pages to it."""
     bits = []
     if STANDING:
         bits.append(f"{STANDING}, Accounting and Financial Management, Analytics stream")
     else:
         bits.append("Accounting and Financial Management, Analytics stream")
-    w = coop_window()
-    if w:
-        if w["days"] > 0:
-            bits.append(f"co-op term {COOP_TERM}, {w['days']:,} days from this build ({TODAY.isoformat()})")
-        elif w["end"] >= TODAY:
-            bits.append(f"co-op term {COOP_TERM}, under way at this build ({TODAY.isoformat()})")
-        else:
-            bits.append(f"co-op term {COOP_TERM}, past at this build ({TODAY.isoformat()})")
+    if COOP_TERM:
+        bits.append(f"co-op term {COOP_TERM}")
     f = featured_subtotal()
     bits.append(f"{f['n']} featured pieces: {f['words']:,} words, {f['figures']} figures, {f['tables']} tables")
     return " \u00b7 ".join(bits)
@@ -5371,6 +5518,10 @@ def page_404():
   <h1 class="display lost-h">That page is not here.</h1>
   <p class="lede">The address may have a typo, or the piece may have been renamed. The library holds
   all {len(P)} pieces<span class="jsonly">, and pressing <kbd>/</kbd> searches them from anywhere</span>.</p>
+  <p>Following an old reader link? Open <a id="reader-target" class="inlink" href="flagged-in-hindsight.html">Flagged in Hindsight</a>.</p>
+  <script>
+    if (location.pathname === "/reader.html") location.replace(document.getElementById("reader-target").href);
+  </script>
   <p class="plate-nav">
     <a class="pbtn pbtn-go" href="library.html">Open the library <span aria-hidden="true">&#8594;</span></a>
     <a class="pbtn" href="index.html">&#8592; Home</a>
@@ -6082,6 +6233,24 @@ def check_site():
                 problems.append(_p("9", f"content/pieces.json: the {r['id']} lens names {sl}, which is not a listed piece"))
         if len(lens_pieces(r)) < LENS_FLAGSHIPS:
             problems.append(_p("9", f"content/pieces.json: the {r['id']} lens names fewer pieces than its flagships"))
+        # a role's evidence is one of its own pieces, and the passage its link
+        # opens at is one that piece carries
+        ev9 = r.get("evidence") or {}
+        if ev9:
+            sl9 = ev9.get("slug") or ""
+            if sl9 not in r.get("pieces", []) or sl9 not in listed9:
+                problems.append(_p("9", f"content/pieces.json: the {r['id']} lens names {sl9 or 'nothing'} as its evidence, "
+                                        "which is not a listed piece the lens names"))
+            elif ev9.get("anchor"):
+                url9 = next(x["url"] for x in P if x["slug"] == sl9)
+                path9 = os.path.join(OUT, url9)
+                # a listed file that does not exist is reported above; the
+                # anchor cannot be looked for in it, and must not stop the run
+                if os.path.exists(path9):
+                    ids9e = set(re.findall(r'\bid="([^"]+)"', open(path9, encoding="utf-8", errors="ignore").read()))
+                    if ev9["anchor"] not in ids9e:
+                        problems.append(_p("9", f"content/pieces.json: the {r['id']} lens opens its evidence at "
+                                                f"#{ev9['anchor']}, which {url9} does not carry"))
 
     # 10. every character the pages show that Inter could render is in the
     # self-hosted subset. A glyph outside the subset silently falls to the
@@ -6779,19 +6948,8 @@ def check_site():
         # the card, a second time, without author_card()
         f32 = [p for p in P if p.get("featured")]
         bits32 = [(STANDING + ", " if STANDING else "") + "Accounting and Financial Management, Analytics stream"]
-        m32 = re.match(r"^\s*([A-Z][a-z]+)\s+to\s+([A-Z][a-z]+)\s+(\d{4})\s*$", COOP_TERM or "")
-        months32 = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
-        if m32 and m32.group(1) in months32 and m32.group(2) in months32:
-            y32, a32, b32 = int(m32.group(3)), months32.index(m32.group(1)) + 1, months32.index(m32.group(2)) + 1
-            start32 = datetime.date(y32, a32, 1)
-            end32 = datetime.date(y32 + (b32 // 12), (b32 % 12) + 1, 1) - datetime.timedelta(days=1)
-            days32 = (start32 - TODAY).days
-            if days32 > 0:
-                bits32.append("co-op term %s, %s days from this build (%s)" % (COOP_TERM, format(days32, ","), TODAY.isoformat()))
-            elif end32 >= TODAY:
-                bits32.append("co-op term %s, under way at this build (%s)" % (COOP_TERM, TODAY.isoformat()))
-            else:
-                bits32.append("co-op term %s, past at this build (%s)" % (COOP_TERM, TODAY.isoformat()))
+        if COOP_TERM:
+            bits32.append("co-op term " + COOP_TERM)
         bits32.append("%d featured pieces: %s words, %d figures, %d tables" % (len(f32), format(sum(p["words"] for p in f32), ","),
                                                                               sum(p["figures"] for p in f32), sum(p["tables"] for p in f32)))
         want32 = " \u00b7 ".join(bits32)
@@ -6823,10 +6981,7 @@ def check_site():
                 T["author"]["off"] += 1
                 problems.append(_p("32", "index.html: the author's card reads %r; the build's own arithmetic says %r" % (_norm32(card32), want32)))
 
-        # the same two recorded values on the about page's Now block, which is
-        # the only part of that page that goes stale on its own. The day count
-        # is held to the arithmetic just done, not to the writer that printed
-        # it, and the measurement date is held to this build's date.
+        # The term stays absolute. Only the measurement date follows the build.
         atx32 = os.path.join(OUT, "about.html")
         if os.path.exists(atx32):
             nraw32 = open(atx32, encoding="utf-8", errors="ignore").read()
@@ -6836,12 +6991,10 @@ def check_site():
                 problems.append(_p("32", "about.html: carries no Now block, and the page claims one"))
             else:
                 T["author"]["cards"] += 1
-                if m32 and days32 > 0:
-                    want_days32 = "%s, %s days from this build" % (COOP_TERM, format(days32, ","))
-                    if want_days32 not in nblk32:
-                        T["author"]["off"] += 1
-                        problems.append(_p("32", "about.html: the Now block does not read %r, which is the "
-                                                 "co-op window this build computes" % want_days32))
+                term32 = re.search(r"<b>Next co-op</b>\s*<span>(.*?)</span>", nm32.group(1), re.S)
+                if (_norm32(term32.group(1)) if term32 else "") != COOP_TERM:
+                    T["author"]["off"] += 1
+                    problems.append(_p("32", "about.html: the Now block must give the recorded co-op term alone"))
                 if TODAY.isoformat() not in nblk32:
                     T["author"]["off"] += 1
                     problems.append(_p("32", "about.html: the Now block does not carry this build's date, %s"
@@ -8465,6 +8618,11 @@ def check_site():
             problems.append(_p("42", "%s: carries %d tabs for %d section heads; a tab stands for nothing"
                                      % (f, len(tabs42), len(heads42))))
 
+    look("54", "resume.html")
+    pdf_error = check_resume_pdf()
+    if pdf_error:
+        problems.append(_p("54", "resume.html: " + pdf_error))
+
     # 44. the hire brief and the matrix key on selected.html, read back off
     # the page as written. One brief per lens and one for Everything, the
     # Everything brief the only one shown with scripts off; every brief
@@ -8592,6 +8750,265 @@ def check_site():
             problems.append(_p("45", "%s: set in a face whose digest is %s, not the shipped InterVariable-sub.woff2's %s; "
                                      "node build/cards.js redraws it"
                                      % (png45, (r45.get("font") or "unrecorded")[:12], font45[:12])))
+
+    # 46. the desk. dollarama-desk.html prints figures read off the recorded
+    # valuation, and carries a script the browser runs over them. Held here,
+    # against content/valuation-output.json as it stands: the model embedded
+    # in the page is the one build/desk.py reads from the record, cent for
+    # cent; the page's own engine, read back out of the finished page and run
+    # under node, returns every figure desk.parity() computes; the bridge the
+    # desk derives from the lattice equals the bridge build/valuation.py
+    # recorded on its own, order by order; every dollar figure the desk
+    # shares with canadian-dcf-cca.html is printed there too, so a reader who
+    # opens both reads one number; the workbook it links still labels the
+    # cells the page tells a reader to change; and the numerals the reader
+    # sees are exactly the ones a fresh render prints, so none was typed or
+    # left stale. Without node the engine is not run and the check fails,
+    # since a parity check that does not run holds nothing.
+    t46 = T["desk"] = {"compared": 0, "bridge": 0, "shared": 0, "labels": 0, "numerals": 0, "wrong": 0}
+    file46 = os.path.basename(desk_mod.OUT)
+    if any(x["url"] == file46 for x in P):
+        look("46", file46)
+
+        def fail46(msg, page=file46):
+            t46["wrong"] += 1
+            problems.append(_p("46", page + ": " + msg))
+
+        text46 = open(os.path.join(OUT, file46), encoding="utf-8", errors="ignore").read() \
+            if os.path.exists(os.path.join(OUT, file46)) else ""
+        try:
+            raw46 = desk_mod.load()
+            want46 = desk_mod.model(raw46)
+        except (SystemExit, OSError, ValueError, KeyError, TypeError) as e46:
+            raw46 = want46 = None
+            fail46("the recorded valuation cannot be read as a desk: %s" % e46)
+
+        def nums46(t):
+            mt = re.search(r'<main\b[^>]*\bid="main"[^>]*>(.*?)</main>', t, re.S)
+            body = re.sub(r"<(script|style)\b[^>]*>.*?</\1>", " ", mt.group(1) if mt else "", flags=re.S | re.I)
+            return sorted(re.findall(r"\d[\d,]*(?:\.\d+)?", html.unescape(re.sub(r"<[^>]+>", " ", body))))
+
+        mm46 = re.search(r'<script type="application/json" id="desk-model">(.*?)</script>', text46, re.S)
+        me46 = re.search(r'<script id="desk-engine">(.*?)</script>', text46, re.S)
+        if not mm46 or not me46:
+            fail46("carries no embedded model or no engine")
+        if want46 is not None and mm46 and me46:
+            try:
+                got46 = json.loads(mm46.group(1))
+            except ValueError:
+                got46 = None
+            if got46 != json.loads(json.dumps(want46)):
+                fail46("the embedded model is not the one content/valuation-output.json records; run build/desk.py")
+            node46 = shutil.which("node")
+            if not node46:
+                fail46("node is not on the path, so the engine was not run against the record")
+            else:
+                fd46, tmp46 = tempfile.mkstemp(suffix=".js")
+                with os.fdopen(fd46, "w", encoding="utf-8") as fh:
+                    fh.write(me46.group(1) + "\nprocess.stdout.write(JSON.stringify(DeskEngine.parity("
+                             + json.dumps(want46) + ")));\n")
+                try:
+                    r46 = subprocess.run([node46, tmp46], capture_output=True, text=True, timeout=60)
+                finally:
+                    os.unlink(tmp46)
+                try:
+                    ran46 = json.loads(r46.stdout) if r46.returncode == 0 else None
+                except ValueError:
+                    ran46 = None
+                if ran46 is None:
+                    fail46("the engine did not run: %s" % ((r46.stderr or "").strip().splitlines() or ["no output"])[-1][:120])
+                else:
+                    ref46 = desk_mod.parity(want46)
+                    t46["compared"] = desk_mod.leaves(ref46)
+                    bad46 = []
+
+                    def walk46(a, b, at):
+                        if isinstance(a, dict):
+                            for k in a:
+                                walk46(a[k], b.get(k) if isinstance(b, dict) else None, at + "." + k)
+                        elif isinstance(a, list):
+                            for i, v in enumerate(a):
+                                walk46(v, b[i] if isinstance(b, list) and i < len(b) else None, "%s[%d]" % (at, i))
+                        elif a != b:
+                            bad46.append("%s: engine %r, build %r" % (at, b, a))
+                    walk46(ref46, ran46, "parity")
+                    if bad46:
+                        fail46("the engine disagrees with the build on %d of %d figures, first %s"
+                               % (len(bad46), t46["compared"], bad46[0]))
+        if want46 is not None:
+            # the bridge, derived here from the lattice, against the one the
+            # valuation computed and recorded by its own route
+            sp46, rb46 = desk_mod.split(want46), desk_mod.recorded_bridge(raw46)
+            pairs46 = [("the maintenance reading", want46["maintenance"]["cca"], rb46["from"]),
+                       ("the expansion reading", want46["expansion"]["cca"], rb46["to"]),
+                       ("the gap", sp46["total"], rb46["gap"]),
+                       ("the growth share moved first", sp46["share2"], rb46["share2"]),
+                       ("terminal growth moved second", sp46["growthN"], rb46["growthN"]),
+                       ("terminal growth moved first", sp46["growth0"], rb46["growth0"]),
+                       ("the growth share moved second", sp46["share3"], rb46["share3"]),
+                       ("the growth share on average, in half-cents", sp46["share_x2"], 2 * rb46["share_avg"]),
+                       ("terminal growth on average, in half-cents", sp46["growth_x2"], 2 * rb46["growth_avg"]),
+                       ("the published-share adjustment", sp46["adj"], rb46["adj"])]
+            t46["bridge"] = len(pairs46)
+            for what46, mine46, theirs46 in pairs46:
+                if mine46 != theirs46:
+                    fail46("derives %s as %d cents from the lattice, and build/valuation.py recorded %d"
+                           % (what46, mine46, theirs46))
+            # one number on both pages
+            sib46 = os.path.join(OUT, desk_mod.SIBLING)
+            if os.path.exists(sib46):
+                said46 = set(nums46(open(sib46, encoding="utf-8", errors="ignore").read()))
+                shared46 = desk_mod.shared_figures(want46)
+                t46["shared"] = len(shared46)
+                for fig46 in shared46:
+                    if fig46.lstrip("$") not in said46:
+                        fail46("prints %s, which %s does not; one of the two pages is stale" % (fig46, desk_mod.SIBLING))
+            else:
+                fail46("names %s as its source, which does not exist" % desk_mod.SIBLING)
+            # the workbook the page sends a reader to, and the cells it names
+            wb46 = os.path.join(OUT, desk_mod.WORKBOOK)
+            try:
+                import zipfile
+                with zipfile.ZipFile(wb46) as z46:
+                    # the cell text, whether the workbook keeps it shared or inline
+                    strings46 = html.unescape(" ".join(
+                        z46.read(n46).decode("utf-8", "ignore") for n46 in z46.namelist()
+                        if n46 == "xl/sharedStrings.xml" or n46.startswith("xl/worksheets/")))
+                for lab46 in desk_mod.WORKBOOK_LABELS:
+                    if lab46 in strings46:
+                        t46["labels"] += 1
+                    else:
+                        fail46("tells a reader to change %r in %s, which no cell there is labelled"
+                               % (lab46, desk_mod.WORKBOOK))
+            except (OSError, KeyError, zipfile.BadZipFile):
+                fail46("links %s, which is missing or is not a workbook" % desk_mod.WORKBOOK)
+            # every numeral a reader sees is one a fresh render prints
+            try:
+                fresh46 = nums46(desk_mod.render(want46))
+            except SystemExit as e46:
+                fresh46 = None
+                fail46("a fresh render refuses: %s" % e46)
+            if fresh46 is not None:
+                seen46 = nums46(text46)
+                t46["numerals"] = len(seen46)
+                if seen46 != fresh46:
+                    extra46 = sorted(set(seen46) - set(fresh46)) or sorted(set(fresh46) - set(seen46))
+                    fail46("prints numerals a fresh render of the record does not (%s); run build/desk.py"
+                           % ", ".join(extra46[:4] or ["a count differs"]))
+
+    # 47. the Tax lens case. Every amount on would-you-sign.html is the
+    # arithmetic of the fictional rows in content/sign-case.json: the module
+    # that writes the page renders its region again here, and the page must
+    # be that region byte for byte. A figure typed on the page, a row edited
+    # in the content without the page being rewritten, an outcome put on the
+    # page before the reader marks, or a form, box or line the page names
+    # without a source it lists, is refused (the module raises on the last).
+    # A role that names its evidence must name a listed piece that carries
+    # the anchor, since the lens panel and the hire brief both open it there.
+    import sign_case
+    t47 = T["signcase"] = {"slips": 0, "rows": 0, "outcomes": 0, "sources": 0, "evidence": 0, "wrong": 0}
+    look("47", sign_case.PAGE)
+    try:
+        f47 = sign_case.facts()
+        t47["slips"], t47["rows"] = len(f47["env"]), len(f47["key"])
+        t47["outcomes"], t47["sources"] = len(sign_case._outcomes(f47)), len(f47["sources"])
+        why47 = sign_case.stale()
+    except SystemExit as e47:
+        why47 = str(e47)
+    if why47:
+        t47["wrong"] += 1
+        problems.append(_p("47", sign_case.PAGE + ": " + why47))
+    listed47 = {x["slug"]: x for x in P}
+    for r47 in LENSES:
+        ev47 = r47.get("evidence") or {}
+        if not ev47:
+            continue
+        t47["evidence"] += 1
+        hit47 = listed47.get(ev47.get("slug"))
+        if not hit47:
+            t47["wrong"] += 1
+            problems.append(_p("47", "content/pieces.json: the %s lens names %s as its evidence, which is not a listed piece"
+                                     % (r47["id"], ev47.get("slug"))))
+            continue
+        if (r47.get("pieces") or [None])[0] != hit47["slug"]:
+            t47["wrong"] += 1
+            problems.append(_p("47", "content/pieces.json: the %s lens names %s as its evidence and does not open with it"
+                                     % (r47["id"], hit47["slug"])))
+        path47 = os.path.join(OUT, hit47["url"])
+        if ev47.get("anchor") and os.path.exists(path47):
+            ids47 = set(re.findall(r'\bid="([^"]+)"', open(path47, encoding="utf-8", errors="ignore").read()))
+            if ev47["anchor"] not in ids47:
+                t47["wrong"] += 1
+                problems.append(_p("47", "content/pieces.json: the %s lens opens %s at #%s, which the page does not carry"
+                                         % (r47["id"], hit47["url"], ev47["anchor"])))
+
+    # 48. the link preview says what the site records. The site card is a
+    # picture, so its words are held through the record build/cards.js wrote
+    # when it drew them: they must be the four lines preview_says() derives
+    # from the eyebrow and co-op term in content/pieces.json and the first
+    # paid-work proof in content/resume.json, so a term or a proof that moves
+    # without a redraw is named. Each shell page that describes the person
+    # (home, about, selected work) gives search and link previews one
+    # description, the same in both tags, and it carries the availability and
+    # the proof sentence exactly as derived.
+    t48 = T["preview"] = {"cards": 0, "lines": 0, "pages": 0, "held": 0, "wrong": 0}
+    says48 = preview_says()
+    hire48 = preview_hire()
+    rec48 = cards45.get("__site") if isinstance(cards45.get("__site"), dict) else None
+    if rec48 is not None and os.path.exists(os.path.join(OUT, "og-card.png")):
+        t48["cards"] += 1
+        t48["lines"] = len([x for x in says48 if x])
+        got48 = rec48.get("says")
+        if got48 != says48:
+            t48["wrong"] += 1
+            problems.append(_p("48", "og-card.png: drawn saying %s, and the site and resume now say %s; "
+                                     "node build/cards.js redraws it"
+                                     % (" | ".join(x for x in (got48 or []) if x) or "nothing recorded",
+                                        " | ".join(x for x in says48 if x))))
+    for f48 in ("index.html", "about.html", "selected.html"):
+        look("48", f48)
+        try:
+            raw48 = open(os.path.join(OUT, f48), encoding="utf-8").read()
+        except OSError:
+            continue
+        t48["pages"] += 1
+        d48 = re.findall(r'<meta name="description" content="([^"]*)">', raw48)
+        o48 = re.findall(r'<meta property="og:description" content="([^"]*)">', raw48)
+        if len(d48) != 1 or len(o48) != 1 or d48 != o48:
+            t48["wrong"] += 1
+            problems.append(_p("48", "%s: carries %d description and %d og:description tags, and a link preview "
+                                     "and a search result must read the same one" % (f48, len(d48), len(o48))))
+            continue
+        if hire48 and hire48 not in html.unescape(d48[0]):
+            t48["wrong"] += 1
+            problems.append(_p("48", "%s: its description does not say %r, which the site and the resume record"
+                                     % (f48, hire48)))
+            continue
+        t48["held"] += 1
+
+    # 49. the Audit lens case. Every amount on would-you-pass.html is the
+    # arithmetic of the fictional journal content/journal-case.json seeds:
+    # the module that writes the page generates the entries, draws the
+    # sample and renders its region again here, and the page must be that
+    # region byte for byte. A figure edited on the page, an outcome shown
+    # before the reader marks, or a content edit without the page being
+    # rewritten, is refused; so is content under which the sample no longer
+    # finds the one entry in the wrong account.
+    import journal_case
+    t49 = T["journalcase"] = {"entries": 0, "picked": 0, "exceptions": 0, "outcomes": 0, "wrong": 0}
+    file49 = journal_case.PAGE
+    look("49", file49)
+    try:
+        f49 = journal_case.facts()
+        t49["entries"], t49["picked"] = f49["N"], len(f49["sample"])
+        t49["exceptions"] = sum(1 for r49 in f49["sample"] if r49["booked"] != r49["belongs"])
+        t49["outcomes"] = len(journal_case._outcomes(f49))
+        why49 = journal_case.stale()
+    except SystemExit as e49:
+        why49 = str(e49)
+    if why49:
+        t49["wrong"] += 1
+        problems.append(_p("49", file49 + ": " + why49))
 
     # 33. the editor. admin.html is hand-maintained and the build never
     # writes it. Held here: the file is byte-identical to the bytes this run
@@ -8836,6 +9253,52 @@ def _piece_numbers(url):
         {_num(x) for x in re.findall(r"(?<![\w.])(\d{1,2}(?:\.\d+)?)(?![\w])", text)}
 
 
+# A figure an owner's field quotes from its piece is held to the place the
+# piece says it, not only to the value: "5.5 per cent short" is not licensed
+# by an equity risk premium of 5.50 per cent elsewhere on the same page. The
+# piece must state the value with the same unit, and the forty characters on
+# either side must share a word with the forty on either side in the field.
+_CTX_SPAN = 40
+_CTX_NUMERAL = re.compile(r"(?<![\w.])(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?![\w])")
+_CTX_PERCENT = re.compile(r"\s*(?:%|per\s*cent\b)", re.I)
+_CTX_WORD = re.compile(r"[a-z][a-z'&-]{2,}")
+_CTX_COMMON = frozenset("""
+    the and for are was but not its all one two any can our out who how has had
+    that this with from than into over under which where when what were their there
+    them they have been being also only more most such each other these those about
+    after before between across within without upon onto your ours here then just
+    very will would could should does done make made page piece rather because while
+    per cent percent""".split())
+
+
+def _ctx_words(s):
+    return {w[:5] for w in _CTX_WORD.findall(s.lower()) if w not in _CTX_COMMON}
+
+
+def _piece_flat_text(url):
+    """A piece's readable text with its whitespace run together, so a span of
+    characters around a numeral means the same thing in any piece."""
+    path = os.path.join(OUT, url)
+    if not os.path.exists(path):
+        return ""
+    return re.sub(r"\s+", " ", _readable_text(open(path, encoding="utf-8", errors="ignore").read()))
+
+
+def _stated_in_context(field, m, url):
+    """True when the piece states the numeral the match m found in field
+    with the same unit and beside a word the field also uses."""
+    value, start, end = _num(m.group(1)), m.start(1), m.end(1)
+    percent = bool(_CTX_PERCENT.match(field, end))
+    near = _ctx_words(field[max(0, start - _CTX_SPAN):end + _CTX_SPAN])
+    text = _piece_flat_text(url)
+    for q in _CTX_NUMERAL.finditer(text):
+        if _num(q.group(1)) != value or bool(_CTX_PERCENT.match(text, q.end(1))) != percent:
+            continue
+        if near & _ctx_words(text[max(0, q.start(1) - _CTX_SPAN):q.end(1) + _CTX_SPAN]):
+            return True
+    return False
+
+
 def _known_numbers():
     vals = set()
     def add(x):
@@ -8918,6 +9381,11 @@ def _known_numbers():
     # register on the page was printed from the previous round of the
     # fixpoint, and the round that settles is the one whose numbers agree.
     add(getattr(check_site, "tally", {}))
+    # the check identifiers the register and the instrument print ("check
+    # 43"): the ids the checks recorded on this run. Until a check was added
+    # alongside a new piece, they passed only where some count happened to
+    # share the numeral
+    add(sorted(getattr(check_site, "records", {}) or {}))
     return vals
 
 
@@ -8976,13 +9444,21 @@ def _typed_numerals(extra_known=None):
     for p in P:
         stated = _piece_numbers(p["url"])
         for k in ("t", "s", "blurb", "demo", "tags"):
-            field = " ".join(p.get(k) or []) if k == "tags" else str(p.get(k) or "")
-            for m in _NUM.findall(field) + _SMALL.findall(field):
-                if _num(m) in stated:
-                    quoted.add(_num(m))
-                else:
-                    out.append("content/pieces.json: %s.%s quotes %s, which %s does not state"
-                               % (p["slug"], k, m, p["url"]))
+            # each tag is its own label, so its words are its own context
+            fields = (p.get(k) or []) if k == "tags" else [str(p.get(k) or "")]
+            for field in fields:
+                for m in list(_NUM.finditer(field)) + list(_SMALL.finditer(field)):
+                    n = m.group(1)
+                    if _num(n) not in stated:
+                        out.append("content/pieces.json: %s.%s quotes %s, which %s does not state"
+                                   % (p["slug"], k, n, p["url"]))
+                    elif not _stated_in_context(field, m, p["url"]):
+                        out.append("content/pieces.json: %s.%s quotes %s, which %s states only "
+                                   "away from it: no %s%s in the piece sits beside a word the field uses"
+                                   % (p["slug"], k, n, p["url"], n,
+                                      " per cent" if _CTX_PERCENT.match(field, m.end(1)) else ""))
+                    else:
+                        quoted.add(_num(n))
     for text, href in CAPTIONS:
         stated = _piece_numbers(href)
         for m in _NUM.findall(text) + _SMALL.findall(text):
@@ -9079,6 +9555,13 @@ def _typed_numerals(extra_known=None):
         # the statement rows are numbered by position, which is a count of
         # the list, not a quantity; the number is cut out before the scan
         raw = re.sub(r'<span class="num tnum">\d+</span>', " ", raw)
+        # a check's number on the controls page names the check; it is an
+        # identifier, not a quantity, and is cut out the same way: the
+        # register's "check N" cells, the instrument's row heads and its
+        # column heads. Nothing else in those cells is exempt.
+        raw = re.sub(r'(<td class="rg-by">)checks? [0-9a-z, ]+(</td>)', r"\1\2", raw)
+        raw = re.sub(r'(<th scope="row" class="ip">)check [0-9a-z]+(</th>)', r"\1\2", raw)
+        raw = re.sub(r'(<th scope="col" class="ic[^"]*"><span>)[0-9a-z]+(</span>)', r"\1\2", raw)
         text = html.unescape(re.sub(r"<[^>]+>", " ", raw))
         for m in _NUM.findall(text) + _SMALL.findall(text):
             checked += 1
@@ -9316,6 +9799,9 @@ def main():
     print("checks passed: every link, canonical, icon and listed file resolves")
 
 if __name__ == "__main__":
+    if "--resume-pdf" in sys.argv:
+        write_resume_pdf()
+        sys.exit(0)
     if "--offline-only" in sys.argv:
         _ch = []
         write_offline(_ch)
