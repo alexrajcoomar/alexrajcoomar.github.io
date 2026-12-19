@@ -51,7 +51,8 @@
     "The CFO’s admissions about controls and the operations controller’s concerns about collectability are attributed separately under 2016 ABASC 161 ¶29.1–29.3 and ¶24.",
     "The $9.5 million is the Q3 bad debt expense recorded in 2016 ABASC 161 ¶25.",
     "The NI 52-109 citation now points to the findings in 2017 ONSEC 27 ¶659, ¶691–692 and ¶1064–1066.",
-    "Poseidon’s quarterly revenue and receivables now cite 2016 ABASC 161 ¶17–19. Paragraph 20 covers the Contracts share of revenue."
+    "Poseidon’s quarterly revenue and receivables now cite 2016 ABASC 161 ¶17–19. Paragraph 20 covers the Contracts share of revenue.",
+    "Accepted as a content change with build/invariance.py --accept flagged-in-hindsight. From the substance audit (Read first, Nortel): the score now uses the full-year 2001 amortization and depreciation of 5,699 from the fiscal 2002 Form 10-K in place of the 722 in the press release, which covers the three months ended 31 December 2001 only; mscore.py --csv regenerates mscore-results.csv, and build/flagged_figures.py writes every printed score for a computed case (the results table, the trace, the bench) from that file, and the bench's depreciation input from inputs-as-filed.csv. The note keeps the variants without goodwill and without goodwill and acquired technology, both far below both cutoffs."
    ],
    "text_diff": [
     "(new in this pass: no baseline text)"

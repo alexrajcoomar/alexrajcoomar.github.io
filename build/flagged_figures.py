@@ -15,6 +15,12 @@ a title, a description and a table of its numbers:
                2012. This replaces the chart the page's script used to draw
                from numbers typed into it.
 
+It also writes every score the page prints for a computed case, in its prose
+(between <!--m:case,year--> and <!--/m-->) and in the bench's case data
+(between /*m:case,year*/ and /*/m*/), from mscore-results.csv, which
+`python3 mscore.py --csv` writes; and the bench inputs marked
+/*in:case,period,line item*/ from inputs-as-filed.csv.
+
 Nothing here is typed: the coefficients are the model's, the inputs are the
 CSV's, and every sentence that carries a number is written from the numbers.
 Running it twice changes nothing the second time.
@@ -26,6 +32,7 @@ import csv, html, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = os.path.join(ROOT, "flagged-in-hindsight.html")
 CSV = os.path.join(ROOT, "inputs-as-filed.csv")
+RESULTS = os.path.join(ROOT, "mscore-results.csv")
 
 WEIGHT = {"DSRI": 0.920, "GMI": 0.528, "AQI": 0.404, "SGI": 0.892, "DEPI": 0.115,
           "SGAI": -0.172, "LVGI": -0.327, "TATA": 4.679}
@@ -329,6 +336,63 @@ def fig_poseidon(pos):
     return "\n".join(g), table
 
 
+# ================================================== the scores and the bench ==
+def results():
+    """(case, test year) -> the indices and score in mscore-results.csv, for
+    every case that has a score."""
+    out = {}
+    with open(RESULTS, newline="", encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            try:
+                m = float(r["M_score"])
+            except ValueError:
+                continue
+            v = {k: float(r[k]) for k in ORDER}
+            v["M"] = m
+            out[(r["case"], r["test_year"])] = v
+    return out
+
+
+def filed():
+    """(case, period, line item) -> (test year, prior year) as filed."""
+    with open(CSV, newline="", encoding="utf-8") as fh:
+        return {(r["case"], r["period"], r["line_item"]): (r["test_year"], r["prior_year"])
+                for r in csv.DictReader(fh)}
+
+
+def as_filed(x):
+    """An input as the bench prints it: thousands separators, a loss in
+    brackets, anything that is not a number as written."""
+    if not re.match(r"^-?\d+(\.\d+)?$", x):
+        return x
+    v = float(x)
+    s = "{:,}".format(int(v)) if v == int(v) else "{:,}".format(abs(v))
+    s = s.lstrip("-")
+    return "(%s)" % s if v < 0 else s
+
+
+def put_scores(page):
+    res, inp = results(), filed()
+    def key(k, table, what):
+        k = tuple(k.split(","))
+        if k not in table:
+            sys.exit("flagged_figures: no %s for %s" % (what, ",".join(k)))
+        return table[k]
+    page = re.sub(r"<!--m:([^>]*?)-->.*?<!--/m-->",
+                  lambda mo: "<!--m:%s-->%s<!--/m-->" % (mo.group(1), num(key(mo.group(1), res, "score")["M"])),
+                  page, flags=re.S)
+    page = re.sub(r"/\*m:([^*]*?)\*/.*?/\*/m\*/",
+                  lambda mo: "/*m:%s*/m:%.6f,\n  v:{%s},/*/m*/" % (
+                      mo.group(1), key(mo.group(1), res, "score")["M"],
+                      ",".join("%s:%.6f" % (k, key(mo.group(1), res, "score")[k]) for k in ORDER)),
+                  page, flags=re.S)
+    def inrow(mo):
+        t, p = key(mo.group(1), inp, "input")
+        return '/*in:%s*/["%s","%s","%s"],/*/in*/' % (mo.group(1), mo.group(2), as_filed(t), as_filed(p))
+    page = re.sub(r'/\*in:([^*]*?)\*/\["([^"]*)",.*?/\*/in\*/', inrow, page, flags=re.S)
+    return page
+
+
 # ============================================================== the writing ==
 def put(page, key, content, anchor_before=None, anchor_after=None):
     """Write content between <!--fig:key--> and <!--/fig:key-->. On the first
@@ -360,6 +424,7 @@ def main():
                anchor_after='<div id="pos-chart">')
     page = put(page, "fh-poseidon-table", table,
                anchor_before='   <p class="src"><b>Figures</b> <span class="tag">VERIFIED</span> Re MacKenzie')
+    page = put_scores(page)
     if "\u2014" in re.sub(r"(?s)<!--fig:.*?-->", "", "".join(re.findall(r"(?s)<!--fig:.*?<!--/fig:[^>]*-->", page))):
         sys.exit("flagged_figures: an em dash in generated text")
     if page != before:
