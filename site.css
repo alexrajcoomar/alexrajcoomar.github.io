@@ -1931,6 +1931,8 @@ body.atlas-free .atlas-h1{font-size:clamp(1.2rem,1.7vw,1.42rem);max-width:24em;
 :root:where(:not([data-theme="dark"])) .ak-cor{background:linear-gradient(90deg,#c9b27a 0 34%,#e6dcbc 34% 67%,#c9bfa6 67%)}
 @media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .ak-cor{background:linear-gradient(90deg,#6d5ce0 0 34%,#2e6fe0 34% 67%,#b98a4c 67%)}}
 /* the author's card in the index: a native disclosure */
+/* the reader's light: the lit document's hard rim around a soft pool */
+.ak-lgt{width:.7rem;height:.7rem;background:radial-gradient(circle,var(--ink-3) 0 30%,transparent 75%);border:1.2px solid var(--ink-2)}
 .acard{margin:.4rem 0 .2rem;font-size:.85rem}
 .acard summary{cursor:pointer;color:var(--accent);font-weight:560}
 .acard summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -2059,7 +2061,7 @@ body.atlas-indoc .atlas-key,body.atlas-indoc .replay{display:none}
 .arlab.on{opacity:.95}
 .arlab.cur,.arlab:hover,.arlab:focus-visible{color:var(--accent)}
 
-.atlas-card{position:absolute;top:0;left:0;pointer-events:none;max-width:19rem;
+.atlas-card{position:absolute;top:0;left:0;z-index:2;pointer-events:none;max-width:19rem;
   background:var(--panel);border:1px solid var(--rule-strong);padding:.5rem .65rem}
 .atlas-card .ac-t{margin:0;font-size:.88rem;font-weight:600;color:var(--ink);line-height:1.3}
 .atlas-card .ac-d{margin:.22rem 0 0;font-size:.72rem;color:var(--ink-3);
@@ -2105,6 +2107,8 @@ body.atlas-indoc .atlas-key,body.atlas-indoc .replay{display:none}
 .areg-fly:hover{border-bottom-color:var(--accent)}
 .areg-m{margin:0 0 .7rem;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;
   color:var(--ink-3);font-weight:560}
+/* the links a document's prose records, both ways: the readout's lists, with scripts off */
+.areg-x{margin:-.35rem 0 .7rem;font-size:.8rem;color:var(--ink-2);line-height:1.5}
 .areg-l{list-style:none;margin:0;padding:0;columns:2;column-gap:2.5rem;font-size:.88rem}
 .areg-l li{break-inside:avoid;margin-bottom:.26rem;line-height:1.4}
 /* heading level, carried through to the index so the list has the same
@@ -2359,34 +2363,26 @@ a.nref{position:relative;display:inline;padding:.75rem .45rem;margin:0 -.35rem 0
 .descent > .stage .method{margin:0;font-size:.95rem;line-height:1.55;color:var(--ink-2);max-width:34rem}
 .descent > .stage .corpusline{margin:.35rem 0 0}
 .descent > .statement{padding-top:clamp(1.5rem,3vw,2.5rem)}
-/* the sphere: sticky under the header, on paper so the rows pass beneath it
-   cleanly. The header's height is set by how its rows wrap (89px at 390, 129px
-   at 320, 94px at 768), so the script measures it and hands it over as
-   --pin-top; the block then meets the header's edge with no gap for the rows
-   to show through. Without the script the rem fallbacks hold. */
+/* The header height varies as its rows wrap. The script measures it
+   and hands it over as --pin-top. */
 .descent-globe{position:sticky;top:var(--pin-top,var(--stick));z-index:3;align-self:start;
   background:var(--paper);padding-block:.25rem .5rem;
   -webkit-print-color-adjust:exact;print-color-adjust:exact}
-/* The cool field follows the instrument bounds on the inner wrapper.
-   Its transparent perimeter leaves the surrounding paper untouched. */
-.descent-globe .stage-globe{position:relative;isolation:isolate;
+/* A canvas sized for the previous viewport must not widen this grid
+   item when the layout switches from one column to two. */
+.descent-globe .stage-globe{position:relative;isolation:isolate;min-width:0;
   background:var(--lamp-cool)}
-/* min-height:0, or the canvas's last pixel height holds the box open after
-   the sphere steps back and the square becomes a tall rectangle */
+/* Keep the square independent of the canvas's last pixel height. */
 .descent-globe .tease-globe.hero-globe{aspect-ratio:1/1;max-height:none;min-height:0;overflow:hidden;width:100%;max-width:min(100%,42rem);
   margin-inline:auto;cursor:grab;touch-action:pan-y;transition:max-width var(--t-weight) var(--ease-weight)}
-/* below the two-column layout the block pins above the rows, and once it has
-   pinned the sphere steps back to make room for the rows it is facing */
-@media (max-width:63.99rem){
-  .descent-globe{top:var(--pin-top,6.35rem);border-bottom:1px solid var(--rule)}
-  /* a tablet: the pinned sphere steps back to 17rem so the rows keep more than
-     half the viewport (at 768 x 1024 the full sphere left them 30px) */
-  .descent-globe.stuck .tease-globe.hero-globe{max-width:17rem}
-  .descent-globe.stuck .globe-hint,.descent-globe.stuck .globe-hint-touch,.descent-globe.stuck .globe-key{display:none}
-  .descent-globe.stuck .globe-cap{margin-top:0}
-}
-@media (max-width:44rem){
-  .descent-globe.stuck .tease-globe.hero-globe{max-width:12.5rem}
+/* In one column the full globe scrolls away. Its bottom edge stops at
+   the header so the existing reading line still follows the visible rows.
+   Reserve space for the live title so changing it cannot shift the table. */
+@media screen and (max-width:63.99rem){
+  .descent-globe{top:calc(var(--pin-top,8rem) - var(--globe-height,100vh))}
+  .descent-globe .stage-globe .facing{display:block;min-height:4.5em}
+  .descent-globe .stage-globe .facing:empty{visibility:hidden}
+  html:not(.js) .descent-globe{position:static}
 }
 @media (min-width:64rem){
   .descent{grid-template-columns:minmax(0,1fr) minmax(18rem,32rem);column-gap:clamp(3rem,6vw,6rem);align-items:start}
@@ -2442,13 +2438,13 @@ table.st tr.item th a{transition:color 260ms var(--ease-weight)}
 /* the sphere at hero scale: a square box, the void inside it */
 .stage-globe{position:relative}
 .stage-globe .globe-cap{text-align:center;margin-top:.2rem}
-/* the hint is for a pointer that can hover; a touch screen never sees it */
-.globe-hint,.globe-hint-touch{display:none}
-@media (pointer:coarse){
-  .globe-hint-touch{display:block;font-size:.8rem;color:var(--ink-3);margin-top:.15rem;max-width:34em;margin-inline:auto}
-}
+/* A hovering, fine primary pointer can point. Otherwise give tap guidance. */
+.globe-hint,.globe-hint-touch{font-size:.8rem;color:var(--ink-3);margin:.15rem auto 0;max-width:34em}
+.globe-hint{display:none}
+.globe-hint-touch{display:block}
 @media (hover:hover) and (pointer:fine){
-  .globe-hint{display:block;font-size:.8rem;color:var(--ink-3);margin-top:.15rem;max-width:34em;margin-inline:auto}
+  .globe-hint-touch{display:none}
+  .globe-hint{display:block}
 }
 /* the card that names the document under the pointer, set as the Atlas sets its own */
 .globe-card{position:absolute;top:0;left:0;max-width:19rem;z-index:2;
@@ -2940,16 +2936,35 @@ dialog.prov:not([open])::backdrop{background-color:rgba(10,10,8,0)}
 
 /* --------------------------- resume ----------------------------------
    A two-column ledger: when on the left, what on the right, the same
-   grammar the statement rows use. It is the print target as well, so the
-   rules that matter on paper are here rather than in a second document
-   that could disagree with the page. */
+   grammar the statement rows use. */
 .rcontact{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;margin:.9rem 0 0;font-size:.92rem}
 .rcontact a{color:var(--accent)}
-.rprint{margin:.7rem 0 0;font-size:.84rem;color:var(--ink-3);max-width:44rem;line-height:1.5}
+.resume-download{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+  margin-top:1rem;min-height:2.8rem;padding:.6rem 1rem;font-size:.92rem;font-weight:640;
+  line-height:1.3;background:var(--accent);color:var(--paper);border:1px solid var(--accent)}
+.resume-download:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+@media print{.resume-download{display:none}}
+
+/* Resume PDF */
+@page resume{size:letter;margin:.47in .58in}
+.resume-pdf{page:resume;margin:0;color:#16150f;font:400 9.8pt/1.32 InterVar,sans-serif}
+.resume-pdf :is(h1,h2,h3,p){margin:0}
+.resume-pdf h1{font-size:20pt;letter-spacing:-.035em;line-height:1.2;margin-bottom:3pt}
+.resume-pdf a{color:#14509b;text-decoration:none}
+.resume-pdf h2{margin:10pt 0 4pt;padding-bottom:2pt;border-bottom:1pt solid;
+  font-size:10pt;letter-spacing:.09em;color:#14509b;text-transform:uppercase;break-after:avoid}
+.resume-pdf h3{font-size:10.4pt;font-weight:680}
+.resume-pdf .rrow{break-inside:avoid;margin-top:5pt}
+.resume-pdf .rwhen{float:right;font-weight:560}
+.resume-pdf .rwhere{font-weight:540}
+.resume-pdf .rsub,.resume-pdf li{margin-top:2pt}
+.resume-pdf ul{margin:0;padding-left:13pt}
+.resume-pdf .rrow:has(.rlist) .rwhen{float:left;margin-right:6pt;font-weight:680}
+.resume-pdf .rrow:has(.rlist) .rwhen::after{content:":"}
+/* End resume PDF */
 .rsec{padding-top:1.6rem}
 /* The text column used to be minmax(0,1fr), which at 1440 ran it to 918px:
-   1.51 times the site's own --measure and 1.30 times the cap on .rprint
-   three rules above. It is now held to the measure, and the width that
+   1.51 times the site's own --measure. It is now held to the measure, and the width that
    recovers becomes a figures column, so the page reads as the ledger it is
    rather than as one long line. A row with nothing measurable leaves the
    column empty rather than printing a zero. */
@@ -3007,7 +3022,6 @@ dialog.prov:not([open])::backdrop{background-color:rgba(10,10,8,0)}
 @media print{
   .rsec{padding-top:.8rem}
   .rrow{break-inside:avoid;border-top:1px solid #999}
-  .rprint{display:none}
 }
 
 /* The archival container: existing panel values form the folder edge,
@@ -4485,7 +4499,7 @@ html.selected-review .stack-end{
    measures every colour here, and no light, gradient or overlay is added.
    Nothing moves while the reader is idle; under reduced motion it snaps. */
 .thumbs{
-  position:fixed;right:0;top:50%;z-index:30;transform:translateY(-50%);
+  position:fixed;right:.5rem;top:50%;z-index:30;transform:translateY(-50%);
   pointer-events:none
 }
 .thumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
@@ -4497,19 +4511,23 @@ html.selected-review .stack-end{
   font-size:max(var(--meta-size),11.52px);letter-spacing:var(--meta-track);
   font-weight:var(--meta-weight);text-transform:uppercase;font-variant-numeric:tabular-nums;line-height:1;
   color:var(--ink-2);background:var(--panel);text-decoration:none;
-  border:1px solid var(--edge);border-right:0;border-radius:var(--radius);
+  border:1px solid var(--edge);border-radius:var(--radius);
   transition:padding var(--t-fast) var(--ease-move),background var(--t-fast) ease,
              color var(--t-fast) ease,border-color var(--t-fast) ease
 }
-.thumbs .num{letter-spacing:.04em}
+.thumbs .num{white-space:nowrap;flex:none;letter-spacing:.04em}
+.thumbs .totop{
+  position:absolute;right:0;top:100%;margin-top:.35rem;bottom:auto;
+  padding:0;width:2rem;height:2rem;justify-content:center;gap:0;font-size:0
+}
+.thumbs .totop span{font-size:1rem}
 .thumbs .ti-t{
   max-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-right:0;
   transition:max-width var(--t-fast) var(--ease-move),margin-right var(--t-fast) var(--ease-move)
 }
 .thumbs a:hover,.thumbs a:focus-visible{color:var(--ink);border-color:var(--ink)}
 .thumbs a:hover .ti-t,.thumbs a:focus-visible .ti-t{max-width:20rem;margin-right:.75rem}
-/* the ring is drawn inside the tab, because the tab's outer edge is the
-   edge of the screen */
+/* Keep the ring inside the narrow gutter. */
 .thumbs a:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
 .thumbs a[aria-current]{
   background:var(--ink);color:var(--paper);border-color:var(--ink);padding-left:calc(.55rem + 6px)
@@ -4525,26 +4543,21 @@ html.selected-review .stack-end{
 @media (min-width:110rem){
   .thumbs .ti-t{max-width:calc((100vw - var(--shell)) / 2 - 7rem);margin-right:.75rem}
 }
-/* Narrower, the tab gives up its padding so it stays inside the margin the
-   shell leaves at that width. */
-@media (max-width:63.99rem){
-  .thumbs a{padding:0 .2rem}
-  .thumbs a[aria-current]{padding-left:calc(.2rem + 3px)}
-  .sechead h2[id]{scroll-margin-top:var(--thumb-land,7.5rem)}
-}
-/* A phone's margin is 1.25rem, so the digits stand upright one above the
-   other: a thin tab, a finger's height, clear of the text column. The
-   heading stays in the link's name for a screen reader. */
-@media (max-width:39.99rem){
-  .thumbs ol{gap:4px}
-  .thumbs a{writing-mode:vertical-rl;text-orientation:upright;height:auto;padding:.45rem 1px;letter-spacing:0}
-  .thumbs a[aria-current]{padding-left:5px}
-  .thumbs .num{letter-spacing:0}
-  .thumbs .ti-t,.thumbs a:hover .ti-t,.thumbs a:focus-visible .ti-t{max-width:0;max-height:0;margin:0}
+/* Reserve a gutter on pages with tabs. Keep both digits on one line,
+   and the return button in that same gutter, clear of every heading. */
+@media screen and (max-width:79.99rem){
+  main:has(.thumbs),body:has(.thumbs) footer.site{padding-right:max(0px,calc(2.5rem - var(--gap)))}
+  .thumbs{right:.25rem;top:57%}
+  .thumbs a,.thumbs a[aria-current],.thumbs .totop{width:1.875rem;height:2rem;justify-content:center;padding:0}
+  .thumbs .ti-t,.thumbs a:hover .ti-t,.thumbs a:focus-visible .ti-t{max-width:0;margin:0}
   .sechead h2[id]{scroll-margin-top:var(--thumb-land,8.5rem)}
 }
-/* too short to stand a column of tabs beside the page */
-@media (max-height:30rem){.thumbs{display:none}}
+/* In landscape, put the tabs in the flow instead of over the header. */
+@media screen and (max-height:30rem){
+  .thumbs{position:static;transform:none;display:flex;justify-content:center;gap:.25rem;padding-block:.75rem}
+  .thumbs ol{flex-direction:row;flex-wrap:wrap;justify-content:center}
+  .thumbs .totop{position:static;margin:0;flex:none}
+}
 @media (prefers-reduced-motion:reduce){.thumbs a,.thumbs .ti-t{transition:none}}
 @media print{.thumbs{display:none}}
 
@@ -4567,7 +4580,7 @@ html.selected-review .stack-end{
 .lens-everything,.lens-kicker{display:none}
 .stage:has(#lens-all:checked) .lens-everything{display:block;max-width:36rem}
 .lens-everything .rproof{margin:0}
-.lens-panel .rproof{margin-top:.85rem;background:var(--paper)}
+.lens-panel .rproof{margin:0;background:var(--paper)}
 .lens-everything .rproof + .rproof{margin-top:.85rem}
 .lens-kicker{margin:0;color:var(--ink-2);letter-spacing:var(--meta-track);
   font:var(--meta-weight) var(--meta-size)/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -4590,22 +4603,58 @@ html.selected-review .stack-end{
   box-shadow:inset 0 -2px 0 var(--accent)}
 .lens-panel{display:none;order:1;flex-basis:100%;margin-top:.35rem;padding:.95rem 1.1rem 1rem;
   border:1px solid var(--rule-strong);border-left:2px solid var(--accent);background:var(--panel)}
-.lens-opt:has(> input:checked) + .lens-panel{display:block}
+/* Show the reading choices before the evidence, preserving the
+   radio/panel pairs used by keyboard and no-script readers. */
+.lens-opt:has(> input:checked) + .lens-panel{display:flex;flex-direction:column;gap:.85rem}
 .lens-line{margin:0;font-size:.97rem;line-height:1.5;color:var(--ink)}
-.lens-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:1.25rem;margin-top:.85rem}
+.lens-cols{display:grid;order:-1;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1.25rem}
+.lens-cols > :last-child{order:-1}
 .lens-h{margin:0 0 .35rem;font-size:var(--meta-size);letter-spacing:var(--meta-track);
   text-transform:uppercase;font-weight:var(--meta-weight);color:var(--ink-3)}
 .lens-skills,.lens-flag{margin:0;padding:0;list-style:none}
 .lens-skills li{padding:.38rem 0;border-top:1px solid var(--rule);font-size:.87rem;line-height:1.35;color:var(--ink-2)}
 .lens-flag{counter-reset:lf}
-.lens-flag li{counter-increment:lf;position:relative;padding:.38rem 0 .4rem 1.75rem;border-top:1px solid var(--rule)}
+.lens-flag li{counter-increment:lf;position:relative;padding:.28rem 0 .28rem 1.75rem;border-top:1px solid var(--rule)}
 .lens-flag li::before{content:counter(lf,decimal-leading-zero);position:absolute;left:0;top:.5rem;
   font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.68rem;color:var(--accent)}
 .lens-flag a{font-size:.92rem;font-weight:640;color:var(--ink);border-bottom:1px solid var(--rule-strong)}
 .lens-flag a:hover,.lens-flag a:focus-visible{color:var(--accent);border-bottom-color:var(--accent)}
 .lens-flag span{display:block;margin-top:.15rem;font-size:.8rem;line-height:1.4;color:var(--ink-3)}
 .lens-more{margin:.45rem 0 0;font-size:.8rem;color:var(--ink-3)}
-@media (max-width:560px){.lens-cols{grid-template-columns:minmax(0,1fr)}}
+@media screen and (max-width:44rem){
+  .descent > .stage{gap:.55rem;padding-block:1rem}
+  .descent > .stage .display{margin:0;font-size:clamp(1.7rem,8vw,2.25rem)}
+  .descent > .stage .ident .links{margin-top:.25rem}
+  .descent > .stage .ident p{margin-top:.2rem;font-size:.86rem;line-height:1.35}
+  .descent > .stage .eyeb{padding-left:.5rem;letter-spacing:.04em}
+  .descent > .stage .lens-everything{order:2}
+  .descent > .stage :is(.method,.corpusline,.startrow){order:3}
+  .lens{margin:0}
+  .lens-lab{margin-bottom:.25rem}
+  .lens-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem}
+  .lens-opt > label{padding:.25rem;justify-content:center;width:100%;font-size:.83rem}
+  .lens-panel{grid-column:1/-1;padding:.6rem}
+  .lens-cols{grid-template-columns:minmax(0,1fr);gap:.8rem}
+  /* Keep each description in its list item. Pair it with the title's
+     existing ordinal when the titles form a short index above the notes. */
+  .lens-flag{display:grid}
+  .lens-flag li{display:contents;counter-increment:none}
+  .lens-flag li::before{content:none}
+  .lens-flag a,.lens-flag span{position:relative;padding:.4rem 0 .4rem 1.5rem;border-top:1px solid var(--rule)}
+  .lens-flag a{counter-increment:lf;order:-1;border-bottom:0;line-height:1.25;color:var(--accent);text-decoration:underline;text-underline-offset:.15em}
+  .lens-flag a::before,.lens-flag span::before{
+    content:counter(lf,decimal-leading-zero);position:absolute;left:0;top:.55rem;
+    font:var(--meta-size) ui-monospace,monospace;color:var(--accent)
+  }
+  .statement .pane{padding-inline:.45rem}
+  .statement table.st .s{font-size:.81rem}
+  .statement table.st tr.item th{padding-block:.35rem}
+  table.st thead th.n,table.st td.n{padding-left:.45rem}
+}
+@media screen and (max-width:23rem){
+  .descent > .stage .eyeb,.descent > .stage .display{order:1}
+  .statement .pane{margin-left:-.65rem}
+}
 @media print{.lens{display:none}}
 
 /* ---- the first door, the hire brief, and the matrix key ---------------

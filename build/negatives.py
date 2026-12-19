@@ -35,7 +35,8 @@ BS = "build/build_site.py"
 # the code a build-level falsification exercises: the checks, the modules
 # they call, this file, and the workflow the deploy gate reads
 BUILD_CODE = ["build/build_site.py", "build/claims.py", "build/atlas.py", "build/invariance.py",
-              "build/ledger.py", "build/marks.py", "build/fingerprint.py", "build/negatives.py",
+              "build/ledger.py", "build/marks.py", "build/fingerprint.py", "build/negatives.py", "build/desk.py", "build/sign_case.py", "build/journal_case.py", "build/valuation_page.py",
+              "build/crucible_figures.py",
               ".github/workflows/build.yml"]
 PIECE_SMALL = "positive-vs-normative.html"          # a short listed piece, not a record
 PIECE_CONVERTED = "afm291-ch1-theory-and-analytics.html"   # a converted document with a body
@@ -107,12 +108,61 @@ def _set_case(slug, slot, value):
     return fn
 
 
+def _set_evidence(field, value):
+    """Move the first role that names its evidence, so its route opens a
+    piece, or a passage, that does not exist."""
+    def fn(d):
+        r = next(x for x in d["lenses"]["roles"] if x.get("evidence"))
+        r["evidence"][field] = value
+    return fn
+
+
 def _set_piece(field, value, slug=None, index=None):
     def fn(d):
         ps = d["pieces"]
         p = next(x for x in ps if x["slug"] == slug) if slug else ps[index]
         p[field] = value
     return fn
+
+
+def _set_evidence(field, value):
+    """Move the first role that names its evidence, so its link opens a
+    piece, or a passage, that is not there."""
+    def fn(d):
+        r = next(x for x in d["lenses"]["roles"] if x.get("evidence"))
+        r["evidence"][field] = value
+    return fn
+
+
+def _bump(path, cents=1):
+    """Move one recorded figure by a cent, as a valuation run would that
+    nobody followed with build/desk.py."""
+    def fn(d):
+        *head, last = path
+        for k in head:
+            d = d[k]
+        d[last] = round(d[last] + cents / 100.0, 2)
+    return fn
+
+
+def _remove(tree, rel):
+    os.remove(os.path.join(tree, rel))
+
+
+def _ifrs_drop_item(tree):
+    """The IFRS 15 bank loses its last item, as a pass that cut one would,
+    and nobody changes the standfirst that counts them."""
+    rel = "ifrs15-judgment-trainer.html"
+    p = os.path.join(tree, rel)
+    s = open(p, encoding="utf-8").read()
+    m = re.search(r'(<script id="bank" type="application/json">)(.*?)(</script>)', s, re.S)
+    if not m:
+        raise Falsifier("no item bank in %s" % rel)
+    d = json.loads(m.group(2))
+    d["items"].pop()
+    d["meta"]["item_count"] = len(d["items"])
+    body = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
+    open(p, "w", encoding="utf-8").write(s[:m.start(2)] + body + s[m.end(2):])
 
 
 # -------------------------------------------------------------- cases --
@@ -191,6 +241,10 @@ CASES = [
                       '"u": s["url"] + ("#" + s["id"] + "-gone" if s["id"] else ""),')),
     C("9", "listed-file-missing", "content/pieces.json lists a file that does not exist",
       lambda t: _json(t, "content/pieces.json", _set_piece("url", "not-there.html", index=-1))),
+    C("9", "lens-evidence-not-its-piece", "a role names as its evidence a piece it does not name and the site does not list",
+      lambda t: _json(t, "content/pieces.json", _set_evidence("slug", "not-a-listed-piece")), expect="as its evidence"),
+    C("9", "lens-evidence-anchor-missing", "a role opens its evidence at a passage the piece does not carry",
+      lambda t: _json(t, "content/pieces.json", _set_evidence("anchor", "no-such-passage")), expect="does not carry"),
     C("10", "glyph-outside-subset", "the build prints a character Inter could render that the self-hosted subset lacks",
       lambda t: _edit(t, BS, "<span>&copy; {TODAY.year} {esc(NAME)}</span>", "<span>&copy; {TODAY.year} {esc(NAME)} Ω</span>")),
     C("11", "chrome-colour-unknown", "the chrome the build writes into pieces states a colour the stylesheet does not know",
@@ -390,18 +444,19 @@ CASES = [
       lambda t: _json(t, "content/pieces.json",
                       lambda d: d["lenses"]["roles"][0].update({"kicker": "Read 7,777 files"})),
       expect="audit.kicker"),
+    C("13", "demo-figure-held-by-a-coincidence",
+      "a demo's figure goes stale to a value the piece states only for something else",
+      lambda t: _edit(t, "content/pieces.json", "it lands 5.9 per cent short", "it lands 5.5 per cent short"),
+      expect="canadian-dcf-cca.demo quotes 5.5"),
     C("13", "callout-quotes-a-number-the-piece-does-not-state",
       "a review callout states a count the piece it describes never states",
       lambda t: _json(t, "content/review.json",
                       lambda d: d["primary"][0].update(
                           {"callout": "Contains a 150-node interactive cascade laboratory"}))),
 
-    C("32", "now-block-stale-by-a-day", "the Now block counts the co-op window from the day before this build",
-      lambda t: _edit(t, "build/build_site.py",
-                      'bits.append("<div><b>Next co-op</b><span>%s, %s day%s from this build</span></div>"\n'
-                      '                    % (esc(COOP_TERM), format(w["days"], ","), "" if w["days"] == 1 else "s"))',
-                      'bits.append("<div><b>Next co-op</b><span>%s, %s day%s from this build</span></div>"\n'
-                      '                    % (esc(COOP_TERM), format(w["days"] + 1, ","), "" if w["days"] == 1 else "s"))')),
+    C("32", "now-block-countdown", "the Now block adds a frozen countdown to the co-op term",
+      lambda t: _edit(t, BS, '<b>Next co-op</b><span>%s</span>',
+                      '<b>Next co-op</b><span>%s, 7 days from this build</span>')),
 
     C("39", "capability-evidenced-by-nothing", "a capability the page claims is left with no work behind it",
       lambda t: _json(t, "content/capabilities.json",
@@ -451,14 +506,134 @@ CASES = [
       lambda t: _json(t, "content/pieces.json",
                       lambda d: d["lenses"]["roles"][0].update({"review_order": ["a-piece-the-map-does-not-place"]}))),
 
+    C("54", "resume-countdown", "the resume announces a frozen countdown to screen readers",
+      lambda t: _edit(t, BS, 'f"Available for co-op, {COOP_TERM}."',
+                      'f"Available for co-op, {COOP_TERM}, 7 days from this build."')),
+    C("54", "resume-pdf-missing", "the downloadable resume file is missing",
+      lambda t: os.remove(os.path.join(t, "Alex-Rajcoomar-Resume.pdf"))),
+    C("54", "resume-pdf-stale", "a skill changes after the PDF was printed",
+      lambda t: _json(t, "content/resume.json", lambda d: d["skills"][0]["items"].append("Example"))),
+    C("54", "resume-page-loses-dates", "the web resume drops the employment dates printed in the PDF",
+      lambda t: _edit(t, BS, 'ed, ex, pj, sk, sv = resume_entries()',
+                      'ed, ex, pj, sk, sv = resume_entries()\n    ex = ex.replace(_res_dates(RESUME_D["experience"][0]), "")')),
     C("45", "site-moved-without-redraw", "the site's address moves to another host and no link-preview card is redrawn",
       lambda t: _json(t, "content/pieces.json", lambda d: d["site"].update({"url": "https://moved.example"}))),
     C("45", "face-replaced-without-redraw", "the self-hosted face is replaced by other bytes and no link-preview card is redrawn",
       lambda t: _append_bytes(t, "InterVariable-sub.woff2", b"\0")),
+    C("46", "desk-typed-figure", "a figure on the desk is retyped by hand and no longer matches a fresh render of the record",
+      lambda t: _edit(t, "dollarama-desk.html", "<b>$44.75</b>", "<b>$44.80</b>"), expect="fresh render"),
+    C("46", "desk-engine-drift", "the script on the desk adds a cent to the growth share's order-independent share",
+      lambda t: _edit(t, "dollarama-desk.html", "share_x2:share2+share3,", "share_x2:share2+share3+1,"),
+      expect="engine disagrees"),
+    C("46", "desk-stale-record", "the valuation records a different cell and the desk is not rewritten from it",
+      lambda t: _json(t, "content/valuation-output.json", _bump(["lattice", "rows", 37, "high_book"])),
+      expect="embedded model"),
+    C("46", "desk-bridge-unrecorded", "the bridge the valuation recorded moves a cent, and the desk's bridge from the lattice does not",
+      lambda t: _json(t, "content/valuation-output.json", _bump(["bridge", "growth_share_average"])),
+      expect="build/valuation.py recorded"),
+    C("46", "desk-sibling-disagrees", "the valuation page prints another split of the gap than the desk",
+      lambda t: _edit(t, "canadian-dcf-cca.html", "47.86", "47.87", count=8), expect="one of the two pages"),
+    C("46", "desk-workbook-gone", "the workbook the desk sends a reader to is not in the tree",
+      lambda t: _remove(t, "dollarama-model.xlsx"), expect="not a workbook"),
+    C("47", "sign-case-row-moved", "a slip's amount is changed in the content and the page is not rewritten",
+      lambda t: _json(t, "content/sign-case.json",
+                      lambda d: d["envelope"][0].update({"cents": d["envelope"][0]["cents"] + 100}) or
+                                d["keyed"][0].update({"cents": d["keyed"][0]["cents"] + 100}))),
+    C("47", "sign-case-figure-typed", "a total on the case page is typed over the one the rows compute",
+      lambda t: _regex(t, "would-you-sign.html", r"<strong>\$2,450\.00</strong>", "<strong>$2,540.00</strong>")),
+    C("47", "sign-case-all-outcomes-shown", "the case page shows an outcome before the reader marks instead of keeping it in a template",
+      lambda t: _edit(t, "would-you-sign.html", '<template id="out-withhold">', '<div id="out-withhold">')),
+    C("47", "sign-case-line-uncited", "a line the case page names loses the source that says which slip box goes on it",
+      lambda t: _json(t, "content/sign-case.json", lambda d: d["lines"]["13000"].update({"src": "no-such-source"}))),
+    C("47", "sign-case-slip-on-wrong-line", "a slip is keyed to a line the case reads from another form's box",
+      lambda t: _json(t, "content/sign-case.json", lambda d: d["keyed"][-1].update({"line": "13000"}))),
+    C("47", "lens-evidence-unlisted", "a role's evidence names a piece the site does not list",
+      lambda t: _json(t, "content/pieces.json", _set_evidence("slug", "not-a-listed-piece"))),
+    C("47", "lens-evidence-anchor", "a role's evidence points at an anchor its piece does not carry",
+      lambda t: _json(t, "content/pieces.json", _set_evidence("anchor", "no-such-passage"))),
+    C("48", "site-card-drawn-before-the-term-moved", "the co-op term moves and the site card still shows the term it was drawn with",
+      lambda t: _json(t, "content/pieces.json", lambda d: d["site"].update({"coop_term": "May to August 2027"})),
+      expect="og-card.png"),
+    C("48", "site-card-proof-not-the-resume-s", "the resume's proof figure changes and the site card still shows the figure it was drawn with",
+      lambda t: _json(t, "content/resume.json", lambda d: d["experience"][0]["proof"].update({"value": "250+"})),
+      expect="og-card.png"),
+    C("48", "about-preview-drops-the-availability", "the about page's description stops carrying the availability and the proof",
+      lambda t: _edit(t, BS, '"University of Waterloo. " + preview_hire()).strip(),', '"University of Waterloo.").strip(),'),
+      expect="about.html"),
+    C("51", "plate-close-moves-a-cent", "the recorded close moves a cent and the opening plate on the valuation page is not written again",
+      lambda t: _json(t, "content/valuation-output.json", _bump(["cost_of_capital", "share_price"])),
+      expect="Close label"),
+    C("51", "plate-growth-bar-stretched", "the terminal growth bar on the opening plate is drawn at half the scale instead of its share of the gap",
+      lambda t: _in_block(t, "canadian-dcf-cca.html", '<figure class="v-plate">', "</figure>",
+                          r'(<rect class="growth" [^>]*width=")[^"]+', r"\g<1>50%"),
+      expect="growth width"),
+
+    C("56", "ifrs-standfirst-folded", "the IFRS 15 standfirst is folded back inside About the trainer, so a phone opens on a question",
+      lambda t: _regex(t, "ifrs15-judgment-trainer.html",
+                       r'(    <p class="sub">.*?</p>\n)(    <details class="guide">\n      <summary>About the trainer</summary>\n)',
+                       r'\2\1', flags=re.S), expect="folded"),
+    C("56", "ifrs-standfirst-hidden-on-phones", "a phone rule in the IFRS 15 trainer's own styles hides the standfirst",
+      lambda t: _edit(t, "ifrs15-judgment-trainer.html", "  .masthead .sub{order:0;",
+                      "  .masthead .sub{display:none}\n  .masthead .sub{order:0;"), expect="hide the standfirst"),
+    C("56", "ifrs-bank-loses-an-item", "the IFRS 15 bank loses an item and the standfirst still counts sixty-two",
+      _ifrs_drop_item, expect="the standfirst counts"),
+    C("56", "econ-drill-source-dropped", "the ECON 102 spoken drill drops the source of its last prompt row",
+      lambda t: _edit(t, "econ102-exam-trainer.html", "'.answer-tax','.wy','.tk','.answer-poverty'",
+                      "'.answer-tax','.wy','.tk'"), expect="sources for"),
+    C("56", "econ-drill-source-wrong-module", "the ECON 102 tax prompt reveals a passage from the poverty module instead of its own",
+      lambda t: _edit(t, "econ102-exam-trainer.html", "'.answer-tax','.wy'", "'.answer-poverty','.wy'"),
+      expect="is not in that module"),
+    C("56", "cockpit-links-the-site-manifest", "the Cockpit links the site's manifest instead of its own, so it installs as the site",
+      lambda t: _edit(t, "daily-learning-cockpit.html", '<link rel="manifest" href="daily-learning-cockpit.webmanifest">',
+                      '<link rel="manifest" href="site.webmanifest">'), expect="not its own"),
+    C("56", "cockpit-icon-not-its-size", "the Cockpit manifest's 192 pixel icon points at the 180 pixel touch icon",
+      lambda t: _json(t, "daily-learning-cockpit.webmanifest",
+                      lambda d: d["icons"][0].update({"src": "daily-learning-cockpit-180.png"})), expect="declares"),
+
+    C("50", "atlas-chord-payload-drops-a-link", "the payload the Atlas draws its chords from drops one link the documents record",
+      lambda t: _edit(t, BS, 'F["js"]["lk"] = [list(e) for e in ATLAS.get("edges", [])]',
+                      'F["js"]["lk"] = [list(e) for e in ATLAS.get("edges", [])][1:]'),
+      expect="chords drawable"),
+    C("50", "atlas-chord-drawn-unrecorded", "the script draws a second chord, from the lit document to the first one on the sphere, beside the one it may draw",
+      lambda t: _edit(t, "atlas.js", "        drawChord(att, lke.g, lke.out, lke.into);\n",
+                      "        drawChord(att, lke.g, lke.out, lke.into);\n        drawChord(att, regions[0], true, false);\n"),
+      expect="drawChord("),
+    C("50", "atlas-chord-fabricated-link", "the script adds a link to a document after the harvest, one no document's prose makes",
+      lambda t: _edit(t, "atlas.js", "  /* ------------------------------------------------------- colours ---- */\n",
+                      "  if (regions.length > 1) regions[0].lk.push({ g: regions[1], out: true, into: false });\n"
+                      "  /* ------------------------------------------------------- colours ---- */\n"),
+      expect="outside the FACTS.lk harvest"),
     C("34", "card-mark-not-the-geometry", "the file the cards draw their mark from is written from the header's reduction, not the card's",
       lambda t: _edit(t, "build/marks.py", 'svg("card", src_dir=src_dir)[len("<svg"):]', 'svg("brand", src_dir=src_dir)[len("<svg"):]')),
     C("34", "card-mark-under-its-floor", "the card's mark takes a factor that leaves its thinnest stroke under the card's one and a half device pixels, and its stated floor is lowered to match",
       lambda t: _edit(t, "build/marks.py", '"scale": 2.4, "px": 48, "floor": 1.5', '"scale": 1.3, "px": 48, "floor": 1.0')),
+
+    C("49", "journal-case-content-moved", "a vendor's amounts are changed in the content and the page is not rewritten",
+      lambda t: _json(t, "content/journal-case.json", lambda d: d["vendors"][0].update({"median": d["vendors"][0]["median"] + 100}))),
+    C("49", "journal-case-figure-typed", "the trial balance on the page is typed over the one the journal computes",
+      lambda t: _regex(t, "would-you-pass.html", r"<strong>\$0\.00</strong>", "<strong>$0.01</strong>")),
+    C("49", "journal-case-outcome-shown", "the page shows an outcome before the reader marks instead of keeping it in a template",
+      lambda t: _edit(t, "would-you-pass.html", '<template id="out-pass-1">', '<div id="out-pass-1">')),
+    C("49", "journal-case-sample-misses", "the sample is cut to a size whose draw no longer reaches the entry in the wrong account",
+      lambda t: _json(t, "content/journal-case.json", lambda d: d["sample"].update({"picks": 10}))),
+
+    C("55", "crucible-card-verdict-flipped", "a held claim card in Run B is marked killed, and the run's verdict totals are left as they were",
+      lambda t: _edit(t, "crucible-run-b.html",
+                      '<article class="claim v-held" data-verdict="HELD" id="C-03">\n<div class="claim-head"><span class="claim-id">C-03</span>'
+                      '<span class="claim-chips"><span class="chip verdict-HELD">HELD</span>',
+                      '<article class="claim v-killed" data-verdict="KILLED" id="C-03">\n<div class="claim-head"><span class="claim-id">C-03</span>'
+                      '<span class="claim-chips"><span class="chip verdict-KILLED">KILLED</span>'),
+      expect="disagree with verdicts"),
+    C("55", "crucible-docket-cell-dropped", "Run C's claim matrix loses the cell for one of its killed claims",
+      lambda t: _edit(t, "crucible-run-c.html",
+                      '<a href="#C-14" data-fate="KILLED" aria-label="C-14, KILLED, E3, SUPPORTING" title="C-14, KILLED, E3, SUPPORTING">'
+                      '<b><i>×</i> C-14</b><span><em class="open"></em> E3</span></a>\n', ''),
+      expect="claim matrix or strips differ"),
+    C("55", "crucible-card-tier-changed", "a claim card in Run 0 moves from evidence tier E1 to E2, and the run's tier totals are left as they were",
+      lambda t: _edit(t, "crucible-run-0.html",
+                      '<span class="claim-id">C-01</span><span class="claim-chips"><span class="chip verdict-HELD">HELD</span><span class="chip ">E1</span>',
+                      '<span class="claim-id">C-01</span><span class="claim-chips"><span class="chip verdict-HELD">HELD</span><span class="chip ">E2</span>'),
+      expect="disagree with evidence tiers"),
 ]
 
 
