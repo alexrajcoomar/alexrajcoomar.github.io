@@ -160,6 +160,11 @@ def load():
     return json.load(open(IN_PATH, encoding="utf-8"))
 
 
+# the beta an earlier draft asserted rather than regressed; kept only to show
+# what correcting it did
+ASSERTED_BETA = 0.75
+
+
 def market_beta():
     """Regress five years of weekly returns on the S&P/TSX Composite.
 
@@ -745,6 +750,19 @@ def main():
     modelled_tax = tax * modelled_taxable
     pillar_two = 27229           # note 16(a), PDF page 45
     disclosed_current = d["income_statement"]["income_tax_current"]["current"] - pillar_two
+    # The same test run from two openings that owe nothing to the
+    # reconstruction: no tax base at all, and a tax base equal to net book
+    # value. If either lands as close as the reconstruction, the test cannot
+    # tell them apart.
+    def miss_from(opening_by_cat):
+        alt_rows = []
+        for r in test_rows:
+            q = dict(r)
+            q["opening_ucc"] = opening_by_cat(r["name"])
+            alt_rows.append(q)
+        alt_cca = run_cca(alt_rows, [(2026, 2025)], [dep_add], c13)[0]["total_cca"]
+        alt_tax = tax * (ca_ebitda - ca_lease_paid - alt_cca - ca_finance)
+        return pct(100.0 * (alt_tax - disclosed_current) / disclosed_current)
     validation = {
         "what": ("The reconstructed opening tax base is run over fiscal 2026 and asked "
                  "to reproduce the current tax expense the issuer disclosed."),
@@ -758,6 +776,12 @@ def main():
         "disclosed_current_tax_on_the_canadian_base": disclosed_current,
         "difference": money(modelled_tax - disclosed_current),
         "difference_percent": pct(100.0 * (modelled_tax - disclosed_current) / disclosed_current),
+        "alternatives": {
+            "what": ("The same test from an opening tax base of nil, and from an opening "
+                     "tax base equal to net book value."),
+            "nil_difference_percent": miss_from(lambda name: 0.0),
+            "book_value_difference_percent": miss_from(lambda name: float(prior_by_cat[name])),
+        },
     }
 
     # ---- what the market has to be assuming -------------------------------
@@ -786,6 +810,25 @@ def main():
             else:
                 hi = m
         return (lo + hi) / 2.0
+
+    # ---- what the asserted beta did ------------------------------------------
+    # An earlier draft asserted a beta instead of regressing one. The expansion
+    # reading is rerun at that beta, everything else as published, so the page
+    # can say which way the error ran and how far correcting it moved the value.
+    ke_asserted = (ASSUMED["risk_free_rate"]["value"]
+                   + ASSERTED_BETA * ASSUMED["equity_risk_premium"]["value"]) / 100.0
+    wacc_asserted = we * ke_asserted + wd * kd * (1.0 - tax)
+    at_asserted = round(equity_at(wacc_asserted, SPECS[0]) * 1000.0 / shares, 2)
+    beta_correction = {
+        "what": ("The expansion reading at the beta an earlier draft asserted, every "
+                 "other input as published."),
+        "asserted_beta": ASSERTED_BETA,
+        "wacc_at_asserted_beta": pct(wacc_asserted * 100),
+        "expansion_value_per_share_at_asserted_beta": at_asserted,
+        "expansion_value_per_share": anchors[0]["value_per_share"],
+        "moved_per_share": round(anchors[0]["value_per_share"] - at_asserted, 2),
+        "share_price": price,
+    }
 
     market_equity = mcap
     reverse = []
@@ -1007,6 +1050,7 @@ def main():
         },
         "anchors": anchors,
         "validation": validation,
+        "beta_correction": beta_correction,
         "reverse": reverse,
         "lattice": lattice,
         "grid": grid,

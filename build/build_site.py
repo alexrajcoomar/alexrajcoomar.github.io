@@ -9717,6 +9717,43 @@ def check_site():
                 if am.group(1).strip() not in ("[]", "{}"):
                     fail50("atlas.js: a document's lk is assigned (%s) rather than harvested" % am.group(1).strip()[:40])
 
+    # 57. the research shelf's openings agree with their pages. Three pieces
+    # open on a plate that build/shelf_openings.py writes from the page's own
+    # text: Predictive History's two rates and their intervals from its rail,
+    # with the finding sentence naming the subject the page introduces; Five
+    # Shall's paragraphs 10 to 14 from their verbatim extracts, and A4 and A8
+    # from section 00; Zakaria's cells from each claim's reference and verdict
+    # chip. Here each plate is written again from its page as it now stands,
+    # and the page must already carry that plate byte for byte. A plate edited
+    # by hand, a source sentence edited without the plate being rewritten, or
+    # a page whose own statements the plate would have to contradict (a rate
+    # outside its interval, intervals that overlap, a requirement paragraph
+    # that names a percentage, verdict chips that no longer add to the
+    # printed tally) is refused.
+    import shelf_openings
+    t57 = T["shelf"] = {"plates": 0, "current": 0, "stale": 0, "refused": 0}
+    for f57 in shelf_openings.PLATES:
+        look("57", f57)
+        try:
+            raw57 = open(os.path.join(OUT, f57), encoding="utf-8").read()
+        except OSError:
+            t57["refused"] += 1
+            problems.append(_p("57", "%s: missing, and the shelf opens it on a plate" % f57))
+            continue
+        t57["plates"] += 1
+        try:
+            want57 = shelf_openings.render(f57, raw57)
+        except shelf_openings.Refused as e57:
+            t57["refused"] += 1
+            problems.append(_p("57", "%s: refused, %s" % (f57, e57)))
+            continue
+        if want57 != raw57:
+            t57["stale"] += 1
+            problems.append(_p("57", "%s: the opening plate is not the one its page's own text writes; "
+                                     "python3 build/shelf_openings.py rewrites it" % f57))
+            continue
+        t57["current"] += 1
+
     # 52. the first screens of the core five. Their drawings are read back off
     # the pages against the records they stand for: the Work profile against
     # content/pieces.json and the measured counts, the Atlas labels' strokes

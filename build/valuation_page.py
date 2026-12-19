@@ -23,6 +23,20 @@ I = json.load(open(os.path.join(ROOT, "content", "valuation-inputs.json"), encod
 B, C, V, T = D["base_year"], D["cost_of_capital"], D["validation"], D["tax_base"]["current"]
 A0, A1 = D["anchors"][0], D["anchors"][1]
 R0, R1 = D["reverse"][0], D["reverse"][1]
+# section 07 says the asserted beta made the company look expensive and that
+# correcting it moved the expansion reading past the traded price; both are
+# held here, so the sentence cannot outlive the numbers
+BC = D["beta_correction"]
+# section 06 says the validation test cannot tell the reconstruction from a nil
+# opening base; held here for the same reason
+VALT = V["alternatives"]
+assert abs(VALT["nil_difference_percent"]) < abs(V["difference_percent"]), \
+    "section 06: a nil opening base no longer lands closer than the reconstruction"
+# section 10 says face growth overstates Canadian growth
+assert B["face_sales_growth"] > B["organic_sales_growth_per_week"], \
+    "section 10: face sales growth no longer overstates organic Canadian growth"
+assert BC["expansion_value_per_share_at_asserted_beta"] < BC["share_price"] < BC["expansion_value_per_share"], \
+    "section 07: the beta correction no longer runs from below the price to above it"
 ACC = I["filing"]["sedar_accession"]
 
 # every numeral the figures draw is collected here as it is drawn, and the
@@ -1224,7 +1238,7 @@ honestly how much of the answer rests on that reconstruction. That is the whole
 exercise here.</p>
 
 <h2><span class="rule-no">02</span>What the filing does say</h2>
-<p class="takeaway">The tax base is not disclosed anywhere, so it has to be backed out of the deferred tax note, and only one reading of that note is arithmetically possible.</p>
+<p class="takeaway">The tax base is not disclosed anywhere, so it has to be backed out of the deferred tax note, and the owned-only reading is ruled out; the right-of-use reading is the one that fits.</p>
 <p>Note 16(b) reports a deferred income tax liability on property, plant and
 equipment of {dtl}, against a combined federal and provincial statutory rate of
 {statrate} per cent that the same note reconciles from. A deferred tax liability is a
@@ -1422,9 +1436,9 @@ Canadian EBITDA leaves taxable income of {vti}, and tax at the statutory rate of
 {vtax}.</p>
 <p>The issuer disclosed a current tax expense of {vdisc}, of which {vp2} is a Pillar
 Two top up computed on a different base, leaving {vcanon} attributable to the Canadian
-corporate base. The model comes in {vdiffpct} per cent below that. That is close
-enough to say the reconstruction is in the right region and not close enough to call
-it correct, and the residual has at least four plausible homes: the allocation of the
+corporate base. The model comes in {vdiffpct} per cent below that. The test cannot tell the
+reconstruction from the alternatives: an opening base of nil misses by {vnilpct} per cent
+and book value by {vbookpct} per cent, so it is a weak check, and the residual has at least four plausible homes: the allocation of the
 temporary difference across classes in proportion to net book value, the apportionment
 of lease payments between Canada and Australia, permanent differences the rate
 reconciliation shows at negative {perm} per cent of pre tax income, and the fact that
@@ -1479,8 +1493,8 @@ cost of capital of {wacc} per cent.</p>
 this model asserted a beta of {betaold} on the reasoning that a defensive retailer is
 conventionally assigned something below one. The regression puts it at {beta}, and
 {betaold} lies outside the 95 per cent interval of {betalo} to {betahi}. The asserted
-figure was wrong, it was wrong in the direction that made the company look cheap, and
-correcting it moved the expansion reading by most of the distance to the traded price.
+figure was wrong, it was wrong in the direction that made the company look expensive, and
+correcting it moved the expansion reading from about ${betaoldvalue} to past the traded price.
 That is what an unsourced input is worth.</div>
 
 <p>The coefficient should not be quoted on its own, because the regression that
@@ -1582,7 +1596,7 @@ distract from the load bearing part.</p>
 <p>Fiscal {fyshort} is not comparable to its own comparative without work. It ran
 {weeks} weeks against {pweeks} in the prior year, and it consolidates an Australian
 segment from 22 July 2025 that the prior year does not contain. Face sales growth of
-{facegrowth} per cent therefore overstates nothing and understates a great deal.
+{facegrowth} per cent therefore overstates Canadian growth: Australia adds more than the extra week takes away.
 Removing the Australian segment and putting both years on a per week basis gives
 organic Canadian growth of {organic} per cent, and that is the rate the forecast fades
 from.</p>
@@ -1697,7 +1711,8 @@ independently verified figure by figure against the pages cited.</p>
         betar2=p(C["beta_regression"]["r_squared"] * 100, 1),
         betavol=p(C["beta_regression"]["annualised_volatility_stock"], 1),
         betaindexvol=p(C["beta_regression"]["annualised_volatility_index"], 1),
-        betaold=p(0.75, 2),
+        betaold=p(BC["asserted_beta"], 2),
+        betaoldvalue=n(BC["expansion_value_per_share_at_asserted_beta"]),
         kelo=p(C["cost_of_equity_at_beta_low"], 2),
         kehi=p(C["cost_of_equity_at_beta_high"], 2),
         allocpub=p(D["allocation_sensitivity"]["published"], 2),
@@ -1743,6 +1758,8 @@ independently verified figure by figure against the pages cited.</p>
         vdisc=n(V["disclosed_current_tax_expense"]), vp2=n(V["less_pillar_two_top_up"]),
         vcanon=n(V["disclosed_current_tax_on_the_canadian_base"]),
         vdiffpct=p(abs(V["difference_percent"]), 1), perm=p(2.9, 1),
+        vnilpct=p(abs(VALT["nil_difference_percent"]), 1),
+        vbookpct=p(abs(VALT["book_value_difference_percent"]), 1),
         tvshare=p(A0["terminal_share_of_enterprise_value"], 0),
         stores="1,687", aucarve=n(sum(c["australian_carve_out"] for c in D["classes"])),
         aunbv=n(sum(c["note9_net_book_value"] - c["canadian_net_book_value"] for c in D["classes"] if c["method"] != "none")),

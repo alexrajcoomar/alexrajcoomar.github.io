@@ -181,6 +181,12 @@ def mod04(bank):
     for want in (cu(v["tp1"]), "%.1f per cent" % (v["pct1"] * 100), cu(v["rev1"]), cu(v["catch"]), cu(v["cost1"])):
         if want not in ans:
             sys.exit("ifrs15_figures: MOD-04 answer does not state %s" % want)
+    # the answer's note on the rounding: the two cost figures progress is struck
+    # from, and the catch-up the unrounded progress would give
+    note = "(%s over %s, rounded as Example 8 rounds it; unrounded, the catch-up is %s)" % (
+        format(int(v["incurred"]), ","), format(int(v["cost1"]), ","), cu(v["catch_exact"]))
+    if note not in ans:
+        sys.exit("ifrs15_figures: MOD-04 answer does not state %s" % note)
     if "Example 8" not in it["authority"]:
         sys.exit("ifrs15_figures: MOD-04 no longer cites Example 8")
     return it, v
