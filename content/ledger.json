@@ -9,9 +9,9 @@
  "summary": {
   "copy": 52,
   "styling": 5,
-  "untouched": 8,
+  "untouched": 9,
   "new": 8,
-  "pieces": 73
+  "pieces": 74
  },
  "pieces": {
   "flagged-in-hindsight": {
@@ -2518,6 +2518,14 @@
   "would-you-sign": {
    "url": "would-you-sign.html",
    "title": "Would you sign?",
+   "class": "untouched",
+   "text_diff": [
+    "(new in this pass: no baseline text)"
+   ]
+  },
+  "would-you-pass": {
+   "url": "would-you-pass.html",
+   "title": "Would you pass the journal?",
    "class": "untouched",
    "text_diff": [
     "(new in this pass: no baseline text)"
