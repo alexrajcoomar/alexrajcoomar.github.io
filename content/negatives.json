@@ -2015,8 +2015,8 @@
   "meta": {
    "tool": "build/audit.js --falsify",
    "date": "2026-12-19",
-   "commit": "30a2035",
-   "code": "ebabd16c63d0"
+   "commit": "ee09e56",
+   "code": "0aea9eef3d17"
   },
   "cases": [
    {
@@ -2107,7 +2107,7 @@
        "aimed": 7,
        "faced": 7,
        "framesSettle": 2058,
-       "framesAfter": 2944,
+       "framesAfter": 2940,
        "framesAtTop": 780
       },
       "phone": {
@@ -2288,7 +2288,7 @@
      "inspect": {
       "layers": 2,
       "rest": 0,
-      "hover": 0.666556,
+      "hover": 0.666583,
       "focus": 1,
       "ms": 900,
       "moved": 0,
