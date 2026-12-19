@@ -35,7 +35,7 @@ BS = "build/build_site.py"
 # the code a build-level falsification exercises: the checks, the modules
 # they call, this file, and the workflow the deploy gate reads
 BUILD_CODE = ["build/build_site.py", "build/claims.py", "build/atlas.py", "build/invariance.py",
-              "build/ledger.py", "build/marks.py", "build/fingerprint.py", "build/negatives.py", "build/desk.py", "build/sign_case.py",
+              "build/ledger.py", "build/marks.py", "build/fingerprint.py", "build/negatives.py", "build/desk.py", "build/sign_case.py", "build/journal_case.py", "build/valuation_page.py",
               "build/crucible_figures.py",
               ".github/workflows/build.yml"]
 PIECE_SMALL = "positive-vs-normative.html"          # a short listed piece, not a record
@@ -438,12 +438,9 @@ CASES = [
                       lambda d: d["primary"][0].update(
                           {"callout": "Contains a 150-node interactive cascade laboratory"}))),
 
-    C("32", "now-block-stale-by-a-day", "the Now block counts the co-op window from the day before this build",
-      lambda t: _edit(t, "build/build_site.py",
-                      'bits.append("<div><b>Next co-op</b><span>%s, %s day%s from this build</span></div>"\n'
-                      '                    % (esc(COOP_TERM), format(w["days"], ","), "" if w["days"] == 1 else "s"))',
-                      'bits.append("<div><b>Next co-op</b><span>%s, %s day%s from this build</span></div>"\n'
-                      '                    % (esc(COOP_TERM), format(w["days"] + 1, ","), "" if w["days"] == 1 else "s"))')),
+    C("32", "now-block-countdown", "the Now block adds a frozen countdown to the co-op term",
+      lambda t: _edit(t, BS, '<b>Next co-op</b><span>%s</span>',
+                      '<b>Next co-op</b><span>%s, 7 days from this build</span>')),
 
     C("39", "capability-evidenced-by-nothing", "a capability the page claims is left with no work behind it",
       lambda t: _json(t, "content/capabilities.json",
@@ -493,6 +490,16 @@ CASES = [
       lambda t: _json(t, "content/pieces.json",
                       lambda d: d["lenses"]["roles"][0].update({"review_order": ["a-piece-the-map-does-not-place"]}))),
 
+    C("54", "resume-countdown", "the resume announces a frozen countdown to screen readers",
+      lambda t: _edit(t, BS, 'f"Available for co-op, {COOP_TERM}."',
+                      'f"Available for co-op, {COOP_TERM}, 7 days from this build."')),
+    C("54", "resume-pdf-missing", "the downloadable resume file is missing",
+      lambda t: os.remove(os.path.join(t, "Alex-Rajcoomar-Resume.pdf"))),
+    C("54", "resume-pdf-stale", "a skill changes after the PDF was printed",
+      lambda t: _json(t, "content/resume.json", lambda d: d["skills"][0]["items"].append("Example"))),
+    C("54", "resume-page-loses-dates", "the web resume drops the employment dates printed in the PDF",
+      lambda t: _edit(t, BS, 'ed, ex, pj, sk, sv = resume_entries()',
+                      'ed, ex, pj, sk, sv = resume_entries()\n    ex = ex.replace(_res_dates(RESUME_D["experience"][0]), "")')),
     C("45", "site-moved-without-redraw", "the site's address moves to another host and no link-preview card is redrawn",
       lambda t: _json(t, "content/pieces.json", lambda d: d["site"].update({"url": "https://moved.example"}))),
     C("45", "face-replaced-without-redraw", "the self-hosted face is replaced by other bytes and no link-preview card is redrawn",
@@ -537,10 +544,27 @@ CASES = [
     C("48", "about-preview-drops-the-availability", "the about page's description stops carrying the availability and the proof",
       lambda t: _edit(t, BS, '"University of Waterloo. " + preview_hire()).strip(),', '"University of Waterloo.").strip(),'),
       expect="about.html"),
+    C("51", "plate-close-moves-a-cent", "the recorded close moves a cent and the opening plate on the valuation page is not written again",
+      lambda t: _json(t, "content/valuation-output.json", _bump(["cost_of_capital", "share_price"])),
+      expect="Close label"),
+    C("51", "plate-growth-bar-stretched", "the terminal growth bar on the opening plate is drawn at half the scale instead of its share of the gap",
+      lambda t: _in_block(t, "canadian-dcf-cca.html", '<figure class="v-plate">', "</figure>",
+                          r'(<rect class="growth" [^>]*width=")[^"]+', r"\g<1>50%"),
+      expect="growth width"),
     C("34", "card-mark-not-the-geometry", "the file the cards draw their mark from is written from the header's reduction, not the card's",
       lambda t: _edit(t, "build/marks.py", 'svg("card", src_dir=src_dir)[len("<svg"):]', 'svg("brand", src_dir=src_dir)[len("<svg"):]')),
     C("34", "card-mark-under-its-floor", "the card's mark takes a factor that leaves its thinnest stroke under the card's one and a half device pixels, and its stated floor is lowered to match",
       lambda t: _edit(t, "build/marks.py", '"scale": 2.4, "px": 48, "floor": 1.5', '"scale": 1.3, "px": 48, "floor": 1.0')),
+
+    C("49", "journal-case-content-moved", "a vendor's amounts are changed in the content and the page is not rewritten",
+      lambda t: _json(t, "content/journal-case.json", lambda d: d["vendors"][0].update({"median": d["vendors"][0]["median"] + 100}))),
+    C("49", "journal-case-figure-typed", "the trial balance on the page is typed over the one the journal computes",
+      lambda t: _regex(t, "would-you-pass.html", r"<strong>\$0\.00</strong>", "<strong>$0.01</strong>")),
+    C("49", "journal-case-outcome-shown", "the page shows an outcome before the reader marks instead of keeping it in a template",
+      lambda t: _edit(t, "would-you-pass.html", '<template id="out-pass-1">', '<div id="out-pass-1">')),
+    C("49", "journal-case-sample-misses", "the sample is cut to a size whose draw no longer reaches the entry in the wrong account",
+      lambda t: _json(t, "content/journal-case.json", lambda d: d["sample"].update({"picks": 10}))),
+
     C("55", "crucible-card-verdict-flipped", "a held claim card in Run B is marked killed, and the run's verdict totals are left as they were",
       lambda t: _edit(t, "crucible-run-b.html",
                       '<article class="claim v-held" data-verdict="HELD" id="C-03">\n<div class="claim-head"><span class="claim-id">C-03</span>'

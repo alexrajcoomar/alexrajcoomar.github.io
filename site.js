@@ -658,7 +658,7 @@
       var skip = document.querySelector("h1");
       if (skip) { skip.setAttribute("tabindex", "-1"); skip.focus({ preventScroll: true }); }
     });
-    document.body.appendChild(b);
+    (document.querySelector("nav.thumbs") || document.body).appendChild(b);
     var tick = false;
     function run() {
       tick = false;
@@ -669,6 +669,15 @@
     }, { passive: true });
     run();
   })();
+
+  /* The phone pin follows the bottom of the globe, including the
+     caption as it wraps. Measure only when the container changes size. */
+  var globePanel = document.querySelector(".descent-globe");
+  if (globePanel && "ResizeObserver" in window) {
+    new ResizeObserver(function () {
+      globePanel.style.setProperty("--globe-height", globePanel.offsetHeight + "px");
+    }).observe(globePanel);
+  }
 
   /* --------------------------------------------- the nav edge fade --
      On narrow screens the nav scrolls sideways behind a mask fade that

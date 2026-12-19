@@ -56,6 +56,18 @@ jobs:
         if: steps.plan.outputs.cards == '1'
         run: node build/cards.js
 
+      - name: Prepare the downloadable resume and its text check
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y poppler-utils
+          fi
+          if [ "${{ steps.plan.outputs.needs }}" != "1" ]; then
+            npm install --no-save playwright
+            npx playwright install --with-deps chromium
+          fi
+          python3 build/build_site.py --resume-pdf
+
       # Fails the run if any check fails. A red mark here means the site was
       # not deployed broken.
       - name: Rebuild the generated pages and check them
