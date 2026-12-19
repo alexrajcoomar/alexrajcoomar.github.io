@@ -21,6 +21,10 @@ It also writes every score the page prints for a computed case, in its prose
 `python3 mscore.py --csv` writes; and the bench inputs marked
 /*in:case,period,line item*/ from inputs-as-filed.csv.
 
+The sentence in the timeline's lede that says how long each finding took
+(between <!--tl:lede--> and <!--/tl-->) is written from the timeline's own
+data, the page's var TL: the years from the triangle to the circle.
+
 Nothing here is typed: the coefficients are the model's, the inputs are the
 CSV's, and every sentence that carries a number is written from the numbers.
 Running it twice changes nothing the second time.
@@ -393,6 +397,28 @@ def put_scores(page):
     return page
 
 
+# ============================================================ the timeline ==
+WORDS = ("no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+         "eleven", "twelve")
+
+
+def tl_lede(page):
+    """How long the regulator or court took, from the moment the market
+    learned to the finding, read from the page's timeline data."""
+    m = re.search(r"var TL = \[(.*?)\];", page, re.S)
+    if not m:
+        sys.exit("flagged_figures: no timeline data")
+    gaps = [(name, float(f) - float(b)) for name, b, f in re.findall(
+        r'name:"([^"]+)".*?bust:\[([\d.]+),.*?find:\[([\d.]+),', m.group(1))]
+    far = [name for name, g in gaps if g > 10]
+    rest = [g for name, g in gaps if g <= 10]
+    if not far or not rest:
+        sys.exit("flagged_figures: the timeline lede assumes some findings over a decade and some under")
+    return ("in %s case%s (%s) more than a decade later, and in the others %s to %s years later."
+            % (WORDS[len(far)], "" if len(far) == 1 else "s", " and ".join(far),
+               WORDS[int(round(min(rest)))], WORDS[int(round(max(rest)))]))
+
+
 # ============================================================== the writing ==
 def put(page, key, content, anchor_before=None, anchor_after=None):
     """Write content between <!--fig:key--> and <!--/fig:key-->. On the first
@@ -425,6 +451,8 @@ def main():
     page = put(page, "fh-poseidon-table", table,
                anchor_before='   <p class="src"><b>Figures</b> <span class="tag">VERIFIED</span> Re MacKenzie')
     page = put_scores(page)
+    page = re.sub(r"<!--tl:lede-->.*?<!--/tl-->", lambda _m: "<!--tl:lede-->%s<!--/tl-->" % tl_lede(page),
+                  page, flags=re.S)
     if "\u2014" in re.sub(r"(?s)<!--fig:.*?-->", "", "".join(re.findall(r"(?s)<!--fig:.*?<!--/fig:[^>]*-->", page))):
         sys.exit("flagged_figures: an em dash in generated text")
     if page != before:

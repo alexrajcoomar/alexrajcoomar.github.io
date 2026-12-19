@@ -19,6 +19,12 @@ I = json.load(open(os.path.join(ROOT, "content", "valuation-inputs.json"), encod
 B, C, V, T = D["base_year"], D["cost_of_capital"], D["validation"], D["tax_base"]["current"]
 A0, A1 = D["anchors"][0], D["anchors"][1]
 R0, R1 = D["reverse"][0], D["reverse"][1]
+# section 07 says the asserted beta made the company look expensive and that
+# correcting it moved the expansion reading past the traded price; both are
+# held here, so the sentence cannot outlive the numbers
+BC = D["beta_correction"]
+assert BC["expansion_value_per_share_at_asserted_beta"] < BC["share_price"] < BC["expansion_value_per_share"], \
+    "section 07: the beta correction no longer runs from below the price to above it"
 ACC = I["filing"]["sedar_accession"]
 
 # every numeral the figures draw is collected here as it is drawn, and the
@@ -1308,8 +1314,8 @@ cost of capital of {wacc} per cent.</p>
 this model asserted a beta of {betaold} on the reasoning that a defensive retailer is
 conventionally assigned something below one. The regression puts it at {beta}, and
 {betaold} lies outside the 95 per cent interval of {betalo} to {betahi}. The asserted
-figure was wrong, it was wrong in the direction that made the company look cheap, and
-correcting it moved the expansion reading by most of the distance to the traded price.
+figure was wrong, it was wrong in the direction that made the company look expensive, and
+correcting it moved the expansion reading from about ${betaoldvalue} to past the traded price.
 That is what an unsourced input is worth.</div>
 
 <p>The coefficient should not be quoted on its own, because the regression that
@@ -1525,7 +1531,8 @@ independently verified figure by figure against the pages cited.</p>
         betar2=p(C["beta_regression"]["r_squared"] * 100, 1),
         betavol=p(C["beta_regression"]["annualised_volatility_stock"], 1),
         betaindexvol=p(C["beta_regression"]["annualised_volatility_index"], 1),
-        betaold=p(0.75, 2),
+        betaold=p(BC["asserted_beta"], 2),
+        betaoldvalue=n(BC["expansion_value_per_share_at_asserted_beta"]),
         kelo=p(C["cost_of_equity_at_beta_low"], 2),
         kehi=p(C["cost_of_equity_at_beta_high"], 2),
         allocpub=p(D["allocation_sensitivity"]["published"], 2),
