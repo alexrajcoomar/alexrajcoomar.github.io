@@ -515,7 +515,7 @@ CASES = [
       lambda t: _json(t, "content/valuation-output.json", _bump(["bridge", "growth_share_average"])),
       expect="build/valuation.py recorded"),
     C("46", "desk-sibling-disagrees", "the valuation page prints another split of the gap than the desk",
-      lambda t: _edit(t, "canadian-dcf-cca.html", "47.86", "47.87", count=7), expect="one of the two pages"),
+      lambda t: _edit(t, "canadian-dcf-cca.html", "47.86", "47.87", count=8), expect="one of the two pages"),
     C("46", "desk-workbook-gone", "the workbook the desk sends a reader to is not in the tree",
       lambda t: _remove(t, "dollarama-model.xlsx"), expect="not a workbook"),
     C("47", "sign-case-row-moved", "a slip's amount is changed in the content and the page is not rewritten",
