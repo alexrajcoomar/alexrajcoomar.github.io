@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A retirement plan for an Ontario couple · AFM 321 Assignment 4</title>
+<style>
+:root{
+  --bg:#ffffff;--fg:#16181d;--muted:#5d6470;--line:#dfe3e9;--panel:#f6f7f9;
+  --accent:#0f5bd8;--accent-bg:#eaf2fe;--accent-line:#a8c8f5;
+  --rrif:#0f5bd8;--liq:#a35d0b;--grid:#e3e6eb;--ax:#5d6470;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#101216;--fg:#e8eaee;--muted:#a1a8b3;--line:#2c313a;--panel:#171a20;
+    --accent:#7fb2fa;--accent-bg:#13233c;--accent-line:#2f4f80;
+    --rrif:#7fb2fa;--liq:#e8b066;--grid:#2c313a;--ax:#a1a8b3;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101216;--fg:#e8eaee;--muted:#a1a8b3;--line:#2c313a;--panel:#171a20;
+  --accent:#7fb2fa;--accent-bg:#13233c;--accent-line:#2f4f80;
+  --rrif:#7fb2fa;--liq:#e8b066;--grid:#2c313a;--ax:#a1a8b3;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:40px 24px 72px;background:var(--bg);color:var(--fg);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto}
+header{border-bottom:2px solid var(--fg);padding-bottom:16px;margin-bottom:28px}
+.kicker{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;font-weight:600}
+h1{font-size:clamp(24px,5vw,32px);line-height:1.2;margin:0 0 8px;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:14.5px;margin:0}
+h2{font-size:20px;margin:44px 0 10px;letter-spacing:-.01em;line-height:1.3}
+p{margin:0 0 14px}
+.answer{border:1px solid var(--accent-line);background:var(--accent-bg);border-radius:10px;padding:18px 20px;margin:0 0 20px}
+.answer p{margin:0;font-size:17px}
+.answer b{color:var(--accent)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 8px;padding:0;list-style:none}
+.tiles li{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--panel)}
+.tiles .big{display:block;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.25}
+.tiles .lab{display:block;font-size:13px;color:var(--muted);line-height:1.4;margin-top:4px}
+ol.recs{padding-left:22px;margin:0 0 8px}
+ol.recs li{margin-bottom:8px}
+ul.plain{padding-left:20px;margin:0 0 14px}
+ul.plain li{margin-bottom:6px}
+.scroll{overflow-x:auto;margin:14px 0 18px;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+caption{text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;padding-bottom:8px}
+th,td{padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+thead th{font-size:12.5px;color:var(--muted);font-weight:600;border-bottom:1.5px solid var(--line)}
+tbody th,tfoot th{font-weight:400}
+.n{text-align:right;white-space:nowrap;padding-left:10px}
+tr.tot th,tr.tot td,tfoot th,tfoot td{font-weight:700}
+tfoot th,tfoot td{border-top:1.5px solid var(--fg)}
+figure{margin:16px 0 22px}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
+.g{stroke:var(--grid);stroke-width:1}
+.ax{fill:var(--ax);font-size:12px;font-family:inherit}
+@media (max-width:560px){ .ax{font-size:22px} .l{stroke-width:4} }
+.l{fill:none;stroke-width:2.5;stroke-linejoin:round}
+.l.rrif{stroke:var(--rrif)} .l.liq{stroke:var(--liq)}
+.l.dash{stroke-dasharray:7 5}
+.legend{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px}
+.legend li{display:flex;align-items:center;gap:8px}
+.sw{display:inline-block;width:26px;height:0;border-top:3px solid}
+.sw.rrif{border-color:var(--rrif)} .sw.liq{border-color:var(--liq)}
+.sw.dash{border-top-style:dashed}
+.note{font-size:14px;color:var(--muted)}
+.dl{display:inline-block;margin:6px 0 12px;padding:10px 16px;border:1.5px solid var(--fg);border-radius:8px;color:var(--fg);text-decoration:none;font-weight:600}
+.dl:hover{background:var(--panel)}
+.dl:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+@media (max-width:700px){ .tiles{grid-template-columns:1fr 1fr} body{padding:28px 16px 64px} }
+@media (max-width:380px){ table{font-size:13.5px} .tiles .big{font-size:19px} }
+@media print{
+  body{padding:0;font-size:11pt} .dl{border-width:1px}
+  tr,figure,.answer,.tiles li{break-inside:avoid}
+}
+</style>
+<!--__meta-->
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Written alone. Can a couple aged 67 and 65 retire on CPP, OAS and an $875,000 RRSP? Budget, pension splitting, RRIF minimums, a thirty-year forecast, a…">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%2316150f'/><g fill='none' stroke='%23faf9f6' stroke-linecap='round' stroke-linejoin='round'><path d='M12 56 L32 6 L52 56' stroke-width='4.95'/><path d='M20 38 H44' stroke-width='4.95'/><path d='M32 36 L51 56' stroke-width='4.95'/></g></svg>">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="canonical" href="https://alexrajcoomar.net/afm321-retirement-plan.html">
+<meta property="og:title" content="AFM 321 Assignment 4 · A retirement plan for an Ontario couple">
+<meta property="og:description" content="Written alone. Can a couple aged 67 and 65 retire on CPP, OAS and an $875,000 RRSP? Budget, pension splitting, RRIF minimums, a thirty-year forecast, a…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://alexrajcoomar.net/afm321-retirement-plan.html">
+<meta property="og:site_name" content="Alex Rajcoomar · portfolio">
+<meta property="og:image" content="https://alexrajcoomar.net/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AFM 321 Assignment 4 · Alex Rajcoomar">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://alexrajcoomar.net/og-card.png">
+<script>
+(function(){
+  var d=document.documentElement;
+  try{var t=localStorage.getItem('theme'); if(t) d.setAttribute('data-theme',t);}catch(e){}
+  new MutationObserver(function(){
+    try{
+      var v=d.getAttribute('data-theme');
+      if(v) localStorage.setItem('theme',v); else localStorage.removeItem('theme');
+    }catch(e){}
+  }).observe(d,{attributes:true,attributeFilter:['data-theme']});
+})();
+</script>
+<!--/__meta-->
+</head>
+<body>
+<!--__rb-->
+<!-- injected by the site build: a way back into the site from a standalone
+     piece. A static bar at the top, so it is visible on arrival, and a pill
+     that appears once you have scrolled past it, so there is always a way out.
+     Self-contained, because these pages do not load the site stylesheet. -->
+<style id="__rb-style">
+#__rb{
+  box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.25rem;
+  padding:.6rem clamp(1rem,4vw,2rem);border-bottom:1px solid #ddd9cf;background:#faf9f6;
+  font:500 13px/1.35 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  color:#55524a;
+}
+#__rb a{color:#14509b;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem}
+#__rb a:hover{text-decoration:underline}
+#__rb .__rb-home{font-weight:640;color:#16150f}
+#__rb .__rb-home i{font-style:normal;font-weight:400;color:#66635a}
+#__rb .__rb-right{margin-left:auto;display:flex;gap:1.1rem;flex-wrap:wrap}
+/* the piece's own row of the statement: origin, words, figures, tables, the
+   same figures the home page prints for it, from the same measurement */
+#__rb .__rb-row{flex-basis:100%;order:3;color:#66635a;font-variant-numeric:tabular-nums;white-space:normal}
+#__rb .__rb-row b{font-weight:600;color:#55524a}
+@media (max-width:44rem){#__rb .__rb-row{flex-basis:100%;order:3;white-space:normal}}
+/* what the piece was built from, in the owner's words, from pieces.json */
+#__rb .__rb-from{flex-basis:100%;order:5;font-weight:400;color:#66635a;line-height:1.4;max-width:70ch}
+#__rb .__rb-from b{font-weight:600;color:#55524a}
+#__rb .__mark{
+  flex:none;align-self:center;color:inherit;
+  /* pinned: six pieces give every svg a width of 100 per cent, and this
+     mark's stroke factor was computed for the size named here. Check 34
+     holds the two to each other. */
+  width:19px;height:19px;
+}
+/* Dark has to answer to two things: the reader's system setting, and the
+   theme button on the page, which sets data-theme on <html>. Keyed to the
+   media query alone, the bar stayed paper-white across the top of an essay
+   the reader had just switched to dark, and read as a rendering fault. The
+   media query is scoped so an explicit light choice wins, and the attribute
+   selector is repeated so an explicit dark choice wins on a light system. */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #__rb{background:#0d0e11;border-bottom-color:#26282d;color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb .__rb-home{color:#f3f3f0}
+  :root:not([data-theme="light"]) #__rb .__rb-home i{color:#8f929a}
+  :root:not([data-theme="light"]) #__rb .__rb-row{color:#8f929a}
+  :root:not([data-theme="light"]) #__rb .__rb-row b{color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb .__rb-from{color:#8f929a}
+  :root:not([data-theme="light"]) #__rb .__rb-from b{color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb a{color:#8fb6ee}
+  :root:not([data-theme="light"]) #__rb .__mark{background:#f3f3f0;color:#0d0e11}
+}
+:root[data-theme="dark"] #__rb{background:#0d0e11;border-bottom-color:#26282d;color:#b9bbc1}
+:root[data-theme="dark"] #__rb .__rb-home{color:#f3f3f0}
+:root[data-theme="dark"] #__rb .__rb-home i{color:#8f929a}
+:root[data-theme="dark"] #__rb .__rb-row{color:#8f929a}
+:root[data-theme="dark"] #__rb .__rb-row b{color:#b9bbc1}
+:root[data-theme="dark"] #__rb .__rb-from{color:#8f929a}
+:root[data-theme="dark"] #__rb .__rb-from b{color:#b9bbc1}
+:root[data-theme="dark"] #__rb a{color:#8fb6ee}
+:root[data-theme="dark"] #__rb .__mark{background:#f3f3f0;color:#0d0e11}
+/* The browser's own scrollbars and form controls follow the face in force,
+   not the operating system: the lines the site stylesheet carries, wrapped
+   in :where() so they weigh nothing. This block sits after the piece's own
+   styles, and a piece that declares its own color-scheme keeps it; a page
+   whose head declares itself light only stays light. */
+:where(:root){color-scheme:light}
+@media (prefers-color-scheme:dark){:where(:root:where(:not([data-theme="light"]))){color-scheme:dark}}
+:where(:root[data-theme="dark"]){color-scheme:dark}
+:where(:root:has(meta[name="color-scheme"][content="light"])){color-scheme:light}
+/* dossier-chrome:start */
+#__rb{--meta-size:.72rem;--meta-track:.08em;--meta-weight:560;--thead-weight:670;--radius:0px;--ink-2:#55524a;--ink-3:#66635a;--rule:#ddd9cf;--rule-strong:#bfb9aa;}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) #__rb{--meta-size:.72rem;--meta-track:.08em;--meta-weight:560;--thead-weight:670;--radius:0px;--ink-2:#b9bbc1;--ink-3:#8f929a;--rule:#26282d;--rule-strong:#3c3e45;}}
+:root[data-theme="dark"] #__rb{--meta-size:.72rem;--meta-track:.08em;--meta-weight:560;--thead-weight:670;--radius:0px;--ink-2:#b9bbc1;--ink-3:#8f929a;--rule:#26282d;--rule-strong:#3c3e45;}
+#__rb .dossier{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem .75rem;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:max(var(--meta-size),11.52px);letter-spacing:var(--meta-track);
+  font-weight:var(--meta-weight);line-height:1.5;text-transform:uppercase;
+  font-variant-numeric:tabular-nums;color:var(--ink-3);
+  border-top:1px solid var(--rule);padding-top:.5rem;
+}
+#__rb .dossier > *{min-width:0;white-space:normal;overflow-wrap:anywhere}
+#__rb .dossier .dossier-origin,#__rb .dossier .dossier-counts{color:var(--ink-2)}
+#__rb .dossier .kind,#__rb .dossier .surf{font-family:inherit;color:var(--ink-2)}
+#__rb .dossier .tag,#__rb .dossier .metadate{text-transform:none;letter-spacing:.01em}
+#__rb .dossier .dossier-status{
+  display:inline-block;border:1px solid var(--rule-strong);border-radius:var(--radius);
+  padding:.12rem .4rem;color:var(--ink-2);font-weight:var(--thead-weight);
+}
+/* dossier-chrome:end */
+@media print{#__rb{display:none !important}}
+</style>
+<nav id="__rb" aria-label="Portfolio">
+  <a class="__rb-home" href="index.html"><svg class="__mark mk-bar" viewBox="0 0 64 64" width="19" height="19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 56 L32 6 L52 56" stroke-width="3.6"/><path d="M20 38 H44" stroke-width="3.6"/><path d="M32 18 H42 C51 18 51 35 42 36 H32" stroke-width="3.6"/><path d="M32 36 L51 56" stroke-width="3.6"/></svg>Alex Rajcoomar <i>portfolio</i></a>
+  <span class="__rb-row dossier" data-dossier="afm321-retirement-plan"><span class="dossier-origin">Origin / Coursework</span><span class="dossier-counts">0 words / 0 figures / 0 tables</span><span class="dossier-cites">Citation chords / 0</span><span class="dossier-status">Metadata verified by build</span></span>
+  <span class="__rb-right"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email Alex</a><a href="coursework.html">Coursework</a><a href="atlas.html">Atlas</a><a href="library.html">All work</a></span>
+  <span class="__rb-from"><b>Built from</b> The submitted planning report and its eight-schedule Excel workbook (AFM 321, December 2026), using indexed 2026 CRA and Service Canada figures; every figure on the page is read from the workbook.</span>
+</nav>
+<script>
+/* the trail: which passages this browser has opened. The atlas reads it and
+   rings them; the record lives in localStorage and never leaves the machine. */
+(function(){
+  if(window.__trailed) return; window.__trailed=1;
+  if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){
+    addEventListener('load',function(){setTimeout(function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});},6000);});
+  }
+  try{
+    var k='atlas.trail';
+    var u=location.pathname.split('/').pop()||'index.html';
+    var t2=JSON.parse(localStorage.getItem(k)||'{}');
+    function put(key){
+      if(t2[key]||Object.keys(t2).length<500){
+        t2[key]=(t2[key]||0)+1;
+        try{localStorage.setItem(k,JSON.stringify(t2));}catch(e){}
+      }
+    }
+    put(u+location.hash);
+    addEventListener('hashchange',function(){ put(u+location.hash); });
+  }catch(e){}
+})();
+</script>
+<!--/__rb-->
+
+<main class="wrap">
+<header>
+<p class="kicker">AFM 321 Personal Financial Planning · Assignment 4, scenario (c)</p>
+<h1 id="a-retirement-plan-for-an-ontario-couple">A retirement plan for an Ontario couple</h1>
+<p class="sub">A course assignment for AFM 321, University of Waterloo, December 2026, written alone by Alex Rajcoomar: a planning report and an eight-schedule Excel workbook.</p>
+</header>
+
+<section aria-labelledby="answer">
+<h2 id="answer">The answer</h2>
+<div class="answer"><p><b>Yes, the couple can retire in 2026 and keep the annual trip,</b> provided they set aside cash for tax and do not spend every dollar that comes out of the retirement account. The real pressure is the year before the tax refund arrives.</p></div>
+<ul class="tiles">
+<li><span class="big">$3,778</span><span class="lab">left after tax and the $61,800 budget in 2026, 50% split</span></li>
+<li><span class="big">$5,150</span><span class="lab">a month: the recommended spending limit</span></li>
+<li><span class="big">$3,283.62</span><span class="lab">less taxable income in 2027 by setting the RRIF minimum on B's age</span></li>
+<li><span class="big">2052</span><span class="lab">the year the RRIF runs out after a 15% loss and a $12,000 repair</span></li>
+</ul>
+</section>
+
+<section aria-labelledby="case">
+<h2 id="case">The case</h2>
+<p>A married Ontario couple, aged 67 and 65 at the start of 2026. Under scenario (c) the older spouse, A, has $875,000 in an RRSP. B did not belong to a pension plan at work. They own a $550,000 home with no mortgage, hold $20,000 each in TFSAs and $15,000 in cash, and plan to spend $61,800 a year, including one modest trip. The report assumes no debts and no other private pension.</p>
+<p>That is a net worth of $1,480,000 before deferred taxes, but only $55,000 can be reached without selling the home or making a taxable withdrawal. CPP and full OAS bring in $39,598.98, about $22,200 short of spending even before tax. The question is how to use the RRSP to close that gap, how much tax to plan for, and what protects the couple, and later the survivor, if markets or the house go wrong.</p>
+</section>
+
+<section aria-labelledby="recs">
+<h2 id="recs">What the plan recommends</h2>
+<ol class="recs">
+<li><b>Spend to a monthly limit of $5,150.</b> Of that, $4,200 covers essentials and $950 covers travel, recreation and gifts. Saving $400 a month for the trip lets it be booked without another taxable withdrawal.</li>
+<li><b>Move the whole RRSP directly to a RRIF in 2026</b> and take a voluntary $30,000 first payment. A direct transfer defers tax until money comes out.</li>
+<li><b>Choose B's age for the RRIF minimum</b> before the first payment, because the election generally cannot be changed for that fund.</li>
+<li><b>Split RRIF income with B on Form T1032.</b> Budget on the 50% split and test a smaller 32% split with the actual slips before filing.</li>
+<li><b>Bridge the first year from cash.</b> Withholding on a single payment leaves the couple short until the refund arrives.</li>
+<li><b>Keep six months of essentials, $25,200, within reach,</b> and keep the next scheduled withdrawal in cash or a short-term guaranteed investment inside the RRIF.</li>
+<li><b>Postpone any promise of an inheritance</b> until the cost of housing and care for the surviving spouse is known.</li>
+</ol>
+</section>
+
+<section aria-labelledby="spend">
+<h2 id="spend">What the couple can spend</h2>
+<p>The budget puts essentials first: housing at $1,350 a month, groceries and household supplies at $900, health at $400 and $350 for the unexpected. Travel, recreation and gifts are the parts that can bend in a bad year.</p>
+<div class="scroll"><table>
+<caption>Schedule 2: the 2026 budget</caption>
+<thead><tr><th scope="col">Category</th><th scope="col" class="n">Annual</th><th scope="col" class="n">Monthly</th><th scope="col">Essential</th></tr></thead>
+<tbody><tr><th scope="row">Property tax, utilities and maintenance</th><td class="n">$16,200</td><td class="n">$1,350</td><td>Yes</td></tr><tr><th scope="row">Food and household</th><td class="n">$10,800</td><td class="n">$900</td><td>Yes</td></tr><tr><th scope="row">Transportation</th><td class="n">$7,800</td><td class="n">$650</td><td>Yes</td></tr><tr><th scope="row">Home and auto insurance</th><td class="n">$4,200</td><td class="n">$350</td><td>Yes</td></tr><tr><th scope="row">Medical and dental</th><td class="n">$4,800</td><td class="n">$400</td><td>Yes</td></tr><tr><th scope="row">Travel / vacation</th><td class="n">$4,800</td><td class="n">$400</td><td>No</td></tr><tr><th scope="row">Personal / recreation</th><td class="n">$4,200</td><td class="n">$350</td><td>No</td></tr><tr><th scope="row">Gifts / charity</th><td class="n">$2,400</td><td class="n">$200</td><td>No</td></tr><tr><th scope="row">Phone / internet</th><td class="n">$2,400</td><td class="n">$200</td><td>Yes</td></tr><tr><th scope="row">Contingency</th><td class="n">$4,200</td><td class="n">$350</td><td>Yes</td></tr></tbody>
+<tfoot><tr><th scope="row">Total living expenses</th><td class="n">$61,800</td><td class="n">$5,150</td><td></td></tr></tfoot>
+</table></div>
+</section>
+
+<section aria-labelledby="tax">
+<h2 id="tax">How much income to split</h2>
+<p>A can allocate up to half of eligible RRIF income to B for tax purposes while the money stays in A's account. CPP, OAS and ordinary RRSP withdrawals do not qualify. With no split, A reports $52,199.49 and B reports $17,399.49, and estimated tax is $4,509.59 even after B's unused age credits move to A.</p>
+<p>Allocating $15,000 to B saves $488.38: both spouses claim the pension credit and A recovers the full age amount. Both were already in the lowest brackets, so the saving comes from credits, not rates. A smaller $9,600 transfer does slightly better, because Ontario's tax reduction then removes B's basic provincial tax, although the health premium remains. The budget keeps the 50% figure until filing.</p>
+<div class="scroll"><table>
+<caption>Schedule 0: the first year under three pension splits</caption>
+<thead><tr><th scope="col">2026</th><th scope="col" class="n">No split</th><th scope="col" class="n">50% split</th><th scope="col" class="n">32% split</th></tr></thead>
+<tbody><tr><th scope="row">CPP and OAS</th><td class="n">$39,598.98</td><td class="n">$39,598.98</td><td class="n">$39,598.98</td></tr><tr><th scope="row">RRIF withdrawal</th><td class="n">$30,000.00</td><td class="n">$30,000.00</td><td class="n">$30,000.00</td></tr><tr class="tot"><th scope="row">Total income</th><td class="n">$69,598.98</td><td class="n">$69,598.98</td><td class="n">$69,598.98</td></tr><tr><th scope="row">Combined income tax</th><td class="n">$4,509.59</td><td class="n">$4,021.21</td><td class="n">$3,833.42</td></tr><tr><th scope="row">After-tax income</th><td class="n">$65,089.39</td><td class="n">$65,577.77</td><td class="n">$65,765.56</td></tr><tr><th scope="row">Living expenses</th><td class="n">$61,800.00</td><td class="n">$61,800.00</td><td class="n">$61,800.00</td></tr><tr class="tot"><th scope="row">Surplus after tax</th><td class="n">$3,289.39</td><td class="n">$3,777.77</td><td class="n">$3,965.56</td></tr><tr><th scope="row">Tax saved by splitting</th><td class="n">$0.00</td><td class="n">$488.38</td><td class="n">$676.17</td></tr></tbody>
+</table></div>
+</section>
+
+<section aria-labelledby="cash">
+<h2 id="cash">The year before the refund</h2>
+<p>A single $30,000 payment in the opening year would generally have $9,000 withheld in Ontario. With no other withholding the couple has $60,598.98 to spend, $1,201.02 less than the budget. Existing cash covers the gap, and the refund under the 50% split restores it.</p>
+<div class="scroll"><table>
+<caption>Schedule 2: cash before and after filing, 50% split</caption>
+<tbody>
+<tr><th scope="row">Gross income: CPP, OAS and a $30,000 RRIF payment</th><td class="n">$69,598.98</td></tr>
+<tr><th scope="row">Withheld from the single RRIF payment</th><td class="n">($9,000.00)</td></tr>
+<tr><th scope="row">Living expenses</th><td class="n">($61,800.00)</td></tr>
+<tr class="tot"><th scope="row">Shortfall before filing, bridged from cash</th><td class="n">($1,201.02)</td></tr>
+<tr><th scope="row">Combined refund on filing</th><td class="n">$4,978.79</td></tr>
+<tr class="tot"><th scope="row">Surplus after filing</th><td class="n">$3,777.77</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section aria-labelledby="rrif">
+<h2 id="rrif">How long the retirement account lasts</h2>
+<p>After 2.5% growth and the year-end $30,000 draw, the RRIF opens 2027 at $866,875. Using B's age of 66 makes the first required minimum $36,119.79, against $39,403.41 on A's age of 68, which keeps $3,283.62 of taxable income under the couple's control.</p>
+<p>Schedule 4 runs thirty years at 2.5% returns after fees and 2% inflation. Each year it withdraws the larger of the minimum and an indexed target, and CPP and OAS rise with inflation, with a further 10% OAS increase from each spouse's first full year at 75. By 2055 only $3,652 remains in the RRIF, while the saved surpluses, earning nothing, reach $301,535. The minimum is a withdrawal rule, not a spending target.</p>
+<figure>
+<svg viewBox="0 0 640 300" role="img" aria-labelledby="chart-t chart-d">
+<title id="chart-t">Retirement account and liquid savings at each year end, 2026 to 2055</title>
+<desc id="chart-d">In the base case the RRIF falls from $866,875 at the end of 2026 to $3,652 in 2055 while saved surpluses grow to $301,535. With a 15% loss and a $12,000 repair in 2026 the RRIF runs out in 2052 and liquid savings end at $78,034.</desc>
+<line class="g" x1="78" x2="624" y1="260.0" y2="260.0"/><text class="ax" x="70" y="264.0" text-anchor="end">$0</text><line class="g" x1="78" x2="624" y1="206.2" y2="206.2"/><text class="ax" x="70" y="210.2" text-anchor="end">$200k</text><line class="g" x1="78" x2="624" y1="152.4" y2="152.4"/><text class="ax" x="70" y="156.4" text-anchor="end">$400k</text><line class="g" x1="78" x2="624" y1="98.7" y2="98.7"/><text class="ax" x="70" y="102.7" text-anchor="end">$600k</text><line class="g" x1="78" x2="624" y1="44.9" y2="44.9"/><text class="ax" x="70" y="48.9" text-anchor="end">$800k</text><text class="ax" x="78.0" y="278" text-anchor="middle">2026</text><text class="ax" x="153.3" y="278" text-anchor="middle">2030</text><text class="ax" x="247.4" y="278" text-anchor="middle">2035</text><text class="ax" x="341.6" y="278" text-anchor="middle">2040</text><text class="ax" x="435.7" y="278" text-anchor="middle">2045</text><text class="ax" x="529.9" y="278" text-anchor="middle">2050</text><text class="ax" x="624.0" y="278" text-anchor="middle">2055</text>
+<path class="l rrif" d="M78.0,26.9 L96.8,30.8 L115.7,35.0 L134.5,39.6 L153.3,44.6 L172.1,50.0 L191.0,55.8 L209.8,61.8 L228.6,67.8 L247.4,73.9 L266.3,80.0 L285.1,86.3 L303.9,92.7 L322.8,99.1 L341.6,105.8 L360.4,112.8 L379.2,120.1 L398.1,127.9 L416.9,136.2 L435.7,144.8 L454.6,153.9 L473.4,163.5 L492.2,173.6 L511.0,184.1 L529.9,195.2 L548.7,206.8 L567.5,219.0 L586.3,231.7 L605.2,245.1 L624.0,259.0"/>
+<path class="l rrif dash" d="M78.0,68.1 L96.8,71.5 L115.7,75.2 L134.5,79.1 L153.3,83.3 L172.1,87.8 L191.0,92.6 L209.8,97.7 L228.6,103.1 L247.4,108.8 L266.3,114.9 L285.1,121.3 L303.9,128.0 L322.8,135.2 L341.6,142.7 L360.4,150.6 L379.2,158.9 L398.1,167.7 L416.9,176.9 L435.7,186.6 L454.6,196.8 L473.4,207.4 L492.2,218.6 L511.0,230.2 L529.9,242.5 L548.7,255.3 L567.5,260.0 L586.3,260.0 L605.2,260.0 L624.0,260.0"/>
+<path class="l liq" d="M78.0,244.2 L96.8,242.0 L115.7,239.7 L134.5,237.3 L153.3,234.8 L172.1,232.2 L191.0,229.5 L209.8,226.9 L228.6,224.3 L247.4,221.9 L266.3,219.4 L285.1,217.1 L303.9,214.9 L322.8,213.0 L341.6,211.2 L360.4,209.3 L379.2,207.4 L398.1,205.4 L416.9,203.5 L435.7,201.5 L454.6,199.4 L473.4,197.3 L492.2,195.2 L511.0,193.0 L529.9,190.7 L548.7,188.5 L567.5,186.2 L586.3,183.8 L605.2,181.4 L624.0,178.9"/>
+<path class="l liq dash" d="M78.0,247.4 L96.8,246.4 L115.7,245.3 L134.5,244.3 L153.3,243.2 L172.1,242.0 L191.0,240.9 L209.8,239.7 L228.6,238.3 L247.4,236.9 L266.3,235.2 L285.1,233.5 L303.9,231.7 L322.8,229.9 L341.6,228.1 L360.4,226.2 L379.2,224.3 L398.1,222.4 L416.9,220.4 L435.7,218.4 L454.6,216.3 L473.4,214.2 L492.2,212.1 L511.0,209.9 L529.9,207.7 L548.7,205.4 L567.5,210.1 L586.3,219.5 L605.2,229.2 L624.0,239.0"/>
+</svg>
+<ul class="legend">
+<li><span class="sw rrif"></span>RRIF, base case</li>
+<li><span class="sw rrif dash"></span>RRIF, loss and repair</li>
+<li><span class="sw liq"></span>Cash and TFSA savings, base case</li>
+<li><span class="sw liq dash"></span>Cash and TFSA savings, loss and repair</li>
+</ul>
+<figcaption>Year-end balances in future dollars, excluding the home. Schedules 4 and 7.</figcaption>
+</figure>
+</section>
+
+<section aria-labelledby="stress">
+<h2 id="stress">What happens if markets fall</h2>
+<p>Schedule 7 repeats the forecast after a 15% loss in the first year and an extra $12,000 home repair, with returns back at 2.5% afterwards. The couple still holds $46,778 in liquid savings after the first tax settlement, but the RRIF runs out in 2052. Both forecasts cover the budget every year. The second leaves far less for care.</p>
+<div class="scroll"><table>
+<caption>Schedules 4 and 7: the end of 2055</caption>
+<thead><tr><th scope="col">Year-end 2055</th><th scope="col" class="n">Base case</th><th scope="col" class="n">Loss and repair</th></tr></thead>
+<tbody>
+<tr><th scope="row">RRIF</th><td class="n">$3,652</td><td class="n">$0</td></tr>
+<tr><th scope="row">Cash and TFSA savings</th><td class="n">$301,535</td><td class="n">$78,034</td></tr>
+<tr><th scope="row">Savings in 2026 dollars</th><td class="n">$169,798</td><td class="n">$43,942</td></tr>
+<tr><th scope="row">Year the RRIF runs out</th><td class="n">Not before 2055</td><td class="n">2052</td></tr>
+<tr><th scope="row">Spending left unfunded</th><td class="n">$0</td><td class="n">$0</td></tr>
+</tbody>
+</table></div>
+<p>The response is set in advance: the $15,000 cash covers just over three months of essentials, and another $10,200 of the TFSAs held in accessible savings reaches six months. If liquid savings fall below six months of current essentials, the trip is postponed and its $4,800 goes to the reserve. The rest of the RRIF mixes diversified shares with high-quality bonds, in a proportion chosen after talking through how large a decline the couple could sit through without selling.</p>
+</section>
+
+<section aria-labelledby="oas">
+<h2 id="oas">Checking the supplied ChatGPT answer on OAS</h2>
+<p>The assignment included a ChatGPT answer on the OAS recovery tax for a retiree with $102,500 of other income, and asked for it to be checked. The answer was right about the 15% rate and that the test is individual, so marriage does not combine incomes. Its largest error was leaving OAS itself out of income. It also mixed three income years.</p>
+<div class="scroll"><table>
+<caption>The supplied answer against the 2026 rules</caption>
+<thead><tr><th scope="col">The supplied answer</th><th scope="col">The check</th></tr></thead>
+<tbody>
+<tr><td>Leaves OAS itself out of the income tested.</td><td>Start from net income before adjustments on line 23400, OAS included. Income becomes $111,499.49.</td></tr>
+<tr><td>Uses thresholds of $90,997 and $93,454.</td><td>Those belong to 2024 and 2025. The 2026 threshold is $95,323.</td></tr>
+<tr><td>Subtracts $90,997 from $102,500 and gets $9,046.</td><td>The subtraction gives $11,503.</td></tr>
+<tr><td>Quotes an annual pension that matches neither year.</td><td>The four quarterly rates total $8,999.49.</td></tr>
+<tr><td>Repayment of $1,356.90.</td><td>$16,176.49 over the threshold at 15% is $2,426.47, so the answer is $1,069.57 short.</td></tr>
+<tr><td>Full recovery from $152,062.</td><td>Full recovery starts around $155,320.</td></tr>
+</tbody>
+</table></div>
+<p>The repayment is reported on the 2026 return, and the same income generally sets deductions from July 2027 to June 2028, about $202.21 a month. The couple in the plan owes none: even without splitting, A has $43,123.51 of room below the threshold.</p>
+<div class="scroll"><table>
+<caption>Schedule 6: the 2026 OAS rates, ages 65 to 74</caption>
+<thead><tr><th scope="col">Quarter</th><th scope="col" class="n">Monthly OAS</th></tr></thead>
+<tbody><tr><th scope="row">January to March</th><td class="n">$742.31</td></tr><tr><th scope="row">April to June</th><td class="n">$743.05</td></tr><tr><th scope="row">July to September</th><td class="n">$751.97</td></tr><tr><th scope="row">October to December</th><td class="n">$762.50</td></tr></tbody>
+<tfoot><tr><th scope="row">Full year</th><td class="n">$8,999.49</td></tr></tfoot>
+</table></div>
+</section>
+
+<section aria-labelledby="survivor">
+<h2 id="survivor">Keeping the survivor secure</h2>
+<ul class="plain">
+<li>Stay in the mortgage-free home while upkeep is affordable and the stairs and chores are manageable. Before major renovations, compare the cost of staying, including help at home, with a smaller accessible property, net of selling, moving and purchase costs.</li>
+<li>Review wills, powers of attorney and beneficiary forms together. Ask the RRIF provider about naming the spouse as successor annuitant and confirm TFSA successor holders, so a qualifying spousal rollover can defer tax.</li>
+<li>On the first death, rebuild the budget at once: one OAS payment stops, CPP survivor benefits may be limited and pension splitting ends, while property tax and most home costs continue.</li>
+<li>Each January, compare last year's spending with Schedule 2, confirm the new RRIF minimum and update the tax estimate.</li>
+</ul>
+</section>
+
+<section aria-labelledby="workbook">
+<h2 id="workbook">The workbook</h2>
+<p>The report rests on an eight-schedule Excel workbook with live formulas: change an assumption on Schedule 1 and the budget, tax, thirty-year forecast and stress test recalculate. Every figure on this page is taken from it or from the report.</p>
+<a class="dl" href="afm321-retirement-plan.xlsx" download>Download the workbook (.xlsx)</a>
+<ul class="plain"><li><b>Schedule 00: Household summary.</b> The first year under no split, a 50% split and a 32% split, and the 2055 balances in both forecasts, linked to the schedules below.</li><li><b>Schedule 01: Assumptions and tax inputs.</b> Ages, balances, pensions, returns, inflation, the 2026 federal and Ontario brackets and credit amounts, and the stress inputs. Every other schedule reads from here.</li><li><b>Schedule 02: Spending, withholding and emergency savings.</b> The monthly budget, cash before and after filing, the six-month reserve and the RRIF minimum by each spouse&#x27;s age.</li><li><b>Schedule 03: Income tax by spouse and pension split.</b> Federal and Ontario tax for each spouse under each split, with age and pension credits, credit transfers, the Ontario tax reduction and health premium, and withholding refunds.</li><li><b>Schedule 04: Annual RRIF withdrawals and liquid savings.</b> Thirty years from 2026 to 2055: growth, the prescribed minimum, the indexed target draw, pensions, tax and the saved surplus.</li><li><b>Schedule 05: Sources and calculation notes.</b> The CRA, Service Canada, ESDC and Bank of Canada sources behind each input.</li><li><b>Schedule 06: Old Age Security and the assigned ChatGPT example.</b> The 2026 quarterly OAS rates and the recovery tax recalculated for the supplied example.</li><li><b>Schedule 07: Early investment loss and home repair.</b> The same thirty years after a 15% loss and a $12,000 repair in 2026.</li></ul>
+<p class="note">The workbook is the submitted version with the student number removed from the title block. Tax figures use indexed 2026 rules and the first federal and Ontario brackets only, and the forecasts assume both spouses survive the thirty years.</p>
+</section>
+
+<section aria-labelledby="ai">
+<h2 id="ai">Use of generative AI</h2>
+<p>The submitted report discloses its AI use in an appendix, summarised here as it states it. ChatGPT was first asked about splitting RRIF income and the timing of minimum withdrawals, given the spouses' ages, income and expenses, and contributed the example kept in that appendix. Codex assisted with drafting and checking Sections 1 to 7 and Excel Schedules 0 to 7, including the OAS correction and the sensitivity tests, and refined the writing and spreadsheet layout. The least useful advice was to keep an assumed $9,150 of OAS each, which would have overstated the couple's 2026 income by $301.02, so Schedule 6 uses the four published rates instead. The supplied ChatGPT answer on OAS was reviewed separately, as above.</p>
+<p class="note">This web edition was laid out from the submitted report and workbook with AI assistance. No figure was added or changed.</p>
+</section>
+
+<section aria-labelledby="sources">
+<h2 id="sources">Sources</h2>
+<ul class="plain note">
+<li>University of Waterloo, AFM 321, Fall 2026: Assignment 4, the ChatGPT scenario appendix, the assignment guidelines and the rubric.</li>
+<li>Canada Revenue Agency: 2026 income tax rates; federal TD1 and Ontario TD1ON; T4127 (January 2026); pension income splitting, the elected split pension amount, the pension income amount and line 32600; receiving income from a RRIF; IC78-18; T4001; line 23500; principal residence; TFSA contributions; RC4178.</li>
+<li>Employment and Social Development Canada: 2026 quarterly CPP and OAS statistics.</li>
+<li>Service Canada: OAS payments, recovery tax, survivor's pension and payments after death.</li>
+<li>Bank of Canada: inflation-control target.</li>
+</ul>
+</section>
+
+<footer>
+<p>AFM 321 Personal Financial Planning, University of Waterloo. Budget and Financial Planning Assignment 4, scenario (c), submitted 16 December 2026. The couple is the assignment's hypothetical case.</p>
+</footer>
+</main>
+
+<!--__rbp-->
+<!-- The pill styles itself: this block used to live only with the top bar,
+     so the seven tool pages, which carry the pill alone, rendered it as an
+     unstyled link at the very end of the document. Whatever carries the
+     pill now carries its style. -->
+<style id="__rbp-style">
+#__rb-pill{
+  position:fixed;left:14px;bottom:14px;z-index:2147483000;
+  display:inline-flex;align-items:center;gap:.45rem;padding:.58rem .9rem;
+  background:rgba(22,21,15,.93);color:#faf9f6;text-decoration:none;border-radius:99px;
+  font:600 12.5px/1 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  border:1px solid rgba(255,255,255,.16);box-shadow:0 6px 22px rgba(0,0,0,.28);
+  opacity:0;transform:translateY(6px);pointer-events:none;
+  transition:opacity .2s ease,transform .2s ease;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+#__rb-pill.__on{opacity:1;transform:none;pointer-events:auto}
+#__rb-pill:hover{background:#16150f;color:#fff}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
+  :root:not([data-theme="light"]) #__rb-pill:hover{background:#fff;color:#000}
+}
+:root[data-theme="dark"] #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
+:root[data-theme="dark"] #__rb-pill:hover{background:#fff;color:#000}
+@media (prefers-reduced-motion:reduce){#__rb-pill{transition:none}}
+@media print{#__rb-pill{display:none !important}}
+#__rb-pill.__rb-pair{
+  max-width:calc(100% - 28px);padding:0;border:0;background:none;
+  box-shadow:none;border-radius:0;backdrop-filter:none;gap:6px;
+}
+/* The single pill's dark-face and hover fills outrank the rule above, and
+   showed as a light block in the gap between the two links. The pair is a
+   container, not a surface: only its links are painted. */
+:root #__rb-pill.__rb-pair,:root #__rb-pill.__rb-pair:hover{
+  background:none;border-color:transparent;box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none
+}
+#__rb-pill.__rb-pair a{
+  display:block;min-width:0;box-sizing:border-box;padding:10px 8px;
+  font:inherit;line-height:1.25;text-align:center;overflow-wrap:anywhere;
+  background:#16150f;color:#faf9f6;border:1px solid #8a847c;border-radius:0;text-decoration:none
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
+}
+:root[data-theme="dark"] #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
+#__rb-pill.__rb-pair a:hover{ text-decoration:underline }
+#__rb-pill.__rb-pair a:focus-visible,#__rb a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
+/* A tool keeps its original provenance line in the end card. */
+#__rb-from{margin:0;font:400 13px/1.45 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#66635a;max-width:70ch}
+#__rb-from b{font-weight:600;color:#55524a}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #__rb-from{color:#8f929a}
+  :root:not([data-theme="light"]) #__rb-from b{color:#b9bbc1}
+}
+:root[data-theme="dark"] #__rb-from{color:#8f929a}
+:root[data-theme="dark"] #__rb-from b{color:#b9bbc1}
+</style>
+<!-- With scripts off nothing ever adds the __on class, and the only way
+     back from a tool page vanished. The pill needs its script for the
+     scroll threshold, not for existing. -->
+<noscript><style>#__rb-pill{opacity:1 !important;transform:none !important;pointer-events:auto !important}</style></noscript>
+<a id="__rb-pill" href="coursework.html">&#8592; Coursework</a>
+<script>
+(function(){
+  var p=document.getElementById('__rb-pill'); if(!p) return;
+  /* On a page with the top bar the pill waits until the bar has scrolled
+     out of reach. On a page without one (the tools carry no bar, because a
+     bar inside a full-screen application sits in the wrong place) the pill
+     is the only way back, so it is there from the first paint: a tool
+     screen shorter than the threshold used to strand the reader entirely. */
+  var TH=document.getElementById('__rb')?160:-1;
+  var t=false;
+  function run(){ t=false;
+    p.classList.toggle('__on',(window.scrollY||document.documentElement.scrollTop)>TH); }
+  function q(){ if(!t){ t=true; requestAnimationFrame(run); } }
+  addEventListener('scroll',q,{passive:true}); run();
+})();
+/* the trail, for the pages that carry only the pill (the tools) */
+(function(){
+  if(window.__trailed) return; window.__trailed=1;
+  if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){
+    addEventListener('load',function(){setTimeout(function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});},6000);});
+  }
+  try{
+    var k='atlas.trail';
+    var u=location.pathname.split('/').pop()||'index.html';
+    var t2=JSON.parse(localStorage.getItem(k)||'{}');
+    function put(key){
+      if(t2[key]||Object.keys(t2).length<500){
+        t2[key]=(t2[key]||0)+1;
+        try{localStorage.setItem(k,JSON.stringify(t2));}catch(e){}
+      }
+    }
+    put(u+location.hash);
+    addEventListener('hashchange',function(){ put(u+location.hash); });
+  }catch(e){}
+})();
+</script>
+<!--/__rbp-->
+</body>
+</html>
