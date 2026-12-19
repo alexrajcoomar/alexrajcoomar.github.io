@@ -33,6 +33,7 @@ header.cm-mast { padding: 1.75rem 0; margin: 0; border: none }
 .cm-bigstat small { font: 500 .75rem/1.45 var(--mono); letter-spacing: .07em; margin: .4rem 0 }
 .cm-verdict p { font-size: .95rem }
 .cm-verdict a { white-space: nowrap; font-family: var(--mono); font-weight: bold }
+.cm-verdict .cm-note { margin-top: .5rem; font-size: .85rem }
 .cm-repro { border-top: 1px solid var(--rule-strong); padding-top: 1rem; font-size: .76rem }
 .cm-repro span b { color: var(--ink) }
 

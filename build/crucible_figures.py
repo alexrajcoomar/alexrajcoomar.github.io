@@ -62,17 +62,31 @@ def insert(page, name, output):
     return before + start + '\n' + output + '\n' + end + after
 
 
-def main():
-    cockpit = ROOT / "crucible-cockpit.html"
+def runs(root=ROOT):
+    """The cockpit and the run pages its table links, in the table's order."""
+    page = (root / "crucible-cockpit.html").read_text()
+    table = page.split('<tbody>', 1)[1].split('</tbody>', 1)[0]
+    return ["crucible-cockpit.html"] + re.findall(r'href="(crucible-run-\w.html)"', table)
+
+
+def render(root=ROOT):
+    """Every page the matrices and strips live in, as the claim cards produce
+    them, with a tally. Raises ValueError, naming the page, when a run's cards
+    disagree with its own totals or with the cockpit."""
+    cockpit = root / "crucible-cockpit.html"
     page = cockpit.read_text()
     table = page.split('<tbody>', 1)[1].split('</tbody>', 1)[0]
     updates = {}
+    tally = {"runs": 0, "claims": 0, "basis": 0}
     for row in re.findall('<tr>(.*?)</tr>', table):
         link, _, _, total, verdicts, _ = re.findall(r'<td[^>]*>(.*?)</td>', row)
         url = re.search(r'href="(crucible-run-\w.html)"', link)[1]
-        path = ROOT / url
+        path = root / url
         run = path.read_text()
-        claims, rests = records(run)
+        try:
+            claims, rests = records(run)
+        except ValueError as e:
+            raise ValueError(f"{url}: {e}") from None
         counts = Counter(fate.lower() for fate, _, _ in claims.values())
         for n, fate in re.findall(r'(\d+) (\w+)', verdicts.split('<!-- strip -->')[0]):
             if counts[fate] != int(n):
@@ -84,7 +98,27 @@ def main():
                        for key, (fate, _, _) in claims.items())
         strip = f'<span class="strip" aria-hidden="true">{bars}</span>'
         page = page.replace(row, insert(row, 'strip', strip).replace('\n', ''))
+        tally["runs"] += 1
+        tally["claims"] += len(claims)
+        tally["basis"] += len(rests)
     updates[cockpit] = page
+    return updates, tally
+
+
+def stale(root=ROOT):
+    """What check 55 asks: do the pages carry what their claim cards produce?
+    Returns the problems, each opening with the page it names, and the tally."""
+    try:
+        updates, tally = render(root)
+    except ValueError as e:
+        return [str(e)], {}
+    return [f"{path.name}: its claim matrix or strips differ from what the claim cards produce; "
+            "run python3 build/crucible_figures.py"
+            for path, result in updates.items() if path.read_text() != result], tally
+
+
+def main():
+    updates, _ = render()
     for path, result in updates.items():
         if path.read_text() != result:
             path.write_text(result)

@@ -36,6 +36,7 @@ BS = "build/build_site.py"
 # they call, this file, and the workflow the deploy gate reads
 BUILD_CODE = ["build/build_site.py", "build/claims.py", "build/atlas.py", "build/invariance.py",
               "build/ledger.py", "build/marks.py", "build/fingerprint.py", "build/negatives.py", "build/desk.py", "build/sign_case.py",
+              "build/crucible_figures.py",
               ".github/workflows/build.yml"]
 PIECE_SMALL = "positive-vs-normative.html"          # a short listed piece, not a record
 PIECE_CONVERTED = "afm291-ch1-theory-and-analytics.html"   # a converted document with a body
@@ -536,6 +537,23 @@ CASES = [
       lambda t: _edit(t, "build/marks.py", 'svg("card", src_dir=src_dir)[len("<svg"):]', 'svg("brand", src_dir=src_dir)[len("<svg"):]')),
     C("34", "card-mark-under-its-floor", "the card's mark takes a factor that leaves its thinnest stroke under the card's one and a half device pixels, and its stated floor is lowered to match",
       lambda t: _edit(t, "build/marks.py", '"scale": 2.4, "px": 48, "floor": 1.5', '"scale": 1.3, "px": 48, "floor": 1.0')),
+    C("55", "crucible-card-verdict-flipped", "a held claim card in Run B is marked killed, and the run's verdict totals are left as they were",
+      lambda t: _edit(t, "crucible-run-b.html",
+                      '<article class="claim v-held" data-verdict="HELD" id="C-03">\n<div class="claim-head"><span class="claim-id">C-03</span>'
+                      '<span class="claim-chips"><span class="chip verdict-HELD">HELD</span>',
+                      '<article class="claim v-killed" data-verdict="KILLED" id="C-03">\n<div class="claim-head"><span class="claim-id">C-03</span>'
+                      '<span class="claim-chips"><span class="chip verdict-KILLED">KILLED</span>'),
+      expect="disagree with verdicts"),
+    C("55", "crucible-docket-cell-dropped", "Run C's claim matrix loses the cell for one of its killed claims",
+      lambda t: _edit(t, "crucible-run-c.html",
+                      '<a href="#C-14" data-fate="KILLED" aria-label="C-14, KILLED, E3, SUPPORTING" title="C-14, KILLED, E3, SUPPORTING">'
+                      '<b><i>×</i> C-14</b><span><em class="open"></em> E3</span></a>\n', ''),
+      expect="claim matrix or strips differ"),
+    C("55", "crucible-card-tier-changed", "a claim card in Run 0 moves from evidence tier E1 to E2, and the run's tier totals are left as they were",
+      lambda t: _edit(t, "crucible-run-0.html",
+                      '<span class="claim-id">C-01</span><span class="claim-chips"><span class="chip verdict-HELD">HELD</span><span class="chip ">E1</span>',
+                      '<span class="claim-id">C-01</span><span class="claim-chips"><span class="chip verdict-HELD">HELD</span><span class="chip ">E2</span>'),
+      expect="disagree with evidence tiers"),
 ]
 
 

@@ -841,6 +841,17 @@ def build(ctx):
             note="The card's words are read from the record build/cards.js wrote when it drew them, as check 45 reads "
                  "its host and face; which proof leads is content/resume.json's order, not a judgment made here.")
 
+    t = T.get("crucible", {})
+    checked("Each Crucible run's claim matrix is its own docket: every claim card's verdict and evidence tier counts "
+            "to the totals the run page states, every claim the verdict rests on is a card on that page, the cockpit's "
+            "counts are each run's own, and the matrix and the cockpit's strips are exactly what the cards produce.",
+            ["55"],
+            f"{t.get('claims', 0)} claim cards in {t.get('runs', 0)} runs, {t.get('basis', 0)} verdict basis links, "
+            f"{t.get('pages', 0)} pages compared; {t.get('wrong', 0)} that disagree",
+            ["crucible-cockpit.html", "crucible-run-0.html", "crucible-run-b.html", "crucible-run-c.html"],
+            note="The check holds the counts and the order to the cards. It does not judge a verdict, or whether "
+                 "the claims a verdict rests on survived the audit.")
+
     t = T.get("editor", {})
     checked("The editor, admin.html, exists and the build never writes it: every stylesheet, script and local asset it references resolves to a file, "
             "every custom property its styles read is defined by the stylesheet it loads, every element id its script names is in its markup, "
