@@ -1914,8 +1914,8 @@
   "meta": {
    "tool": "build/audit.js --falsify",
    "date": "2026-12-19",
-   "commit": "7459cb8",
-   "code": "62f1d4aa1d4a"
+   "commit": "0fa1956",
+   "code": "f2d2f2681183"
   },
   "cases": [
    {
@@ -2005,7 +2005,7 @@
        "rows": 7,
        "aimed": 7,
        "faced": 7,
-       "framesSettle": 2060,
+       "framesSettle": 2058,
        "framesAfter": 2940,
        "framesAtTop": 780
       },
@@ -2187,7 +2187,7 @@
      "inspect": {
       "layers": 2,
       "rest": 0,
-      "hover": 0.666568,
+      "hover": 0.666631,
       "focus": 1,
       "ms": 900,
       "moved": 0,
@@ -2246,7 +2246,7 @@
        "positions": 9,
        "matched": 9,
        "landed": 8,
-       "covered": 12,
+       "covered": 13,
        "framesAfter": 0
       },
       "reduced": {
@@ -2347,7 +2347,7 @@
       "forgotten": true,
       "guardHeld": false,
       "files": 0,
-      "filesExpected": 144,
+      "filesExpected": 146,
       "siteFields": 0,
       "scrollWidth": 320,
       "overflow": false
@@ -2384,8 +2384,8 @@
       "promptShown": true,
       "forgotten": true,
       "guardHeld": true,
-      "files": 144,
-      "filesExpected": 144,
+      "files": 146,
+      "filesExpected": 146,
       "siteFields": 13,
       "scrollWidth": 320,
       "overflow": false
@@ -2422,8 +2422,8 @@
       "promptShown": true,
       "forgotten": true,
       "guardHeld": true,
-      "files": 144,
-      "filesExpected": 144,
+      "files": 146,
+      "filesExpected": 146,
       "siteFields": 13,
       "scrollWidth": 325,
       "overflow": true
@@ -2435,8 +2435,8 @@
     "page": "sw.js",
     "what": "the new worker neither carries the saved copy across nor syncs it, so a publish empties it",
     "rec": {
-     "before": 198,
-     "of": 198,
+     "before": 200,
+     "of": 200,
      "after": 0,
      "refreshed": false,
      "editor": {
@@ -2450,9 +2450,9 @@
     "page": "sw.js",
     "what": "the worker stores the editor like any other page, so a visit leaves it in the cache",
     "rec": {
-     "before": 198,
-     "of": 198,
-     "after": 198,
+     "before": 200,
+     "of": 200,
+     "after": 200,
      "refreshed": true,
      "editor": {
       "stored": true,
