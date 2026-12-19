@@ -4,7 +4,7 @@
   "meta": {
    "tool": "build/negatives.py",
    "date": "2026-12-19",
-   "commit": "919f59f",
+   "commit": "a0c4ce9",
    "code": "e500776fdf02",
    "code_files": [
     "build/build_site.py",
@@ -33,7 +33,7 @@
     ],
     "caught": true,
     "line": "check 41: canadian-dcf-cca.html: a filed input has lost its provenance record",
-    "seconds": 67.3
+    "seconds": 63.6
    },
    {
     "id": "41-lineage-wrong-value",
@@ -46,7 +46,7 @@
     ],
     "caught": true,
     "line": "check 41: canadian-dcf-cca.html: drawn value or source path disagrees with the recorded difference",
-    "seconds": 68.7
+    "seconds": 64.3
    },
    {
     "id": "41-lineage-unrecorded-edge",
@@ -58,7 +58,7 @@
     ],
     "caught": true,
     "line": "check 41: canadian-dcf-cca.html: a lineage edge does not reach the ancestor and output it names",
-    "seconds": 69.1
+    "seconds": 60.7
    },
    {
     "id": "41-lineage-unmeasured-fill",
@@ -70,7 +70,7 @@
     ],
     "caught": true,
     "line": "check 41: canadian-dcf-cca.html: the lineage omits a required visible, measured mark style",
-    "seconds": 63.8
+    "seconds": 69.1
    },
    {
     "id": "40-dossier-invented-citation",
@@ -383,7 +383,7 @@
     ],
     "caught": true,
     "line": "check 15: positive-vs-normative.html: numerals gained, not declared in the ledger: 12,344, 12,345",
-    "seconds": 67.5
+    "seconds": 67.4
    },
    {
     "id": "16-ledger-class-stale",
@@ -395,7 +395,7 @@
     ],
     "caught": true,
     "line": "check 16: content/ledger.json: flagged-in-hindsight is styling, the files say untouched; run build/ledger.py",
-    "seconds": 65.3
+    "seconds": 61.9
    },
    {
     "id": "17-built-from-empty",
@@ -1486,7 +1486,7 @@
     ],
     "caught": true,
     "line": "check 46: dollarama-desk.html: prints numerals a fresh render of the record does not (44.80); run build/desk.py",
-    "seconds": 70.5
+    "seconds": 64.3
    },
    {
     "id": "46-desk-engine-drift",
@@ -1498,7 +1498,7 @@
     ],
     "caught": true,
     "line": "check 46: dollarama-desk.html: the engine disagrees with the build on 1 of 507 figures, first parity.split.share_x2: engine 2901, build 2900",
-    "seconds": 69.5
+    "seconds": 64.4
    },
    {
     "id": "46-desk-stale-record",
@@ -1510,7 +1510,7 @@
     ],
     "caught": true,
     "line": "check 46: dollarama-desk.html: the embedded model is not the one content/valuation-output.json records; run build/desk.py",
-    "seconds": 71.0
+    "seconds": 63.0
    },
    {
     "id": "46-desk-bridge-unrecorded",
@@ -1522,7 +1522,7 @@
     ],
     "caught": true,
     "line": "check 46: dollarama-desk.html: derives the growth share on average, in half-cents as 2900 cents from the lattice, and build/valuation.py recorded 2902",
-    "seconds": 76.4
+    "seconds": 64.9
    },
    {
     "id": "46-desk-sibling-disagrees",
@@ -1535,7 +1535,7 @@
     ],
     "caught": true,
     "line": "check 46: dollarama-desk.html: prints $47.86, which canadian-dcf-cca.html does not; one of the two pages is stale",
-    "seconds": 62.2
+    "seconds": 66.5
    },
    {
     "id": "46-desk-workbook-gone",
@@ -1548,7 +1548,7 @@
     ],
     "caught": true,
     "line": "check 46: dollarama-desk.html: links dollarama-model.xlsx, which is missing or is not a workbook",
-    "seconds": 62.7
+    "seconds": 64.3
    },
    {
     "id": "47-sign-case-row-moved",
