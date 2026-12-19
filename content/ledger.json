@@ -9,9 +9,9 @@
  "summary": {
   "copy": 50,
   "styling": 6,
-  "untouched": 5,
+  "untouched": 9,
   "new": 8,
-  "pieces": 69
+  "pieces": 73
  },
  "pieces": {
   "flagged-in-hindsight": {
@@ -578,6 +578,22 @@
     "Table headers: in 1 tables whose header row opens with an empty cell, 3 row-label cells became th scope=\"row\" (tag only; the text is unchanged) so every data cell has a header; a rule keeps them looking as they did.",
     "Em dashes, this phase: 2 replaced by rule (commas 1, comma 1). The rule is build/emdash.py; a dash inside quotation marks was converted like any other, and no word moved."
    ],
+   "text_diff": [
+    "(new in this pass: no baseline text)"
+   ]
+  },
+  "afm321-baby-us-investing": {
+   "url": "afm321-baby-us-investing.html",
+   "title": "AFM 321 Data Assignment",
+   "class": "untouched",
+   "text_diff": [
+    "(new in this pass: no baseline text)"
+   ]
+  },
+  "afm321-retirement-plan": {
+   "url": "afm321-retirement-plan.html",
+   "title": "AFM 321 Assignment 4",
+   "class": "untouched",
    "text_diff": [
     "(new in this pass: no baseline text)"
    ]
@@ -2487,6 +2503,22 @@
     "Accepted as a content change with build/invariance.py --accept canadian-dcf-cca. Added one paragraph under the provenance footer linking dollarama-model.xlsx, a live-formula workbook of the same valuation written by build/dollarama_model.py from content/valuation-inputs.json and checked against content/valuation-output.json by build/check_dollarama_model.py. No figure on the page changed.",
     "Accepted as a content change with build/invariance.py --accept canadian-dcf-cca. Fact-check issue #60: the section 04 table now shows note 9's own closing net book value beside the Canadian share the model runs on, labelled as derived, with a note under the table on how it is derived (71,572 of cost and 34,649 of net book value removed, pro rata). The section 06 sentence no longer calls the carve out clean, and the 71,572 is summed from the output file instead of typed in. No computed result changed: 951,107, 558,395 and both readings are as before."
    ],
+   "text_diff": [
+    "(new in this pass: no baseline text)"
+   ]
+  },
+  "dollarama-desk": {
+   "url": "dollarama-desk.html",
+   "title": "The Dollarama desk",
+   "class": "untouched",
+   "text_diff": [
+    "(new in this pass: no baseline text)"
+   ]
+  },
+  "would-you-sign": {
+   "url": "would-you-sign.html",
+   "title": "Would you sign?",
+   "class": "untouched",
    "text_diff": [
     "(new in this pass: no baseline text)"
    ]
