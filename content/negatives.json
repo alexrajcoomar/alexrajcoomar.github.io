@@ -83,7 +83,7 @@
     ],
     "caught": true,
     "line": "check 40: afm241-cheat-sheet.html: afm241-cheat-sheet has an incorrect or duplicate dossier-cites",
-    "seconds": 79.0
+    "seconds": 79
    },
    {
     "id": "40-dossier-unmeasured-text",
@@ -636,7 +636,7 @@
     ],
     "caught": true,
     "line": "check 29: controls.html: index.html under E shows '#', the record says '?'",
-    "seconds": 86.0
+    "seconds": 86
    },
    {
     "id": "30-colour-unnamed",
@@ -770,7 +770,7 @@
     ],
     "caught": true,
     "line": "check 33: admin.html: is not a whole document; it must open with the doctype and close with </html>",
-    "seconds": 89.0
+    "seconds": 89
    },
    {
     "id": "34-mark-element-invented",
@@ -951,7 +951,7 @@
     ],
     "caught": true,
     "line": "check 36: site.css: --lamp-warm must be the whole background of its existing measured box",
-    "seconds": 93.0
+    "seconds": 93
    },
    {
     "id": "36-lamp-override-outside-the-palette",
@@ -1035,7 +1035,7 @@
     ],
     "caught": true,
     "line": "check 38: selected.html: prints '01 A hypothesis' at #s-01-the-hypothesis of canadian-dcf-cca.html, and the invariance record holds no such heading there",
-    "seconds": 93.0
+    "seconds": 93
    },
    {
     "id": "38-document-that-is-not-linked",
@@ -1193,7 +1193,7 @@
     ],
     "caught": true,
     "line": "check 13: content/pieces.json: canadian-dcf-cca.demo quotes 5.5, which canadian-dcf-cca.html states only away from it: no 5.5 per cent in the piece sits beside a word the field uses",
-    "seconds": 91.0
+    "seconds": 91
    },
    {
     "id": "13-callout-quotes-a-number-the-piece-does-not-state",
@@ -1301,7 +1301,7 @@
     ],
     "caught": true,
     "line": "check 42: about.html: tab 1 lands on #sec-the-short-version, and the head it stands for is #sec-the-short-version-h",
-    "seconds": 93.0
+    "seconds": 93
    },
    {
     "id": "42-thumb-index-on-a-short-page",
@@ -1313,7 +1313,7 @@
     ],
     "caught": true,
     "line": "check 42: coursework.html: carries a thumb index over 2 section heads; an index needs 3",
-    "seconds": 107.0
+    "seconds": 107
    },
    {
     "id": "42-thumb-index-on-an-instrument",
@@ -1373,7 +1373,7 @@
     ],
     "caught": true,
     "line": "check 44: selected.html: the all brief writes to leesharamrajcoomar+brief@gmail.com, and resume.html shows leesharamrajcoomar@gmail.com",
-    "seconds": 94.0
+    "seconds": 94
    },
    {
     "id": "44-matrix-key-names-the-wrong-column",
@@ -1385,7 +1385,7 @@
     ],
     "caught": true,
     "line": "check 44: selected.html: the key under the matrix names 7 columns, and the matrix heads 7; a number or a name disagrees",
-    "seconds": 100.0
+    "seconds": 100
    },
    {
     "id": "44-review-order-names-an-unplaced-piece",
@@ -1422,7 +1422,7 @@
     ],
     "caught": true,
     "line": "check 54: resume.html: missing Alex-Rajcoomar-Resume.pdf",
-    "seconds": 93.0
+    "seconds": 93
    },
    {
     "id": "54-resume-pdf-stale",
@@ -1499,7 +1499,7 @@
     ],
     "caught": true,
     "line": "check 46: dollarama-desk.html: the engine disagrees with the build on 1 of 507 figures, first parity.split.share_x2: engine 2901, build 2900",
-    "seconds": 101.0
+    "seconds": 101
    },
    {
     "id": "46-desk-stale-record",
@@ -1787,8 +1787,8 @@
   "meta": {
    "tool": "build/audit.js --falsify",
    "date": "2026-12-19",
-   "commit": "8706aa7",
-   "code": "5da09c8b6af1"
+   "commit": "7459cb8",
+   "code": "62f1d4aa1d4a"
   },
   "cases": [
    {
@@ -1878,8 +1878,8 @@
        "rows": 7,
        "aimed": 7,
        "faced": 7,
-       "framesSettle": 2058,
-       "framesAfter": 2949,
+       "framesSettle": 2060,
+       "framesAfter": 2940,
        "framesAtTop": 780
       },
       "phone": {
@@ -2060,7 +2060,7 @@
      "inspect": {
       "layers": 2,
       "rest": 0,
-      "hover": 0.666676,
+      "hover": 0.666568,
       "focus": 1,
       "ms": 900,
       "moved": 0,
