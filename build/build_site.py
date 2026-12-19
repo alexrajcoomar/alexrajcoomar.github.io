@@ -8902,6 +8902,30 @@ def check_site():
             continue
         t48["held"] += 1
 
+    # 49. the Audit lens case. Every amount on would-you-pass.html is the
+    # arithmetic of the fictional journal content/journal-case.json seeds:
+    # the module that writes the page generates the entries, draws the
+    # sample and renders its region again here, and the page must be that
+    # region byte for byte. A figure edited on the page, an outcome shown
+    # before the reader marks, or a content edit without the page being
+    # rewritten, is refused; so is content under which the sample no longer
+    # finds the one entry in the wrong account.
+    import journal_case
+    t49 = T["journalcase"] = {"entries": 0, "picked": 0, "exceptions": 0, "outcomes": 0, "wrong": 0}
+    file49 = journal_case.PAGE
+    look("49", file49)
+    try:
+        f49 = journal_case.facts()
+        t49["entries"], t49["picked"] = f49["N"], len(f49["sample"])
+        t49["exceptions"] = sum(1 for r49 in f49["sample"] if r49["booked"] != r49["belongs"])
+        t49["outcomes"] = len(journal_case._outcomes(f49))
+        why49 = journal_case.stale()
+    except SystemExit as e49:
+        why49 = str(e49)
+    if why49:
+        t49["wrong"] += 1
+        problems.append(_p("49", file49 + ": " + why49))
+
     # 33. the editor. admin.html is hand-maintained and the build never
     # writes it. Held here: the file is byte-identical to the bytes this run
     # started from; it is a whole document (the doctype at one end, </html> at
@@ -9447,6 +9471,13 @@ def _typed_numerals(extra_known=None):
         # the statement rows are numbered by position, which is a count of
         # the list, not a quantity; the number is cut out before the scan
         raw = re.sub(r'<span class="num tnum">\d+</span>', " ", raw)
+        # a check's number on the controls page names the check; it is an
+        # identifier, not a quantity, and is cut out the same way: the
+        # register's "check N" cells, the instrument's row heads and its
+        # column heads. Nothing else in those cells is exempt.
+        raw = re.sub(r'(<td class="rg-by">)checks? [0-9a-z, ]+(</td>)', r"\1\2", raw)
+        raw = re.sub(r'(<th scope="row" class="ip">)check [0-9a-z]+(</th>)', r"\1\2", raw)
+        raw = re.sub(r'(<th scope="col" class="ic[^"]*"><span>)[0-9a-z]+(</span>)', r"\1\2", raw)
         text = html.unescape(re.sub(r"<[^>]+>", " ", raw))
         for m in _NUM.findall(text) + _SMALL.findall(text):
             checked += 1

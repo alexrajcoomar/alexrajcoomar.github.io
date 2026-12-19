@@ -925,46 +925,6 @@
    "inputs": "d9c55482bb48",
    "measured": "2026-12-19"
   },
-  "afm321-baby-us-investing.html": {
-   "ext": {
-    "requests": 1,
-    "external": 0
-   },
-   "idle": {
-    "frames": 0
-   },
-   "errors": 0,
-   "chrome": {
-    "a": 1907,
-    "b": 1907
-   },
-   "fit": {
-    "scrollWidth": 320,
-    "overflow": false
-   },
-   "inputs": "aa29d51f41ca",
-   "measured": "2026-12-19"
-  },
-  "afm321-retirement-plan.html": {
-   "ext": {
-    "requests": 1,
-    "external": 0
-   },
-   "idle": {
-    "frames": 0
-   },
-   "errors": 0,
-   "chrome": {
-    "a": 2056,
-    "b": 2056
-   },
-   "fit": {
-    "scrollWidth": 320,
-    "overflow": false
-   },
-   "inputs": "5007c5c71724",
-   "measured": "2026-12-19"
-  },
   "atlas.html": {
    "ext": {
     "requests": 6,
@@ -1418,26 +1378,6 @@
     "overflow": false
    },
    "inputs": "6b8dd1525fe1",
-   "measured": "2026-12-18"
-  },
-  "dollarama-desk.html": {
-   "ext": {
-    "requests": 4,
-    "external": 0
-   },
-   "idle": {
-    "frames": 0
-   },
-   "errors": 0,
-   "chrome": {
-    "a": 758,
-    "b": 758
-   },
-   "fit": {
-    "scrollWidth": 320,
-    "overflow": false
-   },
-   "inputs": "ec5982e71077",
    "measured": "2026-12-18"
   },
   "econ102-exam-trainer.html": {
@@ -2544,7 +2484,7 @@
    "inputs": "f981e5044473",
    "measured": "2026-12-18"
   },
-  "would-you-sign.html": {
+  "would-you-pass.html": {
    "ext": {
     "requests": 2,
     "external": 0
@@ -2554,14 +2494,14 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 337,
-    "b": 337
+    "a": 564,
+    "b": 564
    },
    "fit": {
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "a4558e35abf3",
+   "inputs": "62c744a45457",
    "measured": "2026-12-18"
   },
   "zakaria-putin-audited.html": {
@@ -2583,6 +2523,86 @@
    },
    "inputs": "f7bfe28d1748",
    "measured": "2026-12-18"
+  },
+  "would-you-sign.html": {
+   "ext": {
+    "requests": 2,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 337,
+    "b": 337
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "a4558e35abf3",
+   "measured": "2026-12-18"
+  },
+  "dollarama-desk.html": {
+   "ext": {
+    "requests": 4,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 758,
+    "b": 758
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "ec5982e71077",
+   "measured": "2026-12-18"
+  },
+  "afm321-baby-us-investing.html": {
+   "ext": {
+    "requests": 1,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 1907,
+    "b": 1907
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "aa29d51f41ca",
+   "measured": "2026-12-19"
+  },
+  "afm321-retirement-plan.html": {
+   "ext": {
+    "requests": 1,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 2056,
+    "b": 2056
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "5007c5c71724",
+   "measured": "2026-12-19"
   }
  },
  "offline": {
