@@ -251,6 +251,21 @@ async function measurePage(browser, base, name, shell) {
     const frames = await page.evaluate(async () => { window.__rafReset(); await new Promise(r => setTimeout(r, 1000)); return window.__pageRaf(); }).catch(() => -1);
     rec.ext = { requests, external };
     rec.idle = { frames };
+    if (name === 'index.html') {
+      // each role chosen in turn: the sphere turns to the role once and then
+      // must request nothing in the second after it has settled
+      const roles = await page.$$eval('#lens input[name="lens"]', xs => xs.map(x => x.value).filter(v => v !== 'all')).catch(() => []);
+      if (roles.length) {
+        rec.idle.lenses = {};
+        for (const v of roles) {
+          await page.evaluate(id => { const r = document.querySelector('#lens input[value="' + id + '"]'); if (r) r.click(); }, v);
+          await page.waitForTimeout(900);
+          rec.idle.lenses[v] = await page.evaluate(async () => { window.__rafReset(); await new Promise(r => setTimeout(r, 1000)); return window.__pageRaf(); }).catch(() => 99);
+        }
+        await page.evaluate(() => { const r = document.querySelector('#lens input[value="all"]'); if (r) r.click(); });
+        await page.waitForTimeout(900);
+      }
+    }
     rec.errors = errors;
     // does the word count leave the chrome out: the count by the measurement's
     // own rule, against the count with every element the build injects removed
@@ -370,6 +385,52 @@ async function measurePage(browser, base, name, shell) {
       rec.corona[shape.key] = { rows: rows.length, matched: corMatched, atTop: corTop };
       await ctx.close();
     }
+    // the lens and its beacons: every role chosen at every width from a phone
+    // to a wide screen. From 64rem up each beacon of the chosen role must be
+    // placed, clear of every other, inside the sphere's box, and below 64rem
+    // none may show; the page may not scroll sideways; and once the turn has
+    // settled no frame may follow.
+    const LENS_WIDTHS = [320, 360, 390, 768, 1024, 1280, 1440, 1920];
+    const lens = { roles: 0, widths: LENS_WIDTHS, expected: 0, placed: 0, overlap: 0, outside: 0, wider: 0, framesAfter: 0 };
+    for (const w of LENS_WIDTHS) {
+      const touch = w < 768;
+      const ctx = await browser.newContext({ viewport: { width: w, height: touch ? 844 : 900 }, hasTouch: touch, isMobile: touch, deviceScaleFactor: 1 });
+      const page = await ctx.newPage();
+      await page.addInitScript(RAF_COUNTER);
+      try { await page.goto(base + '/' + name, { waitUntil: 'networkidle', timeout: 60000 }); } catch (e) { /* measured anyway */ }
+      await page.waitForTimeout(400);
+      const roles = await page.$$eval('#lens input[name="lens"]', xs => xs.map(x => x.value).filter(v => v !== 'all')).catch(() => []);
+      lens.roles = Math.max(lens.roles, roles.length);
+      for (const v of roles) {
+        await page.evaluate(id => { const r = document.querySelector('#lens input[value="' + id + '"]'); if (r) r.click(); }, v);
+        await page.waitForTimeout(900);
+        const r = await page.evaluate(id => {
+          const set = document.querySelector('.bcn-set[data-lens="' + id + '"]');
+          const host = document.getElementById('atlasmini');
+          // the beacons stand only where the sphere stands beside the text,
+          // at 64rem and wider; below it none may show
+          const wide = matchMedia('(min-width:64rem)').matches;
+          const out = { expected: set && wide ? set.querySelectorAll('a.bcn').length : 0, placed: 0, overlap: 0, outside: 0 };
+          if (!set || !host) return out;
+          const hb = host.getBoundingClientRect();
+          const boxes = [...set.querySelectorAll('a.bcn')].filter(a => !a.hidden && getComputedStyle(a).display !== 'none' && !set.hidden)
+            .map(a => a.getBoundingClientRect()).filter(b => b.width > 0 && b.height > 0);
+          out.placed = boxes.length;
+          for (const b of boxes) if (b.left < hb.left - 1 || b.top < hb.top - 1 || b.right > hb.right + 1 || b.bottom > hb.bottom + 1) out.outside++;
+          for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
+            const a = boxes[i], b = boxes[j];
+            if (a.right > b.left + 0.5 && a.left < b.right - 0.5 && a.bottom > b.top + 0.5 && a.top < b.bottom - 0.5) out.overlap++;
+          }
+          return out;
+        }, v).catch(() => ({ expected: 1, placed: 0, overlap: 0, outside: 0 }));
+        lens.expected += r.expected; lens.placed += r.placed; lens.overlap += r.overlap; lens.outside += r.outside;
+        lens.framesAfter += await page.evaluate(async () => { window.__rafReset(); await new Promise(r => setTimeout(r, 1000)); return window.__pageRaf(); }).catch(() => 99);
+      }
+      const sw = await page.evaluate(() => document.documentElement.scrollWidth).catch(() => 0);
+      if (sw > w) lens.wider++;
+      await ctx.close();
+    }
+    rec.lens = lens;
   }
   if (name === 'index.html' || name === 'research.html') {
     // the lifted figures: at three desktop viewports, every figure frame on
@@ -749,6 +810,12 @@ const FALSIFICATIONS = [
     apply: h => h.replace('</head>', '<style>.stmt-list .spec{margin-inline:40px!important}</style></head>') },
   { key: 'descent', page: 'index.html', what: "the sphere's document payload names the wrong document for the first two featured rows",
     apply: h => h.replace('"u":"flagged-in-hindsight.html"', '"u":"__swap__"').replace('"u":"crucible-cockpit.html"', '"u":"flagged-in-hindsight.html"').replace('"u":"__swap__"', '"u":"crucible-cockpit.html"') },
+  { key: 'lens', page: 'index.html', what: 'a stylesheet stacks every beacon at the corner of the sphere\'s box, one over another',
+    apply: h => h.replace('</head>', '<style>.bcn{transform:none!important}</style></head>') },
+  { key: 'lens', page: 'index.html', what: 'choosing a role starts a loop that keeps requesting frames after the turn',
+    apply: h => h.replace('</body>', '<script>document.addEventListener("lenschange",function(){if(window.__spin)return;window.__spin=1;(function f(){requestAnimationFrame(f)})()})</script></body>') },
+  { key: 'idle', page: 'index.html', what: 'choosing a role starts a loop that keeps requesting frames while the reader is idle',
+    apply: h => h.replace('</body>', '<script>document.addEventListener("lenschange",function(){if(window.__spin)return;window.__spin=1;(function f(){requestAnimationFrame(f)})()})</script></body>') },
   { key: 'inspect', page: 'about.html', what: 'the construction layer is drawn at rest, so the mark has one state and not two',
     apply: h => h.replace('</head>', '<style>.mk-ins{opacity:1!important}</style></head>') },
   { key: 'inspect', page: 'about.html', what: 'the transition runs past the 260ms cap and keeps running for a reader who asked for no motion',

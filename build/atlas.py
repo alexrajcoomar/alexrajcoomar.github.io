@@ -211,9 +211,9 @@ def harvest(out_dir, pieces):
 # formula of the counts, so check 28 recomputes the whole sphere and refuses
 # one that disagrees.
 ZONE_ORDER = ("author", "independent", "course", "personal")
-# The author is the register's last entry, and an origin of his own: one
+# The author is the register's last entry, and an origin of its own: one
 # section, one zone of latitude with the area of its share, a cap at the north
-# pole above his own independent work (the zones run north to south, and a
+# pole above Alex's own independent work (the zones run north to south, and a
 # one-section zone can only be a cap at a pole: a band that thin holds no
 # disc), one disc at the floor, one mark at the centre of its spiral. Set by the build from content/pieces.json; nothing
 # here is typed. A copy of the tree that leaves this None has no author on the
@@ -496,7 +496,7 @@ def build(out_dir, pieces):
     sections, wrote = harvest(out_dir, pieces)
     if AUTHOR:
         # the author's anchor: a section of the about page, the heading that
-        # names him, owned by a document of one section with its own origin
+        # names Alex, owned by a document of one section with its own origin
         sections.append({"t": AUTHOR["t"], "url": AUTHOR["url"], "id": AUTHOR["id"],
                          "slug": "author", "lvl": 1, "w": 0})
         pieces = list(pieces) + [{"slug": "author", "surface": "author", "t": AUTHOR["t"],

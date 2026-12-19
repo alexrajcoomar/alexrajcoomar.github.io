@@ -1119,7 +1119,21 @@
   "less_pillar_two_top_up": 27229,
   "disclosed_current_tax_on_the_canadian_base": 436354,
   "difference": -25671,
-  "difference_percent": -5.8831
+  "difference_percent": -5.8831,
+  "alternatives": {
+   "what": "The same test from an opening tax base of nil, and from an opening tax base equal to net book value.",
+   "nil_difference_percent": -1.3529,
+   "book_value_difference_percent": -9.6389
+  }
+ },
+ "beta_correction": {
+  "what": "The expansion reading at the beta an earlier draft asserted, every other input as published.",
+  "asserted_beta": 0.75,
+  "wacc_at_asserted_beta": 7.2663,
+  "expansion_value_per_share_at_asserted_beta": 109.6,
+  "expansion_value_per_share": 186.02,
+  "moved_per_share": 76.42,
+  "share_price": 183.5
  },
  "reverse": [
   {
