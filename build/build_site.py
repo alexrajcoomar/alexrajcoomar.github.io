@@ -937,6 +937,9 @@ def cap_block(i, cap_id, title, prose):
 def _res_dates(e):
     f, t = (e.get("from") or "").strip(), (e.get("to") or "").strip()
     if f and t:
+        start, end = _res_month(f), _res_month(t)
+        if e.get("employer") and start and end and start.year == end.year:
+            return f"{start:%B} to {end:%B %Y}"
         return "%s to %s" % (f, t)
     if f:
         return "%s to present" % f
@@ -1078,18 +1081,123 @@ def preview_hire():
     return " ".join(x + "." for x in ((sub if COOP_TERM else ""), proof) if x)
 
 
-def page_resume(summary=None):
-    """A resume native to this site: the identity and the availability it
-    already records, the education and employment declared in
-    content/resume.json, and then the part no other resume can carry, which is
-    the corpus itself, measured. Everything countable on this page is counted
-    by the build that writes it. It prints to one document, and that is the
-    PDF: nothing here is a second file that could disagree with the page."""
-    aff = S.get("affiliation") or []
-    # the register's own tallies, which exist only after the checks have run;
-    # this page is written inside the same fixpoint the colophon is, so the
-    # numbers it prints are the numbers that page prints
-    reg = summary or {}
+RESUME_PDF = "Alex-Rajcoomar-Resume.pdf"
+
+
+def resume_download():
+    return (f'<a class="resume-download" href="{RESUME_PDF}" download>'
+            '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" '
+            'stroke-width="1.6" aria-hidden="true"><path d="M9 1v11m-5-5 5 5 5-5M2 12v4h14v-4"/></svg>'
+            'Download resume (PDF)</a>')
+
+
+def resume_links(e):
+    """Keep the four longest by default. For each role, promote its own
+    evidence in declaration order, including pieces below the cutoff."""
+    items = sorted(e["items"], key=lambda p: -p["words"])
+
+    def links(order):
+        return ", ".join('<a href="%s">%s</a>' % (esc(p["url"]), esc(p["t"])) for p in order[:4])
+
+    default = links(items)
+    variants = []
+    for role in LENSES:
+        rank = {slug: i for i, slug in enumerate(role["pieces"])}
+        variant = links(sorted(items, key=lambda p: rank.get(p["slug"], len(rank))))
+        if variant != default:
+            variants.append(f'<template data-role="{esc(role["id"])}">{variant}</template>')
+    return '<span class="resume-links">' + default + "".join(variants) + '</span>'
+
+
+def resume_pdf_source():
+    """Only the shared resume entries go on paper. The register and other
+    page furniture cannot invalidate a PDF whose contents did not change."""
+    import base64
+    font = open(os.path.join(ROOT, "InterVariable-sub.woff2"), "rb").read()
+    css = open(os.path.join(ROOT, "site.css"), encoding="utf-8").read()
+    style = css.split("/* Resume PDF */", 1)[1].split("/* End resume PDF */", 1)[0]
+    sections = "".join(f'<section><h2>{title}</h2>{rows}</section>'
+                       for title, rows in zip(("Education", "Experience", "Projects", "Skills", "Service"),
+                                              resume_entries()) if rows)
+    return f"""<!doctype html><html lang="en"><meta charset="utf-8">
+<title>{esc(SHORT)} | Resume</title>
+<style>@font-face{{font-family:InterVar;font-weight:100 900;src:url(data:font/woff2;base64,{base64.b64encode(font).decode()})}}
+{style}</style>
+<body class="resume-pdf"><h1>{esc(NAME)}</h1>
+<p><a href="mailto:{esc(EMAIL)}">{esc(EMAIL)}</a> · <a href="{esc(SITE_URL)}">{esc(HOST)}</a></p>
+<p>Available for co-op, {esc(COOP_TERM)}</p>{sections}</body></html>"""
+
+
+def resume_stamp(source):
+    return b"% resume-inputs-sha256 " + hashlib.sha256(source.encode()).hexdigest().encode()
+
+
+def write_resume_pdf():
+    """CI before the site checks. Preserve the original bytes (including
+    Chromium's timestamp) across runs with identical print inputs."""
+    source = resume_pdf_source()
+    path = os.path.join(OUT, RESUME_PDF)
+    stamp = resume_stamp(source)
+    if os.path.exists(path) and stamp in open(path, "rb").read():
+        return
+    script = """
+    const {chromium} = require(process.env.PW_MODULE || 'playwright');
+    (async () => {
+      const browser = await chromium.launch({executablePath:process.env.PW_CHROMIUM});
+      try {
+        const page = await browser.newPage();
+        await page.route('**/*', route => route.abort());
+        await page.setContent(require('fs').readFileSync(0, 'utf8'));
+        await page.evaluate(async () => {
+          await document.fonts.ready;
+          if (!(await document.fonts.load('10pt InterVar')).length) throw Error('Missing resume font');
+        });
+        process.stdout.write(await page.pdf({format:'Letter', tagged:true}));
+      } finally { await browser.close(); }
+    })().catch(error => { console.error(error); process.exitCode = 1; });
+    """
+    pdf = subprocess.check_output(["node", "-e", script], input=source.encode(), cwd=ROOT)
+    # Insert a PDF comment after the trailer, preserving all object offsets
+    # and the required final startxref / offset / EOF sequence.
+    body, marker, tail = pdf.rpartition(b"startxref")
+    if not marker:
+        raise ValueError("Chromium produced an incomplete PDF")
+    with open(path, "wb") as out:
+        out.write(body + stamp + b"\n" + marker + tail)
+
+
+def check_resume_pdf():
+    """Check the actual text as well as provenance. A digest alone cannot
+    catch a broken print rule that hides a job or clips a date."""
+    path = os.path.join(OUT, RESUME_PDF)
+    if not os.path.isfile(path):
+        return "missing " + RESUME_PDF
+    if resume_stamp(resume_pdf_source()) not in open(path, "rb").read():
+        return "stale resume PDF inputs"
+    page = open(os.path.join(OUT, "resume.html"), encoding="utf-8").read()
+    if re.search(r"\bdays? from this build\b", page):
+        return "the resume carries a countdown"
+    if resume_download() not in page:
+        return "missing PDF download"
+    result = subprocess.run(["pdftotext", "-enc", "UTF-8", path, "-"], capture_output=True)
+    text = result.stdout.decode()
+    if result.returncode or not 1 <= text.count("\f") <= 2:
+        return "expected a readable one or two page resume PDF"
+    fields = [NAME, EMAIL, HOST, COOP_TERM]
+    for entry in RESUME_D.get("experience", []):
+        fields.extend([entry["employer"], _res_dates(entry)])
+    for entry in RESUME_D.get("education", []):
+        fields.extend([entry["credential"], _res_dates(entry)])
+    for copy, raw in (("PDF", text), ("page", _readable_text(page))):
+        flat = " ".join(raw.split())
+        for field in fields:
+            if field not in flat:
+                return f"{copy} omits {field}"
+    return ""
+
+
+def resume_entries():
+    """The same education, work, project, skills and service rows in both formats."""
     ed = "".join(
         '<div class="rrow"><p class="rwhen">%s</p><div class="rwhat"><h3>%s</h3>'
         '<p class="rwhere">%s</p>%s%s%s%s</div></div>'
@@ -1123,16 +1231,22 @@ def page_resume(summary=None):
         '<div class="rrow"><p class="rwhen">%s</p><div class="rwhat"><p class="rlist">%s</p></div></div>'
         % (esc(g.get("group") or ""), esc(", ".join(g.get("items") or [])))
         for g in (RESUME_D.get("skills") or []) if (g.get("items") or []))
+    return ed, ex, pj, sk, sv
+
+
+def page_resume(summary=None):
+    aff = S.get("affiliation") or []
+    reg = summary or {}
+    ed, ex, pj, sk, sv = resume_entries()
     evid = "".join(
         '<div class="rrow"><p class="rwhen">%s</p><div class="rwhat">'
         '<p class="rlist">%s</p></div><p class="rmeasure">'
         '<span>%s</span><span>%s</span><span>%s</span><span>%s</span>%s</p></div>'
         % (esc(title),
-           ", ".join('<a href="%s">%s</a>' % (esc(q["url"]), esc(q["t"]))
-                     for q in sorted(e["items"], key=lambda x: -x["words"])[:4])
+           resume_links(e)
            + (", and %d more on <a href=\"about.html\">about</a>" % (e["n"] - 4) if e["n"] > 4 else ""),
            cn(e["n"], "piece"), cn(e["words"], "word"), cn(e["figures"], "figure"), cn(e["tables"], "table"),
-           ("<span>%d %s</span>" % (e["tools"], "tool" if e["tools"] == 1 else "tools")) if e["tools"] else "")
+           ("<span>%s</span>" % cn(e["tools"], "tool")) if e["tools"] else "")
         for title, e in resume_evidence())
     feats = featured_pieces()
     sel = "".join(
@@ -1143,9 +1257,6 @@ def page_resume(summary=None):
            cn(p["words"], "word"), cn(p["figures"], "figure"), cn(p["tables"], "table"))
         for p in feats)
     proof = proof_callout()
-    w = coop_window()
-    avail = esc(COOP_TERM) + ((", %s days from this build" % format(w["days"], ",")) if w and w["days"] > 0 else "")
-
     def sect(title, body, count=""):
         return ('<section class="band shell rsec">\n'
                 '  <div class="sechead"><h2>%s</h2>%s</div>\n%s\n</section>'
@@ -1188,17 +1299,26 @@ def page_resume(summary=None):
   <p class="eyebrow accent">Resume</p>
   <h1 class="h1">{esc(NAME)}</h1>
   <p class="lede">{esc(", ".join(x for x in ("Accounting and Financial Management, Analytics stream", aff[0] if aff else "") if x))}.
-  Standing {esc(STANDING)}. Available for co-op {avail}.</p>
+  Standing {esc(STANDING)}. Available for co-op, {esc(COOP_TERM)}.</p>
+  {resume_download()}
   <p class="rcontact"><a href="mailto:{esc(EMAIL)}">{esc(EMAIL)}</a> <a href="{SITE_URL}">{esc(HOST)}</a>
   {" ".join(profile_links(resume=False))}</p>
-  <p class="rprint">Every number below is counted by the build that wrote this page. For a PDF, print this page:
-  it is laid out for paper and carries no navigation there.</p>
 {proof}
   </div>
 {resume_timeline_block()}
   </div>
 </div>
 {chr(10).join(blocks)}
+<script>
+(function () {{
+  const lens = new URLSearchParams(location.search).get("lens");
+  if (!lens) return;
+  for (const row of document.querySelectorAll(".resume-links")) {{
+    const match = Array.from(row.querySelectorAll("template")).find(t => t.dataset.role === lens);
+    if (match) row.replaceChildren(match.content);
+  }}
+}})();
+</script>
 """
     return head(f"Resume · {SHORT}",
                 f"Resume of {NAME}: Accounting and Financial Management, Analytics stream at Waterloo, with the "
@@ -2371,18 +2491,14 @@ def start_here():
 
 def now_line():
     """Where the author is, from values the site already records: the standing
-    in content/pieces.json, the co-op term counted from this build's date, and
+    in content/pieces.json, the co-op term, and
     the day the corpus was last measured. The optional sentence renders only
     when it has been written, so nothing here can read as a placeholder."""
     bits = []
     if STANDING:
         bits.append("<div><b>Term</b><span>%s, %s</span></div>"
                     % (esc(STANDING), esc(TODAY.strftime("%B %Y"))))
-    w = coop_window()
-    if w:
-        bits.append("<div><b>Next co-op</b><span>%s, %s day%s from this build</span></div>"
-                    % (esc(COOP_TERM), format(w["days"], ","), "" if w["days"] == 1 else "s"))
-    elif COOP_TERM:
+    if COOP_TERM:
         bits.append("<div><b>Next co-op</b><span>%s</span></div>" % esc(COOP_TERM))
     bits.append('<div><b>Last measured</b><span>%s, %s pieces and %s words, by the build that '
                 'wrote this page</span></div>'
@@ -4962,7 +5078,7 @@ ATLAS_BODY = r"""<section class="band atlas-band" id="atlas">
             <li class="akey-wide"><i class="ak ak-lnk"></i><span class="dossier-term">Citation chords</span><span class="dossier-detail">Point at any mark and chords join its document to the documents its text links, or that link it; each chord's tick sits nearer the linked one</span></li>
             <li class="akey-wide"><i class="ak ak-dsc"></i><span class="dossier-term">Document discs</span><span class="dossier-detail">A document's disc, a hairline: two thirds of its share of the sphere, settled clear of every other disc; the document under the pointer, or faced by the home sphere, has its disc drawn in the chord colour</span></li>
             <li class="akey-wide"><i class="ak ak-zon"></i><span class="dossier-term">Origin zones</span><span class="dossier-detail">The two parallels that bound the origins' zones: independent work north of the first, coursework between them, personal interest south of the second</span></li>
-            <li class="akey-wide"><i class="ak ak-aut"></i><span class="dossier-term">Author datum</span><span class="dossier-detail">The author, one anchor at the north pole, above Alex&#8217;s own independent work: an origin of its own, its zone, disc and position by the rule every document follows; its card is the recorded standing, the recorded co-op term counted from this build's date, and the featured pieces' subtotal</span></li>
+            <li class="akey-wide"><i class="ak ak-aut"></i><span class="dossier-term">Author datum</span><span class="dossier-detail">The author, one anchor at the north pole, above Alex&#8217;s own independent work: an origin of its own, its zone, disc and position by the rule every document follows; its card is the recorded standing, the recorded co-op term, and the featured pieces' subtotal</span></li>
             <li class="akey-wide"><i class="ak ak-lns"></i><span class="dossier-term">Lens</span><span class="dossier-detail">On the home sphere only: when the reader chooses a role above it, that role&#8217;s documents are lit and every other mark dims; Everything lights them all</span></li>
             <li class="akey-wide"><i class="ak ak-cor"></i><span class="dossier-term">Recorded origin light</span><span class="dossier-detail">The light behind the home sphere takes the hue of the faced document's recorded origin: indigo over slate for independent work, cobalt for coursework, bronze over slate for personal interest; parchment, ivory and bone on paper</span></li>
             <li class="akey-wide"><i class="ak ak-lgt"></i><span class="dossier-term">The light</span><span class="dossier-detail">The reader's own: point, tap or use the arrow keys and a light falls on the sphere. Its hard rim is the lit document's disc; its full pool is one median document's disc and it fades out by the largest's; the marks outside it recede. It draws the chords of the lit document and names their far ends when it has three links or fewer, on a screen wider than a phone's</span></li>
@@ -5035,9 +5151,7 @@ SURF_NAME = {"independent": "Independent", "course": "Coursework",
 
 
 def coop_window():
-    """The recorded co-op term ("January to April 2027") as dates, and the
-    days from this build's date to its first day. None when the term is not
-    recorded in that form, and then nothing about it is printed."""
+    """Return the recorded co-op term's dates for the resume timeline."""
     m = re.match(r"^\s*([A-Z][a-z]+)\s+to\s+([A-Z][a-z]+)\s+(\d{4})\s*$", COOP_TERM or "")
     if not m:
         return None
@@ -5048,7 +5162,7 @@ def coop_window():
     y = int(m.group(3)); a = months.index(m.group(1)) + 1; b = months.index(m.group(2)) + 1
     start = datetime.date(y, a, 1)
     end = (datetime.date(y + (b // 12), (b % 12) + 1, 1) - datetime.timedelta(days=1))
-    return {"start": start, "end": end, "days": (start - TODAY).days}
+    return {"start": start, "end": end}
 
 
 _RES_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
@@ -5070,14 +5184,8 @@ def _month_end(d):
 
 
 def resume_timeline():
-    """The degree, the terms already worked, and the window that is open,
-    on one dated axis. The lede already carries the number a co-op recruiter
-    reads first and sets it as the last clause of a sentence; this puts it on
-    a scale. Every date is declared in content/resume.json or in the site
-    record, and the countdown is the same one the lede prints, worked out
-    from this build's date. Drawn in ink alone: a block that is filled has
-    been worked and a block that is outlined is open, so the reading does not
-    depend on colour. Static, with no listener and no script."""
+    """Draw declared terms on the degree axis. Filled blocks are worked
+    terms and the outlined block is the advertised term."""
     eds = [e for e in (RESUME_D.get("education") or []) if _res_month(e.get("from"))]
     if not eds:
         return ""
@@ -5119,15 +5227,9 @@ def resume_timeline():
     if win and start <= win["start"] <= end:
         xa, xb = at(win["start"]), at(win["end"])
         parts.append(f'<rect class="rt-open" x="{xa:.1f}" y="34" width="{max(3.0, xb - xa):.1f}" height="12"/>')
-    # where this build stands on the axis
-    if start <= TODAY <= end:
-        x = at(TODAY)
-        parts.append(f'<line class="rt-now" x1="{x:.1f}" y1="24" x2="{x:.1f}" y2="46"/>'
-                     f'<path class="rt-nowh" d="M{x - 3:.1f} 24 L{x + 3:.1f} 24 L{x:.1f} 29 Z"/>')
     label = (f"Degree from {start.strftime('%B %Y')} to {end.strftime('%B %Y')}. "
              f"{worked} co-op term{'' if worked == 1 else 's'} already worked. "
-             + (f"The {esc(COOP_TERM)} window is open, {win['days']} days from this build."
-                if win and win["days"] > 0 else ""))
+             + (f"Available for co-op, {COOP_TERM}." if win else ""))
     return (f'<svg class="rtl" viewBox="0 0 272 70" role="img" aria-label="{esc(label)}">'
             + "".join(parts) + "</svg>")
 
@@ -5140,8 +5242,7 @@ def resume_timeline_block():
     worked = sum(1 for e in (RESUME_D.get("experience") or [])
                  if _res_month(e.get("from")) and _res_month(e.get("to")))
     open_line = (f'<li class="rt-k-open"><span class="rt-s" aria-hidden="true"></span>'
-                 f'{esc(COOP_TERM)} <b>{format(win["days"], ",")} days</b></li>'
-                 if win and win["days"] > 0 else "")
+                 f'{esc(COOP_TERM)}</li>' if win else "")
     eds = [e for e in (RESUME_D.get("education") or []) if _res_month(e.get("from"))]
     a = min(_res_month(e["from"]) for e in eds)
     b = _month_end(max(_res_month(e["to"]) for e in eds if _res_month(e.get("to"))))
@@ -5166,21 +5267,15 @@ def featured_subtotal():
 
 def author_card():
     """The author's card, one line, from the recorded standing, the recorded
-    co-op term counted from this build's date, and the featured subtotal.
+    co-op term, and the featured subtotal.
     check 32 recomputes each figure on its own and holds both pages to it."""
     bits = []
     if STANDING:
         bits.append(f"{STANDING}, Accounting and Financial Management, Analytics stream")
     else:
         bits.append("Accounting and Financial Management, Analytics stream")
-    w = coop_window()
-    if w:
-        if w["days"] > 0:
-            bits.append(f"co-op term {COOP_TERM}, {w['days']:,} days from this build ({TODAY.isoformat()})")
-        elif w["end"] >= TODAY:
-            bits.append(f"co-op term {COOP_TERM}, under way at this build ({TODAY.isoformat()})")
-        else:
-            bits.append(f"co-op term {COOP_TERM}, past at this build ({TODAY.isoformat()})")
+    if COOP_TERM:
+        bits.append(f"co-op term {COOP_TERM}")
     f = featured_subtotal()
     bits.append(f"{f['n']} featured pieces: {f['words']:,} words, {f['figures']} figures, {f['tables']} tables")
     return " \u00b7 ".join(bits)
@@ -6896,19 +6991,8 @@ def check_site():
         # the card, a second time, without author_card()
         f32 = [p for p in P if p.get("featured")]
         bits32 = [(STANDING + ", " if STANDING else "") + "Accounting and Financial Management, Analytics stream"]
-        m32 = re.match(r"^\s*([A-Z][a-z]+)\s+to\s+([A-Z][a-z]+)\s+(\d{4})\s*$", COOP_TERM or "")
-        months32 = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
-        if m32 and m32.group(1) in months32 and m32.group(2) in months32:
-            y32, a32, b32 = int(m32.group(3)), months32.index(m32.group(1)) + 1, months32.index(m32.group(2)) + 1
-            start32 = datetime.date(y32, a32, 1)
-            end32 = datetime.date(y32 + (b32 // 12), (b32 % 12) + 1, 1) - datetime.timedelta(days=1)
-            days32 = (start32 - TODAY).days
-            if days32 > 0:
-                bits32.append("co-op term %s, %s days from this build (%s)" % (COOP_TERM, format(days32, ","), TODAY.isoformat()))
-            elif end32 >= TODAY:
-                bits32.append("co-op term %s, under way at this build (%s)" % (COOP_TERM, TODAY.isoformat()))
-            else:
-                bits32.append("co-op term %s, past at this build (%s)" % (COOP_TERM, TODAY.isoformat()))
+        if COOP_TERM:
+            bits32.append("co-op term " + COOP_TERM)
         bits32.append("%d featured pieces: %s words, %d figures, %d tables" % (len(f32), format(sum(p["words"] for p in f32), ","),
                                                                               sum(p["figures"] for p in f32), sum(p["tables"] for p in f32)))
         want32 = " \u00b7 ".join(bits32)
@@ -6940,10 +7024,7 @@ def check_site():
                 T["author"]["off"] += 1
                 problems.append(_p("32", "index.html: the author's card reads %r; the build's own arithmetic says %r" % (_norm32(card32), want32)))
 
-        # the same two recorded values on the about page's Now block, which is
-        # the only part of that page that goes stale on its own. The day count
-        # is held to the arithmetic just done, not to the writer that printed
-        # it, and the measurement date is held to this build's date.
+        # The term stays absolute. Only the measurement date follows the build.
         atx32 = os.path.join(OUT, "about.html")
         if os.path.exists(atx32):
             nraw32 = open(atx32, encoding="utf-8", errors="ignore").read()
@@ -6953,12 +7034,10 @@ def check_site():
                 problems.append(_p("32", "about.html: carries no Now block, and the page claims one"))
             else:
                 T["author"]["cards"] += 1
-                if m32 and days32 > 0:
-                    want_days32 = "%s, %s days from this build" % (COOP_TERM, format(days32, ","))
-                    if want_days32 not in nblk32:
-                        T["author"]["off"] += 1
-                        problems.append(_p("32", "about.html: the Now block does not read %r, which is the "
-                                                 "co-op window this build computes" % want_days32))
+                term32 = re.search(r"<b>Next co-op</b>\s*<span>(.*?)</span>", nm32.group(1), re.S)
+                if (_norm32(term32.group(1)) if term32 else "") != COOP_TERM:
+                    T["author"]["off"] += 1
+                    problems.append(_p("32", "about.html: the Now block must give the recorded co-op term alone"))
                 if TODAY.isoformat() not in nblk32:
                     T["author"]["off"] += 1
                     problems.append(_p("32", "about.html: the Now block does not carry this build's date, %s"
@@ -8582,6 +8661,11 @@ def check_site():
             problems.append(_p("42", "%s: carries %d tabs for %d section heads; a tab stands for nothing"
                                      % (f, len(tabs42), len(heads42))))
 
+    look("54", "resume.html")
+    pdf_error = check_resume_pdf()
+    if pdf_error:
+        problems.append(_p("54", "resume.html: " + pdf_error))
+
     # 44. the hire brief and the matrix key on selected.html, read back off
     # the page as written. One brief per lens and one for Everything, the
     # Everything brief the only one shown with scripts off; every brief
@@ -8945,6 +9029,298 @@ def check_site():
             continue
         t48["held"] += 1
 
+    # 49. the Audit lens case. Every amount on would-you-pass.html is the
+    # arithmetic of the fictional journal content/journal-case.json seeds:
+    # the module that writes the page generates the entries, draws the
+    # sample and renders its region again here, and the page must be that
+    # region byte for byte. A figure edited on the page, an outcome shown
+    # before the reader marks, or a content edit without the page being
+    # rewritten, is refused; so is content under which the sample no longer
+    # finds the one entry in the wrong account.
+    import journal_case
+    t49 = T["journalcase"] = {"entries": 0, "picked": 0, "exceptions": 0, "outcomes": 0, "wrong": 0}
+    file49 = journal_case.PAGE
+    look("49", file49)
+    try:
+        f49 = journal_case.facts()
+        t49["entries"], t49["picked"] = f49["N"], len(f49["sample"])
+        t49["exceptions"] = sum(1 for r49 in f49["sample"] if r49["booked"] != r49["belongs"])
+        t49["outcomes"] = len(journal_case._outcomes(f49))
+        why49 = journal_case.stale()
+    except SystemExit as e49:
+        why49 = str(e49)
+    if why49:
+        t49["wrong"] += 1
+        problems.append(_p("49", file49 + ": " + why49))
+
+    # 51. the opening plate on the valuation page. canadian-dcf-cca.html
+    # opens on one scale that runs from the maintenance reading to the
+    # expansion reading, with the close marked on it and both tax effects
+    # drawn from the same origin. build/valuation_page.py holds the plate
+    # when it writes the page; this holds the page as published, read back
+    # here against content/valuation-output.json as it stands now, through
+    # the module's own check_plate, which parses the finished plate rather
+    # than asking the formatter that drew it. Every label must print the
+    # recorded amount to the cent, in order, with no other text or number on
+    # the plate; every bar and the close line must sit at its amount over
+    # the gap; the bridge must close and each tax effect must equal its
+    # reading less the same reading on book depreciation. A figure retyped
+    # on the plate, a bar stretched, or a record that moves without the page
+    # being written again is named.
+    t51 = T["plate"] = {"values": 0, "marks": 0, "wrong": 0}
+    file51 = "canadian-dcf-cca.html"
+    look("51", file51)
+    try:
+        import valuation_page
+        with open(os.path.join(OUT, file51), encoding="utf-8") as fh51:
+            doc51 = fh51.read()
+        with open(os.path.join(OUT, "content", "valuation-output.json"), encoding="utf-8") as fh51:
+            out51 = json.load(fh51)
+        t51["values"], t51["marks"] = valuation_page.check_plate(doc51, out51)
+    except (OSError, ValueError, KeyError, TypeError, IndexError, AttributeError) as e51:
+        t51["wrong"] += 1
+        problems.append(_p("51", "%s: %s" % (file51, re.sub(r"^check 51: ", "", str(e51)))))
+
+    # 55. the Crucible claim matrices. Each run page opens with a matrix of
+    # its claims and the cockpit draws one strip per run, both written by
+    # build/crucible_figures.py from the header of every claim card in the
+    # docket. Held here: on each run, the cards number what "claims filed"
+    # says, their verdicts and evidence tiers count to the "verdicts" and
+    # "evidence tiers" cells, every claim the verdict rests on is a card, and
+    # the cockpit's total and verdict counts are the run's own; and each page
+    # carries exactly the matrix and strips those cards produce, so a card
+    # whose verdict or tier moves, or a cell dropped from a matrix, is named.
+    import crucible_figures
+    t55 = T["crucible"] = {"runs": 0, "claims": 0, "basis": 0, "pages": 0, "wrong": 0}
+    try:
+        pages55 = crucible_figures.runs()
+    except (OSError, IndexError) as e55:
+        pages55 = []
+        t55["wrong"] += 1
+        problems.append(_p("55", "crucible-cockpit.html: its run table cannot be read: %s" % e55))
+    for f55 in pages55:
+        look("55", f55)
+    if pages55:
+        why55, tally55 = crucible_figures.stale()
+        t55.update(tally55)
+        t55["pages"] = len(pages55)
+        for w55 in why55:
+            t55["wrong"] += 1
+            problems.append(_p("55", w55))
+
+    # 56. the tool bench. Three practice tools share one set of controls and
+    # each keeps its own measure, and what each one rests on is held here.
+    # The IFRS 15 trainer: the standfirst that says what the bank covers, what
+    # it was verified against and that judgment is not scored stands in the
+    # masthead ahead of the tab list, outside any folded <details>, and no
+    # rule in the page's own styles hides it at any width; the number it opens
+    # with is the count of items in the embedded bank and the bank's own
+    # item_count. The ECON 102 trainer: the spoken drill keeps one source per
+    # row of its prompt table, in order, and every source it names by class
+    # stands in the module that row cites. The Cockpit: the page links its own
+    # manifest, the manifest starts at the page, every icon is the size the
+    # manifest declares, the page registers the worker, and the worker the
+    # build writes keeps the page, the manifest and every icon offline.
+    t56 = T["bench"] = {"pages": 0, "standfirst": 0, "items": 0, "rows": 0, "sources": 0, "named": 0,
+                        "icons": 0, "offline": 0, "wrong": 0}
+
+    def _bad56(f, msg):
+        t56["wrong"] += 1
+        problems.append(_p("56", "%s: %s" % (f, msg)))
+
+    _UNITS56 = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+                "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen",
+                "nineteen"]
+    _TENS56 = {"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70,
+               "eighty": 80, "ninety": 90}
+
+    def _count_word56(w):
+        w = w.lower()
+        if w in _UNITS56:
+            return _UNITS56.index(w)
+        head, _, tail = w.partition("-")
+        if head in _TENS56 and (not tail or tail in _UNITS56[1:10]):
+            return _TENS56[head] + (_UNITS56.index(tail) if tail else 0)
+        return None
+
+    def _hides56(text):
+        """The selectors in a page's own style blocks that hide the masthead or
+        its standfirst, at any width."""
+        out = []
+        for css in re.findall(r"<style\b[^>]*>(.*?)</style>", text, re.S | re.I):
+            css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+            for sel, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+                if not re.search(r"display\s*:\s*none|visibility\s*:\s*hidden|content-visibility\s*:\s*hidden",
+                                 body, re.I):
+                    continue
+                for part in sel.split(","):
+                    if re.search(r"\.sub\b|\.masthead(?![\w-])", part):
+                        out.append(part.strip())
+        return out
+
+    def _top_level56(src):
+        """The entries of a JavaScript array literal's body, split on the
+        commas that stand outside brackets and strings."""
+        items, depth, cur, quote, i = [], 0, "", None, 0
+        while i < len(src):
+            ch = src[i]
+            if quote:
+                cur += ch
+                if ch == "\\" and i + 1 < len(src):
+                    cur += src[i + 1]; i += 2; continue
+                if ch == quote:
+                    quote = None
+            elif ch in "'\"`":
+                quote = ch; cur += ch
+            elif ch in "([{":
+                depth += 1; cur += ch
+            elif ch in ")]}":
+                depth -= 1; cur += ch
+            elif ch == "," and depth == 0:
+                items.append(cur.strip()); cur = ""
+            else:
+                cur += ch
+            i += 1
+        if cur.strip():
+            items.append(cur.strip())
+        return items
+
+    def _read56(f):
+        look("56", f)
+        try:
+            text = open(os.path.join(OUT, f), encoding="utf-8").read()
+        except OSError:
+            _bad56(f, "missing, and the tool bench lists it")
+            return None
+        t56["pages"] += 1
+        return text
+
+    # the IFRS 15 trainer's standfirst
+    f56 = "ifrs15-judgment-trainer.html"
+    raw56 = _read56(f56)
+    if raw56 is not None:
+        head56 = re.search(r'<header class="masthead">(.*?)</header>', raw56, re.S)
+        tabs56 = raw56.find('role="tablist"')
+        subs56 = list(re.finditer(r'<p class="sub"([^>]*)>(.*?)</p>', raw56, re.S))
+        if not head56:
+            _bad56(f56, "has no masthead for the standfirst to stand in")
+        elif len(subs56) != 1:
+            _bad56(f56, "carries %d standfirsts, and the masthead holds one" % len(subs56))
+        else:
+            m56 = subs56[0]
+            words56 = re.sub(r"<[^>]+>", "", m56.group(2)).strip()
+            before56 = raw56[head56.start(1):m56.start()]
+            folded56 = len(re.findall(r"<details\b", before56)) - len(re.findall(r"</details>", before56))
+            if not (head56.start(1) <= m56.start() < head56.end(1)):
+                _bad56(f56, "the standfirst stands outside the masthead")
+            elif tabs56 < 0 or m56.start() > tabs56:
+                _bad56(f56, "the standfirst stands after the tab list, so the drill opens before a reader is told what it covers")
+            elif folded56 > 0:
+                _bad56(f56, "the standfirst is folded inside a <details>, so a reader sees a question before what the bank is and that judgment is not scored")
+            elif re.search(r"\b(hidden|aria-hidden)\b", m56.group(1)):
+                _bad56(f56, "the standfirst carries %s and is not shown" % m56.group(1).strip())
+            elif _hides56(raw56):
+                _bad56(f56, "the page's own styles hide the standfirst with %s" % ", ".join(_hides56(raw56)))
+            elif "deliberately not scored" not in words56:
+                _bad56(f56, "the standfirst no longer says the judgment calls are deliberately not scored")
+            else:
+                bank56 = re.search(r'<script id="bank" type="application/json">(.*?)</script>', raw56, re.S)
+                try:
+                    data56 = json.loads(bank56.group(1)) if bank56 else None
+                except ValueError:
+                    data56 = None
+                n56 = _count_word56(words56.split()[0]) if words56 else None
+                if data56 is None:
+                    _bad56(f56, "the embedded item bank cannot be read")
+                elif n56 is None:
+                    _bad56(f56, "the standfirst does not open with the count of items")
+                elif not (n56 == len(data56.get("items") or []) == (data56.get("meta") or {}).get("item_count")):
+                    _bad56(f56, "the standfirst counts %d items, the bank holds %d and its meta says %s"
+                                % (n56, len(data56.get("items") or []), (data56.get("meta") or {}).get("item_count")))
+                else:
+                    t56["standfirst"] += 1
+                    t56["items"] = n56
+
+    # the ECON 102 trainer's spoken drill
+    f56 = "econ102-exam-trainer.html"
+    raw56 = _read56(f56)
+    if raw56 is not None:
+        sec56 = {m.group(1): m.start() for m in re.finditer(r'<section class="mod" id="(\w+)">', raw56)}
+        drill56 = re.search(r'<section class="mod" id="drill">.*?<tbody>(.*?)</tbody>', raw56, re.S)
+        rows56 = re.findall(r"<tr><td>.*?</td><td class=\"m\">(\d+)</td></tr>", drill56.group(1)) if drill56 else []
+        arr56 = re.search(r"const prompts=\[(.*?)\n  \];", raw56, re.S)
+        t56["rows"] = len(rows56)
+        if not rows56:
+            _bad56(f56, "the final drill has no prompt rows")
+        elif not arr56:
+            _bad56(f56, "the spoken drill names no source for its prompts")
+        else:
+            srcs56 = _top_level56(arr56.group(1))
+            t56["sources"] = len(srcs56)
+            if len(srcs56) != len(rows56):
+                _bad56(f56, "the spoken drill names %d sources for %d prompt rows, and each row needs its own"
+                            % (len(srcs56), len(rows56)))
+            for i56, (mod56, src56) in enumerate(zip(rows56, srcs56), 1):
+                key56 = "m" + mod56
+                if key56 not in sec56:
+                    _bad56(f56, "prompt row %d cites module %s, which the page does not carry" % (i56, mod56))
+                    continue
+                ends56 = sorted(v for v in sec56.values() if v > sec56[key56]) + [len(raw56)]
+                body56 = raw56[sec56[key56]:ends56[0]]
+                lit56 = re.fullmatch(r"'(\.[\w-]+)'", src56)
+                if lit56:
+                    if not re.search(r'class="(?:[^"]*\s)?%s(?:\s[^"]*)?"' % re.escape(lit56.group(1)[1:]), body56):
+                        _bad56(f56, "prompt row %d cites module %s, and its source %s is not in that module"
+                                    % (i56, mod56, lit56.group(1)))
+                        continue
+                    t56["named"] += 1
+                else:
+                    other56 = set(re.findall(r"\$\('(m\d+)'\)", src56)) - {key56}
+                    if other56:
+                        _bad56(f56, "prompt row %d cites module %s, and its source reads %s"
+                                    % (i56, mod56, ", ".join(sorted(other56))))
+
+    # the Cockpit's offline copy
+    f56 = "daily-learning-cockpit.html"
+    man56 = "daily-learning-cockpit.webmanifest"
+    raw56 = _read56(f56)
+    if raw56 is not None:
+        links56 = re.findall(r'<link rel="manifest" href="([^"]+)">', raw56)
+        try:
+            mdata56 = json.load(open(os.path.join(OUT, man56), encoding="utf-8"))
+        except (OSError, ValueError):
+            mdata56 = None
+        try:
+            sw56 = open(os.path.join(OUT, "sw.js"), encoding="utf-8").read()
+        except OSError:
+            sw56 = ""
+        if links56 != [man56]:
+            _bad56(f56, "links the manifest%s %s, not its own %s"
+                        % ("s" if len(links56) != 1 else "", ", ".join(links56) or "nothing", man56))
+        elif mdata56 is None:
+            _bad56(man56, "cannot be read, and the Cockpit installs from it")
+        elif re.sub(r"^\./", "", mdata56.get("start_url") or "") != f56:
+            _bad56(man56, "starts at %s, not the Cockpit" % mdata56.get("start_url"))
+        elif "serviceWorker.register(" not in raw56:
+            _bad56(f56, "registers no worker, so nothing keeps it offline")
+        else:
+            keep56 = [f56, man56]
+            for icon56 in mdata56.get("icons") or []:
+                src56 = icon56.get("src") or ""
+                keep56.append(src56)
+                size56 = _png_size(os.path.join(OUT, src56)) if os.path.exists(os.path.join(OUT, src56)) else None
+                want56 = icon56.get("sizes") or ""
+                if not size56 or "%dx%d" % tuple(size56) != want56:
+                    _bad56(man56, "declares %s at %s, and the file is %s"
+                                  % (src56, want56, "%dx%d" % tuple(size56) if size56 else "not a PNG here"))
+                    continue
+                t56["icons"] += 1
+            for k56 in keep56:
+                if '"%s"' % k56 not in sw56:
+                    _bad56(f56, "the worker the build writes does not keep %s offline" % k56)
+                else:
+                    t56["offline"] += 1
+
     # 50. the Atlas draws only links the corpus records. The chords a reader
     # can see are read from the payload atlas.html carries (afacts.lk), and
     # that payload must be, as a set, in count and in direction, the links
@@ -9275,6 +9651,52 @@ def _piece_numbers(url):
         {_num(x) for x in re.findall(r"(?<![\w.])(\d{1,2}(?:\.\d+)?)(?![\w])", text)}
 
 
+# A figure an owner's field quotes from its piece is held to the place the
+# piece says it, not only to the value: "5.5 per cent short" is not licensed
+# by an equity risk premium of 5.50 per cent elsewhere on the same page. The
+# piece must state the value with the same unit, and the forty characters on
+# either side must share a word with the forty on either side in the field.
+_CTX_SPAN = 40
+_CTX_NUMERAL = re.compile(r"(?<![\w.])(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?![\w])")
+_CTX_PERCENT = re.compile(r"\s*(?:%|per\s*cent\b)", re.I)
+_CTX_WORD = re.compile(r"[a-z][a-z'&-]{2,}")
+_CTX_COMMON = frozenset("""
+    the and for are was but not its all one two any can our out who how has had
+    that this with from than into over under which where when what were their there
+    them they have been being also only more most such each other these those about
+    after before between across within without upon onto your ours here then just
+    very will would could should does done make made page piece rather because while
+    per cent percent""".split())
+
+
+def _ctx_words(s):
+    return {w[:5] for w in _CTX_WORD.findall(s.lower()) if w not in _CTX_COMMON}
+
+
+def _piece_flat_text(url):
+    """A piece's readable text with its whitespace run together, so a span of
+    characters around a numeral means the same thing in any piece."""
+    path = os.path.join(OUT, url)
+    if not os.path.exists(path):
+        return ""
+    return re.sub(r"\s+", " ", _readable_text(open(path, encoding="utf-8", errors="ignore").read()))
+
+
+def _stated_in_context(field, m, url):
+    """True when the piece states the numeral the match m found in field
+    with the same unit and beside a word the field also uses."""
+    value, start, end = _num(m.group(1)), m.start(1), m.end(1)
+    percent = bool(_CTX_PERCENT.match(field, end))
+    near = _ctx_words(field[max(0, start - _CTX_SPAN):end + _CTX_SPAN])
+    text = _piece_flat_text(url)
+    for q in _CTX_NUMERAL.finditer(text):
+        if _num(q.group(1)) != value or bool(_CTX_PERCENT.match(text, q.end(1))) != percent:
+            continue
+        if near & _ctx_words(text[max(0, q.start(1) - _CTX_SPAN):q.end(1) + _CTX_SPAN]):
+            return True
+    return False
+
+
 def _known_numbers():
     vals = set()
     def add(x):
@@ -9421,13 +9843,21 @@ def _typed_numerals(extra_known=None):
     for p in P:
         stated = _piece_numbers(p["url"])
         for k in ("t", "s", "blurb", "demo", "tags"):
-            field = " ".join(p.get(k) or []) if k == "tags" else str(p.get(k) or "")
-            for m in _NUM.findall(field) + _SMALL.findall(field):
-                if _num(m) in stated:
-                    quoted.add(_num(m))
-                else:
-                    out.append("content/pieces.json: %s.%s quotes %s, which %s does not state"
-                               % (p["slug"], k, m, p["url"]))
+            # each tag is its own label, so its words are its own context
+            fields = (p.get(k) or []) if k == "tags" else [str(p.get(k) or "")]
+            for field in fields:
+                for m in list(_NUM.finditer(field)) + list(_SMALL.finditer(field)):
+                    n = m.group(1)
+                    if _num(n) not in stated:
+                        out.append("content/pieces.json: %s.%s quotes %s, which %s does not state"
+                                   % (p["slug"], k, n, p["url"]))
+                    elif not _stated_in_context(field, m, p["url"]):
+                        out.append("content/pieces.json: %s.%s quotes %s, which %s states only "
+                                   "away from it: no %s%s in the piece sits beside a word the field uses"
+                                   % (p["slug"], k, n, p["url"], n,
+                                      " per cent" if _CTX_PERCENT.match(field, m.end(1)) else ""))
+                    else:
+                        quoted.add(_num(n))
     for text, href in CAPTIONS:
         stated = _piece_numbers(href)
         for m in _NUM.findall(text) + _SMALL.findall(text):
@@ -9524,6 +9954,13 @@ def _typed_numerals(extra_known=None):
         # the statement rows are numbered by position, which is a count of
         # the list, not a quantity; the number is cut out before the scan
         raw = re.sub(r'<span class="num tnum">\d+</span>', " ", raw)
+        # a check's number on the controls page names the check; it is an
+        # identifier, not a quantity, and is cut out the same way: the
+        # register's "check N" cells, the instrument's row heads and its
+        # column heads. Nothing else in those cells is exempt.
+        raw = re.sub(r'(<td class="rg-by">)checks? [0-9a-z, ]+(</td>)', r"\1\2", raw)
+        raw = re.sub(r'(<th scope="row" class="ip">)check [0-9a-z]+(</th>)', r"\1\2", raw)
+        raw = re.sub(r'(<th scope="col" class="ic[^"]*"><span>)[0-9a-z]+(</span>)', r"\1\2", raw)
         text = html.unescape(re.sub(r"<[^>]+>", " ", raw))
         for m in _NUM.findall(text) + _SMALL.findall(text):
             checked += 1
@@ -9761,6 +10198,9 @@ def main():
     print("checks passed: every link, canonical, icon and listed file resolves")
 
 if __name__ == "__main__":
+    if "--resume-pdf" in sys.argv:
+        write_resume_pdf()
+        sys.exit(0)
     if "--offline-only" in sys.argv:
         _ch = []
         write_offline(_ch)

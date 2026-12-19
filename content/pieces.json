@@ -35,13 +35,14 @@
     "practice": [
      {"from": "experience", "index": 0}
     ],
-    "line": "Testing whether the numbers hold: materiality, sampling, fraud screens, and the evidence behind a judgment.",
+    "line": "Testing whether the numbers hold. Open the journal case first: the trial balance is zero, and you mark it before any test runs. Then materiality, sampling, fraud screens, and the evidence behind a judgment.",
     "skills": [
      "Materiality and audit sampling under the CAS",
      "Screening financial statements for misstatement",
      "Holding a claim to its evidence"
     ],
     "pieces": [
+     "would-you-pass",
      "flagged-in-hindsight",
      "five-shall-paragraphs",
      "ifrs15-verification-memo",
@@ -1546,7 +1547,7 @@
     "SEDAR+"
    ],
    "blurb": "No Canadian issuer publishes the undepreciated capital cost of its property, so a valuation that wants the real tax shield has to reconstruct it. This one backs Dollarama's tax base out of a deferred tax balance, proves the alternative reading implies a negative base the Income Tax Act forbids, runs the allowance under the rates and first year rules actually in force, and then reports that the tax work moves the answer by less than a dollar a share against a fork worth about sixty, most of which is the terminal growth rate, which is the more useful of the two findings.",
-   "demo": "Two things are tested rather than asserted. The reconstructed tax base is run forward over a year it was not fitted to and asked to reproduce the current tax expense the issuer disclosed, and it lands 5.5 per cent short, which the page reports as a miss rather than tuning an input to close it. The beta is regressed from five years of weekly returns instead of assumed, correcting an earlier draft that had asserted a figure outside the interval the data supports. The valuation range is two anchors with no midpoint, because the disclosure that would justify a midpoint does not exist.",
+   "demo": "Two things are tested rather than asserted. The reconstructed tax base is run forward over a year it was not fitted to and asked to reproduce the current tax expense the issuer disclosed, and it lands 5.9 per cent short, which the page reports as a miss rather than tuning an input to close it. The beta is regressed from five years of weekly returns instead of assumed, correcting an earlier draft that had asserted a figure outside the interval the data supports. The valuation range is two anchors with no midpoint, because the disclosure that would justify a midpoint does not exist.",
    "featured": true,
    "pwa": false,
    "url": "canadian-dcf-cca.html",
@@ -1588,6 +1589,26 @@
    "pwa": false,
    "url": "would-you-sign.html",
    "built_from": "a fictional slip file in content/sign-case.json; every total, test and line effect is computed from those rows by build/sign_case.py, and no client's data is used. The forms, boxes and lines are those of the 2025 T1 return, cited on the page to the Canada Revenue Agency."
+  },
+  {
+   "slug": "would-you-pass",
+   "t": "Would you pass the journal?",
+   "s": "A journal sample you mark before it is tested",
+   "k": "Tool",
+   "surface": "independent",
+   "c": "",
+   "d": "December 2026",
+   "url": "would-you-pass.html",
+   "featured": false,
+   "pwa": false,
+   "tags": [
+    "Journal entry testing",
+    "Sampling",
+    "Vouching to documents"
+   ],
+   "blurb": "A fictional business's quarter of payments. Every entry balances, the trial balance is zero, and the preparer recommends a pass. The reader marks the journal Pass, Hold or Propose an adjustment before any test is shown, and only then sees the tests in order: the journal balances, a value-weighted sample read against its documents does not agree, and the exception is a laptop booked to office supplies. The page shows how the sample was drawn and how often a draw of that size would have missed the entry.",
+   "demo": "The mark and the reader's line for amounts too small to pursue are kept in the reader's browser. The outcome of each mark is rewritten for the line the reader sets.",
+   "built_from": "a fictional journal generated from a seed in content/journal-case.json; every entry, the sample, every total, test and effect is computed by build/journal_case.py, and no client's data is used."
   }
  ]
 }

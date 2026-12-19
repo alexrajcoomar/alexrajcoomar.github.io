@@ -7,11 +7,11 @@
   "baseline_note": "redesign/statement at 0f31bdb, the tree delivered as portfolio-redesign-statement.zip, not yet on live main."
  },
  "summary": {
-  "copy": 50,
+  "copy": 52,
   "styling": 6,
-  "untouched": 9,
+  "untouched": 8,
   "new": 8,
-  "pieces": 73
+  "pieces": 74
  },
  "pieces": {
   "flagged-in-hindsight": {
@@ -188,7 +188,7 @@
   "ifrs15-judgment-trainer": {
    "url": "ifrs15-judgment-trainer.html",
    "title": "IFRS 15 Judgment Trainer",
-   "class": "untouched",
+   "class": "copy",
    "changes": [
     "em dashes",
     "built_from",
@@ -531,7 +531,7 @@
   "daily-learning-cockpit": {
    "url": "daily-learning-cockpit.html",
    "title": "Daily Learning Cockpit",
-   "class": "styling",
+   "class": "copy",
    "changes": [
     "built_from",
     "contrast",
@@ -2510,7 +2510,7 @@
   "dollarama-desk": {
    "url": "dollarama-desk.html",
    "title": "The Dollarama desk",
-   "class": "untouched",
+   "class": "styling",
    "text_diff": [
     "(new in this pass: no baseline text)"
    ]
@@ -2518,6 +2518,14 @@
   "would-you-sign": {
    "url": "would-you-sign.html",
    "title": "Would you sign?",
+   "class": "untouched",
+   "text_diff": [
+    "(new in this pass: no baseline text)"
+   ]
+  },
+  "would-you-pass": {
+   "url": "would-you-pass.html",
+   "title": "Would you pass the journal?",
    "class": "untouched",
    "text_diff": [
     "(new in this pass: no baseline text)"
