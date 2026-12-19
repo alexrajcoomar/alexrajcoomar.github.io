@@ -46,7 +46,7 @@
     ],
     "caught": true,
     "line": "check 41: canadian-dcf-cca.html: drawn value or source path disagrees with the recorded difference",
-    "seconds": 65.0
+    "seconds": 65
    },
    {
     "id": "41-lineage-unrecorded-edge",
@@ -192,7 +192,7 @@
     ],
     "caught": true,
     "line": "check 4: site.webmanifest: names icon site-192-gone.png, which does not exist",
-    "seconds": 59.0
+    "seconds": 59
    },
    {
     "id": "5-figure-scope-missing",
@@ -217,7 +217,7 @@
     ],
     "caught": true,
     "line": "check 6: afm291-ch1-theory-and-analytics.html: 2 top-level headings in a document body; all but the first are hidden by the stylesheet",
-    "seconds": 59.0
+    "seconds": 59
    },
    {
     "id": "7-head-ended-early",
@@ -395,7 +395,7 @@
     ],
     "caught": true,
     "line": "check 16: content/ledger.json: flagged-in-hindsight is styling, the files say untouched; run build/ledger.py",
-    "seconds": 65.0
+    "seconds": 65
    },
    {
     "id": "17-built-from-empty",
@@ -564,7 +564,7 @@
     ],
     "caught": true,
     "line": "check 26: 404.html: figures prints 220, which is no aggregate the build computes for that definition",
-    "seconds": 59.0
+    "seconds": 59
    },
    {
     "id": "27-channel-unnamed",
@@ -807,7 +807,7 @@
     ],
     "caught": true,
     "line": "check 34: content/marks/02_forensic_audit_delta.svg: missing, so the controls mark cannot be drawn",
-    "seconds": 59.0
+    "seconds": 59
    },
    {
     "id": "34-inspection-unscaled",
@@ -1048,7 +1048,7 @@
     ],
     "caught": true,
     "line": "check 38: content/cases.json: crucible-cockpit names not-significant for finding, and the corpus records no link between them",
-    "seconds": 59.0
+    "seconds": 59
    },
    {
     "id": "38-case-for-a-piece-nothing-features",
@@ -1060,7 +1060,7 @@
     ],
     "caught": true,
     "line": "check 38: content/cases.json: not-significant carries a case but is not recorded as featured, so nothing on the site shows it",
-    "seconds": 59.0
+    "seconds": 59
    },
    {
     "id": "38-coverage-counted-generously",
@@ -1182,7 +1182,7 @@
     ],
     "caught": true,
     "line": "check 13: content/pieces.json: audit.kicker quotes 7,777, which neither content/resume.json nor that lens's pieces state",
-    "seconds": 63.0
+    "seconds": 63
    },
    {
     "id": "13-demo-figure-held-by-a-coincidence",
@@ -1302,7 +1302,7 @@
     ],
     "caught": true,
     "line": "check 42: about.html: tab 1 lands on #sec-the-short-version, and the head it stands for is #sec-the-short-version-h",
-    "seconds": 60.0
+    "seconds": 60
    },
    {
     "id": "42-thumb-index-on-a-short-page",
@@ -1435,7 +1435,7 @@
     ],
     "caught": true,
     "line": "check 54: resume.html: stale resume PDF inputs",
-    "seconds": 61.0
+    "seconds": 61
    },
    {
     "id": "54-resume-page-loses-dates",
@@ -1715,7 +1715,7 @@
     ],
     "caught": true,
     "line": "check 49: would-you-pass.html: the page differs from what content/journal-case.json computes; run python3 build/journal_case.py",
-    "seconds": 61.0
+    "seconds": 61
    },
    {
     "id": "49-journal-case-figure-typed",
@@ -1754,16 +1754,16 @@
     ],
     "caught": true,
     "line": "check 49: would-you-pass.html: journal_case: the sample should find the one entry in the wrong account; with this seed it does not",
-    "seconds": 59.0
+    "seconds": 59
    }
   ]
  },
  "runtime": {
   "meta": {
    "tool": "build/audit.js --falsify",
-   "date": "2026-12-18",
-   "commit": "7227a7d",
-   "code": "3a3e52eff7f0"
+   "date": "2026-12-19",
+   "commit": "06788f9",
+   "code": "1fa96a01cec3"
   },
   "cases": [
    {
@@ -1853,17 +1853,17 @@
        "rows": 7,
        "aimed": 7,
        "faced": 7,
-       "framesSettle": 2016,
-       "framesAfter": 2880,
-       "framesAtTop": 720
+       "framesSettle": 2058,
+       "framesAfter": 2940,
+       "framesAtTop": 780
       },
       "phone": {
        "rows": 7,
        "aimed": 7,
        "faced": 7,
-       "framesSettle": 15540,
-       "framesAfter": 22308,
-       "framesAtTop": 3420
+       "framesSettle": 13818,
+       "framesAfter": 19740,
+       "framesAtTop": 3060
       }
      }
     }
@@ -2035,7 +2035,7 @@
      "inspect": {
       "layers": 2,
       "rest": 0,
-      "hover": 0.666571,
+      "hover": 0.666639,
       "focus": 1,
       "ms": 900,
       "moved": 0,
@@ -2094,7 +2094,7 @@
        "positions": 9,
        "matched": 9,
        "landed": 8,
-       "covered": 39,
+       "covered": 34,
        "framesAfter": 0
       },
       "reduced": {
@@ -2186,7 +2186,7 @@
       "tokenInSession": false,
       "tokenInLocal": false,
       "rows": 0,
-      "pieces": 69,
+      "pieces": 74,
       "searched": 0,
       "searchExpected": 26,
       "editorOpened": false,
@@ -2195,7 +2195,7 @@
       "forgotten": true,
       "guardHeld": false,
       "files": 0,
-      "filesExpected": 136,
+      "filesExpected": 144,
       "siteFields": 0,
       "scrollWidth": 320,
       "overflow": false
@@ -2223,8 +2223,8 @@
       "cfgSaved": true,
       "tokenInSession": true,
       "tokenInLocal": false,
-      "rows": 69,
-      "pieces": 69,
+      "rows": 74,
+      "pieces": 74,
       "searched": 26,
       "searchExpected": 26,
       "editorOpened": true,
@@ -2232,8 +2232,8 @@
       "promptShown": true,
       "forgotten": true,
       "guardHeld": true,
-      "files": 136,
-      "filesExpected": 136,
+      "files": 144,
+      "filesExpected": 144,
       "siteFields": 13,
       "scrollWidth": 320,
       "overflow": false
@@ -2261,8 +2261,8 @@
       "cfgSaved": true,
       "tokenInSession": true,
       "tokenInLocal": true,
-      "rows": 69,
-      "pieces": 69,
+      "rows": 74,
+      "pieces": 74,
       "searched": 26,
       "searchExpected": 26,
       "editorOpened": true,
@@ -2270,11 +2270,11 @@
       "promptShown": true,
       "forgotten": true,
       "guardHeld": true,
-      "files": 136,
-      "filesExpected": 136,
+      "files": 144,
+      "filesExpected": 144,
       "siteFields": 13,
-      "scrollWidth": 320,
-      "overflow": false
+      "scrollWidth": 325,
+      "overflow": true
      }
     }
    },
@@ -2283,8 +2283,8 @@
     "page": "sw.js",
     "what": "the new worker neither carries the saved copy across nor syncs it, so a publish empties it",
     "rec": {
-     "before": 192,
-     "of": 192,
+     "before": 198,
+     "of": 198,
      "after": 0,
      "refreshed": false,
      "editor": {
@@ -2298,9 +2298,9 @@
     "page": "sw.js",
     "what": "the worker stores the editor like any other page, so a visit leaves it in the cache",
     "rec": {
-     "before": 192,
-     "of": 192,
-     "after": 192,
+     "before": 198,
+     "of": 198,
+     "after": 198,
      "refreshed": true,
      "editor": {
       "stored": true,
