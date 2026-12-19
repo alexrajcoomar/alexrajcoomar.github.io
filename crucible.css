@@ -1,0 +1,202 @@
+/* The shared case-method palette, with a separate ink for killed claims. */
+.cm-wrap {
+  --killed: #982e31;
+  --ink-3: var(--ink-2);
+  --mono: ui-monospace, "Liberation Mono", monospace;
+  --radius: 0px;
+  overflow-wrap: anywhere;
+}
+:root[data-theme="dark"] .cm-wrap { --killed: #ff958d }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .cm-wrap { --killed: #ff958d }
+}
+.cm-wrap :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
+.cm-wrap :is(a, summary, button, input) { scroll-margin-block: 4rem 6rem }
+.cm-wrap a { text-underline-offset: .19em }
+.cm-wrap :is(button, input[type=search], .chip) { border-radius: var(--radius); border-color: var(--ink-2) }
+header.cm-mast { padding: 1.75rem 0; margin: 0; border: none }
+.cm-kicker, .register, .run-index span, .return {
+  font: 600 .72rem/1.4 var(--mono);
+  letter-spacing: .085em;
+  text-transform: uppercase;
+}
+.cm-kicker { border-bottom: 2px solid var(--ink); padding-bottom: .65rem; gap: .25rem 1rem }
+.cm-kicker :last-child { margin-left: auto }
+.run { display: grid; gap: 0 3.5%; grid-template-columns: minmax(0, 41fr) minmax(0, 59fr) }
+.run > :not(.brief, #matrix) { grid-column: 1 / -1 }
+.run h1 { font-size: clamp(2rem,4vw,3.65rem); letter-spacing: -.045em; line-height: 1.02 }
+.run .cm-standfirst { font-size: 1rem; line-height: 1.5; margin-top: 1.3rem; color: var(--ink) }
+.run .cm-standfirst:last-child { color: var(--ink-2); font-size: .85rem }
+.cm-verdict { display: block; border: none; border-block: 1px solid var(--rule-strong);
+  padding: 1rem; margin: 1.4rem 0 0 }
+.cm-bigstat { font: 680 clamp(1.7rem,3.4vw,3rem)/1 "InterVar",sans-serif; letter-spacing: -.04em }
+.cm-bigstat small { font: 500 .75rem/1.45 var(--mono); letter-spacing: .07em; margin: .4rem 0 }
+.cm-verdict p { font-size: .95rem }
+.cm-verdict a { white-space: nowrap; font-family: var(--mono); font-weight: bold }
+.cm-verdict .cm-note { margin-top: .5rem; font-size: .85rem }
+.cm-repro { border-top: 1px solid var(--rule-strong); padding-top: 1rem; font-size: .76rem }
+.cm-repro span b { color: var(--ink) }
+
+/* Each mark retains a distinct silhouette in monochrome. */
+[data-fate="HELD"], .claim.v-held { --fate: var(--tool) }
+[data-fate="NARROWED"], .claim.v-narrowed { --fate: var(--ref) }
+[data-fate="CONTESTED"], .claim.v-contested { --fate: var(--ink) }
+[data-fate="UNDETERMINED"], .claim.v-undetermined { --fate: var(--ink-2) }
+[data-fate="KILLED"], .claim.v-killed { --fate: var(--killed) }
+#matrix { align-self: start; scroll-margin-top: 1rem }
+.register, .key { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem }
+.tallies { display: flex; justify-content: space-between; gap: .3rem; margin: 1rem 0; flex-wrap: wrap }
+.tallies span { color: var(--fate); font-size: .85rem; font-weight: 560 }
+.tallies b { display: block; font: 620 2rem/1.1 "InterVar", sans-serif; font-variant-numeric: tabular-nums }
+#matrix i { font: bold 1.1rem/1 var(--mono) }
+.tiles { display: grid; grid-template-columns: repeat(8,minmax(0,1fr)); gap: 5px }
+.tiles a {
+  border: 1px solid currentColor;
+  border-top-width: 3px;
+  text-decoration: none;
+  font: .8rem/1.4 var(--mono);
+  text-align: center;
+  padding: .3rem 0;
+  color: var(--fate);
+  background: var(--panel);
+}
+.tiles b { display: block }
+.tiles span { color: var(--ink-2); font-size: .75rem }
+#matrix .tiles i { font-size: .9rem }
+#matrix em { display: inline-block; width: .64em; height: .64em; border: 1px solid currentColor }
+#matrix .solid { background: currentColor }
+#matrix .cross { transform: rotate(45deg) }
+.key { margin-top: .85rem; font-size: .78rem; color: var(--ink-2) }
+.key .basis { padding: .12rem .4rem }
+#matrix .basis { background: var(--ink); color: var(--paper); border-color: var(--ink) }
+.tiles .basis span { color: inherit }
+#matrix .tiles a:is(:hover,:focus-visible) { background: var(--accent); color: var(--paper); border-color: var(--accent) }
+#matrix .tiles a:is(:hover,:focus-visible) span { color: inherit }
+.tiles a:focus-visible { position: relative; z-index: 1 }
+.evidence { margin-top: 2rem; border-top: 2px solid var(--ink); padding-block: .5rem }
+.evidence > :not(.issuers) { max-width: 72ch; margin-inline: auto }
+.evidence > p:first-child { font-size: 1.15rem }
+.issuers table { font-variant-numeric: tabular-nums }
+.issuers th[scope=row] { font: 600 1rem/1.45 "InterVar",sans-serif; letter-spacing: normal; text-transform: none; color: var(--ink) }
+.cm-tblwrap tbody tr:nth-child(odd) { background: var(--panel) }
+.cm-wrap .cm-tblwrap :is(th,td) { padding: .7rem; vertical-align: top; border-color: var(--rule-strong); white-space: normal }
+
+/* Docket and graveyard. */
+.cm-sec { border-top: 2px solid var(--ink); padding-block: 2.25rem }
+.cm-sec .claim, .grave {
+  background: none; border: none; border-top: 1px solid var(--rule-strong);
+  padding: 1.35rem 0; margin: 0; scroll-margin-top: 1rem;
+}
+.claim:target { border-top: 3px solid var(--accent); background: var(--panel) }
+.claim-head { align-items: center; margin-bottom: .8rem }
+.claim-id { color: var(--fate, var(--ink)); font-size: 1.05rem }
+.claim .chip { background: none; border: none; padding: 0; font-size: .75rem; letter-spacing: .04em }
+.claim .chip:first-child { color: var(--fate); font-weight: bold }
+.claim-chips { gap: .75rem; margin: 0 }
+.claim-text { font-weight: 530; font-size: 1.08rem }
+.claim details { border-top: 1px solid var(--rule); padding-top: 0; margin: 0 }
+.claim summary { color: var(--accent); padding: .55rem 0; width: fit-content }
+.claim details[open] { padding-bottom: .8rem }
+.claim .claim-body-html h4 { border-top: 1px solid var(--rule-strong); padding-top: .75rem }
+.return { display: inline-block; margin-top: .5rem }
+.grave[data-fate] { border-top: 3px double var(--fate); background: var(--panel); padding: 1rem; margin-bottom: 1rem }
+.grave .chip:empty, .grave:not([data-fate]) .claim-chips { display: none }
+.cm-toolbar input[type=search] { min-width: 0; max-width: 100% }
+.cm-toolbar :is(button,input) { min-height: 2.5rem }
+.cm-toolbar button:hover { text-decoration: underline }
+@media (min-width: 60rem) {
+  #claims .claim:not([hidden]) { display: grid; grid-template-columns: 10rem minmax(0,1fr); column-gap: 1.25rem }
+  #claims .claim > * { grid-column: 2 }
+  .claim .claim-head { grid-area: 1 / 1 / 4; display: block; padding-left: 1rem; border-left: 4px solid var(--fate); align-self: start }
+  .claim .claim-id { font-size: 1.35rem }
+  .claim .claim-chips { display: grid; gap: .35rem }
+}
+
+/* Each strip follows the order of the corresponding claim docket. */
+.cockpit h1 { font-size: clamp(2.1rem,5vw,4rem) }
+.cockpit summary { cursor: pointer; color: var(--accent); margin-top: 1rem; width: fit-content }
+.cockpit .cm-standfirst { max-width: 78ch; margin-top: .75rem }
+#runs .cm-grid { display: block }
+#runs .cm-rail { position: static; margin-bottom: .5rem }
+#runs .cm-rail b { display: inline; margin-right: .8rem }
+#runs .cm-lede { max-width: 78ch }
+#runs table, #runs caption { display: block }
+#runs thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+#runs tbody { display: grid; gap: 1rem; grid-template-columns: repeat(3, minmax(0, 1fr)) }
+#runs tr {
+  display: grid; grid-template-columns: 1fr auto; gap: .65rem;
+  grid-template-rows: auto 1fr auto auto auto;
+  padding: 1rem; background: var(--panel); border: 1px solid var(--ink-2);
+}
+#runs tr:focus-within, #runs tr:hover { background: var(--panel-2) }
+#runs td { padding: 0; border: none; grid-column: 1 / -1 }
+#runs td:first-child { grid-area: 1 / 1; font-size: 1.35rem }
+#runs td:nth-child(2) { grid-area: 1 / 2; align-self: center; font: .8rem var(--mono) }
+#runs td:nth-child(3) { font-weight: 570; font-size: 1.05rem; line-height: 1.35 }
+#runs td:nth-child(4)::after { content: " claims" }
+#runs td:nth-child(5) { font-size: .8rem }
+#runs td:last-child { font: bold 1rem/1.4 var(--mono) }
+.run-index .strip { display: flex; gap: 1px; margin-top: .6rem }
+.strip i { background: var(--fate); flex: 1; height: 1rem }
+.strip i[data-fate="CONTESTED"] { height: .65rem }
+.strip i[data-fate="UNDETERMINED"] { height: .35rem }
+@media (max-width: 64rem) {
+  .run { display: block }
+  .brief { max-width: 75ch }
+  #matrix { margin-top: 1.5rem }
+}
+@media (max-width: 48rem) {
+  .cm-wrap { padding-inline: 1rem }
+  header.cm-mast { padding-block: 1rem }
+  .cm-kicker { margin-bottom: .7rem; font-size: .66rem; letter-spacing: .04em; gap: .2rem .6rem }
+  .cm-kicker :last-child { margin-left: 0 }
+  .run h1 { font-size: clamp(1.6rem,7vw,2.4rem) }
+  .run .cm-standfirst { margin-top: .65rem; font-size: .94rem; line-height: 1.4 }
+  .run .cm-standfirst:last-child { font-size: .8rem }
+  .cm-verdict { margin-top: .8rem; padding: .65rem }
+  .cm-bigstat { font-size: 1.6rem }
+  .cm-bigstat small { font-size: .7rem; margin: .2rem 0 }
+  .cm-verdict p { font-size: .85rem }
+  #matrix { margin-top: 1rem }
+  .tallies { margin: .6rem 0; gap: .3rem .6rem }
+  .tallies span { font-size: .72rem }
+  .tallies b { font-size: 1.4rem }
+  .tiles { grid-template-columns: repeat(auto-fit,minmax(55px,1fr)); gap: 4px }
+  .tiles a { font-size: .72rem }
+  #runs .cm-grid > :last-child { display: flex; flex-direction: column }
+  #runs h2 { order: -2; margin: 0 }
+  #runs .run-index { order: -1 }
+  #runs table { display: flex; flex-direction: column }
+  #runs caption { order: 1; padding: .8rem 0 0 }
+  #runs tbody { grid-template-columns: 1fr }
+  #runs tr { gap: .4rem }
+  #runs { padding-top: 1rem }
+  .run .brief { display: contents }
+  .run { display: flex; flex-direction: column }
+  .run .brief .cm-standfirst:last-child { order: 1 }
+  .run :is(.cm-repro, .evidence) { order: 2 }
+  .run #matrix { width: 100%; display: flex; flex-direction: column; margin-top: .2rem }
+  .tallies { order: -1 }
+  .register { margin: .4rem 0 .75rem }
+  .cm-wrap .meta-dl { display: block }
+  .meta-dl dd { margin-bottom: .6rem }
+  .cm-wrap .cm-tblwrap table { display: table }
+  .cm-wrap .issuers :is(table,tbody,tr,td,th) { display: block }
+  .issuers thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+  .cm-wrap .issuers td::before { content: attr(data-column); display: block; font-weight: 600; color: var(--ink-2) }
+  .claim-chips { gap: .45rem }
+}
+@media (max-width: 23rem) {
+  .tallies { display: grid; grid-template-columns: repeat(3, 1fr); gap: .45rem }
+  .tallies span:nth-child(4) { grid-column: span 2 }
+}
+@media print {
+  .cm-wrap { --ink: black; --ink-2: #333; --paper: white; --panel: white; --accent: black }
+  .run { display: block }
+  .cm-wrap [data-fate], .cm-wrap .claim { --fate: black }
+  #matrix .basis { border: 3px double black; color: black; background: white }
+  .tiles, .cm-verdict, #runs tr { break-inside: avoid }
+  .return { display: none }
+  .cm-wrap details::details-content { content-visibility: visible }
+  .cm-wrap .claim[hidden] { display: block }
+}

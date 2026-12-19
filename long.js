@@ -51,7 +51,17 @@
     doc.body.appendChild(wrap);
     function open(o) { panel.hidden = !o; btn.setAttribute("aria-expanded", String(o)); wrap.classList.toggle("open", o); }
     btn.addEventListener("click", function () { open(panel.hidden); });
-    panel.addEventListener("click", function (e) { if (e.target.closest("a")) open(false); });
+    wrap.addEventListener("focusout", function (e) {
+      if (e.relatedTarget && !wrap.contains(e.relatedTarget)) open(false);
+    });
+    panel.addEventListener("click", function (e) {
+      var link = e.target.closest("a");
+      if (!link) return;
+      var target = heads[links.indexOf(link)];
+      if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
+      open(false);
+      target.focus({ preventScroll: true });
+    });
     doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { open(false); btn.focus(); } });
     /* the section in view, on one throttled scroll handler */
     var links = [].slice.call(ol.querySelectorAll("a")), cur = -1, ticking = false;
@@ -90,18 +100,51 @@
 
   /* ---- 3. print releases sticky and fixed elements ---- */
   function print() {
-    var released = [];
+    var root = doc.documentElement, report = doc.createElement("div");
+    report.id = "__report";
+    var title = doc.title.split(" · ")[0];
+    var site = doc.querySelector('meta[property="og:site_name"]');
+    var author = site ? site.content.split(" · ")[0] : "";
+    var source = doc.querySelector('link[rel="canonical"]');
+    var counts = doc.querySelector("#__rb .dossier-counts");
+    function line(tag, value) {
+      if (!value) return;
+      var el = doc.createElement(tag);
+      el.textContent = value;
+      report.appendChild(el);
+    }
+    line("strong", title);
+    line("div", [author, counts && counts.textContent].filter(Boolean).join(" · "));
+    line("small", source && source.href);
+
+    var theme, released, closed;
     addEventListener("beforeprint", function () {
-      released = [];
-      [].slice.call(doc.body.querySelectorAll("*")).forEach(function (el) {
+      if (report.isConnected) return;
+      theme = root.getAttribute("data-theme");
+      root.setAttribute("data-theme", "light");
+      root.style.setProperty("--report-title", JSON.stringify(title));
+      root.style.setProperty("--report-author", JSON.stringify(author));
+      doc.body.prepend(report);
+      closed = Array.from(doc.querySelectorAll("details:not([open])"));
+      closed.forEach(function (d) { d.open = true; });
+      // Read positions together before changing layout.
+      released = Array.from(doc.body.querySelectorAll("*")).filter(function (el) {
         var p = getComputedStyle(el).position;
-        if (p === "sticky" || p === "fixed") { released.push([el, el.style.position]); el.style.position = "static"; }
+        return p === "sticky" || p === "fixed";
+      }).map(function (el) {
+        return [el, el.style.position, el.style.getPropertyPriority("position")];
       });
-      [].slice.call(doc.querySelectorAll("details")).forEach(function (d) { d.dataset.__was = d.open ? "1" : ""; d.open = true; });
+      released.forEach(function (r) { r[0].style.setProperty("position", "static", "important"); });
     });
     addEventListener("afterprint", function () {
-      released.forEach(function (r) { r[0].style.position = r[1]; });
-      [].slice.call(doc.querySelectorAll("details")).forEach(function (d) { if ("__was" in d.dataset) { d.open = d.dataset.__was === "1"; delete d.dataset.__was; } });
+      if (!report.isConnected) return;
+      report.remove();
+      if (theme === null) root.removeAttribute("data-theme");
+      else root.setAttribute("data-theme", theme);
+      root.style.removeProperty("--report-title");
+      root.style.removeProperty("--report-author");
+      released.forEach(function (r) { r[0].style.setProperty("position", r[1], r[2]); });
+      closed.forEach(function (d) { d.open = false; });
     });
   }
 

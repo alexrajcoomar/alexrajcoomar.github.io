@@ -38,7 +38,7 @@
      check 27 holds this list and the key on the page to each other, so a
      channel drawn without a key entry, or a key entry nothing draws, fails
      the build. The label stages carry their own keys beside them. */
-  var CHANNELS = ["ind", "per", "cou", "too", "shr", "vis", "lnk", "dsc", "zon", "aut", "cor"];
+  var CHANNELS = ["ind", "per", "cou", "too", "shr", "vis", "lnk", "dsc", "zon", "aut", "cor", "lgt"];
   /* Narrow: the sphere leads and the index follows. Tiny: there is no clear
      ring around the sphere to put type in at all. A tablet is the first and
      not the second. */
@@ -103,6 +103,10 @@
         o.tool = true;
         o.x *= 1.13; o.y *= 1.13; o.z *= 1.13;
       }
+      /* its place in the document's own reading order, which is the order
+         the index prints it in */
+      o.k = reg.items.length + 1;
+      o.i = pts.length;
       pts.push(o);
       byUrl[o.href] = o;
       reg.items.push(o);
@@ -110,6 +114,17 @@
     });
   });
   if (pts.length < 8) return;
+  /* Where each document sits in its origin: its place in the index, which
+     prints the origins in turn and each origin's documents largest first.
+     The light reads this back; nothing here is a new ranking. */
+  var ORIGIN_N = {};
+  regions.forEach(function (g) {
+    ORIGIN_N[g.surface] = (ORIGIN_N[g.surface] || 0) + 1;
+    g.oi = ORIGIN_N[g.surface];
+  });
+  /* the key's own words for the four origins */
+  var ORIGIN_WORD = { independent: "Independent work", personal: "Personal interest",
+                      course: "Coursework", author: "The author" };
 
   var FACTS = {};
   try {
@@ -245,6 +260,40 @@
   var results = document.getElementById("ares");
   var restore = document.getElementById("arestore");
   var caption = document.getElementById("acap");
+  var aunderEl = document.getElementById("aunder");
+
+  /* ------------------------------------------------------ the light ---
+     The reader carries a light. It goes where they put it: the pointer
+     carries it, a tap sets it down, the arrow keys walk it from section to
+     section in the order the index prints them. What it touches gives up
+     what the page already records about it: the document and section, where
+     the document sits in its origin, and the documents its prose links to
+     and that link to it. It is a lens, never a source: every word the
+     readout prints is in the index below the sphere or in the documents
+     themselves, and nothing is drawn under the light that the data does not
+     hold.
+
+     Its size is the corpus's own. Full light covers one median document's
+     disc; in OBSIDIAN it falls off to nothing at the width of the largest,
+     the way a torch's edge dissolves into the dark, and in ARCHIVAL LIGHT it
+     stops hard at the median, the way a shaded desk lamp throws a sharp
+     circle on paper and carries a bearing tick on its rim for every
+     recorded link. Nothing moves unless the reader moves it. */
+  var DISC_MED = 0, DISC_MAX = 0;
+  (function () {
+    var ds = regions.map(function (g) { return g.disc; })
+      .filter(function (d) { return d > 0; })
+      .sort(function (a, b) { return a - b; });
+    if (!ds.length) return;
+    var h = ds.length >> 1;
+    DISC_MED = ds.length % 2 ? ds[h] : (ds[h - 1] + ds[h]) / 2;
+    DISC_MAX = ds[ds.length - 1];
+  })();
+  /* on: lit at all. mode: "screen" follows the pointer's place on the
+     glass; "world" is set down on the sphere and turns with it; "key" is
+     the keyboard's, set on a mark. v is the lit point as a unit vector. */
+  var T = { on: false, mode: "", sx: 0, sy: 0, v: null, from: null, to: null,
+            t0: 0, reg: null, near: null, lk: {} };
 
   function R() { return R0 * cam.zoom; }
 
@@ -280,6 +329,7 @@
     var dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;
     last = now;
     var moving = stepTween(now);
+    var lighting = lightStep(now);
     var drifting = false;
     if (!moving && !dragging) {
       if (mode === "free" && !focus && !turned && !reduced && now < driftUntil) {
@@ -295,7 +345,7 @@
       if (Math.abs(vPitch) < 0.0006) vPitch = 0;
       cam.pitch = Math.max(-1.15, Math.min(1.15, cam.pitch));
     }
-    var busy = moving || dragging || drifting || vYaw !== 0 || vPitch !== 0;
+    var busy = moving || lighting || dragging || drifting || vYaw !== 0 || vPitch !== 0;
     /* the reference frame rises while the sphere is being turned and settles
        out of the way when it stops */
     var wantGrid = (dragging || vYaw !== 0 || vPitch !== 0) ? 1 : 0;
@@ -307,10 +357,14 @@
     }
     if (busy || dirty) {
       project();
+      /* the sphere may have turned under a still pointer: what the light
+         is on is read again from this frame's rotation */
+      if (T.on) lightResolve();
       draw();
       syncLabels(false);
       syncRegions(false);
-      if (hover) placeCard();
+      if (hover || T.on) placeCard();
+      syncFar();
       dirty = false;
     }
     if (busy) kick();
@@ -773,13 +827,19 @@
     for (var zi = 0; zi < ZONES.length; zi++) {
       smallCircle([0, 1, 0], Math.acos(ZONES[zi]), rgba(C.ink, dk ? 0.2 : 0.16), 1, [3, 5]);
     }
-    var lit = (hover && hover.r) || wlR;
+    var lit = (T.on && T.reg) || (hover && hover.r) || wlR;
     for (var i = 0; i < regions.length; i++) {
       var g = regions[i];
       if (!(g.disc > 0) || g === lit) continue;
+      /* the far end of a string the light is on: its disc in the chord
+         colour, a hairline, so the documents it reaches are found */
+      if (T.on && T.lk[g.slug]) {
+        smallCircle([g.x, g.y, g.z], g.disc, tone2(C.lnk, dk ? 0.62 : 0.55), 1, null);
+        continue;
+      }
       smallCircle([g.x, g.y, g.z], g.disc, rgba(C.ink, dk ? 0.18 : 0.14), 1, null);
     }
-    if (lit && lit.disc > 0) {
+    if (lit && lit.disc > 0 && !(T.on && lit === T.reg)) {
       smallCircle([lit.x, lit.y, lit.z], lit.disc, tone2(C.lnk, dk ? 0.28 : 0.22), 5, null);
       smallCircle([lit.x, lit.y, lit.z], lit.disc, tone2(C.lnk, 0.85), 1.2, null);
     }
@@ -950,8 +1010,10 @@
     /* pointing at a document draws the links its prose records: a chord to
        each document it links or that links it, the tick nearer the linked
        one. Asked-for like the fan, and gone the moment the pointer moves on */
-    var att = (hover && hover.r) || wlR;
-    if (att && att.lk && att.lk.length && !staged && !focus) {
+    /* The reader's light draws them inside an authored stop too: it is
+       the reader asking, and the stop's own geometry stays as it was. */
+    var att = (T.on && T.reg) || (hover && hover.r) || wlR;
+    if (att && att.lk && att.lk.length && (!staged || T.on) && !focus) {
       for (var lc = 0; lc < att.lk.length; lc++) {
         var lke = att.lk[lc];
         drawChord(att, lke.g, lke.out, lke.into);
@@ -975,6 +1037,7 @@
     order.sort(function (a, b) { return a.sz - b.sz; });
 
     var litFn = staged && staged.lit, toneFn = staged && staged.tone;
+    var L = lightTerms();
     for (var i = 0; i < order.length; i++) {
       var p = order[i];
       var t = (p.sz + 1) / 2;
@@ -992,6 +1055,18 @@
          forward. The connection drawn is the one the data records. */
       if (wlR && !focus) {
         boost = p.r === wlR ? Math.max(boost, 1.7) : boost * 0.55;
+      }
+      var lf = 0;
+      if (L) {
+        lf = lightOf(p, L);
+        /* what the light does not reach steps back; the lit territory and
+           the far ends of its strings step back less; what it reaches comes
+           to full strength */
+        var rec = L.rec;
+        if (L.g && p.r === L.g) rec = Math.min(1, rec * 1.25);
+        else if (T.lk[p.r.slug]) rec = Math.min(1, rec * 1.15);
+        var out = boost * rec, full = Math.max(boost, 2);
+        boost = out + (full - out) * lf;
       }
       var a = (0.10 + 0.80 * t) * Math.min(2.4, boost);
       if (a < 0.02) continue;
@@ -1025,7 +1100,9 @@
         ctx.fillStyle = tone2(C.ind, a); ctx.fill();
       } else if (p.r.surface === "course") {
         ctx.strokeStyle = tone2(C.cou, Math.min(1, a * 1.25));
-        ctx.lineWidth = 1.15; ctx.stroke();
+        /* an outline already drawn at full alpha can only come forward under
+           the light by weight; its radius, which is data, does not move */
+        ctx.lineWidth = 1.15 + (L && L.dk ? 0.6 : 0.45) * lf; ctx.stroke();
       } else if (p.r.surface === "author") {
         /* the author's anchor: ink, ringed in the chord colour */
         ctx.fillStyle = tone2(C.ink, Math.min(1, a + 0.2)); ctx.fill();
@@ -1062,6 +1139,69 @@
       }
     }
     drawStems(false);
+    drawLight(L);
+  }
+
+  /* ------------------------------------------------- light: drawing ---
+     Two parts, and they answer to different things. The rim is the
+     document's own disc, the edge the placement rule already gives it, so
+     the light never draws a second circle beside the one that is there.
+     The pool inside it follows the reader: full across one median
+     document's disc about where they point, falling away (cos squared) to
+     nothing at the width of the largest disc. Inside the rim the territory
+     is half lit, so moving across it feels like a light moving rather than
+     a selection held.
+
+     The faces differ in what the edge does. In OBSIDIAN the pool spills
+     past the rim, as a torch's beam does in the dark, and the receded
+     field goes deeper, because saturated blue on near-black otherwise
+     competes with the pool. In ARCHIVAL LIGHT a shaded desk lamp on paper
+     stops at its edge: the pool is clipped to the rim and the rim is inked
+     hard. Between documents there is no rim, only a crosshair where the
+     light is and the pool. */
+  function lightTerms() {
+    if (!T.on || !T.v || !(DISC_MED > 0)) return null;
+    var dk = dark();
+    return { dk: dk, v: T.v, g: T.reg,
+             cIn: Math.cos(DISC_MED), cOut: Math.cos(Math.max(DISC_MED, DISC_MAX)),
+             gIn: T.reg ? Math.cos(T.reg.disc) : 2,
+             rec: (focus || (staged && staged.lit)) ? 1 : (dk ? 0.45 : 0.62) };
+  }
+  function lightOf(p, L) {
+    if (p.sz <= 0 || !p.on) return 0;
+    var u = p.tool ? 1 / 1.13 : 1, v = L.v;
+    var d = (p.x * v[0] + p.y * v[1] + p.z * v[2]) * u;
+    var pool = 0;
+    if (d >= L.cIn) pool = 1;
+    else if (d > L.cOut) {
+      var f = (Math.acos(d) - DISC_MED) / (Math.acos(L.cOut) - DISC_MED);
+      pool = Math.cos(f * Math.PI / 2); pool *= pool;
+    }
+    if (!L.g) return pool;
+    var g = L.g, inG = p.r === g ||
+      (p.x * g.x + p.y * g.y + p.z * g.z) * u >= L.gIn;
+    if (inG) return Math.max(0.5, pool);
+    return L.dk ? pool : 0;
+  }
+  function drawLight(L) {
+    if (!L) return;
+    if (L.g && L.g.disc > 0 && !focus) {
+      smallCircle([L.g.x, L.g.y, L.g.z], L.g.disc, tone2(C.ink, L.dk ? 0.62 : 0.88), 1.2, null);
+    } else if (!L.g) {
+      var s = screenOf(L.v);
+      if (s[2] <= 0) return;
+      var x = s[0], y = s[1];
+      ctx.save();
+      ctx.strokeStyle = tone2(C.ink, L.dk ? 0.62 : 0.75);
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x - 7, y); ctx.lineTo(x - 2, y);
+      ctx.moveTo(x + 2, y); ctx.lineTo(x + 7, y);
+      ctx.moveTo(x, y - 7); ctx.lineTo(x, y - 2);
+      ctx.moveTo(x, y + 2); ctx.lineTo(x, y + 7);
+      ctx.stroke();
+      ctx.restore();
+    }
   }
 
   /* --------------------------------------------------------- labels --- */
@@ -1444,6 +1584,11 @@
     /* A caption chosen when it was clear drifts into type as the sphere
        turns, so the test is part of the frame and the caption stands down. */
     var rboxes = labelBoxes.slice();
+    /* The readout card is placed off every caption that stands (capBoxes),
+       and a caption the card still covers stands down; the card's place is
+       read from captions alone, so the two never chase each other. */
+    var onCard = cardBox && !card.hidden && card.parentNode === stage ? cardBox : null;
+    capBoxes = [];
     for (var n2 = 0; n2 < rlabels.length; n2++) {
       var L = rlabels[n2];
       if (!L.w) L.w = L.el.offsetWidth || 120;
@@ -1455,13 +1600,18 @@
         if (!(rb[2] < ob[0] - 10 || rb[0] > ob[2] + 10 ||
               rb[3] < ob[1] - 6 || rb[1] > ob[3] + 6)) bad = true;
       }
+      if (!bad) { rboxes.push(rb); capBoxes.push(rb); }
+      var under = !bad && onCard && !(rb[2] < onCard[0] - 4 || rb[0] > onCard[2] + 4 ||
+                                      rb[3] < onCard[1] - 3 || rb[1] > onCard[3] + 3);
       L.el.style.transform = "translate(" + bx + "px," + byy + "px)";
-      L.el.style.opacity = bad ? 0
+      /* under the card it goes at once, not over the caption's fade */
+      L.el.style.transition = under ? "none" : "";
+      L.el.style.opacity = (bad || under) ? 0
         : Math.max(0, Math.min(0.95, (L.r.sz - 0.3) * 2.8));
       L.el.classList.toggle("cur", !!(hover && hover.r === L.r));
-      if (!bad) rboxes.push(rb);
     }
   }
+  var capBoxes = [];
 
   /* --------------------------------------------------------- hover ---- */
   function hit(mx, my) {
@@ -1475,25 +1625,330 @@
     }
     return best;
   }
+  /* The readout stands beside what the light touches. On a narrow screen
+     there is no clear air beside anything, so it moves under the sphere,
+     into the band the hint already owns, and the sphere stays whole. */
   function placeCard() {
-    if (!hover) return;
+    if (card.hidden) return;
+    if (narrow() && aunderEl) {
+      if (card.parentNode !== aunderEl) {
+        aunderEl.insertBefore(card, aunderEl.firstChild);
+        card.style.position = "static";
+        card.style.maxWidth = "none";
+        card.style.margin = ".1rem 0 .45rem";
+      }
+      card.style.transform = "none";
+      return;
+    }
+    if (card.parentNode !== stage) {
+      stage.appendChild(card);
+      card.style.position = card.style.maxWidth = card.style.margin = "";
+    }
+    var ax, ay;
+    if (hover) { ax = hover.sx; ay = hover.sy; }
+    else if (T.mode === "screen") { ax = T.sx; ay = T.sy; }
+    else if (T.v) { var s = screenOf(T.v); ax = s[0]; ay = s[1]; }
+    else return;
     var w = card.offsetWidth || 260, h = card.offsetHeight || 60;
-    var x = hover.sx + 18, y = hover.sy - h / 2;
-    if (x + w > W - 6) x = hover.sx - w - 18;
-    y = Math.max(6, Math.min(H - h - 6, y));
-    card.style.transform = "translate(" + Math.round(x) + "px," + Math.round(y) + "px)";
+    /* Beside the lit area rather than on it, and off the documents its
+       strings reach: four places around the lit territory (or the pool,
+       between documents), each scored by how much of those it would cover,
+       the least covered taken; right of it first when nothing is in the
+       way, as before. */
+    var g0 = T.on ? T.reg : null, r = R();
+    var rx = g0 && g0.disc > 0 ? r * Math.sin(g0.disc) * Math.max(0.35, g0.sz) : 0;
+    if (T.on && !g0) rx = r * Math.sin(DISC_MED || 0);
+    var cx0 = g0 ? g0.sx : ax, cy0 = g0 ? g0.sy : ay, gap = Math.max(18, rx + 12);
+    var avoid = [];
+    if (g0 && g0.lk) for (var i = 0; i < g0.lk.length; i++) {
+      var o = g0.lk[i].g;
+      if (o.sz <= 0.1) continue;
+      var orad = r * Math.sin(o.disc || 0.05) + 40;
+      avoid.push([o.sx - orad, o.sy - 12, o.sx + orad, o.sy + 12]);
+    }
+    avoid.push([cx0 - rx, cy0 - rx, cx0 + rx, cy0 + rx]);
+    /* a region caption weighs far more than the area it shares: the card
+       goes where no caption stands if any of the four places allows it */
+    var nAvoid = avoid.length;
+    for (var cb = 0; cb < capBoxes.length; cb++) {
+      var B = capBoxes[cb];
+      avoid.push([B[0] - 4, B[1] - 3, B[2] + 4, B[3] + 3]);
+    }
+    /* at desktop widths the hint, caption and stage key sit on paper over
+       the stage's foot, so the card weighs each as it weighs a caption */
+    if (aunderEl) {
+      var sr = stage.getBoundingClientRect();
+      for (var fi = 0; fi < aunderEl.children.length; fi++) {
+        var fe = aunderEl.children[fi];
+        if (fe === card || fe.hidden || !fe.offsetHeight) continue;
+        var fr = fe.getBoundingClientRect();
+        avoid.push([fr.left - sr.left - 4, fr.top - sr.top - 4, fr.right - sr.left + 4, fr.bottom - sr.top + 4]);
+      }
+    }
+    /* and, when all four are taken, the stage's two upper corners */
+    var cands = [[cx0 + gap, ay - h / 2], [cx0 - gap - w, ay - h / 2],
+                 [ax - w / 2, cy0 + gap], [ax - w / 2, cy0 - gap - h],
+                 [W - w - 6, 6], [6, 6]];
+    var best = null, bs = Infinity;
+    for (var c = 0; c < cands.length; c++) {
+      var x = cands[c][0], y = cands[c][1], sc = 0;
+      var cxl = Math.max(6, Math.min(W - w - 6, x)), cyl = Math.max(6, Math.min(H - h - 6, y));
+      sc += (Math.abs(cxl - x) + Math.abs(cyl - y)) * h;
+      for (var k = 0; k < avoid.length; k++) {
+        var A = avoid[k];
+        var ox = Math.min(cxl + w, A[2]) - Math.max(cxl, A[0]);
+        var oy = Math.min(cyl + h, A[3]) - Math.max(cyl, A[1]);
+        if (ox > 0 && oy > 0) sc += ox * oy * (k >= nAvoid ? 60 : 1);
+      }
+      sc += c < 4 ? c * 40 : 4000 + c * 40;
+      if (sc < bs) { bs = sc; best = [cxl, cyl]; }
+    }
+    var x1 = best[0], y1 = best[1];
+    card.style.transform = "translate(" + Math.round(x1) + "px," + Math.round(y1) + "px)";
+    cardBox = [x1, y1, x1 + w, y1 + h];
   }
+  var cardBox = null;
   function setHover(p) {
     if (hover === p) return;
     hover = p;
-    if (!p) { card.hidden = true; stage.classList.remove("hot"); invalidate(); return; }
-    cardT.textContent = p.t;
-    cardD.textContent = p.r.title + "  ·  " + p.r.kind +
-      (p.shared > 1 ? "  ·  in " + p.shared + " documents" : "");
-    card.hidden = false;
-    stage.classList.add("hot");
-    placeCard();
+    stage.classList.toggle("hot", !!p);
+    readout();
     invalidate();
+  }
+
+  /* ------------------------------------------------- light: control -- */
+  /* A point on the glass, back onto the sphere: project() run backwards,
+     with the rotation terms of the frame just drawn. Off the disc there is
+     no surface for the light to land on. */
+  function unproject(mx, my) {
+    var r = _r1 || R();
+    if (!(r > 0)) return null;
+    var X = (mx - cx) / r, Y = (cy - my) / r, q = X * X + Y * Y;
+    if (q > 1) return null;
+    var S = Math.sqrt(1 - q);
+    var y = _cp1 * Y + _sp1 * S, z1 = -_sp1 * Y + _cp1 * S;
+    return [X * _cy1 - z1 * _sy1, y, X * _sy1 + z1 * _cy1];
+  }
+  function unit(p) {
+    return p.tool ? [p.x / 1.13, p.y / 1.13, p.z / 1.13] : [p.x, p.y, p.z];
+  }
+  /* The document whose disc holds a point, if any; and in the third of the
+     sphere no disc holds, the one whose edge is nearest. */
+  function regionAt(v) {
+    var best = null, bq = 1, near = null, bn = 9;
+    for (var i = 0; i < regions.length; i++) {
+      var g = regions[i];
+      if (!(g.disc > 0)) continue;
+      var d = Math.acos(Math.max(-1, Math.min(1, v[0] * g.x + v[1] * g.y + v[2] * g.z)));
+      if (d / g.disc <= bq) { bq = d / g.disc; best = g; }
+      if (d - g.disc < bn) { bn = d - g.disc; near = g; }
+    }
+    return { g: best, near: best ? null : near };
+  }
+  function lightScreen(mx, my) {
+    T.on = true; T.mode = "screen"; T.sx = mx; T.sy = my; T.from = null;
+    T.v = unproject(mx, my);
+    lightResolve();
+    invalidate();
+  }
+  /* set down on the sphere: it turns with the sphere from here */
+  function lightWorld(v, mode, ease) {
+    var was = T.on && T.v && T.mode !== "screen" ? T.v.slice() : null;
+    T.on = true; T.mode = mode || "world";
+    T.to = v.slice();
+    if (ease && was && !reduced) { T.from = was; T.t0 = performance.now(); }
+    else { T.from = null; T.v = v.slice(); }
+    lightResolve();
+    invalidate();
+  }
+  function lightMark(p, mode, ease) {
+    T.mode = mode || "world";
+    setHover(p);
+    lightWorld(unit(p), mode, ease);
+  }
+  function lightOut() {
+    if (!T.on) return;
+    T.on = false; T.mode = ""; T.v = T.from = T.to = null;
+    lightResolve();
+    invalidate();
+  }
+  /* the keyboard's glide between two marks, along the great circle; under
+     reduced motion it is never started and the light snaps */
+  function lightStep(now) {
+    if (!T.from) return false;
+    var k = Math.min(1, (now - T.t0) / 180), e = 1 - (1 - k) * (1 - k);
+    var A = T.from, B = T.to;
+    var dot = Math.max(-1, Math.min(1, A[0] * B[0] + A[1] * B[1] + A[2] * B[2]));
+    var om = Math.acos(dot), so = Math.sin(om);
+    if (k >= 1 || so < 1e-6) { T.v = B.slice(); T.from = null; return k < 1; }
+    var k1 = Math.sin((1 - e) * om) / so, k2 = Math.sin(e * om) / so;
+    T.v = [A[0] * k1 + B[0] * k2, A[1] * k1 + B[1] * k2, A[2] * k1 + B[2] * k2];
+    return true;
+  }
+  /* which document the light is on, and the documents at the far ends of
+     its recorded links; the readout is rewritten only when that changes */
+  function lightResolve() {
+    var g = null, near = null;
+    if (T.on) {
+      if (T.mode === "screen" && !T.from) T.v = unproject(T.sx, T.sy);
+      if (hover) g = hover.r;
+      else if (T.v) {
+        var ra = regionAt(T.to && T.mode !== "screen" ? T.to : T.v);
+        g = ra.g; near = ra.near;
+      }
+    }
+    if (g === T.reg && near === T.near) return;
+    T.reg = g; T.near = near; T.lk = {};
+    if (g && g.lk) for (var i = 0; i < g.lk.length; i++) T.lk[g.lk[i].g.slug] = g.lk[i];
+    readout();
+  }
+
+  /* ------------------------------------------- light: the far ends ---
+     When the lit document has few strings, each one ends in its name: the
+     chord runs on past the far document's disc into its title, set as the
+     sphere already sets a territory's caption and linking to it. A hub's
+     ten names would bury the sphere, and the readout already lists them,
+     so past three links the chords carry the strings alone; on a phone
+     there is no clear air for a caption at all, as the region captions
+     already concede. */
+  var FAR_MAX = 3, far = [];
+  function syncFar() {
+    var want = [], g0 = T.on ? T.reg : null;
+    if (g0 && g0.lk && g0.lk.length <= FAR_MAX && !tiny() && !focus &&
+        !(staged && staged.lit)) {
+      for (var i = 0; i < g0.lk.length; i++) {
+        var g = g0.lk[i].g;
+        if (g.sz > 0.2) want.push(g);
+      }
+    }
+    var keep = [];
+    for (var j = 0; j < far.length; j++) {
+      if (want.indexOf(far[j].g) < 0) {
+        if (far[j].el.parentNode) far[j].el.parentNode.removeChild(far[j].el);
+      } else keep.push(far[j]);
+    }
+    far = keep;
+    var taken = labelBoxes.slice();
+    if (cardBox && !card.hidden && card.parentNode === stage) taken.push(cardBox);
+    for (var k = 0; k < want.length; k++) {
+      var gg = want[k], F = null;
+      for (var m = 0; m < far.length; m++) if (far[m].g === gg) F = far[m];
+      if (!F) {
+        var el = document.createElement("a");
+        el.className = "arlab on";
+        el.href = gg.url;
+        el.textContent = gg.title.length > 26
+          ? gg.title.slice(0, 24).replace(/[ ,:;-]+$/, "") + "\u2026" : gg.title;
+        el.setAttribute("tabindex", "-1");
+        el.setAttribute("aria-hidden", "true");
+        labelBox.appendChild(el);
+        F = { g: gg, el: el, w: 0 };
+        far.push(F);
+      }
+      if (!F.w) F.w = F.el.offsetWidth || 120;
+      var dx = gg.sx - g0.sx, dy = gg.sy - g0.sy, dl = Math.sqrt(dx * dx + dy * dy) || 1;
+      dx /= dl; dy /= dl;
+      var rp = R() * Math.sin(gg.disc || 0) * Math.max(0.3, gg.sz) + 6;
+      var x0 = gg.sx + dx * rp, y0 = gg.sy + dy * rp;
+      var bx = dx >= 0 ? x0 : x0 - F.w, by = y0 - 8;
+      var box = [bx, by, bx + F.w, by + 16];
+      var bad = box[0] < 4 || box[2] > W - 4 || box[1] < 2 || box[3] > H - 2;
+      for (var n = 0; !bad && n < taken.length; n++) {
+        var o = taken[n];
+        if (!(box[2] < o[0] - 6 || box[0] > o[2] + 6 || box[3] < o[1] - 3 || box[1] > o[3] + 3)) bad = true;
+      }
+      F.el.style.transform = "translate(" + Math.round(bx) + "px," + Math.round(by) + "px)";
+      F.el.style.opacity = bad ? 0 : 0.95;
+      if (!bad) taken.push(box);
+    }
+  }
+
+  /* ------------------------------------------------- light: readout -- */
+  /* The card keeps its two lines and gains a kicker above and the links
+     below. Every word is the page's own: the index prints each document's
+     sections in order and its documents origin by origin, and the links
+     are the ones harvested from the documents' prose at build time. */
+  var cardK = document.createElement("p");
+  cardK.className = "ac-d";
+  cardK.style.margin = "0 0 .25rem";
+  card.insertBefore(cardK, cardT);
+  var cardX = document.createElement("div");
+  card.appendChild(cardX);
+  var sayEl = document.createElement("p");
+  sayEl.className = "sr";
+  sayEl.setAttribute("role", "status");
+  (aunderEl || stage.parentNode).appendChild(sayEl);
+
+  function names(list) {
+    var shown = list.slice(0, 3).map(function (e) { return e.g.title; }).join(", ");
+    return list.length > 3
+      ? shown + " and " + (list.length - 3) + " more" : shown;
+  }
+  function linkRow(word, arrow, list) {
+    var row = document.createElement("p");
+    row.className = "ac-d";
+    row.appendChild(document.createTextNode(word + " " + list.length + " " + arrow + " "));
+    var nm = document.createElement("span");
+    nm.textContent = names(list);
+    nm.style.color = "var(--link)";
+    nm.style.textTransform = "none";
+    nm.style.letterSpacing = "0";
+    nm.style.fontWeight = "560";
+    row.appendChild(nm);
+    cardX.appendChild(row);
+  }
+  var _said = "";
+  function readout() {
+    var p = hover, g = p ? p.r : (T.on ? T.reg : null);
+    cardX.textContent = "";
+    if (!p && !g && !(T.on && T.near)) {
+      card.hidden = true;
+      return;
+    }
+    var spoken = [];
+    if (!g) {
+      /* the third of the sphere no disc holds, said as what it is */
+      cardK.textContent = "Between documents";
+      cardT.textContent = "No document\u2019s disc holds this place";
+      cardD.textContent = "Nearest: " + T.near.title;
+      spoken.push("Between documents. Nearest: " + T.near.title + ".");
+    } else {
+      var org = (ORIGIN_WORD[g.surface] || g.surface) + "  \u00b7  document " +
+        g.oi + " of " + ORIGIN_N[g.surface];
+      cardK.textContent = p ? org + "  \u00b7  section " + p.k + " of " + g.n
+        : org + "  \u00b7  " + g.n + (g.n === 1 ? " section" : " sections");
+      cardT.textContent = p ? p.t : g.title;
+      cardD.textContent = p
+        ? g.title + "  \u00b7  " + g.kind + (p.shared > 1 ? "  \u00b7  in " + p.shared + " documents" : "")
+        : g.meta;
+      spoken.push((p ? p.t + ". Section " + p.k + " of " + g.n + " of " : "") + g.title + ".");
+      var out = [], into = [];
+      for (var i = 0; i < (g.lk || []).length; i++) {
+        if (g.lk[i].out) out.push(g.lk[i]);
+        if (g.lk[i].into) into.push(g.lk[i]);
+      }
+      if (out.length) { linkRow("Cites", "\u2192", out); spoken.push("Cites " + out.length + ": " + names(out) + "."); }
+      if (into.length) { linkRow("Cited by", "\u2190", into); spoken.push("Cited by " + into.length + ": " + names(into) + "."); }
+      if (!out.length && !into.length) {
+        var none = document.createElement("p");
+        none.className = "ac-d";
+        none.textContent = "No links recorded to or from this document";
+        cardX.appendChild(none);
+        spoken.push("No links recorded.");
+      }
+      if (p && p.seen) {
+        var sn = document.createElement("p");
+        sn.className = "ac-d";
+        sn.textContent = "Opened in this browser";
+        cardX.appendChild(sn);
+      }
+    }
+    card.hidden = false;
+    placeCard();
+    /* spoken only for the keyboard's light: a pointer sweeping the sphere
+       would make the status line a stutter */
+    var line = spoken.join(" ");
+    if (T.mode === "key" && line !== _said) { _said = line; sayEl.textContent = line; }
   }
 
   /* ------------------------------------------------------- pointer ---- */
@@ -1522,10 +1977,13 @@
       vYaw = dx * 0.09; vPitch = dy * 0.07;
       lastX = l[0]; lastY = l[1];
       if (moved > 8 && mode === "tour" && !turned) markTurned();
-      setHover(null);
+      /* a light the pointer carries is lowered while the sphere is turned;
+         one set down on the sphere turns with it and stays lit */
+      if (T.mode === "screen" || !T.on) { setHover(null); lightOut(); }
       invalidate();
-    } else {
+    } else if (e.pointerType !== "touch") {
       setHover(hit(l[0], l[1]));
+      lightScreen(l[0], l[1]);
     }
   });
   function endDrag(e) {
@@ -1540,6 +1998,7 @@
     endDrag(e);
     if (wasDrag) return;
     var l = local(e), p = hit(l[0], l[1]);
+    if (e.pointerType === "touch") { tapLight(l, p); return; }
     if (p) { window.location.href = p.href; return; }
     if (mode === "tour") return;
     /* an empty patch inside a document's territory selects that document */
@@ -1549,7 +2008,122 @@
     }
   });
   cv.addEventListener("pointercancel", endDrag);
-  cv.addEventListener("pointerleave", function () { if (!dragging) setHover(null); });
+  /* Taking the pointer off the sphere takes its light away. A light set
+     down by a tap or the keyboard stays where it was put; touch fires a
+     leave after every tap, and that must not put it out. */
+  cv.addEventListener("pointerleave", function (e) {
+    if (dragging || e.pointerType === "touch") return;
+    if (T.mode === "screen" || !T.on) { setHover(null); lightOut(); }
+  });
+
+  /* Touch has no hover, so a tap used to open the passage at once and a
+     phone never saw what a mark was. Now a tap sets the light down and the
+     readout says what it found; a second tap on the lit mark opens it, and
+     a second tap on the lit territory flies in, as a click does. A tap off
+     the sphere puts the light out. */
+  function tapLight(l, p) {
+    if (p) {
+      if (hover === p && T.on) { window.location.href = p.href; return; }
+      lightMark(p, "world", true);
+      return;
+    }
+    var v = unproject(l[0], l[1]);
+    if (!v) { setHover(null); lightOut(); return; }
+    var g = regionAt(v).g;
+    if (g && T.on && T.reg === g && !hover && mode !== "tour" && !focus) {
+      setFocus(g); return;
+    }
+    setHover(null);
+    lightWorld(v, "world", true);
+  }
+
+  /* ---------------------------------------------- light: keyboard ----
+     The sphere takes focus, and the arrow keys carry the light in the
+     order the index prints: left and right a section at a time through a
+     document and on into the next, up and down a document at a time, Home
+     and End to a document's first and last section. Enter opens the lit
+     section; Escape puts the light out. The first key lights the mark
+     nearest the middle of the view, where the reader is already looking.
+     A mark round the back brings the camera to it. */
+  cv.tabIndex = 0;
+  cv.removeAttribute("aria-hidden");
+  cv.setAttribute("role", "application");
+  cv.setAttribute("aria-roledescription", "sphere");
+  cv.setAttribute("aria-label", "The sphere. Arrow keys carry a light from section to " +
+    "section in the order of the index below, up and down a document at a time. " +
+    "Enter opens the lit section; Escape puts the light out.");
+  function keyOk(p) { return p.on && (!focus || p.r === focus); }
+  function keyFirst() {
+    var best = null;
+    for (var i = 0; i < pts.length; i++) {
+      var p = pts[i];
+      if (!keyOk(p) || p.sx < 0 || p.sx > W || p.sy < 0 || p.sy > H) continue;
+      if (!best || p.sz > best.sz) best = p;
+    }
+    return best;
+  }
+  function keyNext(p, key) {
+    var n = pts.length, i, j, q;
+    if (key === "ArrowRight" || key === "ArrowLeft") {
+      var d = key === "ArrowRight" ? 1 : -1;
+      for (j = 1; j <= n; j++) {
+        q = pts[(p.i + d * j + n * 2) % n];
+        if (keyOk(q)) return q;
+      }
+      return p;
+    }
+    if (key === "Home" || key === "End") {
+      var its = p.r.items.filter(keyOk);
+      return its.length ? (key === "Home" ? its[0] : its[its.length - 1]) : p;
+    }
+    var m = regions.length, dr = key === "ArrowDown" ? 1 : -1;
+    for (j = 1; j <= m; j++) {
+      var g = regions[(p.r.i + dr * j + m * 2) % m];
+      for (i = 0; i < g.items.length; i++) if (keyOk(g.items[i])) return g.items[i];
+    }
+    return p;
+  }
+  var KEYS = { ArrowRight: 1, ArrowLeft: 1, ArrowUp: 1, ArrowDown: 1, Home: 1, End: 1 };
+  cv.addEventListener("keydown", function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key;
+    if (k === "Enter" && hover && T.on) {
+      e.preventDefault(); e.stopPropagation();
+      window.location.href = hover.href;
+      return;
+    }
+    if (k === "Escape" && T.on) {
+      e.preventDefault(); e.stopPropagation();
+      setHover(null); lightOut(); sayEl.textContent = _said = "";
+      return;
+    }
+    if (!KEYS[k]) return;
+    e.preventDefault(); e.stopPropagation();
+    var cur = hover && T.on && T.mode === "key" ? hover : null;
+    var nx = cur ? keyNext(cur, k) : keyFirst();
+    if (!nx) return;
+    lightMark(nx, "key", true);
+    /* round the back, or off the frame when flown in: turn to it, at the
+       current zoom, with the same flight every other move uses */
+    if (nx.sz < 0.25 || nx.sx < 12 || nx.sx > W - 12 || nx.sy < 12 || nx.sy > H - 12) {
+      var f = facing(unit(nx));
+      flyTo({ yaw: f.yaw, pitch: f.pitch }, 650);
+    }
+  });
+  var hintBefore = null, hintKeys = "Arrow keys carry the light through the index. " +
+    "Up and down change document. Enter opens; Escape puts it out.";
+  cv.addEventListener("focus", function () {
+    var fv = true;
+    try { fv = cv.matches(":focus-visible"); } catch (x) {}
+    if (!fv) return;
+    hintBefore = hintEl.textContent;
+    hintEl.textContent = hintKeys;
+  });
+  cv.addEventListener("blur", function () {
+    if (hintBefore !== null && hintEl.textContent === hintKeys) hintEl.textContent = hintBefore;
+    hintBefore = null;
+    if (T.mode === "key") { setHover(null); lightOut(); }
+  });
 
   function nearestRegion(mx, my) {
     var best = null, bd = 70 * 70;
@@ -1654,10 +2228,12 @@
       var link = document.createElement("a");
       link.href = p.href;
       link.textContent = p.t;
-      link.addEventListener("focus", function () { setHover(p); });
-      link.addEventListener("blur", function () { setHover(null); });
-      link.addEventListener("mouseenter", function () { setHover(p); });
-      link.addEventListener("mouseleave", function () { setHover(null); });
+      /* the list is the light's other handle: a section pointed at or
+         focused here is the section lit there */
+      link.addEventListener("focus", function () { lightMark(p, "list"); });
+      link.addEventListener("blur", function () { setHover(null); lightOut(); });
+      link.addEventListener("mouseenter", function () { lightMark(p, "list"); });
+      link.addEventListener("mouseleave", function () { setHover(null); lightOut(); });
       li.appendChild(link);
       ol.appendChild(li);
     });
@@ -1715,7 +2291,9 @@
   function peek(r) {
     if (peeked === r) return;
     peeked = r;
-    setHover(r && r.items.length ? r.items[0] : null);
+    /* a document's name lights the document, not its first section */
+    setHover(null);
+    if (r) lightWorld([r.x, r.y, r.z], "list"); else lightOut();
     invalidate();
   }
 
@@ -1912,6 +2490,7 @@
       }
     }
     setHover(null);
+    lightOut();
     driftUntil = 0;
     syncLabels(true); syncRegions(true); invalidate();
   }
@@ -1949,8 +2528,8 @@
         a.href = group[j].href;
         a.textContent = group[j].t;
         (function (p) {
-          a.addEventListener("focus", function () { setHover(p); });
-          a.addEventListener("blur", function () { setHover(null); });
+          a.addEventListener("focus", function () { lightMark(p, "list"); });
+          a.addEventListener("blur", function () { setHover(null); lightOut(); });
         })(group[j]);
         li.appendChild(a);
         ol.appendChild(li);
@@ -2093,6 +2672,15 @@
       return;
     }
     if (e.key === "Escape" && focus) { e.preventDefault(); setFocus(null); }
+    /* In free view the sphere sits after fifty document buttons in the tab
+       order. An arrow pressed with nothing in particular focused goes
+       straight to it, so the light is one key away from page load. */
+    if (KEYS[e.key] && (e.target === document.body || e.target === document.documentElement) &&
+        !stage.hidden) {
+      e.preventDefault();
+      cv.focus();
+      cv.dispatchEvent(new KeyboardEvent("keydown", { key: e.key, bubbles: true, cancelable: true }));
+    }
   });
 
   var rt;
