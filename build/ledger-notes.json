@@ -1169,6 +1169,16 @@
     "Two last audit items: 12 bare h5 tags the map aside's script writes carry aria-level 3 (the aside sits under a section heading), and a space now separates each map node's name from its count so the visible text reads as two words, which is what the node's accessible name states.",
     "Em dashes, this phase: 1 replaced by rule (comma 1). The rule is build/emdash.py; a dash inside quotation marks was converted like any other, and no word moved.",
     "Em dashes, freeze polish: 20 written by the page's script converted by rule (colon 6, comma 14), and the agreed/diverged joiners set as colons by hand. Check 23 now reads entities and the text a script writes; no word moved."
+   ],
+   "additions": [
+    {
+     "text": "The two rates Jiang Xueqin is far more reliable about what a document says than about why anything happened.\n58% predicate-asserting claims confirmed, 14 of 24\n95% interval 39–76%\n12% conclusion-bearing claims confirmed, 6 of 49\n95% interval 6–24%\nThese two intervals do not overlap. Scale: share of the claims in each class confirmed, none at the left edge, all at the right.",
+     "ids": [
+      "so-cap"
+     ],
+     "urls": [],
+     "why": "The opening plate written by build/shelf_openings.py: every numeral, quotation and label on it is read from this page's own text further down, and nothing is removed. One word differs from its source: the finding sentence names Jiang Xueqin where the page's own sentence says \"He\", because the plate sits above the paragraph that introduces him, and on Alex's portfolio a bare \"He\" could be read as Alex."
+    }
    ]
   },
   "the-trillion-dollar-vintage": {
@@ -3099,6 +3109,30 @@
     {
      "from": "If you build the piece on  everyone just",
      "to": "If the piece is built on  everyone just"
+    },
+    {
+     "from": "practice converted the illustration into the rule",
+     "to": "practice treats the illustration as a rule",
+     "why": "A content change, not a spelling: substance audit finding FS-O11. SEC SAB 99 (1999) already treated five per cent as a rule of thumb before CAS 320's application material, so 'converted' overclaimed. The section 00 finding and the For the piece note now say 'practice treats the illustration as a rule', the wording PR 95 gives both sentences, and the opening plate, which quotes the finding, follows it."
+    }
+   ],
+   "additions": [
+    {
+     "text": "The framing check, in one drawing The requirements of CAS 320 prescribe no benchmark, but the standard is not silent on numbers: its application material names two, as illustrations, and practice treats the illustration as a rule.\nRequirement CAS 320, paragraphs 10 to 14, paraphrased; verbatim in section 2.3\n10 shall determine materiality no percentage\n11 shall determine performance materiality no percentage\n12 shall revise materiality no percentage\n13 shall decide whether to revise performance materiality no percentage\n14 shall document the amounts and the factors considered no percentage\nApplication material one shelf below\nA4 A percentage is often applied to a chosen benchmark as a starting point in determining materiality for the financial statements as a whole.\nA8 five percent of profit before tax from continuing operations , for a profit-oriented entity in a manufacturing industry; one percent of total revenue or total expenses , for a not-for-profit entity.",
+     "ids": [
+      "sp-cap"
+     ],
+     "urls": [
+      "#cas320-a8",
+      "#s-0-2-what-is-false",
+      "#s-2-3-the-requirements-verbatim",
+      "#s-2-3-the-requirements-verbatim",
+      "#s-2-3-the-requirements-verbatim",
+      "#s-2-3-the-requirements-verbatim",
+      "#s-2-3-the-requirements-verbatim",
+      "#s-2-3-the-requirements-verbatim"
+     ],
+     "why": "The opening plate written by build/shelf_openings.py: every numeral, quotation and label on it is read from this page's own text further down, and nothing is removed."
     }
    ]
   },
@@ -3126,6 +3160,37 @@
      "uses": 1,
      "worst_bg": "#f3f5f1",
      "n": 27
+    }
+   ],
+   "additions": [
+    {
+     "text": "Every audited claim, one cell each, either side of the broadcast. Select a cell to read its claim.\nWhat the film gets right, and stays right\n1.1\n1.2\n1.3\n1.4\n1.5\n1.6\n1.7\n1.8\n1.9\n4 Still holds 4 Overstated or unverified 1 Factually wrong\nAired 15 May 2022\nWhat has been overtaken\n2.1\n2.2\n2.3\n2.4\n2.5\n2.6\n2.7\n2.8\n2.9\n9 Overtaken by events",
+     "ids": [
+      "zk-cap"
+     ],
+     "urls": [
+      "#dresden-5-december-1989-the-mob-the-furnace-the-",
+      "#europe-was-deepening-its-addiction-to-russian-en",
+      "#he-s-even-made-nuclear-threats-should-americans-",
+      "#he-was-the-first-world-leader-to-call-the-white-",
+      "#munich-2007-as-the-turning-point-then-georgia-20",
+      "#not-every-voice-has-been-silenced",
+      "#putin-s-friend-would-end-up-losing-the-white-hou",
+      "#rebuilding-what-was-lost-in-1991",
+      "#s-22-long-years-in-office",
+      "#s-92-do-not-trust-putin-the-highest-negative-ratin",
+      "#talk-of-a-coup-to-overthrow-vladimir-putin-is-a-",
+      "#the-2011-to-2012-protests-were-the-hinge-and-ros",
+      "#the-greatest-geopolitical-tragedy-of-the-20th-ce",
+      "#the-kommunalka-the-judo-the-cornered-rat",
+      "#to-putin-some-of-the-most-decadent-are-lgbtq-peo",
+      "#under-the-direct-control-of-his-ministry-of-inte",
+      "#what-has-been-overtaken",
+      "#what-the-film-gets-right-and-stays-right",
+      "#years-of-putin-s-efforts-to-divide-the-west-were",
+      "#yeltsin-resigned-on-31-december-1999-and-putin-s"
+     ],
+     "why": "The opening plate written by build/shelf_openings.py: every numeral, quotation and label on it is read from this page's own text further down, and nothing is removed."
     }
    ]
   },

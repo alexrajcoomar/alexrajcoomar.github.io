@@ -35,7 +35,9 @@ BS = "build/build_site.py"
 # the code a build-level falsification exercises: the checks, the modules
 # they call, this file, and the workflow the deploy gate reads
 BUILD_CODE = ["build/build_site.py", "build/claims.py", "build/atlas.py", "build/invariance.py",
-              "build/ledger.py", "build/marks.py", "build/fingerprint.py", "build/negatives.py", "build/desk.py", "build/sign_case.py", "build/journal_case.py",
+              "build/ledger.py", "build/marks.py", "build/fingerprint.py", "build/negatives.py", "build/desk.py", "build/sign_case.py", "build/journal_case.py", "build/valuation_page.py",
+              "build/crucible_figures.py",
+              "build/shelf_openings.py",
               ".github/workflows/build.yml"]
 PIECE_SMALL = "positive-vs-normative.html"          # a short listed piece, not a record
 PIECE_CONVERTED = "afm291-ch1-theory-and-analytics.html"   # a converted document with a body
@@ -146,6 +148,22 @@ def _bump(path, cents=1):
 
 def _remove(tree, rel):
     os.remove(os.path.join(tree, rel))
+
+
+def _ifrs_drop_item(tree):
+    """The IFRS 15 bank loses its last item, as a pass that cut one would,
+    and nobody changes the standfirst that counts them."""
+    rel = "ifrs15-judgment-trainer.html"
+    p = os.path.join(tree, rel)
+    s = open(p, encoding="utf-8").read()
+    m = re.search(r'(<script id="bank" type="application/json">)(.*?)(</script>)', s, re.S)
+    if not m:
+        raise Falsifier("no item bank in %s" % rel)
+    d = json.loads(m.group(2))
+    d["items"].pop()
+    d["meta"]["item_count"] = len(d["items"])
+    body = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
+    open(p, "w", encoding="utf-8").write(s[:m.start(2)] + body + s[m.end(2):])
 
 
 # -------------------------------------------------------------- cases --
@@ -515,7 +533,7 @@ CASES = [
       lambda t: _json(t, "content/valuation-output.json", _bump(["bridge", "growth_share_average"])),
       expect="build/valuation.py recorded"),
     C("46", "desk-sibling-disagrees", "the valuation page prints another split of the gap than the desk",
-      lambda t: _edit(t, "canadian-dcf-cca.html", "47.86", "47.87", count=7), expect="one of the two pages"),
+      lambda t: _edit(t, "canadian-dcf-cca.html", "47.86", "47.87", count=8), expect="one of the two pages"),
     C("46", "desk-workbook-gone", "the workbook the desk sends a reader to is not in the tree",
       lambda t: _remove(t, "dollarama-model.xlsx"), expect="not a workbook"),
     C("47", "sign-case-row-moved", "a slip's amount is changed in the content and the page is not rewritten",
@@ -543,6 +561,75 @@ CASES = [
     C("48", "about-preview-drops-the-availability", "the about page's description stops carrying the availability and the proof",
       lambda t: _edit(t, BS, '"University of Waterloo. " + preview_hire()).strip(),', '"University of Waterloo.").strip(),'),
       expect="about.html"),
+    C("51", "plate-close-moves-a-cent", "the recorded close moves a cent and the opening plate on the valuation page is not written again",
+      lambda t: _json(t, "content/valuation-output.json", _bump(["cost_of_capital", "share_price"])),
+      expect="Close label"),
+    C("51", "plate-growth-bar-stretched", "the terminal growth bar on the opening plate is drawn at half the scale instead of its share of the gap",
+      lambda t: _in_block(t, "canadian-dcf-cca.html", '<figure class="v-plate">', "</figure>",
+                          r'(<rect class="growth" [^>]*width=")[^"]+', r"\g<1>50%"),
+      expect="growth width"),
+
+    C("56", "ifrs-standfirst-folded", "the IFRS 15 standfirst is folded back inside About the trainer, so a phone opens on a question",
+      lambda t: _regex(t, "ifrs15-judgment-trainer.html",
+                       r'(    <p class="sub">.*?</p>\n)(    <details class="guide">\n      <summary>About the trainer</summary>\n)',
+                       r'\2\1', flags=re.S), expect="folded"),
+    C("56", "ifrs-standfirst-hidden-on-phones", "a phone rule in the IFRS 15 trainer's own styles hides the standfirst",
+      lambda t: _edit(t, "ifrs15-judgment-trainer.html", "  .masthead .sub{order:0;",
+                      "  .masthead .sub{display:none}\n  .masthead .sub{order:0;"), expect="hide the standfirst"),
+    C("56", "ifrs-bank-loses-an-item", "the IFRS 15 bank loses an item and the standfirst still counts sixty-two",
+      _ifrs_drop_item, expect="the standfirst counts"),
+    C("56", "econ-drill-source-dropped", "the ECON 102 spoken drill drops the source of its last prompt row",
+      lambda t: _edit(t, "econ102-exam-trainer.html", "'.answer-tax','.wy','.tk','.answer-poverty'",
+                      "'.answer-tax','.wy','.tk'"), expect="sources for"),
+    C("56", "econ-drill-source-wrong-module", "the ECON 102 tax prompt reveals a passage from the poverty module instead of its own",
+      lambda t: _edit(t, "econ102-exam-trainer.html", "'.answer-tax','.wy'", "'.answer-poverty','.wy'"),
+      expect="is not in that module"),
+    C("56", "cockpit-links-the-site-manifest", "the Cockpit links the site's manifest instead of its own, so it installs as the site",
+      lambda t: _edit(t, "daily-learning-cockpit.html", '<link rel="manifest" href="daily-learning-cockpit.webmanifest">',
+                      '<link rel="manifest" href="site.webmanifest">'), expect="not its own"),
+    C("56", "cockpit-icon-not-its-size", "the Cockpit manifest's 192 pixel icon points at the 180 pixel touch icon",
+      lambda t: _json(t, "daily-learning-cockpit.webmanifest",
+                      lambda d: d["icons"][0].update({"src": "daily-learning-cockpit-180.png"})), expect="declares"),
+
+    C("50", "atlas-chord-payload-drops-a-link", "the payload the Atlas draws its chords from drops one link the documents record",
+      lambda t: _edit(t, BS, 'F["js"]["lk"] = [list(e) for e in ATLAS.get("edges", [])]',
+                      'F["js"]["lk"] = [list(e) for e in ATLAS.get("edges", [])][1:]'),
+      expect="chords drawable"),
+    C("50", "atlas-chord-drawn-unrecorded", "the script draws a second chord, from the lit document to the first one on the sphere, beside the one it may draw",
+      lambda t: _edit(t, "atlas.js", "        drawChord(att, lke.g, lke.out, lke.into);\n",
+                      "        drawChord(att, lke.g, lke.out, lke.into);\n        drawChord(att, regions[0], true, false);\n"),
+      expect="drawChord("),
+    C("50", "atlas-chord-fabricated-link", "the script adds a link to a document after the harvest, one no document's prose makes",
+      lambda t: _edit(t, "atlas.js", "  /* ------------------------------------------------------- colours ---- */\n",
+                      "  if (regions.length > 1) regions[0].lk.push({ g: regions[1], out: true, into: false });\n"
+                      "  /* ------------------------------------------------------- colours ---- */\n"),
+      expect="outside the FACTS.lk harvest"),
+
+    C("57", "shelf-rail-rate-moved", "Predictive History's rail moves its predicate rate and the plate above it is not rewritten",
+      lambda t: _edit(t, "predictive-history.html",
+                      '<p class="big">58%</p><p>predicate-asserting claims confirmed, 14 of 24</p>',
+                      '<p class="big">57%</p><p>predicate-asserting claims confirmed, 14 of 24</p>'),
+      expect="predictive-history.html: the opening plate"),
+    C("57", "shelf-plate-says-he-again", "the Predictive History plate is edited by hand back to a bare \"He\" that a reader can take for the site's author",
+      lambda t: _edit(t, "predictive-history.html",
+                      '<span class="so-k">The two rates</span> Jiang Xueqin is far more reliable',
+                      '<span class="so-k">The two rates</span> He is far more reliable'),
+      expect="predictive-history.html: the opening plate"),
+    C("57", "shelf-requirement-names-a-percentage", "a requirement paragraph quoted on the Five Shall page is made to name a percentage, which the page says none of them does",
+      lambda t: _edit(t, "five-shall-paragraphs.html",
+                      "The auditor shall determine performance materiality for purposes",
+                      "The auditor shall determine performance materiality, at 5% of overall materiality, for purposes"),
+      expect="five-shall-paragraphs.html: refused"),
+    C("57", "shelf-plate-label-reworded", "a requirement cell on the Five Shall plate is reworded by hand, which keeps every numeral and so passes the invariance check",
+      lambda t: _edit(t, "five-shall-paragraphs.html",
+                      '<span class="sp-v">shall determine performance materiality</span>',
+                      '<span class="sp-v">shall set performance materiality</span>'),
+      expect="five-shall-paragraphs.html: the opening plate"),
+    C("57", "shelf-verdict-chip-flipped", "one of Zakaria's verdict chips is flipped, so the chips no longer add to the tally the page prints",
+      lambda t: _regex(t, "zakaria-putin-audited.html",
+                       r'(<span class="ref">1\.1</span>\s*)<span class="chip c-qual">Overstated</span>',
+                       r'\1<span class="chip c-holds">Overstated</span>'),
+      expect="zakaria-putin-audited.html: refused"),
     C("34", "card-mark-not-the-geometry", "the file the cards draw their mark from is written from the header's reduction, not the card's",
       lambda t: _edit(t, "build/marks.py", 'svg("card", src_dir=src_dir)[len("<svg"):]', 'svg("brand", src_dir=src_dir)[len("<svg"):]')),
     C("34", "card-mark-under-its-floor", "the card's mark takes a factor that leaves its thinnest stroke under the card's one and a half device pixels, and its stated floor is lowered to match",
@@ -556,6 +643,24 @@ CASES = [
       lambda t: _edit(t, "would-you-pass.html", '<template id="out-pass-1">', '<div id="out-pass-1">')),
     C("49", "journal-case-sample-misses", "the sample is cut to a size whose draw no longer reaches the entry in the wrong account",
       lambda t: _json(t, "content/journal-case.json", lambda d: d["sample"].update({"picks": 10}))),
+
+    C("55", "crucible-card-verdict-flipped", "a held claim card in Run B is marked killed, and the run's verdict totals are left as they were",
+      lambda t: _edit(t, "crucible-run-b.html",
+                      '<article class="claim v-held" data-verdict="HELD" id="C-03">\n<div class="claim-head"><span class="claim-id">C-03</span>'
+                      '<span class="claim-chips"><span class="chip verdict-HELD">HELD</span>',
+                      '<article class="claim v-killed" data-verdict="KILLED" id="C-03">\n<div class="claim-head"><span class="claim-id">C-03</span>'
+                      '<span class="claim-chips"><span class="chip verdict-KILLED">KILLED</span>'),
+      expect="disagree with verdicts"),
+    C("55", "crucible-docket-cell-dropped", "Run C's claim matrix loses the cell for one of its killed claims",
+      lambda t: _edit(t, "crucible-run-c.html",
+                      '<a href="#C-14" data-fate="KILLED" aria-label="C-14, KILLED, E3, SUPPORTING" title="C-14, KILLED, E3, SUPPORTING">'
+                      '<b><i>×</i> C-14</b><span><em class="open"></em> E3</span></a>\n', ''),
+      expect="claim matrix or strips differ"),
+    C("55", "crucible-card-tier-changed", "a claim card in Run 0 moves from evidence tier E1 to E2, and the run's tier totals are left as they were",
+      lambda t: _edit(t, "crucible-run-0.html",
+                      '<span class="claim-id">C-01</span><span class="claim-chips"><span class="chip verdict-HELD">HELD</span><span class="chip ">E1</span>',
+                      '<span class="claim-id">C-01</span><span class="claim-chips"><span class="chip verdict-HELD">HELD</span><span class="chip ">E2</span>'),
+      expect="disagree with evidence tiers"),
 ]
 
 

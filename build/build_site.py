@@ -3651,6 +3651,7 @@ def page_colophon(summary=None):
           'subset to the characters each piece shows, and the build fails on any character a subset lacks.</li>')
     OFF_MB = round(sum(
         os.path.getsize(os.path.join(OUT, f)) for f in offline_files()) / 1048576)
+    LREC = atlas_light_recession()
     body = f"""<div class="hero tight shell">
   <p class="eyebrow accent">Colophon</p>
   <h1 class="h1">How this site is built, and how it counts.</h1>
@@ -3763,6 +3764,15 @@ def page_colophon(summary=None):
       the key gives it cannot disagree. On a touch screen the marks are drawn larger, and a slot that is
       not carried also takes a diagonal stroke, derived from the open mark it sits in, so its meaning does
       not rest on a dash pattern alone.</dd>
+
+      <dt>The light on the Atlas</dt>
+      <dd>A reader can carry a light across the Atlas sphere with the pointer, a tap or the arrow keys, and
+      both of its sizes come from the corpus. Its one hard rim is the disc of the document it lights. Its
+      pool is full across one median document's disc and falls away to nothing by the width of the largest.
+      Outside it the marks recede, to {LREC['dark']:g} of their strength in Obsidian and {LREC['light']:g} in Archival light; in
+      Obsidian the pool spills past the rim, and in Archival light it stops at the rim. It draws only the
+      chords of the document it lights, and it names their far ends only when that document has three
+      links or fewer and the screen is wider than 40rem. At rest it draws nothing that moves.</dd>
     </dl>
   </div>
   </div>
@@ -5071,6 +5081,7 @@ ATLAS_BODY = r"""<section class="band atlas-band" id="atlas">
             <li class="akey-wide"><i class="ak ak-aut"></i><span class="dossier-term">Author datum</span><span class="dossier-detail">The author, one anchor at the north pole, above Alex&#8217;s own independent work: an origin of its own, its zone, disc and position by the rule every document follows; its card is the recorded standing, the recorded co-op term, and the featured pieces' subtotal</span></li>
             <li class="akey-wide"><i class="ak ak-lns"></i><span class="dossier-term">Lens</span><span class="dossier-detail">On the home sphere only: when the reader chooses a role above it, that role&#8217;s documents are lit and every other mark dims; Everything lights them all</span></li>
             <li class="akey-wide"><i class="ak ak-cor"></i><span class="dossier-term">Recorded origin light</span><span class="dossier-detail">The light behind the home sphere takes the hue of the faced document's recorded origin: indigo over slate for independent work, cobalt for coursework, bronze over slate for personal interest; parchment, ivory and bone on paper</span></li>
+            <li class="akey-wide"><i class="ak ak-lgt"></i><span class="dossier-term">The light</span><span class="dossier-detail">The reader's own: point, tap or use the arrow keys and a light falls on the sphere. Its hard rim is the lit document's disc; its full pool is one median document's disc and it fades out by the largest's; the marks outside it recede. It draws the chords of the lit document and names their far ends when it has three links or fewer, on a screen wider than a phone's</span></li>
           </ul>
           <p class="akey-note">A mark's area is apportioned from its document's measured word count by
           the share of the document's static text under that heading; it is not a per-section
@@ -5285,6 +5296,17 @@ def atlas_facts():
         ATLAS["facts"] = atlas_mod.facts(ATLAS["points"], ATLAS["regions"])
     return ATLAS["facts"]
 
+def atlas_light_recession():
+    """The two factors the Atlas's light multiplies the marks outside it by,
+    Obsidian's and Archival light's, read from atlas.js itself, so the
+    colophon can only print what the sphere draws with."""
+    src = open(os.path.join(OUT, "atlas.js"), encoding="utf-8").read()
+    m = re.search(r"rec: \(focus \|\| \(staged && staged\.lit\)\) \? 1 : \(dk \? ([0-9.]+) : ([0-9.]+)\)", src)
+    if not m:
+        raise SystemExit("atlas.js: the light's recession factors are not where the colophon reads them")
+    return {"dark": float(m.group(1)), "light": float(m.group(2))}
+
+
 def page_atlas():
     pts, regs = ATLAS["points"], ATLAS["regions"]
     F = atlas_facts()
@@ -5301,6 +5323,26 @@ def page_atlas():
     ordered = sorted((r for r in regs if by.get(r["s"])),
                      key=lambda r: (RANK.get(r["surface"], 3),
                                     -len(by[r["s"]]), r["t"]))
+
+    # The links each document's prose records, both ways, so the readout's
+    # "Cites" and "Cited by" lists can be reached with JavaScript off. Check
+    # 50 holds these lines to the same harvest the chords are drawn from.
+    reg_of = {r["s"]: r for r in regs}
+    cites, cited = {}, {}
+    for a, b in ATLAS.get("edges", []):
+        cites.setdefault(a, []).append(b)
+        cited.setdefault(b, []).append(a)
+
+    def _lk_line(slug):
+        def names(slugs):
+            return ", ".join('<a href="%s">%s</a>' % (reg_of[x]["u"], esc(reg_of[x]["t"]))
+                             for x in sorted(slugs, key=lambda x: reg_of[x]["t"].lower()) if x in reg_of)
+        parts = []
+        if cites.get(slug):
+            parts.append('<span class="areg-xc">Cites: %s</span>' % names(cites[slug]))
+        if cited.get(slug):
+            parts.append('<span class="areg-xb">Cited by: %s</span>' % names(cited[slug]))
+        return ('        <p class="areg-x">%s</p>\n' % " &#183; ".join(parts)) if parts else ""
 
     blocks = []
     for r in ordered:
@@ -5334,11 +5376,12 @@ def page_atlas():
             '        <h2 class="areg-h"><a href="%s">%s</a>\n'
             '          <span class="areg-n">%d %s</span></h2>\n'
             '        <p class="areg-m">%s</p>\n'
+            '%s'
             '        <ol class="areg-l">\n%s\n        </ol>\n%s'
             '      </section>'
             % (r["s"], r["k"], r["surface"], r["p"][0], r["p"][1], r["p"][2], r["r"],
                esc(r["t"]), r["u"], r["u"], esc(r["t"]), len(items), word,
-               meta, lis, extra))
+               meta, _lk_line(r["s"]), lis, extra))
 
     plates, guide = [], []
     for i, L in enumerate(LABELS, 1):
@@ -8113,7 +8156,7 @@ def check_site():
     terms40 = {"ind": "Origin / independent", "per": "Origin / personal", "cou": "Origin / coursework",
                "too": "Tool marks", "shr": "Shared headings", "vis": "Reading record", "lnk": "Citation chords",
                "dsc": "Document discs", "zon": "Origin zones", "aut": "Author datum", "cor": "Recorded origin light",
-               "lns": "Lens"}
+               "lns": "Lens", "lgt": "The light"}
     common40 = re.search(r"/\* dossier-type:start \*/(.*?)/\* dossier-type:end \*/", css34, re.S)
     scoped40 = []
     if common40:
@@ -9010,6 +9053,398 @@ def check_site():
         t49["wrong"] += 1
         problems.append(_p("49", file49 + ": " + why49))
 
+    # 51. the opening plate on the valuation page. canadian-dcf-cca.html
+    # opens on one scale that runs from the maintenance reading to the
+    # expansion reading, with the close marked on it and both tax effects
+    # drawn from the same origin. build/valuation_page.py holds the plate
+    # when it writes the page; this holds the page as published, read back
+    # here against content/valuation-output.json as it stands now, through
+    # the module's own check_plate, which parses the finished plate rather
+    # than asking the formatter that drew it. Every label must print the
+    # recorded amount to the cent, in order, with no other text or number on
+    # the plate; every bar and the close line must sit at its amount over
+    # the gap; the bridge must close and each tax effect must equal its
+    # reading less the same reading on book depreciation. A figure retyped
+    # on the plate, a bar stretched, or a record that moves without the page
+    # being written again is named.
+    t51 = T["plate"] = {"values": 0, "marks": 0, "wrong": 0}
+    file51 = "canadian-dcf-cca.html"
+    look("51", file51)
+    try:
+        import valuation_page
+        with open(os.path.join(OUT, file51), encoding="utf-8") as fh51:
+            doc51 = fh51.read()
+        with open(os.path.join(OUT, "content", "valuation-output.json"), encoding="utf-8") as fh51:
+            out51 = json.load(fh51)
+        t51["values"], t51["marks"] = valuation_page.check_plate(doc51, out51)
+    except (OSError, ValueError, KeyError, TypeError, IndexError, AttributeError) as e51:
+        t51["wrong"] += 1
+        problems.append(_p("51", "%s: %s" % (file51, re.sub(r"^check 51: ", "", str(e51)))))
+
+    # 55. the Crucible claim matrices. Each run page opens with a matrix of
+    # its claims and the cockpit draws one strip per run, both written by
+    # build/crucible_figures.py from the header of every claim card in the
+    # docket. Held here: on each run, the cards number what "claims filed"
+    # says, their verdicts and evidence tiers count to the "verdicts" and
+    # "evidence tiers" cells, every claim the verdict rests on is a card, and
+    # the cockpit's total and verdict counts are the run's own; and each page
+    # carries exactly the matrix and strips those cards produce, so a card
+    # whose verdict or tier moves, or a cell dropped from a matrix, is named.
+    import crucible_figures
+    t55 = T["crucible"] = {"runs": 0, "claims": 0, "basis": 0, "pages": 0, "wrong": 0}
+    try:
+        pages55 = crucible_figures.runs()
+    except (OSError, IndexError) as e55:
+        pages55 = []
+        t55["wrong"] += 1
+        problems.append(_p("55", "crucible-cockpit.html: its run table cannot be read: %s" % e55))
+    for f55 in pages55:
+        look("55", f55)
+    if pages55:
+        why55, tally55 = crucible_figures.stale()
+        t55.update(tally55)
+        t55["pages"] = len(pages55)
+        for w55 in why55:
+            t55["wrong"] += 1
+            problems.append(_p("55", w55))
+
+    # 56. the tool bench. Three practice tools share one set of controls and
+    # each keeps its own measure, and what each one rests on is held here.
+    # The IFRS 15 trainer: the standfirst that says what the bank covers, what
+    # it was verified against and that judgment is not scored stands in the
+    # masthead ahead of the tab list, outside any folded <details>, and no
+    # rule in the page's own styles hides it at any width; the number it opens
+    # with is the count of items in the embedded bank and the bank's own
+    # item_count. The ECON 102 trainer: the spoken drill keeps one source per
+    # row of its prompt table, in order, and every source it names by class
+    # stands in the module that row cites. The Cockpit: the page links its own
+    # manifest, the manifest starts at the page, every icon is the size the
+    # manifest declares, the page registers the worker, and the worker the
+    # build writes keeps the page, the manifest and every icon offline.
+    t56 = T["bench"] = {"pages": 0, "standfirst": 0, "items": 0, "rows": 0, "sources": 0, "named": 0,
+                        "icons": 0, "offline": 0, "wrong": 0}
+
+    def _bad56(f, msg):
+        t56["wrong"] += 1
+        problems.append(_p("56", "%s: %s" % (f, msg)))
+
+    _UNITS56 = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+                "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen",
+                "nineteen"]
+    _TENS56 = {"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70,
+               "eighty": 80, "ninety": 90}
+
+    def _count_word56(w):
+        w = w.lower()
+        if w in _UNITS56:
+            return _UNITS56.index(w)
+        head, _, tail = w.partition("-")
+        if head in _TENS56 and (not tail or tail in _UNITS56[1:10]):
+            return _TENS56[head] + (_UNITS56.index(tail) if tail else 0)
+        return None
+
+    def _hides56(text):
+        """The selectors in a page's own style blocks that hide the masthead or
+        its standfirst, at any width."""
+        out = []
+        for css in re.findall(r"<style\b[^>]*>(.*?)</style>", text, re.S | re.I):
+            css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+            for sel, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+                if not re.search(r"display\s*:\s*none|visibility\s*:\s*hidden|content-visibility\s*:\s*hidden",
+                                 body, re.I):
+                    continue
+                for part in sel.split(","):
+                    if re.search(r"\.sub\b|\.masthead(?![\w-])", part):
+                        out.append(part.strip())
+        return out
+
+    def _top_level56(src):
+        """The entries of a JavaScript array literal's body, split on the
+        commas that stand outside brackets and strings."""
+        items, depth, cur, quote, i = [], 0, "", None, 0
+        while i < len(src):
+            ch = src[i]
+            if quote:
+                cur += ch
+                if ch == "\\" and i + 1 < len(src):
+                    cur += src[i + 1]; i += 2; continue
+                if ch == quote:
+                    quote = None
+            elif ch in "'\"`":
+                quote = ch; cur += ch
+            elif ch in "([{":
+                depth += 1; cur += ch
+            elif ch in ")]}":
+                depth -= 1; cur += ch
+            elif ch == "," and depth == 0:
+                items.append(cur.strip()); cur = ""
+            else:
+                cur += ch
+            i += 1
+        if cur.strip():
+            items.append(cur.strip())
+        return items
+
+    def _read56(f):
+        look("56", f)
+        try:
+            text = open(os.path.join(OUT, f), encoding="utf-8").read()
+        except OSError:
+            _bad56(f, "missing, and the tool bench lists it")
+            return None
+        t56["pages"] += 1
+        return text
+
+    # the IFRS 15 trainer's standfirst
+    f56 = "ifrs15-judgment-trainer.html"
+    raw56 = _read56(f56)
+    if raw56 is not None:
+        head56 = re.search(r'<header class="masthead">(.*?)</header>', raw56, re.S)
+        tabs56 = raw56.find('role="tablist"')
+        subs56 = list(re.finditer(r'<p class="sub"([^>]*)>(.*?)</p>', raw56, re.S))
+        if not head56:
+            _bad56(f56, "has no masthead for the standfirst to stand in")
+        elif len(subs56) != 1:
+            _bad56(f56, "carries %d standfirsts, and the masthead holds one" % len(subs56))
+        else:
+            m56 = subs56[0]
+            words56 = re.sub(r"<[^>]+>", "", m56.group(2)).strip()
+            before56 = raw56[head56.start(1):m56.start()]
+            folded56 = len(re.findall(r"<details\b", before56)) - len(re.findall(r"</details>", before56))
+            if not (head56.start(1) <= m56.start() < head56.end(1)):
+                _bad56(f56, "the standfirst stands outside the masthead")
+            elif tabs56 < 0 or m56.start() > tabs56:
+                _bad56(f56, "the standfirst stands after the tab list, so the drill opens before a reader is told what it covers")
+            elif folded56 > 0:
+                _bad56(f56, "the standfirst is folded inside a <details>, so a reader sees a question before what the bank is and that judgment is not scored")
+            elif re.search(r"\b(hidden|aria-hidden)\b", m56.group(1)):
+                _bad56(f56, "the standfirst carries %s and is not shown" % m56.group(1).strip())
+            elif _hides56(raw56):
+                _bad56(f56, "the page's own styles hide the standfirst with %s" % ", ".join(_hides56(raw56)))
+            elif "deliberately not scored" not in words56:
+                _bad56(f56, "the standfirst no longer says the judgment calls are deliberately not scored")
+            else:
+                bank56 = re.search(r'<script id="bank" type="application/json">(.*?)</script>', raw56, re.S)
+                try:
+                    data56 = json.loads(bank56.group(1)) if bank56 else None
+                except ValueError:
+                    data56 = None
+                n56 = _count_word56(words56.split()[0]) if words56 else None
+                if data56 is None:
+                    _bad56(f56, "the embedded item bank cannot be read")
+                elif n56 is None:
+                    _bad56(f56, "the standfirst does not open with the count of items")
+                elif not (n56 == len(data56.get("items") or []) == (data56.get("meta") or {}).get("item_count")):
+                    _bad56(f56, "the standfirst counts %d items, the bank holds %d and its meta says %s"
+                                % (n56, len(data56.get("items") or []), (data56.get("meta") or {}).get("item_count")))
+                else:
+                    t56["standfirst"] += 1
+                    t56["items"] = n56
+
+    # the ECON 102 trainer's spoken drill
+    f56 = "econ102-exam-trainer.html"
+    raw56 = _read56(f56)
+    if raw56 is not None:
+        sec56 = {m.group(1): m.start() for m in re.finditer(r'<section class="mod" id="(\w+)">', raw56)}
+        drill56 = re.search(r'<section class="mod" id="drill">.*?<tbody>(.*?)</tbody>', raw56, re.S)
+        rows56 = re.findall(r"<tr><td>.*?</td><td class=\"m\">(\d+)</td></tr>", drill56.group(1)) if drill56 else []
+        arr56 = re.search(r"const prompts=\[(.*?)\n  \];", raw56, re.S)
+        t56["rows"] = len(rows56)
+        if not rows56:
+            _bad56(f56, "the final drill has no prompt rows")
+        elif not arr56:
+            _bad56(f56, "the spoken drill names no source for its prompts")
+        else:
+            srcs56 = _top_level56(arr56.group(1))
+            t56["sources"] = len(srcs56)
+            if len(srcs56) != len(rows56):
+                _bad56(f56, "the spoken drill names %d sources for %d prompt rows, and each row needs its own"
+                            % (len(srcs56), len(rows56)))
+            for i56, (mod56, src56) in enumerate(zip(rows56, srcs56), 1):
+                key56 = "m" + mod56
+                if key56 not in sec56:
+                    _bad56(f56, "prompt row %d cites module %s, which the page does not carry" % (i56, mod56))
+                    continue
+                ends56 = sorted(v for v in sec56.values() if v > sec56[key56]) + [len(raw56)]
+                body56 = raw56[sec56[key56]:ends56[0]]
+                lit56 = re.fullmatch(r"'(\.[\w-]+)'", src56)
+                if lit56:
+                    if not re.search(r'class="(?:[^"]*\s)?%s(?:\s[^"]*)?"' % re.escape(lit56.group(1)[1:]), body56):
+                        _bad56(f56, "prompt row %d cites module %s, and its source %s is not in that module"
+                                    % (i56, mod56, lit56.group(1)))
+                        continue
+                    t56["named"] += 1
+                else:
+                    other56 = set(re.findall(r"\$\('(m\d+)'\)", src56)) - {key56}
+                    if other56:
+                        _bad56(f56, "prompt row %d cites module %s, and its source reads %s"
+                                    % (i56, mod56, ", ".join(sorted(other56))))
+
+    # the Cockpit's offline copy
+    f56 = "daily-learning-cockpit.html"
+    man56 = "daily-learning-cockpit.webmanifest"
+    raw56 = _read56(f56)
+    if raw56 is not None:
+        links56 = re.findall(r'<link rel="manifest" href="([^"]+)">', raw56)
+        try:
+            mdata56 = json.load(open(os.path.join(OUT, man56), encoding="utf-8"))
+        except (OSError, ValueError):
+            mdata56 = None
+        try:
+            sw56 = open(os.path.join(OUT, "sw.js"), encoding="utf-8").read()
+        except OSError:
+            sw56 = ""
+        if links56 != [man56]:
+            _bad56(f56, "links the manifest%s %s, not its own %s"
+                        % ("s" if len(links56) != 1 else "", ", ".join(links56) or "nothing", man56))
+        elif mdata56 is None:
+            _bad56(man56, "cannot be read, and the Cockpit installs from it")
+        elif re.sub(r"^\./", "", mdata56.get("start_url") or "") != f56:
+            _bad56(man56, "starts at %s, not the Cockpit" % mdata56.get("start_url"))
+        elif "serviceWorker.register(" not in raw56:
+            _bad56(f56, "registers no worker, so nothing keeps it offline")
+        else:
+            keep56 = [f56, man56]
+            for icon56 in mdata56.get("icons") or []:
+                src56 = icon56.get("src") or ""
+                keep56.append(src56)
+                size56 = _png_size(os.path.join(OUT, src56)) if os.path.exists(os.path.join(OUT, src56)) else None
+                want56 = icon56.get("sizes") or ""
+                if not size56 or "%dx%d" % tuple(size56) != want56:
+                    _bad56(man56, "declares %s at %s, and the file is %s"
+                                  % (src56, want56, "%dx%d" % tuple(size56) if size56 else "not a PNG here"))
+                    continue
+                t56["icons"] += 1
+            for k56 in keep56:
+                if '"%s"' % k56 not in sw56:
+                    _bad56(f56, "the worker the build writes does not keep %s offline" % k56)
+                else:
+                    t56["offline"] += 1
+
+    # 50. the Atlas draws only links the corpus records. The chords a reader
+    # can see are read from the payload atlas.html carries (afacts.lk), and
+    # that payload must be, as a set, in count and in direction, the links
+    # atlas_mod.edges() harvests again here from the documents' prose. The
+    # "Cites / Cited by" lines the index prints under each document, which
+    # are what a page with no JavaScript shows, are held to the same harvest.
+    # In atlas.js, a chord is drawn from one place only, the attended
+    # document's own lk, and lk is filled in one place only, the harvest of
+    # FACTS.lk; any other call or push is refused, because it could draw a
+    # string the corpus does not hold.
+    t50 = T["chords"] = {"recorded": 0, "drawable": 0, "lines": 0, "calls": 0, "pushes": 0, "wrong": 0}
+    look("50", "atlas.html")
+    apath50 = os.path.join(OUT, "atlas.html")
+    jpath50 = os.path.join(OUT, "atlas.js")
+
+    def fail50(msg):
+        t50["wrong"] += 1
+        problems.append(_p("50", msg))
+
+    want50 = [tuple(e) for e in atlas_mod.edges(OUT, P)]
+    t50["recorded"] = len(want50)
+    if os.path.exists(apath50):
+        atext50 = open(apath50, encoding="utf-8", errors="ignore").read()
+        m50 = re.search(r'<script type="application/json" id="afacts">(.*?)</script>', atext50, re.S)
+        try:
+            lk50 = [tuple(e) for e in json.loads(m50.group(1).replace("<\\/", "</")).get("lk", [])] if m50 else None
+        except (ValueError, TypeError):
+            lk50 = None
+        if lk50 is None:
+            fail50("atlas.html: the chord payload (afacts.lk) is missing or unreadable")
+        else:
+            t50["drawable"] = len(lk50)
+            if len(lk50) != len(set(lk50)):
+                fail50("atlas.html: the chord payload lists a link twice")
+            if len(lk50) != len(want50) or set(lk50) != set(want50):
+                gone50 = sorted(set(want50) - set(lk50))
+                more50 = sorted(set(lk50) - set(want50))
+                fail50("atlas.html: %d chords drawable of %d recorded links; %s"
+                       % (len(lk50), len(want50), "; ".join(
+                           ["missing %s -> %s" % e for e in gone50[:2]] +
+                           ["not recorded %s -> %s" % e for e in more50[:2]]) or "a count differs"))
+        # the index's own lines, document by document
+        url_slug50 = {r["u"]: r["s"] for r in (ATLAS.get("regions") or [])}
+        got50 = set()
+        for sm in re.finditer(r'<section class="areg" data-s="([^"]+)".*?</section>', atext50, re.S):
+            slug50 = sm.group(1)
+            lm = re.search(r'<p class="areg-x">(.*?)</p>', sm.group(0), re.S)
+            if not lm:
+                continue
+            t50["lines"] += 1
+            for kind50, part50 in re.findall(r'<span class="areg-x([cb])">(.*?)</span>', lm.group(1), re.S):
+                for href50 in re.findall(r'<a href="([^"]+)"', part50):
+                    other50 = url_slug50.get(href50)
+                    if not other50:
+                        fail50("atlas.html: %s's link line names %s, which is not a placed document" % (slug50, href50))
+                        continue
+                    got50.add((slug50, other50) if kind50 == "c" else (other50, slug50))
+        if got50 != set(want50):
+            fail50("atlas.html: the index's Cites and Cited by lines hold %d links and the documents record %d%s"
+                   % (len(got50), len(want50), "".join(
+                       "; %s %s -> %s" % (w, a, b) for w, (a, b) in
+                       ([("missing", e) for e in sorted(set(want50) - got50)[:1]] +
+                        [("not recorded", e) for e in sorted(got50 - set(want50))[:1]]))))
+    if os.path.exists(jpath50):
+        js50 = open(jpath50, encoding="utf-8").read()
+        calls50 = [m.start() for m in re.finditer(r"(?<![\w.])drawChord\s*\(", js50)
+                   if not js50[max(0, m.start() - 9):m.start()].endswith("function ")]
+        t50["calls"] = len(calls50)
+        sanctioned50 = re.search(r"var (\w+) = att\.lk\[(\w+)\];\s*drawChord\(att, \1\.g, \1\.out, \1\.into\);", js50)
+        if not sanctioned50 or len(calls50) != 1 or calls50[0] != sanctioned50.start() + sanctioned50.group(0).index("drawChord"):
+            fail50("atlas.js: drawChord( is called %d time(s), and the only call allowed draws the attended document's own lk"
+                   % len(calls50))
+        hs50 = js50.find("(FACTS.lk || []).forEach(function (e) {")
+        he50 = js50.find("\n  });", hs50) if hs50 >= 0 else -1
+        if hs50 < 0 or he50 < 0:
+            fail50("atlas.js: the harvest of FACTS.lk into each document's lk is not where the check reads it")
+        else:
+            pushes50 = [m.start() for m in re.finditer(r"\.lk\s*\.\s*(?:push|unshift|splice)\s*\(", js50)]
+            t50["pushes"] = len(pushes50)
+            stray50 = [x for x in pushes50 if not (hs50 < x < he50)]
+            if stray50:
+                fail50("atlas.js: a document's lk is added to outside the FACTS.lk harvest (%d place%s), so a chord could be drawn that no document records"
+                       % (len(stray50), "" if len(stray50) == 1 else "s"))
+            for am in re.finditer(r"\.lk\s*=(?!=)\s*([^;]*);", js50):
+                if am.group(1).strip() not in ("[]", "{}"):
+                    fail50("atlas.js: a document's lk is assigned (%s) rather than harvested" % am.group(1).strip()[:40])
+
+    # 57. the research shelf's openings agree with their pages. Three pieces
+    # open on a plate that build/shelf_openings.py writes from the page's own
+    # text: Predictive History's two rates and their intervals from its rail,
+    # with the finding sentence naming the subject the page introduces; Five
+    # Shall's paragraphs 10 to 14 from their verbatim extracts, and A4 and A8
+    # from section 00; Zakaria's cells from each claim's reference and verdict
+    # chip. Here each plate is written again from its page as it now stands,
+    # and the page must already carry that plate byte for byte. A plate edited
+    # by hand, a source sentence edited without the plate being rewritten, or
+    # a page whose own statements the plate would have to contradict (a rate
+    # outside its interval, intervals that overlap, a requirement paragraph
+    # that names a percentage, verdict chips that no longer add to the
+    # printed tally) is refused.
+    import shelf_openings
+    t57 = T["shelf"] = {"plates": 0, "current": 0, "stale": 0, "refused": 0}
+    for f57 in shelf_openings.PLATES:
+        look("57", f57)
+        try:
+            raw57 = open(os.path.join(OUT, f57), encoding="utf-8").read()
+        except OSError:
+            t57["refused"] += 1
+            problems.append(_p("57", "%s: missing, and the shelf opens it on a plate" % f57))
+            continue
+        t57["plates"] += 1
+        try:
+            want57 = shelf_openings.render(f57, raw57)
+        except shelf_openings.Refused as e57:
+            t57["refused"] += 1
+            problems.append(_p("57", "%s: refused, %s" % (f57, e57)))
+            continue
+        if want57 != raw57:
+            t57["stale"] += 1
+            problems.append(_p("57", "%s: the opening plate is not the one its page's own text writes; "
+                                     "python3 build/shelf_openings.py rewrites it" % f57))
+            continue
+        t57["current"] += 1
+
     # 33. the editor. admin.html is hand-maintained and the build never
     # writes it. Held here: the file is byte-identical to the bytes this run
     # started from; it is a whole document (the doctype at one end, </html> at
@@ -9350,6 +9785,7 @@ def _known_numbers():
     add(sum(p["words"] for p in cru))
     add(len(ATLAS.get("points") or [])); add(ATLAS.get("facts") or {})
     add(len(ATLAS.get("edges") or []))
+    add(atlas_light_recession())
     for r in ATLAS.get("regions") or []:
         add(r.get("n"))
     off = offline_files()

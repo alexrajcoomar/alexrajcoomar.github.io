@@ -5,55 +5,67 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ECON 102 Interactive Exam Trainer · Macroeconomics practice</title>
 <style>
-:root{
-  color-scheme: light;
-  --bg:#fcfcfb; --panel:#f4f4f2; --panel2:#eeeeeb;
-  --ink-1:#0b0b0b; --ink-2:#52514e; --ink-3:#6d6969; --ink-4:#c9c8c3; --line:#dcdbd6;
-  --s1:#226aba;  /* supply / primary curve */
-  --s2:#c54614;  /* demand / second curve */
-  --s3:#0e7653;  /* outcome, annotation */
-  --flag:#8b1a1a; --flag-bg:#fbecec;
-  --gold:#8a6300; --gold-bg:#fdf5e4;
-  --ok-bg:#e7f4ee;
+
+/* Tool controls. The return links belong in the document flow, including offline. */
+:root{--radius:0px;--tool:#0f6b58;--edge:#79746c;--ground:#faf9f6;--text:#16150f;--focus:#14509b;
+  color-scheme:light;--panel:#f2f0e9;--panel2:#ebe8df;--ink-2:#49473f;--ink-3:#58554d;--ink-4:#aba697;
+  --line:#d6d2c8;--s1:#14509b;--s2:#a5360c;--flag:#8b1a1a;--flag-bg:#fbecec;
+  --gold:#754908;--gold-bg:#fdf5e4;--ok-bg:#e7f4ee}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--tool:#4fc4a6;--edge:#858891;--ground:#0d0e11;--text:#f3f3f0;--focus:#8fb6ee;
+    color-scheme:dark;--panel:#17191e;--panel2:#23262c;--ink-2:#d1d2d6;--ink-3:#afb2bc;--ink-4:#696b73;
+    --line:#373941;--s1:#8fb6ee;--s2:#ff996c;--flag:#ff9e95;--flag-bg:#361c1c;
+    --gold:#ebbb72;--gold-bg:#2f2513;--ok-bg:#152a22}
 }
-@media (prefers-color-scheme: dark){
-  :root:where(:not([data-theme="light"])){
-    color-scheme: dark;
-    --bg:#1a1a19; --panel:#232322; --panel2:#2b2b29;
-    --ink-1:#ffffff; --ink-2:#c3c2b7; --ink-3:#8d8c84; --ink-4:#4a4a46; --line:#33332f;
-    --s1:#3987e5; --s2:#d95926; --s3:#199e70;
-    --flag:#f08a8a; --flag-bg:#361c1c;
-    --gold:#e3ab5c; --gold-bg:#2f2513;
-    --ok-bg:#152a22;
-  }
+:root[data-theme="dark"]{--tool:#4fc4a6;--edge:#858891;--ground:#0d0e11;--text:#f3f3f0;--focus:#8fb6ee;
+    color-scheme:dark;--panel:#17191e;--panel2:#23262c;--ink-2:#d1d2d6;--ink-3:#afb2bc;--ink-4:#696b73;
+    --line:#373941;--s1:#8fb6ee;--s2:#ff996c;--flag:#ff9e95;--flag-bg:#361c1c;
+    --gold:#ebbb72;--gold-bg:#2f2513;--ok-bg:#152a22}
+html{scroll-behavior:auto}
+body{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+body :focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+body :where(button,summary,select){cursor:pointer}
+body :where(button,summary):hover:not(:disabled){text-decoration:underline;text-underline-offset:.2em}
+kbd{display:inline-block;font:600 .72rem/1.5 ui-monospace,monospace;padding:0 .35rem;
+  border:1px solid currentColor;background:transparent;color:inherit}
+.keyline{font:500 .76rem/1.7 system-ui,sans-serif}
+@media screen{
+  body:has(#__rb-pill.__rb-pair){padding-bottom:max(1.5rem,env(safe-area-inset-bottom))}
+  body #__rb-pill.__rb-pair{position:static;display:flex;margin:1rem auto;width:fit-content;
+    opacity:1;pointer-events:auto;transform:none;transition:none}
 }
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+:root{--bg:var(--ground);--ink-1:var(--text);--s3:var(--tool)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
 body{margin:0;padding:0 0 80px;background:var(--bg);color:var(--ink-1);
   font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
   -webkit-font-smoothing:antialiased}
 .m,code,.eqn,.num{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 clamp(.8rem,3vw,2rem)}
 
 /* ---------- masthead ---------- */
-header.mast{border-bottom:3px solid var(--ink-1);padding:34px 0 16px;margin-bottom:22px}
-h1{font-size:27px;margin:0 0 6px;letter-spacing:-.025em}
-.sub{margin:0;color:var(--ink-2);font-size:13.5px}
-.plan{background:var(--panel);border-left:4px solid var(--s1);padding:14px 18px;margin:20px 0 26px;font-size:14.5px}
-.plan b{display:block;font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-2);margin-bottom:5px}
-.plan ol{margin:6px 0 0;padding-left:20px}
+header.mast{border-bottom:1px solid var(--line);padding:1.6rem 0 1rem}
+h1{font-size:clamp(1.5rem,4vw,2.35rem);line-height:1.13;margin:0 0 .6rem;letter-spacing:-.035em}
+.sub{margin:0;color:var(--ink-2);font-size:.9rem}
+.plan{font-size:.9rem;border-bottom:1px solid var(--line)}
+.plan summary{font-weight:600;color:var(--ink-2);padding:.75rem 0}
+.plan ol{margin:0 0 1rem;padding-left:1.3rem}
 .plan li{margin-bottom:3px}
-
-/* ---------- nav ---------- */
-nav.jump{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line);
-  padding:9px 0;margin-bottom:8px}
-nav.jump .inner{max-width:860px;margin:0 auto;padding:0 20px;display:flex;gap:6px;overflow-x:auto;
-  scrollbar-width:none}
-nav.jump .inner::-webkit-scrollbar{display:none}
-nav.jump a{flex:0 0 auto;font-size:12.5px;color:var(--ink-2);text-decoration:none;
-  border:1px solid var(--line);border-radius:20px;padding:4px 11px;white-space:nowrap}
-nav.jump a:hover{border-color:var(--s1);color:var(--s1)}
-
+nav.jump .inner{max-width:1000px;margin:auto;padding:1rem clamp(.8rem,3vw,2rem) 0;
+  display:flex;flex-wrap:wrap;gap:.35rem}
+nav.jump a{flex:auto;display:grid;place-items:center;font-size:.8rem;line-height:1.2;
+  color:var(--ink-2);text-decoration:none;border:1px solid var(--edge);padding:.45rem;min-height:42px}
+nav.jump a:last-child,.oral .primary{color:var(--bg);background:var(--tool);border-color:var(--tool);font-weight:700}
+nav.jump a:hover{text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:46rem){
+  nav.jump .inner{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-top:.7rem}
+  nav.jump a{font-size:.75rem;text-align:center;padding:.25rem}
+  nav.jump a:last-child{grid-column:1/-1}
+  header.mast{padding:.95rem 0}
+  .widget .ctrls{gap:.45rem}
+  .mod .widget{padding:.8rem}
+}
 /* ---------- modules ---------- */
 section.mod{padding-top:26px;margin-bottom:8px;border-top:1px solid var(--line)}
 section.mod:first-of-type{border-top:0}
@@ -64,7 +76,7 @@ h2{font-size:21px;margin:0 0 8px;letter-spacing:-.015em}
   border-left:3px solid var(--s3)}
 
 /* ---------- widget shell ---------- */
-.widget{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+.widget,.oral{border:1px solid var(--line);border-top:3px solid var(--tool);background:var(--panel);
   padding:16px 18px 18px;margin-bottom:16px}
 .ctrls{display:flex;flex-wrap:wrap;gap:16px 22px;margin-bottom:14px}
 .ctrl{flex:1 1 190px;min-width:170px}
@@ -72,31 +84,57 @@ h2{font-size:21px;margin:0 0 8px;letter-spacing:-.015em}
   font-size:12.5px;color:var(--ink-2);margin-bottom:3px}
 .ctrl .lab .val{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   font-size:12.5px;color:var(--ink-1);font-weight:700}
-input[type=range]{width:100%;accent-color:var(--s1);cursor:pointer;margin:0}
+input[type=range]{width:100%;min-height:32px;accent-color:var(--s1);cursor:pointer;margin:0}
 .btnrow{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
-button{font:inherit;font-size:12.5px;padding:5px 13px;border-radius:7px;cursor:pointer;
-  border:1px solid var(--ink-4);background:transparent;color:var(--ink-1);transition:.12s}
+button{font:inherit;font-size:12.5px;padding:5px 13px;cursor:pointer;
+  min-height:42px;border:1px solid var(--edge);background:transparent;color:var(--ink-1)}
 button:hover{border-color:var(--s1);color:var(--s1)}
-button.on{background:var(--s1);border-color:var(--s1);color:#fff}
-button.on:hover{color:#fff}
-button:focus-visible{outline:2px solid var(--s3);outline-offset:2px}
+button.on{background:var(--s1);border-color:var(--s1);color:var(--bg)}
+button.on:hover{color:var(--bg)}
+button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 button.ghost{border-style:dashed;color:var(--ink-2);font-size:12px;padding:4px 10px}
 
 /* ---------- readouts ---------- */
 .reads{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:9px;margin-top:12px}
-.read{background:var(--panel2);border-radius:8px;padding:9px 11px;text-align:center}
+.read{background:var(--panel2);padding:9px 11px;text-align:center}
 .read .k{font-size:11px;color:var(--ink-2);margin-bottom:2px}
 .read .v{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   font-size:18px;font-weight:700;letter-spacing:-.02em}
 .read.hi .v{color:var(--s3)}
 .read.bad .v{color:var(--flag)}
-.verdict{margin-top:12px;font-size:14px;background:var(--panel2);border-radius:8px;
+.verdict{margin-top:12px;font-size:14px;background:var(--panel2);
   padding:10px 13px;line-height:1.55}
 .verdict b{color:var(--s1)}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--ink-2);margin:8px 0 0}
 .legend i{display:inline-block;width:16px;height:0;border-top-width:2.5px;
   border-top-style:solid;vertical-align:middle;margin-right:5px}
 
+/* ---------- spoken recall ---------- */
+.keyline{color:var(--ink-2);margin-bottom:.85rem}
+.oral{padding:clamp(.9rem,3vw,1.65rem);scroll-margin-top:1rem}
+.oral .keyline{margin:0}
+.oral .btnrow{margin:1rem 0 0;align-items:center}
+.oral button{font-size:.9rem;min-height:44px;font-weight:600}
+.oral kbd{margin-left:.45rem}
+.oral .question{font:600 clamp(1.2rem,3vw,1.6rem)/1.35 system-ui,sans-serif;
+  max-width:48ch;margin:1rem 0;letter-spacing:-.02em}
+.oral .evidence{background:var(--bg);border-left:3px solid var(--tool);
+  padding:1rem;font-size:.97rem;animation:show .15s ease-out}
+.oral .evidence b:first-child{display:block;font-size:.78rem;margin-bottom:.35rem}
+.oral .outcome{color:var(--tool);font-weight:700;font-size:.9rem;margin-bottom:.65rem}
+.oral .again{color:var(--flag)}
+.oral progress{display:block;accent-color:var(--tool);width:100%;height:.8rem;margin:.65rem 0 1rem}
+#drill tbody tr[aria-current]{background:var(--ok-bg);font-weight:600}
+#drill .oral + .thesis{margin-top:1.4rem}
+#drill .oral + .thesis,#drill .warnbar,#drill table{max-width:100%}
+#drill .oral + .thesis{border:0;padding:0}
+#drill tbody td:last-child{white-space:nowrap}
+#drill .oral .evidence .m{overflow-wrap:anywhere}
+.back-to-drill{display:block;margin:.75rem 0}
+.verdict{border-left:3px solid var(--tool)}
+#m3mt{fill:var(--bg)}
+@keyframes show{from{transform:translateY(4px)}to{transform:none}}
+@media print{.oral,.back-to-drill,.keyline{display:none}details::details-content{content-visibility:visible}}
 /* ---------- svg ---------- */
 svg{display:block;width:100%;height:auto;overflow:visible}
 .ax{stroke:var(--ink-3);stroke-width:1.2;fill:none}
@@ -109,7 +147,7 @@ svg{display:block;width:100%;height:auto;overflow:visible}
 
 /* ---------- the four cards ---------- */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-bottom:6px}
-.cd{border-radius:0 8px 8px 0;padding:11px 15px;font-size:14px;line-height:1.55}
+.cd{padding:11px 15px;font-size:14px;line-height:1.55}
 .cd b{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
 .cd.tk{border-left:4px solid var(--s1);background:var(--panel)}
 .cd.tk b{color:var(--s1)}
@@ -123,24 +161,24 @@ svg{display:block;width:100%;height:auto;overflow:visible}
 /* ---------- stepper ---------- */
 .lanes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
 .lane{text-align:center;font-size:11px;letter-spacing:.06em;text-transform:uppercase;
-  font-weight:700;color:var(--ink-3);background:var(--panel2);border-radius:7px;padding:7px 2px;
-  border:1.5px solid transparent;transition:.15s}
-.lane.act{color:#fff;background:var(--s1);border-color:var(--s1)}
-.stepbox{background:var(--panel2);border-radius:9px;padding:13px 16px;margin-bottom:12px;min-height:104px}
+  font-weight:700;color:var(--ink-3);background:var(--panel2);padding:7px 2px;
+  border:1.5px solid transparent}
+.lane.act{color:var(--bg);background:var(--s1);border-color:var(--s1)}
+.stepbox{background:var(--panel2);padding:13px 16px;margin-bottom:12px;min-height:104px}
 .stepbox .n{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);
   font-weight:700;margin-bottom:5px}
 .stepbox .t{font-size:15px;font-weight:700;margin-bottom:5px;
   font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .stepbox .b{font-size:14px;line-height:1.55;color:var(--ink-2)}
 .score{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:10px}
-.sc{background:var(--panel2);border-radius:8px;padding:9px 2px;text-align:center;transition:.2s}
+.sc{background:var(--panel2);padding:9px 2px;text-align:center}
 .sc.pending{opacity:1;border:1px dashed var(--line);color:var(--ink-3)}
 .sc .k{font-size:11px;color:var(--ink-2);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin-bottom:2px}
 .sc .a{font-size:21px;font-weight:700;line-height:1}
 .sc .a.up{color:var(--s3)}
 .sc .a.down{color:var(--s2)}
 .pill{display:inline-block;font-size:11px;letter-spacing:.07em;text-transform:uppercase;
-  font-weight:700;border-radius:5px;padding:3px 9px;margin-bottom:10px}
+  font-weight:700;padding:3px 9px;margin-bottom:10px}
 .pill.clear{background:var(--ok-bg);color:var(--s3);border:1px solid var(--s3)}
 .pill.sticky{background:var(--gold-bg);color:var(--gold);border:1px solid var(--gold)}
 
@@ -153,7 +191,7 @@ td.up{color:var(--s3);font-weight:700}
 td.dn{color:var(--s2);font-weight:700}
 .note{font-size:13px;color:var(--ink-2);margin:0 0 14px}
 .warnbar{border-left:4px solid var(--flag);background:var(--flag-bg);padding:11px 15px;
-  font-size:14px;margin:0 0 16px;border-radius:0 8px 8px 0}
+  font-size:14px;margin:0 0 16px;}
 .warnbar b{color:var(--flag)}
 footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
   font-size:12.5px;color:var(--ink-3);line-height:1.6}
@@ -229,15 +267,15 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
   <p class="sub">Eight mechanisms you can operate. Companion to the Master Visual Reference, same notation, same slide numbers.</p>
 </header>
 
-<div class="plan">
-  <b>How to use this in the last hour</b>
+<details class="plan">
+  <summary>How to use this in the last hour</summary>
   <ol>
     <li><strong>Predict before you drag.</strong> Say the direction out loud, then move the slider. A wrong prediction is worth more than a correct read.</li>
     <li><strong>Module 4 is the exam.</strong> Every comparative-static question is one of those five shocks. Step each one twice.</li>
     <li><strong>Read the red card in every module.</strong> Those are the errors that actually cost marks.</li>
     <li>Finish on the <a href="#drill" style="color:var(--s1)">final drill</a>, cold, out loud, no notes.</li>
   </ol>
-</div>
+</details>
 
 <!-- ================= MODULE 1 ================= -->
 <section class="mod" id="m1">
@@ -246,6 +284,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
   <p class="thesis">MPN is the <strong>slope</strong> of the curve, not the height of it. And the MPN curve <em>is</em> labour demand.</p>
 
   <div class="widget">
+    <div class="keyline">Say which way it moves, then drag or use <kbd>←</kbd> <kbd>→</kbd></div>
     <div class="ctrls">
       <div class="ctrl">
         <div class="lab"><span>Employment &nbsp;<span class="m">N</span></span><span class="val" id="m1n">40</span></div>
@@ -350,7 +389,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
 
   <div class="cards">
     <div class="cd tk"><b>Takeaway</b>Same shock, two frameworks, two different answers. Under clearing the wage absorbs it and <span class="m">U = 0</span> always. Under stickiness the wage refuses to fall and the shock lands on <em>employment</em> instead.</div>
-    <div class="cd pf"><b>Pitfall</b>Plotting <span class="m">N&#8202;ᴰ = 120 − 4w</span> as written. Price sits on the vertical axis, so you graph the <strong>inverse</strong>: <span class="m">w = 30 − N/4</span>. Second trap: wages stick only <em>above</em> <span class="m">w*</span>, push demand right and the wage rises normally. Try it.</div>
+    <div class="cd pf"><b>Pitfall</b>Plotting <span class="m">N&#8202;ᴰ = 120 − 4w</span> as written. Price sits on the vertical axis, so you graph the <strong>inverse</strong>: <span class="m">w = 30 − N/4</span>. Second trap: <span class="answer-wages">wages stick only <em>above</em> <span class="m">w*</span>, push demand right and the wage rises normally.</span> Try it.</div>
     <div class="cd wy"><b>Why it works this way</b>A free wage arbitrages any gap away instantly. Unemployment therefore needs something that <em>stops</em> the wage falling: contracts, minimum wages, or efficiency wages paid deliberately above clearing to cut turnover and raise effort.</div>
     <div class="cd hk"><b>Hook</b>“Gap equals unemployment.” If the question contains the word unemployment at all, the market-clearing model cannot answer it, that is a whole-question decision, not a partial-credit one.</div>
   </div>
@@ -442,7 +481,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
 
   <div class="cards">
     <div class="cd tk"><b>Takeaway</b>One real interest rate must hold economy-wide. When a market gives you an ambiguous <span class="m">r</span>, you do not guess, you take the sign from whichever market pins it unambiguously, and the ambiguous market is <em>forced</em> to agree.</div>
-    <div class="cd pf"><b>Pitfall</b>Calling the labour-market move under <span class="m">G↑</span> a shift. It is a <strong>movement along</strong> <span class="m">N&#8202;ᴰ</span>: the nominal wage never moved, only <span class="m">P</span> did, so the real wage slid down an unchanged curve. Also: “temporary” kills the <span class="m">MPK&#8202;ᶠ</span> channel, so <span class="m">I&#8202;ᴰ</span> does not shift for that reason.</div>
+    <div class="cd pf"><b>Pitfall</b><span class="answer-fiscal">Calling the labour-market move under <span class="m">G↑</span> a shift. It is a <strong>movement along</strong> <span class="m">N&#8202;ᴰ</span>: the nominal wage never moved, only <span class="m">P</span> did, so the real wage slid down an unchanged curve.</span> Also: <span class="answer-temporary">“temporary” kills the <span class="m">MPK&#8202;ᶠ</span> channel, so <span class="m">I&#8202;ᴰ</span> does not shift for that reason.</span></div>
     <div class="cd wy"><b>Why it works this way</b>Under rigidity the price level does the job the nominal wage refuses to do. That single sentence is why money and fiscal policy have real effects here and none at all under market clearing.</div>
     <div class="cd hk"><b>Hook</b>Two general rules, not five memorised rows. <strong>Clearing:</strong> <span class="m">P</span> moves <em>opposite</em> to output. <strong>Rigidity + demand shock:</strong> <span class="m">P</span> and <span class="m">Y</span> move <em>together</em>. Same direction ⇒ determinate; opposite ⇒ ambiguous.</div>
   </div>
@@ -505,7 +544,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
 
   <div class="cards">
     <div class="cd tk"><b>Takeaway</b>Look at where the new variable sits in the algebra, not at what it is called. Added to the equation ⇒ the intercept moves ⇒ parallel shift. Multiplied through ⇒ the slope changes ⇒ pivot about the anchor.</div>
-    <div class="cd pf"><b>Pitfall</b>Drawing an income tax as a parallel shift. <span class="m">N&#8202;ˢ = (1−t)w</span> multiplies the wage, so it rotates about the <strong>origin</strong>, which never moves. The payroll tax <span class="m">MPN = (1+τ)w</span> rotates labour demand about its <strong>N-intercept</strong>, set <span class="m">w = 0</span> and N stays at 120 for any τ.</div>
+    <div class="cd pf"><b>Pitfall</b><span class="answer-tax">Drawing an income tax as a parallel shift. <span class="m">N&#8202;ˢ = (1−t)w</span> multiplies the wage, so it rotates about the <strong>origin</strong>, which never moves.</span> The payroll tax <span class="m">MPN = (1+τ)w</span> rotates labour demand about its <strong>N-intercept</strong>, set <span class="m">w = 0</span> and N stays at 120 for any τ.</div>
     <div class="cd wy"><b>Why it works this way</b>A payroll tax raises the firm's cost of an hour of labour without touching what that hour produces. It hits marginal <em>cost</em>, not <span class="m">MPN</span>, which is exactly why the curve rotates instead of shifting bodily.</div>
     <div class="cd hk"><b>Hook</b>“Add ⇒ slide. Multiply ⇒ rotate.” Then find the anchor: the point where the tax term does nothing. For workers that is <span class="m">w = 0</span> at the origin; for firms it is where <span class="m">w = 0</span> on the demand curve.</div>
   </div>
@@ -673,7 +712,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
 
   <div class="cards">
     <div class="cd tk"><b>Takeaway</b>The method, not the number: cumulate the shares, take strips of width 20, each strip is <span class="m">(height₁+height₂)/2 × 20</span>, sum them, then <span class="m">Gini = (5000 − sum)/5000</span>.</div>
-    <div class="cd pf"><b>Pitfall</b>Treating the Gini as the whole story. Press Distribution A then B, different distributions, <em>identical</em> Gini of 0.380. The companion trap: if the already-poor get poorer, the poverty <strong>rate does not move at all</strong>, because a headcount is blind to depth.</div>
+    <div class="cd pf"><b>Pitfall</b>Treating the Gini as the whole story. Press Distribution A then B, different distributions, <em>identical</em> Gini of 0.380. The companion trap: <span class="answer-poverty">if the already-poor get poorer, the poverty <strong>rate does not move at all</strong>, because a headcount is blind to depth.</span></div>
     <div class="cd wy"><b>Why it works this way</b>The 45° line is what the curve would be if every fifth of the population held exactly a fifth of the income. The further the curve sags away from it, the more income has pooled at the top, so the sag <em>is</em> the inequality.</div>
     <div class="cd hk"><b>Hook</b>“Lower Gini, more equal.” The denominator is always 5,000 in these units, so the only thing you actually have to compute is the trapezoid sum.</div>
   </div>
@@ -750,7 +789,10 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
 var $ = function(id){ return document.getElementById(id); };
 function on(el,fn){ el.addEventListener('input',fn); el.addEventListener('change',fn); }
 function money(n){ return Math.round(n).toLocaleString(); }
-function pick(list,el){ list.forEach(function(b){ b.classList.toggle('on', b===el); }); }
+function pick(list,el){ list.forEach(function(b){
+  b.classList.toggle('on', b===el);
+  b.setAttribute('aria-pressed',b===el);
+}); }
 
 /* ============ MODULE 1 — production function & MPN ============ */
 (function(){
@@ -940,7 +982,7 @@ function pick(list,el){ list.forEach(function(b){ b.classList.toggle('on', b===e
   function draw(){
     var S=SHOCKS[cur], n=S.steps.length;
     step=Math.max(0,Math.min(n-1,step));
-    Array.prototype.forEach.call(box.children,function(b){ b.classList.toggle('on', b.dataset.k===cur); });
+    Array.prototype.forEach.call(box.children,function(b){ b.classList.toggle('on', b.dataset.k===cur); b.setAttribute('aria-pressed',b.dataset.k===cur); });
     var isC = S.fw==='clearing';
     $('m4pill').innerHTML='<span class="pill '+(isC?'clear':'sticky')+'">'+
       (isC?'market clearing: U = 0 throughout':'sticky wage, the real wage is the engine')+'</span>';
@@ -966,10 +1008,17 @@ function pick(list,el){ list.forEach(function(b){ b.classList.toggle('on', b===e
     $('m4next').disabled = done;
     $('m4next').classList.toggle('on', !done);
   }
-  $('m4next').onclick=function(){ step++; draw(); };
-  $('m4prev').onclick=function(){ step--; draw(); };
+  $('m4next').onclick=function(){
+    step++; draw();
+    if(this.disabled) $('m4all').focus();
+  };
+  $('m4prev').onclick=function(){
+    step--; draw();
+    if(this.disabled) $('m4next').focus();
+  };
   $('m4all').onclick=function(){ step=SHOCKS[cur].steps.length-1; draw(); };
   $('m4reset').onclick=function(){ step=0; draw(); };
+  $('m4n').parentElement.setAttribute('aria-live','polite');
   draw();
 })();
 
@@ -1177,6 +1226,127 @@ function pick(list,el){ list.forEach(function(b){ b.classList.toggle('on', b===e
   $('m8pc').onclick=function(){ set(2,4,8,16,this); };
   q.forEach(function(el){ on(el,function(){ pick([$('m8p0'),$('m8pa'),$('m8pb'),$('m8pc')],null); draw(); }); });
   draw();
+})();
+
+document.querySelectorAll('.verdict').forEach(function(v){ v.setAttribute('aria-live','polite'); });
+document.querySelectorAll('.btnrow button.on:not(#m4next)').forEach(function(b){
+  b.setAttribute('aria-pressed','true');
+});
+
+// The source table is the deck. Keep only a cursor, never a mark or a second answer bank.
+(function(){
+  const drill=$('drill'), rows=Array.from(drill.querySelectorAll('tbody tr'));
+  const card=document.createElement('div');
+  card.className='oral';
+  card.tabIndex=-1;
+  card.setAttribute('role','group');
+  card.setAttribute('aria-label','Spoken practice');
+  drill.querySelector('h2').after(card);
+  const market=$('m4').querySelector('table');
+  const supplyFall=Array.from(market.tBodies[0].rows).find(row=>row.cells[0].textContent.includes('negative supply'));
+  const signs=Array.from(supplyFall.cells).slice(2).map((cell,i)=>
+    (i===1?'':market.tHead.rows[0].cells[i+2].textContent+' ')+cell.textContent).join(' · ');
+  // One source per table row, in reading order. The FX and wage caveats stay in their modules.
+  const prompts=[
+    '.thesis','.thesis','.answer-wages',
+    ()=>[$('m3').querySelector('.thesis'),...$('m3').querySelectorAll('.lab > span:first-child')]
+          .map(node=>node.innerHTML).join('<br>'),
+    ()=>signs,'.answer-fiscal','.tk','.answer-temporary',
+    '.answer-tax','.wy','.tk','.answer-poverty'
+  ];
+  let index=0;
+  const back=document.createElement('button');
+  back.className='back-to-drill';
+  back.textContent='Return to prompt';
+  back.onclick=()=>{back.remove();focusCard();};
+  function focusCard(){
+    card.focus({preventScroll:true});
+    card.scrollIntoView({block:'start'});
+  }
+  function present(outcome){
+    back.remove();
+    card.replaceChildren();
+    if(outcome) card.append(outcome);
+    const row=rows[index];
+    rows.forEach(r=>r.removeAttribute('aria-current'));
+    const caption=document.createElement('div');
+    caption.className='eyebrow';
+    caption.textContent=row?'Module '+row.cells[1].textContent+' · Self-check':'End of the drill';
+    const steps=document.createElement('progress');
+    steps.max=rows.length;
+    steps.value=index;
+    steps.setAttribute('aria-label','Prompts reviewed');
+    card.append(caption,steps);
+    const question=document.createElement('p');
+    question.className='question';
+    question.innerHTML=row?row.cells[0].innerHTML:'Every prompt reviewed.';
+    const actions=document.createElement('div');
+    actions.className='btnrow';
+    function button(label,fn,style){
+      const b=document.createElement('button');
+      b.className=style||'';
+      b.innerHTML=label;
+      b.onclick=fn;
+      actions.append(b);
+      return b;
+    }
+    card.append(question,actions);
+    if(!row){
+      button('Run again',()=>{index=0;present();focusCard();},'primary');
+      return;
+    }
+    row.setAttribute('aria-current','step');
+    const mod=$('m'+row.cells[1].textContent);
+    const hint=document.createElement('span');
+    hint.className='keyline';
+    hint.textContent='Say your answer aloud. No score is kept.';
+    button('Reveal <kbd>Space</kbd>',()=>{
+      const src=prompts[index];
+      const evidence=document.createElement('div');
+      evidence.className='evidence';
+      evidence.innerHTML=typeof src==='function'?src():mod.querySelector(src).innerHTML;
+      actions.before(evidence);
+      actions.replaceChildren();
+      function next(missed){
+        const result=document.createElement('div');
+        result.className='outcome'+(missed?' again':'');
+        result.textContent='Module '+row.cells[1].textContent+(missed?' · Missed · revisit this module':' · Got it');
+        index++;
+        present(result);
+        focusCard();
+      }
+      const got=button('Got it',()=>next(false),'primary');
+      const proceed=button('Missed it',()=>{
+        // Leave the explanation in view until the reader decides to continue.
+        const note=document.createElement('div');
+        note.className='outcome again';
+        note.textContent='Missed · check the reasoning before moving on.';
+        evidence.before(note);
+        got.remove();
+        proceed.textContent='Next prompt';
+        proceed.className='primary';
+        proceed.onclick=()=>next(true);
+        proceed.focus();
+      });
+      button('Review module',()=>{
+        mod.querySelector('h2').after(back);
+        back.focus({preventScroll:true});
+        mod.scrollIntoView();
+      });
+      focusCard();
+    },'primary');
+    actions.append(hint);
+  }
+  document.querySelectorAll('a[href="#drill"]').forEach(link=>{
+    link.addEventListener('click',()=>setTimeout(()=>card.focus({preventScroll:true}),0));
+  });
+  card.onkeydown=e=>{
+    if(e.key===' ' && e.target===card && !e.repeat && !card.querySelector('.evidence')){
+      e.preventDefault();
+      card.querySelector('button').click();
+    }
+  };
+  present();
 })();
 </script>
 

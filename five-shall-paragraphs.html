@@ -461,6 +461,43 @@ html{scroll-behavior:smooth}
   a{color:#000;text-decoration:underline}
 }
 </style>
+<style id="shelf-opening">
+/* shelf opening: the framing check, in one drawing. Written by hand; the
+   plate's markup is written by build/shelf_openings.py from section 00 and
+   the verbatim extracts in section 2.3. The page's own grammar carries it:
+   solid shall-blue rule for a requirement, dotted guidance-amber rule for
+   application material, and nothing else in the plate uses either colour. */
+.shelf-open{margin:6px 0 0;max-width:62ch}
+.shelf-open figcaption{font-family:"Source Serif 4",Georgia,"Times New Roman",serif;font-size:17px;line-height:1.45;font-weight:600;color:var(--ink);margin:0 0 14px}
+.sp-k{display:block;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--ink-soft);margin:0 0 4px}
+.sp-shelf{margin:0;padding:5px 0 0;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.sp-shelf--req{border-top:3px solid var(--shall)}
+.sp-shelf--app{border-top:3px dotted var(--guide);margin-top:14px}
+.sp-tag{font-size:10.5px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;margin-right:8px}
+.sp-shelf--req .sp-tag{color:var(--shall)}
+.sp-shelf--app .sp-tag{color:var(--guide)}
+.sp-shelf a{color:inherit;text-underline-offset:2px}
+.sp-five{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.sp-five li{margin:0}
+.sp-five a{display:flex;flex-direction:column;gap:4px;height:100%;box-sizing:border-box;padding:8px 9px 9px;
+  background:var(--shall-wash);border-left:3px solid var(--shall);color:var(--ink);text-decoration:none}
+.sp-five a:hover .sp-v{color:var(--ink)}
+.sp-n{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.sp-v{font-size:12.5px;line-height:1.32;color:var(--ink-soft)}
+.sp-0{margin-top:auto;padding-top:4px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--shall)}
+.sp-app{margin-top:8px;padding:9px 12px 10px;background:var(--guide-wash);border-left:3px dotted var(--guide)}
+.sp-app p{margin:0 0 6px;font-family:"Source Serif 4",Georgia,"Times New Roman",serif;font-size:15px;line-height:1.45;color:var(--ink-soft)}
+.sp-app p:last-child{margin:0}
+.sp-app a{text-decoration:none;margin-right:6px}
+.sp-app .sp-n{color:var(--guide)}
+.sp-app q{color:var(--ink)}
+@media (max-width:640px){
+  .masthead__inner{padding-top:20px}
+  .sp-five{grid-template-columns:minmax(0,1fr);gap:3px}
+  .sp-five a{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;align-items:baseline;gap:8px;padding:5px 9px}
+  .sp-0{margin:0;padding:0}
+}
+</style>
 <!--__meta-->
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="A research pack on materiality and audit sampling under the Canadian Auditing Standards, built around the small set of paragraphs that actually say shall.…">
@@ -587,7 +624,7 @@ html{scroll-behavior:smooth}
 </style>
 <nav id="__rb" aria-label="Portfolio">
   <a class="__rb-home" href="index.html"><svg class="__mark mk-bar" viewBox="0 0 64 64" width="19" height="19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 56 L32 6 L52 56" stroke-width="3.6"/><path d="M20 38 H44" stroke-width="3.6"/><path d="M32 18 H42 C51 18 51 35 42 36 H32" stroke-width="3.6"/><path d="M32 36 L51 56" stroke-width="3.6"/></svg>Alex Rajcoomar <i>portfolio</i></a>
-  <span class="__rb-row dossier" data-dossier="five-shall-paragraphs"><span class="dossier-origin">Origin / Independent</span><span class="dossier-counts">19,111 words / 0 figures / 13 tables</span><span class="dossier-cites">Citation chords / 0</span><span class="dossier-status">Metadata verified by build</span></span>
+  <span class="__rb-row dossier" data-dossier="five-shall-paragraphs"><span class="dossier-origin">Origin / Independent</span><span class="dossier-counts">19,249 words / 0 figures / 13 tables</span><span class="dossier-cites">Citation chords / 0</span><span class="dossier-status">Metadata verified by build</span></span>
   <span class="__rb-right"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email Alex</a><a href="research.html">Research</a><a href="atlas.html">Atlas</a><a href="library.html">All work</a></span>
   <span class="__rb-from"><b>Built from</b> the Canadian Auditing Standards&#x27; own paragraphs, with every non-Canadian source carrying a jurisdiction chip and everything reported without the source text in hand listed together in its own section.</span>
 </nav>
@@ -624,6 +661,24 @@ html{scroll-behavior:smooth}
       <p class="eyebrow">Research pack &middot; Canadian Auditing Standards</p>
       <h1>The Five Shall Paragraphs</h1>
       <p class="standfirst">How audit materiality and sampling are actually determined, with what the standards require held apart from what practice does.</p>
+<!--shelf:opening-->
+<figure class="shelf-open" aria-labelledby="sp-cap">
+  <figcaption id="sp-cap"><span class="sp-k">The framing check, in one drawing</span> The requirements of CAS 320 prescribe no benchmark, but the standard is not silent on numbers: its application material names two, as illustrations, and practice treats the illustration as a rule.</figcaption>
+  <p class="sp-shelf sp-shelf--req"><span class="sp-tag">Requirement</span> CAS 320, paragraphs 10 to 14, paraphrased; <a href="#s-2-3-the-requirements-verbatim">verbatim in section 2.3</a></p>
+  <ol class="sp-five">
+    <li><a href="#s-2-3-the-requirements-verbatim"><span class="sp-n">10</span><span class="sp-v">shall determine materiality</span><span class="sp-0">no percentage</span></a></li>
+    <li><a href="#s-2-3-the-requirements-verbatim"><span class="sp-n">11</span><span class="sp-v">shall determine performance materiality</span><span class="sp-0">no percentage</span></a></li>
+    <li><a href="#s-2-3-the-requirements-verbatim"><span class="sp-n">12</span><span class="sp-v">shall revise materiality</span><span class="sp-0">no percentage</span></a></li>
+    <li><a href="#s-2-3-the-requirements-verbatim"><span class="sp-n">13</span><span class="sp-v">shall decide whether to revise performance materiality</span><span class="sp-0">no percentage</span></a></li>
+    <li><a href="#s-2-3-the-requirements-verbatim"><span class="sp-n">14</span><span class="sp-v">shall document the amounts and the factors considered</span><span class="sp-0">no percentage</span></a></li>
+  </ol>
+  <p class="sp-shelf sp-shelf--app"><span class="sp-tag">Application material</span> one shelf below</p>
+  <div class="sp-app">
+    <p><a href="#s-0-2-what-is-false"><span class="sp-n">A4</span></a> A percentage is often applied to a chosen benchmark as a starting point in determining materiality for the financial statements as a whole.</p>
+    <p><a href="#cas320-a8"><span class="sp-n">A8</span></a> <q>five percent of profit before tax from continuing operations</q>, for a profit-oriented entity in a manufacturing industry; <q>one percent of total revenue or total expenses</q>, for a not-for-profit entity.</p>
+  </div>
+</figure>
+<!--/shelf:opening-->
     </div>
     <div class="masthead__meta">
       <div>Retrieved <b>21 August 2026</b></div>

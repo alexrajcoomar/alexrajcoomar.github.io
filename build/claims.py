@@ -860,6 +860,74 @@ def build(ctx):
             note="The business, its vendors, entries and documents are fictional, and the page says so. The check "
                  "holds the arithmetic, not the judgment of which mark is right.")
 
+    t = T.get("plate", {})
+    checked("The opening plate on the Dollarama valuation draws the close, the gap between the two readings and both "
+            "tax effects on one scale from the recorded valuation. Every label prints the recorded amount to the cent "
+            "in order, with no other text or number on the plate; every bar and the close line sits at its amount over "
+            "the gap; the bridge closes; and each tax effect equals its reading less the same reading on book "
+            "depreciation.",
+            ["51"],
+            f"{t.get('values', 0)} labelled values and {t.get('marks', 0)} drawn marks read back against the record; "
+            f"{t.get('wrong', 0)} that disagree",
+            ["canadian-dcf-cca.html", "controls.html"],
+            note="The plate is read off the finished page against content/valuation-output.json, not against the "
+                 "formatter that drew it. It holds that the plate states the recorded amounts at their proportions. "
+                 "It gives neither reading a probability and does not hold that the close endorses either one.")
+
+    t = T.get("crucible", {})
+    checked("Each Crucible run's claim matrix is its own docket: every claim card's verdict and evidence tier counts "
+            "to the totals the run page states, every claim the verdict rests on is a card on that page, the cockpit's "
+            "counts are each run's own, and the matrix and the cockpit's strips are exactly what the cards produce.",
+            ["55"],
+            f"{t.get('claims', 0)} claim cards in {t.get('runs', 0)} runs, {t.get('basis', 0)} verdict basis links, "
+            f"{t.get('pages', 0)} pages compared; {t.get('wrong', 0)} that disagree",
+            ["crucible-cockpit.html", "crucible-run-0.html", "crucible-run-b.html", "crucible-run-c.html"],
+            note="The check holds the counts and the order to the cards. It does not judge a verdict, or whether "
+                 "the claims a verdict rests on survived the audit.")
+
+    t = T.get("bench", {})
+    checked("The three practice tools keep what each rests on in view. The IFRS 15 trainer's standfirst, which says "
+            "what the bank covers, what it was verified against and that judgment is not scored, stands above the "
+            "drill at every width, folded into nothing and hidden by no rule, and the count it opens with is the "
+            "bank's. The ECON 102 spoken drill keeps one source per prompt row, and every source it names stands in "
+            "the module that row cites. The Cockpit links its own manifest, every icon is the size the manifest "
+            "declares, and the worker the build writes keeps the page, the manifest and the icons offline.",
+            ["56"],
+            f"{t.get('pages', 0)} tools; {t.get('standfirst', 0)} standfirst in view counting {t.get('items', 0)} "
+            f"items; {t.get('sources', 0)} drill sources for {t.get('rows', 0)} prompt rows, {t.get('named', 0)} "
+            f"named by class in their own module; {t.get('icons', 0)} icons at their declared size, "
+            f"{t.get('offline', 0)} files kept offline; {t.get('wrong', 0)} that disagree",
+            ["ifrs15-judgment-trainer.html", "econ102-exam-trainer.html", "daily-learning-cockpit.html"],
+            note="Read from the pages' own markup, styles and scripts on this build. Whether a judgment is scored, "
+                 "whether a spoken answer is right and whether a phone installs the Cockpit are behaviour in a "
+                 "browser, not held here.")
+
+    t = T.get("chords", {})
+    checked("The Atlas draws only the links the documents record. Every chord it can draw is a link one document's "
+            "prose makes to another, read back from the page and harvested again from the documents, as a set, in "
+            "count and in direction; the index under the sphere names the same links, both ways, for a reader with "
+            "no JavaScript; and the script draws a chord from one place only, the lit or pointed document's own "
+            "links, filled from that harvest alone.",
+            ["50"],
+            f"{t.get('drawable', 0)} chords drawable of {t.get('recorded', 0)} recorded links, {t.get('lines', 0)} "
+            f"index lines, {t.get('calls', 0)} place that draws a chord; {t.get('wrong', 0)} that disagree",
+            ["atlas.html", "controls.html"],
+            note="The script half reads atlas.js as source rather than counting chords in a browser, so it holds where "
+                 "a chord can come from, not that every chord drawn is seen.")
+
+    t = T.get("shelf", {})
+    checked("The plates that open three research pieces say what their pages say. Each is written again on every "
+            "build from its own page's text, and the page must carry exactly that plate: Predictive History's two "
+            "rates and intervals as its rail states them, Five Shall's requirement paragraphs as their verbatim "
+            "extracts read, and Zakaria's verdict cells as its claims' chips, which must add to the tally the page "
+            "prints.",
+            ["57"],
+            f"{t.get('plates', 0)} plates read, {t.get('current', 0)} current; {t.get('stale', 0)} stale, "
+            f"{t.get('refused', 0)} refused",
+            ["predictive-history.html", "five-shall-paragraphs.html", "zakaria-putin-audited.html"],
+            note="The check holds each plate to its own page, not the page to the record behind it: whether a rate or "
+                 "a verdict is right is the piece's own argument, held by its own sources.")
+
     t = T.get("editor", {})
     checked("The editor, admin.html, exists and the build never writes it: every stylesheet, script and local asset it references resolves to a file, "
             "every custom property its styles read is defined by the stylesheet it loads, every element id its script names is in its markup, "
