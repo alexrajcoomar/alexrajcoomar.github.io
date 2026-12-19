@@ -35,8 +35,9 @@ BS = "build/build_site.py"
 # the code a build-level falsification exercises: the checks, the modules
 # they call, this file, and the workflow the deploy gate reads
 BUILD_CODE = ["build/build_site.py", "build/claims.py", "build/atlas.py", "build/invariance.py",
-              "build/ledger.py", "build/marks.py", "build/fingerprint.py", "build/negatives.py", "build/desk.py", "build/sign_case.py",
-              "build/shelf_openings.py", ".github/workflows/build.yml"]
+              "build/ledger.py", "build/marks.py", "build/fingerprint.py", "build/negatives.py", "build/desk.py", "build/sign_case.py", "build/journal_case.py",
+              "build/shelf_openings.py",
+              ".github/workflows/build.yml"]
 PIECE_SMALL = "positive-vs-normative.html"          # a short listed piece, not a record
 PIECE_CONVERTED = "afm291-ch1-theory-and-analytics.html"   # a converted document with a body
 
@@ -427,6 +428,10 @@ CASES = [
       lambda t: _json(t, "content/pieces.json",
                       lambda d: d["lenses"]["roles"][0].update({"kicker": "Read 7,777 files"})),
       expect="audit.kicker"),
+    C("13", "demo-figure-held-by-a-coincidence",
+      "a demo's figure goes stale to a value the piece states only for something else",
+      lambda t: _edit(t, "content/pieces.json", "it lands 5.9 per cent short", "it lands 5.5 per cent short"),
+      expect="canadian-dcf-cca.demo quotes 5.5"),
     C("13", "callout-quotes-a-number-the-piece-does-not-state",
       "a review callout states a count the piece it describes never states",
       lambda t: _json(t, "content/review.json",
@@ -561,6 +566,15 @@ CASES = [
       lambda t: _edit(t, "build/marks.py", 'svg("card", src_dir=src_dir)[len("<svg"):]', 'svg("brand", src_dir=src_dir)[len("<svg"):]')),
     C("34", "card-mark-under-its-floor", "the card's mark takes a factor that leaves its thinnest stroke under the card's one and a half device pixels, and its stated floor is lowered to match",
       lambda t: _edit(t, "build/marks.py", '"scale": 2.4, "px": 48, "floor": 1.5', '"scale": 1.3, "px": 48, "floor": 1.0')),
+
+    C("49", "journal-case-content-moved", "a vendor's amounts are changed in the content and the page is not rewritten",
+      lambda t: _json(t, "content/journal-case.json", lambda d: d["vendors"][0].update({"median": d["vendors"][0]["median"] + 100}))),
+    C("49", "journal-case-figure-typed", "the trial balance on the page is typed over the one the journal computes",
+      lambda t: _regex(t, "would-you-pass.html", r"<strong>\$0\.00</strong>", "<strong>$0.01</strong>")),
+    C("49", "journal-case-outcome-shown", "the page shows an outcome before the reader marks instead of keeping it in a template",
+      lambda t: _edit(t, "would-you-pass.html", '<template id="out-pass-1">', '<div id="out-pass-1">')),
+    C("49", "journal-case-sample-misses", "the sample is cut to a size whose draw no longer reaches the entry in the wrong account",
+      lambda t: _json(t, "content/journal-case.json", lambda d: d["sample"].update({"picks": 10}))),
 ]
 
 

@@ -8902,6 +8902,30 @@ def check_site():
             continue
         t48["held"] += 1
 
+    # 49. the Audit lens case. Every amount on would-you-pass.html is the
+    # arithmetic of the fictional journal content/journal-case.json seeds:
+    # the module that writes the page generates the entries, draws the
+    # sample and renders its region again here, and the page must be that
+    # region byte for byte. A figure edited on the page, an outcome shown
+    # before the reader marks, or a content edit without the page being
+    # rewritten, is refused; so is content under which the sample no longer
+    # finds the one entry in the wrong account.
+    import journal_case
+    t49 = T["journalcase"] = {"entries": 0, "picked": 0, "exceptions": 0, "outcomes": 0, "wrong": 0}
+    file49 = journal_case.PAGE
+    look("49", file49)
+    try:
+        f49 = journal_case.facts()
+        t49["entries"], t49["picked"] = f49["N"], len(f49["sample"])
+        t49["exceptions"] = sum(1 for r49 in f49["sample"] if r49["booked"] != r49["belongs"])
+        t49["outcomes"] = len(journal_case._outcomes(f49))
+        why49 = journal_case.stale()
+    except SystemExit as e49:
+        why49 = str(e49)
+    if why49:
+        t49["wrong"] += 1
+        problems.append(_p("49", file49 + ": " + why49))
+
     # 57. the research shelf's openings agree with their pages. Three pieces
     # open on a plate that build/shelf_openings.py writes from the page's own
     # text: Predictive History's two rates and their intervals from its rail,
@@ -9182,6 +9206,52 @@ def _piece_numbers(url):
         {_num(x) for x in re.findall(r"(?<![\w.])(\d{1,2}(?:\.\d+)?)(?![\w])", text)}
 
 
+# A figure an owner's field quotes from its piece is held to the place the
+# piece says it, not only to the value: "5.5 per cent short" is not licensed
+# by an equity risk premium of 5.50 per cent elsewhere on the same page. The
+# piece must state the value with the same unit, and the forty characters on
+# either side must share a word with the forty on either side in the field.
+_CTX_SPAN = 40
+_CTX_NUMERAL = re.compile(r"(?<![\w.])(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?![\w])")
+_CTX_PERCENT = re.compile(r"\s*(?:%|per\s*cent\b)", re.I)
+_CTX_WORD = re.compile(r"[a-z][a-z'&-]{2,}")
+_CTX_COMMON = frozenset("""
+    the and for are was but not its all one two any can our out who how has had
+    that this with from than into over under which where when what were their there
+    them they have been being also only more most such each other these those about
+    after before between across within without upon onto your ours here then just
+    very will would could should does done make made page piece rather because while
+    per cent percent""".split())
+
+
+def _ctx_words(s):
+    return {w[:5] for w in _CTX_WORD.findall(s.lower()) if w not in _CTX_COMMON}
+
+
+def _piece_flat_text(url):
+    """A piece's readable text with its whitespace run together, so a span of
+    characters around a numeral means the same thing in any piece."""
+    path = os.path.join(OUT, url)
+    if not os.path.exists(path):
+        return ""
+    return re.sub(r"\s+", " ", _readable_text(open(path, encoding="utf-8", errors="ignore").read()))
+
+
+def _stated_in_context(field, m, url):
+    """True when the piece states the numeral the match m found in field
+    with the same unit and beside a word the field also uses."""
+    value, start, end = _num(m.group(1)), m.start(1), m.end(1)
+    percent = bool(_CTX_PERCENT.match(field, end))
+    near = _ctx_words(field[max(0, start - _CTX_SPAN):end + _CTX_SPAN])
+    text = _piece_flat_text(url)
+    for q in _CTX_NUMERAL.finditer(text):
+        if _num(q.group(1)) != value or bool(_CTX_PERCENT.match(text, q.end(1))) != percent:
+            continue
+        if near & _ctx_words(text[max(0, q.start(1) - _CTX_SPAN):q.end(1) + _CTX_SPAN]):
+            return True
+    return False
+
+
 def _known_numbers():
     vals = set()
     def add(x):
@@ -9327,13 +9397,21 @@ def _typed_numerals(extra_known=None):
     for p in P:
         stated = _piece_numbers(p["url"])
         for k in ("t", "s", "blurb", "demo", "tags"):
-            field = " ".join(p.get(k) or []) if k == "tags" else str(p.get(k) or "")
-            for m in _NUM.findall(field) + _SMALL.findall(field):
-                if _num(m) in stated:
-                    quoted.add(_num(m))
-                else:
-                    out.append("content/pieces.json: %s.%s quotes %s, which %s does not state"
-                               % (p["slug"], k, m, p["url"]))
+            # each tag is its own label, so its words are its own context
+            fields = (p.get(k) or []) if k == "tags" else [str(p.get(k) or "")]
+            for field in fields:
+                for m in list(_NUM.finditer(field)) + list(_SMALL.finditer(field)):
+                    n = m.group(1)
+                    if _num(n) not in stated:
+                        out.append("content/pieces.json: %s.%s quotes %s, which %s does not state"
+                                   % (p["slug"], k, n, p["url"]))
+                    elif not _stated_in_context(field, m, p["url"]):
+                        out.append("content/pieces.json: %s.%s quotes %s, which %s states only "
+                                   "away from it: no %s%s in the piece sits beside a word the field uses"
+                                   % (p["slug"], k, n, p["url"], n,
+                                      " per cent" if _CTX_PERCENT.match(field, m.end(1)) else ""))
+                    else:
+                        quoted.add(_num(n))
     for text, href in CAPTIONS:
         stated = _piece_numbers(href)
         for m in _NUM.findall(text) + _SMALL.findall(text):
@@ -9430,6 +9508,13 @@ def _typed_numerals(extra_known=None):
         # the statement rows are numbered by position, which is a count of
         # the list, not a quantity; the number is cut out before the scan
         raw = re.sub(r'<span class="num tnum">\d+</span>', " ", raw)
+        # a check's number on the controls page names the check; it is an
+        # identifier, not a quantity, and is cut out the same way: the
+        # register's "check N" cells, the instrument's row heads and its
+        # column heads. Nothing else in those cells is exempt.
+        raw = re.sub(r'(<td class="rg-by">)checks? [0-9a-z, ]+(</td>)', r"\1\2", raw)
+        raw = re.sub(r'(<th scope="row" class="ip">)check [0-9a-z]+(</th>)', r"\1\2", raw)
+        raw = re.sub(r'(<th scope="col" class="ic[^"]*"><span>)[0-9a-z]+(</span>)', r"\1\2", raw)
         text = html.unescape(re.sub(r"<[^>]+>", " ", raw))
         for m in _NUM.findall(text) + _SMALL.findall(text):
             checked += 1

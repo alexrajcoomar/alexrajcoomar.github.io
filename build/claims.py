@@ -841,6 +841,19 @@ def build(ctx):
             note="The card's words are read from the record build/cards.js wrote when it drew them, as check 45 reads "
                  "its host and face; which proof leads is content/resume.json's order, not a judgment made here.")
 
+    t = T.get("journalcase", {})
+    checked("The Audit lens case is the arithmetic of its fictional journal. Every entry, the sample, and every total, "
+            "test and effect on the page is generated again from the seed and rows in content/journal-case.json by the "
+            "module that wrote it, and the page must match; the module refuses content under which the sample no "
+            "longer finds the one entry in the wrong account.",
+            ["49"],
+            f"{t.get('entries', 0)} entries, {t.get('picked', 0)} picked and read against their documents, "
+            f"{t.get('exceptions', 0)} found in the wrong account; {t.get('outcomes', 0)} outcomes of which the reader "
+            f"is shown one; {t.get('wrong', 0)} pages that differ from the computation",
+            ["would-you-pass.html", "controls.html"],
+            note="The business, its vendors, entries and documents are fictional, and the page says so. The check "
+                 "holds the arithmetic, not the judgment of which mark is right.")
+
     t = T.get("shelf", {})
     checked("The plates that open three research pieces say what their pages say. Each is written again on every "
             "build from its own page's text, and the page must carry exactly that plate: Predictive History's two "
