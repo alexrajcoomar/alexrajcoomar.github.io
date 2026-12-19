@@ -217,6 +217,7 @@ try:
 except (OSError, ValueError):
     DECLARED = {}
 import emdash
+import desk as desk_mod
 
 # American spellings the build's own words must not use. Whole words, any
 # case; -ize forms are Canadian and are not listed, and "dialog" is the HTML
@@ -1043,6 +1044,40 @@ def proof_callout():
     return ""
 
 
+# The link preview. A link to this site pasted into a message, a post or a
+# search result is read before anyone clicks it, and it is the only part of
+# the site that reader sees. It says what the site already records and
+# nothing more: the eyebrow and the co-op term from content/pieces.json, and
+# the first paid-work proof content/resume.json declares, in the resume's own
+# words. build/cards.js draws the same lines onto og-card.png from the same
+# two files, and check 48 holds the card's record and every shell page's
+# description to what is derived here.
+def preview_says():
+    """The four lines the site card draws, as plain text: kicker, title,
+    the availability line, and the paid-work proof (empty when the resume
+    declares none)."""
+    kicker = html.unescape(re.sub(r"<[^>]+>", "", S.get("eyebrow") or "")).strip() or "Portfolio"
+    sub = ("Available for co-op, %s" % COOP_TERM) if COOP_TERM else "Research, interactive study tools and references"
+    proof = ""
+    for entry in (RESUME_D.get("experience") or []):
+        pr = entry.get("proof") or {}
+        if pr.get("value") and pr.get("unit"):
+            role = ", ".join(x for x in ((entry.get("title") or "").strip(), (entry.get("employer") or "").strip()) if x)
+            fig = " ".join((pr["value"].strip(), pr["unit"].strip()))
+            if (pr.get("when") or "").strip():
+                fig += ", " + pr["when"].strip()
+            proof = " \u00b7 ".join(x for x in (role, fig) if x)
+            break
+    return [kicker, SHORT, sub, proof]
+
+
+def preview_hire():
+    """The availability and the proof as one sentence pair for a page's
+    description, or nothing when the site records neither."""
+    _k, _t, sub, proof = preview_says()
+    return " ".join(x + "." for x in ((sub if COOP_TERM else ""), proof) if x)
+
+
 def page_resume(summary=None):
     """A resume native to this site: the identity and the availability it
     already records, the education and employment declared in
@@ -1527,8 +1562,9 @@ def page_selected():
 </section>
 """
     return head(f"Selected work · {SHORT}",
-                f"{len(feats)} featured pieces by Alex Rajcoomar read against one shape: question, context, approach, "
-                f"evidence, build, finding, limitation, artifact, every slot pointing at the piece's own record.",
+                f"{preview_hire()} {len(feats)} featured pieces by Alex Rajcoomar read against one shape: question, "
+                f"context, approach, evidence, build, finding, limitation, artifact, every slot pointing at the "
+                f"piece's own record.".strip(),
                 "selected.html", cls="selected-review") + body + foot()
 
 
@@ -2417,15 +2453,15 @@ def lens_pieces(role):
     return [by[s] for s in role.get("pieces", []) if s in by]
 
 
-def evidence_href(role, piece):
-    """Where a role's first piece opens. A role in content/pieces.json may
-    name its evidence {slug, anchor}: that piece then opens at the anchor,
-    from the lens panel and from the hire brief alike. Check 47 holds that
-    the evidence is a listed piece and that it carries the anchor."""
+def evidence_href(role, p):
+    """Where a role's link to one of its pieces opens. A role may name one
+    piece as its evidence, in content/pieces.json as evidence {slug, anchor};
+    that piece's link opens at the anchor, and every other piece's link at
+    its top. Check 9 holds that the piece is listed and carries the anchor."""
     ev = (role or {}).get("evidence") or {}
-    if piece and ev.get("slug") == piece["slug"] and ev.get("anchor"):
-        return piece["url"] + "#" + ev["anchor"]
-    return piece["url"] if piece else ""
+    if p["slug"] == ev.get("slug") and ev.get("anchor"):
+        return p["url"] + "#" + ev["anchor"]
+    return p["url"]
 
 
 def lens_block(proofs):
@@ -2653,9 +2689,9 @@ def page_index():
 </section>
 """
     return head(f"{SHORT} · portfolio",
-                f"Research, study tools and references by Alex Rajcoomar, Accounting "
-                f"and Financial Management at Waterloo. {len(P)} pieces, "
-                f"{TOTAL_WORDS:,} words, all of them running.",
+                f"Alex Rajcoomar, Accounting and Financial Management at Waterloo. "
+                f"{preview_hire()} Research, study tools and references: {len(P)} pieces, "
+                f"{TOTAL_WORDS:,} words, all of them running.".replace("  ", " "),
                 "index.html", extra="\n" + jsonld_site() + kicker_css) + body + foot()
 
 # The specimen figure shown beside the lead belongs to one particular piece,
@@ -3095,7 +3131,8 @@ def page_about():
 </section>
 """
     return head(f"About · {SHORT}",
-                "Alex Rajcoomar, Accounting and Financial Management student in the Analytics stream at the University of Waterloo.",
+                ("Alex Rajcoomar, Accounting and Financial Management student in the Analytics stream at the "
+                 "University of Waterloo. " + preview_hire()).strip(),
                 "about.html", extra="\n" + jsonld_person(), cls="about-page") + body + foot()
 
 # One selection rule for the full-offline copy, stated once: the colophon's
@@ -5386,6 +5423,10 @@ def page_404():
   <h1 class="display lost-h">That page is not here.</h1>
   <p class="lede">The address may have a typo, or the piece may have been renamed. The library holds
   all {len(P)} pieces<span class="jsonly">, and pressing <kbd>/</kbd> searches them from anywhere</span>.</p>
+  <p>Following an old reader link? Open <a id="reader-target" class="inlink" href="flagged-in-hindsight.html">Flagged in Hindsight</a>.</p>
+  <script>
+    if (location.pathname === "/reader.html") location.replace(document.getElementById("reader-target").href);
+  </script>
   <p class="plate-nav">
     <a class="pbtn pbtn-go" href="library.html">Open the library <span aria-hidden="true">&#8594;</span></a>
     <a class="pbtn" href="index.html">&#8592; Home</a>
@@ -6097,6 +6138,24 @@ def check_site():
                 problems.append(_p("9", f"content/pieces.json: the {r['id']} lens names {sl}, which is not a listed piece"))
         if len(lens_pieces(r)) < LENS_FLAGSHIPS:
             problems.append(_p("9", f"content/pieces.json: the {r['id']} lens names fewer pieces than its flagships"))
+        # a role's evidence is one of its own pieces, and the passage its link
+        # opens at is one that piece carries
+        ev9 = r.get("evidence") or {}
+        if ev9:
+            sl9 = ev9.get("slug") or ""
+            if sl9 not in r.get("pieces", []) or sl9 not in listed9:
+                problems.append(_p("9", f"content/pieces.json: the {r['id']} lens names {sl9 or 'nothing'} as its evidence, "
+                                        "which is not a listed piece the lens names"))
+            elif ev9.get("anchor"):
+                url9 = next(x["url"] for x in P if x["slug"] == sl9)
+                path9 = os.path.join(OUT, url9)
+                # a listed file that does not exist is reported above; the
+                # anchor cannot be looked for in it, and must not stop the run
+                if os.path.exists(path9):
+                    ids9e = set(re.findall(r'\bid="([^"]+)"', open(path9, encoding="utf-8", errors="ignore").read()))
+                    if ev9["anchor"] not in ids9e:
+                        problems.append(_p("9", f"content/pieces.json: the {r['id']} lens opens its evidence at "
+                                                f"#{ev9['anchor']}, which {url9} does not carry"))
 
     # 10. every character the pages show that Inter could render is in the
     # self-hosted subset. A glyph outside the subset silently falls to the
@@ -8608,6 +8667,151 @@ def check_site():
                                      "node build/cards.js redraws it"
                                      % (png45, (r45.get("font") or "unrecorded")[:12], font45[:12])))
 
+    # 46. the desk. dollarama-desk.html prints figures read off the recorded
+    # valuation, and carries a script the browser runs over them. Held here,
+    # against content/valuation-output.json as it stands: the model embedded
+    # in the page is the one build/desk.py reads from the record, cent for
+    # cent; the page's own engine, read back out of the finished page and run
+    # under node, returns every figure desk.parity() computes; the bridge the
+    # desk derives from the lattice equals the bridge build/valuation.py
+    # recorded on its own, order by order; every dollar figure the desk
+    # shares with canadian-dcf-cca.html is printed there too, so a reader who
+    # opens both reads one number; the workbook it links still labels the
+    # cells the page tells a reader to change; and the numerals the reader
+    # sees are exactly the ones a fresh render prints, so none was typed or
+    # left stale. Without node the engine is not run and the check fails,
+    # since a parity check that does not run holds nothing.
+    t46 = T["desk"] = {"compared": 0, "bridge": 0, "shared": 0, "labels": 0, "numerals": 0, "wrong": 0}
+    file46 = os.path.basename(desk_mod.OUT)
+    if any(x["url"] == file46 for x in P):
+        look("46", file46)
+
+        def fail46(msg, page=file46):
+            t46["wrong"] += 1
+            problems.append(_p("46", page + ": " + msg))
+
+        text46 = open(os.path.join(OUT, file46), encoding="utf-8", errors="ignore").read() \
+            if os.path.exists(os.path.join(OUT, file46)) else ""
+        try:
+            raw46 = desk_mod.load()
+            want46 = desk_mod.model(raw46)
+        except (SystemExit, OSError, ValueError, KeyError, TypeError) as e46:
+            raw46 = want46 = None
+            fail46("the recorded valuation cannot be read as a desk: %s" % e46)
+
+        def nums46(t):
+            mt = re.search(r'<main\b[^>]*\bid="main"[^>]*>(.*?)</main>', t, re.S)
+            body = re.sub(r"<(script|style)\b[^>]*>.*?</\1>", " ", mt.group(1) if mt else "", flags=re.S | re.I)
+            return sorted(re.findall(r"\d[\d,]*(?:\.\d+)?", html.unescape(re.sub(r"<[^>]+>", " ", body))))
+
+        mm46 = re.search(r'<script type="application/json" id="desk-model">(.*?)</script>', text46, re.S)
+        me46 = re.search(r'<script id="desk-engine">(.*?)</script>', text46, re.S)
+        if not mm46 or not me46:
+            fail46("carries no embedded model or no engine")
+        if want46 is not None and mm46 and me46:
+            try:
+                got46 = json.loads(mm46.group(1))
+            except ValueError:
+                got46 = None
+            if got46 != json.loads(json.dumps(want46)):
+                fail46("the embedded model is not the one content/valuation-output.json records; run build/desk.py")
+            node46 = shutil.which("node")
+            if not node46:
+                fail46("node is not on the path, so the engine was not run against the record")
+            else:
+                fd46, tmp46 = tempfile.mkstemp(suffix=".js")
+                with os.fdopen(fd46, "w", encoding="utf-8") as fh:
+                    fh.write(me46.group(1) + "\nprocess.stdout.write(JSON.stringify(DeskEngine.parity("
+                             + json.dumps(want46) + ")));\n")
+                try:
+                    r46 = subprocess.run([node46, tmp46], capture_output=True, text=True, timeout=60)
+                finally:
+                    os.unlink(tmp46)
+                try:
+                    ran46 = json.loads(r46.stdout) if r46.returncode == 0 else None
+                except ValueError:
+                    ran46 = None
+                if ran46 is None:
+                    fail46("the engine did not run: %s" % ((r46.stderr or "").strip().splitlines() or ["no output"])[-1][:120])
+                else:
+                    ref46 = desk_mod.parity(want46)
+                    t46["compared"] = desk_mod.leaves(ref46)
+                    bad46 = []
+
+                    def walk46(a, b, at):
+                        if isinstance(a, dict):
+                            for k in a:
+                                walk46(a[k], b.get(k) if isinstance(b, dict) else None, at + "." + k)
+                        elif isinstance(a, list):
+                            for i, v in enumerate(a):
+                                walk46(v, b[i] if isinstance(b, list) and i < len(b) else None, "%s[%d]" % (at, i))
+                        elif a != b:
+                            bad46.append("%s: engine %r, build %r" % (at, b, a))
+                    walk46(ref46, ran46, "parity")
+                    if bad46:
+                        fail46("the engine disagrees with the build on %d of %d figures, first %s"
+                               % (len(bad46), t46["compared"], bad46[0]))
+        if want46 is not None:
+            # the bridge, derived here from the lattice, against the one the
+            # valuation computed and recorded by its own route
+            sp46, rb46 = desk_mod.split(want46), desk_mod.recorded_bridge(raw46)
+            pairs46 = [("the maintenance reading", want46["maintenance"]["cca"], rb46["from"]),
+                       ("the expansion reading", want46["expansion"]["cca"], rb46["to"]),
+                       ("the gap", sp46["total"], rb46["gap"]),
+                       ("the growth share moved first", sp46["share2"], rb46["share2"]),
+                       ("terminal growth moved second", sp46["growthN"], rb46["growthN"]),
+                       ("terminal growth moved first", sp46["growth0"], rb46["growth0"]),
+                       ("the growth share moved second", sp46["share3"], rb46["share3"]),
+                       ("the growth share on average, in half-cents", sp46["share_x2"], 2 * rb46["share_avg"]),
+                       ("terminal growth on average, in half-cents", sp46["growth_x2"], 2 * rb46["growth_avg"]),
+                       ("the published-share adjustment", sp46["adj"], rb46["adj"])]
+            t46["bridge"] = len(pairs46)
+            for what46, mine46, theirs46 in pairs46:
+                if mine46 != theirs46:
+                    fail46("derives %s as %d cents from the lattice, and build/valuation.py recorded %d"
+                           % (what46, mine46, theirs46))
+            # one number on both pages
+            sib46 = os.path.join(OUT, desk_mod.SIBLING)
+            if os.path.exists(sib46):
+                said46 = set(nums46(open(sib46, encoding="utf-8", errors="ignore").read()))
+                shared46 = desk_mod.shared_figures(want46)
+                t46["shared"] = len(shared46)
+                for fig46 in shared46:
+                    if fig46.lstrip("$") not in said46:
+                        fail46("prints %s, which %s does not; one of the two pages is stale" % (fig46, desk_mod.SIBLING))
+            else:
+                fail46("names %s as its source, which does not exist" % desk_mod.SIBLING)
+            # the workbook the page sends a reader to, and the cells it names
+            wb46 = os.path.join(OUT, desk_mod.WORKBOOK)
+            try:
+                import zipfile
+                with zipfile.ZipFile(wb46) as z46:
+                    # the cell text, whether the workbook keeps it shared or inline
+                    strings46 = html.unescape(" ".join(
+                        z46.read(n46).decode("utf-8", "ignore") for n46 in z46.namelist()
+                        if n46 == "xl/sharedStrings.xml" or n46.startswith("xl/worksheets/")))
+                for lab46 in desk_mod.WORKBOOK_LABELS:
+                    if lab46 in strings46:
+                        t46["labels"] += 1
+                    else:
+                        fail46("tells a reader to change %r in %s, which no cell there is labelled"
+                               % (lab46, desk_mod.WORKBOOK))
+            except (OSError, KeyError, zipfile.BadZipFile):
+                fail46("links %s, which is missing or is not a workbook" % desk_mod.WORKBOOK)
+            # every numeral a reader sees is one a fresh render prints
+            try:
+                fresh46 = nums46(desk_mod.render(want46))
+            except SystemExit as e46:
+                fresh46 = None
+                fail46("a fresh render refuses: %s" % e46)
+            if fresh46 is not None:
+                seen46 = nums46(text46)
+                t46["numerals"] = len(seen46)
+                if seen46 != fresh46:
+                    extra46 = sorted(set(seen46) - set(fresh46)) or sorted(set(fresh46) - set(seen46))
+                    fail46("prints numerals a fresh render of the record does not (%s); run build/desk.py"
+                           % ", ".join(extra46[:4] or ["a count differs"]))
+
     # 47. the Tax lens case. Every amount on would-you-sign.html is the
     # arithmetic of the fictional rows in content/sign-case.json: the module
     # that writes the page renders its region again here, and the page must
@@ -8653,6 +8857,50 @@ def check_site():
                 t47["wrong"] += 1
                 problems.append(_p("47", "content/pieces.json: the %s lens opens %s at #%s, which the page does not carry"
                                          % (r47["id"], hit47["url"], ev47["anchor"])))
+
+    # 48. the link preview says what the site records. The site card is a
+    # picture, so its words are held through the record build/cards.js wrote
+    # when it drew them: they must be the four lines preview_says() derives
+    # from the eyebrow and co-op term in content/pieces.json and the first
+    # paid-work proof in content/resume.json, so a term or a proof that moves
+    # without a redraw is named. Each shell page that describes the person
+    # (home, about, selected work) gives search and link previews one
+    # description, the same in both tags, and it carries the availability and
+    # the proof sentence exactly as derived.
+    t48 = T["preview"] = {"cards": 0, "lines": 0, "pages": 0, "held": 0, "wrong": 0}
+    says48 = preview_says()
+    hire48 = preview_hire()
+    rec48 = cards45.get("__site") if isinstance(cards45.get("__site"), dict) else None
+    if rec48 is not None and os.path.exists(os.path.join(OUT, "og-card.png")):
+        t48["cards"] += 1
+        t48["lines"] = len([x for x in says48 if x])
+        got48 = rec48.get("says")
+        if got48 != says48:
+            t48["wrong"] += 1
+            problems.append(_p("48", "og-card.png: drawn saying %s, and the site and resume now say %s; "
+                                     "node build/cards.js redraws it"
+                                     % (" | ".join(x for x in (got48 or []) if x) or "nothing recorded",
+                                        " | ".join(x for x in says48 if x))))
+    for f48 in ("index.html", "about.html", "selected.html"):
+        look("48", f48)
+        try:
+            raw48 = open(os.path.join(OUT, f48), encoding="utf-8").read()
+        except OSError:
+            continue
+        t48["pages"] += 1
+        d48 = re.findall(r'<meta name="description" content="([^"]*)">', raw48)
+        o48 = re.findall(r'<meta property="og:description" content="([^"]*)">', raw48)
+        if len(d48) != 1 or len(o48) != 1 or d48 != o48:
+            t48["wrong"] += 1
+            problems.append(_p("48", "%s: carries %d description and %d og:description tags, and a link preview "
+                                     "and a search result must read the same one" % (f48, len(d48), len(o48))))
+            continue
+        if hire48 and hire48 not in html.unescape(d48[0]):
+            t48["wrong"] += 1
+            problems.append(_p("48", "%s: its description does not say %r, which the site and the resume record"
+                                     % (f48, hire48)))
+            continue
+        t48["held"] += 1
 
     # 33. the editor. admin.html is hand-maintained and the build never
     # writes it. Held here: the file is byte-identical to the bytes this run
