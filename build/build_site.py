@@ -275,6 +275,14 @@ def section_eyebrow(page):
             f'<span class="tnum">{n:02d} / {len(SECTIONS):02d}</span></p>')
 
 
+def kick(label, right):
+    """The ruled heading the core five open on: the page's name at the left
+    and what the first screen shows at the right, over a rule in the ink. It
+    keeps the eyebrow's classes, so every reader of an eyebrow still finds it."""
+    return (f'<p class="eyebrow accent kick"><span class="kick-l">{label}</span> '
+            f'<span class="kick-r">{right}</span></p>')
+
+
 # --------------------------------------------------------------- assets ----
 # A stylesheet and a script are cached by URL, and a reader who has been here
 # before keeps the copy they already have until it expires. That is fine while
@@ -2619,6 +2627,42 @@ def lens_block(proofs):
             f'    </fieldset>')
 
 
+def lens_beacons():
+    """The beacons: for each role, its flagships as numbered links laid over
+    the home sphere, each joined by the script to its document's disc. They
+    are the same links the role's Open first list carries, in the same order,
+    and they are hidden until the script has a sphere to lay them on, so a
+    reader without scripts loses nothing the lens panel does not already give.
+    Check 52 holds the hrefs to the role's first pieces. No roles, no layer."""
+    sets = []
+    for r in LENSES:
+        ps = lens_pieces(r)[:LENS_FLAGSHIPS]
+        if not ps:
+            continue
+        links = "".join(
+            f'<a class="bcn" href="{esc(p["url"])}" '
+            f'aria-label="{i:02d}, open first for {esc(r["label"])}: {esc(p["t"])}">{i:02d}</a>'
+            for i, p in enumerate(ps, 1))
+        sets.append(f'<div class="bcn-set" data-lens="{esc(r["id"])}" hidden>{links}</div>')
+    if not sets:
+        return ""
+    return f'<div class="bcn-layer" id="atlasmini-bcn" hidden>{"".join(sets)}</div>'
+
+
+def lens_captions():
+    """One line per role above the sphere's key, counting the role's pieces
+    from content/pieces.json; the script shows the chosen role's line."""
+    caps = []
+    for r in LENSES:
+        ps = lens_pieces(r)
+        if not ps:
+            continue
+        k = min(len(ps), LENS_FLAGSHIPS)
+        caps.append(f'<p class="lens-cap" data-lens="{esc(r["id"])}" hidden>Lit: the {len(ps)} pieces for '
+                    f'{esc(r["label"])}. {1:02d} to {k:02d} are the ones to open first.</p>')
+    return "\n      ".join(caps)
+
+
 def page_index():
     feats  = featured_pieces()[:HOME_ROWS]
     gt = figs.group_totals()
@@ -2704,11 +2748,13 @@ def page_index():
     <div class="stage-globe">
       <div class="tease-globe hero-globe" id="atlasmini" data-pts="{ATLAS_PTS}" data-zones="{ATLAS_ZONES}" data-fill="0.44" aria-hidden="true"></div>
       <script type="application/json" id="atlasmini-docs">{atlas_home_links()}</script>
+      {lens_beacons()}
       <div class="globe-card" id="atlasmini-card" hidden><a class="gc-t" href="atlas.html"></a><span class="gc-d"></span></div>
       <p class="globe-cap"><a class="inlink" href="atlas.html">{ATLAS_N} sections, every one a link <span aria-hidden="true">&#8594;</span></a>
         <span class="globe-hint">Point at a mark: chords join its document to the documents its prose links, or that link it. <span class="gc-l">{N_EDGES}</span> such links are recorded.</span>
         <span class="globe-hint-touch">Tap a mark: chords join its document to the documents its prose links, or that link it, and its name opens it. <span class="gc-l">{N_EDGES}</span> such links are recorded.</span></p>
       <p class="facing" aria-live="off"></p>
+      {lens_captions()}
       <p class="globe-key">Where a mark sits is a rule the build checks: each origin's zone of latitude has the area of its share of the sections, each document is a disc of two thirds of its share's area, settled clear of every other inside its zone, and its sections lie on a spiral inside the disc, the first at the centre and the last at the rim. As a featured row reaches the reading line the sphere turns to face that document.</p>
       <noscript><p class="note">The sphere needs a browser that runs scripts.
       The <a class="inlink" href="atlas.html">full index</a> does not.</p></noscript>
@@ -2995,8 +3041,63 @@ def page_coursework():
                 f"{len(items)} references and trainers across {len(COURSES)} courses, with a coverage table counted from the files.",
                 "coursework.html") + body + foot()
 
+PROFILE_ORDER = ["independent", "course", "personal"]
+PROFILE_H = 40          # the drawing's height in its own units: the tallest piece's bar
+PROFILE_PITCH = 10      # one slot per piece, the same on every row
+PROFILE_BAR = 8         # the bar inside its slot; the rest is the gap
+
+
+def profile_marks():
+    """The Work page's profile, as numbers: for each origin, its pieces in
+    shelf order, and for each piece the height its bar is drawn at. One
+    scale for every row, the corpus's longest piece at the full height, so
+    a long piece and a busy shelf read differently. Check 52 recomputes
+    this from content/pieces.json and the measured counts and reads the
+    drawing back against it."""
+    top = max((p["words"] for p in P), default=0) or 1
+    rows = []
+    for key in PROFILE_ORDER:
+        items = [p for p in P if p["surface"] == key]
+        if items:
+            rows.append((key, [(p, round(PROFILE_H * p["words"] / top, 2)) for p in items]))
+    return rows, top
+
+
+def origin_profile():
+    """Each origin as a row of bars, one per piece in shelf order, the bar's
+    height its measured words on the common scale. Under every bar a tick
+    stands for the piece whatever its length, so a tool with few words is
+    still counted. Each bar carries the piece's name and words as its title;
+    the count at the right is the row's own."""
+    rows, top = profile_marks()
+    if not rows:
+        return ""
+    slots = max(len(ms) for _, ms in rows)
+    w = slots * PROFILE_PITCH
+    out = []
+    for key, ms in rows:
+        bars = []
+        for i, (p, h) in enumerate(ms):
+            x = i * PROFILE_PITCH
+            bars.append(f'<g data-slug="{esc(p["slug"])}" data-w="{p["words"]}"><title>{esc(p["t"])}, '
+                        f'{p["words"]:,} words</title>'
+                        f'<rect class="op-tick" x="{x}" y="{PROFILE_H + 2}" width="{PROFILE_BAR}" height="2"/>'
+                        f'<rect class="op-bar" x="{x}" y="{PROFILE_H - h:g}" width="{PROFILE_BAR}" height="{h:g}"/></g>')
+        label = SURF_LABEL[key]
+        out.append(f'    <div class="op-row op-{key}">\n'
+                   f'      <a class="op-n" href="#{key}">{label}</a>\n'
+                   f'      <svg class="op-bars" viewBox="0 0 {w} {PROFILE_H + 4}" preserveAspectRatio="none" role="img" '
+                   f'aria-label="{label}: {len(ms)} pieces in shelf order, each bar its measured words on one scale">'
+                   f'<rect class="op-base" x="0" y="{PROFILE_H + 1}" width="{w}" height="0.5"/>{"".join(bars)}</svg>\n'
+                   f'      <span class="op-c">{len(ms)}</span>\n'
+                   f'    </div>')
+    return ('  <figure class="oprof" id="profile">\n'
+            '    <figcaption class="op-cap"><span>Pieces</span> <span>Height by word count</span></figcaption>\n'
+            + "\n".join(out) + "\n  </figure>")
+
+
 def page_library():
-    order = ["independent", "course", "personal"]
+    order = PROFILE_ORDER
     notes = {
       "independent": "Chosen, scoped and finished without a course asking for it.",
       "course": "Built while taking the course, for the assessment that was coming.",
@@ -3035,11 +3136,12 @@ def page_library():
     </dl>
     <p class="denom-n" data-rest="The whole statement.">The whole statement.</p>
   </aside>"""
-    body = f"""<div class="hero tight shell">
+    body = f"""<div class="hero tight shell work-hero">
   <div class="herowrap">
   <div class="herolead">
-  <p class="eyebrow accent">Work</p>
+  {kick("Work", "Archive by origin")}
   <h1 class="h1">The whole statement.</h1>
+{origin_profile()}
   <p class="lede">All {len(P)} pieces, split by what asked for them, every row carrying the piece's
   measured words, figures and tables and its own declared rule. The three origins add to the corpus
   line, {TOTAL_WORDS:,} words, and the <a href="colophon.html">notes</a> define each column.
@@ -3126,6 +3228,59 @@ CAP_BLOCKS = [
 ]
 
 
+def atlas_stage_order():
+    """The Atlas's labels in the order atlas.labels() writes them, read from
+    that function's own source so the about page can link a label by its
+    place without building the Atlas's facts a second time. Check 52 holds
+    the link to the plate atlas.html carries under that number."""
+    import inspect
+    return re.findall(r'"stage":\s*"(\w+)"', inspect.getsource(atlas_mod.labels))
+
+
+POLAR_R = 100       # the equator's radius in the drawing's own units
+
+
+def polar_points():
+    """The Atlas seen from above the north pole: every recorded position
+    whose north coordinate is not negative at the published index's
+    precision (two decimals), drawn at its other two coordinates, by kind.
+    The author's anchor is the one at the pole."""
+    code = {"independent": "i", "personal": "p", "course": "c", "author": "a"}
+    kind = {r["s"]: ("t" if r["k"] == "Tool" else code[r["surface"]]) for r in ATLAS["regions"]}
+    out = []
+    for q in ATLAS["points"]:
+        x, y, z = (round(v, 2) for v in q["p"][:3])
+        if y >= 0:
+            out.append((kind[q["s"]], round(x * POLAR_R, 1), round(z * POLAR_R, 1)))
+    return out
+
+
+def polar_view():
+    """The about page's view of the Atlas, looking down on the north pole,
+    where the author's anchor stands. One path per kind, a dot per section;
+    the anchor drawn as a ring. A link goes to the Atlas label that looks at
+    the northern zone."""
+    pts = polar_points()
+    if not pts:
+        return ""
+    order = atlas_stage_order()
+    north = (order.index("north") + 1) if "north" in order else 1
+    paths = []
+    for k in ("c", "p", "t", "i"):
+        d = "".join(f"M{x:g} {z:g}h0" for kk, x, z in pts if kk == k)
+        if d:
+            paths.append(f'<path class="pv-{k}" d="{d}"/>')
+    anchors = "".join(f'<circle class="pv-a" cx="{x:g}" cy="{z:g}" r="4"/>' for kk, x, z in pts if kk == "a")
+    R = POLAR_R
+    return (f'  <figure class="polar" id="polar">\n'
+            f'    <svg class="polar-svg" viewBox="{-R - 4} {-R - 4} {2 * R + 8} {2 * R + 8}" role="img" '
+            f'aria-label="The Atlas seen from above its north pole: every section north of the equator as a dot, and Alex at the pole">'
+            f'<circle class="pv-rim" cx="0" cy="0" r="{R}"/>{"".join(paths)}{anchors}</svg>\n'
+            f'    <figcaption><a class="polar-a" href="atlas.html#label-{north}">Atlas &#183; North '
+            f'<span aria-hidden="true">&#8599;</span></a></figcaption>\n'
+            f'  </figure>')
+
+
 def page_about():
     # the fourth paragraph counts this build's own pages, tools and figures, so
     # it is written here rather than in the constant beside the other three
@@ -3150,7 +3305,9 @@ def page_about():
                          + ' &middot; '.join(profile_links()) + '</span></div>')
     recruit_rows = ("\n    " + "\n    ".join(seek_bits)) if seek_bits else ""
     body = f"""<div class="hero tight shell about-dossier">
-  <p class="eyebrow accent">About</p>
+  {kick("About", "Author datum")}
+  <div class="about-top">
+  <div class="about-lead">
   <div class="namerow about-identity">
     <h1 class="h1" id="author">{marks_mod.svg("author")}{esc(NAME)}</h1>
     <div class="affil about-affiliation">
@@ -3162,6 +3319,10 @@ def page_about():
   <p class="lede about-bio">Alex, {(esc(STANDING) + ", ") if STANDING else ""}an Accounting and Financial Management
   student in the Analytics stream at the University of Waterloo. I build the thing I need, then leave it
   running here.</p>
+  <p class="polar-note">Alex marks the north pole. The dots are sections north of the equator, seen from above.</p>
+  </div>
+{polar_view()}
+  </div>
 </div>
 
 <section class="band ground">
@@ -3637,6 +3798,67 @@ def marks_block():
 """
 
 
+def colo_beacons():
+    """The colophon's line for the lit lens and its beacons: what each new
+    mark is and where it comes from. No roles, no line."""
+    if not LENSES:
+        return ""
+    return f"""
+      <dt>The lens, lit</dt>
+      <dd>With a role chosen above the home sphere, that role&#8217;s documents are lit. Each lit disc is
+      drawn in the accent with a wider, fainter ring of the same accent around it as a halo; the marks
+      on the near side are drawn at the full strength of their own colour, set so a lit mark clears the
+      floor for a mark against the sphere&#8217;s ground in both faces; every other mark is dimmed one
+      step further than the lens dimmed it before. The role&#8217;s pieces to open first are numbered
+      {1:02d} to {LENS_FLAGSHIPS:02d} in the order the role lists them in <code>content/pieces.json</code>,
+      and on a screen at least 64rem wide, where the sphere stands beside the text, each number is a link laid over the sphere, joined to its document&#8217;s disc by a hairline
+      leader drawn from the projection that paint already made. A label stands at the nearest free
+      registration of the reference frame on the rim, so no label covers another; a document on the far
+      side is named at the limb, where a short tick crosses the rim and the label&#8217;s border is
+      dashed. The labels move only when the sphere paints, so they add no frame of their own.</dd>"""
+
+
+def register_counts(summary):
+    """The register as three results over their denominators: the claims
+    held of the claims on the register, and the build and browser
+    falsifications caught, a case counting only while it is current for
+    this code. Read from the summary the register prints and from the
+    record claims.negatives_state() keeps, so the three cannot disagree
+    with the controls page."""
+    neg = claims.negatives_state(OUT)
+    build = [c for cs in neg["build"].values() for c in cs]
+    browser = [c for cs in neg["runtime"].values() for c in cs]
+    rows = []
+    if summary:
+        rows.append(("Claims", "Held", "controls.html#register", summary["held"], summary["rows"]))
+    rows.append(("Build cases", "Caught", "controls.html#falsifications",
+                 sum(1 for c in build if c.get("current") and c.get("caught")), len(build)))
+    rows.append(("Browser cases", "Caught", "controls.html#falsifications",
+                 sum(1 for c in browser if c.get("current") and c.get("caught")), len(browser)))
+    return rows
+
+
+def register_block(summary):
+    """The colophon's opening register: each result beside its denominator,
+    a link to the records behind it, and one stroke per claim or case,
+    filled where it holds and open where it does not."""
+    out = []
+    for name, word, href, got, of in register_counts(summary):
+        strokes = '<i></i>' * got + '<i class="o"></i>' * (of - got)
+        out.append(f'    <div class="rg-row">\n'
+                   f'      <p class="rg-n">{name}</p>\n'
+                   f'      <p class="rg-v"><b>{got}</b> <span>/ {of}</span></p>\n'
+                   f'      <a class="rg-a" href="{href}">{word}<span class="sr"> on the controls page</span> '
+                   f'<span aria-hidden="true">&#8599;</span></a>\n'
+                   f'      <span class="rg-s" aria-hidden="true">{strokes}</span>\n'
+                   f'    </div>')
+    return ('  <aside class="register-top" aria-labelledby="regtop-h">\n'
+            '    <p class="rg-cap"><span id="regtop-h">The register</span> <span>Last recorded run</span></p>\n'
+            + "\n".join(out) + "\n"
+            '    <p class="rg-k">Each stroke records a claim or a deliberate break. An outline means the result is unresolved.</p>\n'
+            '  </aside>')
+
+
 def page_colophon(summary=None):
     gt = figs.group_totals()
     ex = exceptions()
@@ -3652,11 +3874,16 @@ def page_colophon(summary=None):
     OFF_MB = round(sum(
         os.path.getsize(os.path.join(OUT, f)) for f in offline_files()) / 1048576)
     LREC = atlas_light_recession()
-    body = f"""<div class="hero tight shell">
-  <p class="eyebrow accent">Colophon</p>
+    body = f"""<div class="hero tight shell colo-hero">
+  {kick("Colophon", "Build record")}
+  <div class="colo-top">
+  <div class="colo-lead">
   <h1 class="h1">How this site is built, and how it counts.</h1>
   <p class="lede">Every number on this site is measured from the published files rather than estimated.
   This page states each definition, so a reader can disagree with one.</p>
+  </div>
+{register_block(summary)}
+  </div>
 </div>
 
 <section class="band shell colo">
@@ -3773,6 +4000,7 @@ def page_colophon(summary=None):
       Obsidian the pool spills past the rim, and in Archival light it stops at the rim. It draws only the
       chords of the document it lights, and it names their far ends only when that document has three
       links or fewer and the screen is wider than 40rem. At rest it draws nothing that moves.</dd>
+{colo_beacons()}
     </dl>
   </div>
   </div>
@@ -5030,8 +5258,10 @@ def add_returns_everywhere():
 ATLAS_BODY = r"""<section class="band atlas-band" id="atlas">
   <div class="shell atlas-grid">
     <div class="atlas-side">
+      <div class="atlas-head">
       <div class="atlas-mark">{mark_atlas}</div>
-      <p class="eyebrow accent">Atlas</p>
+      <p class="eyebrow accent kick"><span class="kick-l">Atlas</span> <span class="kick-r">Section index</span></p>
+      </div>
       <h1 class="atlas-h1">Every section of everything, on one sphere.</h1>
       <p class="atlas-lede">{lede}</p>
 
@@ -5082,6 +5312,7 @@ ATLAS_BODY = r"""<section class="band atlas-band" id="atlas">
             <li class="akey-wide"><i class="ak ak-lns"></i><span class="dossier-term">Lens</span><span class="dossier-detail">On the home sphere only: when the reader chooses a role above it, that role&#8217;s documents are lit and every other mark dims; Everything lights them all</span></li>
             <li class="akey-wide"><i class="ak ak-cor"></i><span class="dossier-term">Recorded origin light</span><span class="dossier-detail">The light behind the home sphere takes the hue of the faced document's recorded origin: indigo over slate for independent work, cobalt for coursework, bronze over slate for personal interest; parchment, ivory and bone on paper</span></li>
             <li class="akey-wide"><i class="ak ak-lgt"></i><span class="dossier-term">The light</span><span class="dossier-detail">The reader's own: point, tap or use the arrow keys and a light falls on the sphere. Its hard rim is the lit document's disc; its full pool is one median document's disc and it fades out by the largest's; the marks outside it recede. It draws the chords of the lit document and names their far ends when it has three links or fewer, on a screen wider than a phone's</span></li>
+            <li class="akey-wide"><i class="ak ak-bcn"></i><span class="dossier-term">Beacons</span><span class="dossier-detail">On the home sphere only, on a screen at least 64rem wide, with a role chosen: that role&#8217;s pieces to open first, numbered in its own order, each a link joined to its document&#8217;s disc by a hairline leader and set at the nearest free registration on the rim; a document on the far side is named at the limb, where a short tick crosses the rim and the label&#8217;s border is dashed</span></li>
           </ul>
           <p class="akey-note">A mark's area is apportioned from its document's measured word count by
           the share of the document's static text under that heading; it is not a per-section
@@ -5307,6 +5538,16 @@ def atlas_light_recession():
     return {"dark": float(m.group(1)), "light": float(m.group(2))}
 
 
+def plate_progress(i, total):
+    """The place in the sequence as a row of strokes: one per label, the
+    labels already read and this one filled. The numeral before it says the
+    same thing in words, so the strokes are hidden from assistive
+    technology; check 52 holds each plate's strokes to its position."""
+    return ('<span class="plate-prog" aria-hidden="true">'
+            + "".join('<i class="on"></i>' if k <= i else "<i></i>" for k in range(1, total + 1))
+            + "</span>")
+
+
 def page_atlas():
     pts, regs = ATLAS["points"], ATLAS["regions"]
     F = atlas_facts()
@@ -5388,11 +5629,11 @@ def page_atlas():
         paras = "\n          ".join("<p>%s</p>" % b for b in L["body"])
         plates.append(
             '        <article class="plate" id="label-%d" data-stage="%s"%s>\n'
-            '          <p class="plate-n"><b>%02d</b> <span>/ %02d</span></p>\n'
+            '          <p class="plate-n"><b>%02d</b> <span>/ %02d</span>%s</p>\n'
             '          <h2 class="plate-h">%s</h2>\n'
             '          %s\n'
             '        </article>' % (i, L["stage"], "" if i == 1 else " hidden",
-                                    i, len(LABELS), L["title"], paras))
+                                    i, len(LABELS), plate_progress(i, len(LABELS)), L["title"], paras))
         guide.append(
             '          <li><a href="#label-%d" data-step="%d">'
             '<b>%02d</b> %s</a></li>' % (i, i, i, L["title"].rstrip(".")))
@@ -7574,7 +7815,7 @@ def check_site():
     t36 = T["contrast"] = {"tokens": 0, "pairs": 0, "themes": 0, "floor": 4.5,
                            "worst": None, "worst_at": "", "under": 0, "mirrored": 0,
                            "lamps_declared": 0, "lamps_parsed": 0, "lamps_measured": 0,
-                           "lamp_uses": 0}
+                           "lamp_uses": 0, "beacon_states": 0, "beacon_pairs": 0}
     TEXT36 = ("ink", "ink-2", "ink-3", "accent", "accent-2", "link", "cobalt", "tool", "ref")
     SURF36 = ("paper", "panel", "panel-2")
     LAMPS36 = {"--lamp-cool", "--lamp-warm"}
@@ -7710,6 +7951,55 @@ def check_site():
                 problems.append(_p("36", "site.css: the two dark palettes disagree on %s, %s where the browser "
                                          "asks for dark and %s where the button sets it"
                                          % (k36, a36.get(k36, "not defined"), b36.get(k36, "not defined"))))
+    # The beacons over the home sphere are links laid on the instrument's cool
+    # light and on the canvas's corona, which no stylesheet declares and this
+    # check cannot composite. So every label stands on an opaque ground of its
+    # own: each rule that styles a beacon (.bcn as a class, at the top level)
+    # may set its ink only from the measured text tokens, its ground only from
+    # the measured surfaces and its border only from those or the edge, and
+    # every state is measured below on its own ground and, as if that ground
+    # let the light through, on the paper under --lamp-cool.
+    bcn_rules36 = []
+    for sel36, body36 in re.findall(r"(?m)^([^{}@\s][^{}]*)\{([^{}]*)\}", css36):
+        if not re.search(r"\.bcn(?![-\w])", sel36):
+            continue
+        decl36 = {k.strip(): v.strip() for k, v in re.findall(r"([a-z-]+)\s*:\s*([^;]+)", body36)}
+        bcn_rules36.append((sel36.strip(), decl36))
+    bcn_states36 = []
+    if LENSES:
+        base36 = next((d for s, d in bcn_rules36 if s == ".bcn"), None)
+        if base36 is None or not all(k in base36 for k in ("color", "background", "border")):
+            _fail36("the beacons over the home sphere declare no ink, ground and border of their own on .bcn")
+        else:
+            def _var36(value, allowed):
+                m = re.fullmatch(r"var\(--([a-z0-9-]+)\)", value)
+                return m.group(1) if m and m.group(1) in allowed else None
+
+            def _border36(value):
+                m = re.fullmatch(r"(?:1px\s+(?:solid|dashed)\s+)?var\(--([a-z0-9-]+)\)", value)
+                return m.group(1) if m and m.group(1) in TEXT36 + ("edge",) else None
+            for sel36, d36 in bcn_rules36:
+                state36 = {}
+                for prop36, kinds36 in (("color", TEXT36), ("background", SURF36)):
+                    if prop36 in d36:
+                        state36[prop36] = _var36(d36[prop36], kinds36)
+                        if state36[prop36] is None:
+                            _fail36("%s sets the beacon's %s to %s, which is not a %s this check measures"
+                                    % (sel36, "ink" if prop36 == "color" else "ground", d36[prop36],
+                                       "text token" if prop36 == "color" else "surface"))
+                for prop36 in ("border", "border-color"):
+                    if prop36 in d36:
+                        state36["border"] = _border36(d36[prop36])
+                        if state36["border"] is None:
+                            _fail36("%s sets the beacon's border to %s, which is not a measured token"
+                                    % (sel36, d36[prop36]))
+                for prop36 in ("opacity", "filter", "mix-blend-mode", "background-color", "background-image"):
+                    if prop36 in d36:
+                        _fail36("%s sets %s on a beacon, which changes what this check measures" % (sel36, prop36))
+                if any(v is None for v in state36.values()):
+                    continue
+                if sel36 == ".bcn" or state36:
+                    bcn_states36.append((sel36, state36))
     measured_themes36 = set()
     for tname, match36 in scopes36.items():
         if tname != "Print" and match36:
@@ -7755,6 +8045,25 @@ def check_site():
                     problems.append(_p("36", "site.css: the border of a control is %.2f:1 on the %s in %s, "
                                              "under the 3:1 that tells a reader the control is there"
                                              % (c, sname, tname)))
+            base_state36 = next((st for sel, st in bcn_states36 if sel == ".bcn"), {})
+            lamp_ground36 = next((g for g in grounds if g[0] == "paper under --lamp-cool"), None)
+            for sel36, st36 in bcn_states36:
+                state36 = dict(base_state36, **st36)
+                if not all(k in state36 for k in ("color", "background", "border")):
+                    continue
+                t36["beacon_states"] += 1
+                own36 = next((g for g in grounds if g[0] == state36["background"]), None)
+                for gname36, low36, high36 in [g for g in (own36, lamp_ground36) if g]:
+                    t36["pairs"] += 2
+                    t36["beacon_pairs"] += 2
+                    c = _cr36(_rgb36(toks[state36["color"]]), low36, high36)
+                    if c < 4.5:
+                        _fail36("the beacon %s in %s, %s on %s, is %.2f:1, under 4.5:1"
+                                % (sel36, tname, state36["color"], gname36, c))
+                    c = _cr36(_rgb36(toks[state36["border"]]), low36, high36)
+                    if c < EDGE36:
+                        _fail36("the beacon %s in %s has a %s border on %s at %.2f:1, under 3:1"
+                                % (sel36, tname, state36["border"], gname36, c))
             measured_themes36.add(tname)
     # none paints no pixels in print. All inherited theme grounds above were
     # measured without light as well, covering either reader-selected palette.
@@ -8156,7 +8465,7 @@ def check_site():
     terms40 = {"ind": "Origin / independent", "per": "Origin / personal", "cou": "Origin / coursework",
                "too": "Tool marks", "shr": "Shared headings", "vis": "Reading record", "lnk": "Citation chords",
                "dsc": "Document discs", "zon": "Origin zones", "aut": "Author datum", "cor": "Recorded origin light",
-               "lns": "Lens", "lgt": "The light"}
+               "lns": "Lens", "lgt": "The light", "bcn": "Beacons"}
     common40 = re.search(r"/\* dossier-type:start \*/(.*?)/\* dossier-type:end \*/", css34, re.S)
     scoped40 = []
     if common40:
@@ -9408,6 +9717,223 @@ def check_site():
                 if am.group(1).strip() not in ("[]", "{}"):
                     fail50("atlas.js: a document's lk is assigned (%s) rather than harvested" % am.group(1).strip()[:40])
 
+    # 52. the first screens of the core five. Their drawings are read back off
+    # the pages against the records they stand for: the Work profile against
+    # content/pieces.json and the measured counts, the Atlas labels' strokes
+    # against their place in the sequence, the view from the north pole on
+    # About against the placement, and the register that opens Notes against
+    # the register's own summary and the falsifications on record.
+    # And the beacons over the home sphere link what the lens says they do.
+    # Read off index.html as written: for every role in content/pieces.json,
+    # its set of beacons carries exactly the role's first pieces, in the
+    # role's own order, each numbered by its position and named for the piece
+    # it opens; the caption above the sphere's key counts the role's pieces;
+    # the layer stands outside the canvas's box, which is hidden from
+    # assistive technology, so the links can be reached; and no set or
+    # caption stands for a role the content does not declare. With no roles
+    # there is no layer and no caption.
+    t52 = T["core"] = {"roles": 0, "links": 0, "captions": 0, "wrong": 0}
+    look("52", "index.html")
+
+    def fail52(message):
+        t52["wrong"] += 1
+        problems.append(_p("52", "index.html: " + message))
+
+    ip52 = os.path.join(OUT, "index.html")
+    it52 = open(ip52, encoding="utf-8").read() if os.path.exists(ip52) else ""
+    sets52 = {m.group(1): m.group(2) for m in
+              re.finditer(r'<div class="bcn-set" data-lens="([^"]*)" hidden>(.*?)</div>', it52, re.S)}
+    caps52 = {m.group(1): m.group(2) for m in
+              re.finditer(r'<p class="lens-cap" data-lens="([^"]*)" hidden>(.*?)</p>', it52, re.S)}
+    n_sets52 = len(re.findall(r'class="bcn-set"', it52))
+    n_caps52 = len(re.findall(r'class="lens-cap"', it52))
+    host52 = re.search(r'<div class="tease-globe hero-globe" id="atlasmini"[^>]*>(.*?)</div>', it52, re.S)
+    if host52 and "bcn" in host52.group(1):
+        fail52("the beacons stand inside the sphere's box, which is hidden from assistive technology")
+    if LENSES and 'id="atlasmini-bcn"' not in it52:
+        fail52("the lens declares roles and the sphere carries no beacon layer")
+    if not LENSES and ('id="atlasmini-bcn"' in it52 or n_caps52):
+        fail52("no role is declared and the sphere still carries beacons or a lens caption")
+    if n_sets52 != len(sets52) or n_caps52 != len(caps52):
+        fail52("a beacon set or a lens caption is written in a form this check cannot read")
+    want_ids52 = {r["id"] for r in LENSES}
+    for rid in sorted(set(sets52) - want_ids52):
+        fail52(f"carries beacons for {rid!r}, which is not a declared role")
+    for rid in sorted(set(caps52) - want_ids52):
+        fail52(f"carries a lens caption for {rid!r}, which is not a declared role")
+    for r in LENSES:
+        t52["roles"] += 1
+        ps52 = lens_pieces(r)
+        want52 = ps52[:LENS_FLAGSHIPS]
+        body52 = sets52.get(r["id"])
+        if body52 is None:
+            fail52(f"the {r['id']} role has no beacons over the sphere")
+        else:
+            links52 = re.findall(r'<a class="bcn" href="([^"]*)" aria-label="([^"]*)">([^<]*)</a>', body52)
+            if len(re.findall(r"<a\b", body52)) != len(links52):
+                fail52(f"a {r['id']} beacon is written in a form this check cannot read")
+            t52["links"] += len(links52)
+            got52 = [html.unescape(h) for h, _, _ in links52]
+            if got52 != [p["url"] for p in want52]:
+                fail52(f"the {r['id']} beacons link {', '.join(got52) or 'nothing'}, and the role's first "
+                       f"pieces are {', '.join(p['url'] for p in want52)}")
+            for k52, ((_, label52, text52), p52) in enumerate(zip(links52, want52), 1):
+                label52 = html.unescape(label52)
+                if text52 != f"{k52:02d}":
+                    fail52(f"the {r['id']} beacon for {p52['url']} prints {text52!r} for its position")
+                if not label52.startswith(text52 + ",") or not label52.endswith(": " + p52["t"]):
+                    fail52(f"the {r['id']} beacon for {p52['url']} is not named for its number and the piece it opens")
+        cap52 = caps52.get(r["id"])
+        if cap52 is None:
+            fail52(f"the {r['id']} role has no caption above the sphere's key")
+        else:
+            t52["captions"] += 1
+            m52 = re.match(r"Lit: the (\d+) pieces for ", html.unescape(cap52))
+            if not m52 or int(m52.group(1)) != len(ps52):
+                fail52(f"the {r['id']} caption counts {m52.group(1) if m52 else 'nothing'}, and the role "
+                       f"names {len(ps52)} pieces")
+
+    # The first screens. Each drawing is recomputed here from the records,
+    # without the functions that drew it, and read back off the page.
+    for k52 in ("marks", "origins", "plates", "north", "registers"):
+        t52.setdefault(k52, 0)
+
+    def page52(f):
+        look("52", f)
+        p = os.path.join(OUT, f)
+        return open(p, encoding="utf-8").read() if os.path.exists(p) else ""
+
+    # Work: one mark per piece, origin by origin in shelf order, each bar its
+    # measured words over the corpus's longest piece, at a common height.
+    lib52 = page52("library.html")
+    prof52 = re.search(r'<figure class="oprof" id="profile">(.*?)</figure>', lib52, re.S)
+    top52 = max((p["words"] for p in P), default=0) or 1
+    want_rows52 = [(s, [p for p in P if p["surface"] == s]) for s in ("independent", "course", "personal")]
+    want_rows52 = [(s, ps) for s, ps in want_rows52 if ps]
+    rows52 = re.findall(r'<div class="op-row op-(\w+)">(.*?)</div>', prof52.group(1), re.S) if prof52 else []
+
+    def failp52(msg):
+        t52["wrong"] += 1
+        problems.append(_p("52", "library.html: the profile " + msg))
+    if not prof52:
+        failp52("is missing from the page")
+    if [s for s, _ in rows52] != [s for s, _ in want_rows52]:
+        failp52("draws the origins %s, and the content has %s" % (
+            ", ".join(s for s, _ in rows52) or "none", ", ".join(s for s, _ in want_rows52)))
+    for (s52, body52), (_, ps52) in zip(rows52, want_rows52):
+        t52["origins"] += 1
+        g52 = re.findall(r'<g data-slug="([^"]*)" data-w="(\d+)"><title>[^<]*</title>'
+                         r'<rect class="op-tick" x="([\d.]+)"[^>]*/><rect class="op-bar" x="([\d.]+)" y="([\d.]+)" '
+                         r'width="[\d.]+" height="([\d.]+)"/></g>', body52)
+        if len(re.findall(r"<g\b", body52)) != len(g52):
+            failp52("draws a %s mark in a form this check cannot read" % s52)
+        t52["marks"] += len(g52)
+        got52 = [html.unescape(x[0]) for x in g52]
+        if got52 != [p["slug"] for p in ps52]:
+            failp52("draws %d %s marks, and the shelf holds %d pieces in another order or number"
+                    % (len(got52), s52, len(ps52)) if len(got52) != len(ps52)
+                    else "orders the %s marks differently from the shelf" % s52)
+        for k, (g, p) in enumerate(zip(g52, ps52)):
+            slug52, w52, xt52, xb52, y52, h52 = g
+            want_h = 40 * p["words"] / top52
+            if int(w52) != p["words"]:
+                failp52("carries %s words for %s, and it measures %d" % (w52, p["slug"], p["words"]))
+            if abs(float(h52) - want_h) > 0.011 or abs(float(y52) + float(h52) - 40) > 0.011:
+                failp52("draws %s at %s of the full height, and its words put it at %.2f" % (p["slug"], h52, want_h))
+            if float(xt52) != k * 10 or float(xb52) != k * 10:
+                failp52("sets %s out of its place in shelf order" % p["slug"])
+        c52 = re.search(r'<span class="op-c">(\d+)</span>', body52)
+        if not c52 or int(c52.group(1)) != len(ps52):
+            failp52("counts %s for %s, and the shelf holds %d" % (c52.group(1) if c52 else "nothing", s52, len(ps52)))
+
+    # Atlas: each label's strokes, one per label, filled up to its own place.
+    at52 = page52("atlas.html")
+    plates52 = re.findall(r'<article class="plate" id="label-(\d+)" data-stage="(\w+)"[^>]*>\s*'
+                          r'<p class="plate-n"><b>(\d+)</b> <span>/ (\d+)</span>'
+                          r'(?:<span class="plate-prog" aria-hidden="true">(.*?)</span>)?</p>', at52)
+    if len(plates52) != len(re.findall(r'<article class="plate"', at52)) or not plates52:
+        t52["wrong"] += 1
+        problems.append(_p("52", "atlas.html: a label's place in the sequence is written in a form this check cannot read"))
+    for lid52, _, b52, of52, prog52 in plates52:
+        t52["plates"] += 1
+        marks52 = re.findall(r'<i( class="on")?></i>', prog52 or "")
+        on52 = [bool(m) for m in marks52]
+        want52 = [k <= int(lid52) for k in range(1, len(plates52) + 1)]
+        if int(b52) != int(lid52) or int(of52) != len(plates52) or on52 != want52:
+            t52["wrong"] += 1
+            problems.append(_p("52", "atlas.html: label %s shows its place as %s of %s with %d of %d strokes filled, "
+                                     "and it is %s of %d" % (lid52, b52, of52, sum(on52), len(on52), lid52, len(plates52))))
+
+    # About: every section north of the equator at the published precision,
+    # drawn at its other two coordinates; the author's anchor at the pole;
+    # the link to the label that looks north.
+    ab52 = page52("about.html")
+    code52 = {"independent": "i", "personal": "p", "course": "c", "author": "a"}
+    kind52 = {r["s"]: ("t" if r["k"] == "Tool" else code52[r["surface"]]) for r in ATLAS["regions"]}
+    want_n52 = {}
+    for q in ATLAS["points"]:
+        x, y, z = (round(v, 2) for v in q["p"][:3])
+        if y >= 0:
+            key52 = (kind52[q["s"]], round(x * 100, 1), round(z * 100, 1))
+            want_n52[key52] = want_n52.get(key52, 0) + 1
+    got_n52 = {}
+    for k52, d52 in re.findall(r'<path class="pv-(\w)" d="([^"]*)"/>', ab52):
+        for x, z in re.findall(r"M(-?[\d.]+) (-?[\d.]+)h0", d52):
+            got_n52[(k52, float(x), float(z))] = got_n52.get((k52, float(x), float(z)), 0) + 1
+    for cx52, cy52 in re.findall(r'<circle class="pv-a" cx="(-?[\d.]+)" cy="(-?[\d.]+)"', ab52):
+        got_n52[("a", float(cx52), float(cy52))] = got_n52.get(("a", float(cx52), float(cy52)), 0) + 1
+    t52["north"] = sum(got_n52.values())
+    if got_n52 != want_n52:
+        miss52 = sum(max(0, v - got_n52.get(k, 0)) for k, v in want_n52.items())
+        extra52 = sum(max(0, v - want_n52.get(k, 0)) for k, v in got_n52.items())
+        t52["wrong"] += 1
+        problems.append(_p("52", "about.html: the view from the north pole draws %d positions the Atlas does not hold "
+                                 "there and leaves out %d it does" % (extra52, miss52)))
+    if not any(k[0] == "a" and abs(k[1]) <= 2 and abs(k[2]) <= 2 for k in got_n52):
+        t52["wrong"] += 1
+        problems.append(_p("52", "about.html: the view from the north pole does not put Alex's anchor at the pole"))
+    nl52 = re.search(r'<a class="polar-a" href="atlas\.html#label-(\d+)"', ab52)
+    stage52 = dict((a, b) for a, b, _, _, _ in plates52)
+    if not nl52 or stage52.get(nl52.group(1)) != "north":
+        t52["wrong"] += 1
+        problems.append(_p("52", "about.html: the northern view links %s, which is not the Atlas label that looks north"
+                                 % ("label " + nl52.group(1) if nl52 else "nothing")))
+
+    # Notes: the register's results over their denominators, one stroke each.
+    co52 = page52("colophon.html")
+    reg52 = re.search(r'<aside class="register-top"[^>]*>(.*?)</aside>', co52, re.S)
+    rrows52 = re.findall(r'<p class="rg-n">([^<]*)</p>\s*<p class="rg-v"><b>(\d+)</b> <span>/ (\d+)</span></p>\s*'
+                         r'<a class="rg-a" href="([^"]*)">.*?</a>\s*<span class="rg-s" aria-hidden="true">(.*?)</span>',
+                         reg52.group(1) if reg52 else "", re.S)
+    neg52 = claims.negatives_state(OUT)
+    want_r52 = []
+    sent52 = re.search(r"This build: (\d+) claims, (\d+) held", co52)
+    if sent52:
+        want_r52.append(("Claims", int(sent52.group(2)), int(sent52.group(1)), "controls.html#register"))
+    for name52, cases52 in (("Build cases", [c for cs in neg52["build"].values() for c in cs]),
+                            ("Browser cases", [c for cs in neg52["runtime"].values() for c in cs])):
+        want_r52.append((name52, sum(1 for c in cases52 if c.get("current") and c.get("caught")), len(cases52),
+                         "controls.html#falsifications"))
+
+    def failr52(msg):
+        t52["wrong"] += 1
+        problems.append(_p("52", "colophon.html: the register " + msg))
+    if not reg52:
+        failr52("is missing from the opening screen")
+    if [r[0] for r in rrows52] != [w[0] for w in want_r52]:
+        failr52("prints the rows %s, and the records give %s" % (", ".join(r[0] for r in rrows52) or "none",
+                                                                ", ".join(w[0] for w in want_r52)))
+    for (n52, g52, o52, h52, st52), (wn52, wg52, wo52, wh52) in zip(rrows52, want_r52):
+        t52["registers"] += 1
+        filled52 = len(re.findall(r"<i></i>", st52)); open52 = len(re.findall(r'<i class="o"></i>', st52))
+        if (int(g52), int(o52)) != (wg52, wo52):
+            failr52("prints %s at %s of %s, and the records give %d of %d" % (n52, g52, o52, wg52, wo52))
+        if (filled52, open52) != (wg52, wo52 - wg52):
+            failr52("draws %s with %d filled and %d open strokes, and the records give %d and %d"
+                    % (n52, filled52, open52, wg52, wo52 - wg52))
+        if h52 != wh52:
+            failr52("links %s to %s, not to %s" % (n52, h52, wh52))
+
     # 33. the editor. admin.html is hand-maintained and the build never
     # writes it. Held here: the file is byte-identical to the bytes this run
     # started from; it is a whole document (the doctype at one end, </html> at
@@ -9770,6 +10296,9 @@ def _known_numbers():
         add([r["claimed"], r["read"]])
     # the lifted figures, and the tools the drawing reaches
     add([len(STRIP), len(LIFTS)])
+    # the lens: each role's piece count in its caption, and the beacons'
+    # numbers, which run from the first flagship to the last
+    add([len(lens_pieces(r)) for r in LENSES]); add(list(range(1, LENS_FLAGSHIPS + 1)))
     add([len(x) for x in tools_drawn()])
     add(LEDGER.get("summary") or {})
     add(built_from_counts([p for p in P if p["surface"] == "course"]))
