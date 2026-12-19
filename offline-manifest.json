@@ -1,6 +1,6 @@
 {
- "version": "c594101bdca4",
- "bytes": 24201732,
+ "version": "f86f527dc537",
+ "bytes": 24214675,
  "files": [
   "Alex-Rajcoomar-Resume.pdf",
   "InterVariable-sub.woff2",
@@ -261,8 +261,8 @@
   "canadian-dcf-cca.html": "1109bb4fd66e",
   "case-method.css": "9bc2c3a6e5e4",
   "chip-ledger.html": "d4508e138768",
-  "colophon.html": "6a34a799d375",
-  "controls.html": "78dae095a25f",
+  "colophon.html": "03077c6f15ff",
+  "controls.html": "baa50a17e27d",
   "coursework.html": "8ab8b24338a9",
   "crucible-cockpit.html": "361b67d59d2e",
   "crucible-run-0-transcript.html": "047ec0844d6e",
@@ -387,7 +387,7 @@
   "predictive-history.html": "d841b4182b7b",
   "price-of-divergence.html": "d4c78bb386eb",
   "research.html": "b181add3dbc1",
-  "resume.html": "2a24bafe227d",
+  "resume.html": "d4fe5caac64d",
   "revenue-recognition.html": "31aa94c78152",
   "selected.html": "f883b0b02529",
   "site-192.png": "dbad8f0bc626",
@@ -410,7 +410,7 @@
   "uw-logo.png": "01106f63bc53",
   "whose-losses-count.html": "b214369262c5",
   "would-you-pass.html": "62c744a45457",
-  "would-you-sign.html": "a4558e35abf3",
+  "would-you-sign.html": "65cf9da6a282",
   "zakaria-putin-audited.html": "64ddb02067aa"
  }
 }

@@ -553,6 +553,38 @@ CASES = [
       lambda t: _json(t, "content/pieces.json", _set_evidence("slug", "not-a-listed-piece"))),
     C("47", "lens-evidence-anchor", "a role's evidence points at an anchor its piece does not carry",
       lambda t: _json(t, "content/pieces.json", _set_evidence("anchor", "no-such-passage"))),
+]
+
+
+def _redraw(tree, old, new, regex=False):
+    # Rebuild the region so check 47 agrees with the broken renderer.
+    edit = _regex if regex else _edit
+    edit(tree, "build/sign_case.py", old, new)
+    subprocess.run([sys.executable, os.path.join(tree, "build", "sign_case.py")],
+                   cwd=tree, check=True, capture_output=True)
+
+
+CASES += [
+    C("58", "tieout-slip-scale", "one envelope bar is drawn at half the shared scale",
+      lambda t: _redraw(t, "{r['cents'] * scale:.2f}",
+                      "{r['cents'] * scale * (0.5 if kind == 'env' and i == 0 else 1):.2f}"), expect="bar geometry"),
+    C("58", "tieout-missing-connector", "one of the duplicated slip's connectors is omitted",
+      lambda t: _redraw(t, 'if _slipname(e) == _slipname(k):',
+                        'if _slipname(e) == _slipname(k) and k not in f["key"][:j]:'), expect="connectors"),
+    C("58", "tieout-extra-connector", "the unkeyed slip is given a connector to a return row",
+      lambda t: _redraw(t, 'if _slipname(e) == _slipname(k):',
+                        'if _slipname(e) == _slipname(k) or (_slipname(e) == _slipname(s) and j == 0):'),
+      expect="connectors"),
+    C("58", "tieout-typed-amount", "a slip label is replaced with an amount the facts do not produce",
+      lambda t: _redraw(t, "{money(r['cents'])}</text>", "$999.00</text>"), expect="SVG numbers"),
+    C("58", "tieout-total-difference", "the total income line is drawn with a nonzero difference",
+      lambda t: _redraw(t, "abs(x['diff']) * scale",
+                      "(abs(x['diff']) if i < len(line_data) - 1 else f['gap']) * scale"), expect="line difference"),
+    C("58", "tieout-before-mark", "the figure is placed outside the tests template before a mark",
+      lambda t: _redraw(t, '<template id="tests">{_figure(f)}',
+                      '{_figure(f)}<template id="tests">'), expect="figure placement"),
+    C("58", "tieout-desc-dropped", "the figure loses its accessible description",
+      lambda t: _redraw(t, r'    <desc id="tie-desc">.*?</desc>\n', '', regex=True), expect="accessible name"),
     C("48", "site-card-drawn-before-the-term-moved", "the co-op term moves and the site card still shows the term it was drawn with",
       lambda t: _json(t, "content/pieces.json", lambda d: d["site"].update({"coop_term": "May to August 2027"})),
       expect="og-card.png"),

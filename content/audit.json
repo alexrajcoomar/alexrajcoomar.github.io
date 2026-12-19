@@ -2,9 +2,9 @@
  "note": "Written by build/audit.js: what a headless browser measured on each page, with the fingerprint of the inputs it measured. The register on the controls page prints these results; a page whose inputs moved since is not yet measured for that build. meta.runs is appended by build/claims.py --record-run on every publish.",
  "meta": {
   "tool": "build/audit.js",
-  "browser": "Chromium 159.0.8154.108",
+  "browser": "Chromium 156.0.8078.79",
   "date": "2026-12-19",
-  "commit": "b492896",
+  "commit": "ba765e1",
   "runs": [
    {
     "commit": "b6a3785",
@@ -1171,7 +1171,7 @@
      "matched": true
     }
    },
-   "inputs": "1a6bbb55ee7f",
+   "inputs": "d00706f0d554",
    "measured": "2026-12-19"
   },
   "controls.html": {
@@ -2667,8 +2667,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "a4558e35abf3",
-   "measured": "2026-12-18"
+   "inputs": "65cf9da6a282",
+   "measured": "2026-12-19"
   },
   "zakaria-putin-audited.html": {
    "ext": {
