@@ -35,7 +35,7 @@
     ],
     "caught": true,
     "line": "check 41: canadian-dcf-cca.html: a filed input has lost its provenance record",
-    "seconds": 70.0
+    "seconds": 70
    },
    {
     "id": "41-lineage-wrong-value",
@@ -72,7 +72,7 @@
     ],
     "caught": true,
     "line": "check 41: canadian-dcf-cca.html: the lineage omits a required visible, measured mark style",
-    "seconds": 72.0
+    "seconds": 72
    },
    {
     "id": "40-dossier-invented-citation",
@@ -309,7 +309,7 @@
     ],
     "caught": true,
     "line": "check 11: injected chrome: #123456 is not a colour site.css knows; the chrome palette in build_site.py has drifted from the stylesheet",
-    "seconds": 96.0
+    "seconds": 96
    },
    {
     "id": "11a-stray-mark",
@@ -323,7 +323,7 @@
     ],
     "caught": true,
     "line": "check 11a: atlas.html: 1862 marks and 1862 links read back, 1787 points placed",
-    "seconds": 94.0
+    "seconds": 94
    },
    {
     "id": "11a2-weight-inflated",
@@ -505,7 +505,7 @@
     ],
     "caught": true,
     "line": "check 23: positive-vs-normative.html: carries 1 em dash(es) in its prose",
-    "seconds": 92.0
+    "seconds": 92
    },
    {
     "id": "23-dash-in-script-text",
@@ -601,7 +601,7 @@
     ],
     "caught": true,
     "line": "check 28: atlas.html: a mark of five-shall-paragraphs lies 0.32 rad from its centre, outside its disc of 0.31",
-    "seconds": 95.0
+    "seconds": 95
    },
    {
     "id": "28-discs-left-overlapping",
@@ -916,7 +916,7 @@
     ],
     "caught": true,
     "line": "check 36: site.css: ink-3 on panel in Obsidian (system) is 4.19:1, under the 4.5:1 a reader needs to read it",
-    "seconds": 92.0
+    "seconds": 92
    },
    {
     "id": "36-light-strong-enough-to-matter",
@@ -1242,7 +1242,7 @@
     ],
     "caught": true,
     "line": "check 39: content/capabilities.json: reporting names a-piece-nobody-wrote, which is not a listed piece",
-    "seconds": 88.0
+    "seconds": 88
    },
    {
     "id": "39-capability-total-that-is-not-the-sum",
@@ -1266,7 +1266,7 @@
     ],
     "caught": true,
     "line": "check 43: afm241-cheat-sheet.html: no link to resume.html",
-    "seconds": 90.0
+    "seconds": 90
    },
    {
     "id": "42-thumb-head-without-a-tab",
@@ -1338,7 +1338,7 @@
     ],
     "caught": true,
     "line": "check 44: selected.html: carries hire briefs for all, audit, tax, fpa, data, and the lenses are all, audit, tax, fpa, data, consulting",
-    "seconds": 87.0
+    "seconds": 87
    },
    {
     "id": "44-hire-brief-role-shown-without-script",
@@ -1447,7 +1447,7 @@
     ],
     "caught": true,
     "line": "check 54: resume.html: page omits January to April 2026",
-    "seconds": 84.0
+    "seconds": 84
    },
    {
     "id": "45-site-moved-without-redraw",
@@ -1864,7 +1864,7 @@
     ],
     "caught": true,
     "line": "check 49: would-you-pass.html: journal_case: the sample should find the one entry in the wrong account; with this seed it does not",
-    "seconds": 85.0
+    "seconds": 85
    },
    {
     "id": "55-crucible-card-verdict-flipped",
@@ -1914,8 +1914,8 @@
   "meta": {
    "tool": "build/audit.js --falsify",
    "date": "2026-12-19",
-   "commit": "0fa1956",
-   "code": "f2d2f2681183"
+   "commit": "2258f99",
+   "code": "37fe30d46628"
   },
   "cases": [
    {
@@ -2049,7 +2049,7 @@
       "pulseEnded": true,
       "repeated": false,
       "switched": true,
-      "framesAfterSwitch": 60,
+      "framesAfterSwitch": 61,
       "focusRing": true
      }
     }
@@ -2187,7 +2187,7 @@
      "inspect": {
       "layers": 2,
       "rest": 0,
-      "hover": 0.666631,
+      "hover": 0.666714,
       "focus": 1,
       "ms": 900,
       "moved": 0,
@@ -2246,7 +2246,7 @@
        "positions": 9,
        "matched": 9,
        "landed": 8,
-       "covered": 13,
+       "covered": 12,
        "framesAfter": 0
       },
       "reduced": {
