@@ -8544,10 +8544,10 @@ def check_site():
             problems.append(_p("42", "%s: carries %d tabs for %d section heads; a tab stands for nothing"
                                      % (f, len(tabs42), len(heads42))))
 
-    look("46", "resume.html")
+    look("54", "resume.html")
     pdf_error = check_resume_pdf()
     if pdf_error:
-        problems.append(_p("46", "resume.html: " + pdf_error))
+        problems.append(_p("54", "resume.html: " + pdf_error))
 
     # 44. the hire brief and the matrix key on selected.html, read back off
     # the page as written. One brief per lens and one for Everything, the

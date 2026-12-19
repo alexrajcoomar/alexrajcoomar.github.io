@@ -789,7 +789,7 @@ def build(ctx):
                  "and the order it gives the cards are readings, declared in content/pieces.json.")
 
     checked("The downloadable resume is built from the current entries and print layout.",
-            ["46"],
+            ["54"],
             "The PDF and page give the recorded name, contact details, co-op term, employer, dates and degree.",
             ["resume.html"],
             note="The build checks the print inputs against their digest in the file and reads the text back from the PDF.")
