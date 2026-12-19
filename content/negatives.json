@@ -104,7 +104,7 @@
     ],
     "caught": true,
     "line": "check 40: afm241-cheat-sheet.html: afm241-cheat-sheet exceeds the dossier's flat, recorded field budget",
-    "seconds": 54.0
+    "seconds": 54
    },
    {
     "id": "40-dossier-faded-ink",
@@ -255,7 +255,7 @@
     ],
     "caught": true,
     "line": "check 9: content/pieces.json: dollarama-desk points at not-there.html, which does not exist",
-    "seconds": 54.0
+    "seconds": 54
    },
    {
     "id": "9-lens-evidence-not-its-piece",
@@ -487,7 +487,7 @@
     ],
     "caught": true,
     "line": "check 23: positive-vs-normative.html: carries 1 em dash(es) in its prose",
-    "seconds": 55.0
+    "seconds": 55
    },
    {
     "id": "23-dash-entity-in-piece",
@@ -511,7 +511,7 @@
     ],
     "caught": true,
     "line": "check 23: positive-vs-normative.html: em dash in 1 script text segment(s)",
-    "seconds": 55.0
+    "seconds": 55
    },
    {
     "id": "24-idempotence-step-gone",
@@ -547,7 +547,7 @@
     ],
     "caught": true,
     "line": "check 25: 404.html: spells color the American way",
-    "seconds": 54.0
+    "seconds": 54
    },
    {
     "id": "26-number-without-record",
@@ -802,7 +802,7 @@
     ],
     "caught": true,
     "line": "check 34: content/marks/02_forensic_audit_delta.svg: missing, so the controls mark cannot be drawn",
-    "seconds": 55.0
+    "seconds": 55
    },
    {
     "id": "34-inspection-unscaled",
@@ -1031,7 +1031,7 @@
     ],
     "caught": true,
     "line": "check 38: selected.html: prints '01 A hypothesis' at #s-01-the-hypothesis of canadian-dcf-cca.html, and the invariance record holds no such heading there",
-    "seconds": 56.0
+    "seconds": 56
    },
    {
     "id": "38-document-that-is-not-linked",
@@ -1320,7 +1320,7 @@
     ],
     "caught": true,
     "line": "check 44: selected.html: carries hire briefs for all, audit, tax, fpa, data, and the lenses are all, audit, tax, fpa, data, consulting",
-    "seconds": 56.0
+    "seconds": 56
    },
    {
     "id": "44-hire-brief-role-shown-without-script",
@@ -1513,9 +1513,9 @@
  "runtime": {
   "meta": {
    "tool": "build/audit.js --falsify",
-   "date": "2026-12-18",
-   "commit": "7227a7d",
-   "code": "3a3e52eff7f0"
+   "date": "2026-12-19",
+   "commit": "0ce76ce",
+   "code": "f57ff7466517"
   },
   "cases": [
    {
@@ -1605,17 +1605,17 @@
        "rows": 7,
        "aimed": 7,
        "faced": 7,
-       "framesSettle": 2016,
-       "framesAfter": 2880,
-       "framesAtTop": 720
+       "framesSettle": 2058,
+       "framesAfter": 2940,
+       "framesAtTop": 780
       },
       "phone": {
        "rows": 7,
        "aimed": 7,
        "faced": 7,
-       "framesSettle": 15540,
-       "framesAfter": 22308,
-       "framesAtTop": 3420
+       "framesSettle": 13818,
+       "framesAfter": 19740,
+       "framesAtTop": 3060
       }
      }
     }
@@ -1787,7 +1787,7 @@
      "inspect": {
       "layers": 2,
       "rest": 0,
-      "hover": 0.666571,
+      "hover": 0.666541,
       "focus": 1,
       "ms": 900,
       "moved": 0,
@@ -1846,7 +1846,7 @@
        "positions": 9,
        "matched": 9,
        "landed": 8,
-       "covered": 39,
+       "covered": 36,
        "framesAfter": 0
       },
       "reduced": {
@@ -1938,7 +1938,7 @@
       "tokenInSession": false,
       "tokenInLocal": false,
       "rows": 0,
-      "pieces": 69,
+      "pieces": 72,
       "searched": 0,
       "searchExpected": 26,
       "editorOpened": false,
@@ -1947,7 +1947,7 @@
       "forgotten": true,
       "guardHeld": false,
       "files": 0,
-      "filesExpected": 136,
+      "filesExpected": 141,
       "siteFields": 0,
       "scrollWidth": 320,
       "overflow": false
@@ -1975,8 +1975,8 @@
       "cfgSaved": true,
       "tokenInSession": true,
       "tokenInLocal": false,
-      "rows": 69,
-      "pieces": 69,
+      "rows": 72,
+      "pieces": 72,
       "searched": 26,
       "searchExpected": 26,
       "editorOpened": true,
@@ -1984,8 +1984,8 @@
       "promptShown": true,
       "forgotten": true,
       "guardHeld": true,
-      "files": 136,
-      "filesExpected": 136,
+      "files": 141,
+      "filesExpected": 141,
       "siteFields": 13,
       "scrollWidth": 320,
       "overflow": false
@@ -2013,8 +2013,8 @@
       "cfgSaved": true,
       "tokenInSession": true,
       "tokenInLocal": true,
-      "rows": 69,
-      "pieces": 69,
+      "rows": 72,
+      "pieces": 72,
       "searched": 26,
       "searchExpected": 26,
       "editorOpened": true,
@@ -2022,11 +2022,11 @@
       "promptShown": true,
       "forgotten": true,
       "guardHeld": true,
-      "files": 136,
-      "filesExpected": 136,
+      "files": 141,
+      "filesExpected": 141,
       "siteFields": 13,
-      "scrollWidth": 320,
-      "overflow": false
+      "scrollWidth": 325,
+      "overflow": true
      }
     }
    },
@@ -2035,8 +2035,8 @@
     "page": "sw.js",
     "what": "the new worker neither carries the saved copy across nor syncs it, so a publish empties it",
     "rec": {
-     "before": 192,
-     "of": 192,
+     "before": 195,
+     "of": 195,
      "after": 0,
      "refreshed": false,
      "editor": {
@@ -2050,9 +2050,9 @@
     "page": "sw.js",
     "what": "the worker stores the editor like any other page, so a visit leaves it in the cache",
     "rec": {
-     "before": 192,
-     "of": 192,
-     "after": 192,
+     "before": 195,
+     "of": 195,
+     "after": 195,
      "refreshed": true,
      "editor": {
       "stored": true,
