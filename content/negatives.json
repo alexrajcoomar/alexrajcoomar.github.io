@@ -46,7 +46,7 @@
     ],
     "caught": true,
     "line": "check 41: canadian-dcf-cca.html: drawn value or source path disagrees with the recorded difference",
-    "seconds": 61.0
+    "seconds": 61
    },
    {
     "id": "41-lineage-unrecorded-edge",
@@ -58,7 +58,7 @@
     ],
     "caught": true,
     "line": "check 41: canadian-dcf-cca.html: a lineage edge does not reach the ancestor and output it names",
-    "seconds": 63.0
+    "seconds": 63
    },
    {
     "id": "41-lineage-unmeasured-fill",
@@ -106,7 +106,7 @@
     ],
     "caught": true,
     "line": "check 40: afm241-cheat-sheet.html: afm241-cheat-sheet exceeds the dossier's flat, recorded field budget",
-    "seconds": 59.0
+    "seconds": 59
    },
    {
     "id": "40-dossier-faded-ink",
@@ -118,7 +118,7 @@
     ],
     "caught": true,
     "line": "check 40: site.css: unsupported dossier declaration opacity:.25",
-    "seconds": 59.0
+    "seconds": 59
    },
    {
     "id": "40-dossier-uncopied-token",
@@ -130,7 +130,7 @@
     ],
     "caught": true,
     "line": "check 40: site.css: unsupported dossier declaration color:var(--ink)",
-    "seconds": 59.0
+    "seconds": 59
    },
    {
     "id": "40-dossier-counted-as-prose",
@@ -217,7 +217,7 @@
     ],
     "caught": true,
     "line": "check 6: afm291-ch1-theory-and-analytics.html: 2 top-level headings in a document body; all but the first are hidden by the stylesheet",
-    "seconds": 59.0
+    "seconds": 59
    },
    {
     "id": "7-head-ended-early",
@@ -229,7 +229,7 @@
     ],
     "caught": true,
     "line": "check 7: 404.html: </div> inside <head> ends the head early; everything after it is parsed into the body",
-    "seconds": 60.0
+    "seconds": 60
    },
    {
     "id": "8-atlas-anchor-dead",
@@ -307,7 +307,7 @@
     ],
     "caught": true,
     "line": "check 11: injected chrome: #123456 is not a colour site.css knows; the chrome palette in build_site.py has drifted from the stylesheet",
-    "seconds": 60.0
+    "seconds": 60
    },
    {
     "id": "11a-stray-mark",
@@ -371,7 +371,7 @@
     ],
     "caught": true,
     "line": "check 14: content/pieces.json: heartbeat-budget calls itself the largest essay; the-trillion-dollar-vintage is, at 18,610 words",
-    "seconds": 59.0
+    "seconds": 59
    },
    {
     "id": "15-result-sentence-added",
@@ -539,7 +539,7 @@
     ],
     "caught": true,
     "line": "check 24: .github/workflows/build.yml: no deploy job needs the build job",
-    "seconds": 58.0
+    "seconds": 58
    },
    {
     "id": "25-american-spelling",
@@ -577,7 +577,7 @@
     ],
     "caught": true,
     "line": "check 27: index.html: site.js draws the channel 'halo', which the Atlas key does not name",
-    "seconds": 58.0
+    "seconds": 58
    },
    {
     "id": "28-placed-by-lattice",
@@ -637,7 +637,7 @@
     ],
     "caught": true,
     "line": "check 29: controls.html: index.html under E shows '#', the record says '?'",
-    "seconds": 58.0
+    "seconds": 58
    },
    {
     "id": "30-colour-unnamed",
@@ -649,7 +649,7 @@
     ],
     "caught": true,
     "line": "check 30: index.html: fs-wlc draws with --outside, which carries no declared meaning",
-    "seconds": 59.0
+    "seconds": 59
    },
    {
     "id": "31-numbers-not-restated",
@@ -699,7 +699,7 @@
     ],
     "caught": true,
     "line": "check 33: admin.html: reads --accent, which no stylesheet it loads defines",
-    "seconds": 60.0
+    "seconds": 60
    },
    {
     "id": "33-editor-overwritten",
@@ -891,7 +891,7 @@
     ],
     "caught": true,
     "line": "check 35: site.css: a rule on the instruments sets width to 40px; each one is drawn at the size its stroke rule was computed for and is never resized",
-    "seconds": 61.0
+    "seconds": 61
    },
    {
     "id": "35-figure-resized-through-its-frame",
@@ -903,7 +903,7 @@
     ],
     "caught": true,
     "line": "check 35: site.css: a rule on the instruments sets height to 3rem; each one is drawn at the size its stroke rule was computed for and is never resized",
-    "seconds": 60.0
+    "seconds": 60
    },
    {
     "id": "36-ink-under-the-floor",
@@ -1398,7 +1398,7 @@
     ],
     "caught": true,
     "line": "check 44: content/pieces.json: the audit lens orders a-piece-the-map-does-not-place, which the review map does not place",
-    "seconds": 56.0
+    "seconds": 56
    },
    {
     "id": "45-site-moved-without-redraw",
@@ -1462,7 +1462,7 @@
     ],
     "caught": true,
     "line": "check 46: dollarama-desk.html: the embedded model is not the one content/valuation-output.json records; run build/desk.py",
-    "seconds": 57.0
+    "seconds": 57
    },
    {
     "id": "46-desk-bridge-unrecorded",
@@ -1709,9 +1709,9 @@
  "runtime": {
   "meta": {
    "tool": "build/audit.js --falsify",
-   "date": "2026-12-18",
-   "commit": "7227a7d",
-   "code": "3a3e52eff7f0"
+   "date": "2026-12-19",
+   "commit": "4c84cc1",
+   "code": "a2a5e3b5f698"
   },
   "cases": [
    {
@@ -1801,17 +1801,17 @@
        "rows": 7,
        "aimed": 7,
        "faced": 7,
-       "framesSettle": 2016,
-       "framesAfter": 2880,
-       "framesAtTop": 720
+       "framesSettle": 2058,
+       "framesAfter": 2940,
+       "framesAtTop": 780
       },
       "phone": {
        "rows": 7,
        "aimed": 7,
        "faced": 7,
-       "framesSettle": 15540,
-       "framesAfter": 22308,
-       "framesAtTop": 3420
+       "framesSettle": 12936,
+       "framesAfter": 18526,
+       "framesAtTop": 2880
       }
      }
     }
@@ -1983,7 +1983,7 @@
      "inspect": {
       "layers": 2,
       "rest": 0,
-      "hover": 0.666571,
+      "hover": 0.6666,
       "focus": 1,
       "ms": 900,
       "moved": 0,
@@ -2042,7 +2042,7 @@
        "positions": 9,
        "matched": 9,
        "landed": 8,
-       "covered": 39,
+       "covered": 36,
        "framesAfter": 0
       },
       "reduced": {
@@ -2134,7 +2134,7 @@
       "tokenInSession": false,
       "tokenInLocal": false,
       "rows": 0,
-      "pieces": 69,
+      "pieces": 74,
       "searched": 0,
       "searchExpected": 26,
       "editorOpened": false,
@@ -2143,7 +2143,7 @@
       "forgotten": true,
       "guardHeld": false,
       "files": 0,
-      "filesExpected": 136,
+      "filesExpected": 143,
       "siteFields": 0,
       "scrollWidth": 320,
       "overflow": false
@@ -2171,8 +2171,8 @@
       "cfgSaved": true,
       "tokenInSession": true,
       "tokenInLocal": false,
-      "rows": 69,
-      "pieces": 69,
+      "rows": 74,
+      "pieces": 74,
       "searched": 26,
       "searchExpected": 26,
       "editorOpened": true,
@@ -2180,8 +2180,8 @@
       "promptShown": true,
       "forgotten": true,
       "guardHeld": true,
-      "files": 136,
-      "filesExpected": 136,
+      "files": 143,
+      "filesExpected": 143,
       "siteFields": 13,
       "scrollWidth": 320,
       "overflow": false
@@ -2209,8 +2209,8 @@
       "cfgSaved": true,
       "tokenInSession": true,
       "tokenInLocal": true,
-      "rows": 69,
-      "pieces": 69,
+      "rows": 74,
+      "pieces": 74,
       "searched": 26,
       "searchExpected": 26,
       "editorOpened": true,
@@ -2218,11 +2218,11 @@
       "promptShown": true,
       "forgotten": true,
       "guardHeld": true,
-      "files": 136,
-      "filesExpected": 136,
+      "files": 143,
+      "filesExpected": 143,
       "siteFields": 13,
-      "scrollWidth": 320,
-      "overflow": false
+      "scrollWidth": 325,
+      "overflow": true
      }
     }
    },
@@ -2231,8 +2231,8 @@
     "page": "sw.js",
     "what": "the new worker neither carries the saved copy across nor syncs it, so a publish empties it",
     "rec": {
-     "before": 192,
-     "of": 192,
+     "before": 197,
+     "of": 197,
      "after": 0,
      "refreshed": false,
      "editor": {
@@ -2246,9 +2246,9 @@
     "page": "sw.js",
     "what": "the worker stores the editor like any other page, so a visit leaves it in the cache",
     "rec": {
-     "before": 192,
-     "of": 192,
-     "after": 192,
+     "before": 197,
+     "of": 197,
+     "after": 197,
      "refreshed": true,
      "editor": {
       "stored": true,
