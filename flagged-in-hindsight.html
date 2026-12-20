@@ -143,7 +143,12 @@ input[type=range]{accent-color:var(--warm);width:min(320px,100%)}
 #b-line .cut-label{fill:var(--ink)}
 .is-moved #b-line .cut{stroke:var(--danger);stroke-dasharray:5 3}
 .is-moved #b-line .cut-label,#b-line .is-flagged{fill:var(--danger)}
+/* Keep the slider still when "Not flagged" becomes "Flagged". */
+@media (max-width:740px){
+  #b-verdict .vsum{display:block;margin:6px 0 0}
+}
 @media (max-width:520px){
+  #b-line .cut{stroke-width:3}
   #b-line .tick{font-size:17px}
   #b-line .cut-label,#b-line .tick-strong{font-size:21px}
   .bench:has(#b-line svg) .slider-row{display:grid;grid-template-columns:1fr auto;gap:4px}
@@ -154,6 +159,9 @@ input[type=range]{accent-color:var(--warm);width:min(320px,100%)}
 #b-verdict .is-flagged{border-color:currentColor}
 #b-verdict .is-flagged::before{background:currentColor}
 .bench.is-moved #thr{accent-color:var(--danger)}
+.bench:has(#b-line svg) #thr::-webkit-slider-runnable-track{border:1px solid var(--edge);height:8px}
+.bench:has(#b-line svg) #thr::-webkit-slider-thumb{margin-top:-5px}
+.bench:has(#b-line svg) #thr::-moz-range-track{border:1px solid var(--edge)}
 .cut-choice:not(:empty){border-left:2px dashed var(--danger);padding-left:12px;margin-top:14px;font-size:.98rem}
 .cut-limit:empty{display:none}
 #thr:focus-visible,.bench-tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
