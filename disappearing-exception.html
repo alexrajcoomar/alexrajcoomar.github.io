@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The disappearing exception</title>
+<link rel="stylesheet" href="case-method.css">
+<style id="case-page">
+.cp-note{margin:26px 0 0;padding:16px 20px;border:1px solid var(--rule-strong);border-left:4px solid var(--ref);background:var(--panel);font-size:.98rem;color:var(--ink-2);max-width:76ch}
+.cp-note b{color:var(--ink)}
+.cm-mast + .cm-sec{border-top:0;padding-top:8px}
+.cp-skip{position:absolute;left:-9999px}
+.cp-skip:focus{left:12px;top:12px;background:var(--paper);color:var(--ink);padding:8px 14px;border:2px solid var(--accent);z-index:9}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.cp-fig{margin:24px 0;max-width:460px}
+.cp-fig svg{display:block;width:100%;height:auto}
+.cp-fig figcaption{font-size:.88rem;color:var(--ink-2);margin-top:8px;line-height:1.5}
+.cp-fig .t{fill:var(--ink);font-size:13px;font-variant-numeric:tabular-nums}
+.cp-fig .l{fill:var(--ink-2);font-size:12px}
+.cp-fig .ax{stroke:var(--rule-strong);stroke-width:1}
+.cp-fig .zero{stroke:var(--ink-3);stroke-width:1}
+.cp-fig .bar{fill:var(--ink-3)}
+.cp-fig .hot{fill:var(--accent)}
+.cp-fig .ln{fill:none;stroke:var(--accent);stroke-width:2}
+.cp-cards{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);margin-top:20px}
+@media (min-width:1100px){.cp-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cp-card{border:1px solid var(--rule);background:var(--panel);padding:18px 20px;min-width:0}
+.cp-card h3{margin:0 0 10px}
+.cp-card p{margin:0 0 12px;font-size:.97rem;line-height:1.55}
+.cp-try{border-top:1px solid var(--rule-strong);padding-top:12px}
+.cp-try summary{cursor:pointer;color:var(--accent);min-height:44px;display:flex;align-items:center;font-size:.95rem}
+.cp-card .why{color:var(--ink-2)}
+.cp-v{display:inline-block;font-weight:640;font-size:.9rem;margin:0 0 6px}
+.cp-v.ok{color:var(--tool)}
+.cp-v.part{color:var(--ref)}
+.cp-v.no{color:var(--accent)}
+.cp-src{padding-left:1.4rem}
+.cp-src li{margin:0 0 8px;overflow-wrap:anywhere;max-width:var(--measure)}
+.cm-tblwrap table{font-variant-numeric:tabular-nums}
+.cm-tblwrap td.num,.cm-tblwrap th.num{text-align:right;padding-right:14px;white-space:nowrap}
+.cm-tblwrap tbody th,.cm-tblwrap tfoot th{font-family:inherit;font-size:.92rem;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:560;border-bottom:1px solid var(--rule);padding:8px 14px 8px 0;vertical-align:top}
+.cm-tblwrap tfoot td,.cm-tblwrap tfoot th{font-weight:640;color:var(--ink)}
+.cm-tblwrap caption{color:var(--ink-2)}
+.cm-sec ul{max-width:var(--measure);padding-left:1.2rem}
+.cm-sec li{margin:0 0 8px}
+.cp-more{margin:18px 0}
+.cp-more summary{cursor:pointer;color:var(--accent);min-height:44px;display:flex;align-items:center}
+.cp-set{display:flex;flex-wrap:wrap;gap:14px 28px;margin:0 0 18px}
+.cp-set[hidden]{display:none}
+.cp-set fieldset{border:0;padding:0;margin:0;min-width:0}
+.cp-set legend{font-size:.9rem;color:var(--ink-2);padding:0 0 6px}
+.cp-set button{font:inherit;font-size:.92rem;min-height:44px;padding:8px 16px;margin:0 8px 6px 0;border:1px solid var(--edge);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:2px}
+.cp-set button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.cp-res[hidden]{display:none}
+.cp-res h3{margin-top:0}
+.cp-big{font-size:clamp(2rem,6vw,3rem);line-height:1.05;letter-spacing:-.03em;font-weight:640;margin:0 0 6px;font-variant-numeric:tabular-nums}
+@media (max-width:40rem){
+.cm-tblwrap th,.cm-tblwrap tbody th,.cm-tblwrap tfoot th,.cm-tblwrap td,.cm-tblwrap td.num,.cm-tblwrap th.num{padding-right:8px;letter-spacing:0}
+.cm-tblwrap td.num,.cm-tblwrap tbody th,.cm-tblwrap tfoot th{font-family:inherit;font-size:.78rem}
+.cm-tblwrap thead th{font-size:.62rem}
+.cm-tblwrap table tr > :last-child{padding-right:0}
+}
+@media print{.cp-set{display:none}.cp-card{break-inside:avoid}}
+</style>
+<!--__meta-->
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Which products sit in stock at more than they sell for? The same test on the same synthetic price lines gives four different totals, depending on how the…">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%2316150f'/><g fill='none' stroke='%23faf9f6' stroke-linecap='round' stroke-linejoin='round'><path d='M12 56 L32 6 L52 56' stroke-width='4.95'/><path d='M20 38 H44' stroke-width='4.95'/><path d='M32 36 L51 56' stroke-width='4.95'/></g></svg>">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="canonical" href="https://alexrajcoomar.net/disappearing-exception.html">
+<meta property="og:title" content="The disappearing exception · One inventory test, one synthetic file, four answers">
+<meta property="og:description" content="Which products sit in stock at more than they sell for? The same test on the same synthetic price lines gives four different totals, depending on how the…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://alexrajcoomar.net/disappearing-exception.html">
+<meta property="og:site_name" content="Alex Rajcoomar · portfolio">
+<meta property="og:image" content="https://alexrajcoomar.net/cards/disappearing-exception.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The disappearing exception · Alex Rajcoomar">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://alexrajcoomar.net/cards/disappearing-exception.png">
+<script>
+(function(){
+  var d=document.documentElement;
+  try{var t=localStorage.getItem('theme'); if(t) d.setAttribute('data-theme',t);}catch(e){}
+  new MutationObserver(function(){
+    try{
+      var v=d.getAttribute('data-theme');
+      if(v) localStorage.setItem('theme',v); else localStorage.removeItem('theme');
+    }catch(e){}
+  }).observe(d,{attributes:true,attributeFilter:['data-theme']});
+})();
+</script>
+<!--/__meta-->
+</head>
+<body>
+<!--__case-->
+<a class="cp-skip" href="#main">Skip to content</a>
+<main class="cm-wrap" id="main">
+<header class="cm-mast">
+<p class="cm-kicker"><span>Inventory test</span><span>Synthetic data</span></p>
+<h1>The disappearing exception</h1>
+<p class="cm-standfirst">One test asks which products sit in stock at more than they sell for. Run it on the same 391 price lines and the answer is anywhere from $89.49 to $2,512.20. Nothing in the data changes, only how the averages are taken.</p>
+<p class="cp-note"><b>This data is synthetic.</b> There is no real company behind it. Alex ran a test like this on a course file in AFM 244, where two totals for the same data differed because one had been rounded first. That file belongs to the course, so none of it is here. An AI agent helped design the synthetic file, write the code and build this page.</p>
+</header>
+<section class="cm-sec" aria-labelledby="test"><div class="cm-grid"><div class="cm-rail"><b>01</b>The test</div><div>
+<h2 id="test">Run the test</h2>
+<p class="cm-lede">Take each product&#8217;s cost lines and selling price lines, average each set, and list the product if cost is higher. Multiply the gap by the units in stock. Two choices are left open, and both look harmless.</p>
+<div class="cp-set" id="set" hidden><fieldset><legend>How to average</legend><button type="button" data-how="plain" aria-pressed="true">Every line equally</button><button type="button" data-how="units" aria-pressed="false">Weighted by units</button></fieldset><fieldset><legend>When to round to the cent</legend><button type="button" data-early="0" aria-pressed="true">At the end</button><button type="button" data-early="1" aria-pressed="false">Each average first</button></fieldset></div>
+<div id="results" aria-live="polite"><div class="cp-res" id="r-plain-0"><h3 id="every-line-equally-rounded-only-at-the-end">Every line equally, rounded only at the end</h3><p class="cp-big">$100.28</p><p>8 of 40 products listed.</p><div class="cm-tblwrap"><table><caption>Products with an average cost above their average selling price</caption><thead><tr><th scope="col">Product</th><th scope="col" class="num">Cost</th><th scope="col" class="num">Price</th><th scope="col" class="num">Stock</th><th scope="col" class="num">Amount</th></tr></thead><tbody><tr><th scope="row">P10</th><td class="num">$5.2375</td><td class="num">$5.2040</td><td class="num">743</td><td class="num">$24.89</td></tr><tr><th scope="row">P12</th><td class="num">$12.3367</td><td class="num">$12.3057</td><td class="num">702</td><td class="num">$21.73</td></tr><tr><th scope="row">P09</th><td class="num">$3.4433</td><td class="num">$3.4160</td><td class="num">711</td><td class="num">$19.43</td></tr><tr><th scope="row">P26</th><td class="num">$21.4950</td><td class="num">$21.4571</td><td class="num">513</td><td class="num">$19.42</td></tr><tr><th scope="row">P17</th><td class="num">$4.8340</td><td class="num">$4.8150</td><td class="num">397</td><td class="num">$7.54</td></tr><tr><th scope="row">P35</th><td class="num">$18.7220</td><td class="num">$18.7180</td><td class="num">897</td><td class="num">$3.59</td></tr><tr><th scope="row">P30</th><td class="num">$3.0800</td><td class="num">$3.0757</td><td class="num">816</td><td class="num">$3.50</td></tr><tr><th scope="row">P20</th><td class="num">$2.9083</td><td class="num">$2.9060</td><td class="num">77</td><td class="num">$0.18</td></tr></tbody></table></div></div>
+<div class="cp-res" id="r-plain-1"><h3 id="every-line-equally-rounded-before-comparing">Every line equally, rounded before comparing</h3><p class="cp-big">$89.49</p><p>5 of 40 products listed.</p><div class="cm-tblwrap"><table><caption>Products with an average cost above their average selling price</caption><thead><tr><th scope="col">Product</th><th scope="col" class="num">Cost</th><th scope="col" class="num">Price</th><th scope="col" class="num">Stock</th><th scope="col" class="num">Amount</th></tr></thead><tbody><tr><th scope="row">P10</th><td class="num">$5.24</td><td class="num">$5.20</td><td class="num">743</td><td class="num">$29.72</td></tr><tr><th scope="row">P12</th><td class="num">$12.34</td><td class="num">$12.31</td><td class="num">702</td><td class="num">$21.06</td></tr><tr><th scope="row">P26</th><td class="num">$21.50</td><td class="num">$21.46</td><td class="num">513</td><td class="num">$20.52</td></tr><tr><th scope="row">P09</th><td class="num">$3.44</td><td class="num">$3.42</td><td class="num">711</td><td class="num">$14.22</td></tr><tr><th scope="row">P17</th><td class="num">$4.83</td><td class="num">$4.82</td><td class="num">397</td><td class="num">$3.97</td></tr></tbody></table></div></div>
+<div class="cp-res" id="r-units-0"><h3 id="weighted-by-units-rounded-only-at-the-end">Weighted by units, rounded only at the end</h3><p class="cp-big">$2,512.20</p><p>12 of 40 products listed.</p><div class="cm-tblwrap"><table><caption>Products with an average cost above their average selling price</caption><thead><tr><th scope="col">Product</th><th scope="col" class="num">Cost</th><th scope="col" class="num">Price</th><th scope="col" class="num">Stock</th><th scope="col" class="num">Amount</th></tr></thead><tbody><tr><th scope="row">P13</th><td class="num">$19.2338</td><td class="num">$18.1838</td><td class="num">873</td><td class="num">$916.62</td></tr><tr><th scope="row">P19</th><td class="num">$15.1195</td><td class="num">$14.2269</td><td class="num">583</td><td class="num">$520.41</td></tr><tr><th scope="row">P03</th><td class="num">$2.5432</td><td class="num">$2.1250</td><td class="num">875</td><td class="num">$365.90</td></tr><tr><th scope="row">P37</th><td class="num">$12.0023</td><td class="num">$11.0191</td><td class="num">349</td><td class="num">$343.16</td></tr><tr><th scope="row">P23</th><td class="num">$3.5764</td><td class="num">$3.2582</td><td class="num">544</td><td class="num">$173.09</td></tr><tr><th scope="row">P27</th><td class="num">$2.0654</td><td class="num">$1.8958</td><td class="num">571</td><td class="num">$96.87</td></tr><tr><th scope="row">P26</th><td class="num">$21.4935</td><td class="num">$21.4255</td><td class="num">513</td><td class="num">$34.89</td></tr><tr><th scope="row">P10</th><td class="num">$5.2348</td><td class="num">$5.2049</td><td class="num">743</td><td class="num">$22.18</td></tr><tr><th scope="row">P09</th><td class="num">$3.4444</td><td class="num">$3.4150</td><td class="num">711</td><td class="num">$20.89</td></tr><tr><th scope="row">P12</th><td class="num">$12.3305</td><td class="num">$12.3114</td><td class="num">702</td><td class="num">$13.38</td></tr><tr><th scope="row">P17</th><td class="num">$4.8298</td><td class="num">$4.8181</td><td class="num">397</td><td class="num">$4.66</td></tr><tr><th scope="row">P33</th><td class="num">$3.4031</td><td class="num">$3.4025</td><td class="num">264</td><td class="num">$0.15</td></tr></tbody></table></div></div>
+<div class="cp-res" id="r-units-1"><h3 id="weighted-by-units-rounded-before-comparing">Weighted by units, rounded before comparing</h3><p class="cp-big">$2,492.74</p><p>11 of 40 products listed.</p><div class="cm-tblwrap"><table><caption>Products with an average cost above their average selling price</caption><thead><tr><th scope="col">Product</th><th scope="col" class="num">Cost</th><th scope="col" class="num">Price</th><th scope="col" class="num">Stock</th><th scope="col" class="num">Amount</th></tr></thead><tbody><tr><th scope="row">P13</th><td class="num">$19.23</td><td class="num">$18.18</td><td class="num">873</td><td class="num">$916.65</td></tr><tr><th scope="row">P19</th><td class="num">$15.12</td><td class="num">$14.23</td><td class="num">583</td><td class="num">$518.87</td></tr><tr><th scope="row">P03</th><td class="num">$2.54</td><td class="num">$2.13</td><td class="num">875</td><td class="num">$358.75</td></tr><tr><th scope="row">P37</th><td class="num">$12.00</td><td class="num">$11.02</td><td class="num">349</td><td class="num">$342.02</td></tr><tr><th scope="row">P23</th><td class="num">$3.58</td><td class="num">$3.26</td><td class="num">544</td><td class="num">$174.08</td></tr><tr><th scope="row">P27</th><td class="num">$2.07</td><td class="num">$1.90</td><td class="num">571</td><td class="num">$97.07</td></tr><tr><th scope="row">P26</th><td class="num">$21.49</td><td class="num">$21.43</td><td class="num">513</td><td class="num">$30.78</td></tr><tr><th scope="row">P10</th><td class="num">$5.23</td><td class="num">$5.20</td><td class="num">743</td><td class="num">$22.29</td></tr><tr><th scope="row">P09</th><td class="num">$3.44</td><td class="num">$3.42</td><td class="num">711</td><td class="num">$14.22</td></tr><tr><th scope="row">P12</th><td class="num">$12.33</td><td class="num">$12.31</td><td class="num">702</td><td class="num">$14.04</td></tr><tr><th scope="row">P17</th><td class="num">$4.83</td><td class="num">$4.82</td><td class="num">397</td><td class="num">$3.97</td></tr></tbody></table></div></div></div>
+</div></div></section>
+<section class="cm-sec" aria-labelledby="compare"><div class="cm-grid"><div class="cm-rail"><b>02</b>Compare</div><div>
+<h2 id="compare">Why the answers differ</h2>
+<div class="cm-tblwrap"><table><caption>One file, four answers</caption><thead><tr><th scope="col">Averaging</th><th scope="col">Rounding</th><th scope="col" class="num">Products</th><th scope="col" class="num">Amount</th></tr></thead><tbody><tr><th scope="row">Every line equally</th><td>At the end</td><td class="num">8</td><td class="num">$100.28</td></tr><tr><th scope="row">Every line equally</th><td>Each average first</td><td class="num">5</td><td class="num">$89.49</td></tr><tr><th scope="row">Weighted by units</th><td>At the end</td><td class="num">12</td><td class="num">$2,512.20</td></tr><tr><th scope="row">Weighted by units</th><td>Each average first</td><td class="num">11</td><td class="num">$2,492.74</td></tr></tbody></table></div>
+<h3 id="rounding-early-hides-products">Rounding early hides products</h3>
+<p>P35 has an average cost of $18.7220 and an average price of $18.7180. Round both to the cent and they are the same $18.72, so it leaves the list. On 897 units the gap was worth $3.59. With lines counted equally, rounding first drops P20, P30 and P35.</p>
+<p>It only ever works in that direction. Rounding keeps two numbers in order or makes them equal, so it can remove a product from the list and never add one. The amounts on the products that stay can move either way, but the list can only get shorter.</p>
+<h3 id="weighting-changes-who-is-on-the-list">Weighting changes who is on the list</h3>
+<p>P13 passes when every line counts equally: cost averages $17.85 and price $22.69. But 364 of the 500 units bought came in at $19.96, and 265 of the 363 sold went for $16.09. Weighted by units, cost is $19.23, price is $18.18, and $916.62 is in question.</p>
+<p>Weighting adds P03, P13, P19, P23, P27, P33 and P37 to the list and removes P20, P30 and P35.</p>
+</div></div></section>
+<section class="cm-sec" aria-labelledby="judgment"><div class="cm-grid"><div class="cm-rail"><b>03</b>Judgment</div><div>
+<h2 id="judgment">Which answer to report</h2>
+<p>Carry forward the weighted result with no early rounding: 12 products and $2,512.20. Weighted average cost under IAS 2 uses the units behind each price, so a line for 364 units should not count the same as a line for five. Rounding belongs in the last step. Write the method beside the number, because a reader who reruns the test another way will get a different total.</p>
+<p>It is a list of leads, not a write-down. Three questions come first:</p>
+<ul><li>Is the cost field really cost? Match a sample to supplier invoices. If cost and price nearly agree across many products, the field may hold a list price.</li><li>What will the stock sell for now? Inventory is carried at the lower of cost and net realizable value, which looks ahead to the expected selling price less the costs to finish and sell. An average of past prices only hints at it.</li><li>Which gaps are too small to matter? Decide that with a stated threshold after the test, not by rounding before it.</li></ul>
+</div></div></section>
+<section class="cm-sec" aria-labelledby="data"><div class="cm-grid"><div class="cm-rail"><b>04</b>Data</div><div>
+<h2 id="data">The synthetic file</h2>
+<p>40 products, 391 price lines and every stock count were generated by a short program from a fixed seed, so anyone can make the same file again. Some products were given costs and prices that nearly meet, and some were given one large purchase and one large clearance sale. That is why the test finds so much here. The seed was also chosen because its file shows every effect at once, and most seeds do not. The size of the differences says nothing about a real company.</p>
+<p><a href="disappearing-exception.csv">Download the price lines (CSV)</a></p>
+<details class="cp-more"><summary>Every product&#8217;s averages, to a hundredth of a cent</summary><div class="cm-tblwrap"><table><caption>Average cost and selling price, both ways</caption><thead><tr><th scope="col">Product</th><th scope="col" class="num">Stock</th><th scope="col" class="num">Cost, equal</th><th scope="col" class="num">Price, equal</th><th scope="col" class="num">Cost, weighted</th><th scope="col" class="num">Price, weighted</th></tr></thead><tbody><tr><th scope="row">P01</th><td class="num">676</td><td class="num">$3.0700</td><td class="num">$4.1433</td><td class="num">$3.0770</td><td class="num">$4.1784</td></tr><tr><th scope="row">P02</th><td class="num">368</td><td class="num">$20.9617</td><td class="num">$24.2640</td><td class="num">$21.0411</td><td class="num">$24.2609</td></tr><tr><th scope="row">P03</th><td class="num">875</td><td class="num">$2.2625</td><td class="num">$2.4371</td><td class="num">$2.5432</td><td class="num">$2.1250</td></tr><tr><th scope="row">P04</th><td class="num">101</td><td class="num">$7.8980</td><td class="num">$9.1667</td><td class="num">$7.9082</td><td class="num">$9.1779</td></tr><tr><th scope="row">P05</th><td class="num">622</td><td class="num">$1.4825</td><td class="num">$1.6820</td><td class="num">$1.4860</td><td class="num">$1.6837</td></tr><tr><th scope="row">P06</th><td class="num">118</td><td class="num">$15.7425</td><td class="num">$15.7900</td><td class="num">$15.7393</td><td class="num">$15.7823</td></tr><tr><th scope="row">P07</th><td class="num">238</td><td class="num">$14.6850</td><td class="num">$14.7067</td><td class="num">$14.7085</td><td class="num">$14.7397</td></tr><tr><th scope="row">P08</th><td class="num">867</td><td class="num">$16.6375</td><td class="num">$16.6660</td><td class="num">$16.6403</td><td class="num">$16.6823</td></tr><tr><th scope="row">P09</th><td class="num">711</td><td class="num">$3.4433</td><td class="num">$3.4160</td><td class="num">$3.4444</td><td class="num">$3.4150</td></tr><tr><th scope="row">P10</th><td class="num">743</td><td class="num">$5.2375</td><td class="num">$5.2040</td><td class="num">$5.2348</td><td class="num">$5.2049</td></tr><tr><th scope="row">P11</th><td class="num">415</td><td class="num">$2.4600</td><td class="num">$2.4629</td><td class="num">$2.4591</td><td class="num">$2.4610</td></tr><tr><th scope="row">P12</th><td class="num">702</td><td class="num">$12.3367</td><td class="num">$12.3057</td><td class="num">$12.3305</td><td class="num">$12.3114</td></tr><tr><th scope="row">P13</th><td class="num">873</td><td class="num">$17.8460</td><td class="num">$22.6943</td><td class="num">$19.2338</td><td class="num">$18.1838</td></tr><tr><th scope="row">P14</th><td class="num">644</td><td class="num">$2.6533</td><td class="num">$3.1425</td><td class="num">$2.6313</td><td class="num">$3.1594</td></tr><tr><th scope="row">P15</th><td class="num">775</td><td class="num">$10.4300</td><td class="num">$14.7333</td><td class="num">$10.3674</td><td class="num">$14.7071</td></tr><tr><th scope="row">P16</th><td class="num">414</td><td class="num">$21.7867</td><td class="num">$21.8680</td><td class="num">$21.8072</td><td class="num">$21.8693</td></tr><tr><th scope="row">P17</th><td class="num">397</td><td class="num">$4.8340</td><td class="num">$4.8150</td><td class="num">$4.8298</td><td class="num">$4.8181</td></tr><tr><th scope="row">P18</th><td class="num">160</td><td class="num">$3.3667</td><td class="num">$4.0725</td><td class="num">$3.3673</td><td class="num">$4.0456</td></tr><tr><th scope="row">P19</th><td class="num">583</td><td class="num">$13.4525</td><td class="num">$16.0686</td><td class="num">$15.1195</td><td class="num">$14.2269</td></tr><tr><th scope="row">P20</th><td class="num">77</td><td class="num">$2.9083</td><td class="num">$2.9060</td><td class="num">$2.9054</td><td class="num">$2.9062</td></tr><tr><th scope="row">P21</th><td class="num">713</td><td class="num">$6.4667</td><td class="num">$6.4700</td><td class="num">$6.4698</td><td class="num">$6.4747</td></tr><tr><th scope="row">P22</th><td class="num">392</td><td class="num">$10.7880</td><td class="num">$11.8300</td><td class="num">$10.7573</td><td class="num">$11.8392</td></tr><tr><th scope="row">P23</th><td class="num">544</td><td class="num">$3.0820</td><td class="num">$3.8243</td><td class="num">$3.5764</td><td class="num">$3.2582</td></tr><tr><th scope="row">P24</th><td class="num">621</td><td class="num">$20.9067</td><td class="num">$20.9667</td><td class="num">$20.9066</td><td class="num">$20.9792</td></tr><tr><th scope="row">P25</th><td class="num">137</td><td class="num">$4.8933</td><td class="num">$4.9000</td><td class="num">$4.8778</td><td class="num">$4.8998</td></tr><tr><th scope="row">P26</th><td class="num">513</td><td class="num">$21.4950</td><td class="num">$21.4571</td><td class="num">$21.4935</td><td class="num">$21.4255</td></tr><tr><th scope="row">P27</th><td class="num">571</td><td class="num">$1.8200</td><td class="num">$2.2729</td><td class="num">$2.0654</td><td class="num">$1.8958</td></tr><tr><th scope="row">P28</th><td class="num">273</td><td class="num">$4.0760</td><td class="num">$4.9300</td><td class="num">$4.0478</td><td class="num">$4.9238</td></tr><tr><th scope="row">P29</th><td class="num">37</td><td class="num">$3.7900</td><td class="num">$4.3975</td><td class="num">$3.8199</td><td class="num">$4.4147</td></tr><tr><th scope="row">P30</th><td class="num">816</td><td class="num">$3.0800</td><td class="num">$3.0757</td><td class="num">$3.0736</td><td class="num">$3.0743</td></tr><tr><th scope="row">P31</th><td class="num">466</td><td class="num">$5.6967</td><td class="num">$7.0514</td><td class="num">$5.7071</td><td class="num">$7.0547</td></tr><tr><th scope="row">P32</th><td class="num">465</td><td class="num">$18.6000</td><td class="num">$25.3775</td><td class="num">$18.6555</td><td class="num">$25.6113</td></tr><tr><th scope="row">P33</th><td class="num">264</td><td class="num">$3.4020</td><td class="num">$3.4033</td><td class="num">$3.4031</td><td class="num">$3.4025</td></tr><tr><th scope="row">P34</th><td class="num">618</td><td class="num">$8.5667</td><td class="num">$10.5925</td><td class="num">$8.5405</td><td class="num">$10.6529</td></tr><tr><th scope="row">P35</th><td class="num">897</td><td class="num">$18.7220</td><td class="num">$18.7180</td><td class="num">$18.7130</td><td class="num">$18.7335</td></tr><tr><th scope="row">P36</th><td class="num">752</td><td class="num">$3.8400</td><td class="num">$3.8500</td><td class="num">$3.8398</td><td class="num">$3.8536</td></tr><tr><th scope="row">P37</th><td class="num">349</td><td class="num">$10.4857</td><td class="num">$13.4213</td><td class="num">$12.0023</td><td class="num">$11.0191</td></tr><tr><th scope="row">P38</th><td class="num">177</td><td class="num">$10.4960</td><td class="num">$13.5129</td><td class="num">$10.5280</td><td class="num">$13.5672</td></tr><tr><th scope="row">P39</th><td class="num">729</td><td class="num">$2.1083</td><td class="num">$2.7833</td><td class="num">$2.1162</td><td class="num">$2.7824</td></tr><tr><th scope="row">P40</th><td class="num">857</td><td class="num">$6.3833</td><td class="num">$9.4014</td><td class="num">$6.3849</td><td class="num">$9.4151</td></tr></tbody></table></div></details>
+</div></div></section>
+</main>
+<script>
+(function(){
+  var set=document.getElementById("set"), how="plain", early="0";
+  var all=document.querySelectorAll(".cp-res");
+  function show(){
+    for(var i=0;i<all.length;i++) all[i].hidden=(all[i].id!=="r-"+how+"-"+early);
+    var b=set.querySelectorAll("button");
+    for(i=0;i<b.length;i++) b[i].setAttribute("aria-pressed", String(b[i].dataset.how ? b[i].dataset.how===how : b[i].dataset.early===early));
+  }
+  set.addEventListener("click",function(e){
+    var b=e.target.closest("button"); if(!b) return;
+    if(b.dataset.how) how=b.dataset.how; else early=b.dataset.early;
+    show();
+  });
+  set.hidden=false; show();
+})();
+</script>
+<!--/__case-->
+<!--__hire-->
+<style>
+#__rb-hire{
+  display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;
+  padding:1.25rem clamp(1rem,4vw,2rem);margin:1.5rem auto 0;
+  border-block:1px solid #ddd9cf;background:#faf9f6;color:#16150f;
+  font:500 15px/1.5 InterVar,system-ui,sans-serif;letter-spacing:normal;
+  text-align:left;text-transform:none;white-space:normal;overflow-wrap:anywhere
+}
+#__rb-hire > div{max-width:70ch;margin:auto}
+#__rb-hire .hire-links{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-block:.65rem}
+#__rb-hire a{color:#14509b;font:inherit;text-decoration:underline;text-underline-offset:.2em}
+#__rb-hire a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#__rb-hire .hire-source{font-size:13px;font-weight:400}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #__rb-hire{background:#0d0e11;color:#f3f3f0;border-color:#26282d}
+  :root:not([data-theme="light"]) #__rb-hire a{color:#8fb6ee}
+}
+:root[data-theme="dark"] #__rb-hire{background:#0d0e11;color:#f3f3f0;border-color:#26282d}
+:root[data-theme="dark"] #__rb-hire a{color:#8fb6ee}
+</style>
+<nav id="__rb-hire" aria-label="Contact Alex Rajcoomar" data-hire-roles="{&quot;audit&quot;: &quot;Audit&quot;, &quot;tax&quot;: &quot;Tax&quot;, &quot;fpa&quot;: &quot;FP&amp;A&quot;, &quot;data&quot;: &quot;Data&quot;, &quot;consulting&quot;: &quot;Consulting&quot;}">
+  <div>Alex Rajcoomar, Bachelor of Accounting and Financial Management (Honours, Co-op), Analytics stream. Available for co-op January to April 2027.
+    <div class="hire-links"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email</a><a class="hire-more" href="/?lens=audit">More Audit work</a></div>
+    <div class="hire-source" id="__rb-from"><b>Built from</b> a synthetic file generated from the seed in content/exception-case.json by build/exception_case.py, written with AI assistance; the question comes from an inventory test Alex ran in AFM 244, and none of that course&#x27;s data is used.</div>
+  </div>
+</nav><style>
+#__rb-hire[hidden]{display:none}
+.hire-back-standalone{display:block;padding:.6rem clamp(1rem,4vw,2rem);background:#faf9f6;color:#14509b;font:500 13px/1.35 system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hire-back-standalone{background:#0d0e11;color:#8fb6ee}}
+:root[data-theme="dark"] .hire-back-standalone{background:#0d0e11;color:#8fb6ee}
+</style><script>
+document.addEventListener('DOMContentLoaded', function () {
+  var nav = document.getElementById('__rb-hire');
+  var roles;
+  try { roles = JSON.parse(nav.dataset.hireRoles); } catch (e) { return; }
+  // A piece may replace its address during startup (Predictive History
+  // keeps only the fragment). The navigation entry retains the arrival URL.
+  var search = location.search;
+  if (!search && window.performance && performance.getEntriesByType) {
+    var entry = performance.getEntriesByType('navigation')[0];
+    if (entry) search = new URL(entry.name).search;
+  }
+  var role = new URLSearchParams(search).get('lens');
+  if (!role || !Object.prototype.hasOwnProperty.call(roles, role)) return;
+  var label = roles[role];
+  var target = '/?lens=' + encodeURIComponent(role);
+  document.querySelectorAll('a[href*="resume.html"]').forEach(function (link) {
+    var url = new URL(link.getAttribute('href'), location.href);
+    if (url.origin === location.origin && /(^|\/)resume\.html$/.test(url.pathname)) {
+      url.searchParams.set('lens', role);
+      link.setAttribute('href', 'resume.html' + url.search + url.hash);
+    }
+  });
+  var more = nav.querySelector('.hire-more');
+  if (!more) {
+    more = document.createElement('a');
+    more.className = 'hire-more';
+    nav.querySelector('.hire-links').appendChild(more);
+  }
+  more.href = target;
+  more.textContent = 'More ' + label + ' work';
+  nav.hidden = false;
+  var back = document.createElement('a');
+  back.className = 'hire-back';
+  back.href = target;
+  back.textContent = 'Back to ' + label;
+  var right = document.querySelector('#__rb .__rb-right');
+  if (right) right.insertBefore(back, right.firstChild);
+  else {
+    back.classList.add('hire-back-standalone');
+    document.body.insertBefore(back, document.body.firstChild);
+  }
+});
+</script><!--/__hire-->
+<!--__rbp-->
+<!-- The pill styles itself: this block used to live only with the top bar,
+     so the seven tool pages, which carry the pill alone, rendered it as an
+     unstyled link at the very end of the document. Whatever carries the
+     pill now carries its style. -->
+<style id="__rbp-style">
+#__rb-pill{
+  position:fixed;left:14px;bottom:14px;z-index:2147483000;
+  display:inline-flex;align-items:center;gap:.45rem;padding:.58rem .9rem;
+  background:rgba(22,21,15,.93);color:#faf9f6;text-decoration:none;border-radius:99px;
+  font:600 12.5px/1 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  border:1px solid rgba(255,255,255,.16);box-shadow:0 6px 22px rgba(0,0,0,.28);
+  opacity:0;transform:translateY(6px);pointer-events:none;
+  transition:opacity .2s ease,transform .2s ease;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+#__rb-pill.__on{opacity:1;transform:none;pointer-events:auto}
+#__rb-pill:hover{background:#16150f;color:#fff}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
+  :root:not([data-theme="light"]) #__rb-pill:hover{background:#fff;color:#000}
+}
+:root[data-theme="dark"] #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
+:root[data-theme="dark"] #__rb-pill:hover{background:#fff;color:#000}
+@media (prefers-reduced-motion:reduce){#__rb-pill{transition:none}}
+@media print{#__rb-pill{display:none !important}}
+#__rb-pill.__rb-pair{
+  max-width:calc(100% - 28px);padding:0;border:0;background:none;
+  box-shadow:none;border-radius:0;backdrop-filter:none;gap:6px;
+}
+/* The single pill's dark-face and hover fills outrank the rule above, and
+   showed as a light block in the gap between the two links. The pair is a
+   container, not a surface: only its links are painted. */
+:root #__rb-pill.__rb-pair,:root #__rb-pill.__rb-pair:hover{
+  background:none;border-color:transparent;box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none
+}
+#__rb-pill.__rb-pair a{
+  display:block;min-width:0;box-sizing:border-box;padding:10px 8px;
+  font:inherit;line-height:1.25;text-align:center;overflow-wrap:anywhere;
+  background:#16150f;color:#faf9f6;border:1px solid #8a847c;border-radius:0;text-decoration:none
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
+}
+:root[data-theme="dark"] #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
+#__rb-pill.__rb-pair a:hover{ text-decoration:underline }
+#__rb-pill.__rb-pair a:focus-visible,#__rb a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
+/* A tool keeps its original provenance line in the end card. */
+#__rb-from{margin:0;font:400 13px/1.45 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#66635a;max-width:70ch}
+#__rb-from b{font-weight:600;color:#55524a}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #__rb-from{color:#8f929a}
+  :root:not([data-theme="light"]) #__rb-from b{color:#b9bbc1}
+}
+:root[data-theme="dark"] #__rb-from{color:#8f929a}
+:root[data-theme="dark"] #__rb-from b{color:#b9bbc1}
+</style>
+<!-- With scripts off nothing ever adds the __on class, and the only way
+     back from a tool page vanished. The pill needs its script for the
+     scroll threshold, not for existing. -->
+<noscript><style>#__rb-pill{opacity:1 !important;transform:none !important;pointer-events:auto !important}</style></noscript>
+<div id="__rb-pill" class="__rb-pair">
+<a href="research.html">&#8592; Research</a><a href="resume.html">Alex Rajcoomar · Resume</a>
+</div>
+<script>
+(function(){
+  var p=document.getElementById('__rb-pill'); if(!p) return;
+  /* On a page with the top bar the pill waits until the bar has scrolled
+     out of reach. On a page without one (the tools carry no bar, because a
+     bar inside a full-screen application sits in the wrong place) the pill
+     is the only way back, so it is there from the first paint: a tool
+     screen shorter than the threshold used to strand the reader entirely. */
+  var TH=document.getElementById('__rb')?160:-1;
+  var t=false;
+  function run(){ t=false;
+    p.classList.toggle('__on',(window.scrollY||document.documentElement.scrollTop)>TH); }
+  function q(){ if(!t){ t=true; requestAnimationFrame(run); } }
+  addEventListener('scroll',q,{passive:true}); run();
+})();
+/* the trail, for the pages that carry only the pill (the tools) */
+(function(){
+  if(window.__trailed) return; window.__trailed=1;
+  if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){
+    addEventListener('load',function(){setTimeout(function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});},6000);});
+  }
+  try{
+    var k='atlas.trail';
+    var u=location.pathname.split('/').pop()||'index.html';
+    var t2=JSON.parse(localStorage.getItem(k)||'{}');
+    function put(key){
+      if(t2[key]||Object.keys(t2).length<500){
+        t2[key]=(t2[key]||0)+1;
+        try{localStorage.setItem(k,JSON.stringify(t2));}catch(e){}
+      }
+    }
+    put(u+location.hash);
+    addEventListener('hashchange',function(){ put(u+location.hash); });
+  }catch(e){}
+})();
+</script>
+<!--/__rbp-->
+</body>
+</html>

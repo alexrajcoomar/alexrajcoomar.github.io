@@ -36,7 +36,8 @@ BS = "build/build_site.py"
 # they call, this file, and the workflow the deploy gate reads
 BUILD_CODE = ["build/build_site.py", "build/claims.py", "build/atlas.py", "build/invariance.py",
               "build/ledger.py", "build/marks.py", "build/fingerprint.py", "build/negatives.py", "build/desk.py", "build/sign_case.py", "build/journal_case.py", "build/valuation_page.py",
-              "build/crucible_figures.py",
+              "build/crucible_figures.py", "build/t1_review.py", "build/t1_review.js", "build/t1_review.css",
+              "build/case_page.py", "build/potter_ledger.py", "build/chip_ledger.py", "build/exception_case.py",
               "build/shelf_openings.py", "site.js",
               ".github/workflows/build.yml"]
 PIECE_SMALL = "positive-vs-normative.html"          # a short listed piece, not a record
@@ -190,6 +191,14 @@ def _font_sha_flip(d):
 
 
 CASES = [
+    C("60", "t1-visible-dollar-drift", "a visible dollar amount on the T1 page is changed without changing its record",
+      lambda t: _in_block(t, "t1-review-diagnostic.html", "<main ", "</main>", r"<b>\$[0-9,]+</b>", "<b>$999,999</b>")),
+    C("60", "t1-visible-number-drift", "a visible number on the T1 page is changed without changing its record",
+      lambda t: _in_block(t, "t1-review-diagnostic.html", "<main ", "</main>", r"Line [0-9]+", "Line 99999")),
+    C("61", "t1-unwanted-expected-flag", "a fictional return expects the empty flag slot to fire",
+      lambda t: _json(t, "content/t1-review.json", lambda d: d["cases"][0]["expected"].append(10))),
+    C("61", "t1-missing-expected-flag", "a fictional return omits a flag its inputs fire from its expected set",
+      lambda t: _json(t, "content/t1-review.json", lambda d: d["cases"][0]["expected"].pop())),
     C("41", "lineage-missing-ancestor", "the tax-base lineage loses the filed right-of-use ancestor",
       lambda t: _json(t, "content/valuation-inputs.json", lambda d: d["leases_note"].pop("right_of_use_assets_net_book_value"))),
     C("41", "lineage-wrong-value", "a drawn lineage value disagrees with its recorded input or output",
@@ -746,6 +755,49 @@ CASES += [
       expect="lens role data differs"),
     C("36", "beacon-ink-under-the-floor", "the beacons' numbers are set in the edge token, which is drawn for borders and never measured as text",
       lambda t: _edit(t, "site.css", ".bcn{color:var(--accent);", ".bcn{color:var(--edge);")),
+
+    C("63", "potter-answer-typed", "the net present value of the studio rebuild is typed over the one the inputs compute",
+      lambda t: _regex(t, "potter-ledger.html", r"net present value is \u00a3302\.6m", "net present value is \u00a3312.6m"),
+      expect="differs from what its content computes"),
+    C("63", "potter-spend-does-not-add", "the 2025 spending is raised by ten million and the reported total is left as it was",
+      lambda t: _json(t, "content/potter-ledger.json", lambda d: d["reported"].update({"spend_2025": 139.0})),
+      expect="no longer add to the reported total"),
+    C("63", "potter-source-unlisted", "the studio tour's 2023 results are dropped from the sources while a card still cites them",
+      lambda t: _json(t, "content/potter-ledger.json",
+                      lambda d: d.update({"sources": [x for x in d["sources"] if x["id"] != "t23"]})),
+      expect="which the page does not list"),
+    C("63", "potter-input-moved", "the fourth film's marketing budget is halved in the content and the page is not written again",
+      lambda t: _json(t, "content/potter-ledger.json", lambda d: d["practice"]["film"].update({"market": 50})),
+      expect="differs from what its content computes"),
+
+    C("64", "chip-quarter-does-not-add", "the quarter's cost of revenue is lowered by a thousand million and its net income is left as it was",
+      lambda t: _json(t, "content/chip-ledger.json", lambda d: d["quarter"].update({"cost": 28168})),
+      expect="do not add to its net income"),
+    C("64", "chip-verdict-flipped", "the claim about the cost of a B200's parts is marked confirmed on the page",
+      lambda t: _regex(t, "chip-ledger.html", r'<p class="cp-v no">Does not hold</p>(<h3 id="[^"]+">The parts in a B200)',
+                       r'<p class="cp-v ok">Confirmed</p>\1'),
+      expect="differs from what its content computes"),
+    C("64", "chip-low-quarter-raised", "the one quarter below 45% is raised above it, so the forecast the page calls broken would have held",
+      lambda t: _json(t, "content/chip-ledger.json",
+                      lambda d: [x.__setitem__(1, 48.5) for x in d["margins"]["nvidia"] if x[0] == "Q2 FY23"]),
+      expect="forecast is no longer broken"),
+    C("64", "chip-margin-line-redrawn", "the lowest point of Micron's margin line is moved up on the drawing",
+      lambda t: _regex(t, "chip-ledger.html", r'(<circle class="hot" cx="[\d.]+" cy=")1\d\d\.\d(")', r"\g<1>120.0\2"),
+      expect="differs from what its content computes"),
+
+    C("65", "exception-total-typed", "the weighted total is typed a thousand dollars lower in the comparison table",
+      lambda t: _regex(t, "disappearing-exception.html", r'(Weighted by units</th><td>At the end</td><td class="num">\d+</td><td class="num">)\$2,512\.20',
+                       r"\g<1>$1,512.20"),
+      expect="differs from what its content computes"),
+    C("65", "exception-hides-nothing", "the seed is changed to one whose file loses no product to early rounding",
+      lambda t: _json(t, "content/exception-case.json", lambda d: d.update({"seed": 382})),
+      expect="no longer drops a product"),
+    C("65", "exception-download-edited", "one price line in the downloadable file is changed and the page is left as it was",
+      lambda t: _regex(t, "disappearing-exception.csv", r"(?m)^(P01,\d+,cost,\d+),(\d+)\.", r"\1,9\2."),
+      expect="is not the one the seed generates"),
+    C("65", "exception-product-removed", "the product hidden by early rounding is taken off the full-precision list",
+      lambda t: _regex(t, "disappearing-exception.html", r'<tr><th scope="row">P35</th>.*?</tr>', ""),
+      expect="differs from what its content computes"),
 ]
 
 

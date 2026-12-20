@@ -1,0 +1,392 @@
+product,stock_units,line_type,units,price_dollars
+P01,676,cost,17,3.02
+P01,676,cost,17,3.01
+P01,676,cost,12,3.12
+P01,676,cost,16,3.09
+P01,676,cost,29,3.04
+P01,676,cost,39,3.14
+P01,676,selling price,6,4.05
+P01,676,selling price,33,4.20
+P01,676,selling price,34,4.18
+P02,368,cost,47,20.83
+P02,368,cost,29,20.93
+P02,368,cost,29,20.68
+P02,368,cost,11,20.62
+P02,368,cost,49,21.25
+P02,368,cost,43,21.46
+P02,368,selling price,6,24.60
+P02,368,selling price,18,24.50
+P02,368,selling price,9,23.77
+P02,368,selling price,11,24.27
+P02,368,selling price,25,24.18
+P03,875,cost,25,2.12
+P03,875,cost,41,2.10
+P03,875,cost,26,2.22
+P03,875,cost,556,2.61
+P03,875,selling price,2,2.56
+P03,875,selling price,33,2.44
+P03,875,selling price,26,2.54
+P03,875,selling price,17,2.44
+P03,875,selling price,36,2.55
+P03,875,selling price,9,2.54
+P03,875,selling price,344,1.99
+P04,101,cost,38,8.03
+P04,101,cost,45,7.92
+P04,101,cost,21,7.91
+P04,101,cost,43,7.83
+P04,101,cost,17,7.80
+P04,101,selling price,23,9.22
+P04,101,selling price,2,9.17
+P04,101,selling price,14,9.11
+P05,622,cost,38,1.49
+P05,622,cost,31,1.47
+P05,622,cost,51,1.50
+P05,622,cost,23,1.47
+P05,622,selling price,21,1.72
+P05,622,selling price,27,1.67
+P05,622,selling price,2,1.65
+P05,622,selling price,37,1.67
+P05,622,selling price,11,1.70
+P06,118,cost,21,15.76
+P06,118,cost,24,15.75
+P06,118,cost,27,15.73
+P06,118,cost,47,15.73
+P06,118,selling price,31,15.75
+P06,118,selling price,20,15.78
+P06,118,selling price,14,15.84
+P06,118,selling price,18,15.80
+P06,118,selling price,35,15.78
+P07,238,cost,12,14.64
+P07,238,cost,29,14.69
+P07,238,cost,60,14.77
+P07,238,cost,34,14.64
+P07,238,selling price,13,14.73
+P07,238,selling price,22,14.75
+P07,238,selling price,1,14.64
+P08,867,cost,49,16.62
+P08,867,cost,45,16.60
+P08,867,cost,57,16.68
+P08,867,cost,56,16.65
+P08,867,selling price,25,16.67
+P08,867,selling price,36,16.72
+P08,867,selling price,6,16.60
+P08,867,selling price,33,16.67
+P08,867,selling price,12,16.67
+P09,711,cost,11,3.44
+P09,711,cost,53,3.44
+P09,711,cost,50,3.45
+P09,711,selling price,34,3.42
+P09,711,selling price,12,3.42
+P09,711,selling price,5,3.42
+P09,711,selling price,40,3.41
+P09,711,selling price,11,3.41
+P10,743,cost,57,5.22
+P10,743,cost,52,5.22
+P10,743,cost,28,5.25
+P10,743,cost,47,5.26
+P10,743,selling price,19,5.19
+P10,743,selling price,22,5.23
+P10,743,selling price,16,5.19
+P10,743,selling price,8,5.20
+P10,743,selling price,2,5.21
+P11,415,cost,32,2.47
+P11,415,cost,51,2.46
+P11,415,cost,46,2.45
+P11,415,cost,28,2.46
+P11,415,selling price,35,2.45
+P11,415,selling price,34,2.46
+P11,415,selling price,3,2.46
+P11,415,selling price,38,2.47
+P11,415,selling price,20,2.46
+P11,415,selling price,10,2.47
+P11,415,selling price,1,2.47
+P12,702,cost,28,12.35
+P12,702,cost,46,12.38
+P12,702,cost,56,12.28
+P12,702,selling price,34,12.34
+P12,702,selling price,29,12.32
+P12,702,selling price,24,12.32
+P12,702,selling price,6,12.27
+P12,702,selling price,24,12.33
+P12,702,selling price,26,12.25
+P12,702,selling price,21,12.31
+P13,873,cost,28,17.10
+P13,873,cost,29,17.47
+P13,873,cost,23,17.49
+P13,873,cost,56,17.21
+P13,873,cost,364,19.96
+P13,873,selling price,4,23.43
+P13,873,selling price,17,23.57
+P13,873,selling price,32,24.05
+P13,873,selling price,18,24.29
+P13,873,selling price,23,23.47
+P13,873,selling price,4,23.96
+P13,873,selling price,265,16.09
+P14,644,cost,9,2.75
+P14,644,cost,12,2.61
+P14,644,cost,26,2.60
+P14,644,selling price,1,3.08
+P14,644,selling price,2,3.18
+P14,644,selling price,23,3.09
+P14,644,selling price,27,3.22
+P15,775,cost,39,10.18
+P15,775,cost,34,10.47
+P15,775,cost,14,10.64
+P15,775,selling price,17,14.59
+P15,775,selling price,12,14.43
+P15,775,selling price,23,14.73
+P15,775,selling price,12,15.01
+P15,775,selling price,4,14.85
+P15,775,selling price,7,14.79
+P16,414,cost,10,21.75
+P16,414,cost,10,21.78
+P16,414,cost,37,21.83
+P16,414,selling price,10,21.94
+P16,414,selling price,15,21.86
+P16,414,selling price,36,21.78
+P16,414,selling price,5,21.80
+P16,414,selling price,33,21.96
+P17,397,cost,13,4.82
+P17,397,cost,6,4.85
+P17,397,cost,47,4.82
+P17,397,cost,10,4.84
+P17,397,cost,36,4.84
+P17,397,selling price,32,4.83
+P17,397,selling price,31,4.81
+P17,397,selling price,23,4.81
+P17,397,selling price,25,4.82
+P17,397,selling price,1,4.80
+P17,397,selling price,14,4.82
+P18,160,cost,36,3.35
+P18,160,cost,29,3.39
+P18,160,cost,47,3.34
+P18,160,cost,46,3.37
+P18,160,cost,36,3.41
+P18,160,cost,15,3.34
+P18,160,selling price,20,4.05
+P18,160,selling price,2,4.16
+P18,160,selling price,30,4.03
+P18,160,selling price,34,4.05
+P19,583,cost,49,12.65
+P19,583,cost,36,12.90
+P19,583,cost,7,12.66
+P19,583,cost,454,15.60
+P19,583,selling price,29,16.32
+P19,583,selling price,17,16.48
+P19,583,selling price,6,16.74
+P19,583,selling price,4,16.82
+P19,583,selling price,24,16.83
+P19,583,selling price,38,16.32
+P19,583,selling price,212,12.97
+P20,77,cost,31,2.92
+P20,77,cost,51,2.90
+P20,77,cost,45,2.90
+P20,77,cost,58,2.91
+P20,77,cost,49,2.90
+P20,77,cost,5,2.92
+P20,77,selling price,28,2.90
+P20,77,selling price,27,2.92
+P20,77,selling price,25,2.91
+P20,77,selling price,19,2.90
+P20,77,selling price,29,2.90
+P21,713,cost,39,6.44
+P21,713,cost,54,6.48
+P21,713,cost,60,6.48
+P21,713,selling price,26,6.49
+P21,713,selling price,6,6.46
+P21,713,selling price,21,6.46
+P22,392,cost,14,10.78
+P22,392,cost,18,10.85
+P22,392,cost,30,10.65
+P22,392,cost,10,10.93
+P22,392,cost,18,10.73
+P22,392,selling price,11,11.97
+P22,392,selling price,19,11.91
+P22,392,selling price,12,11.55
+P22,392,selling price,33,11.78
+P22,392,selling price,1,11.82
+P22,392,selling price,24,11.95
+P23,544,cost,54,2.87
+P23,544,cost,8,2.92
+P23,544,cost,11,3.00
+P23,544,cost,39,2.91
+P23,544,cost,567,3.71
+P23,544,selling price,8,4.01
+P23,544,selling price,36,3.93
+P23,544,selling price,29,3.91
+P23,544,selling price,29,3.91
+P23,544,selling price,14,4.02
+P23,544,selling price,14,3.97
+P23,544,selling price,372,3.02
+P24,621,cost,43,20.94
+P24,621,cost,50,20.88
+P24,621,cost,16,20.90
+P24,621,selling price,16,20.98
+P24,621,selling price,13,20.86
+P24,621,selling price,19,21.06
+P25,137,cost,39,4.87
+P25,137,cost,5,4.90
+P25,137,cost,6,4.91
+P25,137,selling price,32,4.89
+P25,137,selling price,30,4.91
+P25,137,selling price,37,4.90
+P26,513,cost,42,21.59
+P26,513,cost,53,21.48
+P26,513,cost,16,21.53
+P26,513,cost,60,21.44
+P26,513,cost,17,21.43
+P26,513,cost,55,21.50
+P26,513,selling price,26,21.54
+P26,513,selling price,30,21.36
+P26,513,selling price,38,21.40
+P26,513,selling price,3,21.56
+P26,513,selling price,10,21.51
+P26,513,selling price,35,21.38
+P26,513,selling price,12,21.45
+P27,571,cost,55,1.75
+P27,571,cost,16,1.75
+P27,571,cost,14,1.77
+P27,571,cost,41,1.75
+P27,571,cost,15,1.78
+P27,571,cost,11,1.79
+P27,571,cost,553,2.15
+P27,571,selling price,19,2.43
+P27,571,selling price,16,2.35
+P27,571,selling price,17,2.34
+P27,571,selling price,12,2.32
+P27,571,selling price,20,2.39
+P27,571,selling price,6,2.30
+P27,571,selling price,366,1.78
+P28,273,cost,11,4.13
+P28,273,cost,55,3.95
+P28,273,cost,50,4.12
+P28,273,cost,10,4.11
+P28,273,cost,11,4.07
+P28,273,selling price,20,4.90
+P28,273,selling price,9,4.93
+P28,273,selling price,35,4.95
+P28,273,selling price,18,4.91
+P28,273,selling price,8,4.89
+P28,273,selling price,34,4.86
+P28,273,selling price,15,5.07
+P29,37,cost,9,3.78
+P29,37,cost,17,3.74
+P29,37,cost,57,3.85
+P29,37,selling price,24,4.39
+P29,37,selling price,4,4.32
+P29,37,selling price,19,4.47
+P29,37,selling price,17,4.41
+P30,816,cost,5,3.09
+P30,816,cost,14,3.08
+P30,816,cost,47,3.07
+P30,816,selling price,14,3.09
+P30,816,selling price,18,3.07
+P30,816,selling price,17,3.06
+P30,816,selling price,16,3.08
+P30,816,selling price,18,3.08
+P30,816,selling price,36,3.07
+P30,816,selling price,11,3.08
+P31,466,cost,29,5.75
+P31,466,cost,48,5.62
+P31,466,cost,38,5.78
+P31,466,cost,34,5.80
+P31,466,cost,22,5.64
+P31,466,cost,13,5.59
+P31,466,selling price,4,7.09
+P31,466,selling price,17,6.95
+P31,466,selling price,35,7.20
+P31,466,selling price,12,7.18
+P31,466,selling price,38,7.04
+P31,466,selling price,26,7.02
+P31,466,selling price,20,6.88
+P32,465,cost,56,19.09
+P32,465,cost,28,18.20
+P32,465,cost,22,18.73
+P32,465,cost,48,18.38
+P32,465,selling price,1,25.49
+P32,465,selling price,39,25.35
+P32,465,selling price,5,24.65
+P32,465,selling price,37,26.02
+P33,264,cost,43,3.40
+P33,264,cost,26,3.39
+P33,264,cost,56,3.41
+P33,264,cost,48,3.40
+P33,264,cost,34,3.41
+P33,264,selling price,27,3.40
+P33,264,selling price,22,3.41
+P33,264,selling price,38,3.40
+P34,618,cost,23,8.74
+P34,618,cost,14,8.49
+P34,618,cost,55,8.47
+P34,618,selling price,25,10.74
+P34,618,selling price,19,10.76
+P34,618,selling price,4,10.32
+P34,618,selling price,28,10.55
+P35,897,cost,19,18.77
+P35,897,cost,6,18.77
+P35,897,cost,23,18.71
+P35,897,cost,14,18.69
+P35,897,cost,24,18.67
+P35,897,selling price,9,18.72
+P35,897,selling price,19,18.68
+P35,897,selling price,34,18.83
+P35,897,selling price,26,18.68
+P35,897,selling price,14,18.68
+P36,752,cost,58,3.84
+P36,752,cost,25,3.84
+P36,752,cost,37,3.83
+P36,752,cost,33,3.85
+P36,752,cost,19,3.84
+P36,752,selling price,24,3.87
+P36,752,selling price,13,3.85
+P36,752,selling price,3,3.83
+P36,752,selling price,37,3.85
+P36,752,selling price,27,3.85
+P36,752,selling price,17,3.86
+P36,752,selling price,11,3.84
+P37,349,cost,17,9.89
+P37,349,cost,45,10.15
+P37,349,cost,29,10.01
+P37,349,cost,21,10.27
+P37,349,cost,8,10.27
+P37,349,cost,40,10.12
+P37,349,cost,440,12.69
+P37,349,selling price,27,13.96
+P37,349,selling price,26,14.09
+P37,349,selling price,13,13.91
+P37,349,selling price,36,13.64
+P37,349,selling price,27,14.18
+P37,349,selling price,13,14.16
+P37,349,selling price,22,13.68
+P37,349,selling price,375,9.75
+P38,177,cost,56,10.84
+P38,177,cost,59,10.30
+P38,177,cost,35,10.33
+P38,177,cost,59,10.59
+P38,177,cost,7,10.42
+P38,177,selling price,19,13.59
+P38,177,selling price,12,13.56
+P38,177,selling price,23,13.24
+P38,177,selling price,20,13.39
+P38,177,selling price,40,14.03
+P38,177,selling price,14,13.47
+P38,177,selling price,25,13.31
+P39,729,cost,14,2.09
+P39,729,cost,43,2.14
+P39,729,cost,33,2.09
+P39,729,cost,32,2.14
+P39,729,cost,30,2.11
+P39,729,cost,10,2.08
+P39,729,selling price,10,2.79
+P39,729,selling price,5,2.76
+P39,729,selling price,2,2.80
+P40,857,cost,18,6.37
+P40,857,cost,53,6.37
+P40,857,cost,42,6.41
+P40,857,selling price,40,9.39
+P40,857,selling price,16,9.36
+P40,857,selling price,9,9.54
+P40,857,selling price,17,9.30
+P40,857,selling price,12,9.30
+P40,857,selling price,40,9.53
+P40,857,selling price,20,9.39
