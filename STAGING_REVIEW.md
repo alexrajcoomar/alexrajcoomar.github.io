@@ -1,117 +1,43 @@
-# Staging review: The Long Room, round 2
+# Staging review: Phase 7
 
 Branch: `grok/staging`
-Baseline: `origin/main` at `3ea9399`
+Baseline: `origin/main` at `793bcf4`
 Date: 20 December 2026
 
-This branch is an experimental redesign of the portfolio shell. Research documents, calculations, and source files are unchanged. The original Atlas, colophon, and controls pages remain reachable.
+This branch keeps the production shell and extends it. Research documents, calculations, and source files stay as production wrote them, apart from build cache keys.
 
-## Assessment of the original portfolio
+## Assessment
 
-The live site on main is already a serious instrument. It counts its own corpus, holds figures to recorded inputs, and gives a recruiter a role lens. The headline, the Obsidian and Archival Light faces, the decision instruments, and the sphere are real assets.
+Main already counts its corpus, holds figures to recorded inputs, and carries a hiring role through the core pages. Staging adds a Planisphere, a re-performable statement, and a home panel that puts Open first and Skills on the first screen.
 
-The first screen still asks a visitor to learn the instrument before meeting the person. The sphere is beautiful and hard to read in thirty seconds. The library is a measured statement, which is honest, and a slow way to browse 78 pieces.
+The Phase 7 audit by Claude Fable 5.2 found defects in that extension: a merge that had not yet taken main's latest carry work, fragment links that reloaded, Planisphere state that flipped on resize, an antipode clamp that pulled rim marks inward, a home panel that sat below the fold, a pinch release lurch, and a check id that collided with main. Those are fixed on this branch.
 
-Round 1 made the shell cleaner. Round 2 makes the first screen a briefing, the map an instrument, and the provenance of three recorded findings visible without opening the full piece first.
+## What staging adds
 
-## Creative directions considered
+- Planisphere: the same sphere unfolded to a Lambert azimuthal equal-area disc.
+- Re-perform: a reader can add the three origin counts and see the printed total foot.
+- Role carry through Home, Work, Selected, Resume, About, and Atlas, with session memory only.
+- Recorded findings with Trace the claim, including the Sino-Forest Beneish flags.
 
-1. **Keep the sphere as the hero and restyle around it.** Rejected. Main already ships that composition.
-2. **A forensic case-file interface.** Considered. It matches the audit instinct, and it risks costume.
-3. **A recruiter-only microsite.** Rejected. It would hide the research.
-4. **Replace the Atlas with a new graph.** Rejected. The Atlas is the section-level instrument.
-5. **The Long Room.** Chosen, then deepened. Threshold, desks, evidence board, stacks.
+## What stays production
 
-## Chosen vision
+- The headline, the Obsidian and Archival Light faces, the sphere, and the counted statement.
+- Piece interiors, the editor, and the Search Console file.
+- The build checks, including main's check 62.
 
-The Long Room treats the portfolio as a working file a reader can enter at two speeds.
+## Limitations
 
-- Thirty seconds: name, term, a desk briefing, resume.
-- Ten minutes: mark a decision instrument, then read the finding.
-- An hour: a reading trail, then the stacks.
-
-The visual identity is working-paper and night-ledger. A torch falloff follows the pointer or the focused control. It does not move on its own. Grain is a baked SVG. Headlines use a system serif stack. Body type remains the self-hosted Inter subset.
-
-The existing headline stays: I make arguments you can audit.
-
-## Major improvements and experimental features
-
-- Homepage briefing that reframes when a hiring desk is chosen. Deep links use `?desk=audit`, `?desk=tax`, `?desk=fpa`, `?desk=data`, and `?desk=consulting`. `?lens=` still works.
-- Each briefing names why the desk fits, one recorded proof, one instrument to test, and two pieces to read.
-- Trace a claim: three recorded findings.
-  - Sino-Forest FY2010 M-score `-1.95`, from `mscore-results.csv`. It does not cross `-1.78`.
-  - Dollarama bridge gap `$62.46`, from `content/valuation-output.json`. The brief that asked for `$62.02` does not match the record, so the record is what the page prints. The average split is growth share `$14.50`, terminal growth `$47.86`, published share `$0.10`.
-  - T1 slip reconciliation on the fictional file in `content/sign-case.json`. Envelope and keyed rows both total `$2,450.00`. The totals agree, and the file is still wrong. No Taxwide client file is on this site.
-- Document map with keyboard arrows, Enter, visible focus, live filters, and an inspector that can hop along incoming and outgoing prose links.
-- Command palette on `/` and Ctrl+K or Cmd+K: pieces plus desk jumps, theme, instruments, resume, and Atlas.
-- Four reading trails on the reading room.
-- Piece return bars restyled toward the Long Room, with theme restored from the stored `dark` or `light` choice.
-
-## Architectural and design decisions
-
-- Shell pages are generated by `python3 build/working_file.py`.
-- Provenance figures are read from `mscore-results.csv`, `content/valuation-output.json`, and `content/sign-case.json` at generation time.
-- A second generator run prints `rewrote: nothing`.
-- `python3 build/verify_staging.py` records the staging checks in `content/staging-verify.json`.
-- The original `build/build_site.py` would overwrite this shell if run.
-- `admin.html` and `googlec5e9495193e427b6.html` are not touched.
-- No tracking, no remote fonts, no paid services.
-- Stored theme values remain `dark` and `light`.
-
-## What should eventually be adopted into main
-
-- The desk briefing on the first screen, with deep links.
-- Trace a claim, kept tied to the recorded files.
-- The document map as a companion to the Atlas, with keyboard access and an inspector.
-- Reading trails.
-- The command palette.
-
-## What remains experimental or unfinished
-
-- The original build chain, checks, and service worker still describe the main shell.
-- Atlas, colophon, and controls keep their original layout, with a chrome overlay.
-- Piece pages keep their own visual systems. Only the return bar is restyled.
-- Original research files still contain em dashes in places the house checker does not rewrite. New staging copy does not.
-
-## Limitations, defects, and trade-offs
-
-- Running `python3 build/build_site.py` on this branch would restore the main shell pages.
-- The map hides quiet coursework links at rest so the independent constellation stays readable.
-- Hiring-desk membership is a reading declared in `content/pieces.json`, not a measurement.
-- The torch follows pointer and focus. It is a lens, not a source: every claim it sits beside is also in the document.
+- Main has no Planisphere and no Re-perform, so those comparisons show main's tour or statement beside staging's new controls.
+- The falsification record on this branch is older than the current build code, so the controls register prints untested until a full `python3 build/negatives.py` run is recorded.
+- Staging notes are excluded from the publish rsync. They stay in the repository for review.
 
 ## How to review locally
 
 ```
-python3 build/working_file.py
-python3 build/working_file.py
+python3 build/build_site.py
+python3 build/build_site.py
 python3 build/emdash.py
-python3 build/verify_staging.py
 python3 -m http.server 8765
 ```
 
-Open:
-
-- http://127.0.0.1:8765/index.html
-- http://127.0.0.1:8765/index.html?desk=audit
-- http://127.0.0.1:8765/index.html?theme=light&desk=fpa
-- http://127.0.0.1:8765/library.html
-- http://127.0.0.1:8765/resume.html
-- http://127.0.0.1:8765/atlas.html
-- http://127.0.0.1:8765/flagged-in-hindsight.html
-
-Check both faces, a phone width, `/` for the palette, a claim chain, and arrow keys on the map.
-
-## Verification recorded on this branch
-
-`python3 build/verify_staging.py` passed:
-
-- Generator second run: `rewrote: nothing`
-- Corpus: 78 pieces, 527,300 words, 112 directed prose links
-- `python3 build/emdash.py`: 0 files changed
-- New staging copy, comments, and this review: 0 em dashes
-- Token contrast: every checked pair clears 4.5:1 for text and 3:1 for control borders, in both themes
-- Playwright: widths 320, 390, 768, and 1440, both themes, zero console or page errors, zero horizontal overflow
-- Desk deep link, Dollarama chain `$62.46`, command palette, keyboard map inspect and hop, tool filter showing 12 pieces
-- External requests: 0
-- Idle `requestAnimationFrame` count during 1 second after settle: 0
+Open Home with `?lens=audit`, Atlas with `?plan=1`, and Selected with `?lens=audit`. Check 1440 and 390, both faces, Skip to content, Re-perform, and Planisphere reload.

@@ -2698,7 +2698,7 @@
       }
       driftUntil = 0;
     } else {
-      flyTo({ pitch: -0.28, zoom: 1 }, 800);
+      flyTo({ pitch: -0.28, zoom: cam.zoom }, 800);
       driftUntil = performance.now() + ((reduced || narrow()) ? 0 : 5200);
     }
     showDocList();

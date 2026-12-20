@@ -4637,7 +4637,7 @@ html.selected-review .stack-end{
 .lens-h{margin:0 0 .35rem;font-size:var(--meta-size);letter-spacing:var(--meta-track);
   text-transform:uppercase;font-weight:var(--meta-weight);color:var(--ink-3)}
 .lens-skills,.lens-flag{margin:0;padding:0;list-style:none}
-.lens-skills li{padding:.38rem 0;border-top:1px solid var(--rule);font-size:.87rem;line-height:1.35;color:var(--ink-2)}
+.lens-skills li{padding:.16rem 0;border-top:1px solid var(--rule);font-size:.87rem;line-height:1.35;color:var(--ink-2)}
 .lens-flag{counter-reset:lf}
 .lens-flag li{counter-increment:lf;position:relative;padding:.28rem 0 .28rem 1.75rem;border-top:1px solid var(--rule)}
 .lens-flag li::before{content:counter(lf,decimal-leading-zero);position:absolute;left:0;top:.5rem;
