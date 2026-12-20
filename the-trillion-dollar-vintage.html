@@ -2089,12 +2089,60 @@ if (grid){
 :root[data-theme="dark"] #__rb-hire{background:#0d0e11;color:#f3f3f0;border-color:#26282d}
 :root[data-theme="dark"] #__rb-hire a{color:#8fb6ee}
 </style>
-<nav id="__rb-hire" aria-label="Contact Alex Rajcoomar">
+<nav id="__rb-hire" aria-label="Contact Alex Rajcoomar" data-hire-roles="{&quot;audit&quot;: &quot;Audit&quot;, &quot;tax&quot;: &quot;Tax&quot;, &quot;fpa&quot;: &quot;FP&amp;A&quot;, &quot;data&quot;: &quot;Data&quot;, &quot;consulting&quot;: &quot;Consulting&quot;}">
   <div>Alex Rajcoomar, Bachelor of Accounting and Financial Management (Honours, Co-op), Analytics stream. Available for co-op January to April 2027.
-    <div class="hire-links"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email</a><a href="/?lens=fpa">More FP&amp;A work</a></div>
+    <div class="hire-links"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email</a><a class="hire-more" href="/?lens=fpa">More FP&amp;A work</a></div>
     <div class="hire-source"><b>Built from</b> two documents in a strict chain of custody, the adjudication and the evidence pack it stands on, with every number, probability, ruling and conclusion transcribed unchanged and its evidence label kept.</div>
   </div>
-</nav><!--/__hire-->
+</nav><style>
+#__rb-hire[hidden]{display:none}
+.hire-back-standalone{display:block;padding:.6rem clamp(1rem,4vw,2rem);background:#faf9f6;color:#14509b;font:500 13px/1.35 system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hire-back-standalone{background:#0d0e11;color:#8fb6ee}}
+:root[data-theme="dark"] .hire-back-standalone{background:#0d0e11;color:#8fb6ee}
+</style><script>
+document.addEventListener('DOMContentLoaded', function () {
+  var nav = document.getElementById('__rb-hire');
+  var roles;
+  try { roles = JSON.parse(nav.dataset.hireRoles); } catch (e) { return; }
+  // A piece may replace its address during startup (Predictive History
+  // keeps only the fragment). The navigation entry retains the arrival URL.
+  var search = location.search;
+  if (!search && window.performance && performance.getEntriesByType) {
+    var entry = performance.getEntriesByType('navigation')[0];
+    if (entry) search = new URL(entry.name).search;
+  }
+  var role = new URLSearchParams(search).get('lens');
+  if (!role || !Object.prototype.hasOwnProperty.call(roles, role)) return;
+  var label = roles[role];
+  var target = '/?lens=' + encodeURIComponent(role);
+  document.querySelectorAll('a[href*="resume.html"]').forEach(function (link) {
+    var url = new URL(link.getAttribute('href'), location.href);
+    if (url.origin === location.origin && /(^|\/)resume\.html$/.test(url.pathname)) {
+      url.searchParams.set('lens', role);
+      link.setAttribute('href', 'resume.html' + url.search + url.hash);
+    }
+  });
+  var more = nav.querySelector('.hire-more');
+  if (!more) {
+    more = document.createElement('a');
+    more.className = 'hire-more';
+    nav.querySelector('.hire-links').appendChild(more);
+  }
+  more.href = target;
+  more.textContent = 'More ' + label + ' work';
+  nav.hidden = false;
+  var back = document.createElement('a');
+  back.className = 'hire-back';
+  back.href = target;
+  back.textContent = 'Back to ' + label;
+  var right = document.querySelector('#__rb .__rb-right');
+  if (right) right.insertBefore(back, right.firstChild);
+  else {
+    back.classList.add('hire-back-standalone');
+    document.body.insertBefore(back, document.body.firstChild);
+  }
+});
+</script><!--/__hire-->
 <!--__rbp-->
 <!-- The pill styles itself: this block used to live only with the top bar,
      so the seven tool pages, which carry the pill alone, rendered it as an

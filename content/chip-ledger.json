@@ -1,0 +1,228 @@
+{
+ "note": "Inputs of chip-ledger.html. 'quarter', 'gains' and 'margins' are figures read in company earnings releases; 'claims' are statements an AI chatbot made and what the sources say; 'backout' is the chatbot's own arithmetic; 'practice' holds invented numbers that describe no company. build/chip_ledger.py computes the rest; run it after an edit.",
+ "quarter": {
+  "label": "the quarter ended 25 October 2026",
+  "revenue": 115844,
+  "cost": 29168,
+  "rd": 7454,
+  "sga": 1702,
+  "other": 1497,
+  "tax": 13730,
+  "net": 65287,
+  "margin": 74.8,
+  "guide": [
+   71,
+   72
+  ]
+ },
+ "gains": [
+  ["Q1 FY27", 15936, 58321],
+  ["Q2 FY27", 7771, 59688],
+  ["Q3 FY27", 1767, 65287]
+ ],
+ "micron": {
+  "company": 86.8,
+  "cloud": 83,
+  "claimed": [83, 85.7]
+ },
+ "charge": {
+  "quarter": "Q2 FY23",
+  "billion": 1.32
+ },
+ "bom": {
+  "claimed": 6750,
+  "estimate": 6400,
+  "memory": 2900
+ },
+ "lives": [
+  4,
+  6
+ ],
+ "floor": 45,
+ "backout": {
+  "price": 40000,
+  "rows": [
+   ["High-bandwidth memory", 3250, 83],
+   ["Logic dies and packaging", 1950, 66.4],
+   ["Board, power and assembly", 1550, 25]
+  ]
+ },
+ "margins": {
+  "nvidia": [
+   ["Q1 FY22", 64.1],
+   ["Q2 FY22", 64.8],
+   ["Q3 FY22", 65.2],
+   ["Q4 FY22", 65.4],
+   ["Q1 FY23", 65.5],
+   ["Q2 FY23", 43.5],
+   ["Q3 FY23", 53.6],
+   ["Q4 FY23", 63.3],
+   ["Q1 FY24", 64.6],
+   ["Q2 FY24", 70.1],
+   ["Q3 FY24", 74.0],
+   ["Q4 FY24", 76.0],
+   ["Q1 FY25", 78.4],
+   ["Q2 FY25", 75.1],
+   ["Q3 FY25", 74.6],
+   ["Q4 FY25", 73.0],
+   ["Q1 FY26", 60.5],
+   ["Q2 FY26", 72.4],
+   ["Q3 FY26", 73.4],
+   ["Q4 FY26", 75.0],
+   ["Q1 FY27", 74.9],
+   ["Q2 FY27", 75.0],
+   ["Q3 FY27", 74.8]
+  ],
+  "micron": [
+   ["Q1 FY18", 55.1],
+   ["Q2 FY18", 58.1],
+   ["Q3 FY18", 60.6],
+   ["Q4 FY18", 61.0],
+   ["Q1 FY19", 58.3],
+   ["Q2 FY19", 49.1],
+   ["Q3 FY19", 38.2],
+   ["Q4 FY19", 28.6],
+   ["Q1 FY20", 26.6],
+   ["Q2 FY20", 28.2],
+   ["Q3 FY20", 32.4],
+   ["Q4 FY20", 34.1],
+   ["Q1 FY21", 30.1],
+   ["Q2 FY21", 26.4],
+   ["Q3 FY21", 42.1],
+   ["Q4 FY21", 47.3],
+   ["Q1 FY22", 46.4],
+   ["Q2 FY22", 47.2],
+   ["Q3 FY22", 46.7],
+   ["Q4 FY22", 39.5],
+   ["Q1 FY23", 21.9],
+   ["Q2 FY23", -32.7],
+   ["Q3 FY23", -17.8],
+   ["Q4 FY23", -10.8],
+   ["Q1 FY24", -0.7],
+   ["Q2 FY24", 18.5],
+   ["Q3 FY24", 26.9],
+   ["Q4 FY24", 35.3],
+   ["Q1 FY25", 38.4],
+   ["Q2 FY25", 36.8],
+   ["Q3 FY25", 37.7],
+   ["Q4 FY25", 44.7],
+   ["Q1 FY26", 56.0],
+   ["Q2 FY26", 74.4],
+   ["Q3 FY26", 84.6],
+   ["Q4 FY26", 86.8]
+  ]
+ },
+ "practice": {
+  "fab": {
+   "sales": 20,
+   "variable": 4,
+   "fixed": 8,
+   "volume_fall": 25,
+   "price_fall": 30
+  },
+  "make": {
+   "units": 50000,
+   "buy": 40000,
+   "design": 500,
+   "unit": 12000,
+   "spent": 200
+  },
+  "slots": {
+   "total": 10000,
+   "A": {
+    "price": 40000,
+    "variable": 7000,
+    "slots": 2
+   },
+   "B": {
+    "price": 25000,
+    "variable": 4000,
+    "slots": 1
+   }
+  },
+  "wafer": {
+   "cost": 1000000,
+   "grades": [
+    ["Top", 300, 3000],
+    ["Middle", 500, 1000],
+    ["Low", 200, 500]
+   ]
+  },
+  "memory": {
+   "planned": 100000,
+   "made": 90000,
+   "std_gb": 192,
+   "std_price": 10,
+   "paid": 12,
+   "bought": 18000000,
+   "used": 17500000
+  },
+  "cluster": {
+   "cost": 100,
+   "yearly": 30,
+   "rate": 10,
+   "lives": [
+    4,
+    6
+   ]
+  },
+  "life": {
+   "cost": 600,
+   "was": 4,
+   "after": 1,
+   "now": 6
+  }
+ },
+ "sources": [
+  {
+   "id": "q3",
+   "title": "NVIDIA: results for the third quarter of fiscal 2027, 17 November 2026",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027"
+  },
+  {
+   "id": "q2",
+   "title": "NVIDIA: results for the second quarter of fiscal 2027",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027"
+  },
+  {
+   "id": "p23",
+   "title": "NVIDIA: preliminary results for the second quarter of fiscal 2023, with the inventory charge",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-announces-preliminary-financial-resultsfor-second-quarter-fiscal-2023"
+  },
+  {
+   "id": "r23",
+   "title": "NVIDIA: results for the second quarter of fiscal 2023",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2023"
+  },
+  {
+   "id": "mu",
+   "title": "Micron: results for the fourth quarter of fiscal 2026, filed with the SEC",
+   "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm"
+  },
+  {
+   "id": "mu23",
+   "title": "Micron: results for the fourth quarter of fiscal 2023, filed with the SEC",
+   "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312523000051/a2023q4ex991-pressrelease.htm"
+  },
+  {
+   "id": "epoch",
+   "title": "Epoch AI: what an NVIDIA B200 costs to produce",
+   "url": "https://epoch.ai/data-insights/b200-cost-breakdown"
+  },
+  {
+   "id": "goog",
+   "title": "Alphabet: Form 10-K for 2023, with the change in server lives",
+   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/goog-20231231.htm"
+  },
+  {
+   "id": "nt",
+   "title": "NVIDIA: notification of late filing, Form 12b-25, 4 December 2026",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm"
+  },
+  {
+   "id": "tenq",
+   "title": "NVIDIA: Form 10-Q for the quarter ended 25 October 2026, filed 9 December 2026",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm"
+  }
+ ]
+}
