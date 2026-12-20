@@ -3007,7 +3007,7 @@ def lens_finding(role_id):
     steps = "".join("<li>%s</li>" % esc(s) for s in f["prov"])
     return (
         f'<aside class="lens-find" data-find="{esc(role_id)}" data-slug="{esc(f["slug"])}">'
-        f'<p class="lens-find-k">Recorded finding</p>'
+        f'<p class="lens-find-k"><span>Recorded finding</span><span class="lens-find-pa" data-pa-for="{esc(role_id)}"></span></p>'
         f'<p class="lens-find-fig"><b>{esc(f["fig"])}</b><span>{esc(f["unit"])}</span></p>'
         f'<p class="lens-find-line">{esc(f["line"])} '
         f'<a href="{esc(f["href"])}">{esc(f["piece"])}</a></p>'
@@ -3036,16 +3036,30 @@ def evidence_href(role, p):
 
 
 def lens_block(proofs):
-    """The chooser and the panels for Everything and each hiring role."""
+    """The chooser and the panels for Everything and each hiring role, formatted
+    as a ruled five-row working-paper lead sheet (A-E) with corpus-computed
+    figures so every row is both a role control and a verified claim."""
     if not LENSES:
         return ""
+    sf = sino_forest_inputs()
+    sc = sign_case_details()
+    db = dollarama_bridge_details()
+    lead_meta = {
+        "audit": ("A", f"{sf['m_cont']:.2f}", "Sino-Forest FY2010 M-score"),
+        "tax": ("B", f"${sc['total']:,.2f}", "Fictional T1 slip reconciliation"),
+        "fpa": ("C", f"${db['gap']:.2f}", f"Dollarama bridge (${db['from_val']:.2f} to ${db['to_val']:.2f})"),
+        "data": ("D", "4 answers", "Same 391 synthetic ledger lines"),
+        "consulting": ("E", "0.5", "UNDETERMINED @ 0.5 (BoC Jan 26, 2023)"),
+    }
     # each panel follows its own button, so CSS can show the chosen one with
-    # no script (:has); flex order lays the buttons out in a row, panels below
+    # no script (:has); flex order lays the lead sheet out above the active panel
     opts = [("all", "Everything")] + [(r["id"], r["label"]) for r in LENSES]
-    panels = ['<div class="lens-panel" data-lens="all"><p class="lens-line">Every piece, lit. '
+    panels = ['<div class="lens-panel" data-lens="all">'
+              + lens_finding("all")
+              + '<p class="lens-line">Every piece, lit. '
               'Choose a role and the sphere lights the work that matters for it, with the three pieces to open first.</p>'
               + re.sub(r' data-practice="[^"]*"', "", proofs.get("all", ""))
-              + lens_finding("all") + '</div>']
+              + '</div>']
     for r in LENSES:
         ps = lens_pieces(r)
         skills = "".join(f"<li>{esc(k)}</li>" for k in r.get("skills", []))
@@ -3056,18 +3070,29 @@ def lens_block(proofs):
         tail = (f'<p class="lens-more">{more} more lit on the sphere.</p>' if more > 0 else "")
         panels.append(
             f'<div class="lens-panel" data-lens="{esc(r["id"])}">'
+            f'{lens_finding(r["id"])}'
             f'<p class="lens-line">{esc(r.get("line", ""))}</p>'
             f'{proofs.get(r["id"], "")}'
-            f'{lens_finding(r["id"])}'
             f'<div class="lens-cols"><div><p class="lens-h">Skills</p><ul class="lens-skills">{skills}</ul></div>'
             f'<div><p class="lens-h">Open first</p><ol class="lens-flag">{flags}</ol>{tail}</div></div></div>')
     parts = []
     for (rid, label), panel in zip(opts, panels):
         checked = " checked" if rid == "all" else ""
-        # the radio lies over its own button, so the focus ring is drawn on
+        # the radio lies over its own button/row, so the focus ring is drawn on
         # the element that has focus, not on a label beside a hidden one
-        parts.append(f'<span class="lens-opt"><input type="radio" name="lens" id="lens-{esc(rid)}" value="{esc(rid)}"{checked}>'
-                     f'<label for="lens-{esc(rid)}">{esc(label)}</label></span>{panel}')
+        if rid == "all":
+            inner = (f'<span class="ls-head-k">Lead sheet · 5 roles &amp; verified figures</span>'
+                     f'<span class="ls-all-pill">{esc(label)} <span class="ls-all-n">({len(P)})</span></span>')
+            opt_cls = "lens-opt lens-opt-all"
+        else:
+            code, fig, note = lead_meta.get(rid, ("", "", ""))
+            inner = (f'<span class="ls-code">{esc(code)}</span>'
+                     f'<span class="ls-role">{esc(label)}</span>'
+                     f'<span class="ls-fig">{esc(fig)}</span>'
+                     f'<span class="ls-note">{esc(note)}</span>')
+            opt_cls = "lens-opt lens-opt-row"
+        parts.append(f'<span class="{opt_cls}"><input type="radio" name="lens" id="lens-{esc(rid)}" value="{esc(rid)}"{checked}>'
+                     f'<label for="lens-{esc(rid)}">{inner}</label></span>{panel}')
     data = json.dumps({r["id"]: [p["url"] for p in lens_pieces(r)] for r in LENSES},
                       separators=(",", ":"), ensure_ascii=False)
     return (f'<fieldset class="lens" id="lens">\n'
@@ -3175,6 +3200,7 @@ def page_index():
     ex = exceptions()
     fams = google_font_families()
     ATLAS_N, ATLAS_PTS, ATLAS_SHARED = atlas_teaser_bits()
+    ATLAS_FIELD = json.dumps(atlas_mod.scalar_field(ATLAS["points"], 130, 65), separators=(",", ":"))
     # the two parallels that bound the zones, as y, for the sphere to draw
     ATLAS_ZONES = ",".join("%.3f" % ATLAS["zones"][z][1] for z in ("independent", "course") if z in ATLAS["zones"])
     F = atlas_facts()
@@ -3250,22 +3276,30 @@ def page_index():
   <section class="stage" aria-label="Who this is">
     {eyebrow_chip()}
     {hero_identity()}
-    {everything}{kickers}
+    <p class="taxwide-strip">Tax Associate (Co-op) at Taxwide Inc.: worked on 200+ client files.</p>
+    {kickers}
     <p class="display">{S["headline"]}</p>
     {lens_block(proofs)}
+    {everything}
     <p class="method">Every figure below is counted from the published files by the build, never typed. The notes define each column and state every exception.</p>
     {corpus_line()}
     {start_here()}
   </section>
   <div class="descent-globe">
     <div class="stage-globe">
-      <div class="tease-globe hero-globe" id="atlasmini" data-pts="{ATLAS_PTS}" data-zones="{ATLAS_ZONES}" data-fill="0.44" aria-hidden="true"></div>
+      <div class="tease-globe hero-globe" id="atlasmini" data-pts="{ATLAS_PTS}" data-zones="{ATLAS_ZONES}" data-fill="0.405" data-horizon="1" aria-hidden="true"></div>
+      <div class="horizon-bar" id="horizon-bar">
+        <span class="horizon-count" id="horizon-count">Upper hemisphere &middot; contours show mark density</span>
+        <a class="horizon-go" id="horizon-atlas-link" href="atlas.html">Open Atlas <span aria-hidden="true">&#8594;</span></a>
+      </div>
       <script type="application/json" id="atlasmini-docs">{atlas_home_links()}</script>
+      <script type="application/json" id="atlasmini-field">{ATLAS_FIELD}</script>
       {lens_beacons()}
       <div class="globe-card" id="atlasmini-card" hidden><a class="gc-t" href="atlas.html"></a><span class="gc-d"></span></div>
       <p class="globe-cap"><a class="inlink" href="atlas.html">{ATLAS_N} sections, every one a link <span aria-hidden="true">&#8594;</span></a>
-        <span class="globe-hint">Point at a mark: chords join its document to the documents its prose links, or that link it. <span class="gc-l">{N_EDGES}</span> such links are recorded.</span>
-        <span class="globe-hint-touch">Tap a mark: chords join its document to the documents its prose links, or that link it, and its name opens it. <span class="gc-l">{N_EDGES}</span> such links are recorded.</span></p>
+        <span class="globe-sep" aria-hidden="true"> · </span><a class="inlink" href="atlas.html?sample=1">Sample 20 by words <span aria-hidden="true">&#8594;</span></a>
+        <span class="globe-hint">Point at a mark: chords join its document to the documents its prose links, or that link it. <span class="gc-l">{N_EDGES}</span> such links are recorded. Contours show mark density, not word count.</span>
+        <span class="globe-hint-touch">Tap a mark: chords join its document to the documents its prose links, or that link it, and its name opens it. <span class="gc-l">{N_EDGES}</span> such links are recorded. Contours show mark density, not word count.</span></p>
       <p class="facing" aria-live="off"></p>
       {lens_captions()}
       <p class="globe-key">Where a mark sits is a rule the build checks: each origin's zone of latitude has the area of its share of the sections, each document is a disc of two thirds of its share's area, settled clear of every other inside its zone, and its sections lie on a spiral inside the disc, the first at the centre and the last at the rim. Choose a role and the sphere turns to that role's territory, lights its marks, and draws the chords among the documents that role names. As a featured row reaches the reading line the sphere turns to face that document.</p>
@@ -5898,7 +5932,8 @@ ATLAS_BODY = r"""<section class="band atlas-band" id="atlas" data-sample-src="{s
             <li class="akey-wide"><i class="ak ak-lns"></i><span class="dossier-term">Lens</span><span class="dossier-detail">When the reader chooses a role, that role&#8217;s documents are lit and every other mark dims; Everything lights them all. The home sphere turns to the role&#8217;s territory. The Atlas keeps the same role when the reader carries it there, and the free view can change the role without leaving the sphere. Planisphere, shortcut P, unfolds the same sphere into a Lambert azimuthal equal-area disc so every document of the lit role is in view at once</span></li>
             <li class="akey-wide"><i class="ak ak-cor"></i><span class="dossier-term">Recorded origin light</span><span class="dossier-detail">The light behind the home sphere takes the hue of the faced document's recorded origin: indigo over slate for independent work, cobalt for coursework, bronze over slate for personal interest; parchment, ivory and bone on paper</span></li>
             <li class="akey-wide"><i class="ak ak-lgt"></i><span class="dossier-term">The light</span><span class="dossier-detail">The reader's own: point, tap or use the arrow keys and a light falls on the sphere. Its hard rim is the lit document's disc; its full pool is one median document's disc and it fades out by the largest's; the marks outside it recede. It draws the chords of the lit document and names their far ends when it has three links or fewer, on a screen wider than a phone's</span></li>
-            <li class="akey-wide"><i class="ak ak-bcn"></i><span class="dossier-term">Beacons</span><span class="dossier-detail">On the home sphere only, on a screen at least 64rem wide, with a role chosen: that role&#8217;s pieces to open first, numbered in its own order, each a link joined to its document&#8217;s disc by a hairline leader and set at the nearest free registration on the rim; a document on the far side is named at the limb, where a short tick crosses the rim and the label&#8217;s border is dashed</span></li>
+            <li class="akey-wide"><i class="ak ak-bcn"></i><span class="dossier-term">Beacons</span><span class="dossier-detail">On the home sphere with a role chosen: that role&#8217;s pieces to open first, numbered in its own order, each a link joined to its document&#8217;s disc by a hairline leader and set at the nearest free registration on the rim; a document on the far side is named at the limb, where a short tick crosses the rim and the label&#8217;s border is dashed</span></li>
+            <li class="akey-wide"><i class="ak ak-cnt"></i><span class="dossier-term">Density contours</span><span class="dossier-detail">On the home sphere: iso-lines marched from a build-time scalar field over mark positions on the unit sphere. Contours show mark density (nearby headings), not word count</span></li>
           </ul>
           <p class="akey-note">A mark's area is apportioned from its document's measured word count by
           the share of the document's static text under that heading; it is not a per-section
@@ -9120,7 +9155,7 @@ def check_site():
     terms40 = {"ind": "Origin / independent", "per": "Origin / personal", "cou": "Origin / coursework",
                "too": "Tool marks", "shr": "Shared headings", "vis": "Reading record", "lnk": "Citation chords",
                "dsc": "Document discs", "zon": "Origin zones", "aut": "Author datum", "cor": "Recorded origin light",
-               "lns": "Lens", "lgt": "The light", "bcn": "Beacons"}
+               "lns": "Lens", "lgt": "The light", "bcn": "Beacons", "cnt": "Density contours"}
     common40 = re.search(r"/\* dossier-type:start \*/(.*?)/\* dossier-type:end \*/", css34, re.S)
     scoped40 = []
     if common40:

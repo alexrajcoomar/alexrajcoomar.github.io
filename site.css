@@ -1985,6 +1985,7 @@ body.atlas-free .atlas-h1{font-size:clamp(1.2rem,1.7vw,1.42rem);max-width:24em;
 .lw:hover{color:var(--accent);border-bottom-color:var(--accent)}
 .lw:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .ak-too{background:var(--tool)}
+.ak-cnt{background:none;border:1px dashed var(--accent)}
 /* the stem swatch is the mark and its stalk, at the scale the sphere draws it */
 .ak-shr{width:.6rem;height:.75rem;border-radius:0;background:none;position:relative}
 .ak-shr::before{content:"";position:absolute;left:50%;top:.06rem;width:.34rem;height:.34rem;
@@ -4732,7 +4733,9 @@ html.selected-review .stack-end{
 .lens-find{margin:.15rem 0 0;padding:.75rem .85rem .8rem;border:1px solid var(--edge);
   border-top:2px solid var(--ink-2);background:var(--paper)}
 .lens-find-k{margin:0 0 .35rem;font:var(--meta-weight) var(--meta-size)/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  letter-spacing:var(--meta-track);text-transform:uppercase;color:var(--ink-3)}
+  letter-spacing:var(--meta-track);text-transform:uppercase;color:var(--ink-3);
+  display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;flex-wrap:wrap}
+.lens-find-pa{color:var(--ref);font-variant-numeric:tabular-nums;letter-spacing:.05em}
 .lens-find-fig{margin:0}
 .lens-find-fig b{display:block;color:var(--ink);font-size:clamp(1.35rem,2.2vw,1.75rem);font-weight:680;
   line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums lining-nums}
@@ -5301,4 +5304,122 @@ body:not(.atlas-free) .atlas-find,body:not(.atlas-free) .atlas-lens{display:none
 @media (hover:none){
   .sechead h2 .anchor{display:none}
 }
+
+/* ---- Home hybrid: Engraved Celestial Plate + Working-Paper Lead Sheet ---- */
+html.js .descent-globe .tease-globe.hero-globe{background:none}
+html.js .descent-globe .tease-globe.hero-globe::before,
+html.js .descent-globe .tease-globe.hero-globe::after{display:none}
+.descent-globe .tease-globe.hero-globe canvas{touch-action:pan-y}
+.taxwide-strip{margin:.08rem 0 0;padding:.34rem .58rem;border-left:2.5px solid var(--accent);
+  background:var(--panel);color:var(--ink);font-size:.82rem;line-height:1.38;max-width:38rem}
+.horizon-bar{display:none}
+
+/* Ruled 5-row working-paper lead sheet inside canonical #lens fieldset */
+.descent > .stage .lens{margin:.28rem 0 0;max-width:38rem}
+.descent > .stage .lens-lab{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+.descent > .stage .lens-opts{display:flex;flex-wrap:wrap;gap:0;border-top:2px solid var(--ink)}
+.descent > .stage .lens-opt{position:relative;display:block;flex:0 0 100%;min-width:0}
+.descent > .stage .lens-opt > input{border-radius:0}
+.descent > .stage .lens-opt-all{order:-2;border-bottom:1px solid var(--rule-strong)}
+.descent > .stage .lens-opt-all > label{display:flex;align-items:center;justify-content:space-between;gap:.5rem;
+  width:100%;min-height:44px;padding:.25rem .35rem;border:0;border-radius:0;background:transparent;
+  color:var(--ink-2);font-weight:560}
+.descent > .stage .ls-head-k{font:600 .69rem/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  letter-spacing:.075em;text-transform:uppercase;color:var(--ink-3)}
+.descent > .stage .ls-all-pill{display:inline-flex;align-items:center;gap:.3rem;
+  padding:.32rem .65rem;border:1px solid var(--edge);border-radius:var(--radius);
+  background:var(--panel);color:var(--ink);font-size:.76rem;font-weight:640;white-space:nowrap}
+.descent > .stage .ls-all-n{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.7rem;opacity:.82}
+.descent > .stage .lens-opt-all > input:checked + label{background:transparent;box-shadow:none;color:var(--ink)}
+.descent > .stage .lens-opt-all > input:checked + label .ls-all-pill{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+.descent > .stage .lens-opt-row{order:-1;border-bottom:1px solid var(--rule)}
+.descent > .stage .lens-opt-row > label{display:grid;grid-template-columns:1.35rem 5.15rem 5.2rem minmax(0,1fr);
+  align-items:center;gap:.45rem;width:100%;min-height:44px;padding:.22rem .35rem;border:0;border-radius:0;
+  background:transparent;color:var(--ink-2);font-weight:500}
+.descent > .stage .lens-opt-row:hover > label{background:color-mix(in srgb,var(--panel) 70%,transparent);color:var(--ink)}
+.descent > .stage .lens-opt-row > input:checked + label{background:var(--panel);color:var(--ink);
+  box-shadow:inset 3px 0 0 var(--accent)}
+.descent > .stage .ls-code{font:660 .72rem/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ref)}
+.descent > .stage .ls-role{font-size:.84rem;font-weight:640;color:var(--ink);white-space:nowrap}
+.descent > .stage .ls-fig{font:680 .85rem/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color:var(--ink);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.descent > .stage .ls-note{font-size:.76rem;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.descent > .stage .lens-panel{order:1;flex:0 0 100%;margin-top:0;border:0;border-top:1px solid var(--ink);
+  border-bottom:1px solid var(--rule-strong);border-left:0;background:transparent;padding:.5rem 0 .65rem;gap:.65rem}
+.descent > .stage .lens-panel .lens-find{order:-3;margin:0;padding:.52rem .68rem .58rem}
+.descent > .stage .lens-panel .lens-line{order:-2;font-size:.86rem;line-height:1.45;color:var(--ink-2)}
+.descent > .stage .lens-panel .lens-cols{order:-1}
+.descent > .stage .lens-panel .rproof{order:0}
+.descent > .stage .lens-find-fig{display:flex;align-items:baseline;gap:.55rem;flex-wrap:wrap}
+.descent > .stage .lens-find-fig b{display:inline;font-size:clamp(1.22rem,1.8vw,1.48rem)}
+.descent > .stage .lens-find-fig span{display:inline;margin-top:0}
+.descent > .stage .lens-find-line{margin:.3rem 0 0;font-size:.82rem;line-height:1.42}
+.descent > .stage .am-box{margin:.38rem 0 0;padding:.45rem .55rem}
+.descent > .stage .am-q{font-size:.78rem;margin-bottom:.32rem}
+.descent > .stage .am-opts{gap:.3rem}
+.descent > .stage .am-opt{padding:.38rem .55rem;font-size:.76rem;line-height:1.28}
+.descent > .stage .lens-find-prov{margin:.35rem 0 0;padding-top:.28rem}
+.descent > .stage .lens-everything{margin-top:.25rem}
+
+@media (min-width:64rem){
+  .descent{grid-template-columns:minmax(0,5.4fr) minmax(0,6.6fr);column-gap:clamp(1.5rem,2.6vw,2.5rem);align-items:start}
+  .descent > .stage{padding-block:.48rem 1.15rem;gap:.26rem 0;min-height:0;align-content:start}
+  .descent > .stage .eyeb{padding-top:.22rem;font-size:.69rem}
+  .descent > .stage .ident .name{font-size:clamp(1.8rem,2.3vw,2.08rem);margin:0}
+  .descent > .stage .ident .standing{font-size:.81rem;margin:.08rem 0 0}
+  .descent > .stage .ident .term{font-size:.77rem;margin:.05rem 0 0}
+  .descent > .stage .ident .links{margin-top:.2rem;font-size:.8rem}
+  .descent > .stage .display{font-size:clamp(1.34rem,1.85vw,1.56rem);line-height:1.12;margin:.08rem 0 0}
+  .descent > .stage .lens{margin:.2rem 0 0}
+  .descent > .stage .lens-panel{padding:.4rem 0 .55rem;gap:.55rem}
+  .descent > .stage .lens-panel .lens-find{padding:.46rem .62rem .5rem}
+  .descent-globe{top:calc(var(--stick) + .4rem);min-height:0;align-content:start;padding-top:.2rem}
+  .descent-globe .tease-globe.hero-globe{width:min(100%,588px);max-width:588px;aspect-ratio:1/1;margin-inline:auto}
+  .descent-globe .stage-globe .globe-cap{max-width:30rem;margin-top:.2rem}
+  .descent-globe .stage-globe .globe-key{max-width:38em;margin-top:.35rem;padding-top:.4rem;font-size:.74rem}
+}
+
+@media (max-width:63.99rem){
+  .descent-globe{order:-1;position:static;top:auto;padding:0;margin-inline:calc(var(--gap) * -1);
+    border-bottom:1px solid var(--rule-strong);background:var(--paper)}
+  .descent-globe .tease-globe.hero-globe{width:100%;max-width:none;aspect-ratio:auto;height:176px;
+    margin:0;touch-action:pan-y}
+  .descent-globe .stage-globe .globe-cap,
+  .descent-globe .stage-globe .globe-key,
+  .descent-globe .stage-globe .facing,
+  .descent-globe .stage-globe .lens-cap{display:none}
+  .horizon-bar{display:flex;justify-content:space-between;align-items:center;gap:.5rem;
+    min-height:44px;padding:0 var(--gap);border-top:1px solid var(--rule);background:var(--panel)}
+  .horizon-count{font:560 .72rem/1.25 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    color:var(--ink-2);font-variant-numeric:tabular-nums;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .horizon-go{display:inline-flex;align-items:center;gap:.28rem;min-height:44px;padding:0 .2rem;
+    font:640 .72rem/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.04em;
+    text-transform:uppercase;color:var(--accent);text-decoration:none;white-space:nowrap;flex-shrink:0}
+  .descent > .stage{padding-block:.3rem 1rem;gap:.18rem 0}
+  .descent > .stage .eyeb{display:none}
+  .descent > .stage .ident{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.45rem;row-gap:.04rem}
+  .descent > .stage .ident .name{font-size:1.28rem;line-height:1.08;margin:0;flex:0 0 auto}
+  .descent > .stage .ident .standing{font-size:.7rem;line-height:1.22;margin:0;color:var(--ink-2)}
+  .descent > .stage .ident .term{font-size:.7rem;line-height:1.22;margin:0;color:var(--ink-3)}
+  .descent > .stage .ident .links{flex:0 0 100%;margin:.06rem 0 0;font-size:.75rem;display:flex;gap:.85rem;align-items:center}
+  .descent > .stage .taxwide-strip{font-size:.71rem;padding:.22rem .45rem;line-height:1.24}
+  .descent > .stage .display{font-size:1.08rem;line-height:1.12;margin:.04rem 0 0}
+  .descent > .stage .lens{margin:.1rem 0 0}
+  .descent > .stage .ls-head-k{font-size:.6rem;letter-spacing:.05em}
+  .descent > .stage .lens-opt-all > label{padding:.12rem .2rem}
+  .descent > .stage .ls-all-pill{padding:.24rem .55rem;font-size:.72rem}
+  .descent > .stage .lens-opt-row > label{grid-template-columns:1.1rem 4.65rem 4.65rem minmax(0,1fr);gap:.3rem;padding:.1rem .18rem}
+  .descent > .stage .ls-role{font-size:.79rem}
+  .descent > .stage .ls-fig{font-size:.79rem}
+  .descent > .stage .ls-note{font-size:.7rem}
+  .descent > .stage .lens-panel{padding:.3rem 0 .45rem;gap:.45rem}
+  .descent > .stage .lens-panel .lens-find{padding:.34rem .5rem .38rem}
+  .descent > .stage .lens-find-k{font-size:.63rem;margin-bottom:.16rem}
+  .descent > .stage .lens-find-fig b{font-size:1.1rem}
+  .descent > .stage .lens-find-fig span{font-size:.63rem}
+  .descent > .stage .lens-find-line{font-size:.75rem;line-height:1.3;margin-top:.16rem}
+}
+
 

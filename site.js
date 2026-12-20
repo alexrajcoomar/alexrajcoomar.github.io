@@ -1226,7 +1226,7 @@
        on the Atlas page, which is this sphere's key; check 27 holds the two
        lists to each other. A channel drawn here and not listed there fails
        the build, and so does a key entry nothing draws. */
-    var CHANNELS = ["ind", "cou", "per", "too", "shr", "vis", "lnk", "dsc", "zon", "aut", "cor", "lns", "bcn"];
+    var CHANNELS = ["ind", "cou", "per", "too", "shr", "vis", "lnk", "dsc", "zon", "aut", "cor", "lns", "bcn", "cnt"];
 
     /* This block sits outside the file's main closure, so it reads the motion
        preference for itself rather than borrowing a variable that is not in
@@ -1309,6 +1309,18 @@
        (the role picker and its Open first list come first), so the numbered
        list there is the only one, and nothing is laid over the sphere. */
     var bcnWide = window.matchMedia ? window.matchMedia("(min-width:64rem)") : null;
+    var curLens = "all";
+    var FINDING_URL = {
+      all: "flagged-in-hindsight.html",
+      audit: "flagged-in-hindsight.html",
+      tax: "would-you-sign.html",
+      fpa: "dollarama-desk.html",
+      data: "disappearing-exception.html",
+      consulting: "crucible-cockpit.html"
+    };
+    function isHorizon() {
+      return host.getAttribute("data-horizon") === "1" && window.innerWidth < 1024;
+    }
     function setBeacons(v) {
       bcnV = v;
       for (var ci = 0; ci < lensCaps.length; ci++) {
@@ -1316,9 +1328,9 @@
       }
       bcn = []; bcnW = bcnH = 0;
       if (!bcnLayer) return;
-      var wide = !bcnWide || bcnWide.matches;
+      var allow = !isHorizon();
       for (var si = 0; si < bcnSets.length; si++) {
-        var on = wide && !!lensLit && bcnSets[si].getAttribute("data-lens") === v;
+        var on = allow && !!lensLit && bcnSets[si].getAttribute("data-lens") === v;
         bcnSets[si].hidden = !on;
         if (!on) continue;
         var as = bcnSets[si].querySelectorAll("a.bcn");
@@ -1332,6 +1344,7 @@
       if (!bcn.length) { host.removeAttribute("data-beacons"); bcnPlaced = -1; }
     }
     function setLens(v) {
+      curLens = v || "all";
       var urls = v && v !== "all" && Object.prototype.hasOwnProperty.call(lensRoles, v) ? lensRoles[v] : null;
       lensFirst = -1;
       if (!urls || !docs.length) { lensLit = null; }
@@ -1416,22 +1429,87 @@
     function size() {
       var r = host.getBoundingClientRect();
       dpr = Math.min(2, window.devicePixelRatio || 1);
-      /* The host is a real box now. It used to be styled by nothing at
-         all, so getBoundingClientRect returned a height of zero, this
-         floor caught it, and a 140px sphere was drawn in the middle of a
-         1,168px canvas. The floor stays as a floor and is no longer the
-         thing deciding the size. */
       W = Math.max(160, r.width);
-      H = Math.max(160, r.height);
+      H = Math.max(120, r.height);
       cv.width = Math.round(W * dpr);
       cv.height = Math.round(H * dpr);
       cv.style.width = W + "px";
       cv.style.height = H + "px";
-      R = Math.min(W, H) * (+host.getAttribute("data-fill") || 0.44);
-      /* The marks were drawn for a 350px box (R = 154). At hero scale the
-         same rule is drawn proportionally, so a bigger sphere is the same
-         picture larger and not the same dots further apart. */
-      S = Math.max(1, R / 154);
+      if (host.getAttribute("data-horizon") === "1" && window.innerWidth < 1024) {
+        R = Math.max(W * 0.56, H * 1.24);
+      } else {
+        var fill = +host.getAttribute("data-fill") || 0.395;
+        R = Math.min(W, H) * (W < 530 ? Math.min(0.42, fill + 0.015) : fill);
+      }
+      S = Math.max(0.88, R / 154);
+    }
+
+    /* Precomputed scalar-field contour decoder. Marched lazily in
+       requestIdleCallback AFTER first paint so first paint never blocks on
+       contour geometry. Contours encode mark density, not word count. */
+    var contourLines = null;
+    function marchContours() {
+      var el = document.getElementById("atlasmini-field");
+      if (!el) return;
+      var t0 = performance.now();
+      var payload;
+      try { payload = JSON.parse(el.textContent); } catch (e) { return; }
+      if (!payload || !payload.d) return;
+      var n = payload.n | 0, m = payload.m | 0, sc = payload.scale || 15;
+      var bin = atob(payload.d);
+      var vals = new Float32Array((m + 1) * (n + 1));
+      var px = new Float32Array((m + 1) * (n + 1));
+      var py = new Float32Array((m + 1) * (n + 1));
+      var pz = new Float32Array((m + 1) * (n + 1));
+      var idx = 0, tau = Math.PI * 2;
+      for (var j = 0; j <= m; j++) {
+        var lat = Math.PI * (j / m - 0.5), cl = Math.cos(lat), sl = Math.sin(lat);
+        var acc = 0, rowOff = j * (n + 1);
+        for (var i = 0; i < n; i++) {
+          acc = (acc + bin.charCodeAt(idx++)) & 255;
+          var ang = tau * i / n;
+          vals[rowOff + i] = acc / sc;
+          px[rowOff + i] = cl * Math.sin(ang);
+          py[rowOff + i] = sl;
+          pz[rowOff + i] = cl * Math.cos(ang);
+        }
+        vals[rowOff + n] = vals[rowOff];
+        px[rowOff + n] = px[rowOff];
+        py[rowOff + n] = py[rowOff];
+        pz[rowOff + n] = pz[rowOff];
+      }
+      var segs = [];
+      for (var lv = 0; lv < 18; lv++) segs.push([]);
+      var cIdx = [0, 0, 0, 0];
+      for (j = 0; j < m; j++) {
+        var r0 = j * (n + 1), r1 = (j + 1) * (n + 1);
+        for (i = 0; i < n; i++) {
+          cIdx[0] = r0 + i; cIdx[1] = r1 + i; cIdx[2] = r1 + i + 1; cIdx[3] = r0 + i + 1;
+          var v0 = vals[cIdx[0]], v1 = vals[cIdx[1]], v2 = vals[cIdx[2]], v3 = vals[cIdx[3]];
+          var vmin = Math.min(v0, v1, v2, v3), vmax = Math.max(v0, v1, v2, v3);
+          var lo = Math.max(1, Math.ceil(vmin)), hi = Math.min(17, Math.floor(vmax));
+          for (var level = lo; level <= hi; level++) {
+            var arr = segs[level];
+            var found = 0;
+            for (var k = 0; k < 4; k++) {
+              var ia = cIdx[k], ib = cIdx[(k + 1) & 3];
+              var va = vals[ia], vb = vals[ib];
+              if ((va < level) === (vb < level)) continue;
+              var f = (level - va) / (vb - va);
+              arr.push(
+                px[ia] + f * (px[ib] - px[ia]),
+                py[ia] + f * (py[ib] - py[ia]),
+                pz[ia] + f * (pz[ib] - pz[ia])
+              );
+              found++;
+            }
+            if (found & 1) arr.length -= 3;
+          }
+        }
+      }
+      contourLines = segs.map(function (a) { return new Float32Array(a); });
+      host.setAttribute("data-contours-ms", (performance.now() - t0).toFixed(2));
+      paint();
     }
 
     /* The depth alpha is quantised to twelve steps and the colour strings
@@ -1683,88 +1761,225 @@
       ctx.restore();
     }
     var hover = -1;
+    function drawEngravedScale(isDark, small) {
+      var Rs = R * 1.114, Ri = R * 1.04;
+      var brass = isDark ? "#f2c484" : "#985413";
+      var ice = isDark ? "#94e3fe" : "#116082";
+      var thin = small ? 0.72 : 1;
+      var deg = Math.PI / 180;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.strokeStyle = rgba(brass, 0.49);
+      ctx.lineWidth = 0.7;
+      ctx.beginPath(); ctx.arc(0, 0, Rs, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = rgba(ice, 0.42);
+      ctx.lineWidth = 0.55;
+      ctx.beginPath(); ctx.arc(0, 0, Ri, 0, Math.PI * 2); ctx.stroke();
+      for (var i = 0; i < 360; i++) {
+        var maj10 = i % 10 === 0, maj5 = i % 5 === 0;
+        var len = (maj10 ? 12 : maj5 ? 8 : 4) * thin;
+        ctx.strokeStyle = rgba(maj10 ? brass : ice, maj5 ? 0.85 : 0.48);
+        ctx.lineWidth = maj10 ? 1 : 0.6;
+        ctx.beginPath();
+        ctx.moveTo(0, -Rs + 1);
+        ctx.lineTo(0, -Rs + len);
+        ctx.stroke();
+        if (i % 30 === 0 && !small) {
+          ctx.fillStyle = rgba(brass, 0.88);
+          ctx.font = "10.5px ui-monospace, 'IBM Plex Mono', monospace";
+          ctx.textAlign = "center";
+          ctx.fillText(i + "\u00b0", 0, -Rs - 6);
+        }
+        ctx.rotate(deg);
+      }
+      ctx.restore();
+    }
+    function drawGraticuleLines(isDark) {
+      var brass = isDark ? "#f2c484" : "#985413";
+      var ice = isDark ? "#94e3fe" : "#116082";
+      var tau = Math.PI * 2;
+      function curve(fn, col, w, a) {
+        ctx.beginPath();
+        var go = false;
+        for (var i = 0; i <= 96; i++) {
+          var s = project(fn(tau * i / 96));
+          if (s[2] < 0) go = false;
+          else { if (go) ctx.lineTo(s[0], s[1]); else ctx.moveTo(s[0], s[1]); go = true; }
+        }
+        ctx.strokeStyle = rgba(col, a);
+        ctx.lineWidth = w;
+        ctx.stroke();
+      }
+      for (var m = 0; m < 12; m++) {
+        var a0 = m * Math.PI / 12, ca = Math.cos(a0), sa = Math.sin(a0);
+        curve(function (t) { return [Math.cos(t) * sa, Math.sin(t), Math.cos(t) * ca]; },
+              ice, m % 3 ? 0.45 : 0.75, m % 3 ? 0.16 : 0.28);
+      }
+      for (var p = -5; p <= 5; p++) {
+        var lat = p * Math.PI / 12, cl = Math.cos(lat), sl = Math.sin(lat);
+        curve(function (t) { return [cl * Math.sin(t), sl, cl * Math.cos(t)]; },
+              p === 0 ? brass : ice, p === 0 ? 0.9 : 0.45, p === 0 ? 0.68 : 0.2);
+      }
+    }
+    function drawDensityContours(isDark, small) {
+      if (!contourLines) return;
+      var brass = isDark ? "#f2c484" : "#985413";
+      var ice = isDark ? "#94e3fe" : "#116082";
+      var step = (dragT || springOn) && small ? 2 : 1;
+      var dim = lensLit ? 0.52 : 1;
+      for (var k = 1; k < contourLines.length; k += step) {
+        var a = contourLines[k];
+        if (!a || !a.length) continue;
+        ctx.beginPath();
+        for (var j = 0; j < a.length; j += 6) {
+          var p0 = project([a[j], a[j + 1], a[j + 2]]);
+          if (p0[2] < 0) continue;
+          var p1 = project([a[j + 3], a[j + 4], a[j + 5]]);
+          if (p1[2] < -0.05) continue;
+          ctx.moveTo(p0[0], p0[1]);
+          ctx.lineTo(p1[0], p1[1]);
+        }
+        ctx.strokeStyle = rgba(k > 12 ? brass : ice, dim * (0.22 + 0.018 * k));
+        ctx.lineWidth = k % 4 ? 0.68 : 0.98;
+        ctx.stroke();
+      }
+    }
+    function drawPositionAngleLeader(paDoc, isDark) {
+      if (paDoc < 0 || !docs[paDoc]) return;
+      var d = docs[paDoc];
+      var s = project(nrm(d.p));
+      var dx = s[0] - cx, dy = s[1] - cy;
+      var dist = Math.sqrt(dx * dx + dy * dy);
+      var paRad = dist > 0.5 ? Math.atan2(dx, -dy) : 0;
+      var paDeg = (paRad * 180 / Math.PI + 360) % 360;
+      var Rs = R * 1.114;
+      var ex = cx + Math.sin(paRad) * Rs;
+      var ey = cy - Math.cos(paRad) * Rs;
+      var brass = isDark ? "#f2c484" : "#985413";
+      var far = s[2] < 0;
+      ctx.save();
+      ctx.strokeStyle = rgba(brass, far ? 0.6 : 0.92);
+      ctx.lineWidth = 1.15;
+      if (far) ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(s[0], s[1]);
+      ctx.lineTo(ex, ey);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      /* target ring on mark */
+      ctx.beginPath();
+      ctx.arc(s[0], s[1], 6.5, 0, Math.PI * 2);
+      ctx.strokeStyle = brass;
+      ctx.lineWidth = 1.3;
+      ctx.stroke();
+      /* precision marker directly on the engraved scale at paRad */
+      ctx.beginPath();
+      ctx.arc(ex, ey, 3.2, 0, Math.PI * 2);
+      ctx.fillStyle = brass;
+      ctx.fill();
+      ctx.restore();
+      var paStr = (paDeg < 10 ? "00" : paDeg < 100 ? "0" : "") + paDeg.toFixed(1) + "\u00b0";
+      host.setAttribute("data-pa", paDeg.toFixed(2));
+      host.setAttribute("data-pa-doc", d.t);
+      var badges = document.querySelectorAll('.lens-find-pa[data-pa-for="' + curLens + '"]');
+      for (var bi = 0; bi < badges.length; bi++) {
+        badges[bi].textContent = "PA " + paStr + " \u00b7 " + (far ? "far limb" : "marked on sphere");
+      }
+    }
     function paint() {
-      cx = W / 2; cy = H / 2;
+      var horiz = isHorizon();
+      cx = W / 2;
+      cy = horiz ? (R * 1.13 + 12) : (H / 2);
       _cy1 = Math.cos(yaw); _sy1 = Math.sin(yaw);
       _cp1 = Math.cos(pitch); _sp1 = Math.sin(pitch);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
+      var isDark = dark();
+      var small = W < 530;
+      var ice = isDark ? "#94e3fe" : "#116082";
+      var cool = isDark ? "#4f9dbe" : "#33879a";
+      var sea = isDark ? "#0a2534" : "#cce4e7";
+      /* 1. Engraved 360-degree screen-fixed angular scale at 1.114r + inner ring at 1.04r */
+      drawEngravedScale(isDark, small);
+      /* 2. Layered atmosphere halo to 1.13r */
       if (lit) {
-        var isDark = dark();
-        /* the corona: the ground glow and the limb halo in the faced
-           document's origin hue (see CORONA), blending on the spring's
-           curve when the origin changes. Fades to nothing at the box edge,
-           so the canvas boundary never shows as a line through the light. */
-        var cp = coronaNow(), g0c = cp[0], g1c = cp[1];
-        var edge = Math.min(W, H) / 2;
-        var g0 = ctx.createRadialGradient(cx, cy, R * 1.02, cx, cy, Math.max(R * 1.05, edge));
-        g0.addColorStop(0, rgbaArr(g0c, isDark ? 0.11 : 0.3));
-        g0.addColorStop(0.55, rgbaArr(g0c, isDark ? 0.035 : 0.1));
-        g0.addColorStop(1, rgbaArr(g0c, 0));
-        ctx.fillStyle = g0;
-        ctx.fillRect(0, 0, W, H);
-        var g1 = ctx.createRadialGradient(cx, cy, R, cx, cy, R * 1.13);
-        g1.addColorStop(0, rgbaArr(g1c, isDark ? 0.24 : 0.42));
-        g1.addColorStop(0.45, rgbaArr(g1c, isDark ? 0.08 : 0.14));
-        g1.addColorStop(1, rgbaArr(g1c, 0));
-        ctx.fillStyle = g1;
+        var ga = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.13);
+        ga.addColorStop(0, sea);
+        ga.addColorStop(0.884, isDark ? "rgba(96,205,246,0.44)" : "rgba(82,146,163,0.24)");
+        ga.addColorStop(0.93, isDark ? "rgba(77,182,225,0.13)" : "rgba(84,149,171,0.13)");
+        ga.addColorStop(1, rgba(cool, 0));
+        ctx.fillStyle = ga;
         ctx.beginPath();
         ctx.arc(cx, cy, R * 1.13, 0, Math.PI * 2);
-        ctx.arc(cx, cy, R, 0, Math.PI * 2, true);
         ctx.fill();
-      }
-      /* the body of the sphere: a faint limb shading inside the disc, so
-         the ball reads as a ball on paper as well as on the dark ground.
-         It is at most a twentieth of the ink at the very edge, under the
-         marks, and it carries no data. */
-      if (lit) {
-        var g2 = ctx.createRadialGradient(cx, cy, R * 0.58, cx, cy, R);
-        g2.addColorStop(0, rgba(DK ? C.i : C.k, 0));
-        g2.addColorStop(1, rgba(DK ? C.i : C.k, DK ? 0.07 : 0.05));
-        ctx.fillStyle = g2;
+        /* 3. Sphere body radial gradient */
+        var gb = ctx.createRadialGradient(cx - R * 0.32, cy - R * 0.48, 0, cx - R * 0.32, cy - R * 0.48, R * 1.55);
+        if (isDark) {
+          gb.addColorStop(0, "#19475b");
+          gb.addColorStop(0.44, "#0c293a");
+          gb.addColorStop(0.84, "#040f1a");
+          gb.addColorStop(1, "#113046");
+        } else {
+          gb.addColorStop(0, "#ffffff");
+          gb.addColorStop(0.68, "#dfede9");
+          gb.addColorStop(1, "#9cc5ca");
+        }
+        ctx.fillStyle = gb;
         ctx.beginPath();
         ctx.arc(cx, cy, R, 0, Math.PI * 2);
         ctx.fill();
       }
-      ctx.beginPath();
-      ctx.arc(cx, cy, R, 0, Math.PI * 2);
-      ctx.strokeStyle = lit ? C.e : C.r;
-      ctx.lineWidth = 1;
-      ctx.stroke();
-      /* the document under the pointer: its marks come forward, the rest
-         hold; the chords its prose records are drawn under the marks */
       var hd = hover >= 0 && own.length ? own[hover] : curDoc;
-      drawReferenceFrame();
-      drawTargetAxes(hover, hd);
-      /* the chords of a newly faced document draw outward over 220ms on
-         the same curve the camera settles on; a pointed document's chords
-         are drawn whole, one paint per change */
       var chordP = 1;
       if (hd === curDoc && chordT0) {
         chordP = damped((performance.now() - chordT0) / 1000, CHORD_W);
         if (chordP >= 0.995) { chordP = 1; chordT0 = 0; }
       }
-      /* the rule, drawn: the two parallels that bound the zones, and every
-         document's disc as a hairline; the document the sphere is showing
-         has its disc drawn in the chord colour, so the cluster the marks
-         make is also the boundary the rule gave it */
-      for (var zi = 0; zi < zonesY.length; zi++) {
-        ring([0, 1, 0], Math.acos(zonesY[zi]), C.k, DK ? 0.2 : 0.16, 1, [3, 5]);
+      /* 4. Clipped interior: back marks (0.24 alpha), graticule, zone parallels,
+            density contours, discs, chords, wavefront, near marks, rim shade */
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.clip();
+
+      /* Back-hemisphere marks at 0.24 alpha */
+      ctx.strokeStyle = rgba(ice, 0.24);
+      ctx.lineWidth = 0.65;
+      ctx.beginPath();
+      for (var bi = 0; bi < pts.length; bi++) {
+        var bp = pts[bi];
+        var bx1 = bp.x * _cy1 + bp.z * _sy1;
+        var bz1 = -bp.x * _sy1 + bp.z * _cy1;
+        var by2 = bp.y * _cp1 - bz1 * _sp1;
+        var bz2 = bp.y * _sp1 + bz1 * _cp1;
+        var bsx = cx + bx1 * R, bsy = cy - by2 * R;
+        SX[bi] = bsx; SY[bi] = bsy; SZ[bi] = bz2;
+        if (bz2 < 0) {
+          ctx.moveTo(bsx + 1, bsy);
+          ctx.arc(bsx, bsy, 1, 0, Math.PI * 2);
+        }
       }
+      ctx.stroke();
+
+      drawGraticuleLines(isDark);
+      drawTargetAxes(hover, hd);
+      for (var zi = 0; zi < zonesY.length; zi++) {
+        ring([0, 1, 0], Math.acos(zonesY[zi]), isDark ? "#f2c484" : "#985413", isDark ? 0.55 : 0.48, 0.9, [3, 4]);
+      }
+      drawDensityContours(isDark, small);
+
       for (var di = 0; di < docs.length; di++) {
         var dd = docs[di];
         if (!(dd.r > 0) || di === hd) continue;
-        /* a lit disc: a wider, fainter ring of the same accent under the
-           hairline, as a halo, so the role's documents read as lit regions */
         if (lensLit && lensLit[di]) {
-          ring(nrm(dd.p), dd.r, C.i, DK ? 0.18 : 0.15, 4.5);
-          ring(nrm(dd.p), dd.r, C.i, DK ? 0.6 : 0.5, 1.2);
+          ring(nrm(dd.p), dd.r, C.i, isDark ? 0.22 : 0.18, 4.2);
+          ring(nrm(dd.p), dd.r, C.i, isDark ? 0.68 : 0.55, 1.2);
         }
-        else ring(nrm(dd.p), dd.r, C.k, lensLit ? (DK ? 0.08 : 0.07) : (DK ? 0.18 : 0.14), 1);
+        else ring(nrm(dd.p), dd.r, C.k, lensLit ? (isDark ? 0.08 : 0.07) : (isDark ? 0.16 : 0.13), 0.9);
       }
       if (hd >= 0 && docs[hd] && docs[hd].r > 0) {
-        ring(nrm(docs[hd].p), docs[hd].r, C.l, DK ? 0.28 : 0.22, 5);
-        ring(nrm(docs[hd].p), docs[hd].r, C.l, 0.85, 1.2);
+        ring(nrm(docs[hd].p), docs[hd].r, C.l, isDark ? 0.30 : 0.24, 5);
+        ring(nrm(docs[hd].p), docs[hd].r, C.l, 0.88, 1.25);
       }
       var drawn = 0;
       if (hd >= 0 && docs[hd]) {
@@ -1773,8 +1988,6 @@
           if (drawChord(D, D.lk[lc].g, D.lk[lc].out, D.lk[lc].into, chordP)) drawn++;
         }
       } else if (lensLit) {
-        /* a chosen role draws the chords among the documents it lights,
-           so the territory reads as a connected argument, not a scatter */
         for (var ci = 0; ci < docs.length; ci++) {
           if (!lensLit[ci]) continue;
           var LD = docs[ci];
@@ -1786,10 +1999,7 @@
           }
         }
       }
-      /* the sphere says what it is showing: the chords with a visible
-         segment in this paint, readable by anything that wants to check */
       if (hd >= 0 || lensLit) host.setAttribute("data-chords", drawn); else host.removeAttribute("data-chords");
-      /* two-pass paint: the far hemisphere first, capped, then the near */
       var waveP = 1, waveC = null;
       if (waveT0) {
         waveP = reducedM ? 1 : Math.min(1, (performance.now() - waveT0) / 480);
@@ -1797,38 +2007,31 @@
         if (lensFirst >= 0 && docs[lensFirst]) waveC = nrm(docs[lensFirst].p);
       }
       if (waveC && waveP < 1) {
-        ring(waveC, waveP * Math.PI, C.i, DK ? 0.55 : 0.5, 1.1);
+        ring(waveC, waveP * Math.PI, C.i, isDark ? 0.58 : 0.52, 1.15);
       }
-      for (var passH = 0; passH < 2; passH++) {
+
+      /* Near-hemisphere marks (and live visible mark count) */
+      var inView = 0;
       for (var i = 0; i < pts.length; i++) {
-        var p = pts[i];
-        var x1 = p.x * _cy1 + p.z * _sy1;
-        var z1 = -p.x * _sy1 + p.z * _cy1;
-        var y2 = p.y * _cp1 - z1 * _sp1;
-        var z2 = p.y * _sp1 + z1 * _cp1;
-        if ((passH === 0) !== (z2 < 0)) continue;
-        var sx = cx + x1 * R, sy = cy - y2 * R;
-        SX[i] = sx; SY[i] = sy; SZ[i] = z2;
+        var z2 = SZ[i];
+        if (z2 < 0) continue;
+        var p = pts[i], sx = SX[i], sy = SY[i];
+        if (sx >= 0 && sx <= W && sy >= 0 && sy <= H) inView++;
         var t = (z2 + 1) / 2;
         var q = (t * 12) | 0;
         var rad = (BAND_R[p.b] + 1.5 * t) * S;
         var kin = hd >= 0 && own[i] === hd, full = false;
         if (lensLit) {
-          /* lit: on the near side, the mark at the full strength of its own
-             colour (LIT_A), which holds 3:1 against the globe's ground in
-             both faces; the far side keeps the depth ramp, lifted. Unlit:
-             one step under the quarter ramp the lens used to draw. */
           if (lensLit[own[i]]) {
             if (waveC && waveP < 1) {
               var pv = nrm([p.x, p.y, p.z]);
               var ang = Math.acos(Math.max(-1, Math.min(1, pv[0] * waveC[0] + pv[1] * waveC[1] + pv[2] * waveC[2])));
               if (ang > waveP * Math.PI) { q = Math.max(0, ((q / 4) | 0) - 1); rad *= 0.8; }
-              else { q = Math.min(12, q + 3); full = z2 >= 0; }
-            } else { q = Math.min(12, q + 3); full = z2 >= 0; }
+              else { q = Math.min(12, q + 3); full = true; }
+            } else { q = Math.min(12, q + 3); full = true; }
           }
           else { q = Math.max(0, ((q / 4) | 0) - 1); rad *= 0.8; }
         }
-        if (z2 < 0) q = Math.min(q, DK ? 4 : 5);
         if (kin) { q = Math.min(12, q + 4); rad += 0.6 * S; }
         if (i === hover) rad += 2.4;
         var foreshort = Math.max(0.22, Math.abs(z2));
@@ -1843,13 +2046,10 @@
           ctx.fillStyle = full ? litTone(p.k) : tone(p.k, q);
           ctx.fill();
         }
-        /* the faced document's marks on the near side carry a ring in the
-           chord violet, so the region the sphere has turned to reads as one
-           lit constellation rather than a scatter of brighter dots */
-        if (kin && z2 > 0) {
+        if (kin) {
           ctx.beginPath();
           ctx.ellipse(sx, sy, rad + 2.2, (rad + 2.2) * foreshort, rot, 0, Math.PI * 2);
-          ctx.strokeStyle = rgba(C.l, 0.22 + 0.33 * t); ctx.lineWidth = 1; ctx.stroke();
+          ctx.strokeStyle = rgba(C.l, 0.28 + 0.35 * t); ctx.lineWidth = 1; ctx.stroke();
         }
         if (i === hover) {
           ctx.beginPath();
@@ -1857,6 +2057,45 @@
           ctx.strokeStyle = C.k; ctx.lineWidth = 1; ctx.stroke();
         }
       }
+
+      /* Rim shade 0.84r..r inside clip */
+      var gr = ctx.createRadialGradient(cx, cy, 0, cx, cy, R);
+      gr.addColorStop(0, rgba(cool, 0));
+      gr.addColorStop(0.84, rgba(cool, 0));
+      gr.addColorStop(0.975, rgba(ice, 0.21));
+      gr.addColorStop(1, rgba(ice, 0.62));
+      ctx.fillStyle = gr;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      /* 5. Crisp limb stroke at r + hairline at r+2 */
+      ctx.strokeStyle = rgba(ice, 0.9);
+      ctx.lineWidth = 1.05;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = rgba(ice, 0.6);
+      ctx.lineWidth = 0.5;
+      ctx.beginPath(); ctx.arc(cx, cy, R + 2, 0, Math.PI * 2); ctx.stroke();
+
+      /* 6. Functional position-angle leader to the engraved scale (within 0.5 deg) */
+      var findDoc = FINDING_URL[curLens] ? docAt[FINDING_URL[curLens]] : -1;
+      var paDoc = hd >= 0 ? hd : (findDoc >= 0 ? findDoc : -1);
+      if (paDoc >= 0) drawPositionAngleLeader(paDoc, isDark);
+
+      host.setAttribute("data-inview", String(inView));
+      var hCount = document.getElementById("horizon-count");
+      if (hCount) {
+        var paAttr = host.getAttribute("data-pa");
+        hCount.textContent = inView.toLocaleString("en-CA") + " marks in view" + (paAttr ? " \u00b7 PA " + Number(paAttr).toFixed(1) + "\u00b0" : "");
+      }
+      var hLink = document.getElementById("horizon-atlas-link");
+      if (hLink) {
+        var qs = [];
+        if (curLens && curLens !== "all") qs.push("lens=" + encodeURIComponent(curLens));
+        qs.push("yaw=" + yaw.toFixed(3));
+        qs.push("pitch=" + pitch.toFixed(3));
+        hLink.setAttribute("href", "atlas.html?" + qs.join("&"));
       }
       placeBeacons();
     }
@@ -1878,7 +2117,10 @@
         for (k = 0; k < bcn.length; k++) { bcn[k].w = bcn[k].el.offsetWidth || 28; bcn[k].h = bcn[k].el.offsetHeight || 24; }
         bcnW = W; bcnH = H;
       }
-      var STEP = Math.PI / 6, GAP = 6, PAD = 4, placed = [], n = 0;
+      /* Place beacons at 15, 45, 75... deg (between the 30-deg scale labels)
+         just outside the 1.114r scale ring so beacons never collide with labels. */
+      var STEP = Math.PI / 6, HALF = Math.PI / 12, GAP = 8, PAD = 4, placed = [], n = 0;
+      var Rb = R * 1.12;
       ctx.save();
       for (k = 0; k < bcn.length; k++) {
         b = bcn[k];
@@ -1886,13 +2128,13 @@
         var dx = s[0] - cx, dy = s[1] - cy, far = s[2] < 0;
         var th = dx * dx + dy * dy > 1 ? Math.atan2(dy, dx) : -Math.PI / 3;
         var ax = far ? cx + Math.cos(th) * R : s[0], ay = far ? cy + Math.sin(th) * R : s[1];
-        var f = th / STEP, k0 = Math.round(f), side = f >= k0 ? 1 : -1, best = null, first = null;
+        var f = (th - HALF) / STEP, k0 = Math.round(f), side = f >= k0 ? 1 : -1, best = null, first = null;
         for (var t = 0; t < 12 && !best; t++) {
-          var kk = k0 + (t % 2 ? side : -side) * ((t + 1) >> 1), a = kk * STEP;
+          var kk = k0 + (t % 2 ? side : -side) * ((t + 1) >> 1), a = kk * STEP + HALF;
           var ca = Math.cos(a), sa = Math.sin(a);
-          var d = R + GAP + b.w / 2 * Math.abs(ca) + b.h / 2 * Math.abs(sa);
-          var x = Math.max(1, Math.min(W - b.w - 1, cx + ca * d - b.w / 2));
-          var y = Math.max(1, Math.min(H - b.h - 1, cy + sa * d - b.h / 2));
+          var d = Rb + GAP + b.w / 2 * Math.abs(ca) + b.h / 2 * Math.abs(sa);
+          var x = Math.max(2, Math.min(W - b.w - 2, cx + ca * d - b.w / 2));
+          var y = Math.max(2, Math.min(H - b.h - 2, cy + sa * d - b.h / 2));
           var box = { x: x, y: y, w: b.w, h: b.h };
           if (!first) first = box;
           var clear = true;
@@ -1990,7 +2232,9 @@
            subtotal; all of it from the build, none of it typed here */
         cardD.textContent = D.card;
       } else if (cardD) {
-        cardD.textContent = D.k + "  \u00b7  " + D.marks + (D.marks === 1 ? " section" : " sections") + "  \u00b7  ";
+        var sp = project(nrm(D.p));
+        var cPa = (Math.atan2(sp[0] - cx, -(sp[1] - cy)) * 180 / Math.PI + 360) % 360;
+        cardD.textContent = "PA " + cPa.toFixed(1) + "\u00b0  \u00b7  " + D.k + "  \u00b7  " + D.marks + (D.marks === 1 ? " section" : " sections") + "  \u00b7  ";
         var lk = document.createElement("span");
         lk.className = "gc-l";
         lk.textContent = (out ? "links " + out : "") + (out && into ? "  \u00b7  " : "") +
@@ -2084,11 +2328,23 @@
     /* The box is sized by CSS before this deferred script runs, so the first
        layout can paint the complete instrument without a delayed swap. */
     function bootTeaser() {
+      /* Orient initial face so Flagged in Hindsight sits cleanly on the near
+         hemisphere (upper-right quadrant, solid brass position-angle leader). */
+      var fhIdx = docAt["flagged-in-hindsight.html"];
+      if (fhIdx !== undefined && docs[fhIdx] && docs[fhIdx].p) {
+        var fp = nrm(docs[fhIdx].p);
+        yaw = Math.atan2(-fp[0], fp[2]) - 0.34;
+        pitch = Math.max(-PITCH_MAX, Math.min(PITCH_MAX, Math.atan2(fp[1], Math.sqrt(fp[0] * fp[0] + fp[2] * fp[2])) - 0.24));
+      }
       host.setAttribute("data-corona", "none"); size(); paint();
       host.setAttribute("data-yaw", yaw.toFixed(3));
       host.setAttribute("data-pitch", pitch.toFixed(3));
+      if (window.requestIdleCallback) requestIdleCallback(marchContours, { timeout: 900 });
+      else setTimeout(marchContours, 60);
     }
     bootTeaser();
+    /* Expose a clean resize/mode hook for layout switches */
+    host.__repaint = function () { size(); setBeacons(curLens); paint(); };
     var t0;
     window.addEventListener("resize", function () {
       clearTimeout(t0);
