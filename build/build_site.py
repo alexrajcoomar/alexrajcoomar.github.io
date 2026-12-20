@@ -1100,21 +1100,26 @@ def resume_download():
 
 
 def resume_links(e):
-    """Keep the four longest by default. For each role, promote its own
-    evidence in declaration order, including pieces below the cutoff."""
-    items = sorted(e["items"], key=lambda p: -p["words"])
+    """Show the declared Canadian evidence first, and otherwise the four
+    longest. Each role promotes its own pieces in declaration order."""
+    items = (e["items"] if e["id"] == "canadian" else
+             sorted(e["items"], key=lambda p: -p["words"]))
 
-    def links(order):
-        return ", ".join('<a href="%s">%s</a>' % (esc(p["url"]), esc(p["t"])) for p in order[:4])
+    def links(order, role=None):
+        def href(piece):
+            if role and piece["slug"] in role["pieces"]:
+                return piece["url"] + "?" + urllib.parse.urlencode({"lens": role["id"]})
+            return piece["url"]
+        return ", ".join('<a href="%s">%s</a>' % (esc(href(p)), esc(p["t"])) for p in order[:4])
 
     default = links(items)
     variants = []
     for role in LENSES:
         rank = {slug: i for i, slug in enumerate(role["pieces"])}
-        variant = links(sorted(items, key=lambda p: rank.get(p["slug"], len(rank))))
+        variant = links(sorted(items, key=lambda p: rank.get(p["slug"], len(rank))), role)
         if variant != default:
             variants.append(f'<template data-role="{esc(role["id"])}">{variant}</template>')
-    return '<span class="resume-links">' + default + "".join(variants) + '</span>'
+    return '<span class="resume-links" data-capability="%s">' % esc(e["id"]) + default + "".join(variants) + '</span>'
 
 
 def resume_pdf_source():
@@ -4608,24 +4613,85 @@ HIRE_STYLE = """
 
 
 def hire_end(p):
-    if not p or (p["surface"] != "independent" and p["k"] != "Tool"):
+    if not p:
+        return ""
+    eligible = p["surface"] == "independent" or p["k"] == "Tool"
+    role = next((r for r in LENSES if p["slug"] in r.get("pieces", [])), None)
+    # A lens leaves the remaining featured rows at the end of the statement.
+    routed = role is not None or p in featured_pieces()[:HOME_ROWS]
+    if not eligible and not routed:
         return ""
     degree = next((e["credential"] for e in RESUME_D.get("education", []) if e.get("credential")), "")
     intro = esc(SHORT) + (", " + esc(degree) if degree else "") + "."
     if COOP_TERM:
         intro += f" Available for co-op {esc(COOP_TERM)}."
-    role = next((r for r in LENSES if p["slug"] in r.get("pieces", [])), None)
-    more = f'<a href="/?lens={esc(role["id"])}">More {esc(role["label"])} work</a>' if role else ""
+    more = f'<a class="hire-more" href="/?lens={esc(role["id"])}">More {esc(role["label"])} work</a>' if role else ""
     source = ""
     if (p.get("built_from") or "").strip():
         source_id = ' id="__rb-from"' if p["k"] == "Tool" else ""
         source = f'<div class="hire-source"{source_id}>{from_line(p)}</div>'
-    return f"""{HIRE_STYLE}<nav id="__rb-hire" aria-label="Contact {esc(SHORT)}">
+    attrs = extra = ""
+    if routed:
+        # Some pieces run entirely without site.js or site.css. Keep the
+        # enhancement in the build-owned block and the original links intact.
+        roles = esc(json.dumps({r["id"]: r["label"] for r in LENSES}, ensure_ascii=True))
+        hidden = " hidden" if not eligible else ""
+        attrs = f' data-hire-roles="{roles}"{hidden}'
+        extra = r"""<style>
+#__rb-hire[hidden]{display:none}
+.hire-back-standalone{display:block;padding:.6rem clamp(1rem,4vw,2rem);background:#faf9f6;color:#14509b;font:500 13px/1.35 system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hire-back-standalone{background:#0d0e11;color:#8fb6ee}}
+:root[data-theme="dark"] .hire-back-standalone{background:#0d0e11;color:#8fb6ee}
+</style><script>
+document.addEventListener('DOMContentLoaded', function () {
+  var nav = document.getElementById('__rb-hire');
+  var roles;
+  try { roles = JSON.parse(nav.dataset.hireRoles); } catch (e) { return; }
+  // A piece may replace its address during startup (Predictive History
+  // keeps only the fragment). The navigation entry retains the arrival URL.
+  var search = location.search;
+  if (!search && window.performance && performance.getEntriesByType) {
+    var entry = performance.getEntriesByType('navigation')[0];
+    if (entry) search = new URL(entry.name).search;
+  }
+  var role = new URLSearchParams(search).get('lens');
+  if (!role || !Object.prototype.hasOwnProperty.call(roles, role)) return;
+  var label = roles[role];
+  var target = '/?lens=' + encodeURIComponent(role);
+  document.querySelectorAll('a[href*="resume.html"]').forEach(function (link) {
+    var url = new URL(link.getAttribute('href'), location.href);
+    if (url.origin === location.origin && /(^|\/)resume\.html$/.test(url.pathname)) {
+      url.searchParams.set('lens', role);
+      link.setAttribute('href', 'resume.html' + url.search + url.hash);
+    }
+  });
+  var more = nav.querySelector('.hire-more');
+  if (!more) {
+    more = document.createElement('a');
+    more.className = 'hire-more';
+    nav.querySelector('.hire-links').appendChild(more);
+  }
+  more.href = target;
+  more.textContent = 'More ' + label + ' work';
+  nav.hidden = false;
+  var back = document.createElement('a');
+  back.className = 'hire-back';
+  back.href = target;
+  back.textContent = 'Back to ' + label;
+  var right = document.querySelector('#__rb .__rb-right');
+  if (right) right.insertBefore(back, right.firstChild);
+  else {
+    back.classList.add('hire-back-standalone');
+    document.body.insertBefore(back, document.body.firstChild);
+  }
+});
+</script>"""
+    return f"""{HIRE_STYLE}<nav id="__rb-hire" aria-label="Contact {esc(SHORT)}"{attrs}>
   <div>{intro}
     <div class="hire-links"><a href="resume.html">Resume</a>{hire_email()}{more}</div>
     {source}
   </div>
-</nav>"""
+</nav>{extra}"""
 
 
 def inject_hire(text, p):
@@ -9988,6 +10054,88 @@ def check_site():
                     % (n52, filled52, open52, wg52, wo52 - wg52))
         if h52 != wh52:
             failr52("links %s to %s, not to %s" % (n52, h52, wh52))
+
+    # 62. Read the role sources and links the browser actually receives.
+    t62 = T["carried_roles"] = {"pages": 0, "links": 0, "sources": 0, "wrong": 0}
+    declared62 = {r["id"]: r["label"] for r in LENSES}
+    expected62 = {r["id"]: [p["url"] for p in lens_pieces(r)] for r in LENSES}
+    routed62 = {url for urls in expected62.values() for url in urls}
+    routed62.update(p["url"] for p in featured_pieces()[:HOME_ROWS])
+
+    def fail62(page, message):
+        t62["wrong"] += 1
+        problems.append(_p("62", page + ": " + message))
+
+    class RoleReader62(HTMLParser):
+        def __init__(self, page):
+            super().__init__(convert_charrefs=True)
+            self.page, self.resume, self.canadian, self.template = page, False, False, 0
+            self.first = None
+            self.hire_data = False
+
+        def handle_starttag(self, tag, attrs):
+            a = dict(attrs)
+            if tag == "nav" and a.get("id") == "__rb-hire" and "data-hire-roles" in a:
+                self.hire_data = True
+                t62["sources"] += 1
+                try:
+                    roles = json.loads(a["data-hire-roles"])
+                except (ValueError, TypeError):
+                    roles = None
+                if roles != declared62:
+                    fail62(self.page, "hiring role data differs from declared roles")
+            radio = tag == "input" and a.get("name") == "lens"
+            if radio or "data-lens" in a:
+                role = a.get("value" if radio else "data-lens")
+                t62["sources"] += 1
+                if role != "all" and role not in declared62:
+                    fail62(self.page, "role selector names undeclared role %r" % role)
+            if tag == "span" and "resume-links" in a.get("class", "").split():
+                self.resume = True
+                self.canadian = a.get("data-capability") == "canadian"
+            if self.resume and tag == "template":
+                self.template += 1
+                t62["sources"] += 1
+                if a.get("data-role") not in declared62:
+                    fail62(self.page, "resume template names an undeclared role")
+            if tag == "a":
+                href = a.get("href") or ""
+                if self.canadian and not self.template and self.first is None:
+                    self.first = href
+                query = urllib.parse.urlsplit(href).query
+                carried = urllib.parse.parse_qs(query, keep_blank_values=True).get("lens", [])
+                if "hire-more" in a.get("class", "").split() and len(carried) != 1:
+                    fail62(self.page, "hiring role link must carry one role")
+                for role in carried:
+                    t62["links"] += 1
+                    if role not in declared62:
+                        fail62(self.page, "role link names undeclared role %r" % role)
+
+        def handle_endtag(self, tag):
+            if self.resume and tag == "template" and self.template:
+                self.template -= 1
+            elif self.resume and tag == "span":
+                self.resume = self.canadian = False
+
+    for page62 in html_files:
+        look("62", page62)
+        t62["pages"] += 1
+        raw62 = open(os.path.join(OUT, page62), encoding="utf-8", errors="ignore").read()
+        reader62 = RoleReader62(page62)
+        reader62.feed(raw62)
+        if page62 in routed62 and not reader62.hire_data:
+            fail62(page62, "hiring role data is missing")
+        if page62 == "resume.html" and reader62.first not in expected62.get("tax", []):
+            fail62(page62, "first Canadian evidence is not a Tax role piece")
+        if page62 == "index.html":
+            data62 = re.search(r'<script[^>]*id="lens-roles"[^>]*>(.*?)</script>', raw62, re.S)
+            try:
+                roles62 = json.loads(data62.group(1)) if data62 else None
+            except ValueError:
+                roles62 = None
+            t62["sources"] += 1
+            if roles62 != expected62:
+                fail62(page62, "lens role data differs from declared roles and pieces")
 
     # 59. Execute the actual lens handler against the rows written to the page.
     # A small DOM supplies only the operations this handler uses; the expected
