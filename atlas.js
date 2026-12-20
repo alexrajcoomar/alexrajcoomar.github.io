@@ -3226,7 +3226,15 @@
     try {
       if (lensRole === "all") { localStorage.removeItem("lens"); sessionStorage.setItem("lens", "all"); }
       else { localStorage.setItem("lens", lensRole); sessionStorage.setItem("lens", lensRole); }
+      var lu = new URL(location.href);
+      if ((lu.searchParams.get("lens") || "all") !== lensRole) {
+        if (lensRole === "all") lu.searchParams.delete("lens"); else lu.searchParams.set("lens", lensRole);
+        history.replaceState(history.state, "", lu.pathname + lu.search + lu.hash);
+      }
     } catch (e) {}
+    /* the shell reads the address before storage, so the address changes
+       first; then every carried link and the shell's own echoes follow */
+    document.dispatchEvent(new CustomEvent("lenschange", { detail: lensRole }));
     showFinding(lensRole);
     var bar = document.getElementById("atlas-roles");
     if (bar) {
