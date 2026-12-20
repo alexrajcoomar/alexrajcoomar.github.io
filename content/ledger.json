@@ -9,9 +9,9 @@
  "summary": {
   "copy": 52,
   "styling": 5,
-  "untouched": 9,
-  "new": 8,
-  "pieces": 74
+  "untouched": 12,
+  "new": 9,
+  "pieces": 78
  },
  "pieces": {
   "flagged-in-hindsight": {
@@ -2624,6 +2624,38 @@
    "url": "would-you-pass.html",
    "title": "Would you pass the journal?",
    "class": "untouched",
+   "text_diff": [
+    "(new in this pass: no baseline text)"
+   ]
+  },
+  "potter-ledger": {
+   "url": "potter-ledger.html",
+   "title": "The Potter Ledger",
+   "class": "untouched",
+   "text_diff": [
+    "(new in this pass: no baseline text)"
+   ]
+  },
+  "chip-ledger": {
+   "url": "chip-ledger.html",
+   "title": "The Chip Ledger",
+   "class": "untouched",
+   "text_diff": [
+    "(new in this pass: no baseline text)"
+   ]
+  },
+  "disappearing-exception": {
+   "url": "disappearing-exception.html",
+   "title": "The disappearing exception",
+   "class": "untouched",
+   "text_diff": [
+    "(new in this pass: no baseline text)"
+   ]
+  },
+  "t1-review-diagnostic": {
+   "url": "t1-review-diagnostic.html",
+   "title": "T1 second review",
+   "class": "new",
    "text_diff": [
     "(new in this pass: no baseline text)"
    ]

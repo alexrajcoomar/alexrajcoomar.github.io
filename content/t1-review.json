@@ -1,0 +1,394 @@
+{
+  "title": "T1 second review",
+  "year": 2025,
+  "province": "Ontario",
+  "source": {
+    "label": "CRA Ontario return, page 5",
+    "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-r/5006-r-25e.pdf",
+    "read": "2026-12-19"
+  },
+  "units": "Whole Canadian dollars",
+  "flags": [
+    {
+      "id": 1,
+      "title": "Employment income",
+      "line": "Line 10100",
+      "question": "Did you get a replacement T4 or a slip from another employer?",
+      "note": "Compare the latest slips with the return. A difference can mean a missing slip, a duplicate entry or a valid adjustment.",
+      "op": "neq",
+      "fields": [
+        "T4 box 14 total",
+        "Line 10100"
+      ],
+      "sources": [
+        {
+          "label": "CRA employment income",
+          "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-10100-employment-income.html",
+          "read": "2026-12-19"
+        }
+      ],
+      "origin": ""
+    },
+    {
+      "id": 2,
+      "title": "Interest income",
+      "line": "Line 12100",
+      "question": "Who contributed to the account, and how much of the interest is yours?",
+      "note": "The return shows less than the share recorded here. Other investment income on this line can hide an omitted slip.",
+      "op": "gt",
+      "fields": [
+        "Your share of T5 box 13",
+        "Line 12100"
+      ],
+      "sources": [
+        {
+          "label": "CRA T5 box 13",
+          "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/tax-slips/understand-your-tax-slips/t5-slips/t5-statement-investment-income-slip-information-individuals.html#bx13",
+          "read": "2026-12-19"
+        },
+        {
+          "label": "CRA joint accounts",
+          "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-12100-interest-other-investment-income.html",
+          "read": "2026-12-19"
+        }
+      ],
+      "origin": ""
+    },
+    {
+      "id": 3,
+      "title": "Pension splitting",
+      "line": "Line 21000 and Form T1032",
+      "question": "Have you both signed the joint election to split pension income?",
+      "note": "The transferring partner has a deduction on the return. Form T1032 calls for both signatures.",
+      "op": "missing",
+      "fields": [
+        "Line 21000",
+        "Both signed T1032"
+      ],
+      "sources": [
+        {
+          "label": "CRA Form T1032",
+          "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t1032/t1032-25e.txt",
+          "read": "2026-12-19"
+        }
+      ],
+      "origin": ""
+    },
+    {
+      "id": 4,
+      "title": "Spouse or partner amount",
+      "line": "Line 30300 and Schedule 5",
+      "question": "Can we confirm the net income on your partner’s return before claiming the spouse or partner amount?",
+      "note": "For partners living together all year, assume the full basic personal amount of {base} and no caregiver supplement. Subtract the partner’s net income, with a minimum result of zero.",
+      "op": "spouse",
+      "fields": [
+        "Line 30300",
+        "Partner’s net income, line 23600"
+      ],
+      "sources": [
+        {
+          "label": "CRA Schedule 5, page 2",
+          "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s5/5000-s5-25e.pdf",
+          "read": "2026-12-19"
+        },
+        {
+          "label": "CRA Ontario return, page 5",
+          "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-r/5006-r-25e.pdf",
+          "read": "2026-12-19"
+        }
+      ],
+      "origin": "",
+      "base": 16129
+    },
+    {
+      "id": 5,
+      "title": "Medical expenses",
+      "line": "Line 33099",
+      "question": "Which receipts fall outside the selected period or were already claimed?",
+      "note": "Use eligible payments in one 12-month period ending in 2025. Exclude amounts anyone claimed for 2024. These cases exclude deaths.",
+      "op": "gt",
+      "fields": [
+        "Line 33099",
+        "Unclaimed receipts in the 12-month period"
+      ],
+      "sources": [
+        {
+          "label": "CRA guide, line 33099",
+          "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-25e.pdf",
+          "read": "2026-12-19"
+        }
+      ],
+      "origin": ""
+    },
+    {
+      "id": 6,
+      "title": "Unused tuition",
+      "line": "Federal Schedule 11, line 9",
+      "question": "Can we see your latest 2024 assessment or reassessment for unused tuition?",
+      "note": "Compare the unused federal amount carried forward, separately from this year’s tuition.",
+      "op": "neq",
+      "fields": [
+        "Schedule 11, line 9",
+        "2024 assessed balance"
+      ],
+      "sources": [
+        {
+          "label": "CRA Schedule 11",
+          "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s11/5000-s11-25e.pdf",
+          "read": "2026-12-19"
+        }
+      ],
+      "origin": ""
+    },
+    {
+      "id": 7,
+      "title": "RRSP deduction",
+      "line": "Line 20800 and Schedule 7",
+      "question": "Did you transfer income into your RRSP that could explain the difference?",
+      "note": "The deduction exceeds the limit on the latest assessment. Schedule 7 accounts for qualifying transfers separately.",
+      "op": "gt",
+      "fields": [
+        "Line 20800",
+        "2025 limit on latest notice"
+      ],
+      "sources": [
+        {
+          "label": "CRA Schedule 7, Part C",
+          "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s7/5000-s7-25e.pdf",
+          "read": "2026-12-19"
+        }
+      ],
+      "origin": ""
+    },
+    {
+      "id": 8,
+      "title": "FHSA deduction",
+      "line": "Line 20805 and Schedule 15",
+      "question": "Can we check the FHSA receipts and any transfers from your RRSP?",
+      "note": "The claim exceeds the maximum deduction on Schedule 15. Participation room alone cannot establish that maximum.",
+      "op": "gt",
+      "fields": [
+        "Line 20805",
+        "Schedule 15, line 51"
+      ],
+      "sources": [
+        {
+          "label": "CRA Schedule 15, Step 3",
+          "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s15/5000-s15-25e.pdf",
+          "read": "2026-12-19"
+        }
+      ],
+      "origin": ""
+    },
+    {
+      "id": 9,
+      "title": "Home Buyers’ Plan",
+      "line": "Schedule 7, Part B and line 12900",
+      "question": "How much did you designate as a Home Buyers’ Plan repayment?",
+      "note": "Compare the required minimum with the designated repayment plus any shortfall already reported on line 12900. Exclude other income on that line.",
+      "op": "gt",
+      "fields": [
+        "HBP minimum due",
+        "HBP designation plus shortfall on line 12900"
+      ],
+      "sources": [
+        {
+          "label": "CRA Schedule 7, Part B",
+          "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s7/5000-s7-25e.pdf",
+          "read": "2026-12-19"
+        }
+      ],
+      "origin": ""
+    },
+    {
+      "id": 10,
+      "origin": ""
+    }
+  ],
+  "cases": [
+    {
+      "title": "Job change",
+      "description": "A second employer sent a late slip. A joint account also earned interest during the year.",
+      "values": [
+        [
+          54000,
+          47500
+        ],
+        [
+          420,
+          210
+        ],
+        [
+          0,
+          false
+        ],
+        [
+          0,
+          48000
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1600
+        ],
+        [
+          2400,
+          5300
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        1,
+        2,
+        6
+      ]
+    },
+    {
+      "title": "Retirement",
+      "description": "Partners who lived together all year split pension income and combined their medical receipts.",
+      "values": [
+        [
+          0,
+          0
+        ],
+        [
+          640,
+          640
+        ],
+        [
+          4800,
+          false
+        ],
+        [
+          12000,
+          8300
+        ],
+        [
+          4100,
+          3500
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "title": "Home savings",
+      "description": "A homeowner made retirement contributions and has a repayment due under the Home Buyers’ Plan.",
+      "values": [
+        [
+          82000,
+          82000
+        ],
+        [
+          180,
+          180
+        ],
+        [
+          0,
+          false
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          7600,
+          6100
+        ],
+        [
+          5200,
+          4000
+        ],
+        [
+          1200,
+          800
+        ]
+      ],
+      "expected": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "title": "Reconciled",
+      "description": "The return agrees with the documents supplied. Try changing an amount to see which question opens.",
+      "values": [
+        [
+          63000,
+          63000
+        ],
+        [
+          250,
+          250
+        ],
+        [
+          0,
+          false
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1850,
+          1850
+        ],
+        [
+          1100,
+          1100
+        ],
+        [
+          4500,
+          4500
+        ],
+        [
+          3200,
+          3200
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "expected": []
+    }
+  ]
+}

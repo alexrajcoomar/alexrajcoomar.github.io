@@ -9312,6 +9312,24 @@ def check_site():
         t58["wrong"] += 1
         problems.append(_p("58", "%s: %s" % (sign_case.PAGE, e58)))
 
+    # The standalone review owns its figures and the browser evaluator.
+    # Check the published page here, before any source can overwrite evidence.
+    import t1_review
+    for cid, key, verify in (("60", "t1figures", t1_review.check_figures),
+                             ("61", "t1cases", t1_review.check_cases)):
+        look(cid, t1_review.PAGE)
+        tally = T[key] = {"flags": 0, "sources": 0, "cases": 0, "wrong": 0}
+        try:
+            review = t1_review.load()
+            flags = t1_review.active(review)
+            tally.update(flags=len(flags), cases=len(review["cases"]),
+                         sources=len({s["url"] for flag in flags for s in flag["sources"]}))
+            verify(review)
+        except (OSError, ValueError, KeyError, IndexError, TypeError, StopIteration,
+                subprocess.SubprocessError) as exc:
+            tally["wrong"] = 1
+            problems.append(_p(cid, f"{t1_review.PAGE}: {exc}"))
+
     # 48. the link preview says what the site records. The site card is a
     # picture, so its words are held through the record build/cards.js wrote
     # when it drew them: they must be the four lines preview_says() derives
@@ -9647,6 +9665,44 @@ def check_site():
                     _bad56(f56, "the worker the build writes does not keep %s offline" % k56)
                 else:
                     t56["offline"] += 1
+
+    # 63, 64 and 65. three pieces computed from their inputs. Every figure on
+    # potter-ledger.html, chip-ledger.html and disappearing-exception.html is
+    # an input in the piece's content file or the arithmetic of those inputs:
+    # the module that writes each page renders its region again here, and the
+    # page must be that region byte for byte. The modules refuse, by name,
+    # inputs under which the page would say something untrue: spending that
+    # no longer adds to its total, a quarter that does not add to its net
+    # income, a margin series that parts from the quarter it ends on, a file
+    # in which early rounding hides nothing, or a source cited and not
+    # listed. Check 65 also holds the price lines the reader can download to
+    # the file the seed generates.
+    import potter_ledger, chip_ledger, exception_case
+    t63 = T["potterledger"] = {"cards": 0, "sources": 0, "wrong": 0}
+    t64 = T["chipledger"] = {"claims": 0, "held": 0, "part": 0, "failed": 0, "quarters": 0, "sources": 0, "wrong": 0}
+    t65 = T["exceptioncase"] = {"products": 0, "lines": 0, "methods": 0, "hidden": 0, "wrong": 0}
+    for cid63, mod63 in (("63", potter_ledger), ("64", chip_ledger), ("65", exception_case)):
+        look(cid63, mod63.PAGE)
+        tally63 = {"63": t63, "64": t64, "65": t65}[cid63]
+        try:
+            f63 = mod63.facts()
+            if cid63 == "63":
+                t63["cards"], t63["sources"] = mod63.count(f63), len(f63["d"]["sources"])
+            elif cid63 == "64":
+                said63 = [c63[0] for c63 in mod63._claims(f63)]
+                t64["claims"], t64["held"] = len(said63), said63.count("ok")
+                t64["part"], t64["failed"] = said63.count("part"), said63.count("no")
+                t64["quarters"] = sum(len(s63) for s63 in f63["d"]["margins"].values())
+                t64["sources"] = len(f63["d"]["sources"])
+            else:
+                t65["products"], t65["lines"] = len(f63["P"]), f63["lines"]
+                t65["methods"], t65["hidden"] = len(f63["res"]), len(f63["lost"])
+            why63 = mod63.stale()
+        except (SystemExit, KeyError, TypeError, ValueError, ZeroDivisionError) as e63:
+            why63 = "its content no longer computes: %s" % e63
+        if why63:
+            tally63["wrong"] += 1
+            problems.append(_p(cid63, mod63.PAGE + ": " + why63))
 
     # 50. the Atlas draws only links the corpus records. The chords a reader
     # can see are read from the payload atlas.html carries (afacts.lk), and
