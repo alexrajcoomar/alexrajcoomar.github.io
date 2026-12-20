@@ -856,6 +856,17 @@ def build(ctx):
             note="The slips, issuers and amounts are fictional, and the page says so. The check holds the arithmetic and "
                  "that each citation exists, not the judgment of which mark is right, and not what the CRA pages say today.")
 
+    t = T.get("tieout", {})
+    checked("The Tax case drawing traces each slip to its keyed rows. The bars share one scale and the "
+            "overstatement on one line cancels the shortfall on another, leaving total income unchanged.",
+            ["58"],
+            f"{t.get('labels', 0)} labels read and {t.get('marks', 0)} marks measured, "
+            f"{t.get('wrong', 0)} drawings that disagree",
+            ["would-you-sign.html", "controls.html"],
+            note="The check reads the figure off the finished page against the fictional slips in "
+                 "content/sign-case.json. It holds the drawing to the arithmetic. Which mark to make "
+                 "remains the reader's judgment.")
+
     t = T.get("t1figures", {})
     checked("The T1 review diagnostic's visible figures match a fresh rendering from its recorded content.",
             ["60"],
