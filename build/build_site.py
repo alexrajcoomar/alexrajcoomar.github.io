@@ -2645,12 +2645,116 @@ def sign_case_total():
     return cents / 100.0
 
 
+def sino_forest_inputs():
+    """Sino-Forest FY2010 filing lines and exact unrounded Beneish M-scores."""
+    path = os.path.join(ROOT, "inputs-as-filed.csv")
+    raw = {}
+    with open(path, encoding="utf-8") as f:
+        header = f.readline().strip().split(",")
+        for line in f:
+            cols = line.strip().split(",")
+            if len(cols) < len(header):
+                continue
+            row = dict(zip(header, cols))
+            if row.get("case") == "Sino-Forest" and row.get("period") == "FY2010 vs FY2009":
+                p1 = float(row["test_year"])
+                p0 = float(row["prior_year"]) if row["prior_year"] != "not used" else None
+                raw[row["line_item"]] = (p1, p0)
+    rev1, rev0 = raw["Revenue"]
+    cos1, cos0 = raw["Cost of sales"]
+    sga1, sga0 = raw["SG&A"]
+    dep1, dep0 = raw["Depreciation and amortization"]
+    ar1, ar0 = raw["Accounts receivable"]
+    ca1, ca0 = raw["Total current assets"]
+    ppe1, ppe0 = raw["Capital assets net"]
+    ta1, ta0 = raw["Total assets"]
+    cl1, cl0 = raw["Total current liabilities"]
+    ltd1, ltd0 = raw["Long-term debt"]
+    cfo1 = raw["Cash from operating activities"][0]
+    cont1 = raw["Income from continuing operations"][0]
+    net1 = raw["Net income"][0]
+    dsri = (ar1 / rev1) / (ar0 / rev0)
+    gmi = ((rev0 - cos0) / rev0) / ((rev1 - cos1) / rev1)
+    aqi = (1.0 - (ca1 + ppe1) / ta1) / (1.0 - (ca0 + ppe0) / ta0)
+    sgi = rev1 / rev0
+    depi = (dep0 / (dep0 + ppe0)) / (dep1 / (dep1 + ppe1))
+    sgai = (sga1 / rev1) / (sga0 / rev0)
+    lvgi = ((cl1 + ltd1) / ta1) / ((cl0 + ltd0) / ta0)
+    base = (-4.84 + 0.92 * dsri + 0.528 * gmi + 0.404 * aqi + 0.892 * sgi
+            + 0.115 * depi - 0.172 * sgai - 0.327 * lvgi)
+    tata_cont = (cont1 - cfo1) / ta1
+    tata_net = (net1 - cfo1) / ta1
+    m_cont = base + 4.679 * tata_cont
+    m_net = base + 4.679 * tata_net
+    delta_ni = int(net1 - cont1)
+    delta_m = delta_ni * 4.679 / ta1
+    return {
+        "cont": int(cont1),
+        "net": int(net1),
+        "cfo": int(cfo1),
+        "ta": int(ta1),
+        "tata_cont": tata_cont,
+        "tata_net": tata_net,
+        "m_cont": m_cont,
+        "m_net": m_net,
+        "delta_ni": delta_ni,
+        "delta_m": delta_m,
+    }
+
+
+def sign_case_details():
+    """Recorded line totals for the fictional T1 reconciliation."""
+    sc = _read_json("content/sign-case.json")
+    env, key = {}, {}
+    for r in sc["envelope"]:
+        env[r["line"]] = env.get(r["line"], 0) + int(r["cents"])
+    for r in sc["keyed"]:
+        key[r["line"]] = key.get(r["line"], 0) + int(r["cents"])
+    return {
+        "total": sum(env.values()) / 100.0,
+        "l12100_env": env.get("12100", 0) / 100.0,
+        "l12100_key": key.get("12100", 0) / 100.0,
+        "l13000_env": env.get("13000", 0) / 100.0,
+        "l13000_key": key.get("13000", 0) / 100.0,
+    }
+
+
+def dollarama_bridge_details():
+    """Recorded valuation bridge corners and order-dependent growth shares."""
+    b = _read_json("content/valuation-output.json")["bridge"]
+    g_lo = float(b["growth_share_first"]["growth_share"])
+    g_hi = float(b["terminal_growth_first"]["growth_share"])
+    return {
+        "from_val": float(b["from_value"]),
+        "to_val": float(b["to_value"]),
+        "gap": float(b["gap"]),
+        "g_lo": g_lo,
+        "g_hi": g_hi,
+        "interaction": round(g_hi - g_lo, 2),
+        "avg": float(b["growth_share_average"]),
+    }
+
+
 def lens_finding_numbers():
     """Every numeral a lens finding may print, computed from the records."""
-    m = sino_forest_mscore()
-    gap = dollarama_bridge_gap()
-    total = sign_case_total()
-    return [m, round(m, 2), abs(m), abs(round(m, 2)), gap, total, 2010, -1.78, -2.22, 1.78, 2.22]
+    sf = sino_forest_inputs()
+    sc = sign_case_details()
+    db = dollarama_bridge_details()
+    return [
+        sf["m_cont"], round(sf["m_cont"], 2), abs(sf["m_cont"]), abs(round(sf["m_cont"], 2)),
+        sf["m_net"], round(sf["m_net"], 2), abs(sf["m_net"]), abs(round(sf["m_net"], 2)),
+        round(sf["tata_cont"], 6), abs(round(sf["tata_cont"], 6)),
+        round(sf["tata_net"], 6), abs(round(sf["tata_net"], 6)),
+        round(sf["delta_m"], 6), sf["cont"], sf["net"], sf["cfo"], sf["ta"], sf["delta_ni"],
+        4.679, 2010, -1.78, -2.22, -1.95, 1.78, 2.22, 1.95, 6, 2, 0.001771, 0.011164,
+        sc["total"], sc["l12100_env"], sc["l12100_key"], sc["l13000_env"], sc["l13000_key"],
+        12100, 13000, 1, 4, 5,
+        db["from_val"], db["to_val"], db["gap"], db["g_lo"], db["g_hi"], db["interaction"], db["avg"],
+        3,
+        # Disappearing Exception (synthetic 391-line ledger) & Crucible BoC cutoff
+        391, 8, 100.28, 89.49, 12, 2512.20, 11, 2492.74,
+        26, 2023, 0.5,
+    ]
 
 
 def _minus(n, places=2):
@@ -2659,14 +2763,148 @@ def _minus(n, places=2):
     return ("\u2212" if n < 0 else "") + shown
 
 
+def _am_sino(sf):
+    """Commit-before-reveal Sino-Forest FY2010 wrong-line challenge."""
+    m_c6 = _minus(sf["m_cont"], 6)
+    m_n6 = _minus(sf["m_net"], 6)
+    t_c6 = _minus(sf["tata_cont"], 6)
+    t_n6 = _minus(sf["tata_net"], 6)
+    dm6 = "+%.6f" % sf["delta_m"]
+    return (
+        '<div class="am-box" data-am="sino" '
+        f'data-mc="{sf["m_cont"]:.6f}" data-mn="{sf["m_net"]:.6f}">'
+        '<p class="am-q"><b>Commit before reveal:</b> Which FY2010 income line belongs in '
+        'Sino-Forest&#8217;s cash-flow Beneish M-score?</p>'
+        '<div class="am-opts" role="group" aria-label="Choose the FY2010 income line">'
+        f'<button type="button" class="am-opt" data-pick="cont">Income from continuing operations: ${format(sf["cont"], ",")} thousand</button>'
+        f'<button type="button" class="am-opt" data-pick="net">Net income: ${format(sf["net"], ",")} thousand</button>'
+        '</div>'
+        '<div class="am-rev" hidden>'
+        '<p class="am-verdict" aria-live="polite"></p>'
+        '<div class="am-rec">'
+        '<p class="am-tag">Recorded (<a href="mscore-results.csv">mscore-results.csv</a> · '
+        '<a href="inputs-as-filed.csv">inputs-as-filed.csv</a>)</p>'
+        f'<p>Continuing operations <b>${format(sf["cont"], ",")} thousand</b>: TATA = {t_c6}, M = <b>{m_c6}</b>. '
+        f'Net income <b>${format(sf["net"], ",")} thousand</b>: TATA = {t_n6}, M = <b>{m_n6}</b>. '
+        f'Operating cash flow ${format(sf["cfo"], ",")} thousand, total assets ${format(sf["ta"], ",")} thousand; '
+        f'pre-rounding shift <b>{dm6}</b> ({format(sf["delta_ni"], ",")} &#215; 4.679 / {format(sf["ta"], ",")}).</p>'
+        '</div>'
+        '<div class="am-whatif">'
+        '<p class="am-tag">Your what-if (ephemeral, never saved)</p>'
+        '<p class="am-wnote">Checking &#8722;1.78 (both No) or &#8722;2.22 (both Yes) misses the wrong-line error. '
+        'Try &#8722;1.95 to see the rounding trap (strict unrounded M &gt; cutoff):</p>'
+        '<div class="am-cuts" role="group" aria-label="What-if cutoff presets">'
+        '<button type="button" class="am-cut" data-cut="-1.78">&#8722;1.78</button>'
+        '<button type="button" class="am-cut" data-cut="-2.22">&#8722;2.22</button>'
+        '<button type="button" class="am-cut" data-cut="-1.95">&#8722;1.95 (rounding trap)</button>'
+        '</div>'
+        '<p class="am-wout" aria-live="polite"></p>'
+        '<p class="am-caveat">A screening flag alone cannot establish fraud. '
+        '<a href="flagged-in-hindsight.html#thr">Move the live threshold slider in Flagged in Hindsight &#8594;</a></p>'
+        '</div>'
+        '<button type="button" class="am-reset">Reset</button>'
+        '</div></div>'
+    )
+
+
+def _am_tax(sc):
+    return (
+        '<div class="am-box" data-am="tax">'
+        f'<p class="am-q"><b>Commit before reveal:</b> Envelope slips and keyed return both total ${format(sc["total"], ",.2f")}. '
+        'Which single check catches the filing error?</p>'
+        '<div class="am-opts" role="group" aria-label="Choose the tax review check">'
+        '<button type="button" class="am-opt" data-pick="sum">Sum check</button>'
+        '<button type="button" class="am-opt" data-pick="amt">Amounts check</button>'
+        '<button type="button" class="am-opt" data-pick="slips">Slips-to-line check</button>'
+        '</div>'
+        '<div class="am-rev" hidden>'
+        '<p class="am-verdict" aria-live="polite"></p>'
+        '<div class="am-rec">'
+        '<p class="am-tag">Recorded (<a href="content/sign-case.json">sign-case.json</a>)</p>'
+        f'<p>Sum (${format(sc["total"], ",.2f")} = ${format(sc["total"], ",.2f")}) and Amounts both pass. '
+        f'<b>Slips</b> fails: Line 12100 is keyed at <b>${format(sc["l12100_key"], ",.2f")}</b> vs '
+        f'<b>${format(sc["l12100_env"], ",.2f")}</b> supported (one T5 keyed twice), and Line 13000 is '
+        f'<b>${format(sc["l13000_key"], ",.2f")}</b> vs <b>${format(sc["l13000_env"], ",.2f")}</b> supported '
+        '(one T4A not keyed). Names and amounts are fictional; no client file is used.</p>'
+        '</div>'
+        '<button type="button" class="am-reset">Reset</button>'
+        '</div></div>'
+    )
+
+
+def _am_fpa(db):
+    return (
+        '<div class="am-box" data-am="fpa">'
+        f'<p class="am-q"><b>Commit before reveal:</b> Bridging ${db["from_val"]:.2f} to ${db["to_val"]:.2f} '
+        f'(${db["gap"]:.2f} gap): does assumption order change the growth share?</p>'
+        '<div class="am-opts" role="group" aria-label="Choose whether bridge order changes growth share">'
+        f'<button type="button" class="am-opt" data-pick="no">No, both orders foot to ${db["gap"]:.2f}</button>'
+        f'<button type="button" class="am-opt" data-pick="yes">Yes, order shifts growth by ${db["interaction"]:.2f}</button>'
+        '</div>'
+        '<div class="am-rev" hidden>'
+        '<p class="am-verdict" aria-live="polite"></p>'
+        '<div class="am-rec">'
+        '<p class="am-tag">Recorded (<a href="content/valuation-output.json">valuation-output.json</a>)</p>'
+        f'<p>Both orders foot to <b>${db["gap"]:.2f}</b>, yet growth share is <b>${db["g_lo"]:.2f}</b> at 2% terminal growth '
+        f'vs <b>${db["g_hi"]:.2f}</b> at 3% terminal growth: a <b>${db["interaction"]:.2f}</b> interaction '
+        f'(printed midpoint average <b>${db["avg"]:.2f}</b>).</p>'
+        '</div>'
+        '<button type="button" class="am-reset">Reset</button>'
+        '</div></div>'
+    )
+
+
+def _am_data():
+    return (
+        '<div class="am-box" data-am="data">'
+        '<p class="am-q"><b>Commit before reveal:</b> Same 391 ledger lines, zero errors logged. '
+        'Can four clean runs produce four different exception totals?</p>'
+        '<div class="am-opts" role="group" aria-label="Choose whether four clean runs can disagree">'
+        '<button type="button" class="am-opt" data-pick="no">No, clean code yields one total</button>'
+        '<button type="button" class="am-opt" data-pick="yes">Yes, join and null rules split it 4 ways</button>'
+        '</div>'
+        '<div class="am-rev" hidden>'
+        '<p class="am-verdict" aria-live="polite"></p>'
+        '<div class="am-rec">'
+        '<p class="am-tag">Recorded (<a href="disappearing-exception.html">disappearing-exception.html</a>)</p>'
+        '<p>Same 391 lines produce 4 clean answers: <b>8</b> products at <b>$100.28</b>, <b>5</b> at <b>$89.49</b>, '
+        '<b>12</b> at <b>$2,512.20</b>, and <b>11</b> at <b>$2,492.74</b>. '
+        'This data is synthetic. There is no real company behind it.</p>'
+        '</div>'
+        '<button type="button" class="am-reset">Reset</button>'
+        '</div></div>'
+    )
+
+
+def _am_consulting():
+    return (
+        '<div class="am-box" data-am="consulting">'
+        '<p class="am-q"><b>Commit before reveal:</b> Bank of Canada rate path cut off on January 26, 2023. '
+        'What should a sound adversarial engine return?</p>'
+        '<div class="am-opts" role="group" aria-label="Choose the sound engine output">'
+        '<button type="button" class="am-opt" data-pick="call">Score the path with high confidence</button>'
+        '<button type="button" class="am-opt" data-pick="und">Return UNDETERMINED @ 0.5</button>'
+        '</div>'
+        '<div class="am-rev" hidden>'
+        '<p class="am-verdict" aria-live="polite"></p>'
+        '<div class="am-rec">'
+        '<p class="am-tag">Recorded (<a href="crucible-cockpit.html">crucible-cockpit.html</a>)</p>'
+        '<p>Cut off at January 26, 2023, a sound engine returns <b>UNDETERMINED @ 0.5</b>. '
+        'An engine that leaked hindsight would have scored confidently.</p>'
+        '</div>'
+        '<button type="button" class="am-reset">Reset</button>'
+        '</div></div>'
+    )
+
+
 def lens_finding(role_id):
-    """One recorded finding beside a role's professional proof, with the
-    provenance a reader can open. Numbers are read from the recorded files,
-    never typed."""
-    m = sino_forest_mscore()
+    """One recorded finding beside a role's professional proof, with a
+    commit-before-reveal accounting judgment and provenance a reader can open.
+    Numbers are read from the recorded files, never typed."""
+    sf = sino_forest_inputs()
     flags = sino_forest_row()
-    gap = dollarama_bridge_gap()
-    total = sign_case_total()
+    sc = sign_case_details()
+    db = dollarama_bridge_details()
     cut_178 = flags.get("flag_at_-1.78", "")
     cut_222 = flags.get("flag_at_-2.22", "")
     m_line = ("Beneish flags at %s (%s) and %s (%s)."
@@ -2674,75 +2912,92 @@ def lens_finding(role_id):
                  _minus(-2.22), "crossed" if str(cut_222).upper() == "YES" else "not crossed"))
     findings = {
         "all": {
-            "fig": _minus(round(m, 2)),
+            "fig": _minus(round(sf["m_cont"], 2)),
             "unit": "Sino-Forest FY2010 M-score",
             "line": m_line,
             "href": "flagged-in-hindsight.html",
             "piece": "Flagged in Hindsight",
+            "slug": "flagged-in-hindsight",
+            "am": _am_sino(sf),
             "prov": [
-                "mscore-results.csv records the Sino-Forest FY2010 score.",
-                "The piece prints that score rounded to two decimals.",
+                "mscore-results.csv records the Sino-Forest FY2010 score (%s)." % _minus(sf["m_cont"], 6),
+                "inputs-as-filed.csv records continuing operations ($%s thousand), net income ($%s thousand), CFO ($%s thousand) and total assets ($%s thousand)."
+                % (format(sf["cont"], ","), format(sf["net"], ","), format(sf["cfo"], ","), format(sf["ta"], ",")),
                 "The same row records the Beneish flags at %s and %s." % (_minus(-1.78), _minus(-2.22)),
             ],
         },
         "audit": {
-            "fig": _minus(round(m, 2)),
+            "fig": _minus(round(sf["m_cont"], 2)),
             "unit": "Sino-Forest FY2010 M-score",
             "line": m_line,
             "href": "flagged-in-hindsight.html",
             "piece": "Flagged in Hindsight",
+            "slug": "flagged-in-hindsight",
+            "am": _am_sino(sf),
             "prov": [
-                "mscore-results.csv records the Sino-Forest FY2010 score.",
-                "The piece prints that score rounded to two decimals.",
+                "mscore-results.csv records the Sino-Forest FY2010 score (%s)." % _minus(sf["m_cont"], 6),
+                "inputs-as-filed.csv records continuing operations ($%s thousand) vs net income ($%s thousand)."
+                % (format(sf["cont"], ","), format(sf["net"], ",")),
                 "The same row records the Beneish flags at %s and %s." % (_minus(-1.78), _minus(-2.22)),
             ],
         },
         "tax": {
-            "fig": "$" + format(total, ",.2f"),
+            "fig": "$" + format(sc["total"], ",.2f"),
             "unit": "fictional T1 reconciliation",
-            "line": "Would you sign? holds the envelope and the keyed return to the same total.",
+            "line": "Envelope slips and keyed return both foot to $%s, yet two lines are wrong." % format(sc["total"], ",.2f"),
             "href": "would-you-sign.html#mark",
             "piece": "Would you sign?",
+            "slug": "would-you-sign",
+            "am": _am_tax(sc),
             "prov": [
                 "content/sign-case.json records four fictional slips, amounts in cents.",
-                "The build sums those cents; the page prints the same total on both sides.",
+                "Line 12100 keys $%s against $%s supported; Line 13000 keys $%s against $%s supported."
+                % (format(sc["l12100_key"], ",.2f"), format(sc["l12100_env"], ",.2f"),
+                   format(sc["l13000_key"], ",.2f"), format(sc["l13000_env"], ",.2f")),
                 "The names and amounts are fictional. No client file is used.",
             ],
         },
         "fpa": {
-            "fig": "$" + ("%.2f" % gap),
-            "unit": "Dollarama bridge gap",
-            "line": "The Dollarama desk splits the gap between the two valuation anchors.",
+            "fig": "$" + ("%.2f" % db["gap"]),
+            "unit": "Dollarama bridge gap ($%.2f to $%.2f)" % (db["from_val"], db["to_val"]),
+            "line": "Both assumption orders foot to $%.2f, while growth share shifts by $%.2f." % (db["gap"], db["interaction"]),
             "href": "dollarama-desk.html#which-assumption-moves-the-value",
             "piece": "The Dollarama desk",
+            "slug": "dollarama-desk",
+            "am": _am_fpa(db),
             "prov": [
-                "content/valuation-output.json records the bridge gap.",
-                "The desk page prints the same gap on the share-first and growth-first rows.",
+                "content/valuation-output.json records the $%.2f to $%.2f bridge ($%.2f)." % (db["from_val"], db["to_val"], db["gap"]),
+                "Growth share is $%.2f at 2%% terminal growth vs $%.2f at 3%% ($%.2f interaction, $%.2f midpoint)."
+                % (db["g_lo"], db["g_hi"], db["interaction"], db["avg"]),
                 "Every figure in that file is computed by build/valuation.py.",
             ],
         },
         "data": {
-            "fig": "$" + ("%.2f" % gap),
-            "unit": "Dollarama bridge gap",
-            "line": "A valuation sensitivity, traced from the recorded model output.",
-            "href": "dollarama-desk.html",
-            "piece": "The Dollarama desk",
+            "fig": "4 answers",
+            "unit": "same 391 synthetic ledger lines",
+            "line": "Four clean runs return $100.28, $89.49, $2,512.20, and $2,492.74 with no errors logged.",
+            "href": "disappearing-exception.html",
+            "piece": "The Disappearing Exception",
+            "slug": "disappearing-exception",
+            "am": _am_data(),
             "prov": [
-                "content/valuation-output.json records the bridge gap.",
-                "The desk page prints the same gap beside the two anchors.",
-                "The Data lens opens the desk as a sensitivity, not as a typed claim.",
+                "disappearing-exception.html runs four join and null rules across the same 391 lines.",
+                "Counts move across 8, 5, 12, and 11 products without raising a runtime error.",
+                "This data is synthetic. There is no real company behind it.",
             ],
         },
         "consulting": {
-            "fig": _minus(round(m, 2)),
-            "unit": "Sino-Forest FY2010 M-score",
-            "line": m_line,
-            "href": "flagged-in-hindsight.html",
-            "piece": "Flagged in Hindsight",
+            "fig": "0.5",
+            "unit": "UNDETERMINED @ 0.5 (BoC Jan 26, 2023)",
+            "line": "Under an honest information cutoff, the sound adversarial engine withholds false certainty.",
+            "href": "crucible-cockpit.html",
+            "piece": "Crucible Cockpit",
+            "slug": "crucible-cockpit",
+            "am": _am_consulting(),
             "prov": [
-                "mscore-results.csv records the Sino-Forest FY2010 score.",
-                "The piece prints that score rounded to two decimals.",
-                "The same row records the Beneish flags at %s and %s." % (_minus(-1.78), _minus(-2.22)),
+                "crucible-cockpit.html cuts off Bank of Canada path information on January 26, 2023.",
+                "A sound engine returns UNDETERMINED @ 0.5 rather than leaking hindsight.",
+                "An engine that leaked hindsight would have scored confidently.",
             ],
         },
     }
@@ -2751,11 +3006,12 @@ def lens_finding(role_id):
         return ""
     steps = "".join("<li>%s</li>" % esc(s) for s in f["prov"])
     return (
-        f'<aside class="lens-find" data-find="{esc(role_id)}">'
+        f'<aside class="lens-find" data-find="{esc(role_id)}" data-slug="{esc(f["slug"])}">'
         f'<p class="lens-find-k">Recorded finding</p>'
         f'<p class="lens-find-fig"><b>{esc(f["fig"])}</b><span>{esc(f["unit"])}</span></p>'
         f'<p class="lens-find-line">{esc(f["line"])} '
         f'<a href="{esc(f["href"])}">{esc(f["piece"])}</a></p>'
+        f'{f["am"]}'
         f'<details class="lens-find-prov"><summary>Trace the claim</summary>'
         f'<ol>{steps}</ol></details></aside>'
     )

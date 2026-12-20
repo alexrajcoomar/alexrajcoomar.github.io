@@ -2534,3 +2534,94 @@
   addEventListener("resize", mark);
 })();
 
+/* ------------------------------------------- accounting moment --
+   Commit-before-reveal accounting judgments across all five roles and
+   Everything. Delegated on document so both Home and cloned Atlas findings
+   respond identically. Ephemeral what-if checks never touch storage or URL. */
+(function () {
+  "use strict";
+  function fmtSigned(n, d) {
+    return (n < 0 ? "\u2212" : "+") + Math.abs(n).toFixed(d);
+  }
+  function evalSinoCutoff(box, cut) {
+    var mc = parseFloat(box.getAttribute("data-mc"));
+    var mn = parseFloat(box.getAttribute("data-mn"));
+    var out = box.querySelector(".am-wout");
+    if (!out || !isFinite(mc) || !isFinite(mn) || !isFinite(cut)) return;
+    var collide = Math.abs(mc).toFixed(2) === Math.abs(cut).toFixed(2) ||
+      Math.abs(mn).toFixed(2) === Math.abs(cut).toFixed(2);
+    var dec = collide ? 6 : 2;
+    var flagC = mc > cut;
+    var flagN = mn > cut;
+    var msg = "At cutoff " + fmtSigned(cut, collide ? 2 : 2) + " (strict unrounded M > cutoff): " +
+      "continuing operations (" + fmtSigned(mc, dec) + ") is " + (flagC ? "YES (flags)" : "NO (clear)") +
+      "; net income (" + fmtSigned(mn, dec) + ") is " + (flagN ? "YES (flags)" : "NO (clear)") + ".";
+    if (collide) {
+      msg += " Rounding trap: 2-decimal display prints \u22121.95 against \u22121.95, yet unrounded " +
+        fmtSigned(mc, 6) + " exceeds \u22121.95 by +" + (mc - cut).toFixed(6) + ".";
+    } else if (flagC === flagN) {
+      msg += " Both lines return the same flag here, so this cutoff alone misses the wrong-line error.";
+    }
+    out.textContent = msg;
+    [].forEach.call(box.querySelectorAll(".am-cut"), function (b) {
+      b.setAttribute("aria-pressed", String(parseFloat(b.getAttribute("data-cut")) === cut));
+    });
+  }
+  var VERDICTS = {
+    sino: {
+      cont: "Correct line. Beneish (1999) specifies income from continuing operations before extraordinary items ($383,924k), not bottom-line net income ($395,426k).",
+      net: "Common trap. Using net income ($395,426k) shifts TATA from \u22120.079623 to \u22120.077615 and nudges M by +0.009394, yet standard cutoffs (\u22121.78 and \u22122.22) hide the mistake."
+    },
+    tax: {
+      sum: "Misses the error. Both sides foot to $2,450.00, so a sum check passes a misfiled return.",
+      amt: "Misses the error. Every keyed dollar matches a real slip amount, because one $450.00 T5 was keyed twice while the $450.00 T4A was omitted.",
+      slips: "Right check. Reconciling each slip to its CRA line catches Line 12100 overstated by $450.00 ($1,250.00 vs $800.00) and Line 13000 understated by $450.00 ($0.00 vs $450.00)."
+    },
+    fpa: {
+      no: "Footing hides the interaction. Both orders sum to $62.46, yet growth share moves from $11.80 (at 2% terminal growth) to $17.20 (at 3%) because the levers multiply.",
+      yes: "Right call. Moving terminal growth from 2% to 3% amplifies growth share by $5.40 ($11.80 vs $17.20), which is why the printed $14.50 is an order-averaged midpoint."
+    },
+    data: {
+      no: "Silent logic drift disagrees. All four runs execute with zero errors on the same 391 lines, yet different join and null rules yield four distinct exception totals.",
+      yes: "Right call. Join cardinality and null handling split the same 391 lines into 8 ($100.28), 5 ($89.49), 12 ($2,512.20), or 11 ($2,492.74) exceptions with zero runtime errors."
+    },
+    consulting: {
+      call: "Hindsight risk. Under a strict January 26, 2023 cutoff, confident scoring indicates leakage rather than foresight.",
+      und: "Right call. Holding the January 26, 2023 cutoff honestly yields UNDETERMINED @ 0.5."
+    }
+  };
+  document.addEventListener("click", function (e) {
+    var opt = e.target && e.target.closest && e.target.closest(".am-opt");
+    if (opt) {
+      var box = opt.closest(".am-box");
+      if (!box) return;
+      var kind = box.getAttribute("data-am"), pick = opt.getAttribute("data-pick");
+      [].forEach.call(box.querySelectorAll(".am-opt"), function (b) {
+        b.setAttribute("aria-pressed", String(b === opt));
+      });
+      var rev = box.querySelector(".am-rev");
+      var vd = box.querySelector(".am-verdict");
+      if (vd && VERDICTS[kind] && VERDICTS[kind][pick]) vd.textContent = VERDICTS[kind][pick];
+      if (rev) rev.hidden = false;
+      if (kind === "sino") evalSinoCutoff(box, -1.95);
+      return;
+    }
+    var cutBtn = e.target && e.target.closest && e.target.closest(".am-cut");
+    if (cutBtn) {
+      var boxC = cutBtn.closest(".am-box");
+      if (boxC) evalSinoCutoff(boxC, parseFloat(cutBtn.getAttribute("data-cut")));
+      return;
+    }
+    var rst = e.target && e.target.closest && e.target.closest(".am-reset");
+    if (rst) {
+      var boxR = rst.closest(".am-box");
+      if (!boxR) return;
+      [].forEach.call(boxR.querySelectorAll(".am-opt, .am-cut"), function (b) { b.removeAttribute("aria-pressed"); });
+      var revR = boxR.querySelector(".am-rev");
+      if (revR) revR.hidden = true;
+      var wout = boxR.querySelector(".am-wout");
+      if (wout) wout.textContent = "";
+    }
+  });
+})();
+

@@ -4746,6 +4746,33 @@ html.selected-review .stack-end{
 .lens-find-prov summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .lens-find-prov ol{margin:.35rem 0 0;padding:0 0 0 1.15rem;color:var(--ink-2);font-size:.8rem;line-height:1.45}
 .lens-find-prov li{margin:.2rem 0;padding-left:.15rem}
+/* Accounting moment: commit-before-reveal inside lens findings */
+.am-box{margin:.6rem 0 .2rem;padding:.55rem .65rem;border:1px solid var(--rule-strong);
+  border-radius:var(--radius);background:var(--paper);font-variant-numeric:tabular-nums}
+.am-q{margin:0 0 .45rem;font-size:.81rem;line-height:1.4;color:var(--ink)}
+.am-q b{color:var(--ref);font-weight:650}
+.am-opts,.am-cuts{display:flex;flex-wrap:wrap;gap:.35rem}
+.am-opt,.am-cut{font:inherit;font-size:.77rem;font-weight:560;line-height:1.25;text-align:left;
+  min-height:2.75rem;padding:.35rem .6rem;border:1px solid var(--edge);border-radius:var(--radius);
+  background:var(--panel);color:var(--ink);cursor:pointer}
+.am-opt:hover,.am-cut:hover{border-color:var(--accent);color:var(--accent)}
+.am-opt:focus-visible,.am-cut:focus-visible,.am-reset:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.am-opt[aria-pressed="true"],.am-cut[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.am-rev{margin-top:.55rem;padding-top:.5rem;border-top:1px solid var(--rule);display:grid;gap:.45rem}
+.am-rev[hidden]{display:none}
+.am-verdict{margin:0;font-size:.81rem;line-height:1.45;color:var(--ink);font-weight:560}
+.am-rec{padding:.45rem .55rem;border-left:2.5px solid var(--accent);background:var(--panel);border-radius:0 var(--radius) var(--radius) 0}
+.am-whatif{padding:.45rem .55rem;border:1px dashed var(--ref);background:var(--paper);border-radius:var(--radius)}
+.am-tag{margin:0 0 .25rem;font-size:.69rem;text-transform:uppercase;letter-spacing:.08em;font-weight:660;color:var(--ink-3)}
+.am-whatif .am-tag{color:var(--ref)}
+.am-rec p:last-child,.am-wnote,.am-wout,.am-caveat{margin:0;font-size:.78rem;line-height:1.45;color:var(--ink-2)}
+.am-wnote{margin-bottom:.35rem}
+.am-wout{margin-top:.4rem;color:var(--ink);font-weight:520}
+.am-caveat{margin-top:.4rem;padding-top:.35rem;border-top:1px solid var(--rule);color:var(--ink-3);font-size:.76rem}
+.am-caveat a{color:var(--accent);font-weight:560}
+.am-reset{justify-self:start;font:inherit;font-size:.74rem;min-height:2.2rem;padding:.2rem .5rem;
+  border:1px solid var(--rule-strong);border-radius:var(--radius);background:none;color:var(--ink-3);cursor:pointer}
+.am-reset:hover{border-color:var(--ink);color:var(--ink)}
 .lens-everything .lens-find{margin-top:.75rem}
 .atlas-lens{margin:.55rem 0 0;padding:.45rem .65rem;border:1px solid var(--edge);background:var(--panel);
   color:var(--ink);font-size:.84rem;line-height:1.4}
