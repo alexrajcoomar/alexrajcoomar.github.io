@@ -841,6 +841,43 @@
         link.setAttribute("href", "resume.html" + url.search + url.hash);
       });
     }
+    /* Keep the original row order so Everything can restore it. Rows for
+       nonfeatured role pieces exist hidden until that role is selected. */
+    var statement = document.querySelector("#statement table.st tbody");
+    var statementRows = statement ? [].slice.call(statement.querySelectorAll("tr.item[data-piece], tr.lens-item[data-piece]")) : [];
+    var statementLifts = statement ? [].slice.call(statement.querySelectorAll("tr.liftrow[data-piece]")) : [];
+    var statementRoles = {};
+    try { statementRoles = JSON.parse((document.getElementById("lens-roles") || {}).textContent || "{}"); } catch (e) {}
+    function orderStatement(value) {
+      if (!statement || !statementRows.length) return;
+      var urls = statementRoles[value] || [], selected = [], remaining = [];
+      var defaultNote = document.querySelector("#statement .stmt-default");
+      var roleNote = document.querySelector("#statement .stmt-role");
+      if (defaultNote) defaultNote.hidden = !!urls.length;
+      if (roleNote) roleNote.hidden = !urls.length;
+      urls.forEach(function (url) {
+        statementRows.forEach(function (row) {
+          var link = row.querySelector("th a");
+          if (link && link.getAttribute("href") === url && selected.indexOf(row) < 0) selected.push(row);
+        });
+      });
+      statementRows.forEach(function (row) { if (selected.indexOf(row) < 0) remaining.push(row); });
+      var anchor = statement.querySelector("tr.sub, tr.total");
+      selected.concat(remaining).forEach(function (row) {
+        var visible = selected.indexOf(row) >= 0 || row.getAttribute("data-featured") === "true";
+        row.hidden = !visible;
+        row.classList.toggle("item", visible);
+        statement.insertBefore(row, anchor);
+        statementLifts.forEach(function (lift) {
+          if (lift.getAttribute("data-piece") === row.getAttribute("data-piece")) {
+            lift.hidden = !visible;
+            statement.insertBefore(lift, anchor);
+          }
+        });
+      });
+    }
+    orderStatement(current());
+    document.addEventListener("lenschange", function (event) { orderStatement(event.detail); });
     carryLens(current());
     document.addEventListener("lenschange", function (event) { carryLens(event.detail); });
 
@@ -1766,17 +1803,19 @@
     var wrap = host.closest(".descent-globe");
     var hdrEl = document.querySelector("header.top"), lastPin = "";
     var rowsD = [];
-    (function () {
+    function refreshLensRows() {
+      rowsD = [];
       if (!docs.length) return;
       var byUrl = {};
       docs.forEach(function (d, i) { byUrl[d.u] = i; });
-      var trs = document.querySelectorAll("#statement table.st tr.item");
+      var trs = document.querySelectorAll("#statement table.st tr.item:not([hidden])");
       for (var r = 0; r < trs.length; r++) {
         var a = trs[r].querySelector("th a");
         var u = a && a.getAttribute("href");
         if (u && (u in byUrl)) rowsD.push({ el: trs[r], doc: byUrl[u] });
       }
-    })();
+    }
+    refreshLensRows();
     var homeYaw = yaw, homePitch = pitch;
     var facingEl = wrap && wrap.querySelector(".facing");
     var reducedM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1796,6 +1835,7 @@
     if (lensFirst >= 0) { yaw = homeYaw; pitch = homePitch; }
     document.addEventListener("lenschange", function (e) {
       setLens(e.detail); lensHome();
+      refreshLensRows();
       markRow(hover >= 0 && own.length ? own[hover] : -1);
       if (reducedM) { yaw = homeYaw; pitch = homePitch; }
       if (rowsD.length) descend();
