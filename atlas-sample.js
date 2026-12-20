@@ -9,7 +9,7 @@
 
   var N = api.TOTAL_WORDS || 527300;
   var K = 20;
-  var INTERVAL = Math.floor(N / K); /* 26365 */
+  var INTERVAL = Math.floor(N / K);
 
   /* Build cumulative word-unit frame in Atlas index order (doc order, then reading order k). */
   var frame = [], zeros = [], cum = 0;
@@ -53,6 +53,63 @@
     window.__atlasUrl.write({ sample: seed });
   }
 
+  function fmt(n) { return n.toLocaleString("en-CA"); }
+  function pct(x, d) { return (x * 100).toFixed(d) + "%"; }
+  function ownerName(o, g) { return o.title || (g && g.title) || o.s; }
+  function startShare(w) {
+    return w >= INTERVAL ? "every start" : pct(w / INTERVAL, 2) + " of starts";
+  }
+  function quoted(t) { return "\u201c" + t + "\u201d"; }
+  function listOf(items) {
+    if (items.length < 2) return items.join("");
+    return items.slice(0, -1).join(", ") + (items.length > 2 ? "," : "") + " and " + items[items.length - 1];
+  }
+
+  function pooledBox(overPooled, maxOwn, maxOwnRow, bigPooled) {
+    var box = document.createElement("div");
+    box.className = "asamp-box";
+    function para(label, text) {
+      var b = document.createElement("b");
+      b.textContent = label;
+      var pEl = document.createElement("p");
+      pEl.appendChild(b);
+      pEl.appendChild(document.createTextNode(" " + text));
+      box.appendChild(pEl);
+    }
+    var n = overPooled.length;
+    var ivl = fmt(INTERVAL) + "-word interval";
+    var why;
+    if (!n) {
+      why = "No pooled heading exceeds the " + ivl + ", so pooling forces no certain selection in this corpus.";
+    } else {
+      var shown = overPooled.slice(0, 3).map(function (pt) {
+        return quoted(pt.t) + " (" + fmt(pt.w) + " words pooled)";
+      });
+      if (n > 3) shown.push((n - 3) + " more");
+      why = listOf(shown) + " " + (n === 1 ? "exceeds" : (n === 2 ? "both exceed" : "all exceed")) +
+        " the " + ivl + " when pooled, so every start would select " + (n === 1 ? "it" : "each of them") + ". ";
+      why += maxOwn < INTERVAL
+        ? "No single owner row does: the largest, in " + ownerName(maxOwnRow) + ", is " + fmt(maxOwn) + " words."
+        : "The largest owner row, in " + ownerName(maxOwnRow) + ", is " + fmt(maxOwn) + " words and exceeds it too.";
+    }
+    para("Why pooling misleads:", why);
+    if (bigPooled) {
+      var rates = bigPooled.owners.map(function (ow) {
+        return ownerName(ow) + " " + startShare(ow.w || 0) + " (" + fmt(ow.w || 0) + " words)";
+      });
+      para("Resolved to owners:", "the largest pooled heading, " + quoted(bigPooled.t) + ", splits into " +
+        bigPooled.owners.length + " owner rows with start hit rates of " + listOf(rates) + ".");
+    }
+    var m = api.pts.length;
+    var uni = "Today\u2019s section draws uniformly across " + fmt(m) + " marks (1/" + fmt(m) + " = " +
+      pct(1 / m, 3) + " each)";
+    if (bigPooled && cum) uni += ", whereas " + quoted(bigPooled.t) + " carries " + pct(bigPooled.w / cum, 2) + " of sampled words.";
+    else uni += ".";
+    para("Uniform vs word-weighted:", uni);
+    para("Limit:", "Words are not dollars. This is a declared, re-performable reading-list draw, not an audit conclusion.");
+    return box;
+  }
+
   function draw(seed, sync) {
     seed = clampSeed(seed);
     var hits = [], docs = {}, distinctRows = {};
@@ -66,19 +123,19 @@
       }
     }
 
-    /* Pooled-vs-owner diagnostic from live corpus data */
-    var overPooled = [], maxOwn = 0;
+    /* Pooled-vs-owner diagnostic, every figure counted from the marks */
+    var overPooled = [], maxOwn = 0, maxOwnRow = null, bigPooled = null;
     for (var pi = 0; pi < api.pts.length; pi++) {
       var pt = api.pts[pi];
-      if (pt.owners && pt.owners.length > 1 && pt.w > INTERVAL) overPooled.push(pt);
+      if (pt.owners && pt.owners.length > 1) {
+        if (pt.w > INTERVAL) overPooled.push(pt);
+        if (!bigPooled || pt.w > bigPooled.w) bigPooled = pt;
+      }
       for (var oi = 0; oi < (pt.owners || []).length; oi++) {
-        if (pt.owners[oi].w > maxOwn) maxOwn = pt.owners[oi].w;
+        if (pt.owners[oi].w > maxOwn) { maxOwn = pt.owners[oi].w; maxOwnRow = pt.owners[oi]; }
       }
     }
-    var conceded = api.byUrl["crucible-run-0.html#what-each-agent-conceded"];
-    var concededRates = conceded ? conceded.owners.map(function (ow) {
-      return ow.s + " " + (ow.w / INTERVAL * 100).toFixed(2) + "% (" + ow.w.toLocaleString("en-CA") + "w)";
-    }).join(", ") : "";
+    overPooled.sort(function (a, b) { return b.w - a.w; });
 
     panel.innerHTML = "";
     var head = document.createElement("div");
@@ -91,7 +148,7 @@
     closeBtn.className = "asamp-close";
     closeBtn.setAttribute("aria-label", "Close sampling drawer");
     closeBtn.textContent = "\u00d7";
-    closeBtn.addEventListener("click", close);
+    closeBtn.addEventListener("click", function () { close(); });
     head.appendChild(ey);
     head.appendChild(closeBtn);
     panel.appendChild(head);
@@ -101,7 +158,8 @@
     meta.textContent = "Population " + cum.toLocaleString("en-CA") + " words, interval " +
       INTERVAL.toLocaleString("en-CA") + ", start " + seed.toLocaleString("en-CA") + ". " +
       Object.keys(distinctRows).length + " distinct owner rows across " +
-      Object.keys(docs).length + " documents.";
+      Object.keys(docs).length + " documents. \u201c% of starts\u201d is the share of the " +
+      fmt(INTERVAL) + " possible starts that select this row.";
     panel.appendChild(meta);
 
     var form = document.createElement("form");
@@ -162,9 +220,8 @@
       a.textContent = item.h.p.t;
       var sub = document.createElement("span");
       sub.className = "asamp-sub";
-      sub.textContent = item.h.g.title + " \u00b7 " + item.h.w.toLocaleString("en-CA") +
-        " words (" + (item.h.w / INTERVAL * 100).toFixed(2) + "% of starts) \u00b7 word " +
-        item.pos.toLocaleString("en-CA");
+      sub.textContent = ownerName(item.h.o, item.h.g) + " \u00b7 " + fmt(item.h.w) +
+        " words (" + startShare(item.h.w) + ") \u00b7 word " + fmt(item.pos);
       body.appendChild(a);
       body.appendChild(sub);
       var btn = document.createElement("button");
@@ -183,21 +240,7 @@
     });
     panel.appendChild(ol);
 
-    var box = document.createElement("div");
-    box.className = "asamp-box";
-    var overText = overPooled.map(function (pt) {
-      return "\u201c" + pt.t + "\u201d (" + pt.w.toLocaleString("en-CA") + "w pooled)";
-    }).join(" and ");
-    box.innerHTML =
-      "<b>Why pooling misleads:</b> " + overText + " both exceed the " +
-      INTERVAL.toLocaleString("en-CA") + "-word interval if pooled, yet no single owner row does " +
-      "(largest owner row is " + maxOwn.toLocaleString("en-CA") + " words). " +
-      "Resolving to single owners gives \u201cWhat each agent conceded\u201d start hit rates of " +
-      concededRates + ".<br>" +
-      "<b>Uniform vs word-weighted:</b> Today\u2019s section draws uniformly across 1,834 marks " +
-      "(1/1,834 = 0.055% each), whereas \u201cWhat each agent conceded\u201d carries 6.46% of corpus words.<br>" +
-      "<b>Limit:</b> Words are not dollars. This is a declared, re-performable reading-list draw, not an audit conclusion.";
-    panel.appendChild(box);
+    panel.appendChild(pooledBox(overPooled, maxOwn, maxOwnRow, bigPooled));
 
     var det = document.createElement("details");
     det.className = "asamp-zeros";
@@ -210,22 +253,44 @@
       var zli = document.createElement("li");
       var za = document.createElement("a");
       za.href = z.o.href;
-      za.textContent = z.p.t + " (" + z.g.title + ")";
+      za.textContent = z.p.t + " (" + ownerName(z.o, z.g) + ")";
       zli.appendChild(za);
       zul.appendChild(zli);
     });
     det.appendChild(zul);
     panel.appendChild(det);
 
+    var refocus = panel.contains(document.activeElement) && document.activeElement.id;
     panel.hidden = false;
     if (trigger) trigger.setAttribute("aria-expanded", "true");
     if (sync) writeUrl(seed);
+    if (refocus) {
+      var again = document.getElementById(refocus);
+      if (again) again.focus();
+    }
+    if (api.syncMobBar) api.syncMobBar();
   }
 
-  function close() {
+  /* on a phone the drawer is a bottom sheet over the sphere; it labels
+     itself as a dialog only while it is one */
+  function sheetRole() {
+    var sheet = window.matchMedia && window.matchMedia("(max-width: 48rem)").matches;
+    if (sheet) panel.setAttribute("role", "dialog");
+    else panel.removeAttribute("role");
+  }
+
+  function close(quiet) {
+    if (panel.hidden) return;
+    var had = panel.contains(document.activeElement);
     panel.hidden = true;
     if (trigger) trigger.setAttribute("aria-expanded", "false");
     writeUrl(null);
+    if (api.syncMobBar) api.syncMobBar();
+    if (!quiet || had) {
+      var tab = document.querySelector("#amob-bar:not([hidden]) [data-mob-action='sample']");
+      var back = tab || trigger;
+      if (back && back.offsetParent !== null) back.focus({ preventScroll: true });
+    }
   }
 
   function open(seed) {
@@ -233,7 +298,10 @@
     if (s == null) {
       try { s = new URLSearchParams(location.search).get("sample"); } catch (e) {}
     }
+    if (api.closeMobSheet) api.closeMobSheet();
+    sheetRole();
     draw(s || 1, true);
+    if (api.reveal) api.reveal(panel);
   }
 
   function toggle() {
@@ -243,9 +311,13 @@
   function boot() {
     try {
       var s = new URLSearchParams(location.search).get("sample");
-      if (s != null) draw(s, false);
+      if (s != null) { sheetRole(); draw(s, false); }
     } catch (e) {}
   }
+
+  panel.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(); }
+  });
 
   window.__atlasSample = { open: open, close: close, toggle: toggle, draw: draw, boot: boot };
 })();

@@ -6014,28 +6014,16 @@ ATLAS_BODY = r"""<section class="band atlas-band" id="atlas" data-sample-src="{s
         <div class="atlas-controls">
           <label class="sr" for="aq">Search {nsec} sections</label>
           <input id="aq" type="search" placeholder="Search {nsec} sections" autocomplete="off" spellcheck="false">
-          <div class="atlas-modes" id="amodes">
-            <button type="button" id="aglobe" class="chip" aria-pressed="true">Globe</button>
-            <button type="button" id="aplan" class="chip" aria-pressed="false">Planisphere</button>
-            <button type="button" id="aeqearth" class="chip" aria-pressed="false">Equal Earth</button>
-            <button type="button" id="alist" class="chip" aria-pressed="false">List</button>
-          </div>
-          <div class="atlas-zoom" id="azoom">
-            <button type="button" id="azout" class="chip" aria-label="Zoom out">&#8722;</button>
-            <button type="button" id="az1" class="chip" aria-label="Reset zoom">1&#215;</button>
-            <button type="button" id="azin" class="chip" aria-label="Zoom in">+</button>
-            <button type="button" id="asample" class="chip" aria-expanded="false" aria-controls="asamp-panel">Sample 20</button>
-          </div>
         </div>
         <div class="atlas-roles" id="atlas-roles" role="radiogroup" aria-label="Role lens"></div>
-        <div class="atlas-tools-row" id="atoolsrow">
-          <button type="button" id="acompare-sample" class="chip" aria-expanded="false" aria-controls="acompare">Compare pooled mark</button>
-          <button type="button" id="aresonance-btn" class="chip" aria-expanded="false" aria-controls="aresonance">Paired word check (7 works)</button>
+        <div class="apanels" id="apanels">
+          <section class="aown-panel" id="aown-panel" hidden aria-live="polite" aria-label="Owner ledger" tabindex="-1"></section>
+          <section class="acmp" id="acompare" hidden aria-label="Dual-owner passage comparison" tabindex="-1"></section>
+          <section class="acmp" id="aresonance" hidden aria-label="Paired word occurrence comparison" tabindex="-1"></section>
+          <section class="asamp-panel" id="asamp-panel" hidden aria-live="polite" aria-label="Sample of 20 word units" tabindex="-1"></section>
         </div>
         <p class="atlas-count" id="acount" role="status">Showing all {nsec} sections.</p>
         <p class="atoday" id="atoday" hidden></p>
-        <section class="asamp-panel" id="asamp-panel" hidden aria-live="polite"></section>
-        <section class="aown-panel" id="aown-panel" hidden aria-live="polite"></section>
         <div class="atlas-results" id="ares" hidden></div>
         <div class="atlas-key">
           <ul class="akey-list dossier-key">
@@ -6071,7 +6059,15 @@ ATLAS_BODY = r"""<section class="band atlas-band" id="atlas" data-sample-src="{s
           order runs from the centre to the rim. A wide disc is a document of many sections, and
           the third of the sphere that no disc holds is the space between documents. The build
           recomputes every centre, every radius and every mark from the section counts on every
-          run and refuses a sphere that disagrees (check 28).</p>
+          run and refuses a sphere that disagrees (check 28). The two flat views keep area true:
+          Planisphere is a Lambert azimuthal equal-area disc centred on the face the sphere was
+          turned to, true in bearing from its centre, its rings labelled in degrees from that
+          centre; Equal Earth is centred on the meridian the build chooses because it cuts the
+          fewest documents and is cut at the opposite one, its parallels and meridians labelled,
+          and beside it each thirty-degree band of latitude carries a bar for its share of the
+          marks&#8217; apportioned words, set between the two parallels that bound it, with a tick
+          at the band&#8217;s share of the surface. A footer under the stage names the projection in
+          force, its centre and what it keeps true.</p>
         </div>
         <p class="replay"><button type="button" id="preplay" class="linkbtn">Replay the six labels</button></p>
       </div>
@@ -6080,6 +6076,24 @@ ATLAS_BODY = r"""<section class="band atlas-band" id="atlas" data-sample-src="{s
     </div>
 
     <div class="atlas-stagewrap" id="astagewrap">
+    <div class="ainstr" id="ainstr" role="group" aria-label="Atlas instruments" hidden>
+      <p class="ainstr-k" aria-hidden="true"><span class="ainstr-pl">Plate</span> <span id="aplatek">Globe</span></p>
+      <div class="atlas-modes" id="amodes" role="group" aria-label="View">
+        <button type="button" id="aglobe" class="chip" aria-pressed="true">Globe</button>
+        <button type="button" id="aplan" class="chip" aria-pressed="false">Planisphere</button>
+        <button type="button" id="aeqearth" class="chip" aria-pressed="false">Equal Earth</button>
+        <button type="button" id="alist" class="chip" aria-pressed="false">List</button>
+      </div>
+      <div class="atlas-zoom" id="azoom" role="group" aria-label="Zoom">
+        <button type="button" id="azout" class="chip" aria-label="Zoom out">&#8722;</button>
+        <button type="button" id="az1" class="chip" aria-label="Reset zoom">1&#215;</button>
+        <button type="button" id="azin" class="chip" aria-label="Zoom in">+</button>
+      </div>
+    </div>
+    <div class="atourbar" id="atourbar">
+      <p class="atourbar-k">Guided tour &#183; six labels</p>
+      <button type="button" id="askipi" class="chip">Skip to instruments</button>
+    </div>
     <div class="atlas-stage" id="astage">
       <canvas id="acanvas" aria-hidden="true"></canvas>
       <div class="atlas-labels" id="alabels" aria-hidden="true"></div>
@@ -6099,20 +6113,27 @@ ATLAS_BODY = r"""<section class="band atlas-band" id="atlas" data-sample-src="{s
       <button type="button" class="arestore" id="arestore" hidden>Restore the framing</button>
       <div class="stagekey" id="astagekey" hidden></div>
     </div>
+    <div class="afoot" id="afoot" hidden>
+      <p class="aproj" id="aproj"></p>
+      <div class="ainstr-tools" role="group" aria-label="Study tools">
+        <button type="button" id="asample" class="chip" aria-expanded="false" aria-controls="asamp-panel">Sample 20</button>
+        <button type="button" id="acompare-sample" class="chip" aria-expanded="false" aria-controls="acompare">Compare owners</button>
+        <button type="button" id="aresonance-btn" class="chip" aria-expanded="false" aria-controls="aresonance">Lexical check &#183; 7 works</button>
+      </div>
+    </div>
     </div>
   </div>
 
   <div class="shell">
-    <section class="acmp" id="acompare" hidden aria-label="Dual-owner passage comparison"></section>
-    <section class="acmp" id="aresonance" hidden aria-label="Paired word occurrence comparison"></section>
     <div class="atlas-list" id="atlaslist" data-zones="{ATLAS_ZONES_A}">
 {blocks}
     </div>
   </div>
-  <aside class="amob-sheet" id="amob-sheet" hidden aria-label="Selected section details"></aside>
+  <aside class="amob-sheet" id="amob-sheet" hidden role="dialog" aria-modal="false" aria-label="Selected section details" tabindex="-1"></aside>
   <nav class="amob-bar" id="amob-bar" hidden aria-label="Mobile Atlas controls">
     <button type="button" class="amob-tab" data-mob-view="globe" aria-pressed="true">Globe</button>
     <button type="button" class="amob-tab" data-mob-view="plan" aria-pressed="false">Plan</button>
+    <button type="button" class="amob-tab" data-mob-view="equal" aria-pressed="false">Equal Earth</button>
     <button type="button" class="amob-tab" data-mob-view="list" aria-pressed="false">List</button>
     <button type="button" class="amob-tab" data-mob-action="sample" aria-pressed="false">Sample</button>
   </nav>

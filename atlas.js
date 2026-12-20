@@ -335,6 +335,11 @@
   var restore = document.getElementById("arestore");
   var caption = document.getElementById("acap");
   var aunderEl = document.getElementById("aunder");
+  var instr = document.getElementById("ainstr");
+  var footEl = document.getElementById("afoot");
+  var tourBar = document.getElementById("atourbar");
+  var projEl = document.getElementById("aproj");
+  var plateK = document.getElementById("aplatek");
 
   /* ------------------------------------------------------ the light ---
      The reader carries a light. It goes where they put it: the pointer
@@ -426,8 +431,23 @@
     var cl = Math.cos(lat);
     return [cl * Math.sin(lon), Math.sin(lat), cl * Math.cos(lon)];
   }
+  /* The map's own frame: a gutter on the left for the parallels' names, one
+     along the top and bottom for the meridians', and on a screen wider than
+     a phone a column on the right for the words by band of latitude. The
+     map takes whatever width is left, so the stage is filled by its width
+     and the stage itself is cut down to the map's height. */
+  var EQ_GL = 40, EQ_GT = 22;
+  /* at desktop widths the hint stands on the stage's lower edge, two lines
+     tall, so the map keeps clear of it and the meridians named under it */
+  function eqGB() { return narrow() ? 24 : 66; }
+  function eqBand() { return tiny() ? 0 : Math.min(150, Math.max(104, W * 0.19)); }
+  var eqCx = 0, eqCy = 0;
   function eqScale() {
-    var base = Math.min((W * 0.45) / EQ_MAX_X, (H * 0.43) / EQ_MAX_Y);
+    var band = eqBand();
+    var base = Math.min((W - EQ_GL - band - 18) / (2 * EQ_MAX_X),
+                        (H - EQ_GT - eqGB()) / (2 * EQ_MAX_Y));
+    eqCx = EQ_GL + 6 + base * EQ_MAX_X;
+    eqCy = EQ_GT + (H - EQ_GT - eqGB()) / 2;
     return base * cam.zoom;
   }
   function projectXYZ(x1, y2, z2, r, wx, wy, wz) {
@@ -445,7 +465,7 @@
       var lon = Math.atan2(wx, wz);
       var eq = equalEarthFwd(lat, lon);
       var s = eqScale();
-      var ex = cx + eq[0] * s, ey = cy - eq[1] * s;
+      var ex = eqCx + eq[0] * s, ey = eqCy - eq[1] * s;
       return [gx + (ex - gx) * eqA, gy + (ey - gy) * eqA, z2 * (1 - eqA) + eqA];
     }
     return [gx, gy, z2];
@@ -542,6 +562,7 @@
     if (busy) kick();
     else {
       syncLabels(true); syncRegions(true);
+      syncProj();
       try {
         sessionStorage.setItem("sphere.yaw", cam.yaw.toFixed(3));
         sessionStorage.setItem("sphere.pitch", cam.pitch.toFixed(3));
@@ -989,12 +1010,14 @@
     ctx.strokeStyle = style;
     ctx.lineWidth = width;
     var started = false;
+    seamReset();
     ctx.beginPath();
     for (var i = 0; i <= n; i++) {
       var th = i / n * Math.PI * 2;
       var v = [c[0] * ca + (e1[0] * Math.cos(th) + e2[0] * Math.sin(th)) * sa,
                c[1] * ca + (e1[1] * Math.cos(th) + e2[1] * Math.sin(th)) * sa,
                c[2] * ca + (e1[2] * Math.cos(th) + e2[2] * Math.sin(th)) * sa];
+      if (seamCut(v)) started = false;
       var s = screenOf(v);
       if ((unfold < 0.45 && s[2] < -0.02) || (s[2] < -0.9999 && unfold < 0.98)) { started = false; continue; }
       if (!started) { ctx.moveTo(s[0], s[1]); started = true; }
@@ -1037,11 +1060,14 @@
     ctx.save();
     ctx.strokeStyle = rgba(C.ink, 0.6);
     ctx.lineWidth = 1.1;
-    var started = false;
+    var started = false, v = [0, y, 0];
+    seamReset();
     ctx.beginPath();
     for (var i = 0; i <= 128; i++) {
       var th = i / 128 * Math.PI * 2;
-      var s = screenOf([Math.cos(th) * r, y, Math.sin(th) * r]);
+      v[0] = Math.cos(th) * r; v[2] = Math.sin(th) * r;
+      if (seamCut(v)) started = false;
+      var s = screenOf(v);
       if ((unfold < 0.45 && s[2] < -0.02) || (s[2] < -0.9999 && unfold < 0.98)) { started = false; continue; }
       if (!started) { ctx.moveTo(s[0], s[1]); started = true; }
       else ctx.lineTo(s[0], s[1]);
@@ -1059,13 +1085,15 @@
     ctx.save();
     ctx.strokeStyle = rgba(C.ink, 0.5);
     ctx.lineWidth = 1;
-    var started = false;
+    var started = false, v = [0, 0, 0];
+    seamReset();
     ctx.beginPath();
     for (var i = 0; i <= 64; i++) {
       var t = i / 64;
       var k1 = Math.sin((1 - t) * om) / so, k2 = Math.sin(t * om) / so;
-      var s = screenOf([A[0] * k1 + B[0] * k2, A[1] * k1 + B[1] * k2,
-                        A[2] * k1 + B[2] * k2]);
+      v[0] = A[0] * k1 + B[0] * k2; v[1] = A[1] * k1 + B[1] * k2; v[2] = A[2] * k1 + B[2] * k2;
+      if (seamCut(v)) started = false;
+      var s = screenOf(v);
       if ((unfold < 0.45 && s[2] < -0.02) || (s[2] < -0.9999 && unfold < 0.98)) { started = false; continue; }
       if (!started) { ctx.moveTo(s[0], s[1]); started = true; }
       else ctx.lineTo(s[0], s[1]);
@@ -1086,56 +1114,193 @@
     ctx.restore();
   }
 
+  /* Equal Earth is cut at the meridian opposite its centre: a line on the
+     sphere that crosses there leaves one edge of the map and comes back at
+     the other. A path is broken where two consecutive samples straddle that
+     meridian, which is a jump of more than half a turn in longitude about
+     the centre; nowhere else does a densely sampled path jump that far. */
+  var _sl = null;
+  function seamReset() { _sl = null; }
+  function seamCut(v) {
+    if (eqA <= 0.45) return false;
+    var l = wrapLon(Math.atan2(v[0], v[2]) - EQ_MERIDIAN);
+    var cut = _sl !== null && Math.abs(l - _sl) > Math.PI;
+    _sl = l;
+    return cut;
+  }
+  function eqXY(latDeg, dLonDeg, s) {
+    var d = dLonDeg >= 180 ? Math.PI - 1e-6 : (dLonDeg <= -180 ? -Math.PI + 1e-6 : dLonDeg * Math.PI / 180);
+    var e = equalEarthFwd(latDeg * Math.PI / 180, EQ_MERIDIAN + d);
+    return [eqCx + e[0] * s, eqCy - e[1] * s];
+  }
+  function degLabel(v, pos, neg) {
+    var a = Math.round(Math.abs(v));
+    return a === 0 ? "0\u00b0" : a + "\u00b0" + (v > 0 ? pos : neg);
+  }
+  /* Apportioned words by thirty-degree band of latitude, counted once from
+     the marks. The map is equal-area, so a band's share of the surface is
+     fixed by its parallels and a band's share of the words can be read
+     against it: that is the one comparison a flat equal-area map makes
+     honest. */
+  var BANDS = (function () {
+    var b = [], tot = 0, i;
+    for (i = 0; i < 6; i++) b.push({ lo: -90 + 30 * i, hi: -60 + 30 * i, w: 0, n: 0 });
+    for (i = 0; i < pts.length; i++) {
+      var p = pts[i], m = Math.sqrt(p.x * p.x + p.y * p.y + p.z * p.z) || 1;
+      var lat = Math.asin(Math.max(-1, Math.min(1, p.y / m))) * 180 / Math.PI;
+      var k = Math.min(5, Math.max(0, Math.floor((lat + 90) / 30)));
+      b[k].w += p.w; b[k].n++; tot += p.w;
+    }
+    b.forEach(function (x) {
+      x.share = tot ? x.w / tot : 0;
+      x.area = (Math.sin(x.hi * Math.PI / 180) - Math.sin(x.lo * Math.PI / 180)) / 2;
+    });
+    b.total = tot;
+    return b;
+  })();
   function drawEqualEarthOutline() {
-    var s = eqScale(), i, lat, eq;
+    var s = eqScale(), i, xy;
     ctx.save();
     ctx.beginPath();
     for (i = -90; i <= 90; i += 3) {
-      lat = i * Math.PI / 180;
-      eq = equalEarthFwd(lat, EQ_MERIDIAN - Math.PI + 1e-6);
-      if (i === -90) ctx.moveTo(cx + eq[0] * s, cy - eq[1] * s);
-      else ctx.lineTo(cx + eq[0] * s, cy - eq[1] * s);
+      xy = eqXY(i, -180, s);
+      if (i === -90) ctx.moveTo(xy[0], xy[1]); else ctx.lineTo(xy[0], xy[1]);
     }
     for (i = 90; i >= -90; i -= 3) {
-      lat = i * Math.PI / 180;
-      eq = equalEarthFwd(lat, EQ_MERIDIAN + Math.PI - 1e-6);
-      ctx.lineTo(cx + eq[0] * s, cy - eq[1] * s);
+      xy = eqXY(i, 180, s);
+      ctx.lineTo(xy[0], xy[1]);
     }
     ctx.closePath();
-    ctx.fillStyle = dark() ? "rgba(255,255,255,0.015)" : "rgba(0,0,0,0.016)";
+    ctx.fillStyle = dark() ? "rgba(255,255,255,0.018)" : "rgba(0,0,0,0.018)";
     ctx.fill();
-    ctx.strokeStyle = rgba(C.ink, dark() ? 0.24 : 0.22);
+    ctx.strokeStyle = C.edge;
     ctx.lineWidth = 1;
     ctx.stroke();
     ctx.restore();
   }
   function drawEqualEarthGraticule(alpha) {
-    var s = eqScale(), a = Math.max(0.28, alpha || 0.28);
+    var s = eqScale(), dk = dark();
+    var a = Math.max(dk ? 0.5 : 0.58, alpha || 0);
+    var d, xy, li, m;
     ctx.save();
-    ctx.strokeStyle = rgba(C.strong || C.ink, a * 0.55);
-    ctx.lineWidth = 0.7;
+    ctx.strokeStyle = tone2(C.edge, a);
+    ctx.lineWidth = 0.8;
+    ctx.setLineDash([2, 3]);
     var lats = [-60, -30, 0, 30, 60];
-    for (var li = 0; li < lats.length; li++) {
-      var lat = lats[li] * Math.PI / 180;
+    for (li = 0; li < lats.length; li++) {
       ctx.beginPath();
-      for (var d = -180; d <= 180; d += 6) {
-        var lon = EQ_MERIDIAN + (d === 180 ? Math.PI - 1e-6 : (d === -180 ? -Math.PI + 1e-6 : d * Math.PI / 180));
-        var eq = equalEarthFwd(lat, lon);
-        if (d === -180) ctx.moveTo(cx + eq[0] * s, cy - eq[1] * s);
-        else ctx.lineTo(cx + eq[0] * s, cy - eq[1] * s);
+      for (d = -180; d <= 180; d += 6) {
+        xy = eqXY(lats[li], d, s);
+        if (d === -180) ctx.moveTo(xy[0], xy[1]); else ctx.lineTo(xy[0], xy[1]);
       }
       ctx.stroke();
     }
-    for (var m = -150; m <= 150; m += 30) {
-      var mlon = EQ_MERIDIAN + m * Math.PI / 180;
+    for (m = -150; m <= 150; m += 30) {
       ctx.beginPath();
-      for (var p = -90; p <= 90; p += 5) {
-        var eqm = equalEarthFwd(p * Math.PI / 180, mlon);
-        if (p === -90) ctx.moveTo(cx + eqm[0] * s, cy - eqm[1] * s);
-        else ctx.lineTo(cx + eqm[0] * s, cy - eqm[1] * s);
+      for (d = -90; d <= 90; d += 5) {
+        xy = eqXY(d, m, s);
+        if (d === -90) ctx.moveTo(xy[0], xy[1]); else ctx.lineTo(xy[0], xy[1]);
       }
       ctx.stroke();
     }
+    ctx.setLineDash([]);
+    /* the centre meridian, solid: the line the map is built about */
+    ctx.strokeStyle = tone2(C.edge, dk ? 0.75 : 0.8);
+    ctx.beginPath();
+    for (d = -90; d <= 90; d += 5) {
+      xy = eqXY(d, 0, s);
+      if (d === -90) ctx.moveTo(xy[0], xy[1]); else ctx.lineTo(xy[0], xy[1]);
+    }
+    ctx.stroke();
+    if (cam.zoom > 1.02) { ctx.restore(); return; }
+    /* the parallels named in the left gutter, the meridians under the map,
+       in the third ink, which holds 4.5:1 on both papers */
+    ctx.fillStyle = C.cou;
+    ctx.font = "500 10.5px InterVar, sans-serif";
+    ctx.textBaseline = "middle";
+    ctx.textAlign = "right";
+    for (li = -90; li <= 90; li += 30) {
+      xy = eqXY(li, -180, s);
+      ctx.fillText(degLabel(li, "N", "S"), Math.min(xy[0], eqXY(0, -180, s)[0]) - 6, xy[1]);
+    }
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+    var base = eqXY(-90, 0, s)[1] + 6;
+    for (m = -120; m <= 120; m += 60) {
+      xy = eqXY(-90, m, s);
+      var abs = Math.round(wrapLon(EQ_MERIDIAN + m * Math.PI / 180) * 180 / Math.PI);
+      ctx.fillText(degLabel(abs, "E", "W"), xy[0], base);
+    }
+    ctx.restore();
+  }
+  /* The three origins' names inside the map, each in the band of latitude
+     its zone holds; the two dashed parallels that bound them are the ones
+     drawDiscs already draws. */
+  function drawEqualEarthZones() {
+    if (tiny() || ZONES.length < 2 || cam.zoom > 1.02) return;
+    var s = eqScale();
+    var bands = [["Independent", 1, ZONES[0]], ["Coursework", ZONES[0], ZONES[1]], ["Personal", ZONES[1], -1]];
+    ctx.save();
+    ctx.font = "650 9.5px InterVar, sans-serif";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.lineJoin = "round";
+    bands.forEach(function (z) {
+      var lat = Math.asin((z[1] + z[2]) / 2) * 180 / Math.PI;
+      var xy = eqXY(lat, -180, s);
+      var t = z[0].toUpperCase().split("").join("\u200a");
+      ctx.strokeStyle = C.paper; ctx.lineWidth = 3.5;
+      ctx.strokeText(t, xy[0] + 8, xy[1]);
+      ctx.fillStyle = C.cou;
+      ctx.fillText(t, xy[0] + 8, xy[1]);
+    });
+    ctx.restore();
+  }
+  function drawLatitudeBands() {
+    var colW = eqBand();
+    if (!colW || cam.zoom > 1.02) return;
+    var s = eqScale();
+    var x0 = eqXY(0, 180, s)[0] + 14, barMax = colW - 50;
+    if (barMax < 30) return;
+    var top = 0;
+    for (var i = 0; i < BANDS.length; i++) top = Math.max(top, BANDS[i].share, BANDS[i].area);
+    var k = barMax / (top || 1);
+    ctx.save();
+    ctx.strokeStyle = tone2(C.edge, 0.9);
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x0 + 0.5, eqXY(90, 0, s)[1]);
+    ctx.lineTo(x0 + 0.5, eqXY(-90, 0, s)[1]);
+    ctx.stroke();
+    ctx.font = "500 10.5px InterVar, sans-serif";
+    ctx.textBaseline = "middle";
+    for (i = 0; i < BANDS.length; i++) {
+      var b = BANDS[i];
+      var yTop = eqXY(b.hi, 0, s)[1], yBot = eqXY(b.lo, 0, s)[1];
+      var h = Math.max(2, yBot - yTop - 5), y = yTop + (yBot - yTop - h) / 2;
+      ctx.fillStyle = C.ind;
+      ctx.fillRect(x0 + 1, y, Math.max(1, b.share * k), h);
+      var tx = x0 + 1 + b.area * k;
+      ctx.beginPath();
+      ctx.moveTo(tx, y - 3); ctx.lineTo(tx, y + h + 3);
+      ctx.strokeStyle = C.paper;
+      ctx.lineWidth = 3.6;
+      ctx.stroke();
+      ctx.strokeStyle = C.ink;
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.fillStyle = C.cou;
+      ctx.textAlign = "left";
+      ctx.fillText((b.share * 100).toFixed(1) + "%", x0 + 6 + Math.max(b.share, b.area) * k, y + h / 2);
+    }
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    ctx.font = "650 9.5px InterVar, sans-serif";
+    ctx.fillStyle = C.cou;
+    ctx.fillText("WORDS BY BAND", x0, eqXY(90, 0, s)[1] - 8);
+    ctx.textBaseline = "top";
+    ctx.font = "500 9.5px InterVar, sans-serif";
+    ctx.fillText("| = band\u2019s area", x0, eqXY(-90, 0, s)[1] + 6);
     ctx.restore();
   }
 
@@ -1154,25 +1319,27 @@
     var depth = chordDepth(a, b);
     var frontAlpha = flat ? 0.78 : (0.52 + 0.38 * Math.max(0, Math.min(1, (depth + 0.25) / 1.25)));
     var frontWidth = flat ? 1.05 : (0.85 + 0.45 * Math.max(0, Math.min(1, (depth + 0.2) / 1.2)));
-    var seamBreak = eqA > 0.45 ? Math.max(120, W * 0.38) : Infinity;
     ctx.save();
     ctx.strokeStyle = tone2(C.lnk, frontAlpha);
     ctx.lineWidth = frontWidth;
-    var started = false, prevX = 0, prevY = 0;
+    var started = false, v = [0, 0, 0], midX = 0, midY = 0, midOk = false;
+    seamReset();
     ctx.beginPath();
     for (var i = 0; i <= 48; i++) {
       var t = i / 48;
       var k1 = Math.sin((1 - t) * om) / so, k2 = Math.sin(t * om) / so;
-      var s = screenOf([A[0] * k1 + B[0] * k2, A[1] * k1 + B[1] * k2,
-                        A[2] * k1 + B[2] * k2]);
+      v[0] = A[0] * k1 + B[0] * k2; v[1] = A[1] * k1 + B[1] * k2; v[2] = A[2] * k1 + B[2] * k2;
+      var cut = seamCut(v);
+      var s = screenOf(v);
+      if (i === 24) { midX = s[0]; midY = s[1]; midOk = flat || s[2] >= 0.05; }
       if (s[2] < -0.9999 && unfold < 0.98 && eqA < 0.5) { started = false; continue; }
       if (!flat && s[2] < -0.02) { started = false; continue; }
-      if (started && Math.hypot(s[0] - prevX, s[1] - prevY) > seamBreak) started = false;
+      if (cut) started = false;
       if (!started) { ctx.moveTo(s[0], s[1]); started = true; }
       else { ctx.lineTo(s[0], s[1]); }
-      prevX = s[0]; prevY = s[1];
     }
     ctx.stroke();
+    if (chordDeg && midOk) degChip(om, midX, midY, C.lnk);
     /* globe: the far-side remainder of the same recorded chord, dashed */
     if (!flat) {
       ctx.save();
@@ -1197,6 +1364,28 @@
     if (tickBA) chordTick(A, B, om, so, 0.28);
     ctx.restore();
   }
+  /* The angle a great-circle arc subtends at the centre, printed on a small
+     plate at the arc's midpoint: the separation the sphere encodes, read off
+     rather than guessed from a projected length that every view distorts. */
+  var chordDeg = false;
+  function degChip(om, x, y, col) {
+    if (tiny()) return;
+    var txt = (om * 180 / Math.PI).toFixed(1) + "\u00b0";
+    ctx.save();
+    ctx.setLineDash([]);
+    ctx.font = "600 10px InterVar, sans-serif";
+    var tw = ctx.measureText(txt).width + 8;
+    ctx.fillStyle = C.paper;
+    ctx.fillRect(x - tw / 2, y - 8, tw, 16);
+    ctx.strokeStyle = tone2(col, 0.8);
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x - tw / 2 + 0.5, y - 7.5, tw - 1, 15);
+    ctx.fillStyle = C.ink;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(txt, x, y + 0.5);
+    ctx.restore();
+  }
   function chordTick(A, B, om, so, t) {
     var k1 = Math.sin((1 - t) * om) / so, k2 = Math.sin(t * om) / so;
     var k3 = Math.sin((1 - t - 0.02) * om) / so, k4 = Math.sin((t + 0.02) * om) / so;
@@ -1218,57 +1407,47 @@
   /* great-circle arcs from one place to several, drawn dotted; when an owner
      is active in the Owner Ledger, its arc is drawn solid in --ref without
      moving the mark, camera, or view */
-  function drawFan(from, targets, activeSlug) {
+  /* The owner a reader is pointing at in the ledger or the comparison: its
+     arc comes forward on the sphere while the pointer is on its row. */
+  var hoverOwner = null;
+  function drawFan(from, targets, activeSlug, chips) {
     ctx.save();
     targets.forEach(function (g) {
       var isAct = activeSlug && g.slug === activeSlug;
-      ctx.setLineDash(isAct ? [] : [2, 5]);
-      ctx.strokeStyle = isAct ? C.ref : rgba(C.ink, 0.46);
-      ctx.lineWidth = isAct ? 1.8 : 1;
+      var isHov = hoverOwner && g.slug === hoverOwner;
+      ctx.setLineDash(isAct || isHov ? [] : [2, 5]);
+      ctx.strokeStyle = isAct ? C.ref : (isHov ? C.ink : rgba(C.ink, 0.46));
+      ctx.lineWidth = isAct ? 1.8 : (isHov ? 1.6 : 1);
       var a = nrm(from), b = nrm([g.x, g.y, g.z]);
       var dot = Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]));
       var om = Math.acos(dot), so = Math.sin(om) || 1e-6;
-      var started = false;
+      var started = false, v = [0, 0, 0], mx = 0, my = 0, mok = false;
+      seamReset();
       ctx.beginPath();
       for (var i = 0; i <= 48; i++) {
         var t = i / 48;
         var k1 = Math.sin((1 - t) * om) / so, k2 = Math.sin(t * om) / so;
-        var s = screenOf([a[0] * k1 + b[0] * k2, a[1] * k1 + b[1] * k2,
-                          a[2] * k1 + b[2] * k2]);
+        v[0] = a[0] * k1 + b[0] * k2; v[1] = a[1] * k1 + b[1] * k2; v[2] = a[2] * k1 + b[2] * k2;
+        var cut = seamCut(v);
+        var s = screenOf(v);
+        if (i === 24) { mx = s[0]; my = s[1]; mok = unfold > 0.45 || eqA > 0.45 || s[2] >= 0.05; }
         if ((unfold < 0.45 && s[2] < -0.02) || (s[2] < -0.9999 && unfold < 0.98)) { started = false; continue; }
+        if (cut) started = false;
         if (!started) { ctx.moveTo(s[0], s[1]); started = true; }
         else ctx.lineTo(s[0], s[1]);
       }
       ctx.stroke();
+      if (mok && (isAct || isHov || (chips && targets.length <= 4))) {
+        degChip(om, mx, my, isAct ? C.ref : C.ink);
+      }
     });
     ctx.restore();
   }
 
-  function drawBezel() {
+  function drawPlanRings() {
     var r = R(), dk = dark();
     ctx.save();
-    ctx.strokeStyle = C.edge;
-    ctx.lineWidth = 1;
-    for (var i = 0; i < 24; i++) {
-      var a = i * Math.PI / 12, ca = Math.cos(a), sa = Math.sin(a);
-      var inner = i % 2 ? r + 3 : r + 2;
-      ctx.beginPath();
-      ctx.moveTo(cx + ca * inner, cy + sa * inner);
-      ctx.lineTo(cx + ca * (r + 7), cy + sa * (r + 7));
-      ctx.stroke();
-    }
-    if (!dk) {
-      ctx.beginPath();
-      ctx.arc(cx, cy, r + 9, 0, Math.PI * 2);
-      ctx.strokeStyle = tone2(C.edge, 0.7);
-      ctx.stroke();
-    }
-    ctx.restore();
-  }
-  function drawPlanRings() {
-    var r = R();
-    ctx.save();
-    ctx.strokeStyle = tone2(C.edge, 0.45 * Math.min(1, unfold));
+    ctx.strokeStyle = tone2(C.edge, (dk ? 0.5 : 0.58) * Math.min(1, unfold));
     ctx.lineWidth = 1;
     [30, 60, 90, 120, 150].forEach(function (deg) {
       var c = deg * Math.PI / 180;
@@ -1277,6 +1456,81 @@
       ctx.arc(cx, cy, r * Math.sin(c / 2), 0, Math.PI * 2);
       ctx.stroke();
     });
+    /* each ring named on one ray, as degrees from the centre of the disc;
+       the rim is the point opposite the centre, 180 degrees away */
+    if (unfold > 0.9 && cam.zoom <= 1.02 && !tiny()) {
+      var ang = -Math.PI / 2 + 0.42, ca = Math.cos(ang), sa = Math.sin(ang);
+      ctx.font = "500 10px InterVar, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.lineJoin = "round";
+      [30, 60, 90, 120, 150].forEach(function (deg) {
+        var rr = r * Math.sin(deg * Math.PI / 360);
+        var t = deg + "\u00b0";
+        ctx.strokeStyle = C.paper; ctx.lineWidth = 3.5;
+        ctx.strokeText(t, cx + ca * rr, cy + sa * rr);
+        ctx.fillStyle = C.cou;
+        ctx.fillText(t, cx + ca * rr, cy + sa * rr);
+      });
+    }
+    ctx.restore();
+  }
+  /* The home plate's divided circle, on this sphere: one-degree ticks graded
+     at five, ten, thirty and ninety, numerals every thirty turned upright on
+     the lower half, diamonds at the cardinals, a double outer rule and an
+     inner hairline. The degrees are screen bearings about the centre, the
+     same position angle the home plate prints. Brass is --ref and the fine
+     ticks are --accent, so both themes take it from the stylesheet. */
+  function drawBezel() {
+    var r = R(), dk = dark(), small = narrow();
+    var Rs = r * 1.112, Ro = r * 1.132, Ri = r * 1.036;
+    var thin = small ? 0.72 : 1, deg = Math.PI / 180;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.strokeStyle = tone2(C.ref, dk ? 0.3 : 0.36);
+    ctx.lineWidth = 0.6;
+    ctx.beginPath(); ctx.arc(0, 0, Ro, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = tone2(C.ref, dk ? 0.62 : 0.66);
+    ctx.lineWidth = 0.85;
+    ctx.beginPath(); ctx.arc(0, 0, Rs, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = tone2(C.ind, dk ? 0.38 : 0.36);
+    ctx.lineWidth = 0.55;
+    ctx.beginPath(); ctx.arc(0, 0, Ri, 0, Math.PI * 2); ctx.stroke();
+    ctx.font = "600 10px InterVar, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    for (var i = 0; i < 360; i++) {
+      var card = i % 90 === 0, maj10 = i % 10 === 0, maj5 = i % 5 === 0;
+      if (small && !maj5) { ctx.rotate(deg); continue; }
+      var len = (card ? 15 : i % 30 === 0 ? 13 : maj10 ? 10 : maj5 ? 6.5 : 3.5) * thin;
+      ctx.strokeStyle = tone2(maj10 ? C.ref : C.ind, card ? 0.96 : maj5 ? 0.8 : 0.42);
+      ctx.lineWidth = card ? 1.25 : maj10 ? 0.95 : 0.55;
+      ctx.beginPath();
+      ctx.moveTo(0, -Rs + 0.5);
+      ctx.lineTo(0, -Rs + len);
+      ctx.stroke();
+      if (card && !small) {
+        ctx.fillStyle = tone2(C.ref, 0.92);
+        ctx.beginPath();
+        ctx.moveTo(0, -Ro - 2.4); ctx.lineTo(2.4, -Ro);
+        ctx.lineTo(0, -Ro + 2.4); ctx.lineTo(-2.4, -Ro);
+        ctx.closePath();
+        ctx.fill();
+      }
+      if (i % 30 === 0 && !small) {
+        ctx.save();
+        ctx.fillStyle = C.ref;
+        if (i > 90 && i < 270) {
+          ctx.translate(0, -Ro - 10.5);
+          ctx.rotate(Math.PI);
+          ctx.fillText(i + "\u00b0", 0, 0);
+        } else {
+          ctx.fillText(i + "\u00b0", 0, -Ro - 10.5);
+        }
+        ctx.restore();
+      }
+      ctx.rotate(deg);
+    }
     ctx.restore();
   }
   function drawReticle() {
@@ -1365,7 +1619,7 @@
         if (hg) htg.push(hg);
       }
       var actSlug = (selMark === fanMark && selOwner) ? selOwner.s : null;
-      if (htg.length) drawFan([fanMark.x, fanMark.y, fanMark.z], htg, actSlug);
+      if (htg.length) drawFan([fanMark.x, fanMark.y, fanMark.z], htg, actSlug, selMark === fanMark);
     }
 
     /* Depth-sorted geodesic constellations: sort indices by midpoint depth
@@ -1375,11 +1629,13 @@
       var attIdx = [];
       for (var ai = 0; ai < att.lk.length; ai++) attIdx.push(ai);
       attIdx.sort(function (u, v) { return chordDepth(att, att.lk[u].g) - chordDepth(att, att.lk[v].g); });
+      chordDeg = att.lk.length <= 3;
       for (var ac = 0; ac < attIdx.length; ac++) {
         var lc = attIdx[ac];
         var lke = att.lk[lc];
         drawChord(att, lke.g, lke.out, lke.into);
       }
+      chordDeg = false;
     }
     if (lensWant && !att && !staged && !focus) {
       var rolePairs = [];
@@ -1550,6 +1806,7 @@
     }
     }
     drawStems(false);
+    if (eqA > 0.5) { drawEqualEarthZones(); drawLatitudeBands(); }
     drawLight(L);
     drawReticle();
     drawSpiral();
@@ -2175,7 +2432,7 @@
     if (eqA > 0.5) {
       var es = eqScale();
       if (!(es > 0)) return null;
-      return equalEarthInv((mx - cx) / es, (cy - my) / es);
+      return equalEarthInv((mx - eqCx) / es, (eqCy - my) / es);
     }
     var r = _r1 || R();
     if (!(r > 0)) return null;
@@ -2619,9 +2876,14 @@
       cmpBtn.addEventListener("click", function () { openCompare(p, act.s); });
       ownPanel.appendChild(cmpBtn);
 
+      var tie = document.createElement("p");
+      tie.className = "aown-sum";
+      tie.textContent = sumLine(p);
+      ownPanel.appendChild(tie);
+
       var note = document.createElement("p");
       note.className = "aown-note";
-      note.textContent = "Listed owner first (build order). Choosing an owner updates the link and highlights its fan arc without moving coordinates, camera, or view.";
+      note.textContent = "Listed owner first (build order). Choosing an owner updates the link and highlights its fan arc without moving coordinates, camera, or view. The angle is each owner's centre from the pooled mark, along the sphere.";
       ownPanel.appendChild(note);
 
       var ol = document.createElement("ol");
@@ -2630,9 +2892,9 @@
         var li = document.createElement("li");
         li.className = "aown-row" + (ow.s === act.s ? " is-active" : "");
         li.setAttribute("data-owner", ow.s);
+        coupleOwner(li, ow.s);
 
         var share = p.w > 0 ? (ow.w / p.w * 100) : 0;
-        var shareTxt = p.w > 0 ? share.toFixed(1) + "%" : "0.0%";
 
         var pick = document.createElement("button");
         pick.type = "button";
@@ -2645,7 +2907,14 @@
         nm.textContent = ow.title + (idx === 0 ? " (listed)" : "");
         var wt = document.createElement("span");
         wt.className = "aown-wt";
-        wt.textContent = ow.w.toLocaleString("en-CA") + " words \u00b7 " + shareTxt;
+        wt.textContent = ow.w.toLocaleString("en-CA") + " words" + (p.w > 0 ? " \u00b7 " + share.toFixed(1) + "%" : "");
+        var sep = ownerSep(p, ow);
+        if (sep != null) {
+          var dg = document.createElement("span");
+          dg.className = "aown-deg";
+          dg.textContent = " \u00b7 " + sep.toFixed(1) + "\u00b0 from the mark";
+          wt.appendChild(dg);
+        }
         var barWrap = document.createElement("span");
         barWrap.className = "aown-bar";
         var barFill = document.createElement("i");
@@ -2669,6 +2938,49 @@
       ownPanel.appendChild(ol);
     }
     ownPanel.hidden = false;
+  }
+  /* The tie-out: the owners' words joined by plus signs, largest first, and
+     the pooled total they foot to. A heading with no measured words says so
+     instead of printing a total it does not have. */
+  function sumLine(p) {
+    var ws = p.owners.map(function (o) { return o.w || 0; });
+    var sum = ws.reduce(function (a, b) { return a + b; }, 0);
+    if (!sum && !p.w) return "No measured words under this heading. Nothing to apportion.";
+    ws.sort(function (a, b) { return b - a; });
+    var line = ws.map(function (w) { return w.toLocaleString("en-CA"); }).join(" + ") +
+      " = " + sum.toLocaleString("en-CA") + " words";
+    if (sum !== p.w) line += "; the pooled mark records " + p.w.toLocaleString("en-CA") + ", a difference of " +
+      Math.abs(p.w - sum).toLocaleString("en-CA");
+    return line;
+  }
+  /* an owner's document centre from the pooled mark, in degrees along the sphere */
+  function ownerSep(p, ow) {
+    var g = ow.r || bySlug[ow.s];
+    if (!g) return null;
+    var a = nrm([p.x, p.y, p.z]), b = nrm([g.x, g.y, g.z]);
+    return Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]))) * 180 / Math.PI;
+  }
+  function coupleOwner(el, slug) {
+    function on() { if (hoverOwner !== slug) { hoverOwner = slug; invalidate(); } }
+    function off() { if (hoverOwner === slug) { hoverOwner = null; invalidate(); } }
+    el.addEventListener("mouseenter", on);
+    el.addEventListener("mouseleave", off);
+    el.addEventListener("focusin", on);
+    el.addEventListener("focusout", off);
+  }
+  /* A panel that opens away from the control that opened it is brought on
+     screen and given focus, so the change is seen without scrolling for it.
+     The sticky stage stays in view on a desktop while the side column moves. */
+  /* a panel opened from the stage is brought fully on screen, its head below
+     the site bar (scroll-margin), and takes focus so the change is announced */
+  function reveal(el) {
+    if (!el || el.hidden) return;
+    var r = el.getBoundingClientRect(), top = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    if (r.top < top || r.bottom > window.innerHeight) {
+      var tall = r.height > window.innerHeight - top;
+      try { el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: tall ? "start" : "nearest" }); } catch (e) {}
+    }
+    try { el.focus({ preventScroll: true }); } catch (e2) { el.focus(); }
   }
   function chooseOwner(slug) {
     if (!selMark) return;
@@ -2703,6 +3015,10 @@
     }
     renderOwnerPanel();
     if (!opts.silent) writeSelState(!!opts.push);
+    if (opts.reveal === "focus") reveal(ownPanel);
+    else if (opts.reveal === "scroll" && ownPanel && !ownPanel.hidden) {
+      try { ownPanel.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" }); } catch (e) {}
+    }
     invalidate();
   }
   window.addEventListener("popstate", function () {
@@ -2725,7 +3041,7 @@
     if (e.pointerType === "touch") { tapLight(l, p); return; }
     if (p) {
       if (p.owners && p.owners.length > 1) {
-        selectMark(p, (selMark === p && selOwner) ? selOwner.s : null, { push: true });
+        selectMark(p, (selMark === p && selOwner) ? selOwner.s : null, { push: true, reveal: "focus" });
         return;
       }
       openPassage(p, p.r ? p.r.slug : null);
@@ -2834,7 +3150,7 @@
     if (k === "Enter" && hover && T.on) {
       e.preventDefault(); e.stopPropagation();
       if (hover.owners && hover.owners.length > 1 && selMark !== hover) {
-        selectMark(hover, null, { push: true });
+        selectMark(hover, null, { push: true, reveal: "scroll" });
       } else {
         window.location.href = (selMark === hover && selOwner) ? selOwner.href : hover.href;
       }
@@ -2992,7 +3308,7 @@
         ob.type = "button";
         ob.className = "aown-pill";
         ob.textContent = p.owners.length + " owners \u00b7 " + ow.w.toLocaleString("en-CA") + "w";
-        ob.addEventListener("click", function () { selectMark(p, ow.s, { push: true }); });
+        ob.addEventListener("click", function () { selectMark(p, ow.s, { push: true, reveal: "focus" }); });
         li.appendChild(ob);
       }
       ol.appendChild(li);
@@ -3057,9 +3373,41 @@
     invalidate();
   }
 
+  /* A flat map does not turn: dragging the Planisphere moves the point the
+     disc is centred on, and Equal Earth is fixed on its meridian. */
   function defaultHint() {
-    return narrow() ? "Drag to turn it. Choose a document below to fly to it."
-      : "Drag to turn it. Point at a mark to read the section, click to open it. Choose a document to fly in.";
+    var tail = narrow() ? "Choose a document below to fly to it."
+      : "Point at a mark to read the section, click to open it. Choose a document to fly in.";
+    if (view === "equal") return "The map is fixed on its centre meridian. " + tail;
+    if (view === "plan") return "Drag to move the centre of the disc. " + tail;
+    return "Drag to turn it. " + tail;
+  }
+  /* The footer under the stage names the projection in force, where it is
+     centred and what it keeps true. It is rewritten when the view changes
+     and when the camera comes to rest, never on a frame of its own. */
+  function ll(latR, lonR) {
+    return degLabel(latR * 180 / Math.PI, "N", "S") + " " + degLabel(wrapLon(lonR) * 180 / Math.PI, "E", "W");
+  }
+  var projLast = "";
+  function syncProj() {
+    if (!projEl) return;
+    var t;
+    if (view === "equal") {
+      t = "Equal Earth \u00b7 centre meridian " + degLabel(EQ_MERIDIAN * 180 / Math.PI, "E", "W") +
+        ", cut at " + degLabel(wrapLon(EQ_MERIDIAN + Math.PI) * 180 / Math.PI, "E", "W") +
+        " \u00b7 equal-area: every region keeps its share of the surface; shapes shear toward the edges";
+    } else if (view === "plan") {
+      t = "Planisphere \u00b7 Lambert azimuthal equal-area, centred on " + ll(cam.pitch, -cam.yaw) +
+        " \u00b7 equal-area, true bearings from the centre; the rim is the opposite point";
+    } else if (view === "globe") {
+      t = "Globe \u00b7 orthographic, facing " + ll(cam.pitch, -cam.yaw) +
+        " \u00b7 one hemisphere at a time; true shape at the centre, foreshortened toward the limb";
+    } else {
+      t = "";
+    }
+    if (cam.zoom > 1.005 || cam.zoom < 0.995) t += " \u00b7 zoom " + cam.zoom.toFixed(2) + "\u00d7";
+    if (t !== projLast) { projEl.textContent = t; projLast = t; }
+    if (plateK) plateK.textContent = URLS.VIEWS[view] || "Globe";
   }
   document.getElementById("acrumbout").addEventListener("click", function () {
     setFocus(null);
@@ -3149,6 +3497,9 @@
     guide.hidden = true;
     navbar.hidden = true;
     freebar.hidden = false;
+    if (instr) instr.hidden = false;
+    if (footEl) footEl.hidden = false;
+    if (tourBar) tourBar.hidden = true;
     stageKey.hidden = true;
     hintEl.textContent = defaultHint();
     if (lensWant) {
@@ -3183,6 +3534,9 @@
     guide.hidden = false;
     navbar.hidden = false;
     freebar.hidden = true;
+    if (instr) instr.hidden = true;
+    if (footEl) footEl.hidden = true;
+    if (tourBar) tourBar.hidden = false;
     crumb.hidden = true;
     if (results) { results.hidden = true; results.innerHTML = ""; }
     if (typeof closeMobSheet === "function") closeMobSheet();
@@ -3202,6 +3556,13 @@
     e.preventDefault(); toFree(true);
     var q0 = document.getElementById("aq");
     if (q0) q0.focus();
+  });
+  var skipI = document.getElementById("askipi");
+  if (skipI) skipI.addEventListener("click", function () {
+    toFree(true);
+    var b0 = document.querySelector("#amodes [aria-pressed='true']") || document.getElementById("aglobe");
+    if (b0 && b0.offsetParent) b0.focus();
+    else cv.focus();
   });
   document.getElementById("preplay").addEventListener("click", function () {
     toTour(0);
@@ -3317,7 +3678,7 @@
             ob.type = "button";
             ob.className = "aown-pill";
             ob.textContent = p.owners.length + " owners";
-            ob.addEventListener("click", function () { selectMark(p, null, { push: true }); });
+            ob.addEventListener("click", function () { selectMark(p, null, { push: true, reveal: "focus" }); });
             li.appendChild(ob);
           }
         })(group[j]);
@@ -3394,6 +3755,7 @@
     if (next === false) next = "list";
     view = URLS.view(next);
     cv.setAttribute("data-view", view);
+    stage.setAttribute("data-view", view);
     var globe = view !== "list";
     stage.hidden = !globe;
     if (under) under.hidden = !globe;
@@ -3410,6 +3772,8 @@
     else if (view === "globe") { setEqualEarth(false); setPlanisphere(false); }
     try { sessionStorage.setItem("atlas.view", view); } catch (e) {}
     syncViewUrl();
+    if (mode === "free" && !focus && hintEl && booted) hintEl.textContent = defaultHint();
+    syncProj();
     if (typeof syncMobBar === "function") syncMobBar();
     if (globe) { size(); project(); if (booted) { syncLabels(true); syncRegions(true); } kick(); }
   }
@@ -3683,8 +4047,51 @@
       clone.hidden = false;
       var old = slot.parentNode.querySelector(".atlas-find");
       if (old) old.parentNode.removeChild(old);
-      clone.classList.add("atlas-find");
-      slot.parentNode.insertBefore(clone, slot.nextSibling);
+      /* Beside the sphere the finding is one line, the figure and the piece
+         it comes from; the full finding and its check open under it. The
+         instruments, not the finding, own the first screen here. */
+      var wrap = document.createElement("div");
+      wrap.className = "atlas-find";
+      var line = document.createElement("p");
+      line.className = "atlas-find-1";
+      var figB = clone.querySelector(".lens-find-fig b");
+      var figS = clone.querySelector(".lens-find-fig span");
+      var src = clone.querySelector(".lens-find-line a");
+      var fb = document.createElement("b");
+      fb.textContent = figB ? figB.textContent : "";
+      line.appendChild(fb);
+      if (figS) {
+        var fs = document.createElement("span");
+        fs.className = "atlas-find-l";
+        fs.textContent = figS.textContent;
+        fs.title = figS.textContent;
+        line.appendChild(fs);
+      }
+      if (src) {
+        var fa = document.createElement("a");
+        fa.href = src.getAttribute("href");
+        fa.textContent = src.textContent;
+        line.appendChild(fa);
+      }
+      var more = document.createElement("button");
+      more.type = "button";
+      more.className = "atlas-find-more";
+      more.setAttribute("aria-expanded", "false");
+      more.textContent = "Finding";
+      var body = clone;
+      body.classList.add("atlas-find-b");
+      body.id = "atlas-find-b";
+      body.hidden = true;
+      more.setAttribute("aria-controls", body.id);
+      more.addEventListener("click", function () {
+        var open = more.getAttribute("aria-expanded") === "true";
+        more.setAttribute("aria-expanded", String(!open));
+        body.hidden = open;
+      });
+      line.appendChild(more);
+      wrap.appendChild(line);
+      wrap.appendChild(body);
+      slot.parentNode.insertBefore(wrap, slot.nextSibling);
     }
   }
   function applyLens(v, fly) {
@@ -3900,7 +4307,8 @@
     var totalW = p.w || 0;
     var sumW = 0;
     for (var wi = 0; wi < owners.length; wi++) sumW += (owners[wi].w || 0);
-    if (!totalW) totalW = sumW || 1;
+    var empty = !totalW && !sumW;
+    function pctOf(w) { return totalW ? (w / totalW * 100) : 0; }
 
     cmpHost.hidden = false;
     cmpHost.innerHTML = "";
@@ -3915,11 +4323,7 @@
     closeBtn.type = "button";
     closeBtn.className = "acmp-close";
     closeBtn.textContent = "Close comparison";
-    closeBtn.addEventListener("click", function () {
-      cmpHost.hidden = true;
-      cmpHost.innerHTML = "";
-      if (cmpSampleBtn) cmpSampleBtn.setAttribute("aria-expanded", "false");
-    });
+    closeBtn.addEventListener("click", function () { closeCompare(true); });
     head.appendChild(kEl);
     head.appendChild(closeBtn);
     cmpHost.appendChild(head);
@@ -3939,13 +4343,19 @@
     sharedMarks.slice(0, 60).forEach(function (sm) {
       var opt = document.createElement("option");
       opt.value = sm.href;
-      opt.textContent = sm.t + " (" + sm.owners.length + " owners, " + sm.w.toLocaleString("en-CA") + "w)";
+      opt.textContent = sm.t + " (" + sm.owners.length + " owners, " +
+        (sm.w ? sm.w.toLocaleString("en-CA") + " words" : "no measured words") + ")";
       if (sm === p) opt.selected = true;
       swSel.appendChild(opt);
     });
     swSel.addEventListener("change", function () {
       var np = byUrl[swSel.value];
-      if (np) { selectMark(np, null, { push: false }); renderCompare(np); }
+      if (np) {
+        selectMark(np, null, { push: false });
+        renderCompare(np);
+        var ns = document.getElementById("acmp-mark-sel");
+        if (ns) ns.focus();
+      }
     });
     sw.appendChild(swLbl);
     sw.appendChild(swSel);
@@ -3955,15 +4365,26 @@
     ledger.className = "acmp-ledger";
     var recon = document.createElement("p");
     recon.className = "acmp-recon";
-    recon.textContent = "Pooled mark total: " + totalW.toLocaleString("en-CA") +
-      " words \u00b7 Sum of " + owners.length + " owner shares: " + sumW.toLocaleString("en-CA") + " words (100.0%)";
-    ledger.appendChild(recon);
+    if (empty) {
+      recon.textContent = "No measured words under this heading. Nothing to apportion.";
+    } else {
+      recon.textContent = "Pooled mark total: " + totalW.toLocaleString("en-CA") +
+        " words \u00b7 Sum of " + owners.length + " owner shares: " + sumW.toLocaleString("en-CA") +
+        " words" + (totalW ? " (" + pctOf(sumW).toFixed(1) + "% of the pooled total)" : "");
+      var tie = document.createElement("p");
+      tie.className = "acmp-sum";
+      tie.textContent = sumLine(p);
+      ledger.appendChild(recon);
+      ledger.appendChild(tie);
+    }
+    if (empty) ledger.appendChild(recon);
     var ol = document.createElement("ol");
     ol.className = "acmp-owners";
     owners.forEach(function (ow) {
       var li = document.createElement("li");
       li.className = "acmp-owner" + (ow === oA ? " is-a" : (ow === oB ? " is-b" : ""));
-      var pct = totalW ? ((ow.w || 0) / totalW * 100) : 0;
+      coupleOwner(li, ow.s);
+      var pct = pctOf(ow.w || 0);
       var row = document.createElement("div");
       row.className = "acmp-orow";
       var nm = document.createElement("span");
@@ -3971,16 +4392,23 @@
       nm.textContent = ow.title + (ow === oA ? " [A]" : (ow === oB ? " [B]" : ""));
       var val = document.createElement("span");
       val.className = "acmp-oval";
-      val.textContent = (ow.w || 0).toLocaleString("en-CA") + " words \u00b7 " + pct.toFixed(1) + "%";
+      val.textContent = (ow.w || 0).toLocaleString("en-CA") + " words" + (totalW ? " \u00b7 " + pct.toFixed(1) + "%" : "");
+      var sep = ownerSep(p, ow);
+      var dg = document.createElement("span");
+      dg.className = "acmp-deg";
+      dg.textContent = sep == null ? "" : sep.toFixed(1) + "\u00b0 from the mark";
       row.appendChild(nm);
       row.appendChild(val);
-      var bar = document.createElement("span");
-      bar.className = "acmp-bar";
-      var fill = document.createElement("i");
-      fill.style.width = Math.max(2, Math.min(100, pct)).toFixed(1) + "%";
-      bar.appendChild(fill);
+      row.appendChild(dg);
       li.appendChild(row);
-      li.appendChild(bar);
+      if (totalW) {
+        var bar = document.createElement("span");
+        bar.className = "acmp-bar";
+        var fill = document.createElement("i");
+        fill.style.width = Math.max(2, Math.min(100, pct)).toFixed(1) + "%";
+        bar.appendChild(fill);
+        li.appendChild(bar);
+      }
       ol.appendChild(li);
     });
     ledger.appendChild(ol);
@@ -4002,7 +4430,11 @@
         if (ow === chosen) o.selected = true;
         sel.appendChild(o);
       });
-      sel.addEventListener("change", function () { onCh(sel.value); });
+      sel.addEventListener("change", function () {
+        onCh(sel.value);
+        var again = document.getElementById(id);
+        if (again) again.focus();
+      });
       box.appendChild(sp);
       box.appendChild(sel);
       return box;
@@ -4016,10 +4448,18 @@
     function makePane(tag, ow) {
       var pane = document.createElement("article");
       pane.className = "acmp-pane";
+      coupleOwner(pane, ow.s);
       var pm = document.createElement("p");
       pm.className = "acmp-pmeta";
-      var pct = totalW ? ((ow.w || 0) / totalW * 100).toFixed(1) : "0.0";
-      pm.textContent = tag + " \u00b7 " + (ow.w || 0).toLocaleString("en-CA") + " words (" + pct + "%)";
+      pm.textContent = tag + " \u00b7 " + (ow.w || 0).toLocaleString("en-CA") + " words" +
+        (totalW ? " (" + pctOf(ow.w || 0).toFixed(1) + "%)" : "");
+      var sepP = ownerSep(p, ow);
+      if (sepP != null) {
+        var pd = document.createElement("span");
+        pd.className = "acmp-deg";
+        pd.textContent = " \u00b7 " + sepP.toFixed(1) + "\u00b0 from the mark";
+        pm.appendChild(pd);
+      }
       var h4 = document.createElement("h4");
       h4.textContent = ow.title;
       var ex = document.createElement("p");
@@ -4045,22 +4485,37 @@
     grid.appendChild(makePane("Owner B", oB));
     cmpHost.appendChild(grid);
   }
-  function openCompare(p, ownerA, ownerB) {
+  /* the control a panel was opened from, so closing it puts focus back there */
+  var cmpOpener = null, resOpener = null;
+  function backTo(el, fallback) {
+    var t = (el && document.contains(el) && el.offsetParent !== null) ? el : fallback;
+    if (t && t.offsetParent !== null) t.focus();
+    else cv.focus();
+  }
+  function openCompare(p, ownerA, ownerB, quiet) {
     var target = (p && p.owners && p.owners.length > 1) ? p : (sharedMarks[0] || null);
     if (!target) return;
+    if (!quiet) cmpOpener = document.activeElement;
     if (mode !== "free") toFree(true);
     selectMark(target, ownerA || null, { push: false });
     renderCompare(target, ownerA, ownerB);
-    try { cmpHost.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" }); } catch (e) {}
+    URLS.write({ compare: true });
+    if (!quiet) reveal(cmpHost);
+  }
+  function closeCompare(refocus) {
+    if (!cmpHost || cmpHost.hidden) return;
+    cmpHost.hidden = true;
+    cmpHost.innerHTML = "";
+    hoverOwner = null;
+    if (cmpSampleBtn) cmpSampleBtn.setAttribute("aria-expanded", "false");
+    URLS.write({ compare: null });
+    invalidate();
+    if (refocus) backTo(cmpOpener, cmpSampleBtn);
+    cmpOpener = null;
   }
   if (cmpSampleBtn) {
     cmpSampleBtn.addEventListener("click", function () {
-      if (cmpHost && !cmpHost.hidden) {
-        cmpHost.hidden = true;
-        cmpHost.innerHTML = "";
-        cmpSampleBtn.setAttribute("aria-expanded", "false");
-        return;
-      }
+      if (cmpHost && !cmpHost.hidden) { closeCompare(false); return; }
       var cur = (selMark && selMark.owners && selMark.owners.length > 1) ? selMark : (sharedMarks[0] || null);
       openCompare(cur);
     });
@@ -4101,11 +4556,7 @@
     closeBtn.type = "button";
     closeBtn.className = "acmp-close";
     closeBtn.textContent = "Close word check";
-    closeBtn.addEventListener("click", function () {
-      resHost.hidden = true;
-      resHost.innerHTML = "";
-      if (resBtn) resBtn.setAttribute("aria-expanded", "false");
-    });
+    closeBtn.addEventListener("click", function () { closeResonance(true); });
     head.appendChild(kEl);
     head.appendChild(closeBtn);
     resHost.appendChild(head);
@@ -4213,23 +4664,42 @@
     grid.appendChild(resPane("Work B", resWorkB, resHitB, function (n) { resHitB = n; }));
     resHost.appendChild(grid);
   }
+  function closeResonance(refocus) {
+    if (!resHost || resHost.hidden) return;
+    resHost.hidden = true;
+    resHost.innerHTML = "";
+    if (resBtn) resBtn.setAttribute("aria-expanded", "false");
+    if (refocus) backTo(resOpener, resBtn);
+    resOpener = null;
+  }
   if (resBtn) {
     resBtn.addEventListener("click", function () {
-      if (resHost && !resHost.hidden) {
-        resHost.hidden = true;
-        resHost.innerHTML = "";
-        resBtn.setAttribute("aria-expanded", "false");
-        return;
-      }
+      if (resHost && !resHost.hidden) { closeResonance(false); return; }
+      resOpener = resBtn;
       if (mode !== "free") toFree(true);
       loadResonance().then(function (data) {
         if (data) {
           renderResonance(data);
-          try { resHost.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" }); } catch (e) {}
+          reveal(resHost);
         }
       });
     });
   }
+  /* Escape closes the panel or sheet that holds focus and hands focus back
+     to the control that opened it. */
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape" || e.defaultPrevented) return;
+    var a = document.activeElement;
+    if (mobSheet && !mobSheet.hidden && (mobSheet.contains(a) || a === cv || a === document.body)) {
+      e.preventDefault(); e.stopPropagation(); closeMobSheet(true); return;
+    }
+    if (cmpHost && !cmpHost.hidden && (cmpHost.contains(a) || a === cmpSampleBtn)) {
+      e.preventDefault(); e.stopPropagation(); closeCompare(true); return;
+    }
+    if (resHost && !resHost.hidden && (resHost.contains(a) || a === resBtn)) {
+      e.preventDefault(); e.stopPropagation(); closeResonance(true); return;
+    }
+  }, true);
 
   /* ------------------------------------ Thumb-first Mobile Atlas -------- */
   var mobBar = document.getElementById("amob-bar");
@@ -4238,18 +4708,28 @@
     if (!mobBar) return;
     var show = narrow() && mode === "free";
     mobBar.hidden = !show;
+    document.body.classList.toggle("atlas-thumbs", show);
     [].forEach.call(mobBar.querySelectorAll("[data-mob-view]"), function (btn) {
       var v = btn.getAttribute("data-mob-view");
       btn.setAttribute("aria-pressed", String(view === v));
     });
+    var sp = document.getElementById("asamp-panel");
+    var st = mobBar.querySelector("[data-mob-action='sample']");
+    if (st) st.setAttribute("aria-pressed", String(!!(sp && !sp.hidden)));
   }
-  function closeMobSheet() {
-    if (!mobSheet) return;
+  /* The sheet is a non-modal dialog: the sphere above it stays live. Focus
+     goes into it when it opens and back to the sphere when it closes. */
+  function closeMobSheet(refocus) {
+    if (!mobSheet || mobSheet.hidden) return;
+    var had = mobSheet.contains(document.activeElement);
     mobSheet.hidden = true;
     mobSheet.innerHTML = "";
+    if (refocus === true || had) cv.focus({ preventScroll: true });
   }
   function openMobSheet(p, ownerSlug) {
     if (!mobSheet || !narrow() || !p) return;
+    if (window.__atlasSample && document.getElementById("asamp-panel") &&
+        !document.getElementById("asamp-panel").hidden) window.__atlasSample.close(true);
     var owners = p.owners && p.owners.length ? p.owners : [{ s: p.r.slug, title: p.r.title, href: p.href, w: p.w }];
     var active = owners[0];
     if (ownerSlug) {
@@ -4272,7 +4752,7 @@
     sx.className = "amob-sx";
     sx.setAttribute("aria-label", "Close section card");
     sx.textContent = "\u00d7";
-    sx.addEventListener("click", closeMobSheet);
+    sx.addEventListener("click", function () { closeMobSheet(true); });
     head.appendChild(sk);
     head.appendChild(sx);
     mobSheet.appendChild(head);
@@ -4294,6 +4774,8 @@
         chip.addEventListener("click", function () {
           selectMark(p, ow.s, { push: false });
           openMobSheet(p, ow.s);
+          var on = mobSheet.querySelector(".amob-ochip[aria-pressed='true']");
+          if (on) on.focus({ preventScroll: true });
         });
         owBox.appendChild(chip);
       });
@@ -4328,12 +4810,14 @@
       fly.className = "amob-sec";
       fly.textContent = "Fly to doc";
       fly.addEventListener("click", function () {
-        closeMobSheet();
+        closeMobSheet(true);
         setFocus(active.r || bySlug[active.s]);
       });
       acts.appendChild(fly);
     }
     mobSheet.appendChild(acts);
+    mobSheet.setAttribute("aria-label", "Section details: " + p.t);
+    try { mobSheet.focus({ preventScroll: true }); } catch (e) { mobSheet.focus(); }
   }
   if (mobBar) {
     mobBar.addEventListener("click", function (e) {
@@ -4366,8 +4850,9 @@
     }
   }
   if (initCompare) {
-    var cp = byUrl[initCompare] || sharedMarks[0];
-    if (cp) openCompare(cp, initOwn || null);
+    var selP = initSel && byUrl[initSel];
+    var cp = (selP && selP.owners.length > 1) ? selP : (byUrl[initCompare] || sharedMarks[0]);
+    if (cp) openCompare(cp, initOwn || null, null, true);
   }
   syncMobBar();
   /* Tour and free mode both fly the camera. A reader who arrived with an
@@ -4400,6 +4885,9 @@
     invalidate: invalidate,
     openCompare: openCompare,
     openMobSheet: openMobSheet,
+    closeMobSheet: closeMobSheet,
+    syncMobBar: syncMobBar,
+    reveal: reveal,
     getSelected: function () { return { mark: selMark, owner: selOwner }; }
   };
   function loadSampleModule(openNow) {
