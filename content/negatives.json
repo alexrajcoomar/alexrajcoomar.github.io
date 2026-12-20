@@ -4,8 +4,8 @@
   "meta": {
    "tool": "build/negatives.py",
    "date": "2026-12-20",
-   "commit": "c7c04a4",
-   "code": "bd840dd19f6b",
+   "commit": "95c5868",
+   "code": "bfbfc737ce9c",
    "code_files": [
     "build/build_site.py",
     "build/claims.py",
@@ -27,28 +27,53 @@
   },
   "cases": [
    {
-    "id": "59-lens-skips-first-piece",
-    "check": "59",
-    "what": "the statement reorder drops the first piece of every role",
+    "id": "62-hire-undeclared-role",
+    "check": "62",
+    "what": "a hiring bar links to a role that is not declared",
     "exit": 1,
     "fired": [
-     "59"
+     "62"
     ],
     "caught": true,
-    "line": "check 59: index.html: audit statement rows differ from its listed pieces and featured remainder",
-    "seconds": 113.5
+    "line": "check 62: afm274-capital-structure.html: role link names undeclared role 'undeclared'",
+    "seconds": 277.9
    },
    {
-    "id": "59-lens-row-removed",
-    "check": "59",
-    "what": "the statement omits a role's nonfeatured rows",
+    "id": "62-hire-role-data-missing",
+    "check": "62",
+    "what": "a hiring bar's carried-role data omits a declared role",
     "exit": 1,
     "fired": [
-     "59"
+     "62"
     ],
     "caught": true,
-    "line": "check 59: index.html: audit statement rows differ from its listed pieces and featured remainder",
-    "seconds": 115.3
+    "line": "check 62: afm274-capital-structure.html: hiring role data differs from declared roles",
+    "seconds": 278.7
+   },
+   {
+    "id": "62-canadian-first-not-tax",
+    "check": "62",
+    "what": "the rendered Canadian evidence begins with a piece outside the Tax role",
+    "exit": 1,
+    "fired": [
+     "62"
+    ],
+    "caught": true,
+    "line": "check 62: resume.html: first Canadian evidence is not a Tax role piece",
+    "seconds": 267.3
+   },
+   {
+    "id": "62-lens-role-data-omitted",
+    "check": "62",
+    "what": "the home lens data omits a declared role",
+    "exit": 1,
+    "fired": [
+     "59",
+     "62"
+    ],
+    "caught": true,
+    "line": "check 62: index.html: lens role data differs from declared roles and pieces",
+    "seconds": 120.5
    }
   ]
  },
