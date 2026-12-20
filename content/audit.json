@@ -4,13 +4,8 @@
   "tool": "build/audit.js",
   "browser": "Chromium 161.0.8219.4",
   "date": "2026-12-20",
-  "commit": "9361379",
+  "commit": "e99f853",
   "runs": [
-   {
-    "commit": "5684e91",
-    "date": "2026-09-13",
-    "audit": "kept"
-   },
    {
     "commit": "4a5f44d",
     "date": "2026-09-14",
@@ -205,6 +200,11 @@
     "commit": "9361379",
     "date": "2026-12-20",
     "audit": "ran"
+   },
+   {
+    "commit": "e99f853",
+    "date": "2026-12-20",
+    "audit": "ran"
    }
   ]
  },
@@ -259,7 +259,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "54aee51ef324",
+   "inputs": "50b81a156b59",
    "measured": "2026-12-20"
   },
   "about.html": {
@@ -272,8 +272,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 1304,
-    "b": 1259
+    "a": 1315,
+    "b": 1270
    },
    "print": {
     "stickyLeft": 0,
@@ -335,7 +335,7 @@
      "matched": true
     }
    },
-   "inputs": "d6e519c511c9",
+   "inputs": "88e19ba38ac1",
    "measured": "2026-12-20"
   },
   "admin.html": {
@@ -702,7 +702,7 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "62d779607dfe",
+   "inputs": "f2f9d1ede5f4",
    "measured": "2026-12-20"
   },
   "afm291-revenue-atlas.html": {
@@ -1015,7 +1015,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "76a15ced2591",
+   "inputs": "a85189db6af6",
    "measured": "2026-12-20"
   },
   "brittle-network.html": {
@@ -1055,7 +1055,7 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "c327e92ed650",
+   "inputs": "475753efad2a",
    "measured": "2026-12-20"
   },
   "canadian-dcf-cca.html": {
@@ -1075,7 +1075,27 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "7018b8384f8d",
+   "inputs": "d2c67c8ba9f3",
+   "measured": "2026-12-20"
+  },
+  "chip-ledger.html": {
+   "ext": {
+    "requests": 3,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 1555,
+    "b": 1555
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "400f32331e00",
    "measured": "2026-12-20"
   },
   "colophon.html": {
@@ -1151,7 +1171,7 @@
      "matched": true
     }
    },
-   "inputs": "abb34629f597",
+   "inputs": "2266a7453f7e",
    "measured": "2026-12-20"
   },
   "controls.html": {
@@ -1164,8 +1184,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 12705,
-    "b": 12660
+    "a": 12851,
+    "b": 12806
    },
    "print": {
     "stickyLeft": 0,
@@ -1204,7 +1224,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "db7056aea6e7",
+   "inputs": "71ccd4edd7d8",
    "measured": "2026-12-20"
   },
   "coursework.html": {
@@ -1257,7 +1277,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "e399c23a44b0",
+   "inputs": "805f0312976a",
    "measured": "2026-12-20"
   },
   "crucible-cockpit.html": {
@@ -1420,6 +1440,26 @@
    "inputs": "e71480035b35",
    "measured": "2026-12-20"
   },
+  "disappearing-exception.html": {
+   "ext": {
+    "requests": 3,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 742,
+    "b": 742
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "6346275963ef",
+   "measured": "2026-12-20"
+  },
   "dollarama-desk.html": {
    "ext": {
     "requests": 4,
@@ -1497,7 +1537,7 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "3c780f341b55",
+   "inputs": "178d2866b417",
    "measured": "2026-12-20"
   },
   "exam-day-final-load.html": {
@@ -1537,7 +1577,7 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "fd131ea5f4f4",
+   "inputs": "5b0d17781f5c",
    "measured": "2026-12-20"
   },
   "flagged-in-hindsight.html": {
@@ -1557,7 +1597,7 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "08a3063ae95e",
+   "inputs": "011f530e4d65",
    "measured": "2026-12-20"
   },
   "french-a1-cafe.html": {
@@ -1677,7 +1717,7 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "3f314bb88758",
+   "inputs": "3a353dffdca5",
    "measured": "2026-12-20"
   },
   "ifrs15-verification-memo.html": {
@@ -1697,7 +1737,7 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "327a9a102ac4",
+   "inputs": "34ae59f8ee6e",
    "measured": "2026-12-20"
   },
   "index.html": {
@@ -1854,7 +1894,7 @@
      "matched": true
     }
    },
-   "inputs": "216f3b364dfb",
+   "inputs": "315371eb72b6",
    "measured": "2026-12-20"
   },
   "kennedy-dossier.html": {
@@ -1894,7 +1934,7 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "ca58994a6d31",
+   "inputs": "fa28f40a0fa6",
    "measured": "2026-12-20"
   },
   "leadership-evaluation-kit.html": {
@@ -1967,7 +2007,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "3a489cfe42f3",
+   "inputs": "6a10dcbf8cc6",
    "measured": "2026-12-20"
   },
   "monroe-case-file.html": {
@@ -2049,6 +2089,26 @@
    },
    "inputs": "7dbe6c19285a",
    "measured": "2026-12-18"
+  },
+  "potter-ledger.html": {
+   "ext": {
+    "requests": 3,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 2469,
+    "b": 2469
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "8694c83539c3",
+   "measured": "2026-12-20"
   },
   "practice-arena.html": {
    "ext": {
@@ -2205,7 +2265,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "d4ce41fea13d",
+   "inputs": "4f21d2558ab5",
    "measured": "2026-12-20"
   },
   "resume.html": {
@@ -2218,8 +2278,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 812,
-    "b": 767
+    "a": 806,
+    "b": 761
    },
    "print": {
     "stickyLeft": 0,
@@ -2281,7 +2341,7 @@
      "matched": true
     }
    },
-   "inputs": "b5cdaa893140",
+   "inputs": "dc514045e3dd",
    "measured": "2026-12-20"
   },
   "revenue-recognition.html": {
@@ -2354,7 +2414,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "fc4cae64f62e",
+   "inputs": "713d491030f1",
    "measured": "2026-12-20"
   },
   "skill-forge.html": {
@@ -2396,6 +2456,26 @@
    },
    "inputs": "355b3daa7151",
    "measured": "2026-12-18"
+  },
+  "t1-review-diagnostic.html": {
+   "ext": {
+    "requests": 3,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 736,
+    "b": 736
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "75b6a8b4647e",
+   "measured": "2026-12-20"
   },
   "the-calibrated-mind.html": {
    "ext": {
@@ -2507,7 +2587,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "b37df1a90dc7",
+   "inputs": "778bcf2ea544",
    "measured": "2026-12-20"
   },
   "transformers-study-guide.html": {
@@ -2547,7 +2627,7 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "158a01ebf007",
+   "inputs": "693bee4d1329",
    "measured": "2026-12-20"
   },
   "whose-losses-count.html": {
@@ -2629,86 +2709,6 @@
    },
    "inputs": "410d748fceeb",
    "measured": "2026-12-20"
-  },
-  "t1-review-diagnostic.html": {
-   "ext": {
-    "requests": 3,
-    "external": 0
-   },
-   "idle": {
-    "frames": 0
-   },
-   "errors": 0,
-   "chrome": {
-    "a": 736,
-    "b": 736
-   },
-   "fit": {
-    "scrollWidth": 320,
-    "overflow": false
-   },
-   "inputs": "75b6a8b4647e",
-   "measured": "2026-12-20"
-  },
-  "chip-ledger.html": {
-   "ext": {
-    "requests": 3,
-    "external": 0
-   },
-   "idle": {
-    "frames": 0
-   },
-   "errors": 0,
-   "chrome": {
-    "a": 1555,
-    "b": 1555
-   },
-   "fit": {
-    "scrollWidth": 320,
-    "overflow": false
-   },
-   "inputs": "d4508e138768",
-   "measured": "2026-12-19"
-  },
-  "disappearing-exception.html": {
-   "ext": {
-    "requests": 3,
-    "external": 0
-   },
-   "idle": {
-    "frames": 0
-   },
-   "errors": 0,
-   "chrome": {
-    "a": 742,
-    "b": 742
-   },
-   "fit": {
-    "scrollWidth": 320,
-    "overflow": false
-   },
-   "inputs": "63ee73a739eb",
-   "measured": "2026-12-19"
-  },
-  "potter-ledger.html": {
-   "ext": {
-    "requests": 3,
-    "external": 0
-   },
-   "idle": {
-    "frames": 0
-   },
-   "errors": 0,
-   "chrome": {
-    "a": 2469,
-    "b": 2469
-   },
-   "fit": {
-    "scrollWidth": 320,
-    "overflow": false
-   },
-   "inputs": "7d4e6143f508",
-   "measured": "2026-12-19"
   }
  },
  "offline": {

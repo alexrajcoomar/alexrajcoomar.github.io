@@ -155,7 +155,7 @@
     ],
     "caught": true,
     "line": "check 40: site.css: unsupported dossier declaration color:var(--rule)",
-    "seconds": 82.0
+    "seconds": 82
    },
    {
     "id": "40-dossier-duplicate-status",
@@ -179,7 +179,7 @@
     ],
     "caught": true,
     "line": "check 40: site.css: unsupported dossier declaration opacity:.25",
-    "seconds": 82.0
+    "seconds": 82
    },
    {
     "id": "40-dossier-uncopied-token",
@@ -216,7 +216,7 @@
     ],
     "caught": true,
     "line": "check 1: 404.html: canonical points off-site, https://elsewhere.invalid/404.html",
-    "seconds": 97.0
+    "seconds": 97
    },
    {
     "id": "2-other-host-named",
@@ -317,7 +317,7 @@
     ],
     "caught": true,
     "line": "check 9: content/pieces.json: t1-review-diagnostic points at not-there.html, which does not exist",
-    "seconds": 79.0
+    "seconds": 79
    },
    {
     "id": "9-lens-evidence-not-its-piece",
@@ -635,7 +635,7 @@
     ],
     "caught": true,
     "line": "check 27: index.html: site.js draws the channel 'halo', which the Atlas key does not name",
-    "seconds": 81.0
+    "seconds": 81
    },
    {
     "id": "28-placed-by-lattice",
@@ -647,7 +647,7 @@
     ],
     "caught": true,
     "line": "check 28: atlas.html: afm291 is course work and its disc crosses out of its zone",
-    "seconds": 81.0
+    "seconds": 81
    },
    {
     "id": "28-marks-off-the-spiral",
@@ -807,7 +807,7 @@
     ],
     "caught": true,
     "line": "check 33: admin.html: script block 2 does not parse: SyntaxError: Unexpected identifier 'is'",
-    "seconds": 78.0
+    "seconds": 78
    },
    {
     "id": "33-worker-stores-the-editor",
@@ -963,7 +963,7 @@
     ],
     "caught": true,
     "line": "check 35: site.css: a rule on the instruments sets height to 3rem; each one is drawn at the size its stroke rule was computed for and is never resized",
-    "seconds": 81.0
+    "seconds": 81
    },
    {
     "id": "36-ink-under-the-floor",
@@ -1132,7 +1132,7 @@
     ],
     "caught": true,
     "line": "check 38: selected.html: the page counts 0 gap and the files hold 8",
-    "seconds": 80.0
+    "seconds": 80
    },
    {
     "id": "38-review-leads-with-an-unfeatured-piece",
@@ -1192,7 +1192,7 @@
     ],
     "caught": true,
     "line": "check 38: selected.html: the brittle-network card does not open at #systems-modelling-and-network-vulnerability-test, which the review map routes it to",
-    "seconds": 93.0
+    "seconds": 93
    },
    {
     "id": "38-resume-proof-figure-its-own-entry-does-not-carry",
@@ -1242,7 +1242,7 @@
     ],
     "caught": true,
     "line": "check 13: content/pieces.json: audit.kicker quotes 7,777, which neither content/resume.json nor that lens's pieces state",
-    "seconds": 100.0
+    "seconds": 100
    },
    {
     "id": "13-demo-figure-held-by-a-coincidence",
@@ -1291,7 +1291,7 @@
     ],
     "caught": true,
     "line": "check 39: content/capabilities.json: canadian names no piece at all",
-    "seconds": 87.0
+    "seconds": 87
    },
    {
     "id": "39-capability-names-an-unlisted-piece",
@@ -1339,7 +1339,7 @@
     ],
     "caught": true,
     "line": "check 42: about.html: the section head 'Why the site exists' has no tab",
-    "seconds": 97.0
+    "seconds": 97
    },
    {
     "id": "42-thumb-tab-in-another-head-s-words",
@@ -1549,7 +1549,7 @@
     ],
     "caught": true,
     "line": "check 46: dollarama-desk.html: prints numerals a fresh render of the record does not (44.80); run build/desk.py",
-    "seconds": 90.0
+    "seconds": 90
    },
    {
     "id": "46-desk-engine-drift",
@@ -1679,7 +1679,7 @@
     ],
     "caught": true,
     "line": "check 47: would-you-sign.html: sign_case: a T5 slip falls on line 13000, which the case reads from T4A box 028",
-    "seconds": 98.0
+    "seconds": 98
    },
    {
     "id": "47-lens-evidence-unlisted",
@@ -1946,7 +1946,7 @@
     ],
     "caught": true,
     "line": "check 56: daily-learning-cockpit.webmanifest: declares daily-learning-cockpit-180.png at 192x192, and the file is 180x180",
-    "seconds": 91.0
+    "seconds": 91
    },
    {
     "id": "50-atlas-chord-payload-drops-a-link",
@@ -2176,7 +2176,7 @@
     ],
     "caught": true,
     "line": "check 52: library.html: the profile draws 32 independent marks, and the shelf holds 33 pieces in another order or number",
-    "seconds": 108.0
+    "seconds": 108
    },
    {
     "id": "52-profile-bar-height-halved",
@@ -2188,7 +2188,7 @@
     ],
     "caught": true,
     "line": "check 52: library.html: the profile draws afm241-cheat-sheet at 0.21 of the full height, and its words put it at 0.43",
-    "seconds": 110.0
+    "seconds": 110
    },
    {
     "id": "52-register-result-flipped",
@@ -2248,7 +2248,7 @@
     ],
     "caught": true,
     "line": "check 52: index.html: the audit caption counts 13, and the role names 12 pieces",
-    "seconds": 90.0
+    "seconds": 90
    },
    {
     "id": "36-beacon-on-an-unmeasured-ground",
@@ -2506,8 +2506,8 @@
   "meta": {
    "tool": "build/audit.js --falsify",
    "date": "2026-12-20",
-   "commit": "9361379",
-   "code": "c9578dc72705"
+   "commit": "e99f853",
+   "code": "011214533005"
   },
   "cases": [
    {
@@ -2597,8 +2597,8 @@
        "rows": 7,
        "aimed": 7,
        "faced": 7,
-       "framesSettle": 2058,
-       "framesAfter": 2952,
+       "framesSettle": 2067,
+       "framesAfter": 2940,
        "framesAtTop": 780
       },
       "phone": {
@@ -2848,7 +2848,7 @@
      "inspect": {
       "layers": 2,
       "rest": 0,
-      "hover": 0.666633,
+      "hover": 0.666722,
       "focus": 1,
       "ms": 900,
       "moved": 0,
