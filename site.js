@@ -790,30 +790,36 @@
       var canRe = !!(el.closest && el.closest("#statement tr.total") &&
         document.querySelector("#statement tr.sub data.m"));
       if (reBtn) reBtn.hidden = !canRe;
-      if (reOut) { reOut.hidden = true; reOut.textContent = ""; }
+      if (reOut) { reOut.textContent = ""; }
       [].forEach.call(document.querySelectorAll("#statement .ticked"), function (n) { n.classList.remove("ticked"); });
       dlg.showModal();
     }
     function reperform(kind, printed) {
       var rows = [].slice.call(document.querySelectorAll("#statement tr.sub"));
       if (!rows.length) return;
-      var sum = 0, n = 0;
+      var sum = 0, n = 0, addends = [];
       rows.forEach(function (row) {
         var cell = row.querySelector('data.m[data-m="' + kind + '"]');
         if (!cell) return;
         var v = Number(cell.getAttribute("value"));
         if (!isFinite(v)) return;
         sum += v; n++;
+        addends.push(fmt(v));
         cell.classList.add("ticked");
         if (cell.parentNode) cell.parentNode.classList.add("ticked");
       });
+      var tot = document.querySelector('#statement tr.total data.m[data-m="' + kind + '"]');
+      if (tot) {
+        tot.classList.add("ticked");
+        if (tot.parentNode) tot.parentNode.classList.add("ticked");
+      }
       var out = document.getElementById("prov-re");
       if (!out) return;
-      out.hidden = false;
+      var arith = addends.join(" + ") + " = " + fmt(sum);
       if (n && Math.abs(sum - Number(printed)) < 1e-6) {
-        out.textContent = fmt(sum) + " from " + n + " addends agrees to the printed total.";
+        out.textContent = arith + ". Footed: the printed total agrees.";
       } else {
-        out.textContent = "Exception: the addends sum to " + fmt(sum) + ", and the printed total is " + fmt(printed) + ".";
+        out.textContent = "Exception: " + arith + ", and the printed total is " + fmt(printed) + ".";
       }
     }
     /* the totals join the Tab order; a number inside a row opens with a
@@ -873,12 +879,17 @@
       for (var i = 0; i < radios.length; i++) if (radios[i].value === v) { radios[i].checked = true; return true; }
       return false;
     }
+    function validLens(v) {
+      if (!v || v === "all") return "all";
+      for (var i = 0; i < radios.length; i++) if (radios[i].value === v) return v;
+      return "all";
+    }
     try {
       var q = new URLSearchParams(location.search).get("lens");
-      if (q) pick(q);
+      if (q) pick(validLens(q));
       else {
-        var stored = localStorage.getItem("lens") || sessionStorage.getItem("lens");
-        if (stored) pick(stored);
+        var stored = sessionStorage.getItem("lens");
+        if (stored) pick(validLens(stored));
       }
     } catch (e) {}
     function current() {
@@ -887,10 +898,13 @@
     }
     function carryLens(value) {
       document.querySelectorAll("a[href]").forEach(function (link) {
+        var raw = link.getAttribute("href") || "";
+        if (raw.charAt(0) === "#") return;
         var url = new URL(link.href, location.href);
         /* Same origin, any folder: the site is served from a domain root,
            a project subpath or a local copy, and the link is relative. */
         if (url.origin !== location.origin) return;
+        if (url.pathname === location.pathname && url.search === location.search) return;
         var path = url.pathname.split("/").pop() || "index.html";
         if (!/^(index|atlas|library|resume|about|selected)\.html$/.test(path)) return;
         if (value === "all") url.searchParams.delete("lens");
@@ -907,7 +921,7 @@
     try { statementRoles = JSON.parse((document.getElementById("lens-roles") || {}).textContent || "{}"); } catch (e) {}
     function orderStatement(value) {
       if (!statement || !statementRows.length) return;
-      var urls = statementRoles[value] || [], selected = [], remaining = [];
+      var urls = Object.prototype.hasOwnProperty.call(statementRoles, value) ? (statementRoles[value] || []) : [], selected = [], remaining = [];
       var defaultNote = document.querySelector("#statement .stmt-default");
       var roleNote = document.querySelector("#statement .stmt-role");
       if (defaultNote) defaultNote.hidden = !!urls.length;
@@ -948,17 +962,13 @@
     carry(current());
     try {
       var arrived = current();
-      if (arrived === "all") sessionStorage.setItem("lens", "all");
-      else { localStorage.setItem("lens", arrived); sessionStorage.setItem("lens", arrived); }
+      sessionStorage.setItem("lens", arrived === "all" ? "all" : arrived);
     } catch (e) {}
     box.addEventListener("change", function () {
       var v = current();
       document.documentElement.setAttribute("data-lens", v);
       carry(v);
-      try {
-        if (v === "all") { localStorage.removeItem("lens"); sessionStorage.setItem("lens", "all"); }
-        else { localStorage.setItem("lens", v); sessionStorage.setItem("lens", v); }
-      } catch (e) {}
+      try { sessionStorage.setItem("lens", v === "all" ? "all" : v); } catch (e) {}
       try {
         var u = new URL(location.href);
         if (v === "all") u.searchParams.delete("lens"); else u.searchParams.set("lens", v);
@@ -994,7 +1004,7 @@
       hit = hit || all;
       if (!hit) return;
       for (var j = 0; j < briefs.length; j++) briefs[j].hidden = briefs[j] !== hit;
-      var want = order[q] || [];
+      var want = Object.prototype.hasOwnProperty.call(order, q) ? (order[q] || []) : [];
       decks.forEach(function (d) {
         var rank = function (c) { var k = want.indexOf(c.getAttribute("data-piece")); return k < 0 ? want.length : k; };
         var sorted = d.cards.map(function (c, k) { return [c, k]; })
@@ -1009,29 +1019,47 @@
     }
     var q = null;
     try {
-      q = new URLSearchParams(location.search).get("lens")
-        || localStorage.getItem("lens") || sessionStorage.getItem("lens");
+      q = new URLSearchParams(location.search).get("lens") || sessionStorage.getItem("lens");
+      if (q && q !== "all" && !document.querySelector('.hirebrief[data-lens="' + q.replace(/"/g, "") + '"]')) q = "all";
     } catch (e) {}
     if (q && q !== "all") apply(q);
     document.addEventListener("lenschange", function (e) { apply(e.detail || "all"); });
   })();
 
-  /* Carry the chosen role, and the sphere's last orientation, across the
-     core pages. URL params win on arrival; this browser's session and
-     local store keep the same choice when a link has no query. Nothing
-     leaves the machine. */
+  /* Carry the chosen role across pages. Core-page hrefs keep the role so a
+     copied link still names it. Piece links used as document keys stay bare
+     until the browser follows them. In-page fragments never reload. Yaw and
+     pitch stay in session storage and travel only to the Atlas. */
   (function () {
     var KEEP = /^(index|atlas|library|resume|about|selected)\.html$/;
+    var PIECE = ".lens-panel a, .bcn-set a, #statement tr[data-piece] th a, .hb-first a, a[href='resume.html']";
+    function declared() {
+      var roles = {};
+      try {
+        var raw = (document.getElementById("lens-roles") || document.getElementById("ctx-roles") || {}).textContent;
+        if (raw) roles = JSON.parse(raw);
+      } catch (e) {}
+      return roles;
+    }
+    function validLens(v) {
+      if (!v || v === "all") return "all";
+      if (Object.prototype.hasOwnProperty.call(declared(), v)) return v;
+      var radios = document.querySelectorAll('input[name="lens"]');
+      for (var i = 0; i < radios.length; i++) if (radios[i].value === v) return v;
+      return "all";
+    }
     function lensNow() {
       var box = document.getElementById("lens");
       if (box) {
         var c = box.querySelector('input[name="lens"]:checked');
-        if (c) return c.value;
+        if (c) return validLens(c.value);
       }
+      var brief = document.querySelector(".hirebrief:not([hidden])");
+      if (brief && brief.getAttribute("data-lens")) return validLens(brief.getAttribute("data-lens"));
       try {
         var q = new URLSearchParams(location.search).get("lens");
-        if (q) return q;
-        return localStorage.getItem("lens") || sessionStorage.getItem("lens") || "all";
+        if (q) return validLens(q);
+        return validLens(sessionStorage.getItem("lens") || "all");
       } catch (e) { return "all"; }
     }
     function orientNow() {
@@ -1039,22 +1067,28 @@
       var yaw = host && host.getAttribute("data-yaw");
       var pitch = host && host.getAttribute("data-pitch");
       try {
-        var u = new URL(location.href);
-        if (!yaw) yaw = u.searchParams.get("yaw") || sessionStorage.getItem("sphere.yaw");
-        if (!pitch) pitch = u.searchParams.get("pitch") || sessionStorage.getItem("sphere.pitch");
+        if (!yaw) yaw = sessionStorage.getItem("sphere.yaw");
+        if (!pitch) pitch = sessionStorage.getItem("sphere.pitch");
       } catch (e) {}
       return { yaw: yaw, pitch: pitch };
     }
     function persist() {
       var v = lensNow(), o = orientNow();
       try {
-        if (v && v !== "all") { localStorage.setItem("lens", v); sessionStorage.setItem("lens", v); }
-        else { sessionStorage.setItem("lens", "all"); }
+        sessionStorage.setItem("lens", v && v !== "all" ? v : "all");
         if (o.yaw) sessionStorage.setItem("sphere.yaw", o.yaw);
         if (o.pitch) sessionStorage.setItem("sphere.pitch", o.pitch);
       } catch (e) {}
       document.documentElement.setAttribute("data-lens", v);
       return { v: v, o: o };
+    }
+    function sameDocument(link) {
+      var raw = link.getAttribute("href") || "";
+      if (raw.charAt(0) === "#") return true;
+      try {
+        var url = new URL(link.href, location.href);
+        return url.origin === location.origin && url.pathname === location.pathname && url.search === location.search;
+      } catch (e) { return false; }
     }
     function carryAll() {
       var st = persist();
@@ -1062,6 +1096,7 @@
         /* a role switch names its own role; carrying the current one over it
            would make every switch a link to where the reader already is */
         if (link.hasAttribute("data-ctx")) return;
+        if (sameDocument(link)) return;
         var url;
         try { url = new URL(link.href, location.href); } catch (e) { return; }
         if (url.origin !== location.origin) return;
@@ -1069,7 +1104,9 @@
         if (!KEEP.test(path)) return;
         if (st.v === "all") url.searchParams.delete("lens");
         else url.searchParams.set("lens", st.v);
-        if (st.o.yaw && st.o.pitch) {
+        url.searchParams.delete("yaw");
+        url.searchParams.delete("pitch");
+        if (path === "atlas.html" && st.o.yaw && st.o.pitch) {
           url.searchParams.set("yaw", st.o.yaw);
           url.searchParams.set("pitch", st.o.pitch);
         }
@@ -1086,13 +1123,30 @@
         link.setAttribute("href", path + url.search + url.hash);
       });
     }
+    function carryPiece(event) {
+      var link = event.target && event.target.closest && event.target.closest(PIECE);
+      if (!link || sameDocument(link)) return;
+      if (link.origin !== location.origin) return;
+      var role = lensNow();
+      if (!role || role === "all") return;
+      var original = link.getAttribute("href");
+      var url = new URL(link.href, location.href);
+      url.searchParams.set("lens", role);
+      link.href = url.href;
+      setTimeout(function () { link.setAttribute("href", original); }, 0);
+    }
     persist();
     carryAll();
     document.addEventListener("lenschange", carryAll);
     document.addEventListener("click", function (e) {
       var a = e.target && e.target.closest && e.target.closest("a[href]");
-      if (a) carryAll();
+      if (!a) return;
+      if (sameDocument(a)) return;
+      carryAll();
+      carryPiece(e);
     }, true);
+    document.addEventListener("auxclick", carryPiece);
+    document.addEventListener("contextmenu", carryPiece);
     addEventListener("pagehide", persist);
     addEventListener("pageshow", function (e) {
       if (!e.persisted) return;
@@ -1119,12 +1173,13 @@
     function current() {
       try {
         var q = new URLSearchParams(location.search).get("lens");
-        if (q) return q;
-        return localStorage.getItem("lens") || sessionStorage.getItem("lens") || "all";
+        if (q) return Object.prototype.hasOwnProperty.call(roles, q) ? q : "all";
+        var stored = sessionStorage.getItem("lens");
+        return stored && Object.prototype.hasOwnProperty.call(roles, stored) ? stored : "all";
       } catch (e) { return "all"; }
     }
     function show(v) {
-      var r = roles[v];
+      var r = Object.prototype.hasOwnProperty.call(roles, v) ? roles[v] : null;
       strip.hidden = !r;
       document.documentElement.setAttribute("data-lens", r ? v : "all");
       if (name) name.textContent = r ? r.label : "";
@@ -1146,8 +1201,7 @@
       e.preventDefault();
       var v = a.getAttribute("data-ctx");
       try {
-        if (v === "all") { localStorage.removeItem("lens"); sessionStorage.setItem("lens", "all"); }
-        else { localStorage.setItem("lens", v); sessionStorage.setItem("lens", v); }
+        sessionStorage.setItem("lens", v === "all" ? "all" : v);
         var u = new URL(location.href);
         if (v === "all") u.searchParams.delete("lens"); else u.searchParams.set("lens", v);
         history.replaceState(history.state, "", u.pathname + u.search + u.hash);
@@ -1278,7 +1332,7 @@
       if (!bcn.length) { host.removeAttribute("data-beacons"); bcnPlaced = -1; }
     }
     function setLens(v) {
-      var urls = lensRoles[v];
+      var urls = v && v !== "all" && Object.prototype.hasOwnProperty.call(lensRoles, v) ? lensRoles[v] : null;
       lensFirst = -1;
       if (!urls || !docs.length) { lensLit = null; }
       else {
@@ -2479,3 +2533,4 @@
   addEventListener("load", mark);
   addEventListener("resize", mark);
 })();
+

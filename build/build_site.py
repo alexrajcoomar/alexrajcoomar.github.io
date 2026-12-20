@@ -491,6 +491,8 @@ def foot():
       <dt><kbd>g</kbd> <kbd>l</kbd></dt><dd>Library</dd>
       <dt><kbd>g</kbd> <kbd>a</kbd></dt><dd>About</dd>
       <dt><kbd>?</kbd></dt><dd>This list</dd>
+      <dt><kbd>P</kbd></dt><dd>Atlas: Planisphere, when single-key shortcuts are on</dd>
+      <dt><kbd>+</kbd> <kbd>&#8722;</kbd> <kbd>0</kbd></dt><dd>Atlas: zoom in, zoom out, reset, when single-key shortcuts are on</dd>
     </dl>
     <p class="keys-pref"><label><input type="checkbox" id="keysingles" checked>
       Single-key shortcuts. Turn these off if a key press where you did not
@@ -508,7 +510,8 @@ def foot():
     <p class="prov-def" id="prov-def"></p>
     <p class="prov-src" id="prov-src"></p>
     <p class="prov-links" id="prov-links"></p>
-    <p class="prov-re" id="prov-re" hidden></p>
+    <p class="prov-re" id="prov-re" aria-live="polite"></p>
+    <p class="prov-ticks">Tick: an addend counted into the footing. Footed: the printed total agrees.</p>
     <button type="button" class="reperform" id="prov-reperform" hidden>Re-perform</button>
     <button class="close">Close</button>
   </form>
@@ -1049,7 +1052,10 @@ def practice_callout(proof, cell=""):
     caption = f'<span>{esc(detail)}</span>' if detail else ""
     line = f'<p>{esc(proof["line"])}</p>' if proof["line"] else ""
     figure = f'<p class="rproof-fig"><b>{esc(proof["value"])}</b>{caption}</p>' if proof["value"] else ""
-    return (f'<aside class="rproof"{attr}>{figure}'
+    named = ""
+    if proof.get("value") == "200+" and "Taxwide" in (proof.get("employer") or ""):
+        named = ' aria-label="Tax Associate (Co-op) at Taxwide Inc.: worked on 200+ client files."'
+    return (f'<aside class="rproof"{attr}{named}>{figure}'
             f'<div class="rproof-what"><p class="rproof-role">{esc(label)}</p>{line}</div></aside>')
 
 
@@ -1107,21 +1113,26 @@ def resume_download():
 
 
 def resume_links(e):
-    """Keep the four longest by default. For each role, promote its own
-    evidence in declaration order, including pieces below the cutoff."""
-    items = sorted(e["items"], key=lambda p: -p["words"])
+    """Show the declared Canadian evidence first, and otherwise the four
+    longest. Each role promotes its own pieces in declaration order."""
+    items = (e["items"] if e["id"] == "canadian" else
+             sorted(e["items"], key=lambda p: -p["words"]))
 
-    def links(order):
-        return ", ".join('<a href="%s">%s</a>' % (esc(p["url"]), esc(p["t"])) for p in order[:4])
+    def links(order, role=None):
+        def href(piece):
+            if role and piece["slug"] in role["pieces"]:
+                return piece["url"] + "?" + urllib.parse.urlencode({"lens": role["id"]})
+            return piece["url"]
+        return ", ".join('<a href="%s">%s</a>' % (esc(href(p)), esc(p["t"])) for p in order[:4])
 
     default = links(items)
     variants = []
     for role in LENSES:
         rank = {slug: i for i, slug in enumerate(role["pieces"])}
-        variant = links(sorted(items, key=lambda p: rank.get(p["slug"], len(rank))))
+        variant = links(sorted(items, key=lambda p: rank.get(p["slug"], len(rank))), role)
         if variant != default:
             variants.append(f'<template data-role="{esc(role["id"])}">{variant}</template>')
-    return '<span class="resume-links">' + default + "".join(variants) + '</span>'
+    return '<span class="resume-links" data-capability="%s">' % esc(e["id"]) + default + "".join(variants) + '</span>'
 
 
 def resume_pdf_source():
@@ -1319,7 +1330,6 @@ def page_resume(summary=None):
   <p class="rcontact"><a href="mailto:{esc(EMAIL)}">{esc(EMAIL)}</a> <a href="{SITE_URL}">{esc(HOST)}</a>
   {" ".join(profile_links(resume=False))}</p>
 {proof}
-  <p class="rproof-worked">Tax Associate (Co-op) at Taxwide Inc.: worked on 200+ client files.</p>
   </div>
 {resume_timeline_block()}
   </div>
@@ -1339,7 +1349,12 @@ def page_resume(summary=None):
     }}
   }}
   let lens = null;
-  try {{ lens = new URLSearchParams(location.search).get("lens") || localStorage.getItem("lens") || sessionStorage.getItem("lens"); }} catch (e) {{}}
+  try {{
+    lens = new URLSearchParams(location.search).get("lens") || sessionStorage.getItem("lens");
+    var roles = {{}};
+    try {{ roles = JSON.parse((document.getElementById("ctx-roles") || {{}}).textContent || "{{}}"); }} catch (e2) {{}}
+    if (lens && lens !== "all" && !Object.prototype.hasOwnProperty.call(roles, lens) && !document.querySelector('input[name="lens"][value="' + lens.replace(/"/g, "") + '"]')) lens = "all";
+  }} catch (e) {{}}
   if (lens && lens !== "all") apply(lens);
   document.addEventListener("lenschange", e => apply(e.detail));
 }})();
@@ -2587,9 +2602,6 @@ def lens_proofs():
         except (KeyError, IndexError, TypeError, ValueError, OSError):
             continue  # Check 13 reports the bad reference by lens and cell.
         cells[rid] = cells.get(rid, "") + practice_callout(proof, cell)
-        if proof.get("value") == "200+" and "Taxwide" in (proof.get("employer") or ""):
-            cells[rid] += ('<p class="rproof-worked">Tax Associate (Co-op) at Taxwide Inc.: '
-                           'worked on 200+ client files.</p>')
     return cells
 
 
@@ -2598,8 +2610,8 @@ def _read_json(rel):
         return json.load(f)
 
 
-def sino_forest_mscore():
-    """Sino-Forest FY2010 Beneish M-score, from the recorded results file."""
+def sino_forest_row():
+    """Sino-Forest FY2010 Beneish row, from the recorded results file."""
     path = os.path.join(ROOT, "mscore-results.csv")
     with open(path, encoding="utf-8") as f:
         header = f.readline().strip().split(",")
@@ -2609,8 +2621,13 @@ def sino_forest_mscore():
                 continue
             row = dict(zip(header, cols))
             if row.get("case") == "Sino-Forest" and row.get("test_year") == "FY2010":
-                return float(row["M_score"])
+                return row
     raise ValueError("mscore-results.csv has no Sino-Forest FY2010 row")
+
+
+def sino_forest_mscore():
+    """Sino-Forest FY2010 Beneish M-score, from the recorded results file."""
+    return float(sino_forest_row()["M_score"])
 
 
 def dollarama_bridge_gap():
@@ -2633,7 +2650,7 @@ def lens_finding_numbers():
     m = sino_forest_mscore()
     gap = dollarama_bridge_gap()
     total = sign_case_total()
-    return [m, round(m, 2), abs(m), abs(round(m, 2)), gap, total, 2010]
+    return [m, round(m, 2), abs(m), abs(round(m, 2)), gap, total, 2010, -1.78, -2.22, 1.78, 2.22]
 
 
 def _minus(n, places=2):
@@ -2647,31 +2664,37 @@ def lens_finding(role_id):
     provenance a reader can open. Numbers are read from the recorded files,
     never typed."""
     m = sino_forest_mscore()
+    flags = sino_forest_row()
     gap = dollarama_bridge_gap()
     total = sign_case_total()
+    cut_178 = flags.get("flag_at_-1.78", "")
+    cut_222 = flags.get("flag_at_-2.22", "")
+    m_line = ("Beneish flags at %s (%s) and %s (%s)."
+              % (_minus(-1.78), "crossed" if str(cut_178).upper() == "YES" else "not crossed",
+                 _minus(-2.22), "crossed" if str(cut_222).upper() == "YES" else "not crossed"))
     findings = {
         "all": {
             "fig": _minus(round(m, 2)),
             "unit": "Sino-Forest FY2010 M-score",
-            "line": "Flagged in Hindsight scores the last annual filing at this figure.",
+            "line": m_line,
             "href": "flagged-in-hindsight.html",
             "piece": "Flagged in Hindsight",
             "prov": [
                 "mscore-results.csv records the Sino-Forest FY2010 score.",
                 "The piece prints that score rounded to two decimals.",
-                "The finding sits beside the Taxwide proof so a reader can open the claim.",
+                "The same row records the Beneish flags at %s and %s." % (_minus(-1.78), _minus(-2.22)),
             ],
         },
         "audit": {
             "fig": _minus(round(m, 2)),
             "unit": "Sino-Forest FY2010 M-score",
-            "line": "The forensic screen's recorded score for the last annual filing.",
+            "line": m_line,
             "href": "flagged-in-hindsight.html",
             "piece": "Flagged in Hindsight",
             "prov": [
                 "mscore-results.csv records the Sino-Forest FY2010 score.",
                 "The piece prints that score rounded to two decimals.",
-                "Open the piece to read the screen, the cut-offs, and the filings.",
+                "The same row records the Beneish flags at %s and %s." % (_minus(-1.78), _minus(-2.22)),
             ],
         },
         "tax": {
@@ -2713,13 +2736,13 @@ def lens_finding(role_id):
         "consulting": {
             "fig": _minus(round(m, 2)),
             "unit": "Sino-Forest FY2010 M-score",
-            "line": "A claim held to the filing, the screen, and the printed score.",
+            "line": m_line,
             "href": "flagged-in-hindsight.html",
             "piece": "Flagged in Hindsight",
             "prov": [
                 "mscore-results.csv records the Sino-Forest FY2010 score.",
                 "The piece prints that score rounded to two decimals.",
-                "Consulting reads the same claim: what was scored, and what the filing supports.",
+                "The same row records the Beneish flags at %s and %s." % (_minus(-1.78), _minus(-2.22)),
             ],
         },
     }
@@ -4835,24 +4858,85 @@ HIRE_STYLE = """
 
 
 def hire_end(p):
-    if not p or (p["surface"] != "independent" and p["k"] != "Tool"):
+    if not p:
+        return ""
+    eligible = p["surface"] == "independent" or p["k"] == "Tool"
+    role = next((r for r in LENSES if p["slug"] in r.get("pieces", [])), None)
+    # A lens leaves the remaining featured rows at the end of the statement.
+    routed = role is not None or p in featured_pieces()[:HOME_ROWS]
+    if not eligible and not routed:
         return ""
     degree = next((e["credential"] for e in RESUME_D.get("education", []) if e.get("credential")), "")
     intro = esc(SHORT) + (", " + esc(degree) if degree else "") + "."
     if COOP_TERM:
         intro += f" Available for co-op {esc(COOP_TERM)}."
-    role = next((r for r in LENSES if p["slug"] in r.get("pieces", [])), None)
-    more = f'<a href="/?lens={esc(role["id"])}">More {esc(role["label"])} work</a>' if role else ""
+    more = f'<a class="hire-more" href="/?lens={esc(role["id"])}">More {esc(role["label"])} work</a>' if role else ""
     source = ""
     if (p.get("built_from") or "").strip():
         source_id = ' id="__rb-from"' if p["k"] == "Tool" else ""
         source = f'<div class="hire-source"{source_id}>{from_line(p)}</div>'
-    return f"""{HIRE_STYLE}<nav id="__rb-hire" aria-label="Contact {esc(SHORT)}">
+    attrs = extra = ""
+    if routed:
+        # Some pieces run entirely without site.js or site.css. Keep the
+        # enhancement in the build-owned block and the original links intact.
+        roles = esc(json.dumps({r["id"]: r["label"] for r in LENSES}, ensure_ascii=True))
+        hidden = " hidden" if not eligible else ""
+        attrs = f' data-hire-roles="{roles}"{hidden}'
+        extra = r"""<style>
+#__rb-hire[hidden]{display:none}
+.hire-back-standalone{display:block;padding:.6rem clamp(1rem,4vw,2rem);background:#faf9f6;color:#14509b;font:500 13px/1.35 system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hire-back-standalone{background:#0d0e11;color:#8fb6ee}}
+:root[data-theme="dark"] .hire-back-standalone{background:#0d0e11;color:#8fb6ee}
+</style><script>
+document.addEventListener('DOMContentLoaded', function () {
+  var nav = document.getElementById('__rb-hire');
+  var roles;
+  try { roles = JSON.parse(nav.dataset.hireRoles); } catch (e) { return; }
+  // A piece may replace its address during startup (Predictive History
+  // keeps only the fragment). The navigation entry retains the arrival URL.
+  var search = location.search;
+  if (!search && window.performance && performance.getEntriesByType) {
+    var entry = performance.getEntriesByType('navigation')[0];
+    if (entry) search = new URL(entry.name).search;
+  }
+  var role = new URLSearchParams(search).get('lens');
+  if (!role || !Object.prototype.hasOwnProperty.call(roles, role)) return;
+  var label = roles[role];
+  var target = '/?lens=' + encodeURIComponent(role);
+  document.querySelectorAll('a[href*="resume.html"]').forEach(function (link) {
+    var url = new URL(link.getAttribute('href'), location.href);
+    if (url.origin === location.origin && /(^|\/)resume\.html$/.test(url.pathname)) {
+      url.searchParams.set('lens', role);
+      link.setAttribute('href', 'resume.html' + url.search + url.hash);
+    }
+  });
+  var more = nav.querySelector('.hire-more');
+  if (!more) {
+    more = document.createElement('a');
+    more.className = 'hire-more';
+    nav.querySelector('.hire-links').appendChild(more);
+  }
+  more.href = target;
+  more.textContent = 'More ' + label + ' work';
+  nav.hidden = false;
+  var back = document.createElement('a');
+  back.className = 'hire-back';
+  back.href = target;
+  back.textContent = 'Back to ' + label;
+  var right = document.querySelector('#__rb .__rb-right');
+  if (right) right.insertBefore(back, right.firstChild);
+  else {
+    back.classList.add('hire-back-standalone');
+    document.body.insertBefore(back, document.body.firstChild);
+  }
+});
+</script>"""
+    return f"""{HIRE_STYLE}<nav id="__rb-hire" aria-label="Contact {esc(SHORT)}"{attrs}>
   <div>{intro}
     <div class="hire-links"><a href="resume.html">Resume</a>{hire_email()}{more}</div>
     {source}
   </div>
-</nav>"""
+</nav>{extra}"""
 
 
 def inject_hire(text, p):
@@ -5907,7 +5991,7 @@ def page_atlas():
                             separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
     body = body.replace(
         '      <script type="application/json" id="afacts">',
-        '      <p class="atlas-lens" id="atlas-lens" hidden></p>\n'
+        '      <p class="atlas-lens" id="atlas-lens" hidden aria-live="polite"></p>\n'
         '      <div class="lens-findings" id="lens-findings" hidden>\n'
         + "".join(lens_finding(rid) for rid in (["all"] + [r["id"] for r in LENSES]))
         + '      </div>\n'
@@ -10297,43 +10381,221 @@ def check_site():
         if h52 != wh52:
             failr52("links %s to %s, not to %s" % (n52, h52, wh52))
 
-    # 60. the statement's origin counts are counted numbers, the dialog can
-    # re-perform a total from the printed addends, and the corpus figure
-    # names the roles each document belongs to so one lens choice can govern
-    # the sphere, the statement and the scale drawing together.
-    look("60", "index.html")
-    t60 = T["reperform"] = {"counts": 0, "roles": 0, "wrong": 0}
-    def fail60(message):
-        t60["wrong"] += 1
-        problems.append(_p("60", message))
-    raw60 = open(os.path.join(OUT, "index.html"), encoding="utf-8").read() if os.path.exists(os.path.join(OUT, "index.html")) else ""
-    js60 = open(os.path.join(ROOT, "site.js"), encoding="utf-8").read()
-    for label60, n60 in (("Independent", ST["independent"]["n"]),
-                         ("Coursework", ST["course"]["n"]),
-                         ("Personal", ST["personal"]["n"])):
-        if ('%s, <data class="m" value="%d" data-m="pieces">%d</data>' % (label60, n60, n60)) not in raw60:
-            fail60("index.html: the %s subtotal does not carry its piece count as a counted number" % label60)
+    # 62. Read the role sources and links the browser actually receives.
+    t62 = T["carried_roles"] = {"pages": 0, "links": 0, "sources": 0, "wrong": 0}
+    declared62 = {r["id"]: r["label"] for r in LENSES}
+    expected62 = {r["id"]: [p["url"] for p in lens_pieces(r)] for r in LENSES}
+    routed62 = {url for urls in expected62.values() for url in urls}
+    routed62.update(p["url"] for p in featured_pieces()[:HOME_ROWS])
+
+    def fail62(page, message):
+        t62["wrong"] += 1
+        problems.append(_p("62", page + ": " + message))
+
+    class RoleReader62(HTMLParser):
+        def __init__(self, page):
+            super().__init__(convert_charrefs=True)
+            self.page, self.resume, self.canadian, self.template = page, False, False, 0
+            self.first = None
+            self.hire_data = False
+
+        def handle_starttag(self, tag, attrs):
+            a = dict(attrs)
+            if tag == "nav" and a.get("id") == "__rb-hire" and "data-hire-roles" in a:
+                self.hire_data = True
+                t62["sources"] += 1
+                try:
+                    roles = json.loads(a["data-hire-roles"])
+                except (ValueError, TypeError):
+                    roles = None
+                if roles != declared62:
+                    fail62(self.page, "hiring role data differs from declared roles")
+            radio = tag == "input" and a.get("name") == "lens"
+            if radio or "data-lens" in a:
+                role = a.get("value" if radio else "data-lens")
+                t62["sources"] += 1
+                if role != "all" and role not in declared62:
+                    fail62(self.page, "role selector names undeclared role %r" % role)
+            if tag == "span" and "resume-links" in a.get("class", "").split():
+                self.resume = True
+                self.canadian = a.get("data-capability") == "canadian"
+            if self.resume and tag == "template":
+                self.template += 1
+                t62["sources"] += 1
+                if a.get("data-role") not in declared62:
+                    fail62(self.page, "resume template names an undeclared role")
+            if tag == "a":
+                href = a.get("href") or ""
+                if self.canadian and not self.template and self.first is None:
+                    self.first = href
+                query = urllib.parse.urlsplit(href).query
+                carried = urllib.parse.parse_qs(query, keep_blank_values=True).get("lens", [])
+                if "hire-more" in a.get("class", "").split() and len(carried) != 1:
+                    fail62(self.page, "hiring role link must carry one role")
+                for role in carried:
+                    t62["links"] += 1
+                    if role not in declared62:
+                        fail62(self.page, "role link names undeclared role %r" % role)
+
+        def handle_endtag(self, tag):
+            if self.resume and tag == "template" and self.template:
+                self.template -= 1
+            elif self.resume and tag == "span":
+                self.resume = self.canadian = False
+
+    for page62 in html_files:
+        look("62", page62)
+        t62["pages"] += 1
+        raw62 = open(os.path.join(OUT, page62), encoding="utf-8", errors="ignore").read()
+        reader62 = RoleReader62(page62)
+        reader62.feed(raw62)
+        if page62 in routed62 and not reader62.hire_data:
+            fail62(page62, "hiring role data is missing")
+        if page62 == "resume.html" and reader62.first not in expected62.get("tax", []):
+            fail62(page62, "first Canadian evidence is not a Tax role piece")
+        if page62 == "index.html":
+            data62 = re.search(r'<script[^>]*id="lens-roles"[^>]*>(.*?)</script>', raw62, re.S)
+            try:
+                roles62 = json.loads(data62.group(1)) if data62 else None
+            except ValueError:
+                roles62 = None
+            t62["sources"] += 1
+            if roles62 != expected62:
+                fail62(page62, "lens role data differs from declared roles and pieces")
+
+    # 66. The statement's origin counts are counted numbers a reader can
+    # re-perform, the provenance dialog carries the Re-perform control and a
+    # polite live region, and the corpus figure names the roles each document
+    # belongs to. The check reads the rendered tree, not a source substring.
+    look("66", "index.html")
+    t66 = T["reperform"] = {"counts": 0, "roles": 0, "dialog": 0, "wrong": 0}
+    def fail66(message):
+        t66["wrong"] += 1
+        problems.append(_p("66", message))
+    raw66 = open(os.path.join(OUT, "index.html"), encoding="utf-8").read() if os.path.exists(os.path.join(OUT, "index.html")) else ""
+
+    class ReperformReader66(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.in_statement = False
+            self.row_class = ""
+            self.in_data = False
+            self.data_m = ""
+            self.data_value = ""
+            self.data_text = ""
+            self.subs = []
+            self.total = None
+            self.dialog = False
+            self.re_btn = False
+            self.re_live = False
+            self.re_legend = False
+            self.cf_rows = []
+            self._btn_id = ""
+            self._p_id = ""
+            self._capture_btn = False
+            self._btn_text = ""
+            self._legend = False
+
+        def handle_starttag(self, tag, attrs):
+            a = dict(attrs)
+            classes = a.get("class", "").split()
+            if tag == "section" and a.get("id") == "statement":
+                self.in_statement = True
+            if self.in_statement and tag == "tr":
+                self.row_class = a.get("class", "")
+            if tag == "data" and "m" in classes:
+                self.in_data = True
+                self.data_m = a.get("data-m", "")
+                self.data_value = a.get("value", "")
+                self.data_text = ""
+            if tag == "dialog" and a.get("id") == "prov":
+                self.dialog = True
+            if tag == "button" and a.get("id") == "prov-reperform":
+                self.re_btn = True
+                self._capture_btn = True
+                self._btn_text = ""
+            if tag == "p" and a.get("id") == "prov-re":
+                self.re_live = a.get("aria-live") == "polite"
+            if tag == "p" and "prov-ticks" in classes:
+                self._legend = True
+            if tag == "a" and "cf-row" in classes:
+                self.cf_rows.append((html.unescape(a.get("href", "")), html.unescape(a.get("data-roles", ""))))
+
+        def handle_endtag(self, tag):
+            if tag == "data" and self.in_data:
+                if self.in_statement and self.data_m == "pieces":
+                    rec = {"value": self.data_value, "text": self.data_text.strip()}
+                    if "sub" in self.row_class.split():
+                        self.subs.append(rec)
+                    elif "total" in self.row_class.split():
+                        self.total = rec
+                self.in_data = False
+            if tag == "button" and self._capture_btn:
+                self._capture_btn = False
+                if self._btn_text.strip() != "Re-perform":
+                    fail66("index.html: the provenance Re-perform control does not carry its name")
+            if tag == "p" and self._legend:
+                self.re_legend = True
+                self._legend = False
+            if tag == "tr":
+                self.row_class = ""
+            if tag == "section" and self.in_statement:
+                self.in_statement = False
+
+        def handle_data(self, data):
+            if self.in_data:
+                self.data_text += data
+            if self._capture_btn:
+                self._btn_text += data
+
+    reader66 = ReperformReader66()
+    reader66.feed(raw66)
+    want_counts66 = [ST["independent"]["n"], ST["course"]["n"], ST["personal"]["n"]]
+    got_counts66 = []
+    for rec in reader66.subs:
+        try:
+            got_counts66.append(int(rec["value"]))
+        except (TypeError, ValueError):
+            fail66("index.html: a statement subtotal piece count is not a counted number")
+            continue
+        if rec["text"] != str(int(rec["value"])):
+            fail66("index.html: a statement subtotal prints %r for the counted value %s" % (rec["text"], rec["value"]))
         else:
-            t60["counts"] += 1
-    if 'id="prov-reperform"' not in raw60 or "Re-perform" not in raw60:
-        fail60("index.html: the provenance dialog has no Re-perform control")
-    if "function reperform" not in js60 or "agrees to the printed total" not in js60:
-        fail60("site.js: the Re-perform footing is not where the check reads it")
-    rows60 = re.findall(r'<a class="cf-row"[^>]*>', raw60)
-    want_roles60 = {}
-    for r60 in LENSES:
-        for p60 in lens_pieces(r60):
-            want_roles60.setdefault(p60["url"], []).append(r60["id"])
-    for tag60 in rows60:
-        href60 = re.search(r'href="([^"]+)"', tag60)
-        got60 = re.search(r'data-roles="([^"]*)"', tag60)
-        url60 = html.unescape(href60.group(1)) if href60 else ""
-        want60 = " ".join(want_roles60.get(url60, []))
-        have60 = html.unescape(got60.group(1)) if got60 else ""
-        if want60 != have60:
-            fail60("index.html: %s carries data-roles %r, and the lenses give %r" % (url60, have60, want60))
-        elif want60:
-            t60["roles"] += 1
+            t66["counts"] += 1
+    if got_counts66 != want_counts66:
+        fail66("index.html: the origin piece counts are %s, the corpus gives %s" % (got_counts66, want_counts66))
+    if not reader66.total:
+        fail66("index.html: the statement total carries no counted piece number")
+    else:
+        try:
+            total66 = int(reader66.total["value"])
+        except (TypeError, ValueError):
+            total66 = None
+            fail66("index.html: the statement total piece count is not a counted number")
+        if total66 is not None and total66 != sum(want_counts66):
+            fail66("index.html: the printed total is %s, the origin counts add to %s" % (total66, sum(want_counts66)))
+        elif total66 is not None and sum(got_counts66) != total66:
+            fail66("index.html: the origin addends sum to %s, the printed total is %s" % (sum(got_counts66), total66))
+    if not reader66.dialog or not reader66.re_btn:
+        fail66("index.html: the provenance dialog has no Re-perform control")
+    else:
+        t66["dialog"] += 1
+    if not reader66.re_live:
+        fail66("index.html: the Re-perform result is not a polite live region")
+    if not reader66.re_legend:
+        fail66("index.html: the provenance dialog has no tickmark legend")
+    want_roles66 = {}
+    for r66 in LENSES:
+        for p66 in lens_pieces(r66):
+            want_roles66.setdefault(p66["url"], []).append(r66["id"])
+    if not reader66.cf_rows:
+        fail66("index.html: the corpus figure carries no document rows")
+    for url66, have66 in reader66.cf_rows:
+        want66 = " ".join(want_roles66.get(url66, []))
+        if want66 != have66:
+            fail66("index.html: %s carries data-roles %r, and the lenses give %r" % (url66, have66, want66))
+        elif want66:
+            t66["roles"] += 1
 
     # 59. Execute the actual lens handler against the rows written to the page.
     # A small DOM supplies only the operations this handler uses; the expected
@@ -10804,7 +11066,7 @@ def _practice_captions(out, quoted):
     with open(os.path.join(OUT, "index.html"), encoding="utf-8") as f:
         raw = f.read()
     cells = {}
-    for key, body in re.findall(r'<aside class="rproof" data-practice="([^"]+)">(.*?)</aside>', raw, re.S):
+    for key, body in re.findall(r'<aside class="rproof"[^>]*\sdata-practice="([^"]+)"[^>]*>(.*?)</aside>', raw, re.S):
         cells.setdefault(html.unescape(key), []).append(html.unescape(re.sub(r"<[^>]+>", " ", body)))
     for _, cell, ref in practice_cells():
         name = f"index.html: {cell}"

@@ -132,7 +132,7 @@ jobs:
       - name: Package the site
         run: |
           mkdir -p /tmp/site
-          rsync -a --exclude .git --exclude .github --exclude node_modules --exclude __pycache__ --exclude applications ./ /tmp/site/
+          rsync -a --exclude .git --exclude .github --exclude node_modules --exclude __pycache__ --exclude applications --exclude STAGING_HANDOFF.md --exclude STAGING_REVIEW.md ./ /tmp/site/
           test ! -e /tmp/site/applications
       - uses: actions/upload-pages-artifact@v3
         with:

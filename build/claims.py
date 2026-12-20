@@ -1035,6 +1035,20 @@ def build(ctx):
             ["index.html"],
             note="The check exercises the lens handler against the generated rows and the role declarations. It tests ordering, not the choice of evidence.")
 
+    t = T.get("carried_roles", {})
+    checked("Hiring links and role selectors use declared roles. The first piece under Canadian tax and law on the resume belongs to the Tax list.",
+            ["62"],
+            f"{t.get('pages', 0)} pages, {t.get('links', 0)} role links and {t.get('sources', 0)} role sources checked, {t.get('wrong', 0)} disagreements",
+            ["index.html", "resume.html"],
+            note="The build reads the links and role data from the finished pages and compares them with content/pieces.json.")
+
+    t = T.get("reperform", {})
+    checked("The statement's origin piece counts are counted numbers that add to the printed total, the provenance dialog can re-perform that footing, and the corpus figure names the roles each document belongs to.",
+            ["66"],
+            f"{t.get('counts', 0)} origin counts, {t.get('roles', 0)} corpus rows with roles, {t.get('dialog', 0)} Re-perform control; {t.get('wrong', 0)} disagreements",
+            ["index.html"],
+            note="The check reads the rendered statement, the provenance dialog and the corpus figure. It holds the counted addends and the role attributes, not the wording of the footing sentence.")
+
     t = T.get("editor", {})
     checked("The editor, admin.html, exists and the build never writes it: every stylesheet, script and local asset it references resolves to a file, "
             "every custom property its styles read is defined by the stylesheet it loads, every element id its script names is in its markup, "

@@ -305,15 +305,27 @@
   function clampZoom(z) { return Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, z)); }
   /* Lambert azimuthal equal-area, scaled so the whole sphere fills the same
      circular frame as the globe. a = 0 is orthographic; a = 1 is the
-     planisphere. The homotopy is algebraic: no extra trigonometry. */
+     planisphere. Radius is (1-a)*rhoCam + a*sqrt((1-z)/2) along the
+     camera-plane direction, so the antipode lands on the rim. */
+  function laeaRadius(z, rhoCam, a) {
+    return (1 - a) * rhoCam + a * Math.sqrt(Math.max(0, (1 - z) / 2));
+  }
   function laeaS(z, a) {
-    var zz = z < -0.996 ? -0.996 : (z > 1 ? 1 : z);
-    return (1 - a) + a / Math.sqrt(2 * (1 + zz));
+    var zz = z > 1 ? 1 : (z < -1 ? -1 : z);
+    var rhoCam = Math.sqrt(Math.max(0, 1 - zz * zz));
+    if (rhoCam < 1e-12) return zz >= 0 ? 0 : a;
+    return laeaRadius(zz, rhoCam, a) / rhoCam;
   }
   function projectXYZ(x1, y2, z2, r) {
     var mag = Math.sqrt(x1 * x1 + y2 * y2 + z2 * z2) || 1;
-    var s = laeaS(z2 / mag, unfold);
-    return [cx + x1 * s * r, cy - y2 * s * r, z2];
+    x1 /= mag; y2 /= mag; z2 /= mag;
+    var rhoCam = Math.sqrt(x1 * x1 + y2 * y2);
+    var radius = laeaRadius(z2, rhoCam, unfold);
+    var ux, uy;
+    if (rhoCam > 1e-12) { ux = x1 / rhoCam; uy = y2 / rhoCam; }
+    else if (z2 >= 0) return [cx, cy, z2];
+    else { ux = 1; uy = 0; }
+    return [cx + ux * radius * r, cy - uy * radius * r, z2];
   }
 
   function size() {
@@ -718,7 +730,7 @@
         var v = line[i];
         var s = screenOf(v);
         if (unfold < 0.45 && s[2] < 0.02) { started = false; continue; }
-        if (s[2] < -0.996) { started = false; continue; }
+        if (s[2] < -0.9999 && unfold < 0.98) { started = false; continue; }
         if (!started) { ctx.moveTo(s[0], s[1]); started = true; }
         else ctx.lineTo(s[0], s[1]);
       }
@@ -852,7 +864,7 @@
                c[1] * ca + (e1[1] * Math.cos(th) + e2[1] * Math.sin(th)) * sa,
                c[2] * ca + (e1[2] * Math.cos(th) + e2[2] * Math.sin(th)) * sa];
       var s = screenOf(v);
-      if ((unfold < 0.45 && s[2] < -0.02) || s[2] < -0.996) { started = false; continue; }
+      if ((unfold < 0.45 && s[2] < -0.02) || (s[2] < -0.9999 && unfold < 0.98)) { started = false; continue; }
       if (!started) { ctx.moveTo(s[0], s[1]); started = true; }
       else ctx.lineTo(s[0], s[1]);
     }
@@ -898,7 +910,7 @@
     for (var i = 0; i <= 128; i++) {
       var th = i / 128 * Math.PI * 2;
       var s = screenOf([Math.cos(th) * r, y, Math.sin(th) * r]);
-      if ((unfold < 0.45 && s[2] < -0.02) || s[2] < -0.996) { started = false; continue; }
+      if ((unfold < 0.45 && s[2] < -0.02) || (s[2] < -0.9999 && unfold < 0.98)) { started = false; continue; }
       if (!started) { ctx.moveTo(s[0], s[1]); started = true; }
       else ctx.lineTo(s[0], s[1]);
     }
@@ -922,7 +934,7 @@
       var k1 = Math.sin((1 - t) * om) / so, k2 = Math.sin(t * om) / so;
       var s = screenOf([A[0] * k1 + B[0] * k2, A[1] * k1 + B[1] * k2,
                         A[2] * k1 + B[2] * k2]);
-      if ((unfold < 0.45 && s[2] < -0.02) || s[2] < -0.996) { started = false; continue; }
+      if ((unfold < 0.45 && s[2] < -0.02) || (s[2] < -0.9999 && unfold < 0.98)) { started = false; continue; }
       if (!started) { ctx.moveTo(s[0], s[1]); started = true; }
       else ctx.lineTo(s[0], s[1]);
     }
@@ -963,7 +975,7 @@
       var k1 = Math.sin((1 - t) * om) / so, k2 = Math.sin(t * om) / so;
       var s = screenOf([A[0] * k1 + B[0] * k2, A[1] * k1 + B[1] * k2,
                         A[2] * k1 + B[2] * k2]);
-      if (s[2] < -0.996) { started = false; continue; }
+      if (s[2] < -0.9999 && unfold < 0.98) { started = false; continue; }
       if (unfold < 0.45 && s[2] < -0.02) { started = false; continue; }
       if (!started) { ctx.moveTo(s[0], s[1]); started = true; }
       else { ctx.lineTo(s[0], s[1]); }
@@ -1030,7 +1042,7 @@
         var k1 = Math.sin((1 - t) * om) / so, k2 = Math.sin(t * om) / so;
         var s = screenOf([a[0] * k1 + b[0] * k2, a[1] * k1 + b[1] * k2,
                           a[2] * k1 + b[2] * k2]);
-        if ((unfold < 0.45 && s[2] < -0.02) || s[2] < -0.996) { started = false; continue; }
+        if ((unfold < 0.45 && s[2] < -0.02) || (s[2] < -0.9999 && unfold < 0.98)) { started = false; continue; }
         if (!started) { ctx.moveTo(s[0], s[1]); started = true; }
         else ctx.lineTo(s[0], s[1]);
       }
@@ -1060,19 +1072,6 @@
     }
     ctx.restore();
   }
-  function drawQuartiles() {
-    if (cam.zoom < 1.25 || unfold > 0.45) return;
-    var r = R();
-    ctx.save();
-    ctx.strokeStyle = tone2(C.edge, 0.28);
-    ctx.lineWidth = 1;
-    [0.25, 0.5, 0.75].forEach(function (q) {
-      ctx.beginPath();
-      ctx.arc(cx, cy, r * q, 0, Math.PI * 2);
-      ctx.stroke();
-    });
-    ctx.restore();
-  }
   function drawPlanRings() {
     var r = R();
     ctx.save();
@@ -1094,14 +1093,19 @@
     ctx.strokeStyle = C.edge;
     ctx.lineWidth = 1;
     ctx.strokeRect(x, y, s, s);
+    var front = Math.cos(cam.pitch) >= 0;
     ctx.beginPath();
     ctx.arc(x + s / 2, y + s / 2, 14, 0, Math.PI * 2);
+    if (front) { ctx.fillStyle = tone2(C.ink, 0.18); ctx.fill(); }
     ctx.stroke();
     var fy = Math.sin(cam.pitch), fx = Math.cos(cam.pitch);
     ctx.beginPath();
     ctx.moveTo(x + s / 2, y + s / 2);
     ctx.lineTo(x + s / 2 + 12 * Math.sin(cam.yaw) * fx, y + s / 2 - 12 * fy);
     ctx.stroke();
+    ctx.fillStyle = C.ink;
+    ctx.font = "600 8px InterVar, sans-serif";
+    ctx.fillText(front ? "front" : "back", x + 6, y + s - 5);
     ctx.restore();
   }
   function drawSpiral() {
@@ -1136,7 +1140,6 @@
     drawReferenceFrame();
     drawBezel();
     drawGraticule(unfold > 0.2 ? Math.max(gridA, 0.55) : gridA);
-    drawQuartiles();
     if (unfold > 0.2) drawPlanRings();
     drawDiscs();
     drawTargetAxes(hover);
@@ -1212,7 +1215,7 @@
     for (var i = 0; i < order.length; i++) {
       var p = order[i];
       if ((passM === 0) !== (p.sz < 0 && unfold < 0.45)) continue;
-      var t = (p.sz + 1) / 2;
+      var t = unfold > 0.45 ? 1 : (p.sz + 1) / 2;
       var boost = litFn ? litFn(p) : (p.on ? 1 : 0.14);
       if (!litFn && !p.on) boost = 0.14;
       if (filter && !litFn) boost = p.on ? 2.1 : 0.22;
@@ -1250,7 +1253,15 @@
       if (a < 0.02) continue;
       /* area follows the apportioned word weight, which is what the first
          label and the key say; heading level is kept in the index, not drawn */
-      var rad = (0.55 + 0.028 * Math.sqrt(p.w)) + 2.0 * t;
+      var rad = ((0.55 + 0.028 * Math.sqrt(p.w)) + 2.0 * t) * Math.max(0.52, Math.min(1.12, R() / 260));
+      if (unfold > 0.02) {
+        var rhoCam = Math.sqrt(Math.max(0, 1 - p.sz * p.sz));
+        var radP = laeaRadius(p.sz, rhoCam, unfold);
+        var local = rhoCam > 1e-6 ? radP / Math.max(rhoCam, 1e-6) : 1;
+        /* Planisphere compresses the rim; marks follow that local scale so
+           they do not blob together on a 390px or 1440px stage. */
+        rad *= Math.max(0.42, Math.min(1.05, (1 - unfold) + unfold * Math.min(1, local)));
+      }
       var isHover = hover === p && !peeked;
       var kin = hover && hover.r === p.r && !focus;
       var tone = toneFn ? toneFn(p) : null;
@@ -1527,10 +1538,11 @@
       var mean = blocks[i].s / blocks[i].w;
       for (k = blocks[i].a; k <= blocks[i].b; k++) out[k] = mean + k * g;
     }
-    var lo = out[0], hi = out[n - 1];
-    if (lo < top) { var d0 = top - lo; for (k = 0; k < n; k++) out[k] += d0; }
-    if (out[n - 1] > bot) { var d1 = out[n - 1] - bot; for (k = 0; k < n; k++) out[k] -= d1; }
-    if (out[0] < top) return out.map(function () { return null; });
+    for (k = 0; k < n; k++) {
+      var loK = top + k * g, hiK = bot - (n - 1 - k) * g;
+      if (out[k] < loK) out[k] = loK;
+      if (out[k] > hiK) out[k] = hiK;
+    }
     return out;
   }
 
@@ -1741,6 +1753,7 @@
         }
         /* no caption over a territory with nothing in it */
         if (filter) return r.sz > 0.5 && r.items.some(function (p) { return p.on; });
+        if (labels.some(function (L) { return L.p && L.p.r === r; })) return false;
         return r.sz > 0.5 && r.n > 2;
       }).sort(function (a, b) {
         /* the document the survey is holding is named first, always */
@@ -1952,21 +1965,25 @@
       z2 = Math.sqrt(1 - q);
       x1 = X; y2 = Y;
     } else if (unfold > 0.98) {
+      /* inverse LAEA: rho = sqrt((1-z)/2), so z = 1 - 2 rho^2 */
       z2 = 1 - 2 * q;
-      var sc = 2 * Math.sqrt(Math.max(0, 1 - q));
-      x1 = sc * X; y2 = sc * Y;
+      var rhoCam = Math.sqrt(Math.max(0, 1 - z2 * z2));
+      var rhoS = Math.sqrt(q);
+      if (rhoS < 1e-12) { x1 = 0; y2 = 0; }
+      else { x1 = rhoCam * X / rhoS; y2 = rhoCam * Y / rhoS; }
     } else {
-      /* invert the homotopy by bisection on z: rho_screen = rho_cam * s_a(z) */
-      var rhoS = Math.sqrt(q), lo = -0.996, hi = 1, mid = 0, k;
+      /* invert the homotopy by bisection on z */
+      var rhoS2 = Math.sqrt(q), lo = -1, hi = 1, mid = 0, k;
       for (k = 0; k < 18; k++) {
         mid = (lo + hi) / 2;
         var rhoC = Math.sqrt(Math.max(0, 1 - mid * mid));
-        var pred = rhoC * laeaS(mid, unfold);
-        if (pred > rhoS) lo = mid; else hi = mid;
+        var pred = laeaRadius(mid, rhoC, unfold);
+        if (pred > rhoS2) lo = mid; else hi = mid;
       }
       z2 = (lo + hi) / 2;
-      var s = laeaS(z2, unfold) || 1;
-      x1 = X / s; y2 = Y / s;
+      var rhoC2 = Math.sqrt(Math.max(0, 1 - z2 * z2));
+      if (rhoS2 < 1e-12) { x1 = 0; y2 = 0; }
+      else { x1 = rhoC2 * X / rhoS2; y2 = rhoC2 * Y / rhoS2; }
     }
     var y = _cp1 * y2 + _sp1 * z2, z1 = -_sp1 * y2 + _cp1 * z2;
     return [x1 * _cy1 - z1 * _sy1, y, x1 * _sy1 + z1 * _cy1];
@@ -2251,7 +2268,18 @@
   });
   function endDrag(e) {
     if (e && e.pointerId != null) delete pointers[e.pointerId];
-    if (ptrCount() >= 1) { pinch0 = 0; return; }
+    if (ptrCount() >= 1) {
+      pinch0 = 0;
+      var left = null, pid;
+      for (pid in pointers) {
+        if (!Object.prototype.hasOwnProperty.call(pointers, pid)) continue;
+        left = pointers[pid];
+        break;
+      }
+      if (left) { lastX = left[0]; lastY = left[1]; }
+      vYaw = 0; vPitch = 0;
+      return;
+    }
     if (!dragging) return;
     dragging = false;
     pinch0 = 0;
@@ -2645,7 +2673,6 @@
 
   function toFree(remember) {
     mode = "free";
-    var wasGlobe = bGlobe.getAttribute("aria-pressed") === "true";
     staged = null;
     turned = false;
     if (restore) restore.hidden = true;
@@ -2675,7 +2702,7 @@
       driftUntil = performance.now() + ((reduced || narrow()) ? 0 : 5200);
     }
     showDocList();
-    setView(wasGlobe);
+    setView(view);
     if (remember) {
       try { localStorage.setItem("atlas.seen", "1"); } catch (e) {}
     }
@@ -2693,7 +2720,7 @@
     crumb.hidden = true;
     if (results) { results.hidden = true; results.innerHTML = ""; }
     setStep(i || 0, true);
-    setView(bGlobe.getAttribute("aria-pressed") === "true");
+    setView(view);
   }
 
   document.getElementById("pnext").addEventListener("click", function (e) {
@@ -2843,16 +2870,15 @@
   var bGlobe = document.getElementById("aglobe");
   var bList = document.getElementById("alist");
   var bPlan = document.getElementById("aplan");
+  var view = "globe";
   function setPlanisphere(on) {
     unfoldTo = on ? 1 : 0;
     if (reduced) { unfold = unfoldTo; unfoldOn = false; }
     else unfoldOn = true;
-    if (bPlan) bPlan.setAttribute("aria-pressed", String(!!on));
-    if (bGlobe) bGlobe.setAttribute("aria-pressed", String(!on && bGlobe.getAttribute("aria-pressed") !== "false"));
     try { sessionStorage.setItem("atlas.plan", on ? "1" : "0"); } catch (e) {}
     invalidate();
   }
-  if (bPlan) bPlan.addEventListener("click", function () { setPlanisphere(unfoldTo < 0.5); });
+  if (bPlan) bPlan.addEventListener("click", function () { setView("plan"); });
   function setZoom(z) { cam.zoom = clampZoom(z); invalidate(); }
   var azin = document.getElementById("azin"), azout = document.getElementById("azout"), az1 = document.getElementById("az1");
   if (azin) azin.addEventListener("click", function () { setZoom(cam.zoom * 1.15); });
@@ -2861,7 +2887,7 @@
   cv.addEventListener("wheel", function (e) {
     if (!(e.ctrlKey || e.metaKey)) return;
     e.preventDefault();
-    setZoom(cam.zoom * (e.deltaY < 0 ? 1.08 : 1 / 1.08));
+    setZoom(cam.zoom * Math.exp(-e.deltaY * 0.0018));
   }, { passive: false });
 
   /* Clipped to a single pixel, the index kept all 1,247 links in the tab
@@ -2869,7 +2895,12 @@
      visible focus. It is a disclosure now: away while the sphere is showing,
      one labelled control back, and visible with real focus rings when open. */
   var under = document.getElementById("aunder");
-  function setView(globe) {
+  function setView(next) {
+    if (next === true) next = view === "plan" ? "plan" : "globe";
+    if (next === false) next = "list";
+    if (next !== "globe" && next !== "plan" && next !== "list") next = "globe";
+    view = next;
+    var globe = view !== "list";
     stage.hidden = !globe;
     if (under) under.hidden = !globe;
     /* Wide: the sphere is the view and the index is one control away.
@@ -2878,18 +2909,20 @@
        sequence. */
     list.hidden = globe && (!narrow() || mode === "tour");
     list.classList.toggle("as-compact", globe && narrow());
-    bGlobe.setAttribute("aria-pressed", String(globe && unfoldTo < 0.5));
-    if (bPlan) bPlan.setAttribute("aria-pressed", String(globe && unfoldTo >= 0.5));
-    bList.setAttribute("aria-pressed", String(!globe));
-    document.body.classList.toggle("atlas-listview", !globe);
+    bGlobe.setAttribute("aria-pressed", String(view === "globe"));
+    if (bPlan) bPlan.setAttribute("aria-pressed", String(view === "plan"));
+    bList.setAttribute("aria-pressed", String(view === "list"));
+    document.body.classList.toggle("atlas-listview", view === "list");
     setCompact(globe && narrow());
-    try { sessionStorage.setItem("atlas.view", globe ? "globe" : "list"); } catch (e) {}
+    if (view === "plan") setPlanisphere(true);
+    else if (view === "globe") setPlanisphere(false);
+    try { sessionStorage.setItem("atlas.view", view); } catch (e) {}
     /* at boot this ran twice and solved the whole ladder each time; the frame
        loop does it once, after first paint */
     if (globe) { size(); project(); if (booted) { syncLabels(true); syncRegions(true); } kick(); }
   }
-  bGlobe.addEventListener("click", function () { setPlanisphere(false); setView(true); });
-  bList.addEventListener("click", function () { setView(false); });
+  bGlobe.addEventListener("click", function () { setView("globe"); });
+  bList.addEventListener("click", function () { setView("list"); });
 
   /* the whole corpus in one thumb's worth of scrolling, each document's
      sections one tap away */
@@ -2944,7 +2977,7 @@
         var g = bySlug[sec.getAttribute("data-s")];
         if (!g) return;
         if (mode === "tour") toFree(true);
-        setView(true);
+        setView(view === "plan" ? "plan" : "globe");
         setFocus(g);
         stage.scrollIntoView({ block: "center",
           behavior: reduced ? "auto" : "smooth" });
@@ -2974,17 +3007,19 @@
       return;
     }
     if (e.key === "Escape" && focus) { e.preventDefault(); setFocus(null); }
-    if (mode === "free" && (e.key === "+" || e.key === "=")) {
+    var singles = true;
+    try { singles = localStorage.getItem("keys.singles") !== "off"; } catch (eS) {}
+    if (singles && mode === "free" && (e.key === "+" || e.key === "=")) {
       e.preventDefault(); cam.zoom = clampZoom(cam.zoom * 1.15); invalidate();
     }
-    if (mode === "free" && (e.key === "-" || e.key === "_")) {
+    if (singles && mode === "free" && (e.key === "-" || e.key === "_")) {
       e.preventDefault(); cam.zoom = clampZoom(cam.zoom / 1.15); invalidate();
     }
-    if (mode === "free" && e.key === "0") {
+    if (singles && mode === "free" && e.key === "0") {
       e.preventDefault(); cam.zoom = 1; invalidate();
     }
-    if (mode === "free" && (e.key === "p" || e.key === "P")) {
-      e.preventDefault(); setPlanisphere(unfoldTo < 0.5);
+    if (singles && mode === "free" && (e.key === "p" || e.key === "P")) {
+      e.preventDefault(); setView(view === "plan" ? "globe" : "plan");
     }
     /* In free view the sphere sits after fifty document buttons in the tab
        order. An arrow pressed with nothing in particular focused goes
@@ -3004,7 +3039,7 @@
       _font = null; _mc = {}; _mcn = 0;
       for (var i = 0; i < labels.length; i++) labels[i].w = 0;
       for (var j = 0; j < rlabels.length; j++) rlabels[j].w = 0;
-      setView(bGlobe.getAttribute("aria-pressed") === "true");
+      setView(view);
       if (stage.hidden) return;
       size(); project(); syncLabels(true); syncRegions(true); invalidate();
     }, 120);
@@ -3021,52 +3056,6 @@
   function svyStop() {
     if (svy.t1) { clearTimeout(svy.t1); svy.t1 = 0; }
     if (svy.on) { svy.on = false; svy.r = null; tween = null; invalidate(); }
-  }
-  function svyCancel() { svyStop(); svyArm(); }
-  function svyArm() {
-    clearTimeout(svy.idle);
-    if (reduced) return;
-    svy.idle = setTimeout(svyMaybe, 12000);
-  }
-  function svyMaybe() {
-    if (mode !== "free" || focus || narrow() || !visible || document.hidden) {
-      svyArm(); return;
-    }
-    /* the lap: start with whatever is front and centre, then always the
-       nearest territory not yet held */
-    var fv = [-Math.sin(cam.yaw) * Math.cos(cam.pitch),
-              Math.sin(cam.pitch),
-              Math.cos(cam.yaw) * Math.cos(cam.pitch)];
-    var left = regions.slice(), seq = [], cur = fv;
-    while (left.length) {
-      var bi = 0, bd = -2;
-      for (var i2 = 0; i2 < left.length; i2++) {
-        var g2 = left[i2];
-        var d2 = g2.x * cur[0] + g2.y * cur[1] + g2.z * cur[2];
-        if (d2 > bd) { bd = d2; bi = i2; }
-      }
-      var pick = left.splice(bi, 1)[0];
-      seq.push(pick);
-      cur = [pick.x, pick.y, pick.z];
-    }
-    svy.seq = seq; svy.i = 0; svy.on = true;
-    svyStep();
-  }
-  function svyStep() {
-    if (!svy.on) return;
-    if (svy.i >= svy.seq.length) {
-      /* one full lap, then rest; the clock re-arms and a still reader gets
-         another lap after the same quiet interval */
-      svyStop(); svyArm(); return;
-    }
-    var g = svy.seq[svy.i++];
-    svy.r = g;
-    var f = facing([g.x, g.y, g.z]);
-    flyTo({ yaw: f.yaw, pitch: f.pitch, zoom: 1 }, 1500);
-    /* dwell time is the one motion rate here, and it is data: milliseconds
-       proportional to the document's section count, as the key says */
-    svy.t1 = setTimeout(svyStep, 1500 + 1100 + g.n * 24);
-    invalidate();
   }
   /* ------------------------------------------------- word-light ------
      Prose that names a document is live: pointing at the name lights the
@@ -3177,7 +3166,8 @@
   /* The declared label, so FP&A is never printed as "Fpa". */
   function roleName(id) {
     if (!id || id === "all") return "Everything";
-    return LENS_LABELS[id] || id.charAt(0).toUpperCase() + id.slice(1);
+    if (Object.prototype.hasOwnProperty.call(LENS_LABELS, id) && LENS_LABELS[id]) return LENS_LABELS[id];
+    return id.charAt(0).toUpperCase() + id.slice(1);
   }
   function showFinding(v) {
     var hostF = document.getElementById("lens-findings");
@@ -3200,8 +3190,9 @@
     }
   }
   function applyLens(v, fly) {
+    if (v && v !== "all" && !Object.prototype.hasOwnProperty.call(LENS_ROLES, v)) v = "all";
     lensRole = v || "all";
-    var urls = lensRole !== "all" ? LENS_ROLES[lensRole] : null;
+    var urls = lensRole !== "all" && Object.prototype.hasOwnProperty.call(LENS_ROLES, lensRole) ? LENS_ROLES[lensRole] : null;
     lensWant = null;
     regions.forEach(function (g) {
       g.lens = false;
@@ -3224,8 +3215,7 @@
     }
     document.documentElement.setAttribute("data-lens", lensRole);
     try {
-      if (lensRole === "all") { localStorage.removeItem("lens"); sessionStorage.setItem("lens", "all"); }
-      else { localStorage.setItem("lens", lensRole); sessionStorage.setItem("lens", lensRole); }
+      sessionStorage.setItem("lens", lensRole === "all" ? "all" : lensRole);
       var lu = new URL(location.href);
       if ((lu.searchParams.get("lens") || "all") !== lensRole) {
         if (lensRole === "all") lu.searchParams.delete("lens"); else lu.searchParams.set("lens", lensRole);
@@ -3239,7 +3229,9 @@
     var bar = document.getElementById("atlas-roles");
     if (bar) {
       [].forEach.call(bar.querySelectorAll("[data-lens]"), function (b) {
-        b.setAttribute("aria-checked", b.getAttribute("data-lens") === lensRole ? "true" : "false");
+        var on = b.getAttribute("data-lens") === lensRole;
+        b.setAttribute("aria-checked", on ? "true" : "false");
+        b.tabIndex = on ? 0 : -1;
       });
     }
     if (fly && lensWant) {
@@ -3267,6 +3259,7 @@
         b.className = "chip";
         b.setAttribute("role", "radio");
         b.setAttribute("data-lens", id);
+        b.tabIndex = id === "all" ? 0 : -1;
         b.textContent = roleName(id);
         b.addEventListener("click", function () {
           if (mode !== "free") toFree(true);
@@ -3274,9 +3267,26 @@
         });
         bar.appendChild(b);
       });
+      bar.addEventListener("keydown", function (e) {
+        var radios = [].slice.call(bar.querySelectorAll("[role='radio']"));
+        var i = radios.indexOf(document.activeElement);
+        if (i < 0) return;
+        var n = i;
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") n = (i + 1) % radios.length;
+        else if (e.key === "ArrowLeft" || e.key === "ArrowUp") n = (i - 1 + radios.length) % radios.length;
+        else if (e.key === "Home") n = 0;
+        else if (e.key === "End") n = radios.length - 1;
+        else return;
+        e.preventDefault();
+        radios[n].focus();
+        radios[n].click();
+      });
     }
     var v = null;
-    try { v = new URLSearchParams(location.search).get("lens") || localStorage.getItem("lens") || sessionStorage.getItem("lens"); } catch (e) {}
+    try {
+      v = new URLSearchParams(location.search).get("lens") || sessionStorage.getItem("lens");
+      if (v && v !== "all" && !Object.prototype.hasOwnProperty.call(LENS_ROLES, v)) v = "all";
+    } catch (e) {}
     applyLens(v || "all", false);
   })();
   try {
@@ -3297,12 +3307,19 @@
   var m0 = /^#label-(\d)$/.exec(location.hash || "");
   if (m0) wanted = +m0[1] - 1;
 
-  var savedView = null;
-  try { savedView = sessionStorage.getItem("atlas.view"); } catch (e) {}
-  setView(savedView ? savedView === "globe" : true);
+  var savedView = null, wantPlan = false;
+  try {
+    savedView = sessionStorage.getItem("atlas.view");
+    wantPlan = new URLSearchParams(location.search).get("plan") === "1"
+      || sessionStorage.getItem("atlas.plan") === "1"
+      || savedView === "plan";
+  } catch (e) {}
+  if (wantPlan) { unfold = unfoldTo = 1; setView("plan"); }
+  else if (savedView === "list") setView("list");
+  else setView("globe");
 
   if (wanted >= 0) { toTour(wanted); }
-  else if (seen || (carriedYaw != null && isFinite(carriedYaw) && carriedPitch != null && isFinite(carriedPitch))
+  else if (wantPlan || seen || (carriedYaw != null && isFinite(carriedYaw) && carriedPitch != null && isFinite(carriedPitch))
            || (lensRole && lensRole !== "all")) {
     toFree(false);
     if (cameFrom) {
