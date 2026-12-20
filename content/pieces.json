@@ -90,22 +90,23 @@
     "practice": [
      {"from": "projects", "title": "Pet Valu Strategic Growth Case"}
     ],
-    "line": "Turning filings into a model and a decision: valuation, capital structure, and the cost of being wrong.",
+    "line": "Change a growth assumption in the Dollarama model and see what happens to value. Then test a retirement budget against a market loss and an unexpected repair.",
     "skills": [
+     "Budgeting and long-term forecasting",
+     "Scenario and sensitivity analysis",
      "Valuation built from filings",
-     "Capital structure and financial distress",
-     "Capital-cycle and credit analysis"
+     "Capital structure and financial distress"
     ],
     "pieces": [
      "dollarama-desk",
+     "afm321-retirement-plan",
      "canadian-dcf-cca",
      "the-trillion-dollar-vintage",
      "crucible-run-b",
      "afm274-capital-structure",
      "afm274-financial-distress",
      "global-spending-and-wealth",
-     "afm321-baby-us-investing",
-     "afm321-retirement-plan"
+     "afm321-baby-us-investing"
     ],
     "review_order": [],
     "evidence": {"slug": "dollarama-desk", "anchor": "which-assumption-moves-the-value"}
@@ -115,23 +116,25 @@
     "label": "Data",
     "kicker": "",
     "practice": [
-     {"from": "experience", "index": 0}
+     {"from": "projects", "title": "UW CISA Interactive Business Dashboard Competition"}
     ],
-    "line": "Questions answered with data, with the method written down before the answer is known.",
+    "line": "Compare portfolios using Capital IQ prices, test which assumptions drive a valuation, and trace spending patterns back to the source data.",
     "skills": [
-     "Pre-registered empirical design",
-     "Portfolio and econometric data",
-     "Interactive tools that run in the browser"
+     "Tableau and Excel dashboards",
+     "Data analysis in R and Python",
+     "Portfolio analysis and valuation sensitivity",
+     "Pre-registered empirical design"
     ],
     "pieces": [
+     "afm321-baby-us-investing",
+     "dollarama-desk",
+     "global-spending-and-wealth",
      "price-of-divergence",
      "crucible-run-0",
      "morphogenesis",
-     "global-spending-and-wealth",
      "brittle-network",
      "daily-learning-cockpit",
-     "transformers-study-guide",
-     "afm321-baby-us-investing"
+     "transformers-study-guide"
     ],
     "review_order": []
    },
@@ -502,7 +505,7 @@
     "Boundary"
    ],
    "blurb": "Eight questions, one repeating structure, and one recurring decision: where the accounting boundary sits, and whose losses fall outside it.",
-   "demo": "An accounting question asked as an ethics question. Colour means one thing on every figure: blue is inside the accounting boundary and priced, red is outside it. A result that is not distinguishable from zero is drawn as an open outline at full size rather than shrunk to nothing.",
+   "demo": "Eight questions, one repeating structure, and one recurring decision: where the accounting boundary sits, and whose losses fall outside it.",
    "featured": false,
    "pwa": false,
    "url": "whose-losses-count.html",

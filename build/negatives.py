@@ -37,7 +37,7 @@ BS = "build/build_site.py"
 BUILD_CODE = ["build/build_site.py", "build/claims.py", "build/atlas.py", "build/invariance.py",
               "build/ledger.py", "build/marks.py", "build/fingerprint.py", "build/negatives.py", "build/desk.py", "build/sign_case.py", "build/journal_case.py", "build/valuation_page.py",
               "build/crucible_figures.py",
-              "build/shelf_openings.py",
+              "build/shelf_openings.py", "site.js",
               ".github/workflows/build.yml"]
 PIECE_SMALL = "positive-vs-normative.html"          # a short listed piece, not a record
 PIECE_CONVERTED = "afm291-ch1-theory-and-analytics.html"   # a converted document with a body
@@ -691,6 +691,12 @@ CASES = [
     C("36", "beacon-on-an-unmeasured-ground", "the beacons over the home sphere drop their own ground, so the canvas's unmeasured corona shows through behind their numbers",
       lambda t: _edit(t, "site.css", ".bcn{color:var(--accent);background:var(--paper);",
                       ".bcn{color:var(--accent);background:transparent;")),
+    C("59", "lens-skips-first-piece", "the statement reorder drops the first piece of every role",
+      lambda t: _edit(t, "site.js", "      urls.forEach(function (url) {", "      urls.slice(1).forEach(function (url) {"),
+      expect="statement rows differ"),
+    C("59", "lens-row-removed", "the statement omits a role's nonfeatured rows",
+      lambda t: _edit(t, BS, "                rows.append(stmt_row(p, featured=False))", "                pass  # falsification: omit role rows"),
+      expect="statement rows differ"),
     C("36", "beacon-ink-under-the-floor", "the beacons' numbers are set in the edge token, which is drawn for borders and never measured as text",
       lambda t: _edit(t, "site.css", ".bcn{color:var(--accent);", ".bcn{color:var(--edge);")),
 ]

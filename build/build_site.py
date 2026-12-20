@@ -564,12 +564,13 @@ def flagged_lift(p):
     CAPTIONS.append((num + " " + txt, p["url"]))
     return num, txt
 
-def stmt_row(p, lift=None):
+def stmt_row(p, lift=None, featured=True):
     sub = f'<span class="s">{esc(p["s"])}</span>' if p.get("s") else ""
-    out = (f'<tr class="item{" haslift" if lift else ""}" data-o="{p["surface"]}"><th scope="row"><a href="{p["url"]}">{esc(p["t"])}</a>{sub}</th>'
+    row_class = "item" if featured else "lens-item"
+    out = (f'<tr class="{row_class}{" haslift" if lift else ""}" data-o="{p["surface"]}" data-piece="{esc(p["slug"])}" data-featured="{str(featured).lower()}"{"" if featured else " hidden"}><th scope="row"><a href="{p["url"]}">{esc(p["t"])}</a>{sub}</th>'
            + stmt_cells(p["words"], p["figures"], p["tables"], piece_mins(p), of=p["slug"]) + "</tr>")
     if lift:
-        out += (f'\n<tr class="liftrow"><td colspan="4"><span class="lift"><b>{esc(lift[0])}</b> {esc(lift[1])}</span></td></tr>')
+        out += (f'\n<tr class="liftrow" data-piece="{esc(p["slug"])}"{"" if featured else " hidden"}><td colspan="4"><span class="lift">{esc(lift[1])}: <b>{esc(lift[0])}</b></span></td></tr>')
     return out
 
 def stmt_subrow(label, d, href, note=None, cls="sub", sub2=""):
@@ -999,7 +1000,7 @@ def practice_entry(ref):
 
 
 def resolve_practice(ref):
-    """A project without a separate figure leads with its recorded year."""
+    """Resolve the recorded practice line and any separately recorded proof."""
     if ref["from"] == "valuation-output":
         # Dotted paths use list indices, e.g. anchors.0.value_per_share.
         with open(os.path.join(ROOT, "content", "valuation-output.json"), encoding="utf-8") as f:
@@ -1027,9 +1028,7 @@ def resolve_practice(ref):
     entry = practice_entry(ref)
     pr = entry.get("proof") or {}
     year = entry.get("when", "")
-    value = pr.get("value") or year
-    if not value:
-        raise ValueError("missing proof value")
+    value = pr.get("value") or ""
     return dict(value=value, unit=pr.get("unit", ""),
                 when=pr.get("when", year) if pr.get("value") else "",
                 role=entry["title"], employer=entry.get("employer", ""), note=entry.get("note", ""),
@@ -1042,7 +1041,8 @@ def practice_callout(proof, cell=""):
     label = ", ".join(filter(None, (proof["role"], proof["employer"], proof.get("note"))))
     caption = f'<span>{esc(detail)}</span>' if detail else ""
     line = f'<p>{esc(proof["line"])}</p>' if proof["line"] else ""
-    return (f'<aside class="rproof"{attr}><p class="rproof-fig"><b>{esc(proof["value"])}</b>{caption}</p>'
+    figure = f'<p class="rproof-fig"><b>{esc(proof["value"])}</b>{caption}</p>' if proof["value"] else ""
+    return (f'<aside class="rproof"{attr}>{figure}'
             f'<div class="rproof-what"><p class="rproof-role">{esc(label)}</p>{line}</div></aside>')
 
 
@@ -2679,6 +2679,13 @@ def page_index():
     for p in feats:
         lift = flagged_lift(p) if p["slug"] == "flagged-in-hindsight" else None
         rows.append(stmt_row(p, lift))
+    featured_slugs = {p["slug"] for p in feats}
+    extra_slugs = set()
+    for role in LENSES:
+        for p in lens_pieces(role):
+            if p["slug"] not in featured_slugs and p["slug"] not in extra_slugs:
+                rows.append(stmt_row(p, featured=False))
+                extra_slugs.add(p["slug"])
     n_feat_ind = sum(1 for p in feats if p["surface"] == "independent")
     ind = ST["independent"]
     more = ind["n"] - n_feat_ind
@@ -2761,7 +2768,7 @@ def page_index():
     </div>
   </div>
   <section class="band statement" id="statement" aria-labelledby="stmt-h">
-    {sect_head(1, "Statement of work", f"{len(feats)} featured pieces, then every origin, then the whole. As a row reaches the reading line the sphere turns to face that document.", f'<a class="inlink" href="#notes">Notes 1 to 6 &#8595;</a>', "stmt-h")}
+    {sect_head(1, "Statement of work", f'<span class="stmt-default">{len(feats)} featured pieces, then every origin, then the whole.</span><span class="stmt-role" hidden>Your role’s pieces, then the remaining featured pieces, then every origin and the whole.</span> As a row reaches the reading line the sphere turns to face that document.', f'<a class="inlink" href="#notes">Notes 1 to 6 &#8595;</a>', "stmt-h")}
     <div class="pane">
       <table class="st">
         {stmt_head_cells()}
@@ -9970,6 +9977,82 @@ def check_site():
                     % (n52, filled52, open52, wg52, wo52 - wg52))
         if h52 != wh52:
             failr52("links %s to %s, not to %s" % (n52, h52, wh52))
+
+    # 59. Execute the actual lens handler against the rows written to the page.
+    # A small DOM supplies only the operations this handler uses; the expected
+    # orders come independently from the role declarations and featured list.
+    look("59", "index.html")
+    t59 = T["lens_statement"] = {"roles": 0, "rows": 0, "wrong": 0}
+    def fail59(message):
+        t59["wrong"] += 1
+        problems.append(_p("59", "index.html: " + message))
+    raw59 = open(os.path.join(OUT, "index.html"), encoding="utf-8").read()
+    stmt59 = re.search(r'<section[^>]*id="statement".*?<tbody>(.*?)</tbody>', raw59, re.S)
+    roles59 = re.search(r'<script[^>]*id="lens-roles"[^>]*>(.*?)</script>', raw59, re.S)
+    js59 = open(os.path.join(ROOT, "site.js"), encoding="utf-8").read()
+    handler59 = re.search(r'(/\* The lens\. .*?\n  \}\)\(\);)\s*/\* The hire brief', js59, re.S)
+    if not stmt59 or not roles59 or not handler59 or not shutil.which("node"):
+        fail59("cannot exercise the statement lens handler and its generated rows with node")
+    else:
+        rows59 = []
+        for tag59, body59 in re.findall(r'(<tr\b[^>]*>)(.*?)</tr>', stmt59.group(1), re.S):
+            attrs59 = dict(re.findall(r'([\w-]+)="([^"]*)"', tag59))
+            classes59 = attrs59.get("class", "").split()
+            if "item" in classes59 or "lens-item" in classes59 or "liftrow" in classes59:
+                link59 = re.search(r'<th[^>]*><a href="([^"]+)"', body59)
+                rows59.append({"kind": "liftrow" if "liftrow" in classes59 else "item",
+                               "piece": html.unescape(attrs59.get("data-piece", "")),
+                               "featured": attrs59.get("data-featured", ""),
+                               "hidden": bool(re.search(r'\shidden(?:\s|>)', tag59)),
+                               "href": html.unescape(link59.group(1)) if link59 else ""})
+        try:
+            data59 = {"rows": rows59, "roles": json.loads(roles59.group(1)),
+                      "ids": [r["id"] for r in LENSES], "handler": handler59.group(1)}
+            harness59 = r'''
+const input = JSON.parse(require('fs').readFileSync(0, 'utf8'));
+function run(value) {
+  const listeners = {}, boxListeners = {};
+  const radios = ['all'].concat(input.ids).map(v => ({value:v, checked:v === 'all'}));
+  const box = {querySelectorAll: () => radios, querySelector: () => radios.filter(r => r.checked).pop(),
+    addEventListener: (n, f) => boxListeners[n] = f};
+  const rows = input.rows.map(r => ({...r, classList: {toggle() {}}, getAttribute(n) {
+    return n === 'data-piece' ? this.piece : n === 'data-featured' ? this.featured : null;
+  }, querySelector() { return this.href ? {getAttribute: () => this.href} : null; }}));
+  const anchor = {}, children = rows.concat([anchor]);
+  const statement = {querySelectorAll(s) { return rows.filter(r => s.includes('tr.' + r.kind)); },
+    querySelector() { return anchor; }, insertBefore(row, before) {
+      children.splice(children.indexOf(row), 1); children.splice(children.indexOf(before), 0, row);
+    }};
+  const document = {getElementById(id) { return id === 'lens' ? box : id === 'lens-roles' ? {textContent: JSON.stringify(input.roles)} : null; },
+    querySelector(s) { return s === '#statement table.st tbody' ? statement : null; }, querySelectorAll() { return []; },
+    documentElement: {setAttribute() {}}, addEventListener(n, f) { (listeners[n] ||= []).push(f); },
+    dispatchEvent(e) { (listeners[e.type] || []).forEach(f => f(e)); }};
+  const location = new URL('https://example.test/?lens=' + encodeURIComponent(value));
+  const history = {replaceState(){}, state:null};
+  function CustomEvent(type, props) { this.type = type; this.detail = props.detail; }
+  eval(input.handler);
+  return children.filter(r => r.kind === 'item' && !r.hidden).map(r => r.piece);
+}
+console.log(JSON.stringify(Object.fromEntries(['all'].concat(input.ids).map(id => [id, run(id)]))));
+'''
+            run59 = subprocess.run([shutil.which("node"), "-e", harness59], input=json.dumps(data59),
+                                   capture_output=True, text=True, timeout=15)
+            if run59.returncode:
+                fail59("lens handler could not run: " + (run59.stderr.strip().splitlines()[-1:] or ["unknown error"])[0])
+            else:
+                got59 = json.loads(run59.stdout)
+                featured59 = [p["slug"] for p in featured_pieces()[:HOME_ROWS]]
+                if got59.get("all") != featured59:
+                    fail59("default statement rows differ from the featured order")
+                for role59 in LENSES:
+                    wanted59 = [p["slug"] for p in lens_pieces(role59)]
+                    expected59 = wanted59 + [s for s in featured59 if s not in wanted59]
+                    t59["roles"] += 1
+                    t59["rows"] += len(wanted59)
+                    if got59.get(role59["id"]) != expected59:
+                        fail59("%s statement rows differ from its listed pieces and featured remainder" % role59["id"])
+        except (ValueError, TypeError, subprocess.TimeoutExpired) as err59:
+            fail59("could not read or exercise the lens statement: %s" % err59)
 
     # 33. the editor. admin.html is hand-maintained and the build never
     # writes it. Held here: the file is byte-identical to the bytes this run
