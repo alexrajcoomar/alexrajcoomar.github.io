@@ -897,7 +897,7 @@ def build(ctx):
             "is rendered again from content/potter-ledger.json by the module that wrote the page, and the page must match; "
             "the two years of spending add to the reported total, and every source cited is listed and every source listed "
             "is cited.",
-            ["59"],
+            ["63"],
             f"{t.get('cards', 0)} worked cards and {t.get('sources', 0)} sources; {t.get('wrong', 0)} pages that differ from the "
             f"computation",
             ["potter-ledger.html", "controls.html"],
@@ -908,7 +908,7 @@ def build(ctx):
     checked("The Chip Ledger's figures are its inputs and their arithmetic. The quarter's lines add to its net income, the "
             "margin series ends on that quarter's own margin, the supplier rows add to the total the claim names, and every "
             "figure on the page is rendered again from content/chip-ledger.json by the module that wrote it.",
-            ["60"],
+            ["64"],
             f"{t.get('claims', 0)} statements tested, {t.get('held', 0)} confirmed, {t.get('part', 0)} in part, "
             f"{t.get('failed', 0)} not; {t.get('quarters', 0)} quarterly margins, {t.get('sources', 0)} sources; "
             f"{t.get('wrong', 0)} pages that differ from the computation",
@@ -920,7 +920,7 @@ def build(ctx):
     checked("The disappearing exception is what its synthetic file produces. The products and price lines are generated again "
             "from the seed in content/exception-case.json, the test is run four ways in exact fractions, and the page and the "
             "file it offers for download must both match; the module refuses a file in which rounding early hides nothing.",
-            ["61"],
+            ["65"],
             f"{t.get('products', 0)} synthetic products, {t.get('lines', 0)} price lines, {t.get('methods', 0)} methods; "
             f"{t.get('hidden', 0)} products hidden by rounding first; {t.get('wrong', 0)} pages or files that differ",
             ["disappearing-exception.html", "controls.html"],

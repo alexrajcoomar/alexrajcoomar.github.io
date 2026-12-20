@@ -9641,7 +9641,7 @@ def check_site():
                 else:
                     t56["offline"] += 1
 
-    # 59, 60 and 61. three pieces computed from their inputs. Every figure on
+    # 63, 64 and 65. three pieces computed from their inputs. Every figure on
     # potter-ledger.html, chip-ledger.html and disappearing-exception.html is
     # an input in the piece's content file or the arithmetic of those inputs:
     # the module that writes each page renders its region again here, and the
@@ -9650,34 +9650,34 @@ def check_site():
     # no longer adds to its total, a quarter that does not add to its net
     # income, a margin series that parts from the quarter it ends on, a file
     # in which early rounding hides nothing, or a source cited and not
-    # listed. Check 61 also holds the price lines the reader can download to
+    # listed. Check 65 also holds the price lines the reader can download to
     # the file the seed generates.
     import potter_ledger, chip_ledger, exception_case
-    t59 = T["potterledger"] = {"cards": 0, "sources": 0, "wrong": 0}
-    t60 = T["chipledger"] = {"claims": 0, "held": 0, "part": 0, "failed": 0, "quarters": 0, "sources": 0, "wrong": 0}
-    t61 = T["exceptioncase"] = {"products": 0, "lines": 0, "methods": 0, "hidden": 0, "wrong": 0}
-    for cid59, mod59 in (("59", potter_ledger), ("60", chip_ledger), ("61", exception_case)):
-        look(cid59, mod59.PAGE)
-        tally59 = {"59": t59, "60": t60, "61": t61}[cid59]
+    t63 = T["potterledger"] = {"cards": 0, "sources": 0, "wrong": 0}
+    t64 = T["chipledger"] = {"claims": 0, "held": 0, "part": 0, "failed": 0, "quarters": 0, "sources": 0, "wrong": 0}
+    t65 = T["exceptioncase"] = {"products": 0, "lines": 0, "methods": 0, "hidden": 0, "wrong": 0}
+    for cid63, mod63 in (("63", potter_ledger), ("64", chip_ledger), ("65", exception_case)):
+        look(cid63, mod63.PAGE)
+        tally63 = {"63": t63, "64": t64, "65": t65}[cid63]
         try:
-            f59 = mod59.facts()
-            if cid59 == "59":
-                t59["cards"], t59["sources"] = mod59.count(f59), len(f59["d"]["sources"])
-            elif cid59 == "60":
-                said59 = [c59[0] for c59 in mod59._claims(f59)]
-                t60["claims"], t60["held"] = len(said59), said59.count("ok")
-                t60["part"], t60["failed"] = said59.count("part"), said59.count("no")
-                t60["quarters"] = sum(len(s59) for s59 in f59["d"]["margins"].values())
-                t60["sources"] = len(f59["d"]["sources"])
+            f63 = mod63.facts()
+            if cid63 == "63":
+                t63["cards"], t63["sources"] = mod63.count(f63), len(f63["d"]["sources"])
+            elif cid63 == "64":
+                said63 = [c63[0] for c63 in mod63._claims(f63)]
+                t64["claims"], t64["held"] = len(said63), said63.count("ok")
+                t64["part"], t64["failed"] = said63.count("part"), said63.count("no")
+                t64["quarters"] = sum(len(s63) for s63 in f63["d"]["margins"].values())
+                t64["sources"] = len(f63["d"]["sources"])
             else:
-                t61["products"], t61["lines"] = len(f59["P"]), f59["lines"]
-                t61["methods"], t61["hidden"] = len(f59["res"]), len(f59["lost"])
-            why59 = mod59.stale()
-        except (SystemExit, KeyError, TypeError, ValueError, ZeroDivisionError) as e59:
-            why59 = "its content no longer computes: %s" % e59
-        if why59:
-            tally59["wrong"] += 1
-            problems.append(_p(cid59, mod59.PAGE + ": " + why59))
+                t65["products"], t65["lines"] = len(f63["P"]), f63["lines"]
+                t65["methods"], t65["hidden"] = len(f63["res"]), len(f63["lost"])
+            why63 = mod63.stale()
+        except (SystemExit, KeyError, TypeError, ValueError, ZeroDivisionError) as e63:
+            why63 = "its content no longer computes: %s" % e63
+        if why63:
+            tally63["wrong"] += 1
+            problems.append(_p(cid63, mod63.PAGE + ": " + why63))
 
     # 50. the Atlas draws only links the corpus records. The chords a reader
     # can see are read from the payload atlas.html carries (afacts.lk), and

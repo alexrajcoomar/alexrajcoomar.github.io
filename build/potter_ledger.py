@@ -9,7 +9,7 @@ years of spending add to the reported total, the support costs are fully
 passed on, the expansion lowers one measure and raises the other). A source
 cited and not listed, or listed and not cited, is refused too.
 
-Check 59 in build/build_site.py renders the region again and refuses the build
+Check 63 in build/build_site.py renders the region again and refuses the build
 when the page differs.
 
 Run:  python3 build/potter_ledger.py
@@ -313,7 +313,7 @@ def count(f=None):
 
 
 def region(d=None):
-    """The generated region of the page, exactly as check 59 expects it."""
+    """The generated region of the page, exactly as check 63 expects it."""
     f = facts(d)
     r = f["r"]
     S = cp.Sources(f["d"]["sources"], WHO)

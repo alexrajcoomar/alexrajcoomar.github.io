@@ -13,7 +13,7 @@ The module refuses a file that no longer shows what the page says: rounding
 early drops at least one product from each list and adds none (rounding keeps
 order, so it never can), and weighting changes which products are listed.
 
-Check 61 in build/build_site.py generates the file again and refuses the build
+Check 65 in build/build_site.py generates the file again and refuses the build
 when the page or the CSV differs.
 
 Run:  python3 build/exception_case.py
@@ -155,7 +155,7 @@ def _result(f, m):
 
 
 def region(d=None):
-    """The generated region of the page, exactly as check 61 expects it."""
+    """The generated region of the page, exactly as check 65 expects it."""
     f = facts(d)
     P, res, tot = f["P"], f["res"], f["tot"]
     n = len(P)

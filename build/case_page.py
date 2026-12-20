@@ -5,7 +5,7 @@ and disappearing-exception.html.
 Each piece has its own module, which computes every figure from its file in
 content/ and returns a region of markup. This module holds what they share:
 the stylesheet, the page around the region, the writer that replaces only the
-region, and the comparison checks 59, 60 and 61 ask for. The build writes its
+region, and the comparison checks 63, 64 and 65 ask for. The build writes its
 own blocks around the region, so the two can run in either order.
 """
 import html as H

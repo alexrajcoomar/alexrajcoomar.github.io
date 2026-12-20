@@ -10,7 +10,7 @@ lines do not add to its net income, a margin series that disagrees with the
 quarter, a claim whose verdict its own figures no longer support, and a
 source cited and not listed.
 
-Check 60 in build/build_site.py renders the region again and refuses the build
+Check 64 in build/build_site.py renders the region again and refuses the build
 when the page differs.
 
 Run:  python3 build/chip_ledger.py
@@ -234,7 +234,7 @@ def _cards(f):
 
 
 def region(d=None):
-    """The generated region of the page, exactly as check 60 expects it."""
+    """The generated region of the page, exactly as check 64 expects it."""
     f = facts(d)
     d, q = f["d"], f["q"]
     S = cp.Sources(d["sources"], WHO)
