@@ -1,8 +1,9 @@
 # Staging handoff: Phase 7 integration
 
 Branch: `grok/staging`.
+Defect-fix commit: `67fd56b`.
 Production base: `origin/main` at `793bcf4` (audit round 3, after PR 104).
-History on this branch was kept. `origin/main` was merged twice: first `e99f853`, then `793bcf4`. No reset.
+History on this branch was kept. `origin/main` was merged twice: first `e99f853` in `df8c594`, then `793bcf4` in `22cb9ca`. No reset.
 
 This file replaces the Phase 1 to 6 handoff. The Long Room review in `STAGING_REVIEW.md` is historical. `.github/workflows/build.yml` excludes both staging notes from the publish rsync.
 

@@ -1,6 +1,7 @@
 # Staging review: Phase 7
 
 Branch: `grok/staging`
+Defect-fix commit: `67fd56b`
 Baseline: `origin/main` at `793bcf4`
 Date: 20 December 2026
 
