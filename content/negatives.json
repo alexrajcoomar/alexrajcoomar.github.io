@@ -145,7 +145,7 @@
     ],
     "caught": true,
     "line": "check 40: afm291-ch1-theory-and-analytics.html: converted header metadata lacks the existing chrome-count exclusion",
-    "seconds": 71.0
+    "seconds": 71
    },
    {
     "id": "1-canonical-offsite",
@@ -336,7 +336,7 @@
     ],
     "caught": true,
     "line": "check 11a2: atlas.html: mark weights add to 521,761, the corpus line says 521,686",
-    "seconds": 74.0
+    "seconds": 74
    },
    {
     "id": "12-corpus-line-off",
@@ -350,7 +350,7 @@
     ],
     "caught": true,
     "line": "check 12: origin totals: words add to 521686, the corpus line says 521687",
-    "seconds": 76.0
+    "seconds": 76
    },
    {
     "id": "13-typed-numeral",
@@ -374,7 +374,7 @@
     ],
     "caught": true,
     "line": "check 14: content/pieces.json: heartbeat-budget calls itself the largest essay; the-trillion-dollar-vintage is, at 18,610 words",
-    "seconds": 76.0
+    "seconds": 76
    },
    {
     "id": "15-result-sentence-added",
@@ -422,7 +422,7 @@
     ],
     "caught": true,
     "line": "check 18: fonts/manifest.json: fonts/bricolagegrotesque-afm291-journal-entries.woff2 does not match its recorded sha256; run the rename",
-    "seconds": 70.0
+    "seconds": 70
    },
    {
     "id": "19-heading-skips",
@@ -446,7 +446,7 @@
     ],
     "caught": true,
     "line": "check 20: 404.html: has no skip link to #main",
-    "seconds": 77.0
+    "seconds": 77
    },
    {
     "id": "21-figure-unnamed",
@@ -554,7 +554,7 @@
     ],
     "caught": true,
     "line": "check 25: 404.html: spells color the American way",
-    "seconds": 73.0
+    "seconds": 73
    },
    {
     "id": "26-number-without-record",
@@ -652,7 +652,7 @@
     ],
     "caught": true,
     "line": "check 30: index.html: fs-wlc draws with --outside, which carries no declared meaning",
-    "seconds": 78.0
+    "seconds": 78
    },
    {
     "id": "31-numbers-not-restated",
@@ -751,7 +751,7 @@
     ],
     "caught": true,
     "line": "check 33: admin.html: script block 2 does not parse: SyntaxError: Unexpected identifier 'is'",
-    "seconds": 86.0
+    "seconds": 86
    },
    {
     "id": "33-worker-stores-the-editor",
@@ -823,7 +823,7 @@
     ],
     "caught": true,
     "line": "check 34: the brand inspected mark's thinnest stroke draws 0.619 device pixels at 24px, under the one pixel an edge needs there",
-    "seconds": 78.0
+    "seconds": 78
    },
    {
     "id": "35-glyph-element-invented",
@@ -932,7 +932,7 @@
     ],
     "caught": true,
     "line": "check 36: site.css: accent on paper under --lamp-cool in Obsidian (system) is 2.99:1, under the 4.5:1 a reader needs to read it",
-    "seconds": 77.0
+    "seconds": 77
    },
    {
     "id": "36-lamp-syntax-outside-the-parser",
@@ -1258,7 +1258,7 @@
     ],
     "caught": true,
     "line": "check 39: about.html: building prints 23928 words and its own pieces measure 22928",
-    "seconds": 71.0
+    "seconds": 71
    },
    {
     "id": "43-return-bar-without-resume",
@@ -1294,7 +1294,7 @@
     ],
     "caught": true,
     "line": "check 42: about.html: tab 1 says 'What this portfolio demonstrates', and the head it lands on says 'The short version'",
-    "seconds": 70.0
+    "seconds": 70
    },
    {
     "id": "42-thumb-tab-lands-nowhere",
@@ -1727,7 +1727,7 @@
     ],
     "caught": true,
     "line": "check 58: would-you-sign.html: figure placement",
-    "seconds": 78.0
+    "seconds": 78
    },
    {
     "id": "58-tieout-desc-dropped",
@@ -1793,7 +1793,7 @@
     ],
     "caught": true,
     "line": "check 51: canadian-dcf-cca.html: Close label should read $183.51",
-    "seconds": 78.0
+    "seconds": 78
    },
    {
     "id": "51-plate-growth-bar-stretched",
@@ -1853,7 +1853,7 @@
     ],
     "caught": true,
     "line": "check 56: econ102-exam-trainer.html: the spoken drill names 11 sources for 12 prompt rows, and each row needs its own",
-    "seconds": 86.0
+    "seconds": 86
    },
    {
     "id": "56-econ-drill-source-wrong-module",
@@ -2131,7 +2131,7 @@
     ],
     "caught": true,
     "line": "check 52: library.html: the profile draws afm241-cheat-sheet at 0.21 of the full height, and its words put it at 0.43",
-    "seconds": 72.0
+    "seconds": 72
    },
    {
     "id": "52-register-result-flipped",
@@ -2203,7 +2203,7 @@
     ],
     "caught": true,
     "line": "check 36: site.css: .bcn sets the beacon's ground to transparent, which is not a surface this check measures",
-    "seconds": 68.0
+    "seconds": 68
    },
    {
     "id": "36-beacon-ink-under-the-floor",
@@ -2223,7 +2223,7 @@
   "meta": {
    "tool": "build/audit.js --falsify",
    "date": "2026-12-20",
-   "commit": "164e6ed",
+   "commit": "109afc1",
    "code": "548be498e204"
   },
   "cases": [
@@ -2315,7 +2315,7 @@
        "aimed": 7,
        "faced": 7,
        "framesSettle": 2058,
-       "framesAfter": 2940,
+       "framesAfter": 2944,
        "framesAtTop": 780
       },
       "phone": {
@@ -2323,7 +2323,7 @@
        "aimed": 7,
        "faced": 7,
        "framesSettle": 3612,
-       "framesAfter": 5174,
+       "framesAfter": 5160,
        "framesAtTop": 1080
       }
      }
@@ -2565,7 +2565,7 @@
      "inspect": {
       "layers": 2,
       "rest": 0,
-      "hover": 0.666594,
+      "hover": 0.666551,
       "focus": 1,
       "ms": 900,
       "moved": 0,
