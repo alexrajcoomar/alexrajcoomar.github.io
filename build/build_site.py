@@ -564,12 +564,13 @@ def flagged_lift(p):
     CAPTIONS.append((num + " " + txt, p["url"]))
     return num, txt
 
-def stmt_row(p, lift=None):
+def stmt_row(p, lift=None, featured=True):
     sub = f'<span class="s">{esc(p["s"])}</span>' if p.get("s") else ""
-    out = (f'<tr class="item{" haslift" if lift else ""}" data-o="{p["surface"]}"><th scope="row"><a href="{p["url"]}">{esc(p["t"])}</a>{sub}</th>'
+    row_class = "item" if featured else "lens-item"
+    out = (f'<tr class="{row_class}{" haslift" if lift else ""}" data-o="{p["surface"]}" data-piece="{esc(p["slug"])}" data-featured="{str(featured).lower()}"{"" if featured else " hidden"}><th scope="row"><a href="{p["url"]}">{esc(p["t"])}</a>{sub}</th>'
            + stmt_cells(p["words"], p["figures"], p["tables"], piece_mins(p), of=p["slug"]) + "</tr>")
     if lift:
-        out += (f'\n<tr class="liftrow"><td colspan="4"><span class="lift"><b>{esc(lift[0])}</b> {esc(lift[1])}</span></td></tr>')
+        out += (f'\n<tr class="liftrow" data-piece="{esc(p["slug"])}"{"" if featured else " hidden"}><td colspan="4"><span class="lift">{esc(lift[1])}: <b>{esc(lift[0])}</b></span></td></tr>')
     return out
 
 def stmt_subrow(label, d, href, note=None, cls="sub", sub2=""):
@@ -999,7 +1000,7 @@ def practice_entry(ref):
 
 
 def resolve_practice(ref):
-    """A project without a separate figure leads with its recorded year."""
+    """Resolve the recorded practice line and any separately recorded proof."""
     if ref["from"] == "valuation-output":
         # Dotted paths use list indices, e.g. anchors.0.value_per_share.
         with open(os.path.join(ROOT, "content", "valuation-output.json"), encoding="utf-8") as f:
@@ -1027,9 +1028,7 @@ def resolve_practice(ref):
     entry = practice_entry(ref)
     pr = entry.get("proof") or {}
     year = entry.get("when", "")
-    value = pr.get("value") or year
-    if not value:
-        raise ValueError("missing proof value")
+    value = pr.get("value") or ""
     return dict(value=value, unit=pr.get("unit", ""),
                 when=pr.get("when", year) if pr.get("value") else "",
                 role=entry["title"], employer=entry.get("employer", ""), note=entry.get("note", ""),
@@ -1042,7 +1041,8 @@ def practice_callout(proof, cell=""):
     label = ", ".join(filter(None, (proof["role"], proof["employer"], proof.get("note"))))
     caption = f'<span>{esc(detail)}</span>' if detail else ""
     line = f'<p>{esc(proof["line"])}</p>' if proof["line"] else ""
-    return (f'<aside class="rproof"{attr}><p class="rproof-fig"><b>{esc(proof["value"])}</b>{caption}</p>'
+    figure = f'<p class="rproof-fig"><b>{esc(proof["value"])}</b>{caption}</p>' if proof["value"] else ""
+    return (f'<aside class="rproof"{attr}>{figure}'
             f'<div class="rproof-what"><p class="rproof-role">{esc(label)}</p>{line}</div></aside>')
 
 
@@ -1100,21 +1100,26 @@ def resume_download():
 
 
 def resume_links(e):
-    """Keep the four longest by default. For each role, promote its own
-    evidence in declaration order, including pieces below the cutoff."""
-    items = sorted(e["items"], key=lambda p: -p["words"])
+    """Show the declared Canadian evidence first, and otherwise the four
+    longest. Each role promotes its own pieces in declaration order."""
+    items = (e["items"] if e["id"] == "canadian" else
+             sorted(e["items"], key=lambda p: -p["words"]))
 
-    def links(order):
-        return ", ".join('<a href="%s">%s</a>' % (esc(p["url"]), esc(p["t"])) for p in order[:4])
+    def links(order, role=None):
+        def href(piece):
+            if role and piece["slug"] in role["pieces"]:
+                return piece["url"] + "?" + urllib.parse.urlencode({"lens": role["id"]})
+            return piece["url"]
+        return ", ".join('<a href="%s">%s</a>' % (esc(href(p)), esc(p["t"])) for p in order[:4])
 
     default = links(items)
     variants = []
     for role in LENSES:
         rank = {slug: i for i, slug in enumerate(role["pieces"])}
-        variant = links(sorted(items, key=lambda p: rank.get(p["slug"], len(rank))))
+        variant = links(sorted(items, key=lambda p: rank.get(p["slug"], len(rank))), role)
         if variant != default:
             variants.append(f'<template data-role="{esc(role["id"])}">{variant}</template>')
-    return '<span class="resume-links">' + default + "".join(variants) + '</span>'
+    return '<span class="resume-links" data-capability="%s">' % esc(e["id"]) + default + "".join(variants) + '</span>'
 
 
 def resume_pdf_source():
@@ -2679,6 +2684,13 @@ def page_index():
     for p in feats:
         lift = flagged_lift(p) if p["slug"] == "flagged-in-hindsight" else None
         rows.append(stmt_row(p, lift))
+    featured_slugs = {p["slug"] for p in feats}
+    extra_slugs = set()
+    for role in LENSES:
+        for p in lens_pieces(role):
+            if p["slug"] not in featured_slugs and p["slug"] not in extra_slugs:
+                rows.append(stmt_row(p, featured=False))
+                extra_slugs.add(p["slug"])
     n_feat_ind = sum(1 for p in feats if p["surface"] == "independent")
     ind = ST["independent"]
     more = ind["n"] - n_feat_ind
@@ -2761,7 +2773,7 @@ def page_index():
     </div>
   </div>
   <section class="band statement" id="statement" aria-labelledby="stmt-h">
-    {sect_head(1, "Statement of work", f"{len(feats)} featured pieces, then every origin, then the whole. As a row reaches the reading line the sphere turns to face that document.", f'<a class="inlink" href="#notes">Notes 1 to 6 &#8595;</a>', "stmt-h")}
+    {sect_head(1, "Statement of work", f'<span class="stmt-default">{len(feats)} featured pieces, then every origin, then the whole.</span><span class="stmt-role" hidden>Your role’s pieces, then the remaining featured pieces, then every origin and the whole.</span> As a row reaches the reading line the sphere turns to face that document.', f'<a class="inlink" href="#notes">Notes 1 to 6 &#8595;</a>', "stmt-h")}
     <div class="pane">
       <table class="st">
         {stmt_head_cells()}
@@ -4601,24 +4613,85 @@ HIRE_STYLE = """
 
 
 def hire_end(p):
-    if not p or (p["surface"] != "independent" and p["k"] != "Tool"):
+    if not p:
+        return ""
+    eligible = p["surface"] == "independent" or p["k"] == "Tool"
+    role = next((r for r in LENSES if p["slug"] in r.get("pieces", [])), None)
+    # A lens leaves the remaining featured rows at the end of the statement.
+    routed = role is not None or p in featured_pieces()[:HOME_ROWS]
+    if not eligible and not routed:
         return ""
     degree = next((e["credential"] for e in RESUME_D.get("education", []) if e.get("credential")), "")
     intro = esc(SHORT) + (", " + esc(degree) if degree else "") + "."
     if COOP_TERM:
         intro += f" Available for co-op {esc(COOP_TERM)}."
-    role = next((r for r in LENSES if p["slug"] in r.get("pieces", [])), None)
-    more = f'<a href="/?lens={esc(role["id"])}">More {esc(role["label"])} work</a>' if role else ""
+    more = f'<a class="hire-more" href="/?lens={esc(role["id"])}">More {esc(role["label"])} work</a>' if role else ""
     source = ""
     if (p.get("built_from") or "").strip():
         source_id = ' id="__rb-from"' if p["k"] == "Tool" else ""
         source = f'<div class="hire-source"{source_id}>{from_line(p)}</div>'
-    return f"""{HIRE_STYLE}<nav id="__rb-hire" aria-label="Contact {esc(SHORT)}">
+    attrs = extra = ""
+    if routed:
+        # Some pieces run entirely without site.js or site.css. Keep the
+        # enhancement in the build-owned block and the original links intact.
+        roles = esc(json.dumps({r["id"]: r["label"] for r in LENSES}, ensure_ascii=True))
+        hidden = " hidden" if not eligible else ""
+        attrs = f' data-hire-roles="{roles}"{hidden}'
+        extra = r"""<style>
+#__rb-hire[hidden]{display:none}
+.hire-back-standalone{display:block;padding:.6rem clamp(1rem,4vw,2rem);background:#faf9f6;color:#14509b;font:500 13px/1.35 system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hire-back-standalone{background:#0d0e11;color:#8fb6ee}}
+:root[data-theme="dark"] .hire-back-standalone{background:#0d0e11;color:#8fb6ee}
+</style><script>
+document.addEventListener('DOMContentLoaded', function () {
+  var nav = document.getElementById('__rb-hire');
+  var roles;
+  try { roles = JSON.parse(nav.dataset.hireRoles); } catch (e) { return; }
+  // A piece may replace its address during startup (Predictive History
+  // keeps only the fragment). The navigation entry retains the arrival URL.
+  var search = location.search;
+  if (!search && window.performance && performance.getEntriesByType) {
+    var entry = performance.getEntriesByType('navigation')[0];
+    if (entry) search = new URL(entry.name).search;
+  }
+  var role = new URLSearchParams(search).get('lens');
+  if (!role || !Object.prototype.hasOwnProperty.call(roles, role)) return;
+  var label = roles[role];
+  var target = '/?lens=' + encodeURIComponent(role);
+  document.querySelectorAll('a[href*="resume.html"]').forEach(function (link) {
+    var url = new URL(link.getAttribute('href'), location.href);
+    if (url.origin === location.origin && /(^|\/)resume\.html$/.test(url.pathname)) {
+      url.searchParams.set('lens', role);
+      link.setAttribute('href', 'resume.html' + url.search + url.hash);
+    }
+  });
+  var more = nav.querySelector('.hire-more');
+  if (!more) {
+    more = document.createElement('a');
+    more.className = 'hire-more';
+    nav.querySelector('.hire-links').appendChild(more);
+  }
+  more.href = target;
+  more.textContent = 'More ' + label + ' work';
+  nav.hidden = false;
+  var back = document.createElement('a');
+  back.className = 'hire-back';
+  back.href = target;
+  back.textContent = 'Back to ' + label;
+  var right = document.querySelector('#__rb .__rb-right');
+  if (right) right.insertBefore(back, right.firstChild);
+  else {
+    back.classList.add('hire-back-standalone');
+    document.body.insertBefore(back, document.body.firstChild);
+  }
+});
+</script>"""
+    return f"""{HIRE_STYLE}<nav id="__rb-hire" aria-label="Contact {esc(SHORT)}"{attrs}>
   <div>{intro}
     <div class="hire-links"><a href="resume.html">Resume</a>{hire_email()}{more}</div>
     {source}
   </div>
-</nav>"""
+</nav>{extra}"""
 
 
 def inject_hire(text, p):
@@ -9305,6 +9378,24 @@ def check_site():
         t58["wrong"] += 1
         problems.append(_p("58", "%s: %s" % (sign_case.PAGE, e58)))
 
+    # The standalone review owns its figures and the browser evaluator.
+    # Check the published page here, before any source can overwrite evidence.
+    import t1_review
+    for cid, key, verify in (("60", "t1figures", t1_review.check_figures),
+                             ("61", "t1cases", t1_review.check_cases)):
+        look(cid, t1_review.PAGE)
+        tally = T[key] = {"flags": 0, "sources": 0, "cases": 0, "wrong": 0}
+        try:
+            review = t1_review.load()
+            flags = t1_review.active(review)
+            tally.update(flags=len(flags), cases=len(review["cases"]),
+                         sources=len({s["url"] for flag in flags for s in flag["sources"]}))
+            verify(review)
+        except (OSError, ValueError, KeyError, IndexError, TypeError, StopIteration,
+                subprocess.SubprocessError) as exc:
+            tally["wrong"] = 1
+            problems.append(_p(cid, f"{t1_review.PAGE}: {exc}"))
+
     # 48. the link preview says what the site records. The site card is a
     # picture, so its words are held through the record build/cards.js wrote
     # when it drew them: they must be the four lines preview_says() derives
@@ -9640,6 +9731,44 @@ def check_site():
                     _bad56(f56, "the worker the build writes does not keep %s offline" % k56)
                 else:
                     t56["offline"] += 1
+
+    # 63, 64 and 65. three pieces computed from their inputs. Every figure on
+    # potter-ledger.html, chip-ledger.html and disappearing-exception.html is
+    # an input in the piece's content file or the arithmetic of those inputs:
+    # the module that writes each page renders its region again here, and the
+    # page must be that region byte for byte. The modules refuse, by name,
+    # inputs under which the page would say something untrue: spending that
+    # no longer adds to its total, a quarter that does not add to its net
+    # income, a margin series that parts from the quarter it ends on, a file
+    # in which early rounding hides nothing, or a source cited and not
+    # listed. Check 65 also holds the price lines the reader can download to
+    # the file the seed generates.
+    import potter_ledger, chip_ledger, exception_case
+    t63 = T["potterledger"] = {"cards": 0, "sources": 0, "wrong": 0}
+    t64 = T["chipledger"] = {"claims": 0, "held": 0, "part": 0, "failed": 0, "quarters": 0, "sources": 0, "wrong": 0}
+    t65 = T["exceptioncase"] = {"products": 0, "lines": 0, "methods": 0, "hidden": 0, "wrong": 0}
+    for cid63, mod63 in (("63", potter_ledger), ("64", chip_ledger), ("65", exception_case)):
+        look(cid63, mod63.PAGE)
+        tally63 = {"63": t63, "64": t64, "65": t65}[cid63]
+        try:
+            f63 = mod63.facts()
+            if cid63 == "63":
+                t63["cards"], t63["sources"] = mod63.count(f63), len(f63["d"]["sources"])
+            elif cid63 == "64":
+                said63 = [c63[0] for c63 in mod63._claims(f63)]
+                t64["claims"], t64["held"] = len(said63), said63.count("ok")
+                t64["part"], t64["failed"] = said63.count("part"), said63.count("no")
+                t64["quarters"] = sum(len(s63) for s63 in f63["d"]["margins"].values())
+                t64["sources"] = len(f63["d"]["sources"])
+            else:
+                t65["products"], t65["lines"] = len(f63["P"]), f63["lines"]
+                t65["methods"], t65["hidden"] = len(f63["res"]), len(f63["lost"])
+            why63 = mod63.stale()
+        except (SystemExit, KeyError, TypeError, ValueError, ZeroDivisionError) as e63:
+            why63 = "its content no longer computes: %s" % e63
+        if why63:
+            tally63["wrong"] += 1
+            problems.append(_p(cid63, mod63.PAGE + ": " + why63))
 
     # 50. the Atlas draws only links the corpus records. The chords a reader
     # can see are read from the payload atlas.html carries (afacts.lk), and
@@ -9981,6 +10110,164 @@ def check_site():
                     % (n52, filled52, open52, wg52, wo52 - wg52))
         if h52 != wh52:
             failr52("links %s to %s, not to %s" % (n52, h52, wh52))
+
+    # 62. Read the role sources and links the browser actually receives.
+    t62 = T["carried_roles"] = {"pages": 0, "links": 0, "sources": 0, "wrong": 0}
+    declared62 = {r["id"]: r["label"] for r in LENSES}
+    expected62 = {r["id"]: [p["url"] for p in lens_pieces(r)] for r in LENSES}
+    routed62 = {url for urls in expected62.values() for url in urls}
+    routed62.update(p["url"] for p in featured_pieces()[:HOME_ROWS])
+
+    def fail62(page, message):
+        t62["wrong"] += 1
+        problems.append(_p("62", page + ": " + message))
+
+    class RoleReader62(HTMLParser):
+        def __init__(self, page):
+            super().__init__(convert_charrefs=True)
+            self.page, self.resume, self.canadian, self.template = page, False, False, 0
+            self.first = None
+            self.hire_data = False
+
+        def handle_starttag(self, tag, attrs):
+            a = dict(attrs)
+            if tag == "nav" and a.get("id") == "__rb-hire" and "data-hire-roles" in a:
+                self.hire_data = True
+                t62["sources"] += 1
+                try:
+                    roles = json.loads(a["data-hire-roles"])
+                except (ValueError, TypeError):
+                    roles = None
+                if roles != declared62:
+                    fail62(self.page, "hiring role data differs from declared roles")
+            radio = tag == "input" and a.get("name") == "lens"
+            if radio or "data-lens" in a:
+                role = a.get("value" if radio else "data-lens")
+                t62["sources"] += 1
+                if role != "all" and role not in declared62:
+                    fail62(self.page, "role selector names undeclared role %r" % role)
+            if tag == "span" and "resume-links" in a.get("class", "").split():
+                self.resume = True
+                self.canadian = a.get("data-capability") == "canadian"
+            if self.resume and tag == "template":
+                self.template += 1
+                t62["sources"] += 1
+                if a.get("data-role") not in declared62:
+                    fail62(self.page, "resume template names an undeclared role")
+            if tag == "a":
+                href = a.get("href") or ""
+                if self.canadian and not self.template and self.first is None:
+                    self.first = href
+                query = urllib.parse.urlsplit(href).query
+                carried = urllib.parse.parse_qs(query, keep_blank_values=True).get("lens", [])
+                if "hire-more" in a.get("class", "").split() and len(carried) != 1:
+                    fail62(self.page, "hiring role link must carry one role")
+                for role in carried:
+                    t62["links"] += 1
+                    if role not in declared62:
+                        fail62(self.page, "role link names undeclared role %r" % role)
+
+        def handle_endtag(self, tag):
+            if self.resume and tag == "template" and self.template:
+                self.template -= 1
+            elif self.resume and tag == "span":
+                self.resume = self.canadian = False
+
+    for page62 in html_files:
+        look("62", page62)
+        t62["pages"] += 1
+        raw62 = open(os.path.join(OUT, page62), encoding="utf-8", errors="ignore").read()
+        reader62 = RoleReader62(page62)
+        reader62.feed(raw62)
+        if page62 in routed62 and not reader62.hire_data:
+            fail62(page62, "hiring role data is missing")
+        if page62 == "resume.html" and reader62.first not in expected62.get("tax", []):
+            fail62(page62, "first Canadian evidence is not a Tax role piece")
+        if page62 == "index.html":
+            data62 = re.search(r'<script[^>]*id="lens-roles"[^>]*>(.*?)</script>', raw62, re.S)
+            try:
+                roles62 = json.loads(data62.group(1)) if data62 else None
+            except ValueError:
+                roles62 = None
+            t62["sources"] += 1
+            if roles62 != expected62:
+                fail62(page62, "lens role data differs from declared roles and pieces")
+
+    # 59. Execute the actual lens handler against the rows written to the page.
+    # A small DOM supplies only the operations this handler uses; the expected
+    # orders come independently from the role declarations and featured list.
+    look("59", "index.html")
+    t59 = T["lens_statement"] = {"roles": 0, "rows": 0, "wrong": 0}
+    def fail59(message):
+        t59["wrong"] += 1
+        problems.append(_p("59", "index.html: " + message))
+    raw59 = open(os.path.join(OUT, "index.html"), encoding="utf-8").read()
+    stmt59 = re.search(r'<section[^>]*id="statement".*?<tbody>(.*?)</tbody>', raw59, re.S)
+    roles59 = re.search(r'<script[^>]*id="lens-roles"[^>]*>(.*?)</script>', raw59, re.S)
+    js59 = open(os.path.join(ROOT, "site.js"), encoding="utf-8").read()
+    handler59 = re.search(r'(/\* The lens\. .*?\n  \}\)\(\);)\s*/\* The hire brief', js59, re.S)
+    if not stmt59 or not roles59 or not handler59 or not shutil.which("node"):
+        fail59("cannot exercise the statement lens handler and its generated rows with node")
+    else:
+        rows59 = []
+        for tag59, body59 in re.findall(r'(<tr\b[^>]*>)(.*?)</tr>', stmt59.group(1), re.S):
+            attrs59 = dict(re.findall(r'([\w-]+)="([^"]*)"', tag59))
+            classes59 = attrs59.get("class", "").split()
+            if "item" in classes59 or "lens-item" in classes59 or "liftrow" in classes59:
+                link59 = re.search(r'<th[^>]*><a href="([^"]+)"', body59)
+                rows59.append({"kind": "liftrow" if "liftrow" in classes59 else "item",
+                               "piece": html.unescape(attrs59.get("data-piece", "")),
+                               "featured": attrs59.get("data-featured", ""),
+                               "hidden": bool(re.search(r'\shidden(?:\s|>)', tag59)),
+                               "href": html.unescape(link59.group(1)) if link59 else ""})
+        try:
+            data59 = {"rows": rows59, "roles": json.loads(roles59.group(1)),
+                      "ids": [r["id"] for r in LENSES], "handler": handler59.group(1)}
+            harness59 = r'''
+const input = JSON.parse(require('fs').readFileSync(0, 'utf8'));
+function run(value) {
+  const listeners = {}, boxListeners = {};
+  const radios = ['all'].concat(input.ids).map(v => ({value:v, checked:v === 'all'}));
+  const box = {querySelectorAll: () => radios, querySelector: () => radios.filter(r => r.checked).pop(),
+    addEventListener: (n, f) => boxListeners[n] = f};
+  const rows = input.rows.map(r => ({...r, classList: {toggle() {}}, getAttribute(n) {
+    return n === 'data-piece' ? this.piece : n === 'data-featured' ? this.featured : null;
+  }, querySelector() { return this.href ? {getAttribute: () => this.href} : null; }}));
+  const anchor = {}, children = rows.concat([anchor]);
+  const statement = {querySelectorAll(s) { return rows.filter(r => s.includes('tr.' + r.kind)); },
+    querySelector() { return anchor; }, insertBefore(row, before) {
+      children.splice(children.indexOf(row), 1); children.splice(children.indexOf(before), 0, row);
+    }};
+  const document = {getElementById(id) { return id === 'lens' ? box : id === 'lens-roles' ? {textContent: JSON.stringify(input.roles)} : null; },
+    querySelector(s) { return s === '#statement table.st tbody' ? statement : null; }, querySelectorAll() { return []; },
+    documentElement: {setAttribute() {}}, addEventListener(n, f) { (listeners[n] ||= []).push(f); },
+    dispatchEvent(e) { (listeners[e.type] || []).forEach(f => f(e)); }};
+  const location = new URL('https://example.test/?lens=' + encodeURIComponent(value));
+  const history = {replaceState(){}, state:null};
+  function CustomEvent(type, props) { this.type = type; this.detail = props.detail; }
+  eval(input.handler);
+  return children.filter(r => r.kind === 'item' && !r.hidden).map(r => r.piece);
+}
+console.log(JSON.stringify(Object.fromEntries(['all'].concat(input.ids).map(id => [id, run(id)]))));
+'''
+            run59 = subprocess.run([shutil.which("node"), "-e", harness59], input=json.dumps(data59),
+                                   capture_output=True, text=True, timeout=15)
+            if run59.returncode:
+                fail59("lens handler could not run: " + (run59.stderr.strip().splitlines()[-1:] or ["unknown error"])[0])
+            else:
+                got59 = json.loads(run59.stdout)
+                featured59 = [p["slug"] for p in featured_pieces()[:HOME_ROWS]]
+                if got59.get("all") != featured59:
+                    fail59("default statement rows differ from the featured order")
+                for role59 in LENSES:
+                    wanted59 = [p["slug"] for p in lens_pieces(role59)]
+                    expected59 = wanted59 + [s for s in featured59 if s not in wanted59]
+                    t59["roles"] += 1
+                    t59["rows"] += len(wanted59)
+                    if got59.get(role59["id"]) != expected59:
+                        fail59("%s statement rows differ from its listed pieces and featured remainder" % role59["id"])
+        except (ValueError, TypeError, subprocess.TimeoutExpired) as err59:
+            fail59("could not read or exercise the lens statement: %s" % err59)
 
     # 33. the editor. admin.html is hand-maintained and the build never
     # writes it. Held here: the file is byte-identical to the bytes this run
