@@ -223,10 +223,11 @@ def fig_contrib(v):
 
 
 # ========================================================= the specifications ==
-def fig_specs(t, p):
-    base = indices(t, p)
-    forms = [
-        ("Cash-flow accruals", "the form used on this page", base),
+def readings(t, p):
+    """Sino-Forest FY2010 under each form of the model the reproductions
+    describe: (name, note, indices). The first is the form the page uses."""
+    return [
+        ("Cash-flow accruals", "the form used on this page", indices(t, p)),
         ("Working-capital accruals", "timber depletion left out",
          indices(t, p, tata=wc_accruals(t, p, t["dep"]))),
         ("Working-capital accruals", "timber depletion counted with it",
@@ -234,6 +235,11 @@ def fig_specs(t, p):
         ("Timber as a hard asset", "in asset quality, beside property",
          indices(t, p, sec=False, timber=True)),
     ]
+
+
+def fig_specs(t, p):
+    forms = readings(t, p)
+    base = forms[0][2]
     words = {0: "none", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
     ms = [f[2]["M"] for f in forms]
     lo = round((min(ms + list(CUTS)) - 0.3) * 5) / 5.0

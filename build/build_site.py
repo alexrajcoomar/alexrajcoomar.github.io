@@ -87,6 +87,18 @@ FONT_BYTES = os.path.getsize(os.path.join(ROOT, "InterVariable-sub.woff2"))
 FONT_CODEPOINTS = len([c for c in open(
     os.path.join(HERE, "font-subset-cmap.txt"), encoding="utf-8"
 ).read().strip().split(",") if c != ""])
+# The chrome faces site.css sets the shell in, as build/chrome_fonts.py cut
+# them: file, codepoints and glyphs from fonts/manifest.json (held to each
+# file's sha256 by check 18), bytes from the file itself.
+try:
+    _FONT_MAN = json.load(open(os.path.join(ROOT, "fonts", "manifest.json"), encoding="utf-8"))
+except (OSError, ValueError):
+    _FONT_MAN = {}
+CHROME_FACES = [dict(rec, file=f, size=os.path.getsize(os.path.join(ROOT, f)))
+                for f, rec in sorted((_FONT_MAN.get("files") or {}).items())
+                if rec.get("piece") == "chrome" and os.path.exists(os.path.join(ROOT, f))]
+CHROME_SERIF = next((c["file"] for c in CHROME_FACES
+                     if c["family_dir"] == "sourceserif4" and not c["italic"]), "")
 
 # The definitions behind the counted numbers, stated once. The colophon
 # prints them as a list, and every counted number on a generated page carries
@@ -372,6 +384,7 @@ def head(title, desc, page, extra="", cls=""):
 <link rel="manifest" href="site.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="InterVariable-sub.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{CHROME_SERIF}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{asset("site.css")}">
 <link rel="stylesheet" href="{asset("figures.css")}">
 <link rel="icon" href="{FAVICON}">
@@ -2726,41 +2739,68 @@ def sign_case_details():
 
 
 def dollarama_bridge_details():
-    """Recorded valuation bridge corners and order-dependent growth shares."""
-    b = _read_json("content/valuation-output.json")["bridge"]
+    """Recorded valuation bridge: its anchors, the four corners, each lever
+    measured in both orders, and the adjustment for the published share."""
+    vo = _read_json("content/valuation-output.json")
+    b = vo["bridge"]
     g_lo = float(b["growth_share_first"]["growth_share"])
     g_hi = float(b["terminal_growth_first"]["growth_share"])
+    # a corner's key is g<growth-capex share>_tg<terminal growth>, both per cent
+    corners = {}
+    for k, v in b["corners"].items():
+        m = re.fullmatch(r"g(\d+)_tg(\d+)", k)
+        corners[(int(m.group(1)), int(m.group(2)))] = float(v)
     return {
         "from_val": float(b["from_value"]),
         "to_val": float(b["to_value"]),
         "gap": float(b["gap"]),
         "g_lo": g_lo,
         "g_hi": g_hi,
+        "t_lo": float(b["terminal_growth_first"]["terminal_growth"]),
+        "t_hi": float(b["growth_share_first"]["terminal_growth"]),
         "interaction": round(g_hi - g_lo, 2),
         "avg": float(b["growth_share_average"]),
+        "adj": float(b["adjustment"]),
+        "published": round(float(vo["expansion_growth_capex_share"]), 2),
+        "corners": corners,
+        "shares": sorted({s for s, _t in corners}),
+        "tgs": sorted({t for _s, t in corners}),
     }
 
 
-def lens_finding_numbers():
-    """Every numeral a lens finding may print, computed from the records."""
-    sf = sino_forest_inputs()
-    sc = sign_case_details()
-    db = dollarama_bridge_details()
-    return [
-        sf["m_cont"], round(sf["m_cont"], 2), abs(sf["m_cont"]), abs(round(sf["m_cont"], 2)),
-        sf["m_net"], round(sf["m_net"], 2), abs(sf["m_net"]), abs(round(sf["m_net"], 2)),
-        round(sf["tata_cont"], 6), abs(round(sf["tata_cont"], 6)),
-        round(sf["tata_net"], 6), abs(round(sf["tata_net"], 6)),
-        round(sf["delta_m"], 6), sf["cont"], sf["net"], sf["cfo"], sf["ta"], sf["delta_ni"],
-        4.679, 2010, -1.78, -2.22, -1.95, 1.78, 2.22, 1.95, 6, 2, 0.001771, 0.011164,
-        sc["total"], sc["l12100_env"], sc["l12100_key"], sc["l13000_env"], sc["l13000_key"],
-        12100, 13000, 1, 4, 5,
-        db["from_val"], db["to_val"], db["gap"], db["g_lo"], db["g_hi"], db["interaction"], db["avg"],
-        3,
-        # Disappearing Exception (synthetic 391-line ledger) & Crucible BoC cutoff
-        391, 8, 100.28, 89.49, 12, 2512.20, 11, 2492.74,
-        26, 2023, 0.5,
-    ]
+def sign_case_slips():
+    """The slips the keyed return repeats and the slips it leaves out, as
+    (form, line, cents), from content/sign-case.json."""
+    from collections import Counter
+    sc = _read_json("content/sign-case.json")
+    env = Counter((r["form"], r["line"], int(r["cents"])) for r in sc["envelope"])
+    key = Counter((r["form"], r["line"], int(r["cents"])) for r in sc["keyed"])
+    return sorted((key - env).elements()), sorted((env - key).elements())
+
+
+def crucible_backtest():
+    """Run 0 of the Crucible as its page files it: the question, the evidence
+    cutoff, the verdict and its probability, from crucible-run-0.html."""
+    raw = open(os.path.join(ROOT, "crucible-run-0.html"), encoding="utf-8").read()
+    cut = re.search(r"<span>Cutoff (\d{4})-(\d{2})-(\d{2})</span>", raw)
+    stat = re.search(r'class="cm-bigstat num">([A-Z]+)<small>direction · probability ([\d.]+)</small>', raw)
+    q = re.search(r"<b>The question, as filed\.</b>\s*(.*?)</p>", raw, re.S)
+    d = datetime.date(int(cut.group(1)), int(cut.group(2)), int(cut.group(3)))
+    return {
+        "cutoff": d,
+        "cutoff_s": f"{d.strftime('%B')} {d.day}, {d.year}",
+        "verdict": stat.group(1),
+        "p": float(stat.group(2)),
+        "question": html.unescape(re.sub(r"<[^>]+>", "", q.group(1))).strip(),
+    }
+
+
+def _money(x):
+    return ("\u2212" if x < 0 else "") + "$" + format(abs(x), ",.2f")
+
+
+def _signed_money(x):
+    return ("+" if x > 0 else "\u2212" if x < 0 else "") + "$" + format(abs(x), ",.2f")
 
 
 def _minus(n, places=2):
@@ -2769,245 +2809,429 @@ def _minus(n, places=2):
     return ("\u2212" if n < 0 else "") + shown
 
 
-def _am_sino(sf):
-    """Commit-before-reveal Sino-Forest FY2010 wrong-line challenge."""
-    m_c6 = _minus(sf["m_cont"], 6)
-    m_n6 = _minus(sf["m_net"], 6)
-    t_c6 = _minus(sf["tata_cont"], 6)
-    t_n6 = _minus(sf["tata_net"], 6)
-    dm6 = "+%.6f" % sf["delta_m"]
+def _u(x):
+    """An SVG coordinate, to a tenth."""
+    return ("%.1f" % x).rstrip("0").rstrip(".")
+
+
+def _fx_t(x, y, s, cls="", anchor="middle"):
+    c = f' class="{cls}"' if cls else ""
+    a = "" if anchor == "middle" else f' text-anchor="{anchor}"'
+    return f'<text x="{_u(x)}" y="{_u(y)}"{c}{a}>{esc(s)}</text>'
+
+
+def _fx(label, w, h, body):
+    """A micro-figure: inline SVG drawn from the record, coloured by the
+    stylesheet's tokens so both themes hold their contrast."""
+    return (f'<svg class="fx" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(label)}">'
+            + "".join(body) + "</svg>")
+
+
+def _fx_ruler(readings, cuts, fig):
+    """The Audit threshold ruler: the recorded readings of the model as
+    points on one number line, with both cutoffs."""
+    ms = [m for _n, _d, m in readings]
+    lo = math.floor(round((min(ms + list(cuts)) - 0.2) / 0.2, 6)) * 0.2
+    hi = math.ceil(round((max(ms + list(cuts)) + 0.15) / 0.2, 6)) * 0.2
+    W, L, Y = 320, 14, 20
+    X = lambda m: L + (m - lo) / (hi - lo) * (W - 2 * L)
+    g = [f'<line class="fx-ax" x1="{L}" x2="{W - L}" y1="{Y}" y2="{Y}"/>']
+    for e in (lo, hi):
+        g.append(f'<line class="fx-ax" x1="{_u(X(e))}" x2="{_u(X(e))}" y1="{Y - 3}" y2="{Y + 3}"/>')
+    for c in cuts:
+        g.append(f'<line class="fx-cut" x1="{_u(X(c))}" x2="{_u(X(c))}" y1="{Y - 8}" y2="{Y + 6}"/>')
+        g.append(_fx_t(X(c), 34, _minus(c), "fx-c"))
+    for i, (_n, _d, m) in enumerate(readings):
+        g.append(f'<circle class="fx-dot{" fx-on" if i == 0 else ""}" cx="{_u(X(m))}" cy="{Y}" r="{3.6 if i == 0 else 3}"/>')
+        g.append(_fx_t(X(m), 9, _minus(m), "fx-b" if i == 0 else ""))
+    flags = "; ".join("%s %s" % ("flags at" if fig > c else "clear at", _minus(c)) for c in cuts)
+    label = ("Number line with the cutoffs at %s. The %s recorded readings of the model: %s. "
+             "The recorded figure, %s, %s."
+             % (" and ".join(_minus(c) for c in cuts), len(readings),
+                "; ".join("%s, %s, %s" % (n, d, _minus(m)) for n, d, m in readings), _minus(fig), flags))
+    return _fx(label, W, 38, g)
+
+
+def _fx_tax(rows, total):
+    """Slips against keyed lines: one variance bar per line, netting to zero."""
+    W, Z = 320, 205
+    big = max(abs(v) for _l, v in rows) or 1
+    g = [f'<line class="fx-ax" x1="{Z}" x2="{Z}" y1="2" y2="{8 + 18 * len(rows)}"/>']
+    for i, (line, v) in enumerate(rows):
+        y = 6 + 18 * i
+        w = abs(v) / big * 90
+        g.append(_fx_t(0, y + 9, f"Line {line}", "", "start"))
+        g.append(f'<rect class="fx-bar{" fx-neg" if v < 0 else ""}" x="{_u(Z if v > 0 else Z - w)}" '
+                 f'y="{y}" width="{_u(w)}" height="11"/>')
+        g.append(_fx_t(Z - 6 if v > 0 else Z + 6, y + 9, _signed_money(v), "fx-b", "end" if v > 0 else "start"))
+    net = sum(v for _l, v in rows)
+    y = 14 + 18 * len(rows)
+    g.append(_fx_t(Z, y, f"net {_money(net)}, both sides {_money(total)}", "fx-s"))
+    label = ("Keyed return against the slips, line by line: %s. They net to %s, so both sides total %s."
+             % ("; ".join("line %s %s" % (l, _signed_money(v)) for l, v in rows), _money(net), _money(total)))
+    return _fx(label, W, y + 4, g)
+
+
+def _fx_fpa(db):
+    """The bridge's four corners with both orders drawn between them."""
+    (s0, s1), (t0, t1) = db["shares"], db["tgs"]
+    c = db["corners"]
+    x0, x1, y0, y1 = 104, 222, 20, 66
+    P = {(s0, t0): (x0, y1), (s1, t0): (x0, y0), (s0, t1): (x1, y1), (s1, t1): (x1, y0)}
+    g = [f'<path class="fx-p1" d="M{x0} {y1}V{y0}H{x1}"/>',
+         f'<path class="fx-p2" d="M{x0} {y1}H{x1}V{y0}"/>']
+    for k, (x, y) in P.items():
+        g.append(f'<circle class="fx-dot fx-on" cx="{x}" cy="{y}" r="2.6"/>')
+        g.append(_fx_t(x - 6 if x == x0 else x + 6, y + 3, _money(c[k]), "fx-b", "end" if x == x0 else "start"))
+    g.append(_fx_t(0, y0 + 3, f"{s1}% share", "fx-s", "start"))
+    g.append(_fx_t(0, y1 + 3, f"{s0}% share", "fx-s", "start"))
+    g.append(_fx_t(x0, 84, f"{t0}% growth", "fx-s"))
+    g.append(_fx_t(x1, 84, f"{t1}% growth", "fx-s"))
+    g.append(_fx_t(x0 + 5, (y0 + y1) / 2 + 3, _signed_money(db["g_lo"]), "fx-c1", "start"))
+    g.append(_fx_t((x0 + x1) / 2, y0 - 5, _signed_money(db["t_hi"]), "fx-c1"))
+    g.append(_fx_t((x0 + x1) / 2, y1 + 11, _signed_money(db["t_lo"]), "fx-c2"))
+    g.append(_fx_t(x1 - 5, (y0 + y1) / 2 + 3, _signed_money(db["g_hi"]), "fx-c2", "end"))
+    label = ("The four corners of the bridge: %s at %s%% share and %s%% terminal growth, %s at %s%% and %s%%, "
+             "%s at %s%% and %s%%, %s at %s%% and %s%%. Share first, solid: %s then %s. Terminal growth first, "
+             "dashed: %s then %s. Either way the corners differ by %s before the %s adjustment."
+             % (_money(c[(s0, t0)]), s0, t0, _money(c[(s1, t0)]), s1, t0, _money(c[(s0, t1)]), s0, t1,
+                _money(c[(s1, t1)]), s1, t1, _signed_money(db["g_lo"]), _signed_money(db["t_hi"]),
+                _signed_money(db["t_lo"]), _signed_money(db["g_hi"]),
+                _money(c[(s1, t1)] - c[(s0, t0)]), _money(db["adj"])))
+    return _fx(label, 320, 88, g)
+
+
+def _fx_data(cells, weigh, rnd, first):
+    """The four exception totals: how to average by when to round."""
+    hows, whens = list(weigh), list(rnd)
+    cx = {w: 176 + 92 * i for i, w in enumerate(whens)}
+    g = [_fx_t(cx[w], 9, rnd[w], "fx-s") for w in whens]
+    for i, h in enumerate(hows):
+        y = 26 + 19 * i
+        g.append(f'<line class="fx-ax" x1="0" x2="320" y1="{y - 12}" y2="{y - 12}"/>')
+        g.append(_fx_t(0, y, weigh[h], "", "start"))
+        for w in whens:
+            n, tot = cells[(h, w)]
+            if (h, w) == first:
+                g.append(f'<rect class="fx-cell" x="{cx[w] - 44}" y="{y - 11}" width="88" height="15"/>')
+            g.append(_fx_t(cx[w], y, f"{_money(tot)} ({n})", "fx-b"))
+    label = ("Exception totals on the same price lines, by how the averages are taken and when they are rounded: "
+             + "; ".join("%s, rounded %s: %s products, %s" % (weigh[h].lower(), rnd[w].lower(),
+                                                             cells[(h, w)][0], _money(cells[(h, w)][1]))
+                         for h in hows for w in whens) + ".")
+    return _fx(label, 320, 26 + 19 * len(hows) - 8, g)
+
+
+def _fx_scale(p, verdict):
+    """A probability scale from 0 to 1 with the recorded output marked."""
+    W, L, Y = 320, 14, 22
+    X = lambda v: L + v * (W - 2 * L)
+    g = [f'<line class="fx-ax" x1="{L}" x2="{W - L}" y1="{Y}" y2="{Y}"/>']
+    for v in (0, 0.25, 0.5, 0.75, 1):
+        g.append(f'<line class="fx-ax" x1="{_u(X(v))}" x2="{_u(X(v))}" y1="{Y - 3}" y2="{Y + 3}"/>')
+    g.append(_fx_t(X(0), 36, "0", "fx-s fx-k"))
+    g.append(_fx_t(X(1), 36, "1", "fx-s fx-k"))
+    g.append(f'<path class="fx-mk" d="M{_u(X(p))} {Y - 5}l5 5-5 5-5-5z"/>')
+    g.append(_fx_t(X(p), 10, f"{p:.2f} {verdict}", "fx-b"))
+    label = "Probability scale from 0 to 1, with the recorded output, %s, marked at %.2f." % (verdict, p)
+    return _fx(label, W, 40, g)
+
+
+def exception_moment():
+    """The Disappearing Exception's four runs, from build/exception_case.py."""
+    import exception_case as xc
+    f = xc.facts()
+    cells = {}
+    for how, early in xc.METHODS:
+        cells[(how, early)] = (len(f["res"][(how, early)]), float(f["tot"][(how, early)]) / 100.0)
+    return {"cells": cells, "weigh": xc.WEIGH, "round": xc.ROUND, "lines": f["lines"],
+            "products": len(f["P"]), "first": xc.METHODS[0]}
+
+
+def lens_finding_facts():
+    """Every figure a role's finding, its accounting moment and the lead sheet
+    print, each read from the record the finding cites. The verdict a pick
+    reveals is written here too, so the page carries it and the script only
+    shows it; check 53a holds every figure in all of it to the records."""
+    global _LFF
+    if _LFF is None:
+        _LFF = _lens_finding_facts()
+    return _LFF
+
+
+_LFF = None
+
+
+def _lens_finding_facts():
+    import flagged_figures as ff
+    sf = sino_forest_inputs()
+    flags = sino_forest_row()
+    t_in, p_in, _pos = ff.load()
+    reads = [(n, d, v["M"]) for n, d, v in ff.readings(t_in, p_in)]
+    cuts = tuple(float(k[len("flag_at_"):]) for k in flags if k.startswith("flag_at_"))
+    cut_hi, cut_lo = max(cuts), min(cuts)
+    sc = sign_case_details()
+    dup, miss = sign_case_slips()
+    db = dollarama_bridge_details()
+    dx = exception_moment()
+    cb = crucible_backtest()
+    title = {p["slug"]: p["t"] for p in P}
+    k = lambda n: format(n, ",") + " thousand"
+    m_c, m_n = sf["m_cont"], sf["m_net"]
+    same = all((m_c > c) == (m_n > c) for c in cuts)
+    fig_a = _minus(round(m_c, 2))
+    audit = {
+        "fig": fig_a, "lead_fig": fig_a,
+        "unit": "Sino-Forest FY2010 M-score", "lead_note": "Sino-Forest FY2010 M-score",
+        "slug": "flagged-in-hindsight", "href": "flagged-in-hindsight.html",
+        "fx": _fx_ruler(reads, (cut_lo, cut_hi), m_c), "fx_pre": True,
+        "line": "Dots: %d readings of the model; dashed: the cutoffs." % len(reads),
+        "kind": "sino",
+        "attrs": f' data-mc="{m_c:.6f}" data-mn="{m_n:.6f}"',
+        "q": "Which FY2010 income line belongs in Sino-Forest\u2019s cash-flow Beneish M-score?",
+        "group": "Choose the FY2010 income line",
+        "opts": [
+            ("cont", "Income from continuing operations: $%s" % k(sf["cont"]),
+             "Correct line. Beneish (1999) specifies income from continuing operations before extraordinary "
+             "items ($%s), not bottom-line net income ($%s)." % (k(sf["cont"]), k(sf["net"]))),
+            ("net", "Net income: $%s" % k(sf["net"]),
+             "Common trap. Net income ($%s) moves TATA from %s to %s and M by %s, yet %s"
+             % (k(sf["net"]), _minus(sf["tata_cont"], 6), _minus(sf["tata_net"], 6), "+%.6f" % sf["delta_m"],
+                ("both standard cutoffs (%s and %s) give the two lines the same flag, so they hide the mistake."
+                 % (_minus(cut_hi), _minus(cut_lo))) if same else
+                ("the cutoffs at %s and %s do not flag the two lines alike." % (_minus(cut_hi), _minus(cut_lo))))),
+        ],
+        "tags": [("mscore-results.csv", "mscore-results.csv"), ("inputs-as-filed.csv", "inputs-as-filed.csv")],
+        "rec": (f'Continuing operations <b>${k(sf["cont"])}</b>: TATA = {_minus(sf["tata_cont"], 6)}, M = <b>{_minus(m_c, 6)}</b>. '
+                f'Net income <b>${k(sf["net"])}</b>: TATA = {_minus(sf["tata_net"], 6)}, M = <b>{_minus(m_n, 6)}</b>. '
+                f'Operating cash flow ${k(sf["cfo"])}, total assets ${k(sf["ta"])}; '
+                f'pre-rounding shift <b>+{sf["delta_m"]:.6f}</b> ({format(sf["delta_ni"], ",")} &#215; '
+                f'{ff.WEIGHT["TATA"]} / {format(sf["ta"], ",")}).'),
+        "prov": [
+            "mscore-results.csv records the Sino-Forest FY2010 score (%s)." % _minus(m_c, 6),
+            "inputs-as-filed.csv records continuing operations ($%s) vs net income ($%s)." % (k(sf["cont"]), k(sf["net"])),
+            "The same row records the Beneish flags at %s and %s." % (_minus(cut_hi), _minus(cut_lo)),
+            "flagged-in-hindsight.html scores the same filing under %d readings of the model: %s."
+            % (len(reads), ", ".join(_minus(m) for _n, _d, m in reads)),
+        ],
+    }
+    everything = dict(audit, prov=[
+        "mscore-results.csv records the Sino-Forest FY2010 score (%s)." % _minus(m_c, 6),
+        "inputs-as-filed.csv records continuing operations ($%s), net income ($%s), CFO ($%s) and total assets ($%s)."
+        % (k(sf["cont"]), k(sf["net"]), k(sf["cfo"]), k(sf["ta"])),
+        "The same row records the Beneish flags at %s and %s." % (_minus(cut_hi), _minus(cut_lo)),
+        "flagged-in-hindsight.html scores the same filing under %d readings of the model: %s."
+        % (len(reads), ", ".join(_minus(m) for _n, _d, m in reads)),
+    ])
+    var = [("12100", sc["l12100_key"] - sc["l12100_env"]), ("13000", sc["l13000_key"] - sc["l13000_env"])]
+    tax = {
+        "fig": _money(sc["total"]), "lead_fig": _money(sc["total"]),
+        "unit": "fictional T1 reconciliation", "lead_note": "Fictional T1 slip reconciliation",
+        "slug": "would-you-sign", "href": "would-you-sign.html#mark",
+        "fx": _fx_tax(var, sc["total"]), "fx_pre": False,
+        "line": "Four fictional slips against one keyed return.",
+        "kind": "tax", "attrs": "",
+        "q": "Envelope slips and keyed return both total %s. Which single check catches what is wrong?" % _money(sc["total"]),
+        "group": "Choose the tax review check",
+        "opts": [
+            ("sum", "Sum check",
+             "Misses the errors. Both sides foot to %s, so a sum check passes a misfiled return." % _money(sc["total"])),
+            ("amt", "Amounts check",
+             "Misses the errors. Every keyed amount matches a real slip: %s, while %s."
+             % ("; ".join("one %s %s was keyed twice" % (_money(c / 100.0), f) for f, _l, c in dup),
+                "; ".join("the %s %s was left out" % (_money(c / 100.0), f) for f, _l, c in miss))),
+            ("slips", "Slip-to-line check",
+             "Right check. Reconciling each slip to its line catches Line 12100 %s by %s (%s keyed, %s supported) "
+             "and Line 13000 %s by %s (%s keyed, %s supported)."
+             % ("over" if var[0][1] > 0 else "under", _money(abs(var[0][1])), _money(sc["l12100_key"]), _money(sc["l12100_env"]),
+                "over" if var[1][1] > 0 else "under", _money(abs(var[1][1])), _money(sc["l13000_key"]), _money(sc["l13000_env"]))),
+        ],
+        "tags": [("content/sign-case.json", "sign-case.json")],
+        "rec": (f'Sum ({_money(sc["total"])} = {_money(sc["total"])}) and Amounts both pass. '
+                f'<b>Slips</b> fails: Line 12100 is keyed at <b>{_money(sc["l12100_key"])}</b> vs '
+                f'<b>{_money(sc["l12100_env"])}</b> supported, and Line 13000 is '
+                f'<b>{_money(sc["l13000_key"])}</b> vs <b>{_money(sc["l13000_env"])}</b> supported: '
+                f'{_signed_money(var[0][1])} and {_signed_money(var[1][1])}, netting to {_money(var[0][1] + var[1][1])}. '
+                'Names and amounts are fictional; no client file is used.'),
+        "prov": [
+            "content/sign-case.json records four fictional slips and the keyed return, amounts in cents.",
+            "build/sign_case.py computes every total and test on the piece from those rows.",
+            "The names and amounts are fictional. No client file is used.",
+        ],
+    }
+    (s0, s1), (t0, t1) = db["shares"], db["tgs"]
+    fpa = {
+        "fig": _money(db["gap"]), "lead_fig": _money(db["gap"]),
+        "unit": "Dollarama bridge gap (%s to %s)" % (_money(db["from_val"]), _money(db["to_val"])),
+        "lead_note": "Dollarama bridge (%s to %s)" % (_money(db["from_val"]), _money(db["to_val"])),
+        "slug": "dollarama-desk", "href": "dollarama-desk.html#which-assumption-moves-the-value",
+        "fx": _fx_fpa(db), "fx_pre": False,
+        "line": "Two readings of the model, two levers between them.",
+        "kind": "fpa", "attrs": "",
+        "q": "Bridging %s to %s: does lever order change what the growth-capex share explains?"
+             % (_money(db["from_val"]), _money(db["to_val"])),
+        "group": "Choose whether lever order changes the growth-capex share",
+        "opts": [
+            ("no", "No: the bridge foots either way",
+             "Footing hides the interaction. Both orders foot to %s, yet the growth-capex share explains %s "
+             "at %s%% terminal growth and %s at %s%%, because the levers compound."
+             % (_money(db["gap"]), _money(db["g_lo"]), t0, _money(db["g_hi"]), t1)),
+            ("yes", "Yes: the levers interact",
+             "Right call. The growth-capex share is worth %s at %s%% terminal growth and %s at %s%%, a %s "
+             "interaction; the printed %s is the average of the two orders."
+             % (_money(db["g_lo"]), t0, _money(db["g_hi"]), t1, _money(db["interaction"]), _money(db["avg"]))),
+        ],
+        "tags": [("content/valuation-output.json", "valuation-output.json")],
+        "rec": (f'From {_money(db["corners"][(s0, t0)])}, the share first reaches {_money(db["corners"][(s1, t0)])} '
+                f'(<b>{_signed_money(db["g_lo"])}</b>), then terminal growth reaches {_money(db["corners"][(s1, t1)])} '
+                f'({_signed_money(db["t_hi"])}); terminal growth first reaches {_money(db["corners"][(s0, t1)])} '
+                f'({_signed_money(db["t_lo"])}), then the share adds <b>{_signed_money(db["g_hi"])}</b>. '
+                f'Both then add the recorded <b>{_signed_money(db["adj"])}</b> adjustment '
+                f'(<code>bridge.adjustment</code>, the published {db["published"]:.2f}% share rather than {s1}%), '
+                f'so both foot to <b>{_money(db["gap"])}</b>; the average share is {_money(db["avg"])}.'),
+        "prov": [
+            "content/valuation-output.json records the bridge from %s to %s and each lever measured in both orders."
+            % (_money(db["from_val"]), _money(db["to_val"])),
+            "Every figure in that file is computed by build/valuation.py.",
+        ],
+    }
+    c, w, r = dx["cells"], dx["weigh"], dx["round"]
+    h0, h1 = list(w)
+    e0, e1 = list(r)
+    fn, ft = c[dx["first"]]
+    data = {
+        "fig": _money(ft), "lead_fig": _money(ft),
+        "unit": "exception total, %d synthetic price lines" % dx["lines"],
+        "lead_note": "Exception total, %d synthetic price lines" % dx["lines"],
+        "slug": "disappearing-exception", "href": "disappearing-exception.html",
+        "fx": _fx_data(c, w, r, dx["first"]), "fx_pre": False,
+        "line": "One inventory test on %d synthetic products." % dx["products"],
+        "kind": "data", "attrs": "",
+        "q": "Same %d price lines. Two choices are open: how to average and when to round. Can the total change?"
+             % dx["lines"],
+        "group": "Choose whether the two choices can change the total",
+        "opts": [
+            ("no", "No: same lines, same total",
+             "The choices move it. Counting %s, the test lists %d products for %s rounded %s and %d for %s with "
+             "each average rounded first; %s, it lists %d for %s or %d for %s."
+             % (w[h0].lower(), c[(h0, e0)][0], _money(c[(h0, e0)][1]), r[e0].lower(), c[(h0, e1)][0],
+                _money(c[(h0, e1)][1]), w[h1].lower(), c[(h1, e0)][0], _money(c[(h1, e0)][1]),
+                c[(h1, e1)][0], _money(c[(h1, e1)][1]))),
+            ("yes", "Yes: the choices move it",
+             "Right call. On the same %d price lines, counting %s gives %s (%d products) rounded %s and %s (%d) when each "
+             "average is rounded first; %s gives %s (%d) or %s (%d)."
+             % (dx["lines"], w[h0].lower(), _money(c[(h0, e0)][1]), c[(h0, e0)][0], r[e0].lower(),
+                _money(c[(h0, e1)][1]), c[(h0, e1)][0], w[h1].lower(), _money(c[(h1, e0)][1]), c[(h1, e0)][0],
+                _money(c[(h1, e1)][1]), c[(h1, e1)][0])),
+        ],
+        "tags": [("disappearing-exception.html", "disappearing-exception.html"),
+                 ("disappearing-exception.csv", "disappearing-exception.csv")],
+        "rec": (f'{esc(w[h0])}: <b>{c[(h0, e0)][0]}</b> products at <b>{_money(c[(h0, e0)][1])}</b> rounded '
+                f'{esc(r[e0].lower())}, <b>{c[(h0, e1)][0]}</b> at <b>{_money(c[(h0, e1)][1])}</b> with each average '
+                f'rounded first. {esc(w[h1])}: <b>{c[(h1, e0)][0]}</b> at <b>{_money(c[(h1, e0)][1])}</b> and '
+                f'<b>{c[(h1, e1)][0]}</b> at <b>{_money(c[(h1, e1)][1])}</b>. '
+                'This data is synthetic. There is no real company behind it.'),
+        "prov": [
+            "disappearing-exception.csv holds the %d price lines; build/exception_case.py generates them from a fixed "
+            "seed and runs the test." % dx["lines"],
+            "The piece leaves two choices open: how to average the lines and when to round to the cent.",
+            "This data is synthetic. There is no real company behind it.",
+        ],
+    }
+    p_s = "%.2f" % cb["p"]
+    consulting = {
+        "fig": p_s, "lead_fig": p_s,
+        "unit": "probability, evidence cutoff %s" % cb["cutoff_s"],
+        "lead_note": "Probability, evidence cutoff %s" % cb["cutoff_s"],
+        "slug": "crucible-cockpit", "href": "crucible-cockpit.html",
+        "fx": _fx_scale(cb["p"], cb["verdict"]), "fx_pre": False,
+        "line": "A backtest of the engine, its evidence locked at the cutoff.",
+        "kind": "consulting", "attrs": "",
+        "q": "With the evidence locked at the cutoff, the engine returned %s. Sound output, or a failure to commit?" % p_s,
+        "group": "Choose whether the engine's output was sound",
+        "opts": [
+            ("call", "A failure to commit",
+             "Hindsight risk. On the record available at the %s cutoff the question was undecided; a confident "
+             "score would have leaked what came later rather than shown foresight." % cb["cutoff_s"]),
+            ("und", "The sound output",
+             "Right call. The record available at the %s cutoff did not decide the question, so %s at %s is the "
+             "honest output. An engine that leaked hindsight would have scored confidently."
+             % (cb["cutoff_s"], cb["verdict"], p_s)),
+        ],
+        "tags": [("crucible-run-0.html", "crucible-run-0.html"), ("crucible-cockpit.html", "crucible-cockpit.html")],
+        "rec": (f'Run 0 filed the question: {esc(cb["question"])} Evidence cutoff {esc(cb["cutoff_s"])}. '
+                f'It returned <b>{esc(cb["verdict"])}</b>, probability <b>{p_s}</b>.'),
+        "prov": [
+            "crucible-run-0.html files the question and locks the evidence at %s." % cb["cutoff_s"],
+            "crucible-cockpit.html lists the run beside the two live runs it tests.",
+        ],
+    }
+    out = {"all": everything, "audit": audit, "tax": tax, "fpa": fpa, "data": data, "consulting": consulting}
+    for f in out.values():
+        f["piece"] = title.get(f["slug"], f["slug"])
+    return out
+
+
+def lens_finding_numbers():
+    """Every numeral a lens finding may print: the numerals of the strings
+    lens_finding_facts() builds from the records."""
+    vals = []
+    def walk(x):
+        if isinstance(x, dict):
+            for v in x.values():
+                walk(v)
+        elif isinstance(x, (list, tuple)):
+            for v in x:
+                walk(v)
+        elif isinstance(x, str):
+            for m in re.findall(r"\d[\d,]*(?:\.\d+)?", html.unescape(re.sub(r"<[^>]+>", " ", x))):
+                vals.append(float(m.replace(",", "")))
+    walk(lens_finding_facts())
+    return vals
+
+
+def _am_box(f):
+    """The accounting moment: the question, the options each carrying the
+    verdict its pick reveals, and the record, hidden until a pick."""
+    opts = "".join(f'<button type="button" class="am-opt" data-pick="{esc(p)}" data-verdict="{esc(v)}">{esc(lab)}</button>'
+                   for p, lab, v in f["opts"])
+    tags = " · ".join(f'<a href="{esc(h)}">{esc(t)}</a>' for h, t in f["tags"])
+    whatif = ""
+    if f["kind"] == "sino":
+        whatif = (
+            '<div class="am-whatif">'
+            '<p class="am-tag">Your what-if (ephemeral, never saved)</p>'
+            '<p class="am-wnote">Checking &#8722;1.78 (both No) or &#8722;2.22 (both Yes) misses the wrong-line error. '
+            'Try &#8722;1.95 to see the rounding trap (strict unrounded M &gt; cutoff):</p>'
+            '<div class="am-cuts" role="group" aria-label="What-if cutoff presets">'
+            '<button type="button" class="am-cut" data-cut="-1.78">&#8722;1.78</button>'
+            '<button type="button" class="am-cut" data-cut="-2.22">&#8722;2.22</button>'
+            '<button type="button" class="am-cut" data-cut="-1.95">&#8722;1.95 (rounding trap)</button>'
+            '</div>'
+            '<p class="am-wout" aria-live="polite"></p>'
+            '<p class="am-caveat">A screening flag alone cannot establish fraud. '
+            f'<a href="{esc(f["href"])}#thr">Move the live threshold slider in {esc(f["piece"])} &#8594;</a></p>'
+            '</div>')
     return (
-        '<div class="am-box" data-am="sino" '
-        f'data-mc="{sf["m_cont"]:.6f}" data-mn="{sf["m_net"]:.6f}">'
-        '<p class="am-q"><b>Commit before reveal:</b> Which FY2010 income line belongs in '
-        'Sino-Forest&#8217;s cash-flow Beneish M-score?</p>'
-        '<div class="am-opts" role="group" aria-label="Choose the FY2010 income line">'
-        f'<button type="button" class="am-opt" data-pick="cont">Income from continuing operations: ${format(sf["cont"], ",")} thousand</button>'
-        f'<button type="button" class="am-opt" data-pick="net">Net income: ${format(sf["net"], ",")} thousand</button>'
-        '</div>'
+        f'<div class="am-box" data-am="{esc(f["kind"])}"{f["attrs"]}>'
+        f'<p class="am-q"><b>Commit before reveal:</b> {esc(f["q"])}</p>'
+        f'<div class="am-opts" data-n="{len(f["opts"])}" role="group" aria-label="{esc(f["group"])}">{opts}</div>'
+        '<p class="am-first" hidden></p>'
         '<div class="am-rev" hidden>'
         '<p class="am-verdict" aria-live="polite"></p>'
-        '<div class="am-rec">'
-        '<p class="am-tag">Recorded (<a href="mscore-results.csv">mscore-results.csv</a> · '
-        '<a href="inputs-as-filed.csv">inputs-as-filed.csv</a>)</p>'
-        f'<p>Continuing operations <b>${format(sf["cont"], ",")} thousand</b>: TATA = {t_c6}, M = <b>{m_c6}</b>. '
-        f'Net income <b>${format(sf["net"], ",")} thousand</b>: TATA = {t_n6}, M = <b>{m_n6}</b>. '
-        f'Operating cash flow ${format(sf["cfo"], ",")} thousand, total assets ${format(sf["ta"], ",")} thousand; '
-        f'pre-rounding shift <b>{dm6}</b> ({format(sf["delta_ni"], ",")} &#215; 4.679 / {format(sf["ta"], ",")}).</p>'
-        '</div>'
-        '<div class="am-whatif">'
-        '<p class="am-tag">Your what-if (ephemeral, never saved)</p>'
-        '<p class="am-wnote">Checking &#8722;1.78 (both No) or &#8722;2.22 (both Yes) misses the wrong-line error. '
-        'Try &#8722;1.95 to see the rounding trap (strict unrounded M &gt; cutoff):</p>'
-        '<div class="am-cuts" role="group" aria-label="What-if cutoff presets">'
-        '<button type="button" class="am-cut" data-cut="-1.78">&#8722;1.78</button>'
-        '<button type="button" class="am-cut" data-cut="-2.22">&#8722;2.22</button>'
-        '<button type="button" class="am-cut" data-cut="-1.95">&#8722;1.95 (rounding trap)</button>'
-        '</div>'
-        '<p class="am-wout" aria-live="polite"></p>'
-        '<p class="am-caveat">A screening flag alone cannot establish fraud. '
-        '<a href="flagged-in-hindsight.html#thr">Move the live threshold slider in Flagged in Hindsight &#8594;</a></p>'
-        '</div>'
+        + ("" if f["fx_pre"] else f["fx"]) +
+        f'<div class="am-rec"><p class="am-tag">Recorded ({tags})</p><p>{f["rec"]}</p></div>'
+        f'{whatif}'
         '<button type="button" class="am-reset">Reset</button>'
-        '</div></div>'
-    )
-
-
-def _am_tax(sc):
-    return (
-        '<div class="am-box" data-am="tax">'
-        f'<p class="am-q"><b>Commit before reveal:</b> Envelope slips and keyed return both total ${format(sc["total"], ",.2f")}. '
-        'Which single check catches the filing error?</p>'
-        '<div class="am-opts" role="group" aria-label="Choose the tax review check">'
-        '<button type="button" class="am-opt" data-pick="sum">Sum check</button>'
-        '<button type="button" class="am-opt" data-pick="amt">Amounts check</button>'
-        '<button type="button" class="am-opt" data-pick="slips">Slips-to-line check</button>'
-        '</div>'
-        '<div class="am-rev" hidden>'
-        '<p class="am-verdict" aria-live="polite"></p>'
-        '<div class="am-rec">'
-        '<p class="am-tag">Recorded (<a href="content/sign-case.json">sign-case.json</a>)</p>'
-        f'<p>Sum (${format(sc["total"], ",.2f")} = ${format(sc["total"], ",.2f")}) and Amounts both pass. '
-        f'<b>Slips</b> fails: Line 12100 is keyed at <b>${format(sc["l12100_key"], ",.2f")}</b> vs '
-        f'<b>${format(sc["l12100_env"], ",.2f")}</b> supported (one T5 keyed twice), and Line 13000 is '
-        f'<b>${format(sc["l13000_key"], ",.2f")}</b> vs <b>${format(sc["l13000_env"], ",.2f")}</b> supported '
-        '(one T4A not keyed). Names and amounts are fictional; no client file is used.</p>'
-        '</div>'
-        '<button type="button" class="am-reset">Reset</button>'
-        '</div></div>'
-    )
-
-
-def _am_fpa(db):
-    return (
-        '<div class="am-box" data-am="fpa">'
-        f'<p class="am-q"><b>Commit before reveal:</b> Bridging ${db["from_val"]:.2f} to ${db["to_val"]:.2f} '
-        f'(${db["gap"]:.2f} gap): does assumption order change the growth share?</p>'
-        '<div class="am-opts" role="group" aria-label="Choose whether bridge order changes growth share">'
-        f'<button type="button" class="am-opt" data-pick="no">No, both orders foot to ${db["gap"]:.2f}</button>'
-        f'<button type="button" class="am-opt" data-pick="yes">Yes, order shifts growth by ${db["interaction"]:.2f}</button>'
-        '</div>'
-        '<div class="am-rev" hidden>'
-        '<p class="am-verdict" aria-live="polite"></p>'
-        '<div class="am-rec">'
-        '<p class="am-tag">Recorded (<a href="content/valuation-output.json">valuation-output.json</a>)</p>'
-        f'<p>Both orders foot to <b>${db["gap"]:.2f}</b>, yet growth share is <b>${db["g_lo"]:.2f}</b> at 2% terminal growth '
-        f'vs <b>${db["g_hi"]:.2f}</b> at 3% terminal growth: a <b>${db["interaction"]:.2f}</b> interaction '
-        f'(printed midpoint average <b>${db["avg"]:.2f}</b>).</p>'
-        '</div>'
-        '<button type="button" class="am-reset">Reset</button>'
-        '</div></div>'
-    )
-
-
-def _am_data():
-    return (
-        '<div class="am-box" data-am="data">'
-        '<p class="am-q"><b>Commit before reveal:</b> Same 391 ledger lines, zero errors logged. '
-        'Can four clean runs produce four different exception totals?</p>'
-        '<div class="am-opts" role="group" aria-label="Choose whether four clean runs can disagree">'
-        '<button type="button" class="am-opt" data-pick="no">No, clean code yields one total</button>'
-        '<button type="button" class="am-opt" data-pick="yes">Yes, join and null rules split it 4 ways</button>'
-        '</div>'
-        '<div class="am-rev" hidden>'
-        '<p class="am-verdict" aria-live="polite"></p>'
-        '<div class="am-rec">'
-        '<p class="am-tag">Recorded (<a href="disappearing-exception.html">disappearing-exception.html</a>)</p>'
-        '<p>Same 391 lines produce 4 clean answers: <b>8</b> products at <b>$100.28</b>, <b>5</b> at <b>$89.49</b>, '
-        '<b>12</b> at <b>$2,512.20</b>, and <b>11</b> at <b>$2,492.74</b>. '
-        'This data is synthetic. There is no real company behind it.</p>'
-        '</div>'
-        '<button type="button" class="am-reset">Reset</button>'
-        '</div></div>'
-    )
-
-
-def _am_consulting():
-    return (
-        '<div class="am-box" data-am="consulting">'
-        '<p class="am-q"><b>Commit before reveal:</b> Bank of Canada rate path cut off on January 26, 2023. '
-        'What should a sound adversarial engine return?</p>'
-        '<div class="am-opts" role="group" aria-label="Choose the sound engine output">'
-        '<button type="button" class="am-opt" data-pick="call">Score the path with high confidence</button>'
-        '<button type="button" class="am-opt" data-pick="und">Return UNDETERMINED @ 0.5</button>'
-        '</div>'
-        '<div class="am-rev" hidden>'
-        '<p class="am-verdict" aria-live="polite"></p>'
-        '<div class="am-rec">'
-        '<p class="am-tag">Recorded (<a href="crucible-cockpit.html">crucible-cockpit.html</a>)</p>'
-        '<p>Cut off at January 26, 2023, a sound engine returns <b>UNDETERMINED @ 0.5</b>. '
-        'An engine that leaked hindsight would have scored confidently.</p>'
-        '</div>'
-        '<button type="button" class="am-reset">Reset</button>'
-        '</div></div>'
-    )
+        '</div></div>')
 
 
 def lens_finding(role_id):
     """One recorded finding beside a role's professional proof, with a
     commit-before-reveal accounting judgment and provenance a reader can open.
-    Numbers are read from the recorded files, never typed."""
-    sf = sino_forest_inputs()
-    flags = sino_forest_row()
-    sc = sign_case_details()
-    db = dollarama_bridge_details()
-    cut_178 = flags.get("flag_at_-1.78", "")
-    cut_222 = flags.get("flag_at_-2.22", "")
-    m_line = ("Beneish flags at %s (%s) and %s (%s)."
-              % (_minus(-1.78), "crossed" if str(cut_178).upper() == "YES" else "not crossed",
-                 _minus(-2.22), "crossed" if str(cut_222).upper() == "YES" else "not crossed"))
-    findings = {
-        "all": {
-            "fig": _minus(round(sf["m_cont"], 2)),
-            "unit": "Sino-Forest FY2010 M-score",
-            "line": m_line,
-            "href": "flagged-in-hindsight.html",
-            "piece": "Flagged in Hindsight",
-            "slug": "flagged-in-hindsight",
-            "am": _am_sino(sf),
-            "prov": [
-                "mscore-results.csv records the Sino-Forest FY2010 score (%s)." % _minus(sf["m_cont"], 6),
-                "inputs-as-filed.csv records continuing operations ($%s thousand), net income ($%s thousand), CFO ($%s thousand) and total assets ($%s thousand)."
-                % (format(sf["cont"], ","), format(sf["net"], ","), format(sf["cfo"], ","), format(sf["ta"], ",")),
-                "The same row records the Beneish flags at %s and %s." % (_minus(-1.78), _minus(-2.22)),
-            ],
-        },
-        "audit": {
-            "fig": _minus(round(sf["m_cont"], 2)),
-            "unit": "Sino-Forest FY2010 M-score",
-            "line": m_line,
-            "href": "flagged-in-hindsight.html",
-            "piece": "Flagged in Hindsight",
-            "slug": "flagged-in-hindsight",
-            "am": _am_sino(sf),
-            "prov": [
-                "mscore-results.csv records the Sino-Forest FY2010 score (%s)." % _minus(sf["m_cont"], 6),
-                "inputs-as-filed.csv records continuing operations ($%s thousand) vs net income ($%s thousand)."
-                % (format(sf["cont"], ","), format(sf["net"], ",")),
-                "The same row records the Beneish flags at %s and %s." % (_minus(-1.78), _minus(-2.22)),
-            ],
-        },
-        "tax": {
-            "fig": "$" + format(sc["total"], ",.2f"),
-            "unit": "fictional T1 reconciliation",
-            "line": "Envelope slips and keyed return both foot to $%s, yet two lines are wrong." % format(sc["total"], ",.2f"),
-            "href": "would-you-sign.html#mark",
-            "piece": "Would you sign?",
-            "slug": "would-you-sign",
-            "am": _am_tax(sc),
-            "prov": [
-                "content/sign-case.json records four fictional slips, amounts in cents.",
-                "Line 12100 keys $%s against $%s supported; Line 13000 keys $%s against $%s supported."
-                % (format(sc["l12100_key"], ",.2f"), format(sc["l12100_env"], ",.2f"),
-                   format(sc["l13000_key"], ",.2f"), format(sc["l13000_env"], ",.2f")),
-                "The names and amounts are fictional. No client file is used.",
-            ],
-        },
-        "fpa": {
-            "fig": "$" + ("%.2f" % db["gap"]),
-            "unit": "Dollarama bridge gap ($%.2f to $%.2f)" % (db["from_val"], db["to_val"]),
-            "line": "Both assumption orders foot to $%.2f, while growth share shifts by $%.2f." % (db["gap"], db["interaction"]),
-            "href": "dollarama-desk.html#which-assumption-moves-the-value",
-            "piece": "The Dollarama desk",
-            "slug": "dollarama-desk",
-            "am": _am_fpa(db),
-            "prov": [
-                "content/valuation-output.json records the $%.2f to $%.2f bridge ($%.2f)." % (db["from_val"], db["to_val"], db["gap"]),
-                "Growth share is $%.2f at 2%% terminal growth vs $%.2f at 3%% ($%.2f interaction, $%.2f midpoint)."
-                % (db["g_lo"], db["g_hi"], db["interaction"], db["avg"]),
-                "Every figure in that file is computed by build/valuation.py.",
-            ],
-        },
-        "data": {
-            "fig": "4 answers",
-            "unit": "same 391 synthetic ledger lines",
-            "line": "Four clean runs return $100.28, $89.49, $2,512.20, and $2,492.74 with no errors logged.",
-            "href": "disappearing-exception.html",
-            "piece": "The Disappearing Exception",
-            "slug": "disappearing-exception",
-            "am": _am_data(),
-            "prov": [
-                "disappearing-exception.html runs four join and null rules across the same 391 lines.",
-                "Counts move across 8, 5, 12, and 11 products without raising a runtime error.",
-                "This data is synthetic. There is no real company behind it.",
-            ],
-        },
-        "consulting": {
-            "fig": "0.5",
-            "unit": "UNDETERMINED @ 0.5 (BoC Jan 26, 2023)",
-            "line": "Under an honest information cutoff, the sound adversarial engine withholds false certainty.",
-            "href": "crucible-cockpit.html",
-            "piece": "Crucible Cockpit",
-            "slug": "crucible-cockpit",
-            "am": _am_consulting(),
-            "prov": [
-                "crucible-cockpit.html cuts off Bank of Canada path information on January 26, 2023.",
-                "A sound engine returns UNDETERMINED @ 0.5 rather than leaking hindsight.",
-                "An engine that leaked hindsight would have scored confidently.",
-            ],
-        },
-    }
-    f = findings.get(role_id)
+    Before a pick the finding shows its figure and unit, and only what does
+    not answer the question; numbers come from lens_finding_facts()."""
+    f = lens_finding_facts().get(role_id)
     if not f:
         return ""
     steps = "".join("<li>%s</li>" % esc(s) for s in f["prov"])
@@ -3015,9 +3239,9 @@ def lens_finding(role_id):
         f'<aside class="lens-find" data-find="{esc(role_id)}" data-slug="{esc(f["slug"])}">'
         f'<p class="lens-find-k"><span>Recorded finding</span><span class="lens-find-pa" data-pa-for="{esc(role_id)}"></span></p>'
         f'<p class="lens-find-fig"><b>{esc(f["fig"])}</b><span>{esc(f["unit"])}</span></p>'
-        f'<p class="lens-find-line">{esc(f["line"])} '
-        f'<a href="{esc(f["href"])}">{esc(f["piece"])}</a></p>'
-        f'{f["am"]}'
+        + (f["fx"] if f["fx_pre"] else "") +
+        f'<p class="lens-find-line">{esc(f["line"])} <a href="{esc(f["href"])}">{esc(f["piece"])}</a></p>'
+        f'{_am_box(f)}'
         f'<details class="lens-find-prov"><summary>Trace the claim</summary>'
         f'<ol>{steps}</ol></details></aside>'
     )
@@ -3047,16 +3271,9 @@ def lens_block(proofs):
     figures so every row is both a role control and a verified claim."""
     if not LENSES:
         return ""
-    sf = sino_forest_inputs()
-    sc = sign_case_details()
-    db = dollarama_bridge_details()
-    lead_meta = {
-        "audit": ("A", f"{sf['m_cont']:.2f}", "Sino-Forest FY2010 M-score"),
-        "tax": ("B", f"${sc['total']:,.2f}", "Fictional T1 slip reconciliation"),
-        "fpa": ("C", f"${db['gap']:.2f}", f"Dollarama bridge (${db['from_val']:.2f} to ${db['to_val']:.2f})"),
-        "data": ("D", "4 answers", "Same 391 synthetic ledger lines"),
-        "consulting": ("E", "0.5", "UNDETERMINED @ 0.5 (BoC Jan 26, 2023)"),
-    }
+    facts = lens_finding_facts()
+    lead_meta = {rid: (code, facts[rid]["lead_fig"], facts[rid]["lead_note"])
+                 for rid, code in (("audit", "A"), ("tax", "B"), ("fpa", "C"), ("data", "D"), ("consulting", "E"))}
     # each panel follows its own button, so CSS can show the chosen one with
     # no script (:has); flex order lays the lead sheet out above the active panel
     opts = [("all", "Everything")] + [(r["id"], r["label"]) for r in LENSES]
@@ -4456,6 +4673,46 @@ def register_block(summary):
             '  </aside>')
 
 
+def _chrome_weights(c):
+    return [int(w) for w in str(c["weight"]).split()]
+
+
+def typography_entry():
+    """The colophon's account of the type, from the files that ship: Inter's
+    subset as before, and each chrome face as fonts/manifest.json records it."""
+    inter = (f'<b>Inter Variable</b> sets the running text and the controls: subset to the '
+             f'{FONT_CODEPOINTS} characters the corpus uses, {FONT_BYTES:,} bytes, with a metric-matched '
+             f'fallback face so the page does not reflow when it lands.')
+    roman = next((c for c in CHROME_FACES if c["family_dir"] == "sourceserif4" and not c["italic"]), None)
+    ital = next((c for c in CHROME_FACES if c["family_dir"] == "sourceserif4" and c["italic"]), None)
+    mono = [c for c in CHROME_FACES if c["family_dir"] == "ibmplexmono"]
+    if not (roman and ital and mono):
+        return inter + (' If the file fails to load, the site keeps working on the system stack. The build '
+                        'fails on any character a page shows that the subset lacks.')
+    lo, hi = _chrome_weights(roman)[0], _chrome_weights(roman)[-1]
+    shown_i = [chr(c) for c in ital["codepoints"] if c > 32]
+    weights = [str(_chrome_weights(c)[0]) for c in mono]
+    sizes = [f'{c["size"]:,}' for c in mono]
+    def series(xs):
+        return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+    counts = sorted({len(c["codepoints"]) for c in mono})
+    return (
+        'Three typefaces, all self-hosted, so a page asks no other server for its type. '
+        + inter +
+        f' <b>Source Serif 4</b> sets the thesis, the names and the role labels. Its roman keeps the '
+        f'optical sizes and the weights {lo} to {hi}, and carries {len(roman["codepoints"])} characters in '
+        f'{roman["glyphs"]} glyphs at {roman["size"]:,} bytes; it is preloaded beside Inter, so the thesis '
+        f'does not change face as the page settles. Its italic carries only the {len(shown_i)} characters the '
+        f'thesis sets in italic ({series([esc(ch) for ch in shown_i])}), {ital["size"]:,} bytes. '
+        f'<b>IBM Plex Mono</b> sets the figures, the readouts and the labels in {len(mono)} weights, '
+        f'{series(weights)}, each carrying {series([str(n) for n in counts])} characters, at '
+        f'{series(sizes)} bytes. The serif and the mono are cut by <code>build/chrome_fonts.py</code> to the '
+        'characters the shell can show, and every subset is recorded with its source and its digest in '
+        '<code>fonts/manifest.json</code>. If a file fails to load, the site keeps working on the system '
+        'stack. The build fails on any character a page shows that its subset lacks, so every number above '
+        'is checked rather than believed.')
+
+
 def page_colophon(summary=None):
     gt = figs.group_totals()
     ex = exceptions()
@@ -4522,11 +4779,7 @@ def page_colophon(summary=None):
       the running text, and every mark that means something also differs in fill or shape.</dd>
 
       <dt>Typography</dt>
-      <dd>Inter Variable, subset to the {FONT_CODEPOINTS} characters the corpus actually uses and
-      self-hosted at {FONT_BYTES:,} bytes, with a metric-matched fallback face so the page does not
-      reflow when the font lands. If the file fails to load, the site keeps working on the system
-      stack. The build fails on any page character the subset lacks, so the number above is checked
-      rather than believed.</dd>
+      <dd>{typography_entry()}</dd>
 
       <dt>The link-preview cards</dt>
       <dd>The picture a pasted link shows is drawn by <code>build/cards.js</code> from
@@ -7066,6 +7319,123 @@ def _claims_ctx(problems=()):
             "negatives": claims.negatives_state(ROOT), "fired": fired, "problems": []}
 
 
+def _moment_text(body):
+    """A finding as a reader can meet it: its text, the verdicts its options
+    carry and its figures' labels; axis keys (class fx-k) are not figures."""
+    body = re.sub(r'<text[^>]*class="[^"]*\bfx-k\b[^"]*"[^>]*>.*?</text>', " ", body, flags=re.S)
+    attrs = " ".join(re.findall(r'\b(?:data-verdict|aria-label)="([^"]*)"', body))
+    return html.unescape(re.sub(r"<[^>]+>", " ", body) + " " + attrs)
+
+
+def _moment_numerals(text):
+    """(value, decimals, as printed) for each numeral, leaving out the digits
+    in file names, form names (T1, T4A), fiscal-year labels and run names."""
+    text = re.sub(r"[\w./-]+\.(?:html|csv|json|py)\b", " ", text)
+    text = re.sub(r"\b(?:T\d+A?|Run \d+)\b", " ", text)
+    text = re.sub(r"\bFY(\d{4})\b", r"\1", text)
+    out = []
+    for m in re.finditer(r"\d[\d,]*(?:\.\d+)?", text):
+        s = m.group(0).rstrip(",")
+        out.append((float(s.replace(",", "")), len(s.split(".")[1]) if "." in s else 0, s))
+    return out
+
+
+def _moment_records(problems):
+    """{role: (headline figure, figures)}: what each finding may print, read
+    from the record files directly and not through lens_finding_facts()."""
+    import csv
+    from fractions import Fraction
+    import flagged_figures as ff
+    rd = lambda rel: open(os.path.join(ROOT, rel), encoding="utf-8")
+    out = {}
+    # Audit: the results row, the filed lines and the readings the forensic
+    # piece draws
+    row = next(r for r in csv.DictReader(rd("mscore-results.csv"))
+               if r["case"] == "Sino-Forest" and r["test_year"] == "FY2010")
+    cuts = [float(k[len("flag_at_"):]) for k in row if k.startswith("flag_at_")]
+    filed = {r["line_item"]: float(r["test_year"]) for r in csv.DictReader(rd("inputs-as-filed.csv"))
+             if r["case"] == "Sino-Forest" and r["period"] == "FY2010 vs FY2009"}
+    cont, net = filed["Income from continuing operations"], filed["Net income"]
+    cfo, ta = filed["Cash from operating activities"], filed["Total assets"]
+    m, w = float(row["M_score"]), ff.WEIGHT["TATA"]
+    sf_t, sf_p, _pos = ff.load()
+    v_c, v_n = ff.indices(sf_t, sf_p), ff.indices(sf_t, sf_p, tata=(net - cfo) / ta)
+    if round(v_c["M"], 6) != m:
+        problems.append(_p("53a", "mscore-results.csv: Sino-Forest FY2010 records M = %s; its filed lines give %.6f"
+                                  % (row["M_score"], v_c["M"])))
+    desc = re.search(r'<desc id="fhs-d">(.*?)</desc>', rd("flagged-in-hindsight.html").read(), re.S)
+    reads = [float(x.replace("\u2212", "-")) for x in re.findall(r": ([\u2212-]\d+\.\d+)", desc.group(1) if desc else "")]
+    out["audit"] = (("\u2212" if m < 0 else "") + "%.2f" % abs(m),
+                    [m, float(row["TATA"]), v_c["M"], v_n["M"], v_n["TATA"], v_n["M"] - v_c["M"],
+                     cont, net, cfo, ta, net - cont, w] + cuts + reads + [len(reads)])
+    # Tax: the slips and the keyed return, in cents
+    sc = json.load(rd("content/sign-case.json"))
+    env, key = {}, {}
+    for r in sc["envelope"]:
+        env[r["line"]] = env.get(r["line"], 0) + int(r["cents"])
+    for r in sc["keyed"]:
+        key[r["line"]] = key.get(r["line"], 0) + int(r["cents"])
+    var = [key.get(l, 0) - env.get(l, 0) for l in env]
+    tax = [sum(env.values()), sum(key.values()), sum(var)] + list(env.values()) + list(key.values()) + var
+    tax += [int(r["cents"]) for r in sc["envelope"] + sc["keyed"]]
+    out["tax"] = ("$" + format(sum(env.values()) / 100.0, ",.2f"),
+                  [c / 100.0 for c in tax] + [float(l) for l in env])
+    # FP&A: the bridge
+    vo = json.load(rd("content/valuation-output.json"))
+    b = vo["bridge"]
+    fpa = [b["from_value"], b["to_value"], b["gap"], b["adjustment"], b["growth_share_average"],
+           b["terminal_growth_average"], vo["expansion_growth_capex_share"], b["corner_growth_share_percent"]]
+    fpa += list(b["corners"].values()) + list(b["growth_share_first"].values()) + list(b["terminal_growth_first"].values())
+    fpa += [b["terminal_growth_first"]["growth_share"] - b["growth_share_first"]["growth_share"]]
+    fpa += [float(x) for k in b["corners"] for x in re.findall(r"\d+", k)]
+    fpa += [b["corners"][k2] - b["corners"][k1] for k1 in b["corners"] for k2 in b["corners"]]
+    out["fpa"] = ("$" + format(float(b["gap"]), ",.2f"), [float(x) for x in fpa])
+    # Data: the four runs performed again on the published price lines
+    lines = list(csv.DictReader(rd("disappearing-exception.csv")))
+    prods = {}
+    for r in lines:
+        p = prods.setdefault(r["product"], {"stock": int(r["stock_units"]), "cost": [], "sell": []})
+        p["cost" if r["line_type"] == "cost" else "sell"].append(
+            (int(r["units"]), int(round(float(r["price_dollars"]) * 100))))
+    def avg(ls, units):
+        return (Fraction(sum(u * c for u, c in ls), sum(u for u, _c in ls)) if units
+                else Fraction(sum(c for _u, c in ls), len(ls)))
+    def cent(x):
+        return Fraction(math.floor(x + Fraction(1, 2)))
+    runs = []
+    for units in (False, True):
+        for early in (False, True):
+            n, tot = 0, Fraction(0)
+            for p in prods.values():
+                cst, sll = avg(p["cost"], units), avg(p["sell"], units)
+                if early:
+                    cst, sll = cent(cst), cent(sll)
+                if cst > sll:
+                    n, tot = n + 1, tot + (cst - sll) * p["stock"]
+            runs.append((n, float(cent(tot)) / 100.0))
+    out["data"] = ("$" + format(runs[0][1], ",.2f"),
+                   [x for r in runs for x in r] + [len(lines), len(prods)])
+    # Consulting: Run 0 as filed, which the cockpit must agree with
+    r0 = rd("crucible-run-0.html").read()
+    cut = re.search(r"<span>Cutoff (\d{4})-(\d{2})-(\d{2})</span>", r0)
+    st = re.search(r'class="cm-bigstat num">([A-Z]+)<small>direction · probability ([\d.]+)</small>', r0)
+    q = re.search(r"<b>The question, as filed\.</b>(.*?)</p>", r0, re.S)
+    ck = re.search(r'crucible-run-0\.html">Run 0</a>.*?cutoff (\w{3}) (\d+) (\d{4}).*?<td>([A-Z]+) @ ([\d.]+)</td></tr>',
+                   rd("crucible-cockpit.html").read(), re.S)
+    if not (cut and st and q):
+        problems.append(_p("53a", "crucible-run-0.html: the cutoff, verdict or question can no longer be read"))
+        return out
+    d = datetime.date(*map(int, cut.groups()))
+    if not ck or (ck.group(1), int(ck.group(2)), int(ck.group(3)), ck.group(4), float(ck.group(5))) != (
+            d.strftime("%b"), d.day, d.year, st.group(1), float(st.group(2))):
+        problems.append(_p("53a", "crucible-cockpit.html: its Run 0 row disagrees with crucible-run-0.html "
+                                  "on the cutoff or the result"))
+    out["consulting"] = ("%.2f" % float(st.group(2)),
+                         [float(st.group(2)), d.day, d.year, 0, 1]
+                         + [float(x.replace(",", "")) for x in re.findall(r"\d[\d,]*(?:\.\d+)?", q.group(1))])
+    return out
+
+
 def _look(cid, page):
     """A check looked at a page: recorded as held until a problem names it."""
     check_site.records.setdefault(cid, {}).setdefault(page, True)
@@ -7377,6 +7747,126 @@ def check_site():
                 "not Inter; re-subset InterVariable-sub.woff2" % (ord(ch), ch, f)))
     except FileNotFoundError:
         problems.append(_p("10", "font subset: build/font-*-cmap.txt missing"))
+
+    # 10c. the chrome faces carry every character the shell can show. site.css
+    # sets the shell in Source Serif 4 and IBM Plex Mono as well as Inter, and
+    # those faces were once borrowed from two pieces' subsets, which lacked the
+    # degree sign every position angle prints. A character a page that loads
+    # site.css can show (text, attributes, inline data, the scripts' strings,
+    # the piece titles) and the family can render must be in the upright
+    # subsets; the italic must carry what the thesis sets in italic. site.css
+    # loads exactly the recorded chrome files, at their recorded weights, and
+    # every shell page preloads the serif roman.
+    import chrome_fonts
+    _man10 = {}
+    try:
+        _man10 = json.load(open(os.path.join(OUT, "fonts", "manifest.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        problems.append(_p("10c", "fonts/manifest.json: unreadable"))
+    _chrome10 = {f: r for f, r in (_man10.get("files") or {}).items() if r.get("piece") == "chrome"}
+    _shown10 = chrome_fonts.shown(OUT)
+    _shell10 = chrome_fonts.shell_pages(OUT)
+    for _f10, _raw10 in _shell10:
+        look("10c", _f10)
+    T["chrome"] = {"faces": len(_chrome10), "pages": len(_shell10),
+                   "roman": len(_shown10["roman"]), "italic": len(_shown10["italic"])}
+    for _fn10, _r10 in sorted(_chrome10.items()):
+        _have10 = set(_r10.get("codepoints") or [])
+        _fam10 = set(((_man10.get("families") or {}).get(_r10.get("family_dir")) or {}).get("cmap") or [])
+        _lack10 = [(cp, w) for cp, w in sorted(_shown10.get(_r10.get("shown"), {}).items())
+                   if cp in _fam10 and cp not in _have10]
+        for cp, w in _lack10[:6]:
+            problems.append(_p("10c", "%s: U+%04X (%r) is not in %s; run build/chrome_fonts.py"
+                               % (w, cp, chr(cp), _fn10)))
+        if len(_lack10) > 6:
+            problems.append(_p("10c", "%s lacks %d more characters the shell shows; run build/chrome_fonts.py"
+                               % (_fn10, len(_lack10) - 6)))
+    _css10 = open(os.path.join(OUT, "site.css"), encoding="utf-8").read()
+    _faces10 = {}
+    for _blk10 in re.findall(r"@font-face\s*\{([^}]*)\}", _css10):
+        _fam = re.search(r'font-family:\s*"?([\w ]+?)"?\s*;', _blk10)
+        _src = re.search(r'url\("?([^")]+)"?\)', _blk10)
+        if not (_fam and _src) or _fam.group(1) not in ("SourceSerif4", "IBMPlexMono"):
+            continue
+        _w = re.search(r"font-weight:\s*([\d ]+);", _blk10)
+        _faces10[_src.group(1)] = (_w.group(1).strip() if _w else "", "italic" in _blk10)
+    for _fn10, (_w10, _it10) in sorted(_faces10.items()):
+        _r10 = _chrome10.get(_fn10)
+        if not _r10:
+            problems.append(_p("10c", "site.css: sets the shell in %s, which is not a recorded chrome face" % _fn10))
+        elif _w10 != str(_r10.get("weight")) or _it10 != bool(_r10.get("italic")):
+            problems.append(_p("10c", "site.css: declares %s at weight %s%s; the manifest records %s%s"
+                               % (_fn10, _w10, " italic" if _it10 else "", _r10.get("weight"),
+                                  " italic" if _r10.get("italic") else "")))
+    for _fn10 in sorted(set(_chrome10) - set(_faces10)):
+        problems.append(_p("10c", "site.css: never loads the chrome face %s" % _fn10))
+    _pre10 = re.compile(r'<link rel="preload" href="/?%s" as="font" type="font/woff2" crossorigin>'
+                        % re.escape(CHROME_SERIF or "\0"))
+    for _f10 in SHELL_PAGES:
+        _p10 = os.path.join(OUT, _f10)
+        if os.path.exists(_p10) and not _pre10.search(open(_p10, encoding="utf-8").read()):
+            problems.append(_p("10c", "%s: does not preload the serif roman" % _f10))
+
+    # 10d. a rule asks Plex Mono only for a weight a file supplies. The mono is
+    # three static faces; a weight between them (560, 640, 660, 700 were all
+    # asked for) is drawn from a neighbour while the stylesheet says otherwise.
+    _mono_w10 = {w for _fn10, (w, _it) in _faces10.items() if "ibmplexmono" in _fn10}
+    for _m10 in re.finditer(r"([^{}]*)\{([^{}]*)\}", _css10):
+        _d10 = _m10.group(2)
+        _sh10 = re.search(r'(?:^|;)\s*font:\s*(\d{3})\s[^;]*"IBMPlexMono"', _d10)
+        _fw10 = re.search(r"font-weight:\s*(\d{3})", _d10) if re.search(r'font-family:\s*"IBMPlexMono"', _d10) else None
+        for _hit in (_sh10, _fw10):
+            if _hit and _hit.group(1) not in _mono_w10:
+                _ln10 = _css10[:_m10.start(2)].count("\n") + 1
+                problems.append(_p("10d", "site.css: line %d asks IBMPlexMono for weight %s; the faces are %s"
+                                   % (_ln10, _hit.group(1), ", ".join(sorted(_mono_w10)))))
+
+    # 53a. every figure a role's finding prints is a figure its record holds.
+    # The verdicts a pick reveals once lived as typed strings in site.js, about
+    # twenty figures no check read, and the Data moment named a mechanism
+    # ("join and null rules") its piece never uses. Each finding on the pages
+    # that carry one is read back: its headline figure must be the record's,
+    # every numeral in its text, its verdicts and its figures' labels must be
+    # one its own record files hold (read here, not through the code that
+    # wrote the copy), and the Data moment may not use the retired words.
+    _rec53 = _moment_records(problems)
+    _seen53 = set()
+    for _pg53 in ("index.html", "atlas.html", "selected.html"):
+        _fp53 = os.path.join(OUT, _pg53)
+        if not os.path.exists(_fp53):
+            continue
+        look("53a", _pg53)
+        _raw53 = open(_fp53, encoding="utf-8").read()
+        for _m53 in re.finditer(r'<aside class="lens-find" data-find="([\w-]+)"[^>]*>(.*?)</aside>', _raw53, re.S):
+            _rid53, _body53 = _m53.group(1), _m53.group(2)
+            _key53 = "audit" if _rid53 == "all" else _rid53
+            _seen53.add(_key53)
+            if _key53 not in _rec53:
+                problems.append(_p("53a", "%s: the %s finding has no record to be held to" % (_pg53, _rid53)))
+                continue
+            _fig53, _ok53 = _rec53[_key53]
+            _hd53 = re.search(r'<p class="lens-find-fig"><b>([^<]*)</b>', _body53)
+            if not _hd53 or html.unescape(_hd53.group(1)) != _fig53:
+                problems.append(_p("53a", "%s: the %s finding prints %s; its record gives %s"
+                                   % (_pg53, _rid53, html.unescape(_hd53.group(1)) if _hd53 else "no figure", _fig53)))
+            _txt53 = _moment_text(_body53)
+            if _key53 == "data":
+                for _w53 in re.findall(r"\b(join|null|errors logged|runtime error|ledger lines)\b", _txt53, re.I):
+                    problems.append(_p("53a", "%s: the Data finding says \"%s\", which disappearing-exception.html "
+                                              "never does" % (_pg53, _w53)))
+            for _v53, _d53, _s53 in _moment_numerals(_txt53):
+                if not any(abs(round(abs(x), _d53) - _v53) < 1e-9 for x in _ok53) and not (
+                        _d53 == 0 and 1900 <= _v53 <= 2030):
+                    problems.append(_p("53a", "%s: the %s finding prints %s, which no figure in its record gives"
+                                       % (_pg53, _rid53, _s53)))
+        if _pg53 == "index.html":
+            for _rid53, (_fig53, _ok53) in sorted(_rec53.items()):
+                _ls53 = re.search(r'id="lens-%s".*?class="ls-fig">([^<]*)<' % re.escape(_rid53), _raw53, re.S)
+                if _ls53 and html.unescape(_ls53.group(1)) != _fig53:
+                    problems.append(_p("53a", "index.html: the lead sheet prints %s for %s; its record gives %s"
+                                       % (html.unescape(_ls53.group(1)), _rid53, _fig53)))
+    for _rid53 in sorted(set(_rec53) - _seen53):
+        problems.append(_p("53a", "index.html: no page carries the %s finding" % _rid53))
 
     # 10b. the Atlas address has one spelling. The atlas-url block in site.js
     # is the only code that writes the query string or the history entry;
@@ -11536,6 +12026,7 @@ def _known_numbers():
     add([len(P), TOTAL_WORDS, TOTAL_FIGS, TOTAL_TBLS, CHECKPOINTS, DOC_MIN, WPM,
          FONT_BYTES, FONT_CODEPOINTS, N_TOOLS, N_PWA, N_INDEP, N_COURSE, N_PERSONAL,
          len(COURSES), UNIT, len(SHELL_PAGES), 404])
+    add([[c["size"], len(c["codepoints"]), c["glyphs"]] + _chrome_weights(c) for c in CHROME_FACES])
     # the colophon's definitions: figure area floor, density bands and floor
     add([6000, 1.0, 3.0, 400])
     add(figs.group_totals()); add(surface_totals())
