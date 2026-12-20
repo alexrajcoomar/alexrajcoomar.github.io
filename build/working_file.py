@@ -12,6 +12,7 @@ usage: python3 build/working_file.py
 """
 from __future__ import annotations
 
+import csv
 import hashlib
 import html
 import json
@@ -145,7 +146,235 @@ def corpus():
         "links": sorted(links),
         "totals": totals,
         "by_surface": dict(by_surface),
+        "provenance": provenance(),
+        "desks": desk_briefs(),
+        "trails": reading_trails(),
     }
+
+
+def money(cents):
+    return f"${cents / 100:,.2f}"
+
+
+def provenance():
+    """Three recorded findings, each read from a file already in the repo."""
+    sino = None
+    with open(os.path.join(ROOT, "mscore-results.csv"), encoding="utf-8") as fh:
+        for row in csv.DictReader(fh):
+            if row["case"] == "Sino-Forest" and row["test_year"] == "FY2010":
+                sino = row
+                break
+    if not sino:
+        raise SystemExit("mscore-results.csv is missing Sino-Forest FY2010")
+    score = float(sino["M_score"])
+    bridge = load("valuation-output.json")["bridge"]
+    sign = load("sign-case.json")
+    env = sum(row["cents"] for row in sign["envelope"])
+    keyed = sum(row["cents"] for row in sign["keyed"])
+    return [
+        {
+            "id": "sino-forest",
+            "label": "Sino-Forest FY2010",
+            "claim": (
+                f"Sino-Forest fiscal 2010 scores {score:.2f} under the form of the model "
+                f"used on the page. It does not cross the standard cut-off of -1.78."
+            ),
+            "figure": f"{score:.2f}",
+            "steps": [
+                {
+                    "k": "Claim",
+                    "t": f"M = {score:.2f}, flag at -1.78: {sino['flag_at_-1.78']}. Flag at -2.22: {sino['flag_at_-2.22']}.",
+                },
+                {
+                    "k": "Recorded source",
+                    "t": "mscore-results.csv, computed from inputs-as-filed.csv. The filing source named there is the Sino-Forest news release of 15 March 2011.",
+                },
+                {
+                    "k": "Check",
+                    "t": "The piece prints the same score and records that zero of three computable test years flag at -1.78 under this form of the model.",
+                },
+            ],
+            "open": "flagged-in-hindsight.html",
+            "open_label": "Open Flagged in Hindsight",
+            "instrument": "flagged-in-hindsight.html#thr",
+            "instrument_label": "Move the cut-off on the piece",
+        },
+        {
+            "id": "dollarama",
+            "label": "Dollarama bridge",
+            "claim": (
+                f"The gap between the maintenance reading of ${bridge['from_value']:.2f} and the "
+                f"expansion reading of ${bridge['to_value']:.2f} is ${bridge['gap']:.2f} a share."
+            ),
+            "figure": f"${bridge['gap']:.2f}",
+            "steps": [
+                {
+                    "k": "Claim",
+                    "t": (
+                        f"The recorded gap is ${bridge['gap']:.2f}. "
+                        f"Average split: growth share ${bridge['growth_share_average']:.2f}, "
+                        f"terminal growth ${bridge['terminal_growth_average']:.2f}, "
+                        f"published share ${bridge['adjustment']:.2f}."
+                    ),
+                },
+                {
+                    "k": "Recorded source",
+                    "t": "content/valuation-output.json, bridge block, computed by build/valuation.py from content/valuation-inputs.json.",
+                },
+                {
+                    "k": "Check",
+                    "t": "The Dollarama desk prints the same bridge: both orders total the same gap, and the average splits the interaction evenly.",
+                },
+            ],
+            "open": "dollarama-desk.html#where-the-gap-goes",
+            "open_label": "Open the Dollarama desk",
+            "instrument": "canadian-dcf-cca.html",
+            "instrument_label": "Open the valuation write-up",
+        },
+        {
+            "id": "t1-tie",
+            "label": "T1 slip reconciliation",
+            "claim": (
+                f"On the fictional slip file, the envelope and the keyed rows both total {money(env)}. "
+                "The totals agree, and the file is still wrong."
+            ),
+            "figure": money(env),
+            "steps": [
+                {
+                    "k": "Claim",
+                    "t": (
+                        f"Envelope {money(env)} from {len(sign['envelope'])} slips. "
+                        f"Keyed rows {money(keyed)} from {len(sign['keyed'])} rows. "
+                        "Bank of Halden's T5 is keyed twice. Corvale Agency's T4A is not keyed."
+                    ),
+                },
+                {
+                    "k": "Recorded source",
+                    "t": "content/sign-case.json. The names and amounts are fictional. No Taxwide client file is on this site.",
+                },
+                {
+                    "k": "Check",
+                    "t": "build/sign_case.py computes every total from those rows. Would you sign? asks the reader to mark the file before the test runs.",
+                },
+            ],
+            "open": "would-you-sign.html",
+            "open_label": "Open Would you sign?",
+            "instrument": "would-you-sign.html#mark",
+            "instrument_label": "Mark the slip file",
+        },
+    ]
+
+
+def desk_briefs():
+    return {
+        "all": {
+            "fit": "Start with the work, then the role. Each desk names one proof, one instrument to test, and two pieces to read.",
+            "proof_value": "200+",
+            "proof_unit": "client files, 2026 filing season",
+            "proof_role": "Tax Associate (Co-op), Taxwide Inc.",
+            "proof_line": "Prepared 200+ T1 returns in DT Max, verified figures against source records, documented work for review, and wrote plain-language client explanations.",
+            "instrument": "would-you-pass",
+            "reads": ["flagged-in-hindsight", "dollarama-desk"],
+        },
+        "audit": {
+            "fit": "Audit work here is testing whether the numbers hold: a journal sample marked before it is tested, then a forensic screen run on filings that existed before five Canadian collapses.",
+            "proof_value": "200+",
+            "proof_unit": "client files, 2026 filing season",
+            "proof_role": "Tax Associate (Co-op), Taxwide Inc.",
+            "proof_line": "Prepared and reconciled T1 returns, resolving incomplete source documentation before signature.",
+            "instrument": "would-you-pass",
+            "reads": ["flagged-in-hindsight", "five-shall-paragraphs"],
+        },
+        "tax": {
+            "fit": "Tax work here is reconciling a return to its slips, then carrying Canadian tax into a valuation instead of proxying it with book depreciation.",
+            "proof_value": "200+",
+            "proof_unit": "client files, 2026 filing season",
+            "proof_role": "Tax Associate (Co-op), Taxwide Inc.",
+            "proof_line": "Prepared 200+ T1 returns in DT Max and wrote plain-language client explanations of balances owing.",
+            "instrument": "would-you-sign",
+            "reads": ["canadian-dcf-cca", "us-canada-legal-architecture"],
+        },
+        "fpa": {
+            "fit": "FP&A work here is turning filings into a model and a decision: which assumption moves a valuation, and what a capital deployment case does to ROA.",
+            "proof_value": "$575M",
+            "proof_unit": "expansion decision, 2025",
+            "proof_role": "Pet Valu Strategic Growth Case, team of four",
+            "proof_line": "Built three-year pro forma models for two capital deployment strategies, stress-testing ROA, debt to EBITDA and net profit margin.",
+            "instrument": "dollarama-desk",
+            "reads": ["canadian-dcf-cca", "the-trillion-dollar-vintage"],
+        },
+        "data": {
+            "fit": "Data work here is a question answered with a method written down before the answer is known, and a dashboard built from multi-variable performance data.",
+            "proof_value": "CISA",
+            "proof_unit": "dashboard competition, 2024",
+            "proof_role": "UW CISA Interactive Business Dashboard Competition, team of four",
+            "proof_line": "Built the competition dashboard in Tableau and Excel from multi-variable performance datasets analysed in R.",
+            "instrument": "disappearing-exception",
+            "reads": ["price-of-divergence", "crucible-run-0"],
+        },
+        "consulting": {
+            "fit": "Consulting work here is a hard question broken down, argued from evidence, and written so the person deciding can act on it.",
+            "proof_value": "$575M",
+            "proof_unit": "expansion decision, 2025",
+            "proof_role": "Pet Valu Strategic Growth Case, team of four",
+            "proof_line": "Recommended conservative expansion to a simulated CEO and CFO panel on a sustained 16% ROA against a decline from 17% to 10% under the aggressive case.",
+            "instrument": "crucible-cockpit",
+            "reads": ["the-trillion-dollar-vintage", "whose-losses-count"],
+        },
+    }
+
+
+def reading_trails():
+    return [
+        {
+            "id": "forensic",
+            "title": "Forensic accounting and fraud screens",
+            "note": "A screen run before the collapse, then the cases that mark a file before any test.",
+            "pieces": [
+                "flagged-in-hindsight",
+                "would-you-pass",
+                "five-shall-paragraphs",
+                "disappearing-exception",
+                "crucible-run-c",
+            ],
+        },
+        {
+            "id": "valuation",
+            "title": "Valuation and Canadian tax",
+            "note": "A Dollarama valuation built on capital cost allowance, then the desk that asks which assumption moves the value.",
+            "pieces": [
+                "dollarama-desk",
+                "canadian-dcf-cca",
+                "the-trillion-dollar-vintage",
+                "chip-ledger",
+                "potter-ledger",
+            ],
+        },
+        {
+            "id": "controls",
+            "title": "Accounting controls and systems",
+            "note": "Revenue recognition, inventory tests, and the course shelf that holds the reporting rules.",
+            "pieces": [
+                "ifrs15-judgment-trainer",
+                "ifrs15-verification-memo",
+                "afm291-revenue-atlas",
+                "afm291-inventory-gap-map",
+                "afm291-reconciliation",
+            ],
+        },
+        {
+            "id": "technical",
+            "title": "AI and technical analysis",
+            "note": "Claim auditing, a locked backtest, and a laboratory of emergent pattern.",
+            "pieces": [
+                "crucible-cockpit",
+                "crucible-run-0",
+                "morphogenesis",
+                "transformers-study-guide",
+                "price-of-divergence",
+            ],
+        },
+    ]
 
 
 def mark_svg():
@@ -248,7 +477,7 @@ def footer(data):
   </div>
 </footer>
 {search_dialog(data)}
-<script type="application/json" id="wf-corpus">{json.dumps({"pieces": data["pieces"], "links": data["links"]}, ensure_ascii=True, separators=(",", ":"))}</script>
+<script type="application/json" id="wf-corpus">{json.dumps({"pieces": data["pieces"], "links": data["links"], "provenance": data["provenance"], "desks": data["desks"], "trails": data["trails"]}, ensure_ascii=True, separators=(",", ":"))}</script>
 <script src="working-file.js" defer></script>
 </body>
 </html>
@@ -256,11 +485,12 @@ def footer(data):
 
 
 def search_dialog(data):
-    return f"""<dialog class="wf-search" id="wf-search" aria-label="Search all work">
+    return f"""<dialog class="wf-search" id="wf-search" aria-label="Command and search palette">
   <form method="dialog">
-    <input id="wf-q" type="search" placeholder="Search {data['totals']['pieces']} pieces" autocomplete="off" spellcheck="false">
+    <input id="wf-q" type="search" placeholder="Search {data['totals']['pieces']} pieces, or jump to a desk" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="wf-hits">
   </form>
   <ul id="wf-hits" role="listbox" aria-label="Results"></ul>
+  <p class="wf-search-foot"><kbd>/</kbd> or <kbd>Ctrl</kbd><kbd>K</kbd> opens this palette. Escape closes it.</p>
 </dialog>
 """
 
@@ -347,6 +577,58 @@ def page_index(data):
     }]
     inst = "".join(card_html(p) for p in instruments)
 
+    briefs = data["desks"]
+    brief_html = []
+    for key, brief in briefs.items():
+        inst = data["by_slug"][brief["instrument"]]
+        reads = "".join(
+            f'<li><a href="{esc(data["by_slug"][slug]["u"])}"><b>{esc(data["by_slug"][slug]["t"])}</b>'
+            f'<span>{esc(data["by_slug"][slug]["s"])}</span></a></li>'
+            for slug in brief["reads"]
+        )
+        hidden = "" if key == "all" else " hidden"
+        brief_html.append(
+            f"""<article class="brief" data-brief="{esc(key)}"{hidden}>
+  <p class="kicker">Thirty-second briefing</p>
+  <p class="brief-fit">{esc(brief['fit'])}</p>
+  <div class="brief-grid">
+    <aside class="proof">
+      <b>{esc(brief['proof_value'])}</b>
+      <span>{esc(brief['proof_unit'])}</span>
+      <p class="proof-role">{esc(brief['proof_role'])}</p>
+      <p>{esc(brief['proof_line'])}</p>
+    </aside>
+    <div>
+      <p class="kicker">Test this now</p>
+      <a class="instrument" href="{esc(inst['u'])}"><b>{esc(inst['t'])}</b><span>{esc(inst['s'])}</span></a>
+      <p class="kicker">Read next</p>
+      <ol class="flagships">{reads}</ol>
+    </div>
+  </div>
+</article>"""
+        )
+
+    claims = []
+    for item in data["provenance"]:
+        steps = "".join(
+            f'<li><span>{esc(step["k"])}</span><p>{esc(step["t"])}</p></li>' for step in item["steps"]
+        )
+        claims.append(
+            f"""<article class="claim-card" data-claim="{esc(item['id'])}">
+  <button type="button" class="claim-open" aria-expanded="false" aria-controls="chain-{esc(item['id'])}">
+    <span class="kicker">{esc(item['label'])}</span>
+    <b>{esc(item['figure'])}</b>
+    <span>{esc(item['claim'])}</span>
+  </button>
+  <ol class="chain" id="chain-{esc(item['id'])}" hidden>{steps}
+    <li class="chain-acts">
+      <a class="btn-go" href="{esc(item['open'])}">{esc(item['open_label'])}</a>
+      <a class="btn-line" href="{esc(item['instrument'])}">{esc(item['instrument_label'])}</a>
+    </li>
+  </ol>
+</article>"""
+        )
+
     body = f"""<main id="main">
 <section class="threshold shell">
   <p class="kicker">{esc(site.get('standing', '2B'))} · Waterloo AFM Analytics · January to April 2027</p>
@@ -361,7 +643,9 @@ def page_index(data):
         <a class="btn-line" href="resume.html">Resume</a>
       </div>
     </div>
-    {proof_taxwide()}
+    <div id="hero-brief">
+      {''.join(brief_html)}
+    </div>
   </div>
   <dl class="facts">
     <div><dt>Pieces</dt><dd>{t['pieces']}</dd></div>
@@ -371,11 +655,20 @@ def page_index(data):
   </dl>
 </section>
 
+<section class="band" id="trace">
+  <div class="shell">
+    <p class="kicker">The evidence board</p>
+    <h2>Trace a claim</h2>
+    <p class="note">Three findings already on the record. Open one and the chain runs from the claim to the file that holds it, then to the check, then to the piece or the instrument.</p>
+    <div class="board">{''.join(claims)}</div>
+  </div>
+</section>
+
 <section class="band">
   <div class="shell">
     <p class="kicker">The desks</p>
     <h2>I am hiring for</h2>
-    <p class="note">Choose a desk. Each one names the practice that belongs to it, the skills the pieces show, and three pieces to open first.</p>
+    <p class="note">Choose a desk. The briefing above reframes with it. The address keeps the desk, so a hiring reader can be sent straight to it.</p>
     <div class="desk-tabs" role="tablist" aria-label="Hiring desks">{''.join(tabs)}</div>
     {''.join(panels)}
   </div>
@@ -453,15 +746,38 @@ def page_index(data):
 
 
 def map_block(data):
-    return f"""<div class="map-wrap">
+    roles = [("all", "All desks")] + [(r["id"], r["label"]) for r in data["lenses"]["roles"]]
+    role_chips = "".join(
+        f'<button class="chip" type="button" data-map-filter="role" data-value="{esc(val)}" aria-pressed="{"true" if val == "all" else "false"}">{esc(label)}</button>'
+        for val, label in roles
+    )
+    kind_chips = "".join(
+        f'<button class="chip" type="button" data-map-filter="kind" data-value="{esc(val)}" aria-pressed="{"true" if val == "all" else "false"}">{esc(label)}</button>'
+        for val, label in [("all", "All kinds"), ("essay", "Essays"), ("tool", "Tools"), ("reference", "References")]
+    )
+    origin_chips = "".join(
+        f'<button class="chip" type="button" data-map-filter="surface" data-value="{esc(val)}" aria-pressed="{"true" if val == "all" else "false"}">{esc(label)}</button>'
+        for val, label in [("all", "All origins"), ("independent", "Independent"), ("course", "Coursework"), ("personal", "Personal")]
+    )
+    nodes = "".join(
+        f'<button type="button" class="map-node" data-slug="{esc(p["slug"])}" aria-label="{esc(p["t"])}, {esc(p["k"])}, {esc(p["surface"])}">{esc(p["t"])}</button>'
+        for p in data["pieces"]
+    )
+    return f"""<div class="map-filters" aria-label="Filter the map">
+  <div class="filter-row">{role_chips}</div>
+  <div class="filter-row">{kind_chips}</div>
+  <div class="filter-row">{origin_chips}</div>
+</div>
+<div class="map-wrap">
   <div>
-    <canvas id="wf-map" role="img" aria-label="Map of every listed piece. Independent work is filled carbon, coursework is an open ring, personal work is pencil. Lines are recorded prose links."></canvas>
+    <canvas id="wf-map" tabindex="0" role="application" aria-label="Map of every listed piece. Use arrow keys to move, Enter to inspect, Escape to clear."></canvas>
     <p class="map-legend"><span><i class="lg-ind"></i>Independent</span><span><i class="lg-crs"></i>Coursework</span><span><i class="lg-per"></i>Personal</span></p>
+    <div class="map-nodes" id="wf-map-nodes">{nodes}</div>
     <noscript><p class="note">The map needs a browser that runs scripts. The reading room list does not.</p></noscript>
   </div>
-  <aside class="map-card" id="wf-map-card" aria-live="polite">
-    <h3>The stacks</h3>
-    <p>Each mark is one piece. A line is a link one document's prose makes to another.</p>
+  <aside class="map-card inspector" id="wf-map-card" aria-live="polite">
+    <h3>Inspector</h3>
+    <p>Each mark is one piece. A line is a link one document's prose makes to another. Tab to the map, then use the arrow keys.</p>
   </aside>
 </div>
 <details class="map-list">
@@ -514,6 +830,19 @@ def library_filters(data, role_preselect=""):
 """
 
 
+def trail_html(data, trail):
+    items = []
+    for slug in trail["pieces"]:
+        p = data["by_slug"].get(slug)
+        if not p:
+            continue
+        items.append(f'<li><a href="{esc(p["u"])}">{esc(p["t"])}</a></li>')
+    return (
+        f'<article class="trail"><h3>{esc(trail["title"])}</h3>'
+        f'<p>{esc(trail["note"])}</p><ol>{"".join(items)}</ol></article>'
+    )
+
+
 def page_library(data):
     cards = "".join(card_html(p) for p in data["pieces"])
     body = f"""<main id="main">
@@ -521,6 +850,13 @@ def page_library(data):
   <p class="kicker">Reading room</p>
   <h1 class="display">The stacks</h1>
   <p class="lede">All {data['totals']['pieces']} pieces, searchable by title, standfirst, tag, origin and hiring desk. The map is the same corpus drawn as documents and the links their prose actually makes.</p>
+</section>
+<section class="band" id="trails">
+  <div class="shell">
+    <p class="kicker">Reading trails</p>
+    <h2>Four ways through an hour</h2>
+    <div class="trails">{''.join(trail_html(data, trail) for trail in data['trails'])}</div>
+  </div>
 </section>
 <section class="band" id="stacks">
   <div class="shell">
@@ -755,6 +1091,9 @@ def chrome_block():
     return (
         f"{CHROME_MARK}\n"
         '<link rel="stylesheet" href="working-file-chrome.css">\n'
+        "<script>(function(){try{var t=localStorage.getItem('theme');"
+        "if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);"
+        "}catch(e){}})();</script>\n"
         f"{CHROME_END}\n"
     )
 

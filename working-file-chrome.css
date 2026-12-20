@@ -4,10 +4,12 @@
 
 #__rb{
   background:#f3eee3 !important;
-  border-bottom-color:#d3c8b4 !important;
+  border-bottom:1px solid #d3c8b4 !important;
+  box-shadow:inset 3px 0 0 #9e2b24;
   color:#4a453c !important;
   font-family:InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif !important;
 }
+#__rb .__rb-home{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif !important}
 #__rb a{color:#1a4f8b !important}
 #__rb .__rb-home{color:#1c1914 !important}
 #__rb .__rb-home i{color:#5c564c !important}

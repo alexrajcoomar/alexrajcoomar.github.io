@@ -1,4 +1,5 @@
-/* The Long Room. Enhancement only: every link works with scripts off. */
+/* The Long Room. Enhancement only: every link works with scripts off.
+   Motion is pointer, focus, or key driven. Nothing requests a frame at rest. */
 (function () {
   "use strict";
 
@@ -37,29 +38,68 @@
     paintTheme();
   }
 
+  /* Torch: a static light that moves only when the reader moves. */
+  function placeTorch(x, y) {
+    root.style.setProperty("--torch-x", x + "px");
+    root.style.setProperty("--torch-y", y + "px");
+  }
+  document.addEventListener("pointermove", function (ev) {
+    placeTorch(ev.clientX, ev.clientY);
+  });
+  document.addEventListener("focusin", function (ev) {
+    var box = ev.target.getBoundingClientRect && ev.target.getBoundingClientRect();
+    if (box) placeTorch(box.left + box.width / 2, box.top + box.height / 2);
+  });
+
   var corpusEl = document.getElementById("wf-corpus");
-  var corpus = { pieces: [], links: [] };
+  var corpus = { pieces: [], links: [], provenance: [], desks: {}, trails: [] };
   if (corpusEl) {
-    try { corpus = JSON.parse(corpusEl.textContent); } catch (e) { corpus = { pieces: [], links: [] }; }
+    try { corpus = JSON.parse(corpusEl.textContent); } catch (e) {}
   }
   var bySlug = {};
   corpus.pieces.forEach(function (p) { bySlug[p.slug] = p; });
 
-  /* search */
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[c];
+    });
+  }
+
+  /* command palette */
   var dlg = document.getElementById("wf-search");
   var input = document.getElementById("wf-q");
   var list = document.getElementById("wf-hits");
   var openBtn = document.getElementById("wf-searchbtn");
   var active = 0;
 
+  var actions = [
+    { t: "Hiring desk: Audit", s: "Open the audit briefing", u: "index.html?desk=audit", kind: "action" },
+    { t: "Hiring desk: Tax", s: "Open the tax briefing", u: "index.html?desk=tax", kind: "action" },
+    { t: "Hiring desk: FP&A", s: "Open the FP&A briefing", u: "index.html?desk=fpa", kind: "action" },
+    { t: "Hiring desk: Data", s: "Open the data briefing", u: "index.html?desk=data", kind: "action" },
+    { t: "Hiring desk: Consulting", s: "Open the consulting briefing", u: "index.html?desk=consulting", kind: "action" },
+    { t: "Night ledger", s: "Switch to the dark face", u: "#theme-dark", kind: "action" },
+    { t: "Working paper", s: "Switch to the light face", u: "#theme-light", kind: "action" },
+    { t: "Interactive instruments", s: "Would you pass, Would you sign, Dollarama desk", u: "tools.html", kind: "action" },
+    { t: "Resume", s: "Education, Taxwide, projects", u: "resume.html", kind: "action" },
+    { t: "Atlas", s: "Every section, on one sphere", u: "atlas.html", kind: "action" },
+    { t: "Reading room", s: "All 78 pieces", u: "library.html", kind: "action" }
+  ];
+
   function hitsFor(q) {
     q = (q || "").trim().toLowerCase();
     var out = [];
+    actions.forEach(function (a) {
+      var hay = (a.t + " " + a.s).toLowerCase();
+      if (!q || hay.indexOf(q) > -1) out.push(a);
+    });
     for (var i = 0; i < corpus.pieces.length; i++) {
       var p = corpus.pieces[i];
-      var hay = (p.t + " " + p.s + " " + (p.tags || []).join(" ") + " " + (p.c || "") + " " + p.k).toLowerCase();
-      if (!q || hay.indexOf(q) > -1) out.push(p);
-      if (out.length >= 12) break;
+      var hay = (p.t + " " + p.s + " " + (p.tags || []).join(" ") + " " + (p.c || "") + " " + p.k + " " + (p.roles || []).join(" ")).toLowerCase();
+      if (!q || hay.indexOf(q) > -1) {
+        out.push({ t: p.t, s: p.s, u: p.u, kind: "piece" });
+      }
+      if (out.length >= 16) break;
     }
     return out;
   }
@@ -68,18 +108,13 @@
     var hits = hitsFor(input.value);
     active = 0;
     if (!hits.length) {
-      list.innerHTML = "<li class=\"empty\">No piece matches that search.</li>";
+      list.innerHTML = "<li class=\"empty\">No piece or action matches that search.</li>";
       return;
     }
     list.innerHTML = hits.map(function (p, i) {
-      return "<li role=\"option\"><a href=\"" + p.u + "\" aria-selected=\"" + (i === 0 ? "true" : "false") + "\"><b>" +
+      return "<li role=\"option\"><a href=\"" + p.u + "\" data-kind=\"" + p.kind + "\" aria-selected=\"" + (i === 0 ? "true" : "false") + "\"><b>" +
         escapeHtml(p.t) + "</b><br><span class=\"small\">" + escapeHtml(p.s) + "</span></a></li>";
     }).join("");
-  }
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[c];
-    });
   }
   function openSearch() {
     if (!dlg) return;
@@ -96,6 +131,12 @@
   if (openBtn) openBtn.addEventListener("click", openSearch);
   if (input) input.addEventListener("input", renderHits);
   if (list) {
+    list.addEventListener("click", function (ev) {
+      var a = ev.target.closest("a");
+      if (!a) return;
+      if (a.getAttribute("href") === "#theme-dark") { ev.preventDefault(); setTheme("dark"); closeSearch(); }
+      if (a.getAttribute("href") === "#theme-light") { ev.preventDefault(); setTheme("light"); closeSearch(); }
+    });
     list.addEventListener("keydown", function (ev) {
       var links = list.querySelectorAll("a");
       if (!links.length) return;
@@ -105,6 +146,14 @@
         for (var i = 0; i < links.length; i++) links[i].setAttribute("aria-selected", i === active ? "true" : "false");
         links[active].focus();
       }
+      if (ev.key === "Enter" && links[active]) links[active].click();
+    });
+  }
+  if (input) {
+    input.addEventListener("keydown", function (ev) {
+      var links = list ? list.querySelectorAll("a") : [];
+      if (ev.key === "ArrowDown" && links[0]) { ev.preventDefault(); links[0].focus(); }
+      if (ev.key === "Enter" && links[0]) { ev.preventDefault(); links[0].click(); }
     });
   }
   document.addEventListener("keydown", function (ev) {
@@ -117,21 +166,23 @@
     if (ev.key === "Escape") closeSearch();
   });
 
-  /* role desks */
+  /* desks and briefings */
   var tabs = document.querySelectorAll("[data-desk]");
   function showDesk(id) {
-    var panels = document.querySelectorAll("[data-desk-panel]");
     tabs.forEach(function (tab) {
-      var on = tab.getAttribute("data-desk") === id;
-      tab.setAttribute("aria-selected", on ? "true" : "false");
+      tab.setAttribute("aria-selected", tab.getAttribute("data-desk") === id ? "true" : "false");
     });
-    panels.forEach(function (panel) {
+    document.querySelectorAll("[data-desk-panel]").forEach(function (panel) {
       panel.hidden = panel.getAttribute("data-desk-panel") !== id;
+    });
+    document.querySelectorAll("[data-brief]").forEach(function (brief) {
+      brief.hidden = brief.getAttribute("data-brief") !== id;
     });
     try {
       var url = new URL(location.href);
-      if (id === "all") url.searchParams.delete("lens");
-      else url.searchParams.set("lens", id);
+      url.searchParams.delete("lens");
+      if (id === "all") url.searchParams.delete("desk");
+      else url.searchParams.set("desk", id);
       history.replaceState(history.state, "", url.pathname + url.search + url.hash);
     } catch (e) {}
   }
@@ -140,10 +191,38 @@
       tab.addEventListener("click", function () { showDesk(tab.getAttribute("data-desk")); });
     });
     var start = "all";
-    try { start = new URLSearchParams(location.search).get("lens") || "all"; } catch (e) {}
-    if (!document.querySelector('[data-desk="' + start + '"]')) start = "all";
-    showDesk(start);
+    try {
+      var params = new URLSearchParams(location.search);
+      start = params.get("desk") || params.get("lens") || "all";
+    } catch (e) {}
+    if (!document.querySelector('[data-desk="' + start + '"]') && start !== "all") start = "all";
+    if (document.querySelector("[data-brief]")) showDesk(start);
+    else {
+      tabs.forEach(function (tab) {
+        tab.setAttribute("aria-selected", tab.getAttribute("data-desk") === start ? "true" : "false");
+      });
+      document.querySelectorAll("[data-desk-panel]").forEach(function (panel) {
+        panel.hidden = panel.getAttribute("data-desk-panel") !== start;
+      });
+    }
   }
+
+  /* trace a claim */
+  document.querySelectorAll(".claim-open").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var open = btn.getAttribute("aria-expanded") === "true";
+      document.querySelectorAll(".claim-open").forEach(function (other) {
+        other.setAttribute("aria-expanded", "false");
+        var chain = document.getElementById(other.getAttribute("aria-controls"));
+        if (chain) chain.hidden = true;
+      });
+      if (!open) {
+        btn.setAttribute("aria-expanded", "true");
+        var next = document.getElementById(btn.getAttribute("aria-controls"));
+        if (next) next.hidden = false;
+      }
+    });
+  });
 
   /* library filters */
   var cards = document.querySelectorAll(".card[data-slug]");
@@ -173,8 +252,7 @@
   document.querySelectorAll("[data-filter]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var key = btn.getAttribute("data-filter");
-      var val = btn.getAttribute("data-value");
-      state[key] = val;
+      state[key] = btn.getAttribute("data-value");
       document.querySelectorAll('[data-filter="' + key + '"]').forEach(function (other) {
         other.setAttribute("aria-pressed", other === btn ? "true" : "false");
       });
@@ -192,11 +270,19 @@
   } catch (e) {}
   applyLib();
 
-  /* connection map: document-level, drawn from recorded links */
+  /* map */
   var canvas = document.getElementById("wf-map");
   var card = document.getElementById("wf-map-card");
   var nodes = [];
   var hover = -1;
+  var selected = -1;
+  var mapFilter = { role: "all", kind: "all", surface: "all" };
+
+  function matches(p) {
+    return (mapFilter.kind === "all" || p.k.toLowerCase() === mapFilter.kind) &&
+      (mapFilter.surface === "all" || p.surface === mapFilter.surface) &&
+      (mapFilter.role === "all" || (p.roles || []).indexOf(mapFilter.role) > -1);
+  }
 
   function layout() {
     if (!canvas) return;
@@ -241,15 +327,16 @@
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     var index = {};
     nodes.forEach(function (n, i) { index[n.p.slug] = i; });
-    ctx.lineWidth = Math.max(1, canvas.width / 900);
+    var focus = selected >= 0 ? selected : hover;
     corpus.links.forEach(function (pair) {
       var a = nodes[index[pair[0]]], b = nodes[index[pair[1]]];
       if (!a || !b) return;
-      var lit = hover >= 0 && (nodes[hover] === a || nodes[hover] === b);
+      var lit = focus >= 0 && (nodes[focus] === a || nodes[focus] === b);
       var cross = a.p.surface !== b.p.surface;
       if (!lit && !cross && a.p.surface === "course") return;
+      var on = matches(a.p) && matches(b.p);
       ctx.strokeStyle = lit ? carbon : rule;
-      ctx.globalAlpha = lit ? 0.95 : (cross ? 0.7 : 0.55);
+      ctx.globalAlpha = !on ? 0.08 : (lit ? 0.95 : (cross ? 0.7 : 0.55));
       ctx.lineWidth = lit ? Math.max(1.6, canvas.width / 700) : Math.max(1.1, canvas.width / 1000);
       ctx.beginPath();
       ctx.moveTo(a.x, a.y);
@@ -258,6 +345,8 @@
     });
     ctx.globalAlpha = 1;
     nodes.forEach(function (n, i) {
+      var on = matches(n.p);
+      ctx.globalAlpha = on ? 1 : 0.22;
       ctx.beginPath();
       ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
       if (n.p.surface === "independent") {
@@ -271,7 +360,7 @@
         ctx.lineWidth = Math.max(1.2, canvas.width / 800);
         ctx.stroke();
       }
-      if (i === hover) {
+      if (i === focus || i === selected) {
         ctx.strokeStyle = ink;
         ctx.lineWidth = 2;
         ctx.beginPath();
@@ -279,6 +368,7 @@
         ctx.stroke();
       }
     });
+    ctx.globalAlpha = 1;
   }
 
   function nodeAt(ev) {
@@ -294,46 +384,110 @@
     return best;
   }
 
-  function showNode(i) {
+  function relatedOf(slug) {
+    var outgoing = [], incoming = [];
+    corpus.links.forEach(function (pair) {
+      if (pair[0] === slug && bySlug[pair[1]]) outgoing.push(bySlug[pair[1]]);
+      if (pair[1] === slug && bySlug[pair[0]]) incoming.push(bySlug[pair[0]]);
+    });
+    return { outgoing: outgoing, incoming: incoming };
+  }
+
+  function inspect(i) {
+    selected = i;
     hover = i;
     drawMap();
+    document.querySelectorAll(".map-node").forEach(function (btn) {
+      btn.setAttribute("aria-current", nodes[i] && btn.getAttribute("data-slug") === nodes[i].p.slug ? "true" : "false");
+    });
     if (!card) return;
     if (i < 0) {
-      card.innerHTML = "<h3>The stacks</h3><p>Each mark is one piece. A line is a link one document's prose makes to another. Point at a mark, or tab through the list under the map.</p>";
+      card.innerHTML = "<h3>Inspector</h3><p>Each mark is one piece. A line is a link one document's prose makes to another.</p>";
       return;
     }
     var p = nodes[i].p;
-    var related = [];
-    corpus.links.forEach(function (pair) {
-      if (pair[0] === p.slug && bySlug[pair[1]]) related.push(bySlug[pair[1]]);
-      if (pair[1] === p.slug && bySlug[pair[0]]) related.push(bySlug[pair[0]]);
-    });
-    var uniq = [];
-    var seen = {};
-    related.forEach(function (r) { if (!seen[r.slug]) { seen[r.slug] = 1; uniq.push(r); } });
-    card.innerHTML = "<h3><a href=\"" + p.u + "\">" + escapeHtml(p.t) + "</a></h3>" +
+    var rel = relatedOf(p.slug);
+    function hopList(items, empty) {
+      if (!items.length) return "<p class=\"small\">" + empty + "</p>";
+      return "<ul class=\"hops\">" + items.slice(0, 10).map(function (r) {
+        return "<li><button type=\"button\" class=\"hop\" data-slug=\"" + r.slug + "\">" + escapeHtml(r.t) + "</button></li>";
+      }).join("") + "</ul>";
+    }
+    card.innerHTML = "<h3>" + escapeHtml(p.t) + "</h3>" +
       "<p>" + escapeHtml(p.s) + "</p>" +
       "<p class=\"small\">" + escapeHtml(p.k) + " · " + escapeHtml(p.surface) +
+      (p.d ? " · " + escapeHtml(p.d) : "") +
       (p.w ? " · " + p.w.toLocaleString("en-CA") + " words" : "") + "</p>" +
-      (uniq.length ? "<p>Linked from the prose:</p><ul>" + uniq.slice(0, 8).map(function (r) {
-        return "<li><a href=\"" + r.u + "\">" + escapeHtml(r.t) + "</a></li>";
-      }).join("") + "</ul>" : "<p class=\"small\">No recorded prose link to another listed piece.</p>");
+      "<p class=\"small\">Desks: " + ((p.roles && p.roles.length) ? escapeHtml(p.roles.join(", ")) : "none declared") + "</p>" +
+      "<p><a class=\"btn-go\" href=\"" + p.u + "\">Open the piece</a></p>" +
+      "<p class=\"kicker\">Outgoing prose links</p>" + hopList(rel.outgoing, "No outgoing prose link to another listed piece.") +
+      "<p class=\"kicker\">Incoming prose links</p>" + hopList(rel.incoming, "No incoming prose link from another listed piece.");
+  }
+
+  function indexOfSlug(slug) {
+    for (var i = 0; i < nodes.length; i++) if (nodes[i].p.slug === slug) return i;
+    return -1;
+  }
+
+  function moveSelection(dir) {
+    if (!nodes.length) return;
+    var i = selected < 0 ? 0 : selected;
+    var guard = 0;
+    do {
+      i = (i + dir + nodes.length) % nodes.length;
+      guard += 1;
+    } while (!matches(nodes[i].p) && guard < nodes.length);
+    inspect(i);
   }
 
   if (canvas) {
     layout();
     drawMap();
-    canvas.addEventListener("pointermove", function (ev) { showNode(nodeAt(ev)); });
-    canvas.addEventListener("pointerleave", function () { showNode(-1); });
+    canvas.addEventListener("pointermove", function (ev) {
+      hover = nodeAt(ev);
+      drawMap();
+    });
+    canvas.addEventListener("pointerleave", function () {
+      hover = selected;
+      drawMap();
+    });
     canvas.addEventListener("click", function (ev) {
       var i = nodeAt(ev);
-      if (i >= 0) location.href = nodes[i].p.u;
+      if (i >= 0) inspect(i);
+    });
+    canvas.addEventListener("keydown", function (ev) {
+      if (ev.key === "ArrowRight" || ev.key === "ArrowDown") { ev.preventDefault(); moveSelection(1); }
+      if (ev.key === "ArrowLeft" || ev.key === "ArrowUp") { ev.preventDefault(); moveSelection(-1); }
+      if (ev.key === "Enter" && selected >= 0) { ev.preventDefault(); location.href = nodes[selected].p.u; }
+      if (ev.key === "Escape") { inspect(-1); }
     });
     window.addEventListener("resize", function () { layout(); drawMap(); });
-    showNode(-1);
   }
 
-  /* keep theme in sync if another page wrote it */
+  document.querySelectorAll("[data-map-filter]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var key = btn.getAttribute("data-map-filter");
+      mapFilter[key] = btn.getAttribute("data-value");
+      document.querySelectorAll('[data-map-filter="' + key + '"]').forEach(function (other) {
+        other.setAttribute("aria-pressed", other === btn ? "true" : "false");
+      });
+      drawMap();
+    });
+  });
+  document.querySelectorAll(".map-node").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      inspect(indexOfSlug(btn.getAttribute("data-slug")));
+      if (canvas) canvas.focus();
+    });
+  });
+  if (card) {
+    card.addEventListener("click", function (ev) {
+      var hop = ev.target.closest(".hop");
+      if (!hop) return;
+      inspect(indexOfSlug(hop.getAttribute("data-slug")));
+    });
+  }
+
   if (!root.getAttribute("data-theme")) {
     var stored = storedTheme();
     if (stored === "light" || stored === "dark") root.setAttribute("data-theme", stored);
