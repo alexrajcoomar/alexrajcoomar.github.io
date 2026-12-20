@@ -599,6 +599,16 @@
       r.addEventListener("mouseleave", clear);
       r.addEventListener("blur", clear);
     });
+    function echoLens(v) {
+      rows.forEach(function (r) {
+        var roles = (r.getAttribute("data-roles") || "").split(/\s+/).filter(Boolean);
+        var on = !v || v === "all" || roles.indexOf(v) >= 0;
+        r.classList.toggle("cf-dim", !on);
+        r.classList.toggle("cf-lit", on && v && v !== "all");
+      });
+    }
+    echoLens(document.documentElement.getAttribute("data-lens") || "all");
+    document.addEventListener("lenschange", function (e) { echoLens(e.detail); });
   })();
 
   /* --------------------------------------------- linkable sections --
@@ -747,9 +757,11 @@
     var kEl = document.getElementById("prov-k"), hEl = document.getElementById("prov-h"),
         defEl = document.getElementById("prov-def"), srcEl = document.getElementById("prov-src"),
         lnEl = document.getElementById("prov-links");
+    var openedNum = null;
     function fmt(v) { var x = Number(v); return isFinite(x) ? x.toLocaleString("en-CA") : String(v); }
     function a(href, text) { var l = document.createElement("a"); l.href = href; l.textContent = text; return l; }
     function open(el) {
+      openedNum = el;
       var kind = el.getAttribute("data-m"), of = el.getAttribute("data-of"), val = el.getAttribute("value");
       var def = D.defs[kind]; if (!def) return;
       var piece = of && D.pieces[of];
@@ -769,12 +781,40 @@
       } else {
         srcEl.textContent = "The sum over the " + meas.pieces + " listed pieces of what " + meas.tool + " measured for each, held in " + meas.record + " (digest " + meas.digest + "); the " + meas.transcripts + " transcripts are measured there too but not summed here.";
       }
-      lnEl.appendChild(a("colophon.html#def-" + kind, "The definition on the colophon"));
+        lnEl.appendChild(a("colophon.html#def-" + kind, "The definition on the colophon"));
       lnEl.appendChild(document.createTextNode(" · "));
       lnEl.appendChild(a(meas.record, "The record"));
       lnEl.appendChild(document.createTextNode(" · "));
       lnEl.appendChild(a(meas.tool, "The script"));
+      var reBtn = document.getElementById("prov-reperform"), reOut = document.getElementById("prov-re");
+      var canRe = !!(el.closest && el.closest("#statement tr.total") &&
+        document.querySelector("#statement tr.sub data.m"));
+      if (reBtn) reBtn.hidden = !canRe;
+      if (reOut) { reOut.hidden = true; reOut.textContent = ""; }
+      [].forEach.call(document.querySelectorAll("#statement .ticked"), function (n) { n.classList.remove("ticked"); });
       dlg.showModal();
+    }
+    function reperform(kind, printed) {
+      var rows = [].slice.call(document.querySelectorAll("#statement tr.sub"));
+      if (!rows.length) return;
+      var sum = 0, n = 0;
+      rows.forEach(function (row) {
+        var cell = row.querySelector('data.m[data-m="' + kind + '"]');
+        if (!cell) return;
+        var v = Number(cell.getAttribute("value"));
+        if (!isFinite(v)) return;
+        sum += v; n++;
+        cell.classList.add("ticked");
+        if (cell.parentNode) cell.parentNode.classList.add("ticked");
+      });
+      var out = document.getElementById("prov-re");
+      if (!out) return;
+      out.hidden = false;
+      if (n && Math.abs(sum - Number(printed)) < 1e-6) {
+        out.textContent = fmt(sum) + " from " + n + " addends agrees to the printed total.";
+      } else {
+        out.textContent = "Exception: the addends sum to " + fmt(sum) + ", and the printed total is " + fmt(printed) + ".";
+      }
     }
     /* the totals join the Tab order; a number inside a row opens with a
        pointer only, so a keyboard reader is not made to stop at every figure
@@ -792,6 +832,17 @@
       el.addEventListener("keydown", function (e) {
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(el); }
       });
+    });
+    var reBtn = document.getElementById("prov-reperform");
+    if (reBtn) reBtn.addEventListener("click", function (e) {
+      e.preventDefault(); e.stopPropagation();
+      var k = openedNum ? openedNum.getAttribute("data-m") : "words";
+      var printed = openedNum ? openedNum.getAttribute("value") : null;
+      if (printed == null) {
+        var tot = document.querySelector('#statement tr.total data.m[data-m="' + k + '"]');
+        printed = tot ? tot.getAttribute("value") : "0";
+      }
+      reperform(k, printed);
     });
   })();
 
@@ -1009,6 +1060,14 @@
           url.searchParams.set("yaw", st.o.yaw);
           url.searchParams.set("pitch", st.o.pitch);
         }
+        var zoom = (document.getElementById("acanvas") || {}).getAttribute &&
+          document.getElementById("acanvas").getAttribute("data-zoom");
+        if (!zoom) {
+          try { zoom = sessionStorage.getItem("sphere.zoom"); } catch (e2) {}
+        }
+        if (zoom && path === "atlas.html" && zoom !== "1.000" && zoom !== "1") {
+          url.searchParams.set("zoom", zoom);
+        }
         var href = link.getAttribute("href") || "";
         if (href.charAt(0) === "/" || href.indexOf("://") >= 0) return;
         link.setAttribute("href", path + url.search + url.hash);
@@ -1022,6 +1081,11 @@
       if (a) carryAll();
     }, true);
     addEventListener("pagehide", persist);
+    addEventListener("pageshow", function (e) {
+      if (!e.persisted) return;
+      persist();
+      carryAll();
+    });
   })();
 
   (function () {
@@ -1329,6 +1393,25 @@
         }
         ctx.stroke();
       }
+      /* far-side chords: dashed, quieter, so a link that runs behind the
+         sphere is still a recorded relationship rather than a missing one */
+      ctx.save();
+      ctx.setLineDash([2, 4]);
+      ctx.strokeStyle = rgba(C.l, DK ? 0.22 : 0.2);
+      ctx.lineWidth = 1;
+      started = false;
+      ctx.beginPath();
+      for (i = 0; i <= upto; i++) {
+        t = i / 48;
+        k1 = Math.sin((1 - t) * om) / so; k2 = Math.sin(t * om) / so;
+        s = project([A[0] * k1 + B[0] * k2, A[1] * k1 + B[1] * k2, A[2] * k1 + B[2] * k2]);
+        if (s[2] >= -0.02) { started = false; continue; }
+        seen = true;
+        if (!started) { ctx.moveTo(s[0], s[1]); started = true; }
+        else ctx.lineTo(s[0], s[1]);
+      }
+      ctx.stroke();
+      ctx.restore();
       if (upto >= 48) {
         if (tickAB) chordTick(A, B, om, so, 0.72);
         if (tickBA) chordTick(A, B, om, so, 0.28);
@@ -1575,12 +1658,24 @@
       /* the sphere says what it is showing: the chords with a visible
          segment in this paint, readable by anything that wants to check */
       if (hd >= 0 || lensLit) host.setAttribute("data-chords", drawn); else host.removeAttribute("data-chords");
+      /* two-pass paint: the far hemisphere first, capped, then the near */
+      var waveP = 1, waveC = null;
+      if (waveT0) {
+        waveP = reducedM ? 1 : Math.min(1, (performance.now() - waveT0) / 480);
+        if (waveP >= 1) waveT0 = 0;
+        if (lensFirst >= 0 && docs[lensFirst]) waveC = nrm(docs[lensFirst].p);
+      }
+      if (waveC && waveP < 1) {
+        ring(waveC, waveP * Math.PI, C.i, DK ? 0.55 : 0.5, 1.1);
+      }
+      for (var passH = 0; passH < 2; passH++) {
       for (var i = 0; i < pts.length; i++) {
         var p = pts[i];
         var x1 = p.x * _cy1 + p.z * _sy1;
         var z1 = -p.x * _sy1 + p.z * _cy1;
         var y2 = p.y * _cp1 - z1 * _sp1;
         var z2 = p.y * _sp1 + z1 * _cp1;
+        if ((passH === 0) !== (z2 < 0)) continue;
         var sx = cx + x1 * R, sy = cy - y2 * R;
         SX[i] = sx; SY[i] = sy; SZ[i] = z2;
         var t = (z2 + 1) / 2;
@@ -1592,13 +1687,23 @@
              colour (LIT_A), which holds 3:1 against the globe's ground in
              both faces; the far side keeps the depth ramp, lifted. Unlit:
              one step under the quarter ramp the lens used to draw. */
-          if (lensLit[own[i]]) { q = Math.min(12, q + 3); full = z2 >= 0; }
+          if (lensLit[own[i]]) {
+            if (waveC && waveP < 1) {
+              var pv = nrm([p.x, p.y, p.z]);
+              var ang = Math.acos(Math.max(-1, Math.min(1, pv[0] * waveC[0] + pv[1] * waveC[1] + pv[2] * waveC[2])));
+              if (ang > waveP * Math.PI) { q = Math.max(0, ((q / 4) | 0) - 1); rad *= 0.8; }
+              else { q = Math.min(12, q + 3); full = z2 >= 0; }
+            } else { q = Math.min(12, q + 3); full = z2 >= 0; }
+          }
           else { q = Math.max(0, ((q / 4) | 0) - 1); rad *= 0.8; }
         }
+        if (z2 < 0) q = Math.min(q, DK ? 4 : 5);
         if (kin) { q = Math.min(12, q + 4); rad += 0.6 * S; }
         if (i === hover) rad += 2.4;
+        var foreshort = Math.max(0.22, Math.abs(z2));
+        var rot = Math.atan2(sy - cy, sx - cx);
         ctx.beginPath();
-        ctx.arc(sx, sy, rad, 0, Math.PI * 2);
+        ctx.ellipse(sx, sy, rad, rad * foreshort, rot, 0, Math.PI * 2);
         if (p.k === "c") {
           ctx.strokeStyle = full ? litTone("c") : tone("c", q);
           ctx.lineWidth = Math.max(1, 0.9 * S);
@@ -1612,14 +1717,15 @@
            lit constellation rather than a scatter of brighter dots */
         if (kin && z2 > 0) {
           ctx.beginPath();
-          ctx.arc(sx, sy, rad + 2.2, 0, Math.PI * 2);
+          ctx.ellipse(sx, sy, rad + 2.2, (rad + 2.2) * foreshort, rot, 0, Math.PI * 2);
           ctx.strokeStyle = rgba(C.l, 0.22 + 0.33 * t); ctx.lineWidth = 1; ctx.stroke();
         }
         if (i === hover) {
           ctx.beginPath();
-          ctx.arc(sx, sy, rad + 4.5, 0, Math.PI * 2);
+          ctx.ellipse(sx, sy, rad + 4.5, (rad + 4.5) * foreshort, rot, 0, Math.PI * 2);
           ctx.strokeStyle = C.k; ctx.lineWidth = 1; ctx.stroke();
         }
+      }
       }
       placeBeacons();
     }
@@ -1800,6 +1906,7 @@
        solution of a critically damped spring over dt, so it is stable at
        any frame rate and never overshoots. */
     var sYawT = null, sPitchT = null, sVy = 0, sVp = 0, springOn = false;
+    var waveT0 = 0;
     function springStep(dt) {
       var e = Math.exp(-SPRING_W * dt), settled = true;
       var x = yaw - sYawT, b = sVy + SPRING_W * x;
@@ -1823,7 +1930,8 @@
       if (!dragT) {
         yaw += vy * dt; offYaw += vy * dt;
         pitch = Math.max(-PITCH_MAX, Math.min(PITCH_MAX, pitch + vp * dt)); offPitch += vp * dt;
-        vy *= 0.94; vp *= 0.94;
+        var fr = Math.exp(-4.2 * dt);
+        vy *= fr; vp *= fr;
         if (Math.abs(vy) < 0.0006) vy = 0;
         if (Math.abs(vp) < 0.0006) vp = 0;
         if (springOn && vy === 0 && vp === 0) springStep(elapsed);
@@ -1832,7 +1940,7 @@
       host.setAttribute("data-yaw", yaw.toFixed(3));
       host.setAttribute("data-pitch", pitch.toFixed(3));
       /* one more frame while anything is still settling; none once it has */
-      if (dragT || vy !== 0 || vp !== 0 || springOn || chordT0 || corT0) kick();
+      if (dragT || vy !== 0 || vp !== 0 || springOn || chordT0 || corT0 || waveT0) kick();
       else {
         lastT = 0;
         try {
@@ -1875,9 +1983,11 @@
         if (hover >= 0) setHover(-1);
         var dx = e.clientX - lxT, dy = e.clientY - lyT;
         movedT += Math.abs(dx) + Math.abs(dy);
-        yaw += dx * 0.006; offYaw += dx * 0.006;
-        pitch = Math.max(-PITCH_MAX, Math.min(PITCH_MAX, pitch + dy * 0.005)); offPitch += dy * 0.005;
-        vy = dx * 0.09; vp = dy * 0.07;
+        var rEff = Math.max(80, R);
+        var lat = Math.sqrt(Math.cos(pitch) * Math.cos(pitch) + 0.12);
+        yaw += dx / rEff * lat; offYaw += dx / rEff * lat;
+        pitch = Math.max(-PITCH_MAX, Math.min(PITCH_MAX, pitch + dy / rEff)); offPitch += dy / rEff;
+        vy = dx / rEff * lat * 12; vp = dy / rEff * 10;
         lxT = e.clientX; lyT = e.clientY;
         kick();
       });
@@ -1981,13 +2091,17 @@
       setLens(e.detail); lensHome();
       refreshLensRows();
       markRow(hover >= 0 && own.length ? own[hover] : -1);
-      if (reducedM) { yaw = homeYaw; pitch = homePitch; }
+      if (reducedM) { yaw = homeYaw; pitch = homePitch; waveT0 = 0; }
+      else { waveT0 = performance.now(); }
       try {
         sessionStorage.setItem("sphere.yaw", homeYaw.toFixed(3));
         sessionStorage.setItem("sphere.pitch", homePitch.toFixed(3));
       } catch (x) {}
       if (rowsD.length) descend();
-      else {
+      else if (!reducedM) {
+        sYawT = shortest(yaw, homeYaw); sPitchT = homePitch; springOn = true;
+        kick();
+      } else {
         yaw = homeYaw; pitch = homePitch;
       }
       paint();

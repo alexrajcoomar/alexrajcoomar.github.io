@@ -508,6 +508,8 @@ def foot():
     <p class="prov-def" id="prov-def"></p>
     <p class="prov-src" id="prov-src"></p>
     <p class="prov-links" id="prov-links"></p>
+    <p class="prov-re" id="prov-re" hidden></p>
+    <button type="button" class="reperform" id="prov-reperform" hidden>Re-perform</button>
     <button class="close">Close</button>
   </form>
 </dialog>
@@ -573,10 +575,15 @@ def stmt_row(p, lift=None, featured=True):
         out += (f'\n<tr class="liftrow" data-piece="{esc(p["slug"])}"{"" if featured else " hidden"}><td colspan="4"><span class="lift">{esc(lift[1])}: <b>{esc(lift[0])}</b></span></td></tr>')
     return out
 
-def stmt_subrow(label, d, href, note=None, cls="sub", sub2=""):
+def stmt_subrow(label, d, href, note=None, cls="sub", sub2="", n=None):
     nr = f'<a class="nref" href="#n{note}" aria-label="Note {note}">{note}</a>' if note else ""
     s2 = f'<span class="sub2">{esc(sub2)}</span>' if sub2 else ""
-    return (f'<tr class="{cls}"><th scope="row"><a href="{href}">{esc(label)}</a>{nr}{s2}</th>'
+    # The origin counts sit in the same counted-number channel as the words,
+    # so a reader can re-perform the footing from the printed addends.
+    shown = esc(label) if n is None else f'{esc(label)}, {md(n, "pieces", None, str(n))}'
+    if n is not None and cls == "total":
+        shown = f'{esc(label)}, {md(n, "pieces", None, str(n))} pieces'
+    return (f'<tr class="{cls}"><th scope="row"><a href="{href}">{shown}</a>{nr}{s2}</th>'
             + stmt_cells(d["words"], d["figures"], d["tables"]) + "</tr>")
 
 def stmt_head_cells():
@@ -2301,11 +2308,13 @@ def corpus_svg():
         # Each document is a link with its own name, so the figure is
         # keyboard-navigable and a screen reader reads it as a list of
         # documents rather than as one long alt text.
+        roles = " ".join(r["id"] for r in LENSES if any(q["url"] == p["url"] for q in lens_pieces(r)))
+        role_attr = (' data-roles="%s"' % esc(roles)) if roles else ""
         out.append(
             f'<a class="cf-row" href="{p["url"]}" '
             f'data-t="{esc(p["t"])}" data-w="{p["words"]}" data-k="{esc(p["k"])}" '
             f'data-c="{esc(p["c"] or SURF_LABEL[p["surface"]])}" data-m="{p["mins"] or 0}" '
-            f'data-f="{p["figures"]}" data-b="{p["tables"]}" data-s="{key}">'
+            f'data-f="{p["figures"]}" data-b="{p["tables"]}" data-s="{key}"{role_attr}>'
             f'<title>{esc(p["t"])} &#183; {p["words"]:,} words</title>'
             f'<rect class="cf-hit" x="0" y="{yy:.1f}" width="{w:.0f}" height="{ROW:.1f}" fill="transparent"/>'
             f'<text class="cf-t" x="0" y="{ty+4:.1f}">{esc(label)}</text>')
@@ -2842,12 +2851,12 @@ def page_index():
     ind = ST["independent"]
     more = ind["n"] - n_feat_ind
     subs = [
-        stmt_subrow(f"Independent, {ind['n']}", ind, "research.html", 2),
-        stmt_subrow(f"Coursework, {ST['course']['n']}", ST["course"], "coursework.html", 2),
-        stmt_subrow(f"Personal, {ST['personal']['n']}", ST["personal"], "library.html#personal", 3),
-        stmt_subrow(f"All work, {len(P)} pieces",
+        stmt_subrow("Independent", ind, "research.html", 2, n=ind["n"]),
+        stmt_subrow("Coursework", ST["course"], "coursework.html", 2, n=ST["course"]["n"]),
+        stmt_subrow("Personal", ST["personal"], "library.html#personal", 3, n=ST["personal"]["n"]),
+        stmt_subrow("All work",
                     {"words": TOTAL_WORDS, "figures": TOTAL_FIGS, "tables": TOTAL_TBLS},
-                    "library.html", None, cls="total"),
+                    "library.html", None, cls="total", n=len(P)),
     ]
     # families by count, most pieces first, ties by name
     famcount = {}
@@ -5450,9 +5459,16 @@ ATLAS_BODY = r"""<section class="band atlas-band" id="atlas">
           <input id="aq" type="search" placeholder="Search {nsec} sections" autocomplete="off" spellcheck="false">
           <div class="atlas-modes" id="amodes">
             <button type="button" id="aglobe" class="chip" aria-pressed="true">Globe</button>
+            <button type="button" id="aplan" class="chip" aria-pressed="false">Planisphere</button>
             <button type="button" id="alist" class="chip" aria-pressed="false">List</button>
           </div>
+          <div class="atlas-zoom" id="azoom">
+            <button type="button" id="azout" class="chip" aria-label="Zoom out">&#8722;</button>
+            <button type="button" id="az1" class="chip" aria-label="Reset zoom">1&#215;</button>
+            <button type="button" id="azin" class="chip" aria-label="Zoom in">+</button>
+          </div>
         </div>
+        <div class="atlas-roles" id="atlas-roles" role="radiogroup" aria-label="Role lens"></div>
         <p class="atlas-count" id="acount" role="status">Showing all {nsec} sections.</p>
         <p class="atoday" id="atoday" hidden></p>
         <div class="atlas-results" id="ares" hidden></div>
@@ -5468,7 +5484,7 @@ ATLAS_BODY = r"""<section class="band atlas-band" id="atlas">
             <li class="akey-wide"><i class="ak ak-dsc"></i><span class="dossier-term">Document discs</span><span class="dossier-detail">A document's disc, a hairline: two thirds of its share of the sphere, settled clear of every other disc; the document under the pointer, or faced by the home sphere, has its disc drawn in the chord colour</span></li>
             <li class="akey-wide"><i class="ak ak-zon"></i><span class="dossier-term">Origin zones</span><span class="dossier-detail">The two parallels that bound the origins' zones: independent work north of the first, coursework between them, personal interest south of the second</span></li>
             <li class="akey-wide"><i class="ak ak-aut"></i><span class="dossier-term">Author datum</span><span class="dossier-detail">The author, one anchor at the north pole, above Alex&#8217;s own independent work: an origin of its own, its zone, disc and position by the rule every document follows; its card is the recorded standing, the recorded co-op term, and the featured pieces' subtotal</span></li>
-            <li class="akey-wide"><i class="ak ak-lns"></i><span class="dossier-term">Lens</span><span class="dossier-detail">When the reader chooses a role, that role&#8217;s documents are lit and every other mark dims; Everything lights them all. The home sphere turns to the role&#8217;s territory. The Atlas keeps the same role when the reader carries it there</span></li>
+            <li class="akey-wide"><i class="ak ak-lns"></i><span class="dossier-term">Lens</span><span class="dossier-detail">When the reader chooses a role, that role&#8217;s documents are lit and every other mark dims; Everything lights them all. The home sphere turns to the role&#8217;s territory. The Atlas keeps the same role when the reader carries it there, and the free view can change the role without leaving the sphere. Planisphere, shortcut P, unfolds the same sphere into a Lambert azimuthal equal-area disc so every document of the lit role is in view at once</span></li>
             <li class="akey-wide"><i class="ak ak-cor"></i><span class="dossier-term">Recorded origin light</span><span class="dossier-detail">The light behind the home sphere takes the hue of the faced document's recorded origin: indigo over slate for independent work, cobalt for coursework, bronze over slate for personal interest; parchment, ivory and bone on paper</span></li>
             <li class="akey-wide"><i class="ak ak-lgt"></i><span class="dossier-term">The light</span><span class="dossier-detail">The reader's own: point, tap or use the arrow keys and a light falls on the sphere. Its hard rim is the lit document's disc; its full pool is one median document's disc and it fades out by the largest's; the marks outside it recede. It draws the chords of the lit document and names their far ends when it has three links or fewer, on a screen wider than a phone's</span></li>
             <li class="akey-wide"><i class="ak ak-bcn"></i><span class="dossier-term">Beacons</span><span class="dossier-detail">On the home sphere only, on a screen at least 64rem wide, with a role chosen: that role&#8217;s pieces to open first, numbered in its own order, each a link joined to its document&#8217;s disc by a hairline leader and set at the nearest free registration on the rim; a document on the far side is named at the limb, where a short tick crosses the rim and the label&#8217;s border is dashed</span></li>
@@ -5826,6 +5842,9 @@ def page_atlas():
     body = body.replace(
         '      <script type="application/json" id="afacts">',
         '      <p class="atlas-lens" id="atlas-lens" hidden></p>\n'
+        '      <div class="lens-findings" id="lens-findings" hidden>\n'
+        + "".join(lens_finding(rid) for rid in (["all"] + [r["id"] for r in LENSES]))
+        + '      </div>\n'
         '      <script type="application/json" id="lens-roles">' + lens_roles + '</script>\n'
         '      <script type="application/json" id="afacts">',
         1)
@@ -9933,8 +9952,14 @@ def check_site():
                    if not js50[max(0, m.start() - 9):m.start()].endswith("function ")]
         t50["calls"] = len(calls50)
         sanctioned50 = re.search(r"var (\w+) = att\.lk\[(\w+)\];\s*drawChord\(att, \1\.g, \1\.out, \1\.into\);", js50)
-        if not sanctioned50 or len(calls50) != 1 or calls50[0] != sanctioned50.start() + sanctioned50.group(0).index("drawChord"):
-            fail50("atlas.js: drawChord( is called %d time(s), and the only call allowed draws the attended document's own lk"
+        lens50 = re.search(r"var (\w+) = g\.lk\[(\w+)\];\s*drawChord\(g, \1\.g, \1\.out, \1\.into\);", js50)
+        allowed50 = []
+        if sanctioned50:
+            allowed50.append(sanctioned50.start() + sanctioned50.group(0).index("drawChord"))
+        if lens50:
+            allowed50.append(lens50.start() + lens50.group(0).index("drawChord"))
+        if not sanctioned50 or not lens50 or sorted(calls50) != sorted(allowed50):
+            fail50("atlas.js: drawChord( is called %d time(s); the allowed calls draw the attended document's own lk and the carried role's lk, both harvested from FACTS.lk"
                    % len(calls50))
         hs50 = js50.find("(FACTS.lk || []).forEach(function (e) {")
         he50 = js50.find("\n  });", hs50) if hs50 >= 0 else -1
@@ -10204,6 +10229,44 @@ def check_site():
                     % (n52, filled52, open52, wg52, wo52 - wg52))
         if h52 != wh52:
             failr52("links %s to %s, not to %s" % (n52, h52, wh52))
+
+    # 60. the statement's origin counts are counted numbers, the dialog can
+    # re-perform a total from the printed addends, and the corpus figure
+    # names the roles each document belongs to so one lens choice can govern
+    # the sphere, the statement and the scale drawing together.
+    look("60", "index.html")
+    t60 = T["reperform"] = {"counts": 0, "roles": 0, "wrong": 0}
+    def fail60(message):
+        t60["wrong"] += 1
+        problems.append(_p("60", message))
+    raw60 = open(os.path.join(OUT, "index.html"), encoding="utf-8").read() if os.path.exists(os.path.join(OUT, "index.html")) else ""
+    js60 = open(os.path.join(ROOT, "site.js"), encoding="utf-8").read()
+    for label60, n60 in (("Independent", ST["independent"]["n"]),
+                         ("Coursework", ST["course"]["n"]),
+                         ("Personal", ST["personal"]["n"])):
+        if ('%s, <data class="m" value="%d" data-m="pieces">%d</data>' % (label60, n60, n60)) not in raw60:
+            fail60("index.html: the %s subtotal does not carry its piece count as a counted number" % label60)
+        else:
+            t60["counts"] += 1
+    if 'id="prov-reperform"' not in raw60 or "Re-perform" not in raw60:
+        fail60("index.html: the provenance dialog has no Re-perform control")
+    if "function reperform" not in js60 or "agrees to the printed total" not in js60:
+        fail60("site.js: the Re-perform footing is not where the check reads it")
+    rows60 = re.findall(r'<a class="cf-row"[^>]*>', raw60)
+    want_roles60 = {}
+    for r60 in LENSES:
+        for p60 in lens_pieces(r60):
+            want_roles60.setdefault(p60["url"], []).append(r60["id"])
+    for tag60 in rows60:
+        href60 = re.search(r'href="([^"]+)"', tag60)
+        got60 = re.search(r'data-roles="([^"]*)"', tag60)
+        url60 = html.unescape(href60.group(1)) if href60 else ""
+        want60 = " ".join(want_roles60.get(url60, []))
+        have60 = html.unescape(got60.group(1)) if got60 else ""
+        if want60 != have60:
+            fail60("index.html: %s carries data-roles %r, and the lenses give %r" % (url60, have60, want60))
+        elif want60:
+            t60["roles"] += 1
 
     # 59. Execute the actual lens handler against the rows written to the page.
     # A small DOM supplies only the operations this handler uses; the expected

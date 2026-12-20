@@ -236,8 +236,12 @@
   if (!ctx) return;
   var dpr = 1, W = 0, H = 0, cx = 0, cy = 0, R0 = 0;
   var cam = { yaw: 0.6, pitch: -0.34, zoom: 1 };
-  var lensWant = null;
+  var PITCH_MAX = Math.PI / 2 - 0.02;
+  var ZOOM_MIN = 0.85, ZOOM_MAX = 4;
+  var unfold = 0, unfoldTo = 0, unfoldV = 0, unfoldOn = false;
+  var lensWant = null, lensRole = "all";
   var vYaw = 0, vPitch = 0, dragging = false, lastX = 0, lastY = 0, moved = 0;
+  var pointers = {}, pinch0 = 0, zoom0 = 1;
   var hover = null, filter = "", shown = pts.length;
   var mode = "tour", step = 0, focus = null, staged = null, turned = false;
   var tween = null, booted = false;
@@ -297,6 +301,20 @@
             t0: 0, reg: null, near: null, lk: {} };
 
   function R() { return R0 * cam.zoom; }
+  function clampPitch(p) { return Math.max(-PITCH_MAX, Math.min(PITCH_MAX, p)); }
+  function clampZoom(z) { return Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, z)); }
+  /* Lambert azimuthal equal-area, scaled so the whole sphere fills the same
+     circular frame as the globe. a = 0 is orthographic; a = 1 is the
+     planisphere. The homotopy is algebraic: no extra trigonometry. */
+  function laeaS(z, a) {
+    var zz = z < -0.996 ? -0.996 : (z > 1 ? 1 : z);
+    return (1 - a) + a / Math.sqrt(2 * (1 + zz));
+  }
+  function projectXYZ(x1, y2, z2, r) {
+    var mag = Math.sqrt(x1 * x1 + y2 * y2 + z2 * z2) || 1;
+    var s = laeaS(z2 / mag, unfold);
+    return [cx + x1 * s * r, cy - y2 * s * r, z2];
+  }
 
   function size() {
     var rect = stage.getBoundingClientRect();
@@ -340,13 +358,22 @@
         drifting = true;
       }
       cam.yaw += vYaw * dt;
-      cam.pitch += vPitch * dt;
-      vYaw *= 0.94; vPitch *= 0.94;
+      cam.pitch = clampPitch(cam.pitch + vPitch * dt);
+      var fr = Math.exp(-4.2 * dt);
+      vYaw *= fr; vPitch *= fr;
       if (Math.abs(vYaw) < 0.0006) vYaw = 0;
       if (Math.abs(vPitch) < 0.0006) vPitch = 0;
-      cam.pitch = Math.max(-1.15, Math.min(1.15, cam.pitch));
     }
-    var busy = moving || lighting || dragging || drifting || vYaw !== 0 || vPitch !== 0;
+    if (unfoldOn) {
+      var ue = Math.exp(-24 * dt);
+      var ux = unfold - unfoldTo, ub = unfoldV + 24 * ux;
+      unfold = unfoldTo + (ux + ub * dt) * ue;
+      unfoldV = (ub - 24 * (ux + ub * dt)) * ue;
+      if (Math.abs(unfold - unfoldTo) < 0.002 && Math.abs(unfoldV) < 0.01) {
+        unfold = unfoldTo; unfoldV = 0; unfoldOn = false;
+      }
+    }
+    var busy = moving || lighting || dragging || drifting || vYaw !== 0 || vPitch !== 0 || unfoldOn;
     /* the reference frame rises while the sphere is being turned and settles
        out of the way when it stops */
     var wantGrid = (dragging || vYaw !== 0 || vPitch !== 0) ? 1 : 0;
@@ -369,7 +396,14 @@
       dirty = false;
     }
     if (busy) kick();
-    else { syncLabels(true); syncRegions(true); }
+    else {
+      syncLabels(true); syncRegions(true);
+      try {
+        sessionStorage.setItem("sphere.yaw", cam.yaw.toFixed(3));
+        sessionStorage.setItem("sphere.pitch", cam.pitch.toFixed(3));
+        sessionStorage.setItem("sphere.zoom", cam.zoom.toFixed(3));
+      } catch (e) {}
+    }
   }
   if (window.IntersectionObserver) {
     new IntersectionObserver(function (es) {
@@ -387,18 +421,18 @@
       var x1 = p.x * cyaw + p.z * syaw;
       var z1 = -p.x * syaw + p.z * cyaw;
       var y2 = p.y * cpit - z1 * spit;
-      p.sx = cx + x1 * r;
-      p.sy = cy - y2 * r;
-      p.sz = p.y * spit + z1 * cpit;
+      var z2 = p.y * spit + z1 * cpit;
+      var ps = projectXYZ(x1, y2, z2, r);
+      p.sx = ps[0]; p.sy = ps[1]; p.sz = z2;
     }
     for (var j = 0; j < regions.length; j++) {
       var g = regions[j];
       var rx = g.x * cyaw + g.z * syaw;
       var rz = -g.x * syaw + g.z * cyaw;
       var ry = g.y * cpit - rz * spit;
-      g.sx = cx + rx * r;
-      g.sy = cy - ry * r;
-      g.sz = g.y * spit + rz * cpit;
+      var gz = g.y * spit + rz * cpit;
+      var gs = projectXYZ(rx, ry, gz, r);
+      g.sx = gs[0]; g.sy = gs[1]; g.sz = gz;
     }
   }
   /* The rotation terms are constant for a frame. screenOf used to work them
@@ -415,9 +449,10 @@
   function screenOf(v) {
     var x1 = v[0] * _cy1 + v[2] * _sy1;
     var z1 = -v[0] * _sy1 + v[2] * _cy1;
-    _t[0] = cx + x1 * _r1;
-    _t[1] = cy - (v[1] * _cp1 - z1 * _sp1) * _r1;
-    _t[2] = v[1] * _sp1 + z1 * _cp1;
+    var y2 = v[1] * _cp1 - z1 * _sp1;
+    var z2 = v[1] * _sp1 + z1 * _cp1;
+    var ps = projectXYZ(x1, y2, z2, _r1);
+    _t[0] = ps[0]; _t[1] = ps[1]; _t[2] = z2;
     return _t;
   }
 
@@ -425,8 +460,8 @@
   function flyTo(to, ms) {
     if (reduced) {
       if (to.yaw !== undefined) cam.yaw = to.yaw;
-      if (to.pitch !== undefined) cam.pitch = to.pitch;
-      if (to.zoom !== undefined) cam.zoom = to.zoom;
+      if (to.pitch !== undefined) cam.pitch = clampPitch(to.pitch);
+      if (to.zoom !== undefined) cam.zoom = clampZoom(to.zoom);
       tween = null;
       project(); invalidate(); syncLabels(true); syncRegions(true);
       return;
@@ -435,8 +470,8 @@
       from: { yaw: cam.yaw, pitch: cam.pitch, zoom: cam.zoom },
       to: {
         yaw: to.yaw === undefined ? cam.yaw : shortest(cam.yaw, to.yaw),
-        pitch: to.pitch === undefined ? cam.pitch : to.pitch,
-        zoom: to.zoom === undefined ? cam.zoom : to.zoom
+        pitch: to.pitch === undefined ? cam.pitch : clampPitch(to.pitch),
+        zoom: to.zoom === undefined ? cam.zoom : clampZoom(to.zoom)
       },
       t0: performance.now(),
       dur: ms || 1050
@@ -453,7 +488,7 @@
     if (!tween) return false;
     var k = Math.min(1, (now - tween.t0) / tween.dur), e = ease(k);
     cam.yaw = tween.from.yaw + (tween.to.yaw - tween.from.yaw) * e;
-    cam.pitch = tween.from.pitch + (tween.to.pitch - tween.from.pitch) * e;
+    cam.pitch = clampPitch(tween.from.pitch + (tween.to.pitch - tween.from.pitch) * e);
     /* zoom interpolated in log space so the approach feels even */
     cam.zoom = Math.exp(Math.log(tween.from.zoom) +
       (Math.log(tween.to.zoom) - Math.log(tween.from.zoom)) * e);
@@ -681,12 +716,11 @@
       ctx.beginPath();
       for (var i = 0; i < line.length; i++) {
         var v = line[i];
-        var x1 = v[0] * _cy1 + v[2] * _sy1;
-        var z1 = -v[0] * _sy1 + v[2] * _cy1;
-        if (v[1] * _sp1 + z1 * _cp1 < 0.02) { started = false; continue; }
-        var sx = cx + x1 * _r1, sy = cy - (v[1] * _cp1 - z1 * _sp1) * _r1;
-        if (!started) { ctx.moveTo(sx, sy); started = true; }
-        else ctx.lineTo(sx, sy);
+        var s = screenOf(v);
+        if (unfold < 0.45 && s[2] < 0.02) { started = false; continue; }
+        if (s[2] < -0.996) { started = false; continue; }
+        if (!started) { ctx.moveTo(s[0], s[1]); started = true; }
+        else ctx.lineTo(s[0], s[1]);
       }
       ctx.stroke();
     }
@@ -756,6 +790,10 @@
         ctx.moveTo(base[0], base[1]);
         ctx.lineTo(p.sx, p.sy);
         ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(base[0], base[1], 1.4, 0, Math.PI * 2);
+        ctx.fillStyle = rgba(C.too, 0.7);
+        ctx.fill();
         continue;
       }
       if (p.shared < 2 || !p.on) continue;
@@ -773,6 +811,10 @@
       ctx.moveTo(bx, by);
       ctx.lineTo(tip[0], tip[1]);
       ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(bx, by, 1.3, 0, Math.PI * 2);
+      ctx.fillStyle = rgba(C.ref, 0.65);
+      ctx.fill();
       ctx.beginPath();
       ctx.arc(tip[0], tip[1], 1.5 + 0.6 * t, 0, Math.PI * 2);
       ctx.fillStyle = rgba(C.ref, Math.min(1, a + 0.15));
@@ -810,7 +852,7 @@
                c[1] * ca + (e1[1] * Math.cos(th) + e2[1] * Math.sin(th)) * sa,
                c[2] * ca + (e1[2] * Math.cos(th) + e2[2] * Math.sin(th)) * sa];
       var s = screenOf(v);
-      if (s[2] < -0.02) { started = false; continue; }
+      if ((unfold < 0.45 && s[2] < -0.02) || s[2] < -0.996) { started = false; continue; }
       if (!started) { ctx.moveTo(s[0], s[1]); started = true; }
       else ctx.lineTo(s[0], s[1]);
     }
@@ -856,7 +898,7 @@
     for (var i = 0; i <= 128; i++) {
       var th = i / 128 * Math.PI * 2;
       var s = screenOf([Math.cos(th) * r, y, Math.sin(th) * r]);
-      if (s[2] < -0.02) { started = false; continue; }
+      if ((unfold < 0.45 && s[2] < -0.02) || s[2] < -0.996) { started = false; continue; }
       if (!started) { ctx.moveTo(s[0], s[1]); started = true; }
       else ctx.lineTo(s[0], s[1]);
     }
@@ -880,7 +922,7 @@
       var k1 = Math.sin((1 - t) * om) / so, k2 = Math.sin(t * om) / so;
       var s = screenOf([A[0] * k1 + B[0] * k2, A[1] * k1 + B[1] * k2,
                         A[2] * k1 + B[2] * k2]);
-      if (s[2] < -0.02) { started = false; continue; }
+      if ((unfold < 0.45 && s[2] < -0.02) || s[2] < -0.996) { started = false; continue; }
       if (!started) { ctx.moveTo(s[0], s[1]); started = true; }
       else ctx.lineTo(s[0], s[1]);
     }
@@ -921,11 +963,32 @@
       var k1 = Math.sin((1 - t) * om) / so, k2 = Math.sin(t * om) / so;
       var s = screenOf([A[0] * k1 + B[0] * k2, A[1] * k1 + B[1] * k2,
                         A[2] * k1 + B[2] * k2]);
-      if (s[2] < -0.02) { started = false; continue; }
+      if (s[2] < -0.996) { started = false; continue; }
+      if (unfold < 0.45 && s[2] < -0.02) { started = false; continue; }
       if (!started) { ctx.moveTo(s[0], s[1]); started = true; }
       else { ctx.lineTo(s[0], s[1]); }
     }
     ctx.stroke();
+    /* globe: the far-side remainder of the same recorded chord, dashed */
+    if (unfold < 0.45) {
+      ctx.save();
+      ctx.setLineDash([2, 4]);
+      ctx.strokeStyle = tone2(C.lnk, dark() ? 0.22 : 0.2);
+      ctx.lineWidth = 1;
+      started = false;
+      ctx.beginPath();
+      for (i = 0; i <= 48; i++) {
+        t = i / 48;
+        k1 = Math.sin((1 - t) * om) / so; k2 = Math.sin(t * om) / so;
+        s = screenOf([A[0] * k1 + B[0] * k2, A[1] * k1 + B[1] * k2,
+                      A[2] * k1 + B[2] * k2]);
+        if (s[2] >= -0.02) { started = false; continue; }
+        if (!started) { ctx.moveTo(s[0], s[1]); started = true; }
+        else ctx.lineTo(s[0], s[1]);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
     if (tickAB) chordTick(A, B, om, so, 0.72);
     if (tickBA) chordTick(A, B, om, so, 0.28);
     ctx.restore();
@@ -967,12 +1030,97 @@
         var k1 = Math.sin((1 - t) * om) / so, k2 = Math.sin(t * om) / so;
         var s = screenOf([a[0] * k1 + b[0] * k2, a[1] * k1 + b[1] * k2,
                           a[2] * k1 + b[2] * k2]);
-        if (s[2] < -0.02) { started = false; continue; }
+        if ((unfold < 0.45 && s[2] < -0.02) || s[2] < -0.996) { started = false; continue; }
         if (!started) { ctx.moveTo(s[0], s[1]); started = true; }
         else ctx.lineTo(s[0], s[1]);
       }
       ctx.stroke();
     });
+    ctx.restore();
+  }
+
+  function drawBezel() {
+    var r = R(), dk = dark();
+    ctx.save();
+    ctx.strokeStyle = C.edge;
+    ctx.lineWidth = 1;
+    for (var i = 0; i < 24; i++) {
+      var a = i * Math.PI / 12, ca = Math.cos(a), sa = Math.sin(a);
+      var inner = i % 2 ? r + 3 : r + 2;
+      ctx.beginPath();
+      ctx.moveTo(cx + ca * inner, cy + sa * inner);
+      ctx.lineTo(cx + ca * (r + 7), cy + sa * (r + 7));
+      ctx.stroke();
+    }
+    if (!dk) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, r + 9, 0, Math.PI * 2);
+      ctx.strokeStyle = tone2(C.edge, 0.7);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function drawQuartiles() {
+    if (cam.zoom < 1.25 || unfold > 0.45) return;
+    var r = R();
+    ctx.save();
+    ctx.strokeStyle = tone2(C.edge, 0.28);
+    ctx.lineWidth = 1;
+    [0.25, 0.5, 0.75].forEach(function (q) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, r * q, 0, Math.PI * 2);
+      ctx.stroke();
+    });
+    ctx.restore();
+  }
+  function drawPlanRings() {
+    var r = R();
+    ctx.save();
+    ctx.strokeStyle = tone2(C.edge, 0.45 * Math.min(1, unfold));
+    ctx.lineWidth = 1;
+    [30, 60, 90, 120, 150].forEach(function (deg) {
+      var c = deg * Math.PI / 180;
+      /* 90 degrees lands at R/sqrt(2) under the scaled LAEA */
+      ctx.beginPath();
+      ctx.arc(cx, cy, r * Math.sin(c / 2), 0, Math.PI * 2);
+      ctx.stroke();
+    });
+    ctx.restore();
+  }
+  function drawReticle() {
+    if (R() <= Math.min(W, H) / 2) return;
+    var s = 44, x = W - s - 8, y = 8;
+    ctx.save();
+    ctx.strokeStyle = C.edge;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x, y, s, s);
+    ctx.beginPath();
+    ctx.arc(x + s / 2, y + s / 2, 14, 0, Math.PI * 2);
+    ctx.stroke();
+    var fy = Math.sin(cam.pitch), fx = Math.cos(cam.pitch);
+    ctx.beginPath();
+    ctx.moveTo(x + s / 2, y + s / 2);
+    ctx.lineTo(x + s / 2 + 12 * Math.sin(cam.yaw) * fx, y + s / 2 - 12 * fy);
+    ctx.stroke();
+    ctx.restore();
+  }
+  function drawSpiral() {
+    if (!(focus || cam.zoom > 2.2)) return;
+    var g = focus || (hover && hover.r);
+    if (!g || !g.items || g.items.length < 2) return;
+    var radPx = R() * Math.sin(g.disc || 0.08);
+    if (radPx < 90 && !focus) return;
+    ctx.save();
+    ctx.strokeStyle = tone2(C.lnk, 0.35);
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    var started = false;
+    g.items.forEach(function (p) {
+      if (unfold < 0.45 && p.sz < 0) { started = false; return; }
+      if (!started) { ctx.moveTo(p.sx, p.sy); started = true; }
+      else ctx.lineTo(p.sx, p.sy);
+    });
+    ctx.stroke();
     ctx.restore();
   }
 
@@ -982,9 +1130,14 @@
     ctx.clearRect(0, 0, W, H);
     cv.setAttribute("data-yaw", cam.yaw.toFixed(3));
     cv.setAttribute("data-pitch", cam.pitch.toFixed(3));
+    cv.setAttribute("data-zoom", cam.zoom.toFixed(3));
+    cv.setAttribute("data-unfold", unfold.toFixed(3));
     drawSilhouette();
     drawReferenceFrame();
-    drawGraticule(gridA);
+    drawBezel();
+    drawGraticule(unfold > 0.2 ? Math.max(gridA, 0.55) : gridA);
+    drawQuartiles();
+    if (unfold > 0.2) drawPlanRings();
     drawDiscs();
     drawTargetAxes(hover);
     drawStems(true);
@@ -1022,6 +1175,19 @@
         drawChord(att, lke.g, lke.out, lke.into);
       }
     }
+    /* a carried or chosen role draws the recorded chords among its lit
+       documents, so the territory reads as a connected argument */
+    if (lensWant && !att && !staged && !focus) {
+      for (var ri = 0; ri < regions.length; ri++) {
+        var g = regions[ri];
+        if (!g.lens || !g.lk) continue;
+        for (var lj = 0; lj < g.lk.length; lj++) {
+          if (!g.lk[lj].g.lens || g.lk[lj].g.slug < g.slug) continue;
+          var lke = g.lk[lj];
+          drawChord(g, lke.g, lke.out, lke.into);
+        }
+      }
+    }
 
     /* leaders under the marks */
     ctx.strokeStyle = rgba(C.strong, 0.9);
@@ -1041,8 +1207,11 @@
 
     var litFn = staged && staged.lit, toneFn = staged && staged.tone;
     var L = lightTerms();
+    var lod = cam.zoom;
+    for (var passM = 0; passM < 2; passM++) {
     for (var i = 0; i < order.length; i++) {
       var p = order[i];
+      if ((passM === 0) !== (p.sz < 0 && unfold < 0.45)) continue;
       var t = (p.sz + 1) / 2;
       var boost = litFn ? litFn(p) : (p.on ? 1 : 0.14);
       if (!litFn && !p.on) boost = 0.14;
@@ -1077,6 +1246,7 @@
         boost = out + (full - out) * lf;
       }
       var a = (0.10 + 0.80 * t) * Math.min(2.4, boost);
+      if (p.sz < 0 && unfold < 0.45) a = Math.min(a, dark() ? 0.15 : 0.19);
       if (a < 0.02) continue;
       /* area follows the apportioned word weight, which is what the first
          label and the key say; heading level is kept in the index, not drawn */
@@ -1093,8 +1263,10 @@
       if (isHover) { rad += 2.4; a = 1; }
       else if (kin) { a = Math.min(1, a + 0.2); }
 
+      var foreshort = unfold > 0.45 ? 1 : Math.max(0.22, Math.abs(p.sz));
+      var rot = Math.atan2(p.sy - cy, p.sx - cx);
       ctx.beginPath();
-      ctx.arc(p.sx, p.sy, rad, 0, Math.PI * 2);
+      ctx.ellipse(p.sx, p.sy, rad, rad * foreshort, rot, 0, Math.PI * 2);
       if (tone === "warn" || tone === "hit") {
         ctx.fillStyle = tone2(tone === "hit" ? C.ind : C.ref, a); ctx.fill();
       } else if (tone === "ring") {
@@ -1115,7 +1287,7 @@
         /* the author's anchor: ink, ringed in the chord colour */
         ctx.fillStyle = tone2(C.ink, Math.min(1, a + 0.2)); ctx.fill();
         ctx.beginPath();
-        ctx.arc(p.sx, p.sy, rad + 2.4, 0, Math.PI * 2);
+        ctx.ellipse(p.sx, p.sy, rad + 2.4, (rad + 2.4) * foreshort, rot, 0, Math.PI * 2);
         ctx.strokeStyle = tone2(C.lnk, Math.min(1, a)); ctx.lineWidth = 1; ctx.stroke();
       } else if (p.r.kind === "Tool") {
         ctx.fillStyle = tone2(C.too, a); ctx.fill();
@@ -1129,25 +1301,33 @@
         /* a passage this browser has opened, ringed: the reader's own
            trail through the corpus, kept in this browser alone */
         ctx.beginPath();
-        ctx.arc(p.sx, p.sy, rad + 2.6, 0, Math.PI * 2);
+        ctx.ellipse(p.sx, p.sy, rad + 2.6, (rad + 2.6) * foreshort, rot, 0, Math.PI * 2);
         ctx.strokeStyle = tone2(C.ink, Math.min(0.55, 0.2 + 0.35 * t));
         ctx.lineWidth = 1;
         ctx.stroke();
       }
       if (isHover) {
         ctx.beginPath();
-        ctx.arc(p.sx, p.sy, rad + 4.5, 0, Math.PI * 2);
+        ctx.ellipse(p.sx, p.sy, rad + 4.5, (rad + 4.5) * foreshort, rot, 0, Math.PI * 2);
         ctx.strokeStyle = C.ink; ctx.lineWidth = 1; ctx.stroke();
       } else if (staged && staged.name && staged.name.length <= 2 &&
                  staged.name.indexOf(p) > -1) {
         /* one mark, named: findable in a field of 1,246 others */
         ctx.beginPath();
-        ctx.arc(p.sx, p.sy, rad + 5.5, 0, Math.PI * 2);
+        ctx.ellipse(p.sx, p.sy, rad + 5.5, (rad + 5.5) * foreshort, rot, 0, Math.PI * 2);
         ctx.strokeStyle = rgba(C.ink, 0.7); ctx.lineWidth = 1; ctx.stroke();
       }
+      if (lod > 3.8 && p.lvl >= 3 && p.r === (focus || (hover && hover.r))) {
+        ctx.fillStyle = tone2(C.ink, 0.7);
+        ctx.font = "600 9px InterVar, sans-serif";
+        ctx.fillText((p.k < 10 ? "0" : "") + p.k, p.sx + rad + 3, p.sy + 3);
+      }
+    }
     }
     drawStems(false);
     drawLight(L);
+    drawReticle();
+    drawSpiral();
   }
 
   /* ------------------------------------------------- light: drawing ---
@@ -1176,7 +1356,7 @@
              rec: (focus || (staged && staged.lit)) ? 1 : (dk ? 0.45 : 0.62) };
   }
   function lightOf(p, L) {
-    if (p.sz <= 0 || !p.on) return 0;
+    if ((unfold < 0.45 && p.sz <= 0) || !p.on) return 0;
     var u = p.tool ? 1 / 1.13 : 1, v = L.v;
     var d = (p.x * v[0] + p.y * v[1] + p.z * v[2]) * u;
     var pool = 0;
@@ -1278,9 +1458,11 @@
       if (!staged.name || staged.name.indexOf(p) < 0) return -1;
       return 10 + p.sz;
     }
-    if (p.sz < 0.18) return -1;
+    if (unfold < 0.45 && p.sz < 0.18) return -1;
     if (!p.on) return -1;
-    var s = p.sz;
+    var s = unfold > 0.45 ? 0.55 + 0.2 * Math.max(0, p.sz) : p.sz;
+    if (lensWant && p.r && lensWant[p.r.url]) s += 1.4;
+    if (p.k === 1) s += 0.35;
     if (focus && p.r === focus) s += 2;
     if (filter && p.on) s += 1.5;
     if (!filter && !focus) s += (4 - Math.min(4, p.lvl)) * 0.12;
@@ -1291,7 +1473,7 @@
   function pickLabels() {
     /* At phone width there is no clear ring to put type in, so the names go
        to the index: one caption a reader can read beats eight they cannot. */
-    if (tiny() && !(staged && staged.name)) return [];
+    if (tiny() && !(staged && staged.name) && !(lensWant || unfold > 0.45)) return [];
 
     var cand = [];
     for (var i = 0; i < pts.length; i++) {
@@ -1309,6 +1491,7 @@
     var maxBands = Math.max(1, Math.min(3, Math.floor(side / COL)));
     var want = focus ? focus.n
       : tiny() ? 3 : (staged && staged.name) ? staged.name.length
+      : cam.zoom > 3.8 ? 18
       : W > 1180 ? 16 : narrow() ? 8 : 12;
     var cap = Math.min(cand.length, perCol * 2 * maxBands, want);
 
@@ -1319,6 +1502,34 @@
       p.lw = Math.min(labelMax(), measure(p.ltxt, font) + 10);
     });
     return take;
+  }
+
+  /* Pool-adjacent-violators: the ladder keeps the marks' vertical order,
+     never overlaps, and spreads leftover space symmetrically. */
+  function pavaGap(ys, g, top, bot) {
+    var n = ys.length;
+    if (!n) return [];
+    var z = ys.map(function (y, i) { return y - i * g; });
+    var blocks = z.map(function (zi, i) { return { s: zi, w: 1, a: i, b: i }; });
+    var i = 0;
+    while (i < blocks.length - 1) {
+      if (blocks[i].s / blocks[i].w <= blocks[i + 1].s / blocks[i + 1].w + 1e-9) { i++; continue; }
+      blocks[i].s += blocks[i + 1].s;
+      blocks[i].w += blocks[i + 1].w;
+      blocks[i].b = blocks[i + 1].b;
+      blocks.splice(i + 1, 1);
+      if (i) i--;
+    }
+    var out = new Array(n), k;
+    for (i = 0; i < blocks.length; i++) {
+      var mean = blocks[i].s / blocks[i].w;
+      for (k = blocks[i].a; k <= blocks[i].b; k++) out[k] = mean + k * g;
+    }
+    var lo = out[0], hi = out[n - 1];
+    if (lo < top) { var d0 = top - lo; for (k = 0; k < n; k++) out[k] += d0; }
+    if (out[n - 1] > bot) { var d1 = out[n - 1] - bot; for (k = 0; k < n; k++) out[k] -= d1; }
+    if (out[0] < top) return out.map(function () { return null; });
+    return out;
   }
 
   /* Two jobs on two clocks. Selection is throttled: a name that appears and
@@ -1388,11 +1599,11 @@
           .sort(function (a, b2) { return a.sy - b2.sy; });
         var band = nb - 1 - b;
         var lx = isLeft ? cx - ringX() - band * COL : cx + ringX() + band * COL;
-        var y = top;
+        var ys = pavaGap(slice.map(function (q) { return q.sy; }), g, top, bot);
         for (var k = 0; k < slice.length; k++) {
           var q = slice[k];
-          y = Math.max(y, Math.min(q.sy, bot - (slice.length - k) * g));
-          if (y > bot) { q.lx = undefined; continue; }
+          var y = ys[k];
+          if (y == null || y > bot) { q.lx = undefined; continue; }
           /* Vertical order alone does not stop a hairball: one near-vertical
              leader slices across every shallow one beside it. Capping the
              slope is what makes crossing rare rather than unlikely. */
@@ -1411,7 +1622,6 @@
           q.lx = lx;
           q.ly = y;
           out.push(q);
-          y += g;
         }
       }
     });
@@ -1623,10 +1833,10 @@
 
   /* --------------------------------------------------------- hover ---- */
   function hit(mx, my) {
-    var best = null, bd = 16 * 16;
+    var best = null, bd = (tiny() ? 26 : 16); bd *= bd;
     for (var i = 0; i < pts.length; i++) {
       var p = pts[i];
-      if (p.sz <= 0 || !p.on) continue;
+      if ((unfold < 0.45 && p.sz <= 0) || !p.on) continue;
       if (focus && p.r !== focus) continue;
       var dx = p.sx - mx, dy = p.sy - my, d = dx * dx + dy * dy;
       if (d < bd) { bd = d; best = p; }
@@ -1733,9 +1943,29 @@
     if (!(r > 0)) return null;
     var X = (mx - cx) / r, Y = (cy - my) / r, q = X * X + Y * Y;
     if (q > 1) return null;
-    var S = Math.sqrt(1 - q);
-    var y = _cp1 * Y + _sp1 * S, z1 = -_sp1 * Y + _cp1 * S;
-    return [X * _cy1 - z1 * _sy1, y, X * _sy1 + z1 * _cy1];
+    var x1, y2, z2;
+    if (unfold < 0.02) {
+      z2 = Math.sqrt(1 - q);
+      x1 = X; y2 = Y;
+    } else if (unfold > 0.98) {
+      z2 = 1 - 2 * q;
+      var sc = 2 * Math.sqrt(Math.max(0, 1 - q));
+      x1 = sc * X; y2 = sc * Y;
+    } else {
+      /* invert the homotopy by bisection on z: rho_screen = rho_cam * s_a(z) */
+      var rhoS = Math.sqrt(q), lo = -0.996, hi = 1, mid = 0, k;
+      for (k = 0; k < 18; k++) {
+        mid = (lo + hi) / 2;
+        var rhoC = Math.sqrt(Math.max(0, 1 - mid * mid));
+        var pred = rhoC * laeaS(mid, unfold);
+        if (pred > rhoS) lo = mid; else hi = mid;
+      }
+      z2 = (lo + hi) / 2;
+      var s = laeaS(z2, unfold) || 1;
+      x1 = X / s; y2 = Y / s;
+    }
+    var y = _cp1 * y2 + _sp1 * z2, z1 = -_sp1 * y2 + _cp1 * z2;
+    return [x1 * _cy1 - z1 * _sy1, y, x1 * _sy1 + z1 * _cy1];
   }
   function unit(p) {
     return p.tool ? [p.x / 1.13, p.y / 1.13, p.z / 1.13] : [p.x, p.y, p.z];
@@ -1967,22 +2197,43 @@
     var r = cv.getBoundingClientRect();
     return [e.clientX - r.left, e.clientY - r.top];
   }
+  function ptrCount() { return Object.keys(pointers).length; }
+  function pinchDist() {
+    var ids = Object.keys(pointers);
+    if (ids.length < 2) return 0;
+    var a = pointers[ids[0]], b = pointers[ids[1]];
+    var dx = a[0] - b[0], dy = a[1] - b[1];
+    return Math.sqrt(dx * dx + dy * dy);
+  }
   cv.addEventListener("pointerdown", function (e) {
+    var l = local(e);
+    pointers[e.pointerId] = l;
     dragging = true; moved = 0; tween = null;
     driftUntil = 0;
-    var l = local(e); lastX = l[0]; lastY = l[1];
+    lastX = l[0]; lastY = l[1];
+    if (ptrCount() === 2) { pinch0 = pinchDist(); zoom0 = cam.zoom; }
     try { cv.setPointerCapture(e.pointerId); } catch (x) {}
     stage.classList.add("drag");
     kick();
   });
   cv.addEventListener("pointermove", function (e) {
     var l = local(e);
+    if (pointers[e.pointerId]) pointers[e.pointerId] = l;
+    if (dragging && ptrCount() >= 2) {
+      var d = pinchDist();
+      if (pinch0 > 8) cam.zoom = clampZoom(zoom0 * d / pinch0);
+      moved += 10;
+      invalidate();
+      return;
+    }
     if (dragging) {
       var dx = l[0] - lastX, dy = l[1] - lastY;
       moved += Math.abs(dx) + Math.abs(dy);
-      cam.yaw += dx * 0.006;
-      cam.pitch = Math.max(-1.15, Math.min(1.15, cam.pitch + dy * 0.005));
-      vYaw = dx * 0.09; vPitch = dy * 0.07;
+      var rEff = Math.max(80, R());
+      var lat = Math.sqrt(Math.cos(cam.pitch) * Math.cos(cam.pitch) + 0.12);
+      cam.yaw += dx / rEff * lat;
+      cam.pitch = clampPitch(cam.pitch + dy / rEff);
+      vYaw = dx / rEff * lat * 12; vPitch = dy / rEff * 10;
       lastX = l[0]; lastY = l[1];
       if (moved > 8 && mode === "tour" && !turned) markTurned();
       /* a light the pointer carries is lowered while the sphere is turned;
@@ -1995,10 +2246,13 @@
     }
   });
   function endDrag(e) {
+    if (e && e.pointerId != null) delete pointers[e.pointerId];
+    if (ptrCount() >= 1) { pinch0 = 0; return; }
     if (!dragging) return;
     dragging = false;
+    pinch0 = 0;
     stage.classList.remove("drag");
-    try { cv.releasePointerCapture(e.pointerId); } catch (x) {}
+    try { if (e) cv.releasePointerCapture(e.pointerId); } catch (x) {}
     kick();
   }
   cv.addEventListener("pointerup", function (e) {
@@ -2400,8 +2654,22 @@
     freebar.hidden = false;
     stageKey.hidden = true;
     hintEl.textContent = defaultHint();
-    flyTo({ pitch: -0.28, zoom: 1 }, 800);
-    driftUntil = performance.now() + ((reduced || narrow()) ? 0 : 5200);
+    if (lensWant) {
+      var nFace = 0, fx = 0, fy = 0, fz = 0;
+      regions.forEach(function (g) {
+        if (!g.lens) return;
+        nFace++; fx += g.x; fy += g.y; fz += g.z;
+      });
+      var fmag = Math.sqrt(fx * fx + fy * fy + fz * fz);
+      if (nFace && fmag > 0.05) {
+        var ff = facing([fx / fmag, fy / fmag, fz / fmag]);
+        flyTo({ yaw: ff.yaw, pitch: ff.pitch, zoom: cam.zoom }, 650);
+      }
+      driftUntil = 0;
+    } else {
+      flyTo({ pitch: -0.28, zoom: 1 }, 800);
+      driftUntil = performance.now() + ((reduced || narrow()) ? 0 : 5200);
+    }
     showDocList();
     setView(wasGlobe);
     if (remember) {
@@ -2570,6 +2838,27 @@
   /* --------------------------------------------------------- modes ---- */
   var bGlobe = document.getElementById("aglobe");
   var bList = document.getElementById("alist");
+  var bPlan = document.getElementById("aplan");
+  function setPlanisphere(on) {
+    unfoldTo = on ? 1 : 0;
+    if (reduced) { unfold = unfoldTo; unfoldOn = false; }
+    else unfoldOn = true;
+    if (bPlan) bPlan.setAttribute("aria-pressed", String(!!on));
+    if (bGlobe) bGlobe.setAttribute("aria-pressed", String(!on && bGlobe.getAttribute("aria-pressed") !== "false"));
+    try { sessionStorage.setItem("atlas.plan", on ? "1" : "0"); } catch (e) {}
+    invalidate();
+  }
+  if (bPlan) bPlan.addEventListener("click", function () { setPlanisphere(unfoldTo < 0.5); });
+  function setZoom(z) { cam.zoom = clampZoom(z); invalidate(); }
+  var azin = document.getElementById("azin"), azout = document.getElementById("azout"), az1 = document.getElementById("az1");
+  if (azin) azin.addEventListener("click", function () { setZoom(cam.zoom * 1.15); });
+  if (azout) azout.addEventListener("click", function () { setZoom(cam.zoom / 1.15); });
+  if (az1) az1.addEventListener("click", function () { setZoom(1); });
+  cv.addEventListener("wheel", function (e) {
+    if (!(e.ctrlKey || e.metaKey)) return;
+    e.preventDefault();
+    setZoom(cam.zoom * (e.deltaY < 0 ? 1.08 : 1 / 1.08));
+  }, { passive: false });
 
   /* Clipped to a single pixel, the index kept all 1,247 links in the tab
      order, so a sighted keyboard user fell into thirteen hundred stops with no
@@ -2585,7 +2874,8 @@
        sequence. */
     list.hidden = globe && (!narrow() || mode === "tour");
     list.classList.toggle("as-compact", globe && narrow());
-    bGlobe.setAttribute("aria-pressed", String(globe));
+    bGlobe.setAttribute("aria-pressed", String(globe && unfoldTo < 0.5));
+    if (bPlan) bPlan.setAttribute("aria-pressed", String(globe && unfoldTo >= 0.5));
     bList.setAttribute("aria-pressed", String(!globe));
     document.body.classList.toggle("atlas-listview", !globe);
     setCompact(globe && narrow());
@@ -2594,7 +2884,7 @@
        loop does it once, after first paint */
     if (globe) { size(); project(); if (booted) { syncLabels(true); syncRegions(true); } kick(); }
   }
-  bGlobe.addEventListener("click", function () { setView(true); });
+  bGlobe.addEventListener("click", function () { setPlanisphere(false); setView(true); });
   bList.addEventListener("click", function () { setView(false); });
 
   /* the whole corpus in one thumb's worth of scrolling, each document's
@@ -2680,6 +2970,18 @@
       return;
     }
     if (e.key === "Escape" && focus) { e.preventDefault(); setFocus(null); }
+    if (mode === "free" && (e.key === "+" || e.key === "=")) {
+      e.preventDefault(); cam.zoom = clampZoom(cam.zoom * 1.15); invalidate();
+    }
+    if (mode === "free" && (e.key === "-" || e.key === "_")) {
+      e.preventDefault(); cam.zoom = clampZoom(cam.zoom / 1.15); invalidate();
+    }
+    if (mode === "free" && e.key === "0") {
+      e.preventDefault(); cam.zoom = 1; invalidate();
+    }
+    if (mode === "free" && (e.key === "p" || e.key === "P")) {
+      e.preventDefault(); setPlanisphere(unfoldTo < 0.5);
+    }
     /* In free view the sphere sits after fifty document buttons in the tab
        order. An arrow pressed with nothing in particular focused goes
        straight to it, so the light is one key away from page load. */
@@ -2797,14 +3099,14 @@
     });
   })();
 
-  document.addEventListener("pointerdown", svyCancel, true);
-  document.addEventListener("keydown", svyCancel, true);
-  document.addEventListener("wheel", svyCancel, true);
-  document.addEventListener("input", svyCancel, true);
+  document.addEventListener("pointerdown", svyStop, true);
+  document.addEventListener("keydown", svyStop, true);
+  document.addEventListener("wheel", svyStop, true);
+  document.addEventListener("input", svyStop, true);
   document.addEventListener("visibilitychange", function () {
-    if (document.hidden) svyStop(); else svyCancel();
+    if (document.hidden) svyStop();
   });
-  svyArm();
+  /* Survey is opt-in. Idle stillness holds: the 12s auto-arm is retired. */
 
   /* Boot. A returning reader is not made to sit through the labels again, and
      a deep link to one of them wins over both.
@@ -2865,35 +3167,113 @@
   if (carriedYaw != null && isFinite(carriedYaw) && carriedPitch != null && isFinite(carriedPitch)) {
     cam.yaw = carriedYaw; cam.pitch = carriedPitch;
   }
-  (function () {
-    var roles = {};
-    try { roles = JSON.parse((document.getElementById("lens-roles") || {}).textContent || "{}"); } catch (e) {}
-    var v = null;
-    try { v = new URLSearchParams(location.search).get("lens") || localStorage.getItem("lens") || sessionStorage.getItem("lens"); } catch (e) {}
-    var urls = v && v !== "all" ? roles[v] : null;
-    if (!urls || !urls.length) return;
-    lensWant = {};
-    for (var ui = 0; ui < urls.length; ui++) lensWant[urls[ui]] = true;
-    var nLit = 0, sx = 0, sy = 0, sz = 0;
+  var LENS_ROLES = {};
+  try { LENS_ROLES = JSON.parse((document.getElementById("lens-roles") || {}).textContent || "{}"); } catch (e) {}
+  function showFinding(v) {
+    var hostF = document.getElementById("lens-findings");
+    if (!hostF) return;
+    var asides = hostF.querySelectorAll(".lens-find");
+    var shown = null;
+    for (var i = 0; i < asides.length; i++) {
+      var on = asides[i].getAttribute("data-find") === (v || "all");
+      asides[i].hidden = !on;
+      if (on) shown = asides[i];
+    }
+    var slot = document.getElementById("atlas-lens");
+    if (slot && shown) {
+      var clone = shown.cloneNode(true);
+      clone.hidden = false;
+      var old = slot.parentNode.querySelector(".atlas-find");
+      if (old) old.parentNode.removeChild(old);
+      clone.classList.add("atlas-find");
+      slot.parentNode.insertBefore(clone, slot.nextSibling);
+    }
+  }
+  function applyLens(v, fly) {
+    lensRole = v || "all";
+    var urls = lensRole !== "all" ? LENS_ROLES[lensRole] : null;
+    lensWant = null;
     regions.forEach(function (g) {
-      g.lens = !!lensWant[g.url];
-      if (g.el) g.el.classList.toggle("is-lens", g.lens);
-      if (g.lens) { nLit++; sx += g.x; sy += g.y; sz += g.z; }
+      g.lens = false;
+      if (g.el) g.el.classList.remove("is-lens");
     });
+    var nLit = 0, sx = 0, sy = 0, sz = 0;
+    if (urls && urls.length) {
+      lensWant = {};
+      for (var ui = 0; ui < urls.length; ui++) lensWant[urls[ui]] = true;
+      regions.forEach(function (g) {
+        g.lens = !!lensWant[g.url];
+        if (g.el) g.el.classList.toggle("is-lens", g.lens);
+        if (g.lens) { nLit++; sx += g.x; sy += g.y; sz += g.z; }
+      });
+    }
     var note = document.getElementById("atlas-lens");
     if (note) {
-      note.hidden = false;
-      note.textContent = "Role carried from home: " + v + ". " + nLit + " documents lit.";
+      note.hidden = !lensWant;
+      if (lensWant) note.textContent = "Role: " + lensRole + ". " + nLit + " documents lit.";
     }
-    document.documentElement.setAttribute("data-lens", v);
-    if (carriedYaw == null) {
+    document.documentElement.setAttribute("data-lens", lensRole);
+    try {
+      if (lensRole === "all") { localStorage.removeItem("lens"); sessionStorage.setItem("lens", "all"); }
+      else { localStorage.setItem("lens", lensRole); sessionStorage.setItem("lens", lensRole); }
+    } catch (e) {}
+    showFinding(lensRole);
+    var bar = document.getElementById("atlas-roles");
+    if (bar) {
+      [].forEach.call(bar.querySelectorAll("[data-lens]"), function (b) {
+        b.setAttribute("aria-checked", b.getAttribute("data-lens") === lensRole ? "true" : "false");
+      });
+    }
+    if (fly && lensWant) {
       var mag = Math.sqrt(sx * sx + sy * sy + sz * sz);
       if (nLit && mag > 0.05) {
         var lf = facing([sx / mag, sy / mag, sz / mag]);
-        cam.yaw = lf.yaw; cam.pitch = lf.pitch;
+        flyTo({ yaw: lf.yaw, pitch: lf.pitch }, 650);
+      }
+    } else if (!fly && lensWant && carriedYaw == null) {
+      var mag2 = Math.sqrt(sx * sx + sy * sy + sz * sz);
+      if (nLit && mag2 > 0.05) {
+        var lf2 = facing([sx / mag2, sy / mag2, sz / mag2]);
+        cam.yaw = lf2.yaw; cam.pitch = lf2.pitch;
       }
     }
+    invalidate();
+  }
+  (function () {
+    var bar = document.getElementById("atlas-roles");
+    if (bar) {
+      var ids = ["all"].concat(Object.keys(LENS_ROLES));
+      ids.forEach(function (id) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip";
+        b.setAttribute("role", "radio");
+        b.setAttribute("data-lens", id);
+        b.textContent = id === "all" ? "Everything" : id.charAt(0).toUpperCase() + id.slice(1);
+        b.addEventListener("click", function () {
+          if (mode !== "free") toFree(true);
+          applyLens(id, true);
+        });
+        bar.appendChild(b);
+      });
+    }
+    var v = null;
+    try { v = new URLSearchParams(location.search).get("lens") || localStorage.getItem("lens") || sessionStorage.getItem("lens"); } catch (e) {}
+    applyLens(v || "all", false);
   })();
+  try {
+    var uq2 = new URLSearchParams(location.search);
+    if (uq2.has("zoom") && isFinite(+uq2.get("zoom"))) cam.zoom = clampZoom(+uq2.get("zoom"));
+    else {
+      var sz = sessionStorage.getItem("sphere.zoom");
+      if (sz && isFinite(+sz) && (uq2.has("yaw") || uq2.has("lens") || uq2.get("plan") === "1")) {
+        cam.zoom = clampZoom(+sz);
+      }
+    }
+    if (uq2.get("plan") === "1" || sessionStorage.getItem("atlas.plan") === "1") {
+      unfold = unfoldTo = 1;
+    }
+  } catch (e) {}
   var seen = false, wanted = -1;
   try { seen = localStorage.getItem("atlas.seen") === "1"; } catch (e) {}
   var m0 = /^#label-(\d)$/.exec(location.hash || "");
@@ -2904,7 +3284,8 @@
   setView(savedView ? savedView === "globe" : true);
 
   if (wanted >= 0) { toTour(wanted); }
-  else if (seen || (carriedYaw != null && isFinite(carriedYaw) && carriedPitch != null && isFinite(carriedPitch))) {
+  else if (seen || (carriedYaw != null && isFinite(carriedYaw) && carriedPitch != null && isFinite(carriedPitch))
+           || (lensRole && lensRole !== "all")) {
     toFree(false);
     if (cameFrom) {
       hintEl.textContent = "You came from \u201c" + cameFrom.title +
