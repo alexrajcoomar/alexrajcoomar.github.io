@@ -1,0 +1,61 @@
+main{margin:0 5vw}h1,h2,p{margin:0}
+.bar,.reader,.path,.legend,.slider,.buttons,footer,#index>div:first-child{display:flex;align-items:center}
+.bar{gap:4vw;border-bottom:1px solid var(--line);padding:22px 0}
+h1{font:385 clamp(39px,4vw,72px)/1.1 var(--serif);letter-spacing:-.055em}
+button,a,input{color:inherit}
+button{border:0;background:none;padding:0;font-weight:500;min-height:42px}
+button:hover,a:hover{color:var(--gold)}
+.path{gap:16px;color:var(--muted);font-size:15px}
+.path span{opacity:.6}
+.path [aria-current]{color:var(--gold);text-decoration:underline;text-underline-offset:7px}
+#find{margin-left:auto;border:1px solid var(--muted);padding:0 23px;font-size:15px}
+.reader{align-items:stretch;border-bottom:1px solid var(--line)}
+.book{position:relative;width:60%;min-width:0;padding:28px 3vw 22px 0;align-self:start}
+.legend{justify-content:space-between}
+.legend,.meta,#measure,footer span{font:13px/1.5 var(--mono);color:var(--muted);letter-spacing:.055em;text-transform:uppercase}
+#fraction,.meta{color:var(--gold)}
+canvas{display:block;width:100%;height:clamp(380px,35vw,630px);cursor:grab;touch-action:pan-y}
+canvas:active{cursor:grabbing}
+.slider{gap:20px}
+.slider button{width:44px;flex:none;border:1px solid var(--line);font-size:23px;color:var(--gold)}
+.slider button:disabled{opacity:.3}
+#scrub{margin:0;appearance:none;display:block;background:linear-gradient(var(--muted),var(--muted)) center / 100% 1px no-repeat;height:40px;min-width:0;flex:1;cursor:ew-resize;accent-color:var(--gold)}
+#scrub::-webkit-slider-thumb{appearance:none;height:22px;width:11px;border:2px solid var(--bg);background:var(--gold)}
+#scrub::-moz-range-thumb{height:22px;width:11px;border:2px solid var(--bg);background:var(--gold)}
+.hint{color:var(--muted);text-align:center;font-size:14px;margin-top:12px;line-height:1.45}
+.decisions{width:40%;border-left:1px solid var(--line);padding:3.3vw 0 2vw 3vw}
+h2{margin:.34em 0 .45em;font:400 clamp(31px,3.45vw,66px)/1.06 var(--serif);letter-spacing:-.048em;overflow-wrap:anywhere}
+.decisions p{font:400 clamp(17px,1.35vw,24px)/1.5 var(--serif);color:var(--muted);text-wrap:pretty}
+#measure{margin:1.6em 0;text-transform:none;letter-spacing:0}
+.buttons{gap:21px;flex-wrap:wrap;font-size:15px}
+.buttons button{background:var(--gold);color:var(--bg);padding:0 21px;min-height:46px}
+.buttons button:hover{background:var(--ink)}
+a{text-underline-offset:5px;text-decoration-color:var(--gold)}
+#second{margin-top:2vw;padding-top:14px;border-top:1px solid var(--line)}
+#second p{font-size:16px}
+#second button{display:block;text-align:left;padding:10px 0;border-bottom:1px solid var(--line);width:100%;font-size:15px;line-height:1.35}
+#second button[aria-current]{color:var(--gold)}
+#second div{max-height:180px;overflow:auto}
+#second span{display:inline-block;margin-right:12px;font:13px var(--mono);color:var(--muted)}
+footer{gap:25px;padding:24px 0;font-size:15px;flex-wrap:wrap}
+#index{padding:22px;background:var(--bg);border:1px solid var(--muted);color:var(--ink);width:min(94vw,650px)}
+#index::backdrop{background:#000b}
+#index>div:first-child{justify-content:space-between;font:25px var(--serif)}
+#index button{padding:0 12px}
+#query{width:100%;padding:12px;margin:12px 0;background:transparent;border:1px solid var(--muted);font-size:16px}
+#results{height:55dvh;overflow:auto}
+#results button{display:block;text-align:left;padding:12px;width:100%;border-bottom:1px solid var(--line);line-height:1.45}
+#results small{display:block;color:var(--muted);font-weight:400}
+@media(max-width:1000px){.book{width:54%}.decisions{width:46%}.buttons{gap:15px}#scope{letter-spacing:0}.buttons button{padding:0 12px}}
+@media(max-width:760px){
+main{margin:0 4.5vw}.bar{flex-wrap:wrap;justify-content:space-between;gap:7px;padding:10px 0 0}.bar h1{font-size:35px}.path{order:3;width:100%;justify-content:space-between;gap:0;font-size:14px}.path button{min-height:40px}#find{padding:0 14px;min-height:39px}
+.reader{display:block}.book,.decisions{width:100%;padding:0}
+.book{padding-top:10px}canvas{height:clamp(202px,57vw,320px)}
+.legend,.meta,#measure,footer span{font-size:12px}
+.slider{gap:12px}.slider button{min-height:40px}
+.hint{font-size:13px;margin:4px 0 10px}
+.decisions{border:0;border-top:1px solid var(--line);padding:16px 0}
+.decisions p{font-size:17px}h2{font-size:31px}
+#measure{margin:12px 0}#second{margin-top:18px}footer{gap:14px;font-size:14px}
+footer span{width:100%}.buttons{font-size:14px}
+}

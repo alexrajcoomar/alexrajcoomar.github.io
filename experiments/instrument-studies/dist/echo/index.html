@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resonance · Alex Rajcoomar</title>
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="echo.css">
+</head>
+<body>
+<script src="../rail.js" data-page="echo"></script>
+<main id="echo">
+  <header class="intro">
+    <div>
+      <h1>Resonance</h1>
+      <p>Hear a word in seven works. Tap a peak to read.</p>
+    </div>
+    <section class="terms" aria-label="Word selection">
+      <div class="term-meta">
+        <span class="micro" id="tally"></span>
+        <button id="help" aria-haspopup="dialog">Reading the score</button>
+      </div>
+      <div id="words" role="group" aria-label="Find an exact word"></div>
+    </section>
+  </header>
+  <noscript>
+    <style>#echo :is(#score,#excerpt,.terms) {display:none}</style>
+    <p>Enable JavaScript for the playable score or read the original works online.</p>
+    <ul>
+      <li><a href="https://alexrajcoomar.net/the-delayed-test.html">The Delayed Test</a></li>
+      <li><a href="https://alexrajcoomar.net/brittle-network.html">The Brittle Network</a></li>
+      <li><a href="https://alexrajcoomar.net/predictive-history.html">Predictive History</a></li>
+      <li><a href="https://alexrajcoomar.net/the-trillion-dollar-vintage.html">The Trillion-Dollar Vintage</a></li>
+      <li><a href="https://alexrajcoomar.net/five-shall-paragraphs.html">The Five Shall Paragraphs</a></li>
+      <li><a href="https://alexrajcoomar.net/canadian-dcf-cca.html">The tax base nobody discloses</a></li>
+      <li><a href="https://alexrajcoomar.net/whose-losses-count.html">Whose Losses Count</a></li>
+    </ul>
+    <a href="../index.html">Back to the sphere</a>
+  </noscript>
+  <section id="score" aria-label="Playable concordance">
+    <div class="scale micro" aria-hidden="true">
+      <span>Voice</span>
+      <div id="ruler"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+      <span>Hits</span>
+    </div>
+    <div id="tracks">
+      <div id="chart">
+        <canvas id="plot" aria-hidden="true"></canvas>
+        <span id="needle" hidden></span>
+        <span id="focus-spot" hidden></span>
+      </div>
+      <div id="rows" role="group" aria-label="Choose a work. Use left and right keys on a row to browse its matches."></div>
+    </div>
+    <div class="transport">
+      <button id="play">
+        <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 2 L18 10 L4 18Z"/></svg>
+        <span>Play score</span>
+      </button>
+      <button id="reset" aria-label="Return to start" title="Return to start">
+        <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 3h2v14H3zm14 0v14L6 10Z"/></svg>
+      </button>
+      <input type="range" id="position" min="0" max="1000" value="0" aria-label="Playback position">
+      <span id="clock" class="micro">0:00 / 0:24</span>
+      <p class="tip">Each dot sounds one note.</p>
+    </div>
+    <p id="status" role="status"></p>
+  </section>
+  <section id="excerpt" aria-label="Passage inspector">
+    <div class="origin">
+      <p id="voice" class="micro"></p>
+      <a id="source" target="_blank" rel="noopener"></a>
+      <button id="compare" aria-expanded="false" aria-controls="pinned">Compare passages</button>
+    </div>
+    <blockquote id="quote" aria-live="polite" aria-atomic="true"></blockquote>
+    <div class="step">
+      <button id="previous" aria-label="Previous match" title="Previous match">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5 5 8l5.5 5.5"/></svg>
+      </button>
+      <span id="match" class="micro"></span>
+      <button id="next" aria-label="Next match" title="Next match">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5.5 2.5 5.5 5.5-5.5 5.5"/></svg>
+      </button>
+    </div>
+  </section>
+  <section id="pinned" aria-label="Pinned passage" hidden>
+    <div class="origin"><p id="pinned-meta" class="micro"></p><a id="pinned-source" target="_blank" rel="noopener"></a></div>
+    <blockquote id="pinned-quote"></blockquote>
+    <button id="restore">Return to passage</button>
+  </section>
+  <dialog id="guide" aria-labelledby="guide-name">
+    <header><h2 id="guide-name">Reading the score</h2><form method="dialog"><button aria-label="Close">×</button></form></header>
+    <p><b>Each dot is a match.</b> Read left to right from the beginning to the end of each work’s selected paragraphs. Tall crests show clusters. The ripples help separate the peaks.</p>
+    <p><b>Each row is a note.</b> Play to hear a bell at every dot. The pitches form a D major pentatonic scale. A quiet line means that exact word never appears in the sampled text.</p>
+    <p><b>Try “risk” and “cost”.</b> Listen for a shift from auditing to the tax base. The works have different lengths. Repetition can reflect source quotations or a technical term with another meaning.</p>
+    <p><b>To investigate,</b> tap a peak, then step between matches in that work. On a focused row use the left and right keys. The title opens the original online near the passage. Compare passages pins the current excerpt and finds the same word at the nearest relative position in a different work. The match is positional only.</p>
+    <p class="method">Snapshot 59f35ed · Seven selected works · Static paragraphs of ten or more whitespace-separated words after filtering page furniture. Positions use character counts. Matches ignore case and require whole words. Excerpts normalize spacing and may omit mathematical notation. Counts describe this sample only.</p>
+  </dialog>
+</main>
+<script src="words.js"></script>
+<script src="echo.js"></script>
+</body>
+</html>

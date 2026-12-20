@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meridian · Alex Rajcoomar</title>
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="map.css">
+</head>
+<body>
+<script src="../rail.js" data-page="atlas"></script>
+<main class="mer">
+  <header class="m-title">
+    <h1>Meridian</h1>
+    <div class="m-meta">78 documents <span>/</span> 1,834 marks <span>/</span> 527,300 words</div>
+    <button id="m-find" title="Find a document or mark">
+      <svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="5.7"/><path d="M12 12L18 18"/></svg>Find<span> a passage</span></button>
+    <button id="m-how" aria-label="Map key and instructions">Key</button>
+  </header>
+  <div class="m-page">
+    <section class="m-chart" aria-label="Equal Earth projection">
+      <div class="m-bar">
+        <span class="m-small">Density</span>
+        <div class="m-group">
+          <button id="m-words" aria-pressed="true">Words</button>
+          <button id="m-marks" aria-pressed="false">Marks</button>
+        </div>
+        <div class="m-group m-controls">
+          <button id="m-out" aria-label="Zoom out">−</button>
+          <button id="m-fit" title="Fit map" aria-label="Fit entire map">1.0×</button>
+          <button id="m-in" aria-label="Zoom in">+</button>
+          <button id="m-home" title="Reset map and selection" aria-label="Reset map and selection">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 6V2H6M12 2H16V6M16 12V16H12M6 16H2V12"/><circle cx="9" cy="9" r="3.5"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="m-window">
+        <canvas id="m-map" tabindex="0" aria-label="Corpus map. Arrow keys pan, plus and minus zoom, 0 resets. Press Enter to find a document or mark."></canvas>
+        <div id="m-tip" hidden></div>
+      </div>
+      <div class="m-legend">
+        <span class="m-small">Equal Earth</span>
+        <div class="m-ramp"><span>0.1×</span><i></i><span>4×+</span> <span>mean density</span></div>
+        <span class="m-note">Drag to pan · Select to inspect</span>
+      </div>
+    </section>
+    <aside class="m-reading" aria-label="Map selection">
+      <div id="m-info"></div>
+    </aside>
+  </div>
+  <dialog id="m-index">
+    <div class="m-dhead">
+      <h2>Find a passage</h2>
+      <button data-close>Close</button>
+    </div>
+    <input type="search" id="m-search" autocomplete="off" spellcheck="false" placeholder="Try revenue, impairment or audit" aria-label="Search titles and marks">
+    <div id="m-count" class="m-small" role="status"></div>
+    <div id="m-found"></div>
+  </dialog>
+  <dialog id="m-guide">
+    <div class="m-dhead"><h2>Reading the map</h2><button data-close>Close</button></div>
+    <div class="m-guidebody">
+      <p>Each point uses a position from Alex’s Atlas. The bands run north to south from the author through independent work, coursework and personal interests. The centre line is 51° east in Atlas coordinates, chosen to keep the fewest marks across the map cut from their listed document. The map preserves area. Near the poles it stretches shapes.</p>
+      <h3>What makes a peak?</h3>
+      <p><strong>Words</strong> weights each mark by its share of the measured text. <strong>Marks</strong> gives them equal weight. Both maps smooth nearby values on the sphere over about 5° and compare them with a uniform spread. Brighter ridges in Obsidian and darker ink in Archival Light mean greater density. Contour intervals vary.</p>
+      <p>A shared heading occupies one position and pools the weights of its owners. Its gold lines lead to their centres. Each owner’s share comes from apportioning its measured word count using the static text beneath its headings. These shares can differ from literal passage lengths. A square represents a tool. The author has one mark and no word weight. Locations describe the site’s structure, with no claim of thematic similarity.</p>
+      <h3>Explore</h3>
+      <p>Tap a point or name to inspect. Choose a row to zoom in. Use the wheel or pinch to magnify, drag to pan and press the zoom reading to fit the map. Tap the inset to relocate. The corner icon restores the opening selection.</p>
+      <p>With the map focused, use the arrow keys to pan, + and − to zoom, 0 to reset and Enter to search. Find lists all documents, the author and every mark. Original passages open on alexrajcoomar.net in a new tab.</p>
+    </div>
+  </dialog>
+  <div id="m-live" class="m-sr" role="status"></div>
+  <noscript><a href="https://alexrajcoomar.net/atlas.html#atlaslist">Read the complete Atlas index on Alex’s site</a></noscript>
+</main>
+<script src="meridianData.js"></script>
+<script src="meridianRelief.js"></script>
+<script src="map.js"></script>
+</body>
+</html>

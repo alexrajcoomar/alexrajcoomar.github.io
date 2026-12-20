@@ -1,0 +1,156 @@
+#echo {
+  --edge: color-mix(in srgb, var(--muted) 76%, var(--bg));
+  --aqua: #86d8de;
+  --quiet: #5993af;
+  --metre: #ccebec;
+  --active: var(--gold);
+  --txt: color-mix(in srgb, var(--ink) 90%, var(--bg));
+  --label: clamp(10.5rem, 16vw, 14rem);
+  --count: 3.75rem;
+  --row: clamp(51px, 6.9svh, 94px);
+  max-width: 1540px;
+  padding: 0 clamp(24px, 4.2vw, 74px) 1rem;
+  margin: 0 auto;
+  font-family: var(--sans);
+  color: var(--ink);
+}
+[data-theme="light"] #echo { --aqua: #006e73; --quiet: #2f6086; --metre: #093e43 }
+#echo :is(h1,h2,p,blockquote) { margin: 0 }
+#echo button { cursor: pointer; border: 0; background: none; font: inherit; color: inherit; padding: 0 }
+#echo button:disabled { cursor: default }
+#echo :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; z-index: 3 }
+#echo button svg { fill: currentColor; width: 18px; height: 18px }
+#echo .micro { font: 400 .75rem/1.45 var(--mono); text-transform: uppercase; letter-spacing: .055em; color: var(--muted) }
+#echo .intro { display: flex; justify-content: space-between; gap: 2rem; align-items: center; padding: clamp(18px,3.5svh,42px) 0 clamp(20px,3.3svh,38px) }
+#echo h1 { font: 420 clamp(3.2rem,5.1vw,5.5rem)/1 var(--serif); letter-spacing: -.055em }
+#echo .intro p { color: var(--txt); font-size: clamp(.94rem,1.15vw,1.125rem); margin-top: .62rem }
+#echo .terms { width: clamp(420px,43vw,700px) }
+#echo .term-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: .36rem }
+#echo #help { font-size: .875rem; color: var(--muted); text-decoration: underline; text-underline-offset: .21em; min-height: 32px }
+#echo #help:hover,#echo :is(#source,#pinned-source):hover { color: var(--active) }
+#echo #words { display: flex; gap: 3px }
+#echo #words button { flex: 1 1 auto; min-height: 43px; font-size: 1rem; border-block: 1px solid var(--edge) }
+#echo #words button[aria-pressed="true"] { color: var(--active); border-color: currentColor; background: color-mix(in srgb, currentColor 10%, transparent) }
+#echo #score { border-block: 1px solid var(--edge) }
+#echo .scale { display: grid; grid-template-columns: var(--label) 1fr var(--count); align-items: center; padding-top: 3px; min-height: 36px }
+#echo .scale>span:last-child { text-align: right }
+#echo #ruler { position: relative; display: flex; justify-content: space-between }
+#echo #ruler span { position: absolute; top: 50%; transform: translate(-50%, -50%) }
+#echo #ruler span:first-child { left: 0; transform: translateY(-50%) }
+#echo #ruler span:nth-child(2) { left:25% }
+#echo #ruler span:nth-child(3) { left:50% }
+#echo #ruler span:nth-child(4) { left:75% }
+#echo #ruler span:last-child { right:0; transform: translateY(-50%) }
+#echo #tracks { position: relative; margin-bottom: .5rem }
+#echo #chart { position: absolute; inset: 0 var(--count) 0 var(--label); pointer-events: none; background: radial-gradient(ellipse at 48% 40%,color-mix(in srgb, var(--aqua) 4%,transparent),transparent 80%) }
+#echo #plot { display: block; width:100%; height:100% }
+#echo #needle { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--ink); box-shadow: 0 0 12px 1px var(--aqua) }
+#echo #needle::before { content: ""; position: absolute; top: 0; left: -3px; border: 4px solid transparent; border-top: 6px solid var(--ink) }
+#echo #focus-spot { position:absolute; width:16px; height:16px; border-radius:50%; border:1px solid var(--gold); transform:translate(-50%,-50%); box-shadow:0 0 12px color-mix(in srgb, var(--gold) 50%,transparent) }
+#echo #rows { position:relative }
+#echo .row { position: relative; display:flex; justify-content:space-between; width:100%; align-items:center; text-align:left; height:var(--row); cursor: crosshair; color: var(--txt) }
+#echo .row-name { display: flex; align-items: center; width: var(--label); gap: clamp(.35rem, 1.3vw, 1.5rem); padding-right: .6rem; font-size: clamp(.94rem,1.2vw,1.2rem); letter-spacing: -.02em }
+#echo .pitch { width: 2rem; font: .8125rem var(--mono); color:var(--aqua) }
+#echo .total { font: .875rem var(--mono); color:var(--muted) }
+#echo .row[aria-pressed="true"] { background: linear-gradient(90deg, transparent, color-mix(in srgb,var(--gold) 6%,transparent), transparent) }
+#echo .row[aria-pressed="true"] :is(.pitch,.total,.row-name) { color:var(--gold) }
+#echo .row:disabled .row-name,#echo .row:disabled .pitch { color:var(--muted) }
+#echo .transport { display:flex; align-items:center; gap:1rem; padding:.75rem 0; border-top: 1px solid var(--line) }
+#echo #play { display: inline-flex; align-items:center; justify-content:center; gap:.7rem; min-height:44px; width: 9rem; background:var(--ink); color:var(--bg); font-weight:550; font-size:.95rem }
+#echo #play:hover { background:var(--gold) }
+#echo #reset { color:var(--muted); width:40px; height:44px; display:grid; place-items:center }
+#echo #reset:hover { color:var(--ink) }
+#echo #position { min-width: 0; margin:0; height:44px; cursor:pointer; flex:1; background:none; appearance:none; --progress: 0%; --track:linear-gradient(to right,var(--active) var(--progress),var(--edge) var(--progress)) }
+#echo #position::-webkit-slider-runnable-track { height:2px; background:var(--track) }
+#echo #position::-webkit-slider-thumb { appearance:none; background:var(--ink); width:4px; height:19px; margin-top:-9px; border-radius:0 }
+#echo #position::-moz-range-track { height:2px; background:var(--track) }
+#echo #position::-moz-range-thumb { background:var(--ink); width:4px; height:19px; border:0; border-radius:0 }
+#echo #clock { letter-spacing:0; white-space: nowrap; color:var(--ink) }
+#echo .tip { margin-left:2vw; color:var(--muted); font-size:.875rem }
+#echo #status:not(:empty) { padding-bottom:.8rem; font-size:.875rem; color:var(--gold) }
+#echo :is(#excerpt,#pinned) { display:grid; grid-template-columns: minmax(14rem,24%) 1fr auto; align-items:start; gap:clamp(1rem,3vw,3rem); padding-top:clamp(16px,2.5svh,36px) }
+#echo :is(#voice,#pinned-meta) { color:var(--active); margin-bottom:.35rem }
+#echo :is(#source,#pinned-source) { font:500 1rem/1.4 var(--sans); color:var(--txt); text-decoration:underline; text-decoration-color:var(--edge); text-underline-offset:.23em }
+#echo :is(#quote,#pinned-quote) { color:var(--txt); font:400 clamp(1.175rem,1.5vw,1.65rem)/1.33 var(--serif); letter-spacing:-.014em }
+#echo mark { color:var(--active); background:color-mix(in srgb, var(--active) 12%, transparent); font-style:italic }
+#echo .step { display:flex; align-items:center; gap:.4rem }
+#echo .step button { border:1px solid var(--edge); width:44px; height:44px; display:grid; place-items:center }
+#echo .step button svg { fill:none; stroke:currentColor; stroke-width:1.4 }
+#echo #match { width:4.65rem; text-align:center; color:var(--ink); letter-spacing:0 }
+#echo #guide { background:var(--bg); color:var(--ink); border:1px solid var(--edge); margin:auto; width:min(34rem,92vw); padding:clamp(1rem,3vw,2.2rem); max-height:85svh }
+#echo #guide::backdrop { background:#020910ac }
+#echo #guide header { display:flex; justify-content:space-between; align-items:center; gap:1rem }
+#echo #guide h2 { font:430 2rem/1.1 var(--serif); letter-spacing:-.035em }
+#echo #guide button { width:40px; height:40px; font-size:1.8rem; line-height:1 }
+#echo #guide p { margin-top:1rem; font-size:1rem; line-height:1.5 }
+#echo #guide b { font-weight:600; color:var(--gold) }
+#echo #guide .method { border-top:1px solid var(--line); padding-top:1rem; font-size:.85rem; color:var(--muted) }
+@media(hover:hover) {
+  #echo .row:not(:disabled):hover, #echo #words button:hover, #echo .step button:hover { background-color: color-mix(in srgb,var(--ink) 5%, transparent) }
+}
+@media(max-width:930px) {
+  #echo .intro { gap:1rem }
+  #echo .terms { width:49% }
+  #echo .tip { display:none }
+  #echo :is(#excerpt,#pinned) { grid-template-columns:13rem 1fr; row-gap:.55rem }
+  #echo :is(#quote,#pinned-quote) { grid-column:2; grid-row:1/3 }
+}
+@media(max-width:760px) {
+  #echo { --label:7rem; --count:2.35rem; --row:clamp(44px,5.35svh,61px); padding:0 clamp(14px,4.2vw,28px) 2rem }
+  #echo .intro { display:block; padding:1rem 0 .8rem }
+  #echo h1 { font-size:clamp(2.6rem,9.2vw,3.5rem) }
+  #echo .intro p { margin-top:.38rem; font-size:.9rem }
+  #echo .terms { width:100%; margin-top:.42rem }
+  #echo .term-meta { margin-bottom:.1rem }
+  #echo #words button { min-height:40px; font-size:.9rem }
+  #echo .scale { min-height:31px; padding-top:0 }
+  #echo .row-name { font-size:.89rem; font-weight:450 }
+  #echo .pitch { display:none }
+  #echo #tracks { margin-bottom:.15rem }
+  #echo .transport { gap:.55rem; padding:.45rem 0 }
+  #echo #play { width:7.1rem; gap:.4rem; font-size:.88rem }
+  #echo #reset { width:34px }
+  #echo :is(#excerpt,#pinned) { grid-template-columns:1fr auto; row-gap:.72rem; column-gap:.4rem; padding-top:1rem }
+  #echo :is(#quote,#pinned-quote) { grid-column:1/3; grid-row:2 }
+  #echo :is(#source,#pinned-source) { font-size:.91rem }
+  #echo .step { gap:0 }
+  #echo #match { width:3.8rem }
+  #echo :is(#voice,#pinned-meta) { margin-bottom:.15rem; letter-spacing:.01em }
+}
+@media(max-width:480px) {
+  #echo { --label:5.9rem; --count:2.8rem }
+  #echo .row-name { padding-right:.22rem }
+}
+@media(max-width:365px) {
+  #echo { --label:5.35rem; --count:2.65rem }
+  #echo #words button { font-size:.82rem }
+  #echo .row-name {font-size:.815rem}
+  #echo #play {width:6rem; font-size:.8125rem}
+  #echo :is(#excerpt,#pinned) { grid-template-columns:1fr }
+  #echo :is(#quote,#pinned-quote) { grid-column:1 }
+  #echo #ruler span:is(:nth-child(2),:nth-child(4)) {display:none}
+}
+
+
+#echo #pinned[hidden] {display:none}
+#echo #pinned { border-top: 1px solid var(--line); margin-top:1rem }
+#echo #pinned-quote { color:var(--muted) }
+#echo :is(#compare,#restore) { display:flex; width:max-content; align-items:center; min-height:40px; font-size:.875rem; color:var(--blue); text-decoration:underline; text-underline-offset:.2em }
+#echo :is(#compare,#restore):hover { color:var(--gold) }
+#echo #needle::after { content:''; position:absolute; inset:0 0 0 auto; width:min(4vw,50px); background:linear-gradient(to right, transparent,color-mix(in srgb,var(--aqua) 12%,transparent)) }
+#echo #chart { overflow:clip }
+#echo .strike { position:absolute; width:14px; height:14px; margin:-7px; border-radius:50%; pointer-events:none; background:radial-gradient(circle at center,var(--ink) 0 10%,var(--aqua) 22%,transparent 70%); box-shadow:0 0 18px var(--aqua); opacity:0 }
+#echo .strike[data-active=true] { background:radial-gradient(circle at center,var(--ink) 0 10%,var(--gold) 22%,transparent 70%); box-shadow:0 0 18px var(--gold) }
+@media(prefers-reduced-motion:reduce) { #echo :is(#needle,.strike) {display:none} }
+#echo #pinned {padding-bottom:.8rem}
+#echo #words button, #echo .row { touch-action:manipulation }
+@media(max-width:930px) {
+  #echo #excerpt {row-gap:.2rem}
+  #echo #excerpt .step {align-self:start}
+}
+@media(max-width:760px) {
+  #echo .intro p { max-width:26rem;line-height:1.35 }
+  #echo #excerpt {row-gap:.25rem}
+  #echo #compare {min-height:36px}
+  #echo #excerpt .step {align-self:center}
+}

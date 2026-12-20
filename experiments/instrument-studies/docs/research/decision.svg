@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 310" width="900" height="310" role="img"><title>The cash-flow score lies between two cut-offs. Changing the accounting treatment also changes the score.</title><rect width="100%" height="100%" fill="#09131c"/>
+<text x="350.4999999999999" y="42" fill="#efc384" font-size="17" text-anchor="middle" font-family="monospace">-2.22</text>
+<path d="M350.50 52.00L350.50 256.00" stroke="#efc384" stroke-width="2"/>
+<text x="522.8333333333333" y="42" fill="#efc384" font-size="17" text-anchor="middle" font-family="monospace">-1.78</text>
+<path d="M522.83 52.00L522.83 256.00" stroke="#efc384" stroke-width="2"/>
+<text x="38" y="42" fill="#a9bbc6" font-size="15" text-anchor="start" font-family="monospace">FY2010  /  SINO-FOREST</text>
+<text x="860" y="42" fill="#a9bbc6" font-size="15" text-anchor="end" font-family="monospace">M-score</text>
+<text x="38" y="88" fill="#f5f3e8" font-size="18" text-anchor="start" font-family="sans-serif">Cash flow</text>
+<path d="M280.00 83.00L750.00 83.00" stroke="#364958" stroke-width="1"/>
+<circle cx="456.94" cy="83.00" r="6.00" fill="#80d6e9" stroke="none" stroke-width="1"/>
+<text x="860" y="88" fill="#80d6e9" font-size="17" text-anchor="end" font-family="monospace">-1.9482</text>
+<text x="38" y="137" fill="#f5f3e8" font-size="18" text-anchor="start" font-family="sans-serif">Working capital</text>
+<path d="M280.00 132.00L750.00 132.00" stroke="#364958" stroke-width="1"/>
+<circle cx="626.96" cy="132.00" r="6.00" fill="#80d6e9" stroke="none" stroke-width="1"/>
+<text x="860" y="137" fill="#80d6e9" font-size="17" text-anchor="end" font-family="monospace">-1.5142</text>
+<text x="38" y="186" fill="#f5f3e8" font-size="18" text-anchor="start" font-family="sans-serif">Including depletion</text>
+<path d="M280.00 181.00L750.00 181.00" stroke="#364958" stroke-width="1"/>
+<circle cx="388.17" cy="181.00" r="6.00" fill="#80d6e9" stroke="none" stroke-width="1"/>
+<text x="860" y="186" fill="#80d6e9" font-size="17" text-anchor="end" font-family="monospace">-2.1238</text>
+<text x="38" y="235" fill="#f5f3e8" font-size="18" text-anchor="start" font-family="sans-serif">Timber as hard asset</text>
+<path d="M280.00 230.00L750.00 230.00" stroke="#364958" stroke-width="1"/>
+<circle cx="678.47" cy="230.00" r="6.00" fill="#80d6e9" stroke="none" stroke-width="1"/>
+<text x="860" y="235" fill="#80d6e9" font-size="17" text-anchor="end" font-family="monospace">-1.3826</text>
+<text x="280.0" y="282" fill="#a9bbc6" font-size="14" text-anchor="middle" font-family="monospace">-2.40</text>
+<text x="397.49999999999994" y="282" fill="#a9bbc6" font-size="14" text-anchor="middle" font-family="monospace">-2.10</text>
+<text x="515.0" y="282" fill="#a9bbc6" font-size="14" text-anchor="middle" font-family="monospace">-1.80</text>
+<text x="632.5" y="282" fill="#a9bbc6" font-size="14" text-anchor="middle" font-family="monospace">-1.50</text>
+<text x="750.0" y="282" fill="#a9bbc6" font-size="14" text-anchor="middle" font-family="monospace">-1.20</text>
+</svg>

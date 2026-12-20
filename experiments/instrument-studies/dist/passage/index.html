@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Passage · Alex Rajcoomar</title><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="passage.css">
+</head><body><script src="../rail.js" data-page="passage"></script>
+<main><div class="bar"><h1>Passage</h1><div class="path"><button id="shelf">Library</button><span>/</span><button id="leaf">Document</button><span>/</span><button id="text">Section</button></div>
+<button id="find">Index</button></div>
+<div class="reader">
+<div class="book">
+<div class="legend"><span id="scope"></span><span id="fraction"></span></div>
+<canvas tabindex="0" aria-label="Document stack. Drag sideways or use arrow keys to move. Enter opens the selection."></canvas>
+<div class="slider"><button id="prev" aria-label="Previous item">−</button><input aria-label="Browse documents" type="range" min="0" value="0" id="scrub"><button id="next" aria-label="Next item">+</button></div>
+<p class="hint" id="hint">Drag the stack or use the slider. Each sheet is one document.</p>
+</div>
+<section class="decisions">
+<div id="readout" aria-live="polite"><div class="meta" id="over"></div><h2></h2><p id="intro"></p></div>
+<div id="measure"></div><div class="buttons"><button id="advance"></button><a id="original">Open original</a></div>
+<div id="second"></div>
+</section></div>
+<footer><span>Keep this selection</span><a id="onSphere">Sphere</a><a id="onAtlas">Meridian</a><a id="decision" href="../proof/index.html">Sino-Forest screen</a></footer>
+</main>
+<dialog id="index"><div><label for="query">Find in this collection</label><button aria-label="Close index">×</button></div>
+<input id="query" type="search" placeholder="Document or heading"><div id="results"></div></dialog>
+<script src="../corpus.js"></script><script src="headings.js"></script><script src="excerpts.js"></script><script src="passage.js"></script></body></html>

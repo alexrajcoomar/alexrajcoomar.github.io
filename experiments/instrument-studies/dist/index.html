@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alex Rajcoomar · The portfolio sphere</title>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="sphere.css">
+</head><body><script src="rail.js" data-page="home"></script>
+<main>
+<section id="observatory">
+<div class="intro">
+<div class="eyebrow"><svg viewBox="0 0 32 32" width="24" fill="none" stroke="currentColor"><path d="M16 0l3 13 13 3-13 3-3 13-3-13-13-3 13-3zM6 6l20 20M26 6L6 26"/><circle cx="16" cy="16" r="11"/></svg>University of Waterloo</div>
+<h1>I make <br>arguments<br>you can <em>audit.</em></h1>
+<p>Accounting and Financial Management<br><span>Analytics stream</span></p>
+<div class="term">Available for co-op <b>Jan – Apr 2027</b></div>
+<div class="actions"><a href="atlas/index.html" id="explore"><svg viewBox="0 0 24 24" width="21" stroke="currentColor" fill="none" stroke-width="1.3"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20M4 6q8 4 16 0M4 18q8-4 16 0"/></svg>Explore the Atlas</a><a href="https://alexrajcoomar.net/resume.html"><svg width="19" viewBox="0 0 20 22" stroke="currentColor" stroke-width="1.35" fill="none"><path d="M3 1h9l5 5v15H3zM12 1v6h5M6 11h8m-8 4h6"/></svg>Résumé</a></div>
+</div>
+<div id="stage">
+<div id="globe"><canvas tabindex="0" aria-label="Portfolio sphere. Drag or use arrows to rotate. Press Enter to inspect the central document."></canvas><div id="labels"></div></div>
+<div class="controls"><button class="icon" id="reset" aria-label="Reset sphere" title="Reset sphere"><svg width="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M4 11a8 8 0 1 1 1.5 6M4 4v7h7"/></svg></button><span id="gesture">Drag to rotate</span><i></i><span>Select a mark</span><button class="icon" id="guide" aria-label="How to read the sphere" title="How to read the sphere">i</button></div>
+<div id="peek" hidden><button id="closepeek" aria-label="Dismiss selection">×</button><small id="context"></small><strong id="title"></strong><div><a id="read">Read original</a><a id="path">Follow in Passage</a><a id="map">Locate in Atlas</a></div></div>
+</div>
+</section>
+<div class="meter">
+<div id="stats"><div><b>78</b> Documents</div><div><b>527,300</b> Words</div><div><b>1,834</b> Atlas marks</div></div>
+<div class="role"><label for="lens">Focus by role</label><select id="lens"><option value="all">All work</option></select></div>
+</div>
+<section id="work">
+<div class="workhead"><h2 id="workTitle">Selected work</h2><a href="passage/index.html" id="openpass">Browse in Passage</a></div>
+<div id="works"></div>
+<p class="bio">Tax Associate (Co-op) at Taxwide Inc.: worked on 200+ client files.</p>
+<footer><a href="https://alexrajcoomar.net/about.html">About Alex</a><a href="https://alexrajcoomar.net/library.html">Full library</a><a href="mailto:leesharamrajcoomar@gmail.com">Email</a></footer>
+</section></main>
+<dialog id="key"><button aria-label="Close">×</button><h2>Reading the sphere</h2>
+<p>Each light marks an Atlas entry. The globe holds 1,821 headings, 12 whole tools and one author anchor. Larger lights carry more apportioned words. Shared headings pool words across documents.</p>
+<p>Fine contours trace concentrations of marks. The brass rim measures angles, with a tick every degree. Gold diamonds locate documents. Tap one to see its title and follow the violet paths of recorded links.</p>
+<p>Choose a role to illuminate its reading list. Use the arrow keys on the globe to turn, Enter to inspect the nearest visible document, and Escape to clear. The full index is available in <a href="passage/index.html">Passage</a>.</p></dialog>
+<script src="corpus.js"></script><script src="sphere.js"></script>
+</body></html>

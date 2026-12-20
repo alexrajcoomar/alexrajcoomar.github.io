@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-CA" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <title>Threshold · Sino-Forest | Alex Rajcoomar</title>
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="proof.css">
+</head>
+<body>
+<script src="../rail.js" data-page="proof"></script>
+<main id="main" class="proof">
+  <div class="intro">
+    <div>
+      <p class="label">Beneish M-score <span>/</span> FY2010</p>
+      <h1>Would you flag <em>Sino-Forest?</em></h1>
+    </div>
+    <p><span>One filing, four ways to read it. </span>Scores above the cut-off raise a flag. A flag alone cannot establish fraud.</p>
+  </div>
+  <noscript>
+    <p>The cash-flow model gives −1.948229. That clears the −2.22 cut-off for a flag and falls short of −1.78. Using working-capital accruals gives −1.5142 without timber depletion or −2.1238 including it. Treating timber as a hard asset instead gives −1.3826. Enable JavaScript to adjust the cut-off and inspect the calculations.</p>
+    <p><a href="../index.html">Return to the gallery</a></p>
+  </noscript>
+  <p id="failure" role="alert" hidden>Calculation mismatch. See the source files below before relying on these results.</p>
+  <div id="instrument" hidden>
+    <div class="spread">
+      <div class="meter">
+        <div class="legend"><span><i></i>Selected score</span><span><i></i>Cut-off</span><span><i></i>Flag zone</span></div>
+        <div class="gauge">
+          <svg id="face" viewBox="0 0 660 355" aria-hidden="true"></svg>
+        </div>
+        <div class="controls">
+          <label for="cut">Cut-off <span id="cut-value" aria-hidden="true">−1.78</span></label>
+          <input type="range" id="cut" min="-2.40" max="-1.20" step=".01" value="-1.78" aria-describedby="hint">
+          <div class="presets">
+            <button type="button" value="-2.22" aria-pressed="false">−2.22</button>
+            <button type="button" value="-1.78" aria-pressed="true">−1.78</button>
+          </div>
+        </div>
+        <p id="hint">Drag the dial for a custom cut-off. Tap A–D to compare.</p>
+      </div>
+      <div class="readings">
+        <div class="read-top"><h2>Four readings</h2><span id="count"></span></div>
+        <div id="options" role="group" aria-label="Select an accounting treatment"></div>
+        <div class="read-note">
+          <p id="judgment"></p>
+          <p id="reason"></p>
+        </div>
+        <a class="trace" href="#ledger">Trace the calculation</a>
+        <div class="quiet" aria-live="polite" aria-atomic="true" id="summary"></div>
+      </div>
+    </div>
+    <div class="working" id="ledger" tabindex="-1">
+      <div class="read-top">
+        <h2>Rebuild the score</h2><a href="#main">Back to dial</a>
+      </div>
+      <p><span id="treatment"></span> Each term adds its weight times its ratio to the intercept. Select a term to inspect the arithmetic.</p>
+      <div class="sheet">
+        <section id="term-sheet" aria-label="Eight weighted terms">
+          <div class="line labels"><span>Term</span><span>Ratio</span><span>Weight</span><span>Points</span></div>
+          <div class="constant"><span>Intercept</span>−4.8400</div>
+          <div id="terms"></div>
+          <div class="total"><span>M-score</span><strong id="total"></strong></div>
+          <p class="small">Only the display is rounded. The screen compares the full score with the cut-off.</p>
+        </section>
+        <section class="source" id="source-detail" aria-label="Calculation detail" aria-live="polite" tabindex="-1">
+          <p class="label" id="term-name"></p>
+          <p id="definition"></p>
+          <p class="math" id="calculation"></p>
+          <table>
+            <caption>Canadian GAAP · US$ thousands</caption>
+            <thead><tr><th>As filed</th><th>FY2010</th><th>FY2009</th></tr></thead>
+            <tbody id="amounts"></tbody>
+          </table>
+          <p id="extra" class="small"></p>
+          <a href="#term-sheet" class="to-terms">Back to weighted terms</a>
+        </section>
+      </div>
+    </div>
+  </div>
+  <section id="challenge" hidden>
+    <p class="label">Control test <span>/</span> Recorded model A</p>
+    <h2>Catch the wrong line</h2>
+    <p>Two income figures appear in the release. Choose one for the accruals term and check it against the recorded model. This test leaves the dial unchanged.</p>
+    <div class="rehearse">
+      <div id="candidates" role="group" aria-label="FY2010 income in thousands of US dollars"></div>
+      <div class="test-report" role="status">
+        <p id="check-heading"></p>
+        <p id="check-details">Pick a figure in US$ thousands. Does the resulting M-score agree with the study to six decimal places?</p>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <h2>What the screen can miss</h2>
+    <p>The study tests two cut-offs, −1.78 and −2.22. Other positions on the dial let you try a hypothetical rule. The count shows sensitivity to the four accounting treatments. It cannot tell you the probability of fraud.</p>
+    <p>A flag calls for investigation. A quiet result can miss a controlled supplier or a confirmation arranged by management. Choosing a cut-off after the outcome is known can also make a screen look more accurate than it is. One case cannot establish accuracy.</p>
+    <p>Alex’s study uses Sino-Forest’s results release of 15 March 2011, including the FY2009 comparative figures in that release. Three secondary reproductions agree on the coefficients. The study did not obtain the original 1999 paper.</p>
+    <nav aria-label="Sources">
+      <a href="sino-forest-2010.csv" download>Filed inputs · CSV</a>
+      <a href="https://alexrajcoomar.net/flagged-in-hindsight.html#the-specification-used-and-its-one-weakness">Flagged in Hindsight · §5</a>
+      <a href="https://github.com/alexrajcoomar/alexrajcoomar.github.io/blob/59f35ed0b9a0ec9c6b4415c143a1d5f7d97e3ef9/mscore-results.csv">Recorded scores</a>
+      <a href="https://github.com/alexrajcoomar/alexrajcoomar.github.io/blob/59f35ed0b9a0ec9c6b4415c143a1d5f7d97e3ef9/build/flagged_figures.py">Source calculations</a>
+    </nav>
+  </footer>
+</main>
+<script src="filing.js"></script>
+<script src="threshold.js"></script>
+</body>
+</html>
