@@ -56,7 +56,7 @@
     ],
     "caught": true,
     "line": "check 60: t1-review-diagnostic.html: the published review differs from its sources. Run python3 build/t1_review.py",
-    "seconds": 76.0
+    "seconds": 76
    },
    {
     "id": "61-t1-unwanted-expected-flag",
@@ -130,7 +130,7 @@
     ],
     "caught": true,
     "line": "check 41: canadian-dcf-cca.html: the lineage omits a required visible, measured mark style",
-    "seconds": 74.0
+    "seconds": 74
    },
    {
     "id": "40-dossier-invented-citation",
@@ -215,7 +215,7 @@
     ],
     "caught": true,
     "line": "check 1: 404.html: canonical points off-site, https://elsewhere.invalid/404.html",
-    "seconds": 76.0
+    "seconds": 76
    },
    {
     "id": "2-other-host-named",
@@ -277,7 +277,7 @@
     ],
     "caught": true,
     "line": "check 6: afm291-ch1-theory-and-analytics.html: 2 top-level headings in a document body; all but the first are hidden by the stylesheet",
-    "seconds": 102.0
+    "seconds": 102
    },
    {
     "id": "7-head-ended-early",
@@ -302,7 +302,7 @@
     ],
     "caught": true,
     "line": "check 8: atlas.html: 1 mark(s) point at anchors about.html does not carry, first is #author-gone",
-    "seconds": 108.0
+    "seconds": 108
    },
    {
     "id": "9-listed-file-missing",
@@ -502,7 +502,7 @@
     ],
     "caught": true,
     "line": "check 20: 404.html: has no skip link to #main",
-    "seconds": 105.0
+    "seconds": 105
    },
    {
     "id": "21-figure-unnamed",
@@ -562,7 +562,7 @@
     ],
     "caught": true,
     "line": "check 23: positive-vs-normative.html: carries 1 em dash(es) in its prose",
-    "seconds": 105.0
+    "seconds": 105
    },
    {
     "id": "23-dash-in-script-text",
@@ -574,7 +574,7 @@
     ],
     "caught": true,
     "line": "check 23: positive-vs-normative.html: em dash in 1 script text segment(s)",
-    "seconds": 100.0
+    "seconds": 100
    },
    {
     "id": "24-idempotence-step-gone",
@@ -683,7 +683,7 @@
     ],
     "caught": true,
     "line": "check 28: atlas.html: the discs of afm241-cheat-sheet and business-law-primer overlap",
-    "seconds": 88.0
+    "seconds": 88
    },
    {
     "id": "29-stale-drawn-as-held",
@@ -866,7 +866,7 @@
     ],
     "caught": true,
     "line": "check 34: content/marks/02_forensic_audit_delta.svg: missing, so the controls mark cannot be drawn",
-    "seconds": 91.0
+    "seconds": 91
    },
    {
     "id": "34-inspection-unscaled",
@@ -1047,7 +1047,7 @@
     ],
     "caught": true,
     "line": "check 36: site.css: --lamp-warm must be the whole background of its existing measured box",
-    "seconds": 83.0
+    "seconds": 83
    },
    {
     "id": "36-dark-palettes-disagree",
@@ -1179,7 +1179,7 @@
     ],
     "caught": true,
     "line": "check 38: content/review.json: brittle-network routes to #the-section-nobody-wrote, and brittle-network.html carries no heading with that id",
-    "seconds": 96.0
+    "seconds": 96
    },
    {
     "id": "38-review-route-dropped-from-the-page",
@@ -1313,7 +1313,7 @@
     ],
     "caught": true,
     "line": "check 39: about.html: building prints 23928 words and its own pieces measure 22928",
-    "seconds": 79.0
+    "seconds": 79
    },
    {
     "id": "43-return-bar-without-resume",
@@ -1373,7 +1373,7 @@
     ],
     "caught": true,
     "line": "check 42: coursework.html: carries a thumb index over 2 section heads; an index needs 3",
-    "seconds": 75.0
+    "seconds": 75
    },
    {
     "id": "42-thumb-index-on-an-instrument",
@@ -1397,7 +1397,7 @@
     ],
     "caught": true,
     "line": "check 44: selected.html: carries hire briefs for all, audit, tax, fpa, data, and the lenses are all, audit, tax, fpa, data, consulting",
-    "seconds": 77.0
+    "seconds": 77
    },
    {
     "id": "44-hire-brief-role-shown-without-script",
@@ -1433,7 +1433,7 @@
     ],
     "caught": true,
     "line": "check 44: selected.html: the all brief writes to leesharamrajcoomar+brief@gmail.com, and resume.html shows leesharamrajcoomar@gmail.com",
-    "seconds": 82.0
+    "seconds": 82
    },
    {
     "id": "44-matrix-key-names-the-wrong-column",
@@ -1469,7 +1469,7 @@
     ],
     "caught": true,
     "line": "check 54: resume.html: the resume carries a countdown",
-    "seconds": 82.0
+    "seconds": 82
    },
    {
     "id": "54-resume-pdf-missing",
@@ -1884,7 +1884,7 @@
     ],
     "caught": true,
     "line": "check 56: ifrs15-judgment-trainer.html: the page's own styles hide the standfirst with .masthead .sub",
-    "seconds": 76.0
+    "seconds": 76
    },
    {
     "id": "56-ifrs-bank-loses-an-item",
@@ -1932,7 +1932,7 @@
     ],
     "caught": true,
     "line": "check 56: daily-learning-cockpit.html: links the manifest site.webmanifest, not its own daily-learning-cockpit.webmanifest",
-    "seconds": 75.0
+    "seconds": 75
    },
    {
     "id": "56-cockpit-icon-not-its-size",
@@ -1944,7 +1944,7 @@
     ],
     "caught": true,
     "line": "check 56: daily-learning-cockpit.webmanifest: declares daily-learning-cockpit-180.png at 192x192, and the file is 180x180",
-    "seconds": 75.0
+    "seconds": 75
    },
    {
     "id": "50-atlas-chord-payload-drops-a-link",
@@ -2005,7 +2005,7 @@
     ],
     "caught": true,
     "line": "check 57: predictive-history.html: the opening plate is not the one its page's own text writes; python3 build/shelf_openings.py rewrites it",
-    "seconds": 75.0
+    "seconds": 75
    },
    {
     "id": "57-shelf-requirement-names-a-percentage",
@@ -2069,7 +2069,7 @@
     ],
     "caught": true,
     "line": "check 34: the card mark's thinnest stroke draws 1.463 device pixels at 48px, under the 1.5 pixels an edge needs there",
-    "seconds": 72.0
+    "seconds": 72
    },
    {
     "id": "49-journal-case-content-moved",
@@ -2270,7 +2270,7 @@
     ],
     "caught": true,
     "line": "check 36: site.css: .bcn sets the beacon's ink to var(--edge), which is not a text token this check measures",
-    "seconds": 77.0
+    "seconds": 77
    },
    {
     "id": "63-potter-answer-typed",
@@ -2346,7 +2346,7 @@
     ],
     "caught": true,
     "line": "check 64: chip-ledger.html: the page differs from what its content computes; run python3 build/chip_ledger.py",
-    "seconds": 77.0
+    "seconds": 77
    },
    {
     "id": "64-chip-low-quarter-raised",
@@ -2358,7 +2358,7 @@
     ],
     "caught": true,
     "line": "check 64: chip-ledger.html: its content no longer computes: chip_ledger: the 45% forecast is no longer broken by the one quarter named",
-    "seconds": 77.0
+    "seconds": 77
    },
    {
     "id": "64-chip-margin-line-redrawn",
@@ -2431,8 +2431,8 @@
   "meta": {
    "tool": "build/audit.js --falsify",
    "date": "2026-12-20",
-   "commit": "2ac08e4",
-   "code": "893d9ad96d50"
+   "commit": "53bfdf6",
+   "code": "ba3c84e01176"
   },
   "cases": [
    {
@@ -2530,9 +2530,9 @@
        "rows": 7,
        "aimed": 7,
        "faced": 7,
-       "framesSettle": 3486,
-       "framesAfter": 4980,
-       "framesAtTop": 1020
+       "framesSettle": 3612,
+       "framesAfter": 5160,
+       "framesAtTop": 1080
       }
      }
     }
@@ -2727,7 +2727,7 @@
       "overlap": 0,
       "outside": 0,
       "wider": 0,
-      "framesAfter": 2400
+      "framesAfter": 2401
      }
     }
    },
@@ -2740,7 +2740,7 @@
       "frames": 0,
       "lenses": {
        "audit": 60,
-       "tax": 61,
+       "tax": 60,
        "fpa": 60,
        "data": 60,
        "consulting": 60
@@ -2773,7 +2773,7 @@
      "inspect": {
       "layers": 2,
       "rest": 0,
-      "hover": 0.666578,
+      "hover": 0.666721,
       "focus": 1,
       "ms": 900,
       "moved": 0,
@@ -2924,7 +2924,7 @@
       "tokenInSession": false,
       "tokenInLocal": false,
       "rows": 0,
-      "pieces": 77,
+      "pieces": 78,
       "searched": 0,
       "searchExpected": 26,
       "editorOpened": false,
@@ -2933,7 +2933,7 @@
       "forgotten": true,
       "guardHeld": false,
       "files": 0,
-      "filesExpected": 150,
+      "filesExpected": 151,
       "siteFields": 0,
       "scrollWidth": 320,
       "overflow": false
@@ -2961,8 +2961,8 @@
       "cfgSaved": true,
       "tokenInSession": true,
       "tokenInLocal": false,
-      "rows": 77,
-      "pieces": 77,
+      "rows": 78,
+      "pieces": 78,
       "searched": 26,
       "searchExpected": 26,
       "editorOpened": true,
@@ -2970,8 +2970,8 @@
       "promptShown": true,
       "forgotten": true,
       "guardHeld": true,
-      "files": 150,
-      "filesExpected": 150,
+      "files": 151,
+      "filesExpected": 151,
       "siteFields": 13,
       "scrollWidth": 320,
       "overflow": false
@@ -2999,8 +2999,8 @@
       "cfgSaved": true,
       "tokenInSession": true,
       "tokenInLocal": true,
-      "rows": 77,
-      "pieces": 77,
+      "rows": 78,
+      "pieces": 78,
       "searched": 26,
       "searchExpected": 26,
       "editorOpened": true,
@@ -3008,8 +3008,8 @@
       "promptShown": true,
       "forgotten": true,
       "guardHeld": true,
-      "files": 150,
-      "filesExpected": 150,
+      "files": 151,
+      "filesExpected": 151,
       "siteFields": 13,
       "scrollWidth": 320,
       "overflow": false
@@ -3021,8 +3021,8 @@
     "page": "sw.js",
     "what": "the new worker neither carries the saved copy across nor syncs it, so a publish empties it",
     "rec": {
-     "before": 204,
-     "of": 204,
+     "before": 205,
+     "of": 205,
      "after": 0,
      "refreshed": false,
      "editor": {
@@ -3036,9 +3036,9 @@
     "page": "sw.js",
     "what": "the worker stores the editor like any other page, so a visit leaves it in the cache",
     "rec": {
-     "before": 204,
-     "of": 204,
-     "after": 204,
+     "before": 205,
+     "of": 205,
+     "after": 205,
      "refreshed": true,
      "editor": {
       "stored": true,
