@@ -1472,7 +1472,7 @@ yield is the rate that discounts that tranche's remaining coupons and principal 
 fair value note 13 discloses for it.</p>
 </details>
 
-<p>Capital structure is taken at market: {mcap} of equity against {borrow} of
+<p>Equity is taken at market and debt at its carrying amount: {mcap} of equity against {borrow} of
 borrowings, which is {we} per cent equity. Lease liabilities are deliberately not
 treated as debt here, and the reason is a tax reason. Under IFRS 16 the reported
 EBITDA excludes lease costs entirely, while the Income Tax Act allows the lessee the
@@ -1625,8 +1625,8 @@ indirect. It rests on reading one line of a components table as containing the r
 of use assets, and although the alternative reading is arithmetically impossible, a
 third possibility exists that neither this piece nor the disclosure can rule out:
 that the line nets something else against the property difference. If the base is
-wrong the whole schedule is wrong, and the test in section 06 constrains the error to
-roughly {vdiffpct} per cent of one year's tax rather than eliminating it.</p>
+wrong the whole schedule is wrong, and the test in section 06 cannot tell the
+reconstruction from the alternatives, so it is a weak check.</p>
 <p>The allocation of the temporary difference across classes in proportion to
 net book value is a convenience with no evidence behind it, and it is worth measuring
 rather than worrying about. Pushing the whole difference onto the fastest pools gives
