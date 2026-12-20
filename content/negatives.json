@@ -2222,9 +2222,9 @@
  "runtime": {
   "meta": {
    "tool": "build/audit.js --falsify",
-   "date": "2026-12-19",
-   "commit": "ba765e1",
-   "code": "2d2d0554f6c6"
+   "date": "2026-12-20",
+   "commit": "164e6ed",
+   "code": "548be498e204"
   },
   "cases": [
    {
@@ -2323,7 +2323,7 @@
        "aimed": 7,
        "faced": 7,
        "framesSettle": 3612,
-       "framesAfter": 5160,
+       "framesAfter": 5174,
        "framesAtTop": 1080
       }
      }
@@ -2565,7 +2565,7 @@
      "inspect": {
       "layers": 2,
       "rest": 0,
-      "hover": 0.666618,
+      "hover": 0.666594,
       "focus": 1,
       "ms": 900,
       "moved": 0,
