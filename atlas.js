@@ -1399,7 +1399,9 @@
   /* the steepest a leader may run, as a rise over its horizontal reach */
   var SLOPE = 0.85;
 
-  function gap() { return focus ? 15 : 22; }
+  /* Room for the backing plate a name stands on, plus clear air above and
+     below it, so two names never read as one block. */
+  function gap() { return focus ? 16 : 25; }
   /* the crumb and the hint own the top and bottom bands */
   function padTop() { return focus || (staged && staged.name) ? 30 : 12; }
   function padBot() { return narrow() ? 12 : 34; }
@@ -1698,13 +1700,14 @@
       for (var n = 0; !clash && n < kept.length; n++) {
         var o = kept[n];
         if (!(box[2] < o[0] - 6 || box[0] > o[2] + 6 ||
-              box[3] < o[1] - 3 || box[1] > o[3] + 3)) { clash = true; }
+              box[3] < o[1] - 4 || box[1] > o[3] + 4)) { clash = true; }
       }
       if (clash) L.latch = true;
       L.el.classList.toggle("off", clash);
       L.el.style.transform = "translate(" + Math.round(lx) + "px," + Math.round(ly) + "px)";
       L.hidden = clash;
-      L.el.style.opacity = clash ? 0 : Math.max(0, Math.min(1, (L.p.sz - 0.02) * 4.4));
+      /* Unfolded, nothing is on a far side, so no name is faded for depth. */
+      L.el.style.opacity = clash ? 0 : unfold > 0.45 ? 1 : Math.max(0, Math.min(1, (L.p.sz - 0.02) * 4.4));
       /* a name sitting on its own mark needs no line to it */
       L.ax = L.p.lft ? box[2] + 3 : box[0] - 3;
       L.ay = L.p.ly;
@@ -1810,13 +1813,14 @@
     for (var n2 = 0; n2 < rlabels.length; n2++) {
       var L = rlabels[n2];
       if (!L.w) L.w = L.el.offsetWidth || 120;
-      var bx = Math.round(L.r.sx - L.w / 2), byy = Math.round(L.r.sy - 8);
-      var rb = [bx, byy, bx + L.w, byy + 16];
+      if (!L.h) L.h = L.el.offsetHeight || 18;
+      var bx = Math.round(L.r.sx - L.w / 2), byy = Math.round(L.r.sy - L.h / 2);
+      var rb = [bx, byy, bx + L.w, byy + L.h];
       var bad = rb[0] < 4 || rb[2] > W - 4 || rb[1] < 2 || rb[3] > H - 2;
       for (var kk = 0; !bad && kk < rboxes.length; kk++) {
         var ob = rboxes[kk];
-        if (!(rb[2] < ob[0] - 10 || rb[0] > ob[2] + 10 ||
-              rb[3] < ob[1] - 6 || rb[1] > ob[3] + 6)) bad = true;
+        if (!(rb[2] < ob[0] - 12 || rb[0] > ob[2] + 12 ||
+              rb[3] < ob[1] - 10 || rb[1] > ob[3] + 10)) bad = true;
       }
       if (!bad) { rboxes.push(rb); capBoxes.push(rb); }
       var under = !bad && onCard && !(rb[2] < onCard[0] - 4 || rb[0] > onCard[2] + 4 ||
@@ -1825,7 +1829,7 @@
       /* under the card it goes at once, not over the caption's fade */
       L.el.style.transition = under ? "none" : "";
       L.el.style.opacity = (bad || under) ? 0
-        : Math.max(0, Math.min(0.95, (L.r.sz - 0.3) * 2.8));
+        : unfold > 0.45 ? 1 : Math.max(0, Math.min(1, (L.r.sz - 0.3) * 2.8));
       L.el.classList.toggle("cur", !!(hover && hover.r === L.r));
     }
   }
@@ -3167,8 +3171,14 @@
   if (carriedYaw != null && isFinite(carriedYaw) && carriedPitch != null && isFinite(carriedPitch)) {
     cam.yaw = carriedYaw; cam.pitch = carriedPitch;
   }
-  var LENS_ROLES = {};
+  var LENS_ROLES = {}, LENS_LABELS = {};
   try { LENS_ROLES = JSON.parse((document.getElementById("lens-roles") || {}).textContent || "{}"); } catch (e) {}
+  try { LENS_LABELS = JSON.parse((document.getElementById("lens-labels") || {}).textContent || "{}"); } catch (e) {}
+  /* The declared label, so FP&A is never printed as "Fpa". */
+  function roleName(id) {
+    if (!id || id === "all") return "Everything";
+    return LENS_LABELS[id] || id.charAt(0).toUpperCase() + id.slice(1);
+  }
   function showFinding(v) {
     var hostF = document.getElementById("lens-findings");
     if (!hostF) return;
@@ -3210,7 +3220,7 @@
     var note = document.getElementById("atlas-lens");
     if (note) {
       note.hidden = !lensWant;
-      if (lensWant) note.textContent = "Role: " + lensRole + ". " + nLit + " documents lit.";
+      if (lensWant) note.textContent = "Role: " + roleName(lensRole) + " \u00b7 " + nLit + " documents lit.";
     }
     document.documentElement.setAttribute("data-lens", lensRole);
     try {
@@ -3249,7 +3259,7 @@
         b.className = "chip";
         b.setAttribute("role", "radio");
         b.setAttribute("data-lens", id);
-        b.textContent = id === "all" ? "Everything" : id.charAt(0).toUpperCase() + id.slice(1);
+        b.textContent = roleName(id);
         b.addEventListener("click", function () {
           if (mode !== "free") toFree(true);
           applyLens(id, true);

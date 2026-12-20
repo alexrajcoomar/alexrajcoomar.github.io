@@ -5007,3 +5007,182 @@ nav.main a[aria-current="page"]:hover{background:var(--ink);color:var(--paper)}
 .statement tr[hidden]{display:none}
 
 .rproof:not(:has(.rproof-fig)){grid-template-columns:minmax(0,1fr)}
+
+/* ==================================================================
+   ONE ROUTE THROUGH THE CORE PAGES
+   The last layer, so it wins without !important. It adds no hue, no
+   light and no motion: every colour is a token check 36 already
+   measures, and every control border is the edge.
+   ================================================================== */
+
+/* ---- the bar ------------------------------------------------------
+   A key is a key: the search shortcut is drawn as a cap, not as a loose
+   glyph. On a coarse pointer every control in the bar is a 44px target. */
+.searchbtn kbd{display:inline-flex;align-items:center;justify-content:center;min-width:1.15rem;
+  height:1.15rem;padding:0 .2rem;border:1px solid var(--edge);font-size:.68rem;line-height:1;color:var(--ink-2)}
+nav.main a:focus-visible,.hbtns .hire:focus-visible,.iconbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav.main a[aria-current="page"]:focus-visible{outline-color:var(--accent);outline-offset:2px}
+@media (pointer:coarse){
+  nav.main a{min-height:44px;display:inline-flex;align-items:center}
+  .hbtns .hire,.iconbtn,.tsel{min-height:44px}
+}
+/* A phone holds the bar to two rows: the name and three controls, then the
+   five sections spread across the width. The theme offer and search keep
+   their accessible names and show only their marks; the shortcut key is
+   not drawn where there is no keyboard to press it on. */
+@media (max-width:36rem){
+  header.top .bar{flex-wrap:wrap;gap:0 .375rem;padding:.25rem var(--gap) 0}
+  .brand{flex:1 1 auto;min-width:0;font-size:1rem;min-height:44px;align-items:center}
+  .hbtns{order:2;gap:.375rem;flex:none}
+  .hbtns .hire{min-height:44px;padding:0 .7rem}
+  .iconbtn{margin-left:0}
+  .searchbtn{width:44px;min-height:44px;justify-content:center;padding:0}
+  .searchbtn kbd{display:none}
+  .searchbtn > span[aria-hidden="true"]{font-size:1.05rem}
+  .themesel{margin-left:0}
+  .tsel[aria-pressed="false"]{width:44px;min-height:44px;padding:0;justify-content:center;font-size:0;gap:0}
+  .tsel[aria-pressed="false"] i{width:1rem;height:1rem}
+  .tsel[aria-pressed="false"]:hover i,.tsel[aria-pressed="false"]:focus-visible i{width:1.5rem;height:1rem}
+  header.top nav.main{flex:1 0 100%;order:3;display:flex;flex-wrap:nowrap;justify-content:space-between;
+    gap:0;margin:0 calc(-.5 * var(--gap));padding:0;overflow:visible;-webkit-mask-image:none;mask-image:none}
+  header.top nav.main a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;
+    flex:1 1 0;padding:0 .2rem;font-size:.9rem}
+}
+
+/* ---- the carried role ---------------------------------------------
+   One quiet line under the bar on Work, Selected, Resume and About: the
+   role in the ink with the accent along its foot, the same mark the lens
+   chooser gives a chosen role on the home page. */
+.ctx{background:var(--panel);border-bottom:1px solid var(--rule-strong)}
+.ctx-in{max-width:var(--shell);margin:0 auto;padding:.5rem var(--gap);display:flex;flex-wrap:wrap;
+  align-items:center;gap:.45rem 1.5rem;font-size:.84rem;line-height:1.4}
+.ctx-now{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .65rem;flex:1 1 24rem;min-width:0;color:var(--ink-2)}
+.ctx-k{font:var(--meta-weight) var(--meta-size)/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  letter-spacing:var(--meta-track);text-transform:uppercase;color:var(--ink-3)}
+.ctx-role{color:var(--ink);font-weight:680;box-shadow:inset 0 -2px 0 var(--accent)}
+.ctx-fo{color:var(--ink-2)}
+.ctx-first{white-space:nowrap}
+.ctx-first a{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:.2em}
+.ctx-sw{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem}
+.ctx-sw a{display:inline-flex;align-items:center;min-height:2rem;padding:.15rem .6rem;border:1px solid var(--edge);
+  color:var(--ink-2);font-size:.8rem;font-weight:600;text-decoration:none;background:var(--paper)}
+.ctx-sw a:hover{color:var(--ink);border-color:var(--ink)}
+.ctx-sw a[aria-current]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.ctx-go{margin:0;display:flex;align-items:center;gap:1.1rem}
+.ctx-go a.ctx-x{color:var(--ink-2);font-weight:560;border-bottom:1px dotted var(--edge)}
+.ctx-go a.ctx-x:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.ctx-go a{color:var(--accent);font-weight:600;font-size:.82rem;text-decoration:none;white-space:nowrap;
+  border-bottom:1px solid currentColor}
+.ctx-go a:hover{color:var(--ink)}
+.ctx a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:44rem){
+  .ctx-in{display:grid;grid-template-columns:minmax(0,1fr);gap:.3rem;padding:.55rem var(--gap) .35rem}
+  .ctx-now{flex:none;font-size:.8rem}
+  .ctx-first{display:none}
+  .ctx-sw{flex-wrap:nowrap;gap:.3rem}
+  .ctx-sw a{flex:1 1 auto;justify-content:center;min-height:44px;padding:0 .4rem}
+  .ctx-go{gap:1.2rem}
+  .ctx-go a{min-height:44px;display:inline-flex;align-items:center;border-bottom:0;text-decoration:underline;text-underline-offset:.22em}
+  .ctx-go a.ctx-x{margin-left:auto;border-bottom:0;text-decoration-style:dotted}
+}
+@media print{.ctx{display:none}}
+/* On Work the role's pieces carry the accent down their left edge and
+   their position number in the accent: lit, the way the sphere lights them. */
+.lgroup ol.index > li.is-role{position:relative}
+.lgroup ol.index > li.is-role::before{content:"";position:absolute;left:-.75rem;top:.55rem;bottom:.55rem;width:2px;background:var(--accent)}
+.lgroup ol.index > li.is-role .num{color:var(--accent);font-weight:680}
+@media (max-width:44rem){.lgroup ol.index > li.is-role::before{left:-.6rem}}
+
+/* ---- the ruled heading on Resume and Selected ----------------------
+   The two hiring pages open in the grammar the core five use. */
+.hero .eyebrow.accent.kick .kick-r{font-weight:560}
+
+/* ---- the Atlas ------------------------------------------------------
+   The six labels argue one thing each; the recorded finding belongs to
+   the free view, where the role that chose it is in force. */
+body:not(.atlas-free) .atlas-find,body:not(.atlas-free) .atlas-lens{display:none}
+.atlas-lens{font-variant-numeric:tabular-nums}
+.atlas-roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem}
+.atlas-roles .chip{display:inline-flex;align-items:center;justify-content:center}
+.atlas-roles .chip[aria-checked="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+/* A name over a thousand marks stands on a plate of the page's own paper,
+   with a hairline on the side its leader arrives from, instead of a halo
+   that leaves the dots showing through the letters. */
+.alab{background:color-mix(in srgb,var(--paper) 88%,transparent);padding:.08rem .34rem;
+  text-shadow:none;box-shadow:inset 1px 0 0 var(--rule-strong)}
+.alab.lft{box-shadow:inset -1px 0 0 var(--rule-strong)}
+.alab.full{box-shadow:none}
+.arlab{background:color-mix(in srgb,var(--paper) 84%,transparent);padding:.14rem .45rem .12rem;
+  text-shadow:none;border-top:1px solid var(--rule-strong)}
+/* On a narrow screen the free view puts its controls under the sphere,
+   where a thumb that turns a mode can see what the mode did; the title,
+   the role and its finding follow. */
+@media (max-width:63.99rem){
+  body.atlas-free .atlas-side,body.atlas-free .freebar{display:contents}
+  body.atlas-free .atlas-grid{row-gap:0}
+  body.atlas-free .atlas-stagewrap{order:-3}
+  body.atlas-free .atlas-controls{order:-2;display:grid;grid-template-columns:auto minmax(0,1fr);
+    grid-template-areas:"modes modes" "zoom q";gap:.4rem;margin:.35rem 0 0}
+  body.atlas-free .atlas-roles{order:-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;margin:.4rem 0 0}
+  body.atlas-free .atlas-modes{grid-area:modes;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}
+  body.atlas-free .atlas-zoom{grid-area:zoom;gap:.35rem}
+  body.atlas-free .atlas-controls input{grid-area:q;min-height:44px;flex:none}
+  body.atlas-free .atlas-controls .chip,body.atlas-free .atlas-roles .chip{min-height:44px;padding:0 .4rem;font-size:.85rem}
+  body.atlas-free .atlas-zoom .chip{min-width:44px}
+  body.atlas-free .atlas-head{margin-top:1.4rem;padding-top:0}
+  body.atlas-free .atlas-key{margin-top:1.4rem}
+  body.atlas-free .atlas-count{margin-top:.75rem}
+  body.atlas-free .adoc{margin-top:1rem}
+}
+
+/* ---- the home page --------------------------------------------------
+   The rule under the sphere is a paragraph, and a paragraph of six lines
+   reads from a left edge, not from a centre. */
+.stage-globe .globe-key{text-align:left;max-width:34em;margin-inline:auto;text-wrap:pretty}
+
+/* ---- a phone --------------------------------------------------------
+   The tabs in the fore-edge are 30px wide and cost the page 20px of its
+   measure on a 390px screen; there the page is read by scrolling and the
+   return to the top is the one control kept, at a thumb's size. */
+@media screen and (max-width:44rem){
+  .thumbs ol{display:none}
+  main:has(.thumbs),body:has(.thumbs) footer.site{padding-right:0}
+  .thumbs{top:auto;bottom:max(.9rem,env(safe-area-inset-bottom));right:.9rem;transform:none}
+  .thumbs .totop,.totop{position:fixed;right:.9rem;bottom:max(.9rem,env(safe-area-inset-bottom));top:auto;
+    width:auto;height:44px;min-width:44px;padding:0 .85rem;font-size:var(--btn-size);gap:.4rem;margin:0}
+  .thumbs .totop span{font-size:1rem}
+  .lens-opt > label{min-height:44px}
+  .chip,.pbtn{min-height:44px}
+}
+
+/* ---- the hire brief carries the role's recorded finding --------------
+   Under the professional proof, so the brief reads: who, the paid work,
+   the finding a reader can trace, then the ways on. */
+.hirebrief{grid-template-areas:"who proof acts" "role find acts"}
+.hirebrief > .lens-find{grid-area:find;margin:0}
+@media (max-width:60rem){
+  .hirebrief{grid-template-areas:"who proof" "role find" "acts acts"}
+}
+@media (max-width:640px){
+  .hirebrief{grid-template-areas:"who" "role" "proof" "find" "acts"}
+}
+
+/* ---- a thumb's worth of target, at phone width ------------------------
+   Stacked and standalone controls grow to 44px. Links set inside a
+   line of type keep their line and take the extra height as padding the
+   line box ignores, so the page does not move to make room for a thumb. */
+@media (max-width:44rem){
+  .hire-row nav{align-items:center;gap:0 1.1rem}
+  footer.site .hire-row a,footer.site .cols nav a,footer.site .cols .inlink,
+  .rcontact a,.op-n,.guide a,.pskip,.cgo{min-height:44px;display:inline-flex;align-items:center}
+  footer.site .cols nav a,.guide a{display:flex}
+  #q,.sortset select{min-height:44px}
+  .fignums summary,.capdet summary,.tv summary{padding-block:.75rem}
+  #keysbtn,.sechead .count .inlink,.priority-title a,.support-title-card a,.ctitle a,.rwhat h3 a,
+  .polar-a,.inlink,.ident .links a,.nref,.m[role=button]{padding-block:.8rem;margin-block:-.8rem}
+  table th a,table td a{position:relative}
+  table th a::after,table td a::after{content:"";position:absolute;inset:-.8rem -.25rem}
+}
+@media (hover:none){
+  .sechead h2 .anchor{display:none}
+}

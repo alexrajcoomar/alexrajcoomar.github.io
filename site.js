@@ -972,38 +972,48 @@
      page and only Everything shows without a script; a ?lens= naming a role
      shows that role's brief instead. If the role declares a review order, the
      cards in each console are set in that order and renumbered by their new
-     position. Runs once, on arrival. Nothing animates. */
+     position. Runs on arrival and again when the role strip switches the
+     role; the cards are always sorted from their written order. Nothing
+     animates. */
   (function () {
     var briefs = document.querySelectorAll(".hirebrief[data-lens]");
     if (!briefs.length) return;
+    var order = {};
+    try { order = JSON.parse((document.getElementById("review-order") || {}).textContent || "{}"); } catch (e) {}
+    var decks = [].map.call(document.querySelectorAll(".primary-grid, .support-grid"), function (grid) {
+      var cards = [].slice.call(grid.querySelectorAll(":scope > article[data-piece]"));
+      return { grid: grid, cards: cards,
+               nums: cards.map(function (c) { var n = c.querySelector(".num"); return n ? n.textContent : ""; }) };
+    });
+    function apply(q) {
+      var hit = null, all = null;
+      for (var i = 0; i < briefs.length; i++) {
+        if (briefs[i].getAttribute("data-lens") === q) hit = briefs[i];
+        if (briefs[i].getAttribute("data-lens") === "all") all = briefs[i];
+      }
+      hit = hit || all;
+      if (!hit) return;
+      for (var j = 0; j < briefs.length; j++) briefs[j].hidden = briefs[j] !== hit;
+      var want = order[q] || [];
+      decks.forEach(function (d) {
+        var rank = function (c) { var k = want.indexOf(c.getAttribute("data-piece")); return k < 0 ? want.length : k; };
+        var sorted = d.cards.map(function (c, k) { return [c, k]; })
+          .sort(function (a, b) { return (rank(a[0]) - rank(b[0])) || (a[1] - b[1]); });
+        for (var m = 0; m < sorted.length; m++) {
+          var card = sorted[m][0];
+          d.grid.appendChild(card);
+          var num = card.querySelector(".num");
+          if (num && d.nums[m]) num.textContent = d.nums[m];
+        }
+      });
+    }
     var q = null;
     try {
       q = new URLSearchParams(location.search).get("lens")
         || localStorage.getItem("lens") || sessionStorage.getItem("lens");
     } catch (e) {}
-    if (!q || q === "all") return;
-    var hit = null;
-    for (var i = 0; i < briefs.length; i++) if (briefs[i].getAttribute("data-lens") === q) hit = briefs[i];
-    if (!hit) return;
-    for (var j = 0; j < briefs.length; j++) briefs[j].hidden = briefs[j] !== hit;
-    var order = {};
-    try { order = JSON.parse((document.getElementById("review-order") || {}).textContent || "{}"); } catch (e) {}
-    var want = order[q];
-    if (!want || !want.length) return;
-    var grids = document.querySelectorAll(".primary-grid, .support-grid");
-    for (var g = 0; g < grids.length; g++) {
-      var cards = [].slice.call(grids[g].querySelectorAll(":scope > article[data-piece]"));
-      var nums = cards.map(function (c) { var n = c.querySelector(".num"); return n ? n.textContent : ""; });
-      var rank = function (c) { var k = want.indexOf(c.getAttribute("data-piece")); return k < 0 ? want.length : k; };
-      var sorted = cards.map(function (c, k) { return [c, k]; })
-        .sort(function (a, b) { return (rank(a[0]) - rank(b[0])) || (a[1] - b[1]); });
-      for (var m = 0; m < sorted.length; m++) {
-        var card = sorted[m][0];
-        grids[g].appendChild(card);
-        var num = card.querySelector(".num");
-        if (num && nums[m]) num.textContent = nums[m];
-      }
-    }
+    if (q && q !== "all") apply(q);
+    document.addEventListener("lenschange", function (e) { apply(e.detail || "all"); });
   })();
 
   /* Carry the chosen role, and the sphere's last orientation, across the
@@ -1049,6 +1059,9 @@
     function carryAll() {
       var st = persist();
       document.querySelectorAll("a[href]").forEach(function (link) {
+        /* a role switch names its own role; carrying the current one over it
+           would make every switch a link to where the reader already is */
+        if (link.hasAttribute("data-ctx")) return;
         var url;
         try { url = new URL(link.href, location.href); } catch (e) { return; }
         if (url.origin !== location.origin) return;
@@ -1086,6 +1099,70 @@
       persist();
       carryAll();
     });
+  })();
+
+  /* The carried role, said once under the header of Work, Selected, Resume
+     and About: which role, what it means on this page, a switch, a clear,
+     and the way back to the home sphere and the Atlas, which the carry above
+     addresses with the same role and face. The build writes the strip hidden;
+     this only chooses what it shows. A switch rewrites the address in place,
+     adds no history entry, and tells the page. Nothing animates. */
+  (function () {
+    var strip = document.getElementById("ctx");
+    if (!strip) return;
+    var roles = {};
+    try { roles = JSON.parse((document.getElementById("ctx-roles") || {}).textContent || "{}"); } catch (e) {}
+    var name = document.getElementById("ctx-role");
+    var fos = strip.querySelectorAll(".ctx-fo");
+    var sw = strip.querySelectorAll("[data-ctx]");
+    var rows = [].slice.call(document.querySelectorAll(".lgroup ol.index > li"));
+    function current() {
+      try {
+        var q = new URLSearchParams(location.search).get("lens");
+        if (q) return q;
+        return localStorage.getItem("lens") || sessionStorage.getItem("lens") || "all";
+      } catch (e) { return "all"; }
+    }
+    function show(v) {
+      var r = roles[v];
+      strip.hidden = !r;
+      document.documentElement.setAttribute("data-lens", r ? v : "all");
+      if (name) name.textContent = r ? r.label : "";
+      for (var i = 0; i < fos.length; i++) fos[i].hidden = fos[i].getAttribute("data-lens") !== v;
+      for (var j = 0; j < sw.length; j++) {
+        if (sw[j].getAttribute("data-ctx") === v) sw[j].setAttribute("aria-current", "true");
+        else sw[j].removeAttribute("aria-current");
+      }
+      var want = {};
+      if (r) r.urls.forEach(function (u) { want[u] = 1; });
+      rows.forEach(function (li) {
+        var a = li.querySelector("h3 a[href]");
+        li.classList.toggle("is-role", !!(r && a && want[a.getAttribute("href")]));
+      });
+    }
+    strip.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("[data-ctx]");
+      if (!a) return;
+      e.preventDefault();
+      var v = a.getAttribute("data-ctx");
+      try {
+        if (v === "all") { localStorage.removeItem("lens"); sessionStorage.setItem("lens", "all"); }
+        else { localStorage.setItem("lens", v); sessionStorage.setItem("lens", v); }
+        var u = new URL(location.href);
+        if (v === "all") u.searchParams.delete("lens"); else u.searchParams.set("lens", v);
+        history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+      } catch (e2) {}
+      show(v);
+      document.dispatchEvent(new CustomEvent("lenschange", { detail: v }));
+      /* Clear hides the strip, so focus goes to the page's first heading
+         rather than to a control that is no longer there. */
+      if (v === "all") {
+        var h = document.querySelector("main h1");
+        if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
+      }
+    });
+    show(current());
+    addEventListener("pageshow", function (e) { if (e.persisted) show(current()); });
   })();
 
   (function () {

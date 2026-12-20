@@ -410,7 +410,7 @@ document.documentElement.className+=' js';}})();
   </div>
 </header>
 <main id="main">
-"""
+{role_context(page)}"""
 
 # The manifest is embedded inside a <script>, and the editor now writes the
 # titles, so a title is untrusted text as far as this file is concerned. The
@@ -1311,7 +1311,7 @@ def page_resume(summary=None):
     body = f"""<div class="hero tight shell">
   <div class="herowrap">
   <div class="herolead">
-  <p class="eyebrow accent">Resume</p>
+  {kick("Resume", "Co-op, " + COOP_TERM if COOP_TERM else "Curriculum vitae")}
   <h1 class="h1">{esc(NAME)}</h1>
   <p class="lede">{esc(", ".join(x for x in ("Accounting and Financial Management, Analytics stream", aff[0] if aff else "") if x))}.
   Standing {esc(STANDING)}. Available for co-op, {esc(COOP_TERM)}.</p>
@@ -1327,12 +1327,21 @@ def page_resume(summary=None):
 {chr(10).join(blocks)}
 <script>
 (function () {{
-  const lens = new URLSearchParams(location.search).get("lens");
-  if (!lens) return;
-  for (const row of document.querySelectorAll(".resume-links")) {{
-    const match = Array.from(row.querySelectorAll("template")).find(t => t.dataset.role === lens);
-    if (match) row.replaceChildren(match.content);
+  const rows = Array.from(document.querySelectorAll(".resume-links")).map(row => ({{
+    row, tpl: Array.from(row.querySelectorAll("template")),
+    def: Array.from(row.childNodes).filter(n => n.nodeName !== "TEMPLATE").map(n => n.cloneNode(true))
+  }}));
+  function apply(lens) {{
+    for (const r of rows) {{
+      const match = r.tpl.find(t => t.dataset.role === lens);
+      const nodes = match ? Array.from(match.content.cloneNode(true).childNodes) : r.def.map(n => n.cloneNode(true));
+      r.row.replaceChildren(...nodes, ...r.tpl);
+    }}
   }}
+  let lens = null;
+  try {{ lens = new URLSearchParams(location.search).get("lens") || localStorage.getItem("lens") || sessionStorage.getItem("lens"); }} catch (e) {{}}
+  if (lens && lens !== "all") apply(lens);
+  document.addEventListener("lenschange", e => apply(e.detail));
 }})();
 </script>
 """
@@ -1559,6 +1568,7 @@ def hire_brief():
             + f'    </div>\n'
             + (f'    {role}\n' if role else "")
             + (f'    {proof}\n' if proof else "")
+            + (f'    {lens_finding(rid)}\n' if lens_finding(rid) else "")
             + (f'    <p class="hb-acts">{"".join(acts)}</p>\n' if acts else "")
             + '  </section>')
     return "\n".join(out)
@@ -1655,7 +1665,7 @@ def page_selected():
 </div>
   <div class="herowrap">
   <div class="herolead">
-  <p class="eyebrow accent">Selected work</p>
+  {kick("Selected work", "%d files, one shape" % len(feats))}
   <h1 class="h1">The strongest pieces, put through one shape.</h1>
   <p class="lede">The {len(feats)} pieces recorded as featured, {w:,} words, {f} figures and {t} tables between them,
   each put through one shape: question, context, approach, evidence, build, finding, limitation, artifact.
@@ -2822,6 +2832,62 @@ def lens_captions():
         caps.append(f'<p class="lens-cap" data-lens="{esc(r["id"])}" hidden>Lit: the {len(ps)} pieces for '
                     f'{esc(r["label"])}. {1:02d} to {k:02d} are the ones to open first.</p>')
     return "\n      ".join(caps)
+
+
+def lens_labels_json():
+    """Each role's declared label by id, so a script never prints an id."""
+    return json.dumps({r["id"]: r.get("label") or r["id"] for r in LENSES},
+                      separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
+
+
+# What the carried role means on each page that carries it, in the page's
+# own terms. The count is the role's listed pieces; the first piece is the
+# one the role names first, opened where the role says it opens.
+CTX_FOCUS = {
+    "library.html": "{n} of {total} pieces carry this role; each is marked in the list.",
+    "selected.html": "The brief opens on this role. {n} pieces carry it across the archive.",
+    "resume.html": "Capability rows lead with this role\u2019s pieces. {n} in all on Work.",
+    "about.html": "{n} pieces carry this role across the archive.",
+}
+
+
+def role_context(page):
+    """A quiet strip under the header naming the role the reader carried in:
+    the role, what it means on this page, a way to switch or clear it, and the
+    way back to the sphere and the Atlas with the same role and face. One
+    focus line per role is written; the script shows the carried one and the
+    strip stays hidden without a script, because without one no role is
+    carried. The switch links are real addresses for the same page."""
+    if not LENSES or page not in CTX_FOCUS:
+        return ""
+    focus = []
+    for r in LENSES:
+        ps = lens_pieces(r)
+        if not ps:
+            continue
+        line = CTX_FOCUS[page].format(n=len(ps), total=len(P))
+        first = ps[0]
+        # the hire brief on Selected already names the piece to open first
+        lead = "" if page == "selected.html" else (
+            f' <span class="ctx-first">Open first <a href="{esc(evidence_href(r, first))}">{esc(first["t"])}</a></span>')
+        focus.append(f'<span class="ctx-fo" data-lens="{esc(r["id"])}" hidden>{esc(line)}{lead}</span>')
+    switch = "".join(
+        f'<a data-ctx="{esc(r["id"])}" href="{page}?lens={esc(r["id"])}">{esc(r["label"])}</a>'
+        for r in LENSES)
+    roles = json.dumps({r["id"]: {"label": r.get("label") or r["id"],
+                                  "urls": [p["url"] for p in lens_pieces(r)]} for r in LENSES},
+                       separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
+    return (f'<aside class="ctx jsonly" id="ctx" aria-labelledby="ctx-k" hidden>\n'
+            f'  <div class="ctx-in">\n'
+            f'    <p class="ctx-now"><span class="ctx-k" id="ctx-k">Reading as</span> '
+            f'<b class="ctx-role" id="ctx-role"></b> {"".join(focus)}</p>\n'
+            f'    <nav class="ctx-sw" aria-label="Switch role">{switch}</nav>\n'
+            f'    <p class="ctx-go"><a href="index.html">&#8592; Home sphere</a>'
+            f'<a href="atlas.html">Atlas &#8594;</a>'
+            f'<a class="ctx-x" data-ctx="all" href="{page}">Clear role</a></p>\n'
+            f'  </div>\n'
+            f'  <script type="application/json" id="ctx-roles">{roles}</script>\n'
+            f'</aside>\n')
 
 
 def page_index():
@@ -5846,6 +5912,7 @@ def page_atlas():
         + "".join(lens_finding(rid) for rid in (["all"] + [r["id"] for r in LENSES]))
         + '      </div>\n'
         '      <script type="application/json" id="lens-roles">' + lens_roles + '</script>\n'
+        '      <script type="application/json" id="lens-labels">' + lens_labels_json() + '</script>\n'
         '      <script type="application/json" id="afacts">',
         1)
     return head("Atlas · " + SHORT,
