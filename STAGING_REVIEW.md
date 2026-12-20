@@ -1,4 +1,4 @@
-# Staging review: The Long Room
+# Staging review: The Long Room, round 2
 
 Branch: `grok/staging`
 Baseline: `origin/main` at `3ea9399`
@@ -10,78 +10,75 @@ This branch is an experimental redesign of the portfolio shell. Research documen
 
 The live site on main is already a serious instrument. It counts its own corpus, holds figures to recorded inputs, and gives a recruiter a role lens. The headline, the Obsidian and Archival Light faces, the decision instruments, and the sphere are real assets.
 
-The first screen still asks a visitor to learn the instrument before meeting the person. The sphere is beautiful and hard to read in thirty seconds. The library is a measured statement, which is honest, and a slow way to browse 78 pieces. The site talks about its own checks more readily than it tells a hiring reader what to open first.
+The first screen still asks a visitor to learn the instrument before meeting the person. The sphere is beautiful and hard to read in thirty seconds. The library is a measured statement, which is honest, and a slow way to browse 78 pieces.
 
-A recruiter can already find the lens, the resume, and the Taxwide proof. A curious visitor can already open the Atlas. The gap is the walk between those two speeds.
+Round 1 made the shell cleaner. Round 2 makes the first screen a briefing, the map an instrument, and the provenance of three recorded findings visible without opening the full piece first.
 
 ## Creative directions considered
 
-1. **Keep the sphere as the hero and restyle around it.** Rejected. Main already ships that composition. A restyle would not be a generational leap.
-2. **A forensic case-file interface.** Considered. It matches the audit instinct, and it risks costume. Partners opening the site need instrument craft, not genre homage.
-3. **A recruiter-only microsite.** Rejected. It would hide the research that makes the candidate unusual.
-4. **Replace the Atlas with a new graph.** Rejected. The Atlas is the section-level instrument. The missing layer is document-level reading.
-5. **The Long Room.** Chosen. A walkable file: threshold, desks, two speeds, then the stacks.
+1. **Keep the sphere as the hero and restyle around it.** Rejected. Main already ships that composition.
+2. **A forensic case-file interface.** Considered. It matches the audit instinct, and it risks costume.
+3. **A recruiter-only microsite.** Rejected. It would hide the research.
+4. **Replace the Atlas with a new graph.** Rejected. The Atlas is the section-level instrument.
+5. **The Long Room.** Chosen, then deepened. Threshold, desks, evidence board, stacks.
 
 ## Chosen vision
 
 The Long Room treats the portfolio as a working file a reader can enter at two speeds.
 
-- Thirty seconds: name, term, Taxwide proof, resume, one hiring desk.
+- Thirty seconds: name, term, a desk briefing, resume.
 - Ten minutes: mark a decision instrument, then read the finding.
-- An hour: one argument, one valuation, then the stacks.
+- An hour: a reading trail, then the stacks.
 
-The visual identity is working-paper and night-ledger: warm paper or near-black ground, carbon for independent work, open rings for coursework, pencil for personal work and the primary action. Headlines use a system serif stack. Body type remains the self-hosted Inter subset. No new origin is contacted.
+The visual identity is working-paper and night-ledger. A torch falloff follows the pointer or the focused control. It does not move on its own. Grain is a baked SVG. Headlines use a system serif stack. Body type remains the self-hosted Inter subset.
 
-The existing headline stays: I make arguments you can audit. The room around it is new.
+The existing headline stays: I make arguments you can audit.
 
 ## Major improvements and experimental features
 
-- A new homepage threshold that puts identity, term, and the 200+ file proof on the first screen.
-- Hiring desks for audit, tax, FP&A, data, and consulting, using the role lists already declared in `content/pieces.json`.
-- A two-speed path: thirty seconds, ten minutes, an hour.
-- A reading room with search and filters by kind, origin, and hiring desk.
-- A document-level map of all 78 pieces. One mark per piece, sized by measured words. Lines are prose links extracted from the piece files. Coursework-to-coursework links stay quiet until a mark is pointed at, because the AFM 291 shelf otherwise becomes a hairball.
-- A keyboard and no-script list of every piece under the map.
-- Search on `/` or the Search button, generated from the same corpus record.
-- About and resume rewritten from `content/resume.json` and the verified brief. The about page states that the site is directed, checked, and maintained with AI coding tools.
-- Piece pages keep their own documents. A chrome stylesheet shifts the return bar toward the new identity and points its links at Hire, Work, and Atlas.
-- The Atlas remains the section-level instrument.
+- Homepage briefing that reframes when a hiring desk is chosen. Deep links use `?desk=audit`, `?desk=tax`, `?desk=fpa`, `?desk=data`, and `?desk=consulting`. `?lens=` still works.
+- Each briefing names why the desk fits, one recorded proof, one instrument to test, and two pieces to read.
+- Trace a claim: three recorded findings.
+  - Sino-Forest FY2010 M-score `-1.95`, from `mscore-results.csv`. It does not cross `-1.78`.
+  - Dollarama bridge gap `$62.46`, from `content/valuation-output.json`. The brief that asked for `$62.02` does not match the record, so the record is what the page prints. The average split is growth share `$14.50`, terminal growth `$47.86`, published share `$0.10`.
+  - T1 slip reconciliation on the fictional file in `content/sign-case.json`. Envelope and keyed rows both total `$2,450.00`. The totals agree, and the file is still wrong. No Taxwide client file is on this site.
+- Document map with keyboard arrows, Enter, visible focus, live filters, and an inspector that can hop along incoming and outgoing prose links.
+- Command palette on `/` and Ctrl+K or Cmd+K: pieces plus desk jumps, theme, instruments, resume, and Atlas.
+- Four reading trails on the reading room.
+- Piece return bars restyled toward the Long Room, with theme restored from the stored `dark` or `light` choice.
 
 ## Architectural and design decisions
 
-- Shell pages are generated by `python3 build/working_file.py` from `content/pieces.json`, `content/metrics.json`, `content/resume.json`, and `content/capabilities.json`.
-- A second run prints `rewrote: nothing` when the inputs have not changed.
-- The original `build/build_site.py` still exists and would overwrite this shell if run. This branch is reviewed by running the Long Room generator, not the main deploy chain.
+- Shell pages are generated by `python3 build/working_file.py`.
+- Provenance figures are read from `mscore-results.csv`, `content/valuation-output.json`, and `content/sign-case.json` at generation time.
+- A second generator run prints `rewrote: nothing`.
+- `python3 build/verify_staging.py` records the staging checks in `content/staging-verify.json`.
+- The original `build/build_site.py` would overwrite this shell if run.
 - `admin.html` and `googlec5e9495193e427b6.html` are not touched.
 - No tracking, no remote fonts, no paid services.
-- Theme names on the new shell are Night ledger and Working paper. Stored `theme` values remain `dark` and `light`, so a reader moving between the new shell and an original instrument keeps the same choice.
-- `?theme=light` or `?theme=dark` forces a face for review.
-- Research prose is not rewritten. Link extraction reads hrefs already in the piece files.
+- Stored theme values remain `dark` and `light`.
 
 ## What should eventually be adopted into main
 
-- The two-speed homepage: identity and proof first, then desks, then the corpus.
-- The reading room filters, including hiring-desk filters.
-- The document-level map as a companion to the Atlas, not a replacement.
-- The about-page correction on how the site is maintained.
-- The decision instruments kept on the ten-minute path.
+- The desk briefing on the first screen, with deep links.
+- Trace a claim, kept tied to the recorded files.
+- The document map as a companion to the Atlas, with keyboard access and an inspector.
+- Reading trails.
+- The command palette.
 
 ## What remains experimental or unfinished
 
-- The original build chain, checks, falsifications, and service worker still describe the main shell. This branch does not update that chain.
-- Atlas, colophon, and controls keep their original layout, with only a light chrome overlay.
-- The map is pointer-driven. Keyboard readers use the list under the map.
+- The original build chain, checks, and service worker still describe the main shell.
+- Atlas, colophon, and controls keep their original layout, with a chrome overlay.
 - Piece pages keep their own visual systems. Only the return bar is restyled.
-- Coursework shelves are easier to browse, not yet rewritten as a course narrative.
-- Link-preview cards and the offline cache still describe the previous shell.
+- Original research files still contain em dashes in places the house checker does not rewrite. New staging copy does not.
 
 ## Limitations, defects, and trade-offs
 
-- Running `python3 build/build_site.py` on this branch would restore the main shell pages. Review with `python3 build/working_file.py`.
-- The map hides quiet coursework links at rest so the independent constellation stays readable. Pointing at a mark reveals that piece's recorded links, including coursework links.
-- The hiring desks reuse declared role membership. That membership is a reading, not a measurement.
-- Contrast was designed against the new tokens. The original check 36 does not run on this shell.
-- Headless Chrome in this environment writes screenshots and then sometimes fails to exit. Functional checks used Playwright against system Chrome and reported zero console errors on the pages listed below.
+- Running `python3 build/build_site.py` on this branch would restore the main shell pages.
+- The map hides quiet coursework links at rest so the independent constellation stays readable.
+- Hiring-desk membership is a reading declared in `content/pieces.json`, not a measurement.
+- The torch follows pointer and focus. It is a lens, not a source: every claim it sits beside is also in the document.
 
 ## How to review locally
 
@@ -89,28 +86,32 @@ The existing headline stays: I make arguments you can audit. The room around it 
 python3 build/working_file.py
 python3 build/working_file.py
 python3 build/emdash.py
+python3 build/verify_staging.py
 python3 -m http.server 8765
 ```
 
 Open:
 
 - http://127.0.0.1:8765/index.html
-- http://127.0.0.1:8765/index.html?theme=light
-- http://127.0.0.1:8765/selected.html
+- http://127.0.0.1:8765/index.html?desk=audit
+- http://127.0.0.1:8765/index.html?theme=light&desk=fpa
 - http://127.0.0.1:8765/library.html
-- http://127.0.0.1:8765/library.html?role=tax
-- http://127.0.0.1:8765/about.html
 - http://127.0.0.1:8765/resume.html
 - http://127.0.0.1:8765/atlas.html
 - http://127.0.0.1:8765/flagged-in-hindsight.html
 
-Check both themes, a phone width, keyboard search with `/`, and a role desk. Confirm a research page still opens and still carries its own argument.
+Check both faces, a phone width, `/` for the palette, a claim chain, and arrow keys on the map.
 
 ## Verification recorded on this branch
 
-- `python3 build/working_file.py` second run: `rewrote: nothing`
-- Corpus generated: 78 pieces, 527,300 words, 112 directed prose links
-- `python3 build/emdash.py`: 0 files changed, 0 em dashes
-- Playwright: 14 pages loaded with zero console or page errors
-- Interaction: audit desk opened, search found the Dollarama valuation, tax filter showed 6 pieces, `?theme=light` applied
-- Widths 320, 360, 390, 768, and 1440: no horizontal overflow on home, library, hiring file, about, and resume
+`python3 build/verify_staging.py` passed:
+
+- Generator second run: `rewrote: nothing`
+- Corpus: 78 pieces, 527,300 words, 112 directed prose links
+- `python3 build/emdash.py`: 0 files changed
+- New staging copy, comments, and this review: 0 em dashes
+- Token contrast: every checked pair clears 4.5:1 for text and 3:1 for control borders, in both themes
+- Playwright: widths 320, 390, 768, and 1440, both themes, zero console or page errors, zero horizontal overflow
+- Desk deep link, Dollarama chain `$62.46`, command palette, keyboard map inspect and hop, tool filter showing 12 pieces
+- External requests: 0
+- Idle `requestAnimationFrame` count during 1 second after settle: 0
