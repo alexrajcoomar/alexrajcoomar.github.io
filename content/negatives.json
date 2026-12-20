@@ -82,7 +82,7 @@
     ],
     "caught": true,
     "line": "check 61: t1-review-diagnostic.html: Job change fired [1, 2, 6], expected [1, 2]",
-    "seconds": 82.0
+    "seconds": 82
    },
    {
     "id": "41-lineage-missing-ancestor",
@@ -540,7 +540,7 @@
     ],
     "caught": true,
     "line": "check 23: 404.html: carries 1 em dash(es) in its prose",
-    "seconds": 117.0
+    "seconds": 117
    },
    {
     "id": "23-dash-in-piece-prose",
@@ -588,7 +588,7 @@
     ],
     "caught": true,
     "line": "check 24: .github/workflows/build.yml: the gate lacks, in order, idempotence",
-    "seconds": 107.0
+    "seconds": 107
    },
    {
     "id": "24-deploy-ungated",
@@ -844,7 +844,7 @@
     ],
     "caught": true,
     "line": "check 34: 404.html: the brand mark drawn is not the geometry content/marks holds",
-    "seconds": 95.0
+    "seconds": 95
    },
    {
     "id": "34-mark-stroke-unscaled",
@@ -904,7 +904,7 @@
     ],
     "caught": true,
     "line": "check 35: the evidence glyph draws 0.938 device pixels at 18px, under the one pixel an edge needs",
-    "seconds": 99.0
+    "seconds": 99
    },
    {
     "id": "35-glyph-source-missing",
@@ -928,7 +928,7 @@
     ],
     "caught": true,
     "line": "check 35: the seal drops 0 element(s) at stroke 0.0; the rule drops exactly the one its finest stroke cannot hold",
-    "seconds": 109.0
+    "seconds": 109
    },
    {
     "id": "35-figure-of-another-document",
@@ -1085,7 +1085,7 @@
     ],
     "caught": true,
     "line": "check 38: content/cases.json: predictive-history names #the-finding-nobody-wrote for finding, and predictive-history.html carries no heading with that id",
-    "seconds": 103.0
+    "seconds": 103
    },
    {
     "id": "38-heading-quoted-loosely",
@@ -1133,7 +1133,7 @@
     ],
     "caught": true,
     "line": "check 38: selected.html: the page counts 0 gap and the files hold 8",
-    "seconds": 101.0
+    "seconds": 101
    },
    {
     "id": "38-review-leads-with-an-unfeatured-piece",
@@ -1243,7 +1243,7 @@
     ],
     "caught": true,
     "line": "check 13: content/pieces.json: audit.kicker quotes 7,777, which neither content/resume.json nor that lens's pieces state",
-    "seconds": 97.0
+    "seconds": 97
    },
    {
     "id": "13-demo-figure-held-by-a-coincidence",
@@ -1267,7 +1267,7 @@
     ],
     "caught": true,
     "line": "check 13: content/review.json: the callout of brittle-network quotes 150, which brittle-network.html does not state",
-    "seconds": 100.0
+    "seconds": 100
    },
    {
     "id": "32-now-block-countdown",
@@ -1436,7 +1436,7 @@
     ],
     "caught": true,
     "line": "check 44: selected.html: the all brief writes to leesharamrajcoomar+brief@gmail.com, and resume.html shows leesharamrajcoomar@gmail.com",
-    "seconds": 93.0
+    "seconds": 93
    },
    {
     "id": "44-matrix-key-names-the-wrong-column",
@@ -1587,7 +1587,7 @@
     ],
     "caught": true,
     "line": "check 46: dollarama-desk.html: derives the growth share on average, in half-cents as 2900 cents from the lattice, and build/valuation.py recorded 2902",
-    "seconds": 104.0
+    "seconds": 104
    },
    {
     "id": "46-desk-sibling-disagrees",
@@ -1719,7 +1719,7 @@
     ],
     "caught": true,
     "line": "check 58: would-you-sign.html: bar geometry",
-    "seconds": 101.0
+    "seconds": 101
    },
    {
     "id": "58-tieout-missing-connector",
@@ -2019,7 +2019,7 @@
     ],
     "caught": true,
     "line": "check 66: flagged-in-hindsight.html: cut-off decision disagrees with the results",
-    "seconds": 98.0
+    "seconds": 98
    },
    {
     "id": "66-cutoff-tab-not-marked",
@@ -2084,7 +2084,7 @@
     ],
     "caught": true,
     "line": "check 57: five-shall-paragraphs.html: the opening plate is not the one its page's own text writes; python3 build/shelf_openings.py rewrites it",
-    "seconds": 105.0
+    "seconds": 105
    },
    {
     "id": "57-shelf-verdict-chip-flipped",
@@ -2120,7 +2120,7 @@
     ],
     "caught": true,
     "line": "check 34: the card mark's thinnest stroke draws 1.463 device pixels at 48px, under the 1.5 pixels an edge needs there",
-    "seconds": 106.0
+    "seconds": 106
    },
    {
     "id": "49-journal-case-content-moved",
@@ -2171,7 +2171,7 @@
     ],
     "caught": true,
     "line": "check 49: would-you-pass.html: journal_case: the sample should find the one entry in the wrong account; with this seed it does not",
-    "seconds": 116.0
+    "seconds": 116
    },
    {
     "id": "55-crucible-card-verdict-flipped",
@@ -2470,7 +2470,7 @@
     ],
     "caught": true,
     "line": "check 64: chip-ledger.html: the page differs from what its content computes; run python3 build/chip_ledger.py",
-    "seconds": 101.0
+    "seconds": 101
    },
    {
     "id": "64-chip-low-quarter-raised",
@@ -2555,8 +2555,8 @@
   "meta": {
    "tool": "build/audit.js --falsify",
    "date": "2026-12-20",
-   "commit": "793bcf4",
-   "code": "011214533005"
+   "commit": "b1ba980",
+   "code": "94fc3ae46028"
   },
   "cases": [
    {
@@ -2646,7 +2646,7 @@
        "rows": 7,
        "aimed": 7,
        "faced": 7,
-       "framesSettle": 2065,
+       "framesSettle": 2058,
        "framesAfter": 2940,
        "framesAtTop": 780
       },
@@ -2851,7 +2851,7 @@
       "overlap": 0,
       "outside": 0,
       "wider": 0,
-      "framesAfter": 2401
+      "framesAfter": 2402
      }
     }
    },
@@ -2897,7 +2897,7 @@
      "inspect": {
       "layers": 2,
       "rest": 0,
-      "hover": 0.666716,
+      "hover": 0.666614,
       "focus": 1,
       "ms": 900,
       "moved": 0,
