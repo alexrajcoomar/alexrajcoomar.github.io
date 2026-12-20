@@ -49,7 +49,7 @@ Salvaged from the Long Room, now inside the production files: Trace the claim. T
 
 ## Phase 3: dedicated Atlas and sphere
 
-Phase 3 starts from `7410622`. The Atlas is now a free instrument as well as the production tour. A fresh visit with no query still opens the tour. A visit that carries a role, a face, or both opens the free view on that territory.
+Phase 3 starts from `7410622` and lands in `b907e11`. The Atlas is now a free instrument as well as the production tour. A fresh visit with no query still opens the tour. A visit that carries a role, a face, or both opens the free view on that territory.
 
 ### Accepted, adapted, rejected
 
