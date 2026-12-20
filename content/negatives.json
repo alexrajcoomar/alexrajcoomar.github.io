@@ -498,7 +498,7 @@
     ],
     "caught": true,
     "line": "check 23: positive-vs-normative.html: carries 1 em dash(es) in its prose",
-    "seconds": 79.0
+    "seconds": 79
    },
    {
     "id": "23-dash-entity-in-piece",
@@ -510,7 +510,7 @@
     ],
     "caught": true,
     "line": "check 23: positive-vs-normative.html: carries 1 em dash(es) in its prose",
-    "seconds": 78.0
+    "seconds": 78
    },
    {
     "id": "23-dash-in-script-text",
@@ -546,7 +546,7 @@
     ],
     "caught": true,
     "line": "check 24: .github/workflows/build.yml: no deploy job needs the build job",
-    "seconds": 86.0
+    "seconds": 86
    },
    {
     "id": "25-american-spelling",
@@ -694,7 +694,7 @@
     ],
     "caught": true,
     "line": "check 32: atlas.html: the author's card reads '2B, Accounting and Financial Management, Analytics stream · co-op term January to April 2027 · 7 featured pieces: 55,884 words, 48 figures, 66 tables'; the build's own arithmetic says '2B, Acco",
-    "seconds": 76.0
+    "seconds": 76
    },
    {
     "id": "33-asset-missing",
@@ -743,7 +743,7 @@
     ],
     "caught": true,
     "line": "check 33: admin.html: its script asks for #save-setup, which its markup does not carry",
-    "seconds": 79.0
+    "seconds": 79
    },
    {
     "id": "33-script-broken",
@@ -984,7 +984,7 @@
     ],
     "caught": true,
     "line": "check 36: site.css: --lamp-warm at line 85: unsupported lamp syntax; use only numeric rgba(...) percentage stops",
-    "seconds": 82.0
+    "seconds": 82
    },
    {
     "id": "36-lamp-rendered-twice",
@@ -1008,7 +1008,7 @@
     ],
     "caught": true,
     "line": "check 36: site.css: the two dark palettes disagree on panel-2, #2a2b33 where the browser asks for dark and #1c1d22 where the button sets it",
-    "seconds": 95.0
+    "seconds": 95
    },
    {
     "id": "37-header-without-scope",
@@ -1044,7 +1044,7 @@
     ],
     "caught": true,
     "line": "check 38: selected.html: prints '01 A hypothesis' at #s-01-the-hypothesis of canadian-dcf-cca.html, and the invariance record holds no such heading there",
-    "seconds": 93.0
+    "seconds": 93
    },
    {
     "id": "38-document-that-is-not-linked",
@@ -1140,7 +1140,7 @@
     ],
     "caught": true,
     "line": "check 38: selected.html: the brittle-network card does not open at #systems-modelling-and-network-vulnerability-test, which the review map routes it to",
-    "seconds": 100.0
+    "seconds": 100
    },
    {
     "id": "38-resume-proof-figure-its-own-entry-does-not-carry",
@@ -1678,7 +1678,7 @@
     ],
     "caught": true,
     "line": "check 58: would-you-sign.html: connectors",
-    "seconds": 89.0
+    "seconds": 89
    },
    {
     "id": "58-tieout-extra-connector",
@@ -1772,7 +1772,7 @@
     ],
     "caught": true,
     "line": "check 48: og-card.png: drawn saying Portfolio · Waterloo AFM Analytics | Alex Rajcoomar | Available for co-op, January to April 2027 | Tax Associate (Co-op), Taxwide Inc. · 200+ client files, 2026 filing season, and the site and resume now ",
-    "seconds": 77.0
+    "seconds": 77
    },
    {
     "id": "48-about-preview-drops-the-availability",
@@ -1784,7 +1784,7 @@
     ],
     "caught": true,
     "line": "check 48: about.html: its description does not say 'Available for co-op, January to April 2027. Tax Associate (Co-op), Taxwide Inc. · 200+ client files, 2026 filing season.', which the site and the resume record",
-    "seconds": 81.0
+    "seconds": 81
    },
    {
     "id": "51-plate-close-moves-a-cent",
@@ -1821,7 +1821,7 @@
     ],
     "caught": true,
     "line": "check 56: ifrs15-judgment-trainer.html: the standfirst is folded inside a <details>, so a reader sees a question before what the bank is and that judgment is not scored",
-    "seconds": 82.0
+    "seconds": 82
    },
    {
     "id": "56-ifrs-standfirst-hidden-on-phones",
@@ -1881,7 +1881,7 @@
     ],
     "caught": true,
     "line": "check 56: daily-learning-cockpit.html: links the manifest site.webmanifest, not its own daily-learning-cockpit.webmanifest",
-    "seconds": 76.0
+    "seconds": 76
    },
    {
     "id": "56-cockpit-icon-not-its-size",
@@ -1905,7 +1905,7 @@
     ],
     "caught": true,
     "line": "check 50: atlas.html: 102 chords drawable of 103 recorded links; missing afm291 -> afm291-ch1-theory-and-analytics",
-    "seconds": 74.0
+    "seconds": 74
    },
    {
     "id": "50-atlas-chord-drawn-unrecorded",
@@ -1929,7 +1929,7 @@
     ],
     "caught": true,
     "line": "check 50: atlas.js: a document's lk is added to outside the FACTS.lk harvest (1 place), so a chord could be drawn that no document records",
-    "seconds": 80.0
+    "seconds": 80
    },
    {
     "id": "57-shelf-rail-rate-moved",
@@ -2159,7 +2159,7 @@
     ],
     "caught": true,
     "line": "check 52: atlas.html: label 1 shows its place as 01 of 06 with 0 of 6 strokes filled, and it is 1 of 6",
-    "seconds": 74.0
+    "seconds": 74
    },
    {
     "id": "52-polar-links-the-wrong-label",
@@ -2183,7 +2183,7 @@
     ],
     "caught": true,
     "line": "check 52: index.html: the audit beacons link would-you-pass.html, flagged-in-hindsight.html, disappearing-exception.html, and the role's first pieces are would-you-pass.html, flagged-in-hindsight.html, five-shall-paragraphs.html",
-    "seconds": 73.0
+    "seconds": 73
    },
    {
     "id": "52-caption-miscounted",
@@ -2334,7 +2334,7 @@
     ],
     "caught": true,
     "line": "check 65: disappearing-exception.html: the page differs from what its content computes; run python3 build/exception_case.py",
-    "seconds": 79.0
+    "seconds": 79
    },
    {
     "id": "65-exception-hides-nothing",
@@ -2380,8 +2380,8 @@
   "meta": {
    "tool": "build/audit.js --falsify",
    "date": "2026-12-20",
-   "commit": "109afc1",
-   "code": "548be498e204"
+   "commit": "2ac08e4",
+   "code": "893d9ad96d50"
   },
   "cases": [
    {
@@ -2472,16 +2472,16 @@
        "aimed": 7,
        "faced": 7,
        "framesSettle": 2058,
-       "framesAfter": 2944,
+       "framesAfter": 2940,
        "framesAtTop": 780
       },
       "phone": {
        "rows": 7,
        "aimed": 7,
        "faced": 7,
-       "framesSettle": 3612,
-       "framesAfter": 5160,
-       "framesAtTop": 1080
+       "framesSettle": 3486,
+       "framesAfter": 4980,
+       "framesAtTop": 1020
       }
      }
     }
@@ -2689,7 +2689,7 @@
       "frames": 0,
       "lenses": {
        "audit": 60,
-       "tax": 60,
+       "tax": 61,
        "fpa": 60,
        "data": 60,
        "consulting": 60
@@ -2722,7 +2722,7 @@
      "inspect": {
       "layers": 2,
       "rest": 0,
-      "hover": 0.666551,
+      "hover": 0.666578,
       "focus": 1,
       "ms": 900,
       "moved": 0,
@@ -2873,7 +2873,7 @@
       "tokenInSession": false,
       "tokenInLocal": false,
       "rows": 0,
-      "pieces": 74,
+      "pieces": 77,
       "searched": 0,
       "searchExpected": 26,
       "editorOpened": false,
@@ -2882,7 +2882,7 @@
       "forgotten": true,
       "guardHeld": false,
       "files": 0,
-      "filesExpected": 146,
+      "filesExpected": 150,
       "siteFields": 0,
       "scrollWidth": 320,
       "overflow": false
@@ -2910,8 +2910,8 @@
       "cfgSaved": true,
       "tokenInSession": true,
       "tokenInLocal": false,
-      "rows": 74,
-      "pieces": 74,
+      "rows": 77,
+      "pieces": 77,
       "searched": 26,
       "searchExpected": 26,
       "editorOpened": true,
@@ -2919,8 +2919,8 @@
       "promptShown": true,
       "forgotten": true,
       "guardHeld": true,
-      "files": 146,
-      "filesExpected": 146,
+      "files": 150,
+      "filesExpected": 150,
       "siteFields": 13,
       "scrollWidth": 320,
       "overflow": false
@@ -2948,8 +2948,8 @@
       "cfgSaved": true,
       "tokenInSession": true,
       "tokenInLocal": true,
-      "rows": 74,
-      "pieces": 74,
+      "rows": 77,
+      "pieces": 77,
       "searched": 26,
       "searchExpected": 26,
       "editorOpened": true,
@@ -2957,8 +2957,8 @@
       "promptShown": true,
       "forgotten": true,
       "guardHeld": true,
-      "files": 146,
-      "filesExpected": 146,
+      "files": 150,
+      "filesExpected": 150,
       "siteFields": 13,
       "scrollWidth": 320,
       "overflow": false
@@ -2970,8 +2970,8 @@
     "page": "sw.js",
     "what": "the new worker neither carries the saved copy across nor syncs it, so a publish empties it",
     "rec": {
-     "before": 200,
-     "of": 200,
+     "before": 204,
+     "of": 204,
      "after": 0,
      "refreshed": false,
      "editor": {
@@ -2985,9 +2985,9 @@
     "page": "sw.js",
     "what": "the worker stores the editor like any other page, so a visit leaves it in the cache",
     "rec": {
-     "before": 200,
-     "of": 200,
-     "after": 200,
+     "before": 204,
+     "of": 204,
+     "after": 204,
      "refreshed": true,
      "editor": {
       "stored": true,
