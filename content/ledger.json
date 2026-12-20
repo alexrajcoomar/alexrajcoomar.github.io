@@ -17,14 +17,15 @@
   "flagged-in-hindsight": {
    "url": "flagged-in-hindsight.html",
    "title": "Flagged in Hindsight",
-   "class": "untouched",
+   "class": "styling",
    "changes": [
     "key",
     "em dashes",
     "built_from",
     "measure",
     "FH-O4 wording and three exhibits",
-    "substance audit fixes"
+    "substance audit fixes",
+    "substance audit fixes, round 2"
    ],
    "count_fixes": [
     {
@@ -55,7 +56,9 @@
     "Poseidon’s quarterly revenue and receivables now cite 2016 ABASC 161 ¶17–19. Paragraph 20 covers the Contracts share of revenue.",
     "Accepted as a content change with build/invariance.py --accept flagged-in-hindsight. From the substance audit (Read first, Nortel): the score now uses the full-year 2001 amortization and depreciation of 5,699 from the fiscal 2002 Form 10-K in place of the 722 in the press release, which covers the three months ended 31 December 2001 only; mscore.py --csv regenerates mscore-results.csv, and build/flagged_figures.py writes every printed score for a computed case (the results table, the trace, the bench) from that file, and the bench's depreciation input from inputs-as-filed.csv. The note keeps the variants without goodwill and without goodwill and acquired technology, both far below both cutoffs.",
     "Accepted as a content change with build/invariance.py --accept flagged-in-hindsight. From the substance audit: FH-W1, the timeline lede said three of five findings came more than a decade later; by the page's own timeline data it is one (Livent), the others three to eight years later, and the sentence is now written by build/flagged_figures.py from that data. FH-U6, the masthead's 'the largest fraud in the set' now names its measure: about CA$6 billion of lost market value, 2017 ONSEC 27 ¶1070. FH-O2 and FH-O3 are in content/pieces.json: the built_from line says court outcomes are as recited in the regulators' decisions, and the demo line no longer says the slider buys false positives, since every company on the bench is a manipulator.",
-    "Accepted as a content change with build/invariance.py --accept flagged-in-hindsight. From the substance audit: FH-W3 and FH-W4, the Sino-Forest scores now take income from continuing operations (383,924 and 278,787, added to inputs-as-filed.csv) for the accrual variable and leave short-term deposits, which already sit in current assets, out of asset quality; fiscal 2010 moves with it and fiscal 2009 does not round differently, and every printed score, the contribution bridge and the four-readings exhibit are rewritten by mscore.py --csv and build/flagged_figures.py. No verdict changes; two of the four readings still put fiscal 2010 over the standard cut-off. FH-W2, the Nortel liabilities are described as balances that should have been released in earlier periods. FH-W5, the Sino-Forest timeline marker at June 2011 is the Muddy Waters report, not a trading halt. FH-C3b, the 2007 and 2010 standing timber figures are labelled as the BVI model's. FH-C6 was not applied: its replacement says every audit in the set falls under the extant CAS 240, which the paragraph before it contradicts for the pre-2010 audits."
+    "Accepted as a content change with build/invariance.py --accept flagged-in-hindsight. From the substance audit: FH-W3 and FH-W4, the Sino-Forest scores now take income from continuing operations (383,924 and 278,787, added to inputs-as-filed.csv) for the accrual variable and leave short-term deposits, which already sit in current assets, out of asset quality; fiscal 2010 moves with it and fiscal 2009 does not round differently, and every printed score, the contribution bridge and the four-readings exhibit are rewritten by mscore.py --csv and build/flagged_figures.py. No verdict changes; two of the four readings still put fiscal 2010 over the standard cut-off. FH-W2, the Nortel liabilities are described as balances that should have been released in earlier periods. FH-W5, the Sino-Forest timeline marker at June 2011 is the Muddy Waters report, not a trading halt. FH-C3b, the 2007 and 2010 standing timber figures are labelled as the BVI model's. FH-C6 was not applied: its replacement says every audit in the set falls under the extant CAS 240, which the paragraph before it contradicts for the pre-2010 audits.",
+    "Accepted as a content change with build/invariance.py --accept flagged-in-hindsight. From the substance audit (still wrong, low visibility): FH-C3, the control weaknesses are now in the Tribunal's own words, \"an essential element in the Standing Timber Fraud\" (2017 ONSEC 27 ¶1064), in place of the untagged gloss 'rather than an accident of growth'. FH-U3, with asset quality now run without securities for both computed cases, the Nortel source note says it uses the same variant as Sino-Forest. FH-U5, the scope table gives Sino-Forest's period as the Tribunal's Material Time, 30 June 2006 to 11 January 2012 (2017 ONSEC 27 ¶3). FH-C6, the revised CAS 240 sentence no longer says the standard is not yet in force; it says audits of periods that began before 15 December 2026, including every CAS-era audit in the set, fall under the extant CAS 240. FH-U4 was not applied: adding the timber to plant and equipment, as written, also moves asset quality and takes the depletion sensitivity from −1.97 to −0.09. No score changes.",
+    "Follow-on to FH-W3 and FH-W4: both Sino-Forest bench input tables now show the income from continuing operations the scores use, written by build/flagged_figures.py from inputs-as-filed.csv (a fiscal 2009 row added there, read from the prior-year column of the 15 March 2011 release, as mscore.py already used it), and both source notes say the accrual variable takes that figure, not net income, and asset quality leaves out the short-term deposits. Net income and short-term deposits stay in the tables as filed. No score changes."
    ],
    "text_diff": [
     "(new in this pass: no baseline text)"
@@ -199,7 +202,8 @@
     "fonts",
     "contrast",
     "two exhibits",
-    "substance audit fixes"
+    "substance audit fixes",
+    "substance audit fixes, round 2"
    ],
    "notes": [
     "Em dashes: 0 replaced by rule (); 1 kept (a nil placeholder standing alone 1).",
@@ -209,7 +213,9 @@
     "Placement: the five-step figure moved to the top of the Drill tab, so a reader meets it before the first item; the MOD-04 figure stays at the top of the Reference tab.",
     "Review: the step figure's caption said three of the four allocation items turn on judgment rather than one answer; the substance audit (IF-O3) finds about 18 of the bank's 33 judgment labels have one answer, so the caption now says how the bank types them, pending the decision on re-typing them.",
     "Accepted as a content change with build/invariance.py --accept ifrs15-judgment-trainer. From the substance audit (IF-O2): the Provenance tab's bold line now says the check against the Handbook found no discrepancy with the standard, and that the CSA notices and IFRIC decisions were checked separately; it no longer reads as if nothing in the bank was found wrong.",
-    "From the substance audit, in the item bank: IF-C1, PD-02 now reports what CSA Staff Notice 51-364 observes and that it reminds issuers of paragraph 120; IF-U2, PA-01's why-wrong corrects the reseller's inventory risk on the Committee's facts and the scenario names a warranty, not ongoing support; IF-U3, TP-08's scenario now shows the second limb of 62(c); IF-U1, MOD-04's answer explains the rounding, and build/ifrs15_figures.py now holds that note's cost figures and unrounded catch-up to its own computation."
+    "From the substance audit, in the item bank: IF-C1, PD-02 now reports what CSA Staff Notice 51-364 observes and that it reminds issuers of paragraph 120; IF-U2, PA-01's why-wrong corrects the reseller's inventory risk on the Committee's facts and the scenario names a warranty, not ongoing support; IF-U3, TP-08's scenario now shows the second limb of 62(c); IF-U1, MOD-04's answer explains the rounding, and build/ifrs15_figures.py now holds that note's cost figures and unrounded catch-up to its own computation.",
+    "From the substance audit (still wrong, low visibility), in the item bank: IF-C2, PD-02 places 51-365's segment sentence in its disaggregation commentary; IF-C3, CC-05 names B49 as the other place a renewal period extends past the contract term; IF-C4, CC-03 cites IAS 38.5 for the scope point; IF-U4, REC-08's authority no longer repeats B19; IF-U6, TP-09 says the payment reduces revenue as the products are transferred, and build/ifrs15_figures.py now holds its share of each sale to the scenario's payment and commitment; IF-U7 and IF-C5, the provenance scheme and the S1 note say items citing Examples 27 to 63 rest on the Handbook (S20). IF-C6 waits on Alex.",
+    "Follow-on to IF-C1: PD-02 says paragraph 120 requires disclosure of the aggregate transaction price, as the answer's own first sentence puts it."
    ],
    "text_diff": [
     "(new in this pass: no baseline text)"
@@ -218,12 +224,13 @@
   "ifrs15-verification-memo": {
    "url": "ifrs15-verification-memo.html",
    "title": "IFRS 15 Item Bank: Verification and Backfill",
-   "class": "untouched",
+   "class": "copy",
    "changes": [
     "strikes",
     "built_from",
     "neutral address",
-    "substance audit fixes"
+    "substance audit fixes",
+    "substance audit fixes, round 2"
    ],
    "strikes": [
     {
@@ -263,7 +270,8 @@
    "notes": [
     "1 sentence an assistant addressed to the owner struck; what each said the piece was built from is now the built_from line the bar renders.",
     "Neutral address (freeze polish): 5 phrases that spoke to the owner as you or your reworded without a change of fact, each declared below as a pair with its context.",
-    "Accepted as a content change with build/invariance.py --accept ifrs15-verification-memo. From the substance audit (IF-O2): section 1 now says no discrepancy with the standard was found, matching the trainer's Provenance tab."
+    "Accepted as a content change with build/invariance.py --accept ifrs15-verification-memo. From the substance audit (IF-O2): section 1 now says no discrepancy with the standard was found, matching the trainer's Provenance tab.",
+    "Follow-on to IF-O2: pass two now says no discrepancy with the standard was found, as section 1 does."
    ],
    "text_diff": [
     "(new in this pass: no baseline text)"
@@ -272,14 +280,15 @@
   "five-shall-paragraphs": {
    "url": "five-shall-paragraphs.html",
    "title": "The Five Shall Paragraphs",
-   "class": "copy",
+   "class": "untouched",
    "changes": [
     "built_from",
     "fonts",
     "contrast",
     "spacing",
     "neutral address",
-    "substance audit fixes"
+    "substance audit fixes",
+    "substance audit fixes, round 2"
    ],
    "additions": [
     {
@@ -325,7 +334,8 @@
     "Stray space before punctuation removed in 1 places (a non-breaking space or a line break that the dash rules left before a comma or a colon; a space before a semicolon in one publisher name).",
     "Neutral address (freeze polish): 3 phrases that spoke to the owner as you or your reworded without a change of fact, each declared below as a pair with its context.",
     "Accepted as a content change with build/invariance.py --accept five-shall-paragraphs. From the substance audit (FS-O11): 'practice converted the illustration into the rule' ran against the page's own dates (SAB 99 calls five per cent a rule of thumb in 1999, nine years before CAS 320 A8), and now reads 'practice treats the illustration as a rule' in both places; 'it is the source of the most rule-like behaviour in the profession' now reads 'practice treats it as a rule' in both places. FS-W1 is in content/pieces.json: the blurb now traces the five per cent figure to CAS 320 A8 and the haircut and clearly-trivial threshold to firm methodology.",
-    "Accepted as a content change with build/invariance.py --accept five-shall-paragraphs. From the substance audit: FS-W2 and FS-W3, the word counts under CAS 320 paragraph 11 and CAS 530 paragraph 14 are 26 and 16; FS-W4, only A8 carries percentages; FS-O2, section 0.6 is evidence, not proof (its anchor id is unchanged); FS-O4 'at least one place'; FS-O5, A8 has not changed since the 2008 clarity redraft; FS-O6, the risk theme appears in 2024 and 2025 reporting; FS-O7 'sets the scale of'; FS-U1, application paragraphs impose no requirement of their own but CAS 200.19 requires the auditor to understand them; FS-U2, paragraph 13 requires deciding whether to revise performance materiality; FS-O1, four second-person leftovers rewritten."
+    "Accepted as a content change with build/invariance.py --accept five-shall-paragraphs. From the substance audit: FS-W2 and FS-W3, the word counts under CAS 320 paragraph 11 and CAS 530 paragraph 14 are 26 and 16; FS-W4, only A8 carries percentages; FS-O2, section 0.6 is evidence, not proof (its anchor id is unchanged); FS-O4 'at least one place'; FS-O5, A8 has not changed since the 2008 clarity redraft; FS-O6, the risk theme appears in 2024 and 2025 reporting; FS-O7 'sets the scale of'; FS-U1, application paragraphs impose no requirement of their own but CAS 200.19 requires the auditor to understand them; FS-U2, paragraph 13 requires deciding whether to revise performance materiality; FS-O1, four second-person leftovers rewritten.",
+    "Accepted as a content change with build/invariance.py --accept five-shall-paragraphs. From the substance audit (still wrong, low visibility): FS-W5, the FRC performance materiality span now runs to Firm F's \"90, 75 or 50%\"; FS-W6, the CPAB claim covers the five reports in the table; FS-C2, the CAS 600 A13 row, which the piece never cites, is removed from the verification table; FS-C3, jfa 0.7.4 is dated 15 November 2025 in both places; FS-C4, the CEAOB quote runs to the end of its sentence and its footnote 15 (Firm D now \"Up to 5%\") is added; FS-C5, the AS 2105 .06 extract is marked as continuing; FS-C6, SAB 108's release date and transition are stated separately; FS-O3, the sample size formula claim is stated as a search result; FS-O8, 'almost nobody outside audit noticed' is removed; FS-O9, the sample size roughly doubles (exactly, before rounding up); FS-O10, the number of items, not the population's monetary value, is what the formula leaves out; FS-U3, the search hit is credited to Appendix 3 item 7 and Appendix 4(c), in both places; FS-U4, the 2025 breakdown counts files with significant findings."
    ],
    "text_diff": [
     "(new in this pass: no baseline text)"
@@ -819,15 +829,17 @@
   "business-law-primer": {
    "url": "business-law-primer.html",
    "title": "Business Law for Accountants",
-   "class": "styling",
+   "class": "untouched",
    "changes": [
     "built_from",
     "heading order",
-    "measure"
+    "measure",
+    "substance audit fixes, round 2"
    ],
    "notes": [
     "Heading order: 7 headings that skipped a level keep their tag and text and carry aria-level for the level the outline needs (h5 read as level 4, h5 read as level 4, h5 read as level 4, h5 read as level 4, h5 read as level 4, h5 read as level 3, h5 read as level 4).",
-    "Measure: .meta, the widest text block the survey found on the page, is held to the reading measure (max-width:70ch)."
+    "Measure: .meta, the widest text block the survey found on the page, is held to the reading measure (max-width:70ch).",
+    "Accepted as a content change with build/invariance.py --accept business-law-primer. From the substance audit (still wrong, low visibility): TX-6, IRC §6664(c)(2) removes the reasonable-cause defence at both the 20% and 40% rates."
    ],
    "text_diff": [
     "(new in this pass: no baseline text)"
@@ -841,14 +853,16 @@
     "em dashes",
     "built_from",
     "heading order",
-    "contrast"
+    "contrast",
+    "substance audit fixes, round 2"
    ],
    "notes": [
     "Em dashes: 5 replaced by rule (comma 5); 0 kept (none).",
     "Heading order: 1 headings that skipped a level keep their tag and text and carry aria-level for the level the outline needs (h3 read as level 2).",
     "Colour contrast: variable --muted #898781 to #736f6f (4.71:1 on #f9f9f7, 1 uses). Not resolved here: #cc8287 on #fbfbf9 (9); #bbbab6 on #fbfbf9 (9).",
     "Module tiles: 1 locked-state rules no longer fade the whole tile by opacity (the faded text failed contrast), and the tile's score and number read at 11 px in the ink grey and the accent.",
-    "Em dashes, freeze polish: 226 written by the page's script converted by rule (commas 5, parentheses 4, colon 22, comma 195), and the two placeholder options reworded. Check 23 now reads entities and the text a script writes; no word moved."
+    "Em dashes, freeze polish: 226 written by the page's script converted by rule (commas 5, parentheses 4, colon 22, comma 195), and the two placeholder options reworded. Check 23 now reads entities and the text a script writes; no word moved.",
+    "From the substance audit (still wrong, low visibility): TX-6, the § 6662 penalty has no reasonable-cause defence at either rate (§6664(c)(2)); TX-10, limitation periods expire in a year, not at its end, in the two answer labels and the two worked steps."
    ],
    "text_diff": [
     "(new in this pass: no baseline text)"
@@ -2563,7 +2577,8 @@
     "audit corrections and three exhibits",
     "the model as a workbook",
     "note 9 net book value beside the derived Canadian share",
-    "substance audit fixes"
+    "substance audit fixes",
+    "substance audit fixes, round 2"
    ],
    "additions": [
     {
@@ -2581,7 +2596,9 @@
     "Accepted as a content change with build/invariance.py --accept canadian-dcf-cca. Added one paragraph under the provenance footer linking dollarama-model.xlsx, a live-formula workbook of the same valuation written by build/dollarama_model.py from content/valuation-inputs.json and checked against content/valuation-output.json by build/check_dollarama_model.py. No figure on the page changed.",
     "Accepted as a content change with build/invariance.py --accept canadian-dcf-cca. Fact-check issue #60: the section 04 table now shows note 9's own closing net book value beside the Canadian share the model runs on, labelled as derived, with a note under the table on how it is derived (71,572 of cost and 34,649 of net book value removed, pro rata). The section 06 sentence no longer calls the carve out clean, and the 71,572 is summed from the output file instead of typed in. No computed result changed: 951,107, 558,395 and both readings are as before.",
     "Accepted as a content change with build/invariance.py --accept canadian-dcf-cca. From the substance audit (DV-W6): the section 07 correction box said the asserted beta made the company look cheap; rerun at that beta the expansion reading is about $110 against the $183.50 close, so it made it look expensive, and correcting it moved the reading past the traded price. build/valuation.py now records the rerun under beta_correction and build/valuation_page.py refuses to write the sentence unless the numbers still run from below the price to above it.",
-    "Accepted as a content change with build/invariance.py --accept canadian-dcf-cca. From the substance audit: DV-W7, the validation test is described as a weak check, since an opening base of nil and an opening base at book value land about as close (build/valuation.py now records both under validation.alternatives, and build/valuation_page.py refuses the sentence if nil stops landing closer than the reconstruction). DV-W5, face sales growth overstates Canadian growth rather than understating it. DV-O3, the section 02 takeaway says the owned-only reading is ruled out and the right-of-use reading fits, not that only one reading is possible."
+    "Accepted as a content change with build/invariance.py --accept canadian-dcf-cca. From the substance audit: DV-W7, the validation test is described as a weak check, since an opening base of nil and an opening base at book value land about as close (build/valuation.py now records both under validation.alternatives, and build/valuation_page.py refuses the sentence if nil stops landing closer than the reconstruction). DV-W5, face sales growth overstates Canadian growth rather than understating it. DV-O3, the section 02 takeaway says the owned-only reading is ruled out and the right-of-use reading fits, not that only one reading is possible.",
+    "Accepted as a content change with build/invariance.py --accept canadian-dcf-cca. From the substance audit (still wrong, low visibility): DV-U1, section 07 says equity is taken at market and debt at its carrying amount. DV-C3 corrects the Class 13 period's source in build/valuation.py (Schedule III s.3(b) deems the lease to run to the end of the next renewal term; the 7.8 years is a proxy), and DV-C1 the header comment's first-year rule; neither moves a computed figure. DV-O4 was not applied: the segment capital spending it cites comes from the results press release, which content/valuation-inputs.json does not hold, and the page says every issuer figure comes from the audited statements.",
+    "Accepted as a content change with build/invariance.py --accept canadian-dcf-cca. Follow-on to DV-W7: section 11 said the test in section 06 constrains the error to roughly 5.9 per cent of one year's tax, which section 06 now contradicts; it says, in the audit's DV-W7 words, that the test cannot tell the reconstruction from the alternatives, so it is a weak check. No computed figure moved."
    ],
    "text_diff": [
     "(new in this pass: no baseline text)"

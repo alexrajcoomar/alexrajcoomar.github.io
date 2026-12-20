@@ -192,6 +192,30 @@ def mod04(bank):
     return it, v
 
 
+# ================================================================== TP-09 ==
+def tp09(bank):
+    """The answer's share of each sale is the payment over the commitment,
+    both read from the item's own scenario."""
+    it = [i for i in bank["items"] if i["id"] == "TP-09"]
+    if len(it) != 1:
+        sys.exit("ifrs15_figures: TP-09 not found once in the bank")
+    it = it[0]
+    s, ans = it["scenario"], it["answer"]
+    def grab(pat):
+        m = re.findall(pat, s)
+        if len(m) != 1:
+            sys.exit("ifrs15_figures: TP-09 scenario: %r matched %d times" % (pat, len(m)))
+        return float(m[0].replace(",", ""))
+    commit = grab(r"commits to buy at least CU([\d,]+)")
+    pay = grab(r"payment of CU([\d,]+)")
+    share = int(round(100.0 * pay / commit))
+    want = "so the %s reduces revenue as the products are transferred, about %d per cent of each sale against the %s commitment." % (
+        cu(pay), share, cu(commit))
+    if want not in ans:
+        sys.exit("ifrs15_figures: TP-09 answer does not state %s" % want)
+    return share
+
+
 def fig_mod04(bank):
     it, v = mod04(bank)
     p0, p1 = "%.1f%%" % (v["pct0"] * 100), "%.1f%%" % (v["pct1"] * 100)
@@ -291,6 +315,7 @@ def main():
     page = open(PAGE, encoding="utf-8").read()
     before = page
     bank, names, order = load(page)
+    tp09(bank)
     # The five-step figure opens the Drill tab, so a reader sees it before the first item;
     # the worked catch-up stays with the reference material.
     steps = '<div class="ex-figs ex-top">\n' + fig_steps(bank, names, order) + "\n</div>"
