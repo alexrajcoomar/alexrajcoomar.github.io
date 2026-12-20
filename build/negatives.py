@@ -36,7 +36,7 @@ BS = "build/build_site.py"
 # they call, this file, and the workflow the deploy gate reads
 BUILD_CODE = ["build/build_site.py", "build/claims.py", "build/atlas.py", "build/invariance.py",
               "build/ledger.py", "build/marks.py", "build/fingerprint.py", "build/negatives.py", "build/desk.py", "build/sign_case.py", "build/journal_case.py", "build/valuation_page.py",
-              "build/crucible_figures.py",
+              "build/crucible_figures.py", "build/t1_review.py", "build/t1_review.js", "build/t1_review.css",
               "build/case_page.py", "build/potter_ledger.py", "build/chip_ledger.py", "build/exception_case.py",
               "build/shelf_openings.py",
               ".github/workflows/build.yml"]
@@ -191,6 +191,14 @@ def _font_sha_flip(d):
 
 
 CASES = [
+    C("60", "t1-visible-dollar-drift", "a visible dollar amount on the T1 page is changed without changing its record",
+      lambda t: _in_block(t, "t1-review-diagnostic.html", "<main ", "</main>", r"<b>\$[0-9,]+</b>", "<b>$999,999</b>")),
+    C("60", "t1-visible-number-drift", "a visible number on the T1 page is changed without changing its record",
+      lambda t: _in_block(t, "t1-review-diagnostic.html", "<main ", "</main>", r"Line [0-9]+", "Line 99999")),
+    C("61", "t1-unwanted-expected-flag", "a fictional return expects the empty flag slot to fire",
+      lambda t: _json(t, "content/t1-review.json", lambda d: d["cases"][0]["expected"].append(10))),
+    C("61", "t1-missing-expected-flag", "a fictional return omits a flag its inputs fire from its expected set",
+      lambda t: _json(t, "content/t1-review.json", lambda d: d["cases"][0]["expected"].pop())),
     C("41", "lineage-missing-ancestor", "the tax-base lineage loses the filed right-of-use ancestor",
       lambda t: _json(t, "content/valuation-inputs.json", lambda d: d["leases_note"].pop("right_of_use_assets_net_book_value"))),
     C("41", "lineage-wrong-value", "a drawn lineage value disagrees with its recorded input or output",

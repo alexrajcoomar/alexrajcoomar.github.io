@@ -10,8 +10,8 @@
   "copy": 52,
   "styling": 5,
   "untouched": 12,
-  "new": 8,
-  "pieces": 77
+  "new": 9,
+  "pieces": 78
  },
  "pieces": {
   "flagged-in-hindsight": {
@@ -2648,6 +2648,14 @@
    "url": "disappearing-exception.html",
    "title": "The disappearing exception",
    "class": "untouched",
+   "text_diff": [
+    "(new in this pass: no baseline text)"
+   ]
+  },
+  "t1-review-diagnostic": {
+   "url": "t1-review-diagnostic.html",
+   "title": "T1 second review",
+   "class": "new",
    "text_diff": [
     "(new in this pass: no baseline text)"
    ]

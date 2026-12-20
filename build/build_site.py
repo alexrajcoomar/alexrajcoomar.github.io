@@ -9305,6 +9305,24 @@ def check_site():
         t58["wrong"] += 1
         problems.append(_p("58", "%s: %s" % (sign_case.PAGE, e58)))
 
+    # The standalone review owns its figures and the browser evaluator.
+    # Check the published page here, before any source can overwrite evidence.
+    import t1_review
+    for cid, key, verify in (("60", "t1figures", t1_review.check_figures),
+                             ("61", "t1cases", t1_review.check_cases)):
+        look(cid, t1_review.PAGE)
+        tally = T[key] = {"flags": 0, "sources": 0, "cases": 0, "wrong": 0}
+        try:
+            review = t1_review.load()
+            flags = t1_review.active(review)
+            tally.update(flags=len(flags), cases=len(review["cases"]),
+                         sources=len({s["url"] for flag in flags for s in flag["sources"]}))
+            verify(review)
+        except (OSError, ValueError, KeyError, IndexError, TypeError, StopIteration,
+                subprocess.SubprocessError) as exc:
+            tally["wrong"] = 1
+            problems.append(_p(cid, f"{t1_review.PAGE}: {exc}"))
+
     # 48. the link preview says what the site records. The site card is a
     # picture, so its words are held through the record build/cards.js wrote
     # when it drew them: they must be the four lines preview_says() derives

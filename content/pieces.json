@@ -1679,6 +1679,27 @@
    "pwa": false,
    "url": "disappearing-exception.html",
    "built_from": "a synthetic file generated from the seed in content/exception-case.json by build/exception_case.py, written with AI assistance; the question comes from an inventory test Alex ran in AFM 244, and none of that course's data is used."
+  },
+  {
+   "slug": "t1-review-diagnostic",
+   "t": "T1 second review",
+   "s": "Questions to ask before filing an Ontario return",
+   "k": "Tool",
+   "surface": "independent",
+   "c": "",
+   "d": "December 2026",
+   "tags": [
+    "T1 returns",
+    "Ontario",
+    "Personal tax",
+    "Second review"
+   ],
+   "blurb": "A return shows a pension split. Did both partners sign the election? Open a fictional Ontario return, see what needs a second look and follow each question to the Canada Revenue Agency.",
+   "demo": "Switch returns or change a slip, a deduction or a supporting amount. The review questions update in the browser. No client data is used or saved.",
+   "featured": false,
+   "pwa": false,
+   "url": "t1-review-diagnostic.html",
+   "built_from": "fictional Ontario returns and dated Canada Revenue Agency sources in content/t1-review.json. The same comparisons run in the browser and in the build."
   }
  ]
 }

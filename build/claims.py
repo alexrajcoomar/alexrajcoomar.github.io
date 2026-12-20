@@ -867,6 +867,20 @@ def build(ctx):
                  "content/sign-case.json. It holds the drawing to the arithmetic. Which mark to make "
                  "remains the reader's judgment.")
 
+    t = T.get("t1figures", {})
+    checked("The T1 review diagnostic's visible figures match a fresh rendering from its recorded content.",
+            ["60"],
+            f"{t.get('flags', 0)} active flags and {t.get('sources', 0)} sources; {t.get('wrong', 0)} disagreements",
+            ["t1-review-diagnostic.html", "controls.html"],
+            note="The comparison holds the page to its content and renderer; it does not verify the CRA sources independently.")
+
+    t = T.get("t1cases", {})
+    checked("Each fictional T1 return fires exactly the flags its record expects when the page's JavaScript runs.",
+            ["61"],
+            f"{t.get('cases', 0)} cases and {t.get('flags', 0)} active flags; {t.get('wrong', 0)} disagreements",
+            ["t1-review-diagnostic.html", "controls.html"],
+            note="The cases exercise the implemented questions, not the completeness or correctness of tax advice.")
+
     t = T.get("preview", {})
     checked("A link to the site says what the site records before anyone clicks it: the site card was drawn saying the "
             "eyebrow and co-op term content/pieces.json records and the first paid-work proof content/resume.json "

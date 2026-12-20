@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T1 second review</title>
+<link rel="stylesheet" href="site.css?v=ba3b8ac1">
+<style id="t1-style">/* Review ledger: structural rules use the existing page tokens in both faces. */
+#t1-review [hidden] { display: none !important; }
+#t1-review .t1-casebar { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule-strong); padding: 1.25rem 0; }
+#t1-review .t1-case-options, #t1-case { display: flex; flex-wrap: wrap; gap: .5rem; }
+#t1-review button, #t1-review input { font: inherit; color: var(--ink); border-radius: var(--radius); }
+#t1-review button { cursor: pointer; border: 1px solid var(--edge); background: var(--paper); padding: .55rem .8rem; line-height: 1.3; }
+#t1-review button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+#t1-review button:focus-visible, #t1-review input:focus-visible, #t1-review summary:focus-visible, #t1-review a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+#t1-case-description { color: var(--ink-2); max-width: 48rem; margin: .9rem 0; }
+#t1-review .t1-columns { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; margin-top: 2.5rem; }
+#t1-review .t1-columns > * { min-width: 0; }
+#t1-status, #t1-review #t1-editors-heading { margin: 0 0 1rem; }
+#t1-questions { border-top: 1px solid var(--ink); }
+#t1-questions article { padding: 1.25rem 0 1.5rem; border-bottom: 1px solid var(--rule-strong); }
+#t1-questions article h3 { margin: .45rem 0 .65rem; font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.25; letter-spacing: -.02em; }
+#t1-questions article p { margin: .55rem 0; }
+#t1-review .t1-question-meta, #t1-review [data-editor-state] { font-size: var(--meta-size); font-weight: var(--meta-weight); letter-spacing: var(--meta-track); text-transform: uppercase; }
+#t1-review [data-editor-state] { color: var(--tool); }
+#t1-review .t1-sources { color: var(--ink-2); font-size: .9rem; }
+#t1-review a { overflow-wrap: anywhere; }
+#t1-editors { border-top: 1px solid var(--ink); }
+#t1-editors details { border-bottom: 1px solid var(--rule-strong); }
+#t1-editors summary { cursor: pointer; padding: 1rem .25rem; font-weight: 600; line-height: 1.35; }
+#t1-editors summary [data-editor-state] { float: right; margin-left: .35rem; }
+#t1-editors details.is-flagged { border-left: 3px solid var(--tool); padding-left: .75rem; }
+#t1-review .t1-editor-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding: .25rem 0 1rem; }
+#t1-review .t1-editor-fields label { display: block; font-size: .9rem; line-height: 1.4; }
+#t1-review input[type="number"] { display: block; width: 100%; min-width: 0; margin-top: .35rem; padding: .55rem; border: 1px solid var(--edge); background: var(--paper); }
+#t1-review input[type="checkbox"] { accent-color: var(--tool); width: 1.1rem; height: 1.1rem; vertical-align: middle; }
+#t1-review .t1-editor-return { display: block; margin: 0 0 1rem; font-size: .9rem; }
+#t1-review .t1-method { border-top: 1px solid var(--rule-strong); margin-top: 3rem; padding-top: 1rem; color: var(--ink-2); max-width: 48rem; }
+@media (max-width: 760px) {
+  #t1-review .t1-columns { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+}
+@media (max-width: 400px) {
+  #t1-review .t1-editor-fields { grid-template-columns: minmax(0, 1fr); }
+  #t1-editors summary [data-editor-state] {float: none; margin: 0; display: block;}
+}
+#t1-review { margin: 0 auto 4rem; padding-top: clamp(1.35rem, 4vw, 3rem); }
+#t1-review .t1-kicker { color: var(--tool); font-size: var(--meta-size); font-weight: 660; text-transform: uppercase; letter-spacing: var(--meta-track); margin-bottom: .65rem; }
+#t1-review h1 { font-size: clamp(2.1rem, 6.3vw, 4.6rem); line-height: 1; letter-spacing: -.05em; }
+#t1-review .t1-lead { margin: .85rem 0 1.5rem; color: var(--ink-2); }
+#t1-review a { color: var(--accent); }
+#t1-review .t1-case-options { justify-content: space-between; }
+#t1-review .t1-question-meta { color: var(--tool); }
+#t1-review .t1-sources { display: flex; flex-wrap: wrap; column-gap: .45rem; row-gap: .5rem; }
+#t1-review .t1-edit { margin-left: auto; }
+#t1-review .t1-units { margin-top: 1rem; font-size: .875rem; color: var(--ink-2); }
+#t1-review [data-comparison] span {display: grid; gap: .15rem; align-content: space-between; color: var(--ink-2); font-size: .86rem;}
+#t1-review [data-comparison] b { font-size: 1.125rem; line-height: 1.25; font-weight: 620; color: var(--ink); }
+#t1-review [data-comparison] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; overflow-wrap: anywhere; background: var(--panel); border-left: 3px solid var(--tool); color: var(--ink); font-variant-numeric: tabular-nums; padding: .6rem .8rem; }
+#t1-review .t1-method h2 { color: var(--ink); font-size: 1.25rem; }
+#t1-review .t1-method { font-size: .95rem; }
+#t1-case-description { margin-bottom: 0; }
+#t1-review input:invalid { border-color: var(--ink); }
+#t1-review #t1-editors details { border-color: var(--edge); }
+#t1-review #t1-editors details.is-flagged { border-left-color: var(--tool); }
+@media(max-width: 760px) {
+  #t1-review .t1-columns { margin-top: 1.5rem; }
+  #t1-review .t1-casebar { padding: .9rem 0; }
+  #t1-review .t1-case-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #t1-case { display: contents; }
+  #t1-review button { font-size: .92rem; padding: .55rem .25rem; min-height: 44px; }
+  #t1-review #t1-reset { grid-column: 1 / -1; justify-self: start; padding: .4rem 0; border: none; text-decoration: underline; color: var(--accent); }
+  #t1-case-description { margin-top: 0; }
+  #t1-review .t1-sources .t1-edit { margin-left: 0; flex-basis: 100%; }
+}
+@media print { #t1-review .t1-case-options, #t1-review .t1-edit, .t1-editor-return {display: none} #t1-questions article {break-inside: avoid} }
+</style>
+<noscript><style>.t1-case-options, .t1-edit, .t1-editor-return {display:none !important} #t1-editors input {pointer-events:none}</style></noscript>
+<!--__meta-->
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="A return shows a pension split. Did both partners sign the election? Open a fictional Ontario return, see what needs a second look and follow each question…">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%2316150f'/><g fill='none' stroke='%23faf9f6' stroke-linecap='round' stroke-linejoin='round'><path d='M12 56 L32 6 L52 56' stroke-width='4.95'/><path d='M20 38 H44' stroke-width='4.95'/><path d='M32 36 L51 56' stroke-width='4.95'/></g></svg>">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="canonical" href="https://alexrajcoomar.net/t1-review-diagnostic.html">
+<meta property="og:title" content="T1 second review · Questions to ask before filing an Ontario return">
+<meta property="og:description" content="A return shows a pension split. Did both partners sign the election? Open a fictional Ontario return, see what needs a second look and follow each question…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://alexrajcoomar.net/t1-review-diagnostic.html">
+<meta property="og:site_name" content="Alex Rajcoomar · portfolio">
+<meta property="og:image" content="https://alexrajcoomar.net/cards/t1-review-diagnostic.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="T1 second review · Alex Rajcoomar">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://alexrajcoomar.net/cards/t1-review-diagnostic.png">
+<script>
+(function(){
+  var d=document.documentElement;
+  try{var t=localStorage.getItem('theme'); if(t) d.setAttribute('data-theme',t);}catch(e){}
+  new MutationObserver(function(){
+    try{
+      var v=d.getAttribute('data-theme');
+      if(v) localStorage.setItem('theme',v); else localStorage.removeItem('theme');
+    }catch(e){}
+  }).observe(d,{attributes:true,attributeFilter:['data-theme']});
+})();
+</script>
+<!--/__meta-->
+</head>
+<body>
+<!--__review-->
+<main id="t1-review" class="shell">
+  <header>
+    <p class="t1-kicker">Ontario · 2025 · Fictional returns</p>
+    <h1>T1 second review</h1>
+    <p class="t1-lead">Choose a return or edit the figures to see what to ask before filing.</p>
+  </header>
+  <div class="t1-casebar">
+    <div class="t1-case-options">
+      <div id="t1-case" role="group" aria-label="Fictional returns"><button type="button" data-case-index="0" aria-pressed="true">Job change</button><button type="button" data-case-index="1" aria-pressed="false">Retirement</button><button type="button" data-case-index="2" aria-pressed="false">Home savings</button><button type="button" data-case-index="3" aria-pressed="false">Reconciled</button></div>
+      <button type="button" id="t1-reset">Reset case</button>
+    </div>
+    <p id="t1-case-description">A second employer sent a late slip. A joint account also earned interest during the year.</p>
+    <noscript><p>Showing Job change. Switching returns and editing figures need JavaScript.</p></noscript>
+  </div>
+  <div class="t1-columns">
+    <section aria-labelledby="t1-status">
+      <h2 id="t1-status" tabindex="-1" aria-live="polite">3 questions</h2>
+      <p id="t1-clear" hidden>No differences found in these comparisons. Other issues may still need review.</p>
+      <div id="t1-questions"><article data-flag-id="1">
+  <div class="t1-question-meta">Line 10100 · Employment income</div>
+  <h3>Did you get a replacement T4 or a slip from another employer?</h3>
+  <p data-comparison><span>T4 box 14 total <b>$54,000</b></span><span>Line 10100 <b>$47,500</b></span></p>
+  <p>Compare the latest slips with the return. A difference can mean a missing slip, a duplicate entry or a valid adjustment.</p>
+  <div class="t1-sources"><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-10100-employment-income.html">CRA employment income</a> <a class="t1-edit" href="#t1-edit-1">Edit inputs</a></div>
+</article><article data-flag-id="2">
+  <div class="t1-question-meta">Line 12100 · Interest income</div>
+  <h3>Who contributed to the account, and how much of the interest is yours?</h3>
+  <p data-comparison><span>Your share of T5 box 13 <b>$420</b></span><span>Line 12100 <b>$210</b></span></p>
+  <p>The return shows less than the share recorded here. Other investment income on this line can hide an omitted slip.</p>
+  <div class="t1-sources"><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/tax-slips/understand-your-tax-slips/t5-slips/t5-statement-investment-income-slip-information-individuals.html#bx13">CRA T5 box 13</a> · <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-12100-interest-other-investment-income.html">CRA joint accounts</a> <a class="t1-edit" href="#t1-edit-2">Edit inputs</a></div>
+</article><article data-flag-id="3" hidden>
+  <div class="t1-question-meta">Line 21000 and Form T1032 · Pension splitting</div>
+  <h3>Have you both signed the joint election to split pension income?</h3>
+  <p data-comparison><span>Line 21000 <b>$0</b></span><span>Both signed T1032 <b>No</b></span></p>
+  <p>The transferring partner has a deduction on the return. Form T1032 calls for both signatures.</p>
+  <div class="t1-sources"><a href="https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t1032/t1032-25e.txt">CRA Form T1032</a> <a class="t1-edit" href="#t1-edit-3">Edit inputs</a></div>
+</article><article data-flag-id="4" hidden>
+  <div class="t1-question-meta">Line 30300 and Schedule 5 · Spouse or partner amount</div>
+  <h3>Can we confirm the net income on your partner’s return before claiming the spouse or partner amount?</h3>
+  <p data-comparison><span>Line 30300 <b>$0</b></span><span>Partner’s net income, line 23600 <b>$48,000</b></span></p>
+  <p>For partners living together all year, assume the full basic personal amount of $16,129 and no caregiver supplement. Subtract the partner’s net income, with a minimum result of zero.</p>
+  <div class="t1-sources"><a href="https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s5/5000-s5-25e.pdf">CRA Schedule 5, page 2</a> · <a href="https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-r/5006-r-25e.pdf">CRA Ontario return, page 5</a> <a class="t1-edit" href="#t1-edit-4">Edit inputs</a></div>
+</article><article data-flag-id="5" hidden>
+  <div class="t1-question-meta">Line 33099 · Medical expenses</div>
+  <h3>Which receipts fall outside the selected period or were already claimed?</h3>
+  <p data-comparison><span>Line 33099 <b>$0</b></span><span>Unclaimed receipts in the 12-month period <b>$0</b></span></p>
+  <p>Use eligible payments in one 12-month period ending in 2025. Exclude amounts anyone claimed for 2024. These cases exclude deaths.</p>
+  <div class="t1-sources"><a href="https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-25e.pdf">CRA guide, line 33099</a> <a class="t1-edit" href="#t1-edit-5">Edit inputs</a></div>
+</article><article data-flag-id="6">
+  <div class="t1-question-meta">Federal Schedule 11, line 9 · Unused tuition</div>
+  <h3>Can we see your latest 2024 assessment or reassessment for unused tuition?</h3>
+  <p data-comparison><span>Schedule 11, line 9 <b>$0</b></span><span>2024 assessed balance <b>$1,600</b></span></p>
+  <p>Compare the unused federal amount carried forward, separately from this year’s tuition.</p>
+  <div class="t1-sources"><a href="https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s11/5000-s11-25e.pdf">CRA Schedule 11</a> <a class="t1-edit" href="#t1-edit-6">Edit inputs</a></div>
+</article><article data-flag-id="7" hidden>
+  <div class="t1-question-meta">Line 20800 and Schedule 7 · RRSP deduction</div>
+  <h3>Did you transfer income into your RRSP that could explain the difference?</h3>
+  <p data-comparison><span>Line 20800 <b>$2,400</b></span><span>2025 limit on latest notice <b>$5,300</b></span></p>
+  <p>The deduction exceeds the limit on the latest assessment. Schedule 7 accounts for qualifying transfers separately.</p>
+  <div class="t1-sources"><a href="https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s7/5000-s7-25e.pdf">CRA Schedule 7, Part C</a> <a class="t1-edit" href="#t1-edit-7">Edit inputs</a></div>
+</article><article data-flag-id="8" hidden>
+  <div class="t1-question-meta">Line 20805 and Schedule 15 · FHSA deduction</div>
+  <h3>Can we check the FHSA receipts and any transfers from your RRSP?</h3>
+  <p data-comparison><span>Line 20805 <b>$0</b></span><span>Schedule 15, line 51 <b>$0</b></span></p>
+  <p>The claim exceeds the maximum deduction on Schedule 15. Participation room alone cannot establish that maximum.</p>
+  <div class="t1-sources"><a href="https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s15/5000-s15-25e.pdf">CRA Schedule 15, Step 3</a> <a class="t1-edit" href="#t1-edit-8">Edit inputs</a></div>
+</article><article data-flag-id="9" hidden>
+  <div class="t1-question-meta">Schedule 7, Part B and line 12900 · Home Buyers’ Plan</div>
+  <h3>How much did you designate as a Home Buyers’ Plan repayment?</h3>
+  <p data-comparison><span>HBP minimum due <b>$0</b></span><span>HBP designation plus shortfall on line 12900 <b>$0</b></span></p>
+  <p>Compare the required minimum with the designated repayment plus any shortfall already reported on line 12900. Exclude other income on that line.</p>
+  <div class="t1-sources"><a href="https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s7/5000-s7-25e.pdf">CRA Schedule 7, Part B</a> <a class="t1-edit" href="#t1-edit-9">Edit inputs</a></div>
+</article></div>
+    </section>
+    <section aria-labelledby="t1-editors-heading">
+      <h2 id="t1-editors-heading">Return inputs</h2>
+      <div id="t1-editors"><details id="t1-edit-1" data-editor-id="1" class="is-flagged">
+  <summary>Employment income<span data-editor-state>Review</span></summary>
+  <div class="t1-editor-fields"><label>T4 box 14 total <input data-field="0" type="number" min="0" step="1" inputmode="numeric" value="54000" required autocomplete="off" disabled></label><label>Line 10100 <input data-field="1" type="number" min="0" step="1" inputmode="numeric" value="47500" required autocomplete="off" disabled></label></div>
+  <a class="t1-editor-return" href="#t1-status">Back to questions</a>
+</details><details id="t1-edit-2" data-editor-id="2" class="is-flagged">
+  <summary>Interest income<span data-editor-state>Review</span></summary>
+  <div class="t1-editor-fields"><label>Your share of T5 box 13 <input data-field="0" type="number" min="0" step="1" inputmode="numeric" value="420" required autocomplete="off" disabled></label><label>Line 12100 <input data-field="1" type="number" min="0" step="1" inputmode="numeric" value="210" required autocomplete="off" disabled></label></div>
+  <a class="t1-editor-return" href="#t1-status">Back to questions</a>
+</details><details id="t1-edit-3" data-editor-id="3">
+  <summary>Pension splitting<span data-editor-state></span></summary>
+  <div class="t1-editor-fields"><label>Line 21000 <input data-field="0" type="number" min="0" step="1" inputmode="numeric" value="0" required autocomplete="off" disabled></label><label>Both signed T1032 <input data-field="1" type="checkbox" autocomplete="off" disabled></label></div>
+  <a class="t1-editor-return" href="#t1-status">Back to questions</a>
+</details><details id="t1-edit-4" data-editor-id="4">
+  <summary>Spouse or partner amount<span data-editor-state></span></summary>
+  <div class="t1-editor-fields"><label>Line 30300 <input data-field="0" type="number" min="0" step="1" inputmode="numeric" value="0" required autocomplete="off" disabled></label><label>Partner’s net income, line 23600 <input data-field="1" type="number" min="0" step="1" inputmode="numeric" value="48000" required autocomplete="off" disabled></label></div>
+  <a class="t1-editor-return" href="#t1-status">Back to questions</a>
+</details><details id="t1-edit-5" data-editor-id="5">
+  <summary>Medical expenses<span data-editor-state></span></summary>
+  <div class="t1-editor-fields"><label>Line 33099 <input data-field="0" type="number" min="0" step="1" inputmode="numeric" value="0" required autocomplete="off" disabled></label><label>Unclaimed receipts in the 12-month period <input data-field="1" type="number" min="0" step="1" inputmode="numeric" value="0" required autocomplete="off" disabled></label></div>
+  <a class="t1-editor-return" href="#t1-status">Back to questions</a>
+</details><details id="t1-edit-6" data-editor-id="6" class="is-flagged">
+  <summary>Unused tuition<span data-editor-state>Review</span></summary>
+  <div class="t1-editor-fields"><label>Schedule 11, line 9 <input data-field="0" type="number" min="0" step="1" inputmode="numeric" value="0" required autocomplete="off" disabled></label><label>2024 assessed balance <input data-field="1" type="number" min="0" step="1" inputmode="numeric" value="1600" required autocomplete="off" disabled></label></div>
+  <a class="t1-editor-return" href="#t1-status">Back to questions</a>
+</details><details id="t1-edit-7" data-editor-id="7">
+  <summary>RRSP deduction<span data-editor-state></span></summary>
+  <div class="t1-editor-fields"><label>Line 20800 <input data-field="0" type="number" min="0" step="1" inputmode="numeric" value="2400" required autocomplete="off" disabled></label><label>2025 limit on latest notice <input data-field="1" type="number" min="0" step="1" inputmode="numeric" value="5300" required autocomplete="off" disabled></label></div>
+  <a class="t1-editor-return" href="#t1-status">Back to questions</a>
+</details><details id="t1-edit-8" data-editor-id="8">
+  <summary>FHSA deduction<span data-editor-state></span></summary>
+  <div class="t1-editor-fields"><label>Line 20805 <input data-field="0" type="number" min="0" step="1" inputmode="numeric" value="0" required autocomplete="off" disabled></label><label>Schedule 15, line 51 <input data-field="1" type="number" min="0" step="1" inputmode="numeric" value="0" required autocomplete="off" disabled></label></div>
+  <a class="t1-editor-return" href="#t1-status">Back to questions</a>
+</details><details id="t1-edit-9" data-editor-id="9">
+  <summary>Home Buyers’ Plan<span data-editor-state></span></summary>
+  <div class="t1-editor-fields"><label>HBP minimum due <input data-field="0" type="number" min="0" step="1" inputmode="numeric" value="0" required autocomplete="off" disabled></label><label>HBP designation plus shortfall on line 12900 <input data-field="1" type="number" min="0" step="1" inputmode="numeric" value="0" required autocomplete="off" disabled></label></div>
+  <a class="t1-editor-return" href="#t1-status">Back to questions</a>
+</details></div>
+      <p class="t1-units">Whole Canadian dollars. Use fictional figures only. Edits stay in this tab and reset when you switch cases.</p>
+    </section>
+  </div>
+  <section class="t1-method" aria-labelledby="t1-method-heading">
+    <h2 id="t1-method-heading">How the review works</h2>
+    <p>These fictional cases cover selected federal lines for Ontario residents in 2025. Fixed comparisons ask questions only. They give no recommendations, calculate no tax and do not check eligibility, provincial credits or missing documents outside the inputs.</p>
+    <p><a href="https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-r/5006-r-25e.pdf">CRA Ontario return, page 5</a> · Sources read 2026-12-19.</p>
+    <p>At Taxwide Inc., Alex prepared and reconciled T1 personal returns for 200+ client files in DT Max through the 2026 filing season.</p>
+  </section>
+</main>
+<script type="application/json" id="t1-data">{"flags":[{"id":1,"title":"Employment income","line":"Line 10100","question":"Did you get a replacement T4 or a slip from another employer?","note":"Compare the latest slips with the return. A difference can mean a missing slip, a duplicate entry or a valid adjustment.","op":"neq","fields":["T4 box 14 total","Line 10100"],"sources":[{"label":"CRA employment income","url":"https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-10100-employment-income.html","read":"2026-12-19"}],"origin":""},{"id":2,"title":"Interest income","line":"Line 12100","question":"Who contributed to the account, and how much of the interest is yours?","note":"The return shows less than the share recorded here. Other investment income on this line can hide an omitted slip.","op":"gt","fields":["Your share of T5 box 13","Line 12100"],"sources":[{"label":"CRA T5 box 13","url":"https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/tax-slips/understand-your-tax-slips/t5-slips/t5-statement-investment-income-slip-information-individuals.html#bx13","read":"2026-12-19"},{"label":"CRA joint accounts","url":"https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-12100-interest-other-investment-income.html","read":"2026-12-19"}],"origin":""},{"id":3,"title":"Pension splitting","line":"Line 21000 and Form T1032","question":"Have you both signed the joint election to split pension income?","note":"The transferring partner has a deduction on the return. Form T1032 calls for both signatures.","op":"missing","fields":["Line 21000","Both signed T1032"],"sources":[{"label":"CRA Form T1032","url":"https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t1032/t1032-25e.txt","read":"2026-12-19"}],"origin":""},{"id":4,"title":"Spouse or partner amount","line":"Line 30300 and Schedule 5","question":"Can we confirm the net income on your partner’s return before claiming the spouse or partner amount?","note":"For partners living together all year, assume the full basic personal amount of {base} and no caregiver supplement. Subtract the partner’s net income, with a minimum result of zero.","op":"spouse","fields":["Line 30300","Partner’s net income, line 23600"],"sources":[{"label":"CRA Schedule 5, page 2","url":"https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s5/5000-s5-25e.pdf","read":"2026-12-19"},{"label":"CRA Ontario return, page 5","url":"https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-r/5006-r-25e.pdf","read":"2026-12-19"}],"origin":"","base":16129},{"id":5,"title":"Medical expenses","line":"Line 33099","question":"Which receipts fall outside the selected period or were already claimed?","note":"Use eligible payments in one 12-month period ending in 2025. Exclude amounts anyone claimed for 2024. These cases exclude deaths.","op":"gt","fields":["Line 33099","Unclaimed receipts in the 12-month period"],"sources":[{"label":"CRA guide, line 33099","url":"https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-25e.pdf","read":"2026-12-19"}],"origin":""},{"id":6,"title":"Unused tuition","line":"Federal Schedule 11, line 9","question":"Can we see your latest 2024 assessment or reassessment for unused tuition?","note":"Compare the unused federal amount carried forward, separately from this year’s tuition.","op":"neq","fields":["Schedule 11, line 9","2024 assessed balance"],"sources":[{"label":"CRA Schedule 11","url":"https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s11/5000-s11-25e.pdf","read":"2026-12-19"}],"origin":""},{"id":7,"title":"RRSP deduction","line":"Line 20800 and Schedule 7","question":"Did you transfer income into your RRSP that could explain the difference?","note":"The deduction exceeds the limit on the latest assessment. Schedule 7 accounts for qualifying transfers separately.","op":"gt","fields":["Line 20800","2025 limit on latest notice"],"sources":[{"label":"CRA Schedule 7, Part C","url":"https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s7/5000-s7-25e.pdf","read":"2026-12-19"}],"origin":""},{"id":8,"title":"FHSA deduction","line":"Line 20805 and Schedule 15","question":"Can we check the FHSA receipts and any transfers from your RRSP?","note":"The claim exceeds the maximum deduction on Schedule 15. Participation room alone cannot establish that maximum.","op":"gt","fields":["Line 20805","Schedule 15, line 51"],"sources":[{"label":"CRA Schedule 15, Step 3","url":"https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s15/5000-s15-25e.pdf","read":"2026-12-19"}],"origin":""},{"id":9,"title":"Home Buyers’ Plan","line":"Schedule 7, Part B and line 12900","question":"How much did you designate as a Home Buyers’ Plan repayment?","note":"Compare the required minimum with the designated repayment plus any shortfall already reported on line 12900. Exclude other income on that line.","op":"gt","fields":["HBP minimum due","HBP designation plus shortfall on line 12900"],"sources":[{"label":"CRA Schedule 7, Part B","url":"https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s7/5000-s7-25e.pdf","read":"2026-12-19"}],"origin":""}],"cases":[{"title":"Job change","description":"A second employer sent a late slip. A joint account also earned interest during the year.","values":[[54000,47500],[420,210],[0,false],[0,48000],[0,0],[0,1600],[2400,5300],[0,0],[0,0]]},{"title":"Retirement","description":"Partners who lived together all year split pension income and combined their medical receipts.","values":[[0,0],[640,640],[4800,false],[12000,8300],[4100,3500],[0,0],[0,0],[0,0],[0,0]]},{"title":"Home savings","description":"A homeowner made retirement contributions and has a repayment due under the Home Buyers’ Plan.","values":[[82000,82000],[180,180],[0,false],[0,0],[0,0],[0,0],[7600,6100],[5200,4000],[1200,800]]},{"title":"Reconciled","description":"The return agrees with the documents supplied. Try changing an amount to see which question opens.","values":[[63000,63000],[250,250],[0,false],[0,0],[1850,1850],[1100,1100],[4500,4500],[3200,3200],[0,0]]}]}</script>
+<script id="t1-engine">/* The same deterministic comparisons run in the browser and in the build. */
+(function (root) {
+  'use strict';
+
+  function evaluate(flags, values) {
+    return flags.reduce(function (fired, flag, index) {
+      var pair = values[index];
+      if (!flag.op || !Array.isArray(pair) || !Number.isFinite(pair[0]) || pair[0] < 0) return fired;
+      var match = false;
+      if (flag.op === 'missing') {
+        match = typeof pair[1] === 'boolean' && pair[0] > 0 && !pair[1];
+      } else if (Number.isFinite(pair[1]) && pair[1] >= 0) {
+        if (flag.op === 'spouse') match = pair[0] > Math.max(0, flag.base - pair[1]);
+        if (flag.op === 'gt') match = pair[0] > pair[1];
+        if (flag.op === 'neq') match = pair[0] !== pair[1];
+      }
+      if (match) fired.push(flag.id);
+      return fired;
+    }, []);
+  }
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = evaluate;
+  if (!root.document) return;
+  var document = root.document;
+  var dataNode = document.getElementById('t1-data');
+  var review = document.getElementById('t1-review');
+  if (!dataNode || !review) return;
+  var data = JSON.parse(dataNode.textContent);
+  var flags = data.flags.filter(function (flag) { return !!flag.op; });
+  var cases = data.cases;
+  var selected = 0;
+  var controls = Array.from(review.querySelectorAll('[data-case-index]'));
+  var description = document.getElementById('t1-case-description');
+  var status = document.getElementById('t1-status');
+  var clear = document.getElementById('t1-clear');
+  var editors = Array.from(review.querySelectorAll('[data-editor-id]'));
+  var articles = Array.from(review.querySelectorAll('[data-flag-id]'));
+  var reset = document.getElementById('t1-reset');
+  var money = new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 });
+
+  function fields(editor) {
+    return [editor.querySelector('[data-field="0"]'), editor.querySelector('[data-field="1"]')];
+  }
+  function readValues() {
+    return flags.map(function (flag) {
+      var editor = editors.find(function (item) { return item.dataset.editorId === String(flag.id); });
+      var inputs = fields(editor);
+      return inputs.map(function (input) {
+        if (input.type === 'checkbox') return input.checked;
+        return input.validity.valid && Number.isSafeInteger(input.valueAsNumber) ? input.valueAsNumber : null;
+      });
+    });
+  }
+  function format(value) {
+    if (typeof value === 'boolean') return value ? 'Yes' : 'No';
+    return Number.isFinite(value) ? money.format(value) : 'Incomplete';
+  }
+  function update() {
+    var values = readValues();
+    var fired = evaluate(flags, values);
+    var incomplete = values.some(function (pair) { return pair.some(function (value) { return value === null || (typeof value === 'number' && !Number.isFinite(value)); }); });
+    articles.forEach(function (article) {
+      var index = flags.findIndex(function (flag) { return String(flag.id) === article.dataset.flagId; });
+      if (index < 0) return;
+      var active = fired.indexOf(flags[index].id) !== -1;
+      article.hidden = !active;
+      var comparison = article.querySelector('[data-comparison]');
+      comparison.querySelectorAll('b').forEach(function (amount, i) {
+        amount.textContent = format(values[index][i]);
+      });
+    });
+    editors.forEach(function (editor, i) {
+      var flag = flags.find(function (item) { return String(item.id) === editor.dataset.editorId; });
+      if (!flag) return;
+      var active = fired.indexOf(flag.id) !== -1;
+      editor.classList.toggle('is-flagged', active);
+      var state = editor.querySelector('[data-editor-state]');
+      state.textContent = values[i].includes(null) ? 'Incomplete' : active ? 'Review' : '';
+    });
+    status.textContent = incomplete ? 'Complete the inputs to review this return' : fired.length + (fired.length === 1 ? ' question' : ' questions');
+    clear.hidden = incomplete || fired.length > 0;
+  }
+  function loadCase(index) {
+    if (!cases[index]) return;
+    selected = index;
+    controls.forEach(function (button) { button.setAttribute('aria-pressed', String(Number(button.dataset.caseIndex) === index)); });
+    description.textContent = cases[index].description;
+    flags.forEach(function (flag, flagIndex) {
+      var editor = editors.find(function (item) { return item.dataset.editorId === String(flag.id); });
+      fields(editor).forEach(function (input, fieldIndex) {
+        var value = cases[index].values[flagIndex][fieldIndex];
+        input.disabled = false;
+        if (input.type === 'checkbox') input.checked = value;
+        else input.value = value;
+      });
+    });
+    update();
+  }
+  controls.forEach(function (button) {
+    button.addEventListener('click', function () { loadCase(Number(button.dataset.caseIndex)); });
+  });
+  reset.addEventListener('click', function () { loadCase(selected); });
+  editors.forEach(function (editor) {
+    editor.addEventListener('input', update);
+    editor.addEventListener('change', update);
+  });
+  articles.forEach(function (article) {
+    var link = article.querySelector('a[href^="#t1-edit-"]');
+    if (link) link.addEventListener('click', function (event) {
+      var target = document.getElementById(link.getAttribute('href').slice(1));
+      if (target) {
+        event.preventDefault();
+        target.open = true;
+        target.scrollIntoView({block: 'center', behavior: 'instant'});
+        var input = target.querySelector('input');
+        if (input) input.focus();
+      }
+    });
+  });
+  loadCase(selected);
+}(typeof window === 'undefined' ? globalThis : window));
+</script>
+<!--/__review-->
+<!--__hire-->
+<style>
+#__rb-hire{
+  display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;
+  padding:1.25rem clamp(1rem,4vw,2rem);margin:1.5rem auto 0;
+  border-block:1px solid #ddd9cf;background:#faf9f6;color:#16150f;
+  font:500 15px/1.5 InterVar,system-ui,sans-serif;letter-spacing:normal;
+  text-align:left;text-transform:none;white-space:normal;overflow-wrap:anywhere
+}
+#__rb-hire > div{max-width:70ch;margin:auto}
+#__rb-hire .hire-links{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-block:.65rem}
+#__rb-hire a{color:#14509b;font:inherit;text-decoration:underline;text-underline-offset:.2em}
+#__rb-hire a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#__rb-hire .hire-source{font-size:13px;font-weight:400}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #__rb-hire{background:#0d0e11;color:#f3f3f0;border-color:#26282d}
+  :root:not([data-theme="light"]) #__rb-hire a{color:#8fb6ee}
+}
+:root[data-theme="dark"] #__rb-hire{background:#0d0e11;color:#f3f3f0;border-color:#26282d}
+:root[data-theme="dark"] #__rb-hire a{color:#8fb6ee}
+</style>
+<nav id="__rb-hire" aria-label="Contact Alex Rajcoomar">
+  <div>Alex Rajcoomar, Bachelor of Accounting and Financial Management (Honours, Co-op), Analytics stream. Available for co-op January to April 2027.
+    <div class="hire-links"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email</a></div>
+    <div class="hire-source" id="__rb-from"><b>Built from</b> fictional Ontario returns and dated Canada Revenue Agency sources in content/t1-review.json. The same comparisons run in the browser and in the build.</div>
+  </div>
+</nav><!--/__hire-->
+<!--__rbp-->
+<!-- The pill styles itself: this block used to live only with the top bar,
+     so the seven tool pages, which carry the pill alone, rendered it as an
+     unstyled link at the very end of the document. Whatever carries the
+     pill now carries its style. -->
+<style id="__rbp-style">
+#__rb-pill{
+  position:fixed;left:14px;bottom:14px;z-index:2147483000;
+  display:inline-flex;align-items:center;gap:.45rem;padding:.58rem .9rem;
+  background:rgba(22,21,15,.93);color:#faf9f6;text-decoration:none;border-radius:99px;
+  font:600 12.5px/1 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  border:1px solid rgba(255,255,255,.16);box-shadow:0 6px 22px rgba(0,0,0,.28);
+  opacity:0;transform:translateY(6px);pointer-events:none;
+  transition:opacity .2s ease,transform .2s ease;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+#__rb-pill.__on{opacity:1;transform:none;pointer-events:auto}
+#__rb-pill:hover{background:#16150f;color:#fff}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
+  :root:not([data-theme="light"]) #__rb-pill:hover{background:#fff;color:#000}
+}
+:root[data-theme="dark"] #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
+:root[data-theme="dark"] #__rb-pill:hover{background:#fff;color:#000}
+@media (prefers-reduced-motion:reduce){#__rb-pill{transition:none}}
+@media print{#__rb-pill{display:none !important}}
+#__rb-pill.__rb-pair{
+  max-width:calc(100% - 28px);padding:0;border:0;background:none;
+  box-shadow:none;border-radius:0;backdrop-filter:none;gap:6px;
+}
+/* The single pill's dark-face and hover fills outrank the rule above, and
+   showed as a light block in the gap between the two links. The pair is a
+   container, not a surface: only its links are painted. */
+:root #__rb-pill.__rb-pair,:root #__rb-pill.__rb-pair:hover{
+  background:none;border-color:transparent;box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none
+}
+#__rb-pill.__rb-pair a{
+  display:block;min-width:0;box-sizing:border-box;padding:10px 8px;
+  font:inherit;line-height:1.25;text-align:center;overflow-wrap:anywhere;
+  background:#16150f;color:#faf9f6;border:1px solid #8a847c;border-radius:0;text-decoration:none
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
+}
+:root[data-theme="dark"] #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
+#__rb-pill.__rb-pair a:hover{ text-decoration:underline }
+#__rb-pill.__rb-pair a:focus-visible,#__rb a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
+/* A tool keeps its original provenance line in the end card. */
+#__rb-from{margin:0;font:400 13px/1.45 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#66635a;max-width:70ch}
+#__rb-from b{font-weight:600;color:#55524a}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #__rb-from{color:#8f929a}
+  :root:not([data-theme="light"]) #__rb-from b{color:#b9bbc1}
+}
+:root[data-theme="dark"] #__rb-from{color:#8f929a}
+:root[data-theme="dark"] #__rb-from b{color:#b9bbc1}
+</style>
+<!-- With scripts off nothing ever adds the __on class, and the only way
+     back from a tool page vanished. The pill needs its script for the
+     scroll threshold, not for existing. -->
+<noscript><style>#__rb-pill{opacity:1 !important;transform:none !important;pointer-events:auto !important}</style></noscript>
+<div id="__rb-pill" class="__rb-pair">
+<a href="research.html">&#8592; Research</a><a href="resume.html">Alex Rajcoomar · Resume</a>
+</div>
+<script>
+(function(){
+  var p=document.getElementById('__rb-pill'); if(!p) return;
+  /* On a page with the top bar the pill waits until the bar has scrolled
+     out of reach. On a page without one (the tools carry no bar, because a
+     bar inside a full-screen application sits in the wrong place) the pill
+     is the only way back, so it is there from the first paint: a tool
+     screen shorter than the threshold used to strand the reader entirely. */
+  var TH=document.getElementById('__rb')?160:-1;
+  var t=false;
+  function run(){ t=false;
+    p.classList.toggle('__on',(window.scrollY||document.documentElement.scrollTop)>TH); }
+  function q(){ if(!t){ t=true; requestAnimationFrame(run); } }
+  addEventListener('scroll',q,{passive:true}); run();
+})();
+/* the trail, for the pages that carry only the pill (the tools) */
+(function(){
+  if(window.__trailed) return; window.__trailed=1;
+  if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){
+    addEventListener('load',function(){setTimeout(function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});},6000);});
+  }
+  try{
+    var k='atlas.trail';
+    var u=location.pathname.split('/').pop()||'index.html';
+    var t2=JSON.parse(localStorage.getItem(k)||'{}');
+    function put(key){
+      if(t2[key]||Object.keys(t2).length<500){
+        t2[key]=(t2[key]||0)+1;
+        try{localStorage.setItem(k,JSON.stringify(t2));}catch(e){}
+      }
+    }
+    put(u+location.hash);
+    addEventListener('hashchange',function(){ put(u+location.hash); });
+  }catch(e){}
+})();
+</script>
+<!--/__rbp-->
+</body>
+</html>
