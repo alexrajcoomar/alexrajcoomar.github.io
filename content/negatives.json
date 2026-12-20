@@ -131,7 +131,7 @@
     ],
     "caught": true,
     "line": "check 41: canadian-dcf-cca.html: the lineage omits a required visible, measured mark style",
-    "seconds": 73.0
+    "seconds": 73
    },
    {
     "id": "40-dossier-invented-citation",
@@ -167,7 +167,7 @@
     ],
     "caught": true,
     "line": "check 40: afm241-cheat-sheet.html: afm241-cheat-sheet exceeds the dossier's flat, recorded field budget",
-    "seconds": 74.0
+    "seconds": 74
    },
    {
     "id": "40-dossier-faded-ink",
@@ -491,7 +491,7 @@
     ],
     "caught": true,
     "line": "check 19: 404.html: a heading skips from h2 to h4",
-    "seconds": 80.0
+    "seconds": 80
    },
    {
     "id": "20-skip-link-gone",
@@ -611,7 +611,7 @@
     ],
     "caught": true,
     "line": "check 25: 404.html: spells color the American way",
-    "seconds": 77.0
+    "seconds": 77
    },
    {
     "id": "26-number-without-record",
@@ -659,7 +659,7 @@
     ],
     "caught": true,
     "line": "check 28: atlas.html: a mark of five-shall-paragraphs lies 0.32 rad from its centre, outside its disc of 0.30",
-    "seconds": 74.0
+    "seconds": 74
    },
    {
     "id": "28-discs-left-overlapping",
@@ -684,7 +684,7 @@
     ],
     "caught": true,
     "line": "check 28: atlas.html: the discs of afm241-cheat-sheet and business-law-primer overlap",
-    "seconds": 76.0
+    "seconds": 76
    },
    {
     "id": "29-stale-drawn-as-held",
@@ -746,7 +746,7 @@
     ],
     "caught": true,
     "line": "check 32: atlas.html: the author's card reads '2B, Accounting and Financial Management, Analytics stream · co-op term January to April 2027 · 7 featured pieces: 55,925 words, 48 figures, 66 tables'; the build's own arithmetic says '2B, Acco",
-    "seconds": 75.0
+    "seconds": 75
    },
    {
     "id": "33-asset-missing",
@@ -819,7 +819,7 @@
     ],
     "caught": true,
     "line": "check 33: sw.js: the worker the build writes does not name admin.html among the files it never stores",
-    "seconds": 78.0
+    "seconds": 78
    },
    {
     "id": "33-truncated",
@@ -891,7 +891,7 @@
     ],
     "caught": true,
     "line": "check 35: colophon.html: the gl-evidence drawn is not the geometry content/marks holds",
-    "seconds": 75.0
+    "seconds": 75
    },
    {
     "id": "35-glyph-drawn-too-small",
@@ -1012,7 +1012,7 @@
     ],
     "caught": true,
     "line": "check 36: site.css: --lamp-warm must be the whole background of its existing measured box",
-    "seconds": 82.0
+    "seconds": 82
    },
    {
     "id": "36-lamp-override-outside-the-palette",
@@ -1036,7 +1036,7 @@
     ],
     "caught": true,
     "line": "check 36: site.css: --lamp-warm at line 85: unsupported lamp syntax; use only numeric rgba(...) percentage stops",
-    "seconds": 79.0
+    "seconds": 79
    },
    {
     "id": "36-lamp-rendered-twice",
@@ -1048,7 +1048,7 @@
     ],
     "caught": true,
     "line": "check 36: site.css: --lamp-warm must be the whole background of its existing measured box",
-    "seconds": 77.0
+    "seconds": 77
    },
    {
     "id": "36-dark-palettes-disagree",
@@ -1084,7 +1084,7 @@
     ],
     "caught": true,
     "line": "check 38: content/cases.json: predictive-history names #the-finding-nobody-wrote for finding, and predictive-history.html carries no heading with that id",
-    "seconds": 81.0
+    "seconds": 81
    },
    {
     "id": "38-heading-quoted-loosely",
@@ -1192,7 +1192,7 @@
     ],
     "caught": true,
     "line": "check 38: selected.html: the brittle-network card does not open at #systems-modelling-and-network-vulnerability-test, which the review map routes it to",
-    "seconds": 89.0
+    "seconds": 89
    },
    {
     "id": "38-resume-proof-figure-its-own-entry-does-not-carry",
@@ -1218,7 +1218,7 @@
     ],
     "caught": true,
     "line": "check 13: index.html: fpa.practice[0] quotes ['$576M'] absent from Pet Valu Strategic Growth Case in content/resume.json",
-    "seconds": 88.0
+    "seconds": 88
    },
    {
     "id": "13-lens-proof-team",
@@ -1422,7 +1422,7 @@
     ],
     "caught": true,
     "line": "check 44: selected.html: the all brief does not carry the resume's proof callout as content/resume.json declares it",
-    "seconds": 81.0
+    "seconds": 81
    },
    {
     "id": "44-hire-brief-writes-to-another-address",
@@ -1678,7 +1678,7 @@
     ],
     "caught": true,
     "line": "check 47: would-you-sign.html: sign_case: a T5 slip falls on line 13000, which the case reads from T4A box 028",
-    "seconds": 83.0
+    "seconds": 83
    },
    {
     "id": "47-lens-evidence-unlisted",
@@ -2109,7 +2109,7 @@
     ],
     "caught": true,
     "line": "check 49: would-you-pass.html: the page differs from what content/journal-case.json computes; run python3 build/journal_case.py",
-    "seconds": 83.0
+    "seconds": 83
    },
    {
     "id": "49-journal-case-sample-misses",
@@ -2163,7 +2163,7 @@
     ],
     "caught": true,
     "line": "check 55: crucible-run-0.html: Claims disagree with evidence tiers",
-    "seconds": 77.0
+    "seconds": 77
    },
    {
     "id": "52-profile-mark-removed",
@@ -2223,7 +2223,7 @@
     ],
     "caught": true,
     "line": "check 52: about.html: the northern view links label 4, which is not the Atlas label that looks north",
-    "seconds": 79.0
+    "seconds": 79
    },
    {
     "id": "52-beacon-swapped",
@@ -2434,7 +2434,7 @@
     ],
     "caught": true,
     "line": "check 65: disappearing-exception.html: the file it offers, disappearing-exception.csv, is not the one the seed generates; run python3 build/exception_case.py",
-    "seconds": 74.0
+    "seconds": 74
    },
    {
     "id": "65-exception-product-removed",
@@ -2456,8 +2456,8 @@
   "meta": {
    "tool": "build/audit.js --falsify",
    "date": "2026-12-20",
-   "commit": "53bfdf6",
-   "code": "ba3c84e01176"
+   "commit": "9361379",
+   "code": "c9578dc72705"
   },
   "cases": [
    {
@@ -2548,7 +2548,7 @@
        "aimed": 7,
        "faced": 7,
        "framesSettle": 2058,
-       "framesAfter": 2940,
+       "framesAfter": 2952,
        "framesAtTop": 780
       },
       "phone": {
@@ -2752,7 +2752,7 @@
       "overlap": 0,
       "outside": 0,
       "wider": 0,
-      "framesAfter": 2401
+      "framesAfter": 2400
      }
     }
    },
@@ -2798,7 +2798,7 @@
      "inspect": {
       "layers": 2,
       "rest": 0,
-      "hover": 0.666721,
+      "hover": 0.666633,
       "focus": 1,
       "ms": 900,
       "moved": 0,

@@ -2,15 +2,10 @@
  "note": "Written by build/audit.js: what a headless browser measured on each page, with the fingerprint of the inputs it measured. The register on the controls page prints these results; a page whose inputs moved since is not yet measured for that build. meta.runs is appended by build/claims.py --record-run on every publish.",
  "meta": {
   "tool": "build/audit.js",
-  "browser": "Chromium 156.0.8078.79",
+  "browser": "Chromium 161.0.8219.4",
   "date": "2026-12-20",
-  "commit": "53bfdf6",
+  "commit": "9361379",
   "runs": [
-   {
-    "commit": "a89052e",
-    "date": "2026-09-13",
-    "audit": "ran"
-   },
    {
     "commit": "5684e91",
     "date": "2026-09-13",
@@ -205,6 +200,11 @@
     "commit": "53bfdf6",
     "date": "2026-12-20",
     "audit": "ran"
+   },
+   {
+    "commit": "9361379",
+    "date": "2026-12-20",
+    "audit": "ran"
    }
   ]
  },
@@ -259,7 +259,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "7273eae185f5",
+   "inputs": "54aee51ef324",
    "measured": "2026-12-20"
   },
   "about.html": {
@@ -335,7 +335,7 @@
      "matched": true
     }
    },
-   "inputs": "b3276e62c4d2",
+   "inputs": "d6e519c511c9",
    "measured": "2026-12-20"
   },
   "admin.html": {
@@ -1015,7 +1015,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "3bbc12602ccf",
+   "inputs": "76a15ced2591",
    "measured": "2026-12-20"
   },
   "brittle-network.html": {
@@ -1077,6 +1077,26 @@
    },
    "inputs": "7018b8384f8d",
    "measured": "2026-12-20"
+  },
+  "chip-ledger.html": {
+   "ext": {
+    "requests": 3,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 1555,
+    "b": 1555
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "d4508e138768",
+   "measured": "2026-12-19"
   },
   "colophon.html": {
    "ext": {
@@ -1151,7 +1171,7 @@
      "matched": true
     }
    },
-   "inputs": "44c8a299627b",
+   "inputs": "abb34629f597",
    "measured": "2026-12-20"
   },
   "controls.html": {
@@ -1164,8 +1184,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 12612,
-    "b": 12567
+    "a": 12705,
+    "b": 12660
    },
    "print": {
     "stickyLeft": 0,
@@ -1204,7 +1224,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "c3a23822ea88",
+   "inputs": "db7056aea6e7",
    "measured": "2026-12-20"
   },
   "coursework.html": {
@@ -1257,7 +1277,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "23f4f3c27260",
+   "inputs": "e399c23a44b0",
    "measured": "2026-12-20"
   },
   "crucible-cockpit.html": {
@@ -1418,6 +1438,26 @@
     "overflow": false
    },
    "inputs": "f64e465146f9",
+   "measured": "2026-12-19"
+  },
+  "disappearing-exception.html": {
+   "ext": {
+    "requests": 3,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 742,
+    "b": 742
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "63ee73a739eb",
    "measured": "2026-12-19"
   },
   "dollarama-desk.html": {
@@ -1717,8 +1757,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 3227,
-    "b": 3182
+    "a": 3593,
+    "b": 3548
    },
    "print": {
     "stickyLeft": 0,
@@ -1854,7 +1894,7 @@
      "matched": true
     }
    },
-   "inputs": "61122fb4eabf",
+   "inputs": "216f3b364dfb",
    "measured": "2026-12-20"
   },
   "kennedy-dossier.html": {
@@ -1927,8 +1967,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 3707,
-    "b": 3662
+    "a": 3678,
+    "b": 3633
    },
    "print": {
     "stickyLeft": 0,
@@ -1967,7 +2007,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "3bf4a3473fdc",
+   "inputs": "3a489cfe42f3",
    "measured": "2026-12-20"
   },
   "monroe-case-file.html": {
@@ -2049,6 +2089,26 @@
    },
    "inputs": "7dbe6c19285a",
    "measured": "2026-12-18"
+  },
+  "potter-ledger.html": {
+   "ext": {
+    "requests": 3,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 2469,
+    "b": 2469
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "7d4e6143f508",
+   "measured": "2026-12-19"
   },
   "practice-arena.html": {
    "ext": {
@@ -2140,8 +2200,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 2943,
-    "b": 2898
+    "a": 2914,
+    "b": 2869
    },
    "print": {
     "stickyLeft": 0,
@@ -2205,7 +2265,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "80d0757ee68d",
+   "inputs": "d4ce41fea13d",
    "measured": "2026-12-20"
   },
   "resume.html": {
@@ -2281,7 +2341,7 @@
      "matched": true
     }
    },
-   "inputs": "604a03cb7a70",
+   "inputs": "b5cdaa893140",
    "measured": "2026-12-20"
   },
   "revenue-recognition.html": {
@@ -2314,8 +2374,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 3526,
-    "b": 3481
+    "a": 3543,
+    "b": 3498
    },
    "print": {
     "stickyLeft": 0,
@@ -2354,7 +2414,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "58c7bb65091d",
+   "inputs": "fc4cae64f62e",
    "measured": "2026-12-20"
   },
   "skill-forge.html": {
@@ -2527,7 +2587,7 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "4dd7c83d6ac7",
+   "inputs": "b37df1a90dc7",
    "measured": "2026-12-20"
   },
   "transformers-study-guide.html": {
@@ -2648,66 +2708,6 @@
     "overflow": false
    },
    "inputs": "64ddb02067aa",
-   "measured": "2026-12-19"
-  },
-  "chip-ledger.html": {
-   "ext": {
-    "requests": 3,
-    "external": 0
-   },
-   "idle": {
-    "frames": 0
-   },
-   "errors": 0,
-   "chrome": {
-    "a": 1555,
-    "b": 1555
-   },
-   "fit": {
-    "scrollWidth": 320,
-    "overflow": false
-   },
-   "inputs": "d4508e138768",
-   "measured": "2026-12-19"
-  },
-  "disappearing-exception.html": {
-   "ext": {
-    "requests": 3,
-    "external": 0
-   },
-   "idle": {
-    "frames": 0
-   },
-   "errors": 0,
-   "chrome": {
-    "a": 742,
-    "b": 742
-   },
-   "fit": {
-    "scrollWidth": 320,
-    "overflow": false
-   },
-   "inputs": "63ee73a739eb",
-   "measured": "2026-12-19"
-  },
-  "potter-ledger.html": {
-   "ext": {
-    "requests": 3,
-    "external": 0
-   },
-   "idle": {
-    "frames": 0
-   },
-   "errors": 0,
-   "chrome": {
-    "a": 2469,
-    "b": 2469
-   },
-   "fit": {
-    "scrollWidth": 320,
-    "overflow": false
-   },
-   "inputs": "7d4e6143f508",
    "measured": "2026-12-19"
   }
  },
