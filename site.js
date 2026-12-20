@@ -1483,6 +1483,18 @@
       consulting: "crucible-cockpit.html"
     };
     var wrap = host.closest(".descent-globe");
+    /* One spelling of a position angle everywhere it is printed: rounded to
+       the tenth first, so 9.96 reads 010.0 and 359.97 reads 000.0, then
+       padded to three integer digits. A document at the centre of the disc
+       has no bearing, and says so. */
+    function fmtPA(deg) {
+      if (deg == null || !isFinite(deg)) return "centred";
+      var t = Math.round(deg * 10) / 10;
+      if (t >= 360) t -= 360;
+      var s = t.toFixed(1);
+      while (s.length < 5) s = "0" + s;
+      return s + "\u00b0";
+    }
     function isExpanded() {
       return !!(wrap && wrap.classList.contains("sphere-expanded"));
     }
@@ -1505,14 +1517,24 @@
         for (var ai = 0; ai < as.length; ai++) {
           var dI = docAt[as[ai].getAttribute("href")];
           if (dI === undefined) { as[ai].hidden = true; continue; }
-          var lbl = as[ai].getAttribute("aria-label") || "";
-          var ci2 = lbl.indexOf(": ");
-          if (ci2 >= 0) {
-            var rawT = lbl.slice(ci2 + 2).trim();
-            if (rawT.length > 22) rawT = rawT.slice(0, 21).replace(/\s+\S*$/, "") + "\u2026";
-            as[ai].setAttribute("data-doc-title", rawT);
+          /* the label names the whole title, wrapped rather than cut, with
+             the document's length and its bearing beneath; the number the
+             page was written with stays first */
+          var a0 = as[ai];
+          if (!a0.querySelector(".bcn-t")) {
+            var lbl = a0.getAttribute("aria-label") || "", ci2 = lbl.indexOf(": ");
+            var num = a0.textContent;
+            a0.textContent = "";
+            var sn = document.createElement("span"); sn.className = "bcn-n"; sn.textContent = num;
+            var sb = document.createElement("span"); sb.className = "bcn-b";
+            var st = document.createElement("span"); st.className = "bcn-t";
+            st.textContent = ci2 >= 0 ? lbl.slice(ci2 + 2).trim() : docs[dI].t;
+            var sq = document.createElement("span"); sq.className = "bcn-q";
+            sb.appendChild(st); sb.appendChild(sq);
+            a0.appendChild(sn); a0.appendChild(sb);
           }
-          bcn.push({ el: as[ai], doc: dI, w: 0, h: 0, far: null });
+          bcn.push({ el: a0, doc: dI, w: 0, h: 0, far: null, q: a0.querySelector(".bcn-q"),
+                     words: docs[dI].w ? docs[dI].w.toLocaleString("en-CA") + " words \u00b7 " : "", slot: null });
         }
       }
       bcnLayer.hidden = !bcn.length;
@@ -1576,7 +1598,7 @@
       return parseInt(h.slice(0, 2), 16) < 128;
     }
     colours();
-    new MutationObserver(function () { colours(); _cc = {}; paint(); })
+    new MutationObserver(function () { colours(); _cc = {}; corTo = null; corFrom = null; corT0 = 0; paint(); })
       .observe(document.documentElement,
         { attributes: true, attributeFilter: ["data-theme"] });
 
@@ -1665,20 +1687,26 @@
           var lo = Math.max(1, Math.ceil(vmin)), hi = Math.min(17, Math.floor(vmax));
           for (var level = lo; level <= hi; level++) {
             var arr = segs[level];
-            var found = 0;
+            var cross = [];
             for (var k = 0; k < 4; k++) {
               var ia = cIdx[k], ib = cIdx[(k + 1) & 3];
               var va = vals[ia], vb = vals[ib];
               if ((va < level) === (vb < level)) continue;
               var f = (level - va) / (vb - va);
-              arr.push(
-                px[ia] + f * (px[ib] - px[ia]),
-                py[ia] + f * (py[ib] - py[ia]),
-                pz[ia] + f * (pz[ib] - pz[ia])
-              );
-              found++;
+              cross.push([px[ia] + f * (px[ib] - px[ia]),
+                          py[ia] + f * (py[ib] - py[ia]),
+                          pz[ia] + f * (pz[ib] - pz[ia])]);
             }
-            if (found & 1) arr.length -= 3;
+            if (cross.length === 4) {
+              /* a saddle: the corners alternate about the level, and the
+                 cell's centre value decides which pairs join. Above it, the
+                 high corners 0 and 2 connect through the centre and the
+                 crossings pair around corners 1 and 3; below, around 0 and 2. */
+              var hi0 = v0 >= level, centre = (v0 + v1 + v2 + v3) / 4 >= level;
+              if (hi0 === centre) cross = [cross[0], cross[1], cross[2], cross[3]];
+              else cross = [cross[3], cross[0], cross[1], cross[2]];
+            } else if (cross.length !== 2) continue;
+            for (var cq = 0; cq < cross.length; cq++) arr.push(cross[cq][0], cross[cq][1], cross[cq][2]);
           }
         }
       }
@@ -1822,27 +1850,33 @@
       dark:  { independent: ["#6d5ce0", "#6b7aa6"], course: ["#2e6fe0", "#4a68a8"], personal: ["#b98a4c", "#6b7aa6"], author: ["#f3f3f0", "#6b7aa6"] },
       light: { independent: ["#c9b27a", "#b8a374"], course: ["#e6dcbc", "#cfc39c"], personal: ["#c9bfa6", "#b3a88c"], author: ["#8a847c", "#8a847c"], none: ["#ddd9cf", "#bfb9aa"] }
     };
-    var corOrigin = "none", corFrom = null, corTo = null;
+    var corOrigin = "none", corFrom = null, corTo = null, COR_MS = 240;
     function hexRgb(h) { h = h.replace("#", ""); if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2]; var n = parseInt(h, 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
     function rgbaArr(c, a) { return "rgba(" + Math.round(c[0]) + "," + Math.round(c[1]) + "," + Math.round(c[2]) + "," + a.toFixed(3) + ")"; }
     function coronaPair(origin) {
-      /* at rest on paper the light is the paper's own rule tones; on the
-         dark ground it is the accent, as the sphere has always been lit */
+      /* at rest the plate keeps its own glass light: ice on the dark ground,
+         sea glass on paper */
       var tab = CORONA[DK ? "dark" : "light"][origin];
-      return tab ? [hexRgb(tab[0]), hexRgb(tab[1])] : [hexRgb(C.i), hexRgb(C.e)];
+      if (!tab || origin === "none") tab = DK ? ["#60cdf6", "#4db6e1"] : ["#52929f", "#5495ab"];
+      return [hexRgb(tab[0]), hexRgb(tab[1])];
     }
+    /* A change of origin crossfades over COR_MS and then stops asking for
+       frames: the tween is finite, so the idle count stays at zero. */
     function setCorona(origin) {
       if (origin === corOrigin) return;
+      var from = coronaNow();
       corOrigin = origin;
-      corFrom = null; corTo = coronaPair(origin);
-      corT0 = 0;
+      corTo = coronaPair(origin);
+      if (reduced) { corFrom = null; corT0 = 0; }
+      else { corFrom = from; corT0 = performance.now(); }
       host.setAttribute("data-corona", origin);
     }
     function coronaNow() {
       var to = corTo || coronaPair(corOrigin);
       if (!corT0 || !corFrom) return to;
-      var p = damped((performance.now() - corT0) / 1000, SPRING_W);
-      if (p >= 0.999) { corT0 = 0; return to; }
+      var lin = (performance.now() - corT0) / COR_MS;
+      if (lin >= 1) { corT0 = 0; corFrom = null; return to; }
+      var p = lin * lin * (3 - 2 * lin);
       return [[corFrom[0][0] + (to[0][0] - corFrom[0][0]) * p, corFrom[0][1] + (to[0][1] - corFrom[0][1]) * p, corFrom[0][2] + (to[0][2] - corFrom[0][2]) * p],
               [corFrom[1][0] + (to[1][0] - corFrom[1][0]) * p, corFrom[1][1] + (to[1][1] - corFrom[1][1]) * p, corFrom[1][2] + (to[1][2] - corFrom[1][2]) * p]];
     }
@@ -1935,15 +1969,21 @@
       ctx.restore();
     }
     var hover = -1;
-    function drawEngravedScale(isDark, small) {
-      var Rs = R * 1.112, Ro = R * 1.132, Ri = R * 1.036;
-      var brass = isDark ? "#ecc07c" : "#8a5410";
+    /* The bezel's geometry and metal, shared by the scale, the vernier, the
+       position-angle index and the beacons that must stay clear of it. */
+    var RS_K = 1.112, RO_K = 1.132, RN_OFF = 10.5;
+    function bezelBrass(isDark) { return isDark ? "#ecc07c" : "#8a5410"; }
+    function drawEngravedScale(isDark, small, pa) {
+      var Rs = R * RS_K, Ro = R * RO_K, Ri = R * 1.036;
+      var brass = bezelBrass(isDark);
+      /* the minor ticks are the faintest ink on the plate; on paper they
+         need more weight to read at all */
       var ice = isDark ? "#94e3fe" : "#14509b";
       var thin = small ? 0.72 : 1;
       var deg = Math.PI / 180;
       ctx.save();
       ctx.translate(cx, cy);
-      /* outer & inner bezel rings (double-ruled observatory vernier) */
+      /* outer ring, the divided circle the ticks hang from, inner ring */
       ctx.strokeStyle = rgba(brass, isDark ? 0.24 : 0.28);
       ctx.lineWidth = 0.55;
       ctx.beginPath(); ctx.arc(0, 0, Ro, 0, Math.PI * 2); ctx.stroke();
@@ -1956,7 +1996,7 @@
       for (var i = 0; i < 360; i++) {
         var card = i % 90 === 0, maj30 = i % 30 === 0, maj10 = i % 10 === 0, maj5 = i % 5 === 0;
         var len = (card ? 15 : maj30 ? 13 : maj10 ? 10 : maj5 ? 6.5 : 3.5) * thin;
-        ctx.strokeStyle = rgba(maj10 ? brass : ice, card ? 0.96 : maj5 ? 0.82 : 0.42);
+        ctx.strokeStyle = rgba(maj10 ? brass : ice, card ? 0.96 : maj5 ? 0.82 : (isDark ? 0.42 : 0.55));
         ctx.lineWidth = card ? 1.25 : maj10 ? 0.95 : 0.55;
         ctx.beginPath();
         ctx.moveTo(0, -Rs + 0.5);
@@ -1990,6 +2030,49 @@
         ctx.rotate(deg);
       }
       ctx.restore();
+      if (!small && pa && pa.deg != null) drawVernier(pa.deg, Rs, Ro, brass, isDark);
+    }
+    /* A direct vernier riding the index: ten divisions spanning nine degrees
+       of the main scale, zero at the position angle. The division that meets
+       a main-scale degree names the tenth, so the angle the page prints to a
+       tenth can be read off the bezel itself. Its ticks rise outward from the
+       divided circle, under the numerals' band. */
+    function drawVernier(paDeg, Rs, Ro, brass, isDark) {
+      var t = Math.round(paDeg * 10) / 10;
+      var tenth = Math.round((t - Math.floor(t)) * 10) % 10;
+      var deg = Math.PI / 180;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.strokeStyle = rgba(brass, isDark ? 0.5 : 0.55);
+      ctx.lineWidth = 0.6;
+      ctx.beginPath();
+      ctx.arc(0, 0, Rs + 5.2, (paDeg - 90) * deg, (paDeg + 9 - 90) * deg);
+      ctx.stroke();
+      for (var v = 0; v <= 10; v++) {
+        var hitTick = v === tenth;
+        var len = v === 0 || v === 10 ? 7.5 : v === 5 ? 6.4 : 5.2;
+        ctx.save();
+        ctx.rotate((paDeg + 0.9 * v) * deg);
+        ctx.strokeStyle = rgba(brass, hitTick ? 1 : (isDark ? 0.72 : 0.78));
+        ctx.lineWidth = hitTick ? 1.5 : 0.7;
+        ctx.beginPath();
+        ctx.moveTo(0, -Rs - 0.4);
+        ctx.lineTo(0, -Rs - (hitTick ? len + 1.5 : len));
+        ctx.stroke();
+        ctx.restore();
+      }
+      /* the index letter, set outside the numerals' band */
+      ctx.save();
+      ctx.rotate(paDeg * deg);
+      ctx.fillStyle = rgba(brass, 0.95);
+      ctx.font = "600 8.5px 'IBMPlexMono', ui-monospace, monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      var rl = Ro + RN_OFF + 11;
+      if (paDeg > 90 && paDeg < 270) { ctx.translate(0, -rl); ctx.rotate(Math.PI); ctx.fillText("PA", 0, 0); }
+      else ctx.fillText("PA", 0, -rl);
+      ctx.restore();
+      ctx.restore();
     }
     function drawGraticuleLines(isDark) {
       var brass = isDark ? "#f2c484" : "#985413";
@@ -2007,15 +2090,17 @@
         ctx.lineWidth = w;
         ctx.stroke();
       }
-      for (var m = 0; m < 12; m++) {
-        var a0 = m * Math.PI / 12, ca = Math.cos(a0), sa = Math.sin(a0);
+      /* a 30-degree graticule, the coordinates the bezel's degrees refer
+         to, kept under the contours */
+      for (var m = 0; m < 6; m++) {
+        var a0 = m * Math.PI / 6, ca = Math.cos(a0), sa = Math.sin(a0);
         curve(function (t) { return [Math.cos(t) * sa, Math.sin(t), Math.cos(t) * ca]; },
-              ice, m % 3 ? 0.45 : 0.75, m % 3 ? 0.16 : 0.28);
+              ice, m % 3 ? 0.5 : 0.75, m % 3 ? (isDark ? 0.17 : 0.2) : (isDark ? 0.26 : 0.3));
       }
-      for (var p = -5; p <= 5; p++) {
-        var lat = p * Math.PI / 12, cl = Math.cos(lat), sl = Math.sin(lat);
+      for (var p = -2; p <= 2; p++) {
+        var lat = p * Math.PI / 6, cl = Math.cos(lat), sl = Math.sin(lat);
         curve(function (t) { return [cl * Math.sin(t), sl, cl * Math.cos(t)]; },
-              p === 0 ? brass : ice, p === 0 ? 0.9 : 0.45, p === 0 ? 0.68 : 0.2);
+              p === 0 ? brass : ice, p === 0 ? 0.9 : 0.5, p === 0 ? 0.68 : (isDark ? 0.2 : 0.24));
       }
     }
     function drawDensityContours(isDark, small) {
@@ -2024,9 +2109,11 @@
       var ice = isDark ? "#94e3fe" : "#116082";
       var step = (dragT || springOn) && small ? 2 : 1;
       var dim = lensLit ? 0.52 : 1;
+      var tags = [];
       for (var k = 1; k < contourLines.length; k += step) {
         var a = contourLines[k];
         if (!a || !a.length) continue;
+        var index = k % 4 === 0, best = null, bestZ = 0.35;
         ctx.beginPath();
         for (var j = 0; j < a.length; j += 6) {
           var p0 = project([a[j], a[j + 1], a[j + 2]]);
@@ -2035,52 +2122,76 @@
           if (p1[2] < -0.05) continue;
           ctx.moveTo(p0[0], p0[1]);
           ctx.lineTo(p1[0], p1[1]);
+          if (index && p0[2] > bestZ && p0[2] < 0.93) { bestZ = p0[2]; best = p0; }
         }
         ctx.strokeStyle = rgba(k > 12 ? brass : ice, dim * (0.22 + 0.018 * k));
-        ctx.lineWidth = k % 4 ? 0.68 : 0.98;
+        ctx.lineWidth = index ? 0.98 : 0.68;
         ctx.stroke();
+        if (best && !small) tags.push([best[0], best[1], k]);
       }
-    }
-    function drawPositionAngleLeader(paDoc, isDark) {
-      if (paDoc < 0 || !docs[paDoc]) return;
-      var d = docs[paDoc];
-      var s = project(nrm(d.p));
-      var dx = s[0] - cx, dy = s[1] - cy;
-      var dist = Math.sqrt(dx * dx + dy * dy);
-      var paRad = dist > 0.5 ? Math.atan2(dx, -dy) : 0;
-      var paDeg = (paRad * 180 / Math.PI + 360) % 360;
-      var Rs = R * 1.114;
-      var ex = cx + Math.sin(paRad) * Rs;
-      var ey = cy - Math.cos(paRad) * Rs;
-      var brass = isDark ? "#f2c484" : "#985413";
-      var far = s[2] < 0;
+      /* the index contours carry their level, so the field states what it
+         measures; the plate specification names the kernel */
+      if (!tags.length || dragT) return;
       ctx.save();
-      ctx.strokeStyle = rgba(brass, far ? 0.6 : 0.92);
+      ctx.font = "500 8px 'IBMPlexMono', ui-monospace, monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = isDark ? "rgba(8,24,36,0.9)" : "rgba(244,242,235,0.92)";
+      ctx.fillStyle = rgba(isDark ? ice : "#0f4f6b", dim * (isDark ? 0.9 : 0.95));
+      for (var ti = 0; ti < tags.length; ti++) {
+        ctx.strokeText(String(tags[ti][2]), tags[ti][0], tags[ti][1]);
+        ctx.fillText(String(tags[ti][2]), tags[ti][0], tags[ti][1]);
+      }
+      ctx.restore();
+    }
+    /* The position angle of one document, measured once per paint: the
+       bearing, clockwise from the top of the plate, from the sphere's centre
+       to its mark. A mark within half a pixel of the centre has no bearing. */
+    function paOf(di) {
+      if (di < 0 || !docs[di]) return null;
+      var s = project(nrm(docs[di].p));
+      var dx = s[0] - cx, dy = s[1] - cy;
+      var centred = Math.sqrt(dx * dx + dy * dy) <= 0.5;
+      var rad = centred ? 0 : Math.atan2(dx, -dy);
+      return { doc: di, s: s, rad: rad, deg: centred ? null : (rad * 180 / Math.PI + 360) % 360,
+               far: s[2] < 0, label: fmtPA(centred ? null : (rad * 180 / Math.PI + 360) % 360) };
+    }
+    function drawPositionAngleLeader(pa, isDark) {
+      var d = docs[pa.doc], s = pa.s;
+      var Rs = R * RS_K;
+      var brass = bezelBrass(isDark);
+      ctx.save();
+      ctx.strokeStyle = rgba(brass, pa.far ? 0.6 : 0.92);
       ctx.lineWidth = 1.15;
-      if (far) ctx.setLineDash([3, 3]);
-      ctx.beginPath();
-      ctx.moveTo(s[0], s[1]);
-      ctx.lineTo(ex, ey);
-      ctx.stroke();
-      ctx.setLineDash([]);
-      /* target ring on mark */
+      if (pa.deg != null) {
+        var ex = cx + Math.sin(pa.rad) * Rs, ey = cy - Math.cos(pa.rad) * Rs;
+        /* the leader leaves the target ring rather than its centre */
+        var ux = ex - s[0], uy = ey - s[1], ul = Math.sqrt(ux * ux + uy * uy) || 1;
+        if (pa.far) ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.moveTo(s[0] + ux / ul * 6.5, s[1] + uy / ul * 6.5);
+        ctx.lineTo(ex, ey);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.arc(ex, ey, 2.6, 0, Math.PI * 2);
+        ctx.fillStyle = brass;
+        ctx.fill();
+      }
       ctx.beginPath();
       ctx.arc(s[0], s[1], 6.5, 0, Math.PI * 2);
       ctx.strokeStyle = brass;
       ctx.lineWidth = 1.3;
       ctx.stroke();
-      /* precision marker directly on the engraved scale at paRad */
-      ctx.beginPath();
-      ctx.arc(ex, ey, 3.2, 0, Math.PI * 2);
-      ctx.fillStyle = brass;
-      ctx.fill();
       ctx.restore();
-      var paStr = (paDeg < 10 ? "00" : paDeg < 100 ? "0" : "") + paDeg.toFixed(1) + "\u00b0";
-      host.setAttribute("data-pa", paDeg.toFixed(2));
+      host.setAttribute("data-pa", pa.deg == null ? "" : pa.deg.toFixed(2));
+      host.setAttribute("data-pa-label", pa.label);
       host.setAttribute("data-pa-doc", d.t);
       var badges = document.querySelectorAll('.lens-find-pa[data-pa-for="' + curLens + '"]');
+      var txt = (pa.deg == null ? "PA centred" : "PA " + pa.label) + " \u00b7 " + (pa.far ? "far limb" : "marked on sphere");
       for (var bi = 0; bi < badges.length; bi++) {
-        badges[bi].textContent = "PA " + paStr + " \u00b7 " + (far ? "far limb" : "marked on sphere");
+        if (badges[bi].textContent !== txt) badges[bi].textContent = txt;
       }
     }
     function paint() {
@@ -2096,15 +2207,19 @@
       var ice = isDark ? "#94e3fe" : "#116082";
       var cool = isDark ? "#4f9dbe" : "#33879a";
       var sea = isDark ? "#0a2534" : "#cce4e7";
-      /* 1. Engraved 360-degree screen-fixed angular scale at 1.114r + inner ring at 1.04r */
-      drawEngravedScale(isDark, small);
+      var hd = hover >= 0 && own.length ? own[hover] : curDoc;
+      var findDoc = FINDING_URL[curLens] ? docAt[FINDING_URL[curLens]] : -1;
+      var pa = paOf(hd >= 0 ? hd : findDoc);
+      /* 1. The engraved, screen-fixed divided circle, with its vernier on the index */
+      drawEngravedScale(isDark, small, pa);
       /* 2. Layered atmosphere halo to 1.13r */
+      var cor = coronaNow();
       if (lit) {
         var ga = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.13);
         ga.addColorStop(0, sea);
-        ga.addColorStop(0.884, isDark ? "rgba(96,205,246,0.44)" : "rgba(82,146,163,0.24)");
-        ga.addColorStop(0.93, isDark ? "rgba(77,182,225,0.13)" : "rgba(84,149,171,0.13)");
-        ga.addColorStop(1, rgba(cool, 0));
+        ga.addColorStop(0.884, rgbaArr(cor[0], isDark ? 0.44 : 0.24));
+        ga.addColorStop(0.93, rgbaArr(cor[1], 0.13));
+        ga.addColorStop(1, rgbaArr(cor[1], 0));
         ctx.fillStyle = ga;
         ctx.beginPath();
         ctx.arc(cx, cy, R * 1.13, 0, Math.PI * 2);
@@ -2127,7 +2242,6 @@
         ctx.arc(cx, cy, R, 0, Math.PI * 2);
         ctx.fill();
       }
-      var hd = hover >= 0 && own.length ? own[hover] : curDoc;
       var chordP = 1;
       if (chordT0) {
         var cp = damped((performance.now() - chordT0) / 1000, CHORD_W);
@@ -2300,36 +2414,39 @@
       ctx.lineWidth = 0.5;
       ctx.beginPath(); ctx.arc(cx, cy, R + 2, 0, Math.PI * 2); ctx.stroke();
 
-      /* 6. Functional position-angle leader to the engraved scale (within 0.5 deg) */
-      var findDoc = FINDING_URL[curLens] ? docAt[FINDING_URL[curLens]] : -1;
-      var paDoc = hd >= 0 ? hd : (findDoc >= 0 ? findDoc : -1);
-      if (paDoc >= 0) drawPositionAngleLeader(paDoc, isDark);
+      /* 6. The position-angle leader, from the mark to the divided circle */
+      paNow = pa;
+      if (pa) drawPositionAngleLeader(pa, isDark);
+      else if (host.hasAttribute("data-pa-doc")) {
+        host.removeAttribute("data-pa"); host.removeAttribute("data-pa-label"); host.removeAttribute("data-pa-doc");
+      }
 
       host.setAttribute("data-inview", String(inView));
       var hCount = document.getElementById("horizon-count");
       if (hCount) {
-        var paAttr = host.getAttribute("data-pa");
-        hCount.textContent = inView.toLocaleString("en-CA") + " marks" + (paAttr ? " \u00b7 PA " + Number(paAttr).toFixed(1) + "\u00b0" : "");
+        var hTxt = inView.toLocaleString("en-CA") + " marks in view" + (pa ? " \u00b7 PA " + pa.label : "");
+        if (hCount.textContent !== hTxt) hCount.textContent = hTxt;
       }
       var hLink = document.getElementById("horizon-atlas-link");
       if (hLink) {
-        var qs = [];
-        if (curLens && curLens !== "all") qs.push("lens=" + encodeURIComponent(curLens));
-        qs.push("yaw=" + yaw.toFixed(3));
-        qs.push("pitch=" + pitch.toFixed(3));
-        hLink.setAttribute("href", "atlas.html?" + qs.join("&"));
+        var hq = window.__atlasUrl.apply(new URLSearchParams(), { lens: curLens, yaw: yaw.toFixed(3), pitch: pitch.toFixed(3) });
+        var hHref = "atlas.html?" + hq.toString();
+        if (hLink.getAttribute("href") !== hHref) hLink.setAttribute("href", hHref);
       }
       placeBeacons();
     }
-    /* The beacons, placed after the paint that just happened: each flagship's
-       disc centre through the projection this paint set up, a bearing from
-       the sphere's centre to it, and the label at the nearest registration of
-       the reference frame (every sixth of a half turn, as drawReferenceFrame
-       draws them) whose box is clear of the labels already placed, just
-       outside the limb and kept inside the canvas's box. A hairline leader
-       joins the label to the disc centre; a flagship on the far side is
-       named at the limb instead, with a short tick across the rim, a dashed
-       leader and a dashed label. Nothing here schedules a frame. */
+    /* The beacons, placed after the paint that just happened. Each label
+       sits in the plate's open margin, clear of the divided circle, its
+       numerals and the position-angle index, and is joined to its
+       document by an elbow leader: a radial limb from the mark out past
+       the numerals' band, never through a numeral, then a run to a short
+       shelf at the label's edge. Every order of the labels is tried, each
+       placed at the nearest free slot whose leader crosses no other leader
+       or label, and the shortest total wins; a label keeps its slot while
+       it is still nearly the best, so a turning sphere does not shuffle
+       them. A document on the far side is named at the limb, with a tick
+       across the rim and a dashed leader. Nothing here schedules a frame. */
+    var paNow = null;
     function placeBeacons() {
       if (!bcn.length) return;
       var k, b;
@@ -2340,86 +2457,256 @@
         bcnLayer.style.left = Math.round(hr.left - or.left) + "px";
         bcnLayer.style.marginLeft = "0px";
       }
+      for (k = 0; k < bcn.length; k++) {
+        var qa = paOf(bcn[k].doc), qt = bcn[k].words + "PA " + (qa ? qa.label : "centred");
+        if (bcn[k].q && bcn[k].q.textContent !== qt) {
+          if (bcn[k].q.textContent.length !== qt.length) bcnW = 0;
+          bcn[k].q.textContent = qt;
+        }
+      }
       if (bcnW !== W || bcnH !== H) {
         bcnLayer.style.width = W + "px"; bcnLayer.style.height = H + "px";
         for (k = 0; k < bcn.length; k++) { bcn[k].w = bcn[k].el.offsetWidth || 28; bcn[k].h = bcn[k].el.offsetHeight || 24; }
         bcnW = W; bcnH = H;
       }
-      /* Place beacons strictly in the four open corner spaces & outer margins outside
-         the engraved degree ring (1.18r), never crossing the 0° or 180° pole numerals. */
-      var PAD = 6, placed = [], n = 0;
-      var exclR = R * 1.18;
-      var brassL = DK ? "#ecc07c" : "#8a5410";
-      function boxHitsDisc(bx, by, bw, bh, rad) {
-        var nx = Math.max(bx, Math.min(cx, bx + bw));
-        var ny = Math.max(by, Math.min(cy, by + bh));
-        var ddx = nx - cx, ddy = ny - cy;
-        return (ddx * ddx + ddy * ddy) < (rad * rad);
+      var Ro = R * RO_K, Rb = Ro + RN_OFF + 7, Rclear = Ro + 3, M = 4, STEP = 8, SHELF = 10;
+      var deg = Math.PI / 180;
+      var brassL = bezelBrass(DK);
+      /* the bearings a leader may not cross the bezel on: each numeral,
+         and the index with its vernier */
+      function bearingBlocked(t) {
+        var d = ((t % 30) + 30) % 30;
+        if (d < 6 || d > 24) return true;
+        if (paNow && paNow.deg != null) {
+          var r = ((t - paNow.deg) % 360 + 360) % 360;
+          if (r < 12 || r > 355) return true;
+        }
+        return false;
       }
-      function hitsPoles(bx, by, bw, bh) {
-        var px = cx;
-        return (bx - 16 < px && bx + bw + 16 > px) && (by < cy - R * 0.85 || by + bh > cy + R * 0.85);
+      /* the engraved obstacles outside the ring: each numeral's box and the index letter */
+      var obst = [], oa;
+      for (oa = 0; oa < 360; oa += 30) {
+        var orr = Ro + RN_OFF;
+        obst.push({ x: cx + Math.sin(oa * deg) * orr - 13, y: cy - Math.cos(oa * deg) * orr - 13, w: 26, h: 26 });
       }
-      ctx.save();
+      if (paNow && paNow.deg != null) {
+        var lr = Ro + RN_OFF + 11;
+        obst.push({ x: cx + Math.sin(paNow.rad) * lr - 10, y: cy - Math.cos(paNow.rad) * lr - 8, w: 20, h: 16 });
+      }
+      function boxClear(x, y, w, h) {
+        if (x < M - 0.5 || y < M - 0.5 || x + w > W - M + 0.5 || y + h > H - M + 0.5) return false;
+        var nx = Math.max(x, Math.min(cx, x + w)), ny = Math.max(y, Math.min(cy, y + h));
+        if ((nx - cx) * (nx - cx) + (ny - cy) * (ny - cy) < Rclear * Rclear) return false;
+        for (var oi = 0; oi < obst.length; oi++) {
+          var o = obst[oi];
+          if (x < o.x + o.w + 3 && x + w + 3 > o.x && y < o.y + o.h + 3 && y + h + 3 > o.y) return false;
+        }
+        return true;
+      }
+      function segDist(p, q) {
+        var vx = q[0] - p[0], vy = q[1] - p[1], l2 = vx * vx + vy * vy || 1;
+        var tt = Math.max(0, Math.min(1, ((cx - p[0]) * vx + (cy - p[1]) * vy) / l2));
+        return Math.hypot(p[0] + vx * tt - cx, p[1] + vy * tt - cy);
+      }
+      function cross(a, b2, c, d) {
+        function o(p, q, r) { return (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]); }
+        return o(a, b2, c) * o(a, b2, d) < 0 && o(c, d, a) * o(c, d, b2) < 0;
+      }
+      function segHitsBox(p, q, bx) {
+        var x0 = bx.x - 2, y0 = bx.y - 2, x1 = bx.x + bx.w + 2, y1 = bx.y + bx.h + 2;
+        if (Math.max(p[0], q[0]) < x0 || Math.min(p[0], q[0]) > x1 || Math.max(p[1], q[1]) < y0 || Math.min(p[1], q[1]) > y1) return false;
+        if (p[0] > x0 && p[0] < x1 && p[1] > y0 && p[1] < y1) return true;
+        var c4 = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+        for (var e = 0; e < 4; e++) if (cross(p, q, c4[e], c4[(e + 1) & 3])) return true;
+        return false;
+      }
+      /* the anchor and the break outside the numerals for each beacon */
+      var geo = [];
       for (k = 0; k < bcn.length; k++) {
         b = bcn[k];
         var s = project(nrm(docs[b.doc].p));
         var dx = s[0] - cx, dy = s[1] - cy, far = s[2] < 0;
-        var th = dx * dx + dy * dy > 1 ? Math.atan2(dy, dx) : -Math.PI / 3;
-        var ax = far ? cx + Math.cos(th) * R : s[0], ay = far ? cy + Math.sin(th) * R : s[1];
-        var cands = [
-          { x: 4, y: 6 },
-          { x: W - b.w - 4, y: 6 },
-          { x: 4, y: H - b.h - 6 },
-          { x: W - b.w - 4, y: H - b.h - 6 },
-          { x: 4, y: 6 + b.h + PAD },
-          { x: W - b.w - 4, y: 6 + b.h + PAD },
-          { x: 4, y: H - (b.h + PAD) * 2 },
-          { x: W - b.w - 4, y: H - (b.h + PAD) * 2 }
-        ];
-        var best = null, bestScore = Infinity;
-        for (var ci3 = 0; ci3 < cands.length; ci3++) {
-          var cx0 = cands[ci3].x, cy0 = cands[ci3].y;
-          var clear = true;
-          for (var pi = 0; pi < placed.length && clear; pi++) {
-            var o = placed[pi];
-            if (cx0 < o.x + o.w + PAD && cx0 + b.w + PAD > o.x && cy0 < o.y + o.h + PAD && cy0 + b.h + PAD > o.y) clear = false;
+        var t = dx * dx + dy * dy > 1 ? (Math.atan2(dx, -dy) / deg + 360) % 360 : 315;
+        var ax = far ? cx + Math.sin(t * deg) * R : s[0], ay = far ? cy - Math.cos(t * deg) * R : s[1];
+        /* the bearings the limb may leave the bezel on: the mark's own when
+           it is clear, else the nearest clear one each way, and one more
+           a few degrees on, so two marks at one bearing can part */
+        var opts = [];
+        if (!bearingBlocked(t)) opts.push(t);
+        for (var sgn = -1; sgn <= 1; sgn += 2) {
+          for (var st = 1; st < 40; st++) {
+            if (!bearingBlocked(t + sgn * st)) {
+              opts.push(t + sgn * st);
+              if (!bearingBlocked(t + sgn * (st + 5))) opts.push(t + sgn * (st + 5));
+              break;
+            }
           }
-          if (!clear) continue;
-          var mx = cx0 + b.w / 2, my = cy0 + b.h / 2;
-          var dist2 = Math.hypot(mx - ax, my - ay);
-          var discPen = boxHitsDisc(cx0, cy0, b.w, b.h, exclR) ? 10000 : 0;
-          var polePen = hitsPoles(cx0, cy0, b.w, b.h) ? 20000 : 0;
-          var score = dist2 + discPen + polePen;
-          if (score < bestScore) { bestScore = score; best = { x: cx0, y: cy0, w: b.w, h: b.h }; }
         }
-        best = best || { x: 4, y: 6 + k * (b.h + PAD), w: b.w, h: b.h };
-        placed.push(best);
-        /* engraved elbow leader: clean angled ray out to horizontal shelf terminating at callout edge */
-        var onRight = (best.x + best.w / 2) >= cx;
-        var ex = onRight ? best.x : (best.x + best.w);
-        var ey = best.y + best.h / 2;
-        var kx = onRight ? Math.min(ex - 10, Math.max(ax + 14, ex - 22)) : Math.max(ex + 10, Math.min(ax - 14, ex + 22));
-        ctx.strokeStyle = rgba(brassL, DK ? 0.85 : 0.80);
+        geo.push({ a: [ax, ay], far: far, t: t, dirs: opts.map(function (tb) { return [Math.sin(tb * deg), -Math.cos(tb * deg)]; }) });
+      }
+      /* the last resort for a label no near bearing can reach: a limb that
+         crosses the disc to leave the bezel up to sixty degrees away */
+      var geoWide = geo.map(function (g) {
+        var wide = [];
+        for (var wd = -60; wd <= 60; wd += 3) if (!bearingBlocked(g.t + wd)) wide.push([Math.sin((g.t + wd) * deg), -Math.cos((g.t + wd) * deg)]);
+        return { a: g.a, far: g.far, t: g.t, dirs: wide };
+      });
+      /* the slots: every position along the plate's four edges, and its corners */
+      function slots(w, h) {
+        var out = [], x, y;
+        for (x = M; x <= W - w - M; x += STEP) { out.push([x, M]); out.push([x, H - h - M]); }
+        out.push([W - w - M, M]); out.push([W - w - M, H - h - M]);
+        for (y = M + STEP; y <= H - h - M; y += STEP) { out.push([M, y]); out.push([W - w - M, y]); }
+        out.push([M, H - h - M]);
+        return out.filter(function (c) { return boxClear(c[0], c[1], w, h); });
+      }
+      /* the leader to a label: the radial limb, extended if it must be
+         before the label can be seen past the ring, then a run to a short
+         shelf meeting the label square on, at its side or at its foot */
+      function route(g, x, y, w, h) {
+        var best = null;
+        for (var di = 0; di < g.dirs.length; di++) {
+          var r1 = routeVia(g, g.dirs[di][0], g.dirs[di][1], x, y, w, h);
+          if (r1 && (!best || r1.len < best.len)) best = r1;
+        }
+        return best;
+      }
+      function routeVia(g, dirx, diry, x, y, w, h) {
+        var best = null, p0 = [cx + dirx * Rb, cy + diry * Rb];
+        var ends = [];
+        var right = x + w / 2 >= cx;
+        ends.push([[right ? x : x + w, y + h / 2], [right ? -SHELF : SHELF, 0]]);
+        var fx = Math.max(x + 10, Math.min(x + w - 10, p0[0]));
+        if (y + h < cy) ends.push([[fx, y + h], [0, SHELF]]);
+        else if (y > cy) ends.push([[fx, y], [0, -SHELF]]);
+        for (var ext = 0; ext <= 36; ext += 12) {
+          var p = [cx + dirx * (Rb + ext), cy + diry * (Rb + ext)];
+          if (p[0] < M || p[0] > W - M || p[1] < M || p[1] > H - M) break;
+          for (var ei = 0; ei < ends.length; ei++) {
+            var e = ends[ei][0], sh = [e[0] + ends[ei][1][0], e[1] + ends[ei][1][1]];
+            if (segDist(p, sh) < Ro + 4 || segDist(sh, e) < Ro + 4) continue;
+            var bad = false;
+            for (var oi = 0; oi < obst.length && !bad; oi++) {
+              if (segHitsBox(p, sh, obst[oi]) || segHitsBox(sh, e, obst[oi])) bad = true;
+              if (ext && segHitsBox(p0, p, obst[oi])) bad = true;
+            }
+            if (bad) continue;
+            if (segHitsBox(p, sh, { x: x + 3, y: y + 3, w: w - 6, h: h - 6 })) continue;
+            /* a limb that leans off its mark's own bearing costs a little more */
+            var len = Math.hypot(p[0] - g.a[0], p[1] - g.a[1]) + Math.hypot(sh[0] - p[0], sh[1] - p[1]) + SHELF
+              + 1.5 * Math.abs(((Math.atan2(dirx, -diry) / deg - g.t) % 360 + 540) % 360 - 180);
+            if (!best || len < best.len) best = { segs: [[g.a, p], [p, sh], [sh, e]], len: len };
+          }
+          if (best) break;
+        }
+        return best;
+      }
+      var cand = bcn.map(function (bb) { return slots(bb.w, bb.h); });
+      var orders = [[0]];
+      for (k = 1; k < bcn.length; k++) {
+        var nx2 = [];
+        for (var oi = 0; oi < orders.length; oi++) for (var at = 0; at <= k; at++) {
+          var o2 = orders[oi].slice(); o2.splice(at, 0, k); nx2.push(o2);
+        }
+        orders = nx2.length > 120 ? [orders[0].concat([k])] : nx2;
+      }
+      var bestPlan = null, bestCost = Infinity;
+      for (var oj = 0; oj < orders.length; oj++) {
+        var plan = [], cost = 0;
+        for (var oq = 0; oq < orders[oj].length; oq++) {
+          var bi = orders[oj][oq], bb = bcn[bi], pick = null, pickCost = Infinity;
+          for (var tier = 0; tier < 2 && !pick; tier++) {
+          var gg = tier ? geoWide[bi] : geo[bi];
+          for (var ci = 0; ci < cand[bi].length; ci++) {
+            var cx0 = cand[bi][ci][0], cy0 = cand[bi][ci][1];
+            var box = { x: cx0, y: cy0, w: bb.w, h: bb.h }, clash = false, pj;
+            for (pj = 0; pj < plan.length && !clash; pj++) {
+              var ob = plan[pj].box;
+              if (cx0 < ob.x + ob.w + 6 && cx0 + bb.w + 6 > ob.x && cy0 < ob.y + ob.h + 6 && cy0 + bb.h + 6 > ob.y) clash = true;
+            }
+            if (clash) continue;
+            var rt = route(gg, cx0, cy0, bb.w, bb.h);
+            if (!rt) continue;
+            for (pj = 0; pj < plan.length && !clash; pj++) {
+              for (var s1 = 0; s1 < 3 && !clash; s1++) {
+                if (segHitsBox(rt.segs[s1][0], rt.segs[s1][1], plan[pj].box) && s1 > 0) clash = true;
+                if (segHitsBox(plan[pj].segs[s1][0], plan[pj].segs[s1][1], box) && s1 > 0) clash = true;
+                for (var s2 = 0; s2 < 3 && !clash; s2++) if (cross(rt.segs[s1][0], rt.segs[s1][1], plan[pj].segs[s2][0], plan[pj].segs[s2][1])) clash = true;
+              }
+            }
+            for (pj = 0; pj < plan.length && !clash; pj++) {
+              if (Math.hypot(rt.segs[0][1][0] - plan[pj].segs[0][1][0], rt.segs[0][1][1] - plan[pj].segs[0][1][1]) < 14) clash = true;
+            }
+            if (clash) continue;
+            var c1 = rt.len - (bb.slot && Math.abs(bb.slot[0] - cx0) < STEP * 1.5 && Math.abs(bb.slot[1] - cy0) < STEP * 1.5 ? 40 : 0);
+            if (c1 < pickCost) { pickCost = c1; pick = { box: box, segs: rt.segs, bi: bi }; }
+          }
+          }
+          if (!pick) { cost += 5000; continue; }
+          plan.push(pick); cost += pickCost;
+        }
+        if (cost < bestCost) { bestCost = cost; bestPlan = plan; }
+      }
+      bestPlan = bestPlan || [];
+      /* a label no clean leader can reach still takes a free slot in the
+         margin, with the shortest leader that reaches it */
+      for (k = 0; k < bcn.length; k++) {
+        var have = false;
+        for (var ph = 0; ph < bestPlan.length; ph++) if (bestPlan[ph].bi === k) have = true;
+        if (have) continue;
+        var fb = null, fbl = Infinity, gw = geoWide[k];
+        for (var fi = 0; fi < cand[k].length; fi++) {
+          var fx0 = cand[k][fi][0], fy0 = cand[k][fi][1], free = true;
+          for (var fp = 0; fp < bestPlan.length && free; fp++) {
+            var fo = bestPlan[fp].box;
+            if (fx0 < fo.x + fo.w + 6 && fx0 + bcn[k].w + 6 > fo.x && fy0 < fo.y + fo.h + 6 && fy0 + bcn[k].h + 6 > fo.y) free = false;
+          }
+          if (!free) continue;
+          var fr = route(gw, fx0, fy0, bcn[k].w, bcn[k].h);
+          var fl = fr ? fr.len : 1e4 + Math.hypot(fx0 - geo[k].a[0], fy0 - geo[k].a[1]);
+          if (fr) for (var fq = 0; fq < bestPlan.length; fq++) {
+            var os = bestPlan[fq].segs;
+            if (!os) continue;
+            for (var f1 = 0; f1 < 3; f1++) for (var f2 = 0; f2 < 3; f2++) if (cross(fr.segs[f1][0], fr.segs[f1][1], os[f2][0], os[f2][1])) fl += 3000;
+          }
+          if (fl < fbl) { fbl = fl; fb = { box: { x: fx0, y: fy0, w: bcn[k].w, h: bcn[k].h }, segs: fr ? fr.segs : null, bi: k }; }
+        }
+        if (fb) bestPlan.push(fb);
+      }
+      var n = 0;
+      ctx.save();
+      for (k = 0; k < bcn.length; k++) {
+        b = bcn[k];
+        var pl = null;
+        for (var pk = 0; pk < bestPlan.length; pk++) if (bestPlan[pk].bi === k) pl = bestPlan[pk];
+        if (!pl) {
+          b.el.style.transform = "translate(" + M + "px," + Math.round(M + k * (b.h + 6)) + "px)";
+          b.slot = null;
+          continue;
+        }
+        b.slot = [pl.box.x, pl.box.y];
+        var g2 = geo[k];
+        b.el.style.transform = "translate(" + Math.round(pl.box.x) + "px," + Math.round(pl.box.y) + "px)";
+        if (!pl.segs) continue;
+        ctx.strokeStyle = rgba(brassL, DK ? 0.85 : 0.8);
         ctx.lineWidth = 0.95;
-        if (far) ctx.setLineDash([2, 3]);
+        if (g2.far) ctx.setLineDash([2, 3]);
         ctx.beginPath();
-        ctx.moveTo(ax, ay);
-        ctx.lineTo(kx, ey);
-        ctx.lineTo(ex, ey);
+        ctx.moveTo(pl.segs[0][0][0], pl.segs[0][0][1]);
+        for (var sg = 0; sg < 3; sg++) ctx.lineTo(pl.segs[sg][1][0], pl.segs[sg][1][1]);
         ctx.stroke();
         ctx.setLineDash([]);
         ctx.beginPath();
-        if (far) {
-          var tx = -Math.sin(th) * 4, ty = Math.cos(th) * 4;
-          ctx.moveTo(ax - tx, ay - ty); ctx.lineTo(ax + tx, ay + ty);
+        if (g2.far) {
+          var tx = Math.cos(g2.t * deg) * 4, ty = Math.sin(g2.t * deg) * 4;
+          ctx.moveTo(g2.a[0] - tx, g2.a[1] - ty); ctx.lineTo(g2.a[0] + tx, g2.a[1] + ty);
           ctx.strokeStyle = brassL; ctx.lineWidth = 1.4; ctx.stroke();
         } else {
-          ctx.arc(ax, ay, 2.5, 0, Math.PI * 2);
+          ctx.arc(g2.a[0], g2.a[1], 2.5, 0, Math.PI * 2);
           ctx.fillStyle = brassL; ctx.fill();
         }
-        b.el.style.transform = "translate(" + Math.round(best.x) + "px," + Math.round(best.y) + "px)";
-        if (b.far !== far) { b.far = far; b.el.classList.toggle("far", far); b.el.setAttribute("data-far", far ? "1" : "0"); }
+        b.el.style.transform = "translate(" + Math.round(pl.box.x) + "px," + Math.round(pl.box.y) + "px)";
+        if (b.far !== g2.far) { b.far = g2.far; b.el.classList.toggle("far", g2.far); b.el.setAttribute("data-far", g2.far ? "1" : "0"); }
         n++;
       }
       ctx.restore();
@@ -2487,9 +2774,7 @@
            subtotal; all of it from the build, none of it typed here */
         cardD.textContent = D.card;
       } else if (cardD) {
-        var sp = project(nrm(D.p));
-        var cPa = (Math.atan2(sp[0] - cx, -(sp[1] - cy)) * 180 / Math.PI + 360) % 360;
-        cardD.textContent = "PA " + cPa.toFixed(1) + "\u00b0  \u00b7  " + D.k + "  \u00b7  " + D.marks + (D.marks === 1 ? " section" : " sections") + "  \u00b7  ";
+        cardD.textContent = "PA " + paOf(hd).label + "  \u00b7  " + D.k + "  \u00b7  " + D.marks + (D.marks === 1 ? " section" : " sections") + "  \u00b7  ";
         var lk = document.createElement("span");
         lk.className = "gc-l";
         lk.textContent = (out ? "links " + out : "") + (out && into ? "  \u00b7  " : "") +

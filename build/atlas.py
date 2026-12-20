@@ -525,6 +525,11 @@ def build(out_dir, pieces):
     return {"points": points, "regions": regions, "zones": zones}, wrote
 
 
+# The contour field's kernel, read by the plate specification on the home
+# page so the prose names the field the sphere actually draws.
+FIELD_K1, FIELD_W2, FIELD_K2, FIELD_CUT, FIELD_GAIN = 110.0, 1.5, 720.0, 0.048, 2.95
+
+
 def scalar_field(points, n=130, m=65):
     """Precompute the mark-density scalar field on an (m+1) x n equirectangular
     grid at build time using Sphere's kernel exp(-110q) + 1.5*exp(-720q) for
@@ -556,9 +561,9 @@ def scalar_field(points, n=130, m=65):
             for k in range(-ext, min(ext + 1, n - ext)):
                 cell = row[(n + ic + k) % n]
                 dq = 1.0 - cell[0] * x - cell[1] * y - cell[2] * z
-                if dq < 0.048:
-                    cell[3] += math.exp(-dq * 110.0) + 1.5 * math.exp(-dq * 720.0)
-    vals = [[2.95 * math.sqrt(cell[3]) for cell in row] for row in grid]
+                if dq < FIELD_CUT:
+                    cell[3] += math.exp(-dq * FIELD_K1) + FIELD_W2 * math.exp(-dq * FIELD_K2)
+    vals = [[FIELD_GAIN * math.sqrt(cell[3]) for cell in row] for row in grid]
     maxv = max((v for row in vals for v in row), default=18.0)
     scale = 255.0 / max(18.0, maxv)
     delta = bytearray()

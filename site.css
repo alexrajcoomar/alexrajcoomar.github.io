@@ -5607,31 +5607,34 @@ aside.ctx .ctx-sw a.on{
     linear-gradient(var(--ref),var(--ref)) bottom right/1px 10px no-repeat;
 }
 
-/* Engraved titled beacons on desktop sphere */
+/* Engraved titled beacons on the desktop sphere: the number, then the whole
+   title wrapped to a narrow measure, then the document's length and bearing */
 .bcn{
   width:auto;
   height:auto;
-  padding:.24rem .48rem;
-  gap:.38rem;
+  padding:.26rem .45rem .28rem .4rem;
+  gap:.4rem;
+  align-items:flex-start;
+  justify-content:flex-start;
   font-family:"IBMPlexMono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   font-size:.67rem;
   font-weight:600;
   letter-spacing:.04em;
+  line-height:1.3;
   color:var(--ref);
   background:var(--paper);
   border:1px solid var(--edge);
   border-left:2px solid var(--ref);
-  white-space:nowrap;
+  white-space:normal;
+  text-align:left;
   pointer-events:auto;
 }
-.bcn::after{
-  content:attr(data-doc-title);
-  font-family:"InterVar","InterFallback",system-ui,sans-serif;
-  font-size:.71rem;
-  font-weight:500;
-  letter-spacing:0;
-  color:var(--ink);
-}
+.bcn{display:grid;grid-template-columns:auto auto;column-gap:.42rem;row-gap:.14rem}
+.bcn-n{grid-row:1}
+.bcn-b{display:contents}
+.bcn-q{grid-column:1 / -1}
+.bcn-t{max-width:12.5rem;font-family:"InterVar","InterFallback",system-ui,sans-serif;font-size:.69rem;font-weight:500;letter-spacing:0;line-height:1.28;color:var(--ink);text-wrap:balance}
+.bcn-q{font-size:.6rem;font-weight:500;letter-spacing:.02em;color:var(--ink-2);white-space:nowrap;font-variant-numeric:tabular-nums}
 .bcn.far{border-style:dashed;border-left-style:solid}
 .bcn:hover,.bcn.on{background:var(--panel-2);border-color:var(--ref);color:var(--ink)}
 
@@ -6139,7 +6142,6 @@ html.sphere-modal-open{overflow:hidden}
   }
   .dir-monograph .descent-globe.sphere-expanded .tease-globe.hero-globe canvas{touch-action:none}
   .dir-monograph .descent-globe.sphere-expanded .bcn-layer{display:block}
-  .dir-monograph .descent-globe.sphere-expanded .bcn{max-width:44vw;overflow:hidden;text-overflow:ellipsis}
   .dir-monograph .descent-globe.sphere-expanded .sphere-exp-hint{
     display:block;margin:0;text-align:center;font-size:.78rem;line-height:1.35;color:var(--ink-2);
   }
