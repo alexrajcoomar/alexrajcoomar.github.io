@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Chip Ledger</title>
+<link rel="stylesheet" href="case-method.css">
+<style id="case-page">
+.cp-note{margin:26px 0 0;padding:16px 20px;border:1px solid var(--rule-strong);border-left:4px solid var(--ref);background:var(--panel);font-size:.98rem;color:var(--ink-2);max-width:76ch}
+.cp-note b{color:var(--ink)}
+.cm-mast + .cm-sec{border-top:0;padding-top:8px}
+.cp-skip{position:absolute;left:-9999px}
+.cp-skip:focus{left:12px;top:12px;background:var(--paper);color:var(--ink);padding:8px 14px;border:2px solid var(--accent);z-index:9}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.cp-fig{margin:24px 0;max-width:460px}
+.cp-fig svg{display:block;width:100%;height:auto}
+.cp-fig figcaption{font-size:.88rem;color:var(--ink-2);margin-top:8px;line-height:1.5}
+.cp-fig .t{fill:var(--ink);font-size:13px;font-variant-numeric:tabular-nums}
+.cp-fig .l{fill:var(--ink-2);font-size:12px}
+.cp-fig .ax{stroke:var(--rule-strong);stroke-width:1}
+.cp-fig .zero{stroke:var(--ink-3);stroke-width:1}
+.cp-fig .bar{fill:var(--ink-3)}
+.cp-fig .hot{fill:var(--accent)}
+.cp-fig .ln{fill:none;stroke:var(--accent);stroke-width:2}
+.cp-cards{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);margin-top:20px}
+@media (min-width:1100px){.cp-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cp-card{border:1px solid var(--rule);background:var(--panel);padding:18px 20px;min-width:0}
+.cp-card h3{margin:0 0 10px}
+.cp-card p{margin:0 0 12px;font-size:.97rem;line-height:1.55}
+.cp-try{border-top:1px solid var(--rule-strong);padding-top:12px}
+.cp-try summary{cursor:pointer;color:var(--accent);min-height:44px;display:flex;align-items:center;font-size:.95rem}
+.cp-card .why{color:var(--ink-2)}
+.cp-v{display:inline-block;font-weight:640;font-size:.9rem;margin:0 0 6px}
+.cp-v.ok{color:var(--tool)}
+.cp-v.part{color:var(--ref)}
+.cp-v.no{color:var(--accent)}
+.cp-src{padding-left:1.4rem}
+.cp-src li{margin:0 0 8px;overflow-wrap:anywhere;max-width:var(--measure)}
+.cm-tblwrap table{font-variant-numeric:tabular-nums}
+.cm-tblwrap td.num,.cm-tblwrap th.num{text-align:right;padding-right:14px;white-space:nowrap}
+.cm-tblwrap tbody th,.cm-tblwrap tfoot th{font-family:inherit;font-size:.92rem;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:560;border-bottom:1px solid var(--rule);padding:8px 14px 8px 0;vertical-align:top}
+.cm-tblwrap tfoot td,.cm-tblwrap tfoot th{font-weight:640;color:var(--ink)}
+.cm-tblwrap caption{color:var(--ink-2)}
+.cm-sec ul{max-width:var(--measure);padding-left:1.2rem}
+.cm-sec li{margin:0 0 8px}
+.cp-more{margin:18px 0}
+.cp-more summary{cursor:pointer;color:var(--accent);min-height:44px;display:flex;align-items:center}
+.cp-set{display:flex;flex-wrap:wrap;gap:14px 28px;margin:0 0 18px}
+.cp-set[hidden]{display:none}
+.cp-set fieldset{border:0;padding:0;margin:0;min-width:0}
+.cp-set legend{font-size:.9rem;color:var(--ink-2);padding:0 0 6px}
+.cp-set button{font:inherit;font-size:.92rem;min-height:44px;padding:8px 16px;margin:0 8px 6px 0;border:1px solid var(--edge);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:2px}
+.cp-set button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.cp-res[hidden]{display:none}
+.cp-res h3{margin-top:0}
+.cp-big{font-size:clamp(2rem,6vw,3rem);line-height:1.05;letter-spacing:-.03em;font-weight:640;margin:0 0 6px;font-variant-numeric:tabular-nums}
+@media (max-width:40rem){
+.cm-tblwrap th,.cm-tblwrap tbody th,.cm-tblwrap tfoot th,.cm-tblwrap td,.cm-tblwrap td.num,.cm-tblwrap th.num{padding-right:8px;letter-spacing:0}
+.cm-tblwrap td.num,.cm-tblwrap tbody th,.cm-tblwrap tfoot th{font-family:inherit;font-size:.78rem}
+.cm-tblwrap thead th{font-size:.62rem}
+.cm-tblwrap table tr > :last-child{padding-right:0}
+}
+@media print{.cp-set{display:none}.cp-card{break-inside:avoid}}
+</style>
+<!--__meta-->
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Alex asked an AI chatbot why NVIDIA&#x27;s margins are so high, then checked what it said against company releases. Some statements hold, some hold in part, and…">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%2316150f'/><g fill='none' stroke='%23faf9f6' stroke-linecap='round' stroke-linejoin='round'><path d='M12 56 L32 6 L52 56' stroke-width='4.95'/><path d='M20 38 H44' stroke-width='4.95'/><path d='M32 36 L51 56' stroke-width='4.95'/></g></svg>">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="canonical" href="https://alexrajcoomar.net/chip-ledger.html">
+<meta property="og:title" content="The Chip Ledger · An AI&#x27;s account of NVIDIA&#x27;s margins, checked against the filings">
+<meta property="og:description" content="Alex asked an AI chatbot why NVIDIA&#x27;s margins are so high, then checked what it said against company releases. Some statements hold, some hold in part, and…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://alexrajcoomar.net/chip-ledger.html">
+<meta property="og:site_name" content="Alex Rajcoomar · portfolio">
+<meta property="og:image" content="https://alexrajcoomar.net/cards/chip-ledger.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Chip Ledger · Alex Rajcoomar">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://alexrajcoomar.net/cards/chip-ledger.png">
+<script>
+(function(){
+  var d=document.documentElement;
+  try{var t=localStorage.getItem('theme'); if(t) d.setAttribute('data-theme',t);}catch(e){}
+  new MutationObserver(function(){
+    try{
+      var v=d.getAttribute('data-theme');
+      if(v) localStorage.setItem('theme',v); else localStorage.removeItem('theme');
+    }catch(e){}
+  }).observe(d,{attributes:true,attributeFilter:['data-theme']});
+})();
+</script>
+<!--/__meta-->
+</head>
+<body>
+<!--__rb-->
+<!-- injected by the site build: a way back into the site from a standalone
+     piece. A static bar at the top, so it is visible on arrival, and a pill
+     that appears once you have scrolled past it, so there is always a way out.
+     Self-contained, because these pages do not load the site stylesheet. -->
+<style id="__rb-style">
+#__rb{
+  box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.25rem;
+  padding:.6rem clamp(1rem,4vw,2rem);border-bottom:1px solid #ddd9cf;background:#faf9f6;
+  font:500 13px/1.35 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  color:#55524a;
+}
+#__rb a{color:#14509b;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem}
+#__rb a:hover{text-decoration:underline}
+#__rb .__rb-home{font-weight:640;color:#16150f}
+#__rb .__rb-home i{font-style:normal;font-weight:400;color:#66635a}
+#__rb .__rb-right{margin-left:auto;display:flex;gap:1.1rem;flex-wrap:wrap}
+/* the piece's own row of the statement: origin, words, figures, tables, the
+   same figures the home page prints for it, from the same measurement */
+#__rb .__rb-row{flex-basis:100%;order:3;color:#66635a;font-variant-numeric:tabular-nums;white-space:normal}
+#__rb .__rb-row b{font-weight:600;color:#55524a}
+@media (max-width:44rem){#__rb .__rb-row{flex-basis:100%;order:3;white-space:normal}}
+/* what the piece was built from, in the owner's words, from pieces.json */
+#__rb .__rb-from{flex-basis:100%;order:5;font-weight:400;color:#66635a;line-height:1.4;max-width:70ch}
+#__rb .__rb-from b{font-weight:600;color:#55524a}
+#__rb .__mark{
+  flex:none;align-self:center;color:inherit;
+  /* pinned: six pieces give every svg a width of 100 per cent, and this
+     mark's stroke factor was computed for the size named here. Check 34
+     holds the two to each other. */
+  width:19px;height:19px;
+}
+/* Dark has to answer to two things: the reader's system setting, and the
+   theme button on the page, which sets data-theme on <html>. Keyed to the
+   media query alone, the bar stayed paper-white across the top of an essay
+   the reader had just switched to dark, and read as a rendering fault. The
+   media query is scoped so an explicit light choice wins, and the attribute
+   selector is repeated so an explicit dark choice wins on a light system. */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #__rb{background:#0d0e11;border-bottom-color:#26282d;color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb .__rb-home{color:#f3f3f0}
+  :root:not([data-theme="light"]) #__rb .__rb-home i{color:#8f929a}
+  :root:not([data-theme="light"]) #__rb .__rb-row{color:#8f929a}
+  :root:not([data-theme="light"]) #__rb .__rb-row b{color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb .__rb-from{color:#8f929a}
+  :root:not([data-theme="light"]) #__rb .__rb-from b{color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb a{color:#8fb6ee}
+  :root:not([data-theme="light"]) #__rb .__mark{background:#f3f3f0;color:#0d0e11}
+}
+:root[data-theme="dark"] #__rb{background:#0d0e11;border-bottom-color:#26282d;color:#b9bbc1}
+:root[data-theme="dark"] #__rb .__rb-home{color:#f3f3f0}
+:root[data-theme="dark"] #__rb .__rb-home i{color:#8f929a}
+:root[data-theme="dark"] #__rb .__rb-row{color:#8f929a}
+:root[data-theme="dark"] #__rb .__rb-row b{color:#b9bbc1}
+:root[data-theme="dark"] #__rb .__rb-from{color:#8f929a}
+:root[data-theme="dark"] #__rb .__rb-from b{color:#b9bbc1}
+:root[data-theme="dark"] #__rb a{color:#8fb6ee}
+:root[data-theme="dark"] #__rb .__mark{background:#f3f3f0;color:#0d0e11}
+/* The browser's own scrollbars and form controls follow the face in force,
+   not the operating system: the lines the site stylesheet carries, wrapped
+   in :where() so they weigh nothing. This block sits after the piece's own
+   styles, and a piece that declares its own color-scheme keeps it; a page
+   whose head declares itself light only stays light. */
+:where(:root){color-scheme:light}
+@media (prefers-color-scheme:dark){:where(:root:where(:not([data-theme="light"]))){color-scheme:dark}}
+:where(:root[data-theme="dark"]){color-scheme:dark}
+:where(:root:has(meta[name="color-scheme"][content="light"])){color-scheme:light}
+/* dossier-chrome:start */
+#__rb{--meta-size:.72rem;--meta-track:.08em;--meta-weight:560;--thead-weight:670;--radius:0px;--ink-2:#55524a;--ink-3:#66635a;--rule:#ddd9cf;--rule-strong:#bfb9aa;}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) #__rb{--meta-size:.72rem;--meta-track:.08em;--meta-weight:560;--thead-weight:670;--radius:0px;--ink-2:#b9bbc1;--ink-3:#8f929a;--rule:#26282d;--rule-strong:#3c3e45;}}
+:root[data-theme="dark"] #__rb{--meta-size:.72rem;--meta-track:.08em;--meta-weight:560;--thead-weight:670;--radius:0px;--ink-2:#b9bbc1;--ink-3:#8f929a;--rule:#26282d;--rule-strong:#3c3e45;}
+#__rb .dossier{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem .75rem;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:max(var(--meta-size),11.52px);letter-spacing:var(--meta-track);
+  font-weight:var(--meta-weight);line-height:1.5;text-transform:uppercase;
+  font-variant-numeric:tabular-nums;color:var(--ink-3);
+  border-top:1px solid var(--rule);padding-top:.5rem;
+}
+#__rb .dossier > *{min-width:0;white-space:normal;overflow-wrap:anywhere}
+#__rb .dossier .dossier-origin,#__rb .dossier .dossier-counts{color:var(--ink-2)}
+#__rb .dossier .kind,#__rb .dossier .surf{font-family:inherit;color:var(--ink-2)}
+#__rb .dossier .tag,#__rb .dossier .metadate{text-transform:none;letter-spacing:.01em}
+#__rb .dossier .dossier-status{
+  display:inline-block;border:1px solid var(--rule-strong);border-radius:var(--radius);
+  padding:.12rem .4rem;color:var(--ink-2);font-weight:var(--thead-weight);
+}
+/* dossier-chrome:end */
+@media print{#__rb{display:none !important}}
+</style>
+<nav id="__rb" aria-label="Portfolio">
+  <a class="__rb-home" href="index.html"><svg class="__mark mk-bar" viewBox="0 0 64 64" width="19" height="19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 56 L32 6 L52 56" stroke-width="3.6"/><path d="M20 38 H44" stroke-width="3.6"/><path d="M32 18 H42 C51 18 51 35 42 36 H32" stroke-width="3.6"/><path d="M32 36 L51 56" stroke-width="3.6"/></svg>Alex Rajcoomar <i>portfolio</i></a>
+  <span class="__rb-row dossier" data-dossier="chip-ledger"><span class="dossier-origin">Origin / Independent</span><span class="dossier-counts">1,555 words / 2 figures / 3 tables</span><span class="dossier-cites">Citation chords / 0</span><span class="dossier-status">Metadata verified by build</span></span>
+  <span class="__rb-right"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email Alex</a><a href="research.html">Research</a><a href="atlas.html">Atlas</a><a href="library.html">All work</a></span>
+  <span class="__rb-from"><b>Built from</b> Alex&#x27;s own research, a conversation with an AI chatbot checked against NVIDIA, Micron and Alphabet filings, begun while studying AFM 382; the inputs are in content/chip-ledger.json and every figure is computed by build/chip_ledger.py, written with AI assistance.</span>
+</nav>
+<script>
+/* the trail: which passages this browser has opened. The atlas reads it and
+   rings them; the record lives in localStorage and never leaves the machine. */
+(function(){
+  if(window.__trailed) return; window.__trailed=1;
+  if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){
+    addEventListener('load',function(){setTimeout(function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});},6000);});
+  }
+  try{
+    var k='atlas.trail';
+    var u=location.pathname.split('/').pop()||'index.html';
+    var t2=JSON.parse(localStorage.getItem(k)||'{}');
+    function put(key){
+      if(t2[key]||Object.keys(t2).length<500){
+        t2[key]=(t2[key]||0)+1;
+        try{localStorage.setItem(k,JSON.stringify(t2));}catch(e){}
+      }
+    }
+    put(u+location.hash);
+    addEventListener('hashchange',function(){ put(u+location.hash); });
+  }catch(e){}
+})();
+</script>
+<!--/__rb-->
+
+<!--__case-->
+<a class="cp-skip" href="#main">Skip to content</a>
+<main class="cm-wrap" id="main">
+<header class="cm-mast">
+<p class="cm-kicker"><span>Cost analysis</span><span>8 claims checked</span></p>
+<h1>The Chip Ledger</h1>
+<p class="cm-standfirst">Alex asked an AI chatbot why NVIDIA&#8217;s margins are so high, then checked what it said against the companies&#8217; own releases. 3 of 8 statements did not hold, and one of those was his own.</p>
+<p class="cp-note"><b>Who did what.</b> The conversation, the questions and the forecast are Alex&#8217;s. An AI agent looked up the filings, wrote the code that computes every figure, and helped write the worked questions and this page. Company figures carry a source. The numbers in the worked questions are invented and describe no company.</p>
+</header>
+<section class="cm-sec" aria-labelledby="quarter"><div class="cm-grid"><div class="cm-rail"><b>01</b>The quarter</div><div>
+<h2 id="quarter">Where $100 of sales went</h2>
+<p class="cm-lede">Gross margin was 74.8%. Net income was 56.4% of sales. The distance between them is everything that never touches a chip&#8217;s cost: research, selling, administration and tax. <a href="#src-q3" aria-label="Source 1">[1]</a></p>
+<figure class="cp-fig"><svg viewBox="0 0 420 184" role="img" aria-label="Where each $100 of sales went: Cost of revenue $25.18, Research, selling and administration $7.90, Income tax $11.85, Net income $56.36"><text class="l" x="0" y="13">Cost of revenue</text><rect class="bar" x="0" y="20" width="151.9" height="16"/><text class="t" x="159.9" y="33">$25.18</text><text class="l" x="0" y="61">Research, selling and administration</text><rect class="bar" x="0" y="68" width="47.7" height="16"/><text class="t" x="55.7" y="81">$7.90</text><text class="l" x="0" y="109">Income tax</text><rect class="bar" x="0" y="116" width="71.5" height="16"/><text class="t" x="79.5" y="129">$11.85</text><text class="l" x="0" y="157">Net income</text><rect class="hot" x="0" y="164" width="340.0" height="16"/><text class="t" x="348.0" y="177">$56.36</text></svg><figcaption>Where each $100 of NVIDIA&#8217;s sales went in the quarter ended 25 October 2026. The four bars pass $100 by the $1.29 of other income that came in beside sales.</figcaption></figure>
+</div></div></section>
+<section class="cm-sec" aria-labelledby="claims"><div class="cm-grid"><div class="cm-rail"><b>02</b>The claims</div><div>
+<h2 id="claims">What the AI said, tested</h2>
+<p class="cm-lede">8 statements from the conversation. 3 are confirmed, 2 hold in part and 3 do not hold.</p>
+<div class="cp-cards">
+<article class="cp-card"><p class="cp-v ok">Confirmed</p><h3 id="revenue-was-115-84bn-gross-margin-74-8-and-net-i">Revenue was $115.84bn, gross margin 74.8% and net income $65.29bn.</h3><p class="why">Every line agrees with the release, and the lines add: gross profit $86,676m, less operating expenses $9,156m, plus other income $1,497m, less tax $13,730m, is $65,287m. <a href="#src-q3" aria-label="Source 1">[1]</a></p></article>
+<article class="cp-card"><p class="cp-v ok">Confirmed</p><h3 id="gains-on-equity-investments-lifted-the-net-margi">Gains on equity investments lifted the net margin.</h3><p class="why">They were $15,936m in Q1 FY27, 27.3% of that quarter&#8217;s net income, and had fallen to 2.7% by Q3 FY27. <a href="#src-q2" aria-label="Source 2">[2]</a> <a href="#src-q3" aria-label="Source 1">[1]</a></p></article>
+<article class="cp-card"><p class="cp-v ok">Confirmed</p><h3 id="memory-makers-lost-money-in-2023">Memory makers lost money in 2023.</h3><p class="why">Micron&#8217;s gross margin was below zero for 4 quarters in a row, Q2 FY23 to Q1 FY24, and reached −32.7%. <a href="#src-mu23" aria-label="Source 6">[6]</a></p></article>
+<article class="cp-card"><p class="cp-v part">Partly</p><h3 id="the-margin-is-guided-down-to-71-to-72-because-me">The margin is guided down to 71 to 72% because memory costs rose.</h3><p class="why">The range is in the release. The reason is not: the release never mentions memory. <a href="#src-q3" aria-label="Source 1">[1]</a></p></article>
+<article class="cp-card"><p class="cp-v part">Partly</p><h3 id="buyers-depreciate-their-chips-over-4-to-6-years">Buyers depreciate their chips over 4 to 6 years.</h3><p class="why">Alphabet moved its servers from 4 to 6 years. One buyer is not all of them, and this page holds no source for the rest. <a href="#src-goog" aria-label="Source 8">[8]</a></p></article>
+<article class="cp-card"><p class="cp-v no">Does not hold</p><h3 id="high-bandwidth-memory-earns-a-margin-of-83-to-85">High-bandwidth memory earns a margin of 83 to 85.7% at the memory makers.</h3><p class="why">The label is wrong. Micron&#8217;s 86.8% is the whole company, and its 83% is a cloud unit that sells more than this memory. Neither is a margin on high-bandwidth memory alone. <a href="#src-mu" aria-label="Source 5">[5]</a></p></article>
+<article class="cp-card"><p class="cp-v no">Does not hold</p><h3 id="the-parts-in-a-b200-cost-6-750">The parts in a B200 cost $6,750.</h3><p class="why">No source for that number was found. Epoch AI estimates about $6,400, of which memory is $2,900. NVIDIA publishes neither. <a href="#src-epoch" aria-label="Source 7">[7]</a></p></article>
+<article class="cp-card"><p class="cp-v no">Does not hold</p><h3 id="nvidias-gross-margin-will-never-fall-below-45">NVIDIA&#8217;s gross margin will never fall below 45%.</h3><p class="why">This one was Alex&#8217;s own forecast, and it had already failed. The margin was 43.5% in Q2 FY23, a quarter with about $1.32bn of charges, mostly for inventory. <a href="#src-r23" aria-label="Source 4">[4]</a> <a href="#src-p23" aria-label="Source 3">[3]</a></p></article>
+</div>
+<div class="cm-tblwrap"><table><caption>Gains on equity investments, $ millions <a href="#src-q2" aria-label="Source 2">[2]</a> <a href="#src-q3" aria-label="Source 1">[1]</a></caption><thead><tr><th scope="col">Quarter</th><th scope="col" class="num">Gains</th><th scope="col" class="num">Net income</th><th scope="col" class="num">Share</th></tr></thead><tbody><tr><th scope="row">Q1 FY27</th><td class="num">15,936</td><td class="num">58,321</td><td class="num">27.3%</td></tr><tr><th scope="row">Q2 FY27</th><td class="num">7,771</td><td class="num">59,688</td><td class="num">13.0%</td></tr><tr><th scope="row">Q3 FY27</th><td class="num">1,767</td><td class="num">65,287</td><td class="num">2.7%</td></tr></tbody></table></div>
+</div></div></section>
+<section class="cm-sec" aria-labelledby="chain"><div class="cm-grid"><div class="cm-rail"><b>03</b>The chain</div><div>
+<h2 id="chain">The physical cost that was not</h2>
+<p class="cm-lede">The chatbot took what NVIDIA is said to pay for parts, removed each supplier&#8217;s gross margin, and concluded that only about 6% of a $40,000 chip is physical cost. NVIDIA publishes none of these inputs.</p>
+<div class="cm-tblwrap"><table><caption>The chatbot&#8217;s inputs, recomputed</caption><thead><tr><th scope="col">Part</th><th scope="col" class="num">Paid</th><th scope="col" class="num">Margin</th><th scope="col" class="num">Left</th></tr></thead><tbody><tr><th scope="row">High-bandwidth memory</th><td class="num">$3,250</td><td class="num">83%</td><td class="num">$552.50</td></tr><tr><th scope="row">Logic dies and packaging</th><td class="num">$1,950</td><td class="num">66.4%</td><td class="num">$655.20</td></tr><tr><th scope="row">Board, power and assembly</th><td class="num">$1,550</td><td class="num">25%</td><td class="num">$1,162.50</td></tr></tbody><tfoot><tr><th scope="row">Total</th><td class="num">$6,750</td><td></td><td class="num">$2,370.20</td></tr></tfoot></table></div>
+<p>The arithmetic is right: $2,370 is 5.93% of $40,000. The conclusion is not. A supplier&#8217;s gross profit still has to pay for its own research, selling costs and tax. And its cost of revenue is not all physical either. A chip foundry&#8217;s is largely depreciation on machines, and those machines were another company&#8217;s sales.</p>
+<p>Follow any cost back far enough and it becomes somebody else&#8217;s revenue. The chain ends in wages, energy, raw materials and the return on capital, not in a small number of dollars of sand.</p>
+</div></div></section>
+<section class="cm-sec" aria-labelledby="margins"><div class="cm-grid"><div class="cm-rail"><b>04</b>Over time</div><div>
+<h2 id="margins">How far a margin can fall</h2>
+<p class="cm-lede">A high margin today says little about how far it can fall. Micron carries heavy fixed costs and sells at market prices, and its margin has swung much further than NVIDIA&#8217;s.</p>
+<figure class="cp-fig"><svg viewBox="0 0 340 474" role="img" aria-label="Quarterly gross margin. NVIDIA between 43.5% and 78.4%; Micron between −32.7% and 86.8%"><g transform="translate(0 14)"><text class="t" x="0" y="0">NVIDIA</text><line class="zero" x1="40" x2="330" y1="135.4" y2="135.4"/><text class="l" x="32" y="139.4" text-anchor="end">0%</text><line class="ax" x1="40" x2="330" y1="74.7" y2="74.7"/><text class="l" x="32" y="78.7" text-anchor="end">50%</text><line class="ax" x1="40" x2="330" y1="14.0" y2="14.0"/><text class="l" x="32" y="18.0" text-anchor="end">100%</text><polyline class="ln" points="40.0,57.6 53.2,56.7 66.4,56.3 79.5,56.0 92.7,55.9 105.9,82.6 119.1,70.3 132.3,58.6 145.5,57.0 158.6,50.3 171.8,45.6 185.0,43.1 198.2,40.2 211.4,44.2 224.5,44.8 237.7,46.8 250.9,62.0 264.1,47.5 277.3,46.3 290.5,44.4 303.6,44.5 316.8,44.4 330.0,44.6"/><circle class="hot" cx="198.2" cy="40.2" r="3.5"/><text class="t" x="206.2" y="33.2" text-anchor="start">78.4%</text><circle class="hot" cx="105.9" cy="82.6" r="3.5"/><text class="t" x="113.9" y="96.6" text-anchor="start">43.5%</text><text class="l" x="40" y="208.0">Q1 FY22</text><text class="l" x="330" y="208.0" text-anchor="end">Q3 FY27</text></g><g transform="translate(0 258)"><text class="t" x="0" y="0">Micron</text><line class="zero" x1="40" x2="330" y1="135.4" y2="135.4"/><text class="l" x="32" y="139.4" text-anchor="end">0%</text><line class="ax" x1="40" x2="330" y1="74.7" y2="74.7"/><text class="l" x="32" y="78.7" text-anchor="end">50%</text><line class="ax" x1="40" x2="330" y1="14.0" y2="14.0"/><text class="l" x="32" y="18.0" text-anchor="end">100%</text><polyline class="ln" points="40.0,68.5 48.3,64.9 56.6,61.8 64.9,61.4 73.1,64.6 81.4,75.8 89.7,89.0 98.0,100.7 106.3,103.1 114.6,101.2 122.9,96.1 131.1,94.0 139.4,98.9 147.7,103.4 156.0,84.3 164.3,78.0 172.6,79.1 180.9,78.1 189.1,78.7 197.4,87.5 205.7,108.8 214.0,175.1 222.3,157.0 230.6,148.5 238.9,136.3 247.1,113.0 255.4,102.8 263.7,92.6 272.0,88.8 280.3,90.7 288.6,89.7 296.9,81.2 305.1,67.4 313.4,45.1 321.7,32.7 330.0,30.0"/><circle class="hot" cx="330.0" cy="30.0" r="3.5"/><text class="t" x="322.0" y="9.0" text-anchor="end">86.8%</text><circle class="hot" cx="214.0" cy="175.1" r="3.5"/><text class="t" x="222.0" y="189.1" text-anchor="start">−32.7%</text><text class="l" x="40" y="208.0">Q1 FY18</text><text class="l" x="330" y="208.0" text-anchor="end">Q4 FY26</text></g></svg><figcaption>GAAP gross margin by quarter, on one vertical scale. Fiscal years differ: NVIDIA&#8217;s ends in January and Micron&#8217;s around the start of September.</figcaption></figure>
+<div class="cm-tblwrap"><table><caption>The range of each run, in percentage points</caption><thead><tr><th scope="col">Company</th><th scope="col" class="num">Quarters</th><th scope="col">Highest</th><th scope="col">Lowest</th><th scope="col" class="num">Points</th></tr></thead><tbody><tr><th scope="row">NVIDIA</th><td class="num">23</td><td>78.4% in Q1 FY25</td><td>43.5% in Q2 FY23</td><td class="num">34.9</td></tr><tr><th scope="row">Micron</th><td class="num">36</td><td>86.8% in Q4 FY26</td><td>−32.7% in Q2 FY23</td><td class="num">119.5</td></tr></tbody></table></div>
+</div></div></section>
+<section class="cm-sec" aria-labelledby="worked"><div class="cm-grid"><div class="cm-rail"><b>05</b>Worked</div><div>
+<h2 id="worked">Six questions behind the argument</h2>
+<p class="cm-lede">These numbers are made up. The questions are the ones the conversation kept running into.</p>
+<div class="cp-cards">
+<article class="cp-card"><h3 id="price-falls-hurt-more-than-volume-falls">Price falls hurt more than volume falls</h3>
+<p>A memory maker sells $20bn with $4bn of variable cost and $8bn of fixed cost. Which is worse, selling 25% fewer chips or cutting the price by 30%?</p>
+<div class="cp-try"><details><summary>Show the answer</summary><p>Profit starts at $8bn. Fewer chips take some variable cost with them, so profit falls to $4bn, down 50%. A lower price saves nothing, so profit falls to $2bn, down 75%. Operating leverage of 2 explains the first result and not the second.</p></details></div></article>
+<article class="cp-card"><h3 id="buy-the-chip-or-design-one">Buy the chip, or design one</h3>
+<p>A data centre needs 50,000 chips. It can buy them at $40,000 each, or finish its own design for $500m more and make them at $12,000 each. It has already spent $200m on the design.</p>
+<div class="cp-try"><details><summary>Show the answer</summary><p>Buying costs $2,000m and making costs $1,100m, so make them. The $200m is spent either way and stays out of the comparison. The two are equal at about 17,857 chips, so the answer rests on the volume forecast.</p></details></div></article>
+<article class="cp-card"><h3 id="rank-by-the-thing-you-are-short-of">Rank by the thing you are short of</h3>
+<p>Packaging slots are the limit: 10,000 a month. Chip A earns $33,000 after variable cost and takes 2 slots. Chip B earns $21,000 and takes 1. Which goes first?</p>
+<div class="cp-try"><details><summary>Show the answer</summary><p>Chip B. It earns $21,000 a slot against $16,500, or $210m a month against $165m. Ranking by profit per chip picks the wrong one.</p></details></div></article>
+<article class="cp-card"><h3 id="the-low-grade-that-only-looks-unprofitable">The low grade that only looks unprofitable</h3>
+<p>One lot costs $1,000,000 and yields 300 top-grade chips worth $900,000, 500 middle-grade worth $500,000 and 200 low-grade worth $100,000. Should the low grade be dropped?</p>
+<div class="cp-try"><details><summary>Show the answer</summary><p>No. Split the cost by chip count and the low grade carries $200,000, a loss of $100,000. Split it by sales value and it carries $66,667, a profit of $33,333. The lot costs the same either way, so dropping it only loses $100,000 of sales.</p></details></div></article>
+<article class="cp-card"><h3 id="paid-more-or-used-more">Paid more, or used more?</h3>
+<p>The plan was 100,000 chips with 192 GB of memory each at $10 a GB. The plant made 90,000, bought 18m GB at $12 and used 17.5m GB. Explain the memory cost.</p>
+<div class="cp-try"><details><summary>Show the answer</summary><p>The price cost $36m more than standard on what was bought. 90,000 chips should use 17.28m GB, so usage ran $2.2m over. Judged against the original plan, usage would look $17m under, which is only because fewer chips were made.</p></details></div></article>
+<article class="cp-card"><h3 id="how-long-does-a-chip-last">How long does a chip last?</h3>
+<p>A cluster costs $100m and earns $30m a year, at 10%. Does it pay back over 4 years, and over 6? Separately, $600m of servers were to last 4 years. After one, the estimate becomes 6.</p>
+<div class="cp-try"><details><summary>Show the answer</summary><p>Over 4 years the net present value is −$4.9m. Over 6 it is $30.7m. The estimate makes the decision. For the servers, depreciation drops from $150m a year to $90m: the $450m still on the books is spread over the 5 years left. Starting again from cost gives $100m, which is wrong.</p></details></div></article>
+</div>
+</div></div></section>
+<section class="cm-sec" aria-labelledby="controls"><div class="cm-grid"><div class="cm-rail"><b>06</b>Controls</div><div>
+<h2 id="controls">The numbers agree. The controls did not pass</h2>
+<p>On 4 December 2026 NVIDIA told the SEC its quarterly report would be late. The notice disclosed material weaknesses in internal control over financial reporting, and said the company&#8217;s earlier conclusion that those controls worked should no longer be relied on. It also said the weaknesses had not caused a misstatement in statements already issued. <a href="#src-nt" aria-label="Source 9">[9]</a></p>
+<p>The report was filed on 9 December, with the same revenue and net income. It says disclosure controls were not effective at the end of the quarter. <a href="#src-tenq" aria-label="Source 10">[10]</a></p>
+<p>For a reader of this page the two facts sit together. Every line of the quarter above agrees with the release, and agreeing with a release is a test of copying. Whether the process behind the release can be trusted is a different test, and here the company&#8217;s own filing says the controls fell short.</p>
+</div></div></section>
+<section class="cm-sec" aria-labelledby="limits"><div class="cm-grid"><div class="cm-rail"><b>07</b>Limits</div><div>
+<h2 id="limits">What was checked, and when</h2>
+<ul><li>NVIDIA&#8217;s quarter, its gains and all of its quarterly margins were read again in its own releases on 19 December 2026.</li><li>Micron&#8217;s quarterly margins were collected from its releases on 4 December 2026. Only the latest was checked a second time.</li><li>The SEC filings were read on 4 December 2026, except Alphabet&#8217;s annual report and NVIDIA&#8217;s late report, which were found through a search and read only in summary.</li><li>The bill of materials and the supplier margins are a chatbot&#8217;s numbers. They are shown to test its reasoning, not as facts.</li><li>This is a study of accounting, not investment advice.</li></ul>
+<h3 id="sources">Sources</h3>
+<ol class="cp-src"><li id="src-q3"><a href="https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027">NVIDIA: results for the third quarter of fiscal 2027, 17 November 2026</a></li><li id="src-q2"><a href="https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027">NVIDIA: results for the second quarter of fiscal 2027</a></li><li id="src-p23"><a href="https://nvidianews.nvidia.com/news/nvidia-announces-preliminary-financial-resultsfor-second-quarter-fiscal-2023">NVIDIA: preliminary results for the second quarter of fiscal 2023, with the inventory charge</a></li><li id="src-r23"><a href="https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2023">NVIDIA: results for the second quarter of fiscal 2023</a></li><li id="src-mu"><a href="https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm">Micron: results for the fourth quarter of fiscal 2026, filed with the SEC</a></li><li id="src-mu23"><a href="https://www.sec.gov/Archives/edgar/data/723125/000072312523000051/a2023q4ex991-pressrelease.htm">Micron: results for the fourth quarter of fiscal 2023, filed with the SEC</a></li><li id="src-epoch"><a href="https://epoch.ai/data-insights/b200-cost-breakdown">Epoch AI: what an NVIDIA B200 costs to produce</a></li><li id="src-goog"><a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/goog-20231231.htm">Alphabet: Form 10-K for 2023, with the change in server lives</a></li><li id="src-nt"><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm">NVIDIA: notification of late filing, Form 12b-25, 4 December 2026</a></li><li id="src-tenq"><a href="https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm">NVIDIA: Form 10-Q for the quarter ended 25 October 2026, filed 9 December 2026</a></li></ol>
+</div></div></section>
+</main>
+<!--/__case-->
+<!--__hire-->
+<style>
+#__rb-hire{
+  display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;
+  padding:1.25rem clamp(1rem,4vw,2rem);margin:1.5rem auto 0;
+  border-block:1px solid #ddd9cf;background:#faf9f6;color:#16150f;
+  font:500 15px/1.5 InterVar,system-ui,sans-serif;letter-spacing:normal;
+  text-align:left;text-transform:none;white-space:normal;overflow-wrap:anywhere
+}
+#__rb-hire > div{max-width:70ch;margin:auto}
+#__rb-hire .hire-links{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-block:.65rem}
+#__rb-hire a{color:#14509b;font:inherit;text-decoration:underline;text-underline-offset:.2em}
+#__rb-hire a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#__rb-hire .hire-source{font-size:13px;font-weight:400}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #__rb-hire{background:#0d0e11;color:#f3f3f0;border-color:#26282d}
+  :root:not([data-theme="light"]) #__rb-hire a{color:#8fb6ee}
+}
+:root[data-theme="dark"] #__rb-hire{background:#0d0e11;color:#f3f3f0;border-color:#26282d}
+:root[data-theme="dark"] #__rb-hire a{color:#8fb6ee}
+</style>
+<nav id="__rb-hire" aria-label="Contact Alex Rajcoomar">
+  <div>Alex Rajcoomar, Bachelor of Accounting and Financial Management (Honours, Co-op), Analytics stream. Available for co-op January to April 2027.
+    <div class="hire-links"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email</a><a href="/?lens=audit">More Audit work</a></div>
+    <div class="hire-source"><b>Built from</b> Alex&#x27;s own research, a conversation with an AI chatbot checked against NVIDIA, Micron and Alphabet filings, begun while studying AFM 382; the inputs are in content/chip-ledger.json and every figure is computed by build/chip_ledger.py, written with AI assistance.</div>
+  </div>
+</nav><!--/__hire-->
+<!--__rbp-->
+<!-- The pill styles itself: this block used to live only with the top bar,
+     so the seven tool pages, which carry the pill alone, rendered it as an
+     unstyled link at the very end of the document. Whatever carries the
+     pill now carries its style. -->
+<style id="__rbp-style">
+#__rb-pill{
+  position:fixed;left:14px;bottom:14px;z-index:2147483000;
+  display:inline-flex;align-items:center;gap:.45rem;padding:.58rem .9rem;
+  background:rgba(22,21,15,.93);color:#faf9f6;text-decoration:none;border-radius:99px;
+  font:600 12.5px/1 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  border:1px solid rgba(255,255,255,.16);box-shadow:0 6px 22px rgba(0,0,0,.28);
+  opacity:0;transform:translateY(6px);pointer-events:none;
+  transition:opacity .2s ease,transform .2s ease;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+#__rb-pill.__on{opacity:1;transform:none;pointer-events:auto}
+#__rb-pill:hover{background:#16150f;color:#fff}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
+  :root:not([data-theme="light"]) #__rb-pill:hover{background:#fff;color:#000}
+}
+:root[data-theme="dark"] #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
+:root[data-theme="dark"] #__rb-pill:hover{background:#fff;color:#000}
+@media (prefers-reduced-motion:reduce){#__rb-pill{transition:none}}
+@media print{#__rb-pill{display:none !important}}
+#__rb-pill.__rb-pair{
+  max-width:calc(100% - 28px);padding:0;border:0;background:none;
+  box-shadow:none;border-radius:0;backdrop-filter:none;gap:6px;
+}
+/* The single pill's dark-face and hover fills outrank the rule above, and
+   showed as a light block in the gap between the two links. The pair is a
+   container, not a surface: only its links are painted. */
+:root #__rb-pill.__rb-pair,:root #__rb-pill.__rb-pair:hover{
+  background:none;border-color:transparent;box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none
+}
+#__rb-pill.__rb-pair a{
+  display:block;min-width:0;box-sizing:border-box;padding:10px 8px;
+  font:inherit;line-height:1.25;text-align:center;overflow-wrap:anywhere;
+  background:#16150f;color:#faf9f6;border:1px solid #8a847c;border-radius:0;text-decoration:none
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
+}
+:root[data-theme="dark"] #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
+#__rb-pill.__rb-pair a:hover{ text-decoration:underline }
+#__rb-pill.__rb-pair a:focus-visible,#__rb a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
+/* A tool keeps its original provenance line in the end card. */
+#__rb-from{margin:0;font:400 13px/1.45 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#66635a;max-width:70ch}
+#__rb-from b{font-weight:600;color:#55524a}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #__rb-from{color:#8f929a}
+  :root:not([data-theme="light"]) #__rb-from b{color:#b9bbc1}
+}
+:root[data-theme="dark"] #__rb-from{color:#8f929a}
+:root[data-theme="dark"] #__rb-from b{color:#b9bbc1}
+</style>
+<!-- With scripts off nothing ever adds the __on class, and the only way
+     back from a tool page vanished. The pill needs its script for the
+     scroll threshold, not for existing. -->
+<noscript><style>#__rb-pill{opacity:1 !important;transform:none !important;pointer-events:auto !important}</style></noscript>
+<a id="__rb-pill" href="research.html">&#8592; Research</a>
+<script>
+(function(){
+  var p=document.getElementById('__rb-pill'); if(!p) return;
+  /* On a page with the top bar the pill waits until the bar has scrolled
+     out of reach. On a page without one (the tools carry no bar, because a
+     bar inside a full-screen application sits in the wrong place) the pill
+     is the only way back, so it is there from the first paint: a tool
+     screen shorter than the threshold used to strand the reader entirely. */
+  var TH=document.getElementById('__rb')?160:-1;
+  var t=false;
+  function run(){ t=false;
+    p.classList.toggle('__on',(window.scrollY||document.documentElement.scrollTop)>TH); }
+  function q(){ if(!t){ t=true; requestAnimationFrame(run); } }
+  addEventListener('scroll',q,{passive:true}); run();
+})();
+/* the trail, for the pages that carry only the pill (the tools) */
+(function(){
+  if(window.__trailed) return; window.__trailed=1;
+  if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){
+    addEventListener('load',function(){setTimeout(function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});},6000);});
+  }
+  try{
+    var k='atlas.trail';
+    var u=location.pathname.split('/').pop()||'index.html';
+    var t2=JSON.parse(localStorage.getItem(k)||'{}');
+    function put(key){
+      if(t2[key]||Object.keys(t2).length<500){
+        t2[key]=(t2[key]||0)+1;
+        try{localStorage.setItem(k,JSON.stringify(t2));}catch(e){}
+      }
+    }
+    put(u+location.hash);
+    addEventListener('hashchange',function(){ put(u+location.hash); });
+  }catch(e){}
+})();
+</script>
+<!--/__rbp-->
+</body>
+</html>
