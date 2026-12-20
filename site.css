@@ -30,41 +30,46 @@
   descent-override:22%;
   line-gap-override:0%;
 }
-/* Self-hosted editorial serif & instrument monospace already recorded in fonts/manifest.json */
+/* Source Serif 4 and IBM Plex Mono for the shell, cut by build/chrome_fonts.py
+   to what the shell can show and recorded in fonts/manifest.json; check 10c
+   refuses a page character a chrome subset lacks. The roman keeps the optical
+   size axis and the weights 400 to 640; the italic carries only the thesis's
+   emphasis. Plex Mono ships three static weights, so a rule asks for 400, 500
+   or 600 and nothing between (check 10d). */
 @font-face{
   font-family:"SourceSerif4";
   font-style:normal;
-  font-weight:200 900;
+  font-weight:400 640;
   font-display:swap;
-  src:url("fonts/sourceserif4-five-shall-paragraphs.woff2") format("woff2");
+  src:url("fonts/sourceserif4-chrome.woff2") format("woff2");
 }
 @font-face{
   font-family:"SourceSerif4";
   font-style:italic;
-  font-weight:200 900;
+  font-weight:400;
   font-display:swap;
-  src:url("fonts/sourceserif4-five-shall-paragraphs-italic.woff2") format("woff2");
+  src:url("fonts/sourceserif4-chrome-italic.woff2") format("woff2");
 }
 @font-face{
   font-family:"IBMPlexMono";
   font-style:normal;
   font-weight:400;
   font-display:swap;
-  src:url("fonts/ibmplexmono-afm291-workbook-400.woff2") format("woff2");
+  src:url("fonts/ibmplexmono-chrome-400.woff2") format("woff2");
 }
 @font-face{
   font-family:"IBMPlexMono";
   font-style:normal;
   font-weight:500;
   font-display:swap;
-  src:url("fonts/ibmplexmono-afm291-workbook-500.woff2") format("woff2");
+  src:url("fonts/ibmplexmono-chrome-500.woff2") format("woff2");
 }
 @font-face{
   font-family:"IBMPlexMono";
   font-style:normal;
   font-weight:600;
   font-display:swap;
-  src:url("fonts/ibmplexmono-afm291-workbook-600.woff2") format("woff2");
+  src:url("fonts/ibmplexmono-chrome-600.woff2") format("woff2");
 }
 
 /* ------------------------------ tokens ------------------------------ */
@@ -4810,8 +4815,34 @@ html.selected-review .stack-end{
 .am-caveat{margin-top:.4rem;padding-top:.35rem;border-top:1px solid var(--rule);color:var(--ink-3);font-size:.76rem}
 .am-caveat a{color:var(--accent);font-weight:560}
 .am-reset{justify-self:start;font:inherit;font-size:.74rem;min-height:2.2rem;padding:.2rem .5rem;
-  border:1px solid var(--rule-strong);border-radius:var(--radius);background:none;color:var(--ink-3);cursor:pointer}
+  border:1px solid var(--edge);border-radius:var(--radius);background:none;color:var(--ink-2);cursor:pointer}
 .am-reset:hover{border-color:var(--ink);color:var(--ink)}
+/* ---- type-moments:begin ---- */
+.am-first{margin:.45rem 0 0;font-size:.76rem;line-height:1.4;color:var(--ink-2)}
+.am-first[hidden]{display:none}
+/* micro-figures: drawn by the build from each finding's record; text sits on
+   --ink/--ink-2/--ref and strokes on --edge or stronger, so both themes hold
+   4.5:1 for text and 3:1 for marks */
+.fx{display:block;width:100%;max-width:26rem;height:auto;margin:.4rem 0 0;overflow:visible}
+.fx text{font:500 9px/1 "IBMPlexMono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--ink-2)}
+.fx .fx-b{fill:var(--ink);font-weight:600}
+.fx .fx-s{fill:var(--ink-2);font-weight:400}
+.fx .fx-c{fill:var(--ref);font-weight:600}
+.fx .fx-c1{fill:var(--accent);font-weight:600}
+.fx .fx-c2{fill:var(--ref);font-weight:600}
+.fx-ax{stroke:var(--edge);stroke-width:1}
+.fx-cut{stroke:var(--ref);stroke-width:1.4;stroke-dasharray:2.5 2}
+.fx-dot{fill:var(--paper);stroke:var(--accent);stroke-width:1.4}
+.fx-dot.fx-on{fill:var(--accent)}
+.fx-bar{fill:var(--accent)}
+.fx-bar.fx-neg{fill:var(--ref)}
+.fx-p1,.fx-p2{fill:none;stroke-width:1.6}
+.fx-p1{stroke:var(--accent)}
+.fx-p2{stroke:var(--ref);stroke-dasharray:4 3}
+.fx-cell{fill:none;stroke:var(--accent);stroke-width:1.2}
+.fx-mk{fill:var(--accent)}
+.am-rev > .fx{margin:0}
+/* ---- type-moments:end ---- */
 .lens-everything .lens-find{margin-top:.75rem}
 .atlas-lens{margin:.55rem 0 0;padding:.45rem .65rem;border:1px solid var(--edge);background:var(--panel);
   color:var(--ink);font-size:.84rem;line-height:1.4}
@@ -5908,6 +5939,7 @@ html.js .descent-globe .tease-globe.hero-globe::after{display:none}
 }
 .dir-monograph > .stage .am-q{font-size:.8rem;line-height:1.42;margin-bottom:.46rem;color:var(--ink)}
 .dir-monograph > .stage .am-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.42rem}
+@media (min-width:64rem){.dir-monograph > .stage .am-opts[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .dir-monograph > .stage .am-opt{
   text-align:left;padding:.46rem .62rem;font-size:.77rem;line-height:1.3;
   background:var(--paper);border:1px solid var(--edge);color:var(--ink);
@@ -5972,7 +6004,7 @@ html.js .descent-globe .tease-globe.hero-globe::after{display:none}
 .b-descent-pill{display:none}
 .horizon-acts{display:inline-flex;align-items:center;gap:.35rem;flex:none}
 .sphere-expand-btn,.sphere-close-btn{
-  font:640 .72rem/1 "IBMPlexMono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font:600 .72rem/1 "IBMPlexMono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   letter-spacing:.05em;text-transform:uppercase;
   min-height:44px;min-width:44px;padding:0 .65rem;
   border:1px solid var(--edge);border-radius:var(--radius);
@@ -6096,7 +6128,7 @@ html.sphere-modal-open{overflow:hidden}
     border-top:1px solid var(--rule-strong);background:var(--panel);
   }
   .horizon-count{
-    font:560 .72rem/1.25 "IBMPlexMono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font:600 .72rem/1.25 "IBMPlexMono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
     color:var(--ink-2);font-variant-numeric:tabular-nums;
     min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
@@ -6130,7 +6162,7 @@ html.sphere-modal-open{overflow:hidden}
     padding-bottom:.45rem;border-bottom:1px solid var(--rule-strong);
   }
   .sphere-exp-title{
-    font:660 .76rem/1.2 "IBMPlexMono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font:600 .76rem/1.2 "IBMPlexMono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
     letter-spacing:.08em;text-transform:uppercase;color:var(--ref);
   }
   .dir-monograph .descent-globe.sphere-expanded .tease-globe.hero-globe{
@@ -6216,11 +6248,11 @@ html.sphere-modal-open{overflow:hidden}
     display:flex;align-items:center;gap:.4rem;width:100%;
     font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;
   }
-  .b-code{font:700 .74rem/1 "IBMPlexMono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ref)}
+  .b-code{font:600 .74rem/1 "IBMPlexMono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ref)}
   .b-role{font-family:"SourceSerif4",Georgia,serif;font-size:.96rem;font-weight:600;text-transform:none;letter-spacing:0;color:var(--ink)}
   .b-card[aria-pressed="true"] .b-role{color:var(--ink)}
   .b-fig{
-    font:700 1.28rem/1.08 "IBMPlexMono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font:600 1.28rem/1.08 "IBMPlexMono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
     font-variant-numeric:tabular-nums;color:var(--ink);
   }
   .b-note{font-size:.79rem;line-height:1.35;color:var(--ink-2);white-space:normal;overflow:visible}
@@ -6290,12 +6322,12 @@ html.sphere-modal-open{overflow:hidden}
   .b-dp-dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--ref)}
   .b-dp-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:.08rem}
   .b-dp-doc{font-size:.78rem;font-weight:660;line-height:1.2;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .b-dp-pa{font:560 .67rem/1.1 "IBMPlexMono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .b-dp-pa{font:600 .67rem/1.1 "IBMPlexMono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink-2);font-variant-numeric:tabular-nums}
   .b-dp-btn{
     flex:none;min-height:44px;min-width:44px;padding:0 .72rem;
     border:1px solid var(--ink);border-radius:var(--radius);
     background:var(--ink);color:var(--paper);cursor:pointer;
-    font:640 .72rem/1 "IBMPlexMono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font:600 .72rem/1 "IBMPlexMono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
     letter-spacing:.05em;text-transform:uppercase;
   }
   .b-dp-btn:hover,.b-dp-btn:focus-visible{background:var(--ref);border-color:var(--ref);color:var(--paper)}
