@@ -5574,7 +5574,7 @@ def add_returns_everywhere():
 
 
 # --------------------------------------------------------------- write ----
-ATLAS_BODY = r"""<section class="band atlas-band" id="atlas">
+ATLAS_BODY = r"""<section class="band atlas-band" id="atlas" data-sample-src="{sample_src}">
   <div class="shell atlas-grid">
     <div class="atlas-side">
       <div class="atlas-head">
@@ -5993,6 +5993,7 @@ def page_atlas():
     nsec, ndoc = len(pts), len(ordered)
     zones_a = ",".join("%.3f" % ATLAS["zones"][z][1] for z in ("independent", "course") if z in ATLAS["zones"])
     body = ATLAS_BODY.format(nsec=format(nsec, ","), ndoc=ndoc, ATLAS_ZONES_A=zones_a,
+                             sample_src=asset("atlas-sample.js"),
                              mark_atlas=marks_mod.svg("atlas"),
                              plates="\n".join(plates), guide="\n".join(guide),
                              facts=json.dumps(F["js"], separators=(",", ":")).replace("</", "<\\/"),
