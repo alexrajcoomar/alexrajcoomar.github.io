@@ -38,7 +38,7 @@
      check 27 holds this list and the key on the page to each other, so a
      channel drawn without a key entry, or a key entry nothing draws, fails
      the build. The label stages carry their own keys beside them. */
-  var CHANNELS = ["ind", "per", "cou", "too", "shr", "vis", "lnk", "dsc", "zon", "aut", "cor", "lgt"];
+  var CHANNELS = ["ind", "per", "cou", "too", "shr", "vis", "lnk", "dsc", "zon", "aut", "cor", "lgt", "lns"];
   /* Narrow: the sphere leads and the index follows. Tiny: there is no clear
      ring around the sphere to put type in at all. A tablet is the first and
      not the second. */
@@ -236,6 +236,7 @@
   if (!ctx) return;
   var dpr = 1, W = 0, H = 0, cx = 0, cy = 0, R0 = 0;
   var cam = { yaw: 0.6, pitch: -0.34, zoom: 1 };
+  var lensWant = null;
   var vYaw = 0, vPitch = 0, dragging = false, lastX = 0, lastY = 0, moved = 0;
   var hover = null, filter = "", shown = pts.length;
   var mode = "tour", step = 0, focus = null, staged = null, turned = false;
@@ -979,6 +980,8 @@
   function draw() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
+    cv.setAttribute("data-yaw", cam.yaw.toFixed(3));
+    cv.setAttribute("data-pitch", cam.pitch.toFixed(3));
     drawSilhouette();
     drawReferenceFrame();
     drawGraticule(gridA);
@@ -1055,6 +1058,11 @@
          forward. The connection drawn is the one the data records. */
       if (wlR && !focus) {
         boost = p.r === wlR ? Math.max(boost, 1.7) : boost * 0.55;
+      }
+      /* a role carried from home lights that role's documents and lets
+         the rest recede, the same claim the home sphere makes */
+      if (lensWant && !litFn && !filter && !focus) {
+        boost = (p.r && lensWant[p.r.url]) ? Math.max(boost, 1.35) : boost * 0.38;
       }
       var lf = 0;
       if (L) {
@@ -2830,6 +2838,62 @@
     var cf0 = facing([cameFrom.x, cameFrom.y, cameFrom.z]);
     cam.yaw = cf0.yaw; cam.pitch = cf0.pitch;
   }
+  /* A reader who arrives from home keeps the sphere's last orientation
+     and the role they chose. URL params win; the session store is next. */
+  var carriedYaw = null, carriedPitch = null;
+  try {
+    var uq = new URLSearchParams(location.search);
+    if (uq.has("yaw") && uq.has("pitch")) {
+      carriedYaw = +uq.get("yaw"); carriedPitch = +uq.get("pitch");
+    } else {
+      /* Session yaw is a fallback for a core-page arrival whose link lost
+         its query. A reload of the Atlas itself is not that arrival: the
+         tour stays the first face, as it is on a fresh visit. */
+      var fromOther = false;
+      if (document.referrer) {
+        var ref = new URL(document.referrer);
+        var refPage = ref.pathname.split("/").pop() || "index.html";
+        fromOther = ref.origin === location.origin && refPage !== "atlas.html"
+          && /^(index|library|resume|about|selected)\.html$/.test(refPage);
+      }
+      if (fromOther) {
+        var sy = sessionStorage.getItem("sphere.yaw"), sp = sessionStorage.getItem("sphere.pitch");
+        if (sy != null && sp != null) { carriedYaw = +sy; carriedPitch = +sp; }
+      }
+    }
+  } catch (e) {}
+  if (carriedYaw != null && isFinite(carriedYaw) && carriedPitch != null && isFinite(carriedPitch)) {
+    cam.yaw = carriedYaw; cam.pitch = carriedPitch;
+  }
+  (function () {
+    var roles = {};
+    try { roles = JSON.parse((document.getElementById("lens-roles") || {}).textContent || "{}"); } catch (e) {}
+    var v = null;
+    try { v = new URLSearchParams(location.search).get("lens") || localStorage.getItem("lens") || sessionStorage.getItem("lens"); } catch (e) {}
+    var urls = v && v !== "all" ? roles[v] : null;
+    if (!urls || !urls.length) return;
+    lensWant = {};
+    for (var ui = 0; ui < urls.length; ui++) lensWant[urls[ui]] = true;
+    var nLit = 0, sx = 0, sy = 0, sz = 0;
+    regions.forEach(function (g) {
+      g.lens = !!lensWant[g.url];
+      if (g.el) g.el.classList.toggle("is-lens", g.lens);
+      if (g.lens) { nLit++; sx += g.x; sy += g.y; sz += g.z; }
+    });
+    var note = document.getElementById("atlas-lens");
+    if (note) {
+      note.hidden = false;
+      note.textContent = "Role carried from home: " + v + ". " + nLit + " documents lit.";
+    }
+    document.documentElement.setAttribute("data-lens", v);
+    if (carriedYaw == null) {
+      var mag = Math.sqrt(sx * sx + sy * sy + sz * sz);
+      if (nLit && mag > 0.05) {
+        var lf = facing([sx / mag, sy / mag, sz / mag]);
+        cam.yaw = lf.yaw; cam.pitch = lf.pitch;
+      }
+    }
+  })();
   var seen = false, wanted = -1;
   try { seen = localStorage.getItem("atlas.seen") === "1"; } catch (e) {}
   var m0 = /^#label-(\d)$/.exec(location.hash || "");
@@ -2840,7 +2904,7 @@
   setView(savedView ? savedView === "globe" : true);
 
   if (wanted >= 0) { toTour(wanted); }
-  else if (seen) {
+  else if (seen || (carriedYaw != null && isFinite(carriedYaw) && carriedPitch != null && isFinite(carriedPitch))) {
     toFree(false);
     if (cameFrom) {
       hintEl.textContent = "You came from \u201c" + cameFrom.title +
@@ -2848,6 +2912,14 @@
     }
   }
   else { toTour(0); }
+  /* Tour and free mode both fly the camera. A reader who arrived with an
+     orientation keeps that face: the fly is cancelled and the carried
+     yaw and pitch are put back before the first paint. */
+  if (wanted < 0 && carriedYaw != null && isFinite(carriedYaw) && carriedPitch != null && isFinite(carriedPitch)) {
+    tween = null;
+    driftUntil = 0;
+    cam.yaw = carriedYaw; cam.pitch = carriedPitch;
+  }
   booted = true;
   invalidate();
   /* One section a day, the same for every visit that day, drawn from the

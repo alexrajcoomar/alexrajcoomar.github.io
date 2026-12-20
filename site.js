@@ -825,6 +825,10 @@
     try {
       var q = new URLSearchParams(location.search).get("lens");
       if (q) pick(q);
+      else {
+        var stored = localStorage.getItem("lens") || sessionStorage.getItem("lens");
+        if (stored) pick(stored);
+      }
     } catch (e) {}
     function current() {
       var c = box.querySelector('input[name="lens"]:checked');
@@ -835,10 +839,12 @@
         var url = new URL(link.href, location.href);
         /* Same origin, any folder: the site is served from a domain root,
            a project subpath or a local copy, and the link is relative. */
-        if (url.origin !== location.origin || !/(^|\/)resume\.html$/.test(url.pathname)) return;
+        if (url.origin !== location.origin) return;
+        var path = url.pathname.split("/").pop() || "index.html";
+        if (!/^(index|atlas|library|resume|about|selected)\.html$/.test(path)) return;
         if (value === "all") url.searchParams.delete("lens");
         else url.searchParams.set("lens", value);
-        link.setAttribute("href", "resume.html" + url.search + url.hash);
+        link.setAttribute("href", path + url.search + url.hash);
       });
     }
     /* Keep the original row order so Everything can restore it. Rows for
@@ -889,10 +895,19 @@
     }
     document.documentElement.setAttribute("data-lens", current());
     carry(current());
+    try {
+      var arrived = current();
+      if (arrived === "all") sessionStorage.setItem("lens", "all");
+      else { localStorage.setItem("lens", arrived); sessionStorage.setItem("lens", arrived); }
+    } catch (e) {}
     box.addEventListener("change", function () {
       var v = current();
       document.documentElement.setAttribute("data-lens", v);
       carry(v);
+      try {
+        if (v === "all") { localStorage.removeItem("lens"); sessionStorage.setItem("lens", "all"); }
+        else { localStorage.setItem("lens", v); sessionStorage.setItem("lens", v); }
+      } catch (e) {}
       try {
         var u = new URL(location.href);
         if (v === "all") u.searchParams.delete("lens"); else u.searchParams.set("lens", v);
@@ -911,7 +926,10 @@
     var briefs = document.querySelectorAll(".hirebrief[data-lens]");
     if (!briefs.length) return;
     var q = null;
-    try { q = new URLSearchParams(location.search).get("lens"); } catch (e) {}
+    try {
+      q = new URLSearchParams(location.search).get("lens")
+        || localStorage.getItem("lens") || sessionStorage.getItem("lens");
+    } catch (e) {}
     if (!q || q === "all") return;
     var hit = null;
     for (var i = 0; i < briefs.length; i++) if (briefs[i].getAttribute("data-lens") === q) hit = briefs[i];
@@ -935,6 +953,75 @@
         if (num && nums[m]) num.textContent = nums[m];
       }
     }
+  })();
+
+  /* Carry the chosen role, and the sphere's last orientation, across the
+     core pages. URL params win on arrival; this browser's session and
+     local store keep the same choice when a link has no query. Nothing
+     leaves the machine. */
+  (function () {
+    var KEEP = /^(index|atlas|library|resume|about|selected)\.html$/;
+    function lensNow() {
+      var box = document.getElementById("lens");
+      if (box) {
+        var c = box.querySelector('input[name="lens"]:checked');
+        if (c) return c.value;
+      }
+      try {
+        var q = new URLSearchParams(location.search).get("lens");
+        if (q) return q;
+        return localStorage.getItem("lens") || sessionStorage.getItem("lens") || "all";
+      } catch (e) { return "all"; }
+    }
+    function orientNow() {
+      var host = document.getElementById("atlasmini") || document.getElementById("acanvas");
+      var yaw = host && host.getAttribute("data-yaw");
+      var pitch = host && host.getAttribute("data-pitch");
+      try {
+        var u = new URL(location.href);
+        if (!yaw) yaw = u.searchParams.get("yaw") || sessionStorage.getItem("sphere.yaw");
+        if (!pitch) pitch = u.searchParams.get("pitch") || sessionStorage.getItem("sphere.pitch");
+      } catch (e) {}
+      return { yaw: yaw, pitch: pitch };
+    }
+    function persist() {
+      var v = lensNow(), o = orientNow();
+      try {
+        if (v && v !== "all") { localStorage.setItem("lens", v); sessionStorage.setItem("lens", v); }
+        else { sessionStorage.setItem("lens", "all"); }
+        if (o.yaw) sessionStorage.setItem("sphere.yaw", o.yaw);
+        if (o.pitch) sessionStorage.setItem("sphere.pitch", o.pitch);
+      } catch (e) {}
+      document.documentElement.setAttribute("data-lens", v);
+      return { v: v, o: o };
+    }
+    function carryAll() {
+      var st = persist();
+      document.querySelectorAll("a[href]").forEach(function (link) {
+        var url;
+        try { url = new URL(link.href, location.href); } catch (e) { return; }
+        if (url.origin !== location.origin) return;
+        var path = url.pathname.split("/").pop() || "index.html";
+        if (!KEEP.test(path)) return;
+        if (st.v === "all") url.searchParams.delete("lens");
+        else url.searchParams.set("lens", st.v);
+        if (st.o.yaw && st.o.pitch) {
+          url.searchParams.set("yaw", st.o.yaw);
+          url.searchParams.set("pitch", st.o.pitch);
+        }
+        var href = link.getAttribute("href") || "";
+        if (href.charAt(0) === "/" || href.indexOf("://") >= 0) return;
+        link.setAttribute("href", path + url.search + url.hash);
+      });
+    }
+    persist();
+    carryAll();
+    document.addEventListener("lenschange", carryAll);
+    document.addEventListener("click", function (e) {
+      var a = e.target && e.target.closest && e.target.closest("a[href]");
+      if (a) carryAll();
+    }, true);
+    addEventListener("pagehide", persist);
   })();
 
   (function () {
@@ -1471,10 +1558,23 @@
         for (var lc = 0; lc < D.lk.length; lc++) {
           if (drawChord(D, D.lk[lc].g, D.lk[lc].out, D.lk[lc].into, chordP)) drawn++;
         }
+      } else if (lensLit) {
+        /* a chosen role draws the chords among the documents it lights,
+           so the territory reads as a connected argument, not a scatter */
+        for (var ci = 0; ci < docs.length; ci++) {
+          if (!lensLit[ci]) continue;
+          var LD = docs[ci];
+          for (var lj = 0; lj < LD.lk.length; lj++) {
+            var other = LD.lk[lj].g, oi = docs.indexOf(other);
+            if (oi > ci && lensLit[oi]) {
+              if (drawChord(LD, other, LD.lk[lj].out, LD.lk[lj].into, 1)) drawn++;
+            }
+          }
+        }
       }
       /* the sphere says what it is showing: the chords with a visible
          segment in this paint, readable by anything that wants to check */
-      if (hd >= 0) host.setAttribute("data-chords", drawn); else host.removeAttribute("data-chords");
+      if (hd >= 0 || lensLit) host.setAttribute("data-chords", drawn); else host.removeAttribute("data-chords");
       for (var i = 0; i < pts.length; i++) {
         var p = pts[i];
         var x1 = p.x * _cy1 + p.z * _sy1;
@@ -1732,12 +1832,23 @@
       host.setAttribute("data-yaw", yaw.toFixed(3));
       host.setAttribute("data-pitch", pitch.toFixed(3));
       /* one more frame while anything is still settling; none once it has */
-      if (dragT || vy !== 0 || vp !== 0 || springOn || chordT0 || corT0) kick(); else lastT = 0;
+      if (dragT || vy !== 0 || vp !== 0 || springOn || chordT0 || corT0) kick();
+      else {
+        lastT = 0;
+        try {
+          sessionStorage.setItem("sphere.yaw", yaw.toFixed(3));
+          sessionStorage.setItem("sphere.pitch", pitch.toFixed(3));
+        } catch (e) {}
+      }
     }
 
     /* The box is sized by CSS before this deferred script runs, so the first
        layout can paint the complete instrument without a delayed swap. */
-    function bootTeaser() { host.setAttribute("data-corona", "none"); size(); paint(); }
+    function bootTeaser() {
+      host.setAttribute("data-corona", "none"); size(); paint();
+      host.setAttribute("data-yaw", yaw.toFixed(3));
+      host.setAttribute("data-pitch", pitch.toFixed(3));
+    }
     bootTeaser();
     var t0;
     window.addEventListener("resize", function () {
@@ -1826,20 +1937,62 @@
        motion it is faced at once. Everything restores the home the build set. */
     var baseYaw = homeYaw, basePitch = homePitch;
     function lensHome() {
+      if (lensLit && docs.length) {
+        var sx = 0, sy = 0, sz = 0, nLit = 0;
+        for (var ti = 0; ti < docs.length; ti++) {
+          if (!lensLit[ti] || !docs[ti].p) continue;
+          var tv = nrm(docs[ti].p);
+          sx += tv[0]; sy += tv[1]; sz += tv[2]; nLit++;
+        }
+        var mag = Math.sqrt(sx * sx + sy * sy + sz * sz);
+        if (nLit && mag > 0.08) {
+          var terr = facingOf([sx, sy, sz]);
+          homeYaw = terr.yaw; homePitch = terr.pitch;
+          return;
+        }
+      }
       if (lensFirst >= 0 && docs[lensFirst]) {
         var lf = facingOf(docs[lensFirst].p); homeYaw = lf.yaw; homePitch = lf.pitch;
       } else { homeYaw = baseYaw; homePitch = basePitch; }
     }
+    function readOrient() {
+      try {
+        var uo = new URL(location.href);
+        var ry = uo.searchParams.get("yaw"), rp = uo.searchParams.get("pitch");
+        if (ry == null) ry = sessionStorage.getItem("sphere.yaw");
+        if (rp == null) rp = sessionStorage.getItem("sphere.pitch");
+        if (ry != null && rp != null && isFinite(+ry) && isFinite(+rp)) return { yaw: +ry, pitch: +rp };
+      } catch (e) {}
+      return null;
+    }
     setLens(document.documentElement.getAttribute("data-lens") || "all");
     lensHome();
-    if (lensFirst >= 0) { yaw = homeYaw; pitch = homePitch; }
+    var kept = readOrient();
+    if (kept) { yaw = homeYaw = kept.yaw; pitch = homePitch = kept.pitch; }
+    else if (lensLit || lensFirst >= 0) { yaw = homeYaw; pitch = homePitch; }
+    paint();
+    host.setAttribute("data-yaw", yaw.toFixed(3));
+    host.setAttribute("data-pitch", pitch.toFixed(3));
+    try {
+      sessionStorage.setItem("sphere.yaw", yaw.toFixed(3));
+      sessionStorage.setItem("sphere.pitch", pitch.toFixed(3));
+    } catch (e) {}
     document.addEventListener("lenschange", function (e) {
       setLens(e.detail); lensHome();
       refreshLensRows();
       markRow(hover >= 0 && own.length ? own[hover] : -1);
       if (reducedM) { yaw = homeYaw; pitch = homePitch; }
+      try {
+        sessionStorage.setItem("sphere.yaw", homeYaw.toFixed(3));
+        sessionStorage.setItem("sphere.pitch", homePitch.toFixed(3));
+      } catch (x) {}
       if (rowsD.length) descend();
+      else {
+        yaw = homeYaw; pitch = homePitch;
+      }
       paint();
+      host.setAttribute("data-yaw", yaw.toFixed(3));
+      host.setAttribute("data-pitch", pitch.toFixed(3));
     });
     /* crossing 64rem lays the beacons on, or takes them off, with one paint */
     if (bcnWide && bcnLayer) {
@@ -1918,6 +2071,12 @@
           if (curDoc >= 0) {
             facingEl.appendChild(document.createTextNode("Facing "));
             var bb = document.createElement("b"); bb.textContent = docs[curDoc].t; facingEl.appendChild(bb);
+          } else if (lensLit) {
+            var roleLab = document.querySelector('#lens input[name="lens"]:checked + label');
+            facingEl.appendChild(document.createTextNode("Facing the "));
+            var rb = document.createElement("b");
+            rb.textContent = (roleLab ? roleLab.textContent : "chosen") + " territory";
+            facingEl.appendChild(rb);
           }
         }
         if (curDoc >= 0) host.setAttribute("data-facing", docs[curDoc].t); else host.removeAttribute("data-facing");

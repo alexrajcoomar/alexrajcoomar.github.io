@@ -1312,6 +1312,7 @@ def page_resume(summary=None):
   <p class="rcontact"><a href="mailto:{esc(EMAIL)}">{esc(EMAIL)}</a> <a href="{SITE_URL}">{esc(HOST)}</a>
   {" ".join(profile_links(resume=False))}</p>
 {proof}
+  <p class="rproof-worked">Tax Associate (Co-op) at Taxwide Inc.: worked on 200+ client files.</p>
   </div>
 {resume_timeline_block()}
   </div>
@@ -2567,7 +2568,155 @@ def lens_proofs():
         except (KeyError, IndexError, TypeError, ValueError, OSError):
             continue  # Check 13 reports the bad reference by lens and cell.
         cells[rid] = cells.get(rid, "") + practice_callout(proof, cell)
+        if proof.get("value") == "200+" and "Taxwide" in (proof.get("employer") or ""):
+            cells[rid] += ('<p class="rproof-worked">Tax Associate (Co-op) at Taxwide Inc.: '
+                           'worked on 200+ client files.</p>')
     return cells
+
+
+def _read_json(rel):
+    with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def sino_forest_mscore():
+    """Sino-Forest FY2010 Beneish M-score, from the recorded results file."""
+    path = os.path.join(ROOT, "mscore-results.csv")
+    with open(path, encoding="utf-8") as f:
+        header = f.readline().strip().split(",")
+        for line in f:
+            cols = line.strip().split(",")
+            if len(cols) < len(header):
+                continue
+            row = dict(zip(header, cols))
+            if row.get("case") == "Sino-Forest" and row.get("test_year") == "FY2010":
+                return float(row["M_score"])
+    raise ValueError("mscore-results.csv has no Sino-Forest FY2010 row")
+
+
+def dollarama_bridge_gap():
+    """The recorded gap between the two Dollarama valuation anchors."""
+    gap = _read_json("content/valuation-output.json")["bridge"]["gap"]
+    if type(gap) not in (int, float):
+        raise ValueError("valuation-output.json bridge.gap is not a number")
+    return float(gap)
+
+
+def sign_case_total():
+    """Envelope total of the fictional T1 case, in dollars."""
+    rows = _read_json("content/sign-case.json")["envelope"]
+    cents = sum(int(r["cents"]) for r in rows)
+    return cents / 100.0
+
+
+def lens_finding_numbers():
+    """Every numeral a lens finding may print, computed from the records."""
+    m = sino_forest_mscore()
+    gap = dollarama_bridge_gap()
+    total = sign_case_total()
+    return [m, round(m, 2), abs(m), abs(round(m, 2)), gap, total, 2010]
+
+
+def _minus(n, places=2):
+    """A signed figure with the same minus the forensic piece prints."""
+    shown = ("%." + str(places) + "f") % abs(n)
+    return ("\u2212" if n < 0 else "") + shown
+
+
+def lens_finding(role_id):
+    """One recorded finding beside a role's professional proof, with the
+    provenance a reader can open. Numbers are read from the recorded files,
+    never typed."""
+    m = sino_forest_mscore()
+    gap = dollarama_bridge_gap()
+    total = sign_case_total()
+    findings = {
+        "all": {
+            "fig": _minus(round(m, 2)),
+            "unit": "Sino-Forest FY2010 M-score",
+            "line": "Flagged in Hindsight scores the last annual filing at this figure.",
+            "href": "flagged-in-hindsight.html",
+            "piece": "Flagged in Hindsight",
+            "prov": [
+                "mscore-results.csv records the Sino-Forest FY2010 score.",
+                "The piece prints that score rounded to two decimals.",
+                "The finding sits beside the Taxwide proof so a reader can open the claim.",
+            ],
+        },
+        "audit": {
+            "fig": _minus(round(m, 2)),
+            "unit": "Sino-Forest FY2010 M-score",
+            "line": "The forensic screen's recorded score for the last annual filing.",
+            "href": "flagged-in-hindsight.html",
+            "piece": "Flagged in Hindsight",
+            "prov": [
+                "mscore-results.csv records the Sino-Forest FY2010 score.",
+                "The piece prints that score rounded to two decimals.",
+                "Open the piece to read the screen, the cut-offs, and the filings.",
+            ],
+        },
+        "tax": {
+            "fig": "$" + format(total, ",.2f"),
+            "unit": "fictional T1 reconciliation",
+            "line": "Would you sign? holds the envelope and the keyed return to the same total.",
+            "href": "would-you-sign.html#mark",
+            "piece": "Would you sign?",
+            "prov": [
+                "content/sign-case.json records four fictional slips, amounts in cents.",
+                "The build sums those cents; the page prints the same total on both sides.",
+                "The names and amounts are fictional. No client file is used.",
+            ],
+        },
+        "fpa": {
+            "fig": "$" + ("%.2f" % gap),
+            "unit": "Dollarama bridge gap",
+            "line": "The Dollarama desk splits the gap between the two valuation anchors.",
+            "href": "dollarama-desk.html#which-assumption-moves-the-value",
+            "piece": "The Dollarama desk",
+            "prov": [
+                "content/valuation-output.json records the bridge gap.",
+                "The desk page prints the same gap on the share-first and growth-first rows.",
+                "Every figure in that file is computed by build/valuation.py.",
+            ],
+        },
+        "data": {
+            "fig": "$" + ("%.2f" % gap),
+            "unit": "Dollarama bridge gap",
+            "line": "A valuation sensitivity, traced from the recorded model output.",
+            "href": "dollarama-desk.html",
+            "piece": "The Dollarama desk",
+            "prov": [
+                "content/valuation-output.json records the bridge gap.",
+                "The desk page prints the same gap beside the two anchors.",
+                "The Data lens opens the desk as a sensitivity, not as a typed claim.",
+            ],
+        },
+        "consulting": {
+            "fig": _minus(round(m, 2)),
+            "unit": "Sino-Forest FY2010 M-score",
+            "line": "A claim held to the filing, the screen, and the printed score.",
+            "href": "flagged-in-hindsight.html",
+            "piece": "Flagged in Hindsight",
+            "prov": [
+                "mscore-results.csv records the Sino-Forest FY2010 score.",
+                "The piece prints that score rounded to two decimals.",
+                "Consulting reads the same claim: what was scored, and what the filing supports.",
+            ],
+        },
+    }
+    f = findings.get(role_id)
+    if not f:
+        return ""
+    steps = "".join("<li>%s</li>" % esc(s) for s in f["prov"])
+    return (
+        f'<aside class="lens-find" data-find="{esc(role_id)}">'
+        f'<p class="lens-find-k">Recorded finding</p>'
+        f'<p class="lens-find-fig"><b>{esc(f["fig"])}</b><span>{esc(f["unit"])}</span></p>'
+        f'<p class="lens-find-line">{esc(f["line"])} '
+        f'<a href="{esc(f["href"])}">{esc(f["piece"])}</a></p>'
+        f'<details class="lens-find-prov"><summary>Trace the claim</summary>'
+        f'<ol>{steps}</ol></details></aside>'
+    )
 
 
 def lens_pieces(role):
@@ -2596,7 +2745,9 @@ def lens_block(proofs):
     # no script (:has); flex order lays the buttons out in a row, panels below
     opts = [("all", "Everything")] + [(r["id"], r["label"]) for r in LENSES]
     panels = ['<div class="lens-panel" data-lens="all"><p class="lens-line">Every piece, lit. '
-              'Choose a role and the sphere lights the work that matters for it, with the three pieces to open first.</p></div>']
+              'Choose a role and the sphere lights the work that matters for it, with the three pieces to open first.</p>'
+              + re.sub(r' data-practice="[^"]*"', "", proofs.get("all", ""))
+              + lens_finding("all") + '</div>']
     for r in LENSES:
         ps = lens_pieces(r)
         skills = "".join(f"<li>{esc(k)}</li>" for k in r.get("skills", []))
@@ -2609,6 +2760,7 @@ def lens_block(proofs):
             f'<div class="lens-panel" data-lens="{esc(r["id"])}">'
             f'<p class="lens-line">{esc(r.get("line", ""))}</p>'
             f'{proofs.get(r["id"], "")}'
+            f'{lens_finding(r["id"])}'
             f'<div class="lens-cols"><div><p class="lens-h">Skills</p><ul class="lens-skills">{skills}</ul></div>'
             f'<div><p class="lens-h">Open first</p><ol class="lens-flag">{flags}</ol>{tail}</div></div></div>')
     parts = []
@@ -2762,7 +2914,7 @@ def page_index():
         <span class="globe-hint-touch">Tap a mark: chords join its document to the documents its prose links, or that link it, and its name opens it. <span class="gc-l">{N_EDGES}</span> such links are recorded.</span></p>
       <p class="facing" aria-live="off"></p>
       {lens_captions()}
-      <p class="globe-key">Where a mark sits is a rule the build checks: each origin's zone of latitude has the area of its share of the sections, each document is a disc of two thirds of its share's area, settled clear of every other inside its zone, and its sections lie on a spiral inside the disc, the first at the centre and the last at the rim. As a featured row reaches the reading line the sphere turns to face that document.</p>
+      <p class="globe-key">Where a mark sits is a rule the build checks: each origin's zone of latitude has the area of its share of the sections, each document is a disc of two thirds of its share's area, settled clear of every other inside its zone, and its sections lie on a spiral inside the disc, the first at the centre and the last at the rim. Choose a role and the sphere turns to that role's territory, lights its marks, and draws the chords among the documents that role names. As a featured row reaches the reading line the sphere turns to face that document.</p>
       <noscript><p class="note">The sphere needs a browser that runs scripts.
       The <a class="inlink" href="atlas.html">full index</a> does not.</p></noscript>
     </div>
@@ -5316,7 +5468,7 @@ ATLAS_BODY = r"""<section class="band atlas-band" id="atlas">
             <li class="akey-wide"><i class="ak ak-dsc"></i><span class="dossier-term">Document discs</span><span class="dossier-detail">A document's disc, a hairline: two thirds of its share of the sphere, settled clear of every other disc; the document under the pointer, or faced by the home sphere, has its disc drawn in the chord colour</span></li>
             <li class="akey-wide"><i class="ak ak-zon"></i><span class="dossier-term">Origin zones</span><span class="dossier-detail">The two parallels that bound the origins' zones: independent work north of the first, coursework between them, personal interest south of the second</span></li>
             <li class="akey-wide"><i class="ak ak-aut"></i><span class="dossier-term">Author datum</span><span class="dossier-detail">The author, one anchor at the north pole, above Alex&#8217;s own independent work: an origin of its own, its zone, disc and position by the rule every document follows; its card is the recorded standing, the recorded co-op term, and the featured pieces' subtotal</span></li>
-            <li class="akey-wide"><i class="ak ak-lns"></i><span class="dossier-term">Lens</span><span class="dossier-detail">On the home sphere only: when the reader chooses a role above it, that role&#8217;s documents are lit and every other mark dims; Everything lights them all</span></li>
+            <li class="akey-wide"><i class="ak ak-lns"></i><span class="dossier-term">Lens</span><span class="dossier-detail">When the reader chooses a role, that role&#8217;s documents are lit and every other mark dims; Everything lights them all. The home sphere turns to the role&#8217;s territory. The Atlas keeps the same role when the reader carries it there</span></li>
             <li class="akey-wide"><i class="ak ak-cor"></i><span class="dossier-term">Recorded origin light</span><span class="dossier-detail">The light behind the home sphere takes the hue of the faced document's recorded origin: indigo over slate for independent work, cobalt for coursework, bronze over slate for personal interest; parchment, ivory and bone on paper</span></li>
             <li class="akey-wide"><i class="ak ak-lgt"></i><span class="dossier-term">The light</span><span class="dossier-detail">The reader's own: point, tap or use the arrow keys and a light falls on the sphere. Its hard rim is the lit document's disc; its full pool is one median document's disc and it fades out by the largest's; the marks outside it recede. It draws the chords of the lit document and names their far ends when it has three links or fewer, on a screen wider than a phone's</span></li>
             <li class="akey-wide"><i class="ak ak-bcn"></i><span class="dossier-term">Beacons</span><span class="dossier-detail">On the home sphere only, on a screen at least 64rem wide, with a role chosen: that role&#8217;s pieces to open first, numbered in its own order, each a link joined to its document&#8217;s disc by a hairline leader and set at the nearest free registration on the rim; a document on the far side is named at the limb, where a short tick crosses the rim and the label&#8217;s border is dashed</span></li>
@@ -5669,6 +5821,14 @@ def page_atlas():
                                    .format(format(F["total"], ","), F["docs"],
                                            F["indD"], F["perD"], F["couD"])),
                              blocks="\n".join(blocks))
+    lens_roles = json.dumps({r["id"]: [p["url"] for p in lens_pieces(r)] for r in LENSES},
+                            separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
+    body = body.replace(
+        '      <script type="application/json" id="afacts">',
+        '      <p class="atlas-lens" id="atlas-lens" hidden></p>\n'
+        '      <script type="application/json" id="lens-roles">' + lens_roles + '</script>\n'
+        '      <script type="application/json" id="afacts">',
+        1)
     return head("Atlas · " + SHORT,
                 "All %s sections of all %d documents on this site, and the author, placed on a "
                 "sphere by the document they belong to and linked to the passage "
@@ -10486,6 +10646,7 @@ def _known_numbers():
     # the lens: each role's piece count in its caption, and the beacons'
     # numbers, which run from the first flagship to the last
     add([len(lens_pieces(r)) for r in LENSES]); add(list(range(1, LENS_FLAGSHIPS + 1)))
+    add(lens_finding_numbers())
     add([len(x) for x in tools_drawn()])
     add(LEDGER.get("summary") or {})
     add(built_from_counts([p for p in P if p["surface"] == "course"]))

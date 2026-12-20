@@ -4582,7 +4582,14 @@ html.selected-review .stack-end{
 .lens-everything,.lens-kicker{display:none}
 .stage:has(#lens-all:checked) .lens-everything{display:block;max-width:36rem}
 .lens-everything .rproof{margin:0}
-.lens-panel .rproof{margin:0;background:var(--paper)}
+.lens-panel .rproof{margin:0;background:var(--paper);order:0}
+.lens-panel .lens-find{order:0}
+.lens-panel .lens-line{order:-2}
+.lens-panel .rproof-worked{order:0}
+/* Desktop keeps the Everything proof in the hero slot. The panel copy is
+   for the phone, where that slot sits below the chooser. */
+.lens-panel[data-lens="all"] .rproof,
+.lens-panel[data-lens="all"] .rproof-worked{display:none}
 .lens-everything .rproof + .rproof{margin-top:.85rem}
 .lens-kicker{margin:0;color:var(--ink-2);letter-spacing:var(--meta-track);
   font:var(--meta-weight) var(--meta-size)/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -4609,7 +4616,7 @@ html.selected-review .stack-end{
    radio/panel pairs used by keyboard and no-script readers. */
 .lens-opt:has(> input:checked) + .lens-panel{display:flex;flex-direction:column;gap:.85rem}
 .lens-line{margin:0;font-size:.97rem;line-height:1.5;color:var(--ink)}
-.lens-cols{display:grid;order:-1;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1.25rem}
+.lens-cols{display:grid;order:1;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1.25rem}
 .lens-cols > :last-child{order:-1}
 .lens-h{margin:0 0 .35rem;font-size:var(--meta-size);letter-spacing:var(--meta-track);
   text-transform:uppercase;font-weight:var(--meta-weight);color:var(--ink-3)}
@@ -4623,6 +4630,32 @@ html.selected-review .stack-end{
 .lens-flag a:hover,.lens-flag a:focus-visible{color:var(--accent);border-bottom-color:var(--accent)}
 .lens-flag span{display:block;margin-top:.15rem;font-size:.8rem;line-height:1.4;color:var(--ink-3)}
 .lens-more{margin:.45rem 0 0;font-size:.8rem;color:var(--ink-3)}
+.rproof-worked{margin:.4rem 0 0;font-size:.82rem;line-height:1.4;color:var(--ink-2)}
+.lens-everything .rproof-worked{margin-top:.4rem}
+.lens-find{margin:.15rem 0 0;padding:.75rem .85rem .8rem;border:1px solid var(--edge);
+  border-top:2px solid var(--ink-2);background:var(--paper)}
+.lens-find-k{margin:0 0 .35rem;font:var(--meta-weight) var(--meta-size)/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  letter-spacing:var(--meta-track);text-transform:uppercase;color:var(--ink-3)}
+.lens-find-fig{margin:0}
+.lens-find-fig b{display:block;color:var(--ink);font-size:clamp(1.35rem,2.2vw,1.75rem);font-weight:680;
+  line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums lining-nums}
+.lens-find-fig span{display:block;margin-top:.28rem;color:var(--ink-3);
+  font:560 .62rem/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.07em;text-transform:uppercase}
+.lens-find-line{margin:.45rem 0 0;font-size:.86rem;line-height:1.45;color:var(--ink-2)}
+.lens-find-line a{color:var(--accent);border-bottom:1px solid var(--rule-strong)}
+.lens-find-prov{margin:.55rem 0 0;border-top:1px solid var(--rule);padding-top:.4rem}
+.lens-find-prov summary{cursor:pointer;color:var(--ink);font-size:.82rem;font-weight:620;
+  min-height:44px;display:flex;align-items:center}
+.lens-find-prov summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lens-find-prov ol{margin:.35rem 0 0;padding:0 0 0 1.15rem;color:var(--ink-2);font-size:.8rem;line-height:1.45}
+.lens-find-prov li{margin:.2rem 0;padding-left:.15rem}
+.lens-everything .lens-find{margin-top:.75rem}
+.atlas-lens{margin:.55rem 0 0;padding:.45rem .65rem;border:1px solid var(--edge);background:var(--panel);
+  color:var(--ink);font-size:.84rem;line-height:1.4}
+.atlas-lens[hidden]{display:none}
+.areg.is-lens .areg-h{border-bottom-color:var(--accent)}
+.areg.is-lens .areg-h a{color:var(--ink)}
+html[data-lens]:not([data-lens="all"]) .hire{box-shadow:inset 0 -2px 0 var(--accent)}
 @media screen and (max-width:44rem){
   .descent > .stage{gap:.55rem;padding-block:1rem}
   .descent > .stage .display{margin:0;font-size:clamp(1.7rem,8vw,2.25rem)}
@@ -4631,6 +4664,9 @@ html.selected-review .stack-end{
   .descent > .stage .eyeb{padding-left:.5rem;letter-spacing:.04em}
   .descent > .stage .lens-everything{order:2}
   .descent > .stage :is(.method,.corpusline,.startrow){order:3}
+  .stage:has(#lens-all:checked) .lens-everything{display:none}
+  .lens-panel[data-lens="all"] .rproof{display:grid}
+  .lens-panel[data-lens="all"] .rproof-worked{display:block}
   .lens{margin:0}
   .lens-lab{margin-bottom:.25rem}
   .lens-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem}
