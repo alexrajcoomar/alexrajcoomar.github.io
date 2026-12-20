@@ -39,12 +39,15 @@
     "skills": [
      "Materiality and audit sampling under the CAS",
      "Screening financial statements for misstatement",
+     "Testing inventory cost against selling price",
      "Holding a claim to its evidence"
     ],
     "pieces": [
      "would-you-pass",
      "flagged-in-hindsight",
      "five-shall-paragraphs",
+     "disappearing-exception",
+     "chip-ledger",
      "ifrs15-verification-memo",
      "crucible-run-c",
      "crucible-cockpit",
@@ -93,6 +96,7 @@
     "line": "Turning filings into a model and a decision: valuation, capital structure, and the cost of being wrong.",
     "skills": [
      "Valuation built from filings",
+     "Cost behaviour, flexed budgets and capital decisions",
      "Capital structure and financial distress",
      "Capital-cycle and credit analysis"
     ],
@@ -100,6 +104,8 @@
      "dollarama-desk",
      "canadian-dcf-cca",
      "the-trillion-dollar-vintage",
+     "chip-ledger",
+     "potter-ledger",
      "crucible-run-b",
      "afm274-capital-structure",
      "afm274-financial-distress",
@@ -127,6 +133,7 @@
      "price-of-divergence",
      "crucible-run-0",
      "morphogenesis",
+     "disappearing-exception",
      "global-spending-and-wealth",
      "brittle-network",
      "daily-learning-cockpit",
@@ -1609,6 +1616,69 @@
    "blurb": "A fictional business's quarter of payments. Every entry balances, the trial balance is zero, and the preparer recommends a pass. The reader marks the journal Pass, Hold or Propose an adjustment before any test is shown, and only then sees the tests in order: the journal balances, a value-weighted sample read against its documents does not agree, and the exception is a laptop booked to office supplies. The page shows how the sample was drawn and how often a draw of that size would have missed the entry.",
    "demo": "The mark and the reader's line for amounts too small to pursue are kept in the reader's browser. The outcome of each mark is rewritten for the line the reader sets.",
    "built_from": "a fictional journal generated from a seed in content/journal-case.json; every entry, the sample, every total, test and effect is computed by build/journal_case.py, and no client's data is used."
+  },
+  {
+   "slug": "potter-ledger",
+   "t": "The Potter Ledger",
+   "s": "Costing and decisions worked on one studio's reported numbers",
+   "k": "Reference",
+   "surface": "independent",
+   "c": "",
+   "d": "December 2026",
+   "tags": [
+    "Cost behaviour",
+    "Relevant costs",
+    "Flexible budgets",
+    "Net present value"
+   ],
+   "blurb": "HBO's Harry Potter series had spent £147.4m by the end of 2025. Each card starts from a reported figure about the show, the films, the studio tour or the game, then asks a question a finance team would: what an episode costs, whether a fourth film pays, what waiting for ratings is worth, how much of an overrun is only an extra episode. The answers are worked in full.",
+   "demo": "Read the reported figure, try the question on paper, then open the answer. The practice numbers are made up and say so; the reported ones carry a numbered source.",
+   "featured": false,
+   "pwa": false,
+   "url": "potter-ledger.html",
+   "built_from": "Alex's own research into the reported costs of the Harry Potter series, begun while studying AFM 382; the inputs are in content/potter-ledger.json and every answer is computed by build/potter_ledger.py, written with AI assistance."
+  },
+  {
+   "slug": "chip-ledger",
+   "t": "The Chip Ledger",
+   "s": "An AI's account of NVIDIA's margins, checked against the filings",
+   "k": "Essay",
+   "surface": "independent",
+   "c": "",
+   "d": "December 2026",
+   "tags": [
+    "Claim testing",
+    "Gross margin",
+    "Operating leverage",
+    "Internal control"
+   ],
+   "blurb": "Alex asked an AI chatbot why NVIDIA's margins are so high, then checked what it said against company releases. Some statements hold, some hold in part, and one that does not was his own forecast. The page recomputes the chatbot's supplier arithmetic, draws the quarterly gross margins of NVIDIA and Micron on one scale, and ends on the control weaknesses NVIDIA disclosed behind numbers that agree.",
+   "demo": "Each statement is marked confirmed, partly or does not hold, with the source beside it. Six worked questions on invented numbers sit underneath.",
+   "featured": false,
+   "pwa": false,
+   "url": "chip-ledger.html",
+   "built_from": "Alex's own research, a conversation with an AI chatbot checked against NVIDIA, Micron and Alphabet filings, begun while studying AFM 382; the inputs are in content/chip-ledger.json and every figure is computed by build/chip_ledger.py, written with AI assistance."
+  },
+  {
+   "slug": "disappearing-exception",
+   "t": "The disappearing exception",
+   "s": "One inventory test, one synthetic file, four answers",
+   "k": "Tool",
+   "surface": "independent",
+   "c": "",
+   "d": "December 2026",
+   "tags": [
+    "Inventory testing",
+    "Data analysis",
+    "Rounding",
+    "Weighted averages"
+   ],
+   "blurb": "Which products sit in stock at more than they sell for? The same test on the same synthetic price lines gives four different totals, depending on how the averages are weighted and when they are rounded. Rounding early can only shorten the list, and weighting by units changes who is on it. The page shows which products move, which answer to report, and what to ask before calling any of it a write-down.",
+   "demo": "Switch the averaging and the rounding and watch the list change, or download the price lines and run the test yourself.",
+   "featured": false,
+   "pwa": false,
+   "url": "disappearing-exception.html",
+   "built_from": "a synthetic file generated from the seed in content/exception-case.json by build/exception_case.py, written with AI assistance; the question comes from an inventory test Alex ran in AFM 244, and none of that course's data is used."
   }
  ]
 }

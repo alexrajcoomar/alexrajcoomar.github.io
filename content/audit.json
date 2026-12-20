@@ -2,7 +2,7 @@
  "note": "Written by build/audit.js: what a headless browser measured on each page, with the fingerprint of the inputs it measured. The register on the controls page prints these results; a page whose inputs moved since is not yet measured for that build. meta.runs is appended by build/claims.py --record-run on every publish.",
  "meta": {
   "tool": "build/audit.js",
-  "browser": "Chromium 161.0.8219.4",
+  "browser": "Chromium 159.0.8154.108",
   "date": "2026-12-20",
   "commit": "109afc1",
   "runs": [
@@ -1078,6 +1078,26 @@
    "inputs": "7018b8384f8d",
    "measured": "2026-12-20"
   },
+  "chip-ledger.html": {
+   "ext": {
+    "requests": 3,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 1555,
+    "b": 1555
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "d4508e138768",
+   "measured": "2026-12-19"
+  },
   "colophon.html": {
    "ext": {
     "requests": 5,
@@ -1418,6 +1438,26 @@
     "overflow": false
    },
    "inputs": "f64e465146f9",
+   "measured": "2026-12-19"
+  },
+  "disappearing-exception.html": {
+   "ext": {
+    "requests": 3,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 742,
+    "b": 742
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "63ee73a739eb",
    "measured": "2026-12-19"
   },
   "dollarama-desk.html": {
@@ -2049,6 +2089,26 @@
    },
    "inputs": "7dbe6c19285a",
    "measured": "2026-12-18"
+  },
+  "potter-ledger.html": {
+   "ext": {
+    "requests": 3,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0
+   },
+   "errors": 0,
+   "chrome": {
+    "a": 2469,
+    "b": 2469
+   },
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "inputs": "7d4e6143f508",
+   "measured": "2026-12-19"
   },
   "practice-arena.html": {
    "ext": {
