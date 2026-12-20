@@ -23,6 +23,8 @@
   var list = document.getElementById("atlaslist");
   var cv = document.getElementById("acanvas");
   if (!stage || !list || !cv || !cv.getContext) return;
+  /* the address schema, inlined by the build ahead of this file from site.js */
+  var URLS = window.__atlasUrl;
 
   var reduced = false;
   var mqr = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -2554,21 +2556,11 @@
         sessionStorage.removeItem("atlas.sel");
         sessionStorage.removeItem("atlas.own");
       }
-      var lu = new URL(location.href);
-      if (selMark) {
-        lu.searchParams.set("sel", selMark.href);
-        if (selOwner && selMark.owners.length > 1) lu.searchParams.set("own", selOwner.s);
-        else lu.searchParams.delete("own");
-      } else {
-        lu.searchParams.delete("sel");
-        lu.searchParams.delete("own");
-      }
-      var nextUrl = lu.pathname + lu.search + lu.hash;
-      if (nextUrl !== location.pathname + location.search + location.hash) {
-        if (push) history.pushState(history.state, "", nextUrl);
-        else history.replaceState(history.state, "", nextUrl);
-      }
     } catch (e) {}
+    URLS.write({
+      sel: selMark ? selMark.href : null,
+      own: selMark && selOwner && selMark.owners.length > 1 ? selOwner.s : null
+    }, push);
   }
   function renderOwnerPanel() {
     if (!ownPanel) return;
@@ -3395,20 +3387,13 @@
   var under = document.getElementById("aunder");
   function syncViewUrl() {
     if (!booted) return;
-    try {
-      var lu = new URL(location.href);
-      if (view === "equal") { lu.searchParams.set("view", "equal"); lu.searchParams.delete("plan"); }
-      else if (view === "plan") { lu.searchParams.set("plan", "1"); lu.searchParams.delete("view"); }
-      else if (view === "list") { lu.searchParams.set("view", "list"); lu.searchParams.delete("plan"); }
-      else { lu.searchParams.delete("view"); lu.searchParams.delete("plan"); }
-      history.replaceState(history.state, "", lu.pathname + lu.search + lu.hash);
-    } catch (e) {}
+    URLS.write({ view: view });
   }
   function setView(next) {
-    if (next === true) next = view === "plan" ? "plan" : (view === "equal" ? "equal" : "globe");
+    if (next === true) next = view === "list" ? "globe" : view;
     if (next === false) next = "list";
-    if (next !== "globe" && next !== "plan" && next !== "equal" && next !== "list") next = "globe";
-    view = next;
+    view = URLS.view(next);
+    cv.setAttribute("data-view", view);
     var globe = view !== "list";
     stage.hidden = !globe;
     if (under) under.hidden = !globe;
@@ -3727,14 +3712,8 @@
       if (lensWant) note.textContent = "Role: " + roleName(lensRole) + " \u00b7 " + nLit + " documents lit. Search covers " + pts.length.toLocaleString("en-CA") + " sections.";
     }
     document.documentElement.setAttribute("data-lens", lensRole);
-    try {
-      sessionStorage.setItem("lens", lensRole === "all" ? "all" : lensRole);
-      var lu = new URL(location.href);
-      if ((lu.searchParams.get("lens") || "all") !== lensRole) {
-        if (lensRole === "all") lu.searchParams.delete("lens"); else lu.searchParams.set("lens", lensRole);
-        history.replaceState(history.state, "", lu.pathname + lu.search + lu.hash);
-      }
-    } catch (e) {}
+    try { sessionStorage.setItem("lens", lensRole === "all" ? "all" : lensRole); } catch (e) {}
+    URLS.write({ lens: lensRole });
     /* the shell reads the address before storage, so the address changes
        first; then every carried link and the shell's own echoes follow */
     document.dispatchEvent(new CustomEvent("lenschange", { detail: lensRole }));
@@ -3820,35 +3799,30 @@
   var m0 = /^#label-(\d)$/.exec(location.hash || "");
   if (m0) wanted = +m0[1] - 1;
 
-  var savedView = null, wantPlan = false, wantEqual = false, wantList = false;
-  try {
-    var uqv = new URLSearchParams(location.search);
-    savedView = sessionStorage.getItem("atlas.view");
-    wantEqual = uqv.get("view") === "equal";
-    wantList = uqv.get("view") === "list";
-    wantPlan = !wantEqual && !wantList && (uqv.get("plan") === "1"
-      || uqv.get("view") === "plan"
-      || sessionStorage.getItem("atlas.plan") === "1"
-      || savedView === "plan");
-  } catch (e) {}
-  if (wantEqual) { eqA = eqTo = 1; setView("equal"); }
-  else if (wantPlan) { unfold = unfoldTo = 1; setView("plan"); }
-  else if (wantList || savedView === "list") setView("list");
-  else setView("globe");
+  /* The address wins; a view kept in this tab stands in only when the
+     address names none, so a return from a passage lands on the face and the
+     projection it left. */
+  var urlSt = URLS.read(new URLSearchParams(location.search));
+  var bootView = urlSt.view;
+  if (!bootView) {
+    try {
+      var savedView = sessionStorage.getItem("atlas.view");
+      if (savedView) bootView = URLS.view(savedView);
+      else if (sessionStorage.getItem("atlas.plan") === "1") bootView = "plan";
+    } catch (e) {}
+  }
+  bootView = URLS.view(bootView);
+  eqA = eqTo = bootView === "equal" ? 1 : 0;
+  unfold = unfoldTo = bootView === "plan" ? 1 : 0;
+  setView(bootView);
 
-  var initSel = null, initOwn = null, initSample = null, initMark = null, initOwner = null, initDoc = null, initCompare = null;
+  var initSel = urlSt.sel, initOwn = urlSt.own, initSample = urlSt.sample, initDoc = urlSt.doc, initCompare = urlSt.compare;
   try {
-    var uq3 = new URLSearchParams(location.search);
-    initSel = uq3.get("sel") || sessionStorage.getItem("atlas.sel");
-    initOwn = uq3.get("own") || sessionStorage.getItem("atlas.own");
-    initSample = uq3.get("sample");
-    initMark = uq3.get("mark");
-    initOwner = uq3.get("owner");
-    initDoc = uq3.get("doc");
-    initCompare = uq3.get("compare");
+    if (!initSel) initSel = sessionStorage.getItem("atlas.sel");
+    if (!initOwn) initOwn = sessionStorage.getItem("atlas.own");
   } catch (e) {}
   if (wanted >= 0) { toTour(wanted); }
-  else if (wantPlan || wantEqual || wantList || seen || initSel || initSample != null || initMark || initDoc || initCompare
+  else if (bootView !== "globe" || seen || initSel || initSample != null || initDoc || initCompare
            || (carriedYaw != null && isFinite(carriedYaw) && carriedPitch != null && isFinite(carriedPitch))
            || (lensRole && lensRole !== "all")) {
     toFree(false);
@@ -3860,28 +3834,6 @@
   else { toTour(0); }
 
   /* ------------------------------------ URL composer & passage return --- */
-  function atlasHref(extra) {
-    var params = {
-      lens: lensRole && lensRole !== "all" ? lensRole : null,
-      yaw: cam.yaw.toFixed(3),
-      pitch: cam.pitch.toFixed(3),
-      zoom: cam.zoom !== 1 ? cam.zoom.toFixed(2) : null,
-      view: view !== "globe" && view !== "plan" ? view : null,
-      plan: view === "plan" ? "1" : null
-    };
-    if (extra) {
-      for (var k in extra) {
-        if (Object.prototype.hasOwnProperty.call(extra, k)) params[k] = extra[k];
-      }
-    }
-    if (typeof window.__hrefFor === "function") return window.__hrefFor("atlas.html", params);
-    var sp = new URLSearchParams();
-    for (var kk in params) {
-      if (params[kk] != null && params[kk] !== "") sp.set(kk, String(params[kk]));
-    }
-    var q2 = sp.toString();
-    return q2 ? "atlas.html?" + q2 : "atlas.html";
-  }
   function recordPassageReturn(p, ownerSlug, explicitHref) {
     try {
       var targetHref = explicitHref || (p ? p.href : "");
@@ -4401,11 +4353,11 @@
   if (initDoc && bySlug[initDoc]) {
     setFocus(bySlug[initDoc]);
   }
-  var bootMarkHref = initMark || initSel;
+  var bootMarkHref = initSel;
   if (bootMarkHref && byUrl[bootMarkHref]) {
     var initInfo = ownerByUrl[bootMarkHref];
     var initP = byUrl[bootMarkHref];
-    var bootOwner = initOwner || initOwn || (initInfo && initInfo.owner ? initInfo.owner.s : null);
+    var bootOwner = initOwn || (initInfo && initInfo.owner ? initInfo.owner.s : null);
     selectMark(initP, bootOwner, { silent: true });
     lightMark(initP, "world", true);
     if (carriedYaw == null) {
@@ -4415,7 +4367,7 @@
   }
   if (initCompare) {
     var cp = byUrl[initCompare] || sharedMarks[0];
-    if (cp) openCompare(cp, initOwner || initOwn || null);
+    if (cp) openCompare(cp, initOwn || null);
   }
   syncMobBar();
   /* Tour and free mode both fly the camera. A reader who arrived with an

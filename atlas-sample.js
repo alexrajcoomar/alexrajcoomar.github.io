@@ -50,12 +50,7 @@
   }
 
   function writeUrl(seed) {
-    try {
-      var u = new URL(location.href);
-      if (seed == null) u.searchParams.delete("sample");
-      else u.searchParams.set("sample", String(seed));
-      history.replaceState(history.state, "", u.pathname + u.search + u.hash);
-    } catch (e) {}
+    window.__atlasUrl.write({ sample: seed });
   }
 
   function draw(seed, sync) {

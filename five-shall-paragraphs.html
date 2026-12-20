@@ -3404,7 +3404,87 @@ body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
     addEventListener('hashchange',function(){ put(u+location.hash); });
   }catch(e){}
 })();
-/* Passage return-journey strip & safe getElementById fragment resolver for standalone pieces */
+/* Passage return strip for standalone pieces. The address schema below is
+   site.js's own atlas-url block, copied in by the build; check 10b fails
+   when the two differ. */
+/* atlas-url:begin
+   The one place the Atlas address is spelled. The build copies this block,
+   byte for byte, into atlas.html ahead of atlas.js and into the return
+   script of every standalone piece, and fails when a copy drifts or when a
+   view token used anywhere else is not one of VIEWS. Selection is sel and
+   own; mark and owner are read as older spellings and never written. */
+(function (w) {
+  if (w.__atlasUrl) return;
+  var VIEWS = { globe: "Globe", plan: "Planisphere", equal: "Equal Earth", list: "List" };
+  var ALIAS = { eqearth: "equal", planisphere: "plan" };
+  var ROLES = { audit: "Audit", tax: "Tax", fpa: "FP&A", data: "Data", consulting: "Consulting" };
+  var KEYS = ["yaw", "pitch", "zoom", "view", "plan", "sel", "own", "mark", "owner", "doc", "sample", "compare"];
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  function view(v) {
+    v = String(v == null ? "" : v).toLowerCase();
+    if (has(ALIAS, v)) v = ALIAS[v];
+    return has(VIEWS, v) ? v : "globe";
+  }
+  function read(sp) {
+    var v = sp.has("view") ? view(sp.get("view")) : (sp.get("plan") === "1" ? "plan" : null);
+    return {
+      lens: sp.get("lens"), yaw: sp.get("yaw"), pitch: sp.get("pitch"), zoom: sp.get("zoom"), view: v,
+      sel: sp.get("sel") || sp.get("mark"), own: sp.get("own") || sp.get("owner"),
+      doc: sp.get("doc"), sample: sp.get("sample"), compare: sp.get("compare")
+    };
+  }
+  function put(sp, k, v) { if (v == null || v === "" || v === false) sp.delete(k); else sp.set(k, String(v)); }
+  function apply(sp, st) {
+    if ("lens" in st) put(sp, "lens", st.lens && st.lens !== "all" ? st.lens : null);
+    if ("yaw" in st || "pitch" in st) {
+      var ok = st.yaw != null && st.yaw !== "" && st.pitch != null && st.pitch !== "";
+      put(sp, "yaw", ok ? st.yaw : null); put(sp, "pitch", ok ? st.pitch : null);
+    }
+    if ("zoom" in st) put(sp, "zoom", st.zoom != null && +st.zoom !== 1 ? st.zoom : null);
+    if ("view" in st) { sp.delete("plan"); var v = view(st.view); put(sp, "view", v === "globe" ? null : v); }
+    if ("sel" in st) { sp.delete("mark"); put(sp, "sel", st.sel); }
+    if ("own" in st) { sp.delete("owner"); put(sp, "own", st.own); }
+    if ("doc" in st) put(sp, "doc", st.doc);
+    if ("sample" in st) put(sp, "sample", st.sample);
+    if ("compare" in st) put(sp, "compare", st.compare ? "1" : null);
+    return sp;
+  }
+  function strip(sp) { KEYS.forEach(function (k) { sp.delete(k); }); return sp; }
+  function write(st, push) {
+    try {
+      var u = new URL(location.href);
+      apply(u.searchParams, st);
+      var next = u.pathname + u.search + u.hash;
+      if (next === location.pathname + location.search + location.hash) return;
+      if (push) history.pushState(history.state, "", next);
+      else history.replaceState(history.state, "", next);
+    } catch (e) {}
+  }
+  function fromReturn(ret, lens) {
+    return {
+      lens: lens && lens !== "all" ? lens : (ret.lens && ret.lens !== "all" ? ret.lens : null),
+      yaw: ret.yaw, pitch: ret.pitch, zoom: ret.zoom, view: ret.view,
+      sel: ret.frag || "", own: ret.owner || "", doc: ret.slug || ""
+    };
+  }
+  function label(ret, lens) {
+    var bits = ["Atlas"];
+    if (ret.markTitle) bits.push(ret.markTitle);
+    var v = view(ret.view);
+    if (v !== "globe") bits.push(VIEWS[v]);
+    var r = lens && lens !== "all" ? lens : ret.lens;
+    if (r && r !== "all") bits.push(has(ROLES, r) ? ROLES[r] : r);
+    return bits.join(" \u00b7 ");
+  }
+  function returnHref(ret, lens) {
+    var u = new URL("atlas.html", location.href);
+    apply(u.searchParams, fromReturn(ret, lens));
+    return "atlas.html" + u.search;
+  }
+  w.__atlasUrl = { VIEWS: VIEWS, ROLES: ROLES, view: view, read: read, apply: apply, strip: strip,
+                   write: write, fromReturn: fromReturn, label: label, returnHref: returnHref };
+})(window);
+/* atlas-url:end */
 (function(){
   if(document.getElementById('passage-return')) return;
   try{
@@ -3418,45 +3498,34 @@ body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
     }
   }catch(e){}
   try{
+    var U=window.__atlasUrl;
     var raw=sessionStorage.getItem('atlas.return');
-    if(!raw) return;
+    if(!raw||!U) return;
     var ret=JSON.parse(raw);
     if(!ret||!ret.docUrl) return;
     var pageFile=location.pathname.split('/').pop()||'index.html';
     var destFile=String(ret.docUrl).split('#')[0].split('?')[0].split('/').pop();
     if(destFile && destFile!==pageFile) return;
     var role=new URLSearchParams(location.search).get('lens')||sessionStorage.getItem('lens')||ret.lens||'all';
-    var u=new URL('atlas.html',location.href);
-    if(role&&role!=='all') u.searchParams.set('lens',role);
-    if(ret.yaw&&ret.pitch){ u.searchParams.set('yaw',ret.yaw); u.searchParams.set('pitch',ret.pitch); }
-    if(ret.zoom&&ret.zoom!=='1.000'&&ret.zoom!=='1') u.searchParams.set('zoom',ret.zoom);
-    if(ret.view==='plan') u.searchParams.set('plan','1');
-    else if(ret.view==='list'||ret.view==='eqearth') u.searchParams.set('view',ret.view);
-    if(ret.frag) u.searchParams.set('mark',ret.frag);
-    if(ret.owner) u.searchParams.set('owner',ret.owner);
-    if(ret.slug) u.searchParams.set('doc',ret.slug);
+    if(role!=='all'&&!Object.prototype.hasOwnProperty.call(U.ROLES,role)) role='all';
     var nav=document.createElement('nav');
     nav.id='passage-return';
     nav.className='passage-ret';
     nav.setAttribute('aria-label','Return to Atlas mark');
     var info=document.createElement('span');
     info.className='passage-ret-info';
-    var bits=['Atlas'];
-    if(ret.markTitle) bits.push(ret.markTitle);
-    if(ret.view&&ret.view!=='globe') bits.push(ret.view==='plan'?'Planisphere':(ret.view==='eqearth'?'Equal Earth':'List'));
-    if(role&&role!=='all') bits.push(role);
-    info.textContent=bits.join(' · ');
+    info.textContent=U.label(ret,role);
     var acts=document.createElement('span');
     acts.className='passage-ret-acts';
     var a=document.createElement('a');
     a.className='passage-ret-link';
-    a.href='atlas.html'+u.search;
-    a.textContent='← Return to exact Atlas mark';
+    a.href=U.returnHref(ret,role);
+    a.textContent='\u2190 Return to exact Atlas mark';
     var x=document.createElement('button');
     x.type='button';
     x.className='passage-ret-x';
     x.setAttribute('aria-label','Dismiss Atlas return bar');
-    x.textContent='×';
+    x.textContent='\u00d7';
     x.addEventListener('click',function(){ try{sessionStorage.removeItem('atlas.return');}catch(e){} nav.remove(); });
     acts.appendChild(a); acts.appendChild(x);
     nav.appendChild(info); nav.appendChild(acts);

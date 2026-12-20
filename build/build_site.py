@@ -4978,7 +4978,10 @@ __PILLS__
     addEventListener('hashchange',function(){ put(u+location.hash); });
   }catch(e){}
 })();
-/* Passage return-journey strip & safe getElementById fragment resolver for standalone pieces */
+/* Passage return strip for standalone pieces. The address schema below is
+   site.js's own atlas-url block, copied in by the build; check 10b fails
+   when the two differ. */
+__ATLAS_URL__
 (function(){
   if(document.getElementById('passage-return')) return;
   try{
@@ -4992,45 +4995,34 @@ __PILLS__
     }
   }catch(e){}
   try{
+    var U=window.__atlasUrl;
     var raw=sessionStorage.getItem('atlas.return');
-    if(!raw) return;
+    if(!raw||!U) return;
     var ret=JSON.parse(raw);
     if(!ret||!ret.docUrl) return;
     var pageFile=location.pathname.split('/').pop()||'index.html';
     var destFile=String(ret.docUrl).split('#')[0].split('?')[0].split('/').pop();
     if(destFile && destFile!==pageFile) return;
     var role=new URLSearchParams(location.search).get('lens')||sessionStorage.getItem('lens')||ret.lens||'all';
-    var u=new URL('atlas.html',location.href);
-    if(role&&role!=='all') u.searchParams.set('lens',role);
-    if(ret.yaw&&ret.pitch){ u.searchParams.set('yaw',ret.yaw); u.searchParams.set('pitch',ret.pitch); }
-    if(ret.zoom&&ret.zoom!=='1.000'&&ret.zoom!=='1') u.searchParams.set('zoom',ret.zoom);
-    if(ret.view==='plan') u.searchParams.set('plan','1');
-    else if(ret.view==='list'||ret.view==='eqearth') u.searchParams.set('view',ret.view);
-    if(ret.frag) u.searchParams.set('mark',ret.frag);
-    if(ret.owner) u.searchParams.set('owner',ret.owner);
-    if(ret.slug) u.searchParams.set('doc',ret.slug);
+    if(role!=='all'&&!Object.prototype.hasOwnProperty.call(U.ROLES,role)) role='all';
     var nav=document.createElement('nav');
     nav.id='passage-return';
     nav.className='passage-ret';
     nav.setAttribute('aria-label','Return to Atlas mark');
     var info=document.createElement('span');
     info.className='passage-ret-info';
-    var bits=['Atlas'];
-    if(ret.markTitle) bits.push(ret.markTitle);
-    if(ret.view&&ret.view!=='globe') bits.push(ret.view==='plan'?'Planisphere':(ret.view==='eqearth'?'Equal Earth':'List'));
-    if(role&&role!=='all') bits.push(role);
-    info.textContent=bits.join(' \u00b7 ');
+    info.textContent=U.label(ret,role);
     var acts=document.createElement('span');
     acts.className='passage-ret-acts';
     var a=document.createElement('a');
     a.className='passage-ret-link';
-    a.href='atlas.html'+u.search;
-    a.textContent='\u2190 Return to exact Atlas mark';
+    a.href=U.returnHref(ret,role);
+    a.textContent='\\u2190 Return to exact Atlas mark';
     var x=document.createElement('button');
     x.type='button';
     x.className='passage-ret-x';
     x.setAttribute('aria-label','Dismiss Atlas return bar');
-    x.textContent='\u00d7';
+    x.textContent='\\u00d7';
     x.addEventListener('click',function(){ try{sessionStorage.removeItem('atlas.return');}catch(e){} nav.remove(); });
     acts.appendChild(a); acts.appendChild(x);
     nav.appendChild(info); nav.appendChild(acts);
@@ -5042,6 +5034,20 @@ __PILLS__
 </script>
 <!--/__rbp-->
 """
+
+
+def atlas_url_block():
+    """The atlas-url block of site.js, verbatim: the one spelling of the
+    Atlas address, shared by site.js, atlas.html and the standalone return
+    script."""
+    src = open(os.path.join(ROOT, "site.js"), encoding="utf-8").read()
+    m = re.search(r"/\* atlas-url:begin.*?/\* atlas-url:end \*/", src, flags=re.S)
+    if not m:
+        raise SystemExit("site.js: the atlas-url:begin/end block is missing")
+    return m.group(0)
+
+
+RETURN_PILL = RETURN_PILL.replace("__ATLAS_URL__", atlas_url_block())
 
 # Every fragment the build has ever injected into a piece page. A page is
 # cleaned against all of them before a fresh bar goes in, so running the
@@ -6436,7 +6442,8 @@ def page_atlas():
                 "sphere by the document they belong to and linked to the passage "
                 "itself." % (format(nsec, ","), ndoc - 1),
                 "atlas.html",
-                extra='<script src="' + asset("atlas.js") + '" defer></script>') + body + foot()
+                extra='<script>' + atlas_url_block() + '</script>'
+                      '<script src="' + asset("atlas.js") + '" defer></script>') + body + foot()
 
 
 # The teaser's size band: the Atlas draws radius 0.55 + 0.028 * sqrt(words),
@@ -7342,6 +7349,37 @@ def check_site():
                 "not Inter; re-subset InterVariable-sub.woff2" % (ord(ch), ch, f)))
     except FileNotFoundError:
         problems.append(_p("10", "font subset: build/font-*-cmap.txt missing"))
+
+    # 10b. the Atlas address has one spelling. The atlas-url block in site.js
+    # is the only code that writes the query string or the history entry;
+    # atlas.html and every standalone return script carry it byte for byte;
+    # and every view token the scripts and the markup use is one it declares.
+    # Equal Earth once left the Atlas as view=equal and came back reading
+    # eqearth, landing on the Globe under a strip that said List.
+    _blk = atlas_url_block()
+    _views = set(re.findall(r'(\w+):\s*"[^"]+"', re.search(r"VIEWS = \{([^}]*)\}", _blk).group(1)))
+    for _f in ["atlas.html"] + sorted(f for f in os.listdir(OUT) if f.endswith(".html")
+                                       and "<!--__rbp-->" in open(os.path.join(OUT, f), encoding="utf-8", errors="ignore").read()):
+        if _blk not in open(os.path.join(OUT, _f), encoding="utf-8", errors="ignore").read():
+            problems.append(_p("10b", "%s: its copy of the atlas-url block differs from site.js's" % _f))
+    for _js in ("site.js", "atlas.js", "atlas-sample.js"):
+        _src = open(os.path.join(OUT, _js), encoding="utf-8").read()
+        _src = _src.replace(_blk, "")
+        for _m in re.finditer(r"searchParams\.set\(|history\.(?:replace|push)State\(", _src):
+            _line = _src[:_m.start()].count("\n") + 1
+            _ctx = _src[_m.start():_m.start() + 80]
+            if '"#label-"' in _ctx:
+                continue
+            problems.append(_p("10b", "%s line %d writes the address outside the atlas-url block" % (_js, _line)))
+        for _t in re.findall(r'setView\("(\w+)"\)|data-mob-view="(\w+)"|view === "(\w+)"', _src):
+            _t = next(x for x in _t if x)
+            if _t not in _views:
+                problems.append(_p("10b", "%s uses the view token %r, which the atlas-url block does not declare" % (_js, _t)))
+        if re.search(r"""["'=]eqearth\b""", _src):
+            problems.append(_p("10b", "%s spells Equal Earth as eqearth; the token is equal" % _js))
+    for _t in re.findall(r'data-mob-view="(\w+)"', open(os.path.join(OUT, "atlas.html"), encoding="utf-8").read()):
+        if _t not in _views:
+            problems.append(_p("10b", "atlas.html: the thumb bar offers the view %r, which the atlas-url block does not declare" % _t))
 
     # 11. the injected chrome carries the palette as literals, because the
     # standalone pieces do not load site.css. Nothing kept the two in

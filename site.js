@@ -5,6 +5,86 @@
    Everything here is an enhancement: with JavaScript off the
    pages are still complete documents and every link still works.
    ============================================================ */
+
+/* atlas-url:begin
+   The one place the Atlas address is spelled. The build copies this block,
+   byte for byte, into atlas.html ahead of atlas.js and into the return
+   script of every standalone piece, and fails when a copy drifts or when a
+   view token used anywhere else is not one of VIEWS. Selection is sel and
+   own; mark and owner are read as older spellings and never written. */
+(function (w) {
+  if (w.__atlasUrl) return;
+  var VIEWS = { globe: "Globe", plan: "Planisphere", equal: "Equal Earth", list: "List" };
+  var ALIAS = { eqearth: "equal", planisphere: "plan" };
+  var ROLES = { audit: "Audit", tax: "Tax", fpa: "FP&A", data: "Data", consulting: "Consulting" };
+  var KEYS = ["yaw", "pitch", "zoom", "view", "plan", "sel", "own", "mark", "owner", "doc", "sample", "compare"];
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  function view(v) {
+    v = String(v == null ? "" : v).toLowerCase();
+    if (has(ALIAS, v)) v = ALIAS[v];
+    return has(VIEWS, v) ? v : "globe";
+  }
+  function read(sp) {
+    var v = sp.has("view") ? view(sp.get("view")) : (sp.get("plan") === "1" ? "plan" : null);
+    return {
+      lens: sp.get("lens"), yaw: sp.get("yaw"), pitch: sp.get("pitch"), zoom: sp.get("zoom"), view: v,
+      sel: sp.get("sel") || sp.get("mark"), own: sp.get("own") || sp.get("owner"),
+      doc: sp.get("doc"), sample: sp.get("sample"), compare: sp.get("compare")
+    };
+  }
+  function put(sp, k, v) { if (v == null || v === "" || v === false) sp.delete(k); else sp.set(k, String(v)); }
+  function apply(sp, st) {
+    if ("lens" in st) put(sp, "lens", st.lens && st.lens !== "all" ? st.lens : null);
+    if ("yaw" in st || "pitch" in st) {
+      var ok = st.yaw != null && st.yaw !== "" && st.pitch != null && st.pitch !== "";
+      put(sp, "yaw", ok ? st.yaw : null); put(sp, "pitch", ok ? st.pitch : null);
+    }
+    if ("zoom" in st) put(sp, "zoom", st.zoom != null && +st.zoom !== 1 ? st.zoom : null);
+    if ("view" in st) { sp.delete("plan"); var v = view(st.view); put(sp, "view", v === "globe" ? null : v); }
+    if ("sel" in st) { sp.delete("mark"); put(sp, "sel", st.sel); }
+    if ("own" in st) { sp.delete("owner"); put(sp, "own", st.own); }
+    if ("doc" in st) put(sp, "doc", st.doc);
+    if ("sample" in st) put(sp, "sample", st.sample);
+    if ("compare" in st) put(sp, "compare", st.compare ? "1" : null);
+    return sp;
+  }
+  function strip(sp) { KEYS.forEach(function (k) { sp.delete(k); }); return sp; }
+  function write(st, push) {
+    try {
+      var u = new URL(location.href);
+      apply(u.searchParams, st);
+      var next = u.pathname + u.search + u.hash;
+      if (next === location.pathname + location.search + location.hash) return;
+      if (push) history.pushState(history.state, "", next);
+      else history.replaceState(history.state, "", next);
+    } catch (e) {}
+  }
+  function fromReturn(ret, lens) {
+    return {
+      lens: lens && lens !== "all" ? lens : (ret.lens && ret.lens !== "all" ? ret.lens : null),
+      yaw: ret.yaw, pitch: ret.pitch, zoom: ret.zoom, view: ret.view,
+      sel: ret.frag || "", own: ret.owner || "", doc: ret.slug || ""
+    };
+  }
+  function label(ret, lens) {
+    var bits = ["Atlas"];
+    if (ret.markTitle) bits.push(ret.markTitle);
+    var v = view(ret.view);
+    if (v !== "globe") bits.push(VIEWS[v]);
+    var r = lens && lens !== "all" ? lens : ret.lens;
+    if (r && r !== "all") bits.push(has(ROLES, r) ? ROLES[r] : r);
+    return bits.join(" \u00b7 ");
+  }
+  function returnHref(ret, lens) {
+    var u = new URL("atlas.html", location.href);
+    apply(u.searchParams, fromReturn(ret, lens));
+    return "atlas.html" + u.search;
+  }
+  w.__atlasUrl = { VIEWS: VIEWS, ROLES: ROLES, view: view, read: read, apply: apply, strip: strip,
+                   write: write, fromReturn: fromReturn, label: label, returnHref: returnHref };
+})(window);
+/* atlas-url:end */
+
 (function () {
   "use strict";
 
@@ -907,8 +987,7 @@
         if (url.pathname === location.pathname && url.search === location.search) return;
         var path = url.pathname.split("/").pop() || "index.html";
         if (!/^(index|atlas|library|resume|about|selected)\.html$/.test(path)) return;
-        if (value === "all") url.searchParams.delete("lens");
-        else url.searchParams.set("lens", value);
+        window.__atlasUrl.apply(url.searchParams, { lens: value });
         link.setAttribute("href", path + url.search + url.hash);
       });
     }
@@ -969,11 +1048,7 @@
       document.documentElement.setAttribute("data-lens", v);
       carry(v);
       try { sessionStorage.setItem("lens", v === "all" ? "all" : v); } catch (e) {}
-      try {
-        var u = new URL(location.href);
-        if (v === "all") u.searchParams.delete("lens"); else u.searchParams.set("lens", v);
-        history.replaceState(history.state, "", u.pathname + u.search + u.hash);
-      } catch (e) {}
+      window.__atlasUrl.write({ lens: v });
       document.dispatchEvent(new CustomEvent("lenschange", { detail: v }));
     });
   })();
@@ -1053,11 +1128,6 @@
       for (var i = 0; i < radios.length; i++) if (radios[i].value === v) return v;
       return "all";
     }
-    function roleLabel(v) {
-      var d = declared();
-      if (d[v] && typeof d[v] === "object" && d[v].label) return d[v].label;
-      return ROLES_CANON[v] || v;
-    }
     function lensNow() {
       var box = document.getElementById("lens");
       if (box) {
@@ -1101,48 +1171,16 @@
       var file = url.pathname.split("/").pop() || "index.html";
       var st = state || {};
       var lens = st.lens !== undefined ? validLens(st.lens) : lensNow();
-      if (lens && lens !== "all") url.searchParams.set("lens", lens);
-      else url.searchParams.delete("lens");
+      var U = window.__atlasUrl;
+      U.apply(url.searchParams, { lens: lens });
       if (file === "atlas.html") {
-        if (st.yaw != null && st.yaw !== "" && st.pitch != null && st.pitch !== "") {
-          url.searchParams.set("yaw", String(st.yaw));
-          url.searchParams.set("pitch", String(st.pitch));
-        } else if ("yaw" in st || "pitch" in st) {
-          url.searchParams.delete("yaw");
-          url.searchParams.delete("pitch");
-        }
-        if ("zoom" in st) {
-          if (st.zoom != null && String(st.zoom) !== "1.000" && String(st.zoom) !== "1" && st.zoom !== "") {
-            url.searchParams.set("zoom", String(st.zoom));
-          } else {
-            url.searchParams.delete("zoom");
-          }
-        }
-        if ("view" in st) {
-          if (st.view === "plan") { url.searchParams.set("plan", "1"); url.searchParams.delete("view"); }
-          else if (st.view === "list" || st.view === "eqearth") { url.searchParams.set("view", st.view); url.searchParams.delete("plan"); }
-          else { url.searchParams.delete("plan"); url.searchParams.delete("view"); }
-        }
-        if ("mark" in st) { if (st.mark) url.searchParams.set("mark", String(st.mark)); else url.searchParams.delete("mark"); }
-        if ("owner" in st) { if (st.owner) url.searchParams.set("owner", String(st.owner)); else url.searchParams.delete("owner"); }
-        if ("doc" in st) { if (st.doc) url.searchParams.set("doc", String(st.doc)); else url.searchParams.delete("doc"); }
-        if ("sel" in st) { if (st.sel) url.searchParams.set("sel", String(st.sel)); else url.searchParams.delete("sel"); }
-        if ("own" in st) { if (st.own) url.searchParams.set("own", String(st.own)); else url.searchParams.delete("own"); }
-        if ("sample" in st) { if (st.sample != null && st.sample !== "") url.searchParams.set("sample", String(st.sample)); else url.searchParams.delete("sample"); }
-        if ("compare" in st) { if (st.compare) url.searchParams.set("compare", "1"); else url.searchParams.delete("compare"); }
+        var patch = {};
+        for (var k in st) if (Object.prototype.hasOwnProperty.call(st, k) && k !== "lens") patch[k] = st[k];
+        if ("mark" in patch) { patch.sel = patch.mark; delete patch.mark; }
+        if ("owner" in patch) { patch.own = patch.owner; delete patch.owner; }
+        U.apply(url.searchParams, patch);
       } else {
-        url.searchParams.delete("yaw");
-        url.searchParams.delete("pitch");
-        url.searchParams.delete("zoom");
-        url.searchParams.delete("plan");
-        url.searchParams.delete("view");
-        url.searchParams.delete("mark");
-        url.searchParams.delete("owner");
-        url.searchParams.delete("doc");
-        url.searchParams.delete("sel");
-        url.searchParams.delete("own");
-        url.searchParams.delete("sample");
-        url.searchParams.delete("compare");
+        U.strip(url.searchParams);
       }
       return file + url.search + frag;
     }
@@ -1229,30 +1267,15 @@
       if (destFile && destFile !== pageFile) return;
       if (document.getElementById("passage-return")) return;
       var activeRole = lensNow();
-      var backHref = hrefFor("atlas.html", {
-        lens: activeRole !== "all" ? activeRole : (ret.lens || "all"),
-        yaw: ret.yaw,
-        pitch: ret.pitch,
-        zoom: ret.zoom,
-        view: ret.view || "globe",
-        mark: ret.frag || "",
-        owner: ret.owner || "",
-        doc: ret.slug || ""
-      });
+      var U = window.__atlasUrl;
+      var backHref = hrefFor("atlas.html", U.fromReturn(ret, activeRole));
       var nav = document.createElement("nav");
       nav.id = "passage-return";
       nav.className = "passage-ret";
       nav.setAttribute("aria-label", "Return to Atlas mark");
       var info = document.createElement("span");
       info.className = "passage-ret-info";
-      var bits = ["Atlas"];
-      if (ret.markTitle) bits.push(ret.markTitle);
-      if (ret.view && ret.view !== "globe") {
-        bits.push(ret.view === "plan" ? "Planisphere" : ((ret.view === "equal" || ret.view === "eqearth") ? "Equal Earth" : "List"));
-      }
-      var shownRole = activeRole !== "all" ? activeRole : (ret.lens && ret.lens !== "all" ? ret.lens : "");
-      if (shownRole) bits.push(roleLabel(shownRole));
-      info.textContent = bits.join(" \u00b7 ");
+      info.textContent = U.label(ret, activeRole);
       var acts = document.createElement("span");
       acts.className = "passage-ret-acts";
       var backA = document.createElement("a");
@@ -1345,13 +1368,8 @@
       if (!a) return;
       e.preventDefault();
       var v = a.getAttribute("data-ctx");
-      try {
-        sessionStorage.setItem("lens", v === "all" ? "all" : v);
-        var nextHref = window.__hrefFor
-          ? window.__hrefFor((location.pathname.split("/").pop() || "index.html") + location.search + location.hash, { lens: v })
-          : location.pathname + location.search + location.hash;
-        history.replaceState(history.state, "", nextHref);
-      } catch (e2) {}
+      try { sessionStorage.setItem("lens", v === "all" ? "all" : v); } catch (e2) {}
+      window.__atlasUrl.write({ lens: v });
       show(v);
       document.dispatchEvent(new CustomEvent("lenschange", { detail: v }));
       /* Clear hides the strip, so focus goes to the page's first heading
