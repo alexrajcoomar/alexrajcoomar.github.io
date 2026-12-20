@@ -1,4 +1,4 @@
-# Staging handoff: Phases 1 to 3
+# Staging handoff: Phases 1 to 6
 
 Branch: `grok/staging`. Production base: `origin/main` at `9361379`.
 History on this branch was kept. The Long Room shell is gone. Production architecture is restored and then extended.
@@ -112,44 +112,104 @@ Phase 3 state captures:
 - `/opt/cursor/artifacts/phase3_verify.json`
 - `/opt/cursor/artifacts/phase3_verify_states.json`
 
+## Phases 4 to 6: one route, editorial craft, 390 px
+
+Phases 4 to 6 start from `ee27628`. They are editorial and navigational. The sphere, the planisphere homotopy, the camera, and the recorded findings were not rewritten.
+
+### Atlas fixes
+
+- Tour: the recorded finding and the role chips are hidden while `body` lacks `atlas-free`, so Plate 01 reads in full above Back and Next. Free and Role modes show both.
+- Role names come from `lenses.roles[].label` through a new `#lens-labels` JSON block, so the chip and the status print `FP&A`, not `Fpa`. The status reads `Role: Audit · 12 documents lit.`
+- Labels: document names stand on a `--paper` plate at 88 percent with an inset hairline on the side the leader arrives from. Region captions use an 84 percent plate with a top hairline. Ladder gap is 25 px, or 16 px with a focused document. The clash margin is 4 px. Region clearance is 12 px by 10 px, measured from the caption's own height. Labels are no longer depth-faded once the planisphere is more than 45 percent unfolded.
+- A role chosen on the Atlas now rewrites `?lens=` with `history.replaceState` and dispatches `lenschange`. Before this, the shell read the stale address first and carried the previous role onward.
+- Role chips are a 3 by 2 grid on desktop, so `Consulting` no longer wraps alone.
+
+### Connected navigation
+
+- `role_context(page)` in `build/build_site.py` writes a context strip under the header on Work, Selected, Resume, and About. It stays hidden until a role is carried.
+- The strip shows `Reading as {Role}`, one focus sentence per page from `CTX_FOCUS` (counts are `len(lens_pieces(role))` and `len(P)`), and an `Open first` link. Selected omits `Open first` because its hire brief already names that piece.
+- The strip switches role in place, without a reload, and offers `Clear role`, `← Home sphere`, and `Atlas →`. Switching rewrites the address, updates storage, and dispatches `lenschange`. `carryAll` skips `data-ctx` links so a switch keeps its own role.
+- Work rows for the role carry a 2 px accent rule and an accent number: Audit 12, Tax 6, FP&A 11.
+- The hire brief and the resume links re-apply on `lenschange`, so the brief and the resume pieces follow a switch without a reload.
+- Header: the `/` search key reads as a key cap. Focus rings were added to the nav, Resume, and icon buttons.
+
+### Editorial
+
+- Resume and Selected open on the same ruled kick as Work and About, not the boxed eyebrow. Resume: `Resume / Co-op, January to April 2027`. Selected: `Selected work / 7 files, one shape`.
+- The Selected hire brief now carries the role's recorded finding, with Trace the claim, under the Taxwide proof: `−1.95` for Everything, Audit, and Consulting; `$2,450.00` for Tax; `$62.46` for FP&A and Data.
+- The home sphere key is left-aligned with `text-wrap: pretty`, so the six-line centred paragraph under the sphere is gone.
+
+### 390 px
+
+- Header: two rows, 93 px, down from 120 px on production. Row 1 holds the brand, a 44 px Resume button, and 44 by 44 icon buttons for search and theme. Row 2 spreads the five nav links across the width at 44 px tall, up from 37 px. At 320 px the header falls back to three aligned rows.
+- The thumb index tabs (30 by 32 px) are hidden under 44rem, which returns 20 px of measure. A 44 px `To top` button sits bottom-right.
+- Atlas free view: the stage comes first, then the controls, then the roles. `Planisphere` sits 5 px under the stage, not about 600 px below it. Chips are 44 px tall, zoom buttons 44 px wide, and roles are a 3 by 2 grid.
+- Targets: stacked controls are at least 44 px. Links inside running text take extra height as line-neutral padding, and table links use an invisible `::after` hit area so the dotted rules do not move. Permalink anchors are hidden when the device cannot hover. Everything audited is at least 36 px tall, above the 24 px WCAG 2.2 AA floor. The home chart bars (8 px SVG marks) were left alone because their rows are also listed as links.
+- The context strip fits all five roles in one row at 320 px, with `Clear role` beside the Home and Atlas links.
+
+### Verification
+
+- `python3 build/build_site.py` twice: second run `rewrote: nothing, pages already current`
+- `python3 build/emdash.py`: `0 files; em dashes 0 before, 0 after`
+- Interior HTML changes are `site.css?v=`, `site.js?v=`, and `atlas.js?v=` cache keys only.
+- Playwright against production `8777` and staging `8765`: 1440 and 390, Obsidian and Archival Light, eight page states each (Home, Atlas, Work, Selected, Resume, About, Home with Audit, Work with Audit). Each side ran 32 times: 0 console errors, 0 off-origin requests, 0 overflow, and 0 idle `requestAnimationFrame` frames in the second after a 4.5 second settle.
+- Overflow is 0 at 320, 360, and 390 on every core page, with and without a role.
+- Walkthrough: Home Audit, then Work (`lens=audit`, strip reads Audit), then switch to Tax (6 rows marked), then Atlas (Tax checked), then Planisphere, then FP&A (`Role: FP&A · 11 documents lit.`, address `lens=fpa`), then Resume (strip reads FP&A), then `/` search, Esc, `Clear role` (strip hidden, address drops `lens`), then Home (Everything).
+
+Captures, production on the left and staging on the right:
+
+- `/opt/cursor/artifacts/compare_home_1440_dark.png`
+- `/opt/cursor/artifacts/compare_home_1440_light.png`
+- `/opt/cursor/artifacts/compare_home_390_dark.png`
+- `/opt/cursor/artifacts/compare_home_390_light.png`
+- `/opt/cursor/artifacts/compare_atlas_tour_plate01_1440_dark.png`
+- `/opt/cursor/artifacts/compare_atlas_tour_plate01_1440_light.png`
+- `/opt/cursor/artifacts/compare_atlas_planisphere_1440_dark.png` (production has no planisphere, so it shows its free view)
+- `/opt/cursor/artifacts/compare_atlas_zoom_1440_light.png` (production has no zoom)
+- `/opt/cursor/artifacts/compare_atlas_planisphere_390_dark.png`
+- `/opt/cursor/artifacts/compare_work_1440_dark.png`
+- `/opt/cursor/artifacts/compare_work_1440_light.png`
+- `/opt/cursor/artifacts/compare_work_390_light.png`
+- `/opt/cursor/artifacts/compare_selected_1440_light.png`
+- `/opt/cursor/artifacts/compare_selected_390_dark.png`
+- `/opt/cursor/artifacts/compare_resume_1440_dark.png`
+- `/opt/cursor/artifacts/compare_resume_390_light.png`
+- `/opt/cursor/artifacts/compare_about_1440_dark.png`
+- `/opt/cursor/artifacts/compare_about_390_light.png`
+- `/opt/cursor/artifacts/connected_navigation_role_carry_1280.webm`
+
 ## Architecture notes
 
 `build/build_site.py` owns the lens panels, the computed findings, the Taxwide line, the Atlas role note, the planisphere and zoom controls, the counted statement subtotals, the provenance Re-perform control, and `data-roles` on the corpus figure. Check 60 reads those facts back.
 
-`site.js` owns the home lens, the home sphere, the corpus echo, Re-perform, orientation restore, and the carry of `lens`, `yaw`, `pitch`, and Atlas `zoom`. The carry block sits after the hire-brief block so check 59 still extracts only the lens handler. The home sphere writes `data-yaw` and `data-pitch` on first paint and whenever it settles. Motion runs only after pointer, focus, key, lens, or scroll, then stops.
+`site.js` owns the home lens, the home sphere, the corpus echo, Re-perform, orientation restore, the hire brief, the context strip, and the carry of `lens`, `yaw`, `pitch`, and Atlas `zoom`. The carry block and the strip sit after the hire-brief block so check 59 still extracts only the lens handler, which ends at `})();` followed by `/* The hire brief`. `lenschange` is the one role channel: the home lens, the strip, and the Atlas dispatch it, and the brief, the resume links, the corpus echo, and the carry listen. The home sphere writes `data-yaw` and `data-pitch` on first paint and whenever it settles. Motion runs only after pointer, focus, key, lens, or scroll, then stops.
 
 `atlas.js` owns the free camera, the planisphere homotopy, zoom, the role lens, PAVA labels, and the recorded chords. A carried role opens the free view on that territory and does not start the tour or the free-view drift.
 
 ## Known gaps
 
 - On a 390px Everything view, the Taxwide line and the start of the finding sit where production showed the method sentence. The `200+` proof remains on the first screen.
-- Library, About, and Resume carry the role and orientation in the URL. They do not yet redraw a sphere of their own.
+- Work, Selected, Resume, and About show the carried role in a strip. They do not redraw a sphere of their own.
+- About is visually unchanged from production apart from the header and the strip.
+- Clearing the role removes the strip at once, so the page rises by the strip's height (about 75 px on desktop).
+- Page-to-page navigation uses production's cross-document view-transition fade, so in a recording both pages briefly show together. This is unchanged from production.
+- At 320 px the header uses three rows.
 - The corpus scale figure omits pieces too short for a 500-word square, so a role can light fewer rows there than on the sphere.
 - `STAGING_REVIEW.md` is leftover Long Room history. This file is the current handoff.
 
-## Phase 4 to 6 brief: Claude Opus 5.5, Creative Director and Editorial Designer
+## Phase 7 brief: independent multi-model criticism and final verification
 
-Work only on `grok/staging`. Do not push `main`. Do not open a pull request. Do not touch `googlec5e9495193e427b6.html` or `admin.html`. Do not rewrite article, research, coursework, or instrument interiors.
+Work only on `grok/staging`. Do not push `main`. Do not open a pull request or issue. Do not touch `googlec5e9495193e427b6.html` or `admin.html`. Do not rewrite article, research, coursework, or instrument interiors. Keep zero em dashes, zero external requests, zero idle `requestAnimationFrame` after settle, Obsidian as the default, the Archival Light contrast floors (check 36), and the exact Taxwide line.
 
-Phase 3 finished the instrument. Phases 4 to 6 are editorial, not another sphere rewrite. Keep the Atlas, the home sphere, the role carry, the recorded findings, the Taxwide line, Obsidian as the default, Archival Light contrast floors, zero em dashes, zero external requests, and zero idle `requestAnimationFrame` after settle.
+Phase 7 is criticism, then the smallest fixes it justifies. It is not a redesign.
 
-Phase 4, Navigation and Homepage editorial craft:
-
-- Make the first screen read as a hiring argument before it reads as a catalogue. The headline, the role lenses, the `200+` proof, and the Taxwide line should stay on the first desktop screen, and the phone Everything panel should keep that same order.
-- Tighten the header, the thumb index, and the path from Home to Work, Atlas, Hire, About, and Resume so a recruiter never has to decode the instrument to find the work.
-- Keep the sphere as evidence beside the argument. Do not add a second homepage metaphor.
-
-Phase 5, Work, Library, Hire, About, Resume:
-
-- Give Work and Library a reading order a recruiter can finish: featured independent work first, then the rest, with the same role lens already carried in the URL.
-- Hire should open on the role already chosen, with the recorded finding and Trace the claim, then the pieces that prove it.
-- About and Resume should carry the same Taxwide wording and the same role, without inventing a new biography.
-- Library, About, and Resume may show the carried role in type. They do not need their own sphere unless the page would otherwise lose the argument.
-
-Phase 6, Mobile:
-
-- At 390 px, keep the proof, the Taxwide line, the finding, and the first featured piece reachable without hunting.
-- Atlas free controls, the role radios, Planisphere, and zoom must remain usable with a thumb, and the three orientation labels must stay readable.
-- Check both themes. Text stays at or above 4.5:1, non-text at or above 3.0:1.
-
-Rebuild twice to `rewrote: nothing`, run `python3 build/emdash.py`, capture production versus staging at 1440 and 390 in both themes, update this handoff, commit, and push only `origin grok/staging`.
+1. Independent critics. Give at least two models from different families only the comparison captures, the walkthrough video, and a 390 px and 1440 px session on staging. Do not show them this handoff first. Ask each, separately: where would a recruiter stop reading, what reads as decoration rather than evidence, and which control fails on a thumb.
+2. Triage. List every finding as accepted, adapted, or rejected, with one reason, in the format Phase 3 used. Reject anything that needs a new metaphor, a new hue, or a second sphere.
+3. Targeted checks a critic may miss:
+   - Keyboard only: Tab from the skip link through the header, the strip switch, and `Clear role`. Focus should land on `main h1` after Clear. Check `/` and `?` on every core page.
+   - Screen reader: the strip is an `aside` labelled `Reading as`, and the switch is a `nav` labelled `Switch role` with `aria-current` on the active role. Confirm the announcement after a switch is not silent.
+   - Back and forward: Work, then switch to Tax, then Atlas, then Back. Work should restore Tax from the back-forward cache.
+   - Reduced motion, forced colours, and 200 percent zoom at 1440.
+   - Print: Resume and Selected print without the strip, the header controls, or the To top button.
+4. Final verification. Rebuild twice to `rewrote: nothing` and run `python3 build/emdash.py`. Run Playwright against production and staging at 1440 and 390 in both themes, on every core page with and without a role, plus the Atlas tour, planisphere, and zoom. Report console errors, off-origin requests, overflow, and idle frames as counts. Re-shoot the comparison set and save it with the same filenames.
+5. Write the final handoff as a release note: what changed from production, what was verified, and what remains. Then commit and push only `origin grok/staging`.
