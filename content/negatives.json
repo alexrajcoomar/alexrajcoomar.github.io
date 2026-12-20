@@ -2506,8 +2506,8 @@
   "meta": {
    "tool": "build/audit.js --falsify",
    "date": "2026-12-20",
-   "commit": "53bfdf6",
-   "code": "ba3c84e01176"
+   "commit": "9361379",
+   "code": "c9578dc72705"
   },
   "cases": [
    {
@@ -2598,7 +2598,7 @@
        "aimed": 7,
        "faced": 7,
        "framesSettle": 2058,
-       "framesAfter": 2940,
+       "framesAfter": 2952,
        "framesAtTop": 780
       },
       "phone": {
@@ -2802,7 +2802,7 @@
       "overlap": 0,
       "outside": 0,
       "wider": 0,
-      "framesAfter": 2401
+      "framesAfter": 2400
      }
     }
    },
@@ -2848,7 +2848,7 @@
      "inspect": {
       "layers": 2,
       "rest": 0,
-      "hover": 0.666721,
+      "hover": 0.666633,
       "focus": 1,
       "ms": 900,
       "moved": 0,
