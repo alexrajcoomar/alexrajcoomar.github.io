@@ -32,6 +32,7 @@ Nothing here is capped or sampled. Every section in every readable document is
 on the globe.
 """
 
+import base64
 import html
 import json
 import math
@@ -406,7 +407,9 @@ def place(sections, pieces):
 
     by_slug = {}
     for s in sections:
-        by_slug.setdefault(s["slug"], []).append(s)
+        lst = by_slug.setdefault(s["slug"], [])
+        s["k"] = len(lst) + 1
+        lst.append(s)
 
     # a document's share is its count of sections (a heading it shares with
     # another document counts to both), and the rule turns the shares into
@@ -416,10 +419,14 @@ def place(sections, pieces):
     cents = {p["slug"]: centroid_of(rule[p["slug"]]) for p in order}
 
     # a heading that occurs in several documents is one point, sitting between
-    # the documents that share it
+    # the documents that share it. Keep every contributing section in exact
+    # build order (listed owner first, never re-sorted).
     shared = {}
+    by_key = {}
     for s in sections:
-        shared.setdefault(s["t"].lower(), set()).add(s["slug"])
+        key = s["t"].lower()
+        shared.setdefault(key, set()).add(s["slug"])
+        by_key.setdefault(key, []).append(s)
 
     # a document's own sections, in reading order, take the spiral's points in
     # turn; the headings it shares are placed between their owners, and the
@@ -460,22 +467,35 @@ def place(sections, pieces):
         done.add(key)
         # a heading several documents carry is one mark, and its weight is
         # the sum of what it holds in each of them
-        wsum = sum(x.get("w", 0) for x in sections
-                   if x["t"].lower() == key) if len(shared[key]) > 1 else s.get("w", 0)
-        placed.append({
+        key_rows = by_key[key]
+        wsum = sum(x.get("w", 0) for x in key_rows) if len(shared[key]) > 1 else s.get("w", 0)
+        pt_rec = {
             "t": s["t"],
             "u": s["url"] + ("#" + s["id"] if s["id"] else ""),
             "s": s["slug"],
+            "k": s["k"],
             "l": s["lvl"],
             "n": len(shared[key]),
             "w": int(wsum),
             "p": [round(v[0], 4), round(v[1], 4), round(v[2], 4)],
-        })
+        }
         # which documents actually carry a shared heading. The merged point
         # keeps only one slug, so without this the relationship the placement
-        # encodes is not recoverable from the placement.
+        # encodes is not recoverable from the placement. Also keep every
+        # contributing owner in build order (listed owner first) with its own
+        # apportioned weight, reading order and persisted fragment href.
         if len(shared[key]) > 1:
-            placed[-1]["o"] = sorted(shared[key])
+            pt_rec["o"] = sorted(shared[key])
+            pt_rec["owners"] = [
+                {
+                    "s": x["slug"],
+                    "w": int(x.get("w", 0)),
+                    "u": x["url"] + ("#" + x["id"] if x["id"] else ""),
+                    "k": x["k"],
+                }
+                for x in key_rows
+            ]
+        placed.append(pt_rec)
 
     regions = [{"s": p["slug"], "t": p["t"], "u": p["url"], "k": p["k"],
                 "c": p.get("c") or "", "surface": p["surface"],
@@ -503,6 +523,57 @@ def build(out_dir, pieces):
                                   "url": AUTHOR["url"], "k": "Author", "c": "", "d": ""}]
     points, regions, zones = place(sections, pieces)
     return {"points": points, "regions": regions, "zones": zones}, wrote
+
+
+def scalar_field(points, n=130, m=65):
+    """Precompute the mark-density scalar field on an (m+1) x n equirectangular
+    grid at build time using Sphere's kernel exp(-110q) + 1.5*exp(-720q) for
+    q < 0.048, scaled to 2.95*sqrt(sum) and row-delta encoded into uint8 bytes.
+    Contours marched from this field show mark density, not word count."""
+    tau = 2.0 * math.pi
+    grid = []
+    for j in range(m + 1):
+        lat = math.pi * (j / float(m) - 0.5)
+        clat, slat = math.cos(lat), math.sin(lat)
+        grid.append([[clat * math.sin(tau * i / float(n)), slat,
+                      clat * math.cos(tau * i / float(n)), 0.0]
+                     for i in range(n)])
+    span_j = max(1, int(math.ceil(13.0 * m / 130.0)))
+    base_ext = 14.0 * n / 260.0
+    for q in points:
+        vx, vy, vz = q["p"]
+        ln = math.sqrt(vx * vx + vy * vy + vz * vz) or 1.0
+        x, y, z = vx / ln, vy / ln, vz / ln
+        lat = math.asin(max(-1.0, min(1.0, y)))
+        az = math.atan2(x, z)
+        ic = int(round(n * az / tau))
+        j0 = max(0, int(math.floor((0.5 + lat / math.pi) * m)) - span_j)
+        j1 = min(m, int(math.ceil((0.5 + lat / math.pi) * m)) + span_j)
+        for j in range(j0, j1 + 1):
+            row = grid[j]
+            clat = math.cos(math.pi * (j / float(m) - 0.5))
+            ext = n // 2 if clat < 1e-4 else min(n // 2, int(math.ceil(base_ext / clat)))
+            for k in range(-ext, min(ext + 1, n - ext)):
+                cell = row[(n + ic + k) % n]
+                dq = 1.0 - cell[0] * x - cell[1] * y - cell[2] * z
+                if dq < 0.048:
+                    cell[3] += math.exp(-dq * 110.0) + 1.5 * math.exp(-dq * 720.0)
+    vals = [[2.95 * math.sqrt(cell[3]) for cell in row] for row in grid]
+    maxv = max((v for row in vals for v in row), default=18.0)
+    scale = 255.0 / max(18.0, maxv)
+    delta = bytearray()
+    for row in vals:
+        prev = 0
+        for v in row:
+            q8 = min(255, int(round(v * scale)))
+            delta.append((q8 - prev) & 0xFF)
+            prev = q8
+    return {
+        "n": n,
+        "m": m,
+        "scale": round(scale, 6),
+        "d": base64.b64encode(bytes(delta)).decode("ascii"),
+    }
 
 
 def edges(out_dir, pieces):

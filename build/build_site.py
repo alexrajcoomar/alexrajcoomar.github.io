@@ -303,7 +303,7 @@ def _digest(text):
 def stamp_assets(generated):
     """generated: name -> the text this build is about to write. Anything not
     generated is read from disk, because it is hand-written and already there."""
-    for name in ("site.css", "figures.css", "site.js", "atlas.js", "long.css", "long.js"):
+    for name in ("site.css", "figures.css", "site.js", "atlas.js", "atlas-sample.js", "long.css", "long.js"):
         if name in generated:
             ASSET_V[name] = _digest(generated[name])
             continue
@@ -5583,6 +5583,7 @@ ATLAS_BODY = r"""<section class="band atlas-band" id="atlas">
       </div>
       <h1 class="atlas-h1">Every section of everything, on one sphere.</h1>
       <p class="atlas-lede">{lede}</p>
+      <p class="atlas-enc">Area encodes section share, mark density contours count nearby headings rather than text volume, and word weight apportions each document&#8217;s measured words across its kept headings (pooled across owners when a heading is shared).</p>
 
       <script type="application/json" id="afacts">{facts}</script>
 
@@ -5617,11 +5618,14 @@ ATLAS_BODY = r"""<section class="band atlas-band" id="atlas">
             <button type="button" id="azout" class="chip" aria-label="Zoom out">&#8722;</button>
             <button type="button" id="az1" class="chip" aria-label="Reset zoom">1&#215;</button>
             <button type="button" id="azin" class="chip" aria-label="Zoom in">+</button>
+            <button type="button" id="asample" class="chip" aria-expanded="false" aria-controls="asamp-panel">Sample 20</button>
           </div>
         </div>
         <div class="atlas-roles" id="atlas-roles" role="radiogroup" aria-label="Role lens"></div>
         <p class="atlas-count" id="acount" role="status">Showing all {nsec} sections.</p>
         <p class="atoday" id="atoday" hidden></p>
+        <section class="asamp-panel" id="asamp-panel" hidden aria-live="polite"></section>
+        <section class="aown-panel" id="aown-panel" hidden aria-live="polite"></section>
         <div class="atlas-results" id="ares" hidden></div>
         <div class="atlas-key">
           <ul class="akey-list dossier-key">
@@ -5911,6 +5915,18 @@ def page_atlas():
             parts.append('<span class="areg-xb">Cited by: %s</span>' % names(cited[slug]))
         return ('        <p class="areg-x">%s</p>\n' % " &#183; ".join(parts)) if parts else ""
 
+    def _own_list(q):
+        owners = q.get("owners")
+        if not owners or len(owners) < 2:
+            return ""
+        items_html = "".join(
+            '<li data-s="%s" data-w="%d" data-k="%d"><a href="%s">%s</a> <span class="aown-w">%s</span></li>'
+            % (esc(o["s"]), o["w"], o["k"], esc(o["u"]),
+               esc(reg_of[o["s"]]["t"]) if o["s"] in reg_of else esc(o["s"]),
+               format(o["w"], ","))
+            for o in owners)
+        return '<ol class="aown">%s</ol>' % items_html
+
     blocks = []
     for r in ordered:
         items = by[r["s"]]
@@ -5919,12 +5935,12 @@ def page_atlas():
         # pixel at the largest radius the page draws. Nothing about the data
         # changes; check 11a reads every mark back against the placement.
         lis = "\n".join(
-            '<li data-p="%s" data-w="%d"%s%s%s><a href="%s">%s</a></li>'
-            % (p3(q["p"]), q.get("w", 0),
+            '<li data-p="%s" data-w="%d" data-k="%d"%s%s%s><a href="%s">%s</a>%s</li>'
+            % (p3(q["p"]), q.get("w", 0), q.get("k", 1),
                (' data-l="%d"' % q["l"]) if q["l"] != 3 else "",
                (' data-n="%d"' % q["n"]) if q["n"] > 1 else "",
                (' data-o="%s"' % ",".join(q["o"])) if q.get("o") else "",
-               q["u"], esc(q["t"]))
+               esc(q["u"]), esc(q["t"]), _own_list(q))
             for q in items)
         word = "section" if len(items) == 1 else "sections"
         pc = _by_slug_all.get(r["s"])
@@ -6990,6 +7006,50 @@ def check_site():
         elif sum(ws) != TOTAL_WORDS:
             problems.append(_p("11a2", "atlas.html: mark weights add to %s, the corpus line says %s"
                             % (format(sum(ws), ","), format(TOTAL_WORDS, ","))))
+        # Every shared mark's nested owner list must reconcile to its pooled
+        # weight with its listed owner first, and every document's own marks
+        # plus shared contributions must equal its measured word count.
+        doc_w11 = {}
+        shared_checked11 = 0
+        for sec11 in re.finditer(r'<section class="areg" data-s="([^"]+)".*?</section>', atext, re.S):
+            dslug11 = sec11.group(1)
+            ol11 = re.search(r'<ol class="areg-l">(.*)</ol>\s*</section>', sec11.group(0), re.S)
+            if not ol11:
+                continue
+            for chunk11 in re.split(r'(?=<li data-p=")', ol11.group(1)):
+                hm11 = re.match(r'<li data-p="[^"]*" data-w="(\d+)"([^>]*)>(.*)', chunk11, re.S)
+                if not hm11:
+                    continue
+                mw11 = int(hm11.group(1))
+                mattr11 = hm11.group(2)
+                mbody11 = hm11.group(3)
+                if ' data-o="' in mattr11:
+                    shared_checked11 += 1
+                    om11 = re.search(r'<ol class="aown">(.*?)</ol>', mbody11, re.S)
+                    if not om11:
+                        problems.append(_p("11a2", "atlas.html: shared mark under %s carries no owner breakdown" % dslug11))
+                        continue
+                    orows11 = re.findall(r'<li data-s="([^"]+)" data-w="(\d+)" data-k="(\d+)"><a href="([^"]+)">', om11.group(1))
+                    if not orows11:
+                        problems.append(_p("11a2", "atlas.html: empty owner breakdown under %s" % dslug11))
+                        continue
+                    if orows11[0][0] != dslug11:
+                        problems.append(_p("11a2", "atlas.html: shared mark under %s lists %s first instead of %s" % (dslug11, orows11[0][0], dslug11)))
+                    if sum(int(x[1]) for x in orows11) != mw11:
+                        problems.append(_p("11a2", "atlas.html: shared mark under %s sums to %d across owners, pooled %d"
+                                           % (dslug11, sum(int(x[1]) for x in orows11), mw11)))
+                    for oslug11, ow11, _, _ in orows11:
+                        doc_w11[oslug11] = doc_w11.get(oslug11, 0) + int(ow11)
+                else:
+                    doc_w11[dslug11] = doc_w11.get(dslug11, 0) + mw11
+        want_shared11 = sum(1 for q in pts if q["n"] > 1)
+        if shared_checked11 != want_shared11:
+            problems.append(_p("11a2", "atlas.html: read %d shared marks, expected %d" % (shared_checked11, want_shared11)))
+        for p11 in P:
+            if doc_w11.get(p11["slug"], 0) != p11["words"]:
+                problems.append(_p("11a2", "atlas.html: %s owner weights sum to %d, measured %d"
+                                   % (p11["slug"], doc_w11.get(p11["slug"], 0), p11["words"])))
+                break
 
     # 28. where a document sits is a rule, and the pages hold to it. The rule
     # gives each origin a zone of latitude with the area of its share of the
@@ -11014,6 +11074,8 @@ def _known_numbers():
     cru = [p for p in P if p["slug"] in ("crucible-run-0", "crucible-run-b", "crucible-run-c")]
     add(sum(p["words"] for p in cru))
     add(len(ATLAS.get("points") or [])); add(ATLAS.get("facts") or {})
+    add([o["w"] for q in (ATLAS.get("points") or ()) for o in (q.get("owners") or ())])
+    add(20)  # Sample 20 button label on Atlas
     add(len(ATLAS.get("edges") or []))
     add(atlas_light_recession())
     for r in ATLAS.get("regions") or []:

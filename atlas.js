@@ -46,7 +46,8 @@
   function tiny() { return !mqt || mqt.matches; }
 
   /* ------------------------------------------------- read the page ---- */
-  var pts = [], regions = [], byUrl = {}, bySlug = {};
+  var pts = [], regions = [], byUrl = {}, ownerByUrl = {}, bySlug = {};
+  var TOTAL_WORDS = 527300;
   /* the two parallels that bound the origins' zones, as y, from the build */
   var ZONES = (list.getAttribute("data-zones") || "").split(",").map(Number)
     .filter(function (v) { return isFinite(v) && v > -1 && v < 1; });
@@ -66,7 +67,7 @@
       x: c[0], y: c[1], z: c[2],
       /* the disc the rule gives the document, as an angular radius */
       disc: parseFloat(sec.getAttribute("data-r")) || 0,
-      n: 0, items: []
+      n: 0, items: [], allOwners: []
     };
     regions.push(reg);
     bySlug[reg.slug] = reg;
@@ -74,6 +75,7 @@
       var a = li.firstElementChild;
       if (!a || a.tagName !== "A") return;
       var p = (li.getAttribute("data-p") || "0,0,1").split(",").map(Number);
+      var kAttr = +(li.getAttribute("data-k") || (reg.items.length + 1));
       var o = {
         x: p[0], y: p[1], z: p[2],
         t: a.textContent.trim(),
@@ -88,12 +90,35 @@
         /* the documents that actually carry a shared heading, so pointing at
            one can draw the measured fan to its owners */
         own: (li.getAttribute("data-o") || "").split(",").filter(Boolean),
+        owners: [],
         /* passages this browser has opened; recorded by site.js, read here,
            never sent anywhere */
         seen: !!TRAIL[a.getAttribute("href")],
         r: reg,
         on: true, sx: 0, sy: 0, sz: 0
       };
+      var ownOl = li.querySelector("ol.aown");
+      if (ownOl) {
+        [].forEach.call(ownOl.children, function (oli) {
+          var oa = oli.firstElementChild;
+          if (!oa || oa.tagName !== "A") return;
+          var ohref = oa.getAttribute("href");
+          if (TRAIL[ohref]) o.seen = true;
+          o.owners.push({
+            s: oli.getAttribute("data-s") || reg.slug,
+            r: null,
+            w: +(oli.getAttribute("data-w") || 0),
+            k: +(oli.getAttribute("data-k") || 1),
+            href: ohref,
+            title: oa.textContent.trim()
+          });
+        });
+      }
+      if (!o.owners.length) {
+        o.owners.push({
+          s: reg.slug, r: reg, w: o.w, k: kAttr, href: o.href, title: reg.title
+        });
+      }
       /* The six tools are the marks that are not headings: label 01 says so
          in prose, and the picture now says it too. They stand off the sphere
          on the channel the stems established, altitude for the marks whose
@@ -105,7 +130,7 @@
       }
       /* its place in the document's own reading order, which is the order
          the index prints it in */
-      o.k = reg.items.length + 1;
+      o.k = kAttr;
       o.i = pts.length;
       pts.push(o);
       byUrl[o.href] = o;
@@ -114,6 +139,44 @@
     });
   });
   if (pts.length < 8) return;
+  /* Resolve owner region references in build order (listed owner first,
+     never re-sorted), index all 1,982 destinations in byUrl / ownerByUrl,
+     and attach shared owner rows to every contributing document. */
+  pts.forEach(function (o) {
+    for (var oi = 0; oi < o.owners.length; oi++) {
+      var ow = o.owners[oi];
+      ow.r = bySlug[ow.s] || o.r;
+      if (!ow.title && ow.r) ow.title = ow.r.title;
+      byUrl[ow.href] = o;
+      ownerByUrl[ow.href] = { p: o, owner: ow };
+      if (ow.r) ow.r.allOwners.push({ p: o, owner: ow });
+    }
+  });
+  regions.forEach(function (g) {
+    g.allOwners.sort(function (a, b) {
+      return (a.owner.k - b.owner.k) || (a.p.i - b.p.i);
+    });
+  });
+  function hasOwner(p, g) {
+    if (!p || !g) return false;
+    if (p.r === g) return true;
+    if (p.owners && p.owners.length > 1) {
+      for (var i = 0; i < p.owners.length; i++) {
+        if (p.owners[i].s === g.slug) return true;
+      }
+    }
+    return false;
+  }
+  function inLens(p, want) {
+    if (!p || !want) return false;
+    if (p.r && want[p.r.url]) return true;
+    if (p.owners && p.owners.length > 1) {
+      for (var i = 0; i < p.owners.length; i++) {
+        if (p.owners[i].r && want[p.owners[i].r.url]) return true;
+      }
+    }
+    return false;
+  }
   /* Where each document sits in its origin: its place in the index, which
      prints the origins in turn and each origin's documents largest first.
      The light reads this back; nothing here is a new ranking. */
@@ -750,7 +813,7 @@
     var ySpan = Math.sqrt(Math.max(0, r * r - dx * dx));
     var depth = (p.sz + 1) / 2;
     var rad = (0.55 + 0.028 * Math.sqrt(p.w)) + 2.0 * depth;
-    if (focus && p.r === focus) rad += 1.1;
+    if (focus && hasOwner(p, focus)) rad += 1.1;
     if (filter && p.on) rad += 1.5;
     rad += 6.9;
     var left = cx - xSpan, right = cx + xSpan;
@@ -793,7 +856,7 @@
         /* the tether from the surface to the standing mark, in the tool
            colour, so altitude reads as construction rather than error */
         if ((p.sz < 0) !== back) continue;
-        var tl = staged && staged.lit ? staged.lit(p) : (focus ? (p.r === focus ? 2.1 : 0.34) : 1);
+        var tl = staged && staged.lit ? staged.lit(p) : (focus ? (hasOwner(p, focus) ? 2.1 : 0.34) : 1);
         if (tl < 0.5) continue;
         base = screenOf([p.x / 1.13, p.y / 1.13, p.z / 1.13]);
         var tb = (p.sz / 1.13 + 1) / 2;
@@ -810,7 +873,7 @@
       }
       if (p.shared < 2 || !p.on) continue;
       if ((p.sz < 0) !== back) continue;
-      var lit = staged && staged.lit ? staged.lit(p) : (focus ? (p.r === focus ? 2.1 : 0.34) : 1);
+      var lit = staged && staged.lit ? staged.lit(p) : (focus ? (hasOwner(p, focus) ? 2.1 : 0.34) : 1);
       if (lit < 0.5) continue;
       h = 1 + stemLen(p.shared);
       base = screenOf([p.x, p.y, p.z]);
@@ -1023,15 +1086,16 @@
     ctx.stroke();
   }
 
-  /* great-circle arcs from one place to several, drawn dotted: the only lines
-     on this sphere, and they are drawn only to show that the thing they
-     connect is nowhere near what owns it */
-  function drawFan(from, targets) {
+  /* great-circle arcs from one place to several, drawn dotted; when an owner
+     is active in the Owner Ledger, its arc is drawn solid in --ref without
+     moving the mark, camera, or view */
+  function drawFan(from, targets, activeSlug) {
     ctx.save();
-    ctx.setLineDash([2, 5]);
-    ctx.strokeStyle = rgba(C.ink, 0.46);
-    ctx.lineWidth = 1;
     targets.forEach(function (g) {
+      var isAct = activeSlug && g.slug === activeSlug;
+      ctx.setLineDash(isAct ? [] : [2, 5]);
+      ctx.strokeStyle = isAct ? C.ref : rgba(C.ink, 0.46);
+      ctx.lineWidth = isAct ? 1.8 : 1;
       var a = nrm(from), b = nrm([g.x, g.y, g.z]);
       var dot = Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]));
       var om = Math.acos(dot), so = Math.sin(om) || 1e-6;
@@ -1154,16 +1218,19 @@
       if (g.fan) drawFan(g.fan, g.to);
       if (g.arc) drawArc(g.arc, g.to, g.tick);
     });
-    /* pointing at a shared heading draws the measured fan to the documents
-       that carry it: the relationship the placement recorded, shown only
-       while it is asked about, and never inside an authored stop */
-    if (hover && hover.own && hover.own.length && !staged && !focus) {
+    /* pointing at or selecting a shared heading draws the measured fan to
+       the documents that carry it; an active owner in the Owner Ledger gets
+       the solid highlighted arc without moving coordinates, camera, or view */
+    var fanMark = (hover && hover.owners && hover.owners.length > 1) ? hover
+      : (selMark && selMark.owners && selMark.owners.length > 1 ? selMark : null);
+    if (fanMark && !staged) {
       var htg = [];
-      for (var ho = 0; ho < hover.own.length; ho++) {
-        var hg = bySlug[hover.own[ho]];
+      for (var ho = 0; ho < fanMark.owners.length; ho++) {
+        var hg = fanMark.owners[ho].r || bySlug[fanMark.owners[ho].s];
         if (hg) htg.push(hg);
       }
-      if (htg.length) drawFan([hover.x, hover.y, hover.z], htg);
+      var actSlug = (selMark === fanMark && selOwner) ? selOwner.s : null;
+      if (htg.length) drawFan([fanMark.x, fanMark.y, fanMark.z], htg, actSlug);
     }
 
     /* pointing at a document draws the links its prose records: a chord to
@@ -1219,22 +1286,22 @@
       var boost = litFn ? litFn(p) : (p.on ? 1 : 0.14);
       if (!litFn && !p.on) boost = 0.14;
       if (filter && !litFn) boost = p.on ? 2.1 : 0.22;
-      if (focus) boost = p.r === focus ? 2.1 : 0.34;
+      if (focus) boost = hasOwner(p, focus) ? 2.1 : 0.34;
       /* the survey: while it holds a document, that territory carries the
          emphasis and the rest recedes a step, never below legibility */
       if (svy.on && svy.r && !litFn && !filter && !focus) {
-        boost = p.r === svy.r ? 1.5 : 0.82;
+        boost = hasOwner(p, svy.r) ? 1.5 : 0.82;
       }
       /* a document name under the pointer lights its territory; relative,
          so an authored stop keeps its structure while the named cap comes
          forward. The connection drawn is the one the data records. */
       if (wlR && !focus) {
-        boost = p.r === wlR ? Math.max(boost, 1.7) : boost * 0.55;
+        boost = hasOwner(p, wlR) ? Math.max(boost, 1.7) : boost * 0.55;
       }
       /* a role carried from home lights that role's documents and lets
          the rest recede, the same claim the home sphere makes */
       if (lensWant && !litFn && !filter && !focus) {
-        boost = (p.r && lensWant[p.r.url]) ? Math.max(boost, 1.35) : boost * 0.38;
+        boost = inLens(p, lensWant) ? Math.max(boost, 1.35) : boost * 0.38;
       }
       var lf = 0;
       if (L) {
@@ -1263,14 +1330,16 @@
         rad *= Math.max(0.42, Math.min(1.05, (1 - unfold) + unfold * Math.min(1, local)));
       }
       var isHover = hover === p && !peeked;
+      var isSel = selMark === p;
       var kin = hover && hover.r === p.r && !focus;
       var tone = toneFn ? toneFn(p) : null;
       if (focus) {
         /* the document keeps its encoding; the neighbours recede */
-        if (p.r !== focus) tone = "field";
+        if (!hasOwner(p, focus)) tone = "field";
         else rad += 1.1;
       }
       if (filter && p.on && !litFn) { rad += 1.5; tone = "hit"; }
+      if (isSel) { rad += 2.0; a = 1; }
       if (isHover) { rad += 2.4; a = 1; }
       else if (kin) { a = Math.min(1, a + 0.2); }
 
@@ -1316,6 +1385,11 @@
         ctx.strokeStyle = tone2(C.ink, Math.min(0.55, 0.2 + 0.35 * t));
         ctx.lineWidth = 1;
         ctx.stroke();
+      }
+      if (isSel) {
+        ctx.beginPath();
+        ctx.ellipse(p.sx, p.sy, rad + 5.2, (rad + 5.2) * foreshort, rot, 0, Math.PI * 2);
+        ctx.strokeStyle = C.ref; ctx.lineWidth = 1.6; ctx.stroke();
       }
       if (isHover) {
         ctx.beginPath();
@@ -1474,9 +1548,9 @@
     if (unfold < 0.45 && p.sz < 0.18) return -1;
     if (!p.on) return -1;
     var s = unfold > 0.45 ? 0.55 + 0.2 * Math.max(0, p.sz) : p.sz;
-    if (lensWant && p.r && lensWant[p.r.url]) s += 1.4;
+    if (lensWant && inLens(p, lensWant)) s += 1.4;
     if (p.k === 1) s += 0.35;
-    if (focus && p.r === focus) s += 2;
+    if (focus && hasOwner(p, focus)) s += 2;
     if (filter && p.on) s += 1.5;
     if (!filter && !focus) s += (4 - Math.min(4, p.lvl)) * 0.12;
     if (p.shared > 1) s += 0.25;
@@ -1856,7 +1930,7 @@
     for (var i = 0; i < pts.length; i++) {
       var p = pts[i];
       if ((unfold < 0.45 && p.sz <= 0) || !p.on) continue;
-      if (focus && p.r !== focus) continue;
+      if (focus && !hasOwner(p, focus)) continue;
       var dx = p.sx - mx, dy = p.sy - my, d = dx * dx + dy * dy;
       if (d < bd) { bd = d; best = p; }
     }
@@ -2181,8 +2255,16 @@
         : org + "  \u00b7  " + g.n + (g.n === 1 ? " section" : " sections");
       cardT.textContent = p ? p.t : g.title;
       cardD.textContent = p
-        ? g.title + "  \u00b7  " + g.kind + (p.shared > 1 ? "  \u00b7  in " + p.shared + " documents" : "")
+        ? g.title + "  \u00b7  " + g.kind + (p.owners && p.owners.length > 1
+            ? "  \u00b7  " + p.w.toLocaleString("en-CA") + " words pooled across " + p.owners.length + " documents"
+            : (p.w ? "  \u00b7  " + p.w.toLocaleString("en-CA") + " words" : ""))
         : g.meta;
+      if (p && p.owners && p.owners.length > 1) {
+        var ownHint = document.createElement("p");
+        ownHint.className = "ac-d";
+        ownHint.textContent = "Click to inspect all " + p.owners.length + " owners in the ledger";
+        cardX.appendChild(ownHint);
+      }
       spoken.push((p ? p.t + ". Section " + p.k + " of " + g.n + " of " : "") + g.title + ".");
       var out = [], into = [];
       for (var i = 0; i < (g.lk || []).length; i++) {
@@ -2316,6 +2398,178 @@
     try { if (e) stage.releasePointerCapture(e.pointerId); } catch (x) {}
     kick();
   }
+  /* -------------------------------------------- owner ledger (Meridian) -- */
+  var ownPanel = document.getElementById("aown-panel");
+  var selMark = null, selOwner = null;
+  function writeSelState(push) {
+    try {
+      if (selMark) {
+        sessionStorage.setItem("atlas.sel", selMark.href);
+        if (selOwner && selMark.owners.length > 1) sessionStorage.setItem("atlas.own", selOwner.s);
+        else sessionStorage.removeItem("atlas.own");
+      } else {
+        sessionStorage.removeItem("atlas.sel");
+        sessionStorage.removeItem("atlas.own");
+      }
+      var lu = new URL(location.href);
+      if (selMark) {
+        lu.searchParams.set("sel", selMark.href);
+        if (selOwner && selMark.owners.length > 1) lu.searchParams.set("own", selOwner.s);
+        else lu.searchParams.delete("own");
+      } else {
+        lu.searchParams.delete("sel");
+        lu.searchParams.delete("own");
+      }
+      var nextUrl = lu.pathname + lu.search + lu.hash;
+      if (nextUrl !== location.pathname + location.search + location.hash) {
+        if (push) history.pushState(history.state, "", nextUrl);
+        else history.replaceState(history.state, "", nextUrl);
+      }
+    } catch (e) {}
+  }
+  function renderOwnerPanel() {
+    if (!ownPanel) return;
+    if (!selMark) {
+      ownPanel.hidden = true;
+      ownPanel.innerHTML = "";
+      return;
+    }
+    var p = selMark, act = selOwner || p.owners[0];
+    var isShared = p.owners.length > 1;
+    var pctAll = (p.w / TOTAL_WORDS * 100).toFixed(2);
+    ownPanel.innerHTML = "";
+    var head = document.createElement("div");
+    head.className = "aown-head";
+    var ey = document.createElement("p");
+    ey.className = "aown-ey";
+    ey.textContent = isShared
+      ? "Pooled heading \u00b7 " + p.owners.length + " owners"
+      : "Selected section \u00b7 1 owner";
+    var closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "aown-close";
+    closeBtn.setAttribute("aria-label", "Close owner ledger");
+    closeBtn.textContent = "\u00d7";
+    closeBtn.addEventListener("click", function () { selectMark(null, null, { push: false }); });
+    head.appendChild(ey);
+    head.appendChild(closeBtn);
+    ownPanel.appendChild(head);
+
+    var title = document.createElement("p");
+    title.className = "aown-title";
+    title.textContent = p.t;
+    ownPanel.appendChild(title);
+
+    var meta = document.createElement("p");
+    meta.className = "aown-meta";
+    meta.textContent = (isShared ? "Pooled weight: " : "Apportioned weight: ") +
+      p.w.toLocaleString("en-CA") + " words (" + pctAll + "% of " +
+      TOTAL_WORDS.toLocaleString("en-CA") + ")";
+    ownPanel.appendChild(meta);
+
+    var openLink = document.createElement("a");
+    openLink.className = "aown-open";
+    openLink.id = "aown-open";
+    openLink.href = act.href;
+    openLink.textContent = "Open in " + act.title + " \u2192";
+    ownPanel.appendChild(openLink);
+
+    if (isShared) {
+      var note = document.createElement("p");
+      note.className = "aown-note";
+      note.textContent = "Listed owner first (build order). Choosing an owner updates the link and highlights its fan arc without moving coordinates, camera, or view.";
+      ownPanel.appendChild(note);
+
+      var ol = document.createElement("ol");
+      ol.className = "aown-ledger";
+      p.owners.forEach(function (ow, idx) {
+        var li = document.createElement("li");
+        li.className = "aown-row" + (ow.s === act.s ? " is-active" : "");
+        li.setAttribute("data-owner", ow.s);
+
+        var share = p.w > 0 ? (ow.w / p.w * 100) : 0;
+        var shareTxt = p.w > 0 ? share.toFixed(1) + "%" : "0.0%";
+
+        var pick = document.createElement("button");
+        pick.type = "button";
+        pick.className = "aown-pick";
+        if (ow.s === act.s) pick.setAttribute("aria-current", "true");
+        pick.addEventListener("click", function () { chooseOwner(ow.s); });
+
+        var nm = document.createElement("span");
+        nm.className = "aown-nm";
+        nm.textContent = ow.title + (idx === 0 ? " (listed)" : "");
+        var wt = document.createElement("span");
+        wt.className = "aown-wt";
+        wt.textContent = ow.w.toLocaleString("en-CA") + " words \u00b7 " + shareTxt;
+        var barWrap = document.createElement("span");
+        barWrap.className = "aown-bar";
+        var barFill = document.createElement("i");
+        barFill.style.width = (p.w > 0 ? Math.max(2, Math.min(100, share)) : 0) + "%";
+        barWrap.appendChild(barFill);
+
+        pick.appendChild(nm);
+        pick.appendChild(wt);
+        pick.appendChild(barWrap);
+
+        var go = document.createElement("a");
+        go.className = "aown-go";
+        go.href = ow.href;
+        go.textContent = "Read";
+        go.setAttribute("aria-label", "Read " + p.t + " in " + ow.title);
+
+        li.appendChild(pick);
+        li.appendChild(go);
+        ol.appendChild(li);
+      });
+      ownPanel.appendChild(ol);
+    }
+    ownPanel.hidden = false;
+  }
+  function chooseOwner(slug) {
+    if (!selMark) return;
+    var found = null;
+    for (var i = 0; i < selMark.owners.length; i++) {
+      if (selMark.owners[i].s === slug) { found = selMark.owners[i]; break; }
+    }
+    if (!found) return;
+    selOwner = found;
+    renderOwnerPanel();
+    writeSelState(false);
+    invalidate();
+  }
+  function selectMark(p, ownerSlug, opts) {
+    opts = opts || {};
+    if (!p) {
+      selMark = null;
+      selOwner = null;
+      renderOwnerPanel();
+      if (!opts.silent) writeSelState(false);
+      invalidate();
+      return;
+    }
+    if (mode === "tour" && !opts.keepTour) toFree(true);
+    driftUntil = 0;
+    selMark = p;
+    selOwner = p.owners[0];
+    if (ownerSlug) {
+      for (var i = 0; i < p.owners.length; i++) {
+        if (p.owners[i].s === ownerSlug) { selOwner = p.owners[i]; break; }
+      }
+    }
+    renderOwnerPanel();
+    if (!opts.silent) writeSelState(!!opts.push);
+    invalidate();
+  }
+  window.addEventListener("popstate", function () {
+    try {
+      var uqP = new URLSearchParams(location.search);
+      var su = uqP.get("sel"), so = uqP.get("own");
+      if (su && byUrl[su]) selectMark(byUrl[su], so, { silent: true });
+      else selectMark(null, null, { silent: true });
+    } catch (e) {}
+  });
+
   stage.addEventListener("pointerup", function (e) {
     var wasDrag = moved > 6;
     var fromLabel = downLabel;
@@ -2325,7 +2579,14 @@
     if (fromLabel) return;
     var l = local(e), p = hit(l[0], l[1]);
     if (e.pointerType === "touch") { tapLight(l, p); return; }
-    if (p) { window.location.href = p.href; return; }
+    if (p) {
+      if (p.owners && p.owners.length > 1) {
+        selectMark(p, (selMark === p && selOwner) ? selOwner.s : null, { push: true });
+        return;
+      }
+      window.location.href = p.href;
+      return;
+    }
     if (mode === "tour") return;
     /* an empty patch inside a document's territory selects that document */
     if (!focus) {
@@ -2358,6 +2619,11 @@
      the sphere puts the light out. */
   function tapLight(l, p) {
     if (p) {
+      if (p.owners && p.owners.length > 1) {
+        selectMark(p, (selMark === p && selOwner) ? selOwner.s : null, { push: true });
+        lightMark(p, "world", true);
+        return;
+      }
       if (hover === p && T.on) { window.location.href = p.href; return; }
       lightMark(p, "world", true);
       return;
@@ -2387,7 +2653,7 @@
   cv.setAttribute("aria-label", "The sphere. Arrow keys carry a light from section to " +
     "section in the order of the index below, up and down a document at a time. " +
     "Enter opens the lit section; Escape puts the light out.");
-  function keyOk(p) { return p.on && (!focus || p.r === focus); }
+  function keyOk(p) { return p.on && (!focus || hasOwner(p, focus)); }
   function keyFirst() {
     var best = null;
     for (var i = 0; i < pts.length; i++) {
@@ -2424,7 +2690,11 @@
     var k = e.key;
     if (k === "Enter" && hover && T.on) {
       e.preventDefault(); e.stopPropagation();
-      window.location.href = hover.href;
+      if (hover.owners && hover.owners.length > 1 && selMark !== hover) {
+        selectMark(hover, null, { push: true });
+      } else {
+        window.location.href = (selMark === hover && selOwner) ? selOwner.href : hover.href;
+      }
       return;
     }
     if (k === "Escape" && T.on) {
@@ -2553,15 +2823,19 @@
     m.className = "adoc-m"; m.textContent = g.meta;
     var n = document.createElement("p");
     n.className = "adoc-n";
-    n.textContent = g.n + (g.n === 1 ? " section" : " sections") + ", all listed here";
+    var totalOwn = g.allOwners.length;
+    var sharedExtra = totalOwn - g.n;
+    n.textContent = totalOwn + (totalOwn === 1 ? " section" : " sections") +
+      (sharedExtra > 0 ? " (includes " + sharedExtra + " shared headings listed under another owner)" : ", all listed here");
     h.appendChild(a); h.appendChild(m); h.appendChild(n);
     var ol = document.createElement("ol");
     ol.className = "adoc-l";
-    g.items.forEach(function (p) {
+    g.allOwners.forEach(function (entry) {
+      var p = entry.p, ow = entry.owner;
       var li = document.createElement("li");
       li.setAttribute("data-l", String(p.lvl));
       var link = document.createElement("a");
-      link.href = p.href;
+      link.href = ow.href;
       link.textContent = p.t;
       /* the list is the light's other handle: a section pointed at or
          focused here is the section lit there */
@@ -2570,6 +2844,14 @@
       link.addEventListener("mouseenter", function () { lightMark(p, "list"); });
       link.addEventListener("mouseleave", function () { setHover(null); lightOut(); });
       li.appendChild(link);
+      if (p.owners && p.owners.length > 1) {
+        var ob = document.createElement("button");
+        ob.type = "button";
+        ob.className = "aown-pill";
+        ob.textContent = p.owners.length + " owners \u00b7 " + ow.w.toLocaleString("en-CA") + "w";
+        ob.addEventListener("click", function () { selectMark(p, ow.s, { push: true }); });
+        li.appendChild(ob);
+      }
       ol.appendChild(li);
     });
     docPanel.innerHTML = "";
@@ -2878,8 +3160,16 @@
         (function (p) {
           a.addEventListener("focus", function () { lightMark(p, "list"); });
           a.addEventListener("blur", function () { setHover(null); lightOut(); });
+          li.appendChild(a);
+          if (p.owners && p.owners.length > 1) {
+            var ob = document.createElement("button");
+            ob.type = "button";
+            ob.className = "aown-pill";
+            ob.textContent = p.owners.length + " owners";
+            ob.addEventListener("click", function () { selectMark(p, null, { push: true }); });
+            li.appendChild(ob);
+          }
         })(group[j]);
-        li.appendChild(a);
         ol.appendChild(li);
       }
     }
@@ -3362,8 +3652,16 @@
   else if (savedView === "list") setView("list");
   else setView("globe");
 
+  var initSel = null, initOwn = null, initSample = null;
+  try {
+    var uq3 = new URLSearchParams(location.search);
+    initSel = uq3.get("sel") || sessionStorage.getItem("atlas.sel");
+    initOwn = uq3.get("own") || sessionStorage.getItem("atlas.own");
+    initSample = uq3.get("sample");
+  } catch (e) {}
   if (wanted >= 0) { toTour(wanted); }
-  else if (wantPlan || seen || (carriedYaw != null && isFinite(carriedYaw) && carriedPitch != null && isFinite(carriedPitch))
+  else if (wantPlan || seen || initSel || initSample != null
+           || (carriedYaw != null && isFinite(carriedYaw) && carriedPitch != null && isFinite(carriedPitch))
            || (lensRole && lensRole !== "all")) {
     toFree(false);
     if (cameFrom) {
@@ -3372,6 +3670,15 @@
     }
   }
   else { toTour(0); }
+  if (initSel && byUrl[initSel]) {
+    var initInfo = ownerByUrl[initSel];
+    var initP = byUrl[initSel];
+    selectMark(initP, initOwn || (initInfo && initInfo.owner ? initInfo.owner.s : null), { silent: true });
+    if (carriedYaw == null) {
+      var sf = facing(unit(initP));
+      cam.yaw = sf.yaw; cam.pitch = sf.pitch; tween = null; driftUntil = 0;
+    }
+  }
   /* Tour and free mode both fly the camera. A reader who arrived with an
      orientation keeps that face: the fly is cancelled and the carried
      yaw and pitch are put back before the first paint. */
@@ -3382,6 +3689,58 @@
   }
   booted = true;
   invalidate();
+  /* Expose minimal read/select hooks for lazy-loaded atlas-sample.js */
+  var sampleLoaded = false, sampleLoading = false;
+  window.__atlasApi = {
+    pts: pts,
+    regions: regions,
+    bySlug: bySlug,
+    byUrl: byUrl,
+    ownerByUrl: ownerByUrl,
+    TOTAL_WORDS: TOTAL_WORDS,
+    selectMark: selectMark,
+    chooseOwner: chooseOwner,
+    setView: setView,
+    toFree: toFree,
+    flyTo: flyTo,
+    facing: facing,
+    unit: unit,
+    lightMark: lightMark,
+    invalidate: invalidate,
+    getSelected: function () { return { mark: selMark, owner: selOwner }; }
+  };
+  function loadSampleModule(openNow) {
+    var hostA = document.getElementById("atlas");
+    var src = hostA && hostA.getAttribute("data-sample-src");
+    if (!src) return;
+    if (sampleLoaded && window.__atlasSample) {
+      if (openNow) window.__atlasSample.toggle();
+      return;
+    }
+    if (sampleLoading) return;
+    sampleLoading = true;
+    var sc = document.createElement("script");
+    sc.src = src;
+    sc.defer = true;
+    sc.onload = function () {
+      sampleLoaded = true;
+      sampleLoading = false;
+      if (window.__atlasSample) {
+        if (openNow) window.__atlasSample.open();
+        else window.__atlasSample.boot();
+      }
+    };
+    sc.onerror = function () { sampleLoading = false; };
+    document.head.appendChild(sc);
+  }
+  var bSample = document.getElementById("asample");
+  if (bSample) {
+    bSample.addEventListener("click", function () {
+      if (mode === "tour") toFree(true);
+      loadSampleModule(true);
+    });
+  }
+  if (initSample != null) loadSampleModule(false);
   /* One section a day, the same for every visit that day, drawn from the
      corpus itself: the owner asked that the page hand something back each
      time it is opened. Deterministic from the date, so a return visit the
