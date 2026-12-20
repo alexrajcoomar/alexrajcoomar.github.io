@@ -2124,7 +2124,7 @@
           ctx.lineTo(p1[0], p1[1]);
           if (index && p0[2] > bestZ && p0[2] < 0.93) { bestZ = p0[2]; best = p0; }
         }
-        ctx.strokeStyle = rgba(k > 12 ? brass : ice, dim * (0.22 + 0.018 * k));
+        ctx.strokeStyle = rgba(k > 12 ? brass : ice, Math.min(1, dim * (0.22 + 0.018 * k) * (isDark ? 1 : 1.3)));
         ctx.lineWidth = index ? 0.98 : 0.68;
         ctx.stroke();
         if (best && !small) tags.push([best[0], best[1], k]);
@@ -2894,6 +2894,7 @@
     var closeBtn = document.getElementById("sphere-close-btn");
     var expHead = document.getElementById("sphere-exp-head");
     var expHint = document.getElementById("sphere-exp-hint");
+    var inerted = [];
     function setExpanded(on) {
       if (!wrap) return;
       var next = !!on;
@@ -2904,7 +2905,26 @@
       if (expHint) expHint.hidden = !next;
       if (expBtn) {
         expBtn.setAttribute("aria-expanded", String(next));
-        expBtn.textContent = next ? "Done" : "Inspect";
+        /* one close control while open: the head's Done */
+        expBtn.hidden = next;
+      }
+      /* open, the inspector is a modal dialog: everything outside it is
+         inert, so focus and the reading cursor stay inside until it closes */
+      if (next) {
+        wrap.setAttribute("role", "dialog");
+        wrap.setAttribute("aria-modal", "true");
+        wrap.setAttribute("aria-label", "Celestial index, expanded sphere");
+        inerted = [];
+        for (var el = wrap; el && el !== document.body; el = el.parentElement) {
+          var sib = el.parentElement ? el.parentElement.children : [];
+          for (var si = 0; si < sib.length; si++) {
+            if (sib[si] !== el && !sib[si].inert && sib[si].tagName !== "SCRIPT") { sib[si].inert = true; inerted.push(sib[si]); }
+          }
+        }
+      } else {
+        wrap.removeAttribute("role"); wrap.removeAttribute("aria-modal"); wrap.removeAttribute("aria-label");
+        for (var ii = 0; ii < inerted.length; ii++) inerted[ii].inert = false;
+        inerted = [];
       }
       if (!next && hover >= 0) setHover(-1);
       size();
@@ -2917,6 +2937,14 @@
     if (closeBtn) closeBtn.addEventListener("click", function () { setExpanded(false); });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && isExpanded()) setExpanded(false);
+      if (e.key === "Tab" && isExpanded()) {
+        var fs = [].filter.call(wrap.querySelectorAll("a[href],button,[tabindex]:not([tabindex='-1'])"),
+          function (f) { return !f.hidden && f.offsetParent !== null; });
+        if (!fs.length) return;
+        var first = fs[0], last = fs[fs.length - 1], at = document.activeElement;
+        if (e.shiftKey && (at === first || !wrap.contains(at))) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && (at === last || !wrap.contains(at))) { e.preventDefault(); first.focus(); }
+      }
     });
     cv.addEventListener("pointerdown", function (e) {
       if (!fine && !isExpanded()) return;
@@ -3096,7 +3124,12 @@
       var tr0 = rowsD[0].el.closest("table") || rowsD[0].el;
       var sr = tr0.getBoundingClientRect();
       var beside = wr.left >= sr.right - 1 || wr.right <= sr.left + 1;
-      var line = beside ? innerHeight * 0.5 : wr.bottom + 12;
+      /* a block that is not pinned scrolls away above the rows; then the
+         line is read off the viewport, a third of the way down what the
+         header leaves, so the live pill still names the row in view */
+      var hdrB = hdrEl ? hdrEl.getBoundingClientRect().bottom : 0;
+      var line = beside ? innerHeight * 0.5
+        : (wr.bottom > hdrB + 1 ? wr.bottom + 12 : hdrB + (innerHeight - hdrB) / 3);
       var y = window.scrollY || document.documentElement.scrollTop;
       var anchors = [];
       for (var i = 0; i < rowsD.length; i++) {
@@ -3444,89 +3477,10 @@
   });
 })();
 
-/* ---- Patch 5: Mobile Observatory Snap Deck & Live Docked Descent Pill ---- */
+/* ---- The live descent pill (phones): names the row the sphere faces once
+   the sphere has scrolled away, with the bearing printed on the plate, and
+   takes the place of the back-to-top button while it shows ---- */
 (function () {
-  var lens = document.getElementById("lens");
-  var optsWrap = lens && lens.querySelector(".lens-opts");
-  if (lens && optsWrap) {
-    var rows = [].slice.call(optsWrap.querySelectorAll(".lens-opt-row"));
-    if (rows.length) {
-      var wrap = document.createElement("div");
-      wrap.className = "b-deck-wrap";
-      var deck = document.createElement("div");
-      deck.className = "b-deck";
-      deck.setAttribute("role", "group");
-      deck.setAttribute("aria-label", "Hiring role evidence cards");
-      var pills = document.createElement("div");
-      pills.className = "b-pills";
-      pills.setAttribute("role", "group");
-      pills.setAttribute("aria-label", "Jump to hiring role");
-
-      var cardsByRole = {};
-      var pillsByRole = {};
-      rows.forEach(function (row) {
-        var inp = row.querySelector('input[type="radio"]');
-        if (!inp) return;
-        var val = inp.value;
-        var code = (row.querySelector(".ls-code") || {}).textContent || "";
-        var role = (row.querySelector(".ls-role") || {}).textContent || val;
-        var fig = (row.querySelector(".ls-fig") || {}).textContent || "";
-        var note = (row.querySelector(".ls-note") || {}).textContent || "";
-
-        var card = document.createElement("button");
-        card.type = "button";
-        card.className = "b-card";
-        card.setAttribute("data-role", val);
-        card.setAttribute("aria-pressed", String(inp.checked));
-        card.innerHTML =
-          '<span class="b-card-top"><span class="b-code"></span><span class="b-role"></span></span>' +
-          '<b class="b-fig"></b>' +
-          '<span class="b-note"></span>';
-        card.querySelector(".b-code").textContent = code;
-        card.querySelector(".b-role").textContent = role;
-        card.querySelector(".b-fig").textContent = fig;
-        card.querySelector(".b-note").textContent = note;
-        card.addEventListener("click", function () {
-          inp.checked = true;
-          inp.dispatchEvent(new Event("change", { bubbles: true }));
-        });
-        deck.appendChild(card);
-        cardsByRole[val] = card;
-
-        var pill = document.createElement("button");
-        pill.type = "button";
-        pill.className = "b-pill";
-        pill.setAttribute("data-role", val);
-        pill.setAttribute("aria-pressed", String(inp.checked));
-        pill.textContent = role;
-        pill.addEventListener("click", function () {
-          inp.checked = true;
-          inp.dispatchEvent(new Event("change", { bubbles: true }));
-        });
-        pills.appendChild(pill);
-        pillsByRole[val] = pill;
-      });
-
-      wrap.appendChild(pills);
-      wrap.appendChild(deck);
-      optsWrap.insertBefore(wrap, optsWrap.firstChild);
-      lens.classList.add("has-deck");
-
-      function syncDeck(val) {
-        Object.keys(cardsByRole).forEach(function (k) {
-          var on = k === val;
-          cardsByRole[k].setAttribute("aria-pressed", String(on));
-          pillsByRole[k].setAttribute("aria-pressed", String(on));
-          if (on && window.innerWidth < 1024) {
-            try { cardsByRole[k].scrollIntoView({ behavior: "auto", inline: "center", block: "nearest" }); } catch (e) {}
-          }
-        });
-      }
-      syncDeck(document.documentElement.getAttribute("data-lens") || "all");
-      document.addEventListener("lenschange", function (e) { syncDeck(e.detail || "all"); });
-    }
-  }
-
   /* Live Docked Descent Instrument Pill: appears only after hero sphere scrolls out of view */
   var stageWrap = document.getElementById("sphere-stage-wrap");
   var host = document.getElementById("atlasmini");
@@ -3552,19 +3506,21 @@
       var facing = host.getAttribute("data-facing");
       var paDoc = host.getAttribute("data-pa-doc");
       var pa = host.getAttribute("data-pa");
+      var paL = host.getAttribute("data-pa-label");
       docEl.textContent = facing || paDoc || "Celestial sphere";
-      paEl.textContent = pa ? "PA " + Number(pa).toFixed(1) + "\u00b0" : "";
+      paEl.textContent = paL ? "PA " + paL : "";
     }
     updatePill();
     new MutationObserver(updatePill).observe(host, {
       attributes: true,
-      attributeFilter: ["data-facing", "data-pa", "data-pa-doc"]
+      attributeFilter: ["data-facing", "data-pa-label", "data-pa-doc"]
     });
 
     var heroOut = false;
     function syncVis() {
       var show = heroOut && window.innerWidth < 1024 && !document.documentElement.classList.contains("sphere-modal-open");
       pill.hidden = !show;
+      document.documentElement.classList.toggle("has-dpill", show);
     }
     var io = new IntersectionObserver(function (entries) {
       heroOut = entries[0] ? !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0 : false;

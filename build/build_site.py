@@ -2492,7 +2492,10 @@ def hero_identity():
         facts.append(f'<p class="term">Graduating {esc(GRAD_YEAR)}</p>')
     links = profile_links("") + [
         f'<a class="id-pdf" href="{RESUME_PDF}" download>Resume PDF</a>',
-        f'<a class="id-mail" href="mailto:{esc(EMAIL)}">{esc(EMAIL)}</a>',
+        # On a phone the three actions share one row, so the address gives
+        # way to the word; it stays printed on the Resume and in the footer.
+        f'<a class="id-mail" href="mailto:{esc(EMAIL)}"><span class="id-mail-addr">{esc(EMAIL)}</span>'
+        f'<span class="id-mail-short">Email</span></a>',
     ]
     return (f'<div class="ident">\n'
             f'      <h1 class="name">{esc(SHORT)}</h1>\n'
@@ -3105,6 +3108,29 @@ def lens_block(proofs):
             f'    </fieldset>')
 
 
+def plate_field_numbers():
+    """The figures plate_field_note() prints, as it rounds them."""
+    return [round(math.degrees(1 / math.sqrt(atlas_mod.FIELD_K1)), 1),
+            round(math.degrees(1 / math.sqrt(atlas_mod.FIELD_K2)), 1),
+            round(math.degrees(math.acos(1 - atlas_mod.FIELD_CUT)), 1),
+            atlas_mod.FIELD_W2, atlas_mod.FIELD_GAIN]
+
+
+def plate_field_note():
+    """The plate specification's account of the contours and the bezel, with
+    the kernel's widths and cutoff read from the constants the field is
+    computed with, so the prose cannot describe a different field."""
+    s1 = math.degrees(1 / math.sqrt(atlas_mod.FIELD_K1))
+    s2 = math.degrees(1 / math.sqrt(atlas_mod.FIELD_K2))
+    cut = math.degrees(math.acos(1 - atlas_mod.FIELD_CUT))
+    return (f"The contours are lines of equal mark density. Each mark adds a kernel of two bells in angle, "
+            f"about {s1:.1f}&deg; and {s2:.1f}&deg; wide (the narrow one weighted {atlas_mod.FIELD_W2:g}), "
+            f"cut off at {cut:.1f}&deg;; the field drawn is {atlas_mod.FIELD_GAIN:g} times the square root of the sum, "
+            f"and every fourth level carries its value. The field counts headings, not words. The bezel is a divided "
+            f"circle in degrees, clockwise from the top of the plate: the position angle of the document in hand is "
+            f"read where its leader meets the circle, and the vernier riding that index gives the tenth.")
+
+
 def lens_beacons():
     """The beacons: for each role, its flagships as numbered links laid over
     the home sphere, each joined by the script to its document's disc. They
@@ -3323,6 +3349,7 @@ def page_index():
       {lens_captions()}
       <details class="plate-spec">
         <summary>Plate specification &amp; geometric rule</summary>
+        <p class="globe-key">{plate_field_note()}</p>
         <p class="globe-key">Where a mark sits is a rule the build checks: each origin's zone of latitude has the area of its share of the sections, each document is a disc of two thirds of its share's area, settled clear of every other inside its zone, and its sections lie on a spiral inside the disc, the first at the centre and the last at the rim. Choose a role and the sphere turns to that role's territory, lights its marks, and draws the chords among the documents that role names. As a featured row reaches the reading line the sphere turns to face that document.</p>
       </details>
       <noscript><p class="note">The sphere needs a browser that runs scripts.
@@ -11557,6 +11584,8 @@ def _known_numbers():
     # numbers, which run from the first flagship to the last
     add([len(lens_pieces(r)) for r in LENSES]); add(list(range(1, LENS_FLAGSHIPS + 1)))
     add(lens_finding_numbers())
+    # the plate specification's kernel widths, cutoff and gain
+    add(plate_field_numbers())
     add([len(x) for x in tools_drawn()])
     add(LEDGER.get("summary") or {})
     add(built_from_counts([p for p in P if p["surface"] == "course"]))
