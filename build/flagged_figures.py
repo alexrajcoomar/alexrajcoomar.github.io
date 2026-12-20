@@ -15,6 +15,8 @@ a title, a description and a table of its numbers:
                2012. This replaces the chart the page's script used to draw
                from numbers typed into it.
 
+It reads both published cut-offs from the flag columns in mscore-results.csv
+and writes the bench control between the fh-cut markers.
 It also writes every score the page prints for a computed case, in its prose
 (between <!--m:case,year--> and <!--/m-->) and in the bench's case data
 (between /*m:case,year*/ and /*/m*/), from mscore-results.csv, which
@@ -383,11 +385,10 @@ def check_cutoff():
     shown = re.findall(r"/\*m:([^,]+),([^*]+)\*/m:([^,]+),", page)
     if sorted(shown) != sorted((c, y, "%.6f" % v["M"]) for (c, y), v in scores.items()):
         errors.append("bench scores differ from the results")
-    if ".is-moved #b-line .cut{stroke:var(--danger);stroke-dasharray:" not in page:
+    line_rule = re.search(r"\.is-moved\s+#b-line\s+\.cut\s*\{([^}]*)}", page)
+    if (not line_rule or not re.search(r"stroke\s*:\s*var\(\s*--danger\s*\)", line_rule[1])
+            or not re.search(r"stroke-dasharray\s*:\s*[1-9]\d*\s+[1-9]\d*", line_rule[1])):
         errors.append("the chosen cut-off lost its dashed danger line")
-    if "if(year.hindsight) crossing=" not in page or "after you knew about the fraud" not in page:
-        errors.append("the crossing lost its hindsight explanation")
-
     # Exercise the pure function, including unscored cases. Compare unrounded
     # scores: a displayed tie can still be a flag at the slider's precision.
     fn = re.search(r"function cutState\(.*?\n}", page, re.S)
@@ -411,6 +412,59 @@ def check_cutoff():
         if states != expected:
             errors.append("cut-off decision disagrees with the results")
             break
+
+    # Run the actual rendering functions against small stand-ins for their DOM
+    # nodes. This checks that the decisions reach the marks and the explanation,
+    # without depending on the spelling or layout of the JavaScript statements.
+    render = re.search(r"function renderCut\(\).*?\n}", page, re.S)
+    draw = re.search(r"function drawLine\(.*?\n}", page, re.S)
+    if not render or not draw:
+        return errors + ["missing cut-off rendering"]
+    harness = r'''
+class Node {
+  constructor(tag) { this.tag=tag; this.children=[]; this.attrs={}; this.textContent=""; this.classes=new Set();
+    this.classList={toggle:(name,on)=>on?this.classes.add(name):this.classes.delete(name)}; }
+  setAttribute(k,v) { this.attrs[k]=String(v); }
+  appendChild(n) { this.children.push(n); return n; }
+  removeChild(n) { this.children.splice(this.children.indexOf(n),1); }
+  get firstChild() { return this.children[0]; }
+  set innerHTML(v) { this.children=[]; }
+}
+const nodes={}; for (const id of ["thrVal","b-verdict","b-line",".cut-choice",".cut-limit"]) nodes[id]=new Node(id);
+const bench=new Node("bench"), tabsHost=new Node("tabs"), thrEl=new Node("input");
+const document={querySelector:s=>s===".bench"?bench:nodes[s], getElementById:id=>nodes[id], createElementNS:(ns,tag)=>new Node(tag)};
+function el(tag,cls,text) { const n=new Node(tag); n.setAttribute("class",cls); n.textContent=text; return n; }
+function svg(tag,attrs) { const n=new Node(tag); for(const [k,v] of Object.entries(attrs)) n.setAttribute(k,v); return n; }
+function fmt(n,d=2) { return n.toFixed(d); }
+const CASES=values.map((m,i)=>({m,tab:"case "+i,vlabel:"standing"}));
+CASES.forEach(()=>tabsHost.appendChild(new Node("button")));
+let current;
+'''
+    exercise = r'''
+function has(n,c) { return (n.attrs.class || "").split(/\s+/).includes(c); }
+for (const cut of cuts) for (current of CASES) {
+  thrEl.valueAsNumber=cut; renderCut();
+  const moved=cut!==standard, flagged=current.m!==null && current.m>cut;
+  if (bench.classes.has("is-moved")!==moved) throw Error("moved state");
+  for (let i=0;i<CASES.length;i++) {
+    const c=CASES[i], tab=tabsHost.children[i];
+    if (tab.classes.has("is-flagged")!==(moved && c.m!==null && c.m>cut)) throw Error("tab flag");
+    if (tab.attrs["aria-selected"]!==String(c===current)) throw Error("selected tab");
+  }
+  const verdict=nodes["b-verdict"].children[0];
+  if (has(verdict,"is-flagged")!==(moved && flagged)) throw Error("verdict flag");
+  const marks=nodes["b-line"].firstChild.children.filter(n=>n.tag==="circle" || has(n,"tick-strong"));
+  if (marks.length!==(current.m===null?0:2) || marks.some(n=>has(n,"is-flagged")!==(moved && flagged))) throw Error("score marks");
+  const crossing=CASES.some(c=>c.m!==null && c.m>loose && c.m<=standard && c.m>cut);
+  const message=nodes[".cut-choice"].textContent.toLowerCase();
+  if (crossing!==message.includes("after you knew about the fraud")) throw Error("hindsight explanation");
+}
+'''
+    js = (f"const [standard,loose]={json.dumps(CUTS)}, cuts={json.dumps(cuts)}, values={json.dumps(values)};\n"
+          + harness + fn.group() + "\n" + draw.group() + "\n" + render.group() + "\n" + exercise)
+    run = subprocess.run(["node", "-"], input=js, text=True, capture_output=True, timeout=10)
+    if run.returncode:
+        errors.append("cut-off rendering disagrees with the decisions")
     return errors
 
 

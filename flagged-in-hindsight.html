@@ -133,6 +133,7 @@ tr.total td{border-top:1px solid var(--rule-strong);font-weight:600}
 .slider-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:22px 0 4px;
   font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;letter-spacing:.06em;color:var(--ink-2)}
 input[type=range]{accent-color:var(--warm);width:min(320px,100%)}
+/* The danger pair from site.css. This paper loads case-method.css on its own. */
 .bench{--danger:#c0392b}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) .bench{--danger:#e66767}
@@ -143,16 +144,19 @@ input[type=range]{accent-color:var(--warm);width:min(320px,100%)}
 .is-moved #b-line .cut{stroke:var(--danger);stroke-dasharray:5 3}
 .is-moved #b-line .cut-label,#b-line .is-flagged{fill:var(--danger)}
 @media (max-width:520px){
-  .is-moved #b-line .tick{font-size:15px}
-  .is-moved #b-line .cut-label,.is-moved #b-line .tick-strong{font-size:18px}
+  #b-line .tick{font-size:17px}
+  #b-line .cut-label,#b-line .tick-strong{font-size:21px}
+  .bench:has(#b-line svg) .slider-row{display:grid;grid-template-columns:1fr auto;gap:4px}
+  .bench:has(#b-line svg) #thr{grid-column:1/-1;grid-row:2;width:100%;margin:0;min-height:32px}
 }
 .bench.is-moved #thrVal,.bench-tabs button.is-flagged,#b-verdict .is-flagged{color:var(--danger)}
 .bench-tabs button.is-flagged{background:var(--panel);text-decoration:underline}
 #b-verdict .is-flagged{border-color:currentColor}
 #b-verdict .is-flagged::before{background:currentColor}
 .bench.is-moved #thr{accent-color:var(--danger)}
-#b-choice:not(:empty){border-left:2px dashed var(--danger);padding-left:12px;margin-top:14px;font-size:.98rem}
-#b-limit:empty{display:none}
+.cut-choice:not(:empty){border-left:2px dashed var(--danger);padding-left:12px;margin-top:14px;font-size:.98rem}
+.cut-limit:empty{display:none}
+#thr:focus-visible,.bench-tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .ghost{color:var(--ink-3)}
 
 svg{display:block;max-width:100%;height:auto}
@@ -503,8 +507,8 @@ footer p{max-width:78ch}
              <span class="mono" id="thrVal">−1.78</span>
            </div>
 <!--/fig:fh-cut-->
-           <div id="b-choice" role="status"></div>
-           <p class="axis-note" id="b-limit"></p>
+           <div class="cut-choice" role="status"></div>
+           <p class="axis-note cut-limit"></p>
          </div>
          <div>
            <div id="b-bars"></div>
@@ -1154,30 +1158,33 @@ function renderCut(){
   });
 
   var vh=document.getElementById("b-verdict"); vh.innerHTML="";
-  var cls=current.m==null?"v-na":state.flagged?"is-flagged":"v-miss";
+  var cls=current.m==null?"v-na":state.moved && state.flagged?"is-flagged":"v-miss";
   var dyn=current.m==null?current.vlabel:(state.flagged?"Flagged at ":"Not flagged at ")+fmt(thr);
   vh.appendChild(el("span","verdict "+cls,dyn));
   if(current.m!=null){ vh.appendChild(el("span","vsum","Standing result: "+current.vlabel)); }
 
   drawLine(document.getElementById("b-line"),current.m,thr,state);
   var call=current.m==null?dyn:state.flagged?"flagged":"not flagged";
-  thrEl.setAttribute("aria-valuetext",fmt(thr)+(state.moved?", your cut-off":", standard cut-off")+", "+call);
-  var choice=document.getElementById("b-choice");
+  var rounded=current.m!=null && current.m!==thr && fmt(current.m)===fmt(thr);
+  var precision=rounded?"The unrounded score is just "+(state.flagged?"above":"below")+" your cut-off.":"";
+  thrEl.setAttribute("aria-valuetext",fmt(thr)+(state.moved?", your cut-off":", standard cut-off")+", "+call+
+    (rounded?". "+precision:""));
+  var choice=document.querySelector(".cut-choice");
   var message=crossing
-    ? "You turned a miss into a flag for "+crossing+" by moving the line after you knew about the fraud."
+    ? "You turned a miss into a flag for "+crossing+" by lowering the cut-off after you knew about the fraud."
     : state.moved?"The dashed line marks your cut-off. The scores stay fixed.":"";
   if(choice.textContent!==message) choice.textContent=message;
-  document.getElementById("b-limit").textContent=state.moved
-    ? "Known cases, chosen after the fact, are not a detection rate.":"";
+  document.querySelector(".cut-limit").textContent=state.moved
+    ? (rounded?precision+" ":"")+"Known cases, chosen after the fact, are not a detection rate.":"";
 }
 
 function render(){
   document.getElementById("b-name").textContent=current.name;
   document.getElementById("b-meta").textContent=current.meta;
   renderCut();
-  document.getElementById("b-lineNote").textContent = current.m!=null
-    ? "Scores above the cut-off are read as likely manipulation. Drag to see how much the answer depends on where the line is drawn."
-    : "No score is produced for this case; the reason is below.";
+  document.getElementById("b-lineNote").textContent=current.m==null
+    ? "No score is produced for this case; the reason is below."
+    : "Scores above the cut-off are read as likely manipulation. Drag to see how much the answer depends on where the line is drawn.";
   drawBars(document.getElementById("b-bars"), current.v);
   document.getElementById("b-legend").style.display = current.v ? "flex" : "none";
 

@@ -953,7 +953,9 @@ def build(ctx):
         ctx["problems"].append("check 66: flagged-in-hindsight.html: " + problem)
     checked("The cut-off slider uses the published scores and marks the turn from a miss to a flag in hindsight.",
             ["66"], "Every slider step compared with the scored years and the no-score case",
-            ["flagged-in-hindsight.html"])
+            ["flagged-in-hindsight.html"],
+            note="The check runs the page's decision and rendering functions with stand-in elements. "
+                 "A browser test is still needed to measure contrast and layout.")
 
     t = T.get("shelf", {})
     checked("The plates that open three research pieces say what their pages say. Each is written again on every "

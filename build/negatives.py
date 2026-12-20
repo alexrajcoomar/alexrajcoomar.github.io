@@ -647,6 +647,9 @@ CASES += [
     C("66", "cutoff-rounded", "the bench compares the displayed rounded score instead of the filed score",
       lambda t: _edit(t, "flagged-in-hindsight.html", "m!=null && m>cut", "m!=null && Number(m.toFixed(2))>cut"),
       expect="cut-off decision disagrees"),
+    C("66", "cutoff-tab-not-marked", "a newly flagged year loses its danger marking",
+      lambda t: _edit(t, "flagged-in-hindsight.html", 'year.moved && year.flagged', 'false'),
+      expect="cut-off rendering disagrees"),
 
     C("57", "shelf-rail-rate-moved", "Predictive History's rail moves its predicate rate and the plate above it is not rewritten",
       lambda t: _edit(t, "predictive-history.html",
