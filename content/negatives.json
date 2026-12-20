@@ -121,7 +121,7 @@
     ],
     "caught": true,
     "line": "check 40: site.css: unsupported dossier declaration opacity:.25",
-    "seconds": 60.0
+    "seconds": 60
    },
    {
     "id": "40-dossier-uncopied-token",
@@ -195,7 +195,7 @@
     ],
     "caught": true,
     "line": "check 4: site.webmanifest: names icon site-192-gone.png, which does not exist",
-    "seconds": 61.0
+    "seconds": 61
    },
    {
     "id": "5-figure-scope-missing",
@@ -616,7 +616,7 @@
     ],
     "caught": true,
     "line": "check 28: atlas.html: afm241-cheat-sheet is course work and its disc crosses out of its zone",
-    "seconds": 57.0
+    "seconds": 57
    },
    {
     "id": "28-discs-drawn-too-large",
@@ -664,7 +664,7 @@
     ],
     "caught": true,
     "line": "check 31: index.html: a figure draws 0.24, 0.8, 190, 5.6, 7.5, which the page's text does not restate",
-    "seconds": 58.0
+    "seconds": 58
    },
    {
     "id": "32-author-unplaced",
@@ -907,7 +907,7 @@
     ],
     "caught": true,
     "line": "check 35: site.css: a rule on the instruments sets height to 3rem; each one is drawn at the size its stroke rule was computed for and is never resized",
-    "seconds": 60.0
+    "seconds": 60
    },
    {
     "id": "36-ink-under-the-floor",
@@ -968,7 +968,7 @@
     ],
     "caught": true,
     "line": "check 36: site.css: --lamp-warm at line 2362 has an unsupported name or declaration scope",
-    "seconds": 60.0
+    "seconds": 60
    },
    {
     "id": "36-lamp-gradient-with-an-extra-layer",
@@ -1162,7 +1162,7 @@
     ],
     "caught": true,
     "line": "check 13: index.html: fpa.practice[0] quotes ['$576M'] absent from Pet Valu Strategic Growth Case in content/resume.json",
-    "seconds": 61.0
+    "seconds": 61
    },
    {
     "id": "13-lens-proof-team",
@@ -1210,7 +1210,7 @@
     ],
     "caught": true,
     "line": "check 13: content/review.json: the callout of brittle-network quotes 150, which brittle-network.html does not state",
-    "seconds": 61.0
+    "seconds": 61
    },
    {
     "id": "32-now-block-countdown",
@@ -1258,7 +1258,7 @@
     ],
     "caught": true,
     "line": "check 39: about.html: building prints 23928 words and its own pieces measure 22928",
-    "seconds": 60.0
+    "seconds": 60
    },
    {
     "id": "43-return-bar-without-resume",
@@ -1378,7 +1378,7 @@
     ],
     "caught": true,
     "line": "check 44: selected.html: the all brief writes to leesharamrajcoomar+brief@gmail.com, and resume.html shows leesharamrajcoomar@gmail.com",
-    "seconds": 60.0
+    "seconds": 60
    },
    {
     "id": "44-matrix-key-names-the-wrong-column",
@@ -1390,7 +1390,7 @@
     ],
     "caught": true,
     "line": "check 44: selected.html: the key under the matrix names 7 columns, and the matrix heads 7; a number or a name disagrees",
-    "seconds": 60.0
+    "seconds": 60
    },
    {
     "id": "44-review-order-names-an-unplaced-piece",
@@ -1635,7 +1635,7 @@
     ],
     "caught": true,
     "line": "check 47: content/pieces.json: the tax lens names not-a-listed-piece as its evidence, which is not a listed piece",
-    "seconds": 60.0
+    "seconds": 60
    },
    {
     "id": "47-lens-evidence-anchor",
@@ -1780,7 +1780,7 @@
     ],
     "caught": true,
     "line": "check 48: about.html: its description does not say 'Available for co-op, January to April 2027. Tax Associate (Co-op), Taxwide Inc. · 200+ client files, 2026 filing season.', which the site and the resume record",
-    "seconds": 62.0
+    "seconds": 62
    },
    {
     "id": "51-plate-close-moves-a-cent",
@@ -1865,7 +1865,7 @@
     ],
     "caught": true,
     "line": "check 56: econ102-exam-trainer.html: prompt row 9 cites module 5, and its source .answer-poverty is not in that module",
-    "seconds": 60.0
+    "seconds": 60
    },
    {
     "id": "56-cockpit-links-the-site-manifest",
@@ -2213,16 +2213,16 @@
     ],
     "caught": true,
     "line": "check 36: site.css: .bcn sets the beacon's ink to var(--edge), which is not a text token this check measures",
-    "seconds": 60.0
+    "seconds": 60
    }
   ]
  },
  "runtime": {
   "meta": {
    "tool": "build/audit.js --falsify",
-   "date": "2026-12-19",
-   "commit": "ba765e1",
-   "code": "2d2d0554f6c6"
+   "date": "2026-12-20",
+   "commit": "164e6ed",
+   "code": "548be498e204"
   },
   "cases": [
    {
@@ -2321,7 +2321,7 @@
        "aimed": 7,
        "faced": 7,
        "framesSettle": 3612,
-       "framesAfter": 5160,
+       "framesAfter": 5174,
        "framesAtTop": 1080
       }
      }
@@ -2563,7 +2563,7 @@
      "inspect": {
       "layers": 2,
       "rest": 0,
-      "hover": 0.666618,
+      "hover": 0.666594,
       "focus": 1,
       "ms": 900,
       "moved": 0,
