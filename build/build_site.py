@@ -9301,6 +9301,17 @@ def check_site():
                 problems.append(_p("47", "content/pieces.json: the %s lens opens %s at #%s, which the page does not carry"
                                          % (r47["id"], hit47["url"], ev47["anchor"])))
 
+    # 58. Read the finished drawing independently. Check 47 alone would
+    # accept a mistake shared by the page and the renderer that wrote it.
+    t58 = T["tieout"] = {"labels": 0, "marks": 0, "wrong": 0}
+    look("58", sign_case.PAGE)
+    try:
+        with open(os.path.join(OUT, sign_case.PAGE), encoding="utf-8") as fh58:
+            t58.update(sign_case.check_figure(fh58.read(), sign_case.facts()))
+    except (SystemExit, OSError, ValueError, KeyError, TypeError, IndexError, AttributeError) as e58:
+        t58["wrong"] += 1
+        problems.append(_p("58", "%s: %s" % (sign_case.PAGE, e58)))
+
     # 48. the link preview says what the site records. The site card is a
     # picture, so its words are held through the record build/cards.js wrote
     # when it drew them: they must be the four lines preview_says() derives

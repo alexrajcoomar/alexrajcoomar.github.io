@@ -89,6 +89,32 @@ h1{margin:.35rem 0 0;font-size:clamp(2.3rem,6.4vw,4.6rem);line-height:.95;letter
 .out-h{margin:0;font-size:clamp(1.4rem,3vw,1.9rem);letter-spacing:-.02em;font-weight:660}
 .out-p{margin:0;max-width:40rem;font-size:1.06rem;line-height:1.55}
 [data-mark="sign"] .out-h{color:var(--tuned)}
+.tieout{margin:1rem 0 0;max-width:52rem;break-inside:avoid;border-top:2px solid currentColor;padding-top:.6rem}
+.tie-panels{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem}
+.tieout svg{display:block;width:100%;height:auto;overflow:visible;color:var(--ink);font-variant-numeric:tabular-nums}
+.tie-panels svg{max-width:300px}
+.tieout svg text{fill:var(--ink);font-family:inherit;font-size:12px}
+.tieout svg .tie-heading{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;font-weight:650;fill:var(--ink-2)}
+.tieout svg .tie-line-title,.tieout svg g:not(.tie-line) text:first-child{font-weight:680}
+.tieout svg .tie-amount{fill:var(--ink-2)}
+.tieout svg .tie-note{fill:var(--ink-2);font-weight:650}
+.tieout svg .tie-env-mark .tie-note{font-size:11.5px}
+.tie-slip,.tie-line-env{fill:var(--ink-2)}
+.tie-key,.tie-line-key{fill:var(--ink)}
+.tie-connector,.tie-gap{fill:none;stroke:var(--ink-2);stroke-width:1.5}
+.tie-gap{stroke-dasharray:4 3}
+.tieout svg .tie-env-mark .tie-note,.tieout svg .tie-line:has([data-diff]:not([data-diff="0"])) .tie-note{fill:var(--tuned)}
+.tie-env-mark:has(.tie-note) .tie-slip,.tie-key-mark[data-repeat] .tie-key{fill:var(--tuned)}
+.tie-env-mark:has(.missing) .tie-slip{fill:var(--paper);stroke:var(--tuned);stroke-dasharray:3 2;stroke-width:1.5}
+.tie-over{fill:var(--tuned)}
+.tie-short{fill:var(--panel);stroke:var(--tuned);stroke-width:1.5;stroke-dasharray:3 2}
+.tieout figcaption strong{display:block;font-size:1.05rem;font-variant-numeric:tabular-nums;color:var(--ink);margin-bottom:.3rem}
+.tieout figcaption{border-top:1px solid var(--rule-strong);padding-top:.65rem;color:var(--ink-2);font-size:.85rem;line-height:1.45}
+@media (min-width:42rem),print{.tie-panels{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}.tie-panels svg{max-width:none}}
+@media print{
+  .tieout{--ink:black;--ink-2:black;--tuned:black;--panel:white;--paper:white;color:black}
+  .tie-diff.tie-over{stroke:white;stroke-width:1}
+}
 .tests-h{margin:1rem 0 0;font-size:1.12rem;font-weight:640}
 .tests{list-style:none;margin:0;padding:0;display:grid;gap:.9rem}
 .tests li{border-top:1px solid var(--rule);padding-top:.55rem}
@@ -221,7 +247,70 @@ h1{margin:.35rem 0 0;font-size:clamp(2.3rem,6.4vw,4.6rem);line-height:.95;letter
 <template id="out-sign"><h2 class="out-h" id="outcome" tabindex="-1">You signed</h2><p class="out-p">The return goes out reporting $1,250.00 on line 12100, where the slips support $800.00, and $0.00 on line 13000, where Corvale Agency&#8217;s T4A reports $450.00. Total income is $2,450.00 and right, but only because the two errors are the same size. Once it is filed, the fix is a request to the CRA to change the return after the notice of assessment: Change my return or ReFILE online, or Form T1-ADJ on paper <a class="cite" href="#src-5" aria-label="source 5">[5]</a>.</p></template>
 <template id="out-withhold"><h2 class="out-h" id="outcome" tabindex="-1">You withheld</h2><p class="out-p">A wrong return did not go out. But a hold with no question leaves the file where it was: Bank of Halden&#8217;s T5 is still keyed twice, Corvale Agency&#8217;s T4A is still not keyed, and the client is still waiting.</p></template>
 <template id="out-request"><h2 class="out-h" id="outcome" tabindex="-1">You sent it back with a question</h2><p class="out-p">The papers back you. Bank of Halden&#8217;s T5 is keyed twice, and Corvale Agency&#8217;s T4A is in the envelope but was never keyed. Delete the second row and key the T4A: line 12100 falls to $800.00, line 13000 rises to $450.00, and the total stays at $2,450.00.</p></template>
-<template id="tests"><h2 class="tests-h">Three tests</h2>
+<template id="tests"><figure class="tieout">
+  <div class="tie-panels"><svg viewBox="0 0 280 302" role="img" aria-labelledby="tie-title tie-desc" xmlns="http://www.w3.org/2000/svg">
+    <title id="tie-title">The tie-out</title>
+    <desc id="tie-desc">T5 · Bank of Halden is keyed twice and T4A · Corvale Agency is not keyed. Line 12100 is over by $450.00 and line 13000 is short by $450.00, so the errors cancel on line 15000.</desc>
+    <text class="tie-heading" x="0" y="15">Envelope</text><text class="tie-heading" x="160" y="15">Return rows</text>
+    <path class="tie-gap" d="M 100 218 H 145"/><path class="tie-connector" data-env="0" data-key="0" d="M 100 78 C 130 78, 130 78, 160 78"/><path class="tie-connector" data-env="1" data-key="1" d="M 100 148 C 130 148, 130 148, 160 148"/><path class="tie-connector" data-env="1" data-key="2" d="M 100 148 C 130 148, 130 218, 160 218"/><path class="tie-connector" data-env="3" data-key="3" d="M 100 288 C 130 288, 130 288, 160 288"/><g class="tie-env-mark" data-index="0">
+      <text x="0" y="39">T4</text><text x="0" y="53">Linden Café</text>
+      <text class="tie-amount" x="0" y="68">$1,200.00</text>
+      <rect class="tie-slip" x="28.00" y="73" width="72.00" height="10"/></g><g class="tie-env-mark" data-index="1">
+      <text x="0" y="109">T5</text><text x="0" y="123">Bank of Halden</text>
+      <text class="tie-amount" x="0" y="138">$450.00</text>
+      <rect class="tie-slip" x="73.00" y="143" width="27.00" height="10"/><text class="tie-note" x="0" y="152">keyed twice</text></g><g class="tie-env-mark" data-index="2">
+      <text x="0" y="179">T4A</text><text x="0" y="193">Corvale Agency</text>
+      <text class="tie-amount" x="0" y="208">$450.00</text>
+      <rect class="tie-slip" x="73.00" y="213" width="27.00" height="10"/><text class="tie-note missing" x="0" y="222">not keyed</text></g><g class="tie-env-mark" data-index="3">
+      <text x="0" y="249">T5</text><text x="0" y="263" textLength="120" lengthAdjust="spacingAndGlyphs">Fenwick Credit Union</text>
+      <text class="tie-amount" x="0" y="278">$350.00</text>
+      <rect class="tie-slip" x="79.00" y="283" width="21.00" height="10"/></g><g class="tie-key-mark" data-index="0">
+      <text x="160" y="39">T4</text><text x="160" y="53">Linden Café</text>
+      <text class="tie-amount" x="160" y="68">$1,200.00</text>
+      <rect class="tie-key" x="160.00" y="73" width="72.00" height="10"/></g><g class="tie-key-mark" data-index="1">
+      <text x="160" y="109">T5</text><text x="160" y="123">Bank of Halden</text>
+      <text class="tie-amount" x="160" y="138">$450.00</text>
+      <rect class="tie-key" x="160.00" y="143" width="27.00" height="10"/></g><g class="tie-key-mark" data-index="2" data-repeat="">
+      <text x="160" y="179">T5</text><text x="160" y="193">Bank of Halden</text>
+      <text class="tie-amount" x="160" y="208">$450.00</text>
+      <rect class="tie-key" x="160.00" y="213" width="27.00" height="10"/></g><g class="tie-key-mark" data-index="3">
+      <text x="160" y="249">T5</text><text x="160" y="263" textLength="120" lengthAdjust="spacingAndGlyphs">Fenwick Credit Union</text>
+      <text class="tie-amount" x="160" y="278">$350.00</text>
+      <rect class="tie-key" x="160.00" y="283" width="21.00" height="10"/></g>
+  </svg><svg viewBox="0 0 280 302" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <text class="tie-heading" x="0" y="15">Line differences</text>
+    <g class="tie-line" data-line="10100">
+      <text class="tie-line-title" x="0" y="39">Line 10100</text>
+      <text x="0" y="54">Slips support</text><text class="tie-amount" x="280" y="54" text-anchor="end">$1,200.00</text>
+      <rect class="tie-line-env" x="0" y="58" width="72.00" height="6"/>
+      <text x="0" y="77">Return reports</text><text class="tie-amount" x="280" y="77" text-anchor="end">$1,200.00</text>
+      <rect class="tie-line-key" x="0" y="81" width="72.00" height="6"/>
+      <rect class="tie-diff tie-short" data-diff="0" x="72.00" y="81" width="0.00" height="6"/>
+      <text class="tie-note" x="280" y="39" text-anchor="end">$0.00 difference</text></g><g class="tie-line" data-line="12100">
+      <text class="tie-line-title" x="0" y="109">Line 12100</text>
+      <text x="0" y="124">Slips support</text><text class="tie-amount" x="280" y="124" text-anchor="end">$800.00</text>
+      <rect class="tie-line-env" x="0" y="128" width="48.00" height="6"/>
+      <text x="0" y="147">Return reports</text><text class="tie-amount" x="280" y="147" text-anchor="end">$1,250.00</text>
+      <rect class="tie-line-key" x="0" y="151" width="75.00" height="6"/>
+      <rect class="tie-diff tie-over" data-diff="45000" x="48.00" y="151" width="27.00" height="6"/>
+      <text class="tie-note" x="280" y="109" text-anchor="end">+$450.00 over</text></g><g class="tie-line" data-line="13000">
+      <text class="tie-line-title" x="0" y="179">Line 13000</text>
+      <text x="0" y="194">Slips support</text><text class="tie-amount" x="280" y="194" text-anchor="end">$450.00</text>
+      <rect class="tie-line-env" x="0" y="198" width="27.00" height="6"/>
+      <text x="0" y="217">Return reports</text><text class="tie-amount" x="280" y="217" text-anchor="end">$0.00</text>
+      <rect class="tie-line-key" x="0" y="221" width="0.00" height="6"/>
+      <rect class="tie-diff tie-short" data-diff="-45000" x="0.00" y="198" width="27.00" height="6"/>
+      <text class="tie-note" x="280" y="179" text-anchor="end">−$450.00 short</text></g><g class="tie-line" data-line="15000">
+      <text class="tie-line-title" x="0" y="249">Line 15000</text>
+      <text x="0" y="264">Slips support</text><text class="tie-amount" x="280" y="264" text-anchor="end">$2,450.00</text>
+      <rect class="tie-line-env" x="0" y="268" width="147.00" height="6"/>
+      <text x="0" y="287">Return reports</text><text class="tie-amount" x="280" y="287" text-anchor="end">$2,450.00</text>
+      <rect class="tie-line-key" x="0" y="291" width="147.00" height="6"/>
+      <rect class="tie-diff tie-short" data-diff="0" x="147.00" y="291" width="0.00" height="6"/>
+      <text class="tie-note" x="280" y="249" text-anchor="end">$0.00 difference</text></g>
+  </svg></div>
+  <figcaption><strong>+$450.00 −$450.00 = $0.00</strong> The slip errors cancel in total income. The tables below give the same figures for each slip and return line.</figcaption>
+</figure><h2 class="tests-h">Three tests</h2>
     <ol class="tests">
       <li class="pass"><p><b>Sum</b> <span class="verdict">passes</span></p><p>Both sides total $2,450.00.</p></li>
       <li class="pass"><p><b>Amounts</b> <span class="verdict">passes</span></p><p>Sorted, both sides read $350.00, $450.00, $450.00, $1,200.00.</p></li>
