@@ -1028,6 +1028,13 @@ def build(ctx):
                  "under lenses, and the check holds the links to that declaration, not the choice. Where the beacons "
                  "land on the sphere is measured in a browser, under L.")
 
+    t = T.get("lens_statement", {})
+    checked("For each role, the Statement of work begins with that role's listed pieces in order, followed by the other featured rows in their original order; the default view keeps the original featured rows.",
+            ["59"],
+            f"{t.get('roles', 0)} roles checked, {t.get('rows', 0)} listed rows checked; {t.get('wrong', 0)} disagreements",
+            ["index.html"],
+            note="The check exercises the lens handler against the generated rows and the role declarations. It tests ordering, not the choice of evidence.")
+
     t = T.get("editor", {})
     checked("The editor, admin.html, exists and the build never writes it: every stylesheet, script and local asset it references resolves to a file, "
             "every custom property its styles read is defined by the stylesheet it loads, every element id its script names is in its markup, "
