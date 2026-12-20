@@ -329,7 +329,7 @@ def hire_email(named=False):
 
 def hire_footer():
     available = f'<strong>Available for co-op {esc(COOP_TERM)}</strong>' if COOP_TERM else ""
-    roles = "".join(f'<a href="/?lens={esc(r["id"])}">{esc(r["label"])}</a>' for r in LENSES)
+    roles = "".join(f'<a href="index.html?lens={esc(r["id"])}">{esc(r["label"])}</a>' for r in LENSES)
     # Without declared lenses there is nothing to route to, so no label either.
     if roles:
         roles = f'<nav aria-labelledby="hire-roles"><span class="hire-label" id="hire-roles">Work by role</span>{roles}</nav>'
@@ -2490,7 +2490,10 @@ def hero_identity():
         facts.append(f'<p class="term">Co-op term: {esc(COOP_TERM)}</p>')
     if GRAD_YEAR:
         facts.append(f'<p class="term">Graduating {esc(GRAD_YEAR)}</p>')
-    links = profile_links("") + [f'<a href="mailto:{esc(EMAIL)}">{esc(EMAIL)}</a>']
+    links = profile_links("") + [
+        f'<a class="id-pdf" href="{RESUME_PDF}" download>Resume PDF</a>',
+        f'<a class="id-mail" href="mailto:{esc(EMAIL)}">{esc(EMAIL)}</a>',
+    ]
     return (f'<div class="ident">\n'
             f'      <h1 class="name">{esc(SHORT)}</h1>\n'
             f'      <p class="standing"><span class="ph">Accounting and Financial Management (Analytics)'
@@ -3272,37 +3275,56 @@ def page_index():
             kickers += f'<p class="lens-kicker" id="kicker-{rid}">{esc(kicker)}</p>'
             rules += f'.stage:has(#lens-{rid}:checked) #kicker-{rid}{{display:block}}'
     kicker_css = f"<style>{rules}</style>" if rules else ""
-    body = f"""<div class="shell descent">
+    body = f"""<div class="shell descent dir-monograph">
   <section class="stage" aria-label="Who this is">
     {eyebrow_chip()}
-    {hero_identity()}
-    <p class="taxwide-strip">Tax Associate (Co-op) at Taxwide Inc.: worked on 200+ client files.</p>
-    {kickers}
     <p class="display">{S["headline"]}</p>
+    <div class="mono-colophon">
+      {hero_identity()}
+      <p class="taxwide-strip">Tax Associate (Co-op) at Taxwide Inc.: worked on 200+ client files.</p>
+    </div>
+    {kickers}
     {lens_block(proofs)}
     {everything}
     <p class="method">Every figure below is counted from the published files by the build, never typed. The notes define each column and state every exception.</p>
     {corpus_line()}
     {start_here()}
   </section>
-  <div class="descent-globe">
+  <div class="descent-globe" id="sphere-stage-wrap">
     <div class="stage-globe">
-      <div class="tease-globe hero-globe" id="atlasmini" data-pts="{ATLAS_PTS}" data-zones="{ATLAS_ZONES}" data-fill="0.405" data-horizon="1" aria-hidden="true"></div>
-      <div class="horizon-bar" id="horizon-bar">
-        <span class="horizon-count" id="horizon-count">Upper hemisphere &middot; contours show mark density</span>
-        <a class="horizon-go" id="horizon-atlas-link" href="atlas.html">Open Atlas <span aria-hidden="true">&#8594;</span></a>
+      <div class="mono-plate">
+        <div class="mono-plate-meta">
+          <span class="mp-k">PLATE I &middot; CELESTIAL ARCHIVE</span>
+          <span class="mp-m">{len(P)} DOCUMENTS &middot; {TOTAL_WORDS:,} WORDS</span>
+        </div>
+        <div class="sphere-exp-head jsonly" id="sphere-exp-head" hidden>
+          <span class="sphere-exp-title">Celestial Index</span>
+          <button type="button" class="sphere-close-btn" id="sphere-close-btn" aria-label="Close expanded sphere">Done</button>
+        </div>
+        <div class="tease-globe hero-globe" id="atlasmini" data-pts="{ATLAS_PTS}" data-zones="{ATLAS_ZONES}" data-fill="0.375" data-horizon="0" aria-hidden="true"></div>
+        <p class="sphere-exp-hint jsonly" id="sphere-exp-hint" hidden>Drag to rotate the sphere &middot; Tap any mark to inspect its links</p>
+        <div class="horizon-bar" id="horizon-bar">
+          <span class="horizon-count" id="horizon-count">Celestial sphere &middot; mark density</span>
+          <span class="horizon-acts">
+            <button type="button" class="sphere-expand-btn jsonly" id="sphere-expand-btn" aria-expanded="false" aria-controls="sphere-stage-wrap">Inspect</button>
+            <a class="horizon-go" id="horizon-atlas-link" href="atlas.html">Atlas <span aria-hidden="true">&#8594;</span></a>
+          </span>
+        </div>
+        <script type="application/json" id="atlasmini-docs">{atlas_home_links()}</script>
+        <script type="application/json" id="atlasmini-field">{ATLAS_FIELD}</script>
+        {lens_beacons()}
+        <div class="globe-card" id="atlasmini-card" hidden><a class="gc-t" href="atlas.html"></a><span class="gc-d"></span></div>
       </div>
-      <script type="application/json" id="atlasmini-docs">{atlas_home_links()}</script>
-      <script type="application/json" id="atlasmini-field">{ATLAS_FIELD}</script>
-      {lens_beacons()}
-      <div class="globe-card" id="atlasmini-card" hidden><a class="gc-t" href="atlas.html"></a><span class="gc-d"></span></div>
       <p class="globe-cap"><a class="inlink" href="atlas.html">{ATLAS_N} sections, every one a link <span aria-hidden="true">&#8594;</span></a>
         <span class="globe-sep" aria-hidden="true"> · </span><a class="inlink" href="atlas.html?sample=1">Sample 20 by words <span aria-hidden="true">&#8594;</span></a>
         <span class="globe-hint">Point at a mark: chords join its document to the documents its prose links, or that link it. <span class="gc-l">{N_EDGES}</span> such links are recorded. Contours show mark density, not word count.</span>
         <span class="globe-hint-touch">Tap a mark: chords join its document to the documents its prose links, or that link it, and its name opens it. <span class="gc-l">{N_EDGES}</span> such links are recorded. Contours show mark density, not word count.</span></p>
       <p class="facing" aria-live="off"></p>
       {lens_captions()}
-      <p class="globe-key">Where a mark sits is a rule the build checks: each origin's zone of latitude has the area of its share of the sections, each document is a disc of two thirds of its share's area, settled clear of every other inside its zone, and its sections lie on a spiral inside the disc, the first at the centre and the last at the rim. Choose a role and the sphere turns to that role's territory, lights its marks, and draws the chords among the documents that role names. As a featured row reaches the reading line the sphere turns to face that document.</p>
+      <details class="plate-spec">
+        <summary>Plate specification &amp; geometric rule</summary>
+        <p class="globe-key">Where a mark sits is a rule the build checks: each origin's zone of latitude has the area of its share of the sections, each document is a disc of two thirds of its share's area, settled clear of every other inside its zone, and its sections lie on a spiral inside the disc, the first at the centre and the last at the rim. Choose a role and the sphere turns to that role's territory, lights its marks, and draws the chords among the documents that role names. As a featured row reaches the reading line the sphere turns to face that document.</p>
+      </details>
       <noscript><p class="note">The sphere needs a browser that runs scripts.
       The <a class="inlink" href="atlas.html">full index</a> does not.</p></noscript>
     </div>
@@ -4898,6 +4920,22 @@ body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
 }
 :root[data-theme="dark"] #__rb-from{color:#8f929a}
 :root[data-theme="dark"] #__rb-from b{color:#b9bbc1}
+#passage-return{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem .85rem;padding:.55rem clamp(1rem,4vw,2rem);background:#faf9f6;border-bottom:1px solid #ddd9cf;border-left:3px solid #8a5410;font:500 13px/1.4 system-ui,-apple-system,sans-serif;color:#16150f}
+#passage-return .passage-ret-info{color:#55524a}
+#passage-return .passage-ret-acts{display:inline-flex;align-items:center;gap:.5rem}
+#passage-return .passage-ret-link{display:inline-flex;align-items:center;min-height:44px;padding:0 .65rem;background:#faf9f6;border:1px solid #bfb9aa;color:#14509b;text-decoration:none}
+#passage-return .passage-ret-x{min-width:44px;min-height:44px;padding:0;background:transparent;border:1px solid #bfb9aa;color:#55524a;cursor:pointer;font:inherit}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #passage-return{background:#0d0e11;border-color:#26282d;border-left-color:#dbab5d;color:#f3f3f0}
+  :root:not([data-theme="light"]) #passage-return .passage-ret-info{color:#b9bbc1}
+  :root:not([data-theme="light"]) #passage-return .passage-ret-link{background:#0d0e11;border-color:#3c3e45;color:#8fb6ee}
+  :root:not([data-theme="light"]) #passage-return .passage-ret-x{border-color:#3c3e45;color:#b9bbc1}
+}
+:root[data-theme="dark"] #passage-return{background:#0d0e11;border-color:#26282d;border-left-color:#dbab5d;color:#f3f3f0}
+:root[data-theme="dark"] #passage-return .passage-ret-info{color:#b9bbc1}
+:root[data-theme="dark"] #passage-return .passage-ret-link{background:#0d0e11;border-color:#3c3e45;color:#8fb6ee}
+:root[data-theme="dark"] #passage-return .passage-ret-x{border-color:#3c3e45;color:#b9bbc1}
+@media print{#passage-return{display:none !important}}
 </style>
 <!-- With scripts off nothing ever adds the __on class, and the only way
      back from a tool page vanished. The pill needs its script for the
@@ -4938,6 +4976,67 @@ __PILLS__
     }
     put(u+location.hash);
     addEventListener('hashchange',function(){ put(u+location.hash); });
+  }catch(e){}
+})();
+/* Passage return-journey strip & safe getElementById fragment resolver for standalone pieces */
+(function(){
+  if(document.getElementById('passage-return')) return;
+  try{
+    if(location.hash && location.hash.length>1){
+      var fid=decodeURIComponent(location.hash.slice(1));
+      var tel=document.getElementById(fid);
+      if(tel){
+        var anc=tel.parentElement;
+        while(anc){ if(anc.tagName==='DETAILS'&&!anc.open) anc.open=true; anc=anc.parentElement; }
+      }
+    }
+  }catch(e){}
+  try{
+    var raw=sessionStorage.getItem('atlas.return');
+    if(!raw) return;
+    var ret=JSON.parse(raw);
+    if(!ret||!ret.docUrl) return;
+    var pageFile=location.pathname.split('/').pop()||'index.html';
+    var destFile=String(ret.docUrl).split('#')[0].split('?')[0].split('/').pop();
+    if(destFile && destFile!==pageFile) return;
+    var role=new URLSearchParams(location.search).get('lens')||sessionStorage.getItem('lens')||ret.lens||'all';
+    var u=new URL('atlas.html',location.href);
+    if(role&&role!=='all') u.searchParams.set('lens',role);
+    if(ret.yaw&&ret.pitch){ u.searchParams.set('yaw',ret.yaw); u.searchParams.set('pitch',ret.pitch); }
+    if(ret.zoom&&ret.zoom!=='1.000'&&ret.zoom!=='1') u.searchParams.set('zoom',ret.zoom);
+    if(ret.view==='plan') u.searchParams.set('plan','1');
+    else if(ret.view==='list'||ret.view==='eqearth') u.searchParams.set('view',ret.view);
+    if(ret.frag) u.searchParams.set('mark',ret.frag);
+    if(ret.owner) u.searchParams.set('owner',ret.owner);
+    if(ret.slug) u.searchParams.set('doc',ret.slug);
+    var nav=document.createElement('nav');
+    nav.id='passage-return';
+    nav.className='passage-ret';
+    nav.setAttribute('aria-label','Return to Atlas mark');
+    var info=document.createElement('span');
+    info.className='passage-ret-info';
+    var bits=['Atlas'];
+    if(ret.markTitle) bits.push(ret.markTitle);
+    if(ret.view&&ret.view!=='globe') bits.push(ret.view==='plan'?'Planisphere':(ret.view==='eqearth'?'Equal Earth':'List'));
+    if(role&&role!=='all') bits.push(role);
+    info.textContent=bits.join(' \u00b7 ');
+    var acts=document.createElement('span');
+    acts.className='passage-ret-acts';
+    var a=document.createElement('a');
+    a.className='passage-ret-link';
+    a.href='atlas.html'+u.search;
+    a.textContent='\u2190 Return to exact Atlas mark';
+    var x=document.createElement('button');
+    x.type='button';
+    x.className='passage-ret-x';
+    x.setAttribute('aria-label','Dismiss Atlas return bar');
+    x.textContent='\u00d7';
+    x.addEventListener('click',function(){ try{sessionStorage.removeItem('atlas.return');}catch(e){} nav.remove(); });
+    acts.appendChild(a); acts.appendChild(x);
+    nav.appendChild(info); nav.appendChild(acts);
+    var rb=document.getElementById('__rb');
+    if(rb&&rb.parentNode) rb.parentNode.insertBefore(nav,rb.nextSibling);
+    else document.body.insertBefore(nav,document.body.firstChild);
   }catch(e){}
 })();
 </script>
@@ -5161,7 +5260,7 @@ def hire_end(p):
     intro = esc(SHORT) + (", " + esc(degree) if degree else "") + "."
     if COOP_TERM:
         intro += f" Available for co-op {esc(COOP_TERM)}."
-    more = f'<a class="hire-more" href="/?lens={esc(role["id"])}">More {esc(role["label"])} work</a>' if role else ""
+    more = f'<a class="hire-more" href="index.html?lens={esc(role["id"])}">More {esc(role["label"])} work</a>' if role else ""
     source = ""
     if (p.get("built_from") or "").strip():
         source_id = ' id="__rb-from"' if p["k"] == "Tool" else ""
@@ -5191,14 +5290,24 @@ document.addEventListener('DOMContentLoaded', function () {
     if (entry) search = new URL(entry.name).search;
   }
   var role = new URLSearchParams(search).get('lens');
+  if (!role) { try { role = sessionStorage.getItem('lens'); } catch (e) {} }
   if (!role || !Object.prototype.hasOwnProperty.call(roles, role)) return;
+  try { sessionStorage.setItem('lens', role); } catch (e) {}
   var label = roles[role];
-  var target = '/?lens=' + encodeURIComponent(role);
+  var hrefFor = window.__hrefFor || function (dest, st) {
+    var h = dest.indexOf('#') >= 0 ? dest.slice(dest.indexOf('#')) : '';
+    var base = h ? dest.slice(0, dest.indexOf('#')) : dest;
+    var u = new URL(base, location.href);
+    if (st && st.lens && st.lens !== 'all') u.searchParams.set('lens', st.lens);
+    else u.searchParams.delete('lens');
+    var file = u.pathname.split('/').pop() || 'index.html';
+    return file + u.search + h;
+  };
+  var target = hrefFor('index.html', { lens: role });
   document.querySelectorAll('a[href*="resume.html"]').forEach(function (link) {
     var url = new URL(link.getAttribute('href'), location.href);
     if (url.origin === location.origin && /(^|\/)resume\.html$/.test(url.pathname)) {
-      url.searchParams.set('lens', role);
-      link.setAttribute('href', 'resume.html' + url.search + url.hash);
+      link.setAttribute('href', hrefFor('resume.html' + url.search + url.hash, { lens: role }));
     }
   });
   var more = nav.querySelector('.hire-more');
@@ -5902,6 +6011,7 @@ ATLAS_BODY = r"""<section class="band atlas-band" id="atlas" data-sample-src="{s
           <div class="atlas-modes" id="amodes">
             <button type="button" id="aglobe" class="chip" aria-pressed="true">Globe</button>
             <button type="button" id="aplan" class="chip" aria-pressed="false">Planisphere</button>
+            <button type="button" id="aeqearth" class="chip" aria-pressed="false">Equal Earth</button>
             <button type="button" id="alist" class="chip" aria-pressed="false">List</button>
           </div>
           <div class="atlas-zoom" id="azoom">
@@ -5912,6 +6022,10 @@ ATLAS_BODY = r"""<section class="band atlas-band" id="atlas" data-sample-src="{s
           </div>
         </div>
         <div class="atlas-roles" id="atlas-roles" role="radiogroup" aria-label="Role lens"></div>
+        <div class="atlas-tools-row" id="atoolsrow">
+          <button type="button" id="acompare-sample" class="chip" aria-expanded="false" aria-controls="acompare">Compare pooled mark</button>
+          <button type="button" id="aresonance-btn" class="chip" aria-expanded="false" aria-controls="aresonance">Paired word check (7 works)</button>
+        </div>
         <p class="atlas-count" id="acount" role="status">Showing all {nsec} sections.</p>
         <p class="atoday" id="atoday" hidden></p>
         <section class="asamp-panel" id="asamp-panel" hidden aria-live="polite"></section>
@@ -5983,10 +6097,19 @@ ATLAS_BODY = r"""<section class="band atlas-band" id="atlas" data-sample-src="{s
   </div>
 
   <div class="shell">
+    <section class="acmp" id="acompare" hidden aria-label="Dual-owner passage comparison"></section>
+    <section class="acmp" id="aresonance" hidden aria-label="Paired word occurrence comparison"></section>
     <div class="atlas-list" id="atlaslist" data-zones="{ATLAS_ZONES_A}">
 {blocks}
     </div>
   </div>
+  <aside class="amob-sheet" id="amob-sheet" hidden aria-label="Selected section details"></aside>
+  <nav class="amob-bar" id="amob-bar" hidden aria-label="Mobile Atlas controls">
+    <button type="button" class="amob-tab" data-mob-view="globe" aria-pressed="true">Globe</button>
+    <button type="button" class="amob-tab" data-mob-view="plan" aria-pressed="false">Plan</button>
+    <button type="button" class="amob-tab" data-mob-view="list" aria-pressed="false">List</button>
+    <button type="button" class="amob-tab" data-mob-action="sample" aria-pressed="false">Sample</button>
+  </nav>
 </section>
 """
 
@@ -11650,6 +11773,8 @@ def main():
     ATLAS["points"], ATLAS["regions"], ATLAS["zones"] = (lambda d: (d["points"], d["regions"], d["zones"]))(
         atlas_mod.build(OUT, P)[0])
     ATLAS["edges"] = atlas_mod.edges(OUT, P)
+    atlas_mod.write_excerpts(OUT, P, ATLAS["points"])
+    atlas_mod.write_resonance_7(OUT, P)
 
     # The digests have to be known before any page is written, because every
     # page prints them. figures.css is generated by this build, so it is

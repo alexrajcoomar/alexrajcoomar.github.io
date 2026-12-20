@@ -302,6 +302,10 @@
   var PITCH_MAX = Math.PI / 2 - 0.02;
   var ZOOM_MIN = 0.85, ZOOM_MAX = 4;
   var unfold = 0, unfoldTo = 0, unfoldV = 0, unfoldOn = false;
+  var eqA = 0, eqTo = 0, eqV = 0, eqOn = false;
+  var EQ_MERIDIAN = Number(FACTS.eqMeridian || 0) * Math.PI / 180;
+  var EQ_A1 = 1.340264, EQ_A2 = -0.081106, EQ_A3 = 0.000893, EQ_A4 = 0.003796;
+  var EQ_M = Math.sqrt(3) / 2, EQ_MAX_X = 2.712, EQ_MAX_Y = 1.318;
   var lensWant = null, lensRole = "all";
   var vYaw = 0, vPitch = 0, dragging = false, lastX = 0, lastY = 0, moved = 0;
   var pointers = {}, pinch0 = 0, zoom0 = 1, downLabel = null, pendingCapture = null;
@@ -379,16 +383,70 @@
     if (rhoCam < 1e-12) return zz >= 0 ? 0 : a;
     return laeaRadius(zz, rhoCam, a) / rhoCam;
   }
-  function projectXYZ(x1, y2, z2, r) {
+  function isFlat() { return unfold > 0.45 || eqA > 0.45; }
+  function wrapLon(l) {
+    while (l > Math.PI) l -= 2 * Math.PI;
+    while (l < -Math.PI) l += 2 * Math.PI;
+    return l;
+  }
+  function equalEarthFwd(lat, lon) {
+    var dLon = wrapLon(lon - EQ_MERIDIAN);
+    var sinTh = EQ_M * Math.sin(lat);
+    if (sinTh > 1) sinTh = 1; else if (sinTh < -1) sinTh = -1;
+    var th = Math.asin(sinTh), th2 = th * th, th6 = th2 * th2 * th2;
+    var denom = 3 * (EQ_A1 + 3 * EQ_A2 * th2 + th6 * (7 * EQ_A3 + 9 * EQ_A4 * th2));
+    var x = (2 * Math.sqrt(3) * dLon * Math.cos(th)) / denom;
+    var y = th * (EQ_A1 + EQ_A2 * th2 + th6 * (EQ_A3 + EQ_A4 * th2));
+    return [x, y];
+  }
+  function equalEarthInv(x, y) {
+    if (Math.abs(y) > EQ_MAX_Y * 1.01) return null;
+    var th = y / EQ_A1;
+    for (var it = 0; it < 10; it++) {
+      var th2 = th * th, th6 = th2 * th2 * th2;
+      var f = th * (EQ_A1 + EQ_A2 * th2 + th6 * (EQ_A3 + EQ_A4 * th2)) - y;
+      var df = EQ_A1 + 3 * EQ_A2 * th2 + th6 * (7 * EQ_A3 + 9 * EQ_A4 * th2);
+      var d = f / df;
+      th -= d;
+      if (Math.abs(d) < 1e-9) break;
+    }
+    var sinLat = Math.sin(th) / EQ_M;
+    if (Math.abs(sinLat) > 1.0001) return null;
+    sinLat = Math.max(-1, Math.min(1, sinLat));
+    var lat = Math.asin(sinLat);
+    var th2f = th * th, th6f = th2f * th2f * th2f;
+    var denom = 3 * (EQ_A1 + 3 * EQ_A2 * th2f + th6f * (7 * EQ_A3 + 9 * EQ_A4 * th2f));
+    var cosTh = Math.cos(th);
+    if (Math.abs(cosTh) < 1e-9) return null;
+    var dLon = (x * denom) / (2 * Math.sqrt(3) * cosTh);
+    if (Math.abs(dLon) > Math.PI * 1.001) return null;
+    var lon = wrapLon(dLon + EQ_MERIDIAN);
+    var cl = Math.cos(lat);
+    return [cl * Math.sin(lon), Math.sin(lat), cl * Math.cos(lon)];
+  }
+  function eqScale() {
+    var base = Math.min((W * 0.45) / EQ_MAX_X, (H * 0.43) / EQ_MAX_Y);
+    return base * cam.zoom;
+  }
+  function projectXYZ(x1, y2, z2, r, wx, wy, wz) {
     var mag = Math.sqrt(x1 * x1 + y2 * y2 + z2 * z2) || 1;
     x1 /= mag; y2 /= mag; z2 /= mag;
     var rhoCam = Math.sqrt(x1 * x1 + y2 * y2);
     var radius = laeaRadius(z2, rhoCam, unfold);
     var ux, uy;
-    if (rhoCam > 1e-12) { ux = x1 / rhoCam; uy = y2 / rhoCam; }
-    else if (z2 >= 0) return [cx, cy, z2];
-    else { ux = 1; uy = 0; }
-    return [cx + ux * radius * r, cy - uy * radius * r, z2];
+    var gx, gy;
+    if (rhoCam > 1e-12) { ux = x1 / rhoCam; uy = y2 / rhoCam; gx = cx + ux * radius * r; gy = cy - uy * radius * r; }
+    else if (z2 >= 0) { gx = cx; gy = cy; }
+    else { gx = cx + radius * r; gy = cy; }
+    if (eqA > 0.001 && wx !== undefined) {
+      var lat = Math.asin(Math.max(-1, Math.min(1, wy)));
+      var lon = Math.atan2(wx, wz);
+      var eq = equalEarthFwd(lat, lon);
+      var s = eqScale();
+      var ex = cx + eq[0] * s, ey = cy - eq[1] * s;
+      return [gx + (ex - gx) * eqA, gy + (ey - gy) * eqA, z2 * (1 - eqA) + eqA];
+    }
+    return [gx, gy, z2];
   }
 
   function size() {
@@ -448,7 +506,16 @@
         unfold = unfoldTo; unfoldV = 0; unfoldOn = false;
       }
     }
-    var busy = moving || lighting || dragging || drifting || vYaw !== 0 || vPitch !== 0 || unfoldOn;
+    if (eqOn) {
+      var qe = Math.exp(-24 * dt);
+      var qx = eqA - eqTo, qb = eqV + 24 * qx;
+      eqA = eqTo + (qx + qb * dt) * qe;
+      eqV = (qb - 24 * (qx + qb * dt)) * qe;
+      if (Math.abs(eqA - eqTo) < 0.002 && Math.abs(eqV) < 0.01) {
+        eqA = eqTo; eqV = 0; eqOn = false;
+      }
+    }
+    var busy = moving || lighting || dragging || drifting || vYaw !== 0 || vPitch !== 0 || unfoldOn || eqOn;
     /* the reference frame rises while the sphere is being turned and settles
        out of the way when it stops */
     var wantGrid = (dragging || vYaw !== 0 || vPitch !== 0) ? 1 : 0;
@@ -497,8 +564,8 @@
       var z1 = -p.x * syaw + p.z * cyaw;
       var y2 = p.y * cpit - z1 * spit;
       var z2 = p.y * spit + z1 * cpit;
-      var ps = projectXYZ(x1, y2, z2, r);
-      p.sx = ps[0]; p.sy = ps[1]; p.sz = z2;
+      var ps = projectXYZ(x1, y2, z2, r, p.x, p.y, p.z);
+      p.sx = ps[0]; p.sy = ps[1]; p.sz = ps[2];
     }
     for (var j = 0; j < regions.length; j++) {
       var g = regions[j];
@@ -506,8 +573,8 @@
       var rz = -g.x * syaw + g.z * cyaw;
       var ry = g.y * cpit - rz * spit;
       var gz = g.y * spit + rz * cpit;
-      var gs = projectXYZ(rx, ry, gz, r);
-      g.sx = gs[0]; g.sy = gs[1]; g.sz = gz;
+      var gs = projectXYZ(rx, ry, gz, r, g.x, g.y, g.z);
+      g.sx = gs[0]; g.sy = gs[1]; g.sz = gs[2];
     }
   }
   /* The rotation terms are constant for a frame. screenOf used to work them
@@ -526,8 +593,8 @@
     var z1 = -v[0] * _sy1 + v[2] * _cy1;
     var y2 = v[1] * _cp1 - z1 * _sp1;
     var z2 = v[1] * _sp1 + z1 * _cp1;
-    var ps = projectXYZ(x1, y2, z2, _r1);
-    _t[0] = ps[0]; _t[1] = ps[1]; _t[2] = z2;
+    var ps = projectXYZ(x1, y2, z2, _r1, v[0], v[1], v[2]);
+    _t[0] = ps[0]; _t[1] = ps[1]; _t[2] = ps[2];
     return _t;
   }
 
@@ -1017,39 +1084,99 @@
     ctx.restore();
   }
 
-  /* A chord between two documents the corpus links. Same great circle as the
-     ruler above, quieter, and its tick is directional: it sits at 0.72 of the
-     way toward the document being linked, perpendicular to the path, so a
-     mutual pair reads as one chord ticked at both ends. Drawn only while a
-     document is being pointed at, so it costs nothing at rest. */
+  function drawEqualEarthOutline() {
+    var s = eqScale(), i, lat, eq;
+    ctx.save();
+    ctx.beginPath();
+    for (i = -90; i <= 90; i += 3) {
+      lat = i * Math.PI / 180;
+      eq = equalEarthFwd(lat, EQ_MERIDIAN - Math.PI + 1e-6);
+      if (i === -90) ctx.moveTo(cx + eq[0] * s, cy - eq[1] * s);
+      else ctx.lineTo(cx + eq[0] * s, cy - eq[1] * s);
+    }
+    for (i = 90; i >= -90; i -= 3) {
+      lat = i * Math.PI / 180;
+      eq = equalEarthFwd(lat, EQ_MERIDIAN + Math.PI - 1e-6);
+      ctx.lineTo(cx + eq[0] * s, cy - eq[1] * s);
+    }
+    ctx.closePath();
+    ctx.fillStyle = dark() ? "rgba(255,255,255,0.015)" : "rgba(0,0,0,0.016)";
+    ctx.fill();
+    ctx.strokeStyle = rgba(C.ink, dark() ? 0.24 : 0.22);
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.restore();
+  }
+  function drawEqualEarthGraticule(alpha) {
+    var s = eqScale(), a = Math.max(0.28, alpha || 0.28);
+    ctx.save();
+    ctx.strokeStyle = rgba(C.strong || C.ink, a * 0.55);
+    ctx.lineWidth = 0.7;
+    var lats = [-60, -30, 0, 30, 60];
+    for (var li = 0; li < lats.length; li++) {
+      var lat = lats[li] * Math.PI / 180;
+      ctx.beginPath();
+      for (var d = -180; d <= 180; d += 6) {
+        var lon = EQ_MERIDIAN + (d === 180 ? Math.PI - 1e-6 : (d === -180 ? -Math.PI + 1e-6 : d * Math.PI / 180));
+        var eq = equalEarthFwd(lat, lon);
+        if (d === -180) ctx.moveTo(cx + eq[0] * s, cy - eq[1] * s);
+        else ctx.lineTo(cx + eq[0] * s, cy - eq[1] * s);
+      }
+      ctx.stroke();
+    }
+    for (var m = -150; m <= 150; m += 30) {
+      var mlon = EQ_MERIDIAN + m * Math.PI / 180;
+      ctx.beginPath();
+      for (var p = -90; p <= 90; p += 5) {
+        var eqm = equalEarthFwd(p * Math.PI / 180, mlon);
+        if (p === -90) ctx.moveTo(cx + eqm[0] * s, cy - eqm[1] * s);
+        else ctx.lineTo(cx + eqm[0] * s, cy - eqm[1] * s);
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function chordDepth(a, b) {
+    var mx = a.x + b.x, my = a.y + b.y, mz = a.z + b.z;
+    var mm = Math.sqrt(mx * mx + my * my + mz * mz) || 1;
+    var s = screenOf([mx / mm, my / mm, mz / mm]);
+    return s[2];
+  }
+
   function drawChord(a, b, tickAB, tickBA) {
     var A = nrm([a.x, a.y, a.z]), B = nrm([b.x, b.y, b.z]);
     var dot = Math.max(-1, Math.min(1, A[0] * B[0] + A[1] * B[1] + A[2] * B[2]));
     var om = Math.acos(dot), so = Math.sin(om) || 1e-6;
+    var flat = isFlat();
+    var depth = chordDepth(a, b);
+    var frontAlpha = flat ? 0.78 : (0.52 + 0.38 * Math.max(0, Math.min(1, (depth + 0.25) / 1.25)));
+    var frontWidth = flat ? 1.05 : (0.85 + 0.45 * Math.max(0, Math.min(1, (depth + 0.2) / 1.2)));
+    var seamBreak = eqA > 0.45 ? Math.max(120, W * 0.38) : Infinity;
     ctx.save();
-    /* 0.55 of ink composites to 3.9:1 on paper; the 0.34 it was drawn at
-       measured 2.1:1, under the floor for a category the key names */
-    ctx.strokeStyle = tone2(C.lnk, 0.85);
-    ctx.lineWidth = 1;
-    var started = false;
+    ctx.strokeStyle = tone2(C.lnk, frontAlpha);
+    ctx.lineWidth = frontWidth;
+    var started = false, prevX = 0, prevY = 0;
     ctx.beginPath();
     for (var i = 0; i <= 48; i++) {
       var t = i / 48;
       var k1 = Math.sin((1 - t) * om) / so, k2 = Math.sin(t * om) / so;
       var s = screenOf([A[0] * k1 + B[0] * k2, A[1] * k1 + B[1] * k2,
                         A[2] * k1 + B[2] * k2]);
-      if (s[2] < -0.9999 && unfold < 0.98) { started = false; continue; }
-      if (unfold < 0.45 && s[2] < -0.02) { started = false; continue; }
+      if (s[2] < -0.9999 && unfold < 0.98 && eqA < 0.5) { started = false; continue; }
+      if (!flat && s[2] < -0.02) { started = false; continue; }
+      if (started && Math.hypot(s[0] - prevX, s[1] - prevY) > seamBreak) started = false;
       if (!started) { ctx.moveTo(s[0], s[1]); started = true; }
       else { ctx.lineTo(s[0], s[1]); }
+      prevX = s[0]; prevY = s[1];
     }
     ctx.stroke();
     /* globe: the far-side remainder of the same recorded chord, dashed */
-    if (unfold < 0.45) {
+    if (!flat) {
       ctx.save();
       ctx.setLineDash([2, 4]);
-      ctx.strokeStyle = tone2(C.lnk, dark() ? 0.22 : 0.2);
-      ctx.lineWidth = 1;
+      ctx.strokeStyle = tone2(C.lnk, dark() ? 0.2 : 0.18);
+      ctx.lineWidth = 0.85;
       started = false;
       ctx.beginPath();
       for (i = 0; i <= 48; i++) {
@@ -1200,11 +1327,17 @@
     cv.setAttribute("data-pitch", cam.pitch.toFixed(3));
     cv.setAttribute("data-zoom", cam.zoom.toFixed(3));
     cv.setAttribute("data-unfold", unfold.toFixed(3));
-    drawSilhouette();
-    drawReferenceFrame();
-    drawBezel();
-    drawGraticule(unfold > 0.2 ? Math.max(gridA, 0.55) : gridA);
-    if (unfold > 0.2) drawPlanRings();
+    cv.setAttribute("data-equal", eqA.toFixed(3));
+    if (eqA > 0.5) {
+      drawEqualEarthOutline();
+      drawEqualEarthGraticule(gridA);
+    } else {
+      drawSilhouette();
+      drawReferenceFrame();
+      drawBezel();
+      drawGraticule(unfold > 0.2 ? Math.max(gridA, 0.55) : gridA);
+      if (unfold > 0.2) drawPlanRings();
+    }
     drawDiscs();
     drawTargetAxes(hover);
     drawStems(true);
@@ -1233,29 +1366,34 @@
       if (htg.length) drawFan([fanMark.x, fanMark.y, fanMark.z], htg, actSlug);
     }
 
-    /* pointing at a document draws the links its prose records: a chord to
-       each document it links or that links it, the tick nearer the linked
-       one. Asked-for like the fan, and gone the moment the pointer moves on */
-    /* The reader's light draws them inside an authored stop too: it is
-       the reader asking, and the stop's own geometry stays as it was. */
+    /* Depth-sorted geodesic constellations: sort indices by midpoint depth
+       while preserving the exact FACTS.lk drawChord call forms checked by 50. */
     var att = (T.on && T.reg) || (hover && hover.r) || wlR;
     if (att && att.lk && att.lk.length && (!staged || T.on) && !focus) {
-      for (var lc = 0; lc < att.lk.length; lc++) {
+      var attIdx = [];
+      for (var ai = 0; ai < att.lk.length; ai++) attIdx.push(ai);
+      attIdx.sort(function (u, v) { return chordDepth(att, att.lk[u].g) - chordDepth(att, att.lk[v].g); });
+      for (var ac = 0; ac < attIdx.length; ac++) {
+        var lc = attIdx[ac];
         var lke = att.lk[lc];
         drawChord(att, lke.g, lke.out, lke.into);
       }
     }
-    /* a carried or chosen role draws the recorded chords among its lit
-       documents, so the territory reads as a connected argument */
     if (lensWant && !att && !staged && !focus) {
+      var rolePairs = [];
       for (var ri = 0; ri < regions.length; ri++) {
-        var g = regions[ri];
-        if (!g.lens || !g.lk) continue;
-        for (var lj = 0; lj < g.lk.length; lj++) {
-          if (!g.lk[lj].g.lens || g.lk[lj].g.slug < g.slug) continue;
-          var lke = g.lk[lj];
-          drawChord(g, lke.g, lke.out, lke.into);
+        var rg = regions[ri];
+        if (!rg.lens || !rg.lk) continue;
+        for (var rj = 0; rj < rg.lk.length; rj++) {
+          if (!rg.lk[rj].g.lens || rg.lk[rj].g.slug < rg.slug) continue;
+          rolePairs.push({ g: rg, j: rj, z: chordDepth(rg, rg.lk[rj].g) });
         }
+      }
+      rolePairs.sort(function (u, v) { return u.z - v.z; });
+      for (var rp = 0; rp < rolePairs.length; rp++) {
+        var g = rolePairs[rp].g, lj = rolePairs[rp].j;
+        var lke = g.lk[lj];
+        drawChord(g, lke.g, lke.out, lke.into);
       }
     }
 
@@ -1281,8 +1419,8 @@
     for (var passM = 0; passM < 2; passM++) {
     for (var i = 0; i < order.length; i++) {
       var p = order[i];
-      if ((passM === 0) !== (p.sz < 0 && unfold < 0.45)) continue;
-      var t = unfold > 0.45 ? 1 : (p.sz + 1) / 2;
+      if ((passM === 0) !== (p.sz < 0 && !isFlat())) continue;
+      var t = isFlat() ? 1 : (p.sz + 1) / 2;
       var boost = litFn ? litFn(p) : (p.on ? 1 : 0.14);
       if (!litFn && !p.on) boost = 0.14;
       if (filter && !litFn) boost = p.on ? 2.1 : 0.22;
@@ -1929,7 +2067,7 @@
     var best = null, bd = (tiny() ? 26 : 16); bd *= bd;
     for (var i = 0; i < pts.length; i++) {
       var p = pts[i];
-      if ((unfold < 0.45 && p.sz <= 0) || !p.on) continue;
+      if ((!isFlat() && p.sz <= 0) || !p.on) continue;
       if (focus && !hasOwner(p, focus)) continue;
       var dx = p.sx - mx, dy = p.sy - my, d = dx * dx + dy * dy;
       if (d < bd) { bd = d; best = p; }
@@ -2032,6 +2170,11 @@
      with the rotation terms of the frame just drawn. Off the disc there is
      no surface for the light to land on. */
   function unproject(mx, my) {
+    if (eqA > 0.5) {
+      var es = eqScale();
+      if (!(es > 0)) return null;
+      return equalEarthInv((mx - cx) / es, (cy - my) / es);
+    }
     var r = _r1 || R();
     if (!(r > 0)) return null;
     var X = (mx - cx) / r, Y = (cy - my) / r, q = X * X + Y * Y;
@@ -2472,9 +2615,18 @@
     openLink.id = "aown-open";
     openLink.href = act.href;
     openLink.textContent = "Open in " + act.title + " \u2192";
+    openLink.addEventListener("click", function () { recordPassageReturn(p, act.s); });
     ownPanel.appendChild(openLink);
 
     if (isShared) {
+      var cmpBtn = document.createElement("button");
+      cmpBtn.type = "button";
+      cmpBtn.className = "chip";
+      cmpBtn.style.marginLeft = ".5rem";
+      cmpBtn.textContent = "Compare two owners";
+      cmpBtn.addEventListener("click", function () { openCompare(p, act.s); });
+      ownPanel.appendChild(cmpBtn);
+
       var note = document.createElement("p");
       note.className = "aown-note";
       note.textContent = "Listed owner first (build order). Choosing an owner updates the link and highlights its fan arc without moving coordinates, camera, or view.";
@@ -2584,7 +2736,7 @@
         selectMark(p, (selMark === p && selOwner) ? selOwner.s : null, { push: true });
         return;
       }
-      window.location.href = p.href;
+      openPassage(p, p.r ? p.r.slug : null);
       return;
     }
     if (mode === "tour") return;
@@ -2621,13 +2773,12 @@
     if (p) {
       if (p.owners && p.owners.length > 1) {
         selectMark(p, (selMark === p && selOwner) ? selOwner.s : null, { push: true });
-        lightMark(p, "world", true);
-        return;
       }
-      if (hover === p && T.on) { window.location.href = p.href; return; }
       lightMark(p, "world", true);
+      openMobSheet(p, (selMark === p && selOwner) ? selOwner.s : (p.r ? p.r.slug : null));
       return;
     }
+    closeMobSheet();
     var v = unproject(l[0], l[1]);
     if (!v) { setHover(null); lightOut(); return; }
     var g = regionAt(v).g;
@@ -3042,6 +3193,7 @@
     freebar.hidden = true;
     crumb.hidden = true;
     if (results) { results.hidden = true; results.innerHTML = ""; }
+    if (typeof closeMobSheet === "function") closeMobSheet();
     setStep(i || 0, true);
     setView(view);
   }
@@ -3142,15 +3294,21 @@
       if (!seen[p.r.slug]) { seen[p.r.slug] = []; byreg.push(p.r); }
       seen[p.r.slug].push(p);
     });
-    byreg.sort(function (a, b) { return seen[b.slug].length - seen[a.slug].length; });
+    byreg.sort(function (a, b) {
+      if (lensWant) {
+        var al = a.lens ? 1 : 0, bl = b.lens ? 1 : 0;
+        if (al !== bl) return bl - al;
+      }
+      return seen[b.slug].length - seen[a.slug].length;
+    });
     var shownN = 0;
     var ol = document.createElement("ol");
     ol.className = "ares-l";
     for (var i = 0; i < byreg.length && shownN < 14; i++) {
       var r = byreg[i], group = seen[r.slug];
       var head = document.createElement("li");
-      head.className = "ares-g";
-      head.textContent = r.title + " · " + group.length;
+      head.className = "ares-g" + (lensWant && r.lens ? " is-role" : "");
+      head.textContent = r.title + (lensWant && r.lens ? " \u00b7 in role" : "") + " \u00b7 " + group.length;
       ol.appendChild(head);
       for (var j = 0; j < group.length && shownN < 14; j++, shownN++) {
         var li = document.createElement("li");
@@ -3160,6 +3318,7 @@
         (function (p) {
           a.addEventListener("focus", function () { lightMark(p, "list"); });
           a.addEventListener("blur", function () { setHover(null); lightOut(); });
+          a.addEventListener("click", function () { recordPassageReturn(p, p.r ? p.r.slug : null); });
           li.appendChild(a);
           if (p.owners && p.owners.length > 1) {
             var ob = document.createElement("button");
@@ -3201,6 +3360,7 @@
   var bGlobe = document.getElementById("aglobe");
   var bList = document.getElementById("alist");
   var bPlan = document.getElementById("aplan");
+  var bEq = document.getElementById("aeqearth");
   var view = "globe";
   function setPlanisphere(on) {
     unfoldTo = on ? 1 : 0;
@@ -3209,7 +3369,14 @@
     try { sessionStorage.setItem("atlas.plan", on ? "1" : "0"); } catch (e) {}
     invalidate();
   }
+  function setEqualEarth(on) {
+    eqTo = on ? 1 : 0;
+    if (reduced) { eqA = eqTo; eqOn = false; }
+    else eqOn = true;
+    invalidate();
+  }
   if (bPlan) bPlan.addEventListener("click", function () { setView("plan"); });
+  if (bEq) bEq.addEventListener("click", function () { setView("equal"); });
   function setZoom(z) { cam.zoom = clampZoom(z); invalidate(); }
   var azin = document.getElementById("azin"), azout = document.getElementById("azout"), az1 = document.getElementById("az1");
   if (azin) azin.addEventListener("click", function () { setZoom(cam.zoom * 1.15); });
@@ -3226,30 +3393,39 @@
      visible focus. It is a disclosure now: away while the sphere is showing,
      one labelled control back, and visible with real focus rings when open. */
   var under = document.getElementById("aunder");
+  function syncViewUrl() {
+    if (!booted) return;
+    try {
+      var lu = new URL(location.href);
+      if (view === "equal") { lu.searchParams.set("view", "equal"); lu.searchParams.delete("plan"); }
+      else if (view === "plan") { lu.searchParams.set("plan", "1"); lu.searchParams.delete("view"); }
+      else if (view === "list") { lu.searchParams.set("view", "list"); lu.searchParams.delete("plan"); }
+      else { lu.searchParams.delete("view"); lu.searchParams.delete("plan"); }
+      history.replaceState(history.state, "", lu.pathname + lu.search + lu.hash);
+    } catch (e) {}
+  }
   function setView(next) {
-    if (next === true) next = view === "plan" ? "plan" : "globe";
+    if (next === true) next = view === "plan" ? "plan" : (view === "equal" ? "equal" : "globe");
     if (next === false) next = "list";
-    if (next !== "globe" && next !== "plan" && next !== "list") next = "globe";
+    if (next !== "globe" && next !== "plan" && next !== "equal" && next !== "list") next = "globe";
     view = next;
     var globe = view !== "list";
     stage.hidden = !globe;
     if (under) under.hidden = !globe;
-    /* Wide: the sphere is the view and the index is one control away.
-       Narrow: they share the page, collapsed to fifty document rows. During
-       the tour it waits: six labels and 1,247 links is a pile, not a
-       sequence. */
     list.hidden = globe && (!narrow() || mode === "tour");
     list.classList.toggle("as-compact", globe && narrow());
     bGlobe.setAttribute("aria-pressed", String(view === "globe"));
     if (bPlan) bPlan.setAttribute("aria-pressed", String(view === "plan"));
+    if (bEq) bEq.setAttribute("aria-pressed", String(view === "equal"));
     bList.setAttribute("aria-pressed", String(view === "list"));
     document.body.classList.toggle("atlas-listview", view === "list");
     setCompact(globe && narrow());
-    if (view === "plan") setPlanisphere(true);
-    else if (view === "globe") setPlanisphere(false);
+    if (view === "plan") { setEqualEarth(false); setPlanisphere(true); }
+    else if (view === "equal") { setPlanisphere(false); setEqualEarth(true); }
+    else if (view === "globe") { setEqualEarth(false); setPlanisphere(false); }
     try { sessionStorage.setItem("atlas.view", view); } catch (e) {}
-    /* at boot this ran twice and solved the whole ladder each time; the frame
-       loop does it once, after first paint */
+    syncViewUrl();
+    if (typeof syncMobBar === "function") syncMobBar();
     if (globe) { size(); project(); if (booted) { syncLabels(true); syncRegions(true); } kick(); }
   }
   bGlobe.addEventListener("click", function () { setView("globe"); });
@@ -3354,6 +3530,9 @@
     }
     if (singles && mode === "free" && (e.key === "p" || e.key === "P")) {
       e.preventDefault(); setView(view === "plan" ? "globe" : "plan");
+    }
+    if (singles && mode === "free" && (e.key === "e" || e.key === "E")) {
+      e.preventDefault(); setView(view === "equal" ? "globe" : "equal");
     }
     /* In free view the sphere sits after fifty document buttons in the tab
        order. An arrow pressed with nothing in particular focused goes
@@ -3641,26 +3820,35 @@
   var m0 = /^#label-(\d)$/.exec(location.hash || "");
   if (m0) wanted = +m0[1] - 1;
 
-  var savedView = null, wantPlan = false;
+  var savedView = null, wantPlan = false, wantEqual = false, wantList = false;
   try {
+    var uqv = new URLSearchParams(location.search);
     savedView = sessionStorage.getItem("atlas.view");
-    wantPlan = new URLSearchParams(location.search).get("plan") === "1"
+    wantEqual = uqv.get("view") === "equal";
+    wantList = uqv.get("view") === "list";
+    wantPlan = !wantEqual && !wantList && (uqv.get("plan") === "1"
+      || uqv.get("view") === "plan"
       || sessionStorage.getItem("atlas.plan") === "1"
-      || savedView === "plan";
+      || savedView === "plan");
   } catch (e) {}
-  if (wantPlan) { unfold = unfoldTo = 1; setView("plan"); }
-  else if (savedView === "list") setView("list");
+  if (wantEqual) { eqA = eqTo = 1; setView("equal"); }
+  else if (wantPlan) { unfold = unfoldTo = 1; setView("plan"); }
+  else if (wantList || savedView === "list") setView("list");
   else setView("globe");
 
-  var initSel = null, initOwn = null, initSample = null;
+  var initSel = null, initOwn = null, initSample = null, initMark = null, initOwner = null, initDoc = null, initCompare = null;
   try {
     var uq3 = new URLSearchParams(location.search);
     initSel = uq3.get("sel") || sessionStorage.getItem("atlas.sel");
     initOwn = uq3.get("own") || sessionStorage.getItem("atlas.own");
     initSample = uq3.get("sample");
+    initMark = uq3.get("mark");
+    initOwner = uq3.get("owner");
+    initDoc = uq3.get("doc");
+    initCompare = uq3.get("compare");
   } catch (e) {}
   if (wanted >= 0) { toTour(wanted); }
-  else if (wantPlan || seen || initSel || initSample != null
+  else if (wantPlan || wantEqual || wantList || seen || initSel || initSample != null || initMark || initDoc || initCompare
            || (carriedYaw != null && isFinite(carriedYaw) && carriedPitch != null && isFinite(carriedPitch))
            || (lensRole && lensRole !== "all")) {
     toFree(false);
@@ -3670,15 +3858,566 @@
     }
   }
   else { toTour(0); }
-  if (initSel && byUrl[initSel]) {
-    var initInfo = ownerByUrl[initSel];
-    var initP = byUrl[initSel];
-    selectMark(initP, initOwn || (initInfo && initInfo.owner ? initInfo.owner.s : null), { silent: true });
+
+  /* ------------------------------------ URL composer & passage return --- */
+  function atlasHref(extra) {
+    var params = {
+      lens: lensRole && lensRole !== "all" ? lensRole : null,
+      yaw: cam.yaw.toFixed(3),
+      pitch: cam.pitch.toFixed(3),
+      zoom: cam.zoom !== 1 ? cam.zoom.toFixed(2) : null,
+      view: view !== "globe" && view !== "plan" ? view : null,
+      plan: view === "plan" ? "1" : null
+    };
+    if (extra) {
+      for (var k in extra) {
+        if (Object.prototype.hasOwnProperty.call(extra, k)) params[k] = extra[k];
+      }
+    }
+    if (typeof window.__hrefFor === "function") return window.__hrefFor("atlas.html", params);
+    var sp = new URLSearchParams();
+    for (var kk in params) {
+      if (params[kk] != null && params[kk] !== "") sp.set(kk, String(params[kk]));
+    }
+    var q2 = sp.toString();
+    return q2 ? "atlas.html?" + q2 : "atlas.html";
+  }
+  function recordPassageReturn(p, ownerSlug, explicitHref) {
+    try {
+      var targetHref = explicitHref || (p ? p.href : "");
+      if (!explicitHref && p && p.owners && ownerSlug) {
+        for (var i = 0; i < p.owners.length; i++) {
+          if (p.owners[i].s === ownerSlug) { targetHref = p.owners[i].href; break; }
+        }
+      }
+      var rec = {
+        docUrl: targetHref,
+        markTitle: p ? p.t : "",
+        frag: targetHref,
+        owner: ownerSlug || (p && p.r ? p.r.slug : ""),
+        slug: focus ? focus.slug : (ownerSlug || (p && p.r ? p.r.slug : "")),
+        yaw: cam.yaw.toFixed(3),
+        pitch: cam.pitch.toFixed(3),
+        zoom: cam.zoom !== 1 ? cam.zoom.toFixed(2) : "",
+        view: view,
+        lens: lensRole,
+        ts: Date.now()
+      };
+      sessionStorage.setItem("atlas.return", JSON.stringify(rec));
+    } catch (e) {}
+  }
+  function openPassage(p, ownerSlug, explicitHref) {
+    if (!p && !explicitHref) return;
+    recordPassageReturn(p, ownerSlug, explicitHref);
+    var dest = explicitHref || (p ? p.href : "");
+    if (!dest) return;
+    if (lensRole && lensRole !== "all" && typeof window.__hrefFor === "function") {
+      dest = window.__hrefFor(dest, { lens: lensRole });
+    }
+    window.location.href = dest;
+  }
+
+  /* --------------------------- Dual-Owner Passage Comparison (lazy JSON) -- */
+  var cmpHost = document.getElementById("acompare");
+  var cmpSampleBtn = document.getElementById("acompare-sample");
+  var excerptCache = {};
+  var sharedMarks = pts.filter(function (p) { return p.owners && p.owners.length > 1; });
+  sharedMarks.sort(function (a, b) { return (b.owners.length - a.owners.length) || (b.w - a.w); });
+
+  function fetchExcerpts(slug) {
+    if (excerptCache[slug]) return excerptCache[slug];
+    excerptCache[slug] = fetch("atlas-excerpts/" + encodeURIComponent(slug) + ".json")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; });
+    return excerptCache[slug];
+  }
+  function ownerAnchor(href) {
+    var i = (href || "").indexOf("#");
+    return i >= 0 ? href.slice(i + 1) : "";
+  }
+  function renderCompare(p, slugA, slugB) {
+    if (!cmpHost || !p || !p.owners || p.owners.length < 2) return;
+    var owners = p.owners;
+    var oA = owners[0], oB = owners[1];
+    for (var oi = 0; oi < owners.length; oi++) {
+      if (owners[oi].s === slugA) oA = owners[oi];
+      if (owners[oi].s === slugB) oB = owners[oi];
+    }
+    if (oA === oB) oB = owners[0] === oA ? owners[1] : owners[0];
+
+    var totalW = p.w || 0;
+    var sumW = 0;
+    for (var wi = 0; wi < owners.length; wi++) sumW += (owners[wi].w || 0);
+    if (!totalW) totalW = sumW || 1;
+
+    cmpHost.hidden = false;
+    cmpHost.innerHTML = "";
+    if (cmpSampleBtn) cmpSampleBtn.setAttribute("aria-expanded", "true");
+
+    var head = document.createElement("div");
+    head.className = "acmp-head";
+    var kEl = document.createElement("p");
+    kEl.className = "acmp-k";
+    kEl.textContent = "Dual-Owner Passage Comparison \u00b7 " + owners.length + " owners \u00b7 pooled weight";
+    var closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "acmp-close";
+    closeBtn.textContent = "Close comparison";
+    closeBtn.addEventListener("click", function () {
+      cmpHost.hidden = true;
+      cmpHost.innerHTML = "";
+      if (cmpSampleBtn) cmpSampleBtn.setAttribute("aria-expanded", "false");
+    });
+    head.appendChild(kEl);
+    head.appendChild(closeBtn);
+    cmpHost.appendChild(head);
+
+    var h3 = document.createElement("h3");
+    h3.className = "acmp-title";
+    h3.textContent = p.t;
+    cmpHost.appendChild(h3);
+
+    var sw = document.createElement("div");
+    sw.className = "acmp-sw";
+    var swLbl = document.createElement("label");
+    swLbl.setAttribute("for", "acmp-mark-sel");
+    swLbl.textContent = "Pooled heading:";
+    var swSel = document.createElement("select");
+    swSel.id = "acmp-mark-sel";
+    sharedMarks.slice(0, 60).forEach(function (sm) {
+      var opt = document.createElement("option");
+      opt.value = sm.href;
+      opt.textContent = sm.t + " (" + sm.owners.length + " owners, " + sm.w.toLocaleString("en-CA") + "w)";
+      if (sm === p) opt.selected = true;
+      swSel.appendChild(opt);
+    });
+    swSel.addEventListener("change", function () {
+      var np = byUrl[swSel.value];
+      if (np) { selectMark(np, null, { push: false }); renderCompare(np); }
+    });
+    sw.appendChild(swLbl);
+    sw.appendChild(swSel);
+    cmpHost.appendChild(sw);
+
+    var ledger = document.createElement("div");
+    ledger.className = "acmp-ledger";
+    var recon = document.createElement("p");
+    recon.className = "acmp-recon";
+    recon.textContent = "Pooled mark total: " + totalW.toLocaleString("en-CA") +
+      " words \u00b7 Sum of " + owners.length + " owner shares: " + sumW.toLocaleString("en-CA") + " words (100.0%)";
+    ledger.appendChild(recon);
+    var ol = document.createElement("ol");
+    ol.className = "acmp-owners";
+    owners.forEach(function (ow) {
+      var li = document.createElement("li");
+      li.className = "acmp-owner" + (ow === oA ? " is-a" : (ow === oB ? " is-b" : ""));
+      var pct = totalW ? ((ow.w || 0) / totalW * 100) : 0;
+      var row = document.createElement("div");
+      row.className = "acmp-orow";
+      var nm = document.createElement("span");
+      nm.className = "acmp-oname";
+      nm.textContent = ow.title + (ow === oA ? " [A]" : (ow === oB ? " [B]" : ""));
+      var val = document.createElement("span");
+      val.className = "acmp-oval";
+      val.textContent = (ow.w || 0).toLocaleString("en-CA") + " words \u00b7 " + pct.toFixed(1) + "%";
+      row.appendChild(nm);
+      row.appendChild(val);
+      var bar = document.createElement("span");
+      bar.className = "acmp-bar";
+      var fill = document.createElement("i");
+      fill.style.width = Math.max(2, Math.min(100, pct)).toFixed(1) + "%";
+      bar.appendChild(fill);
+      li.appendChild(row);
+      li.appendChild(bar);
+      ol.appendChild(li);
+    });
+    ledger.appendChild(ol);
+    cmpHost.appendChild(ledger);
+
+    var pairbar = document.createElement("div");
+    pairbar.className = "acmp-pairbar";
+    function makePicker(id, lbl, chosen, onCh) {
+      var box = document.createElement("label");
+      box.className = "acmp-pick";
+      var sp = document.createElement("span");
+      sp.textContent = lbl;
+      var sel = document.createElement("select");
+      sel.id = id;
+      owners.forEach(function (ow) {
+        var o = document.createElement("option");
+        o.value = ow.s;
+        o.textContent = ow.title + " (" + (ow.w || 0).toLocaleString("en-CA") + "w)";
+        if (ow === chosen) o.selected = true;
+        sel.appendChild(o);
+      });
+      sel.addEventListener("change", function () { onCh(sel.value); });
+      box.appendChild(sp);
+      box.appendChild(sel);
+      return box;
+    }
+    pairbar.appendChild(makePicker("acmp-a", "Owner A:", oA, function (v) { renderCompare(p, v, oB.s); }));
+    pairbar.appendChild(makePicker("acmp-b", "Owner B:", oB, function (v) { renderCompare(p, oA.s, v); }));
+    cmpHost.appendChild(pairbar);
+
+    var grid = document.createElement("div");
+    grid.className = "acmp-grid";
+    function makePane(tag, ow) {
+      var pane = document.createElement("article");
+      pane.className = "acmp-pane";
+      var pm = document.createElement("p");
+      pm.className = "acmp-pmeta";
+      var pct = totalW ? ((ow.w || 0) / totalW * 100).toFixed(1) : "0.0";
+      pm.textContent = tag + " \u00b7 " + (ow.w || 0).toLocaleString("en-CA") + " words (" + pct + "%)";
+      var h4 = document.createElement("h4");
+      h4.textContent = ow.title;
+      var ex = document.createElement("p");
+      ex.className = "acmp-excerpt";
+      ex.textContent = "Loading excerpt\u2026";
+      var a = document.createElement("a");
+      a.className = "acmp-link";
+      a.href = ow.href;
+      a.textContent = "Open passage in " + ow.title + " \u2192";
+      a.addEventListener("click", function () { recordPassageReturn(p, ow.s, ow.href); });
+      pane.appendChild(pm);
+      pane.appendChild(h4);
+      pane.appendChild(ex);
+      pane.appendChild(a);
+      fetchExcerpts(ow.s).then(function (data) {
+        var anc = ownerAnchor(ow.href);
+        var txt = data && data.excerpts && anc ? data.excerpts[anc] : "";
+        ex.textContent = txt || "Open the passage directly to inspect this section in full context.";
+      });
+      return pane;
+    }
+    grid.appendChild(makePane("Owner A", oA));
+    grid.appendChild(makePane("Owner B", oB));
+    cmpHost.appendChild(grid);
+  }
+  function openCompare(p, ownerA, ownerB) {
+    var target = (p && p.owners && p.owners.length > 1) ? p : (sharedMarks[0] || null);
+    if (!target) return;
+    if (mode !== "free") toFree(true);
+    selectMark(target, ownerA || null, { push: false });
+    renderCompare(target, ownerA, ownerB);
+    try { cmpHost.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" }); } catch (e) {}
+  }
+  if (cmpSampleBtn) {
+    cmpSampleBtn.addEventListener("click", function () {
+      if (cmpHost && !cmpHost.hidden) {
+        cmpHost.hidden = true;
+        cmpHost.innerHTML = "";
+        cmpSampleBtn.setAttribute("aria-expanded", "false");
+        return;
+      }
+      var cur = (selMark && selMark.owners && selMark.owners.length > 1) ? selMark : (sharedMarks[0] || null);
+      openCompare(cur);
+    });
+  }
+
+  /* ---------------------------- Lazy 7-Work Resonance (zero audio) ------ */
+  var resHost = document.getElementById("aresonance");
+  var resBtn = document.getElementById("aresonance-btn");
+  var resDataPromise = null;
+  var resTerm = "evidence", resWorkA = 0, resWorkB = 1, resHitA = 0, resHitB = 0;
+
+  function loadResonance() {
+    if (!resDataPromise) {
+      resDataPromise = fetch("atlas-excerpts/resonance-7.json")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; });
+    }
+    return resDataPromise;
+  }
+  function renderResonance(data) {
+    if (!resHost || !data || !data.works || !data.works.length) return;
+    var terms = data.terms || [];
+    if (terms.indexOf(resTerm) < 0) resTerm = terms[0] || "evidence";
+    var works = data.works;
+    if (resWorkA >= works.length) resWorkA = 0;
+    if (resWorkB >= works.length || resWorkB === resWorkA) resWorkB = (resWorkA + 1) % works.length;
+
+    resHost.hidden = false;
+    resHost.innerHTML = "";
+    if (resBtn) resBtn.setAttribute("aria-expanded", "true");
+
+    var head = document.createElement("div");
+    head.className = "acmp-head";
+    var kEl = document.createElement("p");
+    kEl.className = "acmp-k";
+    kEl.textContent = "Paired word occurrence check \u00b7 7 works \u00b7 silent";
+    var closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "acmp-close";
+    closeBtn.textContent = "Close word check";
+    closeBtn.addEventListener("click", function () {
+      resHost.hidden = true;
+      resHost.innerHTML = "";
+      if (resBtn) resBtn.setAttribute("aria-expanded", "false");
+    });
+    head.appendChild(kEl);
+    head.appendChild(closeBtn);
+    resHost.appendChild(head);
+
+    var rule = document.createElement("p");
+    rule.className = "ares-rule";
+    rule.textContent = data.note || "A word match establishes occurrence only.";
+    resHost.appendChild(rule);
+
+    var tbar = document.createElement("div");
+    tbar.className = "ares-terms";
+    terms.forEach(function (tm) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.setAttribute("aria-pressed", String(tm === resTerm));
+      b.textContent = tm;
+      b.addEventListener("click", function () {
+        resTerm = tm; resHitA = 0; resHitB = 0;
+        renderResonance(data);
+      });
+      tbar.appendChild(b);
+    });
+    resHost.appendChild(tbar);
+
+    var rows = document.createElement("ol");
+    rows.className = "ares-rows";
+    works.forEach(function (w, idx) {
+      var hits = (w.hits && w.hits[resTerm]) || [];
+      var li = document.createElement("li");
+      li.className = "ares-row" + (idx === resWorkA ? " is-a" : (idx === resWorkB ? " is-b" : ""));
+      var wb = document.createElement("button");
+      wb.type = "button";
+      wb.className = "ares-wbtn";
+      wb.disabled = !hits.length;
+      wb.textContent = w.label + " (" + hits.length + ")" + (idx === resWorkA ? " [A]" : (idx === resWorkB ? " [B]" : ""));
+      wb.addEventListener("click", function () {
+        if (idx === resWorkA || idx === resWorkB) return;
+        resWorkB = resWorkA; resHitB = resHitA;
+        resWorkA = idx; resHitA = 0;
+        renderResonance(data);
+      });
+      var tr = document.createElement("span");
+      tr.className = "ares-track";
+      tr.setAttribute("aria-hidden", "true");
+      hits.slice(0, 60).forEach(function (h) {
+        var tick = document.createElement("i");
+        tick.style.left = (Math.max(0, Math.min(1, h[0])) * 100).toFixed(2) + "%";
+        tr.appendChild(tick);
+      });
+      li.appendChild(wb);
+      li.appendChild(tr);
+      rows.appendChild(li);
+    });
+    resHost.appendChild(rows);
+
+    var grid = document.createElement("div");
+    grid.className = "acmp-grid";
+    function resPane(tag, wIdx, hIdx, setHit) {
+      var w = works[wIdx];
+      var hits = (w.hits && w.hits[resTerm]) || [];
+      var pane = document.createElement("article");
+      pane.className = "acmp-pane";
+      var pm = document.createElement("p");
+      pm.className = "acmp-pmeta";
+      pm.textContent = tag + " \u00b7 " + w.label + " \u00b7 " + hits.length + " matches for \"" + resTerm + "\"";
+      var h4 = document.createElement("h4");
+      h4.textContent = w.title;
+      var ex = document.createElement("p");
+      ex.className = "acmp-excerpt";
+      var cur = hits.length ? hits[hIdx % hits.length] : null;
+      if (cur) {
+        ex.appendChild(document.createTextNode(cur[3]));
+        var mk = document.createElement("mark");
+        mk.textContent = cur[4];
+        ex.appendChild(mk);
+        ex.appendChild(document.createTextNode(cur[5]));
+      } else {
+        ex.textContent = "No occurrence of \"" + resTerm + "\" in this work.";
+      }
+      var foot = document.createElement("div");
+      foot.className = "ares-pfoot";
+      if (hits.length > 1) {
+        var nxt = document.createElement("button");
+        nxt.type = "button";
+        nxt.className = "chip";
+        nxt.textContent = "Next match (" + ((hIdx % hits.length) + 1) + "/" + hits.length + ")";
+        nxt.addEventListener("click", function () { setHit((hIdx + 1) % hits.length); renderResonance(data); });
+        foot.appendChild(nxt);
+      }
+      var dest = cur && cur[2] ? (w.url + "#" + cur[2]) : w.url;
+      var a = document.createElement("a");
+      a.className = "acmp-link";
+      a.href = dest;
+      a.textContent = "Open in " + w.title + " \u2192";
+      a.addEventListener("click", function () { recordPassageReturn(byUrl[dest] || null, w.slug, dest); });
+      foot.appendChild(a);
+      pane.appendChild(pm);
+      pane.appendChild(h4);
+      pane.appendChild(ex);
+      pane.appendChild(foot);
+      return pane;
+    }
+    grid.appendChild(resPane("Work A", resWorkA, resHitA, function (n) { resHitA = n; }));
+    grid.appendChild(resPane("Work B", resWorkB, resHitB, function (n) { resHitB = n; }));
+    resHost.appendChild(grid);
+  }
+  if (resBtn) {
+    resBtn.addEventListener("click", function () {
+      if (resHost && !resHost.hidden) {
+        resHost.hidden = true;
+        resHost.innerHTML = "";
+        resBtn.setAttribute("aria-expanded", "false");
+        return;
+      }
+      if (mode !== "free") toFree(true);
+      loadResonance().then(function (data) {
+        if (data) {
+          renderResonance(data);
+          try { resHost.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" }); } catch (e) {}
+        }
+      });
+    });
+  }
+
+  /* ------------------------------------ Thumb-first Mobile Atlas -------- */
+  var mobBar = document.getElementById("amob-bar");
+  var mobSheet = document.getElementById("amob-sheet");
+  function syncMobBar() {
+    if (!mobBar) return;
+    var show = narrow() && mode === "free";
+    mobBar.hidden = !show;
+    [].forEach.call(mobBar.querySelectorAll("[data-mob-view]"), function (btn) {
+      var v = btn.getAttribute("data-mob-view");
+      btn.setAttribute("aria-pressed", String(view === v));
+    });
+  }
+  function closeMobSheet() {
+    if (!mobSheet) return;
+    mobSheet.hidden = true;
+    mobSheet.innerHTML = "";
+  }
+  function openMobSheet(p, ownerSlug) {
+    if (!mobSheet || !narrow() || !p) return;
+    var owners = p.owners && p.owners.length ? p.owners : [{ s: p.r.slug, title: p.r.title, href: p.href, w: p.w }];
+    var active = owners[0];
+    if (ownerSlug) {
+      for (var i = 0; i < owners.length; i++) {
+        if (owners[i].s === ownerSlug) { active = owners[i]; break; }
+      }
+    }
+    mobSheet.hidden = false;
+    mobSheet.innerHTML = "";
+
+    var head = document.createElement("div");
+    head.className = "amob-shead";
+    var sk = document.createElement("p");
+    sk.className = "amob-sk";
+    sk.textContent = owners.length > 1
+      ? ("Pooled heading \u00b7 " + owners.length + " owners \u00b7 " + p.w.toLocaleString("en-CA") + "w")
+      : (active.title + " \u00b7 " + p.w.toLocaleString("en-CA") + "w");
+    var sx = document.createElement("button");
+    sx.type = "button";
+    sx.className = "amob-sx";
+    sx.setAttribute("aria-label", "Close section card");
+    sx.textContent = "\u00d7";
+    sx.addEventListener("click", closeMobSheet);
+    head.appendChild(sk);
+    head.appendChild(sx);
+    mobSheet.appendChild(head);
+
+    var st = document.createElement("p");
+    st.className = "amob-stitle";
+    st.textContent = p.t;
+    mobSheet.appendChild(st);
+
+    if (owners.length > 1) {
+      var owBox = document.createElement("div");
+      owBox.className = "amob-owners";
+      owners.forEach(function (ow) {
+        var chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "amob-ochip";
+        chip.setAttribute("aria-pressed", String(ow === active));
+        chip.textContent = ow.title + " (" + (ow.w || 0).toLocaleString("en-CA") + "w)";
+        chip.addEventListener("click", function () {
+          selectMark(p, ow.s, { push: false });
+          openMobSheet(p, ow.s);
+        });
+        owBox.appendChild(chip);
+      });
+      mobSheet.appendChild(owBox);
+    }
+
+    var acts = document.createElement("div");
+    acts.className = "amob-sacts";
+    var go = document.createElement("a");
+    go.className = "amob-go";
+    go.href = active.href;
+    go.textContent = "Open passage \u2192";
+    go.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      openPassage(p, active.s, active.href);
+    });
+    acts.appendChild(go);
+    if (owners.length > 1) {
+      var cmp = document.createElement("button");
+      cmp.type = "button";
+      cmp.className = "amob-sec";
+      cmp.textContent = "Compare";
+      cmp.addEventListener("click", function () {
+        closeMobSheet();
+        openCompare(p, active.s);
+      });
+      acts.appendChild(cmp);
+    }
+    if (active.r || bySlug[active.s]) {
+      var fly = document.createElement("button");
+      fly.type = "button";
+      fly.className = "amob-sec";
+      fly.textContent = "Fly to doc";
+      fly.addEventListener("click", function () {
+        closeMobSheet();
+        setFocus(active.r || bySlug[active.s]);
+      });
+      acts.appendChild(fly);
+    }
+    mobSheet.appendChild(acts);
+  }
+  if (mobBar) {
+    mobBar.addEventListener("click", function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest("button") : null;
+      if (!btn) return;
+      var v = btn.getAttribute("data-mob-view");
+      if (v) { closeMobSheet(); setView(v); return; }
+      if (btn.getAttribute("data-mob-action") === "sample") {
+        closeMobSheet();
+        var sb = document.getElementById("asample");
+        if (sb) sb.click();
+      }
+    });
+  }
+  window.addEventListener("resize", syncMobBar);
+
+  if (initDoc && bySlug[initDoc]) {
+    setFocus(bySlug[initDoc]);
+  }
+  var bootMarkHref = initMark || initSel;
+  if (bootMarkHref && byUrl[bootMarkHref]) {
+    var initInfo = ownerByUrl[bootMarkHref];
+    var initP = byUrl[bootMarkHref];
+    var bootOwner = initOwner || initOwn || (initInfo && initInfo.owner ? initInfo.owner.s : null);
+    selectMark(initP, bootOwner, { silent: true });
+    lightMark(initP, "world", true);
     if (carriedYaw == null) {
       var sf = facing(unit(initP));
       cam.yaw = sf.yaw; cam.pitch = sf.pitch; tween = null; driftUntil = 0;
     }
   }
+  if (initCompare) {
+    var cp = byUrl[initCompare] || sharedMarks[0];
+    if (cp) openCompare(cp, initOwner || initOwn || null);
+  }
+  syncMobBar();
   /* Tour and free mode both fly the camera. A reader who arrived with an
      orientation keeps that face: the fly is cancelled and the carried
      yaw and pitch are put back before the first paint. */
@@ -3707,6 +4446,8 @@
     unit: unit,
     lightMark: lightMark,
     invalidate: invalidate,
+    openCompare: openCompare,
+    openMobSheet: openMobSheet,
     getSelected: function () { return { mark: selMark, owner: selOwner }; }
   };
   function loadSampleModule(openNow) {

@@ -1026,13 +1026,17 @@
     document.addEventListener("lenschange", function (e) { apply(e.detail || "all"); });
   })();
 
-  /* Carry the chosen role across pages. Core-page hrefs keep the role so a
-     copied link still names it. Piece links used as document keys stay bare
-     until the browser follows them. In-page fragments never reload. Yaw and
-     pitch stay in session storage and travel only to the Atlas. */
+  /* Single shared URL composer (hrefFor) & continuous Passage navigation.
+     - Canonical role allowlist prevents persist() from dropping a carried role
+       on standalone article pages that omit #lens-roles / #ctx-roles / radios.
+     - Always composes relative paths (index.html, atlas.html, resume.html, etc.)
+       so deployments work identically at root / and any subpath /sub/.
+     - Preserves exact fragments verbatim (all 53 trailing-hyphen fragments and
+       259 digit-first IDs, resolved via getElementById, never querySelector). */
   (function () {
     var KEEP = /^(index|atlas|library|resume|about|selected)\.html$/;
     var PIECE = ".lens-panel a, .bcn-set a, #statement tr[data-piece] th a, .hb-first a, a[href='resume.html']";
+    var ROLES_CANON = { audit: "Audit", tax: "Tax", fpa: "FP&A", data: "Data", consulting: "Consulting" };
     function declared() {
       var roles = {};
       try {
@@ -1044,9 +1048,15 @@
     function validLens(v) {
       if (!v || v === "all") return "all";
       if (Object.prototype.hasOwnProperty.call(declared(), v)) return v;
+      if (Object.prototype.hasOwnProperty.call(ROLES_CANON, v)) return v;
       var radios = document.querySelectorAll('input[name="lens"]');
       for (var i = 0; i < radios.length; i++) if (radios[i].value === v) return v;
       return "all";
+    }
+    function roleLabel(v) {
+      var d = declared();
+      if (d[v] && typeof d[v] === "object" && d[v].label) return d[v].label;
+      return ROLES_CANON[v] || v;
     }
     function lensNow() {
       var box = document.getElementById("lens");
@@ -1066,18 +1076,85 @@
       var host = document.getElementById("atlasmini") || document.getElementById("acanvas");
       var yaw = host && host.getAttribute("data-yaw");
       var pitch = host && host.getAttribute("data-pitch");
+      var zoom = host && host.getAttribute("data-zoom");
+      var view = host && host.getAttribute("data-view");
       try {
         if (!yaw) yaw = sessionStorage.getItem("sphere.yaw");
         if (!pitch) pitch = sessionStorage.getItem("sphere.pitch");
+        if (!zoom) zoom = sessionStorage.getItem("sphere.zoom");
+        if (!view) view = sessionStorage.getItem("atlas.view");
       } catch (e) {}
-      return { yaw: yaw, pitch: pitch };
+      return { yaw: yaw, pitch: pitch, zoom: zoom, view: view };
     }
+    /* Single canonical URL composer: target is a relative href (with optional
+       query and exact #fragment); state may specify lens, yaw, pitch, zoom,
+       view, mark, owner, doc, sel, own, sample, compare. Never writes / paths. */
+    function hrefFor(target, state) {
+      var raw = String(target || "index.html");
+      if (/^(mailto:|tel:|javascript:|#)/i.test(raw)) return raw;
+      var hashIdx = raw.indexOf("#");
+      var frag = hashIdx >= 0 ? raw.slice(hashIdx) : "";
+      var beforeHash = hashIdx >= 0 ? raw.slice(0, hashIdx) : raw;
+      var url;
+      try { url = new URL(beforeHash, location.href); } catch (e) { return raw; }
+      if (url.origin !== location.origin) return raw;
+      var file = url.pathname.split("/").pop() || "index.html";
+      var st = state || {};
+      var lens = st.lens !== undefined ? validLens(st.lens) : lensNow();
+      if (lens && lens !== "all") url.searchParams.set("lens", lens);
+      else url.searchParams.delete("lens");
+      if (file === "atlas.html") {
+        if (st.yaw != null && st.yaw !== "" && st.pitch != null && st.pitch !== "") {
+          url.searchParams.set("yaw", String(st.yaw));
+          url.searchParams.set("pitch", String(st.pitch));
+        } else if ("yaw" in st || "pitch" in st) {
+          url.searchParams.delete("yaw");
+          url.searchParams.delete("pitch");
+        }
+        if ("zoom" in st) {
+          if (st.zoom != null && String(st.zoom) !== "1.000" && String(st.zoom) !== "1" && st.zoom !== "") {
+            url.searchParams.set("zoom", String(st.zoom));
+          } else {
+            url.searchParams.delete("zoom");
+          }
+        }
+        if ("view" in st) {
+          if (st.view === "plan") { url.searchParams.set("plan", "1"); url.searchParams.delete("view"); }
+          else if (st.view === "list" || st.view === "eqearth") { url.searchParams.set("view", st.view); url.searchParams.delete("plan"); }
+          else { url.searchParams.delete("plan"); url.searchParams.delete("view"); }
+        }
+        if ("mark" in st) { if (st.mark) url.searchParams.set("mark", String(st.mark)); else url.searchParams.delete("mark"); }
+        if ("owner" in st) { if (st.owner) url.searchParams.set("owner", String(st.owner)); else url.searchParams.delete("owner"); }
+        if ("doc" in st) { if (st.doc) url.searchParams.set("doc", String(st.doc)); else url.searchParams.delete("doc"); }
+        if ("sel" in st) { if (st.sel) url.searchParams.set("sel", String(st.sel)); else url.searchParams.delete("sel"); }
+        if ("own" in st) { if (st.own) url.searchParams.set("own", String(st.own)); else url.searchParams.delete("own"); }
+        if ("sample" in st) { if (st.sample != null && st.sample !== "") url.searchParams.set("sample", String(st.sample)); else url.searchParams.delete("sample"); }
+        if ("compare" in st) { if (st.compare) url.searchParams.set("compare", "1"); else url.searchParams.delete("compare"); }
+      } else {
+        url.searchParams.delete("yaw");
+        url.searchParams.delete("pitch");
+        url.searchParams.delete("zoom");
+        url.searchParams.delete("plan");
+        url.searchParams.delete("view");
+        url.searchParams.delete("mark");
+        url.searchParams.delete("owner");
+        url.searchParams.delete("doc");
+        url.searchParams.delete("sel");
+        url.searchParams.delete("own");
+        url.searchParams.delete("sample");
+        url.searchParams.delete("compare");
+      }
+      return file + url.search + frag;
+    }
+    window.__hrefFor = hrefFor;
+
     function persist() {
       var v = lensNow(), o = orientNow();
       try {
         sessionStorage.setItem("lens", v && v !== "all" ? v : "all");
         if (o.yaw) sessionStorage.setItem("sphere.yaw", o.yaw);
         if (o.pitch) sessionStorage.setItem("sphere.pitch", o.pitch);
+        if (o.zoom) sessionStorage.setItem("sphere.zoom", o.zoom);
       } catch (e) {}
       document.documentElement.setAttribute("data-lens", v);
       return { v: v, o: o };
@@ -1093,34 +1170,22 @@
     function carryAll() {
       var st = persist();
       document.querySelectorAll("a[href]").forEach(function (link) {
-        /* a role switch names its own role; carrying the current one over it
-           would make every switch a link to where the reader already is */
-        if (link.hasAttribute("data-ctx")) return;
+        if (link.hasAttribute("data-ctx") || link.hasAttribute("data-passage-fixed")) return;
         if (sameDocument(link)) return;
+        var raw = link.getAttribute("href") || "";
+        if (raw.charAt(0) === "/" || raw.indexOf("://") >= 0) return;
         var url;
         try { url = new URL(link.href, location.href); } catch (e) { return; }
         if (url.origin !== location.origin) return;
         var path = url.pathname.split("/").pop() || "index.html";
         if (!KEEP.test(path)) return;
-        if (st.v === "all") url.searchParams.delete("lens");
-        else url.searchParams.set("lens", st.v);
-        url.searchParams.delete("yaw");
-        url.searchParams.delete("pitch");
-        if (path === "atlas.html" && st.o.yaw && st.o.pitch) {
-          url.searchParams.set("yaw", st.o.yaw);
-          url.searchParams.set("pitch", st.o.pitch);
-        }
-        var zoom = (document.getElementById("acanvas") || {}).getAttribute &&
-          document.getElementById("acanvas").getAttribute("data-zoom");
-        if (!zoom) {
-          try { zoom = sessionStorage.getItem("sphere.zoom"); } catch (e2) {}
-        }
-        if (zoom && path === "atlas.html" && zoom !== "1.000" && zoom !== "1") {
-          url.searchParams.set("zoom", zoom);
-        }
-        var href = link.getAttribute("href") || "";
-        if (href.charAt(0) === "/" || href.indexOf("://") >= 0) return;
-        link.setAttribute("href", path + url.search + url.hash);
+        link.setAttribute("href", hrefFor(raw, {
+          lens: st.v,
+          yaw: path === "atlas.html" ? st.o.yaw : null,
+          pitch: path === "atlas.html" ? st.o.pitch : null,
+          zoom: path === "atlas.html" ? st.o.zoom : null,
+          view: path === "atlas.html" ? st.o.view : null
+        }));
       });
     }
     function carryPiece(event) {
@@ -1130,13 +1195,92 @@
       var role = lensNow();
       if (!role || role === "all") return;
       var original = link.getAttribute("href");
-      var url = new URL(link.href, location.href);
-      url.searchParams.set("lens", role);
-      link.href = url.href;
+      link.setAttribute("href", hrefFor(original, { lens: role }));
       setTimeout(function () { link.setAttribute("href", original); }, 0);
     }
+
+    /* Safe exact fragment landing via getElementById (handles all 259
+       digit-first IDs and all 53 trailing-hyphen IDs without querySelector). */
+    function resolveFragment() {
+      if (!location.hash || location.hash.length < 2) return;
+      var id = location.hash.slice(1);
+      try { id = decodeURIComponent(id); } catch (e) {}
+      var target = document.getElementById(id);
+      if (!target) return;
+      var anc = target.parentElement;
+      while (anc) {
+        if (anc.tagName === "DETAILS" && !anc.open) anc.open = true;
+        anc = anc.parentElement;
+      }
+      try { target.scrollIntoView({ behavior: "auto", block: "start" }); } catch (e) {}
+    }
+
+    /* Calm Passage return-journey strip on destination pieces opened from Atlas */
+    function mountPassageReturn() {
+      var pageFile = (location.pathname.split("/").pop() || "index.html");
+      if (pageFile === "atlas.html" || pageFile === "index.html") return;
+      var raw = null;
+      try { raw = sessionStorage.getItem("atlas.return"); } catch (e) {}
+      if (!raw) return;
+      var ret;
+      try { ret = JSON.parse(raw); } catch (e) { return; }
+      if (!ret || !ret.docUrl) return;
+      var destFile = String(ret.docUrl).split("#")[0].split("?")[0].split("/").pop();
+      if (destFile && destFile !== pageFile) return;
+      if (document.getElementById("passage-return")) return;
+      var activeRole = lensNow();
+      var backHref = hrefFor("atlas.html", {
+        lens: activeRole !== "all" ? activeRole : (ret.lens || "all"),
+        yaw: ret.yaw,
+        pitch: ret.pitch,
+        zoom: ret.zoom,
+        view: ret.view || "globe",
+        mark: ret.frag || "",
+        owner: ret.owner || "",
+        doc: ret.slug || ""
+      });
+      var nav = document.createElement("nav");
+      nav.id = "passage-return";
+      nav.className = "passage-ret";
+      nav.setAttribute("aria-label", "Return to Atlas mark");
+      var info = document.createElement("span");
+      info.className = "passage-ret-info";
+      var bits = ["Atlas"];
+      if (ret.markTitle) bits.push(ret.markTitle);
+      if (ret.view && ret.view !== "globe") {
+        bits.push(ret.view === "plan" ? "Planisphere" : ((ret.view === "equal" || ret.view === "eqearth") ? "Equal Earth" : "List"));
+      }
+      var shownRole = activeRole !== "all" ? activeRole : (ret.lens && ret.lens !== "all" ? ret.lens : "");
+      if (shownRole) bits.push(roleLabel(shownRole));
+      info.textContent = bits.join(" \u00b7 ");
+      var acts = document.createElement("span");
+      acts.className = "passage-ret-acts";
+      var backA = document.createElement("a");
+      backA.className = "passage-ret-link";
+      backA.setAttribute("data-passage-fixed", "1");
+      backA.href = backHref;
+      backA.textContent = "\u2190 Return to exact Atlas mark";
+      var dismiss = document.createElement("button");
+      dismiss.type = "button";
+      dismiss.className = "passage-ret-x";
+      dismiss.setAttribute("aria-label", "Dismiss Atlas return bar");
+      dismiss.textContent = "\u00d7";
+      dismiss.addEventListener("click", function () {
+        try { sessionStorage.removeItem("atlas.return"); } catch (e) {}
+        nav.remove();
+      });
+      acts.appendChild(backA);
+      acts.appendChild(dismiss);
+      nav.appendChild(info);
+      nav.appendChild(acts);
+      var host = document.querySelector("main") || document.body;
+      host.insertBefore(nav, host.firstChild);
+    }
+
     persist();
     carryAll();
+    resolveFragment();
+    mountPassageReturn();
     document.addEventListener("lenschange", carryAll);
     document.addEventListener("click", function (e) {
       var a = e.target && e.target.closest && e.target.closest("a[href]");
@@ -1147,6 +1291,7 @@
     }, true);
     document.addEventListener("auxclick", carryPiece);
     document.addEventListener("contextmenu", carryPiece);
+    addEventListener("hashchange", resolveFragment);
     addEventListener("pagehide", persist);
     addEventListener("pageshow", function (e) {
       if (!e.persisted) return;
@@ -1202,9 +1347,10 @@
       var v = a.getAttribute("data-ctx");
       try {
         sessionStorage.setItem("lens", v === "all" ? "all" : v);
-        var u = new URL(location.href);
-        if (v === "all") u.searchParams.delete("lens"); else u.searchParams.set("lens", v);
-        history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+        var nextHref = window.__hrefFor
+          ? window.__hrefFor((location.pathname.split("/").pop() || "index.html") + location.search + location.hash, { lens: v })
+          : location.pathname + location.search + location.hash;
+        history.replaceState(history.state, "", nextHref);
       } catch (e2) {}
       show(v);
       document.dispatchEvent(new CustomEvent("lenschange", { detail: v }));
@@ -1318,8 +1464,12 @@
       data: "disappearing-exception.html",
       consulting: "crucible-cockpit.html"
     };
+    var wrap = host.closest(".descent-globe");
+    function isExpanded() {
+      return !!(wrap && wrap.classList.contains("sphere-expanded"));
+    }
     function isHorizon() {
-      return host.getAttribute("data-horizon") === "1" && window.innerWidth < 1024;
+      return host.getAttribute("data-horizon") === "1" && window.innerWidth < 1024 && !isExpanded();
     }
     function setBeacons(v) {
       bcnV = v;
@@ -1328,7 +1478,7 @@
       }
       bcn = []; bcnW = bcnH = 0;
       if (!bcnLayer) return;
-      var allow = !isHorizon();
+      var allow = !isHorizon() && (window.innerWidth >= 1024 || isExpanded());
       for (var si = 0; si < bcnSets.length; si++) {
         var on = allow && !!lensLit && bcnSets[si].getAttribute("data-lens") === v;
         bcnSets[si].hidden = !on;
@@ -1337,6 +1487,13 @@
         for (var ai = 0; ai < as.length; ai++) {
           var dI = docAt[as[ai].getAttribute("href")];
           if (dI === undefined) { as[ai].hidden = true; continue; }
+          var lbl = as[ai].getAttribute("aria-label") || "";
+          var ci2 = lbl.indexOf(": ");
+          if (ci2 >= 0) {
+            var rawT = lbl.slice(ci2 + 2).trim();
+            if (rawT.length > 22) rawT = rawT.slice(0, 21).replace(/\s+\S*$/, "") + "\u2026";
+            as[ai].setAttribute("data-doc-title", rawT);
+          }
           bcn.push({ el: as[ai], doc: dI, w: 0, h: 0, far: null });
         }
       }
@@ -1658,10 +1815,9 @@
     }
     function setCorona(origin) {
       if (origin === corOrigin) return;
-      var nowPair = coronaNow();
       corOrigin = origin;
-      corFrom = nowPair; corTo = coronaPair(origin);
-      corT0 = reducedM ? 0 : performance.now();
+      corFrom = null; corTo = coronaPair(origin);
+      corT0 = 0;
       host.setAttribute("data-corona", origin);
     }
     function coronaNow() {
@@ -1762,33 +1918,56 @@
     }
     var hover = -1;
     function drawEngravedScale(isDark, small) {
-      var Rs = R * 1.114, Ri = R * 1.04;
-      var brass = isDark ? "#f2c484" : "#985413";
-      var ice = isDark ? "#94e3fe" : "#116082";
+      var Rs = R * 1.112, Ro = R * 1.132, Ri = R * 1.036;
+      var brass = isDark ? "#ecc07c" : "#8a5410";
+      var ice = isDark ? "#94e3fe" : "#14509b";
       var thin = small ? 0.72 : 1;
       var deg = Math.PI / 180;
       ctx.save();
       ctx.translate(cx, cy);
-      ctx.strokeStyle = rgba(brass, 0.49);
-      ctx.lineWidth = 0.7;
+      /* outer & inner bezel rings (double-ruled observatory vernier) */
+      ctx.strokeStyle = rgba(brass, isDark ? 0.24 : 0.28);
+      ctx.lineWidth = 0.55;
+      ctx.beginPath(); ctx.arc(0, 0, Ro, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = rgba(brass, isDark ? 0.58 : 0.56);
+      ctx.lineWidth = 0.8;
       ctx.beginPath(); ctx.arc(0, 0, Rs, 0, Math.PI * 2); ctx.stroke();
-      ctx.strokeStyle = rgba(ice, 0.42);
+      ctx.strokeStyle = rgba(ice, isDark ? 0.36 : 0.34);
       ctx.lineWidth = 0.55;
       ctx.beginPath(); ctx.arc(0, 0, Ri, 0, Math.PI * 2); ctx.stroke();
       for (var i = 0; i < 360; i++) {
-        var maj10 = i % 10 === 0, maj5 = i % 5 === 0;
-        var len = (maj10 ? 12 : maj5 ? 8 : 4) * thin;
-        ctx.strokeStyle = rgba(maj10 ? brass : ice, maj5 ? 0.85 : 0.48);
-        ctx.lineWidth = maj10 ? 1 : 0.6;
+        var card = i % 90 === 0, maj30 = i % 30 === 0, maj10 = i % 10 === 0, maj5 = i % 5 === 0;
+        var len = (card ? 15 : maj30 ? 13 : maj10 ? 10 : maj5 ? 6.5 : 3.5) * thin;
+        ctx.strokeStyle = rgba(maj10 ? brass : ice, card ? 0.96 : maj5 ? 0.82 : 0.42);
+        ctx.lineWidth = card ? 1.25 : maj10 ? 0.95 : 0.55;
         ctx.beginPath();
-        ctx.moveTo(0, -Rs + 1);
+        ctx.moveTo(0, -Rs + 0.5);
         ctx.lineTo(0, -Rs + len);
         ctx.stroke();
+        if (card && !small) {
+          ctx.fillStyle = rgba(brass, 0.92);
+          ctx.beginPath();
+          ctx.moveTo(0, -Ro - 2.4);
+          ctx.lineTo(2.4, -Ro);
+          ctx.lineTo(0, -Ro + 2.4);
+          ctx.lineTo(-2.4, -Ro);
+          ctx.closePath();
+          ctx.fill();
+        }
         if (i % 30 === 0 && !small) {
-          ctx.fillStyle = rgba(brass, 0.88);
-          ctx.font = "10.5px ui-monospace, 'IBM Plex Mono', monospace";
+          ctx.save();
+          ctx.fillStyle = rgba(brass, card ? 0.96 : 0.82);
+          ctx.font = (card ? "600 10px " : "500 9.5px ") + "'IBMPlexMono', ui-monospace, monospace";
           ctx.textAlign = "center";
-          ctx.fillText(i + "\u00b0", 0, -Rs - 6);
+          ctx.textBaseline = "middle";
+          if (i > 90 && i < 270) {
+            ctx.translate(0, -Ro - 10.5);
+            ctx.rotate(Math.PI);
+            ctx.fillText(i + "\u00b0", 0, 0);
+          } else {
+            ctx.fillText(i + "\u00b0", 0, -Ro - 10.5);
+          }
+          ctx.restore();
         }
         ctx.rotate(deg);
       }
@@ -1915,14 +2094,15 @@
         /* 3. Sphere body radial gradient */
         var gb = ctx.createRadialGradient(cx - R * 0.32, cy - R * 0.48, 0, cx - R * 0.32, cy - R * 0.48, R * 1.55);
         if (isDark) {
-          gb.addColorStop(0, "#19475b");
-          gb.addColorStop(0.44, "#0c293a");
-          gb.addColorStop(0.84, "#040f1a");
-          gb.addColorStop(1, "#113046");
+          gb.addColorStop(0, "#19455a");
+          gb.addColorStop(0.42, "#0b2536");
+          gb.addColorStop(0.84, "#050d16");
+          gb.addColorStop(1, "#102d42");
         } else {
-          gb.addColorStop(0, "#ffffff");
-          gb.addColorStop(0.68, "#dfede9");
-          gb.addColorStop(1, "#9cc5ca");
+          gb.addColorStop(0, "#fffefb");
+          gb.addColorStop(0.56, "#eeeae0");
+          gb.addColorStop(0.88, "#d4e0e0");
+          gb.addColorStop(1, "#aec3c9");
         }
         ctx.fillStyle = gb;
         ctx.beginPath();
@@ -1931,9 +2111,10 @@
       }
       var hd = hover >= 0 && own.length ? own[hover] : curDoc;
       var chordP = 1;
-      if (hd === curDoc && chordT0) {
-        chordP = damped((performance.now() - chordT0) / 1000, CHORD_W);
-        if (chordP >= 0.995) { chordP = 1; chordT0 = 0; }
+      if (chordT0) {
+        var cp = damped((performance.now() - chordT0) / 1000, CHORD_W);
+        if (cp >= 0.995) { cp = 1; chordT0 = 0; }
+        if (hd === curDoc) chordP = cp;
       }
       /* 4. Clipped interior: back marks (0.24 alpha), graticule, zone parallels,
             density contours, discs, chords, wavefront, near marks, rim shade */
@@ -2058,6 +2239,29 @@
         }
       }
 
+      /* Luminous burnished-brass document centres (celestial star cores) */
+      var brassCore = isDark ? "#f2c484" : "#8a5410";
+      for (var si2 = 0; si2 < docs.length; si2++) {
+        var sd = docs[si2];
+        var isStarLit = lensLit ? !!lensLit[si2] : (sd.r > 0.14 || si2 === hd);
+        if (!isStarLit && si2 !== hd) continue;
+        var sp = project(nrm(sd.p));
+        if (sp[2] <= 0.04) continue;
+        var haloR = (si2 === hd ? 13 : lensLit ? 9.5 : 7.5) * Math.max(0.75, S);
+        var gh = ctx.createRadialGradient(sp[0], sp[1], 0, sp[0], sp[1], haloR);
+        gh.addColorStop(0, rgba(brassCore, isDark ? (si2 === hd ? 0.82 : 0.56) : (si2 === hd ? 0.52 : 0.34)));
+        gh.addColorStop(0.38, rgba(brassCore, isDark ? 0.18 : 0.12));
+        gh.addColorStop(1, rgba(brassCore, 0));
+        ctx.fillStyle = gh;
+        ctx.beginPath();
+        ctx.arc(sp[0], sp[1], haloR, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = isDark ? "#fff4dc" : "#6b3e08";
+        ctx.beginPath();
+        ctx.arc(sp[0], sp[1], si2 === hd ? 2.1 : 1.45, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
       /* Rim shade 0.84r..r inside clip */
       var gr = ctx.createRadialGradient(cx, cy, 0, cx, cy, R);
       gr.addColorStop(0, rgba(cool, 0));
@@ -2087,7 +2291,7 @@
       var hCount = document.getElementById("horizon-count");
       if (hCount) {
         var paAttr = host.getAttribute("data-pa");
-        hCount.textContent = inView.toLocaleString("en-CA") + " marks in view" + (paAttr ? " \u00b7 PA " + Number(paAttr).toFixed(1) + "\u00b0" : "");
+        hCount.textContent = inView.toLocaleString("en-CA") + " marks" + (paAttr ? " \u00b7 PA " + Number(paAttr).toFixed(1) + "\u00b0" : "");
       }
       var hLink = document.getElementById("horizon-atlas-link");
       if (hLink) {
@@ -2111,16 +2315,33 @@
     function placeBeacons() {
       if (!bcn.length) return;
       var k, b;
+      var op = bcnLayer.offsetParent;
+      if (op) {
+        var hr = host.getBoundingClientRect(), or = op.getBoundingClientRect();
+        bcnLayer.style.top = Math.round(hr.top - or.top) + "px";
+        bcnLayer.style.left = Math.round(hr.left - or.left) + "px";
+        bcnLayer.style.marginLeft = "0px";
+      }
       if (bcnW !== W || bcnH !== H) {
         bcnLayer.style.width = W + "px"; bcnLayer.style.height = H + "px";
-        bcnLayer.style.marginLeft = (-W / 2) + "px";
         for (k = 0; k < bcn.length; k++) { bcn[k].w = bcn[k].el.offsetWidth || 28; bcn[k].h = bcn[k].el.offsetHeight || 24; }
         bcnW = W; bcnH = H;
       }
-      /* Place beacons at 15, 45, 75... deg (between the 30-deg scale labels)
-         just outside the 1.114r scale ring so beacons never collide with labels. */
-      var STEP = Math.PI / 6, HALF = Math.PI / 12, GAP = 8, PAD = 4, placed = [], n = 0;
-      var Rb = R * 1.12;
+      /* Place beacons strictly in the four open corner spaces & outer margins outside
+         the engraved degree ring (1.18r), never crossing the 0° or 180° pole numerals. */
+      var PAD = 6, placed = [], n = 0;
+      var exclR = R * 1.18;
+      var brassL = DK ? "#ecc07c" : "#8a5410";
+      function boxHitsDisc(bx, by, bw, bh, rad) {
+        var nx = Math.max(bx, Math.min(cx, bx + bw));
+        var ny = Math.max(by, Math.min(cy, by + bh));
+        var ddx = nx - cx, ddy = ny - cy;
+        return (ddx * ddx + ddy * ddy) < (rad * rad);
+      }
+      function hitsPoles(bx, by, bw, bh) {
+        var px = cx;
+        return (bx - 16 < px && bx + bw + 16 > px) && (by < cy - R * 0.85 || by + bh > cy + R * 0.85);
+      }
       ctx.save();
       for (k = 0; k < bcn.length; k++) {
         b = bcn[k];
@@ -2128,40 +2349,56 @@
         var dx = s[0] - cx, dy = s[1] - cy, far = s[2] < 0;
         var th = dx * dx + dy * dy > 1 ? Math.atan2(dy, dx) : -Math.PI / 3;
         var ax = far ? cx + Math.cos(th) * R : s[0], ay = far ? cy + Math.sin(th) * R : s[1];
-        var f = (th - HALF) / STEP, k0 = Math.round(f), side = f >= k0 ? 1 : -1, best = null, first = null;
-        for (var t = 0; t < 12 && !best; t++) {
-          var kk = k0 + (t % 2 ? side : -side) * ((t + 1) >> 1), a = kk * STEP + HALF;
-          var ca = Math.cos(a), sa = Math.sin(a);
-          var d = Rb + GAP + b.w / 2 * Math.abs(ca) + b.h / 2 * Math.abs(sa);
-          var x = Math.max(2, Math.min(W - b.w - 2, cx + ca * d - b.w / 2));
-          var y = Math.max(2, Math.min(H - b.h - 2, cy + sa * d - b.h / 2));
-          var box = { x: x, y: y, w: b.w, h: b.h };
-          if (!first) first = box;
+        var cands = [
+          { x: 4, y: 6 },
+          { x: W - b.w - 4, y: 6 },
+          { x: 4, y: H - b.h - 6 },
+          { x: W - b.w - 4, y: H - b.h - 6 },
+          { x: 4, y: 6 + b.h + PAD },
+          { x: W - b.w - 4, y: 6 + b.h + PAD },
+          { x: 4, y: H - (b.h + PAD) * 2 },
+          { x: W - b.w - 4, y: H - (b.h + PAD) * 2 }
+        ];
+        var best = null, bestScore = Infinity;
+        for (var ci3 = 0; ci3 < cands.length; ci3++) {
+          var cx0 = cands[ci3].x, cy0 = cands[ci3].y;
           var clear = true;
           for (var pi = 0; pi < placed.length && clear; pi++) {
             var o = placed[pi];
-            if (x < o.x + o.w + PAD && x + b.w + PAD > o.x && y < o.y + o.h + PAD && y + b.h + PAD > o.y) clear = false;
+            if (cx0 < o.x + o.w + PAD && cx0 + b.w + PAD > o.x && cy0 < o.y + o.h + PAD && cy0 + b.h + PAD > o.y) clear = false;
           }
-          if (clear) best = box;
+          if (!clear) continue;
+          var mx = cx0 + b.w / 2, my = cy0 + b.h / 2;
+          var dist2 = Math.hypot(mx - ax, my - ay);
+          var discPen = boxHitsDisc(cx0, cy0, b.w, b.h, exclR) ? 10000 : 0;
+          var polePen = hitsPoles(cx0, cy0, b.w, b.h) ? 20000 : 0;
+          var score = dist2 + discPen + polePen;
+          if (score < bestScore) { bestScore = score; best = { x: cx0, y: cy0, w: b.w, h: b.h }; }
         }
-        best = best || first;
+        best = best || { x: 4, y: 6 + k * (b.h + PAD), w: b.w, h: b.h };
         placed.push(best);
-        /* the leader, from the disc centre (or the limb) to the label's nearest edge */
-        var ex = Math.max(best.x, Math.min(best.x + best.w, ax)), ey = Math.max(best.y, Math.min(best.y + best.h, ay));
-        ctx.strokeStyle = rgba(C.i, DK ? 0.75 : 0.7);
-        ctx.lineWidth = 1;
+        /* engraved elbow leader: clean angled ray out to horizontal shelf terminating at callout edge */
+        var onRight = (best.x + best.w / 2) >= cx;
+        var ex = onRight ? best.x : (best.x + best.w);
+        var ey = best.y + best.h / 2;
+        var kx = onRight ? Math.min(ex - 10, Math.max(ax + 14, ex - 22)) : Math.max(ex + 10, Math.min(ax - 14, ex + 22));
+        ctx.strokeStyle = rgba(brassL, DK ? 0.85 : 0.80);
+        ctx.lineWidth = 0.95;
         if (far) ctx.setLineDash([2, 3]);
-        ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ex, ey); ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(ax, ay);
+        ctx.lineTo(kx, ey);
+        ctx.lineTo(ex, ey);
+        ctx.stroke();
         ctx.setLineDash([]);
         ctx.beginPath();
         if (far) {
-          /* behind: a short tick across the rim, along the limb */
           var tx = -Math.sin(th) * 4, ty = Math.cos(th) * 4;
           ctx.moveTo(ax - tx, ay - ty); ctx.lineTo(ax + tx, ay + ty);
-          ctx.strokeStyle = C.i; ctx.lineWidth = 1.5; ctx.stroke();
+          ctx.strokeStyle = brassL; ctx.lineWidth = 1.4; ctx.stroke();
         } else {
-          ctx.arc(ax, ay, 2, 0, Math.PI * 2);
-          ctx.fillStyle = C.i; ctx.fill();
+          ctx.arc(ax, ay, 2.5, 0, Math.PI * 2);
+          ctx.fillStyle = brassL; ctx.fill();
         }
         b.el.style.transform = "translate(" + Math.round(best.x) + "px," + Math.round(best.y) + "px)";
         if (b.far !== far) { b.far = far; b.el.classList.toggle("far", far); b.el.setAttribute("data-far", far ? "1" : "0"); }
@@ -2350,42 +2587,69 @@
       clearTimeout(t0);
       t0 = setTimeout(function () { size(); paint(); }, 140);
     });
-    if (window.matchMedia && window.matchMedia("(pointer:fine)").matches) {
-      cv.addEventListener("pointerdown", function (e) {
-        dragT = true; movedT = 0; vy = vp = 0; lxT = e.clientX; lyT = e.clientY;
-        springOn = false; sVy = sVp = 0;
-        try { cv.setPointerCapture(e.pointerId); } catch (x) {}
-        host.style.cursor = "grabbing";
-        kick();
-      });
-      cv.addEventListener("pointermove", function (e) {
-        if (!dragT) {
-          /* pointing, not turning: match the pointer to a mark and draw
-             what its document records. One paint per change, no loop. */
-          if (!docs.length) return;
-          var rr = cv.getBoundingClientRect();
-          setHover(hit(e.clientX - rr.left, e.clientY - rr.top));
-          return;
-        }
-        if (hover >= 0) setHover(-1);
-        var dx = e.clientX - lxT, dy = e.clientY - lyT;
-        movedT += Math.abs(dx) + Math.abs(dy);
-        var rEff = Math.max(80, R);
-        var lat = Math.sqrt(Math.cos(pitch) * Math.cos(pitch) + 0.12);
-        yaw += dx / rEff * lat; offYaw += dx / rEff * lat;
-        pitch = Math.max(-PITCH_MAX, Math.min(PITCH_MAX, pitch + dy / rEff)); offPitch += dy / rEff;
-        vy = dx / rEff * lat * 12; vp = dy / rEff * 10;
-        lxT = e.clientX; lyT = e.clientY;
-        kick();
-      });
-      var endT = function (e) {
-        if (!dragT) return;
-        dragT = false; host.style.cursor = "grab";
-        try { cv.releasePointerCapture(e.pointerId); } catch (x) {}
-        kick();
-      };
-      cv.addEventListener("pointerup", endT);
-      cv.addEventListener("pointercancel", endT);
+    var expBtn = document.getElementById("sphere-expand-btn");
+    var closeBtn = document.getElementById("sphere-close-btn");
+    var expHead = document.getElementById("sphere-exp-head");
+    var expHint = document.getElementById("sphere-exp-hint");
+    function setExpanded(on) {
+      if (!wrap) return;
+      var next = !!on;
+      if (isExpanded() === next) return;
+      wrap.classList.toggle("sphere-expanded", next);
+      document.documentElement.classList.toggle("sphere-modal-open", next);
+      if (expHead) expHead.hidden = !next;
+      if (expHint) expHint.hidden = !next;
+      if (expBtn) {
+        expBtn.setAttribute("aria-expanded", String(next));
+        expBtn.textContent = next ? "Done" : "Inspect";
+      }
+      if (!next && hover >= 0) setHover(-1);
+      size();
+      setBeacons(curLens);
+      paint();
+      if (next && closeBtn) closeBtn.focus();
+      else if (!next && expBtn) expBtn.focus();
+    }
+    if (expBtn) expBtn.addEventListener("click", function () { setExpanded(!isExpanded()); });
+    if (closeBtn) closeBtn.addEventListener("click", function () { setExpanded(false); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && isExpanded()) setExpanded(false);
+    });
+    cv.addEventListener("pointerdown", function (e) {
+      if (!fine && !isExpanded()) return;
+      dragT = true; movedT = 0; vy = vp = 0; lxT = e.clientX; lyT = e.clientY;
+      springOn = false; sVy = sVp = 0;
+      try { cv.setPointerCapture(e.pointerId); } catch (x) {}
+      host.style.cursor = "grabbing";
+      kick();
+    });
+    cv.addEventListener("pointermove", function (e) {
+      if (!dragT) {
+        if (!fine || !docs.length) return;
+        var rr = cv.getBoundingClientRect();
+        setHover(hit(e.clientX - rr.left, e.clientY - rr.top));
+        return;
+      }
+      if (hover >= 0) setHover(-1);
+      var dx = e.clientX - lxT, dy = e.clientY - lyT;
+      movedT += Math.abs(dx) + Math.abs(dy);
+      var rEff = Math.max(80, R);
+      var lat = Math.sqrt(Math.cos(pitch) * Math.cos(pitch) + 0.12);
+      yaw += dx / rEff * lat; offYaw += dx / rEff * lat;
+      pitch = Math.max(-PITCH_MAX, Math.min(PITCH_MAX, pitch + dy / rEff)); offPitch += dy / rEff;
+      vy = dx / rEff * lat * 12; vp = dy / rEff * 10;
+      lxT = e.clientX; lyT = e.clientY;
+      kick();
+    });
+    var endT = function (e) {
+      if (!dragT) return;
+      dragT = false; host.style.cursor = "grab";
+      try { cv.releasePointerCapture(e.pointerId); } catch (x) {}
+      kick();
+    };
+    cv.addEventListener("pointerup", endT);
+    cv.addEventListener("pointercancel", endT);
+    if (fine) {
       /* leaving the canvas for the card keeps the card, so its link can be reached */
       cv.addEventListener("pointerleave", function (e) {
         if (dragT || locked) return;
@@ -2408,7 +2672,6 @@
        and not a panel sliding, and once it has settled
        no frame is requested until the next scroll. With reduced
        motion the camera holds and only the lighting follows the rows. */
-    var wrap = host.closest(".descent-globe");
     var hdrEl = document.querySelector("header.top"), lastPin = "";
     var rowsD = [];
     function refreshLensRows() {
@@ -2608,14 +2871,11 @@
     host.addEventListener("click", function (e) {
       if (movedT > 8) { movedT = 0; return; }
       if (!fine) {
-        /* touch: a tap on a mark locks its document and draws what it
-           records; a tap on the void clears the lock, or with nothing
-           locked opens the Atlas. Each tap paints once. */
         var rr = cv.getBoundingClientRect();
         var i = docs.length ? hit(e.clientX - rr.left, e.clientY - rr.top) : -1;
         if (i >= 0) { setHover(i, true); return; }
         if (hover >= 0) { setHover(-1); return; }
-        window.location.href = "atlas.html";
+        if (!isExpanded()) { setExpanded(true); return; }
         return;
       }
       /* a fine pointer: a mark opens its document; the void opens the Atlas */
@@ -2879,5 +3139,140 @@
       if (wout) wout.textContent = "";
     }
   });
+})();
+
+/* ---- Patch 5: Mobile Observatory Snap Deck & Live Docked Descent Pill ---- */
+(function () {
+  var lens = document.getElementById("lens");
+  var optsWrap = lens && lens.querySelector(".lens-opts");
+  if (lens && optsWrap) {
+    var rows = [].slice.call(optsWrap.querySelectorAll(".lens-opt-row"));
+    if (rows.length) {
+      var wrap = document.createElement("div");
+      wrap.className = "b-deck-wrap";
+      var deck = document.createElement("div");
+      deck.className = "b-deck";
+      deck.setAttribute("role", "group");
+      deck.setAttribute("aria-label", "Hiring role evidence cards");
+      var pills = document.createElement("div");
+      pills.className = "b-pills";
+      pills.setAttribute("role", "group");
+      pills.setAttribute("aria-label", "Jump to hiring role");
+
+      var cardsByRole = {};
+      var pillsByRole = {};
+      rows.forEach(function (row) {
+        var inp = row.querySelector('input[type="radio"]');
+        if (!inp) return;
+        var val = inp.value;
+        var code = (row.querySelector(".ls-code") || {}).textContent || "";
+        var role = (row.querySelector(".ls-role") || {}).textContent || val;
+        var fig = (row.querySelector(".ls-fig") || {}).textContent || "";
+        var note = (row.querySelector(".ls-note") || {}).textContent || "";
+
+        var card = document.createElement("button");
+        card.type = "button";
+        card.className = "b-card";
+        card.setAttribute("data-role", val);
+        card.setAttribute("aria-pressed", String(inp.checked));
+        card.innerHTML =
+          '<span class="b-card-top"><span class="b-code"></span><span class="b-role"></span></span>' +
+          '<b class="b-fig"></b>' +
+          '<span class="b-note"></span>';
+        card.querySelector(".b-code").textContent = code;
+        card.querySelector(".b-role").textContent = role;
+        card.querySelector(".b-fig").textContent = fig;
+        card.querySelector(".b-note").textContent = note;
+        card.addEventListener("click", function () {
+          inp.checked = true;
+          inp.dispatchEvent(new Event("change", { bubbles: true }));
+        });
+        deck.appendChild(card);
+        cardsByRole[val] = card;
+
+        var pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "b-pill";
+        pill.setAttribute("data-role", val);
+        pill.setAttribute("aria-pressed", String(inp.checked));
+        pill.textContent = role;
+        pill.addEventListener("click", function () {
+          inp.checked = true;
+          inp.dispatchEvent(new Event("change", { bubbles: true }));
+        });
+        pills.appendChild(pill);
+        pillsByRole[val] = pill;
+      });
+
+      wrap.appendChild(pills);
+      wrap.appendChild(deck);
+      optsWrap.insertBefore(wrap, optsWrap.firstChild);
+      lens.classList.add("has-deck");
+
+      function syncDeck(val) {
+        Object.keys(cardsByRole).forEach(function (k) {
+          var on = k === val;
+          cardsByRole[k].setAttribute("aria-pressed", String(on));
+          pillsByRole[k].setAttribute("aria-pressed", String(on));
+          if (on && window.innerWidth < 1024) {
+            try { cardsByRole[k].scrollIntoView({ behavior: "auto", inline: "center", block: "nearest" }); } catch (e) {}
+          }
+        });
+      }
+      syncDeck(document.documentElement.getAttribute("data-lens") || "all");
+      document.addEventListener("lenschange", function (e) { syncDeck(e.detail || "all"); });
+    }
+  }
+
+  /* Live Docked Descent Instrument Pill: appears only after hero sphere scrolls out of view */
+  var stageWrap = document.getElementById("sphere-stage-wrap");
+  var host = document.getElementById("atlasmini");
+  var expBtn = document.getElementById("sphere-expand-btn");
+  if (stageWrap && host && expBtn && "IntersectionObserver" in window) {
+    var pill = document.createElement("aside");
+    pill.className = "b-descent-pill";
+    pill.id = "b-descent-pill";
+    pill.setAttribute("aria-label", "Sphere descent status");
+    pill.hidden = true;
+    pill.innerHTML =
+      '<span class="b-dp-dot" aria-hidden="true"></span>' +
+      '<span class="b-dp-txt"><b class="b-dp-doc">Celestial sphere</b><span class="b-dp-pa"></span></span>' +
+      '<button type="button" class="b-dp-btn">Sphere</button>';
+    document.body.appendChild(pill);
+
+    var docEl = pill.querySelector(".b-dp-doc");
+    var paEl = pill.querySelector(".b-dp-pa");
+    var btn = pill.querySelector(".b-dp-btn");
+    btn.addEventListener("click", function () { expBtn.click(); });
+
+    function updatePill() {
+      var facing = host.getAttribute("data-facing");
+      var paDoc = host.getAttribute("data-pa-doc");
+      var pa = host.getAttribute("data-pa");
+      docEl.textContent = facing || paDoc || "Celestial sphere";
+      paEl.textContent = pa ? "PA " + Number(pa).toFixed(1) + "\u00b0" : "";
+    }
+    updatePill();
+    new MutationObserver(updatePill).observe(host, {
+      attributes: true,
+      attributeFilter: ["data-facing", "data-pa", "data-pa-doc"]
+    });
+
+    var heroOut = false;
+    function syncVis() {
+      var show = heroOut && window.innerWidth < 1024 && !document.documentElement.classList.contains("sphere-modal-open");
+      pill.hidden = !show;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      heroOut = entries[0] ? !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0 : false;
+      syncVis();
+    }, { threshold: 0.05 });
+    io.observe(stageWrap);
+    new MutationObserver(syncVis).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"]
+    });
+    window.addEventListener("resize", syncVis);
+  }
 })();
 

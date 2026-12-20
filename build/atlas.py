@@ -830,6 +830,22 @@ def facts(points, regions):
         F["excTopS"] = top
         F["excTopN"] = ec[top]
 
+    # Optimal central meridian for Equal Earth: minimizes shorter-longitude
+    # seam crossings between each mark and its listed document centroid.
+    lon_pairs = []
+    for p in points:
+        reg = by.get(p["s"])
+        if reg:
+            lon_pairs.append((
+                math.degrees(math.atan2(reg["p"][0], reg["p"][2])),
+                math.degrees(math.atan2(p["p"][0], p["p"][2])),
+            ))
+    def _seam_crossings(deg):
+        return sum(abs((a - deg + 180.0) % 360.0 - (b - deg + 180.0) % 360.0) > 180.0
+                   for a, b in lon_pairs)
+    eq_meridian = min(range(-180, 180), key=lambda d: (_seam_crossings(d), abs(d))) if lon_pairs else 0
+    F["eqMeridian"] = eq_meridian
+
     # The small blob the renderer needs to stage each label. Points are keyed
     # by their href, which is unique, so the script never has to recompute any
     # of this and the prose and the picture cannot disagree.
@@ -853,6 +869,7 @@ def facts(points, regions):
         "flagCap": round(F["flagCap"], 2),
         "flagOne": F["flagOne"]["u"],
         "homeC": F["homeC"],
+        "eqMeridian": eq_meridian,
         # the marks above the line that are not independent work: the label
         # counts them, so the picture has to be able to point at them
         "exc": F.get("excUrls", []),
@@ -1044,3 +1061,168 @@ def labels(F):
             ],
         },
     ]
+
+
+# --------------------------------------------------------- lazy excerpts --
+# Per-document JSON fragments under atlas-excerpts/<slug>.json, loaded strictly
+# on demand when a visitor opens dual-owner comparison (0 bytes on Home and 0
+# bytes on initial Atlas load). Pure stdlib, deterministic, idempotent.
+
+_PARA_RE = re.compile(r"<p\b[^>]*>(.*?)</p>", re.S | re.I)
+_NO_P_CONTAINERS = re.compile(r"<(svg|template|button|noscript)\b[^>]*>.*?</\1>", re.S | re.I)
+
+
+def _trim_excerpt(txt, limit=360):
+    txt = _dashless(re.sub(r"\s+", " ", txt).strip())
+    if len(txt) <= limit:
+        return txt
+    cut = txt[:limit]
+    m = re.search(r"[.!?](?=\s|$)", cut[int(limit * 0.55):])
+    if m:
+        return cut[:int(limit * 0.55) + m.end()].strip()
+    sp = cut.rfind(" ")
+    return (cut[:sp] if sp > 80 else cut).rstrip(" ,;:-") + "\u2026"
+
+
+def _write_if_changed(path, content):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    if os.path.exists(path):
+        try:
+            if open(path, encoding="utf-8").read() == content:
+                return False
+        except OSError:
+            pass
+    open(path, "w", encoding="utf-8").write(content)
+    return True
+
+
+def write_excerpts(out_dir, pieces, points):
+    """Write lazy-loaded per-document excerpt JSON fragments for documents
+    participating in shared marks (and any document with anchored headings)."""
+    ex_dir = os.path.join(out_dir, "atlas-excerpts")
+    wrote = 0
+    for p in pieces:
+        if p.get("k") in ONE_POINT_KINDS:
+            continue
+        path = os.path.join(out_dir, p["url"])
+        if not os.path.exists(path):
+            continue
+        raw = open(path, encoding="utf-8", errors="ignore").read()
+        body = _NO_P_CONTAINERS.sub(" ", _readable(raw))
+        found = [(int(m.group(1)), m.group(2), _text(m.group(3)), m.span())
+                 for m in _HEAD.finditer(body)]
+        excerpts = {}
+        for i, (lvl, attrs, txt, span) in enumerate(found):
+            mid = _ID.search(attrs)
+            if not mid or not mid.group(1):
+                continue
+            anchor = mid.group(1)
+            nxt = found[i + 1][3][0] if i + 1 < len(found) else len(body)
+            chunk = body[span[1]:nxt]
+            chosen = ""
+            for pm in _PARA_RE.finditer(chunk):
+                ptxt = _text(pm.group(1))
+                if len(ptxt.split()) >= 10:
+                    chosen = _trim_excerpt(ptxt)
+                    break
+            if not chosen:
+                fallback = _text(chunk)
+                if len(fallback.split()) >= 6:
+                    chosen = _trim_excerpt(fallback)
+            if chosen:
+                excerpts[anchor] = chosen
+        payload = json.dumps(
+            {"slug": p["slug"], "title": p["t"], "url": p["url"], "excerpts": excerpts},
+            ensure_ascii=False, separators=(",", ":"), sort_keys=True,
+        )
+        if _write_if_changed(os.path.join(ex_dir, f"{p['slug']}.json"), payload):
+            wrote += 1
+    return wrote
+
+
+RESONANCE_WORKS = [
+    ("the-delayed-test", "Learning"),
+    ("brittle-network", "Bronze Age"),
+    ("predictive-history", "Forecasts"),
+    ("the-trillion-dollar-vintage", "AI capital"),
+    ("five-shall-paragraphs", "Auditing"),
+    ("canadian-dcf-cca", "Tax base"),
+    ("whose-losses-count", "Ethics"),
+]
+RESONANCE_TERMS = ["evidence", "claim", "model", "risk", "cost", "test"]
+
+
+def write_resonance_7(out_dir, pieces):
+    """Write lazy-loaded paired-excerpt concordance for the 7 explicit Resonance
+    works (atlas-excerpts/resonance-7.json). Strictly on-demand, zero audio."""
+    by_slug = {p["slug"]: p for p in pieces}
+    works_out = []
+    for slug, label in RESONANCE_WORKS:
+        meta = by_slug.get(slug)
+        if not meta:
+            continue
+        path = os.path.join(out_dir, meta["url"])
+        if not os.path.exists(path):
+            continue
+        raw = open(path, encoding="utf-8", errors="ignore").read()
+        body = _NO_P_CONTAINERS.sub(" ", _readable(raw))
+        tokens = []
+        for hm in _HEAD.finditer(body):
+            mid = _ID.search(hm.group(2))
+            if mid and mid.group(1):
+                tokens.append((hm.start(), "h", mid.group(1)))
+        for pm in _PARA_RE.finditer(body):
+            ptxt = _dashless(_text(pm.group(1)))
+            if len(ptxt.split()) >= 10:
+                tokens.append((pm.start(), "p", ptxt))
+        tokens.sort(key=lambda x: x[0])
+        paras, cur_id, offset = [], "", 0
+        for _, kind, val in tokens:
+            if kind == "h":
+                cur_id = val
+            else:
+                paras.append((val, cur_id, offset))
+                offset += len(val) + 1
+        total_chars = max(1, offset - 1)
+        hits = {}
+        for term in RESONANCE_TERMS:
+            pat = re.compile(r"\b" + term + r"\b", re.I)
+            matches = []
+            for p_idx, (s, ident, off) in enumerate(paras, 1):
+                for m in pat.finditer(s):
+                    left = max(0, m.start() - 80)
+                    right = min(len(s), m.end() + 100)
+                    if left > 0 and " " in s[left:m.start()]:
+                        left = s.index(" ", left, m.start()) + 1
+                    if right < len(s):
+                        right = max(m.end(), s.rfind(" ", m.end(), right))
+                    before = ("" if left == 0 else "\u2026") + s[left:m.start()]
+                    after = s[m.end():right] + ("" if right == len(s) else "\u2026")
+                    matches.append([
+                        round((off + m.start()) / float(total_chars), 4),
+                        p_idx,
+                        ident,
+                        before,
+                        m.group(0),
+                        after,
+                    ])
+            hits[term] = matches
+        works_out.append({
+            "slug": slug,
+            "title": meta["t"],
+            "url": meta["url"],
+            "label": label,
+            "n": total_chars,
+            "hits": hits,
+        })
+    payload = json.dumps(
+        {
+            "note": "A word match establishes occurrence only.",
+            "terms": RESONANCE_TERMS,
+            "works": works_out,
+        },
+        ensure_ascii=False, separators=(",", ":"), sort_keys=True,
+    )
+    out_path = os.path.join(out_dir, "atlas-excerpts", "resonance-7.json")
+    return _write_if_changed(out_path, payload)
+
