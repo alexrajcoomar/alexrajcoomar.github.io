@@ -9730,7 +9730,7 @@
    "italic": false,
    "licence": "fonts/OFL-ibmplexmono.txt",
    "piece": "chrome",
-   "sha256": "a967b7c26c5cc3a4a2ad2772fcb1119bbd77987c7506839ef36b5ad67767420d",
+   "sha256": "ee4bc4a511f323029fd55ad461fdc1c497ce2b071cdd3fd0cca3e8d2d26e247d",
    "shown": "roman",
    "source": "ofl/ibmplexmono/IBMPlexMono-Regular.ttf",
    "source_bytes": 135580,
@@ -9923,7 +9923,7 @@
    "italic": false,
    "licence": "fonts/OFL-ibmplexmono.txt",
    "piece": "chrome",
-   "sha256": "13dde83514737800a2f5b10460d401cc54eb4c473492af1ec104679c1290b3ca",
+   "sha256": "cf6432d8b686e0d1729ebf8027efd3edb462ac78ea4400f5c51b8a58045ddcea",
    "shown": "roman",
    "source": "ofl/ibmplexmono/IBMPlexMono-Medium.ttf",
    "source_bytes": 136704,
@@ -9933,7 +9933,7 @@
    "weight": "500"
   },
   "fonts/ibmplexmono-chrome-600.woff2": {
-   "bytes": 7992,
+   "bytes": 7984,
    "codepoints": [
     32,
     33,
@@ -10116,7 +10116,7 @@
    "italic": false,
    "licence": "fonts/OFL-ibmplexmono.txt",
    "piece": "chrome",
-   "sha256": "3f31f6590ca0a527f5629cbb38e2b13e5e6bd645369b2692a8b0f319a1cc19d0",
+   "sha256": "b01efb386d50fa68e7aa36021960936bed731366972a2dbb752a7ed1b14bd575",
    "shown": "roman",
    "source": "ofl/ibmplexmono/IBMPlexMono-SemiBold.ttf",
    "source_bytes": 140216,
@@ -15069,7 +15069,7 @@
    ]
   },
   "fonts/sourceserif4-chrome-italic.woff2": {
-   "bytes": 3780,
+   "bytes": 3772,
    "codepoints": [
     32,
     97,
@@ -15085,7 +15085,7 @@
    "italic": true,
    "licence": "fonts/OFL-sourceserif4.txt",
    "piece": "chrome",
-   "sha256": "3aa8a2784f806904528e1cd8ab497dd3bf72048aea5fd62ade5dc2c7d74827d9",
+   "sha256": "600351a626bef78722e51a637d2f02fb8f70ee842be545a3a140ca7a4ffa53ed",
    "shown": "italic",
    "source": "ofl/sourceserif4/SourceSerif4-Italic[opsz,wght].ttf",
    "source_bytes": 855432,
@@ -15095,7 +15095,7 @@
    "weight": "400"
   },
   "fonts/sourceserif4-chrome.woff2": {
-   "bytes": 72832,
+   "bytes": 72804,
    "codepoints": [
     32,
     33,
@@ -15229,6 +15229,7 @@
     931,
     955,
     8195,
+    8202,
     8211,
     8212,
     8217,
@@ -15263,12 +15264,12 @@
    ],
    "family": "Source Serif 4",
    "family_dir": "sourceserif4",
-   "glyphs": 219,
+   "glyphs": 220,
    "internal_name": "Portfolio Text Serif",
    "italic": false,
    "licence": "fonts/OFL-sourceserif4.txt",
    "piece": "chrome",
-   "sha256": "2aa104956fbf25e774aa951fe4e305628eced3e3dcba9da27c279c30922573ca",
+   "sha256": "6babf56f09958874757a8825d60b8541179684728c07f6c6d3cd1133b965862f",
    "shown": "roman",
    "source": "ofl/sourceserif4/SourceSerif4[opsz,wght].ttf",
    "source_bytes": 1209508,
