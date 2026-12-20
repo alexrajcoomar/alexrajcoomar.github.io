@@ -1044,7 +1044,7 @@ def build(ctx):
 
     t = T.get("reperform", {})
     checked("The statement's origin piece counts are counted numbers that add to the printed total, the provenance dialog can re-perform that footing, and the corpus figure names the roles each document belongs to.",
-            ["66"],
+            ["67"],
             f"{t.get('counts', 0)} origin counts, {t.get('roles', 0)} corpus rows with roles, {t.get('dialog', 0)} Re-perform control; {t.get('wrong', 0)} disagreements",
             ["index.html"],
             note="The check reads the rendered statement, the provenance dialog and the corpus figure. It holds the counted addends and the role attributes, not the wording of the footing sentence.")
@@ -1062,6 +1062,23 @@ def build(ctx):
 
     # --- asserted: no check exists ---
     # (none this build: the two claims that stood here are checks 30 and 31)
+
+    # Unrelated controls must not share a check id. Several falsification
+    # fixtures for one control stay allowed: negatives.py keys those cases
+    # by the same id on purpose.
+    owners = {}
+    for row in rows:
+        claim = row.get("claim") or ""
+        for cid in row.get("checks") or []:
+            if not re.fullmatch(r"\d+[a-z0-9]*", str(cid)):
+                continue
+            prev = owners.get(cid)
+            if prev is None:
+                owners[cid] = claim
+            elif prev != claim:
+                msg = "check %s: unrelated controls share this id" % cid
+                if msg not in ctx["problems"]:
+                    ctx["problems"].append(msg)
 
     summary = {"rows": len(rows)}
     for st in ("held", "untested", "open", "asserted", "failed"):

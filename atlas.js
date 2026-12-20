@@ -241,7 +241,7 @@
   var unfold = 0, unfoldTo = 0, unfoldV = 0, unfoldOn = false;
   var lensWant = null, lensRole = "all";
   var vYaw = 0, vPitch = 0, dragging = false, lastX = 0, lastY = 0, moved = 0;
-  var pointers = {}, pinch0 = 0, zoom0 = 1;
+  var pointers = {}, pinch0 = 0, zoom0 = 1, downLabel = null, pendingCapture = null;
   var hover = null, filter = "", shown = pts.length;
   var mode = "tour", step = 0, focus = null, staged = null, turned = false;
   var tween = null, booted = false;
@@ -1664,6 +1664,7 @@
         el.textContent = p.ltxt;
         el.setAttribute("tabindex", "-1");
         el.setAttribute("aria-hidden", "true");
+        el.draggable = false;
         labelBox.appendChild(el);
         (function (n) {
           requestAnimationFrame(function () { n.classList.add("on"); });
@@ -1796,6 +1797,7 @@
         el.textContent = rr.cap || rr.title;
         el.setAttribute("tabindex", "-1");
         el.setAttribute("aria-hidden", "true");
+        el.draggable = false;
         labelBox.appendChild(el);
         (function (n) {
           requestAnimationFrame(function () { n.classList.add("on"); });
@@ -2100,6 +2102,7 @@
           ? gg.title.slice(0, 24).replace(/[ ,:;-]+$/, "") + "\u2026" : gg.title;
         el.setAttribute("tabindex", "-1");
         el.setAttribute("aria-hidden", "true");
+        el.draggable = false;
         labelBox.appendChild(el);
         F = { g: gg, el: el, w: 0 };
         far.push(F);
@@ -2226,21 +2229,46 @@
     var dx = a[0] - b[0], dy = a[1] - b[1];
     return Math.sqrt(dx * dx + dy * dy);
   }
-  cv.addEventListener("pointerdown", function (e) {
+  function stageControl(e) {
+    var t = e.target;
+    if (!t || !t.closest) return false;
+    if (t.closest(".alab, .arlab, canvas")) return false;
+    return !!t.closest("button, input, select, textarea, a");
+  }
+  /* Labels sit above the canvas, so a drag that starts on a name never
+     reached the old canvas handlers. The stage hears every pointer on the
+     sphere, including a name, a pinch, and a cancelled gesture. */
+  stage.addEventListener("pointerdown", function (e) {
+    if (stageControl(e)) return;
     var l = local(e);
     pointers[e.pointerId] = l;
     dragging = true; moved = 0; tween = null;
+    downLabel = e.target && e.target.closest ? e.target.closest(".alab, .arlab") : null;
     driftUntil = 0;
     lastX = l[0]; lastY = l[1];
     if (ptrCount() === 2) { pinch0 = pinchDist(); zoom0 = cam.zoom; }
-    try { cv.setPointerCapture(e.pointerId); } catch (x) {}
+    /* Capture after the gesture is a drag, so a tap on a name still reaches
+       the link. A pinch captures at once. */
+    pendingCapture = e.pointerId;
+    if (ptrCount() === 2) {
+      try { stage.setPointerCapture(e.pointerId); } catch (x) {}
+      pendingCapture = null;
+      Object.keys(pointers).forEach(function (id) {
+        try { stage.setPointerCapture(Number(id)); } catch (x) {}
+      });
+    }
     stage.classList.add("drag");
     kick();
   });
-  cv.addEventListener("pointermove", function (e) {
+  stage.addEventListener("pointermove", function (e) {
     var l = local(e);
     if (pointers[e.pointerId]) pointers[e.pointerId] = l;
+    if (dragging && pendingCapture != null && (moved > 6 || ptrCount() >= 2)) {
+      try { stage.setPointerCapture(pendingCapture); } catch (x) {}
+      pendingCapture = null;
+    }
     if (dragging && ptrCount() >= 2) {
+      if (e.cancelable) e.preventDefault();
       var d = pinchDist();
       if (pinch0 > 8) cam.zoom = clampZoom(zoom0 * d / pinch0);
       moved += 10;
@@ -2265,7 +2293,7 @@
       setHover(hit(l[0], l[1]));
       lightScreen(l[0], l[1]);
     }
-  });
+  }, { passive: false });
   function endDrag(e) {
     if (e && e.pointerId != null) delete pointers[e.pointerId];
     if (ptrCount() >= 1) {
@@ -2283,14 +2311,18 @@
     if (!dragging) return;
     dragging = false;
     pinch0 = 0;
+    pendingCapture = null;
     stage.classList.remove("drag");
-    try { if (e) cv.releasePointerCapture(e.pointerId); } catch (x) {}
+    try { if (e) stage.releasePointerCapture(e.pointerId); } catch (x) {}
     kick();
   }
-  cv.addEventListener("pointerup", function (e) {
+  stage.addEventListener("pointerup", function (e) {
     var wasDrag = moved > 6;
+    var fromLabel = downLabel;
+    if (ptrCount() <= 1) downLabel = null;
     endDrag(e);
     if (wasDrag) return;
+    if (fromLabel) return;
     var l = local(e), p = hit(l[0], l[1]);
     if (e.pointerType === "touch") { tapLight(l, p); return; }
     if (p) { window.location.href = p.href; return; }
@@ -2301,11 +2333,20 @@
       if (g) setFocus(g);
     }
   });
-  cv.addEventListener("pointercancel", endDrag);
+  stage.addEventListener("pointercancel", function (e) {
+    moved = Math.max(moved, 7);
+    endDrag(e);
+  });
+  labelBox.addEventListener("click", function (e) {
+    if (moved > 6) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
   /* Taking the pointer off the sphere takes its light away. A light set
      down by a tap or the keyboard stays where it was put; touch fires a
      leave after every tap, and that must not put it out. */
-  cv.addEventListener("pointerleave", function (e) {
+  stage.addEventListener("pointerleave", function (e) {
     if (dragging || e.pointerType === "touch") return;
     if (T.mode === "screen" || !T.on) { setHover(null); lightOut(); }
   });
@@ -2947,14 +2988,17 @@
             btn.setAttribute("aria-expanded", String(!open));
             btn.textContent = open ? "Show sections" : "Hide sections";
             ol.hidden = open;
+            sec.classList.toggle("is-open", !open);
           });
           sec.appendChild(btn);
         }
         btn.hidden = false;
         ol.hidden = btn.getAttribute("aria-expanded") !== "true";
+        sec.classList.toggle("is-open", !ol.hidden);
       } else {
         if (btn) btn.hidden = true;
         ol.hidden = false;
+        sec.classList.remove("is-open");
       }
     });
   }
@@ -3211,7 +3255,7 @@
     var note = document.getElementById("atlas-lens");
     if (note) {
       note.hidden = !lensWant;
-      if (lensWant) note.textContent = "Role: " + roleName(lensRole) + " \u00b7 " + nLit + " documents lit.";
+      if (lensWant) note.textContent = "Role: " + roleName(lensRole) + " \u00b7 " + nLit + " documents lit. Search covers " + pts.length.toLocaleString("en-CA") + " sections.";
     }
     document.documentElement.setAttribute("data-lens", lensRole);
     try {

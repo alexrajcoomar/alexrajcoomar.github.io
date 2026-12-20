@@ -2034,11 +2034,11 @@ body.atlas-indoc .atlas-key,body.atlas-indoc .replay{display:none}
 /* ---- the stage ---- */
 .atlas-stagewrap{position:relative}
 .atlas-stage{position:relative;width:100%;aspect-ratio:1/0.84;
-  max-height:min(72vh,42rem);touch-action:none}
+  max-height:min(72vh,42rem);touch-action:pan-y}
 /* The column used to run out well above the stage and leave a band of nothing
    between the two. The stage is the taller of the pair, so the side column is
    allowed to reach the same floor and the band closes. */
-.atlas-stage canvas{position:absolute;inset:0;display:block;cursor:grab}
+.atlas-stage canvas{position:absolute;inset:0;display:block;cursor:grab;touch-action:pan-y}
 .atlas-stage.drag canvas{cursor:grabbing}
 .atlas-stage.hot canvas{cursor:pointer}
 .atlas-labels{position:absolute;inset:0;pointer-events:none}
@@ -2190,9 +2190,21 @@ body.atlas-indoc .atlas-key,body.atlas-indoc .replay{display:none}
   .atlas-list{margin-top:1.4rem}
   .atlas-list.as-compact{gap:.15rem}
   .atlas-list.as-compact .areg-m{margin-bottom:.35rem}
-  .atlas-list.as-compact .areg{padding-bottom:.7rem;border-bottom:1px solid var(--rule)}
-  .atlas-list.as-compact .areg-h{border-bottom:0;padding-bottom:.15rem}
+  .atlas-list.as-compact .areg{display:grid;grid-template-columns:minmax(0,1fr) auto;
+    align-items:center;column-gap:.5rem;padding:.08rem 0;border-bottom:1px solid var(--rule)}
+  .atlas-list.as-compact .areg-h{border-bottom:0;padding:.08rem 0;margin:0}
   .atlas-list.as-compact .areg-fly{margin-left:0;flex-basis:100%}
+  /* Collapsed phone rows keep the document name and the disclosure on one
+     line. The metadata, citation lines and fly control return when the group
+     opens, and List view still shows the full index. */
+  .atlas-list.as-compact .areg:not(.is-open) .areg-m,
+  .atlas-list.as-compact .areg:not(.is-open) .areg-x,
+  .atlas-list.as-compact .areg:not(.is-open) .areg-fly{display:none}
+  .atlas-list.as-compact .areg-open{margin-top:0;min-height:2rem;padding:.2rem .55rem}
+  .atlas-list.as-compact .areg.is-open .areg-m,
+  .atlas-list.as-compact .areg.is-open .areg-x,
+  .atlas-list.as-compact .areg.is-open .areg-l,
+  .atlas-list.as-compact .areg.is-open .areg-fly{grid-column:1/-1}
 }
 @media (max-width:52rem){
   .areg-l{columns:1}
@@ -2258,21 +2270,23 @@ table.st tr.haslift th,table.st tr.haslift td{border-bottom:0;padding-bottom:.15
 table.st tr.liftrow td{padding-top:0;border-bottom:1px solid var(--rule)}
 .lift{display:block;font-weight:400;font-size:.85rem;color:var(--ink-2);line-height:1.35}
 .lift b{font-weight:640;color:var(--ink);font-variant-numeric:tabular-nums}
-table.st tr.sub th,table.st tr.sub td{border-top:1px solid var(--edge);border-bottom:0;font-weight:600;padding-top:.55rem;padding-bottom:.35rem;font-size:.92rem}
+table.st tr.sub th,table.st tr.sub td{border-top:1px solid var(--edge);border-bottom:0;font-weight:600;padding-top:.72rem;padding-bottom:.52rem;font-size:.92rem}
 table.st tr.sub + tr.sub th,table.st tr.sub + tr.sub td{border-top:0}
 table.st tr.sub th a,table.st tr.total th a{color:inherit;text-decoration:none}
 table.st tr.sub th a:hover,table.st tr.total th a:hover{color:var(--accent)}
 table.st tr.sub td,table.st tr.total td{font-variant-numeric:tabular-nums}
 table.st tr.total th,table.st tr.total td{border-top:1px solid var(--ink);border-bottom:3px double var(--ink);font-weight:700;font-size:.98rem;padding:.55rem 0}
 .sub2{font-weight:400}.sub2::before{content:": "}
-.nref{font-size:.68em;vertical-align:super;line-height:0;color:var(--accent);margin-left:.1rem;text-decoration:none}
-/* a note reference is a link the size of a superscript: the box a finger
-   gets is 24px each way, laid over the text without moving it. It is a plain
-   inline, not an inline-block: an atomic inline box carries a break
-   opportunity on both sides even with no space, and at 390px the reference
-   was breaking onto a line of its own under the subtotal label */
-a.nref{position:relative;display:inline;padding:.75rem .45rem;margin:0 -.35rem 0 -.2rem;line-height:0}
+.nref{font-size:.72em;vertical-align:super;line-height:1;color:var(--accent);margin-left:.12rem;text-decoration:none}
+/* a note reference is a link the size of a superscript. The tap box is at
+   least 24px, kept inside the row so neighbouring brackets do not collide
+   at 320px and 360px. It stays inline so the reference does not drop onto
+   a line of its own under the subtotal label. */
+a.nref{position:relative;display:inline-block;padding:.28rem .32rem;margin:0 0 0 .05rem;
+  line-height:1;min-width:1.5rem;min-height:1.5rem;text-align:center;vertical-align:baseline;
+  white-space:nowrap}
 .nref::before{content:"["}.nref::after{content:"]"}
+table.st tr.sub th data.m{white-space:nowrap}
 .sechead h2 .nref{font-size:.5em}
 .tb{display:none}
 @media (min-width:64rem){table.st thead th .nref{display:inline}}
@@ -4688,7 +4702,10 @@ html[data-lens]:not([data-lens="all"]) .hire{box-shadow:inset 0 -2px 0 var(--acc
   /* The role line sits under Open first and Skills, so both lists stay
      on the first phone screen. Desktop keeps the line above the columns. */
   .lens-panel .lens-line{order:1}
-  .lens-cols{grid-template-columns:minmax(0,1fr);gap:.55rem}
+  /* Keep the Taxwide proof on the first phone screen when a role is chosen.
+     Open first and Skills follow it. */
+  .lens-panel .rproof{order:-2}
+  .lens-cols{grid-template-columns:minmax(0,1fr);gap:.55rem;order:0}
   .lens-flag li{padding:.22rem 0 .22rem 1.75rem}
   .lens-flag span{margin-top:.08rem;font-size:.78rem;line-height:1.3}
   .lens-skills li{padding:.2rem 0}
@@ -4699,8 +4716,12 @@ html[data-lens]:not([data-lens="all"]) .hire{box-shadow:inset 0 -2px 0 var(--acc
   table.st thead th.n,table.st td.n{padding-left:.45rem}
 }
 @media screen and (max-width:23rem){
-  .descent > .stage .eyeb,.descent > .stage .display{order:1}
-  .statement .pane{margin-left:-.65rem}
+  /* Keep the headline in the same place as at 360px and 390px. The old
+     order:1 rule dropped it below the chooser on a 320px phone. */
+  .statement .pane{margin-left:0}
+  table.st tr.sub th{font-size:.8rem;white-space:normal}
+  table.st td.n{font-size:.78rem;padding-left:.28rem}
+  a.nref{min-width:1.5rem;padding:.22rem .22rem}
 }
 @media print{.lens{display:none}}
 
@@ -5177,9 +5198,9 @@ body:not(.atlas-free) .atlas-find,body:not(.atlas-free) .atlas-lens{display:none
   #q,.sortset select{min-height:44px}
   .fignums summary,.capdet summary,.tv summary{padding-block:.75rem}
   #keysbtn,.sechead .count .inlink,.priority-title a,.support-title-card a,.ctitle a,.rwhat h3 a,
-  .polar-a,.inlink,.ident .links a,.nref,.m[role=button]{padding-block:.8rem;margin-block:-.8rem}
+  .polar-a,.inlink,.ident .links a,.m[role=button]{padding-block:.8rem;margin-block:-.8rem}
   table th a,table td a{position:relative}
-  table th a::after,table td a::after{content:"";position:absolute;inset:-.8rem -.25rem}
+  table th a:not(.nref)::after,table td a:not(.nref)::after{content:"";position:absolute;inset:-.8rem -.25rem}
 }
 @media (hover:none){
   .sechead h2 .anchor{display:none}

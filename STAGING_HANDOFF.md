@@ -1,76 +1,71 @@
-# Staging handoff: Phase 7 integration
+# Staging handoff: Step 1A foundation
 
 Branch: `grok/staging`.
-Defect-fix commit: `67fd56b`.
-Production base: `origin/main` at `793bcf4` (audit round 3, after PR 104).
-History on this branch was kept. `origin/main` was merged twice: first `e99f853` in `df8c594`, then `793bcf4` in `22cb9ca`. No reset.
+Starting staging head: `59f35ed0b9a0ec9c6b4415c143a1d5f7d97e3ef9`.
+`origin/main` at the start of this pass: `a8121d5391cd0a3fabb9e0666ab7165daa3988a7`.
+No commits had landed on staging after `59f35ed`, or on main after `a8121d5`.
+This pass did not merge, reset, or rewrite history.
 
-This file replaces the Phase 1 to 6 handoff. The Long Room review in `STAGING_REVIEW.md` is historical. `.github/workflows/build.yml` excludes both staging notes from the publish rsync.
-
-## What this branch adds to origin/main
-
-- Home role panel: Open first and Skills sit above the recorded finding. On a 390 px phone the role line sits under those two lists.
-- Statement Re-perform: the provenance dialog sums the three origin addends, prints the arithmetic, ticks the addends and the printed total, and announces the result in `#prov-re`.
-- Atlas free view: Planisphere, zoom, a role radiogroup, and a recorded finding with Trace the claim.
-- Role carry: `lens` travels on the core pages. Yaw and pitch travel to `atlas.html` only, and otherwise stay in `sessionStorage`.
-- Check 66 holds the counted origin numbers, the Re-perform control, the polite live region, and `data-roles` on the corpus figure. Main's check 62 is kept.
+`.github/workflows/build.yml` still triggers only on `push` to `main` and on `workflow_dispatch`. A push to `grok/staging` cannot deploy. The publish rsync still excludes `STAGING_HANDOFF.md` and `STAGING_REVIEW.md`.
 
 Taxwide wording, exact: `Tax Associate (Co-op) at Taxwide Inc.: worked on 200+ client files.`
 
-## Phase 7 audit and this pass
+## What this pass fixed
 
-Claude Fable 5.2 (`bc-159c9438`) audited `grok/staging` at `3137bda` and listed 7 High defects and 12 Medium defects. This pass is Grok 4.7. Earlier staging phases used other models; those notes remain in git history.
+1. Re-perform is check 67. `origin/main` check 66 remains the hindsight cut-off in `build/claims.py` and `build/flagged_figures.py`. Staging no longer reuses 66. `build/claims.py` refuses two unrelated claims that share a numeric check id, and still allows several falsification fixtures for one control.
+2. `OFFLINE_SKIP` and `offline_files()` omit `STAGING_HANDOFF.md` and `STAGING_REVIEW.md`. The generated `offline-manifest.json` lists 205 files, all present in the workflow packaging tree. A full offline save of that packaged tree held 205 of 205 files, and Home and Atlas reloaded offline.
+3. At 320 px and 360 px the headline `I make arguments you can audit.` stays in the first viewport. The old `23rem` rule that sent `.display` to `order: 1` is gone. Footnote tap boxes are 24 px and no longer collide. Choosing Audit or Tax keeps the 200+ Taxwide proof fully on the first phone screen.
+4. Atlas phone free and role views no longer run to about 22,000 px. Collapsed rows keep the document name and Show sections. The full 1,834-section index stays in the HTML for no-script readers, and Show sections opens from the keyboard. A drag that starts on a label turns the sphere. Pinch and pointer cancel stay on the page. Ordinary scrolling still moves the page. The role note now says how many documents are lit and that search covers 1,834 sections.
 
-### High
+## Before and after, 390 px Atlas phone
 
-1. Merged latest `origin/main` by `git merge`, keeping main's `carryArrival` behaviour for piece links and staging's core-page carry. The two systems are one carry path. `carryArrival` does not run beside `carryAll`.
-2. In-page `#` links return before any rewrite, so Skip to content and statement notes stay on the page.
-3. Atlas view is an explicit `globe` / `plan` / `list` state. Planisphere survives reload, a 844 to 780 height resize, `?plan=1`, and List to Planisphere.
-4. Planisphere radius is `(1-a)*rhoCam + a*sqrt((1-z)/2)` along the camera-plane direction. The antipode lands on the rim. Marks scale with local map size. After unfold 0.45 the marks share one alpha. A region caption stands down when a leader already names that document.
-5. `.lens-cols` uses `order: -1`, so Open first and Skills sit above the fold at 1440 and 390.
-6. After a pinch, the remaining pointer rebases `lastX` / `lastY` and the release velocity is zero.
-7. Re-perform is check 66, registered in `build/claims.py` and falsified in `build/negatives.py`. The check reads rendered statement, dialog, and corpus markup.
+| View | Height before | Height after | Rows | Mean compact row |
+|---|---:|---:|---:|---:|
+| Free, after Skip | 21,830 | 11,464 | 79 | 179.8 px to 48.6 px |
+| Role, `?lens=audit` | 21,874 | 11,527 | 79 | 48.6 px |
+| Fresh tour | 2,868 | 2,868 | 79, list hidden | n/a |
 
-### Medium and polish
+Home 390 Obsidian neutral cold load moved from 186 ms to 151 ms. p95 frame interval stayed about 16.7 ms. Atlas 390 Obsidian tour stayed 2,868 px.
 
-- Re-perform prints the sum, ticks the total, shows a tickmark legend, and reserves space for the footing line.
-- PAVA clamps each label. Wheel zoom uses `Math.exp(-deltaY * k)`. The reticle names front or back. Quartile rings, dead survey arming, and `.areticle` are gone.
-- `?lens=` is accepted only with `Object.prototype.hasOwnProperty.call`. `?lens=constructor` falls back to Everything. Role and camera memory use `sessionStorage` only.
-- The 390 px role strip is one line: five role chips and Clear role. Header already carries Home and Atlas.
-- The duplicate Taxwide sentence under the 200+ card is gone. The card keeps the exact wording on its accessible name.
-- Recorded findings print the Sino-Forest M-score `−1.95` with Beneish flags at `−1.78` and `−2.22`. Unit type is 11 px. Selected has no empty grid cell.
-- Atlas roles are a radiogroup with arrow keys and one tab stop. `#atlas-lens` is `aria-live="polite"`. `P`, `+`, `-`, and `0` follow the single-key switch and are named on the keysheet.
-- `.cf-dim` uses a muted fill and the `ink-3` text token.
+## Instrument studies symbol map
+
+The studies were read from `10cbc2569d6d4489fbbb6531f6713c524790a997` in a temporary directory. Nothing from `experiments/instrument-studies/` belongs in the deploy tree. Step 2 should port behaviour into the generators below.
+
+Canonical staging sources:
+
+- `build/atlas.py`: `harvest()`, `place()`. 79 documents, 1,834 marks, 527,300 words, 54 shared headings.
+- `build/build_site.py`: `lens_block()`, `lens_beacons()`, `lens_finding()`, `atlas_teaser_bits()`, statement Re-perform, offline manifest.
+- `build/flagged_figures.py`: Sino-Forest figures, `CUTS = (-1.78, -2.22)`, filed inputs.
+- `site.js`: Home lens radios, statement order, `lens` carry, `sessionStorage`.
+- `atlas.js`: `setView()`, `setCompact()`, `applyLens()`, tour, globe, Planisphere, list, pointer turn.
+- `site.css`: tokens, phone breakpoints, Atlas compact rows, lens order.
+
+| Study | Prototype symbols | Staging landing | Step 2 note |
+|---|---|---|---|
+| Sphere | `dist/sphere.js`: `project()`, `contours()`, `draw()`, role `lit`, gold document centres, brass dial, optional ring | `atlas.js` projection and tour; Home teaser from `atlas_teaser_bits()`; `site.js` lens | Adapt contours only after a grid comparison. Keep the hiring path, role links, and 200+ proof. Drop the tilted ring if it reads as a citation. |
+| Meridian | `tools/meridian.py` harvest of shared owners; `dist/atlas/map.js` `project()`, Words/Marks, owner ledger. Opening case: 6,795 + 14,146 + 13,121 = 34,062 | `build/atlas.py` pooled mark weights; Atlas list `data-o` owners | Adopt the ownership breakdown before any new projection. Never add a pooled weight back into every owner. |
+| Passage | `tools/corpus.py` `CORPUS`/`HEADINGS`; `dist/passage/passage.js` `read()`, `record()`, `select()`, `view()` | `site.js` lens carry; Atlas `?lens=`; piece URLs and heading ids | Carry a stable document slug and fragment. Keep Back, reduced motion, and the article URL. |
+| Threshold | `tools/threshold.py` uses `flagged_figures.load()`, `indices()`, `CUTS`; `dist/proof/threshold.js` `compute()`, wrong-line trial | `build/flagged_figures.py`, `inputs-as-filed.csv`, `mscore-results.csv`, Home `lens_finding()` | Adopt the wrong-line challenge beside the recorded -1.95 finding. Full precision decides the flag. Leave the essay interior intact. |
+| Resonance | `tools/resonance.py` concordance; `dist/echo/` optional score | Library and search, not the Home first screen | Keep as an opt-in later view. Pitch is identity, not a claim about meaning. |
+
+Home compositions for Step 2 should compete on the same facts: programme, co-op window January to April 2027, Resume, role chooser, 200+ Taxwide proof, and the Sino-Forest finding. Sphere, Meridian, and Threshold are the instruments named for that step. Passage is the return path. Resonance stays off the first route.
+
+Check numbers: staging Re-perform is 67. Main 66 is the cut-off. Do not reuse 66 on staging.
 
 ## Verification on this pass
 
 - `python3 build/build_site.py` twice: second run `rewrote: nothing, pages already current`. Checks passed.
 - `python3 build/emdash.py`: `0 files; em dashes 0 before, 0 after`.
-- Playwright against staging `8765` and `origin/main` `8777`, 1440 and 390, Obsidian and Archival Light:
-  - Skip to content stayed on `#main`. Note 2 stayed on `#n2`.
-  - Staging `?plan=1` at 390: Planisphere pressed, stage width 350. Reload, 844 to 780 resize, and List to Planisphere kept that view. Main has no Planisphere.
-  - Staging antipode mark at camera z `-0.9987` sat 0.9 px from the rim position, radius 194.8 of 194.9.
-  - Home Audit: Open first and Skills headings at y 697 on 1440, and y 462 / 711 on 390. All four Audit skills were fully on the 390 screen.
-  - Staging zoom `3.000` and button zoom `2.660` both kept section labels (7 or more).
-  - `?lens=constructor` on Home, Selected, and Atlas: no `[native code]`, lens Everything, 0 errors.
-  - Re-perform: `279,616 + 225,579 + 22,105 = 527,300. Footed: the printed total agrees.` Total ticked. Main has no Re-perform.
-  - Hygiene on Home, Atlas, and Selected, both themes, 1440 / 390 / 360: 0 console errors, 0 off-origin requests, 0 overflow, 0 idle `requestAnimationFrame` frames after settle.
-
-Comparison captures, origin/main on the left and staging on the right:
-
-- `/opt/cursor/artifacts/compare_home_1440_dark.png`
-- `/opt/cursor/artifacts/compare_atlas_planisphere_1440_dark.png`
-- `/opt/cursor/artifacts/compare_atlas_planisphere_390_dark.png`
-- `/opt/cursor/artifacts/compare_home_atlas_1440_light.png`
+- Playwright: check 67, offline save and reload against the unpatched packaging excludes, 320/360/368/390 footnotes and headlines, Audit and Tax 200+ proof, Atlas heights, keyboard Show sections, label drag, pinch, cancel, scroll, and no-script 2,119 Atlas links.
+- `admin.html` and `googlec5e9495193e427b6.html` were not touched.
+- Article, coursework, calculator, and research interiors changed only where the build rewrote `site.css?v=` and `atlas.js?v=` cache keys.
 
 ## Known limitations
 
-- A fresh `atlas.html` on main opens the tour. Staging `?plan=1` opens Planisphere. A fresh staging Atlas with no query still opens the tour.
-- The controls register prints claims untested while `content/negatives.json` still records code `2062b7b15158` from `b1db54ca`. This pass rebuilt and browser-checked the site. It did not re-record the full falsification suite.
-- Browser measurements in `content/audit.json` were recorded on main at `e99f853`. Pages whose inputs moved print not yet measured.
-- On a 390 px role strip, Home sphere and Atlas are omitted because the header already has those links. Clear role stays on the strip.
-- Article, research, coursework, and instrument interiors were not rewritten, except `site.css?v=`, `site.js?v=`, and `atlas.js?v=` cache keys from the build.
-- `admin.html` and `googlec5e9495193e427b6.html` were not touched.
+- Fresh `atlas.html` still opens the tour. Free and role views show the compact index.
+- Phone free view still hides sphere labels; role view names three marks.
+- `content/negatives.json` and `content/audit.json` were not re-recorded on this pass.
+- The statement total row can still crowd `527,300` against the figure count on a narrow phone. That crowding was already present before this pass.
 
 ## Local preview
 
@@ -81,12 +76,4 @@ python3 build/emdash.py
 python3 -m http.server 8765
 ```
 
-Open:
-
-- http://127.0.0.1:8765/index.html
-- http://127.0.0.1:8765/index.html?lens=audit
-- http://127.0.0.1:8765/atlas.html?plan=1
-- http://127.0.0.1:8765/selected.html?lens=audit
-- http://127.0.0.1:8765/index.html?theme=light&lens=audit
-
-Check both faces, a phone width, Skip to content, Re-perform on a statement total, Planisphere reload, and `?lens=constructor`.
+Open Home, Home with `?lens=audit`, Atlas, and Atlas with `?lens=audit`. Check 320, 360, 390, and 1440, both faces, Skip to the index, and Re-perform on a statement total.

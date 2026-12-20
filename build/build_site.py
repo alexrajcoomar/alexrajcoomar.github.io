@@ -3678,7 +3678,8 @@ def page_about():
 OFFLINE_EXT  = (".html", ".css", ".js", ".woff2", ".webmanifest",
                 ".pdf", ".md", ".csv", ".py", ".png")
 OFFLINE_SKIP = {"og-card.png", "sw.js", "admin.html", "404.html",
-                "HANDOFF.md", "README.md"}
+                "HANDOFF.md", "README.md",
+                "STAGING_HANDOFF.md", "STAGING_REVIEW.md"}
 
 # The editor is hand-maintained and the build never writes it: not a
 # generated page, not a piece, not a file any pass rewrites. Every pass that
@@ -10463,15 +10464,16 @@ def check_site():
             if roles62 != expected62:
                 fail62(page62, "lens role data differs from declared roles and pieces")
 
-    # 66. The statement's origin counts are counted numbers a reader can
+    # 67. The statement's origin counts are counted numbers a reader can
     # re-perform, the provenance dialog carries the Re-perform control and a
     # polite live region, and the corpus figure names the roles each document
     # belongs to. The check reads the rendered tree, not a source substring.
-    look("66", "index.html")
+    # Id 66 is reserved for origin/main's hindsight cut-off control.
+    look("67", "index.html")
     t66 = T["reperform"] = {"counts": 0, "roles": 0, "dialog": 0, "wrong": 0}
     def fail66(message):
         t66["wrong"] += 1
-        problems.append(_p("66", message))
+        problems.append(_p("67", message))
     raw66 = open(os.path.join(OUT, "index.html"), encoding="utf-8").read() if os.path.exists(os.path.join(OUT, "index.html")) else ""
 
     class ReperformReader66(HTMLParser):
