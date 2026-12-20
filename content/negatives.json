@@ -2456,8 +2456,8 @@
   "meta": {
    "tool": "build/audit.js --falsify",
    "date": "2026-12-20",
-   "commit": "2ac08e4",
-   "code": "893d9ad96d50"
+   "commit": "53bfdf6",
+   "code": "ba3c84e01176"
   },
   "cases": [
    {
@@ -2555,9 +2555,9 @@
        "rows": 7,
        "aimed": 7,
        "faced": 7,
-       "framesSettle": 3486,
-       "framesAfter": 4980,
-       "framesAtTop": 1020
+       "framesSettle": 3612,
+       "framesAfter": 5160,
+       "framesAtTop": 1080
       }
      }
     }
@@ -2752,7 +2752,7 @@
       "overlap": 0,
       "outside": 0,
       "wider": 0,
-      "framesAfter": 2400
+      "framesAfter": 2401
      }
     }
    },
@@ -2765,7 +2765,7 @@
       "frames": 0,
       "lenses": {
        "audit": 60,
-       "tax": 61,
+       "tax": 60,
        "fpa": 60,
        "data": 60,
        "consulting": 60
@@ -2798,7 +2798,7 @@
      "inspect": {
       "layers": 2,
       "rest": 0,
-      "hover": 0.666578,
+      "hover": 0.666721,
       "focus": 1,
       "ms": 900,
       "moved": 0,
@@ -2949,7 +2949,7 @@
       "tokenInSession": false,
       "tokenInLocal": false,
       "rows": 0,
-      "pieces": 77,
+      "pieces": 78,
       "searched": 0,
       "searchExpected": 26,
       "editorOpened": false,
@@ -2958,7 +2958,7 @@
       "forgotten": true,
       "guardHeld": false,
       "files": 0,
-      "filesExpected": 150,
+      "filesExpected": 151,
       "siteFields": 0,
       "scrollWidth": 320,
       "overflow": false
@@ -2986,8 +2986,8 @@
       "cfgSaved": true,
       "tokenInSession": true,
       "tokenInLocal": false,
-      "rows": 77,
-      "pieces": 77,
+      "rows": 78,
+      "pieces": 78,
       "searched": 26,
       "searchExpected": 26,
       "editorOpened": true,
@@ -2995,8 +2995,8 @@
       "promptShown": true,
       "forgotten": true,
       "guardHeld": true,
-      "files": 150,
-      "filesExpected": 150,
+      "files": 151,
+      "filesExpected": 151,
       "siteFields": 13,
       "scrollWidth": 320,
       "overflow": false
@@ -3024,8 +3024,8 @@
       "cfgSaved": true,
       "tokenInSession": true,
       "tokenInLocal": true,
-      "rows": 77,
-      "pieces": 77,
+      "rows": 78,
+      "pieces": 78,
       "searched": 26,
       "searchExpected": 26,
       "editorOpened": true,
@@ -3033,8 +3033,8 @@
       "promptShown": true,
       "forgotten": true,
       "guardHeld": true,
-      "files": 150,
-      "filesExpected": 150,
+      "files": 151,
+      "filesExpected": 151,
       "siteFields": 13,
       "scrollWidth": 320,
       "overflow": false
@@ -3046,8 +3046,8 @@
     "page": "sw.js",
     "what": "the new worker neither carries the saved copy across nor syncs it, so a publish empties it",
     "rec": {
-     "before": 204,
-     "of": 204,
+     "before": 205,
+     "of": 205,
      "after": 0,
      "refreshed": false,
      "editor": {
@@ -3061,9 +3061,9 @@
     "page": "sw.js",
     "what": "the worker stores the editor like any other page, so a visit leaves it in the cache",
     "rec": {
-     "before": 204,
-     "of": 204,
-     "after": 204,
+     "before": 205,
+     "of": 205,
+     "after": 205,
      "refreshed": true,
      "editor": {
       "stored": true,
