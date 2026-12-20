@@ -2129,3 +2129,27 @@
   addEventListener("load", mark);
   addEventListener("resize", mark);
 })();
+
+/* The statement and sphere use bare hrefs as document keys, even on a
+   resize. Carry the role only while the browser follows or copies the
+   link. Native activation keeps the fragment, keyboard and new-tab paths. */
+(function () {
+  var home = document.getElementById("lens");
+  var brief = document.querySelector(".hirebrief:not([hidden])");
+  if (!home && !brief) return;
+
+  function carryArrival(event) {
+    var link = event.target.closest(".lens-panel a, .bcn-set a, #statement tr[data-piece] th a, .hb-first a, a[href='resume.html']");
+    if (!link || link.origin !== location.origin) return;
+    var role = home ? home.querySelector('input[name="lens"]:checked').value : brief.dataset.lens;
+    if (!role || role === "all") return;
+    var original = link.getAttribute("href");
+    var url = new URL(link.href);
+    url.searchParams.set("lens", role);
+    link.href = url.href;
+    setTimeout(function () { link.setAttribute("href", original); }, 0);
+  }
+  document.addEventListener("click", carryArrival);
+  document.addEventListener("auxclick", carryArrival);
+  document.addEventListener("contextmenu", carryArrival);
+})();

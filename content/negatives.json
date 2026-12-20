@@ -4,8 +4,8 @@
   "meta": {
    "tool": "build/negatives.py",
    "date": "2026-12-20",
-   "commit": "8560db9b",
-   "code": "882da80eb3ec",
+   "commit": "b1db54ca",
+   "code": "2062b7b15158",
    "code_files": [
     "build/build_site.py",
     "build/claims.py",
@@ -44,7 +44,7 @@
     ],
     "caught": true,
     "line": "check 60: t1-review-diagnostic.html: the published review differs from its sources. Run python3 build/t1_review.py",
-    "seconds": 75.6
+    "seconds": 79.2
    },
    {
     "id": "60-t1-visible-number-drift",
@@ -57,7 +57,7 @@
     ],
     "caught": true,
     "line": "check 60: t1-review-diagnostic.html: the published review differs from its sources. Run python3 build/t1_review.py",
-    "seconds": 75.5
+    "seconds": 79.7
    },
    {
     "id": "61-t1-unwanted-expected-flag",
@@ -69,7 +69,7 @@
     ],
     "caught": true,
     "line": "check 61: t1-review-diagnostic.html: Job change fired [1, 2, 6], expected [1, 2, 6, 10]",
-    "seconds": 75.9
+    "seconds": 79.3
    },
    {
     "id": "61-t1-missing-expected-flag",
@@ -81,7 +81,7 @@
     ],
     "caught": true,
     "line": "check 61: t1-review-diagnostic.html: Job change fired [1, 2, 6], expected [1, 2]",
-    "seconds": 74.7
+    "seconds": 83.3
    },
    {
     "id": "41-lineage-missing-ancestor",
@@ -94,7 +94,7 @@
     ],
     "caught": true,
     "line": "check 41: canadian-dcf-cca.html: a filed input has lost its provenance record",
-    "seconds": 74.9
+    "seconds": 83.6
    },
    {
     "id": "41-lineage-wrong-value",
@@ -107,7 +107,7 @@
     ],
     "caught": true,
     "line": "check 41: canadian-dcf-cca.html: drawn value or source path disagrees with the recorded difference",
-    "seconds": 74.5
+    "seconds": 84.2
    },
    {
     "id": "41-lineage-unrecorded-edge",
@@ -119,7 +119,7 @@
     ],
     "caught": true,
     "line": "check 41: canadian-dcf-cca.html: a lineage edge does not reach the ancestor and output it names",
-    "seconds": 73.4
+    "seconds": 83.1
    },
    {
     "id": "41-lineage-unmeasured-fill",
@@ -131,7 +131,7 @@
     ],
     "caught": true,
     "line": "check 41: canadian-dcf-cca.html: the lineage omits a required visible, measured mark style",
-    "seconds": 73
+    "seconds": 81.4
    },
    {
     "id": "40-dossier-invented-citation",
@@ -143,7 +143,7 @@
     ],
     "caught": true,
     "line": "check 40: afm241-cheat-sheet.html: afm241-cheat-sheet has an incorrect or duplicate dossier-cites",
-    "seconds": 73.8
+    "seconds": 81.4
    },
    {
     "id": "40-dossier-unmeasured-text",
@@ -155,7 +155,7 @@
     ],
     "caught": true,
     "line": "check 40: site.css: unsupported dossier declaration color:var(--rule)",
-    "seconds": 78.4
+    "seconds": 82.0
    },
    {
     "id": "40-dossier-duplicate-status",
@@ -167,7 +167,7 @@
     ],
     "caught": true,
     "line": "check 40: afm241-cheat-sheet.html: afm241-cheat-sheet exceeds the dossier's flat, recorded field budget",
-    "seconds": 74
+    "seconds": 81.1
    },
    {
     "id": "40-dossier-faded-ink",
@@ -179,7 +179,7 @@
     ],
     "caught": true,
     "line": "check 40: site.css: unsupported dossier declaration opacity:.25",
-    "seconds": 73.2
+    "seconds": 82.0
    },
    {
     "id": "40-dossier-uncopied-token",
@@ -191,7 +191,7 @@
     ],
     "caught": true,
     "line": "check 40: site.css: unsupported dossier declaration color:var(--ink)",
-    "seconds": 74.2
+    "seconds": 95.1
    },
    {
     "id": "40-dossier-counted-as-prose",
@@ -203,7 +203,7 @@
     ],
     "caught": true,
     "line": "check 40: afm291-ch1-theory-and-analytics.html: converted header metadata lacks the existing chrome-count exclusion",
-    "seconds": 73.8
+    "seconds": 93.4
    },
    {
     "id": "1-canonical-offsite",
@@ -216,7 +216,7 @@
     ],
     "caught": true,
     "line": "check 1: 404.html: canonical points off-site, https://elsewhere.invalid/404.html",
-    "seconds": 74.1
+    "seconds": 97.0
    },
    {
     "id": "2-other-host-named",
@@ -228,7 +228,7 @@
     ],
     "caught": true,
     "line": "check 2: 404.html: mentions someone-else.github.io, which is not this site",
-    "seconds": 74.8
+    "seconds": 89.8
    },
    {
     "id": "3-dead-link",
@@ -241,7 +241,7 @@
     ],
     "caught": true,
     "line": "check 3: positive-vs-normative.html: links to no-such-page.html, which does not exist",
-    "seconds": 74.4
+    "seconds": 90.9
    },
    {
     "id": "4-icon-missing",
@@ -253,7 +253,7 @@
     ],
     "caught": true,
     "line": "check 4: site.webmanifest: names icon site-192-gone.png, which does not exist",
-    "seconds": 74.1
+    "seconds": 90.5
    },
    {
     "id": "5-figure-scope-missing",
@@ -265,7 +265,7 @@
     ],
     "caught": true,
     "line": "check 5: index.html: shows figure fs-tv1, which has no colour scope in figures.css",
-    "seconds": 76.4
+    "seconds": 82.1
    },
    {
     "id": "6-second-h1",
@@ -278,7 +278,7 @@
     ],
     "caught": true,
     "line": "check 6: afm291-ch1-theory-and-analytics.html: 2 top-level headings in a document body; all but the first are hidden by the stylesheet",
-    "seconds": 75.8
+    "seconds": 82.1
    },
    {
     "id": "7-head-ended-early",
@@ -290,7 +290,7 @@
     ],
     "caught": true,
     "line": "check 7: 404.html: </div> inside <head> ends the head early; everything after it is parsed into the body",
-    "seconds": 75.5
+    "seconds": 82.3
    },
    {
     "id": "8-atlas-anchor-dead",
@@ -303,7 +303,7 @@
     ],
     "caught": true,
     "line": "check 8: atlas.html: 1 mark(s) point at anchors about.html does not carry, first is #author-gone",
-    "seconds": 79.8
+    "seconds": 80.3
    },
    {
     "id": "9-listed-file-missing",
@@ -317,7 +317,7 @@
     ],
     "caught": true,
     "line": "check 9: content/pieces.json: t1-review-diagnostic points at not-there.html, which does not exist",
-    "seconds": 78.5
+    "seconds": 79.0
    },
    {
     "id": "9-lens-evidence-not-its-piece",
@@ -330,7 +330,7 @@
     ],
     "caught": true,
     "line": "check 9: content/pieces.json: the tax lens names not-a-listed-piece as its evidence, which is not a listed piece the lens names",
-    "seconds": 79.5
+    "seconds": 80.2
    },
    {
     "id": "9-lens-evidence-anchor-missing",
@@ -343,7 +343,7 @@
     ],
     "caught": true,
     "line": "check 9: content/pieces.json: the tax lens opens its evidence at #no-such-passage, which would-you-sign.html does not carry",
-    "seconds": 79.1
+    "seconds": 78.8
    },
    {
     "id": "10-glyph-outside-subset",
@@ -355,7 +355,7 @@
     ],
     "caught": true,
     "line": "check 10: font subset: U+03A9 ('Ω') in 404.html renders in the fallback, not Inter; re-subset InterVariable-sub.woff2",
-    "seconds": 78.4
+    "seconds": 79.5
    },
    {
     "id": "11-chrome-colour-unknown",
@@ -367,7 +367,7 @@
     ],
     "caught": true,
     "line": "check 11: injected chrome: #123456 is not a colour site.css knows; the chrome palette in build_site.py has drifted from the stylesheet",
-    "seconds": 77.7
+    "seconds": 78.8
    },
    {
     "id": "11a-stray-mark",
@@ -381,7 +381,7 @@
     ],
     "caught": true,
     "line": "check 11a: atlas.html: 1913 marks and 1913 links read back, 1834 points placed",
-    "seconds": 76.3
+    "seconds": 88.5
    },
    {
     "id": "11a2-weight-inflated",
@@ -393,7 +393,7 @@
     ],
     "caught": true,
     "line": "check 11a2: atlas.html: mark weights add to 527,379, the corpus line says 527,300",
-    "seconds": 75.8
+    "seconds": 86.2
    },
    {
     "id": "12-corpus-line-off",
@@ -407,7 +407,7 @@
     ],
     "caught": true,
     "line": "check 12: origin totals: words add to 527300, the corpus line says 527301",
-    "seconds": 76.6
+    "seconds": 89.6
    },
    {
     "id": "13-typed-numeral",
@@ -419,7 +419,7 @@
     ],
     "caught": true,
     "line": "check 13: 404.html: prints 1,234, which the build did not compute and no piece states",
-    "seconds": 81.4
+    "seconds": 89.1
    },
    {
     "id": "14-false-superlative",
@@ -431,7 +431,7 @@
     ],
     "caught": true,
     "line": "check 14: content/pieces.json: heartbeat-budget calls itself the largest essay; the-trillion-dollar-vintage is, at 18,610 words",
-    "seconds": 82.3
+    "seconds": 90.3
    },
    {
     "id": "15-result-sentence-added",
@@ -443,7 +443,7 @@
     ],
     "caught": true,
     "line": "check 15: positive-vs-normative.html: numerals gained, not declared in the ledger: 12,344, 12,345",
-    "seconds": 81.1
+    "seconds": 87.5
    },
    {
     "id": "16-ledger-class-stale",
@@ -455,7 +455,7 @@
     ],
     "caught": true,
     "line": "check 16: content/ledger.json: flagged-in-hindsight is copy, the files say styling; run build/ledger.py",
-    "seconds": 77.4
+    "seconds": 89.1
    },
    {
     "id": "17-built-from-empty",
@@ -467,7 +467,7 @@
     ],
     "caught": true,
     "line": "check 17: content/pieces.json: flagged-in-hindsight has no built_from line",
-    "seconds": 77.1
+    "seconds": 89.1
    },
    {
     "id": "18-font-digest-wrong",
@@ -479,7 +479,7 @@
     ],
     "caught": true,
     "line": "check 18: fonts/manifest.json: fonts/bricolagegrotesque-afm291-journal-entries.woff2 does not match its recorded sha256; run the rename",
-    "seconds": 77.2
+    "seconds": 91.2
    },
    {
     "id": "19-heading-skips",
@@ -491,7 +491,7 @@
     ],
     "caught": true,
     "line": "check 19: 404.html: a heading skips from h2 to h4",
-    "seconds": 80
+    "seconds": 83.8
    },
    {
     "id": "20-skip-link-gone",
@@ -503,7 +503,7 @@
     ],
     "caught": true,
     "line": "check 20: 404.html: has no skip link to #main",
-    "seconds": 80.3
+    "seconds": 81.9
    },
    {
     "id": "21-figure-unnamed",
@@ -515,7 +515,7 @@
     ],
     "caught": true,
     "line": "check 21: index.html: a figure carries no accessible name",
-    "seconds": 82.6
+    "seconds": 80.9
    },
    {
     "id": "22-script-from-elsewhere",
@@ -527,7 +527,7 @@
     ],
     "caught": true,
     "line": "check 22: 404.html: loads https://cdn.elsewhere.invalid/x.js from another origin",
-    "seconds": 88.2
+    "seconds": 79.3
    },
    {
     "id": "23-dash-on-generated-page",
@@ -539,7 +539,7 @@
     ],
     "caught": true,
     "line": "check 23: 404.html: carries 1 em dash(es) in its prose",
-    "seconds": 85.4
+    "seconds": 78.9
    },
    {
     "id": "23-dash-in-piece-prose",
@@ -551,7 +551,7 @@
     ],
     "caught": true,
     "line": "check 23: positive-vs-normative.html: carries 1 em dash(es) in its prose",
-    "seconds": 87.5
+    "seconds": 79.2
    },
    {
     "id": "23-dash-entity-in-piece",
@@ -563,7 +563,7 @@
     ],
     "caught": true,
     "line": "check 23: positive-vs-normative.html: carries 1 em dash(es) in its prose",
-    "seconds": 77.1
+    "seconds": 78.5
    },
    {
     "id": "23-dash-in-script-text",
@@ -575,7 +575,7 @@
     ],
     "caught": true,
     "line": "check 23: positive-vs-normative.html: em dash in 1 script text segment(s)",
-    "seconds": 77.2
+    "seconds": 79.2
    },
    {
     "id": "24-idempotence-step-gone",
@@ -587,7 +587,7 @@
     ],
     "caught": true,
     "line": "check 24: .github/workflows/build.yml: the gate lacks, in order, idempotence",
-    "seconds": 75.8
+    "seconds": 79.9
    },
    {
     "id": "24-deploy-ungated",
@@ -599,7 +599,7 @@
     ],
     "caught": true,
     "line": "check 24: .github/workflows/build.yml: no deploy job needs the build job",
-    "seconds": 77.6
+    "seconds": 78.7
    },
    {
     "id": "25-american-spelling",
@@ -611,7 +611,7 @@
     ],
     "caught": true,
     "line": "check 25: 404.html: spells color the American way",
-    "seconds": 77
+    "seconds": 79.6
    },
    {
     "id": "26-number-without-record",
@@ -623,7 +623,7 @@
     ],
     "caught": true,
     "line": "check 26: 404.html: figures prints 234, which is no aggregate the build computes for that definition",
-    "seconds": 76.4
+    "seconds": 78.7
    },
    {
     "id": "27-channel-unnamed",
@@ -635,7 +635,7 @@
     ],
     "caught": true,
     "line": "check 27: index.html: site.js draws the channel 'halo', which the Atlas key does not name",
-    "seconds": 74.3
+    "seconds": 81.0
    },
    {
     "id": "28-placed-by-lattice",
@@ -647,7 +647,7 @@
     ],
     "caught": true,
     "line": "check 28: atlas.html: afm291 is course work and its disc crosses out of its zone",
-    "seconds": 74.3
+    "seconds": 81.0
    },
    {
     "id": "28-marks-off-the-spiral",
@@ -659,7 +659,7 @@
     ],
     "caught": true,
     "line": "check 28: atlas.html: a mark of five-shall-paragraphs lies 0.32 rad from its centre, outside its disc of 0.30",
-    "seconds": 74
+    "seconds": 81.5
    },
    {
     "id": "28-discs-left-overlapping",
@@ -672,7 +672,7 @@
     ],
     "caught": true,
     "line": "check 28: atlas.html: afm241-cheat-sheet is course work and its disc crosses out of its zone",
-    "seconds": 71.2
+    "seconds": 73.5
    },
    {
     "id": "28-discs-drawn-too-large",
@@ -684,7 +684,7 @@
     ],
     "caught": true,
     "line": "check 28: atlas.html: the discs of afm241-cheat-sheet and business-law-primer overlap",
-    "seconds": 76
+    "seconds": 77.2
    },
    {
     "id": "29-stale-drawn-as-held",
@@ -696,7 +696,7 @@
     ],
     "caught": true,
     "line": "check 29: controls.html: index.html under E shows '#', the record says '?'",
-    "seconds": 74.3
+    "seconds": 76.3
    },
    {
     "id": "30-colour-unnamed",
@@ -708,7 +708,7 @@
     ],
     "caught": true,
     "line": "check 30: index.html: fs-wlc draws with --outside, which carries no declared meaning",
-    "seconds": 77.9
+    "seconds": 80.5
    },
    {
     "id": "31-numbers-not-restated",
@@ -720,7 +720,7 @@
     ],
     "caught": true,
     "line": "check 31: index.html: a figure draws 0.24, 0.8, 190, 5.6, 7.5, which the page's text does not restate",
-    "seconds": 73.6
+    "seconds": 75.7
    },
    {
     "id": "32-author-unplaced",
@@ -734,7 +734,7 @@
     ],
     "caught": true,
     "line": "check 32: atlas.html: the author is not one entry of the register (0 regions, 0 marks)",
-    "seconds": 76.9
+    "seconds": 79.5
    },
    {
     "id": "32-author-card-inflated",
@@ -746,7 +746,7 @@
     ],
     "caught": true,
     "line": "check 32: atlas.html: the author's card reads '2B, Accounting and Financial Management, Analytics stream · co-op term January to April 2027 · 7 featured pieces: 55,925 words, 48 figures, 66 tables'; the build's own arithmetic says '2B, Acco",
-    "seconds": 75
+    "seconds": 81.5
    },
    {
     "id": "33-asset-missing",
@@ -759,7 +759,7 @@
     ],
     "caught": true,
     "line": "check 33: admin.html: reads --accent, which no stylesheet it loads defines",
-    "seconds": 74.9
+    "seconds": 81.9
    },
    {
     "id": "33-editor-overwritten",
@@ -771,7 +771,7 @@
     ],
     "caught": true,
     "line": "check 33: admin.html: carries no noindex",
-    "seconds": 75.1
+    "seconds": 80.5
    },
    {
     "id": "33-token-undefined",
@@ -783,7 +783,7 @@
     ],
     "caught": true,
     "line": "check 33: admin.html: reads --edge-2, which no stylesheet it loads defines",
-    "seconds": 77.6
+    "seconds": 79.1
    },
    {
     "id": "33-id-missing",
@@ -795,7 +795,7 @@
     ],
     "caught": true,
     "line": "check 33: admin.html: its script asks for #save-setup, which its markup does not carry",
-    "seconds": 76.9
+    "seconds": 78.2
    },
    {
     "id": "33-script-broken",
@@ -807,7 +807,7 @@
     ],
     "caught": true,
     "line": "check 33: admin.html: script block 2 does not parse: SyntaxError: Unexpected identifier 'is'",
-    "seconds": 77.5
+    "seconds": 78.0
    },
    {
     "id": "33-worker-stores-the-editor",
@@ -819,7 +819,7 @@
     ],
     "caught": true,
     "line": "check 33: sw.js: the worker the build writes does not name admin.html among the files it never stores",
-    "seconds": 78
+    "seconds": 85.5
    },
    {
     "id": "33-truncated",
@@ -831,7 +831,7 @@
     ],
     "caught": true,
     "line": "check 33: admin.html: is not a whole document; it must open with the doctype and close with </html>",
-    "seconds": 78.5
+    "seconds": 87.5
    },
    {
     "id": "34-mark-element-invented",
@@ -843,7 +843,7 @@
     ],
     "caught": true,
     "line": "check 34: 404.html: the brand mark drawn is not the geometry content/marks holds",
-    "seconds": 76.1
+    "seconds": 85.7
    },
    {
     "id": "34-mark-stroke-unscaled",
@@ -855,7 +855,7 @@
     ],
     "caught": true,
     "line": "check 34: the favicon mark's thinnest stroke draws 0.375 device pixels at 16px, under the one pixel an edge needs there",
-    "seconds": 74.9
+    "seconds": 87.9
    },
    {
     "id": "34-mark-source-missing",
@@ -867,7 +867,7 @@
     ],
     "caught": true,
     "line": "check 34: content/marks/02_forensic_audit_delta.svg: missing, so the controls mark cannot be drawn",
-    "seconds": 74.6
+    "seconds": 87.2
    },
    {
     "id": "34-inspection-unscaled",
@@ -879,7 +879,7 @@
     ],
     "caught": true,
     "line": "check 34: the brand inspected mark's thinnest stroke draws 0.619 device pixels at 24px, under the one pixel an edge needs there",
-    "seconds": 74.6
+    "seconds": 87.1
    },
    {
     "id": "35-glyph-element-invented",
@@ -891,7 +891,7 @@
     ],
     "caught": true,
     "line": "check 35: colophon.html: the gl-evidence drawn is not the geometry content/marks holds",
-    "seconds": 75
+    "seconds": 85.4
    },
    {
     "id": "35-glyph-drawn-too-small",
@@ -903,7 +903,7 @@
     ],
     "caught": true,
     "line": "check 35: the evidence glyph draws 0.938 device pixels at 18px, under the one pixel an edge needs",
-    "seconds": 75.1
+    "seconds": 85.6
    },
    {
     "id": "35-glyph-source-missing",
@@ -915,7 +915,7 @@
     ],
     "caught": true,
     "line": "check 35: content/marks/glyphs/04_tested.svg: missing, so the tested glyph cannot be drawn",
-    "seconds": 77.1
+    "seconds": 86.2
    },
    {
     "id": "35-seal-keeps-the-ring-it-cannot-hold",
@@ -927,7 +927,7 @@
     ],
     "caught": true,
     "line": "check 35: the seal drops 0 element(s) at stroke 0.0; the rule drops exactly the one its finest stroke cannot hold",
-    "seconds": 76.9
+    "seconds": 82.1
    },
    {
     "id": "35-figure-of-another-document",
@@ -939,7 +939,7 @@
     ],
     "caught": true,
     "line": "check 35: library.html: the figure on afm241-cheat-sheet is not the geometry its 644 words, 2 figures, 0 tables and 0 recorded links produce",
-    "seconds": 76.6
+    "seconds": 83.1
    },
    {
     "id": "35-figure-resized-by-the-stylesheet",
@@ -951,7 +951,7 @@
     ],
     "caught": true,
     "line": "check 35: site.css: a rule on the instruments sets width to 40px; each one is drawn at the size its stroke rule was computed for and is never resized",
-    "seconds": 76.5
+    "seconds": 83.1
    },
    {
     "id": "35-figure-resized-through-its-frame",
@@ -963,7 +963,7 @@
     ],
     "caught": true,
     "line": "check 35: site.css: a rule on the instruments sets height to 3rem; each one is drawn at the size its stroke rule was computed for and is never resized",
-    "seconds": 77.7
+    "seconds": 81.0
    },
    {
     "id": "36-ink-under-the-floor",
@@ -976,7 +976,7 @@
     ],
     "caught": true,
     "line": "check 36: site.css: ink-3 on panel in Obsidian (system) is 4.19:1, under the 4.5:1 a reader needs to read it",
-    "seconds": 77.8
+    "seconds": 79.9
    },
    {
     "id": "36-light-strong-enough-to-matter",
@@ -988,7 +988,7 @@
     ],
     "caught": true,
     "line": "check 36: site.css: accent on paper under --lamp-cool in Obsidian (system) is 2.99:1, under the 4.5:1 a reader needs to read it",
-    "seconds": 78.2
+    "seconds": 79.5
    },
    {
     "id": "36-lamp-syntax-outside-the-parser",
@@ -1000,7 +1000,7 @@
     ],
     "caught": true,
     "line": "check 36: site.css: --lamp-warm at line 85: unsupported lamp syntax; use only numeric rgba(...) percentage stops",
-    "seconds": 86.2
+    "seconds": 80.9
    },
    {
     "id": "36-lamp-name-outside-the-inventory",
@@ -1012,7 +1012,7 @@
     ],
     "caught": true,
     "line": "check 36: site.css: --lamp-warm must be the whole background of its existing measured box",
-    "seconds": 82
+    "seconds": 80.7
    },
    {
     "id": "36-lamp-override-outside-the-palette",
@@ -1024,7 +1024,7 @@
     ],
     "caught": true,
     "line": "check 36: site.css: --lamp-warm at line 2362 has an unsupported name or declaration scope",
-    "seconds": 81.5
+    "seconds": 81.6
    },
    {
     "id": "36-lamp-gradient-with-an-extra-layer",
@@ -1036,7 +1036,7 @@
     ],
     "caught": true,
     "line": "check 36: site.css: --lamp-warm at line 85: unsupported lamp syntax; use only numeric rgba(...) percentage stops",
-    "seconds": 79
+    "seconds": 88.1
    },
    {
     "id": "36-lamp-rendered-twice",
@@ -1048,7 +1048,7 @@
     ],
     "caught": true,
     "line": "check 36: site.css: --lamp-warm must be the whole background of its existing measured box",
-    "seconds": 77
+    "seconds": 86.6
    },
    {
     "id": "36-dark-palettes-disagree",
@@ -1060,7 +1060,7 @@
     ],
     "caught": true,
     "line": "check 36: site.css: the two dark palettes disagree on panel-2, #2a2b33 where the browser asks for dark and #1c1d22 where the button sets it",
-    "seconds": 76.6
+    "seconds": 88.1
    },
    {
     "id": "37-header-without-scope",
@@ -1072,7 +1072,7 @@
     ],
     "caught": true,
     "line": "check 37: index.html: a table header carries no scope, so nothing says which cells it heads",
-    "seconds": 82.3
+    "seconds": 87.7
    },
    {
     "id": "38-anchor-that-is-not-there",
@@ -1084,7 +1084,7 @@
     ],
     "caught": true,
     "line": "check 38: content/cases.json: predictive-history names #the-finding-nobody-wrote for finding, and predictive-history.html carries no heading with that id",
-    "seconds": 81
+    "seconds": 85.9
    },
    {
     "id": "38-heading-quoted-loosely",
@@ -1096,7 +1096,7 @@
     ],
     "caught": true,
     "line": "check 38: selected.html: prints '01 A hypothesis' at #s-01-the-hypothesis of canadian-dcf-cca.html, and the invariance record holds no such heading there",
-    "seconds": 80.7
+    "seconds": 85.2
    },
    {
     "id": "38-document-that-is-not-linked",
@@ -1108,7 +1108,7 @@
     ],
     "caught": true,
     "line": "check 38: content/cases.json: crucible-cockpit names not-significant for finding, and the corpus records no link between them",
-    "seconds": 85.2
+    "seconds": 80.5
    },
    {
     "id": "38-case-for-a-piece-nothing-features",
@@ -1120,7 +1120,7 @@
     ],
     "caught": true,
     "line": "check 38: content/cases.json: not-significant carries a case but is not recorded as featured, so nothing on the site shows it",
-    "seconds": 85.1
+    "seconds": 80.7
    },
    {
     "id": "38-coverage-counted-generously",
@@ -1132,7 +1132,7 @@
     ],
     "caught": true,
     "line": "check 38: selected.html: the page counts 0 gap and the files hold 8",
-    "seconds": 88.6
+    "seconds": 80.0
    },
    {
     "id": "38-review-leads-with-an-unfeatured-piece",
@@ -1144,7 +1144,7 @@
     ],
     "caught": true,
     "line": "check 38: content/review.json: brittle-network is featured and the review map does not place it, so the page would lose it",
-    "seconds": 81.1
+    "seconds": 91.6
    },
    {
     "id": "38-review-places-a-piece-twice",
@@ -1156,7 +1156,7 @@
     ],
     "caught": true,
     "line": "check 38: content/review.json: brittle-network is named under primary and under supporting; a piece leads or it supports, not both",
-    "seconds": 82.6
+    "seconds": 91.5
    },
    {
     "id": "38-review-card-prints-another-piece-s-count",
@@ -1168,7 +1168,7 @@
     ],
     "caught": true,
     "line": "check 38: selected.html: the brittle-network card does not print the words the files hold for it, which is 9,237",
-    "seconds": 82.3
+    "seconds": 87.3
    },
    {
     "id": "38-review-routes-to-a-section-that-is-not-there",
@@ -1180,7 +1180,7 @@
     ],
     "caught": true,
     "line": "check 38: content/review.json: brittle-network routes to #the-section-nobody-wrote, and brittle-network.html carries no heading with that id",
-    "seconds": 88.3
+    "seconds": 96.4
    },
    {
     "id": "38-review-route-dropped-from-the-page",
@@ -1192,7 +1192,7 @@
     ],
     "caught": true,
     "line": "check 38: selected.html: the brittle-network card does not open at #systems-modelling-and-network-vulnerability-test, which the review map routes it to",
-    "seconds": 89
+    "seconds": 93.0
    },
    {
     "id": "38-resume-proof-figure-its-own-entry-does-not-carry",
@@ -1206,7 +1206,7 @@
     ],
     "caught": true,
     "line": "check 38: content/resume.json: the proof on Taxwide Inc. prints 900+, which that entry's own lines do not carry",
-    "seconds": 87.2
+    "seconds": 96.7
    },
    {
     "id": "13-lens-proof-value",
@@ -1218,7 +1218,7 @@
     ],
     "caught": true,
     "line": "check 13: index.html: fpa.practice[0] quotes ['$576M'] absent from Pet Valu Strategic Growth Case in content/resume.json",
-    "seconds": 88
+    "seconds": 97.1
    },
    {
     "id": "13-lens-proof-team",
@@ -1230,7 +1230,7 @@
     ],
     "caught": true,
     "line": "check 13: index.html: fpa.practice[0] omits the project credit from content/resume.json",
-    "seconds": 83.8
+    "seconds": 97.3
    },
    {
     "id": "13-lens-kicker-number",
@@ -1242,7 +1242,7 @@
     ],
     "caught": true,
     "line": "check 13: content/pieces.json: audit.kicker quotes 7,777, which neither content/resume.json nor that lens's pieces state",
-    "seconds": 84.3
+    "seconds": 100.0
    },
    {
     "id": "13-demo-figure-held-by-a-coincidence",
@@ -1254,7 +1254,7 @@
     ],
     "caught": true,
     "line": "check 13: content/pieces.json: canadian-dcf-cca.demo quotes 5.5, which canadian-dcf-cca.html states only away from it: no 5.5 per cent in the piece sits beside a word the field uses",
-    "seconds": 84.6
+    "seconds": 93.1
    },
    {
     "id": "13-callout-quotes-a-number-the-piece-does-not-state",
@@ -1266,7 +1266,7 @@
     ],
     "caught": true,
     "line": "check 13: content/review.json: the callout of brittle-network quotes 150, which brittle-network.html does not state",
-    "seconds": 84.2
+    "seconds": 91.8
    },
    {
     "id": "32-now-block-countdown",
@@ -1278,7 +1278,7 @@
     ],
     "caught": true,
     "line": "check 32: about.html: the Now block must give the recorded co-op term alone",
-    "seconds": 82.7
+    "seconds": 92.1
    },
    {
     "id": "39-capability-evidenced-by-nothing",
@@ -1286,11 +1286,12 @@
     "what": "a capability the page claims is left with no work behind it",
     "exit": 1,
     "fired": [
-     "39"
+     "39",
+     "62"
     ],
     "caught": true,
     "line": "check 39: content/capabilities.json: canadian names no piece at all",
-    "seconds": 76.6
+    "seconds": 87.0
    },
    {
     "id": "39-capability-names-an-unlisted-piece",
@@ -1302,7 +1303,7 @@
     ],
     "caught": true,
     "line": "check 39: content/capabilities.json: reporting names a-piece-nobody-wrote, which is not a listed piece",
-    "seconds": 76.3
+    "seconds": 86.3
    },
    {
     "id": "39-capability-total-that-is-not-the-sum",
@@ -1314,7 +1315,7 @@
     ],
     "caught": true,
     "line": "check 39: about.html: building prints 23928 words and its own pieces measure 22928",
-    "seconds": 76.2
+    "seconds": 88.1
    },
    {
     "id": "43-return-bar-without-resume",
@@ -1326,7 +1327,7 @@
     ],
     "caught": true,
     "line": "check 43: afm241-cheat-sheet.html: no link to resume.html",
-    "seconds": 74.8
+    "seconds": 93.9
    },
    {
     "id": "42-thumb-head-without-a-tab",
@@ -1338,7 +1339,7 @@
     ],
     "caught": true,
     "line": "check 42: about.html: the section head 'Why the site exists' has no tab",
-    "seconds": 74.4
+    "seconds": 97.0
    },
    {
     "id": "42-thumb-tab-in-another-head-s-words",
@@ -1350,7 +1351,7 @@
     ],
     "caught": true,
     "line": "check 42: about.html: tab 1 says 'What this portfolio demonstrates', and the head it lands on says 'The short version'",
-    "seconds": 74.7
+    "seconds": 92.9
    },
    {
     "id": "42-thumb-tab-lands-nowhere",
@@ -1362,7 +1363,7 @@
     ],
     "caught": true,
     "line": "check 42: about.html: tab 1 lands on #sec-the-short-version, and the head it stands for is #sec-the-short-version-h",
-    "seconds": 76.9
+    "seconds": 87.7
    },
    {
     "id": "42-thumb-index-on-a-short-page",
@@ -1374,7 +1375,7 @@
     ],
     "caught": true,
     "line": "check 42: coursework.html: carries a thumb index over 2 section heads; an index needs 3",
-    "seconds": 78.2
+    "seconds": 88.3
    },
    {
     "id": "42-thumb-index-on-an-instrument",
@@ -1386,7 +1387,7 @@
     ],
     "caught": true,
     "line": "check 42: controls.html: carries a thumb index, and its page is one of the two finished instruments that carry none",
-    "seconds": 76.6
+    "seconds": 86.1
    },
    {
     "id": "44-hire-brief-loses-a-lens",
@@ -1410,7 +1411,7 @@
     ],
     "caught": true,
     "line": "check 44: selected.html: with scripts off the page shows the all, audit, tax, fpa, data, consulting brief, not Everything alone",
-    "seconds": 80.2
+    "seconds": 81.6
    },
    {
     "id": "44-hire-brief-proof-not-the-resume-s",
@@ -1422,7 +1423,7 @@
     ],
     "caught": true,
     "line": "check 44: selected.html: the all brief does not carry the resume's proof callout as content/resume.json declares it",
-    "seconds": 81
+    "seconds": 81.3
    },
    {
     "id": "44-hire-brief-writes-to-another-address",
@@ -1434,7 +1435,7 @@
     ],
     "caught": true,
     "line": "check 44: selected.html: the all brief writes to leesharamrajcoomar+brief@gmail.com, and resume.html shows leesharamrajcoomar@gmail.com",
-    "seconds": 81.9
+    "seconds": 80.2
    },
    {
     "id": "44-matrix-key-names-the-wrong-column",
@@ -1446,7 +1447,7 @@
     ],
     "caught": true,
     "line": "check 44: selected.html: the key under the matrix names 7 columns, and the matrix heads 7; a number or a name disagrees",
-    "seconds": 83.9
+    "seconds": 80.6
    },
    {
     "id": "44-review-order-names-an-unplaced-piece",
@@ -1458,7 +1459,7 @@
     ],
     "caught": true,
     "line": "check 44: content/pieces.json: the audit lens orders a-piece-the-map-does-not-place, which the review map does not place",
-    "seconds": 81.1
+    "seconds": 79.5
    },
    {
     "id": "54-resume-countdown",
@@ -1470,7 +1471,7 @@
     ],
     "caught": true,
     "line": "check 54: resume.html: the resume carries a countdown",
-    "seconds": 79.9
+    "seconds": 77.7
    },
    {
     "id": "54-resume-pdf-missing",
@@ -1483,7 +1484,7 @@
     ],
     "caught": true,
     "line": "check 54: resume.html: missing Alex-Rajcoomar-Resume.pdf",
-    "seconds": 77.7
+    "seconds": 76.1
    },
    {
     "id": "54-resume-pdf-stale",
@@ -1495,7 +1496,7 @@
     ],
     "caught": true,
     "line": "check 54: resume.html: stale resume PDF inputs",
-    "seconds": 78.5
+    "seconds": 77.1
    },
    {
     "id": "54-resume-page-loses-dates",
@@ -1507,7 +1508,7 @@
     ],
     "caught": true,
     "line": "check 54: resume.html: page omits January to April 2026",
-    "seconds": 77.6
+    "seconds": 79.7
    },
    {
     "id": "45-site-moved-without-redraw",
@@ -1520,7 +1521,7 @@
     ],
     "caught": true,
     "line": "check 45: cards/afm241-cheat-sheet.png: drawn for alexrajcoomar.net, and the site is at moved.example; node build/cards.js redraws it",
-    "seconds": 77.6
+    "seconds": 79.4
    },
    {
     "id": "45-face-replaced-without-redraw",
@@ -1534,7 +1535,7 @@
     ],
     "caught": true,
     "line": "check 45: cards/afm241-cheat-sheet.png: set in a face whose digest is 9733a4c6d5a6, not the shipped InterVariable-sub.woff2's 3ad7f4f3f72f; node build/cards.js redraws it",
-    "seconds": 76.7
+    "seconds": 79.2
    },
    {
     "id": "46-desk-typed-figure",
@@ -1548,7 +1549,7 @@
     ],
     "caught": true,
     "line": "check 46: dollarama-desk.html: prints numerals a fresh render of the record does not (44.80); run build/desk.py",
-    "seconds": 81.3
+    "seconds": 90.0
    },
    {
     "id": "46-desk-engine-drift",
@@ -1560,7 +1561,7 @@
     ],
     "caught": true,
     "line": "check 46: dollarama-desk.html: the engine disagrees with the build on 1 of 507 figures, first parity.split.share_x2: engine 2901, build 2900",
-    "seconds": 79.6
+    "seconds": 90.4
    },
    {
     "id": "46-desk-stale-record",
@@ -1572,7 +1573,7 @@
     ],
     "caught": true,
     "line": "check 46: dollarama-desk.html: the embedded model is not the one content/valuation-output.json records; run build/desk.py",
-    "seconds": 78.6
+    "seconds": 90.8
    },
    {
     "id": "46-desk-bridge-unrecorded",
@@ -1585,7 +1586,7 @@
     ],
     "caught": true,
     "line": "check 46: dollarama-desk.html: derives the growth share on average, in half-cents as 2900 cents from the lattice, and build/valuation.py recorded 2902",
-    "seconds": 86.3
+    "seconds": 91.9
    },
    {
     "id": "46-desk-sibling-disagrees",
@@ -1599,7 +1600,7 @@
     ],
     "caught": true,
     "line": "check 46: dollarama-desk.html: prints $47.86, which canadian-dcf-cca.html does not; one of the two pages is stale",
-    "seconds": 85.6
+    "seconds": 90.1
    },
    {
     "id": "46-desk-workbook-gone",
@@ -1612,7 +1613,7 @@
     ],
     "caught": true,
     "line": "check 46: dollarama-desk.html: links dollarama-model.xlsx, which is missing or is not a workbook",
-    "seconds": 83.2
+    "seconds": 88.3
    },
    {
     "id": "47-sign-case-row-moved",
@@ -1625,7 +1626,7 @@
     ],
     "caught": true,
     "line": "check 47: would-you-sign.html: the page differs from what content/sign-case.json computes; run python3 build/sign_case.py",
-    "seconds": 81.4
+    "seconds": 103.1
    },
    {
     "id": "47-sign-case-figure-typed",
@@ -1639,7 +1640,7 @@
     ],
     "caught": true,
     "line": "check 47: would-you-sign.html: the page differs from what content/sign-case.json computes; run python3 build/sign_case.py",
-    "seconds": 80.8
+    "seconds": 103.6
    },
    {
     "id": "47-sign-case-all-outcomes-shown",
@@ -1652,7 +1653,7 @@
     ],
     "caught": true,
     "line": "check 47: would-you-sign.html: the page differs from what content/sign-case.json computes; run python3 build/sign_case.py",
-    "seconds": 84.7
+    "seconds": 100.4
    },
    {
     "id": "47-sign-case-line-uncited",
@@ -1665,7 +1666,7 @@
     ],
     "caught": true,
     "line": "check 47: would-you-sign.html: sign_case: the page cites no-such-source, which content/sign-case.json does not list",
-    "seconds": 82.3
+    "seconds": 98.7
    },
    {
     "id": "47-sign-case-slip-on-wrong-line",
@@ -1678,7 +1679,7 @@
     ],
     "caught": true,
     "line": "check 47: would-you-sign.html: sign_case: a T5 slip falls on line 13000, which the case reads from T4A box 028",
-    "seconds": 83
+    "seconds": 98.0
    },
    {
     "id": "47-lens-evidence-unlisted",
@@ -1691,7 +1692,7 @@
     ],
     "caught": true,
     "line": "check 47: content/pieces.json: the tax lens names not-a-listed-piece as its evidence, which is not a listed piece",
-    "seconds": 82.2
+    "seconds": 97.5
    },
    {
     "id": "47-lens-evidence-anchor",
@@ -1704,7 +1705,7 @@
     ],
     "caught": true,
     "line": "check 47: content/pieces.json: the tax lens opens would-you-sign.html at #no-such-passage, which the page does not carry",
-    "seconds": 91.7
+    "seconds": 94.9
    },
    {
     "id": "58-tieout-slip-scale",
@@ -1717,7 +1718,7 @@
     ],
     "caught": true,
     "line": "check 58: would-you-sign.html: bar geometry",
-    "seconds": 91.5
+    "seconds": 95.3
    },
    {
     "id": "58-tieout-missing-connector",
@@ -1730,7 +1731,7 @@
     ],
     "caught": true,
     "line": "check 58: would-you-sign.html: connectors",
-    "seconds": 86.3
+    "seconds": 93.6
    },
    {
     "id": "58-tieout-extra-connector",
@@ -1743,7 +1744,7 @@
     ],
     "caught": true,
     "line": "check 58: would-you-sign.html: connectors",
-    "seconds": 80.8
+    "seconds": 90.6
    },
    {
     "id": "58-tieout-typed-amount",
@@ -1757,7 +1758,7 @@
     ],
     "caught": true,
     "line": "check 58: would-you-sign.html: SVG numbers",
-    "seconds": 81.7
+    "seconds": 90.6
    },
    {
     "id": "58-tieout-total-difference",
@@ -1770,7 +1771,7 @@
     ],
     "caught": true,
     "line": "check 58: would-you-sign.html: line difference",
-    "seconds": 79.9
+    "seconds": 87.7
    },
    {
     "id": "58-tieout-before-mark",
@@ -1783,7 +1784,7 @@
     ],
     "caught": true,
     "line": "check 58: would-you-sign.html: figure placement",
-    "seconds": 77.6
+    "seconds": 85.9
    },
    {
     "id": "58-tieout-desc-dropped",
@@ -1797,7 +1798,7 @@
     ],
     "caught": true,
     "line": "check 58: would-you-sign.html: accessible name",
-    "seconds": 77.2
+    "seconds": 84.9
    },
    {
     "id": "48-site-card-drawn-before-the-term-moved",
@@ -1810,7 +1811,7 @@
     ],
     "caught": true,
     "line": "check 48: og-card.png: drawn saying Portfolio · Waterloo AFM Analytics | Alex Rajcoomar | Available for co-op, January to April 2027 | Tax Associate (Co-op), Taxwide Inc. · 200+ client files, 2026 filing season, and the site and resume now ",
-    "seconds": 79.3
+    "seconds": 83.7
    },
    {
     "id": "48-site-card-proof-not-the-resume-s",
@@ -1824,7 +1825,7 @@
     ],
     "caught": true,
     "line": "check 48: og-card.png: drawn saying Portfolio · Waterloo AFM Analytics | Alex Rajcoomar | Available for co-op, January to April 2027 | Tax Associate (Co-op), Taxwide Inc. · 200+ client files, 2026 filing season, and the site and resume now ",
-    "seconds": 84.1
+    "seconds": 82.9
    },
    {
     "id": "48-about-preview-drops-the-availability",
@@ -1836,7 +1837,7 @@
     ],
     "caught": true,
     "line": "check 48: about.html: its description does not say 'Available for co-op, January to April 2027. Tax Associate (Co-op), Taxwide Inc. · 200+ client files, 2026 filing season.', which the site and the resume record",
-    "seconds": 81.7
+    "seconds": 82.7
    },
    {
     "id": "51-plate-close-moves-a-cent",
@@ -1849,7 +1850,7 @@
     ],
     "caught": true,
     "line": "check 51: canadian-dcf-cca.html: Close label should read $183.51",
-    "seconds": 84.5
+    "seconds": 81.9
    },
    {
     "id": "51-plate-growth-bar-stretched",
@@ -1861,7 +1862,7 @@
     ],
     "caught": true,
     "line": "check 51: canadian-dcf-cca.html: growth width 50% out of proportion to 47.86 / 62.46",
-    "seconds": 84.3
+    "seconds": 86.1
    },
    {
     "id": "56-ifrs-standfirst-folded",
@@ -1873,7 +1874,7 @@
     ],
     "caught": true,
     "line": "check 56: ifrs15-judgment-trainer.html: the standfirst is folded inside a <details>, so a reader sees a question before what the bank is and that judgment is not scored",
-    "seconds": 85.2
+    "seconds": 86.1
    },
    {
     "id": "56-ifrs-standfirst-hidden-on-phones",
@@ -1885,7 +1886,7 @@
     ],
     "caught": true,
     "line": "check 56: ifrs15-judgment-trainer.html: the page's own styles hide the standfirst with .masthead .sub",
-    "seconds": 85.6
+    "seconds": 85.3
    },
    {
     "id": "56-ifrs-bank-loses-an-item",
@@ -1897,7 +1898,7 @@
     ],
     "caught": true,
     "line": "check 56: ifrs15-judgment-trainer.html: the standfirst counts 62 items, the bank holds 61 and its meta says 61",
-    "seconds": 81.1
+    "seconds": 86.7
    },
    {
     "id": "56-econ-drill-source-dropped",
@@ -1909,7 +1910,7 @@
     ],
     "caught": true,
     "line": "check 56: econ102-exam-trainer.html: the spoken drill names 11 sources for 12 prompt rows, and each row needs its own",
-    "seconds": 79.9
+    "seconds": 87.1
    },
    {
     "id": "56-econ-drill-source-wrong-module",
@@ -1921,7 +1922,7 @@
     ],
     "caught": true,
     "line": "check 56: econ102-exam-trainer.html: prompt row 9 cites module 5, and its source .answer-poverty is not in that module",
-    "seconds": 81.6
+    "seconds": 86.8
    },
    {
     "id": "56-cockpit-links-the-site-manifest",
@@ -1933,7 +1934,7 @@
     ],
     "caught": true,
     "line": "check 56: daily-learning-cockpit.html: links the manifest site.webmanifest, not its own daily-learning-cockpit.webmanifest",
-    "seconds": 89.7
+    "seconds": 85.7
    },
    {
     "id": "56-cockpit-icon-not-its-size",
@@ -1945,7 +1946,7 @@
     ],
     "caught": true,
     "line": "check 56: daily-learning-cockpit.webmanifest: declares daily-learning-cockpit-180.png at 192x192, and the file is 180x180",
-    "seconds": 87.3
+    "seconds": 91.0
    },
    {
     "id": "50-atlas-chord-payload-drops-a-link",
@@ -1957,7 +1958,7 @@
     ],
     "caught": true,
     "line": "check 50: atlas.html: 102 chords drawable of 103 recorded links; missing afm291 -> afm291-ch1-theory-and-analytics",
-    "seconds": 86.2
+    "seconds": 86.1
    },
    {
     "id": "50-atlas-chord-drawn-unrecorded",
@@ -1969,7 +1970,7 @@
     ],
     "caught": true,
     "line": "check 50: atlas.js: drawChord( is called 2 time(s), and the only call allowed draws the attended document's own lk",
-    "seconds": 80.8
+    "seconds": 88.9
    },
    {
     "id": "50-atlas-chord-fabricated-link",
@@ -1981,7 +1982,7 @@
     ],
     "caught": true,
     "line": "check 50: atlas.js: a document's lk is added to outside the FACTS.lk harvest (1 place), so a chord could be drawn that no document records",
-    "seconds": 82.2
+    "seconds": 89.4
    },
    {
     "id": "57-shelf-rail-rate-moved",
@@ -1994,7 +1995,7 @@
     ],
     "caught": true,
     "line": "check 57: predictive-history.html: the opening plate is not the one its page's own text writes; python3 build/shelf_openings.py rewrites it",
-    "seconds": 80.8
+    "seconds": 88.4
    },
    {
     "id": "57-shelf-plate-says-he-again",
@@ -2006,7 +2007,7 @@
     ],
     "caught": true,
     "line": "check 57: predictive-history.html: the opening plate is not the one its page's own text writes; python3 build/shelf_openings.py rewrites it",
-    "seconds": 75.7
+    "seconds": 91.5
    },
    {
     "id": "57-shelf-requirement-names-a-percentage",
@@ -2020,7 +2021,7 @@
     ],
     "caught": true,
     "line": "check 57: five-shall-paragraphs.html: refused, five-shall: paragraph 11 names a percentage, and section 00 says it names none",
-    "seconds": 76.1
+    "seconds": 96.3
    },
    {
     "id": "57-shelf-plate-label-reworded",
@@ -2034,7 +2035,7 @@
     ],
     "caught": true,
     "line": "check 57: five-shall-paragraphs.html: the opening plate is not the one its page's own text writes; python3 build/shelf_openings.py rewrites it",
-    "seconds": 76.9
+    "seconds": 94.1
    },
    {
     "id": "57-shelf-verdict-chip-flipped",
@@ -2046,7 +2047,7 @@
     ],
     "caught": true,
     "line": "check 57: zakaria-putin-audited.html: refused, zakaria: the chips count {'holds': 5, 'wrong': 1, 'qual': 3, 'gone': 9} and the tally prints {'holds': 4, 'qual': 4, 'wrong': 1, 'gone': 9}",
-    "seconds": 79.7
+    "seconds": 89.8
    },
    {
     "id": "34-card-mark-not-the-geometry",
@@ -2058,7 +2059,7 @@
     ],
     "caught": true,
     "line": "check 34: cards/mark-card.svg: the card's mark is not the geometry content/marks holds",
-    "seconds": 81.7
+    "seconds": 85.5
    },
    {
     "id": "34-card-mark-under-its-floor",
@@ -2070,7 +2071,7 @@
     ],
     "caught": true,
     "line": "check 34: the card mark's thinnest stroke draws 1.463 device pixels at 48px, under the 1.5 pixels an edge needs there",
-    "seconds": 79.1
+    "seconds": 87.2
    },
    {
     "id": "49-journal-case-content-moved",
@@ -2082,7 +2083,7 @@
     ],
     "caught": true,
     "line": "check 49: would-you-pass.html: the page differs from what content/journal-case.json computes; run python3 build/journal_case.py",
-    "seconds": 84.4
+    "seconds": 87.4
    },
    {
     "id": "49-journal-case-figure-typed",
@@ -2096,7 +2097,7 @@
     ],
     "caught": true,
     "line": "check 49: would-you-pass.html: the page differs from what content/journal-case.json computes; run python3 build/journal_case.py",
-    "seconds": 82.9
+    "seconds": 89.1
    },
    {
     "id": "49-journal-case-outcome-shown",
@@ -2109,7 +2110,7 @@
     ],
     "caught": true,
     "line": "check 49: would-you-pass.html: the page differs from what content/journal-case.json computes; run python3 build/journal_case.py",
-    "seconds": 83
+    "seconds": 86.2
    },
    {
     "id": "49-journal-case-sample-misses",
@@ -2121,7 +2122,7 @@
     ],
     "caught": true,
     "line": "check 49: would-you-pass.html: journal_case: the sample should find the one entry in the wrong account; with this seed it does not",
-    "seconds": 77.6
+    "seconds": 93.2
    },
    {
     "id": "55-crucible-card-verdict-flipped",
@@ -2135,7 +2136,7 @@
     ],
     "caught": true,
     "line": "check 55: crucible-run-b.html: Claims disagree with verdicts",
-    "seconds": 73.9
+    "seconds": 96.2
    },
    {
     "id": "55-crucible-docket-cell-dropped",
@@ -2149,7 +2150,7 @@
     ],
     "caught": true,
     "line": "check 55: crucible-run-c.html: its claim matrix or strips differ from what the claim cards produce; run python3 build/crucible_figures.py",
-    "seconds": 73.8
+    "seconds": 98.6
    },
    {
     "id": "55-crucible-card-tier-changed",
@@ -2163,7 +2164,7 @@
     ],
     "caught": true,
     "line": "check 55: crucible-run-0.html: Claims disagree with evidence tiers",
-    "seconds": 77
+    "seconds": 109.5
    },
    {
     "id": "52-profile-mark-removed",
@@ -2175,7 +2176,7 @@
     ],
     "caught": true,
     "line": "check 52: library.html: the profile draws 32 independent marks, and the shelf holds 33 pieces in another order or number",
-    "seconds": 79.6
+    "seconds": 108.0
    },
    {
     "id": "52-profile-bar-height-halved",
@@ -2187,7 +2188,7 @@
     ],
     "caught": true,
     "line": "check 52: library.html: the profile draws afm241-cheat-sheet at 0.21 of the full height, and its words put it at 0.43",
-    "seconds": 79.3
+    "seconds": 110.0
    },
    {
     "id": "52-register-result-flipped",
@@ -2199,7 +2200,7 @@
     ],
     "caught": true,
     "line": "check 52: colophon.html: the register draws Browser cases with 28 filled and 0 open strokes, and the records give 0 and 28",
-    "seconds": 83.6
+    "seconds": 101.1
    },
    {
     "id": "52-atlas-progress-short",
@@ -2211,7 +2212,7 @@
     ],
     "caught": true,
     "line": "check 52: atlas.html: label 1 shows its place as 01 of 06 with 0 of 6 strokes filled, and it is 1 of 6",
-    "seconds": 80.6
+    "seconds": 101.2
    },
    {
     "id": "52-polar-links-the-wrong-label",
@@ -2223,7 +2224,7 @@
     ],
     "caught": true,
     "line": "check 52: about.html: the northern view links label 4, which is not the Atlas label that looks north",
-    "seconds": 79
+    "seconds": 96.2
    },
    {
     "id": "52-beacon-swapped",
@@ -2235,7 +2236,7 @@
     ],
     "caught": true,
     "line": "check 52: index.html: the audit beacons link would-you-pass.html, flagged-in-hindsight.html, disappearing-exception.html, and the role's first pieces are would-you-pass.html, flagged-in-hindsight.html, five-shall-paragraphs.html",
-    "seconds": 81.3
+    "seconds": 91.3
    },
    {
     "id": "52-caption-miscounted",
@@ -2247,7 +2248,7 @@
     ],
     "caught": true,
     "line": "check 52: index.html: the audit caption counts 13, and the role names 12 pieces",
-    "seconds": 82.5
+    "seconds": 90.0
    },
    {
     "id": "36-beacon-on-an-unmeasured-ground",
@@ -2259,7 +2260,7 @@
     ],
     "caught": true,
     "line": "check 36: site.css: .bcn sets the beacon's ground to transparent, which is not a surface this check measures",
-    "seconds": 80.9
+    "seconds": 87.4
    },
    {
     "id": "59-lens-skips-first-piece",
@@ -2271,7 +2272,7 @@
     ],
     "caught": true,
     "line": "check 59: index.html: audit statement rows differ from its listed pieces and featured remainder",
-    "seconds": 82.8
+    "seconds": 86.6
    },
    {
     "id": "59-lens-row-removed",
@@ -2283,7 +2284,56 @@
     ],
     "caught": true,
     "line": "check 59: index.html: audit statement rows differ from its listed pieces and featured remainder",
-    "seconds": 83.7
+    "seconds": 85.7
+   },
+   {
+    "id": "62-hire-undeclared-role",
+    "check": "62",
+    "what": "a hiring bar links to a role that is not declared",
+    "exit": 1,
+    "fired": [
+     "62"
+    ],
+    "caught": true,
+    "line": "check 62: afm274-capital-structure.html: role link names undeclared role 'undeclared'",
+    "seconds": 84.2
+   },
+   {
+    "id": "62-hire-role-data-missing",
+    "check": "62",
+    "what": "a hiring bar's carried-role data omits a declared role",
+    "exit": 1,
+    "fired": [
+     "62"
+    ],
+    "caught": true,
+    "line": "check 62: afm274-capital-structure.html: hiring role data differs from declared roles",
+    "seconds": 78.6
+   },
+   {
+    "id": "62-canadian-first-not-tax",
+    "check": "62",
+    "what": "the rendered Canadian evidence begins with a piece outside the Tax role",
+    "exit": 1,
+    "fired": [
+     "62"
+    ],
+    "caught": true,
+    "line": "check 62: resume.html: first Canadian evidence is not a Tax role piece",
+    "seconds": 78.5
+   },
+   {
+    "id": "62-lens-role-data-omitted",
+    "check": "62",
+    "what": "the home lens data omits a declared role",
+    "exit": 1,
+    "fired": [
+     "59",
+     "62"
+    ],
+    "caught": true,
+    "line": "check 62: index.html: lens role data differs from declared roles and pieces",
+    "seconds": 78.5
    },
    {
     "id": "36-beacon-ink-under-the-floor",
@@ -2295,7 +2345,7 @@
     ],
     "caught": true,
     "line": "check 36: site.css: .bcn sets the beacon's ink to var(--edge), which is not a text token this check measures",
-    "seconds": 82.7
+    "seconds": 84.7
    },
    {
     "id": "63-potter-answer-typed",
@@ -2309,7 +2359,7 @@
     ],
     "caught": true,
     "line": "check 63: potter-ledger.html: the page differs from what its content computes; run python3 build/potter_ledger.py",
-    "seconds": 83.6
+    "seconds": 84.3
    },
    {
     "id": "63-potter-spend-does-not-add",
@@ -2321,7 +2371,7 @@
     ],
     "caught": true,
     "line": "check 63: potter-ledger.html: its content no longer computes: potter_ledger: the two years of spending no longer add to the reported total",
-    "seconds": 83.9
+    "seconds": 82.6
    },
    {
     "id": "63-potter-source-unlisted",
@@ -2333,7 +2383,7 @@
     ],
     "caught": true,
     "line": "check 63: potter-ledger.html: its content no longer computes: potter_ledger: cites the source t23, which the page does not list",
-    "seconds": 85.9
+    "seconds": 85.2
    },
    {
     "id": "63-potter-input-moved",
@@ -2345,7 +2395,7 @@
     ],
     "caught": true,
     "line": "check 63: potter-ledger.html: the page differs from what its content computes; run python3 build/potter_ledger.py",
-    "seconds": 92.2
+    "seconds": 86.9
    },
    {
     "id": "64-chip-quarter-does-not-add",
@@ -2357,7 +2407,7 @@
     ],
     "caught": true,
     "line": "check 64: chip-ledger.html: its content no longer computes: chip_ledger: the quarter's lines do not add to its net income",
-    "seconds": 87.2
+    "seconds": 83.9
    },
    {
     "id": "64-chip-verdict-flipped",
@@ -2371,7 +2421,7 @@
     ],
     "caught": true,
     "line": "check 64: chip-ledger.html: the page differs from what its content computes; run python3 build/chip_ledger.py",
-    "seconds": 88.5
+    "seconds": 89.6
    },
    {
     "id": "64-chip-low-quarter-raised",
@@ -2383,7 +2433,7 @@
     ],
     "caught": true,
     "line": "check 64: chip-ledger.html: its content no longer computes: chip_ledger: the 45% forecast is no longer broken by the one quarter named",
-    "seconds": 80.5
+    "seconds": 88.3
    },
    {
     "id": "64-chip-margin-line-redrawn",
@@ -2396,7 +2446,7 @@
     ],
     "caught": true,
     "line": "check 64: chip-ledger.html: the page differs from what its content computes; run python3 build/chip_ledger.py",
-    "seconds": 79.3
+    "seconds": 88.6
    },
    {
     "id": "65-exception-total-typed",
@@ -2410,7 +2460,7 @@
     ],
     "caught": true,
     "line": "check 65: disappearing-exception.html: the page differs from what its content computes; run python3 build/exception_case.py",
-    "seconds": 78.5
+    "seconds": 86.3
    },
    {
     "id": "65-exception-hides-nothing",
@@ -2422,7 +2472,7 @@
     ],
     "caught": true,
     "line": "check 65: disappearing-exception.html: its content no longer computes: exception_case: rounding early no longer drops a product from the units list",
-    "seconds": 74.8
+    "seconds": 85.9
    },
    {
     "id": "65-exception-download-edited",
@@ -2434,7 +2484,7 @@
     ],
     "caught": true,
     "line": "check 65: disappearing-exception.html: the file it offers, disappearing-exception.csv, is not the one the seed generates; run python3 build/exception_case.py",
-    "seconds": 74
+    "seconds": 82.8
    },
    {
     "id": "65-exception-product-removed",
@@ -2448,7 +2498,7 @@
     ],
     "caught": true,
     "line": "check 65: disappearing-exception.html: the page differs from what its content computes; run python3 build/exception_case.py",
-    "seconds": 73.9
+    "seconds": 80.4
    }
   ]
  },
