@@ -1874,7 +1874,7 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
    argues, so the plate leads and the stepper comes back above the fold at
    1440x900 instead of sitting 4px below it. */
 .atlas-h1{font-size:clamp(1.45rem,2.1vw,1.85rem);margin:.25rem 0 .9rem;line-height:1.12;
-  max-width:22em;font-weight:640;letter-spacing:-.012em}
+  max-width:22em;font-weight:600;letter-spacing:-.008em;font-family:"SourceSerif4",Georgia,serif}
 /* the corpus in one sentence, visible in every state and every figure in it computed */
 .atlas-lede{font-size:.92rem;line-height:1.55;color:var(--ink-2);max-width:30em;margin:.35rem 0 .55rem}
 .atlas-enc{font-size:.81rem;line-height:1.5;color:var(--ink-3);max-width:34em;margin:0 0 1rem}
@@ -5303,14 +5303,10 @@ body:not(.atlas-free) .atlas-find,body:not(.atlas-free) .atlas-lens{display:none
   body.atlas-free .atlas-side,body.atlas-free .freebar{display:contents}
   body.atlas-free .atlas-grid{row-gap:0}
   body.atlas-free .atlas-stagewrap{order:-3}
-  body.atlas-free .atlas-controls{order:-2;display:grid;grid-template-columns:auto minmax(0,1fr);
-    grid-template-areas:"modes modes" "zoom q";gap:.4rem;margin:.35rem 0 0}
+  body.atlas-free .atlas-controls{order:-2;display:flex;margin:.35rem 0 0}
   body.atlas-free .atlas-roles{order:-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;margin:.4rem 0 0}
-  body.atlas-free .atlas-modes{grid-area:modes;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}
-  body.atlas-free .atlas-zoom{grid-area:zoom;gap:.35rem}
-  body.atlas-free .atlas-controls input{grid-area:q;min-height:44px;flex:none}
-  body.atlas-free .atlas-controls .chip,body.atlas-free .atlas-roles .chip{min-height:44px;padding:0 .4rem;font-size:.85rem}
-  body.atlas-free .atlas-zoom .chip{min-width:44px}
+  body.atlas-free .atlas-controls input{min-height:44px}
+  body.atlas-free .atlas-roles .chip{min-height:44px;padding:0 .4rem;font-size:.85rem}
   body.atlas-free .atlas-head{margin-top:1.4rem;padding-top:0}
   body.atlas-free .atlas-key{margin-top:1.4rem}
   body.atlas-free .atlas-count{margin-top:.75rem}
@@ -5680,7 +5676,6 @@ aside.ctx .ctx-sw a.on{
 @media print{.passage-ret{display:none !important}}
 
 /* ---- Patch 2: Equal Earth, Dual-Owner Compare, Resonance & Mobile Atlas ---- */
-.atlas-tools-row,.atlas-cmp-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin:.55rem 0 .25rem}
 .acmp{margin:1.25rem 0 1.75rem;padding:1.15rem 1.25rem;background:var(--panel);border:1px solid var(--edge);border-top:2px solid var(--ref)}
 .acmp[hidden]{display:none}
 .acmp-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.35rem}
@@ -5733,7 +5728,7 @@ aside.ctx .ctx-sw a.on{
   body:has(#amob-bar:not([hidden])){padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}
   .amob-bar:not([hidden]){
     display:grid;
-    grid-template-columns:repeat(4,1fr);
+    grid-template-columns:repeat(5,minmax(0,1fr));
     position:fixed;
     left:0;right:0;bottom:0;
     z-index:60;
@@ -5744,7 +5739,9 @@ aside.ctx .ctx-sw a.on{
   }
   .amob-tab{
     min-height:44px;
-    padding:.3rem .25rem;
+    padding:.3rem .15rem;
+    line-height:1.15;
+    overflow-wrap:anywhere;
     font-family:"IBMPlexMono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
     font-size:.75rem;
     letter-spacing:.02em;
@@ -5785,6 +5782,97 @@ aside.ctx .ctx-sw a.on{
   .amob-go{background:var(--ink);color:var(--paper);border:1px solid var(--ink);font-weight:600}
   .amob-sec{background:var(--paper);color:var(--ink);border:1px solid var(--edge)}
 }
+
+/* ---- atlas-instruments:begin ----
+   Every instrument is on the stage's own plate: the views and zoom in its
+   head, the projection in force and the study tools at its foot, so the
+   first screen holds all of them at 1280x800 and above. */
+.atlas-stage{background:
+  linear-gradient(var(--ref),var(--ref)) top left/12px 1px no-repeat,
+  linear-gradient(var(--ref),var(--ref)) top left/1px 12px no-repeat,
+  linear-gradient(var(--ref),var(--ref)) top right/12px 1px no-repeat,
+  linear-gradient(var(--ref),var(--ref)) top right/1px 12px no-repeat,
+  linear-gradient(var(--ref),var(--ref)) bottom left/12px 1px no-repeat,
+  linear-gradient(var(--ref),var(--ref)) bottom left/1px 12px no-repeat,
+  linear-gradient(var(--ref),var(--ref)) bottom right/12px 1px no-repeat,
+  linear-gradient(var(--ref),var(--ref)) bottom right/1px 12px no-repeat}
+.ainstr,.atourbar{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .75rem;
+  padding:0 0 .45rem;margin:0 0 .35rem;border-bottom:1px solid var(--rule)}
+.ainstr-k,.atourbar-k{margin:0 auto 0 0;font-family:"IBMPlexMono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.ainstr-pl{color:var(--ref);font-weight:600}
+.ainstr .atlas-modes,.ainstr .atlas-zoom{gap:.3rem;flex-wrap:nowrap}
+.ainstr .chip,.ainstr-tools .chip,.atourbar .chip{min-height:2.75rem;padding:0 .7rem;font-size:.8rem;
+  display:inline-flex;align-items:center;justify-content:center}
+.ainstr .atlas-zoom .chip{min-width:2.75rem;padding:0 .5rem}
+.afoot{display:flex;flex-direction:column;gap:.35rem;margin-top:.35rem;padding-top:.4rem;border-top:1px solid var(--rule)}
+.aproj{margin:0;font-family:"InterVar",system-ui,sans-serif;font-size:.74rem;line-height:1.4;
+  color:var(--ink-3);font-variant-numeric:tabular-nums}
+.aproj:empty{display:none}
+.ainstr-tools{display:flex;flex-wrap:wrap;gap:.35rem}
+.ainstr-tools .chip[aria-expanded="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.atlas-stage[data-view="equal"]{aspect-ratio:1/0.5}
+/* the owner ledger, the comparison, the word check and the sample open
+   beside the stage, under the role they were opened in */
+.apanels{display:grid;gap:0;min-width:0}
+.apanels > *{min-width:0;scroll-margin-top:5rem;scroll-margin-bottom:1rem}
+.acmp-sw select,.acmp-pick select{width:100%}
+.acmp-sw label{flex:1 1 100%}
+.apanels > [tabindex="-1"]:focus{outline:none}
+.apanels > [tabindex="-1"]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.apanels .acmp{margin:.75rem 0 0;padding:.85rem .9rem}
+.apanels .acmp-title{font-size:1.05rem}
+.acmp-sum,.aown-sum{margin:0 0 .6rem;font-family:"IBMPlexMono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.76rem;color:var(--ink-2);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.aown-sum{margin:.45rem 0 .2rem}
+.acmp-deg,.aown-deg{font-family:"InterVar",system-ui,sans-serif;font-size:.74rem;color:var(--ink-3);
+  font-variant-numeric:tabular-nums}
+.acmp-orow .acmp-deg{flex-basis:100%}
+/* the carried finding is one line beside the sphere; the whole of it opens under it */
+.atlas-find-1{display:flex;align-items:center;flex-wrap:wrap;gap:.2rem .5rem;margin:0;font-size:.84rem;
+  line-height:1.35;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.atlas-find-1 b{color:var(--ink);font-weight:650}
+.atlas-find-l{flex:1 1 8rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.atlas-find-1 a{color:var(--accent);display:inline-flex;align-items:center;min-height:2.75rem}
+.atlas-roles .chip{min-height:2.75rem}
+.atlas-find-more{font:inherit;font-size:.76rem;min-height:2.75rem;padding:0 .6rem;background:none;
+  border:1px solid var(--edge);border-radius:var(--radius);color:var(--ink);cursor:pointer}
+.atlas-find-more[aria-expanded="true"]{border-color:var(--ink)}
+.atlas-find-b{margin-top:.5rem}
+.asamp-box p{margin:0 0 .45rem}
+.asamp-box p:last-child{margin-bottom:0}
+@media (min-width:64rem){
+  .atlas-stage{max-height:max(20rem,min(72vh,42rem,calc(100vh - 17.5rem)))}
+  /* the hint, caption and stage key stand on the stage's lower edge, not
+     on the instruments under it */
+  .atlas-under{position:relative;height:0}
+  .atlas-under .atlas-hint,.atlas-under .atlas-cap,.atlas-under .arestore,.atlas-under .stagekey{bottom:0}
+  .atlas-under .atlas-cap,.atlas-under .arestore{bottom:1.35rem}
+  .afoot{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .aproj{flex:1 1 18rem;min-width:0}
+}
+@media (max-width:63.99rem){
+  body.atlas-free .atlas-stagewrap{display:flex;flex-direction:column}
+  body.atlas-free .atlas-stagewrap > .atlas-stage{order:1}
+  body.atlas-free .atlas-stagewrap > .atlas-under{order:2}
+  body.atlas-free .atlas-stagewrap > .ainstr{order:3;border-bottom:0;margin:.35rem 0 0;padding:0}
+  body.atlas-free .atlas-stagewrap > .afoot{order:4}
+  .ainstr .atlas-modes{flex:1 1 100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ainstr .chip,.ainstr-tools .chip,.atourbar .chip{min-height:44px;padding:0 .4rem;font-size:.85rem}
+  .ainstr-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ainstr-tools .chip{white-space:normal;line-height:1.2;text-align:center}
+}
+@media (max-width:40rem){
+  .atlas-stage[data-view="equal"]{aspect-ratio:1/0.56}
+}
+@media (max-width:48rem){
+  body.atlas-thumbs .ainstr .atlas-modes{display:none}
+  .asamp-panel:not([hidden]){position:fixed;left:8px;right:8px;margin:0;z-index:56;
+    bottom:calc(64px + env(safe-area-inset-bottom,0px));max-height:min(62vh,34rem);overflow-y:auto;
+    border-top:2px solid var(--ref);box-shadow:0 -8px 24px rgba(0,0,0,.28)}
+  body:not(.atlas-thumbs) .asamp-panel:not([hidden]){bottom:8px}
+}
+/* ---- atlas-instruments:end ---- */
 
 /* ---- Patch 4: Archival Monograph Home Desktop Composition & Celestial Plate ---- */
 .sphere-exp-head[hidden],.sphere-exp-hint[hidden]{display:none}
