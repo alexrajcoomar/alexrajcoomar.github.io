@@ -38,6 +38,7 @@ BUILD_CODE = ["build/build_site.py", "build/claims.py", "build/atlas.py", "build
               "build/ledger.py", "build/marks.py", "build/fingerprint.py", "build/negatives.py", "build/desk.py", "build/sign_case.py", "build/journal_case.py", "build/valuation_page.py",
               "build/crucible_figures.py",
               "build/shelf_openings.py",
+              "build/flagged_figures.py",
               ".github/workflows/build.yml"]
 PIECE_SMALL = "positive-vs-normative.html"          # a short listed piece, not a record
 PIECE_CONVERTED = "afm291-ch1-theory-and-analytics.html"   # a converted document with a body
@@ -636,6 +637,16 @@ CASES += [
                       "  if (regions.length > 1) regions[0].lk.push({ g: regions[1], out: true, into: false });\n"
                       "  /* ------------------------------------------------------- colours ---- */\n"),
       expect="outside the FACTS.lk harvest"),
+
+    C("66", "cutoff-early-warning", "the hindsight warning appears before the line crosses the score",
+      lambda t: _edit(t, "flagged-in-hindsight.html", "hindsight:flagged && m>loose", "hindsight:m>loose"),
+      expect="cut-off decision disagrees"),
+    C("66", "cutoff-solid", "the reader's line stays solid after leaving the standard cut-off",
+      lambda t: _edit(t, "flagged-in-hindsight.html", "stroke-dasharray:5 3", "stroke-width:2"),
+      expect="lost its dashed danger line"),
+    C("66", "cutoff-rounded", "the bench compares the displayed rounded score instead of the filed score",
+      lambda t: _edit(t, "flagged-in-hindsight.html", "m!=null && m>cut", "m!=null && Number(m.toFixed(2))>cut"),
+      expect="cut-off decision disagrees"),
 
     C("57", "shelf-rail-rate-moved", "Predictive History's rail moves its predicate rate and the plate above it is not rewritten",
       lambda t: _edit(t, "predictive-history.html",

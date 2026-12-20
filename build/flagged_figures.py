@@ -31,7 +31,7 @@ Running it twice changes nothing the second time.
 
 Run:  python3 build/flagged_figures.py      (then build/build_site.py)
 """
-import csv, html, os, re, sys
+import csv, html, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = os.path.join(ROOT, "flagged-in-hindsight.html")
@@ -41,7 +41,9 @@ RESULTS = os.path.join(ROOT, "mscore-results.csv")
 WEIGHT = {"DSRI": 0.920, "GMI": 0.528, "AQI": 0.404, "SGI": 0.892, "DEPI": 0.115,
           "SGAI": -0.172, "LVGI": -0.327, "TATA": 4.679}
 CONST = -4.84
-CUTS = (-1.78, -2.22)
+with open(RESULTS, newline="", encoding="utf-8") as fh:
+    CUTS = tuple(sorted((float(k.removeprefix("flag_at_")) for k in next(csv.reader(fh))
+                         if k.startswith("flag_at_")), reverse=True))
 ORDER = ("DSRI", "GMI", "AQI", "SGI", "DEPI", "SGAI", "LVGI", "TATA")
 SHORT = {"DSRI": "receivables", "GMI": "gross margin", "AQI": "asset quality",
          "SGI": "sales growth", "DEPI": "depreciation", "SGAI": "SG&A",
@@ -360,6 +362,58 @@ def results():
     return out
 
 
+def cut_control():
+    standard, loose = CUTS
+    return f'''           <div class="slider-row">
+             <label for="thr">Cut-off</label>
+             <input id="thr" type="range" min="-4" max="-1" step="0.01" value="{standard:.2f}" data-loose="{loose:.2f}">
+             <span class="mono" id="thrVal">{num(standard)}</span>
+           </div>'''
+
+
+def check_cutoff():
+    """Check 66. Compare the bench's own decision at every step with the filed scores."""
+    with open(PAGE, encoding="utf-8") as fh:
+        page = fh.read()
+    errors = []
+    control = cut_control()
+    if page.count(control) != 1:
+        errors.append("published cut-offs differ from the results header")
+    scores = results()
+    shown = re.findall(r"/\*m:([^,]+),([^*]+)\*/m:([^,]+),", page)
+    if sorted(shown) != sorted((c, y, "%.6f" % v["M"]) for (c, y), v in scores.items()):
+        errors.append("bench scores differ from the results")
+    if ".is-moved #b-line .cut{stroke:var(--danger);stroke-dasharray:" not in page:
+        errors.append("the chosen cut-off lost its dashed danger line")
+    if "if(year.hindsight) crossing=" not in page or "after you knew about the fraud" not in page:
+        errors.append("the crossing lost its hindsight explanation")
+
+    # Exercise the pure function, including unscored cases. Compare unrounded
+    # scores: a displayed tie can still be a flag at the slider's precision.
+    fn = re.search(r"function cutState\(.*?\n}", page, re.S)
+    if not fn:
+        return errors + ["missing cut-off decision"]
+    start, stop, step = (round(float(x) * 100) for x in
+                         re.search(r'min="([^"]+)" max="([^"]+)" step="([^"]+)"', control).groups())
+    cuts = [i / 100 for i in range(start, stop + 1, step)]
+    standard, loose = CUTS
+    values = [r["M"] for r in scores.values()] + [None]
+    js = (f"const [standard,loose]={json.dumps(CUTS)}, cuts={json.dumps(cuts)};\n"
+          + fn.group() + "\nconsole.log(JSON.stringify("
+          + json.dumps(values) + ".map(m=>cuts.map(c=>cutState(m,c)))));")
+    run = subprocess.run(["node", "-"], input=js, text=True, capture_output=True, timeout=10)
+    if run.returncode:
+        return errors + ["cut-off decision failed to run"]
+    for m, states in zip(values, json.loads(run.stdout)):
+        hit = m is not None and loose < m <= standard
+        expected = [dict(moved=c != standard, flagged=m is not None and m > c,
+                         hindsight=hit and m > c) for c in cuts]
+        if states != expected:
+            errors.append("cut-off decision disagrees with the results")
+            break
+    return errors
+
+
 def filed():
     """(case, period, line item) -> (test year, prior year) as filed."""
     with open(CSV, newline="", encoding="utf-8") as fh:
@@ -444,6 +498,7 @@ def main():
     v = indices(t, p)
     page = open(PAGE, encoding="utf-8").read()
     before = page
+    page = put(page, "fh-cut", cut_control())
     page = put(page, "fh-contrib", fig_contrib(v),
                anchor_before='   <h3 id="the-specification-used-and-its-one-weakness">')
     page = put(page, "fh-specs", fig_specs(t, p),

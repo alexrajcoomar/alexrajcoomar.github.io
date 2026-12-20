@@ -947,6 +947,14 @@ def build(ctx):
             note="The script half reads atlas.js as source rather than counting chords in a browser, so it holds where "
                  "a chord can come from, not that every chord drawn is seen.")
 
+    from flagged_figures import check_cutoff
+    for problem in check_cutoff():
+        fired.add("66")
+        ctx["problems"].append("check 66: flagged-in-hindsight.html: " + problem)
+    checked("The cut-off slider uses the published scores and marks the turn from a miss to a flag in hindsight.",
+            ["66"], "Every slider step compared with the scored years and the no-score case",
+            ["flagged-in-hindsight.html"])
+
     t = T.get("shelf", {})
     checked("The plates that open three research pieces say what their pages say. Each is written again on every "
             "build from its own page's text, and the page must carry exactly that plate: Predictive History's two "
