@@ -1503,7 +1503,7 @@
       var card = i % 90 === 0, maj10 = i % 10 === 0, maj5 = i % 5 === 0;
       if (small && !maj5) { ctx.rotate(deg); continue; }
       var len = (card ? 15 : i % 30 === 0 ? 13 : maj10 ? 10 : maj5 ? 6.5 : 3.5) * thin;
-      ctx.strokeStyle = tone2(maj10 ? C.ref : C.ind, card ? 0.96 : maj5 ? 0.8 : 0.42);
+      ctx.strokeStyle = tone2(maj10 ? C.ref : C.ind, card ? 0.96 : maj5 ? 0.8 : (dk ? 0.42 : 0.55));
       ctx.lineWidth = card ? 1.25 : maj10 ? 0.95 : 0.55;
       ctx.beginPath();
       ctx.moveTo(0, -Rs + 0.5);
@@ -1894,7 +1894,12 @@
       var capR = R() * Math.sin(focusCapDeg(focus) * Math.PI / 180);
       return Math.max(70, Math.min(capR + 18, cx - 108));
     }
-    return tiny() ? cx - 8 : Math.min(R() + 24, Math.max(120, cx - 92));
+    var base = tiny() ? cx - 8 : Math.min(R() + 24, Math.max(120, cx - 92));
+    if (eqA <= 0.5 && !focus && !tiny()) {
+      var Ro = R() * 1.132;
+      base = Math.max(base, Ro + 22);
+    }
+    return base;
   }
 
   function labelText(p, full) {
@@ -2033,6 +2038,35 @@
        no leader, so it cannot cross one. Only what will not fit goes to the
        ladder. */
     var placedBoxes = [], rest = [];
+    if (eqA > 0.5 && cam.zoom <= 1.02) {
+      var es = eqScale();
+      var leftG = eqXY(0, -180, es)[0] + 2;
+      placedBoxes.push([0, 0, leftG, H]);
+      var botM = eqXY(-90, 0, es)[1];
+      placedBoxes.push([leftG, botM - 6, W, H]);
+      if (ZONES.length >= 2) {
+        var zbands = [["Independent", 1, ZONES[0]], ["Coursework", ZONES[0], ZONES[1]], ["Personal", ZONES[1], -1]];
+        zbands.forEach(function (z) {
+          var lat = Math.asin((z[1] + z[2]) / 2) * 180 / Math.PI;
+          var zxy = eqXY(lat, -180, es);
+          placedBoxes.push([zxy[0] + 6, zxy[1] - 12, zxy[0] + 138, zxy[1] + 12]);
+        });
+      }
+      var xR = eqXY(0, 180, es)[0] + 6;
+      placedBoxes.push([xR, 0, W, H]);
+    } else if (eqA <= 0.5 && cam.zoom <= 1.02 && !tiny()) {
+      var rB = R(), RoB = rB * 1.132, dB = Math.PI / 180;
+      for (var ob = 0; ob < 360; ob += 30) {
+        var nx = cx + Math.sin(ob * dB) * RoB, ny = cy - Math.cos(ob * dB) * RoB;
+        placedBoxes.push([nx - 14, ny - 10, nx + 14, ny + 10]);
+      }
+    }
+    var mapLeft = 0, mapRight = W;
+    if (eqA > 0.5 && cam.zoom <= 1.02) {
+      var es2 = eqScale();
+      mapLeft = eqXY(0, -180, es2)[0] + 2;
+      mapRight = eqXY(0, 180, es2)[0] + 6;
+    }
     var inPlaceOk = focus || (staged && staged.name) || !tiny();
     for (var ip = 0; ip < take.length && inPlaceOk; ip++) {
       var q0 = take[ip];
@@ -2095,6 +2129,11 @@
           var run = Math.abs(lx - q.sx);
           if (Math.abs(y - q.sy) > SLOPE * run + 6) { q.lx = undefined; continue; }
           var qw = q.lw || 120, qbx = isLeft ? lx - qw : lx, qby = y - (g - 2) / 2;
+          if (eqA > 0.5 && cam.zoom <= 1.02) {
+            if (qbx < mapLeft - 2 || qbx + qw > mapRight + 2 || qby < top - 2 || qby + g > bot + 2) {
+              q.lx = undefined; continue;
+            }
+          }
           var hitp = false;
           for (var pb2 = 0; pb2 < placedBoxes.length; pb2++) {
             var o2 = placedBoxes[pb2];
@@ -2865,16 +2904,18 @@
     openLink.href = act.href;
     openLink.textContent = "Open in " + act.title + " \u2192";
     openLink.addEventListener("click", function () { recordPassageReturn(p, act.s); });
-    ownPanel.appendChild(openLink);
+    var actions = document.createElement("div");
+    actions.className = "aown-actions";
+    actions.appendChild(openLink);
+    ownPanel.appendChild(actions);
 
     if (isShared) {
       var cmpBtn = document.createElement("button");
       cmpBtn.type = "button";
       cmpBtn.className = "chip";
-      cmpBtn.style.marginLeft = ".5rem";
       cmpBtn.textContent = "Compare two owners";
       cmpBtn.addEventListener("click", function () { openCompare(p, act.s); });
-      ownPanel.appendChild(cmpBtn);
+      actions.appendChild(cmpBtn);
 
       var tie = document.createElement("p");
       tie.className = "aown-sum";
@@ -3024,7 +3065,9 @@
   window.addEventListener("popstate", function () {
     try {
       var uqP = new URLSearchParams(location.search);
-      var su = uqP.get("sel"), so = uqP.get("own");
+      var su = uqP.get("mark") || uqP.get("sel");
+      var info = su && ownerByUrl[su];
+      var so = uqP.get("owner") || uqP.get("own") || (info && info.owner ? info.owner.s : null);
       if (su && byUrl[su]) selectMark(byUrl[su], so, { silent: true });
       else selectMark(null, null, { silent: true });
     } catch (e) {}
@@ -4296,6 +4339,7 @@
   }
   function renderCompare(p, slugA, slugB) {
     if (!cmpHost || !p || !p.owners || p.owners.length < 2) return;
+    var focusedId = cmpHost.contains(document.activeElement) ? document.activeElement.id : "";
     var owners = p.owners;
     var oA = owners[0], oB = owners[1];
     for (var oi = 0; oi < owners.length; oi++) {
@@ -4484,6 +4528,10 @@
     grid.appendChild(makePane("Owner A", oA));
     grid.appendChild(makePane("Owner B", oB));
     cmpHost.appendChild(grid);
+    if (focusedId) {
+      var restored = document.getElementById(focusedId);
+      if (restored) restored.focus({ preventScroll: true });
+    }
   }
   /* the control a panel was opened from, so closing it puts focus back there */
   var cmpOpener = null, resOpener = null;
@@ -4537,6 +4585,8 @@
   }
   function renderResonance(data) {
     if (!resHost || !data || !data.works || !data.works.length) return;
+    var focusKey = resHost.contains(document.activeElement)
+      ? document.activeElement.getAttribute("data-focus-key") : null;
     var terms = data.terms || [];
     if (terms.indexOf(resTerm) < 0) resTerm = terms[0] || "evidence";
     var works = data.works;
@@ -4572,6 +4622,7 @@
       var b = document.createElement("button");
       b.type = "button";
       b.className = "chip";
+      b.setAttribute("data-focus-key", "term-" + tm);
       b.setAttribute("aria-pressed", String(tm === resTerm));
       b.textContent = tm;
       b.addEventListener("click", function () {
@@ -4591,6 +4642,7 @@
       var wb = document.createElement("button");
       wb.type = "button";
       wb.className = "ares-wbtn";
+      wb.setAttribute("data-focus-key", "work-" + idx);
       wb.disabled = !hits.length;
       wb.textContent = w.label + " (" + hits.length + ")" + (idx === resWorkA ? " [A]" : (idx === resWorkB ? " [B]" : ""));
       wb.addEventListener("click", function () {
@@ -4643,6 +4695,7 @@
         var nxt = document.createElement("button");
         nxt.type = "button";
         nxt.className = "chip";
+        nxt.setAttribute("data-focus-key", "next-" + tag);
         nxt.textContent = "Next match (" + ((hIdx % hits.length) + 1) + "/" + hits.length + ")";
         nxt.addEventListener("click", function () { setHit((hIdx + 1) % hits.length); renderResonance(data); });
         foot.appendChild(nxt);
@@ -4663,6 +4716,12 @@
     grid.appendChild(resPane("Work A", resWorkA, resHitA, function (n) { resHitA = n; }));
     grid.appendChild(resPane("Work B", resWorkB, resHitB, function (n) { resHitB = n; }));
     resHost.appendChild(grid);
+    if (focusKey) {
+      var restored = [].find.call(resHost.querySelectorAll("[data-focus-key]"), function (el) {
+        return el.getAttribute("data-focus-key") === focusKey;
+      });
+      if (restored && !restored.disabled) restored.focus({ preventScroll: true });
+    }
   }
   function closeResonance(refocus) {
     if (!resHost || resHost.hidden) return;
@@ -4832,7 +4891,10 @@
       }
     });
   }
-  window.addEventListener("resize", syncMobBar);
+  window.addEventListener("resize", function () {
+    if (!narrow()) closeMobSheet();
+    syncMobBar();
+  });
 
   if (initDoc && bySlug[initDoc]) {
     setFocus(bySlug[initDoc]);

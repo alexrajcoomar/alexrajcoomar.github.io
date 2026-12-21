@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>T1 second review</title>
-<link rel="stylesheet" href="site.css?v=da8de4b2">
+<link rel="stylesheet" href="site.css?v=98bf4234">
 <style id="t1-style">/* Review ledger: structural rules use the existing page tokens in both faces. */
 #t1-review [hidden] { display: none !important; }
 #t1-review .t1-casebar { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule-strong); padding: 1.25rem 0; }
@@ -559,8 +559,9 @@ body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
     } catch (e) {}
   }
   function fromReturn(ret, lens) {
+    var r = lens === "all" ? null : (lens && lens !== "all" ? lens : (ret.lens && ret.lens !== "all" ? ret.lens : null));
     return {
-      lens: lens && lens !== "all" ? lens : (ret.lens && ret.lens !== "all" ? ret.lens : null),
+      lens: r,
       yaw: ret.yaw, pitch: ret.pitch, zoom: ret.zoom, view: ret.view,
       sel: ret.frag || "", own: ret.owner || "", doc: ret.slug || ""
     };
@@ -570,8 +571,8 @@ body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
     if (ret.markTitle) bits.push(ret.markTitle);
     var v = view(ret.view);
     if (v !== "globe") bits.push(VIEWS[v]);
-    var r = lens && lens !== "all" ? lens : ret.lens;
-    if (r && r !== "all") bits.push(has(ROLES, r) ? ROLES[r] : r);
+    var r = lens === "all" ? null : (lens && lens !== "all" ? lens : (ret.lens && ret.lens !== "all" ? ret.lens : null));
+    if (r) bits.push(has(ROLES, r) ? ROLES[r] : r);
     return bits.join(" \u00b7 ");
   }
   function returnHref(ret, lens) {

@@ -60,8 +60,9 @@
     } catch (e) {}
   }
   function fromReturn(ret, lens) {
+    var r = lens === "all" ? null : (lens && lens !== "all" ? lens : (ret.lens && ret.lens !== "all" ? ret.lens : null));
     return {
-      lens: lens && lens !== "all" ? lens : (ret.lens && ret.lens !== "all" ? ret.lens : null),
+      lens: r,
       yaw: ret.yaw, pitch: ret.pitch, zoom: ret.zoom, view: ret.view,
       sel: ret.frag || "", own: ret.owner || "", doc: ret.slug || ""
     };
@@ -71,8 +72,8 @@
     if (ret.markTitle) bits.push(ret.markTitle);
     var v = view(ret.view);
     if (v !== "globe") bits.push(VIEWS[v]);
-    var r = lens && lens !== "all" ? lens : ret.lens;
-    if (r && r !== "all") bits.push(has(ROLES, r) ? ROLES[r] : r);
+    var r = lens === "all" ? null : (lens && lens !== "all" ? lens : (ret.lens && ret.lens !== "all" ? ret.lens : null));
+    if (r) bits.push(has(ROLES, r) ? ROLES[r] : r);
     return bits.join(" \u00b7 ");
   }
   function returnHref(ret, lens) {
@@ -2656,6 +2657,14 @@
         out.push([W - w - M, M]); out.push([W - w - M, H - h - M]);
         for (y = M + STEP; y <= H - h - M; y += STEP) { out.push([M, y]); out.push([W - w - M, y]); }
         out.push([M, H - h - M]);
+        /* tall expanded dialog: second horizontal rows in the open bands above/below the bezel */
+        if (H > W * 1.15) {
+          var rowStep = Math.max(STEP, Math.floor((W - w - 2 * M) / 2.5));
+          for (x = M; x <= W - w - M; x += rowStep) {
+            out.push([x, M]);
+            out.push([x, H - h - M]);
+          }
+        }
         return out.filter(function (c) { return boxClear(c[0], c[1], w, h); });
       }
       /* the leader to a label: the radial limb, extended if it must be
@@ -2991,7 +3000,13 @@
     var t0;
     window.addEventListener("resize", function () {
       clearTimeout(t0);
-      t0 = setTimeout(function () { size(); paint(); drawTieOut(); }, 140);
+      t0 = setTimeout(function () {
+        if (isExpanded() && !window.matchMedia("(max-width: 63.99rem)").matches) setExpanded(false);
+        size();
+        if (isExpanded()) setBeacons(curLens);
+        paint();
+        drawTieOut();
+      }, 140);
     });
     if (tieMono) {
       window.addEventListener("scroll", function () { drawTieOut(); }, { passive: true });
@@ -3001,10 +3016,12 @@
     var expHead = document.getElementById("sphere-exp-head");
     var expHint = document.getElementById("sphere-exp-hint");
     var inerted = [];
-    function setExpanded(on) {
+    var sphereOpener = null;
+    function setExpanded(on, opener) {
       if (!wrap) return;
       var next = !!on;
       if (isExpanded() === next) return;
+      if (next) sphereOpener = opener || document.activeElement;
       wrap.classList.toggle("sphere-expanded", next);
       document.documentElement.classList.toggle("sphere-modal-open", next);
       if (expHead) expHead.hidden = !next;
@@ -3037,9 +3054,21 @@
       setBeacons(curLens);
       paint();
       if (next && closeBtn) closeBtn.focus();
-      else if (!next && expBtn) expBtn.focus();
+      else if (!next && sphereOpener && sphereOpener.isConnected) {
+        var restore = sphereOpener;
+        sphereOpener = null;
+        if (restore.classList.contains("b-dp-btn")) {
+          setTimeout(function () {
+            if (restore.isConnected) restore.focus({ preventScroll: true });
+          }, 100);
+        } else restore.focus({ preventScroll: true });
+      }
     }
-    if (expBtn) expBtn.addEventListener("click", function () { setExpanded(!isExpanded()); });
+    if (expBtn) expBtn.addEventListener("click", function () {
+      var opener = expBtn.__sphereOpener || expBtn;
+      expBtn.__sphereOpener = null;
+      setExpanded(!isExpanded(), opener);
+    });
     if (closeBtn) closeBtn.addEventListener("click", function () { setExpanded(false); });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && isExpanded()) setExpanded(false);
@@ -3596,7 +3625,10 @@
     var docEl = pill.querySelector(".b-dp-doc");
     var paEl = pill.querySelector(".b-dp-pa");
     var btn = pill.querySelector(".b-dp-btn");
-    btn.addEventListener("click", function () { expBtn.click(); });
+    btn.addEventListener("click", function () {
+      expBtn.__sphereOpener = btn;
+      expBtn.click();
+    });
 
     function updatePill() {
       var facing = host.getAttribute("data-facing");

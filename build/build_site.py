@@ -5057,6 +5057,11 @@ RETURN_BAR = """
 #__rb .__rb-row{flex-basis:100%;order:3;color:#66635a;font-variant-numeric:tabular-nums;white-space:normal}
 #__rb .__rb-row b{font-weight:600;color:#55524a}
 @media (max-width:44rem){#__rb .__rb-row{flex-basis:100%;order:3;white-space:normal}}
+@media (max-width:44rem){
+  #__rb a,#__rb .__rb-right a,#__rb-pill a,#__rb-pill.__rb-pair a,#__rb-hire .hire-links a{
+    min-height:44px;min-width:44px;align-items:center;padding-block:.35rem
+  }
+}
 /* what the piece was built from, in the owner's words, from pieces.json */
 #__rb .__rb-from{flex-basis:100%;order:5;font-weight:400;color:#66635a;line-height:1.4;max-width:70ch}
 #__rb .__rb-from b{font-weight:600;color:#55524a}
