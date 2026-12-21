@@ -5839,3 +5839,201 @@ main:has(.home){overflow-x:clip}
 }
 /* at a phone's width the lines are too fine to press one at a time */
 @media (max-width:44rem){.tpr a{pointer-events:none}}
+
+/* lane B: Work and Selected */
+/* One clear first screen on each: the name of the page, the choice of role,
+   then plain ruled rows. Lines and space group. The only frames left are the
+   controls a reader presses. */
+
+/* the role strip still does its work; these two pages show the choice where
+   the reader makes it */
+html:is(.shelf-page,.selected-review) aside.ctx{display:none}
+
+/* ------------------------------------------------------------ by role -- */
+.rp{margin:clamp(1.5rem,3vw,2.25rem) 0 0}
+.rp-bar{display:flex;flex-wrap:wrap;align-items:flex-end;column-gap:2.25rem;border-bottom:1px solid var(--ink)}
+.rp-bar .rp-k{margin:0;padding-bottom:.66rem;font-family:inherit;font-size:.97rem;font-weight:610;line-height:1.4;letter-spacing:-.008em;color:var(--ink)}
+.rp-tabs{display:flex;flex-wrap:wrap;column-gap:1.75rem}
+.rp-tabs a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:46px;margin-bottom:-1px;border-bottom:3px solid transparent;color:var(--ink-2);font-size:1.05rem;font-weight:520;text-decoration:none}
+.rp-tabs a:hover{color:var(--accent)}
+.rp-tabs a[aria-current]{color:var(--accent);border-bottom-color:var(--accent)}
+.rp-note{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 1.5rem;margin:.45rem 0 .2rem;font-size:.97rem;line-height:1.5;color:var(--ink-2)}
+.rp-nav{display:flex;flex-wrap:wrap;column-gap:1.4rem}
+.rp-nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:560;text-decoration:none}
+.rp-nav a:hover{text-decoration:underline;text-underline-offset:.25em}
+.rp-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--ink)}
+.rp-list li + li{border-top:1px solid var(--rule)}
+.rp-list a{display:grid;grid-template-columns:minmax(0,1fr) 1.25rem;column-gap:1rem;align-items:baseline;padding:.6rem 0;min-height:44px;color:var(--ink);text-decoration:none}
+.rp-t{grid-column:1;font-family:var(--serif);font-size:1.3rem;font-weight:400;line-height:1.2;letter-spacing:-.012em}
+.rp-s,.rp-first{grid-column:1;font-size:.97rem;line-height:1.45;color:var(--ink-2)}
+.rp-first{color:var(--accent);font-weight:560}
+.rp-i{grid-column:2;grid-row:1;justify-self:end;color:var(--accent)}
+.rp-list a:hover .rp-t{color:var(--accent)}
+@media (min-width:56rem){
+  .rp-list a{grid-template-columns:minmax(0,27rem) minmax(0,1fr) 6rem 1.25rem}
+  .rp-s{grid-column:2;grid-row:1}
+  .rp-first{grid-column:3;grid-row:1;justify-self:end}
+  .rp-i{grid-column:4}
+}
+:is(.rp,.sel-index) a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html:is(.shelf-page,.selected-review) main :is(a,button,input,select,summary,[tabindex]):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* --------------------------------------------------------------- Work -- */
+html.shelf-page .work-hero{padding-bottom:0}
+.work-head{display:grid;grid-template-columns:minmax(0,1fr);gap:1.6rem}
+html.shelf-page .work-hero h1.h1{margin:.2rem 0 .8rem;font-size:clamp(2.4rem,4.2vw,3.6rem)}
+html.shelf-page .work-hero .lede{max-width:36rem;margin:0;font-size:1rem;line-height:1.6}
+@media (min-width:64rem){
+  .work-head{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);column-gap:clamp(2.4rem,5vw,4.5rem);align-items:center}
+}
+
+/* the drawn bars, on the page rather than in a panel */
+html.shelf-page .oprof{margin:0;padding:0;border:0;background:none}
+html.shelf-page .op-cap{margin:0;padding:0 0 .5rem;border-bottom:1px solid var(--ink);font:560 .875rem/1.4 "InterVar","InterFallback",system-ui,sans-serif;color:var(--ink)}
+html.shelf-page .op-cap span + span{color:var(--ink-3);font-weight:480}
+html.shelf-page .op-row{padding:.4rem 0}
+html.shelf-page .op-n{font-size:.97rem;font-weight:500}
+html.shelf-page .op-c{font-family:var(--serif);font-size:1.6rem;font-weight:400}
+
+/* find by name: a ruled field, and the choices as words */
+html.shelf-page .tools-bar{display:flex;flex-wrap:wrap;align-items:center;column-gap:2.4rem;row-gap:0;margin:clamp(1.75rem,3.5vw,2.75rem) 0 0;padding:0;border:0;background:none}
+html.shelf-page .tools-bar input[type=search]{flex:1 1 100%;width:100%;padding:.6rem 0;font-size:1.2rem;background:none;border:0;border-bottom:1px solid var(--edge)}
+html.shelf-page .tools-bar .chipset{column-gap:1.2rem;row-gap:0}
+html.shelf-page .tools-bar .chip{min-width:1.5rem;min-height:44px;padding:0;border:0;background:none;color:var(--ink-2);font-size:.97rem;font-weight:500}
+html.shelf-page .tools-bar .chip:hover{color:var(--accent);background:none}
+/* pressed is marked as the Atlas marks its tabs: the accent, and a line under */
+html.shelf-page .tools-bar .chip[aria-pressed="true"],
+html.shelf-page .tools-bar .chip[aria-pressed="true"]:hover{background:none;color:var(--accent);font-weight:500;box-shadow:0 2px 0 var(--accent)}
+html.shelf-page .tools-bar .sortset{margin-left:auto}
+html.shelf-page .tools-bar .sortset select{min-height:44px;padding-block:0;padding-left:0;border:0;background-color:transparent;font-size:.97rem;font-weight:500}
+
+/* the standing readout: one line, not a second panel */
+html.shelf-page .denom{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem 1.6rem;margin:.35rem 0 0;padding:.65rem 0 0;border:0;border-top:1px solid var(--rule)}
+html.shelf-page .denom-h{margin:0;font-size:.95rem;color:var(--ink-3)}
+html.shelf-page .denom-l{display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;margin:0}
+html.shelf-page .denom-l > div{display:flex;align-items:baseline;gap:.4rem;padding:0;border:0}
+html.shelf-page .denom-l dt{font-size:.95rem;color:var(--ink-2)}
+html.shelf-page .denom-l dd{font-family:inherit;font-size:.95rem;letter-spacing:0;text-align:left}
+html.shelf-page .denom-l dd b{font-weight:640}
+html.shelf-page .denom-n{margin:0 0 0 auto;font-size:.95rem}
+/* the readout says the same thing in sight; this line stays for the announcement */
+html.js.shelf-page #resultnote{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* the statement as ruled rows */
+html.shelf-page .shelf{margin-top:3rem;border:0;background:none}
+/* the header bar does not stay, so a group's name holds at the very top */
+html.shelf-page .shelf > .grouphead{top:0;margin:0;padding:.75rem 0;border:0;border-bottom:1px solid var(--ink);background:var(--paper)}
+html.shelf-page .shelf > .grouphead::after{display:none}
+html.shelf-page .shelf > .grouphead h2{font-size:1.75rem}
+html.shelf-page .shelf .stmt-list{padding-inline:0;background:none}
+html.shelf-page .shelf .stmt-list > li{border-bottom:1px solid var(--rule)}
+html.shelf-page .shelf .stmt-list > li.sr-head,
+html.shelf-page .shelf .stmt-list > li[data-kind="tool"],
+html.shelf-page .shelf .stmt-list > li.sr-sub{margin-inline:0;padding-inline:0;background:none;box-shadow:none}
+html.shelf-page .shelf .stmt-list > li.sr-sub{border-top:1px solid var(--ink);border-bottom:0}
+html.shelf-page .shelf .stmt-list > li[data-kind]:hover,
+html.shelf-page .shelf .stmt-list > li[data-kind]:focus-visible,
+html.shelf-page .shelf .stmt-list > li[data-kind]:has(a:focus-visible){background:none;outline:0}
+html.shelf-page .shelf .stmt-list h3{font-family:var(--serif);font-size:1.3rem;font-weight:400;line-height:1.22;letter-spacing:-.012em}
+html.shelf-page .shelf .stmt-list h3 a:hover{color:var(--accent)}
+html.shelf-page .shelf .stmt-list .meta{border-top:0;padding-top:0}
+html.shelf-page .stmt-list .sr-head .stcol svg,
+html.shelf-page .stmt-list .sr-sub .sr-f{display:none}
+@media (min-width:64rem){
+  html.shelf-page .stmt-list > li[data-kind] .sr-t{display:grid;grid-template-columns:1.6rem minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:.9rem;align-content:start}
+  html.shelf-page .stmt-list > li[data-kind] .sr-t > .num{grid-column:1;grid-row:1;margin:0;align-self:baseline}
+  html.shelf-page .stmt-list > li[data-kind] .sr-t > h3{grid-column:2;grid-row:1;align-self:baseline}
+  html.shelf-page .stmt-list > li[data-kind] .sr-t > .s{grid-column:2;grid-row:2}
+  html.shelf-page .stmt-list > li[data-kind] .sr-t > .meta{grid-column:2 / span 2;grid-row:3;align-self:start}
+  html.shelf-page .stmt-list > li[data-kind] .sr-t > .rule{grid-column:3;grid-row:1 / span 2;margin:.2rem 0 0}
+}
+
+/* ----------------------------------------------------------- Selected -- */
+html.selected-review .sel-hero{padding-block:clamp(2rem,4vw,3.25rem) 0}
+html.selected-review .hero.tight.sel-hero h1.h1{max-width:none;margin:.2rem 0 .7rem}
+.sel-avail{display:flex;flex-wrap:wrap;gap:.1rem .7rem;margin:0;font-size:1rem;font-weight:480;color:var(--ink-2)}
+.sel-avail b{color:var(--accent);font-weight:600}
+.sel-index{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--ink)}
+html:not(.js) .sel-index{margin-top:1.75rem;border-top:1px solid var(--ink)}
+.rp:has(.rp-panel:not([hidden])) + .sel-index{border-top:1px solid var(--ink)}
+.sel-index li{position:relative}
+.sel-index li + li{border-top:1px solid var(--rule)}
+.sel-index a{display:grid;grid-template-columns:2rem minmax(0,1fr) 1.25rem;column-gap:1rem;align-items:baseline;padding:.75rem 0;color:var(--ink);text-decoration:none}
+.sel-index .num{grid-column:1;grid-row:1;font-size:.875rem;color:var(--ink-3)}
+.sx-r,.sx-t,.sx-s{grid-column:2}
+.sx-r{font-size:.95rem;font-weight:560;color:var(--ink-2)}
+.sx-t{font-family:var(--serif);font-size:1.4rem;font-weight:400;line-height:1.2;letter-spacing:-.015em}
+.sx-s{font-size:.97rem;line-height:1.45;color:var(--ink-2)}
+.sx-i{grid-column:3;grid-row:1;justify-self:end;color:var(--accent)}
+.sel-index a:hover .sx-t{color:var(--accent)}
+.sel-index li.rp-on::before{content:"";position:absolute;left:-.8rem;top:.7rem;bottom:.7rem;width:2px;background:var(--accent)}
+.sel-index li.rp-on :is(.sx-r,.sx-t){color:var(--accent)}
+.sel-index li.rp-off .sx-t{color:var(--ink-3)}
+@media (min-width:64rem){
+  .sel-index a{grid-template-columns:2rem 10.5rem minmax(0,22rem) minmax(0,1fr) 1.25rem}
+  .sx-r{grid-column:2;grid-row:1}
+  .sx-t{grid-column:3;grid-row:1}
+  .sx-s{grid-column:4;grid-row:1}
+  .sx-i{grid-column:5}
+}
+
+html.selected-review .hirebriefs{margin:clamp(3.5rem,7vw,5.5rem) 0 clamp(3rem,6vw,4.5rem)}
+html.selected-review .hirebrief,
+html.selected-review .hirebrief:not(:has(.hb-role)){padding:1.5rem 0 0;border:0;border-top:1px solid var(--ink)}
+
+/* the same eight slots, beside the sentence that explains them */
+.sel-shape{display:grid;grid-template-columns:minmax(0,1fr);gap:1.8rem;margin-top:clamp(3rem,6vw,5rem);padding-top:1.5rem;border-top:1px solid var(--ink)}
+@media (min-width:64rem){
+  .sel-shape{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);column-gap:clamp(2.4rem,5vw,4.5rem);align-items:start}
+}
+.sel-shape .lede{margin:0;font-size:1.08rem;line-height:1.6}
+html.selected-review .slotwrap{position:static;padding:0;border:0;background:none}
+html.selected-review .slotwrap .slots-h{margin:0;padding:0;font-size:1.05rem;color:var(--ink)}
+html.selected-review .slotcount{position:static;margin:.2rem 0 .8rem;font:480 .95rem/1.4 "InterVar","InterFallback",system-ui,sans-serif;color:var(--ink-3)}
+html.selected-review :is(.slots,.slotnames,.slotkey){font-size:.875rem}
+
+/* the two ways on, and the register behind its summary */
+html.selected-review .review-handoff{margin-top:clamp(3rem,6vw,4.5rem);padding:1.5rem 0 0;border:0;border-top:1px solid var(--ink);background:none}
+html.selected-review .handoff-label{font-size:.95rem;font-weight:600}
+html.selected-review .handoff-line{font-size:1rem}
+html.selected-review .handoff-who{font-size:.9rem;font-weight:480}
+html.selected-review .handoff-acts{align-items:center;column-gap:1.4rem}
+html.selected-review .handoff-go{min-height:44px;padding:0;border:0;background:none;color:var(--accent);font-size:1rem;font-weight:560}
+html.selected-review .handoff-go:first-child{padding:0 1.15rem;background:var(--ink);color:var(--paper);font-weight:600}
+html.selected-review .handoff-go:hover{background:none;color:var(--accent);text-decoration:underline;text-underline-offset:.25em}
+html.selected-review .handoff-go:first-child:hover{background:var(--accent);color:var(--paper);text-decoration:none}
+
+html.selected-review .full-audit{margin-top:2rem;border:0;background:none}
+html.selected-review .full-audit > summary{padding:.9rem 0;border:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+html.selected-review .audit-label{font-size:.95rem;line-height:1.5}
+html.selected-review .audit-open{font-size:.97rem}
+html.selected-review .full-audit-inner{padding:1.25rem 0 0;border:0}
+html.selected-review .case{padding:1.6rem 0;border:0;border-top:1px solid var(--ink);border-radius:0;background:none}
+html.selected-review .ceyebrow :is(.kind,.csurf,.cdate){padding:0;border:0;background:none}
+html.selected-review .ctitle{font-family:var(--serif);font-weight:400}
+html.selected-review .cmeasure{padding-inline:0;border-color:var(--rule);background:none}
+
+/* narrower than a desktop: nothing is pushed to the far side of a wrapped line */
+@media (max-width:63.99rem){
+  html.shelf-page .tools-bar .sortset,
+  html.shelf-page .denom-n{margin-left:0}
+}
+/* a phone: a shorter head, so the roles and the search arrive sooner, and the
+   five roles on one line */
+@media (max-width:40rem){
+  html.shelf-page .work-hero,
+  html.selected-review .sel-hero{padding-top:1.4rem}
+  html.shelf-page .work-hero .lede{font-size:.95rem;line-height:1.5}
+  html.shelf-page .op-row{padding:.15rem 0}
+  html.shelf-page .op-bars{height:1.9rem}
+  .work-head{gap:1.1rem}
+  .rp-bar .rp-k{width:100%;padding:0 0 .1rem}
+  .rp-tabs{column-gap:.85rem}
+}
+@media (max-width:23rem){
+  .rp-tabs{column-gap:.2rem}
+  .rp-tabs a{font-size:.95rem}
+}
+@media print{
+  .rp{display:none}
+}
