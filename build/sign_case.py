@@ -110,7 +110,11 @@ def facts(d=None):
         if not d["lines"][r["line"]]["box"].startswith(r["form"] + " "):
             raise SystemExit("sign_case: a %s slip falls on line %s, which the case reads from %s"
                              % (r["form"], r["line"], d["lines"][r["line"]]["box"]))
-    for want in [x["src"] for x in lines] + [d["total_line"]["src"], "cra-change"]:
+    extra_src = [d["net_line"]["src"], d["taxable_line"]["src"], "cra-12100-joint", "cra-20800",
+                 "ita-2", "ita-3", "ita-5", "ita-12"]
+    extra_src += [x["src"] for x in d.get("deductions") or []]
+    extra_src += [f["ita"] for f in d.get("files") or []] + [f["cra"] for f in d.get("files") or []]
+    for want in [x["src"] for x in lines] + [d["total_line"]["src"], "cra-change"] + extra_src:
         if want not in srcs:
             raise SystemExit("sign_case: the page cites %s, which content/sign-case.json does not list" % want)
 
@@ -138,7 +142,121 @@ def facts(d=None):
             "lines": lines, "over_line": by_line[over["line"]], "short_line": by_line[short["line"]],
             "gap": over["diff"], "employer": employer(), "year": int(d["year"]),
             "total": d["total_line"], "sources": d["sources"], "srcn": {x["id"]: i for i, x in enumerate(d["sources"], 1)},
-            "practice": (d.get("from_practice") or "").strip()}
+            "practice": (d.get("from_practice") or "").strip(),
+            "engagement": engagement(d, env, key, env_sum, key_sum)}
+
+
+def _share(row):
+    num = int(row.get("share_num", 1))
+    den = int(row.get("share_den", 1))
+    if den <= 0 or num < 0 or num > den:
+        raise SystemExit("sign_case: a slip share is not a usable fraction")
+    cents = int(row["cents"])
+    if cents * num % den:
+        raise SystemExit("sign_case: a slip share does not land on a whole cent")
+    return cents * num // den
+
+
+def _line_map(rows, supported=False):
+    out = {}
+    for r in rows:
+        amt = _share(r) if supported else int(r["cents"])
+        out[r["line"]] = out.get(r["line"], 0) + amt
+    return out
+
+
+def _file_facts(spec, lines_meta):
+    env, key = spec["envelope"], spec["keyed"]
+    for r in env:
+        if r["line"] not in lines_meta:
+            raise SystemExit("sign_case: file %s has a slip on unnamed line %s" % (spec["id"], r["line"]))
+        if not lines_meta[r["line"]]["box"].startswith(r["form"] + " "):
+            raise SystemExit("sign_case: file %s reads a %s from the wrong box" % (spec["id"], r["form"]))
+        _share(r)
+    for r in key:
+        if r["line"] not in lines_meta:
+            raise SystemExit("sign_case: file %s keys a slip to unnamed line %s" % (spec["id"], r["line"]))
+    env_by = _line_map(env, supported=True)
+    key_by = _line_map(key, supported=False)
+    line_ids = sorted(set(env_by) | set(key_by) | set(lines_meta))
+    rows = []
+    for ln in line_ids:
+        e, k = env_by.get(ln, 0), key_by.get(ln, 0)
+        meta = lines_meta[ln]
+        rows.append({"line": ln, "name": meta["name"], "src": meta["src"],
+                     "env": e, "key": k, "diff": k - e})
+    env_sum = sum(env_by.values())
+    key_sum = sum(key_by.values())
+    return {"id": spec["id"], "title": spec["title"], "trap": spec["trap"],
+            "ita": spec["ita"], "cra": spec["cra"], "envelope": env, "keyed": key,
+            "lines": rows, "env_sum": env_sum, "key_sum": key_sum,
+            "diff": key_sum - env_sum,
+            "open": [x for x in rows if x["diff"]]}
+
+
+def engagement(d, env, key, env_sum, key_sum):
+    """The rest of the synthetic engagement, plus the income bridges."""
+    files = [_file_facts(spec, d["lines"]) for spec in d.get("files") or []]
+    if len(files) != 3:
+        raise SystemExit("sign_case: the engagement needs the three further illustrative files")
+    # File B must omit a second T4; File C must key a joint slip above the share;
+    # File D must move a real amount to the wrong line while total income ties.
+    b, c, dfile = files
+    if b["diff"] >= 0 or not any(r["form"] == "T4" and r["issuer"] == "Northline Logistics" for r in b["envelope"]):
+        raise SystemExit("sign_case: file B should leave a second T4 unkeyed")
+    if any(r["issuer"] == "Northline Logistics" for r in b["keyed"]):
+        raise SystemExit("sign_case: file B should not key the second T4")
+    if c["env_sum"] * 2 != c["envelope"][0]["cents"] or c["key_sum"] != c["envelope"][0]["cents"]:
+        raise SystemExit("sign_case: file C should support half the joint T5 and key the face")
+    if dfile["diff"] != 0 or not dfile["open"]:
+        raise SystemExit("sign_case: file D should misclassify an amount without moving total income")
+
+    mat = int(d["materiality_cents"])
+    if mat <= 0:
+        raise SystemExit("sign_case: materiality must be a positive cent amount")
+
+    # The signature pack keeps its own teaching amounts. The income bridge
+    # reconstructs the three further full-year files only, so a $1,200 T4
+    # from the first envelope is not stacked onto a $48,200 T4 from File B.
+    supported, reported = {}, {}
+    for f in files:
+        for ln, amt in _line_map(f["envelope"], supported=True).items():
+            supported[ln] = supported.get(ln, 0) + amt
+        for ln, amt in _line_map(f["keyed"], supported=False).items():
+            reported[ln] = reported.get(ln, 0) + amt
+    income_lines = []
+    for ln in sorted(d["lines"]):
+        e, k = supported.get(ln, 0), reported.get(ln, 0)
+        meta = d["lines"][ln]
+        income_lines.append({"line": ln, "name": meta["name"], "src": meta["src"],
+                             "env": e, "key": k, "diff": k - e})
+    tot_env = sum(supported.values())
+    tot_key = sum(reported.values())
+    ded = d.get("deductions") or []
+    ded_sum = sum(int(x["cents"]) for x in ded)
+    z = int(d.get("line_25700_cents") or 0)
+    net_env = tot_env - ded_sum
+    net_key = tot_key - ded_sum
+    tax_env = net_env - z
+    tax_key = net_key - z
+    if tot_env != sum(f["env_sum"] for f in files):
+        raise SystemExit("sign_case: reconstructed supported income does not foot to files B to D")
+    if tot_key != sum(f["key_sum"] for f in files):
+        raise SystemExit("sign_case: reconstructed reported income does not foot to files B to D")
+    if tax_env - tax_key != tot_env - tot_key:
+        raise SystemExit("sign_case: the taxable-income difference should equal the total-income difference")
+    material_files = [f for f in files if any(abs(x["diff"]) >= mat for x in f["lines"])]
+    if len(material_files) != 3:
+        raise SystemExit("sign_case: each further file should carry a material line difference")
+    return {"client": d["client"], "province": d["province"], "materiality": mat,
+            "files": files, "income_lines": income_lines,
+            "tot_env": tot_env, "tot_key": tot_key, "tot_diff": tot_key - tot_env,
+            "deductions": ded, "ded_sum": ded_sum, "line_25700": z,
+            "net_env": net_env, "net_key": net_key, "net_diff": net_key - net_env,
+            "tax_env": tax_env, "tax_key": tax_key, "tax_diff": tax_key - tax_env,
+            "net_line": d["net_line"], "taxable_line": d["taxable_line"],
+            "taxwide": d["taxwide_line"],
+            "sign_ok": tot_key == tot_env and all(x["diff"] == 0 for x in income_lines)}
 
 
 def _cite(f, sid):
@@ -307,6 +425,101 @@ def _tests(f):
     </table>'''
 
 
+def _file_table(f, file):
+    env_rows = "".join(
+        '<tr><td>%s</td><td>%s</td><td class="num">%s</td><td class="num">%s</td></tr>'
+        % (esc(_slipname(r)), esc(r["line"]), money(r["cents"]), money(_share(r)))
+        for r in file["envelope"])
+    key_rows = "".join(
+        '<tr><td class="num">%d</td><td>%s</td><td>%s</td><td class="num">%s</td></tr>'
+        % (i, esc(_slipname(r)), esc(r["line"]), money(r["cents"]))
+        for i, r in enumerate(file["keyed"], 1))
+    line_rows = "".join(
+        '<tr%s><th scope="row">%s %s <span class="why">%s</span></th>'
+        '<td class="num">%s</td><td class="num">%s</td><td class="num">%s</td></tr>'
+        % (' class="open"' if x["diff"] else "", esc(x["line"]), _cite(f, x["src"]), esc(x["name"]),
+           money(x["env"]), money(x["key"]), money(x["diff"], signed=True))
+        for x in file["lines"] if x["env"] or x["key"] or x["diff"])
+    return f'''<section class="file" id="file-{esc(file["id"])}">
+  <h3>File {esc(file["id"])}: {esc(file["title"])}</h3>
+  <p>{esc(file["trap"])} {_cite(f, file["cra"])} {_cite(f, file["ita"])}</p>
+  <div class="papers-two">
+    <table class="t"><caption>File {esc(file["id"])} slips, with the share the return may report</caption>
+      <thead><tr><th>Slip</th><th>Line</th><th class="num">Face</th><th class="num">Supported</th></tr></thead>
+      <tbody>{env_rows}</tbody>
+      <tfoot><tr><th colspan="3">Supported total</th><td class="num">{money(file["env_sum"])}</td></tr></tfoot>
+    </table>
+    <table class="t"><caption>File {esc(file["id"])} rows keyed into the return</caption>
+      <thead><tr><th class="num">Row</th><th>Slip</th><th>Keyed line</th><th class="num">Amount</th></tr></thead>
+      <tbody>{key_rows}</tbody>
+      <tfoot><tr><th colspan="3">Keyed total</th><td class="num">{money(file["key_sum"])}</td></tr></tfoot>
+    </table>
+  </div>
+  <table class="t t-lines"><caption>File {esc(file["id"])}: slips to return lines</caption>
+    <thead><tr><th>Line</th><th class="num">Slips support</th><th class="num">Return reports</th><th class="num">Difference</th></tr></thead>
+    <tbody>{line_rows}</tbody>
+    <tfoot><tr><th>File total</th><td class="num">{money(file["env_sum"])}</td><td class="num">{money(file["key_sum"])}</td><td class="num">{money(file["diff"], signed=True)}</td></tr></tfoot>
+  </table>
+</section>'''
+
+
+def _engagement(f):
+    e = f["engagement"]
+    files_html = "".join(_file_table(f, file) for file in e["files"])
+    line_rows = "".join(
+        '<tr%s><th scope="row">%s %s <span class="why">%s</span></th>'
+        '<td class="num">%s</td><td class="num">%s</td><td class="num">%s</td></tr>'
+        % (' class="open"' if x["diff"] else "", esc(x["line"]), _cite(f, x["src"]), esc(x["name"]),
+           money(x["env"]), money(x["key"]), money(x["diff"], signed=True))
+        for x in e["income_lines"])
+    ded_rows = "".join(
+        '<tr><th scope="row">%s %s <span class="why">%s</span></th><td class="num">%s</td></tr>'
+        % (esc(x["line"]), _cite(f, x["src"]), esc(x["name"]), money(x["cents"]))
+        for x in e["deductions"])
+    verdict = ("The reconstructed return is not ready for signature."
+               if not e["sign_ok"] else
+               "The reconstructed income lines tie.")
+    return f'''<section class="engage" id="engagement">
+  <h2>The rest of the engagement</h2>
+  <p>The signature pack above is the first envelope, with its own teaching amounts. Files B, C and D are three further illustrative files for {esc(e["client"])}. They use full-year synthetic amounts and are not stacked onto the {money(f["env_sum"])} signature pack. Every name and amount is synthetic. Materiality for this review is {money(e["materiality"])}: a line difference at or above that amount stops a signature.</p>
+  {files_html}
+  <h2>Income through to taxable income</h2>
+  <p>Income Tax Act s. 3 starts from income from each office, employment, business and property {_cite(f, "ita-3")}. Subsection 5(1) is the employment inclusion {_cite(f, "ita-5")}. Paragraph 12(1)(c) is the interest inclusion {_cite(f, "ita-12")}. CRA then places those amounts on lines 10100, 12100 and 13000, and totals them on line 15000 {_cite(f, f["total"]["src"])}. Line 23600 is line 15000 minus lines 20700 to 23500 {_cite(f, e["net_line"]["src"])}. Line 26000 is line 23600 minus line 25700, and that taxable income is the base for federal tax and, except Quebec, for Form 428 {_cite(f, e["taxable_line"]["src"])} {_cite(f, "ita-2")}. This page computes those income bridges. It does not compute tax payable.</p>
+  <table class="t t-lines"><caption>Files B to D reconstructed: slips to income lines</caption>
+    <thead><tr><th>Line</th><th class="num">Slips support</th><th class="num">Return reports</th><th class="num">Difference</th></tr></thead>
+    <tbody>{line_rows}</tbody>
+    <tfoot><tr><th>{esc(f["total"]["line"])} {_cite(f, f["total"]["src"])} <span class="why">{esc(f["total"]["name"])}</span></th>
+      <td class="num">{money(e["tot_env"])}</td><td class="num">{money(e["tot_key"])}</td><td class="num">{money(e["tot_diff"], signed=True)}</td></tr></tfoot>
+  </table>
+  <table class="t"><caption>Illustrative deductions used only for the income bridge</caption>
+    <thead><tr><th>Line</th><th class="num">Amount</th></tr></thead>
+    <tbody>{ded_rows}</tbody>
+    <tfoot><tr><th>Total deductions</th><td class="num">{money(e["ded_sum"])}</td></tr></tfoot>
+  </table>
+  <table class="t t-lines"><caption>Net income and taxable income, supported against reported</caption>
+    <thead><tr><th>Line</th><th class="num">Supported</th><th class="num">Reported</th><th class="num">Difference</th></tr></thead>
+    <tbody>
+      <tr class="open"><th scope="row">{esc(e["net_line"]["line"])} {_cite(f, e["net_line"]["src"])} <span class="why">{esc(e["net_line"]["name"])}</span></th>
+        <td class="num">{money(e["net_env"])}</td><td class="num">{money(e["net_key"])}</td><td class="num">{money(e["net_diff"], signed=True)}</td></tr>
+      <tr class="open"><th scope="row">{esc(e["taxable_line"]["line"])} {_cite(f, e["taxable_line"]["src"])} <span class="why">{esc(e["taxable_line"]["name"])}</span></th>
+        <td class="num">{money(e["tax_env"])}</td><td class="num">{money(e["tax_key"])}</td><td class="num">{money(e["tax_diff"], signed=True)}</td></tr>
+    </tbody>
+  </table>
+  <p>Supported taxable income is {money(e["tax_env"])}. The keyed return reports {money(e["tax_key"])}. The difference is {money(e["tax_diff"], signed=True)}, the same {money(e["tot_diff"], signed=True)} that total income is out, because the illustrative deductions and line 25700 do not change. {verdict}</p>
+  <h2>Sign-off criteria</h2>
+  <ol class="criteria">
+    <li>Every slip in every envelope is keyed once, to the line CRA assigns to that box.</li>
+    <li>A joint-account T5 is keyed at the taxpayer's contribution share, not at the slip face {_cite(f, "cra-12100-joint")}.</li>
+    <li>Line 10100 equals box 14 of all T4 slips {_cite(f, "cra-10100")}.</li>
+    <li>Line 15000 equals the sum of the supported income lines, and a tying total is not enough if two lines are wrong in opposite directions.</li>
+    <li>Line 23600 and line 26000 are recomputed from the corrected line 15000.</li>
+    <li>Any line difference at or above {money(e["materiality"])} is material for this review. The file is sent back with the question that names the slip, the line and the computed difference.</li>
+    <li>A hold with no question is not a review. After assessment, a filed error is corrected through Change my return, ReFILE or Form T1-ADJ {_cite(f, "cra-change")}.</li>
+  </ol>
+  <p>On these criteria the reconstructed return is withheld. File A ties in total and fails slip by slip. File B omits a second T4. File C reports the joint-account face rather than the contribution share. File D puts T4A box 028 on the interest line. {esc(e["taxwide"])}</p>
+</section>'''
+
+
 def region(d=None):
     """The generated region of the page, exactly as check 47 expects it."""
     f = facts(d)
@@ -319,9 +532,9 @@ def region(d=None):
 <main id="main" class="case">
   <div class="first">
     <header class="lead">
-      <p class="kicker">Tax case · {f["year"]} T1 return · a fictional slip file</p>
+      <p class="kicker">Tax case · {f["year"]} T1 return · illustrative synthetic files</p>
       <h1>Would you sign?</h1>
-      <p class="tie">At {esc(f["employer"])}, Alex reconciled each T1 return to its source slips before it went out for signature. This file stages that check. The client, the issuers and every amount on this page are fictional.</p>{('<p class="practice">' + esc(f["practice"]) + '</p>') if f["practice"] else ""}
+      <p class="tie">{esc(f["engagement"]["taxwide"])} This file stages that check. The taxpayer, the issuers and every amount on this page are illustrative and synthetic. The signature pack is the first envelope. Three further full-year files, the income bridges and the sign-off criteria appear after the mark.</p>{('<p class="practice">' + esc(f["practice"]) + '</p>') if f["practice"] else ""}
     </header>
     <section class="totals" aria-label="The two totals">
       <p><span class="tl">Slips in the envelope</span><strong>{money(f["env_sum"])}</strong><span class="tn">{n_env} slips</span></p>
@@ -347,7 +560,7 @@ def region(d=None):
   <p class="src">Every amount on this page is computed by <code>build/sign_case.py</code> from the rows in <code>content/sign-case.json</code>. Your mark is kept in this browser only.</p>
 </main>{tpl}
 <template id="tests">{_figure(f)}<h2 class="tests-h">Three tests</h2>
-    {_tests(f)}</template>
+    {_tests(f)}{_engagement(f)}</template>
 <script>
 (function(){{
   var K="{STORE}", names={{sign:"Sign",withhold:"Withhold",request:"Request"}};
@@ -508,6 +721,13 @@ h1{margin:.35rem 0 0;font-size:clamp(2.3rem,6.4vw,4.6rem);line-height:.95;letter
 .cite:hover{text-decoration:underline}
 .boxes{margin:1rem 0 0;max-width:44rem;font-size:.92rem;color:var(--ink-2)}
 .practice{margin:.8rem 0 0;max-width:36rem;font-size:1rem;color:var(--ink)}
+.engage{margin:1.4rem 0 0;display:grid;gap:1rem}
+.engage h2,.engage h3{margin:0;font-weight:640}
+.engage h2{font-size:1.12rem}
+.engage h3{font-size:1.02rem}
+.engage p{margin:0;max-width:44rem}
+.file{display:grid;gap:.7rem;padding-top:.4rem;border-top:1px solid var(--rule)}
+.criteria{margin:0;padding-left:1.3rem;display:grid;gap:.45rem;max-width:44rem}
 .sources{margin:2.4rem 0 0;max-width:48rem;border-top:1px solid var(--rule);padding-top:.8rem}
 .sources h2{margin:0;font-size:1rem;font-weight:640}
 .src-note{margin:.3rem 0 0;font-size:.88rem;color:var(--ink-2)}

@@ -65,4 +65,15 @@
   #t1-case-description { margin-top: 0; }
   #t1-review .t1-sources .t1-edit { margin-left: 0; flex-basis: 100%; }
 }
+#t1-review .t1-tieout { margin: 2rem 0 0; display: grid; gap: 1rem; min-width: 0; }
+#t1-review .t1-tieout h2, #t1-review .t1-tieout h3 { margin: 0; }
+#t1-review .t1-tieout p, #t1-review .t1-examples { overflow-wrap: anywhere; max-width: 48rem; }
+#t1-review .t1-scroll { overflow-x: auto; max-width: 100%; }
+#t1-review .t1-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+#t1-review .t1-table caption { text-align: left; padding: 0 0 .4rem; color: var(--ink-2); }
+#t1-review .t1-table th, #t1-review .t1-table td { padding: .4rem .5rem .4rem 0; border-top: 1px solid var(--rule-strong); text-align: left; vertical-align: baseline; }
+#t1-review .t1-table .num { text-align: right; white-space: nowrap; }
+#t1-review .t1-table tfoot th, #t1-review .t1-table tfoot td { border-top: 1px solid var(--ink); font-weight: 640; }
+#t1-review .t1-table tr.is-open th, #t1-review .t1-table tr.is-open td { color: var(--tool); }
+#t1-review .t1-examples { margin: 0; padding-left: 1.3rem; display: grid; gap: .4rem; }
 @media print { #t1-review .t1-case-options, #t1-review .t1-edit, .t1-editor-return {display: none} #t1-questions article {break-inside: avoid} }

@@ -72,6 +72,17 @@
   #t1-case-description { margin-top: 0; }
   #t1-review .t1-sources .t1-edit { margin-left: 0; flex-basis: 100%; }
 }
+#t1-review .t1-tieout { margin: 2rem 0 0; display: grid; gap: 1rem; min-width: 0; }
+#t1-review .t1-tieout h2, #t1-review .t1-tieout h3 { margin: 0; }
+#t1-review .t1-tieout p, #t1-review .t1-examples { overflow-wrap: anywhere; max-width: 48rem; }
+#t1-review .t1-scroll { overflow-x: auto; max-width: 100%; }
+#t1-review .t1-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+#t1-review .t1-table caption { text-align: left; padding: 0 0 .4rem; color: var(--ink-2); }
+#t1-review .t1-table th, #t1-review .t1-table td { padding: .4rem .5rem .4rem 0; border-top: 1px solid var(--rule-strong); text-align: left; vertical-align: baseline; }
+#t1-review .t1-table .num { text-align: right; white-space: nowrap; }
+#t1-review .t1-table tfoot th, #t1-review .t1-table tfoot td { border-top: 1px solid var(--ink); font-weight: 640; }
+#t1-review .t1-table tr.is-open th, #t1-review .t1-table tr.is-open td { color: var(--tool); }
+#t1-review .t1-examples { margin: 0; padding-left: 1.3rem; display: grid; gap: .4rem; }
 @media print { #t1-review .t1-case-options, #t1-review .t1-edit, .t1-editor-return {display: none} #t1-questions article {break-inside: avoid} }
 </style>
 <noscript><style>.t1-case-options, .t1-edit, .t1-editor-return {display:none !important} #t1-editors input {pointer-events:none}</style></noscript>
@@ -114,7 +125,7 @@
   <header>
     <p class="t1-kicker">Ontario · 2025 · Fictional returns</p>
     <h1>T1 second review</h1>
-    <p class="t1-lead">Choose a return or edit the figures to see what to ask before filing.</p>
+    <p class="t1-lead">Choose a return or edit the figures to see what to ask before filing. The tie-out below is computed from the slips. Every taxpayer amount is illustrative and synthetic.</p>
   </header>
   <div class="t1-casebar">
     <div class="t1-case-options">
@@ -124,9 +135,34 @@
     <p id="t1-case-description">A second employer sent a late slip. A joint account also earned interest during the year.</p>
     <noscript><p>Showing Job change. Switching returns and editing figures need JavaScript.</p></noscript>
   </div>
+  <div id="t1-tieout"><section class="t1-tieout" aria-labelledby="t1-tieout-heading">
+    <h2 id="t1-tieout-heading">Slip-to-return tie-out</h2>
+    <p>These figures are illustrative and synthetic. Materiality for this review is $1. The diagnostic computes lines 10100, 11500 and 12100, then line 15000, line 23600 and line 26000. It does not compute federal or Ontario tax payable. Line 26000 is the taxable income used for federal tax and, except Quebec, for provincial tax. Editing a return input recomputes the tie-out.</p>
+    <div class="t1-scroll"><table class="t1-table"><caption>Slips supporting this return</caption>
+      <thead><tr><th>Slip</th><th>Issuer</th><th>Line</th><th class="num">Amount</th></tr></thead>
+      <tbody><tr><td>T4</td><td>First employer</td><td>10100</td><td class="num">$47,500</td></tr><tr><td>T4</td><td>Second employer</td><td>10100</td><td class="num">$6,500</td></tr><tr><td>T5</td><td>Joint account, client share</td><td>12100</td><td class="num">$420</td></tr></tbody>
+      <tfoot><tr><th colspan="3">Supported total income</th><td class="num">$54,420</td></tr></tfoot>
+    </table></div>
+    <div class="t1-scroll"><table class="t1-table"><caption>Federal income lines against the slips</caption>
+      <thead><tr><th>Line</th><th class="num">Slips support</th><th class="num">Return reports</th><th class="num">Difference</th><th>Materiality</th></tr></thead>
+      <tbody><tr class="is-open"><th scope="row">10100 <span>Employment income</span></th><td class="num">$54,000</td><td class="num">$47,500</td><td class="num">−$6,500</td><td>Material</td></tr><tr class="is-open"><th scope="row">12100 <span>Interest and other investment income</span></th><td class="num">$420</td><td class="num">$210</td><td class="num">−$210</td><td>Material</td></tr></tbody>
+      <tfoot><tr><th>15000 Total income</th><td class="num">$54,420</td><td class="num">$47,710</td><td class="num">−$6,710</td><td>Material</td></tr></tfoot>
+    </table></div>
+    <div class="t1-scroll"><table class="t1-table"><caption>Net income and taxable income</caption>
+      <thead><tr><th>Step</th><th class="num">Supported</th><th class="num">Reported</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Deductions on lines 20800, 20805 and 21000</th><td class="num">$2,400</td><td class="num">$2,400</td></tr>
+        <tr><th scope="row">23600 Net income</th><td class="num">$52,020</td><td class="num">$45,310</td></tr>
+        <tr><th scope="row">26000 Taxable income</th><td class="num">$52,020</td><td class="num">$45,310</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Worked discrepancies</h3>
+    <ol class="t1-examples"><li>Line 10100: slips support $54,000, the return reports $47,500, difference −$6,500. The absolute difference is at or above the $1 materiality threshold.</li><li>Line 12100: slips support $420, the return reports $210, difference −$210. The absolute difference is at or above the $1 materiality threshold.</li><li>Line 15000: slips support $54,420, the return reports $47,710, difference −$6,710.</li></ol>
+    <p>Supported taxable income is $52,020. Reported taxable income is $45,310. Difference −$6,710.</p>
+  </section></div>
   <div class="t1-columns">
     <section aria-labelledby="t1-status">
-      <h2 id="t1-status" tabindex="-1" aria-live="polite">3 questions</h2>
+      <h2 id="t1-status" tabindex="-1" aria-live="polite">4 questions</h2>
       <p id="t1-clear" hidden>No differences found in these comparisons. Other issues may still need review.</p>
       <div id="t1-questions"><article data-flag-id="1">
   <div class="t1-question-meta">Line 10100 · Employment income</div>
@@ -182,6 +218,12 @@
   <p data-comparison><span>HBP minimum due <b>$0</b></span><span>HBP designation plus shortfall on line 12900 <b>$0</b></span></p>
   <p>Compare the required minimum with the designated repayment plus any shortfall already reported on line 12900. Exclude other income on that line.</p>
   <div class="t1-sources"><a href="https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s7/5000-s7-25e.pdf">CRA Schedule 7, Part B</a> <a class="t1-edit" href="#t1-edit-9">Edit inputs</a></div>
+</article><article data-flag-id="10">
+  <div class="t1-question-meta">Line 15000 · Total income</div>
+  <h3>Does line 15000 equal the income the slips support?</h3>
+  <p data-comparison><span>Slips support, line 15000 <b>$54,420</b></span><span>Line 15000 <b>$47,710</b></span></p>
+  <p>Add the supported employment and interest amounts. A review that stops at one line can miss a total that is still wrong.</p>
+  <div class="t1-sources"><a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/5000-g.html">CRA 2025 guide, 5000-G</a> <a class="t1-edit" href="#t1-edit-10">Edit inputs</a></div>
 </article></div>
     </section>
     <section aria-labelledby="t1-editors-heading">
@@ -222,18 +264,22 @@
   <summary>Home Buyers’ Plan<span data-editor-state></span></summary>
   <div class="t1-editor-fields"><label>HBP minimum due <input data-field="0" type="number" min="0" step="1" inputmode="numeric" value="0" required autocomplete="off" disabled></label><label>HBP designation plus shortfall on line 12900 <input data-field="1" type="number" min="0" step="1" inputmode="numeric" value="0" required autocomplete="off" disabled></label></div>
   <a class="t1-editor-return" href="#t1-status">Back to questions</a>
+</details><details id="t1-edit-10" data-editor-id="10" class="is-flagged">
+  <summary>Total income<span data-editor-state>Review</span></summary>
+  <div class="t1-editor-fields"><label>Slips support, line 15000 <input data-field="0" type="number" min="0" step="1" inputmode="numeric" value="54420" required autocomplete="off" disabled></label><label>Line 15000 <input data-field="1" type="number" min="0" step="1" inputmode="numeric" value="47710" required autocomplete="off" disabled></label></div>
+  <a class="t1-editor-return" href="#t1-status">Back to questions</a>
 </details></div>
       <p class="t1-units">Whole Canadian dollars. Use fictional figures only. Edits stay in this tab and reset when you switch cases.</p>
     </section>
   </div>
   <section class="t1-method" aria-labelledby="t1-method-heading">
     <h2 id="t1-method-heading">How the review works</h2>
-    <p>These fictional cases cover selected federal lines for Ontario residents in 2025. Fixed comparisons ask questions only. They give no recommendations, calculate no tax and do not check eligibility, provincial credits or missing documents outside the inputs.</p>
-    <p><a href="https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-r/5006-r-25e.pdf">CRA Ontario return, page 5</a> · Sources read 2026-12-19.</p>
-    <p>At Taxwide Inc., Alex prepared and reconciled T1 personal returns for 200+ client files in DT Max through the 2026 filing season.</p>
+    <p>These fictional cases cover selected federal lines for Ontario residents in 2025. The comparison questions still ask rather than recommend. The tie-out computes slip totals, line differences, net income and taxable income, and it recomputes when an input changes. It does not compute tax payable, because no rate table is an input on this page. Materiality is $1.</p>
+    <p><a href="https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-r/5006-r-25e.pdf">CRA Ontario return, page 5</a> · <a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/5000-g.html">CRA 2025 guide, 5000-G</a> · <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-23600-net-income.html">CRA line 23600</a> · <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-26000-taxable-income.html">CRA line 26000</a> · <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-11500-other-pensions-superannuation.html">CRA line 11500</a> · Sources read 2026-12-19, 2026-12-21.</p>
+    <p>Tax Associate (Co-op) at Taxwide Inc.: worked on 200+ client files.</p>
   </section>
 </main>
-<script type="application/json" id="t1-data">{"flags":[{"id":1,"title":"Employment income","line":"Line 10100","question":"Did you get a replacement T4 or a slip from another employer?","note":"Compare the latest slips with the return. A difference can mean a missing slip, a duplicate entry or a valid adjustment.","op":"neq","fields":["T4 box 14 total","Line 10100"],"sources":[{"label":"CRA employment income","url":"https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-10100-employment-income.html","read":"2026-12-19"}],"origin":""},{"id":2,"title":"Interest income","line":"Line 12100","question":"Who contributed to the account, and how much of the interest is yours?","note":"The return shows less than the share recorded here. Other investment income on this line can hide an omitted slip.","op":"gt","fields":["Your share of T5 box 13","Line 12100"],"sources":[{"label":"CRA T5 box 13","url":"https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/tax-slips/understand-your-tax-slips/t5-slips/t5-statement-investment-income-slip-information-individuals.html#bx13","read":"2026-12-19"},{"label":"CRA joint accounts","url":"https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-12100-interest-other-investment-income.html","read":"2026-12-19"}],"origin":""},{"id":3,"title":"Pension splitting","line":"Line 21000 and Form T1032","question":"Have you both signed the joint election to split pension income?","note":"The transferring partner has a deduction on the return. Form T1032 calls for both signatures.","op":"missing","fields":["Line 21000","Both signed T1032"],"sources":[{"label":"CRA Form T1032","url":"https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t1032/t1032-25e.txt","read":"2026-12-19"}],"origin":""},{"id":4,"title":"Spouse or partner amount","line":"Line 30300 and Schedule 5","question":"Can we confirm the net income on your partner’s return before claiming the spouse or partner amount?","note":"For partners living together all year, assume the full basic personal amount of {base} and no caregiver supplement. Subtract the partner’s net income, with a minimum result of zero.","op":"spouse","fields":["Line 30300","Partner’s net income, line 23600"],"sources":[{"label":"CRA Schedule 5, page 2","url":"https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s5/5000-s5-25e.pdf","read":"2026-12-19"},{"label":"CRA Ontario return, page 5","url":"https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-r/5006-r-25e.pdf","read":"2026-12-19"}],"origin":"","base":16129},{"id":5,"title":"Medical expenses","line":"Line 33099","question":"Which receipts fall outside the selected period or were already claimed?","note":"Use eligible payments in one 12-month period ending in 2025. Exclude amounts anyone claimed for 2024. These cases exclude deaths.","op":"gt","fields":["Line 33099","Unclaimed receipts in the 12-month period"],"sources":[{"label":"CRA guide, line 33099","url":"https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-25e.pdf","read":"2026-12-19"}],"origin":""},{"id":6,"title":"Unused tuition","line":"Federal Schedule 11, line 9","question":"Can we see your latest 2024 assessment or reassessment for unused tuition?","note":"Compare the unused federal amount carried forward, separately from this year’s tuition.","op":"neq","fields":["Schedule 11, line 9","2024 assessed balance"],"sources":[{"label":"CRA Schedule 11","url":"https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s11/5000-s11-25e.pdf","read":"2026-12-19"}],"origin":""},{"id":7,"title":"RRSP deduction","line":"Line 20800 and Schedule 7","question":"Did you transfer income into your RRSP that could explain the difference?","note":"The deduction exceeds the limit on the latest assessment. Schedule 7 accounts for qualifying transfers separately.","op":"gt","fields":["Line 20800","2025 limit on latest notice"],"sources":[{"label":"CRA Schedule 7, Part C","url":"https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s7/5000-s7-25e.pdf","read":"2026-12-19"}],"origin":""},{"id":8,"title":"FHSA deduction","line":"Line 20805 and Schedule 15","question":"Can we check the FHSA receipts and any transfers from your RRSP?","note":"The claim exceeds the maximum deduction on Schedule 15. Participation room alone cannot establish that maximum.","op":"gt","fields":["Line 20805","Schedule 15, line 51"],"sources":[{"label":"CRA Schedule 15, Step 3","url":"https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s15/5000-s15-25e.pdf","read":"2026-12-19"}],"origin":""},{"id":9,"title":"Home Buyers’ Plan","line":"Schedule 7, Part B and line 12900","question":"How much did you designate as a Home Buyers’ Plan repayment?","note":"Compare the required minimum with the designated repayment plus any shortfall already reported on line 12900. Exclude other income on that line.","op":"gt","fields":["HBP minimum due","HBP designation plus shortfall on line 12900"],"sources":[{"label":"CRA Schedule 7, Part B","url":"https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s7/5000-s7-25e.pdf","read":"2026-12-19"}],"origin":""}],"cases":[{"title":"Job change","description":"A second employer sent a late slip. A joint account also earned interest during the year.","values":[[54000,47500],[420,210],[0,false],[0,48000],[0,0],[0,1600],[2400,5300],[0,0],[0,0]]},{"title":"Retirement","description":"Partners who lived together all year split pension income and combined their medical receipts.","values":[[0,0],[640,640],[4800,false],[12000,8300],[4100,3500],[0,0],[0,0],[0,0],[0,0]]},{"title":"Home savings","description":"A homeowner made retirement contributions and has a repayment due under the Home Buyers’ Plan.","values":[[82000,82000],[180,180],[0,false],[0,0],[0,0],[0,0],[7600,6100],[5200,4000],[1200,800]]},{"title":"Reconciled","description":"The return agrees with the documents supplied. Try changing an amount to see which question opens.","values":[[63000,63000],[250,250],[0,false],[0,0],[1850,1850],[1100,1100],[4500,4500],[3200,3200],[0,0]]}]}</script>
+<script type="application/json" id="t1-data">{"flags":[{"id":1,"title":"Employment income","line":"Line 10100","question":"Did you get a replacement T4 or a slip from another employer?","note":"Compare the latest slips with the return. A difference can mean a missing slip, a duplicate entry or a valid adjustment.","op":"neq","fields":["T4 box 14 total","Line 10100"],"sources":[{"label":"CRA employment income","url":"https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-10100-employment-income.html","read":"2026-12-19"}],"origin":""},{"id":2,"title":"Interest income","line":"Line 12100","question":"Who contributed to the account, and how much of the interest is yours?","note":"The return shows less than the share recorded here. Other investment income on this line can hide an omitted slip.","op":"gt","fields":["Your share of T5 box 13","Line 12100"],"sources":[{"label":"CRA T5 box 13","url":"https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/tax-slips/understand-your-tax-slips/t5-slips/t5-statement-investment-income-slip-information-individuals.html#bx13","read":"2026-12-19"},{"label":"CRA joint accounts","url":"https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-12100-interest-other-investment-income.html","read":"2026-12-19"}],"origin":""},{"id":3,"title":"Pension splitting","line":"Line 21000 and Form T1032","question":"Have you both signed the joint election to split pension income?","note":"The transferring partner has a deduction on the return. Form T1032 calls for both signatures.","op":"missing","fields":["Line 21000","Both signed T1032"],"sources":[{"label":"CRA Form T1032","url":"https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t1032/t1032-25e.txt","read":"2026-12-19"}],"origin":""},{"id":4,"title":"Spouse or partner amount","line":"Line 30300 and Schedule 5","question":"Can we confirm the net income on your partner’s return before claiming the spouse or partner amount?","note":"For partners living together all year, assume the full basic personal amount of {base} and no caregiver supplement. Subtract the partner’s net income, with a minimum result of zero.","op":"spouse","fields":["Line 30300","Partner’s net income, line 23600"],"sources":[{"label":"CRA Schedule 5, page 2","url":"https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s5/5000-s5-25e.pdf","read":"2026-12-19"},{"label":"CRA Ontario return, page 5","url":"https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-r/5006-r-25e.pdf","read":"2026-12-19"}],"origin":"","base":16129},{"id":5,"title":"Medical expenses","line":"Line 33099","question":"Which receipts fall outside the selected period or were already claimed?","note":"Use eligible payments in one 12-month period ending in 2025. Exclude amounts anyone claimed for 2024. These cases exclude deaths.","op":"gt","fields":["Line 33099","Unclaimed receipts in the 12-month period"],"sources":[{"label":"CRA guide, line 33099","url":"https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-25e.pdf","read":"2026-12-19"}],"origin":""},{"id":6,"title":"Unused tuition","line":"Federal Schedule 11, line 9","question":"Can we see your latest 2024 assessment or reassessment for unused tuition?","note":"Compare the unused federal amount carried forward, separately from this year’s tuition.","op":"neq","fields":["Schedule 11, line 9","2024 assessed balance"],"sources":[{"label":"CRA Schedule 11","url":"https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s11/5000-s11-25e.pdf","read":"2026-12-19"}],"origin":""},{"id":7,"title":"RRSP deduction","line":"Line 20800 and Schedule 7","question":"Did you transfer income into your RRSP that could explain the difference?","note":"The deduction exceeds the limit on the latest assessment. Schedule 7 accounts for qualifying transfers separately.","op":"gt","fields":["Line 20800","2025 limit on latest notice"],"sources":[{"label":"CRA Schedule 7, Part C","url":"https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s7/5000-s7-25e.pdf","read":"2026-12-19"}],"origin":""},{"id":8,"title":"FHSA deduction","line":"Line 20805 and Schedule 15","question":"Can we check the FHSA receipts and any transfers from your RRSP?","note":"The claim exceeds the maximum deduction on Schedule 15. Participation room alone cannot establish that maximum.","op":"gt","fields":["Line 20805","Schedule 15, line 51"],"sources":[{"label":"CRA Schedule 15, Step 3","url":"https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s15/5000-s15-25e.pdf","read":"2026-12-19"}],"origin":""},{"id":9,"title":"Home Buyers’ Plan","line":"Schedule 7, Part B and line 12900","question":"How much did you designate as a Home Buyers’ Plan repayment?","note":"Compare the required minimum with the designated repayment plus any shortfall already reported on line 12900. Exclude other income on that line.","op":"gt","fields":["HBP minimum due","HBP designation plus shortfall on line 12900"],"sources":[{"label":"CRA Schedule 7, Part B","url":"https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s7/5000-s7-25e.pdf","read":"2026-12-19"}],"origin":""},{"id":10,"title":"Total income","line":"Line 15000","question":"Does line 15000 equal the income the slips support?","note":"Add the supported employment and interest amounts. A review that stops at one line can miss a total that is still wrong.","op":"neq","fields":["Slips support, line 15000","Line 15000"],"sources":[{"label":"CRA 2025 guide, 5000-G","url":"https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/5000-g.html","read":"2026-12-21"}],"origin":""}],"materiality":1,"cases":[{"title":"Job change","description":"A second employer sent a late slip. A joint account also earned interest during the year.","values":[[54000,47500],[420,210],[0,false],[0,48000],[0,0],[0,1600],[2400,5300],[0,0],[0,0],[54420,47710]],"tieout":{"slips":[{"form":"T4","issuer":"First employer","line":"10100","dollars":47500},{"form":"T4","issuer":"Second employer","line":"10100","dollars":6500},{"form":"T5","issuer":"Joint account, client share","line":"12100","dollars":420}],"lines":[{"line":"10100","name":"Employment income","support":54000,"reported":47500,"diff":-6500,"material":true},{"line":"12100","name":"Interest and other investment income","support":420,"reported":210,"diff":-210,"material":true}],"support_15000":54420,"report_15000":47710,"diff_15000":-6710,"material_15000":true,"deductions":{"20800":2400,"20805":0,"21000":0},"ded_sum":2400,"line_25700":0,"net_support_raw":52020,"net_report_raw":45310,"net_support":52020,"net_report":45310,"tax_support":52020,"tax_report":45310,"diff_26000":-6710,"materiality":1}},{"title":"Retirement","description":"Partners who lived together all year split pension income and combined their medical receipts.","values":[[0,0],[640,640],[4800,false],[12000,8300],[4100,3500],[0,0],[0,0],[0,0],[0,0],[19040,640]],"tieout":{"slips":[{"form":"T4A","issuer":"Pension plan, box 016","line":"11500","dollars":18400},{"form":"T5","issuer":"Savings","line":"12100","dollars":640}],"lines":[{"line":"11500","name":"Other pensions and superannuation","support":18400,"reported":0,"diff":-18400,"material":true},{"line":"12100","name":"Interest and other investment income","support":640,"reported":640,"diff":0,"material":false}],"support_15000":19040,"report_15000":640,"diff_15000":-18400,"material_15000":true,"deductions":{"20800":0,"20805":0,"21000":4800},"ded_sum":4800,"line_25700":0,"net_support_raw":14240,"net_report_raw":-4160,"net_support":14240,"net_report":0,"tax_support":14240,"tax_report":0,"diff_26000":-14240,"materiality":1}},{"title":"Home savings","description":"A homeowner made retirement contributions and has a repayment due under the Home Buyers’ Plan.","values":[[82000,82000],[180,180],[0,false],[0,0],[0,0],[0,0],[7600,6100],[5200,4000],[1200,800],[82180,82180]],"tieout":{"slips":[{"form":"T4","issuer":"Employer","line":"10100","dollars":82000},{"form":"T5","issuer":"Savings","line":"12100","dollars":180}],"lines":[{"line":"10100","name":"Employment income","support":82000,"reported":82000,"diff":0,"material":false},{"line":"12100","name":"Interest and other investment income","support":180,"reported":180,"diff":0,"material":false}],"support_15000":82180,"report_15000":82180,"diff_15000":0,"material_15000":false,"deductions":{"20800":7600,"20805":5200,"21000":0},"ded_sum":12800,"line_25700":0,"net_support_raw":69380,"net_report_raw":69380,"net_support":69380,"net_report":69380,"tax_support":69380,"tax_report":69380,"diff_26000":0,"materiality":1}},{"title":"Reconciled","description":"The return agrees with the documents supplied. Try changing an amount to see which question opens.","values":[[63000,63000],[250,250],[0,false],[0,0],[1850,1850],[1100,1100],[4500,4500],[3200,3200],[0,0],[63250,63250]],"tieout":{"slips":[{"form":"T4","issuer":"Employer","line":"10100","dollars":63000},{"form":"T5","issuer":"Savings","line":"12100","dollars":250}],"lines":[{"line":"10100","name":"Employment income","support":63000,"reported":63000,"diff":0,"material":false},{"line":"12100","name":"Interest and other investment income","support":250,"reported":250,"diff":0,"material":false}],"support_15000":63250,"report_15000":63250,"diff_15000":0,"material_15000":false,"deductions":{"20800":4500,"20805":3200,"21000":0},"ded_sum":7700,"line_25700":0,"net_support_raw":55550,"net_report_raw":55550,"net_support":55550,"net_report":55550,"tax_support":55550,"tax_report":55550,"diff_26000":0,"materiality":1}}]}</script>
 <script id="t1-engine">/* The same deterministic comparisons run in the browser and in the build. */
 (function (root) {
   'use strict';
@@ -272,7 +318,72 @@
   var editors = Array.from(review.querySelectorAll('[data-editor-id]'));
   var articles = Array.from(review.querySelectorAll('[data-flag-id]'));
   var reset = document.getElementById('t1-reset');
+  var tieoutRoot = document.getElementById('t1-tieout');
   var money = new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 });
+  function signed(n) {
+    var v = money.format(Math.abs(n));
+    if (n < 0) return '−' + v;
+    if (n > 0) return '+' + v;
+    return v;
+  }
+  function renderTieout(tie) {
+    if (!tieoutRoot || !tie) return;
+    var slipRows = tie.slips.map(function (s) {
+      return '<tr><td>' + s.form + '</td><td>' + s.issuer + '</td><td>' + s.line + '</td><td class="num">' + money.format(s.dollars) + '</td></tr>';
+    }).join('');
+    var lineRows = tie.lines.map(function (row) {
+      return '<tr' + (row.material ? ' class="is-open"' : '') + '><th scope="row">' + row.line + ' <span>' + row.name + '</span></th><td class="num">' + money.format(row.support) + '</td><td class="num">' + money.format(row.reported) + '</td><td class="num">' + signed(row.diff) + '</td><td>' + (row.material ? 'Material' : 'Ties') + '</td></tr>';
+    }).join('');
+    var examples = [];
+    tie.lines.forEach(function (row) {
+      if (!row.diff) return;
+      examples.push('Line ' + row.line + ': slips support ' + money.format(row.support) + ', the return reports ' + money.format(row.reported) + ', difference ' + signed(row.diff) + '. The absolute difference is ' + (row.material ? 'at or above' : 'below') + ' the ' + money.format(tie.materiality) + ' materiality threshold.');
+    });
+    if (tie.diff_15000) examples.push('Line 15000: slips support ' + money.format(tie.support_15000) + ', the return reports ' + money.format(tie.report_15000) + ', difference ' + signed(tie.diff_15000) + '.');
+    if (typeof tie.entered_15000 === 'number' && tie.entered_15000 !== tie.report_15000) examples.push('The entered line 15000 is ' + money.format(tie.entered_15000) + ', while the reported income lines foot to ' + money.format(tie.report_15000) + '.');
+    if (!examples.length) examples.push('Every reconstructed income line ties. Other review questions may still open.');
+    var netNote = (tie.net_support_raw < 0 || tie.net_report_raw < 0) ? ' Line 23600 is entered as zero when the subtraction is negative; the negative amount is kept for later credit calculations.' : '';
+    tieoutRoot.innerHTML = '<section class="t1-tieout" aria-labelledby="t1-tieout-heading"><h2 id="t1-tieout-heading">Slip-to-return tie-out</h2><p>These figures are illustrative and synthetic. Materiality for this review is ' + money.format(tie.materiality) + '. The diagnostic computes lines 10100, 11500 and 12100, then line 15000, line 23600 and line 26000. It does not compute federal or Ontario tax payable. Line 26000 is the taxable income used for federal tax and, except Quebec, for provincial tax. Editing a return input recomputes the tie-out.</p><div class="t1-scroll"><table class="t1-table"><caption>Slips supporting this return</caption><thead><tr><th>Slip</th><th>Issuer</th><th>Line</th><th class="num">Amount</th></tr></thead><tbody>' + slipRows + '</tbody><tfoot><tr><th colspan="3">Supported total income</th><td class="num">' + money.format(tie.support_15000) + '</td></tr></tfoot></table></div><div class="t1-scroll"><table class="t1-table"><caption>Federal income lines against the slips</caption><thead><tr><th>Line</th><th class="num">Slips support</th><th class="num">Return reports</th><th class="num">Difference</th><th>Materiality</th></tr></thead><tbody>' + lineRows + '</tbody><tfoot><tr><th>15000 Total income</th><td class="num">' + money.format(tie.support_15000) + '</td><td class="num">' + money.format(tie.report_15000) + '</td><td class="num">' + signed(tie.diff_15000) + '</td><td>' + (tie.material_15000 ? 'Material' : 'Ties') + '</td></tr></tfoot></table></div><div class="t1-scroll"><table class="t1-table"><caption>Net income and taxable income</caption><thead><tr><th>Step</th><th class="num">Supported</th><th class="num">Reported</th></tr></thead><tbody><tr><th scope="row">Deductions on lines 20800, 20805 and 21000</th><td class="num">' + money.format(tie.ded_sum) + '</td><td class="num">' + money.format(tie.ded_sum) + '</td></tr><tr><th scope="row">23600 Net income</th><td class="num">' + money.format(tie.net_support) + '</td><td class="num">' + money.format(tie.net_report) + '</td></tr><tr><th scope="row">26000 Taxable income</th><td class="num">' + money.format(tie.tax_support) + '</td><td class="num">' + money.format(tie.tax_report) + '</td></tr></tbody></table></div><h3>Worked discrepancies</h3><ol class="t1-examples">' + examples.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol><p>Supported taxable income is ' + money.format(tie.tax_support) + '. Reported taxable income is ' + money.format(tie.tax_report) + '. Difference ' + signed(tie.diff_26000) + '.' + netNote + '</p></section>';
+  }
+  function liveTieout(caseObj, values) {
+    var base = caseObj.tieout;
+    if (!base || values.some(function (pair) { return pair.some(function (value) { return value === null || (typeof value === 'number' && !Number.isFinite(value)); }); })) return base;
+    var names = { '10100': 'Employment income', '11500': 'Other pensions and superannuation', '12100': 'Interest and other investment income' };
+    var support = { '10100': values[0][0], '11500': 0, '12100': values[1][0] };
+    var reported = { '10100': values[0][1], '11500': 0, '12100': values[1][1] };
+    base.slips.forEach(function (slip) {
+      if (slip.line === '11500') support['11500'] += slip.dollars;
+    });
+    base.lines.forEach(function (row) {
+      if (row.line === '11500') reported['11500'] = row.reported;
+    });
+    var lines = [];
+    ['10100', '11500', '12100'].forEach(function (line) {
+      if (!support[line] && !reported[line]) return;
+      var diff = reported[line] - support[line];
+      lines.push({ line: line, name: names[line], support: support[line], reported: reported[line], diff: diff, material: Math.abs(diff) >= data.materiality });
+    });
+    var support15000 = support['10100'] + support['11500'] + support['12100'];
+    var report15000 = reported['10100'] + reported['11500'] + reported['12100'];
+    var entered15000 = values[9][1];
+    var dedSum = values[6][0] + values[7][0] + values[2][0];
+    var netSupportRaw = support15000 - dedSum;
+    var netReportRaw = report15000 - dedSum;
+    var netSupport = Math.max(0, netSupportRaw);
+    var netReport = Math.max(0, netReportRaw);
+    var taxSupport = Math.max(0, netSupport - (base.line_25700 || 0));
+    var taxReport = Math.max(0, netReport - (base.line_25700 || 0));
+    return {
+      slips: base.slips, lines: lines, support_15000: support15000, report_15000: report15000,
+      diff_15000: report15000 - support15000, material_15000: Math.abs(report15000 - support15000) >= data.materiality,
+      deductions: { '20800': values[6][0], '20805': values[7][0], '21000': values[2][0] },
+      ded_sum: dedSum, line_25700: base.line_25700 || 0,
+      net_support_raw: netSupportRaw, net_report_raw: netReportRaw,
+      net_support: netSupport, net_report: netReport,
+      tax_support: taxSupport, tax_report: taxReport, diff_26000: taxReport - taxSupport,
+      materiality: data.materiality, entered_15000: entered15000
+    };
+  }
 
   function fields(editor) {
     return [editor.querySelector('[data-field="0"]'), editor.querySelector('[data-field="1"]')];
@@ -315,6 +426,7 @@
     });
     status.textContent = incomplete ? 'Complete the inputs to review this return' : fired.length + (fired.length === 1 ? ' question' : ' questions');
     clear.hidden = incomplete || fired.length > 0;
+    renderTieout(liveTieout(cases[selected], values));
   }
   function loadCase(index) {
     if (!cases[index]) return;
