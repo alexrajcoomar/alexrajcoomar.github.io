@@ -2334,6 +2334,7 @@ body.atlas-indoc .atlas-key,body.atlas-indoc .replay{display:none}
   /* on paper the sphere is a figure, not an instrument: the drag hint and
      the tour controls print as dead furniture and are dropped */
   .atlas-hint,.plate-nav,.atlas-controls,.arestore{display:none !important}
+  .atlas-stagewrap{position:static}
 }
 
 /* ==================================================================
@@ -5321,13 +5322,18 @@ body:not(.atlas-free) .atlas-find,body:not(.atlas-free) .atlas-lens{display:none
 .stage-globe .globe-key{text-align:left;max-width:34em;margin-inline:auto;text-wrap:pretty}
 
 /* ---- a phone --------------------------------------------------------
-   The tabs in the fore-edge are 30px wide and cost the page 20px of its
-   measure on a 390px screen; there the page is read by scrolling and the
-   return to the top is the one control kept, at a thumb's size. */
+   The index stays on the right edge, and the page keeps a gutter wide
+   enough that the tabs cover no figure and no heading. The return to
+   the top stays a thumb-sized control at the foot of the screen. */
 @media screen and (max-width:44rem){
-  .thumbs ol{display:none}
-  main:has(.thumbs),body:has(.thumbs) footer.site{padding-right:0}
-  .thumbs{top:auto;bottom:max(.9rem,env(safe-area-inset-bottom));right:.9rem;transform:none}
+  main:has(.thumbs),body:has(.thumbs) footer.site{padding-right:3rem}
+  /* The home sphere keeps the full measure. The index gutter belongs to
+     the statement and the bands under it, which the tabs would otherwise cover. */
+  body:has(.descent) main:has(.thumbs){padding-right:0}
+  body:has(.descent) main :is(.band,.notes){padding-right:3rem}
+  /* No transform: a transform would make the fixed return control
+     position itself against the index and cover the lower tabs. */
+  .thumbs{top:38%;bottom:auto;right:.25rem;transform:none}
   .thumbs .totop,.totop{position:fixed;right:.9rem;bottom:max(.9rem,env(safe-area-inset-bottom));top:auto;
     width:auto;height:44px;min-width:44px;padding:0 .85rem;font-size:var(--btn-size);gap:.4rem;margin:0}
   .thumbs .totop span{font-size:1rem}
@@ -6240,7 +6246,8 @@ html.sphere-modal-open{overflow:hidden}
   header.top .hbtns{order:2;gap:.25rem;flex:none}
   header.top .hbtns .hire{min-height:44px;min-width:44px;padding:0 .52rem;font-size:.82rem}
   header.top .searchbtn{width:44px;min-width:44px;min-height:44px;padding:0;justify-content:center}
-  header.top .tsel[aria-pressed="false"]{width:44px;min-width:44px;min-height:44px;padding:0;justify-content:center}
+  header.top .tsel[aria-pressed="false"]{width:44px;min-width:44px;min-height:44px;padding:0;justify-content:center;font-size:0;gap:0;overflow:hidden}
+  header.top .tsel[aria-pressed="false"] i{width:1rem;height:1rem}
   header.top nav.main{
     display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
     flex:1 0 100%;order:3;gap:0;
@@ -6311,7 +6318,8 @@ html.sphere-modal-open{overflow:hidden}
 
   /* Whole 360-degree Observatory Sphere at rest (touch-action: pan-y preserved) */
   .dir-monograph .descent-globe{
-    order:4;position:static;top:auto;align-self:stretch;width:auto;min-width:0;
+    order:4;position:sticky;top:calc(var(--pin-top,8rem) - var(--globe-height,100vh));
+    align-self:stretch;width:auto;min-width:0;
     margin-inline:0;padding:0;
     border:1px solid var(--rule-strong);border-top:2px solid var(--ref);
     background:var(--paper);overflow:hidden;

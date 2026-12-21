@@ -2797,13 +2797,34 @@
         var pl = null;
         for (var pk = 0; pk < bestPlan.length; pk++) if (bestPlan[pk].bi === k) pl = bestPlan[pk];
         if (!pl) {
-          /* a stacked fallback on the left margin can land on the disc when
-             the expanded canvas is narrow; keep the label in a clear band */
-          var fy = M;
-          if (!boxClear(M, fy, b.w, b.h)) fy = Math.max(M, H - b.h - M);
-          if (!boxClear(M, fy, b.w, b.h)) fy = Math.max(M, Math.min(H - b.h - M, cy - R - b.h - 6));
-          b.el.style.transform = "translate(" + M + "px," + Math.round(fy) + "px)";
-          b.slot = null;
+          /* No clean leader reached a slot. Keep the label inside the plate,
+             off every label already placed, and clear of the disc when a
+             clear band exists. A shared corner stacks the labels. */
+          var taken = [];
+          for (var tb = 0; tb < bestPlan.length; tb++) taken.push(bestPlan[tb].box);
+          for (var tk = 0; tk < k; tk++) {
+            if (bcn[tk].slot) taken.push({ x: bcn[tk].slot[0], y: bcn[tk].slot[1], w: bcn[tk].w, h: bcn[tk].h });
+          }
+          var fx = M, fyPick = null;
+          for (var pass = 0; pass < 2 && fyPick == null; pass++) {
+            var xs = [M, Math.max(M, W - b.w - M)];
+            for (var xi = 0; xi < xs.length && fyPick == null; xi++) {
+              for (var yy = M; yy <= H - b.h - M + 0.5; yy += 6) {
+                var clashT = false;
+                for (var ti = 0; ti < taken.length && !clashT; ti++) {
+                  var ob = taken[ti];
+                  if (xs[xi] < ob.x + ob.w + 6 && xs[xi] + b.w + 6 > ob.x && yy < ob.y + ob.h + 6 && yy + b.h + 6 > ob.y) clashT = true;
+                }
+                if (clashT) continue;
+                if (pass === 0 && !boxClear(xs[xi], yy, b.w, b.h)) continue;
+                if (xs[xi] < M - 0.5 || yy < M - 0.5 || xs[xi] + b.w > W - M + 0.5 || yy + b.h > H - M + 0.5) continue;
+                fx = xs[xi]; fyPick = yy; break;
+              }
+            }
+          }
+          if (fyPick == null) fyPick = Math.min(H - b.h - M, M + k * (b.h + 6));
+          b.slot = [fx, fyPick];
+          b.el.style.transform = "translate(" + Math.round(fx) + "px," + Math.round(fyPick) + "px)";
           continue;
         }
         b.slot = [pl.box.x, pl.box.y];
@@ -3286,7 +3307,7 @@
          header leaves, so the live pill still names the row in view */
       var hdrB = hdrEl ? hdrEl.getBoundingClientRect().bottom : 0;
       var line = beside ? innerHeight * 0.5
-        : (wr.bottom > hdrB + 1 ? wr.bottom + 12 : hdrB + (innerHeight - hdrB) / 3);
+        : (wr.bottom > 0 && wr.bottom >= hdrB - 2 ? wr.bottom + 12 : hdrB + (innerHeight - hdrB) / 3);
       var y = window.scrollY || document.documentElement.scrollTop;
       var anchors = [];
       for (var i = 0; i < rowsD.length; i++) {
@@ -3671,9 +3692,15 @@
       document.documentElement.classList.toggle("has-dpill", show);
     }
     var io = new IntersectionObserver(function (entries) {
-      heroOut = entries[0] ? !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0 : false;
+      var en = entries[0];
+      if (!en) { heroOut = false; syncVis(); return; }
+      var rect = en.boundingClientRect;
+      var visible = Math.max(0, Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0));
+      /* A pinned sphere keeps a strip under the header, more than a twentieth
+         of the wrap, so the pill treats that strip as the sphere having left. */
+      heroOut = rect.top < 0 && visible < rect.height * 0.4;
       syncVis();
-    }, { threshold: 0.05 });
+    }, { threshold: [0, 0.05, 0.2, 0.4, 0.6, 1] });
     io.observe(stageWrap);
     new MutationObserver(syncVis).observe(document.documentElement, {
       attributes: true,
