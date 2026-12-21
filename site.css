@@ -6531,3 +6531,63 @@ html.sphere-modal-open{overflow:hidden}
   .horizon-go{padding:0 .26rem;font-size:.66rem}
 }
 
+/* Header controls stay apart from 320px through wide desktop.
+   Search keeps its accessible name; the visible word and shortcut
+   hide until the one-row bar has room, so Resume never meets the glass. */
+header.top .hbtns{gap:.5rem;flex:none}
+header.top .iconbtn{margin-left:0}
+header.top .hbtns .hire,
+header.top .searchbtn{flex:none}
+@media (max-width:75.99rem){
+  header.top .searchbtn span.lbl,
+  header.top .searchbtn kbd{display:none}
+  header.top .searchbtn{
+    width:44px;min-width:44px;min-height:44px;
+    padding:0;justify-content:center;overflow:hidden
+  }
+}
+@media (min-width:64rem) and (max-width:75.99rem){
+  header.top .bar{gap:.45rem}
+  header.top nav.main a{padding-inline:.38rem}
+  header.top .tsel{padding:.34rem .4rem;letter-spacing:.06em}
+}
+
+/* The docked Sphere pill is fixed to the foot of the viewport.
+   Reserve its height so the statement total and the footer stay readable. */
+html.has-dpill{scroll-padding-bottom:calc(4.6rem + env(safe-area-inset-bottom,0px))}
+html.has-dpill body{padding-bottom:calc(4.6rem + env(safe-area-inset-bottom,0px))}
+
+/* A-E role rows read as choices: pointer, hover, focus, active accent, chevron. */
+.dir-monograph > .stage .lens-opt-row > label{
+  cursor:pointer;position:relative;padding-right:1.2rem;
+  transition:background 160ms ease,color 160ms ease,box-shadow 160ms ease
+}
+.dir-monograph > .stage .lens-opt-row > label::after{
+  content:"";position:absolute;right:.42rem;top:50%;
+  width:.38rem;height:.38rem;
+  border-right:1.5px solid var(--ink-3);border-top:1.5px solid var(--ink-3);
+  transform:translateY(-50%) rotate(45deg);opacity:.72;
+  transition:opacity 160ms ease,border-color 160ms ease
+}
+.dir-monograph > .stage .lens-opt-row:hover > label{
+  background:var(--panel);color:var(--ink);
+  box-shadow:inset 0 0 0 1px var(--edge)
+}
+.dir-monograph > .stage .lens-opt-row:hover > label::after{
+  opacity:1;border-color:var(--ref)
+}
+.dir-monograph > .stage .lens-opt-row > input:focus-visible + label{
+  outline:2px solid var(--accent);outline-offset:2px;background:var(--panel)
+}
+.dir-monograph > .stage .lens-opt-row > input:checked + label{
+  background:var(--panel);color:var(--ink);
+  box-shadow:inset 3px 0 0 var(--ref)
+}
+.dir-monograph > .stage .lens-opt-row > input:checked + label::after{
+  opacity:1;border-color:var(--ref)
+}
+@media (prefers-reduced-motion:reduce){
+  .dir-monograph > .stage .lens-opt-row > label,
+  .dir-monograph > .stage .lens-opt-row > label::after{transition:none}
+}
+
