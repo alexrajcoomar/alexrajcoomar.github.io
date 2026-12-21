@@ -1683,12 +1683,86 @@ def support_console(first):
   </section>"""
 
 
+def work_by_role(page):
+    """The role choice on Work and Selected: the roles as a row of links to
+    this page with ?lens=, under the words the footer and the home page use
+    for them. A press is handed to the role strip site.js already runs, so
+    the stored role, the address and the marks are decided in one place; the
+    two pages hide that strip and say its sentence here instead. On Work the
+    chosen role also lists its own pieces, in its own order. Hidden with
+    scripts off, as the strip is."""
+    if not LENSES:
+        return ""
+    tabs = "".join(f'<a data-ctx="{esc(r["id"])}" href="{page}?lens={esc(r["id"])}">{esc(r["label"])}</a>'
+                   for r in LENSES)
+    panels = []
+    for r in LENSES:
+        ps = lens_pieces(r)
+        if not ps:
+            continue
+        rows = ""
+        if page == "library.html":
+            rows = "\n".join(
+                '        <li><a href="%s"><span class="rp-t">%s</span> <span class="rp-s">%s</span>%s'
+                '<span class="rp-i" aria-hidden="true">&#8594;</span></a></li>'
+                % (esc(evidence_href(r, p)), esc(p["t"]), esc(p["s"]),
+                   ' <span class="rp-first">Open first</span>' if k == 0 else "")
+                for k, p in enumerate(ps))
+            rows = f'\n      <ol class="rp-list">\n{rows}\n      </ol>'
+        panels.append(
+            f'    <div class="rp-panel" data-role="{esc(r["id"])}" hidden>\n'
+            f'      <p class="rp-note"><span>{esc(CTX_FOCUS[page].format(n=len(ps), total=len(P)))}</span> '
+            f'<span class="rp-nav"><a href="index.html">&#8592; Home sphere</a> <a href="atlas.html">Atlas &#8594;</a> '
+            f'<a data-ctx="all" href="{page}">Clear role</a></span></p>{rows}\n'
+            f'    </div>')
+    script = """  <script>
+  (function () {
+    var box = document.querySelector(".rp");
+    if (!box) return;
+    function now() { return document.documentElement.getAttribute("data-lens") || "all"; }
+    function sync() {
+      var v = now(), known = false;
+      box.querySelectorAll(".rp-tabs a").forEach(function (a) {
+        if (a.getAttribute("data-ctx") === v) { known = true; a.setAttribute("aria-current", "true"); }
+        else a.removeAttribute("aria-current");
+      });
+      box.querySelectorAll(".rp-panel").forEach(function (p) { p.hidden = p.getAttribute("data-role") !== v; });
+      document.querySelectorAll(".sel-index li").forEach(function (li) {
+        var has = (" " + li.getAttribute("data-roles") + " ").indexOf(" " + v + " ") > -1;
+        li.classList.toggle("rp-on", known && has);
+        li.classList.toggle("rp-off", known && !has);
+      });
+    }
+    box.addEventListener("click", function (e) {
+      var a = e.target.closest("a[data-ctx]");
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var pick = a.getAttribute("data-ctx"), was = now();
+      var sw = document.querySelector('#ctx [data-ctx="' + pick + '"]');
+      if (!sw) return;
+      e.preventDefault();
+      sw.click();
+      sync();
+      /* Clear takes its own link away, so focus goes back to the role */
+      var back = pick === "all" && box.querySelector('.rp-tabs a[data-ctx="' + was + '"]');
+      if (back) back.focus();
+    });
+    document.addEventListener("lenschange", sync);
+    document.addEventListener("DOMContentLoaded", sync);
+    addEventListener("pageshow", function () { setTimeout(sync, 0); });
+  })();
+  </script>"""
+    return ('  <section class="rp jsonly" aria-labelledby="rp-k">\n'
+            '    <div class="rp-bar"><h2 class="rp-k" id="rp-k">Work by role</h2>\n'
+            f'      <div class="rp-tabs" role="group" aria-labelledby="rp-k">{tabs}</div></div>\n'
+            + "\n".join(panels) + "\n  </section>\n" + script)
+
+
 def page_selected():
-    """The pieces recorded as featured, read at two depths. The first screen
-    is a decision: three capabilities with one file each, then the rest of the
-    set in a quieter register. The complete reading against the same eight
-    slots is under the disclosure, unchanged, because the shape is what the
-    page is for and a summary is not allowed to replace it. Every slot that is
+    """The pieces recorded as featured. The first screen is the set as plain
+    ruled rows, one a file: the roles that list it, its title, its own
+    subtitle and the way in, numbered as the cards under it are. The hire
+    brief follows, then the two review sets, then the same eight slots as a
+    field and, under the disclosure, the complete reading. Every slot that is
     filled still points at something that already exists: a heading the piece
     carries, a document the corpus records a link to, or a value this build
     computed. Nothing here is a new sentence about the work except the
@@ -1703,25 +1777,43 @@ def page_selected():
     audit = (REVIEW.get("consoles") or {}).get("audit") or {}
     slots = ", ".join(label for _k, label, _m in CASE_SLOTS)
     order = review_order_data()
-    body = f"""<div class="hero tight shell">
+    primary = review_cards("primary")
+    placed = [(review_seq(i), p) for i, _d, p in primary]
+    placed += [(review_seq(i, len(primary) + 1), p) for i, _d, p in review_cards("supporting")]
+    index = []
+    for seq, p in placed:
+        roles = [r for r in LENSES if p["slug"] in r.get("pieces", [])]
+        index.append(
+            '    <li data-roles="%s"><a href="%s">%s <span class="sx-r">%s</span> <span class="sx-t">%s</span> '
+            '<span class="sx-s">%s</span><span class="sx-i" aria-hidden="true">&#8594;</span></a></li>'
+            % (esc(" ".join(r["id"] for r in roles)), esc(p["url"]), seq,
+               esc(", ".join(r["label"] for r in roles)), esc(p["t"]), esc(p["s"])))
+    index = "\n".join(index)
+    avail = ('  <p class="sel-avail"><b>Available for co-op</b> <span>%s</span></p>' % esc(COOP_TERM)) if COOP_TERM else ""
+    body = f"""<div class="hero tight shell sel-hero">
+  {kick("Selected work", "%d files, one shape" % len(feats))}
+  <h1 class="h1">The strongest pieces, put through one shape.</h1>
+{avail}
+</div>
+<div class="shell">
+{work_by_role("selected.html")}
+  <ol class="sel-index" aria-label="Selected work">
+{index}
+  </ol>
 <div class="hirebriefs">
 {hire_brief()}
 </div>
-  <div class="herowrap">
-  <div class="herolead">
-  {kick("Selected work", "%d files, one shape" % len(feats))}
-  <h1 class="h1">The strongest pieces, put through one shape.</h1>
-  <p class="lede">The {len(feats)} pieces recorded as featured, {w:,} words, {f} figures and {t} tables between them,
-  each put through one shape: question, context, approach, evidence, build, finding, limitation, artifact.
-  A slot is filled only by something already on the site, and {cov["gap"]} of {cov["slots"]} are not filled at all.
-  The whole corpus is on <a href="library.html">Work</a>.</p>
-  </div>
-{slot_grid(feats)}
-  </div>
 </div>
 <section class="shell stack-end">
 {order + chr(10) if order else ""}{review_console()}
 {support_console(len(review_cards("primary")) + 1)}
+  <div class="sel-shape">
+  <p class="lede">The {len(feats)} pieces recorded as featured, {w:,} words, {f} figures and {t} tables between them,
+  each put through one shape: question, context, approach, evidence, build, finding, limitation, artifact.
+  A slot is filled only by something already on the site, and {cov["gap"]} of {cov["slots"]} are not filled at all.
+  The whole corpus is on <a href="library.html">Work</a>.</p>
+{slot_grid(feats)}
+  </div>
 {handoff()}
   <details class="full-audit">
     <summary>
@@ -4125,7 +4217,7 @@ def page_library():
     </ol>
   </section>""")
 
-    # The hero's standing readout. At rest it is the whole statement, which is
+    # The standing readout, one line under the filters. At rest it is the whole statement, which is
     # what a reader with scripts off keeps; the filters recompute it from the
     # rows they are already walking, so a narrowed shelf always shows its own
     # share of the corpus rather than leaving the reader to guess it.
@@ -4140,21 +4232,21 @@ def page_library():
     <p class="denom-n" data-rest="The whole statement.">The whole statement.</p>
   </aside>"""
     body = f"""<div class="hero tight shell work-hero">
-  <div class="herowrap">
-  <div class="herolead">
   {kick("Work", "Archive by origin")}
+  <div class="work-head">
+  <div>
   <h1 class="h1">The whole statement.</h1>
-{origin_profile()}
   <p class="lede">All {len(P)} pieces, split by what asked for them, every row carrying the piece's
   measured words, figures and tables and its own declared rule. The three origins add to the corpus
   line, {TOTAL_WORDS:,} words, and the <a href="colophon.html">notes</a> define each column.
   For fewer of them in more depth, the featured pieces are read one shape at a time on
   <a href="selected.html">selected work</a>.</p>
   </div>
-{denom}
+{origin_profile()}
   </div>
 </div>
 <section class="shell stack-end">
+{work_by_role("library.html")}
   <div class="tools-bar">
     <label class="sr" for="q">Search the library</label>
     <input id="q" type="search" placeholder="Search {len(P)} pieces" autocomplete="off" spellcheck="false">
@@ -4181,6 +4273,7 @@ def page_library():
       </select>
     </div>
   </div>
+{denom}
   <p class="resultnote" id="resultnote" role="status">Showing all {len(P)} pieces, {TOTAL_WORDS:,} words.</p>
 {chr(10).join(blocks)}
   <p class="resultnote" id="noresults" hidden>Nothing matches that. Try a shorter word, or a course code.</p>
