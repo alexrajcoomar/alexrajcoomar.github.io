@@ -2608,6 +2608,12 @@
    "url": "dollarama-desk.html",
    "title": "The Dollarama desk",
    "class": "styling",
+   "changes": [
+    "FP&A actuals, store economics, modeled plan and discount-rate bounds"
+   ],
+   "notes": [
+    "Accepted as a content change with build/invariance.py --accept dollarama-desk. The desk now reads the two filed years from content/valuation-inputs.json, computes year-on-year actuals, week-adjusted run-rates, segment mix and store economics from the store counts recorded in the filing harvest, lays out the valuation forecast as a modeled plan labeled as modeled, and re-runs build/valuation.py at the beta interval's discount rates. The stored lattice, the bridge and the published readings are unchanged. Dollarama publishes no budget in the audited statements, so the plan is the model's, not the company's."
+   ],
    "text_diff": [
     "(new in this pass: no baseline text)"
    ]
@@ -2648,6 +2654,12 @@
    "url": "disappearing-exception.html",
    "title": "The disappearing exception",
    "class": "untouched",
+   "changes": [
+    "audit workpaper, multi-stage reconciliation, materiality and modeled NRV"
+   ],
+   "notes": [
+    "Accepted as a content change with build/invariance.py --accept disappearing-exception. The four-method test, the seed, the downloadable price lines and the seed-382 falsification are unchanged. The page now carries a working paper: objective, population, procedure, a multi-stage reconciliation that foots, a modeled materiality threshold, rounding-cutoff bands, a modeled net-realizable-value screen, and the auditor judgment. Materiality and the cost-to-sell rate are declared modeled assumptions in content/exception-case.json."
+   ],
    "text_diff": [
     "(new in this pass: no baseline text)"
    ]

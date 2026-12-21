@@ -1,13 +1,20 @@
 # -*- coding: utf-8 -*-
 """The Dollarama desk: which assumption moves the valuation, read off its own record.
 
-Writes dollarama-desk.html from content/valuation-output.json. Nothing here
-recomputes a cash flow. The recorded surfaces (the lattice of four series
-over every whole growth share of capital spending, the grid of terminal
-growth against growth share, the allocation bounds, the two readings and
-the close) are copied as integer cents, and every figure the page prints is
-a difference, a bound or a cell of those cents, or a percentage the record
-states.
+Writes dollarama-desk.html from content/valuation-output.json and the
+audited filing figures in content/valuation-inputs.json. The recorded
+surfaces (the lattice of four series over every whole growth share of
+capital spending, the grid of terminal growth against growth share, the
+allocation bounds, the two readings and the close) are copied as integer
+cents, and every figure the page prints is a difference, a bound or a cell
+of those cents, a percentage the record states, or a figure this module
+computes from the filing or from a modeled re-run of build/valuation.py.
+
+The FP&A layer is computed here: year-on-year actuals from the two filed
+years, store economics from store counts recorded in the filing harvest,
+the valuation's own forecast years laid out as a modeled plan (never as a
+company budget), and values at the beta interval's discount rates by
+re-running the valuation engine. Modeled figures are labeled as modeled.
 
 The page carries a small engine (ENGINE below) that the browser runs for
 the scenario control. Check 46 in build/build_site.py reads the engine and
@@ -26,11 +33,12 @@ the bridge, then what the record cannot show.
 Run:  python3 build/desk.py        (after build/valuation.py, if it moved)
 """
 import html as H
-import json, os, re
+import json, os, re, sys
 from decimal import Decimal, ROUND_HALF_UP
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "content", "valuation-output.json")
+INP = os.path.join(ROOT, "content", "valuation-inputs.json")
 OUT = os.path.join(ROOT, "dollarama-desk.html")
 WORKBOOK = "dollarama-model.xlsx"
 SIBLING = "canadian-dcf-cca.html"
@@ -139,6 +147,11 @@ def model(raw=None):
     return m
 
 
+def load_inputs():
+    with open(INP, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
 def recorded_bridge(raw=None):
     """The bridge as build/valuation.py recorded it, in cents: the desk
     derives its own from the lattice, and check 46 holds the two equal."""
@@ -151,6 +164,345 @@ def recorded_bridge(raw=None):
             "share_avg": cents(b["growth_share_average"]),
             "growth_avg": cents(b["terminal_growth_average"]),
             "adj": cents(b["adjustment"])}
+
+
+# ----------------------------------------------------------- FP&A layer --
+# Actuals come from the harvested filing. The plan is the valuation's own
+# forecast, labeled modeled. Discount-rate values are a re-run of that
+# engine, not a typed sensitivity.
+
+def _k(n):
+    n = int(n)
+    return ("\u2212" if n < 0 else "") + format(abs(n), ",")
+
+
+def _pct_pts(num, den, places=1):
+    if not den:
+        raise SystemExit("desk: a margin has a zero denominator")
+    q = Decimal(num) / Decimal(den) * Decimal(100)
+    fmt = Decimal("0.1") if places == 1 else Decimal("0.01")
+    return format(q.quantize(fmt, rounding=ROUND_HALF_UP), "f")
+
+
+def _chg(cur, prior):
+    return int(cur) - int(prior)
+
+
+def _chg_pct(cur, prior, places=1):
+    if not prior:
+        raise SystemExit("desk: a year-on-year rate has a zero base")
+    return _pct_pts(_chg(cur, prior), prior, places)
+
+
+def _stores(inp):
+    comment = inp["leases_note"]["right_of_use_assets_net_book_value"]["comment"]
+    m = re.search(
+        r"owned four stores.*?leased ([\d,]+) stores.*?Canada plus ([\d,]+) stores",
+        comment)
+    if not m:
+        raise SystemExit("desk: the filing harvest no longer records the store counts")
+    leased_ca = int(m.group(1).replace(",", ""))
+    au = int(m.group(2).replace(",", ""))
+    owned = 4
+    if "owned four stores" not in comment:
+        raise SystemExit("desk: the owned-store count is no longer the recorded four")
+    return {"owned": owned, "leased_ca": leased_ca, "canada": owned + leased_ca, "australia": au}
+
+
+def _pair(leaf):
+    return int(leaf["current"]), int(leaf["prior"])
+
+
+def fpa_actuals(inp=None, raw=None):
+    inp = inp or load_inputs()
+    raw = raw or load()
+    IS, CF, BS = inp["income_statement"], inp["cash_flow"], inp["balance_sheet"]
+    nop = inp["non_operating_and_working_capital"]
+    weeks, prior_weeks = int(raw["base_year"]["weeks"]), int(raw["base_year"]["prior_weeks"])
+    sales_c, sales_p = _pair(IS["revenue"])
+    gp_c, gp_p = _pair(IS["gross_profit"])
+    cogs_c, cogs_p = _pair(IS["cost_of_sales"])
+    sga_c, sga_p = _pair(IS["sg_and_a"])
+    ebit_c, ebit_p = _pair(IS["operating_income_ebit"])
+    ni_c, ni_p = _pair(IS["net_earnings"])
+    cfo_c, cfo_p = _pair(CF["cash_from_operating_activities"])
+    capex_c, capex_p = _pair(CF["additions_to_property_plant_and_equipment"])
+    inv_c, inv_p = _pair(nop["inventories"])
+    # capex is stored negative, as the cash flow statement prints it
+    fcf_c, fcf_p = cfo_c + capex_c, cfo_p + capex_p
+    rows = []
+    for name, cur, prior, kind in (
+        ("Sales", sales_c, sales_p, "flow"),
+        ("Cost of sales", cogs_c, cogs_p, "flow"),
+        ("Gross profit", gp_c, gp_p, "flow"),
+        ("SG&A and store operating expenses", sga_c, sga_p, "flow"),
+        ("Operating income", ebit_c, ebit_p, "flow"),
+        ("Net earnings", ni_c, ni_p, "flow"),
+        ("Cash from operating activities", cfo_c, cfo_p, "flow"),
+        ("Additions to property, plant and equipment", capex_c, capex_p, "flow"),
+        ("Cash from operations after those additions", fcf_c, fcf_p, "flow"),
+        ("Inventories", inv_c, inv_p, "stock"),
+    ):
+        rec = {"name": name, "cur": cur, "prior": prior, "chg": _chg(cur, prior),
+               "chg_pct": _chg_pct(cur, prior), "kind": kind}
+        if kind == "flow":
+            rec["wk_cur"] = int(Decimal(cur) / Decimal(weeks))
+            rec["wk_prior"] = int(Decimal(prior) / Decimal(prior_weeks))
+            rec["wk_pct"] = _chg_pct(rec["wk_cur"], rec["wk_prior"])
+        rows.append(rec)
+    gm_c, gm_p = _pct_pts(gp_c, sales_c), _pct_pts(gp_p, sales_p)
+    sga_m_c, sga_m_p = _pct_pts(sga_c, sales_c), _pct_pts(sga_p, sales_p)
+    ebit_m_c, ebit_m_p = _pct_pts(ebit_c, sales_c), _pct_pts(ebit_p, sales_p)
+    nwc_c = int(raw["base_year"]["net_working_capital"])
+    nwc_p = int(raw["base_year"]["net_working_capital_prior"])
+    return {
+        "weeks": weeks, "prior_weeks": prior_weeks,
+        "rows": rows,
+        "gm_cur": gm_c, "gm_prior": gm_p,
+        "sga_cur": sga_m_c, "sga_prior": sga_m_p,
+        "ebit_cur": ebit_m_c, "ebit_prior": ebit_m_p,
+        "face_growth": format(Decimal(str(raw["base_year"]["face_sales_growth"])).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP), "f"),
+        "organic": format(Decimal(str(raw["base_year"]["organic_sales_growth_per_week"])).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP), "f"),
+        "nwc_cur": nwc_c, "nwc_prior": nwc_p, "nwc_chg": nwc_c - nwc_p,
+        "inv_days_cur": int((Decimal(inv_c) / Decimal(cogs_c) * Decimal(weeks) * Decimal(7)).quantize(Decimal("1"), rounding=ROUND_HALF_UP)),
+        "inv_days_prior": int((Decimal(inv_p) / Decimal(cogs_p) * Decimal(prior_weeks) * Decimal(7)).quantize(Decimal("1"), rounding=ROUND_HALF_UP)),
+        "cfo_cover_cur": _pct_pts(cfo_c, ni_c),
+        "cfo_cover_prior": _pct_pts(cfo_p, ni_p),
+        "canada_sales": int(raw["base_year"]["canada_sales"]),
+        "australia_sales": int(inp["segments"]["sales"]["australia"]),
+        "canada_gp": int(inp["segments"]["gross_profit"]["canada"]),
+        "australia_gp": int(inp["segments"]["gross_profit"]["australia"]),
+        "canada_sga": int(inp["segments"]["sg_and_a"]["canada"]),
+        "australia_sga": int(inp["segments"]["sg_and_a"]["australia"]),
+        "canada_ebit": int(inp["segments"]["operating_income"]["canada"]),
+        "australia_ebit": int(inp["segments"]["operating_income"]["australia"]),
+        "canada_ni": int(inp["segments"]["net_earnings"]["canada"]),
+        "australia_ni": int(inp["segments"]["net_earnings"]["australia"]),
+        "sales_tie": sales_c == int(inp["segments"]["sales"]["canada"]) + int(inp["segments"]["sales"]["australia"]),
+    }
+
+
+def fpa_stores(inp=None, raw=None, act=None):
+    inp = inp or load_inputs()
+    raw = raw or load()
+    act = act or fpa_actuals(inp, raw)
+    st = _stores(inp)
+    ca, au = st["canada"], st["australia"]
+    lease_ca = int(raw["base_year"]["canada_lease_payment"])
+    return {
+        "owned": st["owned"], "leased_ca": st["leased_ca"], "canada": ca, "australia": au,
+        "ca_sales_per": int(Decimal(act["canada_sales"]) / Decimal(ca)),
+        "au_sales_per": int(Decimal(act["australia_sales"]) / Decimal(au)),
+        "ca_sga_per": int(Decimal(act["canada_sga"]) / Decimal(ca)),
+        "au_sga_per": int(Decimal(act["australia_sga"]) / Decimal(au)),
+        "ca_lease_per": int(Decimal(lease_ca) / Decimal(ca)),
+        "ca_gp_margin": _pct_pts(act["canada_gp"], act["canada_sales"]),
+        "au_gp_margin": _pct_pts(act["australia_gp"], act["australia_sales"]),
+        "ca_sales_share": _pct_pts(act["canada_sales"], act["canada_sales"] + act["australia_sales"]),
+        "au_sales_share": _pct_pts(act["australia_sales"], act["canada_sales"] + act["australia_sales"]),
+    }
+
+
+def fpa_plan(raw=None):
+    raw = raw or load()
+    by = {a["anchor"]: a for a in raw["anchors"]}
+    out = {}
+    for name, key in (("Expansion reading", "expansion"), ("Maintenance reading", "maintenance")):
+        a = by[name]
+        years = []
+        for line in a["lines"]:
+            years.append({
+                "fy": int(line["fiscal_year"]),
+                "sales": int(line["sales"]),
+                "ebitda": int(line["ebitda"]),
+                "lease": int(line["lease_payments"]),
+                "capex": int(line["capex"]),
+                "nwc": int(line["change_in_working_capital"]),
+                "tax": int(line["cash_tax"]),
+                "fcf": int(line["free_cash_flow"]),
+            })
+        out[key] = {
+            "years": years,
+            "terminal_sales": int(a["terminal"]["sales"]),
+            "terminal_fcf": int(a["terminal"]["free_cash_flow"]),
+            "terminal_growth": a["terminal"]["growth"],
+            "tv_share": format(Decimal(str(a["terminal_share_of_enterprise_value"])).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP), "f"),
+        }
+    base = int(raw["base_year"]["canada_sales"])
+    y1 = out["expansion"]["years"][0]
+    out["y1_vs_base"] = y1["sales"] - base
+    out["y1_vs_base_pct"] = _chg_pct(y1["sales"], base)
+    out["base_canada_sales"] = base
+    return out
+
+
+def _valuation_engine():
+    """Rebuild the valuation's forecast inputs without writing its output."""
+    sys_path = os.path.join(ROOT, "build")
+    if sys_path not in sys.path:
+        sys.path.insert(0, sys_path)
+    import valuation as V
+    d = V.load()
+    tax = d["tax_note"]["statutory_rate_combined"]["current"] / 100.0
+    seg = d["segments"]
+    S = d["share_capital"]
+    ca_sales = seg["sales"]["canada"]
+    ca_da = (seg["depreciation_and_amortisation_face"]["canada"]
+             + seg["depreciation_and_amortisation_in_cost_of_sales"]["canada"])
+    equity_earnings = -d["income_statement"][
+        "share_of_net_earnings_of_equity_accounted_investments"]["current"]
+    ca_ebit = seg["operating_income"]["canada"] - equity_earnings
+    ca_ebitda = ca_ebit + ca_da
+    lease_paid = -d["cash_flow"]["payments_of_lease_liabilities_principal"]["current"]
+    au_lease_share = (d["leases_note"]["lease_liability_additions_from_business_combination"]
+                      ["current"] / float(d["leases_note"]["total_lease_liability"]["current"]))
+    ca_lease_paid = lease_paid * (1.0 - au_lease_share * (28.0 / 52.0))
+    nop = d["non_operating_and_working_capital"]
+    nwc = ((nop["accounts_receivable"]["current"] + nop["prepaid_expenses"]["current"]
+            + nop["inventories"]["current"])
+           - (nop["accounts_payable_and_accrued_liabilities"]["current"]
+              + nop["income_taxes_payable"]["current"]))
+    rows = V.canadian_base(d)
+    ucc = V.implied_ucc(d)
+    V.opening_ucc(rows, ucc["current"]["owned_property_temporary_difference"])
+    capex = -d["cash_flow"]["additions_to_property_plant_and_equipment"]["current"]
+    note_adds = {c["name"]: c["additions"] for c in d["ppe_note"]["categories"]}
+    dep_rows = [r for r in rows if r["method"] != "none"]
+    dep_add = sum(note_adds[r["name"]] for r in dep_rows)
+    for r in rows:
+        r["addition_share"] = (note_adds[r["name"]] / float(dep_add)
+                               if r["method"] != "none" else 0.0)
+    ca_book_dep = sum(r["book_depreciation"] for r in rows)
+    base = {
+        "sales": ca_sales,
+        "ebitda_margin": ca_ebitda / float(ca_sales),
+        "lease_intensity": ca_lease_paid / float(ca_sales),
+        "nwc_intensity": nwc / float(ca_sales),
+        "book_depreciation": ca_book_dep,
+        "depreciable_net_book_value": sum(r["canadian_net_book_value"]
+                                          for r in rows if r["method"] != "none"),
+        "book_depreciation_rate": ca_book_dep / float(sum(
+            r["canadian_net_book_value"] for r in rows if r["method"] != "none")),
+        "depreciable_addition_share": dep_add / float(
+            sum(note_adds[r["name"]] for r in rows)),
+    }
+    organic = (ca_sales / float(d["issuer"]["weeks_in_fiscal_year"])) / (
+        d["income_statement"]["revenue"]["prior"] / 53.0) - 1.0
+    _tranches, kd = V.cost_of_debt(d)
+    mb = V.market_beta()
+    beta = round(mb["beta"], 4)
+    rf = V.ASSUMED["risk_free_rate"]["value"]
+    erp = V.ASSUMED["equity_risk_premium"]["value"]
+    shares = S["shares_outstanding_period_end"]["current"]
+    price = S["share_price_at_fiscal_year_end"]["current"]
+    mcap = shares * price / 1000.0
+    borrowings = d["debt_note"]["total_carrying_amount"]
+    we = mcap / (mcap + borrowings)
+    wd = borrowings / (mcap + borrowings)
+    n = V.ASSUMED["forecast_years"]["value"]
+    c13 = V.ASSUMED["class13_write_off_years"]["value"]
+    years = [(2027 + i, 2026 + i) for i in range(n)]
+    capex_intensity = capex / float(ca_sales)
+    maintenance_intensity = ca_book_dep / float(ca_sales)
+    capital_intensity = (sum(r["canadian_net_book_value"] for r in rows) / float(ca_sales))
+
+    def fade(start, end):
+        return [start + (end - start) * (i + 1) / float(n) for i in range(n)]
+
+    non_op = (d["balance_sheet"]["cash_and_cash_equivalents"]["current"]
+              + nop["equity_accounted_investments"]["current"]
+              + nop["derivative_on_equity_accounted_investments"]["current"]
+              + (seg["total_assets"]["australia"] - seg["total_liabilities"]["australia"]))
+    g_exp = 1.0 - maintenance_intensity / capex_intensity
+
+    def terminal_capex(g, tg):
+        return (1.0 - g) * capex_intensity + tg * capital_intensity
+
+    def wacc_at(b):
+        ke = (rf + b * erp) / 100.0
+        return we * ke + wd * kd * (1.0 - tax), ke
+
+    def vps(g, tg, wacc, book=False):
+        f = V.forecast("desk", base, years, fade(organic, tg), capex_intensity, tg,
+                       terminal_capex(g, tg), [dict(r) for r in rows], c13, tax, wacc,
+                       use_book_depreciation=book)
+        eq = f["enterprise_value"] + non_op - borrowings
+        return round(eq * 1000.0 / shares, 2)
+
+    return {"V": V, "beta": beta, "low": mb["low"], "high": mb["high"],
+            "wacc_at": wacc_at, "vps": vps, "g_exp": g_exp, "price": price,
+            "rf": rf, "erp": erp}
+
+
+def fpa_discount(raw=None):
+    raw = raw or load()
+    E = _valuation_engine()
+    rec_wacc = float(raw["cost_of_capital"]["wacc"])
+    mid_w, mid_ke = E["wacc_at"](E["beta"])
+    if E["V"].pct(mid_w * 100) != rec_wacc:
+        raise SystemExit("desk: the rebuilt discount rate is %s, the record holds %s"
+                         % (E["V"].pct(mid_w * 100), rec_wacc))
+    # the published readings must come back at the recorded rate
+    if E["vps"](E["g_exp"], 0.030, mid_w) != float(raw["anchors"][0]["value_per_share"]):
+        raise SystemExit("desk: the rebuilt expansion reading does not match the record")
+    if E["vps"](0.0, 0.020, mid_w) != float(raw["anchors"][1]["value_per_share"]):
+        raise SystemExit("desk: the rebuilt maintenance reading does not match the record")
+    coc = raw["cost_of_capital"]
+    bounds = (("low", float(coc["beta_regression"]["low"])),
+              ("mid", float(coc["beta_regression"]["beta"])),
+              ("high", float(coc["beta_regression"]["high"])))
+    out = {"price": cents(coc["share_price"]), "rows": []}
+    g_exp = E["g_exp"]
+    step = int(raw["bridge"]["corner_growth_share_percent"])
+    for key, beta in bounds:
+        wacc, ke = E["wacc_at"](beta)
+        # rank the two levers on the same lattice the desk already reads
+        min_growth, max_share = None, None
+        last_hi = last_lo = first_hi = first_lo = None
+        for i in range(0, 101):
+            g = i / 100.0
+            hi = E["vps"](g, 0.030, wacc, False)
+            lo = E["vps"](g, 0.020, wacc, False)
+            hi_b = E["vps"](g, 0.030, wacc, True)
+            lo_b = E["vps"](g, 0.020, wacc, True)
+            for dlt in (hi - lo, hi_b - lo_b):
+                if min_growth is None or dlt < min_growth:
+                    min_growth = dlt
+            if i == 0:
+                first_hi, first_lo = hi, lo
+                first_hi_b, first_lo_b = hi_b, lo_b
+            last_hi, last_lo, last_hi_b, last_lo_b = hi, lo, hi_b, lo_b
+        max_share = max(last_hi - first_hi, last_lo - first_lo,
+                        last_hi_b - first_hi_b, last_lo_b - first_lo_b)
+        exp = E["vps"](g_exp, 0.030, wacc, False)
+        mnt = E["vps"](0.0, 0.020, wacc, False)
+        out["rows"].append({
+            "id": key, "beta": two(beta),
+            "ke": two(ke * 100), "wacc": two(wacc * 100),
+            "expansion": cents(exp), "maintenance": cents(mnt),
+            "min_growth": cents(min_growth), "max_share": cents(max_share),
+            "winner": "growth" if min_growth > max_share else (
+                "share" if max_share > min_growth else "neither"),
+            "exp_vs_close": cents(exp) - out["price"],
+            "mnt_vs_close": cents(mnt) - out["price"],
+        })
+        if key == "mid":
+            # the mid lattice at the published share must still put growth first
+            if out["rows"][-1]["winner"] != "growth":
+                raise SystemExit("desk: at the recorded discount rate terminal growth no longer outranks the capital split")
+            if cents(E["vps"](step / 100.0, 0.030, wacc)) != cents(raw["lattice"]["rows"][step]["high"]):
+                raise SystemExit("desk: the rebuilt lattice cell at the published share does not match the record")
+    return out
+
+
+def fpa(raw=None):
+    raw = raw or load()
+    inp = load_inputs()
+    act = fpa_actuals(inp, raw)
+    if not act["sales_tie"]:
+        raise SystemExit("desk: segment sales do not add to consolidated sales")
+    return {"actuals": act, "stores": fpa_stores(inp, raw, act),
+            "plan": fpa_plan(raw), "discount": fpa_discount(raw)}
 
 
 # ------------------------------------------------------------ arithmetic --
@@ -420,6 +772,17 @@ CSS = r"""
 .desk-grid td.up{color:var(--ink);font-weight:620}
 .desk-grid td.no{color:var(--ink-3)}
 .desk-src{margin-top:2.6rem;font-size:.88rem;color:var(--ink-3);max-width:46rem;line-height:1.5}
+.desk-note{margin:.7rem 0 0;padding:.7rem .9rem;border-left:3px solid var(--ink);background:transparent;color:var(--ink-2);font-size:.92rem;line-height:1.5}
+.desk-note b{color:var(--ink)}
+.desk-kpis{display:grid;gap:.8rem;grid-template-columns:repeat(2,minmax(0,1fr));margin:1rem 0 0}
+.desk-kpis div{border-top:2px solid var(--ink);padding-top:.45rem}
+.desk-kpis b{display:block;font-size:1.25rem;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.desk-kpis span{display:block;margin-top:.15rem;font-size:.8rem;color:var(--ink-3);line-height:1.35}
+.desk-wide{max-width:none}
+.desk,.desk-sec,.desk-wide{min-width:0;max-width:100%}
+.desk-scroll{overflow-x:auto;max-width:100%;margin-top:1.2rem;-webkit-overflow-scrolling:touch}
+.desk-scroll .desk-orders,.desk-scroll .desk-grid{margin-top:0}
+@media (min-width:48rem){.desk-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (min-width:64rem){
   .desk-first{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:start}
 }
@@ -503,6 +866,8 @@ TORNADO = {
 
 def render(m=None):
     m = m or model()
+    raw = load()
+    F = fpa(raw)
     sp, bd, win, tr = split(m), bounds(m), answer(m), tornado(m)
     st, th = steps(m), threshold(m)
     if not sp["ties"]:
@@ -580,6 +945,120 @@ def render(m=None):
         grid_rows.append('<tr><th scope="row">%s</th>%s</tr>' % (tenths(t), tds))
     heads = "".join('<th scope="col">%s share</th>' % pct(G["share"][j]) for j in cols)
 
+    A, ST, PL, DC = F["actuals"], F["stores"], F["plan"], F["discount"]
+    act_rows = []
+    for r in A["rows"]:
+        wk = ("%s" % r["wk_pct"]) if r["kind"] == "flow" else "n/a"
+        act_rows.append(
+            '<tr><th scope="row">%s</th><td>%s</td><td>%s</td><td>%s</td><td>%s%%</td><td>%s</td></tr>'
+            % (esc(r["name"]), _k(r["prior"]), _k(r["cur"]), _k(r["chg"]), r["chg_pct"],
+               (wk + "%") if r["kind"] == "flow" else "stock"))
+    plan_rows = []
+    for y in PL["expansion"]["years"]:
+        plan_rows.append(
+            '<tr><th scope="row">Fiscal %d</th><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'
+            % (y["fy"], _k(y["sales"]), _k(y["ebitda"]), _k(y["capex"]), _k(y["tax"]), _k(y["fcf"])))
+    mnt_rows = []
+    for y in PL["maintenance"]["years"]:
+        mnt_rows.append(
+            '<tr><th scope="row">Fiscal %d</th><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'
+            % (y["fy"], _k(y["sales"]), _k(y["ebitda"]), _k(y["capex"]), _k(y["fcf"])))
+    disc_rows = []
+    for r in DC["rows"]:
+        disc_rows.append(
+            '<tr><th scope="row">%s</th><td>%s</td><td>%s%%</td><td>%s%%</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'
+            % (esc({"low": "Beta low", "mid": "Recorded beta", "high": "Beta high"}[r["id"]]),
+               r["beta"], r["ke"], r["wacc"], money(r["maintenance"]), money(r["expansion"]),
+               money(r["min_growth"]), money(r["max_share"]),
+               "terminal growth" if r["winner"] == "growth" else r["winner"]))
+    fpa_html = f"""
+<section class="desk-sec desk-wide" aria-labelledby="filed-actuals">
+<h2 id="filed-actuals">Filed actuals, fiscal 2025 against fiscal 2026</h2>
+<p class="desk-note"><b>These are filed actuals, not a budget variance.</b> Dollarama does not publish a plan in the audited statements. The comparative year ended 2 February 2025 ran {A["prior_weeks"]} weeks; fiscal 2026 ran {A["weeks"]} weeks. Face sales grew {A["face_growth"]}%. After taking the extra week out, and after taking out the Australian sales that the prior year did not have, Canada sales per week grew {A["organic"]}%.</p>
+<div class="desk-kpis">
+<div><b>{A["gm_cur"]}%</b><span>gross margin, fiscal 2026, from {A["gm_prior"]}%</span></div>
+<div><b>{A["sga_cur"]}%</b><span>SG&amp;A and store costs as a share of sales, from {A["sga_prior"]}%</span></div>
+<div><b>{A["inv_days_cur"]}</b><span>inventory days on cost of sales, from {A["inv_days_prior"]}</span></div>
+<div><b>{A["cfo_cover_cur"]}%</b><span>operating cash flow over net earnings, from {A["cfo_cover_prior"]}%</span></div>
+</div>
+<div class="desk-scroll"><table class="desk-orders">
+<caption>Consolidated filed figures, CAD thousands. Flow lines also show the change in the weekly run-rate. Stock lines are year-end balances.</caption>
+<thead><tr><th scope="col">Line</th><th scope="col">Fiscal 2025</th><th scope="col">Fiscal 2026</th><th scope="col">Change</th><th scope="col">Change %</th><th scope="col">Weekly change</th></tr></thead>
+<tbody>
+{chr(10).join(act_rows)}
+</tbody>
+</table></div>
+<p>Gross margin moved from {A["gm_prior"]}% to {A["gm_cur"]}%. Operating margin moved from {A["ebit_prior"]}% to {A["ebit_cur"]}%. Net working capital, as the valuation defines it, moved from {_k(A["nwc_prior"])} to {_k(A["nwc_cur"])}, a change of {_k(A["nwc_chg"])} thousand. Operating income is struck after equity-accounted earnings, so it is not a pure retail operating figure.</p>
+<div class="desk-scroll"><table class="desk-orders">
+<caption>Fiscal 2026 segments, CAD thousands. Australia covers 22 July 2025 to 1 February 2026 only. Segment sales add to consolidated sales.</caption>
+<thead><tr><th scope="col">Segment</th><th scope="col">Sales</th><th scope="col">Gross profit</th><th scope="col">SG&amp;A</th><th scope="col">Operating income</th><th scope="col">Net earnings</th></tr></thead>
+<tbody>
+<tr><th scope="row">Canada</th><td>{_k(A["canada_sales"])}</td><td>{_k(A["canada_gp"])}</td><td>{_k(A["canada_sga"])}</td><td>{_k(A["canada_ebit"])}</td><td>{_k(A["canada_ni"])}</td></tr>
+<tr><th scope="row">Australia</th><td>{_k(A["australia_sales"])}</td><td>{_k(A["australia_gp"])}</td><td>{_k(A["australia_sga"])}</td><td>{_k(A["australia_ebit"])}</td><td>{_k(A["australia_ni"])}</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section class="desk-sec desk-wide" aria-labelledby="store-economics">
+<h2 id="store-economics">Store economics from the filed footprint</h2>
+<p class="desk-note"><b>Store counts are the ones the filing harvest recorded from note 8.</b> At 1 February 2026 the corporation owned {ST["owned"]} stores and leased {format(ST["leased_ca"], ",")} stores in Canada, and leased {ST["australia"]} stores in Australia. Canada therefore has {format(ST["canada"], ",")} stores. Australia&#8217;s sales are a partial year, so its sales per store are not a run-rate.</p>
+<div class="desk-kpis">
+<div><b>{_k(ST["ca_sales_per"])}</b><span>Canada sales per store, CAD thousands</span></div>
+<div><b>{_k(ST["ca_sga_per"])}</b><span>Canada SG&amp;A per store, CAD thousands</span></div>
+<div><b>{_k(ST["ca_lease_per"])}</b><span>Canada lease payment per store, CAD thousands</span></div>
+<div><b>{ST["ca_gp_margin"]}%</b><span>Canada gross margin; Australia {ST["au_gp_margin"]}%</span></div>
+</div>
+<div class="desk-scroll"><table class="desk-orders">
+<caption>Fiscal 2026 store economics. Canada is a 52-week year. Australia is the stub period after the 21 July 2025 acquisition. Figures in CAD thousands, except store counts and margins.</caption>
+<thead><tr><th scope="col">Reading</th><th scope="col">Canada</th><th scope="col">Australia</th></tr></thead>
+<tbody>
+<tr><th scope="row">Stores</th><td>{format(ST["canada"], ",")}</td><td>{ST["australia"]}</td></tr>
+<tr><th scope="row">Sales</th><td>{_k(A["canada_sales"])}</td><td>{_k(A["australia_sales"])}</td></tr>
+<tr><th scope="row">Sales per store</th><td>{_k(ST["ca_sales_per"])}</td><td>{_k(ST["au_sales_per"])}</td></tr>
+<tr><th scope="row">SG&amp;A per store</th><td>{_k(ST["ca_sga_per"])}</td><td>{_k(ST["au_sga_per"])}</td></tr>
+<tr><th scope="row">Share of consolidated sales</th><td>{ST["ca_sales_share"]}%</td><td>{ST["au_sales_share"]}%</td></tr>
+<tr><th scope="row">Gross margin</th><td>{ST["ca_gp_margin"]}%</td><td>{ST["au_gp_margin"]}%</td></tr>
+</tbody>
+</table></div>
+<p>Canada lease payments of {_k(int(raw["base_year"]["canada_lease_payment"]))} thousand, after the valuation&#8217;s Australian carve-out, are {_k(ST["ca_lease_per"])} thousand a store. That is a cash occupancy cost, not a four-wall profit: the filing does not split store labour or occupancy inside SG&amp;A.</p>
+</section>
+
+<section class="desk-sec desk-wide" aria-labelledby="modeled-plan">
+<h2 id="modeled-plan">The modeled plan, not a company budget</h2>
+<p class="desk-note"><b>MODELED.</b> These years are the valuation&#8217;s forecast, computed by <a href="build/valuation.py">build/valuation.py</a> from the filed Canada base. They are not Dollarama guidance and not a management budget. The expansion reading treats the fiscal 2026 capital programme as buying growth; the maintenance reading treats it as the cost of keeping the existing stores trading. Both hold the filed EBITDA margin, lease intensity and working-capital intensity.</p>
+<p>Canada sales in the base year were {_k(PL["base_canada_sales"])} thousand. The expansion reading&#8217;s first forecast year, fiscal {PL["expansion"]["years"][0]["fy"]}, models sales of {_k(PL["expansion"]["years"][0]["sales"])} thousand, {_k(PL["y1_vs_base"])} thousand or {PL["y1_vs_base_pct"]}% above that base. Terminal value is {PL["expansion"]["tv_share"]}% of enterprise value on the expansion reading and {PL["maintenance"]["tv_share"]}% on the maintenance reading, which is why terminal growth dominates the tornado above.</p>
+<div class="desk-scroll"><table class="desk-orders">
+<caption>Expansion reading, modeled Canada forecast, CAD thousands. Free cash flow is after lease payments, cash tax, capital spending and the change in working capital.</caption>
+<thead><tr><th scope="col">Year</th><th scope="col">Sales</th><th scope="col">EBITDA</th><th scope="col">Capex</th><th scope="col">Cash tax</th><th scope="col">Free cash flow</th></tr></thead>
+<tbody>
+{chr(10).join(plan_rows)}
+<tr class="avg"><th scope="row">Terminal, fiscal {PL["expansion"]["years"][-1]["fy"] + 1}</th><td>{_k(PL["expansion"]["terminal_sales"])}</td><td></td><td></td><td></td><td>{_k(PL["expansion"]["terminal_fcf"])}</td></tr>
+</tbody>
+</table></div>
+<div class="desk-scroll"><table class="desk-orders">
+<caption>Maintenance reading, modeled Canada forecast, CAD thousands. Sales follow the same fade; capital spending does not fall, because none of it is treated as growth.</caption>
+<thead><tr><th scope="col">Year</th><th scope="col">Sales</th><th scope="col">EBITDA</th><th scope="col">Capex</th><th scope="col">Free cash flow</th></tr></thead>
+<tbody>
+{chr(10).join(mnt_rows)}
+<tr class="avg"><th scope="row">Terminal, fiscal {PL["maintenance"]["years"][-1]["fy"] + 1}</th><td>{_k(PL["maintenance"]["terminal_sales"])}</td><td></td><td></td><td>{_k(PL["maintenance"]["terminal_fcf"])}</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section class="desk-sec desk-wide" aria-labelledby="discount-rate-bounds">
+<h2 id="discount-rate-bounds">Values at the beta interval&#8217;s discount rates</h2>
+<p class="desk-note"><b>Recomputed, not stored.</b> The lattice on this page is stored at one weighted average cost of capital. This table re-runs <a href="build/valuation.py">build/valuation.py</a> at the recorded beta and at the two ends of its 95% interval. The mid row must reproduce the published readings, or the desk refuses to write the page.</p>
+<div class="desk-scroll"><table class="desk-orders">
+<caption>Value per share at three discount rates, and the ranking of the two levers. Minimum growth swing is the smallest gain from raising terminal growth from 2% to 3% anywhere on the 0% to 100% growth-share lattice, tax shield both ways. Maximum share swing is the largest gain from taking the growth share from 0% to 100%.</caption>
+<thead><tr><th scope="col">Case</th><th scope="col">Beta</th><th scope="col">Cost of equity</th><th scope="col">WACC</th><th scope="col">Maintenance</th><th scope="col">Expansion</th><th scope="col">Min growth swing</th><th scope="col">Max share swing</th><th scope="col">Larger lever</th></tr></thead>
+<tbody>
+{chr(10).join(disc_rows)}
+</tbody>
+</table></div>
+<p>At every bound the record holds, the smallest terminal-growth swing is still larger than the largest growth-share swing. At the recorded rate the expansion reading is {money(DC["rows"][1]["expansion"])} and the close is {money(P)}. At the high-beta discount rate the expansion reading is {money(DC["rows"][2]["expansion"])}.</p>
+</section>
+"""
+
     data = json.dumps(m, separators=(",", ":")).replace("<", "\\u003c")
     n_par = leaves(parity(m))
     i0, j0 = 0, 0
@@ -619,7 +1098,7 @@ def render(m=None):
 {W.axis()}
 <ul class="desk-legend" aria-hidden="true"><li><i class="lpx"></i>close {money(P)}</li></ul>
 <p>The order matters because the drivers compound. The growth share is worth {money(sp["share2"])} at {pct(M["growth"])} terminal growth and {money(sp["share3"])} at {pct(E["growth"])}; terminal growth is worth {money(sp["growth0"])} at a {pct(M["share"])} growth share and {money(sp["growthN"])} at {pct(n)}. The {money(sp["interaction"])} between the two orders is that interaction, and averaging the orders splits it evenly.</p>
-<table class="desk-orders">
+<div class="desk-scroll"><table class="desk-orders">
 <caption>The bridge in both orders, per share</caption>
 <thead><tr><th scope="col">Order</th><th scope="col">Growth share</th><th scope="col">Terminal growth</th><th scope="col">Published share</th><th scope="col">Total</th></tr></thead>
 <tbody>
@@ -627,16 +1106,16 @@ def render(m=None):
 <tr><th scope="row">Growth first</th><td>{plus(sp["share3"])}<small>at {pct(E["growth"])}</small></td><td>{plus(sp["growth0"])}<small>at {pct(M["share"])}</small></td><td>{plus(sp["adj"])}</td><td>{money(total)}</td></tr>
 <tr class="avg"><th scope="row">Average</th><td>{money2(s_avg2)}</td><td>{money2(g_avg2)}</td><td>{money(sp["adj"])}</td><td>{money(total)}</td></tr>
 </tbody>
-</table>
+</table></div>
 </section>
 
 <section class="desk-sec" aria-labelledby="what-the-desk-cannot-show">
 <h2 id="what-the-desk-cannot-show">What the desk cannot show</h2>
 <ul class="desk-limits">
-<li><b>One discount rate.</b> Every value here is stored at {pct(m["wacc"])}. The regression behind its beta gives an interval of {m["beta"]["low"]} to {m["beta"]["high"]}, which puts the cost of equity anywhere from {pct(m["beta"]["coe_low"])} to {pct(m["beta"]["coe_high"])}. The record holds no value at those rates, so whether terminal growth still outranks the capital split there is not something this page can say. Run backwards, the close needs a discount rate of {pct(E["implied_wacc"])} under the expansion reading and {pct(M["implied_wacc"])} under the maintenance reading.</li>
+<li><b>The stored lattice is still one discount rate.</b> The tornado, the bridge and the scenario grid are stored at {pct(m["wacc"])}. The regression behind its beta gives an interval of {m["beta"]["low"]} to {m["beta"]["high"]}, which puts the cost of equity anywhere from {pct(m["beta"]["coe_low"])} to {pct(m["beta"]["coe_high"])}. The discount-rate section below recomputes the two published readings, and the ranking of the two levers, at those bounds. Run backwards, the close needs a discount rate of {pct(E["implied_wacc"])} under the expansion reading and {pct(M["implied_wacc"])} under the maintenance reading.</li>
 <li><b>The forecast drivers.</b> Sales growth, margin, lease cost and working capital are held as published in both readings. The record does not vary them, so the desk does not rank them.</li>
 <li><b>Grid points only.</b> The scenario below reads stored cells, in steps of a tenth of a point of terminal growth and {sstep} points of growth share; nothing between them is interpolated.</li>
-<li><b>No plan and no actuals.</b> This is a sensitivity reading of one valuation. It is not a budget, a forecast against results or a variance analysis.</li>
+<li><b>No company budget.</b> Dollarama does not publish a store-level plan or a management budget in the audited statements this desk reads. The plan below is the valuation model&#8217;s own forecast, labeled as modeled. The actuals are the two filed years, with the 52-week and 53-week mismatch left visible.</li>
 </ul>
 </section>
 
@@ -650,16 +1129,17 @@ def render(m=None):
 <input id="desk-sh" type="range" min="0" max="{len(G["share"]) - 1}" step="1" value="{j0}"></label>
 <p class="desk-out" aria-live="polite"><b id="desk-v">{money(G["rows"][i0][j0])}</b><span id="desk-vs">{money(abs(G["rows"][i0][j0] - P))} below the close</span></p>
 </div>
-<table class="desk-grid">
+<div class="desk-scroll"><table class="desk-grid">
 <caption>Value per share by terminal growth and growth share, and the growth share at which the close of {money(P)} is reached. Values at or above the close are set in heavier type.</caption>
 <thead><tr><th scope="col">Terminal growth</th>{heads}<th scope="col">Reaches the close at</th></tr></thead>
 <tbody>
 {chr(10).join(grid_rows)}
 </tbody>
-</table>
+</table></div>
 </section>
 
-<p class="desk-src">Read from <a href="content/valuation-output.json">content/valuation-output.json</a>, which <a href="build/valuation.py">build/valuation.py</a> writes from the audited filing, and laid out by <a href="build/desk.py">build/desk.py</a>. The script on this page reads the same record; on every build it is run outside the browser and {n_par} figures must agree with the build to the cent, the bridge must equal the one the valuation recorded, and every reading must match <a href="{SIBLING}">the valuation page</a>.</p>
+{fpa_html}
+<p class="desk-src">Read from <a href="content/valuation-output.json">content/valuation-output.json</a>, which <a href="build/valuation.py">build/valuation.py</a> writes from the audited filing in <a href="content/valuation-inputs.json">content/valuation-inputs.json</a>, and laid out by <a href="build/desk.py">build/desk.py</a>. Filed actuals and store counts come from that harvest. The modeled plan and the discount-rate bounds are recomputed by the same valuation engine. The script on this page reads the stored lattice; on every build it is run outside the browser and {n_par} figures must agree with the build to the cent, the bridge must equal the one the valuation recorded, and every reading must match <a href="{SIBLING}">the valuation page</a>.</p>
 </article>
 <script type="application/json" id="desk-model">{data}</script>
 <script id="desk-engine">
