@@ -3571,6 +3571,22 @@
    "notes": [
     "Accepted as a content change with build/invariance.py --accept potter-ledger. Restored the cash-budget card, the Paramount takeover ESG card and the IAS 40 rented-stage card, and kept the site credit-rate card, so the page now carries 22 worked cards. Each card names its AFM 382 session and v4 sheet block, or its AFM 291 guidance heading. Four stat tiles print the 2024 tour profit, Hogwarts Legacy sales, the $31 offer and 2023 content amortization, all computed from content/potter-ledger.json. Practice cards take a numeric answer checked against the generator. Half-Blood Prince worldwide gross stays $941.1m, the Box Office Mojo all-releases total of $941,072,854. The 8 December study checks used $934.5m, the figure on the Box Office Mojo all-time chart archived on 1 April 2019. The original 2009 theatrical run closed at $933,959,197."
    ]
+  },
+  "dollarama-desk": {
+   "changes": [
+    "FP&A actuals, store economics, modeled plan and discount-rate bounds"
+   ],
+   "notes": [
+    "Accepted as a content change with build/invariance.py --accept dollarama-desk. The desk now reads the two filed years from content/valuation-inputs.json, computes year-on-year actuals, week-adjusted run-rates, segment mix and store economics from the store counts recorded in the filing harvest, lays out the valuation forecast as a modeled plan labeled as modeled, and re-runs build/valuation.py at the beta interval's discount rates. The stored lattice, the bridge and the published readings are unchanged. Dollarama publishes no budget in the audited statements, so the plan is the model's, not the company's."
+   ]
+  },
+  "disappearing-exception": {
+   "changes": [
+    "audit workpaper, multi-stage reconciliation, materiality and modeled NRV"
+   ],
+   "notes": [
+    "Accepted as a content change with build/invariance.py --accept disappearing-exception. The four-method test, the seed, the downloadable price lines and the seed-382 falsification are unchanged. The page now carries a working paper: objective, population, procedure, a multi-stage reconciliation that foots, a modeled materiality threshold, rounding-cutoff bands, a modeled net-realizable-value screen, and the auditor judgment. Materiality and the cost-to-sell rate are declared modeled assumptions in content/exception-case.json."
+   ]
   }
  },
  "shell": [

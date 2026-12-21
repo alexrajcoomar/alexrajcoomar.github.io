@@ -1,8 +1,11 @@
 {
- "note": "Settings of the synthetic file behind disappearing-exception.html. build/exception_case.py generates every product, price line and stock count from the seed; no real company's data is used. Run it after an edit.",
+ "note": "Settings of the synthetic file behind disappearing-exception.html. build/exception_case.py generates every product, price line and stock count from the seed; no real company's data is used. materiality_dollars and nrv_cost_to_sell_percent are modeled auditor assumptions for the workpaper, not figures from a filing. Run the generator after an edit.",
  "seed": 13,
  "products": 40,
  "near_share": 35,
  "split_share": 20,
- "cost_range": [150, 2400]
+ "cost_range": [150, 2400],
+ "materiality_dollars": 50,
+ "nrv_cost_to_sell_percent": 5,
+ "rounding_bands_cents": [0.5, 1, 5, 10]
 }
