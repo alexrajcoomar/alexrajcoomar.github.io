@@ -202,6 +202,22 @@
     },
     {
       "id": 10,
+      "title": "Total income",
+      "line": "Line 15000",
+      "question": "Does line 15000 equal the income the slips support?",
+      "note": "Add the supported employment and interest amounts. A review that stops at one line can miss a total that is still wrong.",
+      "op": "neq",
+      "fields": [
+        "Slips support, line 15000",
+        "Line 15000"
+      ],
+      "sources": [
+        {
+          "label": "CRA 2025 guide, 5000-G",
+          "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/5000-g.html",
+          "read": "2026-12-21"
+        }
+      ],
       "origin": ""
     }
   ],
@@ -245,13 +261,51 @@
         [
           0,
           0
+        ],
+        [
+          54420,
+          47710
         ]
       ],
       "expected": [
         1,
         2,
-        6
-      ]
+        6,
+        10
+      ],
+      "tieout": {
+        "slips": [
+          {
+            "form": "T4",
+            "issuer": "First employer",
+            "line": "10100",
+            "dollars": 47500
+          },
+          {
+            "form": "T4",
+            "issuer": "Second employer",
+            "line": "10100",
+            "dollars": 6500
+          },
+          {
+            "form": "T5",
+            "issuer": "Joint account, client share",
+            "line": "12100",
+            "dollars": 420
+          }
+        ],
+        "reported": {
+          "10100": 47500,
+          "12100": 210,
+          "15000": 47710
+        },
+        "deductions": {
+          "20800": 2400,
+          "20805": 0,
+          "21000": 0
+        },
+        "line_25700": 0
+      }
     },
     {
       "title": "Retirement",
@@ -292,13 +346,46 @@
         [
           0,
           0
+        ],
+        [
+          19040,
+          640
         ]
       ],
       "expected": [
         3,
         4,
-        5
-      ]
+        5,
+        10
+      ],
+      "tieout": {
+        "slips": [
+          {
+            "form": "T4A",
+            "issuer": "Pension plan, box 016",
+            "line": "11500",
+            "dollars": 18400
+          },
+          {
+            "form": "T5",
+            "issuer": "Savings",
+            "line": "12100",
+            "dollars": 640
+          }
+        ],
+        "reported": {
+          "10100": 0,
+          "11500": 0,
+          "12100": 640,
+          "15000": 640
+        },
+        "deductions": {
+          "20800": 0,
+          "20805": 0,
+          "21000": 4800
+        },
+        "line_25700": 0
+      }
     },
     {
       "title": "Home savings",
@@ -339,13 +426,44 @@
         [
           1200,
           800
+        ],
+        [
+          82180,
+          82180
         ]
       ],
       "expected": [
         7,
         8,
         9
-      ]
+      ],
+      "tieout": {
+        "slips": [
+          {
+            "form": "T4",
+            "issuer": "Employer",
+            "line": "10100",
+            "dollars": 82000
+          },
+          {
+            "form": "T5",
+            "issuer": "Savings",
+            "line": "12100",
+            "dollars": 180
+          }
+        ],
+        "reported": {
+          "10100": 82000,
+          "12100": 180,
+          "15000": 82180
+        },
+        "deductions": {
+          "20800": 7600,
+          "20805": 5200,
+          "21000": 0
+        },
+        "line_25700": 0
+      }
     },
     {
       "title": "Reconciled",
@@ -386,9 +504,64 @@
         [
           0,
           0
+        ],
+        [
+          63250,
+          63250
         ]
       ],
-      "expected": []
+      "expected": [],
+      "tieout": {
+        "slips": [
+          {
+            "form": "T4",
+            "issuer": "Employer",
+            "line": "10100",
+            "dollars": 63000
+          },
+          {
+            "form": "T5",
+            "issuer": "Savings",
+            "line": "12100",
+            "dollars": 250
+          }
+        ],
+        "reported": {
+          "10100": 63000,
+          "12100": 250,
+          "15000": 63250
+        },
+        "deductions": {
+          "20800": 4500,
+          "20805": 3200,
+          "21000": 0
+        },
+        "line_25700": 0
+      }
+    }
+  ],
+  "materiality": 1,
+  "taxwide_line": "Tax Associate (Co-op) at Taxwide Inc.: worked on 200+ client files.",
+  "bridge_sources": [
+    {
+      "label": "CRA 2025 guide, 5000-G",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/5000-g.html",
+      "read": "2026-12-21"
+    },
+    {
+      "label": "CRA line 23600",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-23600-net-income.html",
+      "read": "2026-12-21"
+    },
+    {
+      "label": "CRA line 26000",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-26000-taxable-income.html",
+      "read": "2026-12-21"
+    },
+    {
+      "label": "CRA line 11500",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-11500-other-pensions-superannuation.html",
+      "read": "2026-12-21"
     }
   ]
 }

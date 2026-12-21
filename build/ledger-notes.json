@@ -1404,10 +1404,28 @@
   "us-canada-legal-architecture": {
    "changes": [
     "em dashes",
-    "built_from"
+    "built_from",
+    "GB-23 tax-core upgrade"
    ],
    "notes": [
-    "Em dashes: 32 replaced by rule (parentheses 2, colon 3, colon in a heading 7, comma 20); 2 kept (a nil placeholder standing alone 2)."
+    "Em dashes: 32 replaced by rule (parentheses 2, colon 3, colon in a heading 7, comma 20); 2 kept (a nil placeholder standing alone 2).",
+    "GB-23: leftover highlight markup and filler phrasing removed; comparative statutory, treaty and structural analysis tightened. Bill 21 status updated to 2026 SCC 41. Headings kept. Accepted with build/invariance.py --accept us-canada-legal-architecture."
+   ]
+  },
+  "would-you-sign": {
+   "changes": [
+    "GB-23 tax-core upgrade"
+   ],
+   "notes": [
+    "GB-23: signature pack kept; three further illustrative T1 files, income bridges through lines 23600 and 26000, ITA and CRA mechanics, and sign-off criteria added. Every amount computed by build/sign_case.py. Accepted with build/invariance.py --accept would-you-sign."
+   ]
+  },
+  "t1-review-diagnostic": {
+   "changes": [
+    "GB-23 tax-core upgrade"
+   ],
+   "notes": [
+    "GB-23: script-computed slip-to-return tie-out, materiality threshold, worked discrepancies, and line 15000 / 23600 / 26000 bridges added. No tax payable is computed. Accepted with build/invariance.py --accept t1-review-diagnostic."
    ]
   },
   "law-arena": {

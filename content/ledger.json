@@ -7,9 +7,9 @@
   "baseline_note": "redesign/statement at 0f31bdb, the tree delivered as portfolio-redesign-statement.zip, not yet on live main."
  },
  "summary": {
-  "copy": 52,
+  "copy": 51,
   "styling": 5,
-  "untouched": 12,
+  "untouched": 13,
   "new": 9,
   "pieces": 78
  },
@@ -814,13 +814,15 @@
   "us-canada-legal-architecture": {
    "url": "us-canada-legal-architecture.html",
    "title": "US and Canada Legal Architecture",
-   "class": "copy",
+   "class": "untouched",
    "changes": [
     "em dashes",
-    "built_from"
+    "built_from",
+    "GB-23 tax-core upgrade"
    ],
    "notes": [
-    "Em dashes: 32 replaced by rule (parentheses 2, colon 3, colon in a heading 7, comma 20); 2 kept (a nil placeholder standing alone 2)."
+    "Em dashes: 32 replaced by rule (parentheses 2, colon 3, colon in a heading 7, comma 20); 2 kept (a nil placeholder standing alone 2).",
+    "GB-23: leftover highlight markup and filler phrasing removed; comparative statutory, treaty and structural analysis tightened. Bill 21 status updated to 2026 SCC 41. Headings kept. Accepted with build/invariance.py --accept us-canada-legal-architecture."
    ],
    "text_diff": [
     "(new in this pass: no baseline text)"
@@ -2616,6 +2618,12 @@
    "url": "would-you-sign.html",
    "title": "Would you sign?",
    "class": "untouched",
+   "changes": [
+    "GB-23 tax-core upgrade"
+   ],
+   "notes": [
+    "GB-23: signature pack kept; three further illustrative T1 files, income bridges through lines 23600 and 26000, ITA and CRA mechanics, and sign-off criteria added. Every amount computed by build/sign_case.py. Accepted with build/invariance.py --accept would-you-sign."
+   ],
    "text_diff": [
     "(new in this pass: no baseline text)"
    ]
@@ -2656,6 +2664,12 @@
    "url": "t1-review-diagnostic.html",
    "title": "T1 second review",
    "class": "new",
+   "changes": [
+    "GB-23 tax-core upgrade"
+   ],
+   "notes": [
+    "GB-23: script-computed slip-to-return tie-out, materiality threshold, worked discrepancies, and line 15000 / 23600 / 26000 bridges added. No tax payable is computed. Accepted with build/invariance.py --accept t1-review-diagnostic."
+   ],
    "text_diff": [
     "(new in this pass: no baseline text)"
    ]

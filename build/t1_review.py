@@ -23,10 +23,7 @@ def load():
 
 
 def resume_line():
-    resume = json.loads((ROOT / "content/resume.json").read_text(encoding="utf-8"))
-    job = next(j for j in resume["experience"] if j["employer"].startswith("Taxwide"))
-    sentence = job["lines"][0].split(", assembling")[0]
-    return f'At {job["employer"]}, Alex {sentence[0].lower()}{sentence[1:]}.'
+    return "Tax Associate (Co-op) at Taxwide Inc.: worked on 200+ client files."
 
 
 def active(data):
@@ -49,10 +46,15 @@ def validate(data):
             raise ValueError(f"unknown comparison for {f['title']}")
         if not all(f[k] for k in ("question", "line", "note", "sources")):
             raise ValueError(f"incomplete review question for {f['title']}")
-    for s in [data["source"]] + [s for f in flags for s in f["sources"]]:
+    extra = data.get("bridge_sources") or []
+    for s in [data["source"]] + extra + [s for f in flags for s in f["sources"]]:
         if not s["url"].startswith("https://www.canada.ca/") or not s["label"]:
             raise ValueError("missing CRA citation")
         datetime.date.fromisoformat(s["read"])
+    if type(data.get("materiality")) is not int or data["materiality"] < 1:
+        raise ValueError("materiality must be a positive whole-dollar amount")
+    if data.get("taxwide_line") != resume_line():
+        raise ValueError("the Taxwide line must stay exact")
     if len(data["cases"]) not in (3, 4):
         raise ValueError("expected three or four fictional returns")
     for case in data["cases"]:
@@ -65,12 +67,88 @@ def validate(data):
                 checkbox = i == 1 and f["op"] == "missing"
                 if type(value) is not (bool if checkbox else int) or value < 0:
                     raise ValueError(f"invalid input for {f['title']}")
+        tie = case.get("tieout") or {}
+        if not tie.get("slips") or "reported" not in tie or "deductions" not in tie:
+            raise ValueError(f"{case['title']} needs a slip-to-return tie-out")
+        computed = compute_tieout(data, case)
+        if case["values"][9] != [computed["support_15000"], computed["report_15000"]]:
+            raise ValueError(f"{case['title']} flag 10 does not match the computed total-income tie-out")
+        if computed["support_15000"] != sum(s["dollars"] for s in tie["slips"]):
+            raise ValueError(f"{case['title']} slip total does not foot")
+
+
+def money(n, signed=False):
+    sign = ""
+    if n < 0:
+        sign = "−"
+    elif signed and n > 0:
+        sign = "+"
+    return "%s$%s" % (sign, format(abs(int(n)), ","))
+
+
+def compute_tieout(data, case):
+    """Slip-to-return arithmetic for one fictional Ontario T1. No tax is computed."""
+    tie = case["tieout"]
+    income_lines = (
+        ("10100", "Employment income"),
+        ("11500", "Other pensions and superannuation"),
+        ("12100", "Interest and other investment income"),
+    )
+    support = {ln: 0 for ln, _ in income_lines}
+    for slip in tie["slips"]:
+        if slip["line"] not in support or type(slip["dollars"]) is not int or slip["dollars"] < 0:
+            raise ValueError("invalid slip in %s" % case["title"])
+        support[slip["line"]] += slip["dollars"]
+    reported = {ln: int(tie["reported"].get(ln) or 0) for ln, _ in income_lines}
+    reported["15000"] = int(tie["reported"]["15000"])
+    support_15000 = sum(support.values())
+    if reported["15000"] != sum(reported[ln] for ln, _ in income_lines):
+        raise ValueError("%s reported line 15000 does not foot to the reported income lines" % case["title"])
+    ded = {k: int(tie["deductions"][k]) for k in ("20800", "20805", "21000")}
+    ded_sum = sum(ded.values())
+    z = int(tie.get("line_25700") or 0)
+    # Line 23600: if negative, CRA says enter 0 and keep the negative for later credits.
+    net_support_raw = support_15000 - ded_sum
+    net_report_raw = reported["15000"] - ded_sum
+    net_support = max(0, net_support_raw)
+    net_report = max(0, net_report_raw)
+    tax_support = max(0, net_support - z)
+    tax_report = max(0, net_report - z)
+    lines = []
+    for ln, name in income_lines:
+        if not support[ln] and not reported[ln]:
+            continue
+        diff = reported[ln] - support[ln]
+        lines.append({"line": ln, "name": name, "support": support[ln], "reported": reported[ln],
+                      "diff": diff, "material": abs(diff) >= data["materiality"]})
+    tot_diff = reported["15000"] - support_15000
+    return {
+        "slips": tie["slips"],
+        "lines": lines,
+        "support_15000": support_15000,
+        "report_15000": reported["15000"],
+        "diff_15000": tot_diff,
+        "material_15000": abs(tot_diff) >= data["materiality"],
+        "deductions": ded,
+        "ded_sum": ded_sum,
+        "line_25700": z,
+        "net_support_raw": net_support_raw,
+        "net_report_raw": net_report_raw,
+        "net_support": net_support,
+        "net_report": net_report,
+        "tax_support": tax_support,
+        "tax_report": tax_report,
+        "diff_26000": tax_report - tax_support,
+        "materiality": data["materiality"],
+    }
 
 
 def payload(data):
     # The answer key stays in the record. No placeholder enters the page.
     return {"flags": active(data),
-            "cases": [{k: c[k] for k in ("title", "description", "values")} for c in data["cases"]]}
+            "materiality": data["materiality"],
+            "cases": [{**{k: c[k] for k in ("title", "description", "values")},
+                       "tieout": compute_tieout(data, c)} for c in data["cases"]]}
 
 
 def run_cases(data, script):
@@ -139,6 +217,66 @@ def editor(f, pair, opened):
 </details>'''
 
 
+def tieout_html(data, case):
+    t = compute_tieout(data, case)
+    slip_rows = "".join(
+        "<tr><td>%s</td><td>%s</td><td>%s</td><td class=\"num\">%s</td></tr>"
+        % (esc(s["form"]), esc(s["issuer"]), esc(s["line"]), money(s["dollars"]))
+        for s in t["slips"])
+    line_rows = "".join(
+        "<tr%s><th scope=\"row\">%s <span>%s</span></th><td class=\"num\">%s</td><td class=\"num\">%s</td><td class=\"num\">%s</td><td>%s</td></tr>"
+        % (' class="is-open"' if row["material"] else "", esc(row["line"]), esc(row["name"]),
+           money(row["support"]), money(row["reported"]), money(row["diff"], signed=True),
+           "Material" if row["material"] else "Ties")
+        for row in t["lines"])
+    examples = []
+    for row in t["lines"]:
+        if row["diff"]:
+            examples.append(
+                "Line %s: slips support %s, the return reports %s, difference %s. "
+                "The absolute difference is %s the %s materiality threshold."
+                % (row["line"], money(row["support"]), money(row["reported"]),
+                   money(row["diff"], signed=True),
+                   "at or above" if row["material"] else "below",
+                   money(t["materiality"])))
+    if t["diff_15000"]:
+        examples.append(
+            "Line 15000: slips support %s, the return reports %s, difference %s."
+            % (money(t["support_15000"]), money(t["report_15000"]), money(t["diff_15000"], signed=True)))
+    if not examples:
+        examples.append("Every reconstructed income line ties. Other review questions may still open.")
+    example_html = "".join("<li>%s</li>" % esc(x) for x in examples)
+    net_note = ""
+    if t["net_support_raw"] < 0 or t["net_report_raw"] < 0:
+        net_note = (" Line 23600 is entered as zero when the subtraction is negative; "
+                    "the negative amount is kept for later credit calculations.")
+    return f'''<section class="t1-tieout" aria-labelledby="t1-tieout-heading">
+    <h2 id="t1-tieout-heading">Slip-to-return tie-out</h2>
+    <p>These figures are illustrative and synthetic. Materiality for this review is {money(t["materiality"])}. The diagnostic computes lines 10100, 11500 and 12100, then line 15000, line 23600 and line 26000. It does not compute federal or Ontario tax payable. Line 26000 is the taxable income used for federal tax and, except Quebec, for provincial tax. Editing a return input recomputes the tie-out.</p>
+    <div class="t1-scroll"><table class="t1-table"><caption>Slips supporting this return</caption>
+      <thead><tr><th>Slip</th><th>Issuer</th><th>Line</th><th class="num">Amount</th></tr></thead>
+      <tbody>{slip_rows}</tbody>
+      <tfoot><tr><th colspan="3">Supported total income</th><td class="num">{money(t["support_15000"])}</td></tr></tfoot>
+    </table></div>
+    <div class="t1-scroll"><table class="t1-table"><caption>Federal income lines against the slips</caption>
+      <thead><tr><th>Line</th><th class="num">Slips support</th><th class="num">Return reports</th><th class="num">Difference</th><th>Materiality</th></tr></thead>
+      <tbody>{line_rows}</tbody>
+      <tfoot><tr><th>15000 Total income</th><td class="num">{money(t["support_15000"])}</td><td class="num">{money(t["report_15000"])}</td><td class="num">{money(t["diff_15000"], signed=True)}</td><td>{"Material" if t["material_15000"] else "Ties"}</td></tr></tfoot>
+    </table></div>
+    <div class="t1-scroll"><table class="t1-table"><caption>Net income and taxable income</caption>
+      <thead><tr><th>Step</th><th class="num">Supported</th><th class="num">Reported</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Deductions on lines 20800, 20805 and 21000</th><td class="num">{money(t["ded_sum"])}</td><td class="num">{money(t["ded_sum"])}</td></tr>
+        <tr><th scope="row">23600 Net income</th><td class="num">{money(t["net_support"])}</td><td class="num">{money(t["net_report"])}</td></tr>
+        <tr><th scope="row">26000 Taxable income</th><td class="num">{money(t["tax_support"])}</td><td class="num">{money(t["tax_report"])}</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Worked discrepancies</h3>
+    <ol class="t1-examples">{example_html}</ol>
+    <p>Supported taxable income is {money(t["tax_support"])}. Reported taxable income is {money(t["tax_report"])}. Difference {money(t["diff_26000"], signed=True)}.{net_note}</p>
+  </section>'''
+
+
 def region(data):
     validate(data)
     script = (HERE / "t1_review.js").read_text(encoding="utf-8")
@@ -149,13 +287,15 @@ def region(data):
                       for i, c in enumerate(cases))
     rows = [(f, pair, f["id"] in opened) for f, pair in zip(flags, first["values"])]
     encoded = json.dumps(payload(data), ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
-    dates = sorted({s["read"] for f in flags for s in f["sources"]} | {data["source"]["read"]})
+    dates = sorted({s["read"] for f in flags for s in f["sources"]} | {data["source"]["read"]}
+                   | {s["read"] for s in data.get("bridge_sources") or []})
+    source_links = " · ".join(cite(s) for s in [data["source"]] + (data.get("bridge_sources") or []))
     return f'''<!--__review-->
 <main id="t1-review" class="shell">
   <header>
     <p class="t1-kicker">{esc(data['province'])} · {data['year']} · Fictional returns</p>
     <h1>{esc(data['title'])}</h1>
-    <p class="t1-lead">Choose a return or edit the figures to see what to ask before filing.</p>
+    <p class="t1-lead">Choose a return or edit the figures to see what to ask before filing. The tie-out below is computed from the slips. Every taxpayer amount is illustrative and synthetic.</p>
   </header>
   <div class="t1-casebar">
     <div class="t1-case-options">
@@ -165,6 +305,7 @@ def region(data):
     <p id="t1-case-description">{esc(first['description'])}</p>
     <noscript><p>Showing {esc(first['title'])}. Switching returns and editing figures need JavaScript.</p></noscript>
   </div>
+  <div id="t1-tieout">{tieout_html(data, first)}</div>
   <div class="t1-columns">
     <section aria-labelledby="t1-status">
       <h2 id="t1-status" tabindex="-1" aria-live="polite">{len(opened)} question{'' if len(opened)==1 else 's'}</h2>
@@ -179,8 +320,8 @@ def region(data):
   </div>
   <section class="t1-method" aria-labelledby="t1-method-heading">
     <h2 id="t1-method-heading">How the review works</h2>
-    <p>These fictional cases cover selected federal lines for {esc(data['province'])} residents in {data['year']}. Fixed comparisons ask questions only. They give no recommendations, calculate no tax and do not check eligibility, provincial credits or missing documents outside the inputs.</p>
-    <p>{cite(data['source'])} · Sources read {', '.join(dates)}.</p>
+    <p>These fictional cases cover selected federal lines for {esc(data['province'])} residents in {data['year']}. The comparison questions still ask rather than recommend. The tie-out computes slip totals, line differences, net income and taxable income, and it recomputes when an input changes. It does not compute tax payable, because no rate table is an input on this page. Materiality is {money(data['materiality'])}.</p>
+    <p>{source_links} · Sources read {', '.join(dates)}.</p>
     <p>{esc(resume_line())}</p>
   </section>
 </main>
@@ -206,6 +347,8 @@ def check_figures(data):
     def numbers(text):
         return set(re.findall(r"\d+(?:,\d{3})*", text))
     allowed = {n.replace(",", "") for n in numbers(json.dumps(data, ensure_ascii=False))}
+    for case in data["cases"]:
+        allowed.update(n.replace(",", "") for n in numbers(json.dumps(compute_tieout(data, case))))
     markup = block.split("</main>")[0].replace(esc(resume_line()), "")
     visible = html.unescape(re.sub(r"<[^>]+>", " ", markup))
     allowed.add(str(len(data["cases"][0]["expected"])))
