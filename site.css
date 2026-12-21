@@ -143,6 +143,7 @@
   --meta-size:    .72rem;
   --meta-track:   .08em;
   --meta-weight:  560;
+  --mono-weight:  600;
   /* A column head is not a metadata line: it holds against the rows
      under it, so it keeps its weight and gives up nothing else. */
   --thead-weight: 670;
@@ -4135,7 +4136,7 @@ html.selected-review .stack-end{
   max-width:9rem;
   margin-top:.32rem;
   color:var(--ink-3);
-  font:560 .62rem/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font:var(--mono-weight) .62rem/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   letter-spacing:.07em;
   text-transform:uppercase;
 }
@@ -4733,7 +4734,7 @@ html.selected-review .stack-end{
 .lens-panel[data-lens="all"] .rproof{display:none}
 .lens-everything .rproof + .rproof{margin-top:.85rem}
 .lens-kicker{margin:0;color:var(--ink-2);letter-spacing:var(--meta-track);
-  font:var(--meta-weight) var(--meta-size)/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  font:var(--mono-weight) var(--meta-size)/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .lens-lab{padding:0;margin:0 0 .5rem;font-size:var(--meta-size);letter-spacing:var(--meta-track);
   text-transform:uppercase;font-weight:var(--meta-weight);color:var(--ink-3)}
 .lens-opts{display:flex;flex-wrap:wrap;gap:.4rem}
@@ -4773,7 +4774,7 @@ html.selected-review .stack-end{
 .lens-more{margin:.45rem 0 0;font-size:.8rem;color:var(--ink-3)}
 .lens-find{margin:.15rem 0 0;padding:.75rem .85rem .8rem;border:1px solid var(--edge);
   border-top:2px solid var(--ink-2);background:var(--paper)}
-.lens-find-k{margin:0 0 .35rem;font:var(--meta-weight) var(--meta-size)/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+.lens-find-k{margin:0 0 .35rem;font:var(--mono-weight) var(--meta-size)/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   letter-spacing:var(--meta-track);text-transform:uppercase;color:var(--ink-3);
   display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;flex-wrap:wrap}
 .lens-find-pa{color:var(--ref);font-variant-numeric:tabular-nums;letter-spacing:.05em}
@@ -4781,7 +4782,7 @@ html.selected-review .stack-end{
 .lens-find-fig b{display:block;color:var(--ink);font-size:clamp(1.35rem,2.2vw,1.75rem);font-weight:680;
   line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums lining-nums}
 .lens-find-fig span{display:block;margin-top:.28rem;color:var(--ink-3);
-  font:560 11px/1.35 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.07em;text-transform:uppercase}
+  font:var(--mono-weight) 11px/1.35 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.07em;text-transform:uppercase}
 .lens-find-line{margin:.45rem 0 0;font-size:.86rem;line-height:1.45;color:var(--ink-2)}
 .lens-find-line a{color:var(--accent);border-bottom:1px solid var(--rule-strong)}
 .lens-find-prov{margin:.55rem 0 0;border-top:1px solid var(--rule);padding-top:.4rem}
@@ -4915,7 +4916,7 @@ html[data-lens]:not([data-lens="all"]) .hire{box-shadow:inset 0 -2px 0 var(--acc
   grid-column:2;
   display:block;
   color:var(--paper);
-  font:var(--meta-weight) .62rem/1.35 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font:var(--mono-weight) .62rem/1.35 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   letter-spacing:var(--meta-track);
   text-transform:uppercase;
 }
@@ -4951,7 +4952,7 @@ html[data-lens]:not([data-lens="all"]) .hire{box-shadow:inset 0 -2px 0 var(--acc
 .hb-label{
   margin:0;
   color:var(--accent);
-  font:560 .72rem/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font:var(--mono-weight) .72rem/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   letter-spacing:.08em;
   text-transform:uppercase;
 }
@@ -4963,7 +4964,7 @@ html[data-lens]:not([data-lens="all"]) .hire{box-shadow:inset 0 -2px 0 var(--acc
 .hb-avail b,.hb-first b{
   display:block;
   color:var(--ink-3);
-  font:var(--meta-weight) var(--meta-size)/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font:var(--mono-weight) var(--meta-size)/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   letter-spacing:var(--meta-track);
   text-transform:uppercase;
 }
@@ -5023,7 +5024,7 @@ html[data-lens]:not([data-lens="all"]) .hire{box-shadow:inset 0 -2px 0 var(--acc
 .bcn-layer[hidden],.bcn-set[hidden],.bcn[hidden]{display:none}
 .bcn{color:var(--accent);background:var(--paper);border:1px solid var(--accent);position:absolute;top:0;left:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;
   min-width:1.75rem;height:1.5rem;padding:0 .3rem;border-radius:var(--radius);pointer-events:auto;
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.72rem;font-weight:640;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.72rem;font-weight:var(--mono-weight);
   letter-spacing:.04em;line-height:1;font-variant-numeric:tabular-nums;text-decoration:none;
   -webkit-print-color-adjust:exact;print-color-adjust:exact}
 .bcn.far{border-style:dashed}
@@ -5235,7 +5236,7 @@ nav.main a[aria-current="page"]:focus-visible{outline-color:var(--accent);outlin
 .ctx-in{max-width:var(--shell);margin:0 auto;padding:.5rem var(--gap);display:flex;flex-wrap:wrap;
   align-items:center;gap:.45rem 1.5rem;font-size:.84rem;line-height:1.4}
 .ctx-now{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .65rem;flex:1 1 24rem;min-width:0;color:var(--ink-2)}
-.ctx-k{font:var(--meta-weight) var(--meta-size)/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+.ctx-k{font:var(--mono-weight) var(--meta-size)/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   letter-spacing:var(--meta-track);text-transform:uppercase;color:var(--ink-3)}
 .ctx-role{color:var(--ink);font-weight:680;box-shadow:inset 0 -2px 0 var(--accent)}
 .ctx-fo{color:var(--ink-2)}
@@ -5523,6 +5524,7 @@ aside.ctx{
 }
 aside.ctx .ctx-k{
   font-family:"IBMPlexMono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-weight:var(--mono-weight);
   color:var(--ref);letter-spacing:.1em;
 }
 aside.ctx .ctx-role{
@@ -6009,8 +6011,9 @@ html.js .descent-globe .tease-globe.hero-globe::after{display:none}
 }
 .dir-monograph > .stage .lens-panel .lens-find{order:-3;margin:0;padding:0;border:0;background:transparent}
 .dir-monograph > .stage .lens-find-k{
-  margin:0 0 .34rem;
+  margin:0 0 .26rem;
   font-family:"IBMPlexMono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-weight:var(--mono-weight);
   font-size:.65rem;letter-spacing:.11em;color:var(--ink-3);
 }
 .dir-monograph > .stage .lens-find-fig{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
@@ -6077,50 +6080,74 @@ html.js .descent-globe .tease-globe.hero-globe::after{display:none}
 .dir-monograph .plate-spec[open] summary::after{content:" -"}
 .dir-monograph .plate-spec .globe-key{margin:.35rem 0 0;padding:0;border:0;text-align:left;font-size:.76rem;line-height:1.55;color:var(--ink-2)}
 
+.tieout-svg{display:none}
 @media (min-width:64rem){
   .dir-monograph{
+    position:relative;
     grid-template-columns:minmax(0,5.3fr) minmax(0,6.7fr);
     column-gap:clamp(2rem,3.4vw,3.4rem);
     align-items:start;
   }
-  .dir-monograph > .stage{padding-block:1.15rem 1.6rem;gap:.52rem 0;min-height:0;align-content:start}
+  .tieout-svg{
+    display:block;position:absolute;inset:0;width:100%;height:100%;
+    pointer-events:none;overflow:visible;z-index:3;
+  }
+  .tieout-svg[hidden]{display:none}
+  .tieout-line{fill:none;stroke:var(--ref);stroke-width:1.05;stroke-opacity:.82}
+  .tieout-line.is-far{stroke-dasharray:3 3;stroke-opacity:.72}
+  .tieout-tick{fill:none;stroke:var(--ref);stroke-width:1.25}
+  .tieout-ring{fill:none;stroke:var(--ref);stroke-width:1.25}
+  .tieout-bg{fill:var(--paper);fill-opacity:.92}
+  .tieout-txt{
+    font:500 9.5px/1 "IBMPlexMono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    fill:var(--ref);letter-spacing:.05em;text-transform:uppercase;
+  }
+  .dir-monograph > .stage{padding-block:clamp(.62rem,1.4vh,1.1rem) 1.5rem;gap:clamp(.32rem,.65vh,.5rem) 0;min-height:0;align-content:start}
   .dir-monograph > .descent-globe{
-    top:calc(var(--stick) + .5rem);min-height:0;align-content:start;padding-top:1rem;
+    top:calc(var(--stick) + .5rem);min-height:0;align-content:start;padding-top:clamp(.62rem,1.3vh,1rem);
   }
   .dir-monograph .tease-globe.hero-globe{width:min(100%,612px);max-width:612px;aspect-ratio:1/1;margin-inline:auto}
   /* the thesis on two lines, the verb with its object */
-  .dir-monograph > .stage .display{max-width:17ch;text-wrap:balance;font-size:clamp(2.35rem,3.5vw,3.3rem)}
+  .dir-monograph > .stage .display{max-width:17ch;text-wrap:balance;font-size:clamp(2.25rem,3.4vw,3.25rem)}
   /* The lead sheet as a ledger: one ruled row per role, the row the
      control, the figure set right in tabular figures; the chosen row
      carries the large figure, so the panel below does not repeat it */
   .dir-monograph > .stage .lens-opts{grid-template-columns:minmax(0,1fr)}
+  .dir-monograph > .stage .lens-opt-all > label{min-height:34px;padding:.18rem .15rem}
   .dir-monograph > .stage .lens-opt-row{border-right:0;border-bottom:1px solid var(--rule)}
   .dir-monograph > .stage .lens-opt-row:last-of-type{border-bottom:0}
   .dir-monograph > .stage .lens-opt-row > label{
-    display:grid;grid-template-columns:1.35rem 6.6rem minmax(0,1fr) auto;align-items:baseline;column-gap:.55rem;
-    min-height:30px;padding:.26rem .3rem .24rem .2rem;
+    display:grid;grid-template-columns:1.15rem 5.55rem minmax(0,1fr) auto;align-items:baseline;column-gap:.45rem;
+    min-height:28px;padding:.22rem .3rem .2rem .22rem;
   }
   .dir-monograph > .stage .lens-opt-row > input:checked + label{box-shadow:inset 2px 0 0 var(--ref)}
-  .dir-monograph > .stage .ls-role{font-size:.98rem}
+  .dir-monograph > .stage .ls-role{font-size:.94rem}
   .dir-monograph > .stage .ls-code{grid-column:1;grid-row:1}
   .dir-monograph > .stage .ls-role{grid-column:2;grid-row:1}
   .dir-monograph > .stage .ls-note{
     grid-column:3;grid-row:1;
     display:block;min-width:0;
-    font:500 .64rem/1.3 "IBMPlexMono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-    letter-spacing:.02em;color:var(--ink-3);
+    font:500 .64rem/1.28 "IBMPlexMono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    letter-spacing:.015em;color:var(--ink-3);
   }
+  .dir-monograph > .stage .lens-opt-row > input:checked + label .ls-note{color:var(--ink-2)}
   .dir-monograph > .stage .ls-fig{
-    grid-column:4;grid-row:1;justify-self:end;font-size:.95rem;line-height:1.1;color:var(--ink);letter-spacing:0;
+    grid-column:4;grid-row:1;justify-self:end;
+    font-size:.88rem;font-weight:500;line-height:1.1;color:var(--ink-2);letter-spacing:0;
   }
+  .dir-monograph > .stage .lens-opt-row:hover .ls-fig{color:var(--ink)}
   .dir-monograph > .stage .lens-opt-row > input:checked + label .ls-fig{
-    font-family:"SourceSerif4",Georgia,serif;font-weight:500;font-size:1.6rem;letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums;
+    font-family:"SourceSerif4",Georgia,serif;font-weight:500;font-size:1.32rem;line-height:1;
+    letter-spacing:-.02em;color:var(--ink);font-variant-numeric:lining-nums tabular-nums;
   }
   .dir-monograph > .stage .lens-panel:not([data-lens="all"]) .lens-find-fig{display:none}
-  .dir-monograph > .stage .lens-panel{padding-top:.55rem}
-  .dir-monograph .mono-colophon{margin-top:.3rem;padding:.5rem 0;gap:.4rem}
-  .dir-monograph .mono-colophon .ident .links{margin-top:.26rem}
-  .dir-monograph .taxwide-strip{padding:.34rem .68rem}
+  .dir-monograph > .stage .lens-panel{padding-top:clamp(.34rem,.7vh,.52rem);gap:clamp(.4rem,.75vh,.6rem)}
+  .dir-monograph > .stage .lens-find .fx{margin:.22rem 0 .12rem}
+  .dir-monograph > .stage .lens-find-line{margin:.2rem 0 0}
+  .dir-monograph > .stage .am-box{margin:clamp(.35rem,.7vh,.58rem) 0 0;padding:clamp(.45rem,.8vh,.6rem) .72rem}
+  .dir-monograph .mono-colophon{margin-top:.16rem;padding:clamp(.32rem,.6vh,.48rem) 0;gap:.28rem}
+  .dir-monograph .mono-colophon .ident .links{margin-top:.2rem}
+  .dir-monograph .taxwide-strip{padding:.3rem .65rem}
   .dir-monograph .stage-globe .globe-cap{max-width:34rem;margin:.55rem auto 0;padding:.42rem 0 .48rem;border-top:1px solid var(--rule-strong);border-bottom:1px solid var(--rule);text-align:left}
   .dir-monograph .stage-globe .globe-cap .globe-hint,.dir-monograph .stage-globe .globe-cap .globe-hint-touch{margin:.3rem 0 0;max-width:none;padding-top:.3rem;border-top:1px dotted var(--rule)}
 }

@@ -3102,7 +3102,7 @@ def _lens_finding_facts():
     data = {
         "fig": _money(ft), "lead_fig": _money(ft),
         "unit": "exception total, %d synthetic price lines" % dx["lines"],
-        "lead_note": "Exception total, %d synthetic price lines" % dx["lines"],
+        "lead_note": "Exception total, %d price lines" % dx["lines"],
         "slug": "disappearing-exception", "href": "disappearing-exception.html",
         "fx": _fx_data(c, w, r, dx["first"]), "fx_pre": False,
         "line": "One inventory test on %d synthetic products." % dx["products"],
@@ -3142,7 +3142,7 @@ def _lens_finding_facts():
     consulting = {
         "fig": p_s, "lead_fig": p_s,
         "unit": "probability, evidence cutoff %s" % cb["cutoff_s"],
-        "lead_note": "Probability, evidence cutoff %s" % cb["cutoff_s"],
+        "lead_note": "Cutoff %s" % cb["cutoff_s"],
         "slug": "crucible-cockpit", "href": "crucible-cockpit.html",
         "fx": _fx_scale(cb["p"], cb["verdict"]), "fx_pre": False,
         "line": "A backtest of the engine, its evidence locked at the cutoff.",
@@ -3235,9 +3235,10 @@ def lens_finding(role_id):
     if not f:
         return ""
     steps = "".join("<li>%s</li>" % esc(s) for s in f["prov"])
+    kicker = "Recorded finding &middot; Audit specimen" if role_id == "all" else "Recorded finding"
     return (
         f'<aside class="lens-find" data-find="{esc(role_id)}" data-slug="{esc(f["slug"])}">'
-        f'<p class="lens-find-k"><span>Recorded finding</span><span class="lens-find-pa" data-pa-for="{esc(role_id)}"></span></p>'
+        f'<p class="lens-find-k"><span>{kicker}</span><span class="lens-find-pa" data-pa-for="{esc(role_id)}"></span></p>'
         f'<p class="lens-find-fig"><b>{esc(f["fig"])}</b><span>{esc(f["unit"])}</span></p>'
         + (f["fx"] if f["fx_pre"] else "") +
         f'<p class="lens-find-line">{esc(f["line"])} <a href="{esc(f["href"])}">{esc(f["piece"])}</a></p>'
@@ -7841,6 +7842,10 @@ def check_site():
                 _ln10 = _css10[:_m10.start(2)].count("\n") + 1
                 problems.append(_p("10d", "site.css: line %d asks IBMPlexMono for weight %s; the faces are %s"
                                    % (_ln10, _hit.group(1), ", ".join(sorted(_mono_w10)))))
+        if re.search(r'font-family:\s*"IBMPlexMono"', _d10) and re.search(r"var\(--meta-weight\)", _d10):
+            _ln10 = _css10[:_m10.start(2)].count("\n") + 1
+            problems.append(_p("10d", "site.css: line %d asks IBMPlexMono for var(--meta-weight); use var(--mono-weight) or %s"
+                               % (_ln10, ", ".join(sorted(_mono_w10)))))
 
     # 53a. every figure a role's finding prints is a figure its record holds.
     # The verdicts a pick reveals once lived as typed strings in site.js, about

@@ -2421,6 +2421,26 @@
         host.removeAttribute("data-pa"); host.removeAttribute("data-pa-label"); host.removeAttribute("data-pa-doc");
       }
 
+      /* Expose the active role's finding mark coordinates for the cross-gutter
+         tie-out leader, updating attributes only when a rounded value changes. */
+      var fpa = findDoc >= 0 ? paOf(findDoc) : null;
+      if (fpa) {
+        var ftx = fpa.far ? cx + Math.sin(fpa.rad) * R : fpa.s[0];
+        var fty = fpa.far ? cy - Math.cos(fpa.rad) * R : fpa.s[1];
+        var rfx = String(Math.round(ftx)), rfy = String(Math.round(fty));
+        var rff = fpa.far ? "1" : "0", rfl = fpa.label, rfc = curLens;
+        if (rfx !== lastFind.x) { lastFind.x = rfx; host.setAttribute("data-find-x", rfx); }
+        if (rfy !== lastFind.y) { lastFind.y = rfy; host.setAttribute("data-find-y", rfy); }
+        if (rff !== lastFind.far) { lastFind.far = rff; host.setAttribute("data-find-far", rff); }
+        if (rfl !== lastFind.pa) { lastFind.pa = rfl; host.setAttribute("data-find-pa", rfl); }
+        if (rfc !== lastFind.lens) { lastFind.lens = rfc; host.setAttribute("data-find-lens", rfc); }
+      } else if (lastFind.lens !== "") {
+        lastFind.x = lastFind.y = lastFind.far = lastFind.pa = lastFind.lens = "";
+        host.removeAttribute("data-find-x"); host.removeAttribute("data-find-y");
+        host.removeAttribute("data-find-far"); host.removeAttribute("data-find-pa");
+        host.removeAttribute("data-find-lens");
+      }
+
       host.setAttribute("data-inview", String(inView));
       var hCount = document.getElementById("horizon-count");
       if (hCount) {
@@ -2447,6 +2467,84 @@
        them. A document on the far side is named at the limb, with a tick
        across the rim and a dashed leader. Nothing here schedules a frame. */
     var paNow = null;
+    var lastFind = { x: "", y: "", far: "", pa: "", lens: "" };
+    /* P1-2 cross-gutter tie-out leader: SVG overlay on .dir-monograph linking
+       the active ledger row's figure to the finding mark on the sphere. Drawn
+       only on lens change, settle, resize and scroll (zero idle rAF). */
+    var tieMono = document.querySelector(".dir-monograph");
+    var tieSvg = null, tieLine = null, tieTick = null, tieEnd = null, tieBg = null, tieTxt = null;
+    function ensureTieSvg() {
+      if (tieSvg || !tieMono) return tieSvg;
+      var ns = "http://www.w3.org/2000/svg";
+      tieSvg = document.createElementNS(ns, "svg");
+      tieSvg.setAttribute("class", "tieout-svg");
+      tieSvg.setAttribute("aria-hidden", "true");
+      tieLine = document.createElementNS(ns, "path"); tieLine.setAttribute("class", "tieout-line");
+      tieTick = document.createElementNS(ns, "path"); tieTick.setAttribute("class", "tieout-tick");
+      tieEnd = document.createElementNS(ns, "path"); tieEnd.setAttribute("class", "tieout-ring");
+      tieBg = document.createElementNS(ns, "rect"); tieBg.setAttribute("class", "tieout-bg");
+      tieTxt = document.createElementNS(ns, "text"); tieTxt.setAttribute("class", "tieout-txt");
+      tieSvg.appendChild(tieLine); tieSvg.appendChild(tieTick); tieSvg.appendChild(tieEnd);
+      tieSvg.appendChild(tieBg); tieSvg.appendChild(tieTxt);
+      tieMono.appendChild(tieSvg);
+      return tieSvg;
+    }
+    function drawTieOut() {
+      if (!tieMono) return;
+      var svg = ensureTieSvg();
+      if (!svg) return;
+      if (window.innerWidth < 1024 || isExpanded() || !curLens || curLens === "all") {
+        svg.hidden = true; return;
+      }
+      var fxS = host.getAttribute("data-find-x"), fyS = host.getAttribute("data-find-y");
+      if (fxS == null || fyS == null) { svg.hidden = true; return; }
+      var fig = tieMono.querySelector('.lens-opt-row > input:checked + label .ls-fig');
+      if (!fig) { svg.hidden = true; return; }
+      var mr = tieMono.getBoundingClientRect();
+      var fr = fig.getBoundingClientRect();
+      var hr = host.getBoundingClientRect();
+      var plate = wrap ? (wrap.querySelector(".mono-plate") || wrap) : host;
+      var pr = plate.getBoundingClientRect();
+      if (!fr.width || !hr.width) { svg.hidden = true; return; }
+      var x1 = fr.right - mr.left + 8;
+      var y1 = fr.top + fr.height * 0.5 - mr.top;
+      var x2 = hr.left - mr.left + (+fxS);
+      var y2 = hr.top - mr.top + (+fyS);
+      if (Math.abs(y2 - y1) > 420 || y1 < 0 || y2 < 0 || x2 <= x1 + 20) {
+        svg.hidden = true; return;
+      }
+      var far = host.getAttribute("data-find-far") === "1";
+      var paL = host.getAttribute("data-find-pa") || "";
+      /* Elbow cleanly across the gutter to the plate's left margin, then to the mark */
+      var gx = Math.max(x1 + 18, Math.min(x2 - 12, pr.left - mr.left - 2));
+      var dLine = "M" + x1.toFixed(1) + " " + y1.toFixed(1) +
+        " L" + gx.toFixed(1) + " " + y1.toFixed(1) +
+        " L" + x2.toFixed(1) + " " + y2.toFixed(1);
+      tieLine.setAttribute("d", dLine);
+      tieLine.setAttribute("class", far ? "tieout-line is-far" : "tieout-line");
+      /* Matching tick glyphs at the ledger end and on the finding mark / limb */
+      tieTick.setAttribute("d", "M" + x1.toFixed(1) + " " + (y1 - 4.5).toFixed(1) + " L" + x1.toFixed(1) + " " + (y1 + 4.5).toFixed(1));
+      if (far) {
+        tieEnd.setAttribute("d", "M" + (x2 - 4).toFixed(1) + " " + (y2 - 4).toFixed(1) + " L" + (x2 + 4).toFixed(1) + " " + (y2 + 4).toFixed(1) +
+          " M" + (x2 - 4).toFixed(1) + " " + (y2 + 4).toFixed(1) + " L" + (x2 + 4).toFixed(1) + " " + (y2 - 4).toFixed(1));
+      } else {
+        tieEnd.setAttribute("d", "M" + (x2 - 6.5).toFixed(1) + " " + y2.toFixed(1) +
+          " a6.5 6.5 0 1 0 13 0 a6.5 6.5 0 1 0 -13 0");
+      }
+      var lbl = (far ? "far limb \u00b7 " : "") + (paL === "centred" ? "centred" : "PA " + paL);
+      tieTxt.textContent = lbl;
+      var tw = lbl.length * 5.6 + 8;
+      var lx = Math.max(x1 + 4, Math.min(gx - tw * 0.35, (x1 + gx) * 0.5 + 6));
+      var ly = y1 - 7;
+      tieTxt.setAttribute("x", lx.toFixed(1));
+      tieTxt.setAttribute("y", ly.toFixed(1));
+      tieTxt.setAttribute("text-anchor", "start");
+      tieBg.setAttribute("x", (lx - 4).toFixed(1));
+      tieBg.setAttribute("y", (ly - 9).toFixed(1));
+      tieBg.setAttribute("width", tw.toFixed(1));
+      tieBg.setAttribute("height", "12");
+      svg.hidden = false;
+    }
     function placeBeacons() {
       if (!bcn.length) return;
       var k, b;
@@ -2487,11 +2585,11 @@
       var obst = [], oa;
       for (oa = 0; oa < 360; oa += 30) {
         var orr = Ro + RN_OFF;
-        obst.push({ x: cx + Math.sin(oa * deg) * orr - 13, y: cy - Math.cos(oa * deg) * orr - 13, w: 26, h: 26 });
+        obst.push({ x: cx + Math.sin(oa * deg) * orr - 11, y: cy - Math.cos(oa * deg) * orr - 7, w: 22, h: 14 });
       }
       if (paNow && paNow.deg != null) {
         var lr = Ro + RN_OFF + 11;
-        obst.push({ x: cx + Math.sin(paNow.rad) * lr - 10, y: cy - Math.cos(paNow.rad) * lr - 8, w: 20, h: 16 });
+        obst.push({ x: cx + Math.sin(paNow.rad) * lr - 10, y: cy - Math.cos(paNow.rad) * lr - 7, w: 20, h: 14 });
       }
       function boxClear(x, y, w, h) {
         if (x < M - 0.5 || y < M - 0.5 || x + w > W - M + 0.5 || y + h > H - M + 0.5) return false;
@@ -2544,11 +2642,11 @@
         }
         geo.push({ a: [ax, ay], far: far, t: t, dirs: opts.map(function (tb) { return [Math.sin(tb * deg), -Math.cos(tb * deg)]; }) });
       }
-      /* the last resort for a label no near bearing can reach: a limb that
-         crosses the disc to leave the bezel up to sixty degrees away */
+      /* the fallback for a label no near bearing can reach: a limb that
+         stays within thirty degrees of the mark so it never slashes across the disc */
       var geoWide = geo.map(function (g) {
         var wide = [];
-        for (var wd = -60; wd <= 60; wd += 3) if (!bearingBlocked(g.t + wd)) wide.push([Math.sin((g.t + wd) * deg), -Math.cos((g.t + wd) * deg)]);
+        for (var wd = -30; wd <= 30; wd += 3) if (!bearingBlocked(g.t + wd)) wide.push([Math.sin((g.t + wd) * deg), -Math.cos((g.t + wd) * deg)]);
         return { a: g.a, far: g.far, t: g.t, dirs: wide };
       });
       /* the slots: every position along the plate's four edges, and its corners */
@@ -2575,11 +2673,15 @@
         var best = null, p0 = [cx + dirx * Rb, cy + diry * Rb];
         var ends = [];
         var right = x + w / 2 >= cx;
-        ends.push([[right ? x : x + w, y + h / 2], [right ? -SHELF : SHELF, 0]]);
+        var sideX = right ? x : x + w, sideSh = right ? -SHELF : SHELF;
+        ends.push([[sideX, y + h / 2], [sideSh, 0]]);
+        if (y + h < cy) ends.push([[sideX, y + Math.min(10, h * 0.3)], [sideSh, 0]]);
+        else if (y > cy) ends.push([[sideX, y + Math.max(h - 10, h * 0.7)], [sideSh, 0]]);
         var fx = Math.max(x + 10, Math.min(x + w - 10, p0[0]));
         if (y + h < cy) ends.push([[fx, y + h], [0, SHELF]]);
         else if (y > cy) ends.push([[fx, y], [0, -SHELF]]);
-        for (var ext = 0; ext <= 36; ext += 12) {
+        var angDiff = Math.abs(((Math.atan2(dirx, -diry) / deg - g.t) % 360 + 540) % 360 - 180);
+        for (var ext = 0; ext <= 44; ext += 10) {
           var p = [cx + dirx * (Rb + ext), cy + diry * (Rb + ext)];
           if (p[0] < M || p[0] > W - M || p[1] < M || p[1] > H - M) break;
           for (var ei = 0; ei < ends.length; ei++) {
@@ -2592,9 +2694,9 @@
             }
             if (bad) continue;
             if (segHitsBox(p, sh, { x: x + 3, y: y + 3, w: w - 6, h: h - 6 })) continue;
-            /* a limb that leans off its mark's own bearing costs a little more */
+            /* a limb that leans off its mark's own bearing costs more, keeping limbs radial */
             var len = Math.hypot(p[0] - g.a[0], p[1] - g.a[1]) + Math.hypot(sh[0] - p[0], sh[1] - p[1]) + SHELF
-              + 1.5 * Math.abs(((Math.atan2(dirx, -diry) / deg - g.t) % 360 + 540) % 360 - 180);
+              + 3.2 * angDiff;
             if (!best || len < best.len) best = { segs: [[g.a, p], [p, sh], [sh, e]], len: len };
           }
           if (best) break;
@@ -2858,6 +2960,7 @@
       if (dragT || vy !== 0 || vp !== 0 || springOn || chordT0 || corT0 || waveT0) kick();
       else {
         lastT = 0;
+        drawTieOut();
         try {
           sessionStorage.setItem("sphere.yaw", yaw.toFixed(3));
           sessionStorage.setItem("sphere.pitch", pitch.toFixed(3));
@@ -2884,12 +2987,15 @@
     }
     bootTeaser();
     /* Expose a clean resize/mode hook for layout switches */
-    host.__repaint = function () { size(); setBeacons(curLens); paint(); };
+    host.__repaint = function () { size(); setBeacons(curLens); paint(); drawTieOut(); };
     var t0;
     window.addEventListener("resize", function () {
       clearTimeout(t0);
-      t0 = setTimeout(function () { size(); paint(); }, 140);
+      t0 = setTimeout(function () { size(); paint(); drawTieOut(); }, 140);
     });
+    if (tieMono) {
+      window.addEventListener("scroll", function () { drawTieOut(); }, { passive: true });
+    }
     var expBtn = document.getElementById("sphere-expand-btn");
     var closeBtn = document.getElementById("sphere-close-btn");
     var expHead = document.getElementById("sphere-exp-head");
@@ -3062,6 +3168,7 @@
     if (kept) { yaw = homeYaw = kept.yaw; pitch = homePitch = kept.pitch; }
     else if (lensLit || lensFirst >= 0) { yaw = homeYaw; pitch = homePitch; }
     paint();
+    drawTieOut();
     host.setAttribute("data-yaw", yaw.toFixed(3));
     host.setAttribute("data-pitch", pitch.toFixed(3));
     try {
@@ -3086,12 +3193,13 @@
         yaw = homeYaw; pitch = homePitch;
       }
       paint();
+      drawTieOut();
       host.setAttribute("data-yaw", yaw.toFixed(3));
       host.setAttribute("data-pitch", pitch.toFixed(3));
     });
     /* crossing 64rem lays the beacons on, or takes them off, with one paint */
     if (bcnWide && bcnLayer) {
-      var bcnFlip = function () { setBeacons(bcnV); markRow(hover >= 0 && own.length ? own[hover] : -1); paint(); };
+      var bcnFlip = function () { setBeacons(bcnV); markRow(hover >= 0 && own.length ? own[hover] : -1); paint(); drawTieOut(); };
       if (bcnWide.addEventListener) bcnWide.addEventListener("change", bcnFlip);
       else if (bcnWide.addListener) bcnWide.addListener(bcnFlip);
     }
