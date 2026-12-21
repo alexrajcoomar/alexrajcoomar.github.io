@@ -1577,7 +1577,7 @@
    "featured": false,
    "pwa": false,
    "url": "dollarama-desk.html",
-   "built_from": "the recorded output of build/valuation.py for the Dollarama valuation, content/valuation-output.json, read as integer cents; the page is written by build/desk.py, recomputes no cash flow, and was built with AI assistance."
+   "built_from": "the recorded output of build/valuation.py for the Dollarama valuation, content/valuation-output.json, read as integer cents; the page is written by build/desk.py, takes its valuation figures from that record, re-runs the same engine for the modeled plan and the discount-rate table, and was built with AI assistance."
   },
   {
    "slug": "would-you-sign",

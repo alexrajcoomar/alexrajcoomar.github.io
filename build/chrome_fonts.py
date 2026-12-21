@@ -35,10 +35,6 @@ DISPLAY_EM = re.compile(r'<(\w+)[^>]*\bclass="display\b[^"]*"[^>]*>(.*?)</\1>', 
 
 # (file, family dir, source file, shown set, CSS weight, italic, instancer limits)
 FACES = (
-    ("fonts/sourceserif4-chrome.woff2", "sourceserif4", "SourceSerif4[opsz,wght].ttf",
-     "roman", "400 640", False, {"wght": (400, 640)}),
-    ("fonts/sourceserif4-chrome-italic.woff2", "sourceserif4", "SourceSerif4-Italic[opsz,wght].ttf",
-     "italic", "400", True, {"wght": 400}),
     ("fonts/ibmplexmono-chrome-400.woff2", "ibmplexmono", "IBMPlexMono-Regular.ttf",
      "roman", "400", False, None),
     ("fonts/ibmplexmono-chrome-500.woff2", "ibmplexmono", "IBMPlexMono-Medium.ttf",

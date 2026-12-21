@@ -237,6 +237,8 @@
     C.cou = v("--ink-3", "#6f6c63");
     C.too = v("--tool", "#0f6b58");
     C.ref = v("--ref", "#8a5410");
+    C.act = v("--accent", "#14509b");
+    C.metal = v("--ink-3", "#66635a");
     C.rule = v("--rule", "#ddd9cf");
     C.strong = v("--rule-strong", "#bfb9aa");
     /* --edge is the stylesheet's non-text-contrast token, 3.5:1 on paper.
@@ -1416,7 +1418,7 @@
       var isAct = activeSlug && g.slug === activeSlug;
       var isHov = hoverOwner && g.slug === hoverOwner;
       ctx.setLineDash(isAct || isHov ? [] : [2, 5]);
-      ctx.strokeStyle = isAct ? C.ref : (isHov ? C.ink : rgba(C.ink, 0.46));
+      ctx.strokeStyle = isAct ? C.act : (isHov ? C.ink : rgba(C.ink, 0.46));
       ctx.lineWidth = isAct ? 1.8 : (isHov ? 1.6 : 1);
       var a = nrm(from), b = nrm([g.x, g.y, g.z]);
       var dot = Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]));
@@ -1438,7 +1440,7 @@
       }
       ctx.stroke();
       if (mok && (isAct || isHov || (chips && targets.length <= 4))) {
-        degChip(om, mx, my, isAct ? C.ref : C.ink);
+        degChip(om, mx, my, isAct ? C.act : C.ink);
       }
     });
     ctx.restore();
@@ -1479,7 +1481,7 @@
      at five, ten, thirty and ninety, numerals every thirty turned upright on
      the lower half, diamonds at the cardinals, a double outer rule and an
      inner hairline. The degrees are screen bearings about the centre, the
-     same position angle the home plate prints. Brass is --ref and the fine
+     same position angle the home plate prints. The metal is --ink-3 and the fine
      ticks are --accent, so both themes take it from the stylesheet. */
   function drawBezel() {
     var r = R(), dk = dark(), small = narrow();
@@ -1487,10 +1489,10 @@
     var thin = small ? 0.72 : 1, deg = Math.PI / 180;
     ctx.save();
     ctx.translate(cx, cy);
-    ctx.strokeStyle = tone2(C.ref, dk ? 0.3 : 0.36);
+    ctx.strokeStyle = tone2(C.metal, dk ? 0.3 : 0.36);
     ctx.lineWidth = 0.6;
     ctx.beginPath(); ctx.arc(0, 0, Ro, 0, Math.PI * 2); ctx.stroke();
-    ctx.strokeStyle = tone2(C.ref, dk ? 0.62 : 0.66);
+    ctx.strokeStyle = tone2(C.metal, dk ? 0.62 : 0.66);
     ctx.lineWidth = 0.85;
     ctx.beginPath(); ctx.arc(0, 0, Rs, 0, Math.PI * 2); ctx.stroke();
     ctx.strokeStyle = tone2(C.ind, dk ? 0.38 : 0.36);
@@ -1503,14 +1505,14 @@
       var card = i % 90 === 0, maj10 = i % 10 === 0, maj5 = i % 5 === 0;
       if (small && !maj5) { ctx.rotate(deg); continue; }
       var len = (card ? 15 : i % 30 === 0 ? 13 : maj10 ? 10 : maj5 ? 6.5 : 3.5) * thin;
-      ctx.strokeStyle = tone2(maj10 ? C.ref : C.ind, card ? 0.96 : maj5 ? 0.8 : (dk ? 0.42 : 0.55));
+      ctx.strokeStyle = tone2(maj10 ? C.metal : C.ind, card ? 0.96 : maj5 ? 0.8 : (dk ? 0.42 : 0.55));
       ctx.lineWidth = card ? 1.25 : maj10 ? 0.95 : 0.55;
       ctx.beginPath();
       ctx.moveTo(0, -Rs + 0.5);
       ctx.lineTo(0, -Rs + len);
       ctx.stroke();
       if (card && !small) {
-        ctx.fillStyle = tone2(C.ref, 0.92);
+        ctx.fillStyle = tone2(C.metal, 0.92);
         ctx.beginPath();
         ctx.moveTo(0, -Ro - 2.4); ctx.lineTo(2.4, -Ro);
         ctx.lineTo(0, -Ro + 2.4); ctx.lineTo(-2.4, -Ro);
@@ -1519,7 +1521,7 @@
       }
       if (i % 30 === 0 && !small) {
         ctx.save();
-        ctx.fillStyle = C.ref;
+        ctx.fillStyle = C.metal;
         if (i > 90 && i < 270) {
           ctx.translate(0, -Ro - 10.5);
           ctx.rotate(Math.PI);
@@ -1785,7 +1787,7 @@
       if (isSel) {
         ctx.beginPath();
         ctx.ellipse(p.sx, p.sy, rad + 5.2, (rad + 5.2) * foreshort, rot, 0, Math.PI * 2);
-        ctx.strokeStyle = C.ref; ctx.lineWidth = 1.6; ctx.stroke();
+        ctx.strokeStyle = C.act; ctx.lineWidth = 1.6; ctx.stroke();
       }
       if (isHover) {
         ctx.beginPath();

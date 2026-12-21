@@ -675,10 +675,14 @@
       }, 260);
     }
     rows.forEach(function (r) {
-      r.addEventListener("mouseenter", function () { show(r); });
-      r.addEventListener("focus", function () { show(r); });
-      r.addEventListener("mouseleave", clear);
-      r.addEventListener("blur", clear);
+      var lift = function (on) {
+        r.classList.toggle("cf-on", on);
+        fig.classList.toggle("cf-lit", !!fig.querySelector(".cf-on"));
+      };
+      r.addEventListener("mouseenter", function () { lift(true); show(r); });
+      r.addEventListener("focus", function () { lift(true); show(r); });
+      r.addEventListener("mouseleave", function () { lift(false); clear(); });
+      r.addEventListener("blur", function () { lift(false); clear(); });
     });
     function echoLens(v) {
       rows.forEach(function (r) {
@@ -1639,7 +1643,103 @@
         var fill = +host.getAttribute("data-fill") || 0.395;
         R = Math.min(W, H) * (W < 530 ? Math.min(0.42, fill + 0.015) : fill);
       }
+      R0 = R;
+      fitPin();
+    }
+    /* Below the two-column width the block pins under the header with only
+       its foot showing. The sphere is redrawn to fit the part of the canvas
+       still in view, so it steps back as the page scrolls and stays whole.
+       The box keeps its height: nothing in the page moves to make room. */
+    var R0 = 0, pinD = 0;
+    function fitPin() {
+      var see = H - pinD;
+      R = pinD > 0 ? Math.min(R0, see * (0.375 + 0.055 * Math.min(1, pinD / (H * 0.3)))) : R0;
       S = Math.max(0.88, R / 154);
+    }
+    function readPin() {
+      var d = 0;
+      if (wrap && hdrEl && window.innerWidth < 1024 && !isExpanded() &&
+          parseFloat(getComputedStyle(wrap).getPropertyValue("--pin-show")) > 0) {
+        d = Math.max(0, Math.min(H * 0.72, hdrEl.getBoundingClientRect().bottom - host.getBoundingClientRect().top));
+        d = Math.round(d);
+      }
+      if (d === pinD) return false;
+      pinD = d; fitPin();
+      return true;
+    }
+
+    /* Precomputed scalar-field contour decoder. Marched lazily in
+       requestIdleCallback AFTER first paint so first paint never blocks on
+       contour geometry. Contours encode mark density, not word count. */
+    var contourLines = null;
+    function marchContours() {
+      var el = document.getElementById("atlasmini-field");
+      if (!el) return;
+      var t0 = performance.now();
+      var payload;
+      try { payload = JSON.parse(el.textContent); } catch (e) { return; }
+      if (!payload || !payload.d) return;
+      var n = payload.n | 0, m = payload.m | 0, sc = payload.scale || 15;
+      var bin = atob(payload.d);
+      var vals = new Float32Array((m + 1) * (n + 1));
+      var px = new Float32Array((m + 1) * (n + 1));
+      var py = new Float32Array((m + 1) * (n + 1));
+      var pz = new Float32Array((m + 1) * (n + 1));
+      var idx = 0, tau = Math.PI * 2;
+      for (var j = 0; j <= m; j++) {
+        var lat = Math.PI * (j / m - 0.5), cl = Math.cos(lat), sl = Math.sin(lat);
+        var acc = 0, rowOff = j * (n + 1);
+        for (var i = 0; i < n; i++) {
+          acc = (acc + bin.charCodeAt(idx++)) & 255;
+          var ang = tau * i / n;
+          vals[rowOff + i] = acc / sc;
+          px[rowOff + i] = cl * Math.sin(ang);
+          py[rowOff + i] = sl;
+          pz[rowOff + i] = cl * Math.cos(ang);
+        }
+        vals[rowOff + n] = vals[rowOff];
+        px[rowOff + n] = px[rowOff];
+        py[rowOff + n] = py[rowOff];
+        pz[rowOff + n] = pz[rowOff];
+      }
+      var segs = [];
+      for (var lv = 0; lv < 18; lv++) segs.push([]);
+      var cIdx = [0, 0, 0, 0];
+      for (j = 0; j < m; j++) {
+        var r0 = j * (n + 1), r1 = (j + 1) * (n + 1);
+        for (i = 0; i < n; i++) {
+          cIdx[0] = r0 + i; cIdx[1] = r1 + i; cIdx[2] = r1 + i + 1; cIdx[3] = r0 + i + 1;
+          var v0 = vals[cIdx[0]], v1 = vals[cIdx[1]], v2 = vals[cIdx[2]], v3 = vals[cIdx[3]];
+          var vmin = Math.min(v0, v1, v2, v3), vmax = Math.max(v0, v1, v2, v3);
+          var lo = Math.max(1, Math.ceil(vmin)), hi = Math.min(17, Math.floor(vmax));
+          for (var level = lo; level <= hi; level++) {
+            var arr = segs[level];
+            var cross = [];
+            for (var k = 0; k < 4; k++) {
+              var ia = cIdx[k], ib = cIdx[(k + 1) & 3];
+              var va = vals[ia], vb = vals[ib];
+              if ((va < level) === (vb < level)) continue;
+              var f = (level - va) / (vb - va);
+              cross.push([px[ia] + f * (px[ib] - px[ia]),
+                          py[ia] + f * (py[ib] - py[ia]),
+                          pz[ia] + f * (pz[ib] - pz[ia])]);
+            }
+            if (cross.length === 4) {
+              /* a saddle: the corners alternate about the level, and the
+                 cell's centre value decides which pairs join. Above it, the
+                 high corners 0 and 2 connect through the centre and the
+                 crossings pair around corners 1 and 3; below, around 0 and 2. */
+              var hi0 = v0 >= level, centre = (v0 + v1 + v2 + v3) / 4 >= level;
+              if (hi0 === centre) cross = [cross[0], cross[1], cross[2], cross[3]];
+              else cross = [cross[3], cross[0], cross[1], cross[2]];
+            } else if (cross.length !== 2) continue;
+            for (var cq = 0; cq < cross.length; cq++) arr.push(cross[cq][0], cross[cq][1], cross[cq][2]);
+          }
+        }
+      }
+      contourLines = segs.map(function (a) { return new Float32Array(a); });
+      host.setAttribute("data-contours-ms", (performance.now() - t0).toFixed(2));
+      paint();
     }
 
     /* The depth alpha is quantised to twelve steps and the colour strings
@@ -1760,11 +1860,11 @@
     /* One curve for everything that settles here: the response of a
        critically damped spring, 1 - (1 + wt) e^(-wt). No overshoot, zero
        velocity at the start, and it decelerates into the end state the way
-       a weight settles rather than the way a panel slides. w = 24 brings
-       even a half-turn home below both springStep thresholds in 550ms,
+       a weight settles rather than the way a panel slides. w = 17 brings
+       even a half-turn home inside springStep's thresholds in about 610ms,
        leaving room for the scroll and paint before the 700ms bound. */
     function damped(t, w) { if (t <= 0) return 0; var x = w * t; return 1 - (1 + x) * Math.exp(-x); }
-    var SPRING_W = 24, CHORD_W = 30;
+    var SPRING_W = 17, CHORD_W = 30;
     var chordT0 = 0, corT0 = 0;
     /* The corona: the light behind the sphere takes the hue of the faced
        document's recorded origin, the field the statement sorts by. On
@@ -1781,10 +1881,10 @@
     function hexRgb(h) { h = h.replace("#", ""); if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2]; var n = parseInt(h, 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
     function rgbaArr(c, a) { return "rgba(" + Math.round(c[0]) + "," + Math.round(c[1]) + "," + Math.round(c[2]) + "," + a.toFixed(3) + ")"; }
     function coronaPair(origin) {
-      /* at rest the plate keeps its own glass light: ice on the dark ground,
-         sea glass on paper */
+      /* at rest the plate keeps its own glass light: the accent's blue,
+         deeper on paper */
       var tab = CORONA[DK ? "dark" : "light"][origin];
-      if (!tab || origin === "none") tab = DK ? ["#60cdf6", "#4db6e1"] : ["#52929f", "#5495ab"];
+      if (!tab || origin === "none") tab = DK ? ["#8fb6ee", "#6f93cc"] : ["#5b7fb3", "#6a8cbd"];
       return [hexRgb(tab[0]), hexRgb(tab[1])];
     }
     /* A change of origin crossfades over COR_MS and then stops asking for
@@ -1896,9 +1996,207 @@
       ctx.restore();
     }
     var hover = -1;
-    /* Beacon leaders leave the limb, not a divided circle. */
-    var RO_K = 1.02, RN_OFF = 8;
-    function bezelBrass(isDark) { return isDark ? "#94e3fe" : "#14509b"; }
+    /* The bezel's geometry and metal, shared by the scale, the vernier, the
+       position-angle index and the beacons that must stay clear of it. */
+    var RS_K = 1.112, RO_K = 1.132, RN_OFF = 10.5;
+    /* The instrument is one neutral metal; the accent is kept for what is
+       being read: the index, its vernier, and the leaders to a document. */
+    function bezelMetal(isDark) { return isDark ? "#b9bbc1" : "#66635a"; }
+    function indexInk() { return C.i; }
+    var bzl = null, bzlKey = "";
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { bzlKey = ""; });
+    function drawEngravedScale(isDark, small, pa) {
+      var key = [R, cx, cy, W, H, dpr, isDark, small].join();
+      if (key !== bzlKey) {
+        bzl = bzl || document.createElement("canvas");
+        if (bzl.width !== cv.width || bzl.height !== cv.height) { bzl.width = cv.width; bzl.height = cv.height; }
+        var live = ctx;
+        ctx = bzl.getContext("2d");
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, bzl.width, bzl.height);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        engraveScale(isDark, small);
+        ctx = live;
+        bzlKey = key;
+      }
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.drawImage(bzl, 0, 0);
+      ctx.restore();
+      if (!small && pa && pa.deg != null) drawVernier(pa.deg, R * RS_K, R * RO_K, indexInk(), isDark);
+    }
+    function engraveScale(isDark, small) {
+      var Rs = R * RS_K, Ro = R * RO_K, Ri = R * 1.036;
+      var brass = bezelMetal(isDark);
+      /* the minor ticks are the faintest ink on the plate; on paper they
+         need more weight to read at all */
+      var ice = isDark ? "#b2ccf5" : "#14509b";
+      var thin = small ? 0.72 : 1;
+      var deg = Math.PI / 180;
+      ctx.save();
+      ctx.translate(cx, cy);
+      /* outer ring, the divided circle the ticks hang from, inner ring */
+      ctx.strokeStyle = rgba(brass, isDark ? 0.24 : 0.28);
+      ctx.lineWidth = 0.55;
+      ctx.beginPath(); ctx.arc(0, 0, Ro, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = rgba(brass, isDark ? 0.58 : 0.56);
+      ctx.lineWidth = 0.8;
+      ctx.beginPath(); ctx.arc(0, 0, Rs, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = rgba(ice, isDark ? 0.36 : 0.34);
+      ctx.lineWidth = 0.55;
+      ctx.beginPath(); ctx.arc(0, 0, Ri, 0, Math.PI * 2); ctx.stroke();
+      for (var i = 0; i < 360; i++) {
+        var card = i % 90 === 0, maj30 = i % 30 === 0, maj10 = i % 10 === 0, maj5 = i % 5 === 0;
+        var len = (card ? 15 : maj30 ? 13 : maj10 ? 10 : maj5 ? 6.5 : 3.5) * thin;
+        ctx.strokeStyle = rgba(maj10 ? brass : ice, card ? 0.96 : maj5 ? 0.82 : (isDark ? 0.42 : 0.55));
+        ctx.lineWidth = card ? 1.25 : maj10 ? 0.95 : 0.55;
+        ctx.beginPath();
+        ctx.moveTo(0, -Rs + 0.5);
+        ctx.lineTo(0, -Rs + len);
+        ctx.stroke();
+        if (card && !small) {
+          ctx.fillStyle = rgba(brass, 0.92);
+          ctx.beginPath();
+          ctx.moveTo(0, -Ro - 2.4);
+          ctx.lineTo(2.4, -Ro);
+          ctx.lineTo(0, -Ro + 2.4);
+          ctx.lineTo(-2.4, -Ro);
+          ctx.closePath();
+          ctx.fill();
+        }
+        if (i % 30 === 0 && !small) {
+          ctx.save();
+          ctx.fillStyle = rgba(brass, card ? 0.96 : 0.82);
+          ctx.font = (card ? "600 10px " : "500 9.5px ") + "'IBMPlexMono', ui-monospace, monospace";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          if (i > 90 && i < 270) {
+            ctx.translate(0, -Ro - 10.5);
+            ctx.rotate(Math.PI);
+            ctx.fillText(i + "\u00b0", 0, 0);
+          } else {
+            ctx.fillText(i + "\u00b0", 0, -Ro - 10.5);
+          }
+          ctx.restore();
+        }
+        ctx.rotate(deg);
+      }
+      ctx.restore();
+    }
+    /* A direct vernier riding the index: ten divisions spanning nine degrees
+       of the main scale, zero at the position angle. The division that meets
+       a main-scale degree names the tenth, so the angle the page prints to a
+       tenth can be read off the bezel itself. Its ticks rise outward from the
+       divided circle, under the numerals' band. */
+    function drawVernier(paDeg, Rs, Ro, brass, isDark) {
+      var t = Math.round(paDeg * 10) / 10;
+      var tenth = Math.round((t - Math.floor(t)) * 10) % 10;
+      var deg = Math.PI / 180;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.strokeStyle = rgba(brass, isDark ? 0.5 : 0.55);
+      ctx.lineWidth = 0.6;
+      ctx.beginPath();
+      ctx.arc(0, 0, Rs + 5.2, (paDeg - 90) * deg, (paDeg + 9 - 90) * deg);
+      ctx.stroke();
+      for (var v = 0; v <= 10; v++) {
+        var hitTick = v === tenth;
+        var len = v === 0 || v === 10 ? 7.5 : v === 5 ? 6.4 : 5.2;
+        ctx.save();
+        ctx.rotate((paDeg + 0.9 * v) * deg);
+        ctx.strokeStyle = rgba(brass, hitTick ? 1 : (isDark ? 0.72 : 0.78));
+        ctx.lineWidth = hitTick ? 1.5 : 0.7;
+        ctx.beginPath();
+        ctx.moveTo(0, -Rs - 0.4);
+        ctx.lineTo(0, -Rs - (hitTick ? len + 1.5 : len));
+        ctx.stroke();
+        ctx.restore();
+      }
+      /* the index letter, set outside the numerals' band */
+      ctx.save();
+      ctx.rotate(paDeg * deg);
+      ctx.fillStyle = rgba(brass, 0.95);
+      ctx.font = "600 8.5px 'IBMPlexMono', ui-monospace, monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      var rl = Ro + RN_OFF + 11;
+      if (paDeg > 90 && paDeg < 270) { ctx.translate(0, -rl); ctx.rotate(Math.PI); ctx.fillText("PA", 0, 0); }
+      else ctx.fillText("PA", 0, -rl);
+      ctx.restore();
+      ctx.restore();
+    }
+    function drawGraticuleLines(isDark) {
+      var brass = isDark ? "#b9bbc1" : "#66635a";
+      var ice = isDark ? "#a9c4ee" : "#3d5f8f";
+      var tau = Math.PI * 2;
+      function curve(fn, col, w, a) {
+        ctx.beginPath();
+        var go = false;
+        for (var i = 0; i <= 96; i++) {
+          var s = project(fn(tau * i / 96));
+          if (s[2] < 0) go = false;
+          else { if (go) ctx.lineTo(s[0], s[1]); else ctx.moveTo(s[0], s[1]); go = true; }
+        }
+        ctx.strokeStyle = rgba(col, a);
+        ctx.lineWidth = w;
+        ctx.stroke();
+      }
+      /* a 30-degree graticule, the coordinates the bezel's degrees refer
+         to, kept under the contours */
+      for (var m = 0; m < 6; m++) {
+        var a0 = m * Math.PI / 6, ca = Math.cos(a0), sa = Math.sin(a0);
+        curve(function (t) { return [Math.cos(t) * sa, Math.sin(t), Math.cos(t) * ca]; },
+              ice, m % 3 ? 0.5 : 0.75, m % 3 ? (isDark ? 0.17 : 0.2) : (isDark ? 0.26 : 0.3));
+      }
+      for (var p = -2; p <= 2; p++) {
+        var lat = p * Math.PI / 6, cl = Math.cos(lat), sl = Math.sin(lat);
+        curve(function (t) { return [cl * Math.sin(t), sl, cl * Math.cos(t)]; },
+              p === 0 ? brass : ice, p === 0 ? 0.9 : 0.5, p === 0 ? 0.68 : (isDark ? 0.2 : 0.24));
+      }
+    }
+    function drawDensityContours(isDark, small) {
+      if (!contourLines) return;
+      var brass = isDark ? "#b9bbc1" : "#66635a";
+      var ice = isDark ? "#a9c4ee" : "#3d5f8f";
+      var step = (dragT || springOn) && small ? 2 : 1;
+      var dim = lensLit ? 0.46 : 0.6;
+      var tags = [];
+      for (var k = 1; k < contourLines.length; k += step) {
+        var a = contourLines[k];
+        if (!a || !a.length) continue;
+        var index = k % 4 === 0, best = null, bestZ = 0.35;
+        ctx.beginPath();
+        for (var j = 0; j < a.length; j += 6) {
+          var zr = a[j + 2] * _cy1 - a[j] * _sy1, z0 = a[j + 1] * _sp1 + zr * _cp1;
+          if (z0 < 0) continue;
+          var zs = a[j + 5] * _cy1 - a[j + 3] * _sy1;
+          if (a[j + 4] * _sp1 + zs * _cp1 < -0.05) continue;
+          var ax = cx + (a[j] * _cy1 + a[j + 2] * _sy1) * R, ay = cy - (a[j + 1] * _cp1 - zr * _sp1) * R;
+          ctx.moveTo(ax, ay);
+          ctx.lineTo(cx + (a[j + 3] * _cy1 + a[j + 5] * _sy1) * R, cy - (a[j + 4] * _cp1 - zs * _sp1) * R);
+          if (index && z0 > bestZ && z0 < 0.93) { bestZ = z0; best = [ax, ay]; }
+        }
+        ctx.strokeStyle = rgba(k > 12 ? brass : ice, Math.min(1, dim * (0.22 + 0.018 * k) * (isDark ? 1 : 1.3)));
+        ctx.lineWidth = index ? 0.98 : 0.68;
+        ctx.stroke();
+        if (best && !small) tags.push([best[0], best[1], k]);
+      }
+      /* the index contours carry their level, so the field states what it
+         measures; the plate specification names the kernel */
+      if (!tags.length || dragT) return;
+      ctx.save();
+      ctx.font = "500 8px 'IBMPlexMono', ui-monospace, monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = isDark ? "rgba(8,24,36,0.9)" : "rgba(244,242,235,0.92)";
+      ctx.fillStyle = rgba(isDark ? ice : "#0f4f6b", dim * (isDark ? 0.9 : 0.95));
+      for (var ti = 0; ti < tags.length; ti++) {
+        ctx.strokeText(String(tags[ti][2]), tags[ti][0], tags[ti][1]);
+        ctx.fillText(String(tags[ti][2]), tags[ti][0], tags[ti][1]);
+      }
+      ctx.restore();
+    }
     /* The position angle of one document, measured once per paint: the
        bearing, clockwise from the top of the plate, from the sphere's centre
        to its mark. A mark within half a pixel of the centre has no bearing. */
@@ -1911,8 +2209,34 @@
       return { doc: di, s: s, rad: rad, deg: centred ? null : (rad * 180 / Math.PI + 360) % 360,
                far: s[2] < 0, label: fmtPA(centred ? null : (rad * 180 / Math.PI + 360) % 360) };
     }
-    function reportPA(pa) {
-      var d = docs[pa.doc];
+    function drawPositionAngleLeader(pa, isDark) {
+      var d = docs[pa.doc], s = pa.s;
+      var Rs = R * RS_K;
+      var brass = indexInk();
+      ctx.save();
+      ctx.strokeStyle = rgba(brass, pa.far ? 0.6 : 0.92);
+      ctx.lineWidth = 1.15;
+      if (pa.deg != null) {
+        var ex = cx + Math.sin(pa.rad) * Rs, ey = cy - Math.cos(pa.rad) * Rs;
+        /* the leader leaves the target ring rather than its centre */
+        var ux = ex - s[0], uy = ey - s[1], ul = Math.sqrt(ux * ux + uy * uy) || 1;
+        if (pa.far) ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.moveTo(s[0] + ux / ul * 6.5, s[1] + uy / ul * 6.5);
+        ctx.lineTo(ex, ey);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.arc(ex, ey, 2.6, 0, Math.PI * 2);
+        ctx.fillStyle = brass;
+        ctx.fill();
+      }
+      ctx.beginPath();
+      ctx.arc(s[0], s[1], 6.5, 0, Math.PI * 2);
+      ctx.strokeStyle = brass;
+      ctx.lineWidth = 1.3;
+      ctx.stroke();
+      ctx.restore();
       host.setAttribute("data-pa", pa.deg == null ? "" : pa.deg.toFixed(2));
       host.setAttribute("data-pa-label", pa.label);
       host.setAttribute("data-pa-doc", d.t);
@@ -1925,67 +2249,102 @@
     function paint() {
       var horiz = isHorizon();
       cx = W / 2;
-      cy = horiz ? (R * 1.13 + 12) : (H / 2);
+      cy = horiz ? (R * 1.13 + 12) : (pinD + (H - pinD) / 2);
       _cy1 = Math.cos(yaw); _sy1 = Math.sin(yaw);
       _cp1 = Math.cos(pitch); _sp1 = Math.sin(pitch);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
       var isDark = dark();
-      var ice = isDark ? "#d7f3ff" : (C.i || "#14509b");
+      var small = W < 530 || pinD > 0;
+      var ice = isDark ? "#a9c4ee" : "#3d5f8f";
+      var cool = isDark ? "#5f7fb0" : "#5577a3";
+      var sea = isDark ? "#141b28" : "#dde4ee";
       var hd = hover >= 0 && own.length ? own[hover] : curDoc;
       var findDoc = FINDING_URL[curLens] ? docAt[FINDING_URL[curLens]] : -1;
       var pa = paOf(hd >= 0 ? hd : findDoc);
+      /* 1. The engraved, screen-fixed divided circle, with its vernier on the index */
+      drawEngravedScale(isDark, small, pa);
+      /* 2. Layered atmosphere halo to 1.13r */
       var cor = coronaNow();
       if (lit) {
-        var edge = Math.min(W, H) / 2;
-        var g0 = ctx.createRadialGradient(cx, cy, R * 1.02, cx, cy, Math.max(R * 1.05, edge));
-        g0.addColorStop(0, rgbaArr(cor[0], isDark ? 0.11 : 0.3));
-        g0.addColorStop(0.55, rgbaArr(cor[0], isDark ? 0.035 : 0.1));
-        g0.addColorStop(1, rgbaArr(cor[0], 0));
-        ctx.fillStyle = g0;
-        ctx.fillRect(0, 0, W, H);
-        var g1 = ctx.createRadialGradient(cx, cy, R, cx, cy, R * 1.13);
-        g1.addColorStop(0, rgbaArr(cor[1], isDark ? 0.24 : 0.42));
-        g1.addColorStop(0.45, rgbaArr(cor[1], isDark ? 0.08 : 0.14));
-        g1.addColorStop(1, rgbaArr(cor[1], 0));
-        ctx.fillStyle = g1;
+        var ga = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.13);
+        ga.addColorStop(0, sea);
+        ga.addColorStop(0.884, rgbaArr(cor[0], isDark ? 0.3 : 0.2));
+        ga.addColorStop(0.93, rgbaArr(cor[1], 0.13));
+        ga.addColorStop(1, rgbaArr(cor[1], 0));
+        ctx.fillStyle = ga;
         ctx.beginPath();
         ctx.arc(cx, cy, R * 1.13, 0, Math.PI * 2);
-        ctx.arc(cx, cy, R, 0, Math.PI * 2, true);
         ctx.fill();
-        var g2 = ctx.createRadialGradient(cx, cy, R * 0.58, cx, cy, R);
-        g2.addColorStop(0, rgba(isDark ? C.i : C.k, 0));
-        g2.addColorStop(1, rgba(isDark ? C.i : C.k, isDark ? 0.07 : 0.05));
-        ctx.fillStyle = g2;
+        /* 3. Sphere body radial gradient */
+        var gb = ctx.createRadialGradient(cx - R * 0.32, cy - R * 0.48, 0, cx - R * 0.32, cy - R * 0.48, R * 1.55);
+        if (isDark) {
+          gb.addColorStop(0, "#27334a");
+          gb.addColorStop(0.42, "#161d2b");
+          gb.addColorStop(0.84, "#0c1017");
+          gb.addColorStop(1, "#1a2335");
+        } else {
+          gb.addColorStop(0, "#fffefb");
+          gb.addColorStop(0.56, "#eeeae0");
+          gb.addColorStop(0.88, "#dfe3ea");
+          gb.addColorStop(1, "#bcc7d6");
+        }
+        ctx.fillStyle = gb;
         ctx.beginPath();
         ctx.arc(cx, cy, R, 0, Math.PI * 2);
         ctx.fill();
       }
-      ctx.beginPath();
-      ctx.arc(cx, cy, R, 0, Math.PI * 2);
-      ctx.strokeStyle = lit ? C.e : C.r;
-      ctx.lineWidth = 1;
-      ctx.stroke();
-      drawReferenceFrame();
-      drawTargetAxes(hover, hd);
       var chordP = 1;
       if (chordT0) {
         var cp = damped((performance.now() - chordT0) / 1000, CHORD_W);
         if (cp >= 0.995) { cp = 1; chordT0 = 0; }
         if (hd === curDoc) chordP = cp;
       }
-      for (var zi = 0; zi < zonesY.length; zi++) {
-        ring([0, 1, 0], Math.acos(zonesY[zi]), C.k, isDark ? 0.2 : 0.16, 1, [3, 5]);
+      /* 4. Clipped interior: back marks (0.24 alpha), graticule, zone parallels,
+            density contours, discs, chords, wavefront, near marks, rim shade */
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.clip();
+
+      /* Back-hemisphere marks at 0.24 alpha */
+      ctx.strokeStyle = rgba(ice, 0.24);
+      ctx.lineWidth = 0.65;
+      ctx.beginPath();
+      for (var bi = 0; bi < pts.length; bi++) {
+        var bp = pts[bi];
+        var bx1 = bp.x * _cy1 + bp.z * _sy1;
+        var bz1 = -bp.x * _sy1 + bp.z * _cy1;
+        var by2 = bp.y * _cp1 - bz1 * _sp1;
+        var bz2 = bp.y * _sp1 + bz1 * _cp1;
+        var bsx = cx + bx1 * R, bsy = cy - by2 * R;
+        SX[bi] = bsx; SY[bi] = bsy; SZ[bi] = bz2;
+        if (bz2 < 0) {
+          ctx.moveTo(bsx + 1, bsy);
+          ctx.arc(bsx, bsy, 1, 0, Math.PI * 2);
+        }
       }
+      ctx.stroke();
+
+      drawGraticuleLines(isDark);
+      drawTargetAxes(hover, hd);
+      for (var zi = 0; zi < zonesY.length; zi++) {
+        ring([0, 1, 0], Math.acos(zonesY[zi]), isDark ? "#b9bbc1" : "#66635a", isDark ? 0.55 : 0.48, 0.9, [3, 4]);
+      }
+      drawDensityContours(isDark, small);
+
       for (var di = 0; di < docs.length; di++) {
         var dd = docs[di];
         if (!(dd.r > 0) || di === hd) continue;
-        if (lensLit && lensLit[di]) ring(nrm(dd.p), dd.r, C.i, isDark ? 0.6 : 0.5, 1.2);
-        else ring(nrm(dd.p), dd.r, C.k, lensLit ? (isDark ? 0.08 : 0.07) : (isDark ? 0.18 : 0.14), 1);
+        if (lensLit && lensLit[di]) {
+          ring(nrm(dd.p), dd.r, C.i, isDark ? 0.22 : 0.18, 4.2);
+          ring(nrm(dd.p), dd.r, C.i, isDark ? 0.68 : 0.55, 1.2);
+        }
+        else ring(nrm(dd.p), dd.r, C.k, lensLit ? (isDark ? 0.08 : 0.07) : (isDark ? 0.16 : 0.13), 0.9);
       }
       if (hd >= 0 && docs[hd] && docs[hd].r > 0) {
-        ring(nrm(docs[hd].p), docs[hd].r, C.l, isDark ? 0.28 : 0.22, 5);
-        ring(nrm(docs[hd].p), docs[hd].r, C.l, 0.85, 1.2);
+        ring(nrm(docs[hd].p), docs[hd].r, C.l, isDark ? 0.30 : 0.24, 5);
+        ring(nrm(docs[hd].p), docs[hd].r, C.l, 0.88, 1.25);
       }
       var drawn = 0;
       if (hd >= 0 && docs[hd]) {
@@ -2015,15 +2374,13 @@
       if (waveC && waveP < 1) {
         ring(waveC, waveP * Math.PI, C.i, isDark ? 0.58 : 0.52, 1.15);
       }
+
+      /* Near-hemisphere marks (and live visible mark count) */
       var inView = 0;
       for (var i = 0; i < pts.length; i++) {
-        var p = pts[i];
-        var x1 = p.x * _cy1 + p.z * _sy1;
-        var z1 = -p.x * _sy1 + p.z * _cy1;
-        var y2 = p.y * _cp1 - z1 * _sp1;
-        var z2 = p.y * _sp1 + z1 * _cp1;
-        var sx = cx + x1 * R, sy = cy - y2 * R;
-        SX[i] = sx; SY[i] = sy; SZ[i] = z2;
+        var z2 = SZ[i];
+        if (z2 < 0) continue;
+        var p = pts[i], sx = SX[i], sy = SY[i];
         if (sx >= 0 && sx <= W && sy >= 0 && sy <= H) inView++;
         var t = (z2 + 1) / 2;
         var q = (t * 12) | 0;
@@ -2042,46 +2399,82 @@
         }
         if (kin) { q = Math.min(12, q + 4); rad += 0.6 * S; }
         if (i === hover) rad += 2.4;
-        if (z2 < 0) {
-          ctx.beginPath();
-          ctx.arc(sx, sy, Math.max(1.05, rad * 0.78), 0, Math.PI * 2);
-          ctx.strokeStyle = p.k === "c" ? tone("c", Math.max(1, q)) : tone(p.k, Math.max(2, Math.min(5, q)));
-          ctx.lineWidth = Math.max(0.75, 0.72 * S);
+        var foreshort = Math.max(0.22, Math.abs(z2));
+        var rot = Math.atan2(sy - cy, sx - cx);
+        ctx.beginPath();
+        ctx.ellipse(sx, sy, rad, rad * foreshort, rot, 0, Math.PI * 2);
+        if (p.k === "c") {
+          ctx.strokeStyle = full ? litTone("c") : tone("c", q);
+          ctx.lineWidth = Math.max(1, 0.9 * S);
           ctx.stroke();
         } else {
-          if (p.k !== "c") {
-            ctx.beginPath();
-            ctx.arc(sx, sy, rad + 1.7 * S, 0, Math.PI * 2);
-            ctx.fillStyle = rgba(ice, isDark ? (0.10 + 0.18 * t) : (0.06 + 0.1 * t));
-            ctx.fill();
-          }
-          ctx.beginPath();
-          ctx.arc(sx, sy, rad, 0, Math.PI * 2);
-          if (p.k === "c") {
-            ctx.strokeStyle = full ? litTone("c") : tone("c", q);
-            ctx.lineWidth = Math.max(1, 0.9 * S);
-            ctx.stroke();
-          } else {
-            ctx.fillStyle = full ? litTone(p.k) : (isDark && p.k !== "t" && p.k !== "p" ? rgba(ice, 0.58 + 0.38 * t) : tone(p.k, q));
-            ctx.fill();
-          }
+          ctx.fillStyle = full ? litTone(p.k) : tone(p.k, q);
+          ctx.fill();
         }
-        if (kin && z2 > 0) {
+        if (kin) {
           ctx.beginPath();
-          ctx.arc(sx, sy, rad + 2.2, 0, Math.PI * 2);
-          ctx.strokeStyle = rgba(C.l, 0.22 + 0.33 * t); ctx.lineWidth = 1; ctx.stroke();
+          ctx.ellipse(sx, sy, rad + 2.2, (rad + 2.2) * foreshort, rot, 0, Math.PI * 2);
+          ctx.strokeStyle = rgba(C.l, 0.28 + 0.35 * t); ctx.lineWidth = 1; ctx.stroke();
         }
         if (i === hover) {
           ctx.beginPath();
-          ctx.arc(sx, sy, rad + 4.5, 0, Math.PI * 2);
+          ctx.ellipse(sx, sy, rad + 4.5, (rad + 4.5) * foreshort, rot, 0, Math.PI * 2);
           ctx.strokeStyle = C.k; ctx.lineWidth = 1; ctx.stroke();
         }
       }
+
+      /* Document centres: a point of the accent's own light */
+      var brassCore = isDark ? "#b2ccf5" : "#14509b";
+      for (var si2 = 0; si2 < docs.length; si2++) {
+        var sd = docs[si2];
+        var isStarLit = lensLit ? !!lensLit[si2] : (sd.r > 0.14 || si2 === hd);
+        if (!isStarLit && si2 !== hd) continue;
+        var sp = project(nrm(sd.p));
+        if (sp[2] <= 0.04) continue;
+        var haloR = (si2 === hd ? 13 : lensLit ? 9.5 : 7.5) * Math.max(0.75, S);
+        var gh = ctx.createRadialGradient(sp[0], sp[1], 0, sp[0], sp[1], haloR);
+        gh.addColorStop(0, rgba(brassCore, isDark ? (si2 === hd ? 0.82 : 0.56) : (si2 === hd ? 0.52 : 0.34)));
+        gh.addColorStop(0.38, rgba(brassCore, isDark ? 0.18 : 0.12));
+        gh.addColorStop(1, rgba(brassCore, 0));
+        ctx.fillStyle = gh;
+        ctx.beginPath();
+        ctx.arc(sp[0], sp[1], haloR, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = isDark ? "#f3f3f0" : "#0d3a73";
+        ctx.beginPath();
+        ctx.arc(sp[0], sp[1], si2 === hd ? 2.1 : 1.45, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      /* Rim shade 0.84r..r inside clip */
+      var gr = ctx.createRadialGradient(cx, cy, 0, cx, cy, R);
+      gr.addColorStop(0, rgba(cool, 0));
+      gr.addColorStop(0.84, rgba(cool, 0));
+      gr.addColorStop(0.975, rgba(ice, 0.15));
+      gr.addColorStop(1, rgba(ice, 0.42));
+      ctx.fillStyle = gr;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      /* 5. Crisp limb stroke at r + hairline at r+2 */
+      ctx.strokeStyle = rgba(ice, 0.9);
+      ctx.lineWidth = 1.05;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = rgba(ice, 0.6);
+      ctx.lineWidth = 0.5;
+      ctx.beginPath(); ctx.arc(cx, cy, R + 2, 0, Math.PI * 2); ctx.stroke();
+
+      /* 6. The position-angle leader, from the mark to the divided circle */
       paNow = pa;
-      if (pa) reportPA(pa);
+      if (pa) drawPositionAngleLeader(pa, isDark);
       else if (host.hasAttribute("data-pa-doc")) {
         host.removeAttribute("data-pa"); host.removeAttribute("data-pa-label"); host.removeAttribute("data-pa-doc");
       }
+
+      /* Expose the active role's finding mark coordinates for the cross-gutter
+         tie-out leader, updating attributes only when a rounded value changes. */
       var fpa = findDoc >= 0 ? paOf(findDoc) : null;
       if (fpa) {
         var ftx = fpa.far ? cx + Math.sin(fpa.rad) * R : fpa.s[0];
@@ -2099,10 +2492,13 @@
         host.removeAttribute("data-find-far"); host.removeAttribute("data-find-pa");
         host.removeAttribute("data-find-lens");
       }
+
       host.setAttribute("data-inview", String(inView));
       var hCount = document.getElementById("horizon-count");
       if (hCount) {
         var hTxt = inView.toLocaleString("en-CA") + " marks in view" + (pa ? " \u00b7 PA " + pa.label : "");
+        /* pinned over the rows, the bar names the document being faced */
+        if (pinD > 0 && curDoc >= 0) hTxt = "Facing " + docs[curDoc].t;
         if (hCount.textContent !== hTxt) hCount.textContent = hTxt;
       }
       var hLink = document.getElementById("horizon-atlas-link");
@@ -2164,7 +2560,9 @@
       var plate = wrap ? (wrap.querySelector(".mono-plate") || wrap) : host;
       var pr = plate.getBoundingClientRect();
       if (!fr.width || !hr.width) { svg.hidden = true; return; }
-      var x1 = fr.right - mr.left + 8;
+      /* from the row's edge, clear of the chevron that marks it as a choice */
+      var row = fig.closest("label") || fig;
+      var x1 = Math.max(fr.right, row.getBoundingClientRect().right) - mr.left + 6;
       var y1 = fr.top + fr.height * 0.5 - mr.top;
       var x2 = hr.left - mr.left + (+fxS);
       var y2 = hr.top - mr.top + (+fyS);
@@ -2225,11 +2623,30 @@
         for (k = 0; k < bcn.length; k++) { bcn[k].w = bcn[k].el.offsetWidth || 28; bcn[k].h = bcn[k].el.offsetHeight || 24; }
         bcnW = W; bcnH = H;
       }
-      var Ro = R * RO_K, Rb = R + RN_OFF, Rclear = R + 6, M = 4, STEP = 8, SHELF = 10;
+      var Ro = R * RO_K, Rb = Ro + RN_OFF + 7, Rclear = Ro + 3, M = 4, STEP = 8, SHELF = 10;
       var deg = Math.PI / 180;
-      var brassL = bezelBrass(DK);
-      function bearingBlocked(t) { return false; }
-      var obst = [];
+      var brassL = indexInk();
+      /* the bearings a leader may not cross the bezel on: each numeral,
+         and the index with its vernier */
+      function bearingBlocked(t) {
+        var d = ((t % 30) + 30) % 30;
+        if (d < 6 || d > 24) return true;
+        if (paNow && paNow.deg != null) {
+          var r = ((t - paNow.deg) % 360 + 360) % 360;
+          if (r < 12 || r > 355) return true;
+        }
+        return false;
+      }
+      /* the engraved obstacles outside the ring: each numeral's box and the index letter */
+      var obst = [], oa;
+      for (oa = 0; oa < 360; oa += 30) {
+        var orr = Ro + RN_OFF;
+        obst.push({ x: cx + Math.sin(oa * deg) * orr - 11, y: cy - Math.cos(oa * deg) * orr - 7, w: 22, h: 14 });
+      }
+      if (paNow && paNow.deg != null) {
+        var lr = Ro + RN_OFF + 11;
+        obst.push({ x: cx + Math.sin(paNow.rad) * lr - 10, y: cy - Math.cos(paNow.rad) * lr - 7, w: 20, h: 14 });
+      }
       function boxClear(x, y, w, h) {
         if (x < M - 0.5 || y < M - 0.5 || x + w > W - M + 0.5 || y + h > H - M + 0.5) return false;
         var nx = Math.max(x, Math.min(cx, x + w)), ny = Math.max(y, Math.min(cy, y + h));
@@ -2265,8 +2682,9 @@
         var dx = s[0] - cx, dy = s[1] - cy, far = s[2] < 0;
         var t = dx * dx + dy * dy > 1 ? (Math.atan2(dx, -dy) / deg + 360) % 360 : 315;
         var ax = far ? cx + Math.sin(t * deg) * R : s[0], ay = far ? cy - Math.cos(t * deg) * R : s[1];
-        /* the bearings the limb may leave on: the mark's own, then nearby
-           bearings so two marks at one bearing can part */
+        /* the bearings the limb may leave the bezel on: the mark's own when
+           it is clear, else the nearest clear one each way, and one more
+           a few degrees on, so two marks at one bearing can part */
         var opts = [];
         if (!bearingBlocked(t)) opts.push(t);
         for (var sgn = -1; sgn <= 1; sgn += 2) {
@@ -2602,36 +3020,39 @@
        any frame rate and never overshoots. */
     var sYawT = null, sPitchT = null, sVy = 0, sVp = 0, springOn = false;
     var waveT0 = 0;
+    /* at rest means under a third of a pixel at the limb, and moving slower
+       than the eye can follow; finer than that only buys idle frames */
+    var REST_X = 1.5e-3, REST_V = 2e-2;
     function springStep(dt) {
       var e = Math.exp(-SPRING_W * dt), settled = true;
       var x = yaw - sYawT, b = sVy + SPRING_W * x;
       var nx = (x + b * dt) * e, nv = (b - SPRING_W * (x + b * dt)) * e;
       yaw = sYawT + nx; sVy = nv;
-      if (Math.abs(nx) > 2e-4 || Math.abs(nv) > 2e-3) settled = false;
+      if (Math.abs(nx) > REST_X || Math.abs(nv) > REST_V) settled = false;
       x = pitch - sPitchT; b = sVp + SPRING_W * x;
       nx = (x + b * dt) * e; nv = (b - SPRING_W * (x + b * dt)) * e;
       pitch = Math.max(-PITCH_MAX, Math.min(PITCH_MAX, sPitchT + nx)); sVp = nv;
-      if (Math.abs(nx) > 2e-4 || Math.abs(nv) > 2e-3) settled = false;
+      if (Math.abs(nx) > REST_X || Math.abs(nv) > REST_V) settled = false;
       if (settled) { yaw = sYawT; pitch = sPitchT; sVy = sVp = 0; springOn = false; }
     }
     function kick() { if (!raf) raf = requestAnimationFrame(frame); }
     function frame(now) {
       raf = 0;
-      /* Cap drag inertia across dropped frames. The spring has an exact
-         solution and needs the full elapsed time to finish on schedule. */
+      /* Cap both across dropped frames. A late frame may not carry the
+         sphere through the part of the turn nobody saw: it resumes from
+         where it was last drawn, and the turn stays one motion. */
       var elapsed = lastT ? (now - lastT) / 1000 : 0.016;
       var dt = Math.min(0.05, elapsed);
+      elapsed = Math.min(0.034, elapsed);
       lastT = now;
       if (!dragT) {
         yaw += vy * dt; offYaw += vy * dt;
         pitch = Math.max(-PITCH_MAX, Math.min(PITCH_MAX, pitch + vp * dt)); offPitch += vp * dt;
-        if (reduced) { vy = vp = 0; }
-        else {
-          var fr = Math.exp(-3.6 * dt);
-          vy *= fr; vp *= fr;
-          if (Math.abs(vy) < 0.0006) vy = 0;
-          if (Math.abs(vp) < 0.0006) vp = 0;
-        }
+        if (reduced) vy = vp = 0;
+        var fr = Math.exp(-3.6 * dt);
+        vy *= fr; vp *= fr;
+        if (Math.abs(vy) < 0.0006) vy = 0;
+        if (Math.abs(vp) < 0.0006) vp = 0;
         if (springOn && vy === 0 && vp === 0) springStep(elapsed);
       }
       paint();
@@ -2642,7 +3063,8 @@
       else {
         lastT = 0;
         drawTieOut();
-        try {
+        /* a row's face is where the page is, not the sphere's home */
+        if (curDoc < 0) try {
           sessionStorage.setItem("sphere.yaw", yaw.toFixed(3));
           sessionStorage.setItem("sphere.pitch", pitch.toFixed(3));
         } catch (e) {}
@@ -2653,7 +3075,7 @@
        layout can paint the complete instrument without a delayed swap. */
     function bootTeaser() {
       /* Orient initial face so Flagged in Hindsight sits cleanly on the near
-         hemisphere (upper-right quadrant). */
+         hemisphere (upper-right quadrant, solid position-angle leader). */
       var fhIdx = docAt["flagged-in-hindsight.html"];
       if (fhIdx !== undefined && docs[fhIdx] && docs[fhIdx].p) {
         var fp = nrm(docs[fhIdx].p);
@@ -2663,6 +3085,8 @@
       host.setAttribute("data-corona", "none"); size(); paint();
       host.setAttribute("data-yaw", yaw.toFixed(3));
       host.setAttribute("data-pitch", pitch.toFixed(3));
+      if (window.requestIdleCallback) requestIdleCallback(marchContours, { timeout: 900 });
+      else setTimeout(marchContours, 60);
     }
     bootTeaser();
     /* Expose a clean resize/mode hook for layout switches */
@@ -2789,7 +3213,6 @@
     var endT = function (e) {
       if (!dragT) return;
       dragT = false; host.style.cursor = "grab";
-      if (reduced) { vy = vp = 0; }
       try { cv.releasePointerCapture(e.pointerId); } catch (x) {}
       kick();
     };
@@ -2925,7 +3348,8 @@
     var sraf = 0, lastStuck = false;
     function descend() {
       sraf = 0;
-      if (!rowsD.length) return;
+      var pinned = readPin();
+      if (!rowsD.length) { if (pinned && !raf) paint(); return; }
       /* the reading line. With the sphere beside the rows (a wide viewport)
          a row is faced when its middle reaches mid-viewport. With the pinned
          block (sphere, caption, facing line) above the rows, a row is faced
@@ -2992,7 +3416,8 @@
             var roleLab = document.querySelector('#lens input[name="lens"]:checked + label');
             facingEl.appendChild(document.createTextNode("Facing the "));
             var rb = document.createElement("b");
-            rb.textContent = (roleLab ? roleLab.textContent : "chosen") + " territory";
+            var roleNm = roleLab && (roleLab.querySelector(".ls-role") || roleLab);
+            rb.textContent = (roleNm ? roleNm.textContent.trim() : "chosen") + " territory";
             facingEl.appendChild(rb);
           }
         }
@@ -3005,7 +3430,7 @@
         if (stuck !== lastStuck) { lastStuck = stuck; wrap.classList.toggle("stuck", stuck); }
       }
       if (springOn || chordT0 || corT0) { if (!dragT) kick(); }
-      else if (changed && !dragT) {
+      else if ((changed || pinned) && !dragT) {
         paint();
         host.setAttribute("data-yaw", yaw.toFixed(3));
         host.setAttribute("data-pitch", pitch.toFixed(3));

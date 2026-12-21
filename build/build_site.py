@@ -97,8 +97,6 @@ except (OSError, ValueError):
 CHROME_FACES = [dict(rec, file=f, size=os.path.getsize(os.path.join(ROOT, f)))
                 for f, rec in sorted((_FONT_MAN.get("files") or {}).items())
                 if rec.get("piece") == "chrome" and os.path.exists(os.path.join(ROOT, f))]
-CHROME_SERIF = next((c["file"] for c in CHROME_FACES
-                     if c["family_dir"] == "sourceserif4" and not c["italic"]), "")
 
 # The definitions behind the counted numbers, stated once. The colophon
 # prints them as a list, and every counted number on a generated page carries
@@ -384,7 +382,6 @@ def head(title, desc, page, extra="", cls=""):
 <link rel="manifest" href="site.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="InterVariable-sub.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{CHROME_SERIF}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{asset("site.css")}">
 <link rel="stylesheet" href="{asset("figures.css")}">
 <link rel="icon" href="{FAVICON}">
@@ -2983,7 +2980,7 @@ def exception_moment():
     for how, early in xc.METHODS:
         cells[(how, early)] = (len(f["res"][(how, early)]), float(f["tot"][(how, early)]) / 100.0)
     return {"cells": cells, "weigh": xc.WEIGH, "round": xc.ROUND, "lines": f["lines"],
-            "products": len(f["P"]), "first": xc.METHODS[0]}
+            "products": len(f["P"]), "first": ("units", 0)}
 
 
 def lens_finding_facts():
@@ -3140,7 +3137,7 @@ def _lens_finding_facts():
     data = {
         "fig": _money(ft), "lead_fig": _money(ft),
         "unit": "exception total, %d synthetic price lines" % dx["lines"],
-        "lead_note": "Exception total, %d price lines" % dx["lines"],
+        "lead_note": "Exceptions to report, %d price lines" % dx["lines"],
         "slug": "disappearing-exception", "href": "disappearing-exception.html",
         "fx": _fx_data(c, w, r, dx["first"]), "fx_pre": False,
         "line": "One inventory test on %d synthetic products." % dx["products"],
@@ -4722,30 +4719,22 @@ def typography_entry():
     inter = (f'<b>Inter Variable</b> sets the running text and the controls: subset to the '
              f'{FONT_CODEPOINTS} characters the corpus uses, {FONT_BYTES:,} bytes, with a metric-matched '
              f'fallback face so the page does not reflow when it lands.')
-    roman = next((c for c in CHROME_FACES if c["family_dir"] == "sourceserif4" and not c["italic"]), None)
-    ital = next((c for c in CHROME_FACES if c["family_dir"] == "sourceserif4" and c["italic"]), None)
     mono = [c for c in CHROME_FACES if c["family_dir"] == "ibmplexmono"]
-    if not (roman and ital and mono):
+    if not mono:
         return inter + (' If the file fails to load, the site keeps working on the system stack. The build '
                         'fails on any character a page shows that the subset lacks.')
-    lo, hi = _chrome_weights(roman)[0], _chrome_weights(roman)[-1]
-    shown_i = [chr(c) for c in ital["codepoints"] if c > 32]
     weights = [str(_chrome_weights(c)[0]) for c in mono]
     sizes = [f'{c["size"]:,}' for c in mono]
     def series(xs):
         return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
     counts = sorted({len(c["codepoints"]) for c in mono})
     return (
-        'Three typefaces, all self-hosted, so a page asks no other server for its type. '
+        'Two typefaces, both self-hosted, so a page asks no other server for its type. '
         + inter +
-        f' <b>Source Serif 4</b> sets the thesis, the names and the role labels. Its roman keeps the '
-        f'optical sizes and the weights {lo} to {hi}, and carries {len(roman["codepoints"])} characters in '
-        f'{roman["glyphs"]} glyphs at {roman["size"]:,} bytes; it is preloaded beside Inter, so the thesis '
-        f'does not change face as the page settles. Its italic carries only the {len(shown_i)} characters the '
-        f'thesis sets in italic ({series([esc(ch) for ch in shown_i])}), {ital["size"]:,} bytes. '
+        f' '
         f'<b>IBM Plex Mono</b> sets the figures, the readouts and the labels in {len(mono)} weights, '
         f'{series(weights)}, each carrying {series([str(n) for n in counts])} characters, at '
-        f'{series(sizes)} bytes. The serif and the mono are cut by <code>build/chrome_fonts.py</code> to the '
+        f'{series(sizes)} bytes. The mono is cut by <code>build/chrome_fonts.py</code> to the '
         'characters the shell can show, and every subset is recorded with its source and its digest in '
         '<code>fonts/manifest.json</code>. If a file fails to load, the site keeps working on the system '
         'stack. The build fails on any character a page shows that its subset lacks, so every number above '
@@ -5244,18 +5233,18 @@ body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
 }
 :root[data-theme="dark"] #__rb-from{color:#8f929a}
 :root[data-theme="dark"] #__rb-from b{color:#b9bbc1}
-#passage-return{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem .85rem;padding:.55rem clamp(1rem,4vw,2rem);background:#faf9f6;border-bottom:1px solid #ddd9cf;border-left:3px solid #8a5410;font:500 13px/1.4 system-ui,-apple-system,sans-serif;color:#16150f}
+#passage-return{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem .85rem;padding:.55rem clamp(1rem,4vw,2rem);background:#faf9f6;border-bottom:1px solid #ddd9cf;border-left:3px solid #14509b;font:500 13px/1.4 system-ui,-apple-system,sans-serif;color:#16150f}
 #passage-return .passage-ret-info{color:#55524a}
 #passage-return .passage-ret-acts{display:inline-flex;align-items:center;gap:.5rem}
 #passage-return .passage-ret-link{display:inline-flex;align-items:center;min-height:44px;padding:0 .65rem;background:#faf9f6;border:1px solid #bfb9aa;color:#14509b;text-decoration:none}
 #passage-return .passage-ret-x{min-width:44px;min-height:44px;padding:0;background:transparent;border:1px solid #bfb9aa;color:#55524a;cursor:pointer;font:inherit}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) #passage-return{background:#0d0e11;border-color:#26282d;border-left-color:#dbab5d;color:#f3f3f0}
+  :root:not([data-theme="light"]) #passage-return{background:#0d0e11;border-color:#26282d;border-left-color:#8fb6ee;color:#f3f3f0}
   :root:not([data-theme="light"]) #passage-return .passage-ret-info{color:#b9bbc1}
   :root:not([data-theme="light"]) #passage-return .passage-ret-link{background:#0d0e11;border-color:#3c3e45;color:#8fb6ee}
   :root:not([data-theme="light"]) #passage-return .passage-ret-x{border-color:#3c3e45;color:#b9bbc1}
 }
-:root[data-theme="dark"] #passage-return{background:#0d0e11;border-color:#26282d;border-left-color:#dbab5d;color:#f3f3f0}
+:root[data-theme="dark"] #passage-return{background:#0d0e11;border-color:#26282d;border-left-color:#8fb6ee;color:#f3f3f0}
 :root[data-theme="dark"] #passage-return .passage-ret-info{color:#b9bbc1}
 :root[data-theme="dark"] #passage-return .passage-ret-link{background:#0d0e11;border-color:#3c3e45;color:#8fb6ee}
 :root[data-theme="dark"] #passage-return .passage-ret-x{border-color:#3c3e45;color:#b9bbc1}
@@ -7814,14 +7803,13 @@ def check_site():
         problems.append(_p("10", "font subset: build/font-*-cmap.txt missing"))
 
     # 10c. the chrome faces carry every character the shell can show. site.css
-    # sets the shell in Source Serif 4 and IBM Plex Mono as well as Inter, and
+    # sets the shell in IBM Plex Mono as well as Inter, and
     # those faces were once borrowed from two pieces' subsets, which lacked the
     # degree sign every position angle prints. A character a page that loads
     # site.css can show (text, attributes, inline data, the scripts' strings,
     # the piece titles) and the family can render must be in the upright
     # subsets; the italic must carry what the thesis sets in italic. site.css
-    # loads exactly the recorded chrome files, at their recorded weights, and
-    # every shell page preloads the serif roman.
+    # loads exactly the recorded chrome files, at their recorded weights.
     import chrome_fonts
     _man10 = {}
     try:
@@ -7851,7 +7839,7 @@ def check_site():
     for _blk10 in re.findall(r"@font-face\s*\{([^}]*)\}", _css10):
         _fam = re.search(r'font-family:\s*"?([\w ]+?)"?\s*;', _blk10)
         _src = re.search(r'url\("?([^")]+)"?\)', _blk10)
-        if not (_fam and _src) or _fam.group(1) not in ("SourceSerif4", "IBMPlexMono"):
+        if not (_fam and _src) or _fam.group(1) not in ("IBMPlexMono",):
             continue
         _w = re.search(r"font-weight:\s*([\d ]+);", _blk10)
         _faces10[_src.group(1)] = (_w.group(1).strip() if _w else "", "italic" in _blk10)
@@ -7865,13 +7853,6 @@ def check_site():
                                   " italic" if _r10.get("italic") else "")))
     for _fn10 in sorted(set(_chrome10) - set(_faces10)):
         problems.append(_p("10c", "site.css: never loads the chrome face %s" % _fn10))
-    _pre10 = re.compile(r'<link rel="preload" href="/?%s" as="font" type="font/woff2" crossorigin>'
-                        % re.escape(CHROME_SERIF or "\0"))
-    for _f10 in SHELL_PAGES:
-        _p10 = os.path.join(OUT, _f10)
-        if os.path.exists(_p10) and not _pre10.search(open(_p10, encoding="utf-8").read()):
-            problems.append(_p("10c", "%s: does not preload the serif roman" % _f10))
-
     # 10d. a rule asks Plex Mono only for a weight a file supplies. The mono is
     # three static faces; a weight between them (560, 640, 660, 700 were all
     # asked for) is drawn from a neighbour while the stylesheet says otherwise.

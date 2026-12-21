@@ -347,7 +347,7 @@ def _css():
 .cl-sw{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;border:1px solid var(--rule-strong)}
 .cl-sw.a{background:var(--accent)}
 .cl-sw.b{background:var(--tool)}
-.cl-dies{display:grid;gap:22px;margin-top:18px}
+.cl-dies{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-top:18px}
 .cl-die{border:1px solid var(--rule);background:var(--panel);padding:18px 20px}
 .cl-die h3{margin:0 0 10px}
 .cl-kicker{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin:0 0 8px}
