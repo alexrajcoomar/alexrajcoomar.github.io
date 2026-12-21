@@ -2,9 +2,9 @@
  "note": "Written by build/audit.js: what a headless browser measured on each page, with the fingerprint of the inputs it measured. The register on the controls page prints these results; a page whose inputs moved since is not yet measured for that build. meta.runs is appended by build/claims.py --record-run on every publish.",
  "meta": {
   "tool": "build/audit.js",
-  "browser": "Chromium 161.0.8219.4",
-  "date": "2026-12-20",
-  "commit": "e99f853",
+  "browser": "Chromium 157.0.8103.50",
+  "date": "2026-12-21",
+  "commit": "707c3a3",
   "runs": [
    {
     "commit": "4a5f44d",
@@ -211,7 +211,7 @@
  "pages": {
   "404.html": {
    "ext": {
-    "requests": 5,
+    "requests": 8,
     "external": 0
    },
    "idle": {
@@ -219,7 +219,7 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 98,
+    "a": 129,
     "b": 53
    },
    "print": {
@@ -259,12 +259,12 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "50b81a156b59",
-   "measured": "2026-12-20"
+   "inputs": "8f827a7ae984",
+   "measured": "2026-12-21"
   },
   "about.html": {
    "ext": {
-    "requests": 6,
+    "requests": 9,
     "external": 0
    },
    "idle": {
@@ -272,8 +272,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 1315,
-    "b": 1270
+    "a": 1416,
+    "b": 1340
    },
    "print": {
     "stickyLeft": 0,
@@ -335,8 +335,8 @@
      "matched": true
     }
    },
-   "inputs": "88e19ba38ac1",
-   "measured": "2026-12-20"
+   "inputs": "312a9dbe9f31",
+   "measured": "2026-12-21"
   },
   "admin.html": {
    "ext": {
@@ -367,8 +367,8 @@
     "cfgSaved": true,
     "tokenInSession": true,
     "tokenInLocal": false,
-    "rows": 74,
-    "pieces": 74,
+    "rows": 78,
+    "pieces": 78,
     "searched": 26,
     "searchExpected": 26,
     "editorOpened": true,
@@ -376,14 +376,14 @@
     "promptShown": true,
     "forgotten": true,
     "guardHeld": true,
-    "files": 146,
-    "filesExpected": 146,
+    "files": 154,
+    "filesExpected": 154,
     "siteFields": 13,
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "e2fd59ee2265",
-   "measured": "2026-12-20"
+   "inputs": "28a562b1d7f4",
+   "measured": "2026-12-21"
   },
   "afm241-cheat-sheet.html": {
    "ext": {
@@ -402,8 +402,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "643abcf2155b",
-   "measured": "2026-12-18"
+   "inputs": "a2b72e3d61f5",
+   "measured": "2026-12-21"
   },
   "afm241-study-reference.html": {
    "ext": {
@@ -422,8 +422,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "ea8dca5869ae",
-   "measured": "2026-12-18"
+   "inputs": "ddd0617c631b",
+   "measured": "2026-12-21"
   },
   "afm274-capital-structure.html": {
    "ext": {
@@ -442,8 +442,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "63681bda67be",
-   "measured": "2026-12-20"
+   "inputs": "971a7e85511b",
+   "measured": "2026-12-21"
   },
   "afm274-financial-distress.html": {
    "ext": {
@@ -462,12 +462,12 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "3894334235ec",
-   "measured": "2026-12-20"
+   "inputs": "407ef9dd2e12",
+   "measured": "2026-12-21"
   },
   "afm291-ch1-theory-and-analytics.html": {
    "ext": {
-    "requests": 6,
+    "requests": 9,
     "external": 0
    },
    "idle": {
@@ -482,12 +482,12 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "b79f2492b550",
-   "measured": "2026-12-20"
+   "inputs": "44d4052d48a0",
+   "measured": "2026-12-21"
   },
   "afm291-ch10-fair-value.html": {
    "ext": {
-    "requests": 6,
+    "requests": 9,
     "external": 0
    },
    "idle": {
@@ -502,12 +502,12 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "b825e7917a2e",
-   "measured": "2026-12-20"
+   "inputs": "7b9c55b13f88",
+   "measured": "2026-12-21"
   },
   "afm291-ch2-conceptual-frameworks.html": {
    "ext": {
-    "requests": 6,
+    "requests": 9,
     "external": 0
    },
    "idle": {
@@ -522,12 +522,12 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "7a76b9787a87",
-   "measured": "2026-12-20"
+   "inputs": "b17dfe52e88f",
+   "measured": "2026-12-21"
   },
   "afm291-ch3-accrual-accounting.html": {
    "ext": {
-    "requests": 6,
+    "requests": 9,
     "external": 0
    },
    "idle": {
@@ -542,12 +542,12 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "f34810a64078",
-   "measured": "2026-12-20"
+   "inputs": "a5f8fd6e7e82",
+   "measured": "2026-12-21"
   },
   "afm291-ch4-revenue-recognition.html": {
    "ext": {
-    "requests": 6,
+    "requests": 9,
     "external": 0
    },
    "idle": {
@@ -562,12 +562,12 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "845b0e2243a2",
-   "measured": "2026-12-20"
+   "inputs": "ab9edd006792",
+   "measured": "2026-12-21"
   },
   "afm291-ch6-inventories.html": {
    "ext": {
-    "requests": 6,
+    "requests": 9,
     "external": 0
    },
    "idle": {
@@ -582,12 +582,12 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "af160d80015d",
-   "measured": "2026-12-20"
+   "inputs": "3d586cb78d81",
+   "measured": "2026-12-21"
   },
   "afm291-ch9-intangibles-and-goodwill.html": {
    "ext": {
-    "requests": 6,
+    "requests": 9,
     "external": 0
    },
    "idle": {
@@ -602,8 +602,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "ddcb2678894b",
-   "measured": "2026-12-20"
+   "inputs": "a410bfa1e9c1",
+   "measured": "2026-12-21"
   },
   "afm291-field-manual.html": {
    "ext": {
@@ -622,8 +622,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "0f9017b3563f",
-   "measured": "2026-12-18"
+   "inputs": "1f5ffbc05aad",
+   "measured": "2026-12-21"
   },
   "afm291-inventory-gap-map.html": {
    "ext": {
@@ -642,8 +642,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "6305f4cb34e7",
-   "measured": "2026-12-20"
+   "inputs": "8bd481538593",
+   "measured": "2026-12-21"
   },
   "afm291-journal-entries.html": {
    "ext": {
@@ -662,12 +662,12 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "52dfb3800ff0",
-   "measured": "2026-12-18"
+   "inputs": "d6e4196ce56b",
+   "measured": "2026-12-21"
   },
   "afm291-key-takeaways.html": {
    "ext": {
-    "requests": 6,
+    "requests": 9,
     "external": 0
    },
    "idle": {
@@ -682,12 +682,12 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "8b4eb2b28e5d",
-   "measured": "2026-12-20"
+   "inputs": "bc7e4c272a45",
+   "measured": "2026-12-21"
   },
   "afm291-reconciliation.html": {
    "ext": {
-    "requests": 4,
+    "requests": 7,
     "external": 0
    },
    "idle": {
@@ -702,8 +702,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "f2f9d1ede5f4",
-   "measured": "2026-12-20"
+   "inputs": "fa49e74329cb",
+   "measured": "2026-12-21"
   },
   "afm291-revenue-atlas.html": {
    "ext": {
@@ -722,12 +722,12 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "5851d6684738",
-   "measured": "2026-12-18"
+   "inputs": "aacf05548769",
+   "measured": "2026-12-21"
   },
   "afm291-study-plan.html": {
    "ext": {
-    "requests": 4,
+    "requests": 7,
     "external": 0
    },
    "idle": {
@@ -742,8 +742,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "6dbbbf4eed9f",
-   "measured": "2026-12-20"
+   "inputs": "08e7f1e01f04",
+   "measured": "2026-12-21"
   },
   "afm291-study-system.html": {
    "ext": {
@@ -755,19 +755,19 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 14161,
-    "b": 14161
+    "a": 14097,
+    "b": 14097
    },
    "fit": {
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "4178bfe189be",
-   "measured": "2026-12-18"
+   "inputs": "33149f82b438",
+   "measured": "2026-12-21"
   },
   "afm291-w7-cases.html": {
    "ext": {
-    "requests": 4,
+    "requests": 7,
     "external": 0
    },
    "idle": {
@@ -782,12 +782,12 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "625d03a2ed50",
-   "measured": "2026-12-20"
+   "inputs": "4022eae277b2",
+   "measured": "2026-12-21"
   },
   "afm291-w7-financial-assets.html": {
    "ext": {
-    "requests": 4,
+    "requests": 7,
     "external": 0
    },
    "idle": {
@@ -802,12 +802,12 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "554cc98e1c1e",
-   "measured": "2026-12-20"
+   "inputs": "23bf835b5d22",
+   "measured": "2026-12-21"
   },
   "afm291-w8-cases.html": {
    "ext": {
-    "requests": 4,
+    "requests": 7,
     "external": 0
    },
    "idle": {
@@ -822,12 +822,12 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "6cdd4718bee9",
-   "measured": "2026-12-20"
+   "inputs": "396815c44a6c",
+   "measured": "2026-12-21"
   },
   "afm291-w8-financial-assets.html": {
    "ext": {
-    "requests": 5,
+    "requests": 7,
     "external": 0
    },
    "idle": {
@@ -842,12 +842,12 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "0bc911092360",
-   "measured": "2026-12-20"
+   "inputs": "9206fc66d182",
+   "measured": "2026-12-21"
   },
   "afm291-w9-cases.html": {
    "ext": {
-    "requests": 5,
+    "requests": 7,
     "external": 0
    },
    "idle": {
@@ -862,12 +862,12 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "869e2c9b2c64",
-   "measured": "2026-12-20"
+   "inputs": "3bd0f67f965a",
+   "measured": "2026-12-21"
   },
   "afm291-w9-ppe.html": {
    "ext": {
-    "requests": 4,
+    "requests": 7,
     "external": 0
    },
    "idle": {
@@ -882,8 +882,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "9b8062bfeef9",
-   "measured": "2026-12-20"
+   "inputs": "b16a5c66e0c9",
+   "measured": "2026-12-21"
   },
   "afm291-workbook.html": {
    "ext": {
@@ -902,12 +902,12 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "7292678f84c7",
-   "measured": "2026-12-18"
+   "inputs": "40fe54a13314",
+   "measured": "2026-12-21"
   },
   "afm291.html": {
    "ext": {
-    "requests": 4,
+    "requests": 7,
     "external": 0
    },
    "idle": {
@@ -922,8 +922,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "c520e5256daf",
-   "measured": "2026-12-20"
+   "inputs": "47817f790369",
+   "measured": "2026-12-21"
   },
   "afm321-baby-us-investing.html": {
    "ext": {
@@ -942,8 +942,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "cfe971d98b52",
-   "measured": "2026-12-20"
+   "inputs": "e8443082fc3d",
+   "measured": "2026-12-21"
   },
   "afm321-retirement-plan.html": {
    "ext": {
@@ -962,12 +962,12 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "2810eff5e8b1",
-   "measured": "2026-12-20"
+   "inputs": "d6156ebc76ab",
+   "measured": "2026-12-21"
   },
   "atlas.html": {
    "ext": {
-    "requests": 6,
+    "requests": 10,
     "external": 0
    },
    "idle": {
@@ -975,8 +975,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 16686,
-    "b": 16641
+    "a": 18846,
+    "b": 18770
    },
    "print": {
     "stickyLeft": 0,
@@ -989,7 +989,7 @@
     "overflow": false
    },
    "keyboard": {
-    "stops": 42,
+    "stops": 43,
     "noRing": 0
    },
    "theme": {
@@ -1015,8 +1015,8 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "a85189db6af6",
-   "measured": "2026-12-20"
+   "inputs": "30215e9de700",
+   "measured": "2026-12-21"
   },
   "brittle-network.html": {
    "ext": {
@@ -1035,8 +1035,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "f24a8961b6b7",
-   "measured": "2026-12-20"
+   "inputs": "5ae446c59e00",
+   "measured": "2026-12-21"
   },
   "business-law-primer.html": {
    "ext": {
@@ -1055,8 +1055,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "475753efad2a",
-   "measured": "2026-12-20"
+   "inputs": "0eac79191f8b",
+   "measured": "2026-12-21"
   },
   "canadian-dcf-cca.html": {
    "ext": {
@@ -1075,8 +1075,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "d2c67c8ba9f3",
-   "measured": "2026-12-20"
+   "inputs": "b3323a798bc4",
+   "measured": "2026-12-21"
   },
   "chip-ledger.html": {
    "ext": {
@@ -1095,12 +1095,12 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "400f32331e00",
-   "measured": "2026-12-20"
+   "inputs": "c436e7937cb7",
+   "measured": "2026-12-21"
   },
   "colophon.html": {
    "ext": {
-    "requests": 5,
+    "requests": 8,
     "external": 0
    },
    "idle": {
@@ -1108,8 +1108,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 5098,
-    "b": 5053
+    "a": 5275,
+    "b": 5199
    },
    "print": {
     "stickyLeft": 0,
@@ -1171,12 +1171,12 @@
      "matched": true
     }
    },
-   "inputs": "2266a7453f7e",
-   "measured": "2026-12-20"
+   "inputs": "852a79a94a42",
+   "measured": "2026-12-21"
   },
   "controls.html": {
    "ext": {
-    "requests": 5,
+    "requests": 8,
     "external": 0
    },
    "idle": {
@@ -1184,8 +1184,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 12851,
-    "b": 12806
+    "a": 12916,
+    "b": 12840
    },
    "print": {
     "stickyLeft": 0,
@@ -1224,12 +1224,12 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "71ccd4edd7d8",
-   "measured": "2026-12-20"
+   "inputs": "a20dacc42bd8",
+   "measured": "2026-12-21"
   },
   "coursework.html": {
    "ext": {
-    "requests": 5,
+    "requests": 8,
     "external": 0
    },
    "idle": {
@@ -1237,7 +1237,7 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 1421,
+    "a": 1452,
     "b": 1376
    },
    "print": {
@@ -1277,8 +1277,8 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "805f0312976a",
-   "measured": "2026-12-20"
+   "inputs": "4172f36d6b8e",
+   "measured": "2026-12-21"
   },
   "crucible-cockpit.html": {
    "ext": {
@@ -1297,8 +1297,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "e2d499b93ddc",
-   "measured": "2026-12-20"
+   "inputs": "b7d27cd01689",
+   "measured": "2026-12-21"
   },
   "crucible-run-0-transcript.html": {
    "ext": {
@@ -1317,8 +1317,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "047ec0844d6e",
-   "measured": "2026-12-18"
+   "inputs": "3ed2c3db44e5",
+   "measured": "2026-12-21"
   },
   "crucible-run-0.html": {
    "ext": {
@@ -1337,8 +1337,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "07276ebc7832",
-   "measured": "2026-12-20"
+   "inputs": "b236576c58aa",
+   "measured": "2026-12-21"
   },
   "crucible-run-b-transcript.html": {
    "ext": {
@@ -1357,8 +1357,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "89ab8efb795c",
-   "measured": "2026-12-18"
+   "inputs": "bcff15f9c532",
+   "measured": "2026-12-21"
   },
   "crucible-run-b.html": {
    "ext": {
@@ -1377,8 +1377,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "2caa69e23737",
-   "measured": "2026-12-20"
+   "inputs": "51d77490e388",
+   "measured": "2026-12-21"
   },
   "crucible-run-c-transcript.html": {
    "ext": {
@@ -1397,8 +1397,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "354bab3c26e6",
-   "measured": "2026-12-18"
+   "inputs": "e935572f4876",
+   "measured": "2026-12-21"
   },
   "crucible-run-c.html": {
    "ext": {
@@ -1417,8 +1417,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "68aabcf04f88",
-   "measured": "2026-12-20"
+   "inputs": "5075454af0ed",
+   "measured": "2026-12-21"
   },
   "daily-learning-cockpit.html": {
    "ext": {
@@ -1437,8 +1437,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "e71480035b35",
-   "measured": "2026-12-20"
+   "inputs": "b9cac5259688",
+   "measured": "2026-12-21"
   },
   "disappearing-exception.html": {
    "ext": {
@@ -1457,12 +1457,12 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "6346275963ef",
-   "measured": "2026-12-20"
+   "inputs": "e4d21f8081a7",
+   "measured": "2026-12-21"
   },
   "dollarama-desk.html": {
    "ext": {
-    "requests": 4,
+    "requests": 7,
     "external": 0
    },
    "idle": {
@@ -1477,8 +1477,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "e40b428ee9fe",
-   "measured": "2026-12-20"
+   "inputs": "405ec3bd315c",
+   "measured": "2026-12-21"
   },
   "econ102-exam-trainer.html": {
    "ext": {
@@ -1497,8 +1497,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "4f72df9cbf1b",
-   "measured": "2026-12-19"
+   "inputs": "2b54144675fb",
+   "measured": "2026-12-21"
   },
   "econ102-visual-reference.html": {
    "ext": {
@@ -1517,12 +1517,12 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "9e0b1d75b16b",
-   "measured": "2026-12-18"
+   "inputs": "f5d3ba7a9f31",
+   "measured": "2026-12-21"
   },
   "epistemic-quality-directive.html": {
    "ext": {
-    "requests": 4,
+    "requests": 7,
     "external": 0
    },
    "idle": {
@@ -1537,8 +1537,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "178d2866b417",
-   "measured": "2026-12-20"
+   "inputs": "f697adcae7a9",
+   "measured": "2026-12-21"
   },
   "exam-day-final-load.html": {
    "ext": {
@@ -1557,8 +1557,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "ebfd9344b1bb",
-   "measured": "2026-12-18"
+   "inputs": "dedd4cf5a809",
+   "measured": "2026-12-21"
   },
   "five-shall-paragraphs.html": {
    "ext": {
@@ -1577,8 +1577,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "5b0d17781f5c",
-   "measured": "2026-12-20"
+   "inputs": "df97abddb35f",
+   "measured": "2026-12-21"
   },
   "flagged-in-hindsight.html": {
    "ext": {
@@ -1597,12 +1597,12 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "011f530e4d65",
-   "measured": "2026-12-20"
+   "inputs": "24e30d3ccfa4",
+   "measured": "2026-12-21"
   },
   "french-a1-cafe.html": {
    "ext": {
-    "requests": 4,
+    "requests": 7,
     "external": 0
    },
    "idle": {
@@ -1617,8 +1617,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "2309e9804f54",
-   "measured": "2026-12-20"
+   "inputs": "4ddbcfc2afe0",
+   "measured": "2026-12-21"
   },
   "global-spending-and-wealth.html": {
    "ext": {
@@ -1637,8 +1637,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "ec4788b61fe2",
-   "measured": "2026-12-20"
+   "inputs": "df841552e83a",
+   "measured": "2026-12-21"
   },
   "heartbeat-budget.html": {
    "ext": {
@@ -1657,12 +1657,12 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "fefa7c7d5f9d",
-   "measured": "2026-12-18"
+   "inputs": "8b305c269f94",
+   "measured": "2026-12-21"
   },
   "how-to-judge-a-president.html": {
    "ext": {
-    "requests": 6,
+    "requests": 9,
     "external": 0
    },
    "idle": {
@@ -1677,8 +1677,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "807ad934c572",
-   "measured": "2026-12-20"
+   "inputs": "ca6b74d42b63",
+   "measured": "2026-12-21"
   },
   "hype-cycle.html": {
    "ext": {
@@ -1697,8 +1697,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "78f0198cdaa7",
-   "measured": "2026-12-18"
+   "inputs": "ec35ad6c82df",
+   "measured": "2026-12-21"
   },
   "ifrs15-judgment-trainer.html": {
    "ext": {
@@ -1717,8 +1717,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "3a353dffdca5",
-   "measured": "2026-12-20"
+   "inputs": "da5219e61dd7",
+   "measured": "2026-12-21"
   },
   "ifrs15-verification-memo.html": {
    "ext": {
@@ -1737,12 +1737,12 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "34ae59f8ee6e",
-   "measured": "2026-12-20"
+   "inputs": "449b9836c360",
+   "measured": "2026-12-21"
   },
   "index.html": {
    "ext": {
-    "requests": 5,
+    "requests": 10,
     "external": 0
    },
    "idle": {
@@ -1757,8 +1757,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 3593,
-    "b": 3548
+    "a": 4755,
+    "b": 4679
    },
    "print": {
     "stickyLeft": 0,
@@ -1845,7 +1845,7 @@
     ]
    },
    "keyboard": {
-    "stops": 170,
+    "stops": 181,
     "noRing": 0
    },
    "theme": {
@@ -1894,8 +1894,8 @@
      "matched": true
     }
    },
-   "inputs": "315371eb72b6",
-   "measured": "2026-12-20"
+   "inputs": "12ec9939f294",
+   "measured": "2026-12-21"
   },
   "kennedy-dossier.html": {
    "ext": {
@@ -1914,8 +1914,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "e56d5bfeacba",
-   "measured": "2026-12-18"
+   "inputs": "d45cb7f736b1",
+   "measured": "2026-12-21"
   },
   "law-arena.html": {
    "ext": {
@@ -1934,12 +1934,12 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "fa28f40a0fa6",
-   "measured": "2026-12-20"
+   "inputs": "a2fa3e2d4ba0",
+   "measured": "2026-12-21"
   },
   "leadership-evaluation-kit.html": {
    "ext": {
-    "requests": 4,
+    "requests": 7,
     "external": 0
    },
    "idle": {
@@ -1954,12 +1954,12 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "ae81c69764e7",
-   "measured": "2026-12-20"
+   "inputs": "52030227b0ff",
+   "measured": "2026-12-21"
   },
   "library.html": {
    "ext": {
-    "requests": 5,
+    "requests": 8,
     "external": 0
    },
    "idle": {
@@ -1967,8 +1967,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 3678,
-    "b": 3633
+    "a": 3804,
+    "b": 3728
    },
    "print": {
     "stickyLeft": 0,
@@ -2007,8 +2007,8 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "6a10dcbf8cc6",
-   "measured": "2026-12-20"
+   "inputs": "184a0abae8cd",
+   "measured": "2026-12-21"
   },
   "monroe-case-file.html": {
    "ext": {
@@ -2027,12 +2027,12 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "78d4c95cf094",
-   "measured": "2026-12-18"
+   "inputs": "d67b1e0950f2",
+   "measured": "2026-12-21"
   },
   "morphogenesis.html": {
    "ext": {
-    "requests": 5,
+    "requests": 8,
     "external": 0
    },
    "idle": {
@@ -2047,8 +2047,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "3fcac7d1edf6",
-   "measured": "2026-12-20"
+   "inputs": "5e03cd8e7e32",
+   "measured": "2026-12-21"
   },
   "not-significant.html": {
    "ext": {
@@ -2067,8 +2067,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "28d10107442e",
-   "measured": "2026-12-18"
+   "inputs": "702727f3ac40",
+   "measured": "2026-12-21"
   },
   "positive-vs-normative.html": {
    "ext": {
@@ -2087,8 +2087,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "7dbe6c19285a",
-   "measured": "2026-12-18"
+   "inputs": "11617ec90ae1",
+   "measured": "2026-12-21"
   },
   "potter-ledger.html": {
    "ext": {
@@ -2107,8 +2107,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "8694c83539c3",
-   "measured": "2026-12-20"
+   "inputs": "a369b216ab54",
+   "measured": "2026-12-21"
   },
   "practice-arena.html": {
    "ext": {
@@ -2127,8 +2127,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "9491ceec5329",
-   "measured": "2026-12-18"
+   "inputs": "08417729ce7d",
+   "measured": "2026-12-21"
   },
   "predictive-history-archive.html": {
    "ext": {
@@ -2147,8 +2147,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "5e3437279060",
-   "measured": "2026-12-18"
+   "inputs": "344041d70d05",
+   "measured": "2026-12-21"
   },
   "predictive-history.html": {
    "ext": {
@@ -2167,8 +2167,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "42d246596254",
-   "measured": "2026-12-20"
+   "inputs": "22b667682d45",
+   "measured": "2026-12-21"
   },
   "price-of-divergence.html": {
    "ext": {
@@ -2187,12 +2187,12 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "5e147a7d2d08",
-   "measured": "2026-12-20"
+   "inputs": "2560a7b68072",
+   "measured": "2026-12-21"
   },
   "research.html": {
    "ext": {
-    "requests": 5,
+    "requests": 8,
     "external": 0
    },
    "idle": {
@@ -2200,7 +2200,7 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 2914,
+    "a": 2945,
     "b": 2869
    },
    "print": {
@@ -2265,12 +2265,12 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "4f21d2558ab5",
-   "measured": "2026-12-20"
+   "inputs": "09077d0a8028",
+   "measured": "2026-12-21"
   },
   "resume.html": {
    "ext": {
-    "requests": 5,
+    "requests": 8,
     "external": 0
    },
    "idle": {
@@ -2278,8 +2278,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 806,
-    "b": 761
+    "a": 932,
+    "b": 856
    },
    "print": {
     "stickyLeft": 0,
@@ -2341,8 +2341,8 @@
      "matched": true
     }
    },
-   "inputs": "dc514045e3dd",
-   "measured": "2026-12-20"
+   "inputs": "5c3c161e90d3",
+   "measured": "2026-12-21"
   },
   "revenue-recognition.html": {
    "ext": {
@@ -2361,12 +2361,12 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "a8473b1b30f2",
-   "measured": "2026-12-18"
+   "inputs": "cb79abe807f5",
+   "measured": "2026-12-21"
   },
   "selected.html": {
    "ext": {
-    "requests": 5,
+    "requests": 8,
     "external": 0
    },
    "idle": {
@@ -2374,8 +2374,8 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 3543,
-    "b": 3498
+    "a": 4438,
+    "b": 4362
    },
    "print": {
     "stickyLeft": 0,
@@ -2388,7 +2388,7 @@
     "overflow": false
    },
    "keyboard": {
-    "stops": 47,
+    "stops": 51,
     "noRing": 0
    },
    "theme": {
@@ -2414,8 +2414,8 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "713d491030f1",
-   "measured": "2026-12-20"
+   "inputs": "64a32380e968",
+   "measured": "2026-12-21"
   },
   "skill-forge.html": {
    "ext": {
@@ -2434,8 +2434,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "965888206042",
-   "measured": "2026-12-18"
+   "inputs": "3f3012da15c8",
+   "measured": "2026-12-21"
   },
   "spanish-a1-cafe.html": {
    "ext": {
@@ -2454,8 +2454,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "355b3daa7151",
-   "measured": "2026-12-18"
+   "inputs": "9c4e5ce4c101",
+   "measured": "2026-12-21"
   },
   "t1-review-diagnostic.html": {
    "ext": {
@@ -2474,12 +2474,12 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "75b6a8b4647e",
-   "measured": "2026-12-20"
+   "inputs": "0093c97801a1",
+   "measured": "2026-12-21"
   },
   "the-calibrated-mind.html": {
    "ext": {
-    "requests": 4,
+    "requests": 7,
     "external": 0
    },
    "idle": {
@@ -2494,12 +2494,12 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "52b1f6289233",
-   "measured": "2026-12-20"
+   "inputs": "777f0b3bb358",
+   "measured": "2026-12-21"
   },
   "the-delayed-test.html": {
    "ext": {
-    "requests": 6,
+    "requests": 9,
     "external": 0
    },
    "idle": {
@@ -2514,8 +2514,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "170ec837f28b",
-   "measured": "2026-12-20"
+   "inputs": "be2d38c1edc7",
+   "measured": "2026-12-21"
   },
   "the-trillion-dollar-vintage.html": {
    "ext": {
@@ -2534,12 +2534,12 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "d844b016c2cb",
-   "measured": "2026-12-20"
+   "inputs": "4de5c429687d",
+   "measured": "2026-12-21"
   },
   "tools.html": {
    "ext": {
-    "requests": 5,
+    "requests": 8,
     "external": 0
    },
    "idle": {
@@ -2547,7 +2547,7 @@
    },
    "errors": 0,
    "chrome": {
-    "a": 709,
+    "a": 740,
     "b": 664
    },
    "print": {
@@ -2587,8 +2587,8 @@
    "motion": {
     "animations": 0
    },
-   "inputs": "778bcf2ea544",
-   "measured": "2026-12-20"
+   "inputs": "d866d1467b87",
+   "measured": "2026-12-21"
   },
   "transformers-study-guide.html": {
    "ext": {
@@ -2607,12 +2607,12 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "c770023d62d5",
-   "measured": "2026-12-20"
+   "inputs": "ca03def6804d",
+   "measured": "2026-12-21"
   },
   "us-canada-legal-architecture.html": {
    "ext": {
-    "requests": 4,
+    "requests": 7,
     "external": 0
    },
    "idle": {
@@ -2627,8 +2627,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "693bee4d1329",
-   "measured": "2026-12-20"
+   "inputs": "1b0387b1362d",
+   "measured": "2026-12-21"
   },
   "whose-losses-count.html": {
    "ext": {
@@ -2647,8 +2647,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "c3a44302233a",
-   "measured": "2026-12-20"
+   "inputs": "39446f63ec6f",
+   "measured": "2026-12-21"
   },
   "would-you-pass.html": {
    "ext": {
@@ -2667,8 +2667,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "49f7f68026ea",
-   "measured": "2026-12-20"
+   "inputs": "df580b2cfcc0",
+   "measured": "2026-12-21"
   },
   "would-you-sign.html": {
    "ext": {
@@ -2687,8 +2687,8 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "08921022a481",
-   "measured": "2026-12-20"
+   "inputs": "398be46535d2",
+   "measured": "2026-12-21"
   },
   "zakaria-putin-audited.html": {
    "ext": {
@@ -2707,20 +2707,20 @@
     "scrollWidth": 320,
     "overflow": false
    },
-   "inputs": "410d748fceeb",
-   "measured": "2026-12-20"
+   "inputs": "18f7526f101f",
+   "measured": "2026-12-21"
   }
  },
  "offline": {
-  "before": 192,
-  "of": 192,
-  "after": 192,
+  "before": 211,
+  "of": 211,
+  "after": 211,
   "refreshed": true,
   "editor": {
    "stored": false,
    "fresh": true
   },
   "inputs": "f401bb5b3b76",
-  "measured": "2026-12-18"
+  "measured": "2026-12-21"
  }
 }
