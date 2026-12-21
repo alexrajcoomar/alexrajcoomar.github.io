@@ -933,11 +933,12 @@ def build(ctx):
     t = T.get("exceptioncase", {})
     checked("The disappearing exception is what its synthetic file produces. The products and price lines are generated again "
             "from the seed in content/exception-case.json, the test is run four ways in exact fractions, and the page and the "
-            "file it offers for download must both match; the module refuses a file in which rounding early hides nothing.",
+            "file it offers for download must both match; the module refuses a file in which rounding early hides nothing. "
+            "The version of the test on the home page is worked out again from the downloadable file.",
             ["65"],
             f"{t.get('products', 0)} synthetic products, {t.get('lines', 0)} price lines, {t.get('methods', 0)} methods; "
             f"{t.get('hidden', 0)} products hidden by rounding first; {t.get('wrong', 0)} pages or files that differ",
-            ["disappearing-exception.html", "controls.html"],
+            ["disappearing-exception.html", "index.html", "controls.html"],
             note="The file is synthetic, its seed was chosen to show every effect, and the page says both. The check holds "
                  "the computation, not that a real file would behave this way.")
 

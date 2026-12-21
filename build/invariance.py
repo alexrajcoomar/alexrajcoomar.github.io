@@ -46,7 +46,8 @@ LEDGER_PATH = os.path.join(ROOT, "content", "ledger.json")
 # own counts, which move on purpose; nothing inside them is a claim of the
 # piece. The head is chrome too: the build owns the title and the metadata.
 _OWNED = re.compile(
-    r"<!--__rb-->.*?<!--/__rb-->"
+    r'<header class="top">.*?</header>'
+    r"|<!--__rb-->.*?<!--/__rb-->"
     r"|<!--__rbp-->.*?<!--/__rbp-->"
     r"|<!--__hire-->.*?<!--/__hire-->"
     r"|<!--__meta-->.*?<!--/__meta-->"

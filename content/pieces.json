@@ -124,7 +124,7 @@
     "practice": [
      {"from": "projects", "title": "UW CISA Interactive Business Dashboard Competition"}
     ],
-    "line": "Compare portfolios using Capital IQ prices, test which assumptions drive a valuation, and trace spending patterns back to the source data.",
+    "line": "Test inventory cost against price, compare portfolios using Capital IQ prices, and see which assumptions drive a valuation.",
     "skills": [
      "Tableau and Excel dashboards",
      "Data analysis in R and Python",
@@ -132,13 +132,13 @@
      "Pre-registered empirical design"
     ],
     "pieces": [
+     "disappearing-exception",
      "afm321-baby-us-investing",
      "dollarama-desk",
      "global-spending-and-wealth",
      "price-of-divergence",
      "crucible-run-0",
      "morphogenesis",
-     "disappearing-exception",
      "brittle-network",
      "daily-learning-cockpit",
      "transformers-study-guide"

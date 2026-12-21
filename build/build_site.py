@@ -249,8 +249,7 @@ US_SPELLINGS = {
 # Five entries. The four shelves are one statement filtered four ways and are
 # reached from the statement's own subtotal rows and from Work, which is the
 # whole of it; Notes is the colophon, where every column is defined.
-NAV = [("index.html","Home"),("library.html","Work"),("atlas.html","Atlas"),
-       ("about.html","About"),("colophon.html","Notes")]
+NAV = [("library.html","Work"),("atlas.html","Atlas"),("about.html","About")]
 
 # Research, Coursework and Tools are one sequence and each said so on its
 # own -- "Section 01", "Section 02", "Section 03" -- without ever showing
@@ -322,12 +321,26 @@ def stamp_assets(generated):
             ASSET_V[name] = _digest(open(path, encoding="utf-8",
                                          errors="ignore").read())
 
+# Line icons, one weight, drawn on a 24 unit square. Each stands beside a word
+# or carries a label on its control, so none is announced.
+ICONS = {
+    "search": '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
+    "moon": '<path d="M20 14.2A8 8 0 0 1 9.8 4 8 8 0 1 0 20 14.2Z"/>',
+    "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+    "go": '<path d="M4 12h16M14 6l6 6-6 6"/>',
+    "down": '<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>',
+}
+
+
+def icon(name):
+    return f'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{ICONS[name]}</svg>'
+
+
 def hire_control(page=""):
-    term = f' <span>{esc(COOP_TERM)}</span>' if COOP_TERM else ""
     # On the resume itself the control names where the reader already is,
     # the way the main navigation marks its current page.
     cur = ' aria-current="page"' if page == "resume.html" else ""
-    return f'<a class="hire" href="resume.html"{cur}>Resume{term}</a>'
+    return f'<a class="hire" href="resume.html"{cur}>Resume</a>'
 
 
 def hire_email(named=False):
@@ -350,10 +363,30 @@ def hire_footer():
   </div>"""
 
 
+def top_bar(page=""):
+    """The bar at the head of every page. The pages this build writes and the
+    converted documents it only maintains print the same one."""
+    cur = ' aria-current="page"'
+    nav = "\n      ".join(f'<a href="{u}"{cur if u == page else ""}>{t}</a>' for u, t in NAV)
+    return f"""<header class="top">
+  <div class="bar">
+    <a class="brand" href="index.html">{marks_mod.svg("brand")}<span>{esc(SHORT)}</span></a>
+    <nav class="main" aria-label="Sections">
+      {nav}
+    </nav>
+    <div class="hbtns">
+      <button class="iconbtn searchbtn" type="button" id="searchbtn" aria-label="Search all work" title="Search (/)">{icon("search")}</button>
+      <div class="themesel" id="themesel" role="group" aria-label="Theme">
+        <button type="button" class="tsel" data-pick="dark" aria-pressed="false" aria-label="Dark theme" title="Dark theme">{icon("moon")}</button>
+        <button type="button" class="tsel" data-pick="light" aria-pressed="false" aria-label="Light theme" title="Light theme">{icon("sun")}</button>
+      </div>
+      {hire_control(page)}
+    </div>
+  </div>
+</header>"""
+
+
 def head(title, desc, page, extra="", cls=""):
-    CUR = ' aria-current="page"'
-    nav = "\n      ".join(
-        f'<a href="{u}"{CUR if u==page else ""}>{t}</a>' for u, t in NAV)
     # a page class on the root element, for the one page whose layout is its
     # own. The theme script appends " js" to className rather than setting it,
     # so a class written here is still there after first paint.
@@ -401,24 +434,7 @@ document.documentElement.className+=' js';}})();
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="bar">
-    <a class="brand" href="index.html">{marks_mod.svg("brand")}{esc(SHORT)} <span class="sub">portfolio</span></a>
-    <nav class="main" aria-label="Sections">
-      {nav}
-    </nav>
-    <div class="hbtns">
-      {hire_control(page)}
-      <button class="iconbtn searchbtn" type="button" id="searchbtn" aria-label="Search all work">
-        <span aria-hidden="true">&#9906;</span><span class="lbl">Search</span> <kbd>/</kbd>
-      </button>
-      <div class="themesel" id="themesel" role="group" aria-label="Theme">
-        <button type="button" class="tsel" data-pick="dark" aria-pressed="false"><i aria-hidden="true"></i>Obsidian</button>
-        <button type="button" class="tsel" data-pick="light" aria-pressed="false"><i aria-hidden="true"></i>Archival light</button>
-      </div>
-    </div>
-  </div>
-</header>
+{top_bar(page)}
 <main id="main">
 {role_context(page)}"""
 
@@ -2482,80 +2498,36 @@ def exceptions():
 CAPTIONS = []
 
 # ------------------------------------------------------------ pages ----
-def eyebrow_chip():
-    """The standing and the owner's own eyebrow line, as one chip."""
-    st = f'<b>{esc(STANDING)}</b> ' if STANDING else ""
-    return f'<p class="eyeb">{st}{esc(S["eyebrow"])}</p>'
+def hero_intro():
+    """Who this is and when, in reading order: the term, the headline, one
+    sentence naming the author, the links, then the paid work. Every optional
+    part renders nothing when its value is empty, so no placeholder can look
+    production-ready."""
+    uni = esc((S.get("affiliation") or [""])[0])
+    term = (f'<p class="term"><b>Available for co-op</b> <span>{esc(COOP_TERM)}</span></p>\n    ' if COOP_TERM else "")
+    grad = f' Graduating {esc(GRAD_YEAR)}.' if GRAD_YEAR else ""
+    links = [x for x in profile_links("") if 'href="resume.html"' not in x] + [
+        f'<a class="id-pdf" href="{RESUME_PDF}" download>{icon("down")}Resume PDF</a>',
+        f'<a class="id-mail" href="mailto:{esc(EMAIL)}">{esc(EMAIL)}</a>',
+    ]
+    return (f'{term}<h1 class="display">{S["headline"]}</h1>\n'
+            f'    <p class="who">I&#8217;m <b>{esc(SHORT)}</b>, an Accounting and Financial Management (Analytics) '
+            f'student' + (f' at the {uni}' if uni else "") + f'.{grad}</p>\n'
+            f'    <p class="links">{"".join(links)}</p>\n'
+            f'    {hero_practice()}')
+
 
 def hero_practice():
-    """The paid work, in the introduction: the exact employment line with its
-    count set strong, then what the work was, in the resume's own sentence."""
-    what = next(((e.get("proof") or {}).get("line") for e in (RESUME_D.get("experience") or [])
-                 if "Taxwide" in (e.get("employer") or "")), "") or ""
-    more = f'<p class="taxwide-what">{esc(what)}</p>' if what else ""
-    return ('<div class="taxwide-strip"><p>Tax Associate (Co-op) at Taxwide Inc.: '
-            f'worked on <b>200+ client files</b>.</p>{more}</div>')
-
-
-def hero_identity():
-    """Who this is, in four lines: the same fields identity_block() prints,
-    laid out for the stage. Every optional line renders nothing when its
-    value is empty, so no placeholder can look production-ready."""
-    aff = S.get("affiliation") or []
-    uni = esc(aff[0]) if aff else ""
-    school = esc(aff[1]) if len(aff) > 1 else ""
-    where = ", ".join(x for x in (school, uni) if x)
-    facts = []
-    if COOP_TERM:
-        facts.append(f'<p class="term">Available for co-op: {esc(COOP_TERM)}</p>')
-    if GRAD_YEAR:
-        facts.append(f'<p class="term">Graduating {esc(GRAD_YEAR)}</p>')
-    links = profile_links("") + [
-        f'<a class="id-pdf" href="{RESUME_PDF}" download>Resume PDF</a>',
-        # On a phone the three actions share one row, so the address gives
-        # way to the word; it stays printed on the Resume and in the footer.
-        f'<a class="id-mail" href="mailto:{esc(EMAIL)}"><span class="id-mail-addr">{esc(EMAIL)}</span>'
-        f'<span class="id-mail-short">Email</span></a>',
-    ]
-    return (f'<div class="ident">\n'
-            f'      <h1 class="name">{esc(SHORT)}</h1>\n'
-            f'      <p class="standing"><span class="ph">Accounting and Financial Management (Analytics)'
-            + (f', {uni}' if uni else '') + '</span><span class="dt">Accounting and Financial Management, Analytics stream'
-            + (f'<br>{where}' if where else "") + '</span></p>\n      '
-            + "\n      ".join(facts) + ("\n      " if facts else "")
-            + f'<p class="links">{"".join(links)}</p>\n    </div>')
-
-# Three doorways, for the three reasons a stranger opens this site. Each one
-# points at a surface that already exists and says what is behind it in the
-# fewest words that are still true. Kept to one row: a reader who wants the
-# site as it was scrolls past a single line.
-DOORS = [
-    ("selected.html", "Hiring me"),
-    ("library.html",  "Reading the research"),
-    ("colophon.html", "How this is built"),
-]
-# The first door is the one a hiring reader came for, so it is drawn as the
-# primary control of the row: ink fill, paper text, and a second line in the
-# meta register saying what is behind it. The other two keep the row's style.
-DOOR_PRIMARY = {"selected.html": "Resume, experience, the pieces to open first"}
-
-
-def start_here():
-    """One line under the corpus figures. The labels carry the whole of it:
-    a description under each one wrapped the row onto three broken lines at
-    every width the hero column actually takes, and each destination opens
-    with a lede that says the same thing better."""
-    def door(u, t):
-        meta = DOOR_PRIMARY.get(u, "")
-        if not meta:
-            return '<a href="%s">%s <span aria-hidden="true">&#8594;</span></a>' % (esc(u), esc(t))
-        return ('<a class="primary" href="%s"><span class="door-t">%s</span> '
-                '<span class="door-meta">%s</span> <span aria-hidden="true">&#8594;</span></a>'
-                % (esc(u), esc(t), esc(meta)))
-    items = "\n        ".join(door(u, t) for u, t in DOORS)
-    return ('<nav class="startrow" aria-label="Start here">\n'
-            '      <p class="startlab">Start here</p>\n'
-            '      <p class="startlinks">\n        %s\n      </p>\n    </nav>' % items)
+    """The paid work: the exact employment line, its count drawn large beside
+    it, and what the work was in the resume's own sentence. The large figure
+    repeats the line, so it is hidden from a reader who hears the line."""
+    e = next((e for e in (RESUME_D.get("experience") or []) if "Taxwide" in (e.get("employer") or "")), {})
+    pr = e.get("proof") or {}
+    fig, what, when = pr.get("value") or "", pr.get("line") or "", pr.get("when") or ""
+    big = f'<p class="paid-n" aria-hidden="true">{esc(fig)}</p>' if fig else ""
+    return (f'<aside class="paid" data-practice="all.practice[0]" aria-label="Paid experience">{big}'
+            '<div><p class="paid-role">Tax Associate (Co-op) at Taxwide Inc.: worked on 200+ client files.</p>'
+            f'<p class="paid-what">{esc(when) + ". " if when else ""}{esc(what)}</p></div></aside>')
 
 
 def now_line():
@@ -2577,15 +2549,6 @@ def now_line():
         bits.append("<div><b>Building</b><span>%s</span></div>" % esc(nw))
     return '<div class="facts measure wide pane nowpane">%s</div>' % "".join(bits)
 
-
-def corpus_line():
-    """The corpus in four figures, each the same variable the statement's
-    total row prints, so the two cannot drift. A definition list, because
-    each cell is a label and its value."""
-    cells = (("Pieces", md(len(P), "pieces")), ("Words", md(TOTAL_WORDS, "words")),
-             ("Figures", md(TOTAL_FIGS, "figures")), ("Tables", md(TOTAL_TBLS, "tables")))
-    return ('<dl class="corpusline">' + "".join(
-        f'<div><dt>{a}</dt><dd class="tnum">{b}</dd></div>' for a, b in cells) + '</dl>')
 
 def sect_head(num, title, note="", count="", hid=None):
     """A section head in the home grammar: the index of the section in the
@@ -3027,7 +2990,7 @@ def _lens_finding_facts():
     fig_a = _minus(round(m_c, 2))
     audit = {
         "fig": fig_a, "lead_fig": fig_a,
-        "unit": "Sino-Forest FY2010 M-score", "lead_note": "Sino-Forest FY2010 M-score",
+        "unit": "Sino-Forest FY2010 M-score", "lead_note": "Score Sino-Forest for misstatement",
         "slug": "flagged-in-hindsight", "href": "flagged-in-hindsight.html",
         "fx": _fx_ruler(reads, (cut_lo, cut_hi), m_c), "fx_pre": True,
         "line": "Dots: %d readings of the model; dashed: the cutoffs." % len(reads),
@@ -3071,7 +3034,7 @@ def _lens_finding_facts():
     var = [("12100", sc["l12100_key"] - sc["l12100_env"]), ("13000", sc["l13000_key"] - sc["l13000_env"])]
     tax = {
         "fig": _money(sc["total"]), "lead_fig": _money(sc["total"]),
-        "unit": "fictional T1 reconciliation", "lead_note": "Fictional T1 slip reconciliation",
+        "unit": "fictional T1 reconciliation", "lead_note": "Reconcile a fictional T1 return",
         "slug": "would-you-sign", "href": "would-you-sign.html#mark",
         "fx": _fx_tax(var, sc["total"]), "fx_pre": False,
         "line": "Four fictional slips against one keyed return.",
@@ -3108,7 +3071,7 @@ def _lens_finding_facts():
     fpa = {
         "fig": _money(db["gap"]), "lead_fig": _money(db["gap"]),
         "unit": "Dollarama bridge gap (%s to %s)" % (_money(db["from_val"]), _money(db["to_val"])),
-        "lead_note": "Dollarama bridge (%s to %s)" % (_money(db["from_val"]), _money(db["to_val"])),
+        "lead_note": "Explain a Dollarama valuation gap",
         "slug": "dollarama-desk", "href": "dollarama-desk.html#which-assumption-moves-the-value",
         "fx": _fx_fpa(db), "fx_pre": False,
         "line": "Two readings of the model, two levers between them.",
@@ -3147,7 +3110,7 @@ def _lens_finding_facts():
     data = {
         "fig": _money(ft), "lead_fig": _money(ft),
         "unit": "exception total, %d synthetic price lines" % dx["lines"],
-        "lead_note": "Exceptions to report, %d price lines" % dx["lines"],
+        "lead_note": "Test inventory cost against price",
         "slug": "disappearing-exception", "href": "disappearing-exception.html",
         "fx": _fx_data(c, w, r, dx["first"]), "fx_pre": False,
         "line": "One inventory test on %d synthetic products." % dx["products"],
@@ -3187,7 +3150,7 @@ def _lens_finding_facts():
     consulting = {
         "fig": p_s, "lead_fig": p_s,
         "unit": "probability, evidence cutoff %s" % cb["cutoff_s"],
-        "lead_note": "Cutoff %s" % cb["cutoff_s"],
+        "lead_note": "Judge a claim on dated evidence",
         "slug": "crucible-cockpit", "href": "crucible-cockpit.html",
         "fx": _fx_scale(cb["p"], cb["verdict"]), "fx_pre": False,
         "line": "A backtest of the engine, its evidence locked at the cutoff.",
@@ -3271,7 +3234,7 @@ def _am_box(f):
         '</div></div>')
 
 
-def lens_finding(role_id):
+def lens_finding(role_id, fold=False):
     """One recorded finding beside a role's professional proof, with a
     commit-before-reveal accounting judgment and provenance a reader can open.
     Before a pick the finding shows its figure and unit, and only what does
@@ -3280,16 +3243,19 @@ def lens_finding(role_id):
     if not f:
         return ""
     steps = "".join("<li>%s</li>" % esc(s) for s in f["prov"])
-    kicker = "Recorded finding &middot; Audit specimen" if role_id == "all" else "Recorded finding"
+    # Folded, the figure and its line stand alone and the question waits under
+    # one summary; the Atlas shows the same finding open.
+    a, b = ('<details class="lens-find-try"><summary>Try the question behind it</summary>', '</details>') if fold else ("", "")
     return (
         f'<aside class="lens-find" data-find="{esc(role_id)}" data-slug="{esc(f["slug"])}">'
-        f'<p class="lens-find-k"><span>{kicker}</span><span class="lens-find-pa" data-pa-for="{esc(role_id)}"></span></p>'
+        f'<p class="lens-find-k"><span>Recorded finding</span><span class="lens-find-pa" data-pa-for="{esc(role_id)}"></span></p>'
         f'<p class="lens-find-fig"><b>{esc(f["fig"])}</b><span>{esc(f["unit"])}</span></p>'
         + (f["fx"] if f["fx_pre"] else "") +
         f'<p class="lens-find-line">{esc(f["line"])} <a href="{esc(f["href"])}">{esc(f["piece"])}</a></p>'
+        f'{a}'
         f'{_am_box(f)}'
         f'<details class="lens-find-prov"><summary>Trace the claim</summary>'
-        f'<ol>{steps}</ol></details></aside>'
+        f'<ol>{steps}</ol></details>{b}</aside>'
     )
 
 
@@ -3312,63 +3278,177 @@ def evidence_href(role, p):
 
 
 def lens_block(proofs):
-    """The chooser and the panels for Everything and each hiring role, formatted
-    as a ruled five-row working-paper lead sheet (A-E) with corpus-computed
-    figures so every row is both a role control and a verified claim."""
+    """The five roles, each a task with the figure it ends on. Choosing one
+    turns the list into tabs over that role's recorded finding and its three
+    pieces to open first. Radio buttons and CSS do the whole of it, so it
+    works with no script; the script adds the address and the sphere."""
     if not LENSES:
         return ""
     facts = lens_finding_facts()
-    lead_meta = {rid: (code, facts[rid]["lead_fig"], facts[rid]["lead_note"])
-                 for rid, code in (("audit", "A"), ("tax", "B"), ("fpa", "C"), ("data", "D"), ("consulting", "E"))}
-    # each panel follows its own button, so CSS can show the chosen one with
-    # no script (:has); flex order lays the lead sheet out above the active panel
-    opts = [("all", "Everything")] + [(r["id"], r["label"]) for r in LENSES]
-    panels = ['<div class="lens-panel" data-lens="all">'
-              + lens_finding("all")
-              + '<p class="lens-line">Every piece, lit. '
-              'Choose a role and the sphere lights the work that matters for it, with the three pieces to open first.</p>'
-              + re.sub(r' data-practice="[^"]*"', "", proofs.get("all", ""))
-              + '</div>']
+    picks, panels = [], []
+    base = LENS_ALL.get("practice") or []
     for r in LENSES:
+        rid = esc(r["id"])
+        f = facts.get(r["id"]) or {}
+        # the radio lies over its own row, so the focus ring is drawn on the row
+        picks.append(f'<label class="pick" for="lens-{rid}"><input type="radio" name="lens" id="lens-{rid}" value="{rid}">'
+                     f'<span class="ls-role">{esc(r["label"])}</span>'
+                     f'<span class="ls-note">{esc(f.get("lead_note", ""))}</span>'
+                     f'<span class="ls-fig">{esc(f.get("lead_fig", ""))}</span>{icon("go")}</label>')
         ps = lens_pieces(r)
-        skills = "".join(f"<li>{esc(k)}</li>" for k in r.get("skills", []))
         flags = "".join(
-            f'<li><a href="{esc(evidence_href(r, p))}">{esc(p["t"])}</a><span>{esc(p["s"])}</span></li>'
+            f'<li><a href="{esc(evidence_href(r, p))}"><b>{esc(p["t"])}</b><span>{esc(p["s"])}</span></a></li>'
             for p in ps[:LENS_FLAGSHIPS])
-        more = len(ps) - min(len(ps), LENS_FLAGSHIPS)
-        tail = (f'<p class="lens-more">{more} more lit on the sphere.</p>' if more > 0 else "")
+        kicker = (r.get("kicker") or "").strip()
+        # the paid work stands above every role, so a role prints its own
+        # proof only where it has a different one
+        proof = "" if (r.get("practice") or []) == base else proofs.get(r["id"], "")
         panels.append(
-            f'<div class="lens-panel" data-lens="{esc(r["id"])}">'
-            f'{lens_finding(r["id"])}'
-            f'<p class="lens-line">{esc(r.get("line", ""))}</p>'
-            f'{proofs.get(r["id"], "")}'
-            f'<div class="lens-cols"><div><p class="lens-h">Skills</p><ul class="lens-skills">{skills}</ul></div>'
-            f'<div><p class="lens-h">Open first</p><ol class="lens-flag">{flags}</ol>{tail}</div></div></div>')
-    parts = []
-    for (rid, label), panel in zip(opts, panels):
-        checked = " checked" if rid == "all" else ""
-        # the radio lies over its own button/row, so the focus ring is drawn on
-        # the element that has focus, not on a label beside a hidden one
-        if rid == "all":
-            inner = (f'<span class="ls-head-k">Lead sheet · 5 roles &amp; verified figures</span>'
-                     f'<span class="ls-all-pill">{esc(label)} <span class="ls-all-n">({len(P)})</span></span>')
-            opt_cls = "lens-opt lens-opt-all"
-        else:
-            code, fig, note = lead_meta.get(rid, ("", "", ""))
-            inner = (f'<span class="ls-code">{esc(code)}</span>'
-                     f'<span class="ls-role">{esc(label)}</span>'
-                     f'<span class="ls-fig">{esc(fig)}</span>'
-                     f'<span class="ls-note">{esc(note)}</span>')
-            opt_cls = "lens-opt lens-opt-row"
-        parts.append(f'<span class="{opt_cls}"><input type="radio" name="lens" id="lens-{esc(rid)}" value="{esc(rid)}"{checked}>'
-                     f'<label for="lens-{esc(rid)}">{inner}</label></span>{panel}')
+            f'<div class="lens-panel" data-lens="{rid}">'
+            + (f'<p class="lens-kicker" id="kicker-{rid}">{esc(kicker)}</p>' if kicker else "")
+            + lens_finding(r["id"], fold=True)
+            + f'<ol class="lens-flag" aria-label="Open first for {esc(r["label"])}">{flags}</ol>'
+            + proof + '</div>')
     data = json.dumps({r["id"]: [p["url"] for p in lens_pieces(r)] for r in LENSES},
                       separators=(",", ":"), ensure_ascii=False)
     return (f'<fieldset class="lens" id="lens">\n'
-            f'      <legend class="lens-lab">I&#8217;m hiring for</legend>\n'
-            f'      <div class="lens-opts">{"".join(parts)}</div>\n'
+            f'      <legend class="vh">Work by role</legend>\n'
+            f'      <div class="lens-head"><span class="lab" aria-hidden="true">Work by role</span>'
+            f'<label class="lens-back" for="lens-all"><input type="radio" name="lens" id="lens-all" value="all" checked>All roles</label></div>\n'
+            f'      <div class="picks">{"".join(picks)}</div>\n'
+            f'      {"".join(panels)}\n'
             f'      <script type="application/json" id="lens-roles">{data}</script>\n'
             f'    </fieldset>')
+
+
+def inventory_facts():
+    """The inventory test under its two weightings, with every average rounded
+    only when printed: what the home page's demonstration shows, computed by
+    build/exception_case.py's own generator and test. Each product is
+    [id, stock, [[cost, price] plain, [cost, price] by units], [cents plain,
+    cents by units]]; averages are dollars and the last pair is what the test
+    lists, already rounded to the cent."""
+    import exception_case as xc
+    prods = xc.generate(xc.load())
+    runs = {h: xc.run(prods, h, 0) for h in xc.WEIGH}
+    rows = []
+    for q in prods:
+        av = [[round(float(xc._avg(q[k], h)) / 100, 4) for k in ("cost", "sell")] for h in xc.WEIGH]
+        ct = [int(xc._cent(runs[h][q["id"]]["cents"])) if q["id"] in runs[h] else 0 for h in xc.WEIGH]
+        rows.append([q["id"], q["stock"], av, ct])
+    tot = {h: xc.dollars(sum((x["cents"] for x in runs[h].values()), xc.Fraction(0))) for h in xc.WEIGH}
+    only = [k for k in runs["units"] if k not in runs["plain"]]
+    star = max(only, key=lambda k: (runs["units"][k]["cents"], k)) if only else prods[0]["id"]
+    sq = next(q for q in prods if q["id"] == star)
+    return {"rows": rows, "total": tot, "n": {h: len(runs[h]) for h in xc.WEIGH},
+            "lines": sum(len(q["cost"]) + len(q["sell"]) for q in prods), "star": star,
+            "star_cents": xc.dollars(runs["units"][star]["cents"]) if star in runs["units"] else xc.dollars(0),
+            "star_big": max(u for u, _ in sq["cost"]), "star_units": sum(u for u, _ in sq["cost"])}
+
+
+def inventory_numbers():
+    """Every numeral the demonstration prints, for the figure check."""
+    f = inventory_facts()
+    out = [f["lines"], f["star_big"], f["star_units"], len(f["rows"])] + list(f["n"].values())
+    out += [float(x.strip("$").replace(",", "")) for x in list(f["total"].values()) + [f["star_cents"]]]
+    for _id, stock, av, ct in f["rows"]:
+        out += [int(_id[1:]), stock] + [v for pair in av for v in pair] + [c / 100 for c in ct]
+    return out
+
+
+def inventory_readout(row, how):
+    """One product's line under the grid, the sentence site.js also writes."""
+    pid, stock, av, ct = row
+    c, s = av[how]
+    state = f"${ct[how] / 100:,.2f} to investigate" if ct[how] else "No exception"
+    return (f'<b>{pid}, {stock} in stock</b><strong>{state}</strong>'
+            f'<span>Average cost ${c:.4f}, average price ${s:.4f}</span>')
+
+
+def inventory_section(num):
+    """The audit test a reader can run: forty synthetic products, one switch.
+    Drawn by the build in its unit-weighted state, so it reads without a
+    script; the switch and the grid come alive with one."""
+    f = inventory_facts()
+    grid = "".join(
+        f'<button type="button" data-i="{i}" class="iv-p{" on" if r[3][1] else ""}" '
+        f'aria-pressed="{"true" if r[0] == f["star"] else "false"}" tabindex="{0 if r[0] == f["star"] else -1}" '
+        f'aria-label="{r[0]}, {"flagged" if r[3][1] else "no exception"}">{r[0]}</button>'
+        for i, r in enumerate(f["rows"]))
+    star = next(r for r in f["rows"] if r[0] == f["star"])
+    data = json.dumps(f["rows"], separators=(",", ":"))
+    return f"""<section class="band ground" id="inventory" aria-labelledby="inv-h">
+  <div class="shell invent">
+  <div class="iv-text">
+    <p class="lab"><span class="num tnum">{num:02d}</span> Run the test yourself. The data is synthetic.</p>
+    <h2 id="inv-h">Which products cost more than they sell for?</h2>
+    <p>On the same {f["lines"]} price lines, the amount to investigate rises from <b>{f["total"]["plain"]}</b> to
+    <b>{f["total"]["units"]}</b> when each price is weighted by its units.</p>
+    <p>Product {f["star"]} shows why. One purchase covered {f["star_big"]} of the {f["star_units"]} units bought. Count every
+    line equally and its {f["star_cents"]} exception disappears.</p>
+    <p class="links"><a href="{exception_page()}">Read the working paper {icon("go")}</a><a href="disappearing-exception.csv" download>{icon("down")}The {f["lines"]} lines, CSV</a></p>
+  </div>
+  <div class="iv" id="iv">
+    <div class="iv-modes jsonly" role="group" aria-label="How prices are averaged"><button type="button" data-how="0" aria-pressed="false">Every line equally</button><button type="button" data-how="1" aria-pressed="true">Weighted by units</button></div>
+    <p class="iv-total" aria-live="polite"><strong>{f["total"]["units"]}</strong> <span>{f["n"]["units"]} of {len(f["rows"])} products flagged</span></p>
+    <div class="iv-grid" role="group" aria-label="Products. Choose one to see its averages.">{grid}</div>
+    <p class="iv-read" aria-live="polite">{inventory_readout(star, 1)}</p>
+    <script type="application/json" id="iv-data">{data}</script>
+  </div>
+  </div>
+</section>"""
+
+
+def _inventory_demo():
+    """What the home page's inventory test gets wrong, worked out again from
+    the price lines the reader can download."""
+    import csv
+    from fractions import Fraction as Fr
+    out, prods = [], {}
+    with open(os.path.join(OUT, "disappearing-exception.csv"), encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            q = prods.setdefault(r["product"], {"stock": int(r["stock_units"]), "cost": [], "sell": []})
+            q["cost" if r["line_type"] == "cost" else "sell"].append((int(r["units"]), Fr(r["price_dollars"])))
+    raw = open(os.path.join(OUT, "index.html"), encoding="utf-8").read()
+    m = re.search(r'<script type="application/json" id="iv-data">(.*?)</script>', raw, re.S)
+    if not m:
+        return ["the inventory test carries no data"]
+    rows = json.loads(m.group(1))
+    if [(r[0], r[1]) for r in rows] != [(k, q["stock"]) for k, q in sorted(prods.items())]:
+        return ["the inventory test's products are not the file's"]
+    totals = []
+    for how in (0, 1):
+        total, listed = Fr(0), []
+        for r in rows:
+            av = []
+            for k in ("cost", "sell"):
+                w = [(u if how else 1, p) for u, p in prods[r[0]][k]]
+                av.append(sum(u * p for u, p in w) / sum(u for u, _ in w))
+            gap = max(Fr(0), av[0] - av[1]) * r[1]
+            total += gap
+            if gap:
+                listed.append(r[0])
+            if any(abs(float(a) - b) > 5.1e-5 for a, b in zip(av, r[2][how])) or abs(float(gap) * 100 - r[3][how]) > .51 \
+                    or (r[2][how][0] > r[2][how][1]) != bool(gap):
+                out.append("the inventory test prints %s wrongly for %s" % (r[2][how], r[0]))
+        shown = "${:,.2f}".format(math.floor(total * 100 + Fr(1, 2)) / 100)
+        totals.append(shown)
+        if abs(sum(r[3][how] for r in rows) - float(total) * 100) > .5:
+            out.append("the inventory test's amounts do not add to %s" % shown)
+        if how:
+            on = re.findall(r'class="iv-p on"[^>]*>(P\d+)<', raw)
+            if on != listed:
+                out.append("the inventory test marks %d products; the file lists %d" % (len(on), len(listed)))
+            if "<strong>%s</strong> <span>%d of %d products flagged</span>" % (shown, len(listed), len(rows)) not in raw:
+                out.append("the inventory test's total is not %s over %d products" % (shown, len(listed)))
+    if "rises from <b>%s</b> to\n    <b>%s</b>" % tuple(totals) not in raw:
+        out.append("the sentence beside the inventory test does not state %s and %s" % tuple(totals))
+    return out
+
+
+def exception_page():
+    import exception_case as xc
+    return xc.PAGE
 
 
 def plate_field_numbers():
@@ -3389,7 +3469,7 @@ def plate_field_note():
     return (f"The contours are lines of equal mark density. Each mark adds a kernel of two bells in angle, "
             f"about {s1:.1f}&deg; and {s2:.1f}&deg; wide (the narrow one weighted {atlas_mod.FIELD_W2:g}), "
             f"cut off at {cut:.1f}&deg;; the field drawn is {atlas_mod.FIELD_GAIN:g} times the square root of the sum, "
-            f"and every fourth level carries its value. The field counts headings, not words. The bezel is a divided "
+            f"and every fourth level carries its value. The field counts headings, not words, so it shows mark density and not length. The bezel is a divided "
             f"circle in degrees, clockwise from the top of the plate: the position angle of the document in hand is "
             f"read where its leader meets the circle, and the vernier riding that index gives the tenth.")
 
@@ -3551,67 +3631,37 @@ def page_index():
     lifts_count = (f'{len(LIFTS)} lifted on the <a class="inlink" href="research.html">research shelf</a>')
 
     proofs = lens_proofs()
-    # Everything has a slot immediately after the contact links. The other
-    # panels carry their evidence just before Skills.
-    everything = (f'<div class="lens-everything" data-lens="all">{proofs["all"]}</div>'
-                  if proofs.get("all") else "")
-    kickers = ""
-    rules = ""
-    for role in LENSES:
-        kicker = (role.get("kicker") or "").strip()
-        if kicker:
-            rid = esc(role["id"])
-            kickers += f'<p class="lens-kicker" id="kicker-{rid}">{esc(kicker)}</p>'
-            rules += f'.stage:has(#lens-{rid}:checked) #kicker-{rid}{{display:block}}'
+    rules = "".join(f'#lens:has(#lens-{esc(r["id"])}:checked) #kicker-{esc(r["id"])}{{display:block}}'
+                    for r in LENSES if (r.get("kicker") or "").strip())
     kicker_css = f"<style>{rules}</style>" if rules else ""
-    body = f"""<div class="shell descent dir-monograph">
-  <section class="stage" aria-label="Who this is">
-    {eyebrow_chip()}
-    <div class="mono-colophon">
-      {hero_identity()}
-      {hero_practice()}
-    </div>
-    <p class="display">{S["headline"]}</p>
-    {kickers}
+    body = f"""<div class="shell home">
+  <section class="intro" aria-label="Who this is">
+    {hero_intro()}
     {lens_block(proofs)}
-    {everything}
-    <p class="method">Every figure below is counted from the published files by the build, never typed. The notes define each column and state every exception.</p>
-    {corpus_line()}
-    {start_here()}
   </section>
   <div class="descent-globe" id="sphere-stage-wrap">
     <div class="stage-globe">
       <div class="mono-plate">
-        <div class="mono-plate-meta">
-          <span class="mp-k">PLATE I &middot; CELESTIAL ARCHIVE</span>
-          <span class="mp-m">{len(P)} DOCUMENTS &middot; {TOTAL_WORDS:,} WORDS</span>
-        </div>
         <div class="sphere-exp-head jsonly" id="sphere-exp-head" hidden>
-          <span class="sphere-exp-title">Celestial Index</span>
+          <span class="sphere-exp-title">The atlas of the work</span>
           <button type="button" class="sphere-close-btn" id="sphere-close-btn" aria-label="Close expanded sphere">Done</button>
         </div>
         <div class="tease-globe hero-globe" id="atlasmini" data-pts="{ATLAS_PTS}" data-zones="{ATLAS_ZONES}" data-fill="0.375" data-horizon="0" aria-hidden="true"></div>
-        <p class="sphere-exp-hint jsonly" id="sphere-exp-hint" hidden>Drag to rotate the sphere &middot; Tap any mark to inspect its links</p>
-        <div class="horizon-bar" id="horizon-bar">
-          <span class="horizon-count" id="horizon-count">Celestial sphere &middot; mark density</span>
-          <span class="horizon-acts">
-            <button type="button" class="sphere-expand-btn jsonly" id="sphere-expand-btn" aria-expanded="false" aria-controls="sphere-stage-wrap">Inspect</button>
-            <a class="horizon-go" id="horizon-atlas-link" href="atlas.html">Atlas <span aria-hidden="true">&#8594;</span></a>
-          </span>
-        </div>
+        <p class="sphere-exp-hint jsonly" id="sphere-exp-hint" hidden>Drag to turn it. Tap a mark to see what it links to.</p>
         <script type="application/json" id="atlasmini-docs">{atlas_home_links()}</script>
         <script type="application/json" id="atlasmini-field">{ATLAS_FIELD}</script>
         {lens_beacons()}
         <div class="globe-card" id="atlasmini-card" hidden><a class="gc-t" href="atlas.html"></a><span class="gc-d"></span></div>
       </div>
-      <p class="globe-cap"><a class="inlink" href="atlas.html">{ATLAS_N} sections, every one a link <span aria-hidden="true">&#8594;</span></a>
-        <span class="globe-sep" aria-hidden="true"> · </span><a class="inlink" href="atlas.html?sample=1">Sample 20 by words <span aria-hidden="true">&#8594;</span></a>
-        <span class="globe-hint">Point at a mark: chords join its document to the documents its prose links, or that link it. <span class="gc-l">{N_EDGES}</span> such links are recorded. Contours show mark density, not word count.</span>
-        <span class="globe-hint-touch">Tap a mark: chords join its document to the documents its prose links, or that link it, and its name opens it. <span class="gc-l">{N_EDGES}</span> such links are recorded. Contours show mark density, not word count.</span></p>
+      <div class="globe-cap">
+        <p class="globe-t"><b>Atlas of the work</b> <span>{ATLAS_N} sections, every one a link</span></p>
+        <p class="globe-go"><button type="button" class="sphere-expand-btn jsonly" id="sphere-expand-btn" aria-expanded="false" aria-controls="sphere-stage-wrap">Enlarge</button><a id="horizon-atlas-link" href="atlas.html">Open the Atlas {icon("go")}</a></p>
+      </div>
       <p class="facing" aria-live="off"></p>
       {lens_captions()}
       <details class="plate-spec">
-        <summary>Plate specification &amp; geometric rule</summary>
+        <summary>How this globe is drawn</summary>
+        <p class="globe-key">Point at a mark, or tap it, and chords join its document to the documents its prose links, or that link it. <span class="gc-l">{N_EDGES}</span> such links are recorded. <a class="inlink" href="atlas.html?sample=1">Sample 20 by words</a>.</p>
         <p class="globe-key">{plate_field_note()}</p>
         <p class="globe-key">Where a mark sits is a rule the build checks: each origin's zone of latitude has the area of its share of the sections, each document is a disc of two thirds of its share's area, settled clear of every other inside its zone, and its sections lie on a spiral inside the disc, the first at the centre and the last at the rim. Choose a role and the sphere turns to that role's territory, lights its marks, and draws the chords among the documents that role names. As a featured row reaches the reading line the sphere turns to face that document.</p>
       </details>
@@ -3620,7 +3670,7 @@ def page_index():
     </div>
   </div>
   <section class="band statement" id="statement" aria-labelledby="stmt-h">
-    {sect_head(1, "Statement of work", f'<span class="stmt-default">{len(feats)} featured pieces, then every origin, then the whole.</span><span class="stmt-role" hidden>Your role’s pieces, then the remaining featured pieces, then every origin and the whole.</span> As a row reaches the reading line the sphere turns to face that document.', f'<a class="inlink" href="#notes">Notes 1 to 6 &#8595;</a>', "stmt-h")}
+    {sect_head(1, "Statement of work", f'<span class="stmt-default">{len(feats)} featured pieces, then every origin, then the whole.</span><span class="stmt-role" hidden>Your role’s pieces, then the remaining featured pieces, then every origin and the whole.</span> As a row reaches the reading line the globe turns to face that document. Every figure is counted by the build, never typed; <a class="inlink" href="controls.html">the controls</a> list what is tested.', f'<a class="inlink" href="#notes">Notes 1 to 6 &#8595;</a>', "stmt-h")}
     <div class="pane">
       <table class="st">
         {stmt_head_cells()}
@@ -3634,9 +3684,11 @@ def page_index():
   </section>
 </div>
 
-<section class="band ground" id="figures" aria-labelledby="fig-h">
+{inventory_section(2)}
+
+<section class="band" id="figures" aria-labelledby="fig-h">
   <div class="shell">
-  {sect_head(2, "Two figures, lifted from their pieces", "", lifts_count, "fig-h")}
+  {sect_head(3, "Two figures, lifted from their pieces", "", lifts_count, "fig-h")}
   <div class="figband">
 {figs_html}
   </div>
@@ -3644,7 +3696,7 @@ def page_index():
 </section>
 
 <section class="band shell" id="corpus" aria-labelledby="corpus-h">
-  {sect_head(3, 'The statement, drawn to scale <a class="nref" href="#n6">6</a>', "Every document on this site, measured from the files themselves rather than estimated.", f"{TOTAL_WORDS:,} words", "corpus-h")}
+  {sect_head(4, 'The statement, drawn to scale <a class="nref" href="#n6">6</a>', "Every document on this site, measured from the files themselves rather than estimated.", f"{TOTAL_WORDS:,} words", "corpus-h")}
   <div class="corpus">
     <a class="skip" href="#corpus-table">Skip the drawing to the table of its numbers</a>
     <div class="plot">
@@ -3684,7 +3736,7 @@ def page_index():
 
 <section class="band ground" id="tools" aria-labelledby="tools-h">
   <div class="shell">
-  {sect_head(4, "Interactive tools", f"Things you use rather than read. Each opens and runs in the browser; {N_PWA} install to a phone home screen.", f"{N_TOOLS} tools", "tools-h")}
+  {sect_head(5, "Interactive tools", f"Things you use rather than read. Each opens and runs in the browser; {N_PWA} install to a phone home screen.", f"{N_TOOLS} tools", "tools-h")}
   <ol class="toolledger">
 {tiles}
   </ol>
@@ -3692,7 +3744,7 @@ def page_index():
 </section>
 
 <section class="notes shell" id="notes" aria-labelledby="notes-h">
-  {sect_head(5, "Notes to the statement", "", "", "notes-h")}
+  {sect_head(6, "Notes to the statement", "", "", "notes-h")}
   <ol>
     <li id="n1"><b>Basis of measurement.</b> Words are the text of the rendered page after its own scripts have run, with script, style and noscript blocks removed and collapsed answers included. A figure is a top-level drawing covering at least 6,000 square units. A table is a table. All three are counted in a headless browser after the page's own scripts have run. Minutes are the one figure on this page that is derived rather than counted: words divided by {WPM} words per minute, rounded. A page under {DOC_MIN:,} rendered words carries none, and neither does an interactive tool. <a href="colophon.html#definitions">The definitions in full.</a></li>
     <li id="n2"><b>Origin.</b> Independent means I chose the question and finished it without a course asking for it: {ind['n']} pieces, the {n_feat_ind} above and {more} more on the <a href="research.html">research shelf</a>. Coursework means built while taking one of {len(COURSES)} courses, for the assessment that was coming: {ST['course']['n']} pieces, built from my course materials with AI assistance and then verified. Anything built alongside a course is filed as coursework even where the question was my own.</li>
@@ -5671,7 +5723,7 @@ def inject_hire(text, p):
     # Converted documents keep their original header. Insert only the
     # control, with no whitespace outside the markers in the authored bytes.
     buttons = '<div class="hbtns">'
-    if buttons in text:
+    if buttons in text and 'class="hire"' not in text:
         text = text.replace(buttons, buttons + "<!--__hire-->" + hire_control() + "<!--/__hire-->", 1)
     # Some tools carry the shared footer without a conversion note, so
     # own_tail() does not rebuild it. Preserve the rest of that footer.
@@ -6140,16 +6192,14 @@ def size_images(path):
 # still list six sections and cannot reach the Atlas at all, which means the
 # longest documents on the site have no route to the page built to index them.
 # Rewritten from NAV on every build, the same way the head metadata is.
-_NAV_BLOCK = re.compile(r'<nav class="main"[^>]*>.*?</nav>', re.S | re.I)
+_NAV_BLOCK = re.compile(r'<header class="top">.*?</header>', re.S)
 
 def normalise_nav(path):
     try:
         text = open(path, encoding="utf-8", errors="ignore").read()
     except Exception:
         return False
-    want = ('<nav class="main" aria-label="Sections">\n      '
-            + "\n      ".join(f'<a href="{u}">{t}</a>' for u, t in NAV)
-            + "\n    </nav>")
+    want = top_bar()
     fixed = _NAV_BLOCK.sub(lambda m: want, text)
     if fixed != text:
         os.chmod(path, 0o644)
@@ -7300,8 +7350,9 @@ def jsonld_person():
 # nothing else on the page is touched. Check 42 reads every page back with a
 # parser of its own.
 THUMB_MIN = 3
-# the two instruments whose pages are finished as they stand
-THUMB_SKIP = ("atlas.html", "controls.html")
+# the two instruments whose pages are finished as they stand, and the home
+# page, whose right side is the globe's
+THUMB_SKIP = ("atlas.html", "controls.html", "index.html")
 _THUMB_HEAD = re.compile(r'<div class="sechead\b[^"]*">(?:(?!</div>).)*?<h2\b([^>]*)>(.*?)</h2>', re.S)
 
 
@@ -9352,7 +9403,7 @@ def check_site():
     # Every use must be the entire background on these two separate boxes.
     # An extra layer, fallback, alias or consumer changes the measured model.
     allowed36 = set()
-    for selector36, name36 in ((r"\.descent > \.stage", "--lamp-warm"),
+    for selector36, name36 in ((r"\.home>\.intro", "--lamp-warm"),
                                (r"\.descent-globe \.stage-globe", "--lamp-cool")):
         box36 = re.search(r"(?m)^" + selector36 + r"\{([^{}]*)\}", css36)
         backgrounds36 = list(re.finditer(r"(?:^|;)\s*background\s*:\s*([^;{}]*)", box36.group(1))) if box36 else []
@@ -10267,7 +10318,7 @@ def check_site():
     # on purpose, so a change to the emitter's rule is a change this check
     # sees rather than one it inherits.
     from html.parser import HTMLParser
-    MIN42, SKIP42 = 3, {"atlas.html", "controls.html"}
+    MIN42, SKIP42 = 3, {"atlas.html", "controls.html", "index.html"}
     t42 = T["thumbs"] = {"pages": 0, "indexed": 0, "skipped": 0, "short": 0, "tabs": 0, "heads": 0, "wrong": 0}
 
     class _Page42(HTMLParser):
@@ -10342,8 +10393,8 @@ def check_site():
             t42["skipped"] += 1
             if navs42:
                 t42["wrong"] += 1
-                problems.append(_p("42", "%s: carries a thumb index, and its page is one of the two finished "
-                                         "instruments that carry none" % f))
+                problems.append(_p("42", "%s: carries a thumb index, and its page is one of the three that "
+                                         "carry none" % f))
             continue
         if len(heads42) < MIN42:
             t42["short"] += 1
@@ -11126,6 +11177,16 @@ def check_site():
         if why63:
             tally63["wrong"] += 1
             problems.append(_p(cid63, mod63.PAGE + ": " + why63))
+
+    # Check 65 also holds the home page's demonstration, from the downloadable
+    # file and not from the module that drew it: both totals and counts, the
+    # tiles marked at rest, and every average and amount in the payload.
+    if t65["wrong"] == 0:
+        look("65", "index.html")
+        for why65 in _inventory_demo():
+            t65["wrong"] += 1
+            problems.append(_p("65", "index.html: " + why65))
+        t65["demo"] = 2
 
     # 50. the Atlas draws only links the corpus records. The chords a reader
     # can see are read from the payload atlas.html carries (afacts.lk), and
@@ -12135,7 +12196,7 @@ def _known_numbers():
     # the lens: each role's piece count in its caption, and the beacons'
     # numbers, which run from the first flagship to the last
     add([len(lens_pieces(r)) for r in LENSES]); add(list(range(1, LENS_FLAGSHIPS + 1)))
-    add(lens_finding_numbers())
+    add(lens_finding_numbers()); add(inventory_numbers())
     # the plate specification's kernel widths, cutoff and gain
     add(plate_field_numbers())
     add([len(x) for x in tools_drawn()])
@@ -12165,9 +12226,15 @@ def _practice_captions(out, quoted):
     with open(os.path.join(OUT, "index.html"), encoding="utf-8") as f:
         raw = f.read()
     cells = {}
-    for key, body in re.findall(r'<aside class="rproof"[^>]*\sdata-practice="([^"]+)"[^>]*>(.*?)</aside>', raw, re.S):
+    for key, body in re.findall(r'<aside class="(?:rproof|paid)"[^>]*\sdata-practice="([^"]+)"[^>]*>(.*?)</aside>', raw, re.S):
+        # the count drawn large beside the paid work repeats its line and is
+        # hidden from a reader who hears the line, so it is read once here
+        body = re.sub(r'<p class="paid-n" aria-hidden="true">[^<]*</p>', " ", body)
         cells.setdefault(html.unescape(key), []).append(html.unescape(re.sub(r"<[^>]+>", " ", body)))
-    for _, cell, ref in practice_cells():
+    base = LENS_ALL.get("practice") or []
+    for rid, cell, ref in practice_cells():
+        if rid != "all" and ref in base and cell not in cells:
+            continue  # printed once, above every role
         name = f"index.html: {cell}"
         rendered = cells.pop(cell, [])
         try:

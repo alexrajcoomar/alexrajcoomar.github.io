@@ -830,6 +830,12 @@ CASES += [
     C("65", "exception-product-removed", "the product hidden by early rounding is taken off the full-precision list",
       lambda t: _regex(t, "disappearing-exception.html", r'<tr><th scope="row">P35</th>.*?</tr>', ""),
       expect="differs from what its content computes"),
+    C("65", "demo-rounds-early", "the home page's inventory test rounds each average before it compares them",
+      lambda t: _edit(t, BS, "runs = {h: xc.run(prods, h, 0) for h in xc.WEIGH}", "runs = {h: xc.run(prods, h, 1) for h in xc.WEIGH}"),
+      expect="the inventory test"),
+    C("65", "demo-total-typed", "the home page's inventory total is typed a thousand dollars lower",
+      lambda t: _edit(t, BS, '<strong>{f["total"]["units"]}</strong>', "<strong>$1,512.20</strong>"),
+      expect="the inventory test's total is not"),
 ]
 
 

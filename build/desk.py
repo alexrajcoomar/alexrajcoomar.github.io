@@ -1184,24 +1184,7 @@ document.documentElement.className+=' js';})();
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="bar">
-    <a class="brand" href="index.html"><span class="mark" aria-hidden="true">A</span>Alex Rajcoomar <span class="sub">portfolio</span></a>
-    <nav class="main" aria-label="Sections">
-      <a href="index.html">Home</a>
-      <a href="library.html">Work</a>
-      <a href="atlas.html">Atlas</a>
-      <a href="about.html">About</a>
-      <a href="colophon.html">Notes</a>
-    </nav>
-    <div class="hbtns">
-      <button class="iconbtn searchbtn" type="button" id="searchbtn" aria-label="Search all work">
-        <span aria-hidden="true">&#9906;</span><span class="lbl">Search</span> <kbd>/</kbd>
-      </button>
-      <button class="iconbtn" type="button" id="themebtn" aria-label="Switch between light and dark">&#9686;</button>
-    </div>
-  </div>
-</header>
+<header class="top"></header>
 """
 
 SHELL_FOOT = """
