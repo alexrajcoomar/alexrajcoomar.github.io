@@ -2329,7 +2329,15 @@
         var ttl = r.title.length > 26 ? r.title.slice(0, 24).replace(/[ ,:;—-]+$/, "") + "…" : r.title;
         r.cap = ttl;
         var w = measure(ttl.toUpperCase(), font) + ttl.length * 1.5 + 10;
-        var box = [r.sx - w / 2, r.sy - 11, r.sx + w / 2, r.sy + 11];
+        var capY = r.sy;
+        var box = [r.sx - w / 2, capY - 11, r.sx + w / 2, capY + 11];
+        if (box[1] < 6) capY += 6 - box[1];
+        if (box[3] > H - 6) capY -= box[3] - (H - 6);
+        box = [r.sx - w / 2, capY - 11, r.sx + w / 2, capY + 11];
+        if (box[0] < 6) { var dx = 6 - box[0]; box[0] += dx; box[2] += dx; r.capX = r.sx + dx; }
+        else if (box[2] > W - 6) { var dx2 = box[2] - (W - 6); box[0] -= dx2; box[2] -= dx2; r.capX = r.sx - dx2; }
+        else r.capX = r.sx;
+        r.capY = capY;
         if (box[0] < 6 || box[2] > W - 6 || box[1] < 6 || box[3] > H - 6) continue;
         boxes.push(box);
         want.push(r);
@@ -2378,9 +2386,15 @@
       var L = rlabels[n2];
       if (!L.w) L.w = L.el.offsetWidth || 120;
       if (!L.h) L.h = L.el.offsetHeight || 18;
-      var bx = Math.round(L.r.sx - L.w / 2), byy = Math.round(L.r.sy - L.h / 2);
+      var capX = L.r.capX != null ? L.r.capX : L.r.sx;
+      var capY = L.r.capY != null ? L.r.capY : L.r.sy;
+      var bx = Math.round(capX - L.w / 2), byy = Math.round(capY - L.h / 2);
+      if (byy < 4) byy = 4;
+      if (byy + L.h > H - 4) byy = Math.max(4, H - 4 - L.h);
+      if (bx < 4) bx = 4;
+      if (bx + L.w > W - 4) bx = Math.max(4, W - 4 - L.w);
       var rb = [bx, byy, bx + L.w, byy + L.h];
-      var bad = rb[0] < 4 || rb[2] > W - 4 || rb[1] < 2 || rb[3] > H - 2;
+      var bad = rb[0] < 2 || rb[2] > W - 2 || rb[1] < 2 || rb[3] > H - 2;
       if (!bad && boxHits(rb, canvasObstacles(), 4, 3)) bad = true;
       for (var kk = 0; !bad && kk < rboxes.length; kk++) {
         var ob = rboxes[kk];

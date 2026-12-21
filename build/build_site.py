@@ -2841,9 +2841,37 @@ def _fx_ruler(readings, cuts, fig):
     for c in cuts:
         g.append(f'<line class="fx-cut" x1="{_u(X(c))}" x2="{_u(X(c))}" y1="{Y - 8}" y2="{Y + 6}"/>')
         g.append(_fx_t(X(c), 34, _minus(c), "fx-c"))
+    # Reading labels sit above the axis. IBM Plex Mono at 9px is about
+    # 5.5 SVG units a character, so two nearby readings can collide when
+    # both are centred on their dots. When a pair would touch, the left
+    # label ends at its dot and the right label starts at its dot.
+    labs = []
     for i, (_n, _d, m) in enumerate(readings):
-        g.append(f'<circle class="fx-dot{" fx-on" if i == 0 else ""}" cx="{_u(X(m))}" cy="{Y}" r="{3.6 if i == 0 else 3}"/>')
-        g.append(_fx_t(X(m), 9, _minus(m), "fx-b" if i == 0 else ""))
+        s = _minus(m)
+        labs.append({"x": X(m), "s": s, "cls": "fx-b" if i == 0 else "",
+                     "w": 5.5 * len(s), "anchor": "middle", "tx": X(m)})
+    labs.sort(key=lambda d: d["x"])
+    def _span(lab):
+        if lab["anchor"] == "end":
+            return lab["tx"] - lab["w"], lab["tx"]
+        if lab["anchor"] == "start":
+            return lab["tx"], lab["tx"] + lab["w"]
+        return lab["tx"] - lab["w"] / 2, lab["tx"] + lab["w"] / 2
+    for i in range(len(labs) - 1):
+        a, b = labs[i], labs[i + 1]
+        _al, ar = _span(a)
+        bl, _br = _span(b)
+        if ar + 3.2 > bl:
+            a["anchor"], a["tx"] = "end", a["x"]
+            b["anchor"], b["tx"] = "start", b["x"]
+    for lab in labs:
+        left, right = _span(lab)
+        if left < 2:
+            lab["anchor"], lab["tx"] = "start", 2
+        elif right > W - 2:
+            lab["anchor"], lab["tx"] = "end", W - 2
+        g.append(f'<circle class="fx-dot{" fx-on" if lab["cls"] else ""}" cx="{_u(lab["x"])}" cy="{Y}" r="{3.6 if lab["cls"] else 3}"/>')
+        g.append(_fx_t(lab["tx"], 9, lab["s"], lab["cls"], lab["anchor"]))
     flags = "; ".join("%s %s" % ("flags at" if fig > c else "clear at", _minus(c)) for c in cuts)
     label = ("Number line with the cutoffs at %s. The %s recorded readings of the model: %s. "
              "The recorded figure, %s, %s."

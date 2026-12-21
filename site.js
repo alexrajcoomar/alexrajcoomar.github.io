@@ -2657,13 +2657,19 @@
         out.push([W - w - M, M]); out.push([W - w - M, H - h - M]);
         for (y = M + STEP; y <= H - h - M; y += STEP) { out.push([M, y]); out.push([W - w - M, y]); }
         out.push([M, H - h - M]);
-        /* tall expanded dialog: second horizontal rows in the open bands above/below the bezel */
-        if (H > W * 1.15) {
-          var rowStep = Math.max(STEP, Math.floor((W - w - 2 * M) / 2.5));
+        /* tall expanded dialog: extra rows in the open bands above and below the bezel */
+        if (H > W * 1.05) {
+          var rowStep = Math.max(STEP, Math.floor((W - w - 2 * M) / 3));
+          var yTop2 = M + h + 6;
+          var yBot2 = H - 2 * h - M - 6;
           for (x = M; x <= W - w - M; x += rowStep) {
             out.push([x, M]);
             out.push([x, H - h - M]);
+            if (yTop2 + h < cy - R) out.push([x, yTop2]);
+            if (yBot2 > cy + R) out.push([x, yBot2]);
           }
+          out.push([W - w - M, M]);
+          out.push([W - w - M, H - h - M]);
         }
         return out.filter(function (c) { return boxClear(c[0], c[1], w, h); });
       }
@@ -2791,7 +2797,12 @@
         var pl = null;
         for (var pk = 0; pk < bestPlan.length; pk++) if (bestPlan[pk].bi === k) pl = bestPlan[pk];
         if (!pl) {
-          b.el.style.transform = "translate(" + M + "px," + Math.round(M + k * (b.h + 6)) + "px)";
+          /* a stacked fallback on the left margin can land on the disc when
+             the expanded canvas is narrow; keep the label in a clear band */
+          var fy = M;
+          if (!boxClear(M, fy, b.w, b.h)) fy = Math.max(M, H - b.h - M);
+          if (!boxClear(M, fy, b.w, b.h)) fy = Math.max(M, Math.min(H - b.h - M, cy - R - b.h - 6));
+          b.el.style.transform = "translate(" + M + "px," + Math.round(fy) + "px)";
           b.slot = null;
           continue;
         }
@@ -3053,6 +3064,15 @@
       size();
       setBeacons(curLens);
       paint();
+      if (next) {
+        requestAnimationFrame(function () {
+          if (!isExpanded()) return;
+          size();
+          bcnW = bcnH = 0;
+          setBeacons(curLens);
+          paint();
+        });
+      }
       if (next && closeBtn) closeBtn.focus();
       else if (!next && sphereOpener && sphereOpener.isConnected) {
         var restore = sphereOpener;

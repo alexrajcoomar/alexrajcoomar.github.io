@@ -5258,16 +5258,16 @@ nav.main a[aria-current="page"]:focus-visible{outline-color:var(--accent);outlin
 .ctx-go a:hover{color:var(--ink)}
 .ctx a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (max-width:44rem){
-  .ctx-in{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .45rem;
-    padding:.3rem var(--gap);overflow-x:visible}
+  .ctx-in{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .4rem;
+    padding:.26rem var(--gap);overflow-x:visible}
   .ctx-now{display:none}
   .ctx-k,.ctx-fo,.ctx-first{display:none}
-  .ctx-sw{flex:1 1 auto;flex-wrap:wrap;gap:.25rem}
+  .ctx-sw{display:contents}
   .ctx-sw a{flex:0 1 auto;justify-content:center;min-height:44px;min-width:44px;padding:0 .38rem;white-space:nowrap}
-  .ctx-go{flex:0 0 auto;flex-wrap:wrap;gap:.45rem .7rem;margin-left:auto}
+  .ctx-go{display:contents}
   .ctx-go a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;border-bottom:0;text-decoration:underline;text-underline-offset:.22em;white-space:nowrap}
   .ctx-go a:not(.ctx-x){display:none}
-  .ctx-go a.ctx-x{margin-left:0;border-bottom:0;text-decoration-style:dotted}
+  .ctx-go a.ctx-x{margin-left:auto;border-bottom:0;text-decoration-style:dotted}
 }
 @media print{.ctx{display:none}}
 /* On Work the role's pieces carry the accent down their left edge and
@@ -6266,21 +6266,21 @@ html.sphere-modal-open{overflow:hidden}
   .ctx-go a{min-width:44px;min-height:44px;padding:0 .35rem;font-size:.8rem}
 
   /* Mobile Observatory Hierarchy: Colophon Masthead -> Display Thesis -> Whole 360-deg Sphere -> Snap Evidence Deck */
-  .dir-monograph{display:flex;flex-direction:column;gap:.45rem 0}
+  .dir-monograph{display:flex;flex-direction:column;gap:.28rem 0}
   .dir-monograph > .stage{display:contents}
   .dir-monograph > .stage .eyeb{display:none}
   .dir-monograph .mono-colophon{
-    order:1;margin:0;padding:.52rem 0 .25rem;
-    border-top:0;border-bottom:0;display:flex;flex-direction:column;gap:.35rem;
+    order:1;margin:0;padding:.18rem 0 .04rem;
+    border-top:0;border-bottom:0;display:flex;flex-direction:column;gap:.14rem;
   }
-  .dir-monograph .mono-colophon .ident{display:flex;flex-direction:column;gap:.16rem}
+  .dir-monograph .mono-colophon .ident{display:flex;flex-direction:column;gap:.12rem}
   .dir-monograph .mono-colophon .ident .name{
     font-family:"SourceSerif4",Georgia,serif;font-weight:580;
     font-size:clamp(1.38rem,5.2vw,1.62rem);line-height:1.08;letter-spacing:-.022em;margin:0;
   }
   .dir-monograph .mono-colophon .ident .standing{font-size:.82rem;line-height:1.34;margin:0;color:var(--ink-2)}
   .dir-monograph .mono-colophon .ident .term{font-size:.76rem;line-height:1.32;margin:0;color:var(--ink-3)}
-  .dir-monograph .mono-colophon .ident .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:.32rem;margin:.3rem 0 0;font-size:.8rem}
+  .dir-monograph .mono-colophon .ident .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:.32rem;margin:.16rem 0 0;font-size:.8rem}
   .dir-monograph .mono-colophon .ident .links .id-mail-addr{display:none}
   .dir-monograph .mono-colophon .ident .links .id-mail-short{display:inline}
   .dir-monograph .mono-colophon .ident .links a{
@@ -6297,13 +6297,13 @@ html.sphere-modal-open{overflow:hidden}
   .dir-monograph .mono-colophon .ident .links a:hover,
   .dir-monograph .mono-colophon .ident .links a:focus-visible{border-color:var(--ref);color:var(--ink)}
   .dir-monograph .taxwide-strip{
-    font-size:.83rem;line-height:1.42;padding:.45rem .65rem;margin:0;
+    font-size:.83rem;line-height:1.28;padding:.26rem .52rem;margin:0;
     border-left:3px solid var(--ref);background:var(--panel);color:var(--ink);
   }
   .dir-monograph > .stage .lens-kicker{order:2}
   .dir-monograph > .stage .display{
     order:3;font-size:clamp(1.75rem,8vw,2.1rem);line-height:1.06;letter-spacing:-.024em;
-    max-width:none;margin:.1rem 0 0;text-wrap:balance;
+    max-width:none;margin:.02rem 0 0;text-wrap:balance;
   }
   @media (max-height:700px){
     .dir-monograph > .stage .display{font-size:clamp(1.05rem,5.2vw,1.4rem);line-height:1.12}
@@ -6318,7 +6318,7 @@ html.sphere-modal-open{overflow:hidden}
   }
   .dir-monograph .descent-globe:not(.sphere-expanded) .stage-globe{
     display:flex;flex-direction:column;align-items:center;
-    padding:.42rem .45rem .15rem;background:var(--paper);
+    padding:.12rem .4rem 0;background:var(--paper);
   }
   .dir-monograph .descent-globe:not(.sphere-expanded) .mono-plate{
     position:relative;width:100%;max-width:100%;min-width:0;padding:0;background:none;
@@ -6327,7 +6327,7 @@ html.sphere-modal-open{overflow:hidden}
   .dir-monograph .mono-plate-meta,.dir-monograph .plate-spec,
   .dir-monograph .stage-globe .globe-cap,.dir-monograph .stage-globe .facing,.dir-monograph .stage-globe .lens-cap{display:none}
   .dir-monograph .descent-globe:not(.sphere-expanded) .tease-globe.hero-globe{
-    width:min(80vw,38svh);max-width:100%;height:auto;aspect-ratio:1/1;
+    width:min(77vw,36.5svh);max-width:100%;height:auto;aspect-ratio:1/1;
     margin:0 auto;touch-action:pan-y;
   }
   @media (max-height:700px){
@@ -6336,13 +6336,13 @@ html.sphere-modal-open{overflow:hidden}
   .dir-monograph > .stage .lens{margin-top:.05rem}
   .dir-monograph > .stage .lens-opts{margin-top:0}
   .dir-monograph .descent-globe:not(.sphere-expanded) .horizon-bar{
-    display:flex;justify-content:space-between;align-items:flex-end;gap:.35rem;
-    position:absolute;left:0;right:0;bottom:0;z-index:3;
-    width:100%;margin:0;min-height:0;padding:.08rem .38rem .1rem;
-    border:0;background:transparent;pointer-events:none;
+    display:flex;justify-content:space-between;align-items:center;gap:.35rem;
+    position:static;left:auto;right:auto;bottom:auto;z-index:auto;
+    width:100%;margin:.08rem 0 0;min-height:44px;padding:.08rem .2rem;
+    border:0;border-top:1px solid var(--rule-strong);background:var(--panel);
+    pointer-events:auto;
   }
-  .horizon-count,.horizon-acts{pointer-events:auto}
-  .horizon-count{max-width:min(55%,10.5rem)}
+  .horizon-count{max-width:none}
   .horizon-count{
     font:600 .72rem/1.25 "IBMPlexMono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
     color:var(--ink-2);font-variant-numeric:tabular-nums;
@@ -6388,6 +6388,8 @@ html.sphere-modal-open{overflow:hidden}
   }
   .dir-monograph .descent-globe.sphere-expanded .tease-globe.hero-globe canvas{touch-action:none}
   .dir-monograph .descent-globe.sphere-expanded .bcn-layer{display:block}
+  .dir-monograph .descent-globe.sphere-expanded .bcn{max-width:15rem;padding:.18rem .38rem .2rem .34rem}
+  .dir-monograph .descent-globe.sphere-expanded .bcn-t{max-width:12.4rem;line-height:1.2}
   .dir-monograph .descent-globe.sphere-expanded .sphere-exp-hint{
     display:block;margin:0;text-align:center;font-size:.78rem;line-height:1.35;color:var(--ink-2);
   }
@@ -6405,14 +6407,14 @@ html.sphere-modal-open{overflow:hidden}
   }
 
   /* Role Selector: Quick Role Pills + Horizontal Snap Evidence Deck (zero truncation) */
-  .dir-monograph > .stage .lens{order:5;margin:.12rem 0 0;max-width:none}
+  .dir-monograph > .stage .lens{order:5;margin:.04rem 0 0;max-width:none}
   .dir-monograph > .stage .lens-everything{order:6}
   .dir-monograph > .stage :is(.method,.corpusline,.startrow){order:7}
   .dir-monograph > .statement{order:8}
 
   .dir-monograph > .stage .lens-opts{display:flex;flex-direction:column;flex-wrap:nowrap;border-top:2px solid var(--ink)}
   .dir-monograph > .stage .lens-opt-all{order:-3;border-bottom:1px solid var(--rule)}
-  .dir-monograph > .stage .lens-opt-all > label{padding:.28rem .15rem;min-height:46px}
+  .dir-monograph > .stage .lens-opt-all > label{padding:.18rem .15rem;min-height:44px}
   .dir-monograph > .stage .ls-head-k{font-size:.67rem;letter-spacing:.06em;color:var(--ink-2)}
   .dir-monograph > .stage .ls-all-pill{padding:.3rem .65rem;font-size:.77rem}
 
@@ -6423,7 +6425,7 @@ html.sphere-modal-open{overflow:hidden}
   .dir-monograph > .stage .lens-opt-row > label{
     display:grid;grid-template-columns:1.4rem minmax(0,1fr) auto;
     grid-template-areas:"code role fig" "code note note";
-    min-height:48px;padding:.4rem .35rem;gap:.12rem .4rem;align-items:baseline;
+    min-height:44px;padding:.28rem .35rem;gap:.12rem .4rem;align-items:baseline;
   }
   .dir-monograph > .stage .lens-opt-row > input:checked + label{box-shadow:inset 3px 0 0 var(--ref)}
   .dir-monograph > .stage .ls-code{grid-area:code}
@@ -6498,6 +6500,11 @@ html.sphere-modal-open{overflow:hidden}
   html.has-dpill .totop{display:none}
 }
 
+@media (max-width:24rem) and (max-height:700px){
+  .dir-monograph .mono-colophon{padding:.18rem 0 .06rem}
+  .dir-monograph .taxwide-strip{padding:.22rem .5rem}
+  .dir-monograph .descent-globe:not(.sphere-expanded) .horizon-bar{min-height:44px;margin-top:.08rem}
+}
 @media (max-width:26rem){
   table.st thead th.n,table.st td.n{padding-left:.45rem}
   table.st tr.total th,table.st tr.total td{font-size:.84rem;padding-block:.5rem}
