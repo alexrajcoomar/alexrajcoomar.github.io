@@ -6,7 +6,80 @@
 <title>Crucible Cockpit</title>
 <link rel="stylesheet" href="case-method.css">
 <link rel="stylesheet" href="crucible.css">
-<style>.cm-tblwrap td a{font-weight:600}</style>
+<style>
+/* Grounds and inks are the site's own tokens, copied from site.css (this page
+   does not load it), so it sits on the home page's ground in both themes. */
+:root{
+  --paper:#faf9f6;--panel:#f2f0e9;--panel-2:#ebe8df;
+  --ink:#16150f;--ink-2:#55524a;--ink-3:#66635a;
+  --rule:#ddd9cf;--rule-strong:#bfb9aa;--edge:#8a847c;
+  --accent:#14509b;--accent-2:#1a5fb4;--tool:#0f6b58;--selection:#cfe0f6;
+  --serif:"SourceSerif4","Iowan Old Style",Georgia,serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0d0e11;--panel:#15161a;--panel-2:#1c1d22;
+    --ink:#f3f3f0;--ink-2:#b9bbc1;--ink-3:#8f929a;
+    --rule:#26282d;--rule-strong:#3c3e45;--edge:#6f727b;
+    --accent:#8fb6ee;--accent-2:#b2ccf5;--tool:#4fc4a6;--selection:#223b5c;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0d0e11;--panel:#15161a;--panel-2:#1c1d22;
+  --ink:#f3f3f0;--ink-2:#b9bbc1;--ink-3:#8f929a;
+  --rule:#26282d;--rule-strong:#3c3e45;--edge:#6f727b;
+  --accent:#8fb6ee;--accent-2:#b2ccf5;--tool:#4fc4a6;--selection:#223b5c;
+}
+/* The section index long pieces carry takes the same ground. */
+html:root:root #__long-idx{--sheet:var(--paper);--type:var(--ink);--wash:var(--panel);--nav:var(--accent)}
+
+/* Labels: sentence case Inter. crucible.css sets them through --mono. */
+.cm-wrap{--mono:"InterVar",ui-sans-serif,system-ui,sans-serif;font-variant-numeric:lining-nums}
+.cm-kicker,.register,.run-index span,.return{font:500 .875rem/1.45 var(--mono);letter-spacing:0;text-transform:none}
+.cm-kicker{color:var(--ink-3);border-bottom:1px solid var(--rule-strong);gap:.25rem 1.25rem}
+.cm-rail,.cm-rail b{font-family:inherit;font-size:.875rem;letter-spacing:0;text-transform:none}
+.cm-rail{color:var(--ink-3)}
+.cm-rail b{color:var(--ink)}
+.cm-tblwrap th{font-family:inherit;font-size:.8125rem;letter-spacing:0;text-transform:none}
+.cm-tblwrap td.num{font-family:inherit;font-variant-numeric:tabular-nums}
+.cm-tblwrap tbody tr:nth-child(odd){background:none}
+.cm-repro{font-family:inherit;font-size:.8125rem;font-variant-numeric:tabular-nums}
+.chip,.claim .chip{font-family:inherit;letter-spacing:.02em}
+.claim-id{font-family:inherit;font-variant-numeric:tabular-nums}
+.claim-fals b{font-family:inherit;font-size:.875rem;letter-spacing:0;text-transform:none}
+
+/* Headlines and large figures in the serif. */
+.cm-sec h2,.evidence h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,3.6vw,2.4rem);line-height:1.1;letter-spacing:-.022em}
+.cm-bigstat{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4.6vw,3.6rem);line-height:1;letter-spacing:-.022em}
+.cm-bigstat small{display:block;font:500 .875rem/1.45 var(--mono);letter-spacing:0;text-transform:none;color:var(--ink-3);margin:.6rem 0 .4rem}
+.cm-verdict a{font-family:inherit;font-weight:600}
+/* typed in lower case, once capitalised by the style */
+.cm-bigstat small::first-letter,.meta-dl dt::first-letter{text-transform:uppercase}
+.tallies b{font:400 clamp(1.8rem,3vw,2.5rem)/1.05 var(--serif);letter-spacing:-.02em}
+
+/* Lines and space, not boxes. */
+.cm-sec,.evidence{border-top:1px solid var(--rule-strong)}
+.cm-verdict{background:none;padding:1rem 0}
+.tiles a{font:500 .8rem/1.4 var(--mono);font-variant-numeric:tabular-nums;background:none;border-width:3px 0 0}
+.tiles span{font-size:.75rem}
+.claim .chip.load,.grave .chip{background:none;border:0;padding:0}
+.grave .chip{font-size:.75rem}
+.grave[data-fate]{background:none;padding:1rem 0 .5rem}
+@media (max-width:48rem){
+  .cm-kicker{font-size:.8125rem}
+  .tiles a{font-size:.72rem}
+}
+.cm-tblwrap td a{font-weight:600}
+
+/* The three runs, each under its own line. */
+#runs .cm-tblwrap{margin-bottom:2rem}
+#runs tr{background:none;border:0;border-top:1px solid var(--rule-strong);padding:1rem 0 0}
+#runs tr:focus-within,#runs tr:hover{background:none;border-top-color:var(--accent)}
+#runs td:first-child{font-family:var(--serif);font-size:2rem;line-height:1.1;letter-spacing:-.018em}
+.cm-tblwrap #runs td:first-child a,#runs td:first-child a{font-weight:400}
+#runs td:nth-child(2){font:500 .875rem/1.4 var(--mono);color:var(--ink-3)}
+#runs td:last-child{font:400 clamp(1.3rem,2.1vw,1.7rem)/1.2 var(--serif);letter-spacing:-.01em}
+</style>
 <!--__meta-->
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="A system that refuses to answer questions directly: it decomposes each one into individually falsifiable claims, files a falsifier and an evidence tier with…">

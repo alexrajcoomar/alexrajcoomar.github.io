@@ -39,6 +39,59 @@ WEIGH = {"plain": "Every line equally", "units": "Weighted by units"}
 ROUND = {0: "At the end", 1: "Each average first"}
 
 
+# The page's own voice, laid over the shared shell's stylesheet (which
+# build/case_page.py owns and two other pages share). write() keeps this block
+# directly after the shell's and stale() holds the page to it.
+OWN_START = '<style id="exception-case">'
+OWN = OWN_START + r"""
+/* Grounds and inks are the site's own tokens, copied from site.css (this page
+   does not load it), so it sits on the home page's ground in both themes. */
+:root{
+  --paper:#faf9f6;--panel:#f2f0e9;--panel-2:#ebe8df;
+  --ink:#16150f;--ink-2:#55524a;--ink-3:#66635a;
+  --rule:#ddd9cf;--rule-strong:#bfb9aa;--edge:#8a847c;
+  --accent:#14509b;--accent-2:#1a5fb4;--tool:#0f6b58;--selection:#cfe0f6;
+  --serif:"SourceSerif4","Iowan Old Style",Georgia,serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0d0e11;--panel:#15161a;--panel-2:#1c1d22;
+    --ink:#f3f3f0;--ink-2:#b9bbc1;--ink-3:#8f929a;
+    --rule:#26282d;--rule-strong:#3c3e45;--edge:#6f727b;
+    --accent:#8fb6ee;--accent-2:#b2ccf5;--tool:#4fc4a6;--selection:#223b5c;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0d0e11;--panel:#15161a;--panel-2:#1c1d22;
+  --ink:#f3f3f0;--ink-2:#b9bbc1;--ink-3:#8f929a;
+  --rule:#26282d;--rule-strong:#3c3e45;--edge:#6f727b;
+  --accent:#8fb6ee;--accent-2:#b2ccf5;--tool:#4fc4a6;--selection:#223b5c;
+}
+
+/* Labels: sentence case Inter. */
+.cm-wrap{font-variant-numeric:lining-nums}
+.cm-kicker,.cm-rail,.cm-rail b{font-family:inherit;font-size:.875rem;letter-spacing:0;text-transform:none}
+.cm-kicker{font-size:.95rem}
+.cm-rail{color:var(--ink-3)}
+.cm-rail b{color:var(--ink)}
+.cm-tblwrap th,.cm-tblwrap thead th{font-family:inherit;font-size:.8125rem;letter-spacing:0;text-transform:none}
+.cm-tblwrap td.num{font-family:inherit;font-size:.92rem}
+
+/* Headlines and large figures in the serif. */
+.cm-sec h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,3.6vw,2.4rem);line-height:1.1;letter-spacing:-.022em}
+.cp-big{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,7vw,4.6rem);line-height:1;letter-spacing:-.03em;margin:4px 0 10px}
+
+/* Lines and space, not boxes. */
+header.cm-mast,.cm-sec{border-color:var(--rule)}
+.cp-note{background:none;border:0;border-top:1px solid var(--rule-strong);padding:16px 0 0}
+.cp-set button{border-radius:0}
+@media (max-width:40rem){
+.cm-tblwrap thead th{font-size:.75rem}
+.cm-tblwrap td.num{font-size:.8125rem}
+}
+""" + cp.CSS_END
+
+
 def load():
     return json.load(open(DATA, encoding="utf-8"))
 
@@ -359,14 +412,37 @@ def stale():
     why = cp.stale(PAGE, region(), "build/exception_case.py")
     if why:
         return why
+    page = open(os.path.join(cp.ROOT, PAGE), encoding="utf-8").read()
+    if cp.CSS_START + cp.CSS + cp.CSS_END + "\n" + OWN not in page:
+        return "the page's stylesheet differs from build/exception_case.py"
     path = os.path.join(cp.ROOT, CSV)
     if not os.path.exists(path) or open(path, encoding="utf-8").read() != csv_text():
         return "the file it offers, %s, is not the one the seed generates; run python3 build/exception_case.py" % CSV
     return ""
 
 
+def _write_own():
+    """Put this page's stylesheet directly after the shell's. True when the
+    file changed."""
+    path = os.path.join(cp.ROOT, PAGE)
+    old = open(path, encoding="utf-8").read()
+    new = old
+    i = new.find(OWN_START)
+    if i >= 0:
+        j = new.index(cp.CSS_END, i) + len(cp.CSS_END)
+        new = new[:i].rstrip("\n") + new[j:]
+    shell = cp.CSS_START + cp.CSS + cp.CSS_END
+    _hold(shell in new, "the page has lost the shared stylesheet")
+    new = new.replace(shell, shell + "\n" + OWN, 1)
+    if new == old:
+        return False
+    open(path, "w", encoding="utf-8").write(new)
+    return True
+
+
 def write():
     moved = cp.write(PAGE, TITLE, region())
+    moved = _write_own() or moved
     path, text = os.path.join(cp.ROOT, CSV), csv_text()
     if not os.path.exists(path) or open(path, encoding="utf-8").read() != text:
         open(path, "w", encoding="utf-8").write(text)
