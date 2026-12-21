@@ -757,7 +757,7 @@ CASES += [
     C("59", "price-line-undrawn", "each product's first purchase is left out of the drawing",
       lambda t: _edit(t, "build/scenes.py", 'for w, (_u, p) in zip(wt, q[key]):', 'for w, (_u, p) in list(zip(wt, q[key]))[1:]:'),
       expect="the price test draws"),
-    C("10", "italic-title-uncut", "an italic word in a home headline uses a letter the shell's italic lacks",
+    C("10c", "italic-title-uncut", "an italic word in a home headline uses a letter the shell's italic lacks",
       lambda t: _json(t, "fonts/manifest.json", lambda d: d["files"]["fonts/sourceserif4-chrome-italic.woff2"].update(
           {"codepoints": [c for c in d["files"]["fonts/sourceserif4-chrome-italic.woff2"]["codepoints"] if c != ord("w")]})),
       expect="is not in fonts/sourceserif4-chrome-italic.woff2"),
