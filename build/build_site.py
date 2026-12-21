@@ -228,6 +228,8 @@ except (OSError, ValueError):
     DECLARED = {}
 import emdash
 import desk as desk_mod
+import scenes
+import titleprint
 
 # American spellings the build's own words must not use. Whole words, any
 # case; -ize forms are Canadian and are not listed, and "dialog" is the HTML
@@ -328,8 +330,12 @@ ICONS = {
     "moon": '<path d="M20 14.2A8 8 0 0 1 9.8 4 8 8 0 1 0 20 14.2Z"/>',
     "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
     "go": '<path d="M4 12h16M14 6l6 6-6 6"/>',
+    "fall": '<path d="M12 4v16M6 14l6 6 6-6"/>',
     "down": '<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>',
 }
+
+
+SERIF_PRELOAD = '<link rel="preload" href="fonts/sourceserif4-chrome.woff2" as="font" type="font/woff2" crossorigin>\n'
 
 
 def icon(name):
@@ -459,10 +465,10 @@ def _defs_json():
         "pieces": {p["slug"]: {"u": p["url"], "t": p["t"], "w": p["words"], "f": p["figures"], "b": p["tables"]} for p in P},
     }, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
 
-def foot():
+def foot(hire=True):
     return f"""</main>
 <footer class="site">
-  {hire_footer()}
+  {hire_footer() if hire else ""}
   <div class="cols">
     <div>
       <h2>{esc(SHORT)}</h2>
@@ -1068,7 +1074,7 @@ def resolve_practice(ref):
     return dict(value=value, unit=pr.get("unit", ""),
                 when=pr.get("when", year) if pr.get("value") else "",
                 role=entry["title"], employer=entry.get("employer", ""), note=entry.get("note", ""),
-                line=pr.get("line") or entry["lines"][0])
+                line=entry["lines"][ref["line"]] if "line" in ref else pr.get("line") or entry["lines"][0])
 
 
 def practice_callout(proof, cell=""):
@@ -1436,7 +1442,7 @@ def slot_grid(feats):
         f' <b>{cov[k]}</b></li>' for k, lab, c in SLOT_KINDS)
     return f"""  <aside class="slotwrap" aria-labelledby="slots-h">
     <h2 id="slots-h" class="slots-h">The shape, filled</h2>
-    <p class="slotcount">{len(feats):02d} files / {len(CASE_SLOTS):02d} tests</p>
+    <p class="slotcount">{len(feats)} files, {len(CASE_SLOTS)} tests</p>
     <div class="slotscroll">
     <table class="slots">
       <caption class="sr">{len(feats)} featured pieces by eight slots: {cov["slots"]} slots,
@@ -1479,10 +1485,8 @@ def priority_card(i, d, p):
     """One primary card: the position and the archetype, the piece's own
     title, subtitle and figure, the declared callout, the three measured
     figures, the declared note, and the piece itself at the end of it."""
-    measures = (("word", p["words"]), ("figure", p["figures"]), ("table", p["tables"]))
-    metrics = "".join(
-        f'<div class="priority-metric"><b>{v:,}</b><span>{(lab if v == 1 else lab + "s").title()}</span></div>'
-        for lab, v in measures)
+    facts = ", ".join(cn(v, lab) for lab, v in
+                      (("word", p["words"]), ("figure", p["figures"]), ("table", p["tables"])))
     # A card whose action opened the front door asked a reader to scroll twenty
     # thousand pixels for the thing the card had just promised. The route is a
     # section the piece's own invariance record holds, declared beside the
@@ -1492,36 +1496,35 @@ def priority_card(i, d, p):
         route = "%s#%s" % (p["url"], d["route"])
         label = d.get("route_label") or label
     return f"""      <article class="priority-card" data-piece="{esc(p["slug"])}">
-        <p class="priority-sequence"><span><b>{review_seq(i)}</b> &#47;&#47; {esc(d["archetype"])}</span><span class="priority-signal">{esc(d.get("signal") or "Primary")}</span></p>
-        <div class="priority-head">
-          <div>
-            <p class="priority-domain">{esc(d["domain"])}</p>
-            <h3 class="priority-title"><a href="{esc(p["url"])}">{esc(p["t"])}</a></h3>
-            <p class="priority-subtitle">{esc(p["s"])}</p>
-          </div>
-          <div class="priority-fingerprint" aria-hidden="true">{piece_fingerprint(p)}</div>
+        <div class="pc-l">
+          <p class="priority-sequence"><b>{review_seq(i)}</b> {esc(d["archetype"])}</p>
+          <h3 class="priority-title"><a href="{esc(p["url"])}">{esc(p["t"])}</a></h3>
+          <p class="priority-subtitle">{esc(p["s"])}</p>
+          <p class="pc-facts">{facts}</p>
         </div>
-        <p class="priority-proof">{esc(d["callout"])}</p>
-        <div class="priority-metrics">{metrics}</div>
-        <p class="priority-note">{esc(d["note"])}</p>
-        <a class="priority-action" href="{esc(route)}">{esc(label)} <span aria-hidden="true">&#8599;</span></a>
+        <div class="pc-r">
+          <p class="priority-proof">{esc(d["callout"])}</p>
+          <p class="priority-note">{esc(d["note"])}</p>
+          <a class="priority-action" href="{esc(route)}">{esc(label)} {icon("go")}</a>
+        </div>
       </article>"""
 
 
 def support_card(i, d, p, first):
     """One supporting card, in the quieter register: the same measured
     figures on one line, and the piece's own title carrying the link."""
-    measures = " ".join(
-        f'<span>{cn(v, lab)}</span>' for lab, v in
-        (("word", p["words"]), ("figure", p["figures"]), ("table", p["tables"])))
+    measures = ", ".join(cn(v, lab) for lab, v in
+                         (("word", p["words"]), ("figure", p["figures"]), ("table", p["tables"])))
     return f"""      <article class="support-card" data-piece="{esc(p["slug"])}">
-        <p class="support-sequence"><b>{review_seq(i, first)}</b> {esc(d["archetype"])}</p>
-        <h3 class="support-title-card"><a href="{esc(p["url"])}">{esc(p["t"])}</a></h3>
-        <p class="support-subtitle">{esc(p["s"])}</p>
-        <div class="support-fingerprint" aria-hidden="true">{piece_fingerprint(p)}</div>
-        <p class="support-proof">{esc(d["callout"])}</p>
-        <p class="support-measures">{measures}</p>
-        <p class="support-open"><span>Open the dossier</span><span aria-hidden="true">&#8599;</span></p>
+        <div class="pc-l">
+          <p class="support-sequence"><b>{review_seq(i, first)}</b> {esc(d["archetype"])}</p>
+          <h3 class="support-title-card"><a href="{esc(p["url"])}">{esc(p["t"])}</a></h3>
+          <p class="support-subtitle">{esc(p["s"])}</p>
+        </div>
+        <div class="pc-r">
+          <p class="support-proof">{esc(d["callout"])}</p>
+          <p class="support-measures">{measures}</p>
+        </div>
       </article>"""
 
 
@@ -1650,7 +1653,7 @@ def review_console():
     return f"""  <section class="review-console" aria-labelledby="primary-review-title">
     <header class="review-console-head">
       <div>
-        <p class="review-label">{esc(c.get("label") or "Primary review")} &#47; {len(cards):02d} {esc(c.get("unit") or "capabilities")}</p>
+        <p class="review-label">{esc(c.get("label") or "Primary review")}, {len(cards)} {esc(c.get("unit") or "capabilities")}</p>
         <h2 class="review-title" id="primary-review-title">{esc(c.get("title") or "")}</h2>
       </div>
       <p class="review-intent">{esc(c.get("intent") or "")}</p>
@@ -1669,7 +1672,7 @@ def support_console(first):
     return f"""  <section class="support-console" aria-labelledby="support-review-title">
     <header class="support-console-head">
       <div>
-        <p class="support-label">{esc(c.get("label") or "Supporting dossiers")} &#47; {len(cards):02d} {esc(c.get("unit") or "files")}</p>
+        <p class="support-label">{esc(c.get("label") or "Supporting dossiers")}, {len(cards)} {esc(c.get("unit") or "files")}</p>
         <h2 class="support-title" id="support-review-title">{esc(c.get("title") or "")}</h2>
       </div>
       <p class="support-intent">{esc(c.get("intent") or "")}</p>
@@ -1722,7 +1725,7 @@ def page_selected():
 {handoff()}
   <details class="full-audit">
     <summary>
-      <span class="audit-label"><b>{esc(audit.get("label") or "Audit index")} &#47; all {len(feats):02d} files</b><br>{esc(slots)}</span>
+      <span class="audit-label"><b>{esc(audit.get("label") or "Audit index")}, all {len(feats)} files</b><br>{esc(slots)}</span>
       <span class="audit-open">{esc(audit.get("open") or "Open the complete evidence register")} <span aria-hidden="true">+</span></span>
     </summary>
     <div class="full-audit-inner">
@@ -1775,7 +1778,7 @@ def shelf_row(k, p, extra="", fp=False):
             <h3><a href="{p['url']}">{esc(p['t'])}</a></h3>
             <p class="s">{esc(p['s'])}</p>
             {rule}
-            <p class="meta dossier" data-dossier="{esc(p['slug'])}">{kind_chip(p)}{surf(p, dossier=True)}{mins}<span class="metadate">{esc(p['d'])}</span>{tags}<span class="dossier-cites">Citation chords / {link_degree(p['slug'])}</span><span class="dossier-status">Metadata verified by build</span></p>
+            <p class="meta dossier" data-dossier="{esc(p['slug'])}">{kind_chip(p)}{surf(p, dossier=True)}{mins}<span class="metadate">{esc(p['d'])}</span>{tags}<span class="dossier-cites">Linked pieces: {link_degree(p['slug'])}</span></p>
             {extra}
           </div>
           <div class="sr-n"><span class="tnum">{md(p['words'], 'words', p['slug'])}</span><span class="tnum">{md(p['figures'], 'figures', p['slug'], str(p['figures']))}</span><span class="tnum">{md(p['tables'], 'tables', p['slug'], str(p['tables']))}</span></div>
@@ -1882,8 +1885,7 @@ SURF_LABEL = {"independent":"Independent","course":"Coursework","personal":"Pers
 
 def surf(p, dossier=False):
     cls = " dossier-origin" if dossier else ""
-    label = ("Origin / " if dossier else "") + SURF_LABEL[p["surface"]]
-    return f'<span class="surf surf-{p["surface"]}{cls}">{label}</span>'
+    return f'<span class="surf surf-{p["surface"]}{cls}">{SURF_LABEL[p["surface"]]}</span>'
 
 def piece_mins(p):
     """The derived reading time, or None. A Tool carries none whatever its
@@ -3277,48 +3279,315 @@ def evidence_href(role, p):
     return p["url"]
 
 
-def lens_block(proofs):
-    """The five roles, each a task with the figure it ends on. Choosing one
-    turns the list into tabs over that role's recorded finding and its three
-    pieces to open first. Radio buttons and CSS do the whole of it, so it
-    works with no script; the script adds the address and the sphere."""
+def lens_block():
+    """The five roles as the page's table of contents: each row is a link to
+    its exhibit further down, with the task and the figure it ends on. Plain
+    links, so it works with no script; the script adds the address and the
+    sphere."""
     if not LENSES:
         return ""
     facts = lens_finding_facts()
-    picks, panels = [], []
-    base = LENS_ALL.get("practice") or []
+    rows = []
     for r in LENSES:
         rid = esc(r["id"])
         f = facts.get(r["id"]) or {}
-        # the radio lies over its own row, so the focus ring is drawn on the row
-        picks.append(f'<label class="pick" for="lens-{rid}"><input type="radio" name="lens" id="lens-{rid}" value="{rid}">'
-                     f'<span class="ls-role">{esc(r["label"])}</span>'
-                     f'<span class="ls-note">{esc(f.get("lead_note", ""))}</span>'
-                     f'<span class="ls-fig">{esc(f.get("lead_fig", ""))}</span>{icon("go")}</label>')
-        ps = lens_pieces(r)
-        flags = "".join(
-            f'<li><a href="{esc(evidence_href(r, p))}"><b>{esc(p["t"])}</b><span>{esc(p["s"])}</span></a></li>'
-            for p in ps[:LENS_FLAGSHIPS])
-        kicker = (r.get("kicker") or "").strip()
-        # the paid work stands above every role, so a role prints its own
-        # proof only where it has a different one
-        proof = "" if (r.get("practice") or []) == base else proofs.get(r["id"], "")
-        panels.append(
-            f'<div class="lens-panel" data-lens="{rid}">'
-            + (f'<p class="lens-kicker" id="kicker-{rid}">{esc(kicker)}</p>' if kicker else "")
-            + lens_finding(r["id"], fold=True)
-            + f'<ol class="lens-flag" aria-label="Open first for {esc(r["label"])}">{flags}</ol>'
-            + proof + '</div>')
+        rows.append(f'<li><a class="pick" href="#{rid}" data-role="{rid}">'
+                    f'<span class="ls-role">{esc(r["label"])}</span>'
+                    f'<span class="ls-note">{esc(f.get("lead_note", ""))}</span>'
+                    f'<span class="ls-fig">{esc(f.get("lead_fig", ""))}</span>{icon("fall")}</a></li>')
     data = json.dumps({r["id"]: [p["url"] for p in lens_pieces(r)] for r in LENSES},
                       separators=(",", ":"), ensure_ascii=False)
-    return (f'<fieldset class="lens" id="lens">\n'
-            f'      <legend class="vh">Work by role</legend>\n'
-            f'      <div class="lens-head"><span class="lab" aria-hidden="true">Work by role</span>'
-            f'<label class="lens-back" for="lens-all"><input type="radio" name="lens" id="lens-all" value="all" checked>All roles</label></div>\n'
-            f'      <div class="picks">{"".join(picks)}</div>\n'
-            f'      {"".join(panels)}\n'
+    return (f'<nav class="lens" id="lens" aria-labelledby="lens-h">\n'
+            f'      <div class="lens-head"><h2 id="lens-h">Work by role</h2>'
+            f'<button type="button" class="lens-back jsonly" id="lens-all" hidden>Show every role</button></div>\n'
+            f'      <ol class="picks">{"".join(rows)}</ol>\n'
             f'      <script type="application/json" id="lens-roles">{data}</script>\n'
-            f'    </fieldset>')
+            f'    </nav>')
+
+
+# ---------------------------------------------------------- exhibits ----
+# The five findings, open on the page, each composed for what it has to show:
+# a forest whose four marked trees stand at the four scores, a nought engraved
+# from the two errors it hides, a contour map of value, every price line as
+# one stroke, and one line for a question left open. build/scenes.py draws
+# them; every figure comes from the record lens_finding_facts() cites.
+
+def _pct(x):
+    return ("%.2f" % x).rstrip("0").rstrip(".") + "%"
+
+
+def fig_readings():
+    """Audit: one filing under each recorded reading of the model, against
+    both cut-offs."""
+    import flagged_figures as ff
+    t_in, p_in, _pos = ff.load()
+    reads = [(n_, d, v["M"]) for n_, d, v in ff.readings(t_in, p_in)]
+    cuts = sorted(float(k[len("flag_at_"):]) for k in sino_forest_row() if k.startswith("flag_at_"))
+    # height is the score, so a crown over a cut-off line is a flag at it
+    lo, hi = min([m for _n, _d, m in reads] + cuts) - .06, max([m for _n, _d, m in reads] + cuts) + .1
+    Y = lambda m: _pct((hi - m) / (hi - lo) * 100)
+    trees = "".join(
+        f'<li class="wd-t{" on" if i == 0 else ""}{" up" if m > cuts[-1] else ""}" style="--x:{_pct((i + .5) / len(reads) * 100)};--y:{Y(m)}">'
+        f'<b>{_minus(m)}</b><span><em>{esc(n_)}</em> {esc(d)}</span></li>'
+        for i, (n_, d, m) in enumerate(reads))
+    label = ("Sino-Forest's FY2010 filing under %d readings of the model, against the cut-offs at %s: %s."
+             % (len(reads), " and ".join(_minus(c) for c in cuts),
+                "; ".join("%s, %s, %s" % (n_, d, _minus(m)) for n_, d, m in reads)))
+    over = sum(1 for _n, _d, m in reads if m > cuts[-1])
+    return (f'<figure class="fig fig-wood"><div class="wd-box" role="img" aria-label="{esc(label)}">'
+            f'<p class="wd-cut" style="--y:{Y(cuts[-1])}"><b>{_minus(cuts[-1])}</b> standard cut-off</p>'
+            f'<p class="wd-cut loose" style="--y:{Y(cuts[0])}"><b>{_minus(cuts[0])}</b> loose cut-off</p>'
+            f'<ol class="wd">{trees}</ol></div>'
+            f'<figcaption>The four marked trees stand at the four scores: above a line, that cut-off flags the filing. '
+            f'The rest of the forest is drawn, and measures nothing.</figcaption></figure>', reads, cuts, over)
+
+
+def fig_slips():
+    """Tax: the keyed return against its slips, slip by slip. The totals agree
+    and two rows do not."""
+    sc = _read_json("content/sign-case.json")
+    count = lambda rows, r: sum(int(x["cents"]) for x in rows if (x["form"], x["issuer"], x["line"]) == (r["form"], r["issuer"], r["line"]))
+    cash = lambda c: format(c / 100.0, ",.2f")
+    body = ""
+    for r in sc["envelope"]:
+        e, k = count(sc["envelope"], r), count(sc["keyed"], r)
+        d = (k - e) / 100.0
+        body += (f'<tr{(" class=off" if d > 0 else " class=\"off neg\"") if d else ""}><th scope="row"><i>{esc(r["form"])}</i> {esc(r["issuer"])}</th>'
+                 f'<td>{cash(e)}</td><td>{cash(k)}</td><td>{_signed_money(d).replace("$", "") if d else "0.00"}</td></tr>')
+    te, tk = (sum(int(r["cents"]) for r in sc[x]) for x in ("envelope", "keyed"))
+    return (f'<table class="fig fig-rec"><caption class="vh">The keyed return against its slips, in dollars</caption>'
+            f'<thead><tr><th scope="col">Slip</th><th scope="col">On slip</th><th scope="col">Keyed</th>'
+            f'<th scope="col">Difference</th></tr></thead><tbody>{body}</tbody>'
+            f'<tfoot><tr><th scope="row">{esc(sc["total_line"]["name"])}</th><td>{cash(te)}</td><td>{cash(tk)}</td>'
+            f'<td>{cash(tk - te)}</td></tr></tfoot></table>')
+
+
+def fig_zero():
+    """Tax: the nought the totals print, engraved from the two errors that
+    make it, one stroke to the dollar."""
+    dup, miss = sign_case_slips()
+    over, under = sum(c for _f, _l, c in dup) // 100, sum(c for _f, _l, c in miss) // 100
+    label = f"A nought in two halves: {over} strokes for the {dup[0][0]} keyed twice, {under} for the {miss[0][0]} never keyed."
+    cap = (f"{over} strokes in each half, one for every dollar." if over == under
+           else f"{over} strokes above and {under} below, one for every dollar.")
+    return (scenes.zero(over, under, (_signed_money(over).replace(".00", ""), f"{dup[0][0]} keyed twice"),
+                        (_signed_money(-under).replace(".00", ""), f"{miss[0][0]} never keyed"), esc(label))
+            + f'<figcaption>{cap}</figcaption></figure>')
+
+
+def value_map_facts():
+    """What the map is drawn from: the recorded grid, the close, the four
+    corners of the bridge, and the two published readings."""
+    vo = _read_json("content/valuation-output.json")
+    return vo["grid"], desk_mod.model()["price"] / 100.0, dollarama_bridge_details()
+
+
+def fig_map():
+    """FP&A: value over the two assumptions, as contours. The two ways from
+    the low corner to the high one are the two orders the bridge averages."""
+    grid, close, db = value_map_facts()
+    (s0, s1), (t0, t1) = db["shares"], db["tgs"]
+    svg, labels, cl, at, lines = scenes.value_map(
+        grid, close, [("a", [(t0, s0), (t0, s1), (t1, s1)]), ("b", [(t0, s0), (t1, s0), (t1, s1)])])
+    pin = lambda t, g, cls, txt: '<span class="vm-p %s" style="left:%s;top:%s"><b>%s</b></span>' % (cls, _pct(at(t, g)[0]), _pct(at(t, g)[1]), txt)
+    c = db["corners"]
+    pins = (pin(t0, s0, "ne", _money(c[(s0, t0)])) + pin(t0, s1, "ne", _money(c[(s1, t0)]))
+            + pin(t1, s0, "nw", _money(c[(s0, t1)])) + pin(t1, s1, "nw", _money(c[(s1, t1)])))
+    # the step a reader can hold in one glance: one point of growth, at the
+    # share the published reading uses
+    mx, my = at((t0 + t1) / 2.0, s1)
+    ways = '<span class="vm-l vm-step" style="left:%s;top:%s">+%s for one point</span>' % (_pct(mx * .82), _pct(my), _money(db["t_hi"]))
+    marks = "".join('<span class="vm-l" style="left:%s;top:%s">$%d</span>' % (_pct(x), _pct(y), v) for v, x, y in labels)
+    cx, cy = min(cl, key=lambda q: abs(q[1] - 460 * .16))
+    marks += '<span class="vm-l vm-lc" style="left:%s;top:%s">%s, the close</span>' % (_pct(cx / 10), _pct(cy / 4.6), _money(close))
+    label = ("Value of one Dollarama share over terminal growth, %d%% to %d%%, and the growth share of capital spending, 0%% to 100%%: "
+             "%s at the low corner, %s and %s at the two corners between, %s at the high one."
+             % (t0, t1, _money(c[(s0, t0)]), _money(c[(s1, t0)]), _money(c[(s0, t1)]), _money(c[(s1, t1)])))
+    return (f'<figure class="fig fig-vm"><div class="vm-box" role="img" aria-label="{esc(label)}">'
+            f'<div class="vm-plot">{svg}{marks}{pins}{ways}</div>'
+            f'<p class="vm-y"><span>100%</span><span>{s1}%</span><span>0%</span></p>'
+            f'<p class="vm-x"><span>{t0}%</span><b>Terminal growth</b><span>{t1}%</span></p>'
+            f'<p class="vm-yt"><b>Growth share of capital spending</b></p></div>'
+            f'<figcaption>Each line joins equal values, a dollar apart. In the shaded corner the model reaches the close of {_money(close)}.</figcaption></figure>')
+
+
+def fig_exceptions():
+    """Data: the exception grid, one switch over forty synthetic products. Drawn in
+    its unit-weighted state so it reads without a script; the switch and the
+    grid come alive with one."""
+    f = inventory_facts()
+    cells = scenes.price_lines(f["prods"], [r[2] for r in f["rows"]])
+    grid = "".join(
+        f'<button type="button" data-i="{i}" class="iv-p{" on" if r[3][1] else ""}" '
+        f'aria-pressed="{"true" if r[0] == f["star"] else "false"}" tabindex="{0 if r[0] == f["star"] else -1}" '
+        f'aria-label="{r[0]}, {"flagged" if r[3][1] else "no exception"}">{r[0]}{cells[i]}</button>'
+        for i, r in enumerate(f["rows"]))
+    star = next(r for r in f["rows"] if r[0] == f["star"])
+    data = json.dumps(f["rows"], separators=(",", ":"))
+    return f"""<div class="fig iv" id="iv">
+    <div class="iv-modes jsonly" role="group" aria-label="How prices are averaged"><button type="button" data-how="0" aria-pressed="false">Every line equally</button><button type="button" data-how="1" aria-pressed="true">Weighted by units</button></div>
+    <div class="iv-grid" data-w="1" style="--lvl:{_pct(scenes.LEVEL * 100)}" role="group" aria-label="Products. Choose one to see its averages.">{grid}</div>
+    <p class="iv-key" aria-hidden="true"><span><i class="k-c"></i>Purchase</span><span><i class="k-s"></i>Sale</span><span><i class="k-a"></i>Average cost</span><span><i class="k-l"></i>Average price</span></p>
+    <p class="iv-read" aria-live="polite">{inventory_readout(star, 1)}</p>
+    <script type="application/json" id="iv-data">{data}</script>
+  </div>"""
+
+
+def fig_question(cb):
+    """Consulting: the question as it was filed, and where its answer landed."""
+    p_ = cb["p"]
+    label = "Probability scale from 0 to 1, with the recorded answer, %s, at %.2f." % (cb["verdict"].lower(), p_)
+    return (f'<div class="fig fig-q"><dl><div><dt>The question, as filed</dt><dd>{esc(cb["question"])}</dd></div>'
+            f'<div><dt>Evidence locked at</dt><dd>{esc(cb["cutoff_s"])}</dd></div></dl>'
+            f'<div class="q-scale" role="img" aria-label="{esc(label)}" style="--p:{_pct(p_ * 100)}"><i></i>'
+            f'<b>{esc(cb["verdict"].capitalize())}</b><span>0, no</span><span>1, yes</span></div></div>')
+
+
+def exhibit_copy():
+    """Each exhibit's heading, figure caption, sentence and links. Every
+    numeral is read from the record the exhibit draws."""
+    db = dollarama_bridge_details()
+    tg = float(_read_json("content/valuation-output.json")["bridge"]["terminal_growth_average"])
+    iv = inventory_facts()
+    cb = crucible_backtest()
+    rd, reads, cuts, over = fig_readings()
+    dup, miss = sign_case_slips()
+    words = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six"}
+    return {
+        "audit": {
+            "h": f"One filing, {words[len(reads)].lower()} readings of the same fraud screen.", "em": f"{words[len(reads)].lower()} readings",
+            "unit": "Sino-Forest\u2019s FY2010 M-score",
+            "fig": rd,
+            "p": (f"Sino-Forest passes the standard cut-off and fails the loose one. {words[over]} of the other readings "
+                  "flag it at both, so the verdict turns on which reading of the model you can defend."),
+            "links": [("flagged-in-hindsight.html", "Read Flagged in Hindsight", "go")],
+        },
+        "tax": {
+            "h": "The totals agree. The return is still wrong.", "em": "still wrong.",
+            "unit": "on both sides of a fictional T1",
+            "fig": fig_slips(), "art": fig_zero(),
+            "p": (f"One {dup[0][0]} was keyed twice and a {miss[0][0]} never was, so the two errors cancel. A sum check signs this return; "
+                  "matching each slip to its line sends it back."),
+            "links": [("would-you-sign.html#mark", "Mark the return yourself", "go")],
+        },
+        "fpa": {
+            "h": "One share of Dollarama, two values, and what separates them.", "em": "two values,",
+            "unit": f"between {_money(db['from_val'])} and {_money(db['to_val'])} a share",
+            "fig": fig_map(),
+            "p": (f"Raise the growth share of capital spending first and it adds {_money(db['g_lo'])}; raise it second and it adds {_money(db['g_hi'])}. "
+                  f"Averaged over both orders, terminal growth explains {_money(tg)} of the gap and the growth share, which the filings do not disclose, {_money(db['avg'])}. "
+                  f"The last {_money(db['adj'])} is the published share, {db['published']:.2f}%, which the map rounds to {db['shares'][1]}%."),
+            "links": [("dollarama-desk.html#which-assumption-moves-the-value", "Open the Dollarama desk", "go"),
+                      ("dollarama-model.xlsx", "The model, Excel", "down")],
+        },
+        "data": {
+            "h": "Which products cost more than they sell for?", "em": "cost more",
+            "unit": f"to investigate, {iv['n']['units']} of {len(iv['rows'])} products flagged",
+            "live": True,
+            "fig": fig_exceptions(),
+            "p": (f"The same {iv['lines']} price lines give {iv['total']['plain']} or {iv['total']['units']}, depending on how the prices are "
+                  f"averaged. Product {iv['star']} shows why. One purchase covered {iv['star_big']} of the {iv['star_units']} units bought. "
+                  f"Count every line equally and its {iv['star_cents']} exception disappears. The data is synthetic."),
+            "links": [(exception_page(), "Read the working paper", "go"),
+                      ("disappearing-exception.csv", f"The {iv['lines']} lines, CSV", "down")],
+        },
+        "consulting": {
+            "h": "When the evidence does not settle it, say so.", "em": "say so.",
+            "unit": f"probability, on evidence to {cb['cutoff_s']}",
+            "fig": fig_question(cb),
+            "p": ("The engine takes a claim apart, attacks it and grades what survives. With its evidence locked at the cut-off, "
+                  "this question was undecided, and the output says so."),
+            "links": [("crucible-cockpit.html", "Open Crucible Cockpit", "go"),
+                      ("crucible-run-0.html", "Read this run", "go")],
+        },
+    }
+
+
+_COURSE_NAME = re.compile(r"^[A-Z]{3,4} \d{3}\b.*Assignment")
+
+
+def plain_name(p):
+    """A piece's name and its second line for a reader who does not know the
+    course: a title that is only a course code gives way to the subtitle."""
+    return (p["s"], p["t"]) if _COURSE_NAME.match(p["t"]) and p.get("s") else (p["t"], p["s"])
+
+
+def exhibit_more(r, slug):
+    """The two pieces an exhibit names after its own, and the ones its globe
+    labels: the role's first pieces, less the exhibit's own."""
+    return [p for p in lens_pieces(r)[:LENS_FLAGSHIPS + 1] if p["slug"] != slug][:LENS_FLAGSHIPS - 1]
+
+
+def exhibits():
+    """One open section per role, in the order content/pieces.json gives."""
+    facts, copy = lens_finding_facts(), exhibit_copy()
+    base = LENS_ALL.get("practice") or []
+    out = []
+    for r in LENSES:
+        f, c = facts.get(r["id"]), copy.get(r["id"])
+        if not f or not c:
+            continue
+        rid = esc(r["id"])
+        acts = "".join(f'<a href="{esc(h)}"{" download" if ic == "down" else ""}>{icon("down") if ic == "down" else ""}{esc(t)}'
+                       f'{icon("go") if ic == "go" else ""}</a>' for h, t, ic in c["links"])
+        also = "".join(f'<li><a href="{esc(evidence_href(r, p))}">{esc(plain_name(p)[0])}</a><span>{esc(plain_name(p)[1])}</span></li>'
+                       for p in exhibit_more(r, f["slug"]))
+        skills = "".join(f"<li>{esc(x)}</li>" for x in r.get("skills") or [])
+        # what the reader has done for this role away from the site; the paid
+        # job stands once, on the first screen, and is not repeated here
+        did = "".join(practice_callout(resolve_practice(ref), f"{r['id']}.practice[{i}]")
+                      for i, ref in enumerate(r.get("practice") or []) if ref not in base)
+        steps = "".join("<li>%s</li>" % esc(x) for x in f["prov"])
+        head = "".join("<span>%s</span> " % esc(x) for x in re.split(r"(?<=[.]) ", c["h"])).strip()
+        head = head.replace(esc(c["em"]), "<em>%s</em>" % esc(c["em"]), 1)
+        out.append(f"""<section class="exhibit" id="{rid}" data-role="{rid}" data-url="{esc(f['href'].split('#')[0])}" aria-labelledby="{rid}-h">
+    <div class="scene">
+      <div class="ex-head"><p class="ex-role">{esc(r["label"])}</p>
+      <h2 id="{rid}-h">{head}</h2></div>
+      <div class="ex-say"><p class="ex-fig"{' aria-live="polite"' if c.get("live") else ""}><b>{esc(f["fig"])}</b> <span>{esc(c["unit"])}</span></p>
+      <p class="ex-p">{esc(c["p"])}</p>
+      <p class="links">{acts}</p></div>
+      <div class="ex-draw">{c["fig"]}</div>{('<div class="ex-art">%s</div>' % c["art"]) if c.get("art") else ""}
+    </div>
+    <div class="ex-more"><div><h3>Also for {esc(r["label"])}</h3><ul>{also}</ul></div><div class="ex-sk"><h3>Skills it shows</h3><ul>{skills}</ul></div>{did}</div>
+    <details class="trace"><summary>Trace this figure</summary><ol>{steps}</ol></details>
+  </section>""")
+    return "\n  ".join(out)
+
+
+RESULTS_PROBLEMS = []
+
+
+def results_statement():
+    """The closing statement: what each further piece found, then what the
+    whole file holds. A result is content (content/results.json) and each
+    carries the words its piece must print; one that no longer does is
+    reported by the build."""
+    del RESULTS_PROBLEMS[:]
+    by = {p["slug"]: p for p in P}
+    rows = []
+    for r in _read_json("content/results.json")["rows"]:
+        p = by.get(r["slug"])
+        if not p:
+            RESULTS_PROBLEMS.append(f"content/results.json names {r['slug']}, which is not a listed piece")
+            continue
+        raw = open(os.path.join(ROOT, p["url"]), encoding="utf-8", errors="ignore").read()
+        flat = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style)\b.*?</\1>", " ", raw, flags=re.S))))
+        if r["proof"] not in flat and re.sub(r"\s+", "", r["proof"]) not in re.sub(r"\s+", "", flat):
+            RESULTS_PROBLEMS.append(f"content/results.json: {r['slug']} no longer prints \u201c{r['proof']}\u201d")
+        rows.append(f'<tr class="item" data-piece="{esc(p["slug"])}"><td class="res"><b>{esc(r["fig"])}</b></td>'
+                    f'<th scope="row"><span>{esc(r["what"])}</span><a href="{esc(p["url"])}">{esc(p["t"])}</a></th></tr>')
+    foots = []
+    for lab, k, href in (("Independent", "independent", "research.html"), ("Coursework", "course", "coursework.html"),
+                         ("Personal", "personal", "library.html#personal")):
+        foots.append(f'<tr class="sub"><th scope="row"><a href="{href}">{lab}</a></th><td>{md(ST[k]["n"], "pieces", None, str(ST[k]["n"]))}</td>'
+                     f'<td>{md(ST[k]["words"], "words")}</td></tr>')
+    foot_t = (f'<table class="foots"><caption>The whole file</caption><thead><tr><th scope="col">Origin</th><th scope="col">Pieces</th>'
+              f'<th scope="col">Words</th></tr></thead><tbody>{"".join(foots)}</tbody><tfoot><tr class="total"><th scope="row"><a href="library.html">All work</a></th>'
+              f'<td>{md(len(P), "pieces", None, str(len(P)))}</td><td>{md(TOTAL_WORDS, "words")}</td></tr></tfoot></table>')
+    return (f'<table class="results"><caption class="vh">Further pieces, each with one result it records</caption>'
+            f'<thead class="vh"><tr><th scope="col">Result</th><th scope="col">What it measures, and the piece</th></tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table>'), foot_t
 
 
 def inventory_facts():
@@ -3340,7 +3609,7 @@ def inventory_facts():
     only = [k for k in runs["units"] if k not in runs["plain"]]
     star = max(only, key=lambda k: (runs["units"][k]["cents"], k)) if only else prods[0]["id"]
     sq = next(q for q in prods if q["id"] == star)
-    return {"rows": rows, "total": tot, "n": {h: len(runs[h]) for h in xc.WEIGH},
+    return {"rows": rows, "prods": prods, "total": tot, "n": {h: len(runs[h]) for h in xc.WEIGH},
             "lines": sum(len(q["cost"]) + len(q["sell"]) for q in prods), "star": star,
             "star_cents": xc.dollars(runs["units"][star]["cents"]) if star in runs["units"] else xc.dollars(0),
             "star_big": max(u for u, _ in sq["cost"]), "star_units": sum(u for u, _ in sq["cost"])}
@@ -3363,40 +3632,6 @@ def inventory_readout(row, how):
     state = f"${ct[how] / 100:,.2f} to investigate" if ct[how] else "No exception"
     return (f'<b>{pid}, {stock} in stock</b><strong>{state}</strong>'
             f'<span>Average cost ${c:.4f}, average price ${s:.4f}</span>')
-
-
-def inventory_section(num):
-    """The audit test a reader can run: forty synthetic products, one switch.
-    Drawn by the build in its unit-weighted state, so it reads without a
-    script; the switch and the grid come alive with one."""
-    f = inventory_facts()
-    grid = "".join(
-        f'<button type="button" data-i="{i}" class="iv-p{" on" if r[3][1] else ""}" '
-        f'aria-pressed="{"true" if r[0] == f["star"] else "false"}" tabindex="{0 if r[0] == f["star"] else -1}" '
-        f'aria-label="{r[0]}, {"flagged" if r[3][1] else "no exception"}">{r[0]}</button>'
-        for i, r in enumerate(f["rows"]))
-    star = next(r for r in f["rows"] if r[0] == f["star"])
-    data = json.dumps(f["rows"], separators=(",", ":"))
-    return f"""<section class="band ground" id="inventory" aria-labelledby="inv-h">
-  <div class="shell invent">
-  <div class="iv-text">
-    <p class="lab"><span class="num tnum">{num:02d}</span> Run the test yourself. The data is synthetic.</p>
-    <h2 id="inv-h">Which products cost more than they sell for?</h2>
-    <p>On the same {f["lines"]} price lines, the amount to investigate rises from <b>{f["total"]["plain"]}</b> to
-    <b>{f["total"]["units"]}</b> when each price is weighted by its units.</p>
-    <p>Product {f["star"]} shows why. One purchase covered {f["star_big"]} of the {f["star_units"]} units bought. Count every
-    line equally and its {f["star_cents"]} exception disappears.</p>
-    <p class="links"><a href="{exception_page()}">Read the working paper {icon("go")}</a><a href="disappearing-exception.csv" download>{icon("down")}The {f["lines"]} lines, CSV</a></p>
-  </div>
-  <div class="iv" id="iv">
-    <div class="iv-modes jsonly" role="group" aria-label="How prices are averaged"><button type="button" data-how="0" aria-pressed="false">Every line equally</button><button type="button" data-how="1" aria-pressed="true">Weighted by units</button></div>
-    <p class="iv-total" aria-live="polite"><strong>{f["total"]["units"]}</strong> <span>{f["n"]["units"]} of {len(f["rows"])} products flagged</span></p>
-    <div class="iv-grid" role="group" aria-label="Products. Choose one to see its averages.">{grid}</div>
-    <p class="iv-read" aria-live="polite">{inventory_readout(star, 1)}</p>
-    <script type="application/json" id="iv-data">{data}</script>
-  </div>
-  </div>
-</section>"""
 
 
 def _inventory_demo():
@@ -3439,9 +3674,9 @@ def _inventory_demo():
             on = re.findall(r'class="iv-p on"[^>]*>(P\d+)<', raw)
             if on != listed:
                 out.append("the inventory test marks %d products; the file lists %d" % (len(on), len(listed)))
-            if "<strong>%s</strong> <span>%d of %d products flagged</span>" % (shown, len(listed), len(rows)) not in raw:
+            if "<b>%s</b> <span>to investigate, %d of %d products flagged</span>" % (shown, len(listed), len(rows)) not in raw:
                 out.append("the inventory test's total is not %s over %d products" % (shown, len(listed)))
-    if "rises from <b>%s</b> to\n    <b>%s</b>" % tuple(totals) not in raw:
+    if "price lines give %s or %s, depending" % tuple(totals) not in raw:
         out.append("the sentence beside the inventory test does not state %s and %s" % tuple(totals))
     return out
 
@@ -3475,39 +3710,22 @@ def plate_field_note():
 
 
 def lens_beacons():
-    """The beacons: for each role, its flagships as numbered links laid over
-    the home sphere, each joined by the script to its document's disc. They
-    are the same links the role's Open first list carries, in the same order,
-    and they are hidden until the script has a sphere to lay them on, so a
-    reader without scripts loses nothing the lens panel does not already give.
-    Check 52 holds the hrefs to the role's first pieces. No roles, no layer."""
-    sets = []
+    """The labels: for each role, the pieces its exhibit names after its own,
+    as links laid over the home sphere and joined by the script to their
+    documents. They are the links the exhibit already carries, in the same
+    order, hidden until the script has a sphere to lay them on, so a reader
+    without scripts loses nothing. The exhibit's own piece needs no label:
+    the globe turns to it."""
+    facts, sets = lens_finding_facts(), []
     for r in LENSES:
-        ps = lens_pieces(r)[:LENS_FLAGSHIPS]
+        ps = exhibit_more(r, (facts.get(r["id"]) or {}).get("slug"))
         if not ps:
             continue
-        links = "".join(
-            f'<a class="bcn" href="{esc(p["url"])}" '
-            f'aria-label="{i:02d}, open first for {esc(r["label"])}: {esc(p["t"])}">{i:02d}</a>'
-            for i, p in enumerate(ps, 1))
+        links = "".join(f'<a class="bcn" href="{esc(p["url"])}">{esc(plain_name(p)[0])}</a>' for p in ps)
         sets.append(f'<div class="bcn-set" data-lens="{esc(r["id"])}" hidden>{links}</div>')
     if not sets:
         return ""
     return f'<div class="bcn-layer" id="atlasmini-bcn" hidden>{"".join(sets)}</div>'
-
-
-def lens_captions():
-    """One line per role above the sphere's key, counting the role's pieces
-    from content/pieces.json; the script shows the chosen role's line."""
-    caps = []
-    for r in LENSES:
-        ps = lens_pieces(r)
-        if not ps:
-            continue
-        k = min(len(ps), LENS_FLAGSHIPS)
-        caps.append(f'<p class="lens-cap" data-lens="{esc(r["id"])}" hidden>Lit: the {len(ps)} pieces for '
-                    f'{esc(r["label"])}. {1:02d} to {k:02d} are the ones to open first.</p>')
-    return "\n      ".join(caps)
 
 
 def lens_labels_json():
@@ -3567,77 +3785,17 @@ def role_context(page):
 
 
 def page_index():
-    feats  = featured_pieces()[:HOME_ROWS]
-    gt = figs.group_totals()
-    ex = exceptions()
-    fams = google_font_families()
     ATLAS_N, ATLAS_PTS, ATLAS_SHARED = atlas_teaser_bits()
     ATLAS_FIELD = json.dumps(atlas_mod.scalar_field(ATLAS["points"], 130, 65), separators=(",", ":"))
     # the two parallels that bound the zones, as y, for the sphere to draw
     ATLAS_ZONES = ",".join("%.3f" % ATLAS["zones"][z][1] for z in ("independent", "course") if z in ATLAS["zones"])
-    F = atlas_facts()
     N_EDGES = len(ATLAS.get("edges", []))
-    n_undrawn = len(ex["undrawn"])
-
-    rows = []
-    for p in feats:
-        lift = flagged_lift(p) if p["slug"] == "flagged-in-hindsight" else None
-        rows.append(stmt_row(p, lift))
-    featured_slugs = {p["slug"] for p in feats}
-    extra_slugs = set()
-    for role in LENSES:
-        for p in lens_pieces(role):
-            if p["slug"] not in featured_slugs and p["slug"] not in extra_slugs:
-                rows.append(stmt_row(p, featured=False))
-                extra_slugs.add(p["slug"])
-    n_feat_ind = sum(1 for p in feats if p["surface"] == "independent")
-    ind = ST["independent"]
-    more = ind["n"] - n_feat_ind
-    subs = [
-        stmt_subrow("Independent", ind, "research.html", 2, n=ind["n"]),
-        stmt_subrow("Coursework", ST["course"], "coursework.html", 2, n=ST["course"]["n"]),
-        stmt_subrow("Personal", ST["personal"], "library.html#personal", 3, n=ST["personal"]["n"]),
-        stmt_subrow("All work",
-                    {"words": TOTAL_WORDS, "figures": TOTAL_FIGS, "tables": TOTAL_TBLS},
-                    "library.html", None, cls="total", n=len(P)),
-    ]
-    # families by count, most pieces first, ties by name
-    famcount = {}
-    for fs in fams.values():
-        for f in fs:
-            famcount[f] = famcount.get(f, 0) + 1
-    fam_line = ", ".join(f"{esc(f)} on {c}" for f, c in sorted(famcount.items(), key=lambda x: (-x[1], x[0])))
-    # the sentence exists only while the count it states is above zero: when
-    # every typeface is self-hosted the exception is gone, not reworded
-    fonts_sentence = (f"{len(ex['fonts'])} pieces load a typeface from Google Fonts, {fam_line}; "
-                      f"everything else on the site makes no external request."
-                      if ex["fonts"] else
-                      "No piece loads a typeface from another origin; nothing on the site makes an external request.")
-
-    # two figures lifted from their pieces, each with the rule the shelf gives it
-    figs_html = "\n".join(
-        lifted(LIFTS[slug][0], LIFTS[slug][1], _by_slug_all[slug]["t"], LIFTS[slug][2],
-               _by_slug_all[slug]["url"], LIFT_GLYPH.get(slug))
-        for slug in ("the-trillion-dollar-vintage", "whose-losses-count") if slug in LIFTS and slug in _by_slug_all)
-    tools = [p for p in P if p["k"] == "Tool"]
-    # One row per tool, the way the statement lists a piece: a thirty-second
-    # reader on a phone gets the whole shelf in a screen, and the seven
-    # tiles this replaced cost 1,500px that reader never reached.
-    tiles = "\n".join(
-        f'      <li><span class="num tnum">{i:02d}</span>'
-        f'<div class="tl-t"><h3><a href="{p["url"]}">{esc(p["t"])}</a></h3><p class="s">{esc(p["s"])}</p></div>'
-        f'<p class="tl-m">{surf(p)}<span class="tl-run">{"Installs to a phone" if p["pwa"] else "Runs in the browser"}</span></p></li>'
-        for i, p in enumerate(tools, 1))
-    lifts_count = (f'{len(LIFTS)} lifted on the <a class="inlink" href="research.html">research shelf</a>')
-
-    proofs = lens_proofs()
-    rules = "".join(f'#lens:has(#lens-{esc(r["id"])}:checked) #kicker-{esc(r["id"])}{{display:block}}'
-                    for r in LENSES if (r.get("kicker") or "").strip())
-    kicker_css = f"<style>{rules}</style>" if rules else ""
+    results, foots = results_statement()
+    close_term = f"Available {esc(COOP_TERM)}." if COOP_TERM else "Get in touch."
     body = f"""<div class="shell home">
   <section class="intro" aria-label="Who this is">
     {hero_intro()}
-    {lens_block(proofs)}
+    {lens_block()}
   </section>
   <div class="descent-globe" id="sphere-stage-wrap">
     <div class="stage-globe">
@@ -3646,7 +3804,7 @@ def page_index():
           <span class="sphere-exp-title">The atlas of the work</span>
           <button type="button" class="sphere-close-btn" id="sphere-close-btn" aria-label="Close expanded sphere">Done</button>
         </div>
-        <div class="tease-globe hero-globe" id="atlasmini" data-pts="{ATLAS_PTS}" data-zones="{ATLAS_ZONES}" data-fill="0.375" data-horizon="0" aria-hidden="true"></div>
+        <div class="tease-globe hero-globe" id="atlasmini" data-pts="{ATLAS_PTS}" data-zones="{ATLAS_ZONES}" data-fill="0.4" data-horizon="0" aria-hidden="true"></div>
         <p class="sphere-exp-hint jsonly" id="sphere-exp-hint" hidden>Drag to turn it. Tap a mark to see what it links to.</p>
         <script type="application/json" id="atlasmini-docs">{atlas_home_links()}</script>
         <script type="application/json" id="atlasmini-field">{ATLAS_FIELD}</script>
@@ -3654,118 +3812,52 @@ def page_index():
         <div class="globe-card" id="atlasmini-card" hidden><a class="gc-t" href="atlas.html"></a><span class="gc-d"></span></div>
       </div>
       <div class="globe-cap">
+        <p class="facing" aria-live="off"></p>
         <p class="globe-t"><b>Atlas of the work</b> <span>{ATLAS_N} sections, every one a link</span></p>
+        <nav class="rail-nav jsonly" aria-label="Role sections">{"".join(f'<a href="#{esc(r["id"])}" data-rail="{esc(r["id"])}">{esc(r["label"])}</a>' for r in LENSES)}</nav>
         <p class="globe-go"><button type="button" class="sphere-expand-btn jsonly" id="sphere-expand-btn" aria-expanded="false" aria-controls="sphere-stage-wrap">Enlarge</button><a id="horizon-atlas-link" href="atlas.html">Open the Atlas {icon("go")}</a></p>
       </div>
-      <p class="facing" aria-live="off"></p>
-      {lens_captions()}
       <details class="plate-spec">
         <summary>How this globe is drawn</summary>
         <p class="globe-key">Point at a mark, or tap it, and chords join its document to the documents its prose links, or that link it. <span class="gc-l">{N_EDGES}</span> such links are recorded. <a class="inlink" href="atlas.html?sample=1">Sample 20 by words</a>.</p>
         <p class="globe-key">{plate_field_note()}</p>
-        <p class="globe-key">Where a mark sits is a rule the build checks: each origin's zone of latitude has the area of its share of the sections, each document is a disc of two thirds of its share's area, settled clear of every other inside its zone, and its sections lie on a spiral inside the disc, the first at the centre and the last at the rim. Choose a role and the sphere turns to that role's territory, lights its marks, and draws the chords among the documents that role names. As a featured row reaches the reading line the sphere turns to face that document.</p>
+        <p class="globe-key">Where a mark sits is a rule the build checks: each origin's zone of latitude has the area of its share of the sections, each document is a disc of two thirds of its share's area, settled clear of every other inside its zone, and its sections lie on a spiral inside the disc, the first at the centre and the last at the rim. As an exhibit is read the sphere turns to the document that records its figure and lights the pieces its role names.</p>
       </details>
       <noscript><p class="note">The sphere needs a browser that runs scripts.
       The <a class="inlink" href="atlas.html">full index</a> does not.</p></noscript>
     </div>
   </div>
-  <section class="band statement" id="statement" aria-labelledby="stmt-h">
-    {sect_head(1, "Statement of work", f'<span class="stmt-default">{len(feats)} featured pieces, then every origin, then the whole.</span><span class="stmt-role" hidden>Your role’s pieces, then the remaining featured pieces, then every origin and the whole.</span> As a row reaches the reading line the globe turns to face that document. Every figure is counted by the build, never typed; <a class="inlink" href="controls.html">the controls</a> list what is tested.', f'<a class="inlink" href="#notes">Notes 1 to 6 &#8595;</a>', "stmt-h")}
-    <div class="pane">
-      <table class="st">
-        {stmt_head_cells()}
-        <tbody>
-{chr(10).join(rows)}
-{chr(10).join(subs)}
-        </tbody>
-      </table>
-    </div>
-    <p class="stmore"><a class="inlink" href="selected.html">The featured pieces, each read against the same eight questions <span aria-hidden="true">&#8594;</span></a></p>
-  </section>
+  <div class="exhibits">
+  {exhibits()}
+  </div>
 </div>
 
-{inventory_section(2)}
-
-<section class="band" id="figures" aria-labelledby="fig-h">
+<section class="band statement" id="statement" aria-labelledby="stmt-h">
   <div class="shell">
-  {sect_head(3, "Two figures, lifted from their pieces", "", lifts_count, "fig-h")}
-  <div class="figband">
-{figs_html}
-  </div>
-  </div>
-</section>
-
-<section class="band shell" id="corpus" aria-labelledby="corpus-h">
-  {sect_head(4, 'The statement, drawn to scale <a class="nref" href="#n6">6</a>', "Every document on this site, measured from the files themselves rather than estimated.", f"{TOTAL_WORDS:,} words", "corpus-h")}
-  <div class="corpus">
-    <a class="skip" href="#corpus-table">Skip the drawing to the table of its numbers</a>
-    <div class="plot">
-      {figs.corpus_svg()}
+    <h2 id="stmt-h">What the other pieces found</h2>
+    <div class="stmt">
+      {results}
+      <div class="stmt-foot">{foots}
+        <p class="stmore"><a href="library.html">Browse all work {icon("go")}</a><a href="selected.html">The featured pieces, compared {icon("go")}</a></p>
+        <p class="material">These are my own artefacts, written by me for my own use. They are not course materials,
+        not official solutions, and not a substitute for the standards themselves.</p>
+      </div>
     </div>
-    <aside class="rail-app" aria-label="How to read the figure">
-      <h3>How to read it</h3>
-      <p class="scaleread">{marks_mod.glyph_svg("tested")}<span><b>One square is {figs.UNIT} words.</b>
-      The square never rescales, so a long piece is long on the page. The unit is a choice, declared once:
-      the drawing is held to it rather than fitted to whatever would make the shelf look even.</span></p>
-      <div class="cf-read" id="corpusread" aria-live="polite">
-        <div class="cf-rest">Point at a row, or tab into the drawing, to read the document it belongs to.</div>
-        <div class="cf-out" hidden>
-          <b class="cf-name"></b>
-          <span class="cf-meta"></span>
-          <span class="cf-bar" aria-hidden="true"><i></i></span>
-          <span class="cf-share"></span>
-        </div>
-      </div>
-      <div class="key">
-        <span><i aria-hidden="true"></i>Solid: independent work</span>
-        <span><i class="open" aria-hidden="true"></i>Open outline: coursework</span>
-        <span><i class="half" aria-hidden="true"></i>Solid, lighter: personal interest</span>
-      </div>
-      <p>Of the words drawn here, counting only the pieces of {DOC_MIN:,} words or more, {gt['course']:,}
-      were written for a course, most of it one course rebuilt end to end, and {gt['independent']:,} because
-      I wanted the answer and nobody asked for them. The statement above counts every piece, so its
-      totals run higher: the {n_undrawn} pieces under the floor are in it and not drawn.</p>
-      <p><a class="openlink" href="colophon.html">How every number here is measured &#8594;</a></p>
-    </aside>
   </div>
-  <details class="tv spaced" id="corpus-table">
-    <summary>The numbers behind the figure</summary>
-    {figs.corpus_table()}
-  </details>
 </section>
 
-<section class="band ground" id="tools" aria-labelledby="tools-h">
+<section class="band close" aria-labelledby="close-h">
   <div class="shell">
-  {sect_head(5, "Interactive tools", f"Things you use rather than read. Each opens and runs in the browser; {N_PWA} install to a phone home screen.", f"{N_TOOLS} tools", "tools-h")}
-  <ol class="toolledger">
-{tiles}
-  </ol>
-  </div>
-</section>
-
-<section class="notes shell" id="notes" aria-labelledby="notes-h">
-  {sect_head(6, "Notes to the statement", "", "", "notes-h")}
-  <ol>
-    <li id="n1"><b>Basis of measurement.</b> Words are the text of the rendered page after its own scripts have run, with script, style and noscript blocks removed and collapsed answers included. A figure is a top-level drawing covering at least 6,000 square units. A table is a table. All three are counted in a headless browser after the page's own scripts have run. Minutes are the one figure on this page that is derived rather than counted: words divided by {WPM} words per minute, rounded. A page under {DOC_MIN:,} rendered words carries none, and neither does an interactive tool. <a href="colophon.html#definitions">The definitions in full.</a></li>
-    <li id="n2"><b>Origin.</b> Independent means I chose the question and finished it without a course asking for it: {ind['n']} pieces, the {n_feat_ind} above and {more} more on the <a href="research.html">research shelf</a>. Coursework means built while taking one of {len(COURSES)} courses, for the assessment that was coming: {ST['course']['n']} pieces, built from my course materials with AI assistance and then verified. Anything built alongside a course is filed as coursework even where the question was my own.</li>
-    <li id="n3"><b>Personal.</b> {ST['personal']['n']} pieces read and written for their own sake, with no claim on either shelf. They are counted above and listed in the <a href="library.html#personal">library</a>, not here.</li>
-    <li id="n4"><b>Exceptions.</b> {fonts_sentence} {n_undrawn} pieces render under {DOC_MIN:,} words and are counted above but not drawn in the figure; together they hold {ex['undrawn_words']:,} words. {len(ex['transcripts'])} run transcripts are measured but not listed. The {N_TOOLS} interactive tools sit on the shelf of the course or research that produced them and are counted once. <a href="colophon.html#exceptions">The exceptions, by name.</a></li>
-    <li id="n5"><b>The index.</b> {F["headN"]:,} section headings and {F["toolN"]} whole tools from the {len(P)} documents, and the author's own anchor: {F["total"]:,} marks placed on one sphere, every mark a link. <a href="atlas.html">The Atlas.</a></li>
-    <li id="n6"><b>The drawing.</b> The statement drawn to scale above, one square {figs.UNIT} words, solid for independent work, an open outline for coursework, lighter for personal. The square never rescales, so a long piece is long on the page.</li>
-  </ol>
-  <div class="prose material">
-    <h3>A note on the material</h3>
-    <p>These are my own artefacts, written by me for my own use. They are not course materials,
-    not official solutions, and not a substitute for the standards themselves. Where a figure or a
-    rule matters, check the primary source: the CPA Canada Handbook, the Income Tax Act, or the CRA.</p>
+    <h2 id="close-h">{close_term}</h2>
+    <p class="close-act"><a class="btn" href="resume.html">Read the resume</a><a href="mailto:{esc(EMAIL)}">{esc(EMAIL)}</a></p>
   </div>
 </section>
 """
-    return head(f"{SHORT} · portfolio",
+    return head(f"{SHORT} \u00b7 portfolio",
                 f"Alex Rajcoomar, Accounting and Financial Management at Waterloo. "
                 f"{preview_hire()} Research, study tools and references: {len(P)} pieces, "
                 f"{TOTAL_WORDS:,} words, all of them running.".replace("  ", " "),
-                "index.html", extra="\n" + jsonld_site() + kicker_css) + body + foot()
+                "index.html", extra="\n" + SERIF_PRELOAD + jsonld_site()) + body + foot(hire=False)
 
 # The specimen figure shown beside the lead belongs to one particular piece,
 # so it is registered against that piece rather than against the slot. Adding
@@ -4148,48 +4240,15 @@ def atlas_stage_order():
     return re.findall(r'"stage":\s*"(\w+)"', inspect.getsource(atlas_mod.labels))
 
 
-POLAR_R = 100       # the equator's radius in the drawing's own units
-
-
-def polar_points():
-    """The Atlas seen from above the north pole: every recorded position
-    whose north coordinate is not negative at the published index's
-    precision (two decimals), drawn at its other two coordinates, by kind.
-    The author's anchor is the one at the pole."""
-    code = {"independent": "i", "personal": "p", "course": "c", "author": "a"}
-    kind = {r["s"]: ("t" if r["k"] == "Tool" else code[r["surface"]]) for r in ATLAS["regions"]}
-    out = []
-    for q in ATLAS["points"]:
-        x, y, z = (round(v, 2) for v in q["p"][:3])
-        if y >= 0:
-            out.append((kind[q["s"]], round(x * POLAR_R, 1), round(z * POLAR_R, 1)))
-    return out
-
-
-def polar_view():
-    """The about page's view of the Atlas, looking down on the north pole,
-    where the author's anchor stands. One path per kind, a dot per section;
-    the anchor drawn as a ring. A link goes to the Atlas label that looks at
-    the northern zone."""
-    pts = polar_points()
-    if not pts:
-        return ""
-    order = atlas_stage_order()
-    north = (order.index("north") + 1) if "north" in order else 1
-    paths = []
-    for k in ("c", "p", "t", "i"):
-        d = "".join(f"M{x:g} {z:g}h0" for kk, x, z in pts if kk == k)
-        if d:
-            paths.append(f'<path class="pv-{k}" d="{d}"/>')
-    anchors = "".join(f'<circle class="pv-a" cx="{x:g}" cy="{z:g}" r="4"/>' for kk, x, z in pts if kk == "a")
-    R = POLAR_R
-    return (f'  <figure class="polar" id="polar">\n'
-            f'    <svg class="polar-svg" viewBox="{-R - 4} {-R - 4} {2 * R + 8} {2 * R + 8}" role="img" '
-            f'aria-label="The Atlas seen from above its north pole: every section north of the equator as a dot, and Alex at the pole">'
-            f'<circle class="pv-rim" cx="0" cy="0" r="{R}"/>{"".join(paths)}{anchors}</svg>\n'
-            f'    <figcaption><a class="polar-a" href="atlas.html#label-{north}">Atlas &#183; North '
-            f'<span aria-hidden="true">&#8599;</span></a></figcaption>\n'
-            f'  </figure>')
+def print_view():
+    """The about page's mark: a fingerprint whose ridges are the titles of
+    every piece, each set once, independent work nearest the core. The drawing
+    is for a pointer; the same pieces stand as a list on the Work page, which
+    the note beside it links, so nothing is reached only by reading a curve."""
+    groups = [[(p["t"], p["url"], kind) for p in P if p["surface"] == surface]
+              for surface, kind in (("independent", "ind"), ("personal", "per"), ("course", "cou"))]
+    drawn, _n, _d = titleprint.svg(groups, esc)
+    return f'  <div class="print" id="print">{drawn}</div>'
 
 
 def page_about():
@@ -4216,7 +4275,7 @@ def page_about():
                          + ' &middot; '.join(profile_links()) + '</span></div>')
     recruit_rows = ("\n    " + "\n    ".join(seek_bits)) if seek_bits else ""
     body = f"""<div class="hero tight shell about-dossier">
-  {kick("About", "Author datum")}
+  {kick("About", "")}
   <div class="about-top">
   <div class="about-lead">
   <div class="namerow about-identity">
@@ -4230,9 +4289,10 @@ def page_about():
   <p class="lede about-bio">Alex, {(esc(STANDING) + ", ") if STANDING else ""}an Accounting and Financial Management
   student in the Analytics stream at the University of Waterloo. I build the thing I need, then leave it
   running here.</p>
-  <p class="polar-note">Alex marks the north pole. The dots are sections north of the equator, seen from above.</p>
+  <p class="print-note">The print is set in the titles of all {len(P)} pieces, each used once: independent work at the core,
+  coursework toward the edge. <a href="library.html">Read them as a list</a></p>
   </div>
-{polar_view()}
+{print_view()}
   </div>
 </div>
 
@@ -4291,8 +4351,8 @@ def page_about():
     <p>Two things are worth separating. One course, AFM 291, has been rebuilt here end to end:
     {len(afm)} pieces, {sum(x['words'] for x in afm):,} words, every chapter running the same structure so a topic
     can be found the same way twice. Alongside it sits {ST['independent']['words']:,} words of research
-    nobody assigned. The corpus figure on the <a href="index.html#corpus">home page</a> draws that
-    split rather than claiming it.</p>
+    nobody assigned. The <a href="colophon.html#corpus">corpus figure</a> draws that split to scale
+    rather than claiming it.</p>
 
     <h3>How the work is organised</h3>
     <ul>
@@ -4639,7 +4699,7 @@ def marks_block():
     letters were measured from, which are the circle the A sits in, the datum both letters stand on, and the
     ticks at the apex and the two feet. The other two marks stand where they mean something. The delta heads the
     tests of controls because its own sequence is that page's: evidence, a change, a verified datum, a ledger
-    record. The polar datum heads the Atlas and stands beside the author's name because it is this site's own
+    record. The polar datum stands beside the author's name because it is this site's own
     sphere abstracted, and the filled node at its north pole is the author's mark among the
     {format(len(ATLAS['points']), ',')} on that sphere.</p>
     <p>A stroke renders at its width times the size it is drawn, over the {F['grid']} unit grid the marks are
@@ -4715,18 +4775,13 @@ def colo_beacons():
     if not LENSES:
         return ""
     return f"""
-      <dt>The lens, lit</dt>
-      <dd>With a role chosen above the home sphere, that role&#8217;s documents are lit. Each lit disc is
-      drawn in the accent with a wider, fainter ring of the same accent around it as a halo; the marks
-      on the near side are drawn at the full strength of their own colour, set so a lit mark clears the
-      floor for a mark against the sphere&#8217;s ground in both faces; every other mark is dimmed one
-      step further than the lens dimmed it before. The role&#8217;s pieces to open first are numbered
-      {1:02d} to {LENS_FLAGSHIPS:02d} in the order the role lists them in <code>content/pieces.json</code>,
-      and on a screen at least 64rem wide, where the sphere stands beside the text, each number is a link laid over the sphere, joined to its document&#8217;s disc by a hairline
-      leader drawn from the projection that paint already made. A label stands at the nearest free
-      registration of the reference frame on the rim, so no label covers another; a document on the far
-      side is named at the limb, where a short tick crosses the rim and the label&#8217;s border is
-      dashed. The labels move only when the sphere paints, so they add no frame of their own.</dd>"""
+      <dt>The globe beside the exhibits</dt>
+      <dd>With a role chosen, or its exhibit in view, that role&#8217;s documents are lit and every other
+      mark is dimmed. On a screen at least 64rem wide the globe is large on the first screen and shrinks,
+      with the scroll and only with it, to a locator beside the exhibits, turning to the document that records
+      the figure being read. While it is large and a role is chosen, up to {LENS_FLAGSHIPS - 1} further pieces are named on
+      it, each name a link joined to its own disc by a hairline. For a reader who asked for less motion it is one
+      size or the other, and takes its new position at once.</dd>"""
 
 
 def register_counts(summary):
@@ -4784,22 +4839,69 @@ def typography_entry():
     if not mono:
         return inter + (' If the file fails to load, the site keeps working on the system stack. The build '
                         'fails on any character a page shows that the subset lacks.')
+    roman = next((c for c in CHROME_FACES if c["family_dir"] == "sourceserif4" and not c.get("italic")), None)
+    serif = (f' <b>Source Serif 4</b> sets the headlines and the large figures, in one variable file with its '
+             f'optical sizes: {len(roman["codepoints"])} characters, {roman["size"]:,} bytes, and an italic cut to '
+             'the one word of the home page that uses it.') if roman else ""
     weights = [str(_chrome_weights(c)[0]) for c in mono]
     sizes = [f'{c["size"]:,}' for c in mono]
     def series(xs):
         return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
     counts = sorted({len(c["codepoints"]) for c in mono})
     return (
-        'Two typefaces, both self-hosted, so a page asks no other server for its type. '
-        + inter +
+        ('Three typefaces, all self-hosted, so a page asks no other server for its type. ' if serif else
+         'Two typefaces, both self-hosted, so a page asks no other server for its type. ')
+        + inter + serif +
         f' '
-        f'<b>IBM Plex Mono</b> sets the figures, the readouts and the labels in {len(mono)} weights, '
+        f'<b>IBM Plex Mono</b> sets file names, readouts and the Atlas&#8217;s labels in {len(mono)} weights, '
         f'{series(weights)}, each carrying {series([str(n) for n in counts])} characters, at '
         f'{series(sizes)} bytes. The mono is cut by <code>build/chrome_fonts.py</code> to the '
         'characters the shell can show, and every subset is recorded with its source and its digest in '
         '<code>fonts/manifest.json</code>. If a file fails to load, the site keeps working on the system '
         'stack. The build fails on any character a page shows that its subset lacks, so every number above '
         'is checked rather than believed.')
+
+
+def corpus_section():
+    """The whole corpus at one square per figs.UNIT words, with its reading
+    rail and the table of its numbers."""
+    gt, n_undrawn = figs.group_totals(), len(exceptions()["undrawn"])
+    return f"""<section class="band shell" id="corpus" aria-labelledby="corpus-h">
+  <div class="sechead"><h2 id="corpus-h">The whole file, drawn to scale</h2><span class="count">{TOTAL_WORDS:,} words</span></div>
+  <div class="corpus">
+    <a class="skip" href="#corpus-table">Skip the drawing to the table of its numbers</a>
+    <div class="plot">
+      {figs.corpus_svg()}
+    </div>
+    <aside class="rail-app" aria-label="How to read the figure">
+      <h3>How to read it</h3>
+      <p class="scaleread">{marks_mod.glyph_svg("tested")}<span><b>One square is {figs.UNIT} words.</b>
+      The square never rescales, so a long piece is long on the page.</span></p>
+      <div class="cf-read" id="corpusread" aria-live="polite">
+        <div class="cf-rest">Point at a row, or tab into the drawing, to read the document it belongs to.</div>
+        <div class="cf-out" hidden>
+          <b class="cf-name"></b>
+          <span class="cf-meta"></span>
+          <span class="cf-bar" aria-hidden="true"><i></i></span>
+          <span class="cf-share"></span>
+        </div>
+      </div>
+      <div class="key">
+        <span><i aria-hidden="true"></i>Solid: independent work</span>
+        <span><i class="open" aria-hidden="true"></i>Open outline: coursework</span>
+        <span><i class="half" aria-hidden="true"></i>Solid, lighter: personal interest</span>
+      </div>
+      <p>Of the words drawn here, counting only the pieces of {DOC_MIN:,} words or more, {gt['course']:,}
+      were written for a course, most of it one course rebuilt end to end, and {gt['independent']:,} because
+      I wanted the answer and nobody asked for them. The totals on the home page count every piece, so they
+      run higher: the {n_undrawn} pieces under the floor are in them and not drawn.</p>
+    </aside>
+  </div>
+  <details class="tv spaced" id="corpus-table">
+    <summary>The numbers behind the figure</summary>
+    {figs.corpus_table()}
+  </details>
+</section>"""
 
 
 def page_colophon(summary=None):
@@ -4858,7 +4960,7 @@ def page_colophon(summary=None):
       <dt>One declared rule per piece</dt>
       <dd>Each research page states once, near the top, what its marks mean, then holds that rule to the
       end. The rule is derived from the subject, so no two pieces share one. The
-      <a href="index.html#corpus">corpus figure</a> obeys the same convention: one square is
+      <a href="#corpus">corpus figure</a> obeys the same convention: one square is
       {figs.UNIT} words, solid is independent, an open outline is coursework.</dd>
 
       <dt>Colour</dt>
@@ -4899,11 +5001,10 @@ def page_colophon(summary=None):
       reading-position pill, the section menu and the tips; a piece's own sheet keeps whatever it
       declared. One accent, blue, for the independent work on the sphere and for links. A second
       accent, violet, means one thing: a link one document's prose makes to another. It is the colour
-      of the chords on both spheres, of the key entry that names them, of the link counts in the
-      sphere's card and of the one count of recorded links under the home sphere, and it appears
-      nowhere else; it is violet because no figure on this site has spent that hue. A panel sits one step above the ground behind a one-pixel edge. The one gradient
-      on the site is the light around the sphere, which encodes nothing and is drawn outside the disc
-      so it darkens no mark. Dark mode is a selected set of tokens rather than an inversion, and the
+      of the chords on the Atlas, of the key entry that names them and of the link counts in the
+      sphere's card, and it appears nowhere else; it is violet because no figure on this site has spent
+      that hue. The home sphere is a smaller plate with one thing to say at a time, so its chords take the
+      blue. A panel sits one step above the ground behind a one-pixel edge. Dark mode is a selected set of tokens rather than an inversion, and the
       manual toggle wins over the system setting in both directions.</dd>
 
       <dt>The thumb index</dt>
@@ -4917,12 +5018,15 @@ def page_colophon(summary=None):
       links, so they work with scripts off. The Atlas and the controls page are instruments of their
       own and carry none.</dd>
 
-      <dt>The first door</dt>
-      <dd>Of the three doors on the home page, the first is filled with ink and set in paper: the body
-      text's own pair turned over, so it spends no new hue and holds the body text's contrast. The fill
-      means one thing, the door a hiring reader came for. Its second line is in the meta register, and its
-      focus ring is the site's accent ring, drawn outside the fill. With a lens chosen, the door carries
-      the lens to the selected-work page, whose brief and card order then follow it.</dd>
+      <dt>An exhibit for each role</dt>
+      <dd>Each role on the home page opens on one figure, and each figure is drawn in line. A tree stands at each
+      reading of a score, its crown at the height of that score, and the wood around it measures nothing. A nought is
+      engraved from the two errors that make it, one stroke for each dollar. Two assumptions about one company
+      become a map whose lines join equal values. Every price line in a test is one stroke. A question left
+      open is a point on a line from no to yes. Each drawing is written from the record that its
+      <b>Trace this figure</b> names, and the build reads each one back against that record. Lines keep the sense
+      they have in a statement: a hairline parts two items, a single rule closes a list, and the double
+      rule stands under a total and nowhere else.</dd>
 
       <dt>The key under the matrix</dt>
       <dd>On the selected-work page a key spells each column of the matrix out as the title of its piece,
@@ -4944,6 +5048,8 @@ def page_colophon(summary=None):
   </div>
   </div>
 </section>
+
+{corpus_section()}
 
 <section class="band shell colo">
   <div class="sechead"><h2>How it is built</h2><span class="count">Technical</span></div>
@@ -5129,30 +5235,50 @@ RETURN_BAR = """
      that appears once you have scrolled past it, so there is always a way out.
      Self-contained, because these pages do not load the site stylesheet. -->
 <style id="__rb-style">
+/* the piece's title in the shell's serif, so the page a reader lands on speaks
+   in the voice of the page they left; everything under the title is its own */
+@font-face{font-family:"SourceSerif4";font-style:normal;font-weight:400 640;font-display:swap;src:url("fonts/sourceserif4-chrome.woff2") format("woff2")}
+@font-face{font-family:"SourceSerif4";font-style:italic;font-weight:400;font-display:swap;src:url("fonts/sourceserif4-chrome-italic.woff2") format("woff2")}
+h1{font-family:"SourceSerif4","Iowan Old Style",Georgia,serif !important;font-weight:400 !important;letter-spacing:-.024em !important;line-height:1.04 !important;font-optical-sizing:auto}
+h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spacing:-.016em}
 #__rb{
-  box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.25rem;
-  padding:.6rem clamp(1rem,4vw,2rem);border-bottom:1px solid #ddd9cf;background:#faf9f6;
-  font:500 13px/1.35 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  color:#55524a;
+  box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:0 1.6rem;
+  padding:0 clamp(1rem,4vw,2rem);border-bottom:1px solid #ddd9cf;background:#faf9f6;
+  font:500 15px/1.4 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  letter-spacing:-.006em;color:#55524a;
 }
-#__rb a{color:#14509b;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem}
-#__rb a:hover{text-decoration:underline}
-#__rb .__rb-home{font-weight:640;color:#16150f}
-#__rb .__rb-home i{font-style:normal;font-weight:400;color:#66635a}
-#__rb .__rb-right{margin-left:auto;display:flex;gap:1.1rem;flex-wrap:wrap}
-/* the piece's own row of the statement: origin, words, figures, tables, the
-   same figures the home page prints for it, from the same measurement */
-#__rb .__rb-row{flex-basis:100%;order:3;color:#66635a;font-variant-numeric:tabular-nums;white-space:normal}
-#__rb .__rb-row b{font-weight:600;color:#55524a}
-@media (max-width:44rem){#__rb .__rb-row{flex-basis:100%;order:3;white-space:normal}}
+#__rb a{color:#55524a;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;min-height:44px}
+#__rb a:hover{color:#14509b;text-decoration:underline;text-underline-offset:.25em}
+#__rb .__rb-home{min-height:60px;font-weight:640;font-size:16px;color:#16150f}
+#__rb .__rb-right{margin-left:auto;display:flex;align-items:center;gap:0 1.5rem;flex-wrap:wrap}
+#__rb .__rb-right .__rb-cv{padding:0 1.05rem;min-height:40px;background:#16150f;color:#faf9f6;font-weight:600}
+#__rb .__rb-right .__rb-cv:hover{background:#14509b;color:#faf9f6;text-decoration:none}
+/* the piece's own facts, from the measurement that counts every page, and
+   how it was made, in the owner's words from pieces.json */
+#__rb .__rb-row,#__rb .__rb-from{font-size:14px;line-height:1.5;padding:.55rem 0;border:0}
+#__rb .__rb-row{order:3;flex:1 1 auto;color:#55524a;font-variant-numeric:tabular-nums}
+#__rb .__rb-from{order:4;flex:0 1 auto;font-weight:400;color:#55524a}
+#__rb .__rb-from[open]{flex-basis:100%}
+#__rb .__rb-from summary{cursor:pointer;font-weight:500;list-style:none}
+#__rb .__rb-from summary::-webkit-details-marker{display:none}
+#__rb .__rb-from summary::before{content:"+";display:inline-block;width:1em}
+#__rb .__rb-from[open] summary::before{content:"\\2212"}
+#__rb .__rb-from summary:hover{color:#14509b}
+#__rb .__rb-from summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#__rb .__rb-from p{margin:.35rem 0 .3rem;max-width:72ch;font:inherit;color:inherit}
+#__rb .__rb-from b{font-weight:600}
+#__rb:has(.__rb-row)::after{content:"";order:2;flex:0 0 calc(100% + 2*clamp(1rem,4vw,2rem));margin:0 calc(-1*clamp(1rem,4vw,2rem));border-top:1px solid #ddd9cf}
+#__rb.__rb-under:has(.__rb-row)::after{display:none}
 @media (max-width:44rem){
-  #__rb a,#__rb .__rb-right a,#__rb-pill a,#__rb-pill.__rb-pair a,#__rb-hire .hire-links a{
+  #__rb .__rb-right{gap:0 1.1rem}
+  #__rb .__rb-far{display:none}
+  #__rb .__rb-row{flex-basis:100%;padding-bottom:.1rem}
+  #__rb .__rb-from summary{display:flex;align-items:center;min-height:44px}
+  #__rb .__rb-row+.__rb-from,#__rb .__rb-from{padding-top:0}
+  #__rb-pill a,#__rb-pill.__rb-pair a,#__rb-hire .hire-links a{
     min-height:44px;min-width:44px;align-items:center;padding-block:.35rem
   }
 }
-/* what the piece was built from, in the owner's words, from pieces.json */
-#__rb .__rb-from{flex-basis:100%;order:5;font-weight:400;color:#66635a;line-height:1.4;max-width:70ch}
-#__rb .__rb-from b{font-weight:600;color:#55524a}
 #__rb .__mark{
   flex:none;align-self:center;color:inherit;
   /* pinned: six pieces give every svg a width of 100 per cent, and this
@@ -5168,23 +5294,27 @@ RETURN_BAR = """
    selector is repeated so an explicit dark choice wins on a light system. */
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) #__rb{background:#0d0e11;border-bottom-color:#26282d;color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb a{color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb a:hover{color:#8fb6ee}
   :root:not([data-theme="light"]) #__rb .__rb-home{color:#f3f3f0}
-  :root:not([data-theme="light"]) #__rb .__rb-home i{color:#8f929a}
-  :root:not([data-theme="light"]) #__rb .__rb-row{color:#8f929a}
-  :root:not([data-theme="light"]) #__rb .__rb-row b{color:#b9bbc1}
-  :root:not([data-theme="light"]) #__rb .__rb-from{color:#8f929a}
-  :root:not([data-theme="light"]) #__rb .__rb-from b{color:#b9bbc1}
-  :root:not([data-theme="light"]) #__rb a{color:#8fb6ee}
+  :root:not([data-theme="light"]) #__rb .__rb-right .__rb-cv{background:#f3f3f0;color:#0d0e11}
+  :root:not([data-theme="light"]) #__rb .__rb-right .__rb-cv:hover{background:#8fb6ee;color:#0d0e11}
+  :root:not([data-theme="light"]) #__rb .__rb-row{color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb .__rb-from{color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb .__rb-from summary:hover{color:#8fb6ee}
+  :root:not([data-theme="light"]) #__rb::after{border-top-color:#26282d}
   :root:not([data-theme="light"]) #__rb .__mark{background:#f3f3f0;color:#0d0e11}
 }
 :root[data-theme="dark"] #__rb{background:#0d0e11;border-bottom-color:#26282d;color:#b9bbc1}
+:root[data-theme="dark"] #__rb a{color:#b9bbc1}
+:root[data-theme="dark"] #__rb a:hover{color:#8fb6ee}
 :root[data-theme="dark"] #__rb .__rb-home{color:#f3f3f0}
-:root[data-theme="dark"] #__rb .__rb-home i{color:#8f929a}
-:root[data-theme="dark"] #__rb .__rb-row{color:#8f929a}
-:root[data-theme="dark"] #__rb .__rb-row b{color:#b9bbc1}
-:root[data-theme="dark"] #__rb .__rb-from{color:#8f929a}
-:root[data-theme="dark"] #__rb .__rb-from b{color:#b9bbc1}
-:root[data-theme="dark"] #__rb a{color:#8fb6ee}
+:root[data-theme="dark"] #__rb .__rb-right .__rb-cv{background:#f3f3f0;color:#0d0e11}
+:root[data-theme="dark"] #__rb .__rb-right .__rb-cv:hover{background:#8fb6ee;color:#0d0e11}
+:root[data-theme="dark"] #__rb .__rb-row{color:#b9bbc1}
+:root[data-theme="dark"] #__rb .__rb-from{color:#b9bbc1}
+:root[data-theme="dark"] #__rb .__rb-from summary:hover{color:#8fb6ee}
+:root[data-theme="dark"] #__rb::after{border-top-color:#26282d}
 :root[data-theme="dark"] #__rb .__mark{background:#f3f3f0;color:#0d0e11}
 /* The browser's own scrollbars and form controls follow the face in force,
    not the operating system: the lines the site stylesheet carries, wrapped
@@ -5199,9 +5329,9 @@ __DOSSIER_CSS__
 @media print{#__rb{display:none !important}}
 </style>
 <nav id="__rb" aria-label="Portfolio">
-  <a class="__rb-home" href="index.html">__MARK__Alex Rajcoomar <i>portfolio</i></a>
+  <a class="__rb-home" href="index.html">__MARK__Alex Rajcoomar</a>
+  <span class="__rb-right"><a href="library.html">Work</a><a class="__rb-far" href="__UP__">__UPNAME__</a><a class="__rb-far" href="atlas.html">Atlas</a><span class="__rb-far">__EMAIL__</span><a class="__rb-cv" href="resume.html">Resume</a></span>
   <span class="__rb-row dossier" data-dossier="__DOSSIER__">__ROW__</span>
-  <span class="__rb-right"><a href="resume.html">Resume</a>__EMAIL__<a href="__UP__">__UPNAME__</a><a href="atlas.html">Atlas</a><a href="library.html">All work</a></span>
   __FROM__
 </nav>
 <script>
@@ -5252,7 +5382,7 @@ RETURN_PILL = """
   transition:opacity .2s ease,transform .2s ease;
   backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
 }
-#__rb-pill.__on{opacity:1;transform:none;pointer-events:auto}
+#__rb-pill.__on,#__rb-pill:focus-visible{opacity:1;transform:none;pointer-events:auto}
 #__rb-pill:hover{background:#16150f;color:#fff}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
@@ -5325,9 +5455,13 @@ __PILLS__
      is the only way back, so it is there from the first paint: a tool
      screen shorter than the threshold used to strand the reader entirely. */
   var TH=document.getElementById('__rb')?160:-1;
-  var t=false;
+  var t=false, last=0;
   function run(){ t=false;
-    p.classList.toggle('__on',(window.scrollY||document.documentElement.scrollTop)>TH); }
+    var y=window.scrollY||document.documentElement.scrollTop;
+    if(TH<0) p.classList.add('__on');
+    else if(y<=TH||y>last+4) p.classList.remove('__on');
+    else if(y<last-4) p.classList.add('__on');
+    last=y; }
   function q(){ if(!t){ t=true; requestAnimationFrame(run); } }
   addEventListener('scroll',q,{passive:true}); run();
 })();
@@ -5482,10 +5616,9 @@ def _body_tag(text):
 def piece_row(p):
     if not p:
         return ""
-    return (f'<span class="dossier-origin">Origin / {SURF_LABEL[p["surface"]]}</span>'
-            f'<span class="dossier-counts">{cn(p["words"], "word")} / {cn(p["figures"], "figure")} / {cn(p["tables"], "table")}</span>'
-            f'<span class="dossier-cites">Citation chords / {link_degree(p["slug"])}</span>'
-            '<span class="dossier-status">Metadata verified by build</span>')
+    return (f'<span class="dossier-origin">{SURF_LABEL[p["surface"]]}</span>'
+            f'<span class="dossier-counts">{cn(p["words"], "word")}, {cn(p["figures"], "figure")}, {cn(p["tables"], "table")}</span>'
+            f'<span class="dossier-cites">Linked pieces: {link_degree(p["slug"])}</span>')
 
 
 def dossier_chrome_css():
@@ -5549,7 +5682,9 @@ def piece_from(p):
     a piece without one, or one with an em dash."""
     if not p or not (p.get("built_from") or "").strip():
         return ""
-    return f'<span class="__rb-from">{from_line(p)}</span>'
+    line = from_line(p)
+    how = "How it was made, with AI assistance" if re.search(r"\bAI\b", html.unescape(line)) else "How it was made"
+    return f'<details class="__rb-from"><summary>{how}</summary><p>{line}</p></details>'
 
 _FROM_BLOCK = re.compile(r"\s*<!--__from-->.*?<!--/__from-->", re.S)
 
@@ -5741,6 +5876,11 @@ def inject_hire(text, p):
     return text
 
 
+# Tools written as a page to read down, not as an application that fills the
+# screen: a menu above them covers nothing, and the floating pair did.
+BARRED_TOOLS = ("would-you-sign.html", "would-you-pass.html", "disappearing-exception.html")
+
+
 def add_return(path, up="index.html", upname="Home", bar=True, p=None):
     """Give a standalone piece a way back into the site. Any earlier injection
     is stripped first, so a page never ends up carrying two."""
@@ -5756,6 +5896,12 @@ def add_return(path, up="index.html", upname="Home", bar=True, p=None):
         icon = f'<!--__hire--><link rel="icon" href="{FAVICON}"><!--/__hire-->'
         text = text.replace("</head>", icon + "</head>", 1)
 
+    # A page under the site's own header needs no second name and menu: it
+    # takes the facts alone, below that header. A case is a tool with no page
+    # furniture of its own, so it takes the name and menu alone; what it was
+    # made from stands in its end card.
+    under = bar and '<header class="top">' in text
+    case = bar and p is not None and p["k"] == "Tool"
     links = '<a id="__rb-pill" href="__UP__">&#8592; __UPNAME__</a>' if bar else TOOL_PILLS
     pill = (RETURN_PILL.replace("__PILLS__", links).replace("__NAME__", esc(SHORT))
             .replace("__UP__", up).replace("__UPNAME__", upname))
@@ -5769,7 +5915,12 @@ def add_return(path, up="index.html", upname="Home", bar=True, p=None):
                .replace("__ROW__", piece_row(p)).replace("__FROM__", piece_from(p)))
         if not p:
             top = top.replace('  <span class="__rb-row dossier" data-dossier=""></span>\n', "")
-        m = _body_tag(text)
+        if case:
+            top = re.sub(r'  <span class="__rb-row dossier".*?(?=</nav>)', "", top, flags=re.S)
+        if under:
+            top = re.sub(r'  <a class="__rb-home".*?(?=  <span class="__rb-row)', "", top, flags=re.S)
+            top = top.replace('<nav id="__rb" aria-label="Portfolio">', '<div id="__rb" class="__rb-under">').replace("</nav>\n<script>", "</div>\n<script>")
+        m = re.search(r'<header class="top">.*?</header>', text, re.S) if under else _body_tag(text)
         text = (text[:m.end()] + top + text[m.end():]) if m else (top + text)
     i = text.lower().rfind("</body>")
     text = (text[:i] + pill + text[i:]) if i != -1 else (text + pill)
@@ -6344,7 +6495,7 @@ def add_returns_everywhere():
                 open(path, "w", encoding="utf-8").write(updated)
             continue                      # converted notes already carry full navigation
         up, upname = where.get(f, ("index.html", "Home"))
-        add_return(path, up, upname, bar=f not in tools, p=by_url.get(f))
+        add_return(path, up, upname, bar=f not in tools or f in BARRED_TOOLS, p=by_url.get(f))
         n += 1
     add_returns_everywhere.longs = longs
     return n, heads, navs, figs_named, tails, titles
@@ -6360,7 +6511,9 @@ ATLAS_BODY = r"""<section class="band atlas-band" id="atlas" data-sample-src="{s
       </div>
       <h1 class="atlas-h1">Every section of everything, on one sphere.</h1>
       <p class="atlas-lede">{lede}</p>
-      <p class="atlas-enc">Area encodes section share, mark density contours count nearby headings rather than text volume, and word weight apportions each document&#8217;s measured words across its kept headings (pooled across owners when a heading is shared).</p>
+      <p class="atlas-go"><a class="go" href="atlas.html?view=list#atlaslist">Browse as a list</a></p>
+      <ul class="atlas-tally" aria-label="Documents by origin">{tally}</ul>
+      <details class="atlas-enc"><summary>How to read the marks</summary><p>The {nsec} marks come from {ndocs} documents and one anchor for the author, at the north pole.</p><p>Area encodes section share, mark density contours count nearby headings rather than text volume, and word weight apportions each document&#8217;s measured words across its kept headings (pooled across owners when a heading is shared).</p></details>
 
       <script type="application/json" id="afacts">{facts}</script>
 
@@ -6810,13 +6963,12 @@ def page_atlas():
                              mark_atlas=marks_mod.svg("atlas"),
                              plates="\n".join(plates), guide="\n".join(guide),
                              facts=json.dumps(F["js"], separators=(",", ":")).replace("</", "<\\/"),
-                             lede=("{} marks from {} documents and the author: {} "
-                                   "independent works, {} personal "
-                                   "investigations, {} course references, and "
-                                   "one anchor for the author. "
-                                   "Every mark is a link into a passage."
-                                   .format(format(F["total"], ","), F["docs"],
-                                           F["indD"], F["perD"], F["couD"])),
+                             lede=("Each of the %s marks is a link into a passage. Point at one to read "
+                                   "its name; choose it to open it." % format(F["total"], ",")),
+                             ndocs=F["docs"],
+                             tally="".join('<li><i class="ak ak-%s"></i><b>%d</b> <span>%s</span></li>' % t for t in (
+                                 ("ind", F["indD"], "Independent"), ("cou", F["couD"], "Coursework"),
+                                 ("per", F["perD"], "Personal"))),
                              blocks="\n".join(blocks))
     lens_roles = json.dumps({r["id"]: [p["url"] for p in lens_pieces(r)] for r in LENSES},
                             separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
@@ -7901,7 +8053,7 @@ def check_site():
     for _blk10 in re.findall(r"@font-face\s*\{([^}]*)\}", _css10):
         _fam = re.search(r'font-family:\s*"?([\w ]+?)"?\s*;', _blk10)
         _src = re.search(r'url\("?([^")]+)"?\)', _blk10)
-        if not (_fam and _src) or _fam.group(1) not in ("IBMPlexMono",):
+        if not (_fam and _src) or _fam.group(1) not in ("IBMPlexMono", "SourceSerif4"):
             continue
         _w = re.search(r"font-weight:\s*([\d ]+);", _blk10)
         _faces10[_src.group(1)] = (_w.group(1).strip() if _w else "", "italic" in _blk10)
@@ -7913,6 +8065,21 @@ def check_site():
             problems.append(_p("10c", "site.css: declares %s at weight %s%s; the manifest records %s%s"
                                % (_fn10, _w10, " italic" if _it10 else "", _r10.get("weight"),
                                   " italic" if _r10.get("italic") else "")))
+    # every piece whose strip sets its title in the shell's serif shows only
+    # characters those two faces hold
+    _have10 = {k: set((_man10.get("files") or {}).get("fonts/sourceserif4-chrome%s.woff2" % x, {}).get("codepoints") or [])
+               for k, x in (("up", ""), ("it", "-italic"))}
+    for _q10 in P:
+        _t10 = open(os.path.join(OUT, _q10["url"]), encoding="utf-8", errors="ignore").read()
+        if 'id="__rb-style"' not in _t10:
+            continue
+        for _h10 in re.findall(r"<h1\b[^>]*>(.*?)</h1>", _t10, re.S):
+            _it10 = html.unescape(re.sub(r"<[^>]+>", "", "".join(re.findall(r"<(?:em|i)\b[^>]*>(.*?)</(?:em|i)>", _h10, re.S))))
+            _up10 = html.unescape(re.sub(r"<[^>]+>", "", re.sub(r"<(em|i)\b[^>]*>.*?</\1>", "", _h10, flags=re.S)))
+            for _k10, _s10 in (("up", _up10), ("it", _it10)):
+                _miss10 = sorted({c for c in _s10 if ord(c) > 32 and ord(c) not in _have10[_k10]})
+                if _miss10:
+                    problems.append(_p("10c", "%s: its title shows %s, which the shell's serif lacks" % (_q10["url"], " ".join(map(repr, _miss10)))))
     for _fn10 in sorted(set(_chrome10) - set(_faces10)):
         problems.append(_p("10c", "site.css: never loads the chrome face %s" % _fn10))
     # 10d. a rule asks Plex Mono only for a weight a file supplies. The mono is
@@ -8849,6 +9016,10 @@ def check_site():
         for sv in svgs:
             vb = re.search(r'viewBox="([^"]+)"', sv[:400])
             q = [float(x) for x in re.split(r"[\s,]+", vb.group(1).strip()) if x] if vb else []
+            # the print on About draws no figures: its numerals are parts of
+            # titles, and check 52 reads each title against its piece
+            if 'class="tpr"' in sv[:80]:
+                continue
             if len(q) == 4 and q[2] * q[3] >= 6000:
                 big.append(sv)
         if not big:
@@ -9287,19 +9458,16 @@ def check_site():
 
     # 36. contrast, from the tokens themselves. Every colour the site puts text
     # in has to clear 4.5:1 on every surface a page can stand it on, in both
-    # themes. The two lights occupy separate, existing boxes over paper; opaque
-    # panels keep their own ground. Inventory first, then parse a closed grammar
-    # and measure its whole alpha envelope. A value the parser cannot understand
-    # is a failed check, never a light silently omitted from the measurement.
+    # themes. Two radial lights once stood behind the home page's type, and each
+    # was composited here over the paper. The page is flat now, so the rule is
+    # simpler and stricter: no --lamp- name may be declared or used at all.
     # The floor for a control's border is 3:1 (WCAG 2.2 SC 1.4.11), because on
     # a control the border is the only thing telling a reader it is there.
     t36 = T["contrast"] = {"tokens": 0, "pairs": 0, "themes": 0, "floor": 4.5,
                            "worst": None, "worst_at": "", "under": 0, "mirrored": 0,
-                           "lamps_declared": 0, "lamps_parsed": 0, "lamps_measured": 0,
-                           "lamp_uses": 0, "beacon_states": 0, "beacon_pairs": 0}
+                           "lamps": 0, "beacon_states": 0, "beacon_pairs": 0}
     TEXT36 = ("ink", "ink-2", "ink-3", "accent", "accent-2", "link", "cobalt", "tool", "ref")
     SURF36 = ("paper", "panel", "panel-2")
-    LAMPS36 = {"--lamp-cool", "--lamp-warm"}
     EDGE36 = 3.0
     # Spaces preserve source offsets, including those inside rejected values.
     css36 = re.sub(r"/\*.*?\*/", lambda m: " " * len(m.group()), css34, flags=re.S)
@@ -9325,30 +9493,6 @@ def check_site():
             return value
         return re.sub(esc36, decode, raw)
 
-    number36 = r"(?:\d+(?:\.\d+)?|\.\d+)"
-    stop36 = r"rgba\(\s*(%s)\s*,\s*(%s)\s*,\s*(%s)\s*,\s*(%s)\s*\)\s+(%s)%%" % ((number36,) * 5)
-
-    def _lamp36(value):
-        geometry = re.fullmatch(r"radial-gradient\(\s*(?:ellipse\s+)?(%s)%%\s+(%s)%%\s+at\s+"
-                                r"(%s)%%\s+(%s)%%\s*,\s*(.*?)\s*\)" % ((number36,) * 4), value, re.S)
-        if not geometry:
-            raise ValueError("expected a radial-gradient with numeric percentage geometry")
-        radii = [float(n) for n in geometry.groups()[:4]]
-        if not all(math.isfinite(n) and 0 <= n <= 100 for n in radii) or min(radii[:2]) <= 0:
-            raise ValueError("gradient radii must be positive and geometry must be within 0..100%")
-        stops = geometry.group(5)
-        if not re.fullmatch(stop36 + r"(?:\s*,\s*" + stop36 + r")+", stops):
-            raise ValueError("unsupported lamp syntax; use only numeric rgba(...) percentage stops")
-        parsed = [tuple(float(n) for n in m.groups()) for m in re.finditer(stop36, stops)]
-        if any(not all(math.isfinite(n) for n in s) or not all(0 <= n <= 255 for n in s[:3])
-               or not 0 <= s[3] <= 1 or not 0 <= s[4] <= 100 for s in parsed):
-            raise ValueError("lamp channels, alpha or stops are outside their finite bounds")
-        if parsed[0][4] != 0 or parsed[-1][3] != 0 or any(a[4] >= b[4] for a, b in zip(parsed, parsed[1:])):
-            raise ValueError("lamp stops must start at 0%, increase strictly and end with zero alpha")
-        if any(s[:3] != parsed[0][:3] for s in parsed):
-            raise ValueError("a lamp must retain one RGB colour through all stops")
-        return parsed
-
     def _rgb36(h):
         h = h.lstrip("#")
         return tuple(int(h[i:i + 2], 16) / 255.0 for i in (0, 2, 4))
@@ -9371,60 +9515,15 @@ def check_site():
                        r':root:where\(:not\(\[data-theme="light"\]\)\)\{([^{}]*)\}', css36)
     mprint = re.search(r'@media print\{\s*:root,:root\[data-theme="dark"\]\{([^{}]*)\}\s*\}', css36)
     scopes36 = {"Archival light": mlight, "Obsidian": mdark, "Obsidian (system)": mmedia, "Print": mprint}
-    entries36, parsed36, measured36 = [], {}, set()
-    declaration36 = r"(?:^|(?<=[{;]))\s*(?P<name>" + ident36 + r")\s*:\s*(?P<value>[^;{}]*)"
-    for m36 in re.finditer(declaration36, css36):
-        name36 = _name36(m36.group("name"))
-        if not name36.startswith("--lamp-"):
-            continue
-        pos36, value36 = m36.start("name"), m36.group("value").strip()
-        scope36 = next((k for k, m in scopes36.items() if m and m.start(1) <= pos36 < m.end(1)), None)
-        entry36 = {"id": pos36, "name": name36, "value": value36, "scope": scope36}
-        entries36.append(entry36)
-        where36 = "%s at line %d" % (name36, css34.count("\n", 0, pos36) + 1)
-        if name36 not in LAMPS36 or name36 != m36.group("name") or scope36 is None:
-            _fail36("%s has an unsupported name or declaration scope" % where36)
-            continue
-        try:
-            if scope36 == "Print":
-                if value36 != "none":
-                    raise ValueError("print lamps must be explicitly off with none")
-                parsed36[pos36] = None
-            else:
-                parsed36[pos36] = _lamp36(value36)
-        except ValueError as e36:
-            _fail36("%s: %s" % (where36, e36))
-    t36["lamps_declared"], t36["lamps_parsed"] = len(entries36), len(parsed36)
-    for scope36, m36 in scopes36.items():
-        names36 = [e["name"] for e in entries36 if e["scope"] == scope36]
-        if not m36 or len(names36) != 2 or set(names36) != LAMPS36:
-            _fail36("%s must declare exactly one --lamp-cool and one --lamp-warm in its measured block" % scope36)
-
-    # Every use must be the entire background on these two separate boxes.
-    # An extra layer, fallback, alias or consumer changes the measured model.
-    allowed36 = set()
-    for selector36, name36 in ((r"\.home>\.intro", "--lamp-warm"),
-                               (r"\.descent-globe \.stage-globe", "--lamp-cool")):
-        box36 = re.search(r"(?m)^" + selector36 + r"\{([^{}]*)\}", css36)
-        backgrounds36 = list(re.finditer(r"(?:^|;)\s*background\s*:\s*([^;{}]*)", box36.group(1))) if box36 else []
-        if len(backgrounds36) != 1 or not re.fullmatch(r"var\(\s*" + name36 + r"\s*\)", backgrounds36[0].group(1).strip()):
-            _fail36("%s must be the whole background of its existing measured box" % name36)
-        else:
-            b36 = backgrounds36[0]
-            allowed36.add(box36.start(1) + b36.start(1) + b36.group(1).index(name36))
-    declared36 = {e["id"] for e in entries36}
-    uses36 = {m.start() for m in re.finditer(ident36, css36)
-              if _name36(m.group()).startswith("--lamp-") and m.start() not in declared36}
-    t36["lamp_uses"] = len(uses36)
-    if uses36 != allowed36 or len(uses36) != 2:
-        _fail36("every lamp reference must enter one of the two measured backgrounds; found %d unsupported uses"
-                % len(uses36 - allowed36))
+    for m36 in re.finditer(ident36, css36):
+        if _name36(m36.group()).startswith("--lamp-"):
+            t36["lamps"] += 1
+            _fail36("%s at line %d paints a light behind text, which this check does not measure"
+                    % (_name36(m36.group()), css34.count("\n", 0, m36.start()) + 1))
 
     # Both dark paths are measured and also required to agree.
     if mmedia and mdark:
         a36, b36 = _tok36(mmedia.group(1)), _tok36(mdark.group(1))
-        a36.update({e["name"]: re.sub(r"\s+", "", e["value"]) for e in entries36 if e["scope"] == "Obsidian (system)"})
-        b36.update({e["name"]: re.sub(r"\s+", "", e["value"]) for e in entries36 if e["scope"] == "Obsidian"})
         t36["mirrored"] = len(b36)
         for k36 in sorted(set(a36) | set(b36)):
             if a36.get(k36) != b36.get(k36):
@@ -9432,14 +9531,13 @@ def check_site():
                 problems.append(_p("36", "site.css: the two dark palettes disagree on %s, %s where the browser "
                                          "asks for dark and %s where the button sets it"
                                          % (k36, a36.get(k36, "not defined"), b36.get(k36, "not defined"))))
-    # The beacons over the home sphere are links laid on the instrument's cool
-    # light and on the canvas's corona, which no stylesheet declares and this
-    # check cannot composite. So every label stands on an opaque ground of its
-    # own: each rule that styles a beacon (.bcn as a class, at the top level)
-    # may set its ink only from the measured text tokens, its ground only from
-    # the measured surfaces and its border only from those or the edge, and
-    # every state is measured below on its own ground and, as if that ground
-    # let the light through, on the paper under --lamp-cool.
+    # The names over the home sphere are links laid on the canvas, whose marks no
+    # stylesheet declares and this check cannot composite. So every name stands
+    # on an opaque ground of its own: each rule that styles one (.bcn as a class,
+    # at the top level) may set its ink only from the measured text tokens and
+    # its ground only from the measured surfaces, and a border, where a rule
+    # draws one, only from those or the edge. Every state is measured below on
+    # its own ground.
     bcn_rules36 = []
     for sel36, body36 in re.findall(r"(?m)^([^{}@\s][^{}]*)\{([^{}]*)\}", css36):
         if not re.search(r"\.bcn(?![-\w])", sel36):
@@ -9449,8 +9547,8 @@ def check_site():
     bcn_states36 = []
     if LENSES:
         base36 = next((d for s, d in bcn_rules36 if s == ".bcn"), None)
-        if base36 is None or not all(k in base36 for k in ("color", "background", "border")):
-            _fail36("the beacons over the home sphere declare no ink, ground and border of their own on .bcn")
+        if base36 is None or not all(k in base36 for k in ("color", "background")):
+            _fail36("the names over the home sphere declare no ink and ground of their own on .bcn")
         else:
             def _var36(value, allowed):
                 m = re.fullmatch(r"var\(--([a-z0-9-]+)\)", value)
@@ -9481,7 +9579,6 @@ def check_site():
                     continue
                 if sel36 == ".bcn" or state36:
                     bcn_states36.append((sel36, state36))
-    measured_themes36 = set()
     for tname, match36 in scopes36.items():
         if tname != "Print" and match36:
             toks = _tok36(match36.group(1))
@@ -9491,19 +9588,6 @@ def check_site():
                 problems.append(_p("36", "site.css: the %s palette defines no %s" % (tname, ", ".join(missing))))
                 continue
             grounds = [(sname, _lum36(_rgb36(toks[sname])), _lum36(_rgb36(toks[sname]))) for sname in SURF36]
-            for entry36 in entries36:
-                if entry36["scope"] != tname or entry36["id"] not in parsed36:
-                    continue
-                paper = _rgb36(toks["paper"])
-                stops36 = parsed36[entry36["id"]]
-                colours36 = [paper] + [tuple(s[i] / 255.0 * s[3] + paper[i] * (1 - s[3]) for i in range(3)) for s in stops36]
-                # Same-RGB rgba stops interpolate only alpha. Channel extrema
-                # bound luminance throughout every shoulder, including where
-                # a foreground could cross the surface and reach contrast 1.
-                low36 = _lum36(tuple(min(c[i] for c in colours36) for i in range(3)))
-                high36 = _lum36(tuple(max(c[i] for c in colours36) for i in range(3)))
-                grounds.append(("paper under " + entry36["name"], low36, high36))
-                measured36.add(entry36["id"])
             for tk in TEXT36:
                 t36["tokens"] += 1
                 for sname, low36, high36 in grounds:
@@ -9527,33 +9611,26 @@ def check_site():
                                              "under the 3:1 that tells a reader the control is there"
                                              % (c, sname, tname)))
             base_state36 = next((st for sel, st in bcn_states36 if sel == ".bcn"), {})
-            lamp_ground36 = next((g for g in grounds if g[0] == "paper under --lamp-cool"), None)
             for sel36, st36 in bcn_states36:
                 state36 = dict(base_state36, **st36)
-                if not all(k in state36 for k in ("color", "background", "border")):
+                if not all(k in state36 for k in ("color", "background")):
                     continue
                 t36["beacon_states"] += 1
                 own36 = next((g for g in grounds if g[0] == state36["background"]), None)
-                for gname36, low36, high36 in [g for g in (own36, lamp_ground36) if g]:
-                    t36["pairs"] += 2
-                    t36["beacon_pairs"] += 2
+                for gname36, low36, high36 in [g for g in (own36,) if g]:
+                    t36["pairs"] += 1
+                    t36["beacon_pairs"] += 1
                     c = _cr36(_rgb36(toks[state36["color"]]), low36, high36)
                     if c < 4.5:
                         _fail36("the beacon %s in %s, %s on %s, is %.2f:1, under 4.5:1"
                                 % (sel36, tname, state36["color"], gname36, c))
+                    if "border" not in state36:
+                        continue
+                    t36["pairs"] += 1
                     c = _cr36(_rgb36(toks[state36["border"]]), low36, high36)
                     if c < EDGE36:
                         _fail36("the beacon %s in %s has a %s border on %s at %.2f:1, under 3:1"
                                 % (sel36, tname, state36["border"], gname36, c))
-            measured_themes36.add(tname)
-    # none paints no pixels in print. All inherited theme grounds above were
-    # measured without light as well, covering either reader-selected palette.
-    if measured_themes36 == set(scopes36) - {"Print"}:
-        measured36.update(e["id"] for e in entries36 if e["scope"] == "Print" and e["id"] in parsed36)
-    t36["lamps_measured"] = len(measured36)
-    if declared36 != set(parsed36) or declared36 != measured36:
-        _fail36("lamp coverage is incomplete: %d declared, %d parsed, %d composited or verified off"
-                % (len(declared36), len(parsed36), len(measured36)))
 
     # 37. a table header says which cells it heads. Every th the build writes
     # carries a scope, because a header cell with none leaves a screen reader
@@ -9964,7 +10041,7 @@ def check_site():
         if any(name not in values40 for name in token_names40):
             _fail40("site.css", "dossier palette omits a required typography or measured colour token")
             continue
-        type_values40 = {"meta-size": ".72rem", "meta-track": ".08em", "meta-weight": "560", "thead-weight": "670", "radius": "0px"}
+        type_values40 = {"meta-size": ".875rem", "meta-track": "0em", "meta-weight": "500", "thead-weight": "670", "radius": "0px"}
         if any(values40.get(name) != value for name, value in type_values40.items()):
             _fail40("site.css", "dossier typography must retain its declared size, tracking, weight and square corners")
         if not base40:
@@ -10018,11 +10095,10 @@ def check_site():
             p40, children40 = by40[slug40], reg40["children"]
             shelf40 = _ancestor40(reg40, cls="sr-t") is not None
             t40["rows" if shelf40 else "headers"] += 1
-            want40 = {"dossier-origin": "Origin / " + origins40[p40["surface"]],
-                      "dossier-cites": "Citation chords / %d" % degree40.get(slug40, 0),
-                      "dossier-status": "Metadata verified by build"}
+            want40 = {"dossier-origin": origins40[p40["surface"]],
+                      "dossier-cites": "Linked pieces: %d" % degree40.get(slug40, 0)}
             if not shelf40:
-                want40["dossier-counts"] = "%s / %s / %s" % (cn(p40["words"], "word"), cn(p40["figures"], "figure"), cn(p40["tables"], "table"))
+                want40["dossier-counts"] = "%s, %s, %s" % (cn(p40["words"], "word"), cn(p40["figures"], "figure"), cn(p40["tables"], "table"))
             else:
                 want40["kind"] = p40["k"]
                 if p40["k"] != "Tool" and p40["words"] >= DOC_MIN:
@@ -10033,7 +10109,7 @@ def check_site():
                     _fail40(f40, "%s has an incorrect or duplicate %s" % (slug40, cls40))
             # No wrappers, hidden stamps or decorative descendants can enter
             # a register. The shelf retains its original tags and date.
-            expected40 = 5 + len(p40["tags"]) + int(p40["k"] != "Tool" and p40["words"] >= DOC_MIN) if shelf40 else 4
+            expected40 = 4 + len(p40["tags"]) + int(p40["k"] != "Tool" and p40["words"] >= DOC_MIN) if shelf40 else 3
             if len(children40) != expected40 or any(n["tag"] != "span" or n["children"] or "style" in n["attrs"] or "hidden" in n["attrs"] for n in children40):
                 _fail40(f40, slug40 + " exceeds the dossier's flat, recorded field budget")
             if "style" in reg40["attrs"] or "hidden" in reg40["attrs"]:
@@ -10044,8 +10120,8 @@ def check_site():
                 if tags40 != p40["tags"] or dates40 != [p40["d"]]:
                     _fail40(f40, slug40 + " changed the recorded tags or date")
         statuses40 = [n for n in doc40.nodes if "dossier-status" in _classes40(n)]
-        if len(statuses40) != len(regs40) or any(_ancestor40(n, cls="dossier") is None for n in statuses40):
-            _fail40(f40, "metadata verification stamps must occur exactly once inside each dossier")
+        if statuses40:
+            _fail40(f40, "a register states its facts and stamps none of them as verified")
         if f40 == "atlas.html":
             if len(keys40) != 1 or len(keys40[0]["children"]) != len(terms40):
                 _fail40(f40, "the dossier key must retain every recorded mark definition")
@@ -10076,9 +10152,9 @@ def check_site():
         "display": {"flex", "grid", "inline-block"}, "flex-wrap": {"wrap"}, "align-items": {"baseline"},
         "gap": {".35rem .75rem", "0", ".5rem .75rem", ".3rem .65rem"},
         "font-family": {"ui-monospace,SFMono-Regular,Menlo,Consolas,monospace", "inherit"},
-        "font-size": {"max(var(--meta-size),11.52px)"}, "letter-spacing": {"var(--meta-track)", ".01em"},
-        "font-weight": {"var(--meta-weight)", "var(--thead-weight)"}, "line-height": {"1.5"},
-        "text-transform": {"uppercase", "none"}, "font-variant-numeric": {"tabular-nums"},
+        "font-size": {".875rem"}, "letter-spacing": {"0", ".01em"},
+        "font-weight": {"480"}, "line-height": {"1.5"},
+        "text-transform": {"none"}, "font-variant-numeric": {"tabular-nums"},
         "color": {"var(--ink-2)", "var(--ink-3)"},
         "border-top": {"1px solid var(--rule)"}, "border-bottom": {"1px solid var(--rule)"},
         "border": {"1px solid var(--rule-strong)"}, "border-radius": {"var(--radius)"},
@@ -10100,14 +10176,14 @@ def check_site():
                 _fail40("site.css", "unsupported dossier declaration " + declaration40.strip())
             for selector40 in selectors40.split(","):
                 rules40.setdefault(selector40.strip(), {})[prop40] = value40.strip()
-    if t40["rules"] < 11:
+    if t40["rules"] < 8:
         _fail40("site.css", "the dossier's typography or key rules are missing")
-    required_type40 = {"font-family": "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace",
-                       "font-size": "max(var(--meta-size),11.52px)", "letter-spacing": "var(--meta-track)",
-                       "font-weight": "var(--meta-weight)", "line-height": "1.5", "text-transform": "uppercase"}
+    required_type40 = {"font-family": "inherit",
+                       "font-size": ".875rem", "letter-spacing": "0",
+                       "font-weight": "480", "line-height": "1.5", "text-transform": "none"}
     for selector40 in (".dossier", ".dossier-key .dossier-term"):
         if any(rules40.get(selector40, {}).get(prop) != value for prop, value in required_type40.items()):
-            _fail40("site.css", selector40 + " omits the required monospaced metadata typography")
+            _fail40("site.css", selector40 + " omits the required metadata typography")
 
     # 41. every root is recorded. Read the actual SVG independently of its
     # emitter, then hold the two reconciliation identities to the filed
@@ -11321,19 +11397,17 @@ def check_site():
     # 52. the first screens of the core five. Their drawings are read back off
     # the pages against the records they stand for: the Work profile against
     # content/pieces.json and the measured counts, the Atlas labels' strokes
-    # against their place in the sequence, the view from the north pole on
+    # against their place in the sequence, the titles in the print on
     # About against the placement, and the register that opens Notes against
     # the register's own summary and the falsifications on record.
     # And the beacons over the home sphere link what the lens says they do.
     # Read off index.html as written: for every role in content/pieces.json,
-    # its set of beacons carries exactly the role's first pieces, in the
-    # role's own order, each numbered by its position and named for the piece
-    # it opens; the caption above the sphere's key counts the role's pieces;
-    # the layer stands outside the canvas's box, which is hidden from
-    # assistive technology, so the links can be reached; and no set or
-    # caption stands for a role the content does not declare. With no roles
-    # there is no layer and no caption.
-    t52 = T["core"] = {"roles": 0, "links": 0, "captions": 0, "wrong": 0}
+    # its set carries the role's first pieces less the one its own exhibit
+    # draws, in the role's order, each named for the piece it opens; the layer
+    # stands outside the canvas's box, which is hidden from assistive
+    # technology, so the links can be reached; and no set stands for a role
+    # the content does not declare. With no roles there is no layer.
+    t52 = T["core"] = {"roles": 0, "links": 0, "wrong": 0}
     look("52", "index.html")
 
     def fail52(message):
@@ -11344,55 +11418,39 @@ def check_site():
     it52 = open(ip52, encoding="utf-8").read() if os.path.exists(ip52) else ""
     sets52 = {m.group(1): m.group(2) for m in
               re.finditer(r'<div class="bcn-set" data-lens="([^"]*)" hidden>(.*?)</div>', it52, re.S)}
-    caps52 = {m.group(1): m.group(2) for m in
-              re.finditer(r'<p class="lens-cap" data-lens="([^"]*)" hidden>(.*?)</p>', it52, re.S)}
+    own52 = dict(re.findall(r'<section class="exhibit" id="[^"]*" data-role="([^"]*)" data-url="([^"]*)"', it52))
     n_sets52 = len(re.findall(r'class="bcn-set"', it52))
-    n_caps52 = len(re.findall(r'class="lens-cap"', it52))
     host52 = re.search(r'<div class="tease-globe hero-globe" id="atlasmini"[^>]*>(.*?)</div>', it52, re.S)
     if host52 and "bcn" in host52.group(1):
         fail52("the beacons stand inside the sphere's box, which is hidden from assistive technology")
     if LENSES and 'id="atlasmini-bcn"' not in it52:
         fail52("the lens declares roles and the sphere carries no beacon layer")
-    if not LENSES and ('id="atlasmini-bcn"' in it52 or n_caps52):
-        fail52("no role is declared and the sphere still carries beacons or a lens caption")
-    if n_sets52 != len(sets52) or n_caps52 != len(caps52):
-        fail52("a beacon set or a lens caption is written in a form this check cannot read")
+    if not LENSES and 'id="atlasmini-bcn"' in it52:
+        fail52("no role is declared and the sphere still carries beacons")
+    if n_sets52 != len(sets52):
+        fail52("a beacon set is written in a form this check cannot read")
     want_ids52 = {r["id"] for r in LENSES}
     for rid in sorted(set(sets52) - want_ids52):
         fail52(f"carries beacons for {rid!r}, which is not a declared role")
-    for rid in sorted(set(caps52) - want_ids52):
-        fail52(f"carries a lens caption for {rid!r}, which is not a declared role")
     for r in LENSES:
         t52["roles"] += 1
         ps52 = lens_pieces(r)
-        want52 = ps52[:LENS_FLAGSHIPS]
+        want52 = [p for p in ps52[:LENS_FLAGSHIPS + 1] if p["url"] != own52.get(r["id"])][:LENS_FLAGSHIPS - 1]
         body52 = sets52.get(r["id"])
         if body52 is None:
             fail52(f"the {r['id']} role has no beacons over the sphere")
         else:
-            links52 = re.findall(r'<a class="bcn" href="([^"]*)" aria-label="([^"]*)">([^<]*)</a>', body52)
+            links52 = re.findall(r'<a class="bcn" href="([^"]*)">([^<]*)</a>', body52)
             if len(re.findall(r"<a\b", body52)) != len(links52):
                 fail52(f"a {r['id']} beacon is written in a form this check cannot read")
             t52["links"] += len(links52)
-            got52 = [html.unescape(h) for h, _, _ in links52]
+            got52 = [html.unescape(h) for h, _ in links52]
             if got52 != [p["url"] for p in want52]:
                 fail52(f"the {r['id']} beacons link {', '.join(got52) or 'nothing'}, and the role's first "
                        f"pieces are {', '.join(p['url'] for p in want52)}")
-            for k52, ((_, label52, text52), p52) in enumerate(zip(links52, want52), 1):
-                label52 = html.unescape(label52)
-                if text52 != f"{k52:02d}":
-                    fail52(f"the {r['id']} beacon for {p52['url']} prints {text52!r} for its position")
-                if not label52.startswith(text52 + ",") or not label52.endswith(": " + p52["t"]):
-                    fail52(f"the {r['id']} beacon for {p52['url']} is not named for its number and the piece it opens")
-        cap52 = caps52.get(r["id"])
-        if cap52 is None:
-            fail52(f"the {r['id']} role has no caption above the sphere's key")
-        else:
-            t52["captions"] += 1
-            m52 = re.match(r"Lit: the (\d+) pieces for ", html.unescape(cap52))
-            if not m52 or int(m52.group(1)) != len(ps52):
-                fail52(f"the {r['id']} caption counts {m52.group(1) if m52 else 'nothing'}, and the role "
-                       f"names {len(ps52)} pieces")
+            for (_, text52), p52 in zip(links52, want52):
+                if html.unescape(text52) not in (p52["t"], p52["s"]):
+                    fail52(f"the {r['id']} beacon for {p52['url']} is not named for the piece it opens")
 
     # The first screens. Each drawing is recomputed here from the records,
     # without the functions that drew it, and read back off the page.
@@ -11465,40 +11523,23 @@ def check_site():
             problems.append(_p("52", "atlas.html: label %s shows its place as %s of %s with %d of %d strokes filled, "
                                      "and it is %s of %d" % (lid52, b52, of52, sum(on52), len(on52), lid52, len(plates52))))
 
-    # About: every section north of the equator at the published precision,
-    # drawn at its other two coordinates; the author's anchor at the pole;
-    # the link to the label that looks north.
+    # About: the print holds every piece's title once and once only, each on a
+    # link to its own piece, and draws no title that is not a piece's.
     ab52 = page52("about.html")
-    code52 = {"independent": "i", "personal": "p", "course": "c", "author": "a"}
-    kind52 = {r["s"]: ("t" if r["k"] == "Tool" else code52[r["surface"]]) for r in ATLAS["regions"]}
-    want_n52 = {}
-    for q in ATLAS["points"]:
-        x, y, z = (round(v, 2) for v in q["p"][:3])
-        if y >= 0:
-            key52 = (kind52[q["s"]], round(x * 100, 1), round(z * 100, 1))
-            want_n52[key52] = want_n52.get(key52, 0) + 1
-    got_n52 = {}
-    for k52, d52 in re.findall(r'<path class="pv-(\w)" d="([^"]*)"/>', ab52):
-        for x, z in re.findall(r"M(-?[\d.]+) (-?[\d.]+)h0", d52):
-            got_n52[(k52, float(x), float(z))] = got_n52.get((k52, float(x), float(z)), 0) + 1
-    for cx52, cy52 in re.findall(r'<circle class="pv-a" cx="(-?[\d.]+)" cy="(-?[\d.]+)"', ab52):
-        got_n52[("a", float(cx52), float(cy52))] = got_n52.get(("a", float(cx52), float(cy52)), 0) + 1
-    t52["north"] = sum(got_n52.values())
+    fp52 = re.search(r'<svg class="tpr".*?</svg>', ab52, re.S)
+    got_n52 = sorted((html.unescape(t), html.unescape(u), k) for u, k, t in re.findall(
+        r'<a href="([^"]*)" class="tpr-(\w+)" tabindex="-1"><text><textPath [^>]*>([^<]*)</textPath></text></a>', fp52.group(0) if fp52 else ""))
+    kind52 = {"independent": "ind", "personal": "per", "course": "cou"}
+    want_n52 = sorted((p["t"], p["url"], kind52[p["surface"]]) for p in P)
+    t52["titles"] = len(got_n52)
     if got_n52 != want_n52:
-        miss52 = sum(max(0, v - got_n52.get(k, 0)) for k, v in want_n52.items())
-        extra52 = sum(max(0, v - want_n52.get(k, 0)) for k, v in got_n52.items())
         t52["wrong"] += 1
-        problems.append(_p("52", "about.html: the view from the north pole draws %d positions the Atlas does not hold "
-                                 "there and leaves out %d it does" % (extra52, miss52)))
-    if not any(k[0] == "a" and abs(k[1]) <= 2 and abs(k[2]) <= 2 for k in got_n52):
+        off52 = [t for t, _u, _k in set(want_n52) ^ set(got_n52)]
+        problems.append(_p("52", "about.html: the print sets %d titles and there are %d pieces; it differs at %s"
+                                 % (len(got_n52), len(want_n52), ", ".join(sorted(set(off52))[:3]) or "a title set twice")))
+    if len(re.findall(r"<textPath", fp52.group(0) if fp52 else "")) != len(got_n52):
         t52["wrong"] += 1
-        problems.append(_p("52", "about.html: the view from the north pole does not put Alex's anchor at the pole"))
-    nl52 = re.search(r'<a class="polar-a" href="atlas\.html#label-(\d+)"', ab52)
-    stage52 = dict((a, b) for a, b, _, _, _ in plates52)
-    if not nl52 or stage52.get(nl52.group(1)) != "north":
-        t52["wrong"] += 1
-        problems.append(_p("52", "about.html: the northern view links %s, which is not the Atlas label that looks north"
-                                 % ("label " + nl52.group(1) if nl52 else "nothing")))
+        problems.append(_p("52", "about.html: the print carries text this check cannot read"))
 
     # Notes: the register's results over their denominators, one stroke each.
     co52 = page52("colophon.html")
@@ -11705,6 +11746,10 @@ def check_site():
 
     reader66 = ReperformReader66()
     reader66.feed(raw66)
+    look("67", "colophon.html")
+    rows66 = ReperformReader66()
+    rows66.feed(open(os.path.join(OUT, "colophon.html"), encoding="utf-8").read()
+                if os.path.exists(os.path.join(OUT, "colophon.html")) else "")
     want_counts66 = [ST["independent"]["n"], ST["course"]["n"], ST["personal"]["n"]]
     got_counts66 = []
     for rec in reader66.subs:
@@ -11743,90 +11788,171 @@ def check_site():
     for r66 in LENSES:
         for p66 in lens_pieces(r66):
             want_roles66.setdefault(p66["url"], []).append(r66["id"])
-    if not reader66.cf_rows:
-        fail66("index.html: the corpus figure carries no document rows")
-    for url66, have66 in reader66.cf_rows:
+    if not rows66.cf_rows:
+        fail66("colophon.html: the corpus figure carries no document rows")
+    for url66, have66 in rows66.cf_rows:
         want66 = " ".join(want_roles66.get(url66, []))
         if want66 != have66:
-            fail66("index.html: %s carries data-roles %r, and the lenses give %r" % (url66, have66, want66))
+            fail66("colophon.html: %s carries data-roles %r, and the lenses give %r" % (url66, have66, want66))
         elif want66:
             t66["roles"] += 1
 
-    # 59. Execute the actual lens handler against the rows written to the page.
-    # A small DOM supplies only the operations this handler uses; the expected
-    # orders come independently from the role declarations and featured list.
+    # 59. The home page's roles, exhibits and results. The role links name every
+    # declared role in order and each lands on its own exhibit; each exhibit
+    # prints its record's figure and names the role's first pieces less its
+    # own; choosing a role, by address or by click, marks that role and no
+    # other and announces it, which is measured by running the page's own
+    # handler; and every result is its record in content/results.json, word
+    # for word, with its proof still printed by the piece it links.
     look("59", "index.html")
-    t59 = T["lens_statement"] = {"roles": 0, "rows": 0, "wrong": 0}
+    t59 = T["exhibits"] = {"roles": 0, "also": 0, "chosen": 0, "results": 0, "wrong": 0}
     def fail59(message):
         t59["wrong"] += 1
         problems.append(_p("59", "index.html: " + message))
     raw59 = open(os.path.join(OUT, "index.html"), encoding="utf-8").read()
-    stmt59 = re.search(r'<section[^>]*id="statement".*?<tbody>(.*?)</tbody>', raw59, re.S)
-    roles59 = re.search(r'<script[^>]*id="lens-roles"[^>]*>(.*?)</script>', raw59, re.S)
+    text59 = lambda x: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", x))).strip()
+    ids59 = [r["id"] for r in LENSES]
+    nav59 = re.search(r'<nav class="lens" id="lens".*?</nav>', raw59, re.S)
+    picks59 = re.findall(r'<a class="pick" href="#([^"]*)" data-role="([^"]*)"', nav59.group(0)) if nav59 else []
+    if picks59 != [(i, i) for i in ids59]:
+        fail59("the role links are %s, and the declared roles are %s" % (picks59, ids59))
+    exh59 = re.findall(r'<section class="exhibit" id="([^"]*)" data-role="([^"]*)" data-url="([^"]*)".*?</section>', raw59, re.S)
+    if [e[0] for e in exh59] != ids59 or any(a != b for a, b, _ in exh59):
+        fail59("the exhibits are %s, and the declared roles are %s" % ([e[0] for e in exh59], ids59))
+    facts59 = lens_finding_facts()
+    for r59 in LENSES:
+        t59["roles"] += 1
+        m59 = re.search(r'<section class="exhibit" id="%s".*?</section>' % re.escape(r59["id"]), raw59, re.S)
+        rec59 = facts59.get(r59["id"])
+        if not m59 or not rec59:
+            fail59("the %s role has no exhibit or no record" % r59["id"])
+            continue
+        fig59 = re.search(r'<p class="ex-fig"[^>]*><b>(.*?)</b>', m59.group(0), re.S)
+        if not fig59 or text59(fig59.group(1)) != rec59["fig"]:
+            fail59("the %s exhibit prints %s, and its record gives %s"
+                   % (r59["id"], text59(fig59.group(1)) if fig59 else "no figure", rec59["fig"]))
+        also59 = re.search(r'<h3>Also for .*?</ul>', m59.group(0), re.S)
+        got59 = [html.unescape(h).split("#")[0] for h in re.findall(r'<a href="([^"]+)"', also59.group(0))] if also59 else []
+        want59 = [p["url"] for p in lens_pieces(r59)[:LENS_FLAGSHIPS + 1]
+                  if p["slug"] != rec59["slug"]][:LENS_FLAGSHIPS - 1]
+        t59["also"] += len(got59)
+        if got59 != want59:
+            fail59("the %s exhibit goes on to %s, and the role's next pieces are %s" % (r59["id"], got59, want59))
+    # the drawings: each is read back off the page and held to its record. A
+    # tree's crown stands where its score does between the two cut-offs; the
+    # nought has a stroke for each dollar of each error; the map's corners
+    # print the bridge's four values where those two assumptions meet; and
+    # the test's columns hold one stroke for every price line, both ways
+    t59["drawn"] = 0
+    pc59 = lambda x: float(x.rstrip("%"))
+    _svg59, rd59, cuts59, _o59 = fig_readings()
+    cut59 = [(float(m.replace("\u2212", "-")), pc59(y)) for y, m in
+             re.findall(r'<p class="wd-cut[^"]*" style="--y:([\d.]+%)"><b>(.*?)</b>', raw59)]
+    tree59 = [(float(m.replace("\u2212", "-")), pc59(y)) for y, m in
+              re.findall(r'<li class="wd-t[^"]*" style="--x:[\d.]+%;--y:([\d.]+%)"><b>(.*?)</b>', raw59)]
+    if [round(m, 2) for m, _y in tree59] != [round(m, 2) for _n59, _d59, m in rd59] or sorted(m for m, _y in cut59) != sorted(cuts59):
+        fail59("the trees print %s, and the readings are %s" % ([m for m, _y in tree59], [round(m, 2) for _n59, _d59, m in rd59]))
+    else:
+        (m0, y0), (m1, y1) = sorted(cut59)
+        for (_m59, y59), (_n59, _d59, m59x) in zip(tree59, rd59):
+            t59["drawn"] += 1
+            if abs(y59 - (y0 + (m59x - m0) * (y1 - y0) / (m1 - m0))) > .12:
+                fail59("the tree for %.2f does not stand at its score" % m59x)
+    dup59, miss59 = sign_case_slips()
+    zero59 = re.search(r'<g class="z-over"><path id="z-up" d="([^"]*)"/></g><g class="z-under">(.*?)</g>', raw59, re.S)
+    if not zero59:
+        fail59("the nought is not on the page")
+    else:
+        up59 = zero59.group(1).count("M")
+        low59 = up59 if '<use href="#z-up"' in zero59.group(2) else zero59.group(2).count("M")
+        t59["drawn"] += up59 + low59
+        want59z = (sum(c for _f, _l, c in dup59) / 100.0, sum(c for _f, _l, c in miss59) / 100.0)
+        if (up59, low59) != want59z:
+            fail59("the nought has %d and %d strokes, and the two errors are $%.0f and $%.0f" % ((up59, low59) + want59z))
+    db59 = dollarama_bridge_details()
+    pins59 = {(pc59(x), pc59(y)): v for x, y, v in
+              re.findall(r'<span class="vm-p \w+" style="left:([\d.]+%);top:([\d.]+%)"><b>(.*?)</b>', raw59)}
+    want59m = {((t - db59["tgs"][0]) * 100.0 / (db59["tgs"][1] - db59["tgs"][0]), 100.0 - g): _money(v) for (g, t), v in db59["corners"].items()}
+    t59["drawn"] += len(pins59)
+    if pins59 != want59m:
+        fail59("the map's corners print %s, and the bridge records %s" % (pins59, want59m))
+    # and the parts it prints add to the gap it prints, to the cent
+    fpa59 = re.search(r'<section[^>]*id="fpa".*?</section>', raw59, re.S)
+    said59 = html.unescape(re.sub(r"<[^>]+>", " ", fpa59.group(0))) if fpa59 else ""
+    parts59 = (round(db59["gap"] - db59["avg"] - db59["adj"], 2), db59["avg"], db59["adj"])
+    step59 = db59["corners"][(db59["shares"][1], db59["tgs"][1])] - db59["corners"][(db59["shares"][1], db59["tgs"][0])]
+    for want59 in [_money(v) for v in parts59 + (db59["gap"],)] + ["+%s for one point" % _money(step59)]:
+        t59["drawn"] += 1
+        if not re.search(re.escape(want59) + r"(?!\d)", said59):
+            fail59("the valuation's parts do not add to its gap: it never prints %s" % want59)
+    grid59 = re.search(r'<div class="iv-grid".*?</div>', raw59, re.S)
+    for w59 in ("0", "1"):
+        n59 = sum(d.count("M") for d in re.findall(r'<g class="w%s"><path class="pl-s" d="([^"]*)"/><path class="pl-c" d="' % w59, grid59.group(0) if grid59 else ""))
+        n59 += sum(d.count("M") for d in re.findall(r'<g class="w%s"><path class="pl-s" d="[^"]*"/><path class="pl-c" d="([^"]*)"' % w59, grid59.group(0) if grid59 else ""))
+        t59["drawn"] += n59
+        if n59 != inventory_facts()["lines"]:
+            fail59("the price test draws %d lines, and it holds %d" % (n59, inventory_facts()["lines"]))
     js59 = open(os.path.join(ROOT, "site.js"), encoding="utf-8").read()
     handler59 = re.search(r'(/\* The lens\. .*?\n  \}\)\(\);)\s*/\* The hire brief', js59, re.S)
-    if not stmt59 or not roles59 or not handler59 or not shutil.which("node"):
-        fail59("cannot exercise the statement lens handler and its generated rows with node")
+    if not handler59 or not shutil.which("node"):
+        fail59("cannot run the role handler with node")
     else:
-        rows59 = []
-        for tag59, body59 in re.findall(r'(<tr\b[^>]*>)(.*?)</tr>', stmt59.group(1), re.S):
-            attrs59 = dict(re.findall(r'([\w-]+)="([^"]*)"', tag59))
-            classes59 = attrs59.get("class", "").split()
-            if "item" in classes59 or "lens-item" in classes59 or "liftrow" in classes59:
-                link59 = re.search(r'<th[^>]*><a href="([^"]+)"', body59)
-                rows59.append({"kind": "liftrow" if "liftrow" in classes59 else "item",
-                               "piece": html.unescape(attrs59.get("data-piece", "")),
-                               "featured": attrs59.get("data-featured", ""),
-                               "hidden": bool(re.search(r'\shidden(?:\s|>)', tag59)),
-                               "href": html.unescape(link59.group(1)) if link59 else ""})
-        try:
-            data59 = {"rows": rows59, "roles": json.loads(roles59.group(1)),
-                      "ids": [r["id"] for r in LENSES], "handler": handler59.group(1)}
-            harness59 = r'''
+        harness59 = r'''
 const input = JSON.parse(require('fs').readFileSync(0, 'utf8'));
-function run(value) {
-  const listeners = {}, boxListeners = {};
-  const radios = ['all'].concat(input.ids).map(v => ({value:v, checked:v === 'all'}));
-  const box = {querySelectorAll: () => radios, querySelector: () => radios.filter(r => r.checked).pop(),
-    addEventListener: (n, f) => boxListeners[n] = f};
-  const rows = input.rows.map(r => ({...r, classList: {toggle() {}}, getAttribute(n) {
-    return n === 'data-piece' ? this.piece : n === 'data-featured' ? this.featured : null;
-  }, querySelector() { return this.href ? {getAttribute: () => this.href} : null; }}));
-  const anchor = {}, children = rows.concat([anchor]);
-  const statement = {querySelectorAll(s) { return rows.filter(r => s.includes('tr.' + r.kind)); },
-    querySelector() { return anchor; }, insertBefore(row, before) {
-      children.splice(children.indexOf(row), 1); children.splice(children.indexOf(before), 0, row);
-    }};
-  const document = {getElementById(id) { return id === 'lens' ? box : id === 'lens-roles' ? {textContent: JSON.stringify(input.roles)} : null; },
-    querySelector(s) { return s === '#statement table.st tbody' ? statement : null; }, querySelectorAll() { return []; },
-    documentElement: {setAttribute() {}}, addEventListener(n, f) { (listeners[n] ||= []).push(f); },
-    dispatchEvent(e) { (listeners[e.type] || []).forEach(f => f(e)); }};
-  const location = new URL('https://example.test/?lens=' + encodeURIComponent(value));
-  const history = {replaceState(){}, state:null};
-  function CustomEvent(type, props) { this.type = type; this.detail = props.detail; }
+function el(a) { const at = {...a}, on = {}; return {at, on, hidden: false, focus() {},
+  getAttribute: k => k in at ? at[k] : null, setAttribute: (k, v) => { at[k] = v; }, removeAttribute: k => { delete at[k]; },
+  addEventListener: (n, f) => { on[n] = f; }}; }
+function run(arrive, click) {
+  const rows = input.ids.map(id => el({'data-role': id})), back = el({}), box = el({}), root = el({}), told = [], wrote = [];
+  box.querySelectorAll = () => rows;
+  const document = {getElementById: id => id === 'lens' ? box : id === 'lens-all' ? back : null,
+    documentElement: root, dispatchEvent: e => told.push(e.detail)};
+  const location = new URL('https://example.test/' + (arrive ? '?lens=' + arrive : ''));
+  const store = {}, sessionStorage = {getItem: k => k in store ? store[k] : null, setItem: (k, v) => { store[k] = v; }};
+  const window = {__atlasUrl: {write: x => wrote.push(x.lens)}};
+  function CustomEvent(type, p) { this.detail = p.detail; }
   eval(input.handler);
-  return children.filter(r => r.kind === 'item' && !r.hidden).map(r => r.piece);
+  if (click) rows[input.ids.indexOf(click)].on.click();
+  return [root.at['data-lens'], rows.filter(r => r.at['aria-current']).map(r => r.at['data-role']).join(), store.lens,
+          told.join(), wrote.join(), back.hidden];
 }
-console.log(JSON.stringify(Object.fromEntries(['all'].concat(input.ids).map(id => [id, run(id)]))));
+const out = {none: run('', ''), bad: run('nobody', '')};
+input.ids.forEach(id => { out['at-' + id] = run(id, ''); out['on-' + id] = run('', id); });
+console.log(JSON.stringify(out));
 '''
-            run59 = subprocess.run([shutil.which("node"), "-e", harness59], input=json.dumps(data59),
+        try:
+            run59 = subprocess.run([shutil.which("node"), "-e", harness59],
+                                   input=json.dumps({"ids": ids59, "handler": handler59.group(1)}),
                                    capture_output=True, text=True, timeout=15)
             if run59.returncode:
-                fail59("lens handler could not run: " + (run59.stderr.strip().splitlines()[-1:] or ["unknown error"])[0])
-            else:
-                got59 = json.loads(run59.stdout)
-                featured59 = [p["slug"] for p in featured_pieces()[:HOME_ROWS]]
-                if got59.get("all") != featured59:
-                    fail59("default statement rows differ from the featured order")
-                for role59 in LENSES:
-                    wanted59 = [p["slug"] for p in lens_pieces(role59)]
-                    expected59 = wanted59 + [s for s in featured59 if s not in wanted59]
-                    t59["roles"] += 1
-                    t59["rows"] += len(wanted59)
-                    if got59.get(role59["id"]) != expected59:
-                        fail59("%s statement rows differ from its listed pieces and featured remainder" % role59["id"])
+                raise ValueError((run59.stderr.strip().splitlines()[-1:] or ["unknown error"])[0])
+            got59 = json.loads(run59.stdout)
+            want59 = {"none": ["all", "", "all", "", "", True], "bad": ["all", "", "all", "", "", True]}
+            for i59 in ids59:
+                want59["at-" + i59] = [i59, i59, i59, "", "", False]
+                want59["on-" + i59] = [i59, i59, i59, i59, i59, False]
+            for k59, w59 in want59.items():
+                t59["chosen"] += 1
+                if got59.get(k59) != w59:
+                    fail59("choosing a role (%s) leaves the page at %s, not %s" % (k59, got59.get(k59), w59))
         except (ValueError, TypeError, subprocess.TimeoutExpired) as err59:
-            fail59("could not read or exercise the lens statement: %s" % err59)
+            fail59("could not run the role handler: %s" % err59)
+    want_rows59 = _read_json("content/results.json")["rows"]
+    got_rows59 = re.findall(r'<tr class="item" data-piece="([^"]*)"><td class="res"><b>(.*?)</b></td>'
+                            r'<th scope="row"><span>(.*?)</span><a href="([^"]*)">', raw59, re.S)
+    by59 = {p["slug"]: p for p in P}
+    if [(a, text59(b), text59(c)) for a, b, c, _ in got_rows59] != [(r["slug"], r["fig"], r["what"]) for r in want_rows59]:
+        fail59("the results are not the rows content/results.json records")
+    for r59, g59 in zip(want_rows59, got_rows59):
+        t59["results"] += 1
+        p59 = by59.get(r59["slug"])
+        if not p59 or html.unescape(g59[3]).split("#")[0] != p59["url"]:
+            fail59("the result for %s does not link that piece" % r59["slug"])
+            continue
+        body59 = open(os.path.join(OUT, p59["url"]), encoding="utf-8", errors="ignore").read()
+        body59 = re.sub(r"\s+", "", text59(re.sub(r"<(script|style)\b.*?</\1>", " ", body59, flags=re.S)))
+        if re.sub(r"\s+", "", r59["proof"]) not in body59:
+            fail59("%s no longer prints \u201c%s\u201d, which its result rests on" % (p59["url"], r59["proof"]))
 
     # 33. the editor. admin.html is hand-maintained and the build never
     # writes it. Held here: the file is byte-identical to the bytes this run
@@ -12197,6 +12323,14 @@ def _known_numbers():
     # numbers, which run from the first flagship to the last
     add([len(lens_pieces(r)) for r in LENSES]); add(list(range(1, LENS_FLAGSHIPS + 1)))
     add(lens_finding_numbers()); add(inventory_numbers())
+    # the exhibits: the return's line numbers and the lever the bridge names
+    # last; and each further result, whose proof check 59 finds in its piece
+    add([int(k) for k in _read_json("content/sign-case.json")["lines"]])
+    add(float(_read_json("content/valuation-output.json")["bridge"]["terminal_growth_average"]))
+    # the value map: its labelled contours, the close and the corners
+    _g, _close, _db = value_map_facts()
+    add([_v for _v, _x, _y in scenes.value_map(_g, _close, [])[1]]); add([_close] + list(_db["corners"].values()) + [_db[_k] for _k in ("g_lo", "g_hi", "t_hi", "adj", "published")])
+    add([r["fig"] for r in _read_json("content/results.json")["rows"]])
     # the plate specification's kernel widths, cutoff and gain
     add(plate_field_numbers())
     add([len(x) for x in tools_drawn()])

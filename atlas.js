@@ -793,23 +793,27 @@
        against, and at the alpha that reads as a lit sphere it pushes the
        receded field under the 3:1 floor. Put the same light outside the limb
        and the object gains its edge for nothing. */
-    var r = R();
+    var r = R(), dk = dark();
     ctx.save();
     var g = ctx.createRadialGradient(cx, cy, r, cx, cy, r * 1.13);
-    g.addColorStop(0, rgba(C.edge, dark() ? 0.30 : 0.16));
-    g.addColorStop(0.45, rgba(C.edge, dark() ? 0.10 : 0.05));
-    g.addColorStop(1, rgba(C.edge, 0));
+    g.addColorStop(0, rgba(C.ind, dk ? 0.34 : 0.2));
+    g.addColorStop(0.4, rgba(C.ind, dk ? 0.12 : 0.07));
+    g.addColorStop(1, rgba(C.ind, 0));
     ctx.fillStyle = g;
     ctx.beginPath();
     ctx.arc(cx, cy, r * 1.13, 0, Math.PI * 2);
     ctx.arc(cx, cy, r, 0, Math.PI * 2, true);
     ctx.fill();
+    /* the body, one flat tone a step off the page: the marks keep their
+       contrast on it, and the disc reads as the globe of the first page */
+    ctx.fillStyle = dk ? "#111827" : "#f1f4f8";
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
 
     ctx.beginPath();
     ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    ctx.strokeStyle = C.edge;
-    ctx.lineWidth = 1;
+    ctx.strokeStyle = tone2(C.ind, dk ? 0.85 : 0.7);
+    ctx.lineWidth = 1.4;
     ctx.stroke();
   }
 

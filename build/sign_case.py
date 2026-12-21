@@ -604,7 +604,7 @@ CSS = r"""
   --ink:#16150f;--ink-2:#55524a;--ink-3:#66635a;
   --rule:#ddd9cf;--rule-strong:#bfb9aa;--edge:#8a847c;
   --accent:#14509b;--tuned:#b3362a;--pass:#1f6b3a;
-  --meta-size:.72rem;--meta-track:.08em;--meta-weight:560;
+  --meta-size:1rem;--meta-track:0em;--meta-weight:500;
 }
 @media (prefers-color-scheme:dark){
   :root:where(:not([data-theme="light"])){
@@ -633,7 +633,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .case{max-width:76rem;margin:0 auto;padding:clamp(1.25rem,4vw,3rem) clamp(1rem,4vw,3rem) 4rem}
 .first{display:grid;gap:1.15rem 0;min-width:0}
 .kicker,.tl,.tn,.ask,caption,.verdict,.papers summary{font-size:var(--meta-size);letter-spacing:var(--meta-track);
-  text-transform:uppercase;font-weight:var(--meta-weight);color:var(--ink-3)}
+  text-transform:none;font-weight:var(--meta-weight);color:var(--ink-3)}
 .kicker{margin:0}
 h1{margin:.35rem 0 0;font-size:clamp(2.3rem,6.4vw,4.6rem);line-height:.95;letter-spacing:-.045em;font-weight:680}
 .tie{margin:1rem 0 0;max-width:36rem;font-size:1.02rem;line-height:1.5;color:var(--ink-2)}
@@ -642,10 +642,10 @@ h1{margin:.35rem 0 0;font-size:clamp(2.3rem,6.4vw,4.6rem);line-height:.95;letter
 .totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem 1rem;min-width:0;margin:0}
 .totals .prep{grid-column:1 / -1}
 .totals p{margin:0;display:grid;gap:.15rem;padding-top:.6rem;border-top:1px solid var(--rule)}
-.totals strong{font-size:clamp(1.3rem,7vw,3.4rem);line-height:.95;letter-spacing:-.045em;font-weight:640;
+.totals strong{font-size:clamp(1.3rem,7vw,3.4rem);line-height:.95;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;font-weight:400;letter-spacing:-.032em;
   font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
 .totals .prep{border-top:0;padding-top:0;font-size:1.06rem;font-weight:560;color:var(--ink)}
-.marking h2{margin:0;font-size:1.12rem;font-weight:640;letter-spacing:-.01em}
+.marking h2{margin:0;font-size:1.2rem;font-weight:640;letter-spacing:-.01em}
 .ask{margin:.3rem 0 0}
 .marks{display:grid;grid-template-columns:minmax(0,1fr);gap:.55rem;margin-top:.9rem;max-width:36rem}
 .marks button{display:grid;grid-template-columns:6.2rem minmax(0,1fr);align-items:baseline;gap:.6rem;
@@ -686,7 +686,7 @@ h1{margin:.35rem 0 0;font-size:clamp(2.3rem,6.4vw,4.6rem);line-height:.95;letter
 .tieout svg{display:block;width:100%;height:auto;overflow:visible;color:var(--ink);font-variant-numeric:tabular-nums}
 .tie-panels svg{max-width:300px}
 .tieout svg text{fill:var(--ink);font-family:inherit;font-size:12px}
-.tieout svg .tie-heading{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;font-weight:650;fill:var(--ink-2)}
+.tieout svg .tie-heading{font-size:11.5px;text-transform:none;letter-spacing:.07em;font-weight:650;fill:var(--ink-2)}
 .tieout svg .tie-line-title,.tieout svg g:not(.tie-line) text:first-child{font-weight:680}
 .tieout svg .tie-amount{fill:var(--ink-2)}
 .tieout svg .tie-note{fill:var(--ink-2);font-weight:650}
@@ -756,7 +756,7 @@ h1{margin:.35rem 0 0;font-size:clamp(2.3rem,6.4vw,4.6rem);line-height:.95;letter
   .t-slips th,.t-slips td,.t-lines th,.t-lines td{border:0;padding:.1rem 0}
   .t-slips tbody th,.t-lines tbody th,.t-lines tfoot th{grid-column:1 / -1}
   .t-slips td::before,.t-lines td::before{content:attr(data-h);display:block;font-size:.7rem;
-    letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:560;white-space:normal}
+    letter-spacing:.06em;text-transform:none;color:var(--ink-3);font-weight:560;white-space:normal}
   .t-lines tfoot tr{border-top:1px solid var(--ink)}
   .t-lines tfoot th,.t-lines tfoot td{border:0;padding:.1rem 0}
   .t-slips .num,.t-lines .num{text-align:left}

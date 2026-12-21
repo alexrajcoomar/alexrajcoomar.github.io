@@ -753,7 +753,7 @@
       var skip = document.querySelector("h1");
       if (skip) { skip.setAttribute("tabindex", "-1"); skip.focus({ preventScroll: true }); }
     });
-    (document.querySelector("nav.thumbs") || document.body).appendChild(b);
+    document.body.appendChild(b);
     var tick = false;
     function run() {
       tick = false;
@@ -893,103 +893,41 @@
      atlas's own (atlas.js:448, `0.75 + (4 - level) * 0.3`), scaled so that
      an ordinary third-level heading lands on the 0.7px radius this teaser
      already used and nothing else has to move. */
-  /* The lens. The radio buttons work with no script (CSS shows the chosen
-     panel); this adds the address and the sphere. A ?lens= in the address
-     chooses on arrival, so an application can link to the site as its reader
-     should see it; a choice rewrites the address in place, adding no history
-     entry, and tells the sphere, which paints once. Nothing animates. */
+  /* The lens. The roles are plain links to their exhibits, so they work with
+     no script; this remembers the one chosen, writes it into the address
+     without a history entry, and tells the sphere. A ?lens= in the address
+     chooses on arrival and stays at the top of the page, so an application
+     can link to the site as its reader should see it. */
   (function () {
     var box = document.getElementById("lens");
     if (!box) return;
-    var radios = box.querySelectorAll('input[name="lens"]');
-    function pick(v) {
-      for (var i = 0; i < radios.length; i++) if (radios[i].value === v) { radios[i].checked = true; return true; }
-      return false;
-    }
+    var rows = [].slice.call(box.querySelectorAll("a[data-role]"));
+    var back = document.getElementById("lens-all");
     function validLens(v) {
-      if (!v || v === "all") return "all";
-      for (var i = 0; i < radios.length; i++) if (radios[i].value === v) return v;
+      for (var i = 0; i < rows.length; i++) if (rows[i].getAttribute("data-role") === v) return v;
       return "all";
     }
-    try {
-      var q = new URLSearchParams(location.search).get("lens");
-      if (q) pick(validLens(q));
-      else {
-        var stored = sessionStorage.getItem("lens");
-        if (stored) pick(validLens(stored));
-      }
-    } catch (e) {}
-    function current() {
-      var c = box.querySelector('input[name="lens"]:checked');
-      return c ? c.value : "all";
-    }
-    function carryLens(value) {
-      document.querySelectorAll("a[href]").forEach(function (link) {
-        var raw = link.getAttribute("href") || "";
-        if (raw.charAt(0) === "#") return;
-        var url = new URL(link.href, location.href);
-        /* Same origin, any folder: the site is served from a domain root,
-           a project subpath or a local copy, and the link is relative. */
-        if (url.origin !== location.origin) return;
-        if (url.pathname === location.pathname && url.search === location.search) return;
-        var path = url.pathname.split("/").pop() || "index.html";
-        if (!/^(index|atlas|library|resume|about|selected)\.html$/.test(path)) return;
-        window.__atlasUrl.apply(url.searchParams, { lens: value });
-        link.setAttribute("href", path + url.search + url.hash);
+    function show(v) {
+      box.setAttribute("data-current", v);
+      rows.forEach(function (a) {
+        if (a.getAttribute("data-role") === v) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
       });
-    }
-    /* Keep the original row order so Everything can restore it. Rows for
-       nonfeatured role pieces exist hidden until that role is selected. */
-    var statement = document.querySelector("#statement table.st tbody");
-    var statementRows = statement ? [].slice.call(statement.querySelectorAll("tr.item[data-piece], tr.lens-item[data-piece]")) : [];
-    var statementLifts = statement ? [].slice.call(statement.querySelectorAll("tr.liftrow[data-piece]")) : [];
-    var statementRoles = {};
-    try { statementRoles = JSON.parse((document.getElementById("lens-roles") || {}).textContent || "{}"); } catch (e) {}
-    function orderStatement(value) {
-      if (!statement || !statementRows.length) return;
-      var urls = Object.prototype.hasOwnProperty.call(statementRoles, value) ? (statementRoles[value] || []) : [], selected = [], remaining = [];
-      var defaultNote = document.querySelector("#statement .stmt-default");
-      var roleNote = document.querySelector("#statement .stmt-role");
-      if (defaultNote) defaultNote.hidden = !!urls.length;
-      if (roleNote) roleNote.hidden = !urls.length;
-      urls.forEach(function (url) {
-        statementRows.forEach(function (row) {
-          var link = row.querySelector("th a");
-          if (link && link.getAttribute("href") === url && selected.indexOf(row) < 0) selected.push(row);
-        });
-      });
-      statementRows.forEach(function (row) { if (selected.indexOf(row) < 0) remaining.push(row); });
-      var anchor = statement.querySelector("tr.sub, tr.total");
-      selected.concat(remaining).forEach(function (row) {
-        var visible = selected.indexOf(row) >= 0 || row.getAttribute("data-featured") === "true";
-        row.hidden = !visible;
-        row.classList.toggle("item", visible);
-        statement.insertBefore(row, anchor);
-        statementLifts.forEach(function (lift) {
-          if (lift.getAttribute("data-piece") === row.getAttribute("data-piece")) {
-            lift.hidden = !visible;
-            statement.insertBefore(lift, anchor);
-          }
-        });
-      });
-    }
-    orderStatement(current());
-    document.addEventListener("lenschange", function (event) { orderStatement(event.detail); });
-    carryLens(current());
-    document.addEventListener("lenschange", function (event) { carryLens(event.detail); });
-
-    document.documentElement.setAttribute("data-lens", current());
-    try {
-      var arrived = current();
-      sessionStorage.setItem("lens", arrived === "all" ? "all" : arrived);
-    } catch (e) {}
-    box.addEventListener("change", function () {
-      var v = current();
+      if (back) back.hidden = v === "all";
       document.documentElement.setAttribute("data-lens", v);
-      try { sessionStorage.setItem("lens", v === "all" ? "all" : v); } catch (e) {}
+      try { sessionStorage.setItem("lens", v); } catch (e) {}
+    }
+    function choose(v) {
+      show(v);
       window.__atlasUrl.write({ lens: v });
       document.dispatchEvent(new CustomEvent("lenschange", { detail: v }));
-    });
+    }
+    var first = "all";
+    try {
+      first = validLens(new URLSearchParams(location.search).get("lens") || sessionStorage.getItem("lens"));
+    } catch (e) {}
+    show(first);
+    rows.forEach(function (a) { a.addEventListener("click", function () { choose(a.getAttribute("data-role")); }); });
+    if (back) back.addEventListener("click", function () { choose("all"); rows[0].focus({ preventScroll: true }); });
   })();
 
   /* The hire brief on selected.html. One brief per lens is written into the
@@ -1049,7 +987,7 @@
        259 digit-first IDs, resolved via getElementById, never querySelector). */
   (function () {
     var KEEP = /^(index|atlas|library|resume|about|selected|colophon)\.html$/;
-    var PIECE = ".lens-panel a, .bcn-set a, #statement tr[data-piece] th a, .hb-first a, a[href='resume.html']";
+    var PIECE = ".exhibit a, .bcn-set a, #statement tr[data-piece] th a, .hb-first a, a[href='resume.html']";
     var ROLES_CANON = { audit: "Audit", tax: "Tax", fpa: "FP&A", data: "Data", consulting: "Consulting" };
     function declared() {
       var roles = {};
@@ -1063,15 +1001,12 @@
       if (!v || v === "all") return "all";
       if (Object.prototype.hasOwnProperty.call(declared(), v)) return v;
       if (Object.prototype.hasOwnProperty.call(ROLES_CANON, v)) return v;
-      var radios = document.querySelectorAll('input[name="lens"]');
-      for (var i = 0; i < radios.length; i++) if (radios[i].value === v) return v;
       return "all";
     }
     function lensNow() {
       var box = document.getElementById("lens");
       if (box) {
-        var c = box.querySelector('input[name="lens"]:checked');
-        if (c) return validLens(c.value);
+        if (box.hasAttribute("data-current")) return validLens(box.getAttribute("data-current"));
       }
       var brief = document.querySelector(".hirebrief:not([hidden])");
       if (brief && brief.getAttribute("data-lens")) return validLens(brief.getAttribute("data-lens"));
@@ -1405,7 +1340,7 @@
     var bcnLayer = document.getElementById("atlasmini-bcn");
     var bcnSets = bcnLayer ? bcnLayer.querySelectorAll(".bcn-set") : [];
     var lensCaps = document.querySelectorAll(".stage-globe .lens-cap");
-    var flagLinks = document.querySelectorAll("#lens .lens-flag a");
+    var flagLinks = document.querySelectorAll(".exhibit .ex-more a");
     var bcn = [], bcnW = 0, bcnH = 0, bcnPlaced = -1, bcnV = null;
     /* Beacons stand only where the sphere stands beside the text, at 64rem
        and wider. On a phone the globe is scrolled below the first screen
@@ -1447,7 +1382,7 @@
       }
       bcn = []; bcnW = bcnH = 0;
       if (!bcnLayer) return;
-      var allow = !isHorizon() && (window.innerWidth >= 1024 || isExpanded());
+      var allow = !isHorizon() && railState !== "railed" && (window.innerWidth >= 1024 || isExpanded());
       for (var si = 0; si < bcnSets.length; si++) {
         var on = allow && !!lensLit && bcnSets[si].getAttribute("data-lens") === v;
         bcnSets[si].hidden = !on;
@@ -1456,24 +1391,8 @@
         for (var ai = 0; ai < as.length; ai++) {
           var dI = docAt[as[ai].getAttribute("href")];
           if (dI === undefined) { as[ai].hidden = true; continue; }
-          /* the label names the whole title, wrapped rather than cut, with
-             the document's length and its bearing beneath; the number the
-             page was written with stays first */
           var a0 = as[ai];
-          if (!a0.querySelector(".bcn-t")) {
-            var lbl = a0.getAttribute("aria-label") || "", ci2 = lbl.indexOf(": ");
-            var num = a0.textContent;
-            a0.textContent = "";
-            var sn = document.createElement("span"); sn.className = "bcn-n"; sn.textContent = num;
-            var sb = document.createElement("span"); sb.className = "bcn-b";
-            var st = document.createElement("span"); st.className = "bcn-t";
-            st.textContent = ci2 >= 0 ? lbl.slice(ci2 + 2).trim() : docs[dI].t;
-            var sq = document.createElement("span"); sq.className = "bcn-q";
-            sb.appendChild(st); sb.appendChild(sq);
-            a0.appendChild(sn); a0.appendChild(sb);
-          }
-          bcn.push({ el: a0, doc: dI, w: 0, h: 0, far: null, q: a0.querySelector(".bcn-q"),
-                     words: docs[dI].w ? docs[dI].w.toLocaleString("en-CA") + " words" : "", slot: null });
+          bcn.push({ el: a0, doc: dI, w: 0, h: 0, far: null, slot: null });
         }
       }
       bcnLayer.hidden = !bcn.length;
@@ -2127,7 +2046,7 @@
       ctx.save();
       ctx.strokeStyle = rgba(brass, pa.far ? 0.6 : 0.92);
       ctx.lineWidth = 1.15;
-      if (pa.deg != null) {
+      if (pa.deg != null && !(curEx >= 0 && hover < 0 && window.innerWidth >= 1024)) {
         var ex = cx + Math.sin(pa.rad) * Rs, ey = cy - Math.cos(pa.rad) * Rs;
         /* the leader leaves the target ring rather than its centre */
         var ux = ex - s[0], uy = ey - s[1], ul = Math.sqrt(ux * ux + uy * uy) || 1;
@@ -2384,26 +2303,6 @@
         host.removeAttribute("data-pa"); host.removeAttribute("data-pa-label"); host.removeAttribute("data-pa-doc");
       }
 
-      /* Expose the active role's finding mark coordinates for the cross-gutter
-         tie-out leader, updating attributes only when a rounded value changes. */
-      var fpa = findDoc >= 0 ? paOf(findDoc) : null;
-      if (fpa) {
-        var ftx = fpa.far ? cx + Math.sin(fpa.rad) * R : fpa.s[0];
-        var fty = fpa.far ? cy - Math.cos(fpa.rad) * R : fpa.s[1];
-        var rfx = String(Math.round(ftx)), rfy = String(Math.round(fty));
-        var rff = fpa.far ? "1" : "0", rfl = fpa.label, rfc = curLens;
-        if (rfx !== lastFind.x) { lastFind.x = rfx; host.setAttribute("data-find-x", rfx); }
-        if (rfy !== lastFind.y) { lastFind.y = rfy; host.setAttribute("data-find-y", rfy); }
-        if (rff !== lastFind.far) { lastFind.far = rff; host.setAttribute("data-find-far", rff); }
-        if (rfl !== lastFind.pa) { lastFind.pa = rfl; host.setAttribute("data-find-pa", rfl); }
-        if (rfc !== lastFind.lens) { lastFind.lens = rfc; host.setAttribute("data-find-lens", rfc); }
-      } else if (lastFind.lens !== "") {
-        lastFind.x = lastFind.y = lastFind.far = lastFind.pa = lastFind.lens = "";
-        host.removeAttribute("data-find-x"); host.removeAttribute("data-find-y");
-        host.removeAttribute("data-find-far"); host.removeAttribute("data-find-pa");
-        host.removeAttribute("data-find-lens");
-      }
-
       host.setAttribute("data-inview", String(inView));
       var hCount = document.getElementById("horizon-count");
       if (hCount) {
@@ -2430,89 +2329,11 @@
        them. A document on the far side is named at the limb, with a tick
        across the rim and a dashed leader. Nothing here schedules a frame. */
     var paNow = null;
-    var lastFind = { x: "", y: "", far: "", pa: "", lens: "" };
+    /* the role section in view, as the scroll last found it; -1 is none */
+    var curEx = -1;
     /* P1-2 cross-gutter tie-out leader: SVG overlay on .home linking
        the active ledger row's figure to the finding mark on the sphere. Drawn
        only on lens change, settle, resize and scroll (zero idle rAF). */
-    var tieMono = document.querySelector(".home");
-    var tieSvg = null, tieLine = null, tieTick = null, tieEnd = null, tieBg = null, tieTxt = null;
-    function ensureTieSvg() {
-      if (tieSvg || !tieMono) return tieSvg;
-      var ns = "http://www.w3.org/2000/svg";
-      tieSvg = document.createElementNS(ns, "svg");
-      tieSvg.setAttribute("class", "tieout-svg");
-      tieSvg.setAttribute("aria-hidden", "true");
-      tieLine = document.createElementNS(ns, "path"); tieLine.setAttribute("class", "tieout-line");
-      tieTick = document.createElementNS(ns, "path"); tieTick.setAttribute("class", "tieout-tick");
-      tieEnd = document.createElementNS(ns, "path"); tieEnd.setAttribute("class", "tieout-ring");
-      tieBg = document.createElementNS(ns, "rect"); tieBg.setAttribute("class", "tieout-bg");
-      tieTxt = document.createElementNS(ns, "text"); tieTxt.setAttribute("class", "tieout-txt");
-      tieSvg.appendChild(tieLine); tieSvg.appendChild(tieTick); tieSvg.appendChild(tieEnd);
-      tieSvg.appendChild(tieBg); tieSvg.appendChild(tieTxt);
-      tieMono.appendChild(tieSvg);
-      return tieSvg;
-    }
-    function drawTieOut() {
-      if (!tieMono) return;
-      var svg = ensureTieSvg();
-      if (!svg) return;
-      if (window.innerWidth < 760 || isExpanded() || !curLens || curLens === "all") {
-        svg.hidden = true; return;
-      }
-      var fxS = host.getAttribute("data-find-x"), fyS = host.getAttribute("data-find-y");
-      if (fxS == null || fyS == null) { svg.hidden = true; return; }
-      var fig = tieMono.querySelector('.lens-panel[data-lens="' + curLens + '"] .lens-find-fig b');
-      if (!fig) { svg.hidden = true; return; }
-      var mr = tieMono.getBoundingClientRect();
-      var fr = fig.getBoundingClientRect();
-      var hr = host.getBoundingClientRect();
-      var plate = wrap ? (wrap.querySelector(".mono-plate") || wrap) : host;
-      var pr = plate.getBoundingClientRect();
-      if (!fr.width || !hr.width) { svg.hidden = true; return; }
-      /* from the edge of the finding that prints the figure */
-      var row = fig.closest(".lens-find") || fig;
-      var x1 = Math.max(fr.right, row.getBoundingClientRect().right) - mr.left + 6;
-      var y1 = fr.top + fr.height * 0.5 - mr.top;
-      var x2 = hr.left - mr.left + (+fxS);
-      var y2 = hr.top - mr.top + (+fyS);
-      if (Math.abs(y2 - y1) > 640 || y1 < 0 || y2 < 0 || x2 <= x1 + 20) {
-        svg.hidden = true; return;
-      }
-      var far = host.getAttribute("data-find-far") === "1";
-      var paL = host.getAttribute("data-find-pa") || "";
-      /* out to the gutter, along it to the mark's own height, then straight
-         across to the mark: two square turns, clear of the caption */
-      var gx = (x1 - 6 + pr.left - mr.left) / 2;
-      x1 = Math.min(x1, gx - 4);
-      var dLine = "M" + x1.toFixed(1) + " " + y1.toFixed(1) +
-        " L" + gx.toFixed(1) + " " + y1.toFixed(1) +
-        " L" + gx.toFixed(1) + " " + y2.toFixed(1) +
-        " L" + x2.toFixed(1) + " " + y2.toFixed(1);
-      tieLine.setAttribute("d", dLine);
-      tieLine.setAttribute("class", far ? "tieout-line is-far" : "tieout-line");
-      /* Matching tick glyphs at the ledger end and on the finding mark / limb */
-      tieTick.setAttribute("d", "M" + x1.toFixed(1) + " " + (y1 - 4.5).toFixed(1) + " L" + x1.toFixed(1) + " " + (y1 + 4.5).toFixed(1));
-      if (far) {
-        tieEnd.setAttribute("d", "M" + (x2 - 4).toFixed(1) + " " + (y2 - 4).toFixed(1) + " L" + (x2 + 4).toFixed(1) + " " + (y2 + 4).toFixed(1) +
-          " M" + (x2 - 4).toFixed(1) + " " + (y2 + 4).toFixed(1) + " L" + (x2 + 4).toFixed(1) + " " + (y2 - 4).toFixed(1));
-      } else {
-        tieEnd.setAttribute("d", "M" + (x2 - 6.5).toFixed(1) + " " + y2.toFixed(1) +
-          " a6.5 6.5 0 1 0 13 0 a6.5 6.5 0 1 0 -13 0");
-      }
-      var lbl = (far ? "far limb \u00b7 " : "") + (paL === "centred" ? "centred" : "PA " + paL);
-      tieTxt.textContent = lbl;
-      var tw = lbl.length * 5.6 + 8;
-      var lx = Math.max(x1 + 4, Math.min(gx - tw * 0.35, (x1 + gx) * 0.5 + 6));
-      var ly = y1 - 7;
-      tieTxt.setAttribute("x", lx.toFixed(1));
-      tieTxt.setAttribute("y", ly.toFixed(1));
-      tieTxt.setAttribute("text-anchor", "start");
-      tieBg.setAttribute("x", (lx - 4).toFixed(1));
-      tieBg.setAttribute("y", (ly - 9).toFixed(1));
-      tieBg.setAttribute("width", tw.toFixed(1));
-      tieBg.setAttribute("height", "12");
-      svg.hidden = false;
-    }
     function placeBeacons() {
       if (!bcn.length) return;
       var k, b;
@@ -2522,13 +2343,6 @@
         bcnLayer.style.top = Math.round(hr.top - or.top) + "px";
         bcnLayer.style.left = Math.round(hr.left - or.left) + "px";
         bcnLayer.style.marginLeft = "0px";
-      }
-      for (k = 0; k < bcn.length; k++) {
-        var qt = bcn[k].words;
-        if (bcn[k].q && bcn[k].q.textContent !== qt) {
-          if (bcn[k].q.textContent.length !== qt.length) bcnW = 0;
-          bcn[k].q.textContent = qt;
-        }
       }
       if (bcnW !== W || bcnH !== H) {
         bcnLayer.style.width = W + "px"; bcnLayer.style.height = H + "px";
@@ -2869,12 +2683,9 @@
         host.removeAttribute("data-doc");
         host.removeAttribute("data-locked");
         host.style.cursor = fine ? "grab" : "";
-        setCorona(curDoc >= 0 && docs[curDoc].o ? docs[curDoc].o : "none");
-        if (corT0) kick(); else paint();
+        paint();
         return;
       }
-      /* the corona takes the pointed document's origin while it is pointed at */
-      setCorona(docs[hd].o || "none");
       var D = docs[hd], out = 0, into = 0;
       for (var li = 0; li < D.lk.length; li++) { if (D.lk[li].out) out++; if (D.lk[li].into) into++; }
       if (cardT) { cardT.textContent = D.t; if (D.u) cardT.setAttribute("href", D.u); }
@@ -2974,7 +2785,6 @@
       if (dragT || vy !== 0 || vp !== 0 || springOn || chordT0 || corT0 || waveT0) kick();
       else {
         lastT = 0;
-        drawTieOut();
         /* a row's face is where the page is, not the sphere's home */
         if (curDoc < 0) try {
           sessionStorage.setItem("sphere.yaw", yaw.toFixed(3));
@@ -3002,7 +2812,7 @@
     }
     bootTeaser();
     /* Expose a clean resize/mode hook for layout switches */
-    host.__repaint = function () { size(); setBeacons(curLens); paint(); drawTieOut(); };
+    host.__repaint = function () { size(); setBeacons(curLens); paint(); };
     var t0;
     window.addEventListener("resize", function () {
       clearTimeout(t0);
@@ -3011,12 +2821,8 @@
         size();
         if (isExpanded()) setBeacons(curLens);
         paint();
-        drawTieOut();
       }, 140);
     });
-    if (tieMono) {
-      window.addEventListener("scroll", function () { drawTieOut(); }, { passive: true });
-    }
     var expBtn = document.getElementById("sphere-expand-btn");
     var closeBtn = document.getElementById("sphere-close-btn");
     var expHead = document.getElementById("sphere-exp-head");
@@ -3149,21 +2955,12 @@
        and not a panel sliding, and once it has settled
        no frame is requested until the next scroll. With reduced
        motion the camera holds and only the lighting follows the rows. */
-    var hdrEl = document.querySelector("header.top"), lastPin = "";
+  
     var rowsD = [];
-    function refreshLensRows() {
-      rowsD = [];
-      if (!docs.length) return;
-      var byUrl = {};
-      docs.forEach(function (d, i) { byUrl[d.u] = i; });
-      var trs = document.querySelectorAll("#statement table.st tr.item:not([hidden])");
-      for (var r = 0; r < trs.length; r++) {
-        var a = trs[r].querySelector("th a");
-        var u = a && a.getAttribute("href");
-        if (u && (u in byUrl)) rowsD.push({ el: trs[r], doc: byUrl[u] });
-      }
-    }
-    refreshLensRows();
+    if (docs.length) [].forEach.call(document.querySelectorAll(".exhibit[data-role]"), function (el) {
+      var u = el.getAttribute("data-url");
+      if (u in docAt) rowsD.push({ el: el, doc: docAt[u], role: el.getAttribute("data-role") });
+    });
     var homeYaw = yaw, homePitch = pitch;
     var facingEl = wrap && wrap.querySelector(".facing");
     var reducedM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -3208,7 +3005,6 @@
     if (kept) { yaw = homeYaw = kept.yaw; pitch = homePitch = kept.pitch; }
     else if (lensLit || lensFirst >= 0) { yaw = homeYaw; pitch = homePitch; }
     paint();
-    drawTieOut();
     host.setAttribute("data-yaw", yaw.toFixed(3));
     host.setAttribute("data-pitch", pitch.toFixed(3));
     try {
@@ -3217,7 +3013,6 @@
     } catch (e) {}
     document.addEventListener("lenschange", function (e) {
       setLens(e.detail); lensHome();
-      refreshLensRows();
       markRow(hover >= 0 && own.length ? own[hover] : -1);
       if (reducedM) { yaw = homeYaw; pitch = homePitch; waveT0 = 0; }
       else { waveT0 = performance.now(); }
@@ -3233,13 +3028,12 @@
         yaw = homeYaw; pitch = homePitch;
       }
       paint();
-      drawTieOut();
       host.setAttribute("data-yaw", yaw.toFixed(3));
       host.setAttribute("data-pitch", pitch.toFixed(3));
     });
     /* crossing 64rem lays the beacons on, or takes them off, with one paint */
     if (bcnWide && bcnLayer) {
-      var bcnFlip = function () { setBeacons(bcnV); markRow(hover >= 0 && own.length ? own[hover] : -1); paint(); drawTieOut(); };
+      var bcnFlip = function () { setBeacons(bcnV); markRow(hover >= 0 && own.length ? own[hover] : -1); paint(); };
       if (bcnWide.addEventListener) bcnWide.addEventListener("change", bcnFlip);
       else if (bcnWide.addListener) bcnWide.addListener(bcnFlip);
     }
@@ -3253,90 +3047,91 @@
       if (d < -Math.PI) d += Math.PI * 2;
       return a + d;
     }
-    var sraf = 0, lastStuck = false;
+    /* A document at a chosen place on the disc, not at its centre: up and to
+       the left, so the leader from the page reaches it over a short run of
+       the sphere and the rest of the role's pieces lie open to its right. */
+    function placedAt(v, tx, ty) {
+      var n = nrm(v), h = Math.sqrt(n[0] * n[0] + n[2] * n[2]);
+      tx = Math.max(-0.8 * h, Math.min(0.8 * h, tx));
+      var z1 = Math.sqrt(Math.max(0, h * h - tx * tx)), rho = Math.sqrt(n[1] * n[1] + z1 * z1) || 1;
+      return { yaw: Math.asin(h > 1e-6 ? tx / h : 0) - Math.atan2(n[0], n[2]),
+               pitch: Math.max(-PITCH_MAX, Math.min(PITCH_MAX, Math.atan2(n[1], z1) - Math.asin(Math.max(-1, Math.min(1, ty / rho))))) };
+    }
+    /* Beside the text the sphere is large on the first screen and shrinks,
+       with the scroll and only with it, to a locator beside the scenes. It is
+       scaled as a picture on the way, and drawn at its own size at each end.
+       With reduced motion it is one size or the other and nothing between. */
+    var homeEl = host.closest(".home"), exEl = homeEl && homeEl.querySelector(".exhibits");
+    var railNav = homeEl ? homeEl.querySelectorAll("[data-rail]") : [], railState = "";
+    if (homeEl && exEl && rowsD.length) homeEl.classList.add("has-rail");
+    function rail() {
+      if (!homeEl || !homeEl.classList.contains("has-rail")) return;
+      var wide = window.innerWidth >= 1024 && !isExpanded(), state = "", k = 1;
+      if (wide) {
+        var end = exEl.getBoundingClientRect().top + scrollY - innerHeight * 0.3;
+        var p = Math.max(0, Math.min(1, scrollY / Math.max(1, end)));
+        state = p >= 1 ? "railed" : p > 0 && !reducedM ? "railing" : "";
+        if (state === "railing") {
+          var to = 12.5 * parseFloat(getComputedStyle(document.documentElement).fontSize) / Math.max(1, homeEl.clientWidth * 0.496);
+          k = 1 - (1 - to) * p * p * (3 - 2 * p);
+        }
+      }
+      homeEl.style.setProperty("--gs", k.toFixed(4));
+      if (state === railState) return;
+      var redraw = state === "railed" || railState === "railed";
+      railState = state;
+      homeEl.classList.toggle("railed", state === "railed");
+      homeEl.classList.toggle("railing", state === "railing");
+      if (redraw) { size(); setBeacons(curLens); paint(); }
+    }
+    var sraf = 0;
     function descend() {
       sraf = 0;
       if (!rowsD.length) return;
-      /* the reading line. With the sphere beside the rows (a wide viewport)
-         a row is faced when its middle reaches mid-viewport. With the pinned
-         block (sphere, caption, facing line) above the rows, a row is faced
-         when its top clears the block, so the row faced is the row in view
-         and never one under the block. Which layout holds is read off the
-         boxes, not off a breakpoint. */
-      /* the block pins at the header's lower edge, wherever its rows wrapped to */
-      if (wrap && hdrEl) {
-        var pin = hdrEl.offsetHeight + "px";
-        if (pin !== lastPin) { lastPin = pin; wrap.style.setProperty("--pin-top", pin); }
-      }
-      var wr = (wrap || host).getBoundingClientRect();
-      var tr0 = rowsD[0].el.closest("table") || rowsD[0].el;
-      var sr = tr0.getBoundingClientRect();
-      var beside = wr.left >= sr.right - 1 || wr.right <= sr.left + 1;
-      /* a block that is not pinned scrolls away above the rows; then the
-         line is read off the viewport, a third of the way down what the
-         header leaves, so the live pill still names the row in view */
-      var hdrB = hdrEl ? hdrEl.getBoundingClientRect().bottom : 0;
-      var line = beside ? innerHeight * 0.5
-        : (wr.bottom > 0 && wr.bottom >= hdrB - 2 ? wr.bottom + 12 : hdrB + (innerHeight - hdrB) / 3);
-      var y = window.scrollY || document.documentElement.scrollTop;
-      var anchors = [];
-      for (var i = 0; i < rowsD.length; i++) {
-        var rr = rowsD[i].el.getBoundingClientRect();
-        var f = facingOf(docs[rowsD[i].doc].p);
-        var at = beside ? rr.top + rr.height / 2 : rr.top;
-        anchors.push({ s: y + at - line, yaw: f.yaw, pitch: f.pitch, doc: rowsD[i].doc });
-      }
-      /* the row nearest the line is the document faced, once the first row
-         is within three quarters of a row of it; the camera's target is that
-         document's centre, or home above the first row */
-      var byaw, bpitch, cur = -1, near = -1;
-      var bestD = Infinity, gap = anchors.length > 1 ? (anchors[1].s - anchors[0].s) : 400;
-      for (var c = 0; c < anchors.length; c++) {
-        var d = Math.abs(y - anchors[c].s);
-        if (d < bestD) { bestD = d; near = c; }
-      }
-      if (bestD <= gap * 0.75) cur = near;
-      if (y <= 0 || y < anchors[0].s - gap * 0.75) { byaw = homeYaw; bpitch = homePitch; }
-      else { byaw = anchors[near].yaw; bpitch = anchors[near].pitch; }
-      var changed = false;
-      if (!reducedM) {
-        /* the target is named relative to the last target, so a yaw that has
-           wound past a turn is never asked to unwind it */
-        var ny = shortest(sYawT === null ? yaw : sYawT, byaw + offYaw), np = Math.max(-PITCH_MAX, Math.min(PITCH_MAX, bpitch + offPitch));
-        if (sYawT === null || Math.abs(ny - sYawT) > 1e-4 || Math.abs(np - sPitchT) > 1e-4) {
-          sYawT = ny; sPitchT = np;
-          if (Math.abs(ny - yaw) > 1e-4 || Math.abs(np - pitch) > 1e-4) springOn = true;
-        }
-      }
-      var nd = cur >= 0 ? anchors[cur].doc : -1;
+      rail();
+      /* one column: the sphere has scrolled away above the exhibits */
+      var hb = host.getBoundingClientRect(), first = rowsD[0].el.getBoundingClientRect();
+      var beside = hb.left >= first.right - 1 || railState !== "";
+      /* the exhibit being read is the last whose head has passed six tenths
+         of the way down the window; above the first, the sphere is at home */
+      var line = innerHeight * 0.6, near = -1;
+      if (beside) for (var i = 0; i < rowsD.length; i++) if (rowsD[i].el.getBoundingClientRect().top <= line) near = i;
+      var box = document.getElementById("lens");
+      var role = near >= 0 ? rowsD[near].role : (box && box.getAttribute("data-current")) || "all";
+      var changed = near !== curEx || role !== curLens;
+      if (role !== curLens) { setLens(role); lensHome(); }
+      curEx = near;
+      var nd = near >= 0 ? rowsD[near].doc : -1;
       if (nd !== curDoc) {
-        curDoc = nd; changed = true;
-        if (!reducedM && curDoc >= 0) chordT0 = performance.now(); else chordT0 = 0;
-        setCorona(curDoc >= 0 && docs[curDoc].o ? docs[curDoc].o : "none");
-        for (var q = 0; q < rowsD.length; q++) rowsD[q].el.classList.toggle("cur", rowsD[q].doc === curDoc);
+        curDoc = nd;
+        chordT0 = !reducedM && curDoc >= 0 ? performance.now() : 0;
+        for (var q = 0; q < rowsD.length; q++) rowsD[q].el.classList.toggle("cur", q === near);
+        for (q = 0; q < railNav.length; q++) {
+          if (near >= 0 && railNav[q].getAttribute("data-rail") === rowsD[near].role) railNav[q].setAttribute("aria-current", "true");
+          else railNav[q].removeAttribute("aria-current");
+        }
         if (facingEl) {
           facingEl.textContent = "";
           if (curDoc >= 0) {
             facingEl.appendChild(document.createTextNode("Facing "));
             var bb = document.createElement("b"); bb.textContent = docs[curDoc].t; facingEl.appendChild(bb);
-          } else if (lensLit) {
-            var roleLab = document.querySelector('#lens input[name="lens"]:checked');
-            facingEl.appendChild(document.createTextNode("Facing the "));
-            var rb = document.createElement("b");
-            var roleNm = roleLab && roleLab.closest("label").querySelector(".ls-role");
-            rb.textContent = (roleNm ? roleNm.textContent.trim() : "chosen") + " territory";
-            facingEl.appendChild(rb);
           }
         }
         if (curDoc >= 0) host.setAttribute("data-facing", docs[curDoc].t); else host.removeAttribute("data-facing");
       }
-      /* pinned on a phone: the sphere steps back to make room for the rows */
-      if (wrap) {
-        var top = parseFloat(getComputedStyle(wrap).top) || 0;
-        var stuck = y > 0 && wrap.getBoundingClientRect().top <= top + 1;
-        if (stuck !== lastStuck) { lastStuck = stuck; wrap.classList.toggle("stuck", stuck); }
+      var to = near >= 0 ? placedAt(docs[nd].p, -0.4, 0.2) : { yaw: homeYaw, pitch: homePitch };
+      if (reducedM) { if (changed) { yaw = to.yaw + offYaw; pitch = Math.max(-PITCH_MAX, Math.min(PITCH_MAX, to.pitch + offPitch)); } }
+      else {
+        /* the target is named relative to the last target, so a yaw that has
+           wound past a turn is never asked to unwind it */
+        if (changed) offYaw = offPitch = 0;
+        var ny = shortest(sYawT === null ? yaw : sYawT, to.yaw + offYaw), np = Math.max(-PITCH_MAX, Math.min(PITCH_MAX, to.pitch + offPitch));
+        if (sYawT === null || Math.abs(ny - sYawT) > 1e-4 || Math.abs(np - sPitchT) > 1e-4) {
+          sYawT = ny; sPitchT = np;
+          if (Math.abs(ny - yaw) > 1e-4 || Math.abs(np - pitch) > 1e-4) springOn = true;
+        }
       }
-      if (springOn || chordT0 || corT0) { if (!dragT) kick(); }
+      if (springOn || chordT0) { if (!dragT) kick(); }
       else if (changed && !dragT) {
         paint();
         host.setAttribute("data-yaw", yaw.toFixed(3));
@@ -3624,7 +3419,8 @@
   var rows = JSON.parse(src.textContent), how = 1;
   var tiles = [].slice.call(box.querySelectorAll(".iv-p"));
   var modes = [].slice.call(box.querySelectorAll(".iv-modes button"));
-  var total = box.querySelector(".iv-total strong"), count = box.querySelector(".iv-total span");
+  var line = box.closest(".exhibit") || box;
+  var total = line.querySelector(".ex-fig b"), count = line.querySelector(".ex-fig span");
   var read = box.querySelector(".iv-read"), sel = 0;
   function money(cents) { return "$" + (cents / 100).toLocaleString("en-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function part(tag, text) { var e = document.createElement(tag); e.textContent = text; return e; }
@@ -3640,6 +3436,7 @@
   }
   function weigh(h) {
     how = h;
+    box.querySelector(".iv-grid").setAttribute("data-w", String(h));
     var sum = 0, n = 0;
     modes.forEach(function (b, k) { b.setAttribute("aria-pressed", String(k === h)); });
     rows.forEach(function (r, i) {
@@ -3649,7 +3446,7 @@
       tiles[i].setAttribute("aria-label", r[0] + (on ? ", flagged" : ", no exception"));
     });
     total.textContent = money(sum);
-    count.textContent = n + " of " + rows.length + " products flagged";
+    count.textContent = "to investigate, " + n + " of " + rows.length + " products flagged";
     show(sel);
   }
   tiles.forEach(function (b, i) {
@@ -3666,3 +3463,122 @@
   modes.forEach(function (b, h) { b.addEventListener("click", function () { weigh(h); }); });
 })();
 
+/* ---- the forest behind the audit readings. The page already holds four
+   readings at four heights and two cut-off lines; this draws a tree under
+   each reading, its crown at the score, and a wood around them that measures
+   nothing. Seeded, so it is the same wood every time, and drawn once: again
+   only when the window or the theme changes. Without it the readings stand
+   on plain stems. ---- */
+(function () {
+  var sec = document.getElementById("audit"), box = sec && sec.querySelector(".wd-box");
+  if (!box || !window.CanvasRenderingContext2D) return;
+  var plate = document.createElement("div"), cv = document.createElement("canvas");
+  plate.className = "wood"; plate.setAttribute("aria-hidden", "true"); plate.appendChild(cv);
+  sec.insertBefore(plate, sec.firstChild);
+  var seed;
+  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  function rgb(h) { h = h.trim().replace("#", ""); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
+  function mix(a, b, t) { return a.map(function (v, i) { return v + (b[i] - v) * t; }); }
+  function css(c, a) { return "rgba(" + c.map(Math.round).join(",") + "," + a + ")"; }
+  /* a conifer: boughs at uneven heights, each a drooping curve feathered with
+     needles, over a dark body that hides the trees behind it. The side toward
+     the light is the brighter one. */
+  function tree(g, x, top, foot, half, body, ink, a, lw, step) {
+    var h = foot - top, y = step * 0.8, B = [], i, s, lean = (rnd() - 0.5) * 0.02;
+    while (y < h) {
+      var t = y / h, reach = half * Math.pow(t, 0.72) * (1 - 0.16 * t);
+      for (s = -1; s < 2; s += 2) {
+        if (rnd() < 0.07) continue;
+        var len = reach * (0.52 + 0.62 * rnd()), drop = len * (0.3 + 0.32 * rnd());
+        B.push({ s: s, y: top + y + (rnd() - 0.5) * step, len: Math.max(1.2, len), drop: drop });
+      }
+      y += step * (0.62 + 0.8 * rnd()) * (0.75 + 0.7 * t);
+    }
+    /* the body: every bough as a leaf shape, so the outline is ragged */
+    g.fillStyle = body; g.beginPath();
+    g.moveTo(x - 0.6, top); g.lineTo(x + 0.6, top); g.lineTo(x + half * 0.1 + 1, foot); g.lineTo(x - half * 0.1 - 1, foot); g.closePath();
+    for (i = 0; i < B.length; i++) {
+      var b = B[i], ex = x + b.s * b.len + lean * (b.y - top), ey = b.y + b.drop, th = Math.max(1.4, b.len * 0.34);
+      g.moveTo(x, b.y - 1); g.quadraticCurveTo(x + b.s * b.len * 0.5, b.y + b.drop * 0.2, ex, ey);
+      g.quadraticCurveTo(x + b.s * b.len * 0.55, b.y + b.drop * 0.75 + th, x, b.y + th * 1.25); g.closePath();
+    }
+    g.fill();
+    if (a <= 0) return;
+    for (s = -1; s < 2; s += 2) {
+      var al = a * (s > 0 ? 1 : 0.5), fade = g.createLinearGradient(0, top, 0, foot);
+      fade.addColorStop(0, css(ink, al)); fade.addColorStop(0.5, css(ink, al * 0.62)); fade.addColorStop(0.92, css(ink, 0));
+      g.strokeStyle = fade; g.lineWidth = lw; g.beginPath();
+      if (s > 0) { g.moveTo(x, top - step * 0.9); g.lineTo(x, top + h * 0.3); }
+      for (i = 0; i < B.length; i++) {
+        var q = B[i]; if (q.s !== s) continue;
+        var x2 = x + s * q.len + lean * (q.y - top), y2 = q.y + q.drop, xm = x + s * q.len * 0.5, ym = q.y + q.drop * 0.2;
+        g.moveTo(x, q.y); g.quadraticCurveTo(xm, ym, x2, y2);
+        var many = Math.max(2, Math.round(q.len / (2.1 + lw)));
+        for (var n = 1; n <= many; n++) {
+          var u = n / (many + 0.4), v = 1 - u, px = v * v * x + 2 * v * u * xm + u * u * x2, py = v * v * q.y + 2 * v * u * ym + u * u * y2;
+          var nl = (0.1 + 0.16 * rnd()) * q.len * (1.15 - 0.6 * u) + 1.4;
+          g.moveTo(px, py); g.lineTo(px + s * nl * (0.25 + 0.5 * rnd()), py + nl * (0.55 + 0.4 * rnd()));
+        }
+      }
+      g.stroke();
+    }
+  }
+  function draw() {
+    var r = plate.getBoundingClientRect(), W = r.width, H = r.height, dpr = Math.min(2, devicePixelRatio || 1);
+    if (!W || !H) return;
+    seed = 20270104; var small = W < 700;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    var g = cv.getContext("2d"), st = getComputedStyle(sec), v = function (k) { return rgb(st.getPropertyValue(k)); };
+    var sky = v("--wood-sky"), far = v("--wood-far"), near = v("--wood-near"), ink = v("--wood-line"), ground = v("--wood-foot"), paper = v("--paper");
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var b = box.getBoundingClientRect(), bx = b.left - r.left, by = b.top - r.top, floor = by + b.height;
+    var s = g.createLinearGradient(0, 0, 0, floor);
+    s.addColorStop(0, css(paper, 1)); s.addColorStop(0.28, css(sky, 1)); s.addColorStop(1, css(far, 1));
+    g.fillStyle = s; g.fillRect(0, 0, W, H);
+    /* light from where the globe stands */
+    var hm = sec.closest(".home").getBoundingClientRect(), mx = small ? W * 0.78 : hm.right - r.left - (hm.width - sec.offsetWidth) * 0.36, moon = g.createRadialGradient(mx, 120, 40, mx, 120, W * 0.6);
+    var night = paper[0] < 128;
+    moon.addColorStop(0, css(night ? mix(far, ink, 0.28) : paper, night ? 0.75 : 0.95)); moon.addColorStop(0.4, css(night ? far : paper, 0.5)); moon.addColorStop(1, css(night ? far : paper, 0));
+    g.fillStyle = moon; if (!small || night) g.fillRect(0, 0, W, H);
+    /* the scene opens out of the page above it */
+    var up = g.createLinearGradient(0, 0, 0, 170); up.addColorStop(0, css(paper, 1)); up.addColorStop(1, css(paper, 0));
+    g.fillStyle = up; g.fillRect(0, 0, W, 170);
+    var low = by + b.height * 0.94, N = 5;
+    for (var l = 0; l < N; l++) {
+      var k = l / (N - 1), c = mix(far, near, Math.pow(k, 0.75)), hgt = (small ? 54 : 78) + (small ? 100 : 215) * Math.pow(k, 1.2), gap = hgt * 0.2;
+      var base = function (x) {
+        var u = x / W;
+        return low + 26 + 96 * k - (1 - k) * (26 + 150 * u * u) - 24 * Math.sin(u * 5.2 + l * 1.9) * (1 - 0.4 * k);
+      };
+      for (var x = -gap; x < W + gap * 2; x += gap * (0.35 + 1.15 * rnd())) {
+        var f = base(x), tall = hgt * (0.5 + 0.62 * rnd() * rnd() + 0.2 * rnd());
+        tree(g, x, f - tall, f + 30, tall * (0.17 + 0.06 * rnd()), css(mix(c, far, 0.1 * rnd()), 1), ink, 0.07 + 0.2 * k * k, 0.6, Math.max(3.4, tall / 22));
+      }
+      /* mist settles between one rank and the next */
+      var m = g.createLinearGradient(0, low - 130 + 100 * k, 0, low + 90 + 70 * k), mist = mix(far, ink, 0.1);
+      m.addColorStop(0, css(mist, 0)); m.addColorStop(1, css(mist, 0.7 * (1 - k)));
+      g.fillStyle = m; g.fillRect(0, 0, W, H);
+    }
+    [].forEach.call(box.querySelectorAll(".wd-t"), function (e) {
+      var q = e.getBoundingClientRect(), on = e.classList.contains("on");
+      var top = q.top - r.top, h2 = floor - top;
+      tree(g, q.left - r.left, top, floor + 70, Math.min(b.width / 7.2, 26 + h2 * 0.17), css(near, 1), on ? v("--accent") : ink, 1, small ? 0.7 : 0.8, small ? 5 : 7);
+    });
+    /* the ground closes the scene and carries the words under it */
+    var gr = g.createLinearGradient(0, floor - 30, 0, floor + 90);
+    gr.addColorStop(0, css(ground, 0)); gr.addColorStop(0.7, css(ground, 1)); gr.addColorStop(1, css(ground, 1));
+    g.fillStyle = gr; g.fillRect(0, floor - 30, W, H - floor + 30);
+    sec.classList.add("wooded");
+  }
+  var wait, last = "";
+  function again() {
+    clearTimeout(wait);
+    wait = setTimeout(function () {
+      var r = plate.getBoundingClientRect(), k = Math.round(r.width) + "x" + Math.round(r.height);
+      if (k !== last) { last = k; draw(); }
+    }, 120);
+  }
+  if ("requestIdleCallback" in window) requestIdleCallback(again, { timeout: 1200 }); else setTimeout(again, 200);
+  if ("ResizeObserver" in window) new ResizeObserver(again).observe(plate); else addEventListener("resize", again);
+  new MutationObserver(function () { last = ""; again(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+})();

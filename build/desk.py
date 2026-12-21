@@ -695,11 +695,11 @@ CSS = r"""
 /* The desk. No new hue: ink for the record, ink-3 for the lesser lever,
    the accent for the close and for the published reading. */
 .desk-head{padding:2.2rem 0 0}
-.desk-kick{margin:0;font-size:var(--meta-size);letter-spacing:var(--meta-track);text-transform:uppercase;
+.desk-kick{margin:0;font-size:var(--meta-size);letter-spacing:var(--meta-track);text-transform:none;
   font-weight:var(--meta-weight);color:var(--ink-3)}
 .desk-kick a{color:var(--ink);border-bottom:1px solid var(--rule-strong)}
-.desk h1{margin:.4rem 0 0;font-size:clamp(1.45rem,3vw,2.1rem);line-height:1.14;letter-spacing:-.02em;max-width:26ch}
-.desk-ans{margin:.9rem 0 0;font-size:clamp(2.4rem,8vw,4.6rem);line-height:.92;letter-spacing:-.045em;font-weight:640;color:var(--ink)}
+.desk h1{margin:.4rem 0 0;font-size:clamp(1.6rem,3.2vw,2.4rem);line-height:1.14;letter-spacing:-.02em;max-width:26ch}
+.desk-ans{margin:.9rem 0 0;font-size:clamp(2.4rem,8vw,4.6rem);line-height:.95;font-family:var(--serif);letter-spacing:-.032em;font-weight:400;color:var(--ink)}
 .desk-why{margin:.7rem 0 0;max-width:40rem;line-height:1.5;color:var(--ink);font-size:1.05rem}
 .desk-why b{font-weight:650;font-variant-numeric:tabular-nums}
 .desk-first{display:grid;gap:1.4rem 2.75rem;margin-top:1.4rem;min-width:0}
@@ -727,7 +727,7 @@ CSS = r"""
 .desk-legend .lpx{border-left:2px solid var(--accent)}
 .desk-legend .lpub{border-left:2px dotted var(--ink)}
 .desk-dec{margin:0;padding-top:.9rem;border-top:2px solid var(--ink)}
-.desk-dec h2{margin:0;font-size:var(--meta-size);letter-spacing:var(--meta-track);text-transform:uppercase;
+.desk-dec h2{margin:0;font-size:var(--meta-size);letter-spacing:var(--meta-track);text-transform:none;
   font-weight:var(--meta-weight);color:var(--ink-3)}
 .desk-dec p{margin:.5rem 0 0;line-height:1.55;color:var(--ink)}
 .desk-dec .wb{color:var(--ink-2);font-size:.95rem}
@@ -758,7 +758,7 @@ CSS = r"""
 .desk-ctl{display:none}
 .js .desk-ctl{display:grid;gap:.9rem;margin-top:1rem;padding:1rem 0 .2rem;border-top:2px solid var(--ink)}
 .desk-ctl label{display:grid;gap:.15rem;font-size:var(--meta-size);letter-spacing:var(--meta-track);
-  text-transform:uppercase;font-weight:var(--meta-weight);color:var(--ink-3)}
+  text-transform:none;font-weight:var(--meta-weight);color:var(--ink-3)}
 .desk-ctl label output{color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:0}
 .desk-ctl input{width:100%;min-height:44px;margin:0;accent-color:var(--accent)}
 .desk-out{margin:0;font-size:1.05rem;color:var(--ink);font-variant-numeric:tabular-nums}

@@ -1,0 +1,47 @@
+{
+ "note": "The home page's closing statement: one recorded result for each piece it lists, in reading order. fig is the figure as printed, what says what it measures, and proof is a run of words the piece itself must print; the build refuses a result whose proof the piece no longer carries. A wording here is an edit to content, not to the build.",
+ "rows": [
+  {
+   "slug": "canadian-dcf-cca",
+   "fig": "$0.69",
+   "what": "a share is the most that getting the tax exactly right moves this Dollarama value",
+   "proof": "$0.64 per share on the first reading and $0.69 on the second"
+  },
+  {
+   "slug": "would-you-pass",
+   "fig": "180",
+   "what": "journal entries whose trial balance is zero, marked by you before any test runs",
+   "proof": "180 payments in the quarter"
+  },
+  {
+   "slug": "five-shall-paragraphs",
+   "fig": "5",
+   "what": "paragraphs in all of CAS 320 carry an obligation, and no percentage appears in any of them",
+   "proof": "Five paragraphs in the whole of CAS 320 carry an obligation, and no percentage appears in any of them"
+  },
+  {
+   "slug": "ifrs15-judgment-trainer",
+   "fig": "62",
+   "what": "revenue items, every answer tied to a Handbook paragraph or a numbered example",
+   "proof": "Sixty-two items on revenue from contracts with customers"
+  },
+  {
+   "slug": "the-trillion-dollar-vintage",
+   "fig": "2.3×",
+   "what": "between two readings of what a dollar of AI capital earns, and the gap is left open",
+   "proof": "came back from two honest constructions 2.3× apart"
+  },
+  {
+   "slug": "brittle-network",
+   "fig": "7",
+   "what": "conditions that reject the thesis, written down before any data was compiled",
+   "proof": "Seven conditions reject the study hypothesis"
+  },
+  {
+   "slug": "predictive-history",
+   "fig": "6 of 49",
+   "what": "claims that carry a conclusion were confirmed, against 14 of 24 that state a fact",
+   "proof": "conclusion-bearing claims confirmed, 6 of 49"
+  }
+ ]
+}

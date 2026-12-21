@@ -2222,7 +2222,7 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   transition:opacity .2s ease,transform .2s ease;
   backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
 }
-#__rb-pill.__on{opacity:1;transform:none;pointer-events:auto}
+#__rb-pill.__on,#__rb-pill:focus-visible{opacity:1;transform:none;pointer-events:auto}
 #__rb-pill:hover{background:#16150f;color:#fff}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
@@ -2297,9 +2297,13 @@ body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
      is the only way back, so it is there from the first paint: a tool
      screen shorter than the threshold used to strand the reader entirely. */
   var TH=document.getElementById('__rb')?160:-1;
-  var t=false;
+  var t=false, last=0;
   function run(){ t=false;
-    p.classList.toggle('__on',(window.scrollY||document.documentElement.scrollTop)>TH); }
+    var y=window.scrollY||document.documentElement.scrollTop;
+    if(TH<0) p.classList.add('__on');
+    else if(y<=TH||y>last+4) p.classList.remove('__on');
+    else if(y<last-4) p.classList.add('__on');
+    last=y; }
   function q(){ if(!t){ t=true; requestAnimationFrame(run); } }
   addEventListener('scroll',q,{passive:true}); run();
 })();

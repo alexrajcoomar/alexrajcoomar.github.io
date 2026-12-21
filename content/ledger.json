@@ -8,8 +8,8 @@
  },
  "summary": {
   "copy": 51,
-  "styling": 7,
-  "untouched": 11,
+  "styling": 10,
+  "untouched": 8,
   "new": 9,
   "pieces": 78
  },
@@ -2627,7 +2627,7 @@
   "would-you-sign": {
    "url": "would-you-sign.html",
    "title": "Would you sign?",
-   "class": "untouched",
+   "class": "styling",
    "changes": [
     "GB-23 tax-core upgrade"
    ],
@@ -2641,7 +2641,7 @@
   "would-you-pass": {
    "url": "would-you-pass.html",
    "title": "Would you pass the journal?",
-   "class": "untouched",
+   "class": "styling",
    "text_diff": [
     "(new in this pass: no baseline text)"
    ]
@@ -2680,7 +2680,7 @@
   "disappearing-exception": {
    "url": "disappearing-exception.html",
    "title": "The disappearing exception",
-   "class": "untouched",
+   "class": "styling",
    "changes": [
     "audit workpaper, multi-stage reconciliation, materiality and modeled NRV",
     "materiality set in planning"

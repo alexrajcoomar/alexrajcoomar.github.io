@@ -8,8 +8,8 @@ character in the files of a page that loads site.css (text, attribute values
 and inline data, because the scripts print from all three), every character
 in the strings of site.js, atlas.js and atlas-sample.js, every piece title,
 and the instrument's own signs (degree, prime, arrows, the minus sign, the
-multiplication sign). The italic is cut only to what the shell sets in
-italic: the emphasis inside the thesis. Check 10c in build/build_site.py
+multiplication sign). The italic covers what the shell sets in italic, which
+is the emphasis inside a headline. Check 10c in build/build_site.py
 reads shown() below and refuses a build that shows a character a chrome
 subset lacks.
 
@@ -31,10 +31,15 @@ SCRIPTS = ("site.js", "atlas.js", "atlas-sample.js")
 # arrows, the minus sign, multiplication, and the accented e in "café"
 SIGNS = "0123456789\u00b0\u2032\u00b7\u2190\u2191\u2192\u2193\u2212\u00d7\u00e9"
 LINKS_SHELL = re.compile(r'<link[^>]+href="/?site\.css[?"]')
+HEAD = re.compile(r'<(h[12])\b[^>]*>(.*?)</\1>', re.S)
 DISPLAY_EM = re.compile(r'<(\w+)[^>]*\bclass="display\b[^"]*"[^>]*>(.*?)</\1>', re.S)
 
 # (file, family dir, source file, shown set, CSS weight, italic, instancer limits)
 FACES = (
+    ("fonts/sourceserif4-chrome.woff2", "sourceserif4", "SourceSerif4[opsz,wght].ttf",
+     "roman", "400 640", False, {"wght": (400, 640)}),
+    ("fonts/sourceserif4-chrome-italic.woff2", "sourceserif4", "SourceSerif4-Italic[opsz,wght].ttf",
+     "italic", "400", True, {"wght": 400}),
     ("fonts/ibmplexmono-chrome-400.woff2", "ibmplexmono", "IBMPlexMono-Regular.ttf",
      "roman", "400", False, None),
     ("fonts/ibmplexmono-chrome-500.woff2", "ibmplexmono", "IBMPlexMono-Medium.ttf",
@@ -74,7 +79,7 @@ def shown(root=ROOT):
     for f, raw in shell_pages(root):
         body = re.sub(r"<style\b[^>]*>.*?</style>", " ", raw, flags=re.S | re.I)
         take(roman, _unescape_js(html.unescape(body)), f)
-        for _tag, inner in DISPLAY_EM.findall(raw):
+        for _tag, inner in DISPLAY_EM.findall(raw) + HEAD.findall(body):
             for em in re.findall(r"<em\b[^>]*>(.*?)</em>", inner, re.S):
                 take(italic, html.unescape(re.sub(r"<[^>]+>", "", em)), f)
     for js in SCRIPTS:

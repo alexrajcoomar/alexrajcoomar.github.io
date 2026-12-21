@@ -150,7 +150,7 @@
     "label": "Consulting",
     "kicker": "",
     "practice": [
-     {"from": "projects", "title": "Pet Valu Strategic Growth Case"}
+     {"from": "projects", "title": "Pet Valu Strategic Growth Case", "line": 1}
     ],
     "line": "A hard question broken down, argued from evidence, and written so the person deciding can act on it.",
     "skills": [

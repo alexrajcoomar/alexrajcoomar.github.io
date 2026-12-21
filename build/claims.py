@@ -713,8 +713,7 @@ def build(ctx):
 
     t = T.get("contrast", {})
     checked("Every colour the site sets text in clears the 4.5:1 a reader needs, on every surface a page stands it "
-            "on, in both themes, and the two lights behind the hero do not take it under: each light is composited "
-            "over the paper at full strength and the whole palette is measured again. The dark ground is declared "
+            "on, in both themes, and no light or gradient is painted behind it. The dark ground is declared "
             "twice, once for a browser that asks for it and once for the button, and the two say the same thing. "
             "The border of a control clears 3:1.",
             ["36"],
@@ -763,12 +762,12 @@ def build(ctx):
 
     t = T.get("dossier", {})
     checked("The dossier register reads origin, citation degree and header counts from the recorded work. "
-            "Each metadata verification stamp belongs to one bounded register, with the shared measured typography.",
+            "No register stamps its own facts as verified, and all of them share one measured typography.",
             ["40"],
             f"{t.get('rows', 0)} shelf rows, {t.get('headers', 0)} piece headers and {t.get('keys', 0)} Atlas definitions; "
             f"{t.get('wrong', 0)} readback disagreements",
             ["library.html", "atlas.html", "controls.html"],
-            note="The stamp verifies metadata. Converted-header registers are excluded from document prose counts.")
+            note="The register states what was measured. Converted-header registers are excluded from document prose counts.")
 
     t = T.get("lineage", {})
     checked("The tax-base roots name recorded valuation inputs and outputs. Every drawn value, ancestor and "
@@ -1023,28 +1022,27 @@ def build(ctx):
     t = T.get("core", {})
     checked("The first screens of the five core pages draw what the records hold. On Work, the profile carries one mark "
             "per piece, origin by origin in shelf order, each bar its measured words on one scale and each row counting "
-            "its own pieces; on the Atlas, every label's strokes stand at its place in the sequence; on About, the view "
-            "from above the pole draws every section north of the equator at the published precision, Alex's anchor at "
-            "the pole, and links the label that looks north; on Notes, the opening register prints each result over its "
+            "its own pieces; on the Atlas, every label's strokes stand at its place in the sequence; on About, the print "
+            "sets the title of every piece once and once only, each on a link to its own piece; on Notes, the opening register prints each result over its "
             "denominator, the claims as the register counts them and the falsifications as the record holds them, one "
-            "stroke each. Over the home sphere, each role's numbered beacons link that role's pieces to open first, in "
-            "the role's order, each named for the piece it opens, outside the box hidden from assistive technology; the "
-            "caption above the sphere's key counts the role's pieces, and nothing stands for a role not declared.",
+            "stroke each. Over the home sphere, each role's names link the pieces its exhibit goes on to, in the role's "
+            "order, each named for the piece it opens, outside the box hidden from assistive technology, and nothing "
+            "stands for a role not declared.",
             ["52"],
             f"{t.get('marks', 0)} profile marks in {t.get('origins', 0)} origins, {t.get('plates', 0)} label progress rows, "
-            f"{t.get('north', 0)} northern positions, {t.get('registers', 0)} register rows; {t.get('roles', 0)} roles, "
-            f"{t.get('links', 0)} beacon links, {t.get('captions', 0)} captions; {t.get('wrong', 0)} that disagree",
+            f"{t.get('titles', 0)} titles in the print, {t.get('registers', 0)} register rows; {t.get('roles', 0)} roles, "
+            f"{t.get('links', 0)} names over the sphere; {t.get('wrong', 0)} that disagree",
             ["library.html", "atlas.html", "about.html", "colophon.html", "index.html"],
             note="Read from the pages as written. Which pieces a role opens with is declared in content/pieces.json "
                  "under lenses, and the check holds the links to that declaration, not the choice. Where the beacons "
                  "land on the sphere is measured in a browser, under L.")
 
-    t = T.get("lens_statement", {})
-    checked("For each role, the Statement of work begins with that role's listed pieces in order, followed by the other featured rows in their original order; the default view keeps the original featured rows.",
+    t = T.get("exhibits", {})
+    checked("On the home page every declared role has a link and an exhibit, in the declared order; each exhibit prints the figure its record gives and goes on to the role's next pieces; each drawing is read back against its record, the trees against the scores, the nought's strokes against the two errors, the map's corners against the bridge, whose parts must add to its gap, and the price strokes against the lines; choosing a role marks that role and no other; and every further result is the one content/results.json records, with its proof still printed by the piece it links.",
             ["59"],
-            f"{t.get('roles', 0)} roles checked, {t.get('rows', 0)} listed rows checked; {t.get('wrong', 0)} disagreements",
+            f"{t.get('roles', 0)} roles, {t.get('also', 0)} further pieces, {t.get('drawn', 0)} drawn marks read, {t.get('chosen', 0)} choices run and {t.get('results', 0)} results checked; {t.get('wrong', 0)} disagreements",
             ["index.html"],
-            note="The check exercises the lens handler against the generated rows and the role declarations. It tests ordering, not the choice of evidence.")
+            note="The choices are run through the page's own handler. The check holds the figures and the links to their records. Which figure or result is worth showing is an editor's choice.")
 
     t = T.get("carried_roles", {})
     checked("Hiring links and role selectors use declared roles. The first piece under Canadian tax and law on the resume belongs to the Tax list.",
@@ -1054,11 +1052,11 @@ def build(ctx):
             note="The build reads the links and role data from the finished pages and compares them with content/pieces.json.")
 
     t = T.get("reperform", {})
-    checked("The statement's origin piece counts are counted numbers that add to the printed total, the provenance dialog can re-perform that footing, and the corpus figure names the roles each document belongs to.",
+    checked("The home page's origin piece counts are counted numbers that add to the printed total, the provenance dialog can re-perform that footing, and the corpus figure on the method page names the roles each document belongs to.",
             ["67"],
             f"{t.get('counts', 0)} origin counts, {t.get('roles', 0)} corpus rows with roles, {t.get('dialog', 0)} Re-perform control; {t.get('wrong', 0)} disagreements",
-            ["index.html"],
-            note="The check reads the rendered statement, the provenance dialog and the corpus figure. It holds the counted addends and the role attributes, not the wording of the footing sentence.")
+            ["index.html", "colophon.html"],
+            note="The check reads the rendered totals, the provenance dialog and the corpus figure. It holds the counted addends and the role attributes, not the wording of the footing sentence.")
 
     t = T.get("editor", {})
     checked("The editor, admin.html, exists and the build never writes it: every stylesheet, script and local asset it references resolves to a file, "

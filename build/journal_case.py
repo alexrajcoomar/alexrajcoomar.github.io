@@ -500,7 +500,7 @@ CSS = r"""
   --rule:#ddd9cf;--rule-strong:#bfb9aa;--edge:#8a847c;
   --accent:#14509b;--tuned:#b3362a;--pass:#1f6b3a;
   --seg:#d3cec2;--seg-pick:#55524a;
-  --meta-size:.72rem;--meta-track:.08em;--meta-weight:560;
+  --meta-size:1rem;--meta-track:0em;--meta-weight:500;
 }
 @media (prefers-color-scheme:dark){
   :root:where(:not([data-theme="light"])){
@@ -531,17 +531,17 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .case{max-width:76rem;margin:0 auto;padding:clamp(1.25rem,4vw,3rem) clamp(1rem,4vw,3rem) 4rem}
 .first{display:grid;gap:1.4rem 0;min-width:0}
 .kicker,.tl,.tn,.ask,caption,.verdict,.papers summary,.line legend{font-size:var(--meta-size);letter-spacing:var(--meta-track);
-  text-transform:uppercase;font-weight:var(--meta-weight);color:var(--ink-3)}
+  text-transform:none;font-weight:var(--meta-weight);color:var(--ink-3)}
 .kicker{margin:0}
 h1{margin:.35rem 0 0;font-size:clamp(2.1rem,6.2vw,4.4rem);line-height:.98;letter-spacing:-.045em;font-weight:680}
 .tie{margin:.9rem 0 0;max-width:36rem;font-size:1rem;line-height:1.5;color:var(--ink-2)}
 .totals{display:grid;grid-template-columns:minmax(0,1fr);gap:.8rem;min-width:0;margin:0}
 .totals p{margin:0;display:grid;gap:.15rem;padding-top:.6rem;border-top:1px solid var(--rule)}
-.totals strong{font-size:clamp(2.3rem,7.2vw,4.4rem);line-height:.95;letter-spacing:-.045em;font-weight:640;
+.totals strong{font-size:clamp(2.3rem,7.2vw,4.4rem);line-height:.95;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;font-weight:400;letter-spacing:-.032em;
   font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
 .totals .tn{text-transform:none;letter-spacing:0;font-size:.86rem;font-variant-numeric:tabular-nums}
 .totals .prep{border-top:0;padding-top:0;font-size:1.06rem;font-weight:560;color:var(--ink)}
-.marking h2{margin:0;font-size:1.12rem;font-weight:640;letter-spacing:-.01em}
+.marking h2{margin:0;font-size:1.2rem;font-weight:640;letter-spacing:-.01em}
 .ask{margin:.3rem 0 0}
 .marks{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;margin-top:.8rem;max-width:36rem}
 .marks button{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:.1rem;
@@ -637,7 +637,7 @@ h1{margin:.35rem 0 0;font-size:clamp(2.1rem,6.2vw,4.4rem);line-height:.98;letter
   .t-sample th,.t-sample td,.t-eff th,.t-eff td,.t-j td,.t-j th{border:0;padding:.1rem 0;min-width:0}
   .t-sample td[data-h="Document"],.t-eff tbody th,.t-eff tfoot th,.t-j tfoot th{grid-column:1 / -1}
   .t-sample td[data-h="Booked to"]::before,.t-sample td[data-h="Belongs in"]::before,.t-eff td::before,.t-j td::before{content:attr(data-h);display:block;font-size:.7rem;
-    letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:560;white-space:normal}
+    letter-spacing:.06em;text-transform:none;color:var(--ink-3);font-weight:560;white-space:normal}
   .t-eff tfoot tr,.t-j tfoot tr{border-top:1px solid var(--ink)}
   .t-sample td[data-h="Agrees"]::before{content:"Agrees ";color:var(--ink-3);font-size:.8rem}
   .t-sample td[data-h="Document"]{font-size:.88rem}
