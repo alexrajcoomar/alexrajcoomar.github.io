@@ -30,12 +30,11 @@
   descent-override:22%;
   line-gap-override:0%;
 }
-/* Source Serif 4 and IBM Plex Mono for the shell, cut by build/chrome_fonts.py
-   to what the shell can show and recorded in fonts/manifest.json; check 10c
-   refuses a page character a chrome subset lacks. The roman keeps the optical
-   size axis and the weights 400 to 640; the italic carries only the thesis's
-   emphasis. Plex Mono ships three static weights, so a rule asks for 400, 500
-   or 600 and nothing between (check 10d). */
+/* IBM Plex Mono for the shell's figures and labels, cut by
+   build/chrome_fonts.py to what the shell can show and recorded in
+   fonts/manifest.json; check 10c refuses a page character the subset lacks.
+   It ships three static weights, so a rule asks for 400, 500 or 600 and
+   nothing between (check 10d). */
 @font-face{
   font-family:"IBMPlexMono";
   font-style:normal;

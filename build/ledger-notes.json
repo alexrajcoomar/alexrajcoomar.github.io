@@ -10,10 +10,12 @@
   "chip-ledger": {
    "changes": [
     "restore twenty exam dies",
-    "invariance accept"
+    "invariance accept",
+    "dies fit a 320px screen"
    ],
    "notes": [
-    "Accepted as a content change with build/invariance.py --accept chip-ledger. The published essay kept its claim audit, supplier recomputation, margin chart, controls finding and who-did-what note. Restored from the 4 December 2026 Chip Ledger: twenty exam dies with self-grading drills, the wafer map, the Study Sheet v4 block map, the careers section, the R&D and SG&A split of the quarter, and the block R drill on the late filing. Practice numbers are computed by build/chip_ledger.py from content/chip-ledger.json and labelled as made up. Alphabet's 2023 Form 10-K was re-read on 21 December 2026 for the four-to-six-year server life, the $3.9 billion depreciation cut and the $3.0 billion net-income lift. NVIDIA's third-quarter release was re-read the same day for research of $7,454 million and selling, general and administration of $1,702 million. The late-filing notice was re-read the same day. Exam-date wording was rewritten as course references."
+    "Accepted as a content change with build/invariance.py --accept chip-ledger. The published essay kept its claim audit, supplier recomputation, margin chart, controls finding and who-did-what note. Restored from the 4 December 2026 Chip Ledger: twenty exam dies with self-grading drills, the wafer map, the Study Sheet v4 block map, the careers section, the R&D and SG&A split of the quarter, and the block R drill on the late filing. Practice numbers are computed by build/chip_ledger.py from content/chip-ledger.json and labelled as made up. Alphabet's 2023 Form 10-K was re-read on 21 December 2026 for the four-to-six-year server life, the $3.9 billion depreciation cut and the $3.0 billion net-income lift. NVIDIA's third-quarter release was re-read the same day for research of $7,454 million and selling, general and administration of $1,702 million. The late-filing notice was re-read the same day. Exam-date wording was rewritten as course references.",
+    "The die grid holds its column to the screen, so the page is no wider than a 320px viewport. No text changed."
    ]
   },
   "flagged-in-hindsight": {
@@ -1405,11 +1407,13 @@
    "changes": [
     "em dashes",
     "built_from",
-    "GB-23 tax-core upgrade"
+    "GB-23 tax-core upgrade",
+    "treaty rate corrected, Oakes sequence set as a list"
    ],
    "notes": [
     "Em dashes: 32 replaced by rule (parentheses 2, colon 3, colon in a heading 7, comma 20); 2 kept (a nil placeholder standing alone 2).",
-    "GB-23: leftover highlight markup and filler phrasing removed; comparative statutory, treaty and structural analysis tightened. Bill 21 status updated to 2026 SCC 41. Headings kept. Accepted with build/invariance.py --accept us-canada-legal-architecture."
+    "GB-23: leftover highlight markup and filler phrasing removed; comparative statutory, treaty and structural analysis tightened. Bill 21 status updated to 2026 SCC 41. Headings kept. Accepted with build/invariance.py --accept us-canada-legal-architecture.",
+    "Article X now states the 5 percent rate in force since the 1995 Protocol for a company holding at least 10 percent of the voting stock; it had stated the 1980 rate of 10 percent. The Charter flowchart, which showed readers its diagram source, is set as a numbered list with the same steps. Accepted with build/invariance.py --accept us-canada-legal-architecture."
    ]
   },
   "would-you-sign": {
@@ -1422,10 +1426,12 @@
   },
   "t1-review-diagnostic": {
    "changes": [
-    "GB-23 tax-core upgrade"
+    "GB-23 tax-core upgrade",
+    "retirement case reports its pension"
    ],
    "notes": [
-    "GB-23: script-computed slip-to-return tie-out, materiality threshold, worked discrepancies, and line 15000 / 23600 / 26000 bridges added. No tax payable is computed. Accepted with build/invariance.py --accept t1-review-diagnostic."
+    "GB-23: script-computed slip-to-return tie-out, materiality threshold, worked discrepancies, and line 15000 / 23600 / 26000 bridges added. No tax payable is computed. Accepted with build/invariance.py --accept t1-review-diagnostic.",
+    "The Retirement return now reports the 18,400 pension on line 11500. The case is about pension splitting and medical receipts, and the omission had no input a reader could correct. Accepted with build/invariance.py --accept t1-review-diagnostic."
    ]
   },
   "law-arena": {
@@ -3574,18 +3580,22 @@
   },
   "dollarama-desk": {
    "changes": [
-    "FP&A actuals, store economics, modeled plan and discount-rate bounds"
+    "FP&A actuals, store economics, modeled plan and discount-rate bounds",
+    "provenance line corrected"
    ],
    "notes": [
-    "Accepted as a content change with build/invariance.py --accept dollarama-desk. The desk now reads the two filed years from content/valuation-inputs.json, computes year-on-year actuals, week-adjusted run-rates, segment mix and store economics from the store counts recorded in the filing harvest, lays out the valuation forecast as a modeled plan labeled as modeled, and re-runs build/valuation.py at the beta interval's discount rates. The stored lattice, the bridge and the published readings are unchanged. Dollarama publishes no budget in the audited statements, so the plan is the model's, not the company's."
+    "Accepted as a content change with build/invariance.py --accept dollarama-desk. The desk now reads the two filed years from content/valuation-inputs.json, computes year-on-year actuals, week-adjusted run-rates, segment mix and store economics from the store counts recorded in the filing harvest, lays out the valuation forecast as a modeled plan labeled as modeled, and re-runs build/valuation.py at the beta interval's discount rates. The stored lattice, the bridge and the published readings are unchanged. Dollarama publishes no budget in the audited statements, so the plan is the model's, not the company's.",
+    "The provenance line said the page recomputes no cash flow; it re-runs the valuation engine for the modeled plan and the discount-rate table, and now says so."
    ]
   },
   "disappearing-exception": {
    "changes": [
-    "audit workpaper, multi-stage reconciliation, materiality and modeled NRV"
+    "audit workpaper, multi-stage reconciliation, materiality and modeled NRV",
+    "materiality set in planning"
    ],
    "notes": [
-    "Accepted as a content change with build/invariance.py --accept disappearing-exception. The four-method test, the seed, the downloadable price lines and the seed-382 falsification are unchanged. The page now carries a working paper: objective, population, procedure, a multi-stage reconciliation that foots, a modeled materiality threshold, rounding-cutoff bands, a modeled net-realizable-value screen, and the auditor judgment. Materiality and the cost-to-sell rate are declared modeled assumptions in content/exception-case.json."
+    "Accepted as a content change with build/invariance.py --accept disappearing-exception. The four-method test, the seed, the downloadable price lines and the seed-382 falsification are unchanged. The page now carries a working paper: objective, population, procedure, a multi-stage reconciliation that foots, a modeled materiality threshold, rounding-cutoff bands, a modeled net-realizable-value screen, and the auditor judgment. Materiality and the cost-to-sell rate are declared modeled assumptions in content/exception-case.json.",
+    "The three sentences that placed the materiality threshold after the test now set it in planning, before the result is known, and apply it after. No figure changed. Accepted with build/invariance.py --accept disappearing-exception."
    ]
   }
  },

@@ -133,6 +133,38 @@ tr.total td{border-top:1px solid var(--rule-strong);font-weight:600}
 .slider-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:22px 0 4px;
   font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;letter-spacing:.06em;color:var(--ink-2)}
 input[type=range]{accent-color:var(--warm);width:min(320px,100%)}
+/* The danger pair from site.css. This paper loads case-method.css on its own. */
+.bench{--danger:#c0392b}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .bench{--danger:#e66767}
+}
+:root[data-theme="dark"] .bench{--danger:#e66767}
+#b-line .cut{stroke:var(--ink);stroke-width:2}
+#b-line .cut-label{fill:var(--ink)}
+.is-moved #b-line .cut{stroke:var(--danger);stroke-dasharray:5 3}
+.is-moved #b-line .cut-label,#b-line .is-flagged{fill:var(--danger)}
+/* Keep the slider still when "Not flagged" becomes "Flagged". */
+@media (max-width:740px){
+  #b-verdict .vsum{display:block;margin:6px 0 0}
+}
+@media (max-width:520px){
+  #b-line .cut{stroke-width:3}
+  #b-line .tick{font-size:17px}
+  #b-line .cut-label,#b-line .tick-strong{font-size:21px}
+  .bench:has(#b-line svg) .slider-row{display:grid;grid-template-columns:1fr auto;gap:4px}
+  .bench:has(#b-line svg) #thr{grid-column:1/-1;grid-row:2;width:100%;margin:0;min-height:32px}
+}
+.bench.is-moved #thrVal,.bench-tabs button.is-flagged,#b-verdict .is-flagged{color:var(--danger)}
+.bench-tabs button.is-flagged{background:var(--panel);text-decoration:underline}
+#b-verdict .is-flagged{border-color:currentColor}
+#b-verdict .is-flagged::before{background:currentColor}
+.bench.is-moved #thr{accent-color:var(--danger)}
+.bench:has(#b-line svg) #thr::-webkit-slider-runnable-track{border:1px solid var(--edge);height:8px}
+.bench:has(#b-line svg) #thr::-webkit-slider-thumb{margin-top:-5px}
+.bench:has(#b-line svg) #thr::-moz-range-track{border:1px solid var(--edge)}
+.cut-choice:not(:empty){border-left:2px dashed var(--danger);padding-left:12px;margin-top:14px;font-size:.98rem}
+.cut-limit:empty{display:none}
+#thr:focus-visible,.bench-tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .ghost{color:var(--ink-3)}
 
 svg{display:block;max-width:100%;height:auto}
@@ -481,11 +513,15 @@ footer p{max-width:78ch}
          <div>
            <div id="b-line"></div>
            <p class="axis-note" id="b-lineNote"></p>
+<!--fig:fh-cut-->
            <div class="slider-row">
              <label for="thr">Cut-off</label>
-             <input id="thr" type="range" min="-4" max="-1" step="0.01" value="-1.78">
+             <input id="thr" type="range" min="-4" max="-1" step="0.01" value="-1.78" data-loose="-2.22">
              <span class="mono" id="thrVal">−1.78</span>
            </div>
+<!--/fig:fh-cut-->
+           <div class="cut-choice" role="status"></div>
+           <p class="axis-note cut-limit"></p>
          </div>
          <div>
            <div id="b-bars"></div>
@@ -918,6 +954,8 @@ var LONG = {
 var SHORT = {DSRI:"receivables",GMI:"gross margin",AQI:"asset quality",SGI:"sales growth",
   DEPI:"depreciation",SGAI:"SG&A",LVGI:"leverage",TATA:"accruals"};
 
+var thrEl=document.getElementById("thr");
+var standard=Number(thrEl.defaultValue), loose=Number(thrEl.dataset.loose);
 var CASES = [
 {
   id:"sino10", tab:"Sino-Forest<br>FY2010", name:"Sino-Forest Corporation",
@@ -925,7 +963,7 @@ var CASES = [
   /*m:Sino-Forest,FY2010*/m:-1.948229,
   v:{DSRI:1.451608,GMI:1.018809,AQI:1.064003,SGI:1.553513,DEPI:1.314762,SGAI:0.902592,LVGI:1.286325,TATA:-0.079623},/*/m*/
   verdict:"split",
-  vlabel:"Missed at −1.78 · flagged at −2.22",
+  vlabel:"Missed at "+fmt(standard)+" · flagged at "+fmt(loose),
   read:"<p>This is the last annual statement Sino-Forest filed before the collapse, and the screen very nearly catches it. Receivables grew from US$282m to US$637m on revenue that grew far less, so days sales in receivables rose by 45%; sales growth of 55% adds almost as much again. What holds the score down is the accrual variable, the most heavily weighted term in the model. Sino-Forest reported US$840m of cash from operations against US$395m of net income, so its accruals are negative and the model reads the company as converting earnings to cash better than average. That reading is an artefact of the fraud's own mechanism: timber purchases were capitalised, so the spending left through investing activities and the depletion charge returned as a non-cash add-back.</p>",
   inputs:[
    ["Revenue","1,923,536","1,238,185"],
@@ -1098,13 +1136,20 @@ function drawTimeline(){
 }
 
 /* ---------------- number line ---------------- */
-function drawLine(host,m,thr){
+function cutState(m,cut){
+  var flagged=m!=null && m>cut;
+  return {moved:cut!==standard, flagged:flagged,
+          hindsight:flagged && m>loose && m<=standard};
+}
+
+function drawLine(host,m,thr,state){
   while(host.firstChild) host.removeChild(host.firstChild);
   var W0=520,H=118,L=18,R=18,lo=-6,hi=0;
   var s=document.createElementNS("http://www.w3.org/2000/svg","svg");
   s.setAttribute("viewBox","0 0 "+W0+" "+H); s.setAttribute("width",W0); s.setAttribute("height",H);
   s.setAttribute("role","img");
-  s.setAttribute("aria-label","The M-Score on a number line against both cut-offs");
+  s.setAttribute("aria-label",(m==null?"No score":"M-Score "+fmt(m))+
+    (state.moved?", your cut-off ":", standard cut-off ")+fmt(thr));
   var sx=function(v){return L+(v-lo)/(hi-lo)*(W0-L-R);};
   s.appendChild(svg("line",{x1:L,x2:W0-R,y1:70,y2:70,stroke:"var(--rule-strong)","stroke-width":1.5}));
   for(var v=lo;v<=hi;v+=1){
@@ -1113,13 +1158,13 @@ function drawLine(host,m,thr){
   }
   // flag zone
   s.appendChild(svg("rect",{x:sx(thr),y:52,width:Math.max(0,sx(hi)-sx(thr)),height:18,fill:"var(--warm-soft)"}));
-  s.appendChild(svg("line",{x1:sx(thr),x2:sx(thr),y1:40,y2:78,stroke:"var(--warm)","stroke-width":2}));
-  var tl=svg("text",{x:sx(thr),y:34,"class":"tick tick-strong","text-anchor":"middle"});
+  s.appendChild(svg("line",{x1:sx(thr),x2:sx(thr),y1:40,y2:78,"class":"cut"}));
+  var tl=svg("text",{x:sx(thr),y:34,"class":"tick cut-label","text-anchor":"middle"});
   tl.textContent="cut-off "+fmt(thr); s.appendChild(tl);
   if(m!=null){
-    var flagged=m>thr;
-    s.appendChild(svg("circle",{cx:sx(m),cy:70,r:8,fill:flagged?"var(--warm)":"var(--cool)",stroke:"var(--paper)","stroke-width":2}));
-    var ml=svg("text",{x:sx(m),y:112,"class":"tick tick-strong","text-anchor":"middle"});
+    var mark=state.moved && state.flagged?" is-flagged":"";
+    s.appendChild(svg("circle",{cx:sx(m),cy:70,r:8,"class":"score"+mark,fill:"var(--cool)",stroke:"var(--paper)","stroke-width":2}));
+    var ml=svg("text",{x:sx(m),y:112,"class":"tick tick-strong"+mark,"text-anchor":"middle"});
     ml.textContent="M = "+fmt(m); s.appendChild(ml);
   } else {
     var na=svg("text",{x:sx(-3),y:112,"class":"tick","text-anchor":"middle"});
@@ -1162,7 +1207,7 @@ function drawBars(host,v){
 }
 
 /* ---------------- bench render ---------------- */
-var current = CASES[0], thr = -1.78;
+var current = CASES[0];
 var tabsHost=document.querySelector(".bench-tabs");
 CASES.forEach(function(c,i){
   var b=el("button",null,c.tab);
@@ -1171,23 +1216,46 @@ CASES.forEach(function(c,i){
   tabsHost.appendChild(b);
 });
 
-function render(){
+function renderCut(){
+  var thr=thrEl.valueAsNumber, state=cutState(current.m,thr);
+  var crossing="";
+  document.querySelector(".bench").classList.toggle("is-moved",state.moved);
+  document.getElementById("thrVal").textContent=fmt(thr);
   Array.prototype.forEach.call(tabsHost.children,function(b,i){
-    b.setAttribute("aria-selected", CASES[i].id===current.id?"true":"false");
+    var c=CASES[i], year=cutState(c.m,thr);
+    b.setAttribute("aria-selected", c===current?"true":"false");
+    b.classList.toggle("is-flagged",year.moved && year.flagged);
+    if(year.hindsight) crossing=c.tab.replace("<br>"," ");
   });
-  document.getElementById("b-name").textContent=current.name;
-  document.getElementById("b-meta").textContent=current.meta;
 
   var vh=document.getElementById("b-verdict"); vh.innerHTML="";
-  var cls = current.verdict==="miss"?"v-miss":current.verdict==="split"?"v-split":"v-na";
-  var dyn = current.m!=null ? (current.m>thr?"Flagged at "+fmt(thr):"Not flagged at "+fmt(thr)) : current.vlabel;
-  vh.appendChild(el("span","verdict "+(current.m!=null?(current.m>thr?"v-split":"v-miss"):cls),dyn));
+  var cls=current.m==null?"v-na":state.moved && state.flagged?"is-flagged":"v-miss";
+  var dyn=current.m==null?current.vlabel:(state.flagged?"Flagged at ":"Not flagged at ")+fmt(thr);
+  vh.appendChild(el("span","verdict "+cls,dyn));
   if(current.m!=null){ vh.appendChild(el("span","vsum","Standing result: "+current.vlabel)); }
 
-  drawLine(document.getElementById("b-line"), current.m, thr);
-  document.getElementById("b-lineNote").textContent = current.m!=null
-    ? "Scores above the cut-off are read as likely manipulation. Drag to see how much the answer depends on where the line is drawn."
-    : "No score is produced for this case; the reason is below.";
+  drawLine(document.getElementById("b-line"),current.m,thr,state);
+  var call=current.m==null?dyn:state.flagged?"flagged":"not flagged";
+  var rounded=current.m!=null && current.m!==thr && fmt(current.m)===fmt(thr);
+  var precision=rounded?"The unrounded score is just "+(state.flagged?"above":"below")+" your cut-off.":"";
+  thrEl.setAttribute("aria-valuetext",fmt(thr)+(state.moved?", your cut-off":", standard cut-off")+", "+call+
+    (rounded?". "+precision:""));
+  var choice=document.querySelector(".cut-choice");
+  var message=crossing
+    ? "You turned a miss into a flag for "+crossing+" by lowering the cut-off after you knew about the fraud."
+    : state.moved?"The dashed line marks your cut-off. The scores stay fixed.":"";
+  if(choice.textContent!==message) choice.textContent=message;
+  document.querySelector(".cut-limit").textContent=state.moved
+    ? (rounded?precision+" ":"")+"Known cases, chosen after the fact, are not a detection rate.":"";
+}
+
+function render(){
+  document.getElementById("b-name").textContent=current.name;
+  document.getElementById("b-meta").textContent=current.meta;
+  renderCut();
+  document.getElementById("b-lineNote").textContent=current.m==null
+    ? "No score is produced for this case; the reason is below."
+    : "Scores above the cut-off are read as likely manipulation. Drag to see how much the answer depends on where the line is drawn.";
   drawBars(document.getElementById("b-bars"), current.v);
   document.getElementById("b-legend").style.display = current.v ? "flex" : "none";
 
@@ -1213,12 +1281,7 @@ function render(){
   t.appendChild(el("p","src",current.src));
 }
 
-var thrEl=document.getElementById("thr");
-thrEl.addEventListener("input",function(){
-  thr=parseFloat(thrEl.value);
-  document.getElementById("thrVal").textContent=fmt(thr);
-  render();
-});
+thrEl.addEventListener("input",renderCut);
 
 /* ---------------- theme toggle ---------------- */
 var btn=document.getElementById("themeBtn");
@@ -1297,18 +1360,18 @@ body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
 }
 :root[data-theme="dark"] #__rb-from{color:#8f929a}
 :root[data-theme="dark"] #__rb-from b{color:#b9bbc1}
-#passage-return{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem .85rem;padding:.55rem clamp(1rem,4vw,2rem);background:#faf9f6;border-bottom:1px solid #ddd9cf;border-left:3px solid #8a5410;font:500 13px/1.4 system-ui,-apple-system,sans-serif;color:#16150f}
+#passage-return{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem .85rem;padding:.55rem clamp(1rem,4vw,2rem);background:#faf9f6;border-bottom:1px solid #ddd9cf;border-left:3px solid #14509b;font:500 13px/1.4 system-ui,-apple-system,sans-serif;color:#16150f}
 #passage-return .passage-ret-info{color:#55524a}
 #passage-return .passage-ret-acts{display:inline-flex;align-items:center;gap:.5rem}
 #passage-return .passage-ret-link{display:inline-flex;align-items:center;min-height:44px;padding:0 .65rem;background:#faf9f6;border:1px solid #bfb9aa;color:#14509b;text-decoration:none}
 #passage-return .passage-ret-x{min-width:44px;min-height:44px;padding:0;background:transparent;border:1px solid #bfb9aa;color:#55524a;cursor:pointer;font:inherit}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) #passage-return{background:#0d0e11;border-color:#26282d;border-left-color:#dbab5d;color:#f3f3f0}
+  :root:not([data-theme="light"]) #passage-return{background:#0d0e11;border-color:#26282d;border-left-color:#8fb6ee;color:#f3f3f0}
   :root:not([data-theme="light"]) #passage-return .passage-ret-info{color:#b9bbc1}
   :root:not([data-theme="light"]) #passage-return .passage-ret-link{background:#0d0e11;border-color:#3c3e45;color:#8fb6ee}
   :root:not([data-theme="light"]) #passage-return .passage-ret-x{border-color:#3c3e45;color:#b9bbc1}
 }
-:root[data-theme="dark"] #passage-return{background:#0d0e11;border-color:#26282d;border-left-color:#dbab5d;color:#f3f3f0}
+:root[data-theme="dark"] #passage-return{background:#0d0e11;border-color:#26282d;border-left-color:#8fb6ee;color:#f3f3f0}
 :root[data-theme="dark"] #passage-return .passage-ret-info{color:#b9bbc1}
 :root[data-theme="dark"] #passage-return .passage-ret-link{background:#0d0e11;border-color:#3c3e45;color:#8fb6ee}
 :root[data-theme="dark"] #passage-return .passage-ret-x{border-color:#3c3e45;color:#b9bbc1}

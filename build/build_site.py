@@ -7467,7 +7467,9 @@ def _moment_records(problems):
                 if cst > sll:
                     n, tot = n + 1, tot + (cst - sll) * p["stock"]
             runs.append((n, float(cent(tot)) / 100.0))
-    out["data"] = ("$" + format(runs[0][1], ",.2f"),
+    # the headline is the run the piece carries forward: weighted by units,
+    # rounded once, at the end
+    out["data"] = ("$" + format(runs[2][1], ",.2f"),
                    [x for r in runs for x in r] + [len(lines), len(prods)])
     # Consulting: Run 0 as filed, which the cockpit must agree with
     r0 = rd("crucible-run-0.html").read()

@@ -29,6 +29,7 @@
     "build/exception_case.py",
     "build/shelf_openings.py",
     "site.js",
+    "build/flagged_figures.py",
     ".github/workflows/build.yml"
    ]
   },
@@ -2853,7 +2854,7 @@
       "overlap": 0,
       "outside": 0,
       "wider": 0,
-      "framesAfter": 2400
+      "framesAfter": 2402
      }
     }
    },
