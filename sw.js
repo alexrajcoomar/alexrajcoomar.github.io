@@ -27,7 +27,7 @@
 // change to how it caches; fold either digest into an expression and every
 // build looks like new behaviour, which never settles.
 const VERSION  = "fed573cb4b19";
-const PAGES    = "41477ff8bc01";
+const PAGES    = "2abedde1828c";
 const SCOPE    = new URL(self.registration.scope).pathname;
 const NS       = "site[" + SCOPE + "]";
 const CORE     = NS + "core-" + VERSION;

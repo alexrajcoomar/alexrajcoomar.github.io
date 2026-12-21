@@ -5630,12 +5630,15 @@ aside.ctx .ctx-sw a.on{
     gap:.38rem clamp(.7rem,1.6vw,1.35rem);
     padding-block:.5rem;
   }
-  .hirebrief:not(:has(.hb-role)){grid-template-areas:"who proof" "find find" "acts find"}
+  .hirebrief:not(:has(.hb-role)){
+    grid-template-columns:minmax(0,1fr) minmax(0,1.28fr) auto;
+    grid-template-areas:"who proof acts" "find find acts";
+  }
   .hirebrief:has(.hb-role) .lens-find{grid-row:2 / span 2;align-self:stretch}
   .hirebrief:has(.hb-role) .rproof{grid-row:auto;align-self:start}
   .hirebrief .hb-name{margin-top:.18rem;font-size:clamp(1.22rem,1.85vw,1.45rem)}
   .hirebrief .hb-prog,.hirebrief .hb-avail{margin-top:.22rem;font-size:.78rem;line-height:1.34}
-  .hirebrief .hb-role .hb-line{font-size:.78rem;line-height:1.34;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .hirebrief .hb-role .hb-line{font-size:.78rem;line-height:1.34}
   .hirebrief .hb-role .hb-first{margin-top:.22rem;font-size:.78rem}
   .hirebrief .rproof{
     display:grid;grid-template-columns:minmax(5.25rem,auto) minmax(0,1fr);
@@ -5656,10 +5659,7 @@ aside.ctx .ctx-sw a.on{
   }
   .hirebrief .lens-find-fig b{font-size:clamp(1.35rem,1.85vw,1.68rem);margin:0}
   .hirebrief .lens-find-fig span{font-size:.76rem;line-height:1.32;margin:0}
-  .hirebrief .lens-find .fx{display:none}
   .hirebrief .lens-find-line{font-size:.78rem;line-height:1.35;margin-top:0}
-  .hirebrief .lens-find-prov{display:none}
-  .hirebrief .lens-find-line{font-size:.72rem;line-height:1.3}
   .hirebrief .am-box{margin-top:.22rem;padding:.34rem .42rem .38rem}
   .hirebrief .am-q{font-size:.72rem;line-height:1.32;margin-bottom:.24rem}
   .hirebrief .am-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.26rem}
@@ -6327,11 +6327,11 @@ html.sphere-modal-open{overflow:hidden}
   .dir-monograph .mono-plate-meta,.dir-monograph .plate-spec,
   .dir-monograph .stage-globe .globe-cap,.dir-monograph .stage-globe .facing,.dir-monograph .stage-globe .lens-cap{display:none}
   .dir-monograph .descent-globe:not(.sphere-expanded) .tease-globe.hero-globe{
-    width:min(72vw,32.5svh);max-width:100%;height:auto;aspect-ratio:1/1;
+    width:min(80vw,38svh);max-width:100%;height:auto;aspect-ratio:1/1;
     margin:0 auto;touch-action:pan-y;
   }
   @media (max-height:700px){
-    .dir-monograph .descent-globe:not(.sphere-expanded) .tease-globe.hero-globe{width:min(66vw,31svh)}
+    .dir-monograph .descent-globe:not(.sphere-expanded) .tease-globe.hero-globe{width:min(72vw,36svh)}
   }
   .dir-monograph > .stage .lens{margin-top:.05rem}
   .dir-monograph > .stage .lens-opts{margin-top:0}

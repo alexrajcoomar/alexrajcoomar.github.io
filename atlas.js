@@ -1895,11 +1895,74 @@
       return Math.max(70, Math.min(capR + 18, cx - 108));
     }
     var base = tiny() ? cx - 8 : Math.min(R() + 24, Math.max(120, cx - 92));
-    if (eqA <= 0.5 && !focus && !tiny()) {
+    if (eqA <= 0.5 && !focus && !narrow()) {
       var Ro = R() * 1.132;
-      base = Math.max(base, Ro + 22);
+      /* Numerals sit 10.5px outside the outer ring, so the ladder starts
+         past the numeral rather than on the ring itself. */
+      base = Math.max(base, Ro + 10.5 + 18);
     }
     return base;
+  }
+
+  function boxHits(box, obstacles, px, py) {
+    for (var i = 0; i < obstacles.length; i++) {
+      var o = obstacles[i];
+      if (!(box[2] < o[0] - px || box[0] > o[2] + px ||
+            box[3] < o[1] - py || box[1] > o[3] + py)) return true;
+    }
+    return false;
+  }
+
+  /* Canvas-drawn type the DOM names must not cover: Equal Earth parallels,
+     zone names, the meridian strip and the band histogram; Globe 30 degree
+     numerals, which sit outside the outer bezel ring. */
+  function canvasObstacles() {
+    var boxes = [];
+    if (eqA > 0.5 && cam.zoom <= 1.02) {
+      var es = eqScale();
+      var leftG = eqXY(0, -180, es)[0] + 2;
+      boxes.push([0, 0, leftG, H]);
+      var botM = eqXY(-90, 0, es)[1];
+      boxes.push([leftG, botM - 6, W, H]);
+      if (ZONES.length >= 2) {
+        var zbands = [["Independent", 1, ZONES[0]], ["Coursework", ZONES[0], ZONES[1]], ["Personal", ZONES[1], -1]];
+        zbands.forEach(function (z) {
+          var lat = Math.asin((z[1] + z[2]) / 2) * 180 / Math.PI;
+          var zxy = eqXY(lat, -180, es);
+          var zw = 8 + z[0].length * 9;
+          boxes.push([zxy[0] + 4, zxy[1] - 14, zxy[0] + zw, zxy[1] + 14]);
+        });
+      }
+      var xR = eqXY(0, 180, es)[0] + 6;
+      boxes.push([xR, 0, W, H]);
+    } else if (eqA <= 0.5 && !narrow()) {
+      /* drawBezel prints the 30 degree numerals whenever the stage is not
+         narrow, including the default zoom of 1.22 after Skip. */
+      var RoB = R() * 1.132, Rn = RoB + 10.5, dB = Math.PI / 180;
+      for (var ob = 0; ob < 360; ob += 30) {
+        var nx = cx + Math.sin(ob * dB) * Rn, ny = cy - Math.cos(ob * dB) * Rn;
+        var hw = (ob % 90 === 0) ? 18 : 22;
+        boxes.push([nx - hw, ny - 11, nx + hw, ny + 11]);
+      }
+    }
+    return boxes;
+  }
+
+  function fitClearBox(lx, ly, w, h, obstacles, kept) {
+    var tries = [[lx, ly]];
+    var outward = (lx + w / 2 < cx) ? -1 : 1;
+    tries.push([lx + outward * 14, ly], [lx + outward * 28, ly]);
+    tries.push([lx, ly - 18], [lx, ly + 18], [lx, ly - 32], [lx, ly + 32]);
+    tries.push([lx + outward * 14, ly - 18], [lx + outward * 14, ly + 18]);
+    tries.push([outward < 0 ? 2 : W - w - 2, ly]);
+    tries.push([outward < 0 ? 2 : W - w - 2, ly - 22], [outward < 0 ? 2 : W - w - 2, ly + 22]);
+    for (var i = 0; i < tries.length; i++) {
+      var x = Math.max(2, Math.min(W - w - 2, tries[i][0]));
+      var y = Math.max(2, Math.min(H - h - 2, tries[i][1]));
+      var box = [x, y, x + w, y + h];
+      if (!boxHits(box, obstacles, 3, 2) && !boxHits(box, kept, 6, 4)) return box;
+    }
+    return null;
   }
 
   function labelText(p, full) {
@@ -2037,30 +2100,7 @@
     /* First, name marks where they stand: a heading beside its own dot needs
        no leader, so it cannot cross one. Only what will not fit goes to the
        ladder. */
-    var placedBoxes = [], rest = [];
-    if (eqA > 0.5 && cam.zoom <= 1.02) {
-      var es = eqScale();
-      var leftG = eqXY(0, -180, es)[0] + 2;
-      placedBoxes.push([0, 0, leftG, H]);
-      var botM = eqXY(-90, 0, es)[1];
-      placedBoxes.push([leftG, botM - 6, W, H]);
-      if (ZONES.length >= 2) {
-        var zbands = [["Independent", 1, ZONES[0]], ["Coursework", ZONES[0], ZONES[1]], ["Personal", ZONES[1], -1]];
-        zbands.forEach(function (z) {
-          var lat = Math.asin((z[1] + z[2]) / 2) * 180 / Math.PI;
-          var zxy = eqXY(lat, -180, es);
-          placedBoxes.push([zxy[0] + 6, zxy[1] - 12, zxy[0] + 138, zxy[1] + 12]);
-        });
-      }
-      var xR = eqXY(0, 180, es)[0] + 6;
-      placedBoxes.push([xR, 0, W, H]);
-    } else if (eqA <= 0.5 && cam.zoom <= 1.02 && !tiny()) {
-      var rB = R(), RoB = rB * 1.132, dB = Math.PI / 180;
-      for (var ob = 0; ob < 360; ob += 30) {
-        var nx = cx + Math.sin(ob * dB) * RoB, ny = cy - Math.cos(ob * dB) * RoB;
-        placedBoxes.push([nx - 14, ny - 10, nx + 14, ny + 10]);
-      }
-    }
+    var placedBoxes = canvasObstacles(), rest = [];
     var mapLeft = 0, mapRight = W;
     if (eqA > 0.5 && cam.zoom <= 1.02) {
       var es2 = eqScale();
@@ -2202,6 +2242,7 @@
     }
     var kept = [];
     labelBoxes = [];
+    var obstacles = canvasObstacles();
     for (var m = 0; m < labels.length; m++) {
       var L = labels[m];
       if (L.p.lx === undefined) {
@@ -2213,18 +2254,14 @@
       if (!L.w) { L.w = L.el.offsetWidth || L.p.lw || 120; L.h = L.el.offsetHeight || 17; }
       var w = L.w, h = L.h;
       var lx = L.p.lft ? L.p.lx - w : L.p.lx;
-      lx = Math.max(2, Math.min(W - w - 2, lx));
       var ly = L.p.ly - h / 2;
-      var box = [lx, ly, lx + w, ly + h];
       /* Latched, and hidden without a fade: fading leaves the overlap on
          screen for the length of the fade, and an unlatched test would blink
          as the sphere turned. A name that loses its place waits. */
       var clash = L.latch;
-      for (var n = 0; !clash && n < kept.length; n++) {
-        var o = kept[n];
-        if (!(box[2] < o[0] - 6 || box[0] > o[2] + 6 ||
-              box[3] < o[1] - 4 || box[1] > o[3] + 4)) { clash = true; }
-      }
+      var box = clash ? null : fitClearBox(lx, ly, w, h, obstacles, kept);
+      if (!box) clash = true;
+      else { lx = box[0]; ly = box[1]; }
       if (clash) L.latch = true;
       L.el.classList.toggle("off", clash);
       L.el.style.transform = "translate(" + Math.round(lx) + "px," + Math.round(ly) + "px)";
@@ -2232,10 +2269,12 @@
       /* Unfolded, nothing is on a far side, so no name is faded for depth. */
       L.el.style.opacity = clash ? 0 : unfold > 0.45 ? 1 : Math.max(0, Math.min(1, (L.p.sz - 0.02) * 4.4));
       /* a name sitting on its own mark needs no line to it */
-      L.ax = L.p.lft ? box[2] + 3 : box[0] - 3;
-      L.ay = L.p.ly;
-      L.lead = Math.abs(L.ax - L.p.sx) + Math.abs(L.ay - L.p.sy) > 14;
-      if (!clash) { kept.push(box); labelBoxes.push(box); }
+      if (!clash) {
+        L.ax = L.p.lft ? box[2] + 3 : box[0] - 3;
+        L.ay = ly + h / 2;
+        L.lead = Math.abs(L.ax - L.p.sx) + Math.abs(L.ay - L.p.sy) > 14;
+        kept.push(box); labelBoxes.push(box);
+      }
     }
     /* Reported from what actually survived the overlap pass, not from what was
        created: a claim about how much is named has to count what is legible. */
@@ -2342,6 +2381,7 @@
       var bx = Math.round(L.r.sx - L.w / 2), byy = Math.round(L.r.sy - L.h / 2);
       var rb = [bx, byy, bx + L.w, byy + L.h];
       var bad = rb[0] < 4 || rb[2] > W - 4 || rb[1] < 2 || rb[3] > H - 2;
+      if (!bad && boxHits(rb, canvasObstacles(), 4, 3)) bad = true;
       for (var kk = 0; !bad && kk < rboxes.length; kk++) {
         var ob = rboxes[kk];
         if (!(rb[2] < ob[0] - 12 || rb[0] > ob[2] + 12 ||
