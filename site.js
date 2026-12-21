@@ -3751,7 +3751,8 @@
 
     var heroOut = false;
     function syncVis() {
-      var show = heroOut && window.innerWidth < 1024 && !document.documentElement.classList.contains("sphere-modal-open");
+      /* a phone keeps its foot clear for the page */
+      var show = heroOut && window.innerWidth >= 640 && window.innerWidth < 1024 && !document.documentElement.classList.contains("sphere-modal-open");
       pill.hidden = !show;
       document.documentElement.classList.toggle("has-dpill", show);
     }

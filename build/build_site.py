@@ -2487,6 +2487,16 @@ def eyebrow_chip():
     st = f'<b>{esc(STANDING)}</b> ' if STANDING else ""
     return f'<p class="eyeb">{st}{esc(S["eyebrow"])}</p>'
 
+def hero_practice():
+    """The paid work, in the introduction: the exact employment line with its
+    count set strong, then what the work was, in the resume's own sentence."""
+    what = next(((e.get("proof") or {}).get("line") for e in (RESUME_D.get("experience") or [])
+                 if "Taxwide" in (e.get("employer") or "")), "") or ""
+    more = f'<p class="taxwide-what">{esc(what)}</p>' if what else ""
+    return ('<div class="taxwide-strip"><p>Tax Associate (Co-op) at Taxwide Inc.: '
+            f'worked on <b>200+ client files</b>.</p>{more}</div>')
+
+
 def hero_identity():
     """Who this is, in four lines: the same fields identity_block() prints,
     laid out for the stage. Every optional line renders nothing when its
@@ -2497,7 +2507,7 @@ def hero_identity():
     where = ", ".join(x for x in (school, uni) if x)
     facts = []
     if COOP_TERM:
-        facts.append(f'<p class="term">Co-op term: {esc(COOP_TERM)}</p>')
+        facts.append(f'<p class="term">Available for co-op: {esc(COOP_TERM)}</p>')
     if GRAD_YEAR:
         facts.append(f'<p class="term">Graduating {esc(GRAD_YEAR)}</p>')
     links = profile_links("") + [
@@ -3557,11 +3567,11 @@ def page_index():
     body = f"""<div class="shell descent dir-monograph">
   <section class="stage" aria-label="Who this is">
     {eyebrow_chip()}
-    <p class="display">{S["headline"]}</p>
     <div class="mono-colophon">
       {hero_identity()}
-      <p class="taxwide-strip">Tax Associate (Co-op) at Taxwide Inc.: worked on 200+ client files.</p>
+      {hero_practice()}
     </div>
+    <p class="display">{S["headline"]}</p>
     {kickers}
     {lens_block(proofs)}
     {everything}
@@ -4270,8 +4280,7 @@ def page_about():
 OFFLINE_EXT  = (".html", ".css", ".js", ".woff2", ".webmanifest",
                 ".pdf", ".md", ".csv", ".py", ".png")
 OFFLINE_SKIP = {"og-card.png", "sw.js", "admin.html", "404.html",
-                "HANDOFF.md", "README.md",
-                "STAGING_HANDOFF.md", "STAGING_REVIEW.md"}
+                "HANDOFF.md", "README.md"}
 
 # The editor is hand-maintained and the build never writes it: not a
 # generated page, not a piece, not a file any pass rewrites. Every pass that

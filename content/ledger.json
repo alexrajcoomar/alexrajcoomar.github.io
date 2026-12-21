@@ -8,8 +8,8 @@
  },
  "summary": {
   "copy": 51,
-  "styling": 6,
-  "untouched": 12,
+  "styling": 7,
+  "untouched": 11,
   "new": 9,
   "pieces": 78
  },
@@ -814,7 +814,7 @@
   "us-canada-legal-architecture": {
    "url": "us-canada-legal-architecture.html",
    "title": "US and Canada Legal Architecture",
-   "class": "untouched",
+   "class": "styling",
    "changes": [
     "em dashes",
     "built_from",
