@@ -5326,7 +5326,7 @@ body:not(.atlas-free) .atlas-find,body:not(.atlas-free) .atlas-lens{display:none
    enough that the tabs cover no figure and no heading. The return to
    the top stays a thumb-sized control at the foot of the screen. */
 @media screen and (max-width:44rem){
-  main:has(.thumbs),body:has(.thumbs) footer.site{padding-right:3rem}
+  main:has(.thumbs),body:has(.thumbs) footer.site{padding-right:1.5rem}
   /* The home sphere keeps the full measure. The index gutter belongs to
      the statement and the bands under it, which the tabs would otherwise cover. */
   body:has(.descent) main:has(.thumbs){padding-right:0}
