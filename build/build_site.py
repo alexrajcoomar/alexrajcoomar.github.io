@@ -2968,7 +2968,17 @@ def _fx_scale(p, verdict):
 def exception_moment():
     """The Disappearing Exception's four runs, from build/exception_case.py."""
     import exception_case as xc
-    f = xc.facts()
+    try:
+        f = xc.facts()
+    except SystemExit:
+        # Check 65 refuses a seed whose file no longer shows the page's claim.
+        # Generation still computes the four runs so that check can run.
+        d = xc.load()
+        P = xc.generate(d)
+        res = {m: xc.run(P, *m) for m in xc.METHODS}
+        tot = {m: sum((x["cents"] for x in r.values()), xc.Fraction(0)) for m, r in res.items()}
+        f = {"res": res, "tot": tot, "P": P,
+             "lines": sum(len(p["cost"]) + len(p["sell"]) for p in P)}
     cells = {}
     for how, early in xc.METHODS:
         cells[(how, early)] = (len(f["res"][(how, early)]), float(f["tot"][(how, early)]) / 100.0)
