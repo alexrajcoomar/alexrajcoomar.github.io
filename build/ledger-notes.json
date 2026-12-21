@@ -7,6 +7,14 @@
   "baseline_note": "redesign/statement at 0f31bdb, the tree delivered as portfolio-redesign-statement.zip, not yet on live main."
  },
  "pieces": {
+  "potter-ledger": {
+   "changes": [
+    "restored cards, method notes, stat tiles and marking"
+   ],
+   "notes": [
+    "Accepted as a content change with build/invariance.py --accept potter-ledger. Restored the cash-budget card, the Paramount takeover ESG card and the IAS 40 rented-stage card, and kept the site credit-rate card, so the page now carries 22 worked cards. Each card names its AFM 382 session and v4 sheet block, or its AFM 291 guidance heading. Four stat tiles print the 2024 tour profit, Hogwarts Legacy sales, the $31 offer and 2023 content amortization, all computed from content/potter-ledger.json. Practice cards take a numeric answer checked against the generator. Half-Blood Prince worldwide gross stays $941.1m, the Box Office Mojo all-releases total of $941,072,854. The 8 December study checks used $934.5m, the figure on the Box Office Mojo all-time chart archived on 1 April 2019. The original 2009 theatrical run closed at $933,959,197."
+   ]
+  },
   "flagged-in-hindsight": {
    "changes": [
     "key",

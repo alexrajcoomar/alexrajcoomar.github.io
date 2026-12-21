@@ -1,15 +1,21 @@
 {
- "note": "Inputs of potter-ledger.html. 'reported' holds figures read in the numbered sources; 'practice' holds numbers made up for the worked questions, which describe no company. build/potter_ledger.py computes every answer from these; run it after an edit.",
+ "note": "Inputs of potter-ledger.html. 'reported' holds figures read in the numbered sources; 'practice' holds numbers made up for the worked questions, which describe no company. build/potter_ledger.py computes every answer from these; run it after an edit. prince_gross is Box Office Mojo worldwide all releases, in millions, from prince_gross_usd. prince_gross_2009 is the original theatrical run. prince_gross_2019 is the 1 April 2019 Box Office Mojo all-time chart, in millions.",
  "reported": {
   "spend_2024": 18.4, "spend_2025": 129.0, "spend_total": 147.4, "spend_usd": 197,
   "episode_estimate": 18.8, "seasons": 7, "studio_pledge": 100,
   "tour_profit_2023": 100.8, "tour_profit_2024": 113.4, "tour_turnover_2024": 263.5,
+  "tour_rev_2018": 107.0, "tour_profit_2018": 67.8,
   "game_sales_usd": 1000, "game_units": 15, "game_units_later": 40,
-  "dumbledore_budget": 200, "dumbledore_gross": 407.2, "prince_budget": 250, "prince_gross": 941.1,
+  "dumbledore_budget": 200, "dumbledore_gross": 407.2, "prince_budget": 250,
+  "prince_gross": 941.1, "prince_gross_usd": 941072854,
+  "prince_gross_2009": 933.959197, "prince_gross_2009_usd": 933959197,
+  "prince_gross_2019": 934.5,
   "thrones_episode": 15, "thrones_episodes": 6,
   "credit_rate": 34, "credit_net": 25.5, "credit_cap": 80,
   "offer_first": 30, "offer_final": 31,
-  "amort_individual": 5165, "amort_group": 10648, "impairment_2022": 2807, "impairment_strategy": 2756
+  "amort_individual": 5165, "amort_group": 10648, "impairment_2022": 2807, "impairment_strategy": 2756,
+  "esg_ags": 12, "esg_spend": 1500, "esg_years": 5, "esg_films_early": 30, "esg_films_late": 32,
+  "esg_close_year": 2026
  },
  "practice": {
   "episode": {"direct": 10, "overhead": 4, "trailer": 3},
@@ -26,8 +32,10 @@
   "flex": {"planned": 8, "ran": 9, "actual": 172},
   "tour": {"assets": 400, "required": 10, "expansion": 100, "earns": 20},
   "credit": {"core": 100, "tax": 25, "years": 4},
+  "cash": {"qualifying": 100, "begin": 12, "other_receipts": 8, "other_payments": 6, "minimum": 10},
   "shares": {"count": 100},
   "stage": {"construction": 50, "architects": 3, "permits": 1, "opening": 0.5, "training": 0.3, "loan": 50, "loan_rate": 6, "months": 18},
+  "invest": {"reval": 20},
   "content": {"explore": 2, "scripts": 6, "rights": 30, "brand": 5},
   "unit": {"goodwill": 120, "content": 600, "studio": 280, "recoverable": 850}
  },
@@ -37,15 +45,20 @@
   {"id": "leav", "title": "Wikipedia: Warner Bros. Studios Leavesden", "url": "https://en.wikipedia.org/wiki/Warner_Bros._Studios_Leavesden"},
   {"id": "t24", "title": "City AM: studio tour results for 2024", "url": "https://www.cityam.com/?p=2367396"},
   {"id": "t23", "title": "City AM: studio tour results for 2023", "url": "https://www.cityam.com/?p=2267314"},
+  {"id": "t18", "title": "Blooloop: studio tour revenue £107m and profit £67.8m in 2018", "url": "https://blooloop.com/theme-park/news/warner-bros-studios-leavesden-revenue-record-expansion-acquistion/"},
   {"id": "vgc", "title": "VGC: Hogwarts Legacy passes 15 million sales and $1 billion", "url": "https://www.videogameschronicle.com/news/hogwarts-legacy-has-topped-15-million-sales-and-grossed-over-1-billion"},
   {"id": "gem", "title": "Gematsu: Hogwarts Legacy passes 40 million sales", "url": "https://www.gematsu.com/2025/12/hogwarts-legacy-sales-top-40-million"},
   {"id": "fb", "title": "Wikipedia: The Secrets of Dumbledore, for the budget", "url": "https://en.wikipedia.org/wiki/Fantastic_Beasts:_The_Secrets_of_Dumbledore"},
   {"id": "fbm", "title": "Box Office Mojo: The Secrets of Dumbledore, worldwide gross", "url": "https://www.boxofficemojo.com/title/tt4123432/"},
-  {"id": "hbp", "title": "Wikipedia: Half-Blood Prince, for the budget estimate", "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Half-Blood_Prince_(film)"},
-  {"id": "hbpm", "title": "Box Office Mojo: Half-Blood Prince, worldwide gross", "url": "https://www.boxofficemojo.com/title/tt0417741/"},
+  {"id": "hbp", "title": "Wikipedia: Half-Blood Prince, for the budget estimate and the $941.1m infobox total", "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Half-Blood_Prince_(film)"},
+  {"id": "hbpm", "title": "Box Office Mojo: Half-Blood Prince, worldwide gross all releases, $941,072,854", "url": "https://www.boxofficemojo.com/title/tt0417741/"},
+  {"id": "hbp09", "title": "Box Office Mojo: Half-Blood Prince original 2009 theatrical run, $933,959,197", "url": "https://www.boxofficemojo.com/release/rl1231783425/"},
+  {"id": "hbp19", "title": "Box Office Mojo all-time worldwide chart, archived 1 April 2019: Half-Blood Prince $934.5m", "url": "https://web.archive.org/web/20190401194157/https://www.boxofficemojo.com/alltime/world/"},
   {"id": "gov", "title": "GOV.UK: claiming Audio-Visual Expenditure Credits", "url": "https://www.gov.uk/guidance/claim-audio-visual-expenditure-credits-for-corporation-tax"},
   {"id": "bfi", "title": "BFI: UK creative industry expenditure credits", "url": "https://www.bfi.org.uk/apply-british-certification-expenditure-credits/about-uk-creative-industry-expenditure-credits"},
   {"id": "cnbc", "title": "CNBC: Paramount's offer for Warner Bros. Discovery", "url": "https://www.cnbc.com/2026/02/26/warner-bros-discovery-paramount-skydance-deal-superior-netflix.html"},
+  {"id": "hill", "title": "The Hill: Paramount closes the Warner Bros. Discovery acquisition on 6 October 2026", "url": "https://thehill.com/homenews/media/6131227-paramount-warner-brothers-discovery-merger-closed/"},
+  {"id": "forbes", "title": "Forbes: settlement with 12 state attorneys general, $1.5bn production, theatrical minima, editorial board", "url": "https://www.forbes.com/sites/rickellis/2026/09/30/paramount-warner-bros-deal-cleared-despite-merger-opposition/"},
   {"id": "k23", "title": "Warner Bros. Discovery, Form 10-K for 2023", "url": "https://www.sec.gov/Archives/edgar/data/1437107/000143710724000017/wbd-20231231.htm"},
   {"id": "k22", "title": "Warner Bros. Discovery, Form 10-K for 2022", "url": "https://www.sec.gov/Archives/edgar/data/1437107/000143710723000019/disca-20221231.htm"}
  ]
