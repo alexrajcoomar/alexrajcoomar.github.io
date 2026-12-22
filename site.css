@@ -6325,6 +6325,7 @@ html.quiet-404 .lost-h{font-size:clamp(2.5rem,5.2vw,4.2rem);text-align:center}
 .lost-p{margin:0 auto;max-width:34rem;text-align:center;font-size:1.08rem;line-height:1.55;color:var(--ink-2)}
 .lost-go{display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem 2rem;margin:.9rem 0 0}
 .lost-go .lost-r{flex:1 0 100%;justify-content:center;color:var(--ink-2)}
+@media (max-width:40rem){html.quiet-404 .lost-r{display:block;padding-block:.6rem;text-align:center}}
 
 /* About */
 .about-facts{border-top:1px solid var(--rule)}
