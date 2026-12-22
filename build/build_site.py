@@ -5904,6 +5904,8 @@ HIRE_STYLE = """
 }
 @media (min-width:100rem){#__rb-hire{--u:clamp(16px,min(8px + .5vw,1.76svh),20px)}}
 #__rb-hire > div{max-width:none;margin:0;padding-inline:max(0px,50% - var(--u)*41 + var(--g))}
+/* inside a piece's own column the column is the edge, so it adds none */
+:not(body) > #__rb-hire,:not(body) > #__rb-hire > div{padding-inline:0}
 #__rb-hire > div > *{max-width:70ch}
 #__rb-hire .hire-links{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-block:.65rem}
 #__rb-hire a{color:#14509b;font:inherit;text-decoration:underline;text-underline-offset:.2em}
