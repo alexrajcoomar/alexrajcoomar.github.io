@@ -672,6 +672,11 @@ async function measureScenes(browser, base, name, errs) {
             if (cs.visibility === 'hidden' || (el.checkVisibility && !el.checkVisibility({ contentVisibilityAuto: true, visibilityProperty: true }))) continue;
             let op = 1; for (let e = el; e; e = e.parentElement) op *= parseFloat(getComputedStyle(e).opacity);
             if (op < 0.02) continue;
+            // words kept for a screen reader are cut to a 1px box: nothing of
+            // them is drawn, so there is no contrast to read
+            let cut = false;
+            for (let e = el; e && !cut; e = e.parentElement) { const b = e.getBoundingClientRect(); cut = b.width <= 1 && b.height <= 1 && getComputedStyle(e).overflow !== 'visible'; }
+            if (cut) continue;
             range.selectNodeContents(t);
             const all = [...range.getClientRects()].filter(r => r.width >= 2 && r.height >= 4);
             // read only where the whole line is in this window
@@ -1186,6 +1191,10 @@ const FALSIFICATIONS = [
     apply: h => h.replace('</head>', '<style>#atlasmini canvas{opacity:0!important}</style></head>') },
   { key: 'contrast', page: 'index.html', what: 'the reading labels over the forest are faded to 35% opacity',
     apply: h => h.replace('</head>', '<style>#audit .wd-t span{opacity:.35}</style></head>') },
+  // beside the exemption for words cut to a 1px box: the same size of box, but
+  // its words spill out of it and are drawn, so they must still be read
+  { key: 'contrast', page: 'index.html', what: 'faint words over the forest spill from a box one pixel square, and are drawn',
+    apply: h => h.replace('<div class="ex-head"><p class="ex-role">Audit</p>', '<div style="width:1px;height:1px;overflow:visible;white-space:nowrap;opacity:.25">faint words from a one pixel box</div><div class="ex-head"><p class="ex-role">Audit</p>') },
   { key: 'jump', page: 'index.html', what: 'the page scrolls smoothly to a role for a reader who asked for no motion',
     apply: h => h.replace('</head>', '<style>@media (prefers-reduced-motion:reduce){html{scroll-behavior:smooth!important}}</style></head>') },
   { key: 'scenes', page: 'index.html', what: "the claim lines are lost from the page, with no error anywhere",

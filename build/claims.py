@@ -611,7 +611,8 @@ def build(ctx):
     rt("Every drawing the home page is made of is drawn: the globe, the audit forest with its four marked trees, the tax zero, the FP&A map, the price steps and the claim lines, in both themes at desktop and phone widths.",
        "scenes", runtime_pages("scenes", shell, allp, aux), ["index.html"])
     rt("Text over the audit forest reaches 4.5:1 against the pixels the forest draws behind it, in both themes.",
-       "contrast", runtime_pages("contrast", shell, allp, aux), ["index.html"])
+       "contrast", runtime_pages("contrast", shell, allp, aux), ["index.html"],
+       note="Words cut to a 1 px box, kept for a screen reader and not drawn, are not measured.")
     rt("For a reader who asked for reduced motion, a role link moves the page in one jump, and nothing animates after it.",
        "jump", runtime_pages("jump", shell, allp, aux), ["index.html"])
     rt("At desktop widths the figures of the home page's five scenes and of the research shelf show whole: no figure frame on either page "
