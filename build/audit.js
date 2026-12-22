@@ -610,6 +610,28 @@ async function aimAt(page, sel) {
   }, sel).catch(() => false);
 }
 
+/* How many trees the forest draws, and how many stand over the standard
+   cut-off line, read off the canvas calls themselves: a trunk opens with a
+   short level stroke at its tip, and no other shape does. What to expect is
+   worked out here from the ratios on the page and the four printed scores. */
+function countTrees(page) {
+  return page.evaluate(() => {
+    const sec = document.querySelector('#audit'), plate = sec.querySelector('.wood').getBoundingClientRect();
+    const line = sec.querySelector('.wd-cut:not(.loose)').getBoundingClientRect().bottom - plate.top - 0.5;
+    const D = JSON.parse(document.getElementById('wd-data').textContent), cut = Math.max(...D.cuts), P = CanvasRenderingContext2D.prototype;
+    const move = P.moveTo, to = P.lineTo, tips = new Map(); let at = null;
+    P.moveTo = function (x, y) { at = [x, y]; return move.call(this, x, y); };
+    P.lineTo = function (x, y) {
+      if (at && y === at[1] && x - at[0] > 0.9 && x - at[0] < 1.3) { const m = (x + at[0]) / 2; tips.set(m.toFixed(2) + ' ' + y.toFixed(2), y); }
+      at = null; return to.call(this, x, y);
+    };
+    try { sec.dispatchEvent(new CustomEvent('reading')); } finally { P.moveTo = move; P.lineTo = to; }
+    const n = D.ratios.length, want = [...document.querySelectorAll('#audit .wd-t b')].map(b => +b.textContent.replace('\u2212', '-'));
+    for (let h = 1; h < 1 << n; h++) want.push(D.ratios.reduce((s, q, i) => s + q[1] * (h >> i & 1 ? q[3] : q[2]), D.const));
+    return { tips: tips.size, tipsWanted: want.length, over: [...tips.values()].filter(y => y < line).length, overWanted: want.filter(s => s > cut).length };
+  }).catch(() => ({ tips: 0 }));
+}
+
 function clipOf(page, sel) {
   return page.evaluate(sel => {
     const el = document.querySelector(sel); if (!el) return null;
@@ -653,6 +675,7 @@ async function measureScenes(browser, base, name, errs) {
         keep(png, at + '-' + dr.key);
         const got = png ? await detail(browser, png, strips) : { edges: 0, strips: [] };
         const rec = { present: true, w: clip.width, h: clip.height, edges: got.edges };
+        if (dr.key === 'forest') Object.assign(rec, await countTrees(page));
         if (dr.key === 'forest') { rec.trees = got.strips.filter(e => e >= MIN_DETAIL).length; rec.marked = got.strips.length; rec.treeDetail = got.strips; }
         scenes[at][dr.key] = rec;
       }
@@ -1208,11 +1231,13 @@ const FALSIFICATIONS = [
   { key: 'descent', page: 'index.html', what: 'the side locator carries the FP&A mark on its Tax entry, so it names the wrong role',
     apply: h => h.replace('data-rail="tax">Tax', 'data-rail="fpa">Tax') },
   { key: 'errors', page: 'index.html', file: 'site.js', what: 'a script error in the forest code, the fault of 21 December',
-    apply: h => h.replace('var low = by + b.height * 0.94, N = 5;', 'var low = by + b.height * 0.94 + undefinedGround.y, N = 5;') },
+    apply: h => h.replace('var fl = G.floor, small = G.small;', 'var fl = G.floor + undefinedGround.y, small = G.small;') },
   { key: 'scenes', page: 'index.html', file: 'site.js', what: 'a script error in the forest code leaves the sky drawn and no tree',
-    apply: h => h.replace('var low = by + b.height * 0.94, N = 5;', 'var low = by + b.height * 0.94 + undefinedGround.y, N = 5;') },
+    apply: h => h.replace('var fl = G.floor, small = G.small;', 'var fl = G.floor + undefinedGround.y, small = G.small;') },
   { key: 'scenes', page: 'index.html', file: 'site.js', what: 'the forest returns before drawing anything, with no error anywhere',
     apply: h => h.replace('if (!W || !H) return;', 'return;') },
+  { key: 'scenes', page: 'index.html', file: 'site.js', what: 'the forest is drawn from a lower eye, so trees that score under the cut-off stand over its line',
+    apply: h => h.replace('t.top = G.yCut + (CUT - t.s) * px;', 't.top = G.yCut + (CUT - 0.2 - t.s) * px;') },
   { key: 'scenes', page: 'index.html', what: "the tax zero's strokes are lost from the page, with no error anywhere",
     apply: h => h.replace(/<path id="z-up" d="[^"]*"/, '<path id="z-up" d=""') },
   { key: 'scenes', page: 'index.html', what: 'a stylesheet hides the globe',
@@ -1302,7 +1327,8 @@ function grade(key, r, page, declared) {
       const at = ['wide.dark', 'wide.light', 'phone.light', 'phone.dark'];
       return at.every(k => r[k] && r[k].theme === k.split('.')[1] && DRAWINGS.every(d => {
         const x = r[k][d.key];
-        return x && x.present && x.edges >= MIN_DETAIL && (d.key !== 'forest' || (x.marked > 0 && x.trees === x.marked));
+        return x && x.present && x.edges >= MIN_DETAIL && (d.key !== 'forest' || (x.marked > 0 && x.trees === x.marked
+          && x.tips > 0 && x.tips === x.tipsWanted && x.over > 0 && x.over === x.overWanted));
       }));
     }
     case 'contrast': return ['wide.dark', 'wide.light', 'phone.light', 'phone.dark'].every(k => r[k] && r[k].lines > 0 && r[k].below === 0);

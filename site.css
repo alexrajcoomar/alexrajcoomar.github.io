@@ -5566,6 +5566,45 @@ main:has(.home){overflow-x:clip}
 .wd-t.on span em{color:var(--accent)}
 .ex-v{margin:.9rem 0 0;font-size:1.12rem;font-weight:600;line-height:1.45;color:var(--ink);max-width:22rem}
 .fig-wood figcaption{margin-top:7rem}
+/* Append to the "Audit: the forest" block of site.css, after .fig-wood figcaption.
+   Every rule here is new; no rule of the block changes. */
+.wood canvas+canvas{position:absolute;top:0;left:0}
+.wd-wood{display:none}
+.wooded .wd-wood{display:inline}
+.wooded .wd-flat{display:none}
+.wd-ctl{position:relative;margin-top:1rem}
+.wd-hold{display:flex;flex-wrap:wrap;align-items:center;gap:0 .9rem;font-size:.95rem}
+.wd-hold>span{flex:0 0 100%;color:var(--ink-2)}
+.wd-hold button{min-width:2.75rem;min-height:44px;padding:0;font:inherit;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--edge);cursor:pointer}
+.wd-hold button:hover{color:var(--accent)}
+.wd-hold button[aria-pressed="true"]{color:var(--accent);border-bottom:2px solid var(--accent);font-weight:600}
+.wd-hold button:focus-visible,.wd-key:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wd-count{margin:.3rem 0 0;max-width:23rem;font-size:.95rem;font-weight:600;line-height:1.45;color:var(--ink)}
+.wd-key{min-height:44px;padding:0;font:inherit;font-size:.9rem;color:var(--accent);background:none;border:0;cursor:pointer}
+.wd-key:not(:focus){position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%)}
+.wd-stand{position:absolute;margin:0;transform:translateX(-50%);padding-bottom:12px;font-size:.875rem;line-height:1.3;white-space:nowrap;color:var(--ink)}
+.wd-stand::after{content:"";position:absolute;left:50%;bottom:0;height:9px;border-left:1px solid var(--ink)}
+.wd-tip{position:absolute;z-index:6;width:max-content;max-width:15rem;margin:0;padding:.45rem .65rem .55rem;font-size:.875rem;line-height:1.4;color:var(--ink);text-align:left;background:var(--paper);border:1px solid var(--edge);pointer-events:none}
+.wd-tip b{display:block;font-family:var(--serif);font-weight:400;font-size:1.35rem;line-height:1.15}
+.wd-tip span{display:block;color:var(--ink-2)}
+@media (min-width:64rem){
+  #audit .ex-say{grid-column:1;grid-row:2}
+  #audit .ex-draw{grid-column:2;grid-row:2}
+  #audit .wd-ctl{grid-column:1;grid-row:2;align-self:end;margin-top:0}
+}
+/* one column: the picture, the four readings and the caption; the ratio
+   buttons would only add height. The keyboard's way into the wood stays */
+@media (max-width:63.99rem){
+  .wd-ctl{margin:0}
+  .wd-hold,.wd-count{display:none}
+}
+@media (max-width:43.99rem){.wd-more{display:none}}
+/* paper gets today's page: the four readings on stems, no wood and no words about it */
+@media print{
+  .wd-ctl,.wd-tip{display:none}
+  .wooded .wd-wood{display:none}
+  .wooded .wd-flat{display:inline}
+}
 
 /* Tax: the nought. Whole, it says what the totals say; pulled apart, it is
    the two errors. */

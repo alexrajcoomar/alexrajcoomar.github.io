@@ -2,11 +2,11 @@
  "note": "Written by build/cards.js, never by hand: for each link-preview card, the key it was drawn under, the host a piece's card prints and the digest of each face it was set in. Check 45 in build/build_site.py holds every host to the site address and every digest to the font file shipped.",
  "cards": {
   "flagged-in-hindsight": {
-   "key": "146961bd89a1",
+   "key": "9c039ab53a28",
    "host": "alexrajcoomar.net",
    "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
    "serif": "6babf56f09958874757a8825d60b8541179684728c07f6c6d3cd1133b965862f",
-   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+   "art": "5661f34633a9f4febfc4f01231b35e91b4a85d660ba59d600b37dd02c365f14f"
   },
   "crucible-cockpit": {
    "key": "da4409a80a64",
@@ -170,7 +170,7 @@
    "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
   },
   "afm321-baby-us-investing": {
-   "key": "64595a565a4c",
+   "key": "282afc99b457",
    "host": "alexrajcoomar.net",
    "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
    "serif": "6babf56f09958874757a8825d60b8541179684728c07f6c6d3cd1133b965862f",
@@ -513,7 +513,7 @@
    "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
   },
   "would-you-pass": {
-   "key": "6268284d7637",
+   "key": "071dcb92294c",
    "host": "alexrajcoomar.net",
    "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
    "serif": "6babf56f09958874757a8825d60b8541179684728c07f6c6d3cd1133b965862f",

@@ -3298,6 +3298,44 @@ def _pct(x):
     return ("%.2f" % x).rstrip("0").rstrip(".") + "%"
 
 
+def wood_facts():
+    """The audit figure's 256 versions: Sino-Forest's FY2010 score with each of
+    its eight ratios as filed or set to neutral (an index at 1, accruals at
+    zero), from the record. What the page says about them is held to it here."""
+    import flagged_figures as ff
+    row = sino_forest_row()
+    cuts = sorted(float(k[len("flag_at_"):]) for k in row if k.startswith("flag_at_"))
+    ratios = [[k, ff.WEIGHT[k], float(row[k]), 0 if k == "TATA" else 1, ff.SHORT[k]] for k in ff.ORDER]
+    bit = {k: 1 << i for i, k in enumerate(ff.ORDER)}
+
+    def score(h, accruals=0.0):
+        return ff.CONST + sum(w * ((accruals if k == "TATA" else n) if h >> i & 1 else x)
+                              for i, (k, w, x, n, _name) in enumerate(ratios))
+    over = [h for h in range(256) if score(h) > cuts[-1]]
+    # the verdict turns on three ratios: a version crosses exactly when sales
+    # growth and receivables are as filed and there are no accruals
+    three = bit["TATA"] | bit["SGI"] | bit["DSRI"]
+    if over != [h for h in range(256) if h & three == bit["TATA"]] or abs(score(0) - float(row["M_score"])) > 1e-4:
+        raise SystemExit("audit wood: the versions that cross no longer share the three ratios the page names")
+    with open(os.path.join(ROOT, "mscore-results.csv"), encoding="utf-8") as f:
+        head = f.readline().strip().split(",")
+        prior = next(float(r["TATA"]) for r in (dict(zip(head, x.strip().split(","))) for x in f)
+                     if r.get("case") == "Sino-Forest" and r.get("test_year") == "FY2009")
+    if any(score(h, prior) > cuts[-1] for h in range(256)):
+        raise SystemExit("audit wood: at the year before's accruals a version now crosses; the trace says none does")
+    data = {"const": ff.CONST, "cuts": cuts, "ratios": ratios,
+            "all": "All %d that cross keep sales growth and receivables as filed, and have no accruals." % len(over),
+            "label": "Behind them are 255 more versions of the same filing, with some ratios set to neutral: %d cross %s."
+                     % (len(over), _minus(cuts[-1]))}
+    return data, len(over), prior
+
+
+def wood_trace(crossing, prior):
+    return ("The wood behind the four readings is this filing 256 ways, each of the eight ratios in mscore-results.csv as filed or set to "
+            "neutral (an index at 1, or no accruals), with the weights in mscore.py. With accruals at the year before's %s instead, none crosses %s."
+            % (_minus(round(prior, 3), 3), _minus(max(float(k[len("flag_at_"):]) for k in sino_forest_row() if k.startswith("flag_at_")))))
+
+
 def fig_readings():
     """Audit: one filing under each recorded reading of the model, against
     both cut-offs."""
@@ -3320,12 +3358,21 @@ def fig_readings():
              % (len(reads), " and ".join(_minus(c) for c in cuts),
                 "; ".join("%s, %s, %s" % (n_, d, _minus(m)) for n_, d, m in reads)))
     over = sum(1 for _n, _d, m in reads if m > cuts[-1])
+    wood, crossing, _prior = wood_facts()
+    blob = json.dumps(wood, separators=(",", ":")).replace("<", "\\u003c")
+    std = _minus(cuts[-1])
     return (f'<figure class="fig fig-wood"><div class="wd-box" role="img" aria-label="{esc(label)}">'
             f'<p class="wd-cut" style="--y:{Y(cuts[-1])}"><b>{_minus(cuts[-1])}</b> standard<span class="wd-co"> cut-off</span></p>'
             f'<p class="wd-cut loose" style="--y:{Y(cuts[0])}"><b>{_minus(cuts[0])}</b> loose<span class="wd-co"> cut-off</span></p>'
             f'<ol class="wd">{trees}</ol></div>'
-            f'<figcaption><b class="jsonly">Choose a tree.</b> Height is the score: above a line, that cut-off flags the filing. '
-            f'<span class="wd-rest">The rest of the forest is drawn, and measures nothing.</span></figcaption></figure>', reads, cuts, over, verdict(reads[0][2]))
+            f'<script type="application/json" id="wd-data">{blob}</script>'
+            f'<figcaption><b class="jsonly">Choose a tree.</b> '
+            f'<span class="wd-flat">Height is the score: above a line, that cut-off flags the filing. '
+            f'<span class="wd-rest">Of 256 versions of this filing, each ratio as filed or set to neutral (an index at 1, or no accruals), '
+            f'{crossing} cross {std}, all with sales growth and receivables as filed and no accruals.</span></span>'
+            f'<span class="wd-wood">Height is the score. <span class="wd-rest">The {std} line is at eye level. Behind are 255 more versions '
+            f'of this filing, some ratios set to neutral<span class="wd-more"> (an index at 1, or no accruals)</span>: {crossing} cross.</span></span>'
+            f'</figcaption></figure>', reads, cuts, over, verdict(reads[0][2]))
 
 
 def fig_slips():
@@ -3564,7 +3611,7 @@ def exhibits():
         steps = "".join("<li>%s</li>" % re.sub(
             r"[A-Za-z0-9][\w/-]*(?:\.[\w-]+)*\.(?:csv|json|html|py)\b",
             lambda m: '<a href="%s">%s</a>' % (m[0], m[0]) if os.path.isfile(os.path.join(ROOT, m[0])) else m[0],
-            esc(x)) for x in f["prov"])
+            esc(x)) for x in f["prov"] + ([wood_trace(*wood_facts()[1:])] if r["id"] == "audit" else []))
         head = "".join("<span>%s</span> " % esc(x) for x in re.split(r"(?<=[.]) ", c["h"])).strip()
         head = head.replace(esc(c["em"]), "<em>%s</em>" % esc(c["em"]), 1)
         out.append(f"""<section class="exhibit" id="{rid}" data-role="{rid}" data-url="{esc(f['href'].split('#')[0])}" aria-labelledby="{rid}-h">
@@ -10774,7 +10821,8 @@ def check_site():
             page45 = open(os.path.join(OUT, slug45 + ".html"), encoding="utf-8").read() if os.path.exists(os.path.join(OUT, slug45 + ".html")) else ""
             t45["art"] += 1
             if r45["art"] not in [hashlib.sha256(m45.encode("utf-8")).hexdigest()
-                                  for m45 in re.findall(r'<svg class="[a-z]+-svg".*?</svg>', page45, re.S)]:
+                                  for m45 in re.findall(r'<svg class="[a-z]+-svg".*?</svg>', page45, re.S)
+                                  + re.findall(r'<script type="application/json" id="wd-data">(.*?)</script>', open(os.path.join(OUT, "index.html"), encoding="utf-8").read(), re.S)]:
                 t45["art_wrong"] += 1
                 problems.append(_p("45", "%s: shows a drawing its page no longer carries; node build/cards.js redraws it" % png45))
         wrong45 = [k for k in (("font", "serif", "italic", "mono") if slug45 == "__site" else ("font", "serif"))
@@ -12464,6 +12512,61 @@ console.log(JSON.stringify(out));
     except (SystemExit, ValueError, KeyError, IndexError) as e72:
         fail72(deposit_rings.PAGE, "its drawing cannot be measured: %s" % e72)
 
+    # 73. The wood behind the four readings is the filing 256 ways. The page
+    # carries eight ratios and their weights, and the browser stands a tree at
+    # every score they give. Here the scores are worked out again from the
+    # results file and from the formula as mscore.py prints it, not from the
+    # module that wrote the page, and the page's sentences are held to them:
+    # how many cross the standard cut-off, that those are exactly the versions
+    # with sales growth and receivables as filed and no accruals, and that at
+    # the year before's accruals none would.
+    t73 = T["the_wood"] = {"versions": 0, "over": 0, "wrong": 0}
+
+    def fail73(message):
+        t73["wrong"] += 1
+        problems.append(_p("73", "index.html: %s" % message))
+
+    look("73", "index.html")
+    home73 = open(os.path.join(OUT, "index.html"), encoding="utf-8").read()
+    blob73 = re.search(r'<script type="application/json" id="wd-data">(.*?)</script>', home73, re.S)
+    law73 = open(os.path.join(OUT, "mscore.py"), encoding="utf-8").read()
+    law73 = re.search(r"^M = (.*\n[ \t]+.*)\n", law73, re.M)
+    if not blob73 or not law73:
+        fail73("the page carries no ratios for its wood" if not blob73 else "mscore.py no longer prints its formula")
+    else:
+        law73 = re.sub(r"\s+", "", law73.group(1))
+        weigh73 = {k: float(w) for w, k in re.findall(r"([+-][\d.]+)\*([A-Z]+)", law73)}
+        base73 = float(re.match(r"-?[\d.]+", law73).group(0))
+        rows73 = [l.strip().split(",") for l in open(os.path.join(OUT, "mscore-results.csv"), encoding="utf-8") if l.strip()]
+        rows73 = {r[1]: dict(zip(rows73[0], r)) for r in rows73[1:] if r[0] == "Sino-Forest"}
+        filed73 = {k: float(rows73["FY2010"][k]) for k in weigh73}
+        data73 = json.loads(blob73.group(1))
+        names73 = sorted(weigh73)
+        cut73 = -1.78
+
+        def versions73(none):
+            """{the ratios set to neutral: the score}, accruals at none when neutral."""
+            out = {}
+            for h in range(1 << len(names73)):
+                off = frozenset(k for i, k in enumerate(names73) if h >> i & 1)
+                out[off] = base73 + sum(weigh73[k] * ((none if k == "TATA" else 1) if k in off else filed73[k]) for k in names73)
+            return out
+        all73 = versions73(0)
+        over73 = [off for off, m in all73.items() if m > cut73]
+        t73["versions"], t73["over"] = len(all73), len(over73)
+        if {q[0]: (q[1], q[2], q[3]) for q in data73["ratios"]} != {k: (weigh73[k], filed73[k], 0 if k == "TATA" else 1) for k in names73} \
+                or data73["const"] != base73 or cut73 not in data73["cuts"]:
+            fail73("the ratios or weights its wood is drawn from are not the ones mscore-results.csv and mscore.py hold")
+        if any(("TATA" in off) != True or "SGI" in off or "DSRI" in off for off in over73) or len(over73) != 32:
+            fail73("the versions that cross are no longer the ones with sales growth and receivables as filed and no accruals")
+        if max(versions73(float(rows73["FY2009"]["TATA"])).values()) > cut73:
+            fail73("at the year before's accruals a version now crosses, and the page says none does")
+        said73 = html.unescape(re.sub(r"<[^>]+>", "", " ".join(re.findall(r'<span class="wd-(?:flat|wood)">.*?</figcaption>', home73, re.S))))
+        for want73 in ("Of %d versions of this filing" % len(all73), "%d cross \u22121.78" % len(over73),
+                       "Behind are %d more versions" % (len(all73) - 1), ": %d cross." % len(over73)):
+            if want73 not in said73:
+                fail73("its caption does not say %r" % want73)
+
     # 33. the editor. admin.html is hand-maintained and the build never
     # writes it. Held here: the file is byte-identical to the bytes this run
     # started from; it is a whole document (the doctype at one end, </html> at
@@ -12838,6 +12941,8 @@ def _known_numbers():
     # numbers, which run from the first flagship to the last
     add([len(lens_pieces(r)) for r in LENSES]); add(list(range(1, LENS_FLAGSHIPS + 1)))
     add(lens_finding_numbers()); add(inventory_numbers())
+    _wd, _crossing, _prior = wood_facts()
+    add([255, 256, _crossing, round(abs(_prior), 3)])
     # the exhibits: the return's line numbers and the lever the bridge names
     # last; and each further result, whose proof check 59 finds in its piece
     add([int(k) for k in _read_json("content/sign-case.json")["lines"]])

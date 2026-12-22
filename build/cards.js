@@ -98,11 +98,24 @@ const ART = {
     .wg-dr{color:#8fb6ee}.wg-cr{color:#d98d76}.wg-rule{display:none}` },
   'afm321-baby-us-investing': { cls: 'rg-svg', at: 'width:1200px;left:650px;top:-40px', css: `
     .rg-e{stroke:#f3f3f0;stroke-width:1.9}.rg-f{stroke:#8f929a;stroke-width:.6;stroke-opacity:.8}.rg-open{stroke:#8fb6ee;stroke-width:3}
-    .rg-lead,.rg-dot,.rg-ref,.rg-halo,.rg-hl{display:none}` }
+    .rg-lead,.rg-dot,.rg-ref,.rg-halo,.rg-hl{display:none}` },
+  /* the wood is painted by a script on the home page, so it is photographed
+     there: the stand over the cut-off, between the two readings over it. what:
+     the scale, where the second reading stands and where the line runs */
+  'flagged-in-hindsight': { home: { scale: 1.5, x: 720, y: 331 }, css: `
+    .art{-webkit-mask-image:linear-gradient(90deg,transparent 520px,#000 760px)}
+    .art img{position:absolute}.art i{position:absolute;left:0;right:0;height:1.5px;background:rgba(238,244,255,.8)}` }
 };
+/* what the wood is drawn from, and the code that draws it */
+function woodKey() {
+  const data = String(readOr(HOME) || '').match(/<script type="application\/json" id="wd-data">([\s\S]*?)<\/script>/);
+  const code = String(readOr(path.join(ROOT, 'site.js')) || '').match(/\/\* ---- the forest behind the audit readings\.[\s\S]*?\n\}\)\(\);\n/);
+  return data && code ? { data: sha256(data[1]), code: sha256(code[0]) } : null;
+}
 function art(p) {
   const a = ART[p.slug];
   if (!a) return null;
+  if (a.home) { const w = woodKey(); return w && { home: a.home, sha: w.data, code: w.code, css: a.css }; }
   const m = String(readOr(path.join(ROOT, p.url)) || '').match(new RegExp('<svg class="' + a.cls + '"[\\s\\S]*?</svg>'));
   return m ? { svg: m[0], sha: sha256(m[0]), at: a.at, css: a.css } : null;
 }
@@ -113,7 +126,7 @@ function key(p) {
   const of = p.says
     ? ['site', p.says, site.headline, GLOBE, globeKey(), SITE_FACES.map(k => FACE_SHA[k]), BASE, String(siteCardHTML)]
     : [p.t, p.s, p.k, p.c, p.d, p.surface, site.short, HOST, MARK_SHA,
-       PIECE_FACES.map(k => FACE_SHA[k]), BASE, String(cardHTML)].concat(ART[p.slug] ? [(art(p) || {}).sha || '', ART[p.slug], String(artCardHTML)] : []);
+       PIECE_FACES.map(k => FACE_SHA[k]), BASE, String(cardHTML)].concat(ART[p.slug] ? [(art(p) || {}).sha || '', (art(p) || {}).code || '', ART[p.slug], String(artCardHTML)] : []);
   return crypto.createHash('sha1').update(JSON.stringify(of)).digest('hex').slice(0, 12);
 }
 
@@ -177,7 +190,7 @@ function artCardHTML(p, a) {
 <style>
   ${faceCSS(PIECE_FACES)}${BASE}
   .art{position:absolute;left:0;top:0;width:1200px;height:527px;overflow:hidden}
-  .art svg{position:absolute;display:block;fill:none;overflow:visible;${a.at}}${a.css}
+  .art svg{position:absolute;display:block;fill:none;overflow:visible;${a.at || ''}}${a.css}
   .title{position:absolute;left:64px;bottom:132px}
   h1{margin-left:-3px;font-size:${String(p.t).length > 28 ? 84 : 104}px;max-width:640px}
   .sub{font-size:30px;line-height:1.35;color:#b9bbc1;max-width:600px;margin-top:22px;text-wrap:balance}
@@ -222,11 +235,11 @@ function siteCardHTML(globe) {
 </body></html>`;
 }
 
-/* The home page's own globe, as site.js paints it. Every request is answered
-   from this tree or refused, so nothing here reaches the network. */
+/* The home page's own globe and wood, as site.js paints them. Every request is
+   answered from this tree or refused, so nothing here reaches the network. */
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
                 '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/json' };
-async function takeGlobe(browser) {
+async function atHome(browser, take) {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2,
     reducedMotion: 'reduce', colorScheme: 'dark', serviceWorkers: 'block' });
   try {
@@ -239,7 +252,16 @@ async function takeGlobe(browser) {
       return route.fulfill({ body, contentType: TYPES[path.extname(file)] || 'application/octet-stream' });
     });
     const page = await ctx.newPage();
+    await page.addInitScript(() => { try { localStorage.setItem('theme', 'dark'); } catch (e) {} });
     await page.goto(origin + '/index.html', { waitUntil: 'load' });
+    const got = await take(page);
+    if (refused.length) throw new Error('the home page asked for ' + refused[0]);
+    return got;
+  } finally { await ctx.close(); }
+}
+
+function takeGlobe(browser) {
+  return atHome(browser, async page => {
     await page.waitForFunction(() => {
       const g = document.getElementById('atlasmini');
       return g && g.__repaint && g.hasAttribute('data-contours-ms');
@@ -256,9 +278,21 @@ async function takeGlobe(browser) {
       return c.width === box * 2 && c.height === box * 2 ? c.toDataURL('image/png') : '';
     }, GLOBE);
     if (!png) throw new Error('the globe did not take the box the card asks for');
-    if (refused.length) throw new Error('the home page asked for ' + refused[0]);
     return png;
-  } finally { await ctx.close(); }
+  });
+}
+
+function takeWood(browser, at) {
+  return atHome(browser, async page => {
+    await page.waitForSelector('#audit.wooded', { state: 'attached', timeout: 20000 });
+    return page.evaluate(({ scale, x, y }) => {
+      const cv = document.querySelector('#audit .wood canvas'), o = cv.getBoundingClientRect();
+      const tree = document.querySelectorAll('#audit .wd-t')[1].getBoundingClientRect().left - o.left;
+      const line = document.querySelector('#audit .wd-cut:not(.loose)').getBoundingClientRect().bottom - o.top;
+      return '<img alt="" src="' + cv.toDataURL('image/png') + '" style="width:' + o.width * scale + 'px;left:' + (x - tree * scale) +
+        'px;top:' + (y - line * scale) + 'px"><i style="top:' + (y - 1) + 'px"></i>';
+    }, at);
+  });
 }
 
 function plan() {
@@ -339,8 +373,9 @@ function record(cards, order) {
       asked = [];
       const drawing = art(p);
       if (ART[p.slug] && !drawing) throw new Error('its page no longer carries the drawing the card shows');
+      if (drawing && drawing.home) drawing.svg = await takeWood(browser, drawing.home);
       await page.setContent(p.says ? siteCardHTML(await takeGlobe(browser)) : drawing ? artCardHTML(p, drawing) : cardHTML(p), { waitUntil: 'load' });
-      await page.evaluate(() => document.fonts.ready);
+      await page.evaluate(() => Promise.all([document.fonts.ready].concat([...document.images].map(i => i.decode()))));
       const face = await page.evaluate(() => Array.from(document.fonts).map(f => f.status));
       if (face.length !== (p.says ? 3 : 2) || face.some(x => x !== 'loaded')) {
         throw new Error('an embedded face did not load (' + (face.join(', ') || 'no face') + ')');

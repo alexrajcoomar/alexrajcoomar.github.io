@@ -3596,39 +3596,46 @@
 })();
 
 /* ---- the forest behind the audit readings. The page already holds four
-   readings at four heights and two cut-off lines; this draws a tree under
-   each reading, its crown at the score, and a wood around them that measures
-   nothing. Seeded, so it is the same wood every time, and drawn once: again
-   only when the window or the theme changes. Without it the readings stand
-   on plain stems. ---- */
+   readings at four heights and two cut-off lines; this draws a tree under each
+   reading, its crown at the score, and behind them the same filing's 255 other
+   versions: each of its eight ratios as filed or set to neutral, one tree to a
+   version. Where a tree stands and how tall it is come from the version alone;
+   the seed only dresses the boughs. The standard cut-off is at eye level, so
+   near or far a crown breaks that line exactly when its score is over it. The
+   ratios and weights are the page's own (#wd-data). Drawn when something
+   changes and at no other time. Without it the readings stand on stems. ---- */
 (function () {
-  var sec = document.getElementById("audit"), box = sec && sec.querySelector(".wd-box");
-  if (!box || !window.CanvasRenderingContext2D) return;
-  var plate = document.createElement("div"), cv = document.createElement("canvas");
-  plate.className = "wood"; plate.setAttribute("aria-hidden", "true"); plate.appendChild(cv);
-  sec.insertBefore(plate, sec.firstChild);
+  var sec = document.getElementById("audit"), box = sec && sec.querySelector(".wd-box"), src = document.getElementById("wd-data");
+  if (!box || !src || !window.CanvasRenderingContext2D) return;
+  var D = JSON.parse(src.textContent), CUT = D.cuts[1], LOOSE = D.cuts[0];
+  function el(tag, cls, parent) { var e = document.createElement(tag); if (cls) e.className = cls; if (parent) parent.appendChild(e); return e; }
+  var plate = el("div", "wood"), cv = el("canvas", "", plate), hi = el("canvas", "", plate);
+  plate.setAttribute("aria-hidden", "true"); sec.insertBefore(plate, sec.firstChild);
   var seed;
   function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
   function rgb(h) { h = h.trim().replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&"); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
   function mix(a, b, t) { return a.map(function (v, i) { return v + (b[i] - v) * t; }); }
-  function css(c, a) { return "rgba(" + c.map(Math.round).join(",") + "," + a + ")"; }
+  function css(c, a) { return "rgba(" + c.map(Math.round).join(",") + "," + (a === undefined ? 1 : a) + ")"; }
+
   /* a conifer: boughs at uneven heights, each a drooping curve feathered with
      needles, over a dark body that hides the trees behind it. The side toward
-     the light is the brighter one. */
-  function tree(g, x, top, foot, half, body, ink, a, lw, step) {
+     the light is the brighter one. opt is for the trees of the wood, whose
+     crowns open faster and whose leader stops at the score: tip is its alpha */
+  function tree(g, x, top, foot, half, body, ink, a, lw, step, opt) {
     var h = foot - top, y = step * 0.8, B = [], i, s, lean = (rnd() - 0.5) * 0.02;
     while (y < h) {
-      var t = y / h, reach = half * Math.pow(t, 0.72) * (1 - 0.16 * t);
+      var t = y / h, reach = opt ? half * Math.min(1, Math.pow(y / (half * (opt.fat || 4.6)), 0.78)) : half * Math.pow(t, 0.72) * (1 - 0.16 * t);
       for (s = -1; s < 2; s += 2) {
         if (rnd() < 0.07) continue;
         var len = reach * (0.52 + 0.62 * rnd()), drop = len * (0.3 + 0.32 * rnd());
         B.push({ s: s, y: top + y + (rnd() - 0.5) * step, len: Math.max(1.2, len), drop: drop });
       }
-      y += step * (0.62 + 0.8 * rnd()) * (0.75 + 0.7 * t);
+      y += step * (0.62 + 0.8 * rnd()) * (opt ? 0.9 + 0.25 * t : 0.75 + 0.7 * t);
     }
     /* the body: every bough as a leaf shape, so the outline is ragged */
+    var tw = opt && opt.over ? 0.5 : 0.6;
     g.fillStyle = body; g.beginPath();
-    g.moveTo(x - 0.6, top); g.lineTo(x + 0.6, top); g.lineTo(x + half * 0.1 + 1, foot); g.lineTo(x - half * 0.1 - 1, foot); g.closePath();
+    g.moveTo(x - tw, top); g.lineTo(x + tw, top); g.lineTo(x + half * 0.1 + 1, foot); g.lineTo(x - half * 0.1 - 1, foot); g.closePath();
     for (i = 0; i < B.length; i++) {
       var b = B[i], ex = x + b.s * b.len + lean * (b.y - top), ey = b.y + b.drop, th = Math.max(1.4, b.len * 0.34);
       g.moveTo(x, b.y - 1); g.quadraticCurveTo(x + b.s * b.len * 0.5, b.y + b.drop * 0.2, ex, ey);
@@ -3640,7 +3647,7 @@
       var al = a * (s > 0 ? 1 : 0.5), fade = g.createLinearGradient(0, top, 0, foot);
       fade.addColorStop(0, css(ink, al)); fade.addColorStop(0.5, css(ink, al * 0.62)); fade.addColorStop(0.92, css(ink, 0));
       g.strokeStyle = fade; g.lineWidth = lw; g.beginPath();
-      if (s > 0) { g.moveTo(x, top - step * 0.9); g.lineTo(x, top + h * 0.3); }
+      if (s > 0 && !opt) { g.moveTo(x, top - step * 0.9); g.lineTo(x, top + h * 0.3); }
       for (i = 0; i < B.length; i++) {
         var q = B[i]; if (q.s !== s) continue;
         var x2 = x + s * q.len + lean * (q.y - top), y2 = q.y + q.drop, xm = x + s * q.len * 0.5, ym = q.y + q.drop * 0.2;
@@ -3654,64 +3661,337 @@
       }
       g.stroke();
     }
+    if (opt) {                                    /* the leader: its point is the score */
+      var lead = Math.max(5, Math.min(13, h * 0.05));
+      g.strokeStyle = css(ink, opt.tip); g.lineWidth = Math.max(0.8, lw); g.beginPath(); g.moveTo(x, top); g.lineTo(x, top + lead);
+      for (var j = 1; j <= 3; j++) { var yy = top + j * lead * 0.34, ww = 0.7 + j * 0.7; g.moveTo(x - ww, yy + ww * 0.7); g.lineTo(x, yy); g.lineTo(x + ww, yy + ww * 0.7); }
+      g.stroke();
+    }
   }
-  function draw() {
-    var r = plate.getBoundingClientRect(), W = r.width, H = r.height, dpr = Math.min(2, devicePixelRatio || 1);
-    if (!W || !H) return;
-    seed = 20270104; var small = W < 700;
-    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    var g = cv.getContext("2d"), st = getComputedStyle(sec), v = function (k) { return rgb(st.getPropertyValue(k)); };
-    var sky = v("--wood-sky"), far = v("--wood-far"), near = v("--wood-near"), ink = v("--wood-line"), ground = v("--wood-foot"), paper = v("--paper");
-    g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var b = box.getBoundingClientRect(), bx = b.left - r.left, by = b.top - r.top, floor = by + b.height;
-    var s = g.createLinearGradient(0, 0, 0, floor);
-    s.addColorStop(0, css(paper, 1)); s.addColorStop(0.28, css(sky, 1)); s.addColorStop(1, css(far, 1));
+
+  /* ---- the 256 versions. R: [ratio, weight, as filed, neutral, name]; bit i of
+     a version set means ratio i is neutral ---- */
+  var R = D.ratios, BIT = {}, NAME = {};
+  R.forEach(function (q, i) { BIT[q[0]] = 1 << i; NAME[q[0]] = q[4]; });
+  function score(h) { return R.reduce(function (m, q, i) { return m + q[1] * (h >> i & 1 ? q[3] : q[2]); }, D["const"]); }
+  function pop(h) { var n = 0; while (h) { n += h & 1; h >>= 1; } return n; }
+  /* across, eight parts by the three ratios that decide the cut-off: [accruals,
+     sales growth, receivables], 1 = neutral. The last is the one that crosses.
+     Inside a part the other five set the place, a neutral one to the left */
+  var INNER = ["AQI", "SGAI", "GMI", "DEPI", "LVGI"];
+  var PARTS = [[0, 1, 1], [1, 1, 1], [0, 1, 0], [1, 1, 0], [0, 0, 1], [1, 0, 1], [0, 0, 0], [1, 0, 0]];
+  var TREES = [];
+  PARTS.forEach(function (on, p) {
+    var sum = 0, part = [];
+    for (var i = 0; i < 32; i++) {
+      var h = (on[0] ? BIT.TATA : 0) | (on[1] ? BIT.SGI : 0) | (on[2] ? BIT.DSRI : 0);
+      INNER.forEach(function (k, n) { if (!(i >> (4 - n) & 1)) h |= BIT[k]; });
+      part.push({ p: p, i: i, h: h, k: pop(h), s: score(h) }); sum += part[i].s;
+    }
+    part.forEach(function (t) { t.off = t.s - sum / 32; TREES.push(t); });
+  });
+  /* back: farther the more ratios are neutral. Pixels for one point of score at
+     each distance, in a figure 596 high; the four great trees are at 597.5 */
+  var PX = [480, 384, 330, 306, 282, 258, 236, 216, 198];
+  var HALF = [34, 32, 26, 22, 19, 16.5, 14, 12.5, 11], STEP = [9, 8.6, 7.8, 7, 6.4, 5.8, 5.4, 5, 4.8];
+  /* gaps inside a part follow its own halves and quarters, so it is not a fence */
+  function seat(i) { return i + 2.5 * (i >> 4) + 1.5 * (i >> 3) + 0.7 * (i >> 2); }
+  function lay(G) {
+    /* the part that crosses stands between the second and fourth readings. Six
+       go to the left of it and one to the right, or five and two where the
+       right has the room */
+    var six = (G.L - G.x0) / 6, n = G.x1 - G.R > 2.2 * six ? 5 : 6, left = (G.L - G.x0) / n, right = (G.x1 - G.R) / (7 - n);
+    TREES.forEach(function (t) {
+      var mid = t.p === 7, over = !mid && t.p >= n;
+      var from = mid ? G.L : over ? G.R + (t.p - n) * right : G.x0 + t.p * left, w = mid ? G.R - G.L : over ? right : left;
+      var px = PX[t.k] * G.u;
+      t.x = from + w / 2 + (seat(t.i) / seat(31) - 0.5) * w * 0.94 + t.off * Math.min(w, left) * (G.small ? 0.5 : 0.8);
+      t.top = G.yCut + (CUT - t.s) * px;
+      t.base = G.yCut + (CUT + 3) * px;                    /* where -3 stands at this distance */
+      t.foot = t.base + 14 * G.u;
+      t.half = HALF[t.k] * G.u * (G.small ? 0.72 : 1) * (0.55 + 0.95 * (t.h * 0.618034 % 1));
+      t.step = STEP[t.k] * Math.max(0.62, G.u);
+    });
+  }
+
+  /* ---- soft noise for the low mist. Texture only. ---- */
+  var MIST = null, misted = {};
+  function mistOf(color) {
+    var key = color.map(Math.round).join(",");
+    if (misted[key]) return misted[key];
+    if (!MIST) {
+      var w = 512, ht = 64, cell = 64, row = 16, cols = w / cell, N = [];
+      MIST = el("canvas"); MIST.width = w; MIST.height = ht;
+      var mx = MIST.getContext("2d"), im = mx.createImageData(w, ht); seed = 97;
+      for (var i = 0; i < cols * (ht / row + 2); i++) N.push(rnd());
+      for (var y = 0; y < ht; y++) for (var x = 0; x < w; x++) {
+        var fx = x / cell, fy = y / row, ix = fx | 0, iy = fy | 0, u = fx - ix, v = fy - iy; u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v);
+        var p = N[iy * cols + ix], q = N[iy * cols + (ix + 1) % cols], r = N[(iy + 1) * cols + ix], t = N[(iy + 1) * cols + (ix + 1) % cols];
+        var o = (y * w + x) * 4; im.data[o] = im.data[o + 1] = im.data[o + 2] = 255;
+        im.data[o + 3] = Math.max(0, Math.min(255, ((p + (q - p) * u + (r - p) * v + (p - q - r + t) * u * v) * 1.7 - 0.35) * Math.sin(Math.PI * y / ht) * 255));
+      }
+      mx.putImageData(im, 0, 0);
+    }
+    var c = el("canvas"); c.width = MIST.width; c.height = MIST.height;
+    var g = c.getContext("2d"); g.drawImage(MIST, 0, 0); g.globalCompositeOperation = "source-in"; g.fillStyle = css(color); g.fillRect(0, 0, c.width, c.height);
+    return (misted[key] = c);
+  }
+
+  function palette() {
+    var st = getComputedStyle(sec), v = function (k) { return rgb(st.getPropertyValue(k)); };
+    var c = { sky: v("--wood-sky"), far: v("--wood-far"), near: v("--wood-near"), ink: v("--wood-line"), ground: v("--wood-foot"), paper: v("--paper"), accent: v("--accent"), white: [238, 244, 255], navy: [20, 36, 70] };
+    c.night = c.paper[0] < 128; c.mist = c.night ? mix(c.far, c.ink, 0.12) : mix(c.paper, c.far, 0.3);
+    return c;
+  }
+
+  /* ---- the ratios the reader has set to neutral ---- */
+  var held = {};
+  function heldMask() { var m = 0; for (var k in held) if (held[k]) m |= BIT[k]; return m; }
+  function kept(t, m) { return (t.h & m) === m; }
+  function dress(t) { seed = 20270104 + t.h * 7919; }
+
+  /* one version: dark under the cut-off, lit above it; in one pale tone if the
+     reader's choice leaves it out. The version as filed is a great tree */
+  function oneTree(g, t, G, C, mask) {
+    var d = (t.k - 1) / 7, n = 1 - d, on = kept(t, mask);
+    if (!on) {
+      dress(t); tree(g, t.x, t.top, t.foot, t.half, css(mix(C.far, C.mist, 0.6), C.night ? 0.2 : 0.34), C.ink, C.night ? 0.025 : 0.05, 0.6, t.step, { tip: C.night ? 0.08 : 0.18 });
+      return;
+    }
+    var dark = C.night ? mix(mix(C.far, C.ink, 0.14), C.near, 0.12 + 0.88 * Math.pow(n, 0.75)) : mix(mix(C.paper, C.far, 0.6), C.near, Math.pow(n, 1.2));
+    var needle = C.night ? C.ink : mix(C.paper, C.ink, 0.8), na = C.night ? 0.12 + 0.2 * n : 0.08 + 0.14 * n;
+    var body = g.createLinearGradient(0, t.top, 0, t.foot);
+    body.addColorStop(0, css(dark)); body.addColorStop(0.66, css(dark)); body.addColorStop(1, css(dark, 0));
+    if (t.s <= CUT) { dress(t); tree(g, t.x, t.top, t.foot, t.half, body, needle, na, 0.65, t.step, { tip: C.night ? 0.42 - 0.24 * d : 0.7 - 0.34 * d }); return; }
+    var crown = C.night ? mix(C.ink, C.far, 0.1 * d) : mix(C.navy, C.paper, 0.02 + 0.14 * d), step = Math.min(t.step, 6 * Math.max(0.62, G.u));
+    var frost = g.createLinearGradient(0, t.top, 0, G.yCut);
+    frost.addColorStop(0, css(C.night ? mix(crown, C.white, 0.55) : crown)); frost.addColorStop(1, css(C.night ? mix(crown, C.far, 0.3) : mix(crown, C.paper, 0.18)));
+    g.save(); g.beginPath(); g.rect(t.x - 80, G.yCut, 160, 2000); g.clip();
+    dress(t); tree(g, t.x, t.top, t.foot, t.half, body, needle, na, 0.65, step, { tip: 0, fat: 2.6 });
+    g.restore();
+    g.save(); g.beginPath(); g.rect(t.x - 80, t.top - 20, 160, G.yCut - t.top + 20); g.clip();
+    dress(t); tree(g, t.x, t.top, t.foot, t.half, frost, C.night ? C.white : mix(C.navy, [0, 0, 0], 0.5), C.night ? 0.95 - 0.25 * d : 0.9 - 0.2 * d, 0.9, step, { tip: 1, fat: 2.6, over: true });
+    g.restore();
+  }
+
+  /* the cut-off carried to the edge of the page, then the ranks from far to
+     near with mist between them */
+  function wood(g, G, C, mask) {
+    lay(G);
+    if (G.line) {
+      var hz = g.createLinearGradient(G.line[0], 0, G.line[1], 0), hc = C.night ? C.white : C.navy;
+      hz.addColorStop(0, css(hc, 0.72)); hz.addColorStop(1, css(hc, 0.32));
+      g.fillStyle = hz; g.fillRect(G.line[0], G.yCut - 0.5, G.line[1] - G.line[0], 1);
+    }
+    for (var rank = 8; rank >= 1; rank--) {
+      var d = (rank - 1) / 7;
+      TREES.forEach(function (t) { if (t.k === rank) oneTree(g, t, G, C, mask); });
+      var base = G.yCut + (CUT + 3) * PX[rank] * G.u, mt = Math.max(G.yCut + 46 * G.u, base - 84 * G.u), mb = Math.min(G.floor + 40, base + 30 * G.u);
+      if (mb <= mt + 10) continue;
+      var mg = g.createLinearGradient(0, mt, 0, mb);
+      mg.addColorStop(0, css(C.mist, 0)); mg.addColorStop(1, css(C.mist, (C.night ? 0.19 : 0.34) * (0.4 + 0.6 * d)));
+      g.fillStyle = mg; g.fillRect(0, mt, G.W, mb - mt);
+      g.globalAlpha = C.night ? 0.1 + 0.18 * d : 0.3 + 0.2 * d;
+      g.drawImage(mistOf(C.mist), -(rank * 173 % 512), Math.max(G.yCut + 40 * G.u, base - 60 * G.u), G.W + 512, 68 * G.u);
+      g.globalAlpha = 1;
+    }
+    var low = g.createLinearGradient(0, G.floor - 92 * G.u, 0, G.floor + 60 * G.u), lc = C.night ? mix(C.far, C.ground, 0.45) : C.paper;
+    low.addColorStop(0, css(lc, 0)); low.addColorStop(0.62, css(lc, C.night ? 0.42 : 0.5)); low.addColorStop(1, css(lc, 0));
+    g.fillStyle = low; g.fillRect(0, G.floor - 92 * G.u, G.W, 152 * G.u);
+  }
+
+  /* where the room for the wood is, settled by the layout alone */
+  var geo = null, pal = null;
+  function measure(r, W) {
+    var b = box.getBoundingClientRect(), by = b.top - r.top, small = W < 700;
+    var G = { W: W, small: small, u: b.height / 596, floor: by + b.height, x0: small ? 6 : 42, x1: small ? W - 6 : W - 34,
+      yCut: box.querySelector(".wd-cut:not(.loose)").getBoundingClientRect().bottom - r.top - 0.5,
+      line: small ? null : [b.left - r.left + b.width, W] };
+    var t = box.querySelectorAll(".wd-t"), gap = function (e, side) {
+      var q = e.getBoundingClientRect(), half = Math.min(b.width / 7.2, 26 + (G.floor - (q.top - r.top)) * 0.17);
+      return q.left - r.left + side * half * 0.75;
+    };
+    G.L = gap(t[1], 1); G.R = Math.max(G.L + 60, gap(t[t.length - 1], -1));
+    return G;
+  }
+
+  function paint(g, W, H) {
+    var r = plate.getBoundingClientRect(), mask = heldMask(), C = palette(), G = geo = measure(r, W);
+    pal = C; g.clearRect(0, 0, W, H);
+    var fl = G.floor, small = G.small;
+    var s = g.createLinearGradient(0, 0, 0, fl);
+    s.addColorStop(0, css(C.paper, 1)); s.addColorStop(0.28, css(C.sky, 1)); s.addColorStop(1, css(C.far, 1));
     g.fillStyle = s; g.fillRect(0, 0, W, H);
     /* light from where the globe stands */
     var hm = sec.closest(".home").getBoundingClientRect(), mx = small ? W * 0.78 : hm.right - r.left - (hm.width - sec.offsetWidth) * 0.36, moon = g.createRadialGradient(mx, 120, 40, mx, 120, W * 0.6);
-    var night = paper[0] < 128;
-    moon.addColorStop(0, css(night ? mix(far, ink, 0.28) : paper, night ? 0.75 : 0.95)); moon.addColorStop(0.4, css(night ? far : paper, 0.5)); moon.addColorStop(1, css(night ? far : paper, 0));
-    g.fillStyle = moon; if (!small || night) g.fillRect(0, 0, W, H);
+    moon.addColorStop(0, css(C.night ? mix(C.far, C.ink, 0.28) : C.paper, C.night ? 0.75 : 0.95)); moon.addColorStop(0.4, css(C.night ? C.far : C.paper, 0.5)); moon.addColorStop(1, css(C.night ? C.far : C.paper, 0));
+    g.fillStyle = moon; if (!small || C.night) g.fillRect(0, 0, W, H);
     /* the scene opens out of the page above it */
-    var up = g.createLinearGradient(0, 0, 0, 170); up.addColorStop(0, css(paper, 1)); up.addColorStop(1, css(paper, 0));
+    var up = g.createLinearGradient(0, 0, 0, 170); up.addColorStop(0, css(C.paper, 1)); up.addColorStop(1, css(C.paper, 0));
     g.fillStyle = up; g.fillRect(0, 0, W, 170);
-    var low = by + b.height * 0.94, N = 5;
-    for (var l = 0; l < N; l++) {
-      var k = l / (N - 1), c = mix(far, near, Math.pow(k, 0.75)), hgt = (small ? 54 : 78) + (small ? 100 : 215) * Math.pow(k, 1.2), gap = hgt * 0.2;
-      var base = function (x) {
-        var u = x / W;
-        return low + 26 + 96 * k - (1 - k) * (26 + 150 * u * u) - 24 * Math.sin(u * 5.2 + l * 1.9) * (1 - 0.4 * k);
-      };
-      for (var x = -gap; x < W + gap * 2; x += gap * (0.35 + 1.15 * rnd())) {
-        var f = base(x), tall = hgt * (0.5 + 0.62 * rnd() * rnd() + 0.2 * rnd());
-        tree(g, x, f - tall, f + 30, tall * (0.17 + 0.06 * rnd()), css(mix(c, far, 0.1 * rnd()), 1), ink, 0.07 + 0.2 * k * k, 0.6, Math.max(3.4, tall / 22));
-      }
-      /* mist settles between one rank and the next */
-      var m = g.createLinearGradient(0, low - 130 + 100 * k, 0, low + 90 + 70 * k), mist = mix(far, ink, 0.1);
-      m.addColorStop(0, css(mist, 0)); m.addColorStop(1, css(mist, 0.7 * (1 - k)));
-      g.fillStyle = m; g.fillRect(0, 0, W, H);
-    }
-    [].forEach.call(box.querySelectorAll(".wd-t"), function (e) {
-      var q = e.getBoundingClientRect(), on = e.classList.contains("on");
-      var top = q.top - r.top, h2 = floor - top;
-      tree(g, q.left - r.left, top, floor + 70, Math.min(b.width / 7.2, 26 + h2 * 0.17), css(near, 1), on ? v("--accent") : ink, 1, small ? 0.7 : 0.8, small ? 5 : 7);
+
+    wood(g, G, C, mask);
+
+    /* a little clear air behind the two scores that stand below the line */
+    [].forEach.call(box.querySelectorAll(".wd-t b"), function (e) {
+      var q = e.getBoundingClientRect(), cx = q.left - r.left + q.width / 2, cy = q.top - r.top + q.height / 2, rx = q.width * 0.95;
+      if (cy < G.yCut) return;
+      g.save(); g.translate(cx, cy); g.scale(1, q.height * 0.95 / rx);
+      var cl = g.createRadialGradient(0, 0, 0, 0, 0, rx);
+      cl.addColorStop(0, css(C.far, 0.92)); cl.addColorStop(0.55, css(C.far, 0.7)); cl.addColorStop(1, css(C.far, 0));
+      g.fillStyle = cl; g.fillRect(-rx, -rx, rx * 2, rx * 2); g.restore();
+    });
+    /* the four readings. The first is the filing as filed, and steps back with
+       the others when the reader's choice leaves it out */
+    [].forEach.call(box.querySelectorAll(".wd-t"), function (e, i) {
+      var q = e.getBoundingClientRect(), on = e.classList.contains("on"), out = i === 0 && mask;
+      var top = q.top - r.top, h2 = fl - top;
+      seed = 4021 + i * 977;
+      tree(g, q.left - r.left, top, fl + 70, Math.min(box.clientWidth / 7.2, 26 + h2 * 0.17), css(out ? mix(C.near, C.far, 0.55) : C.near, out ? 0.5 : 1), on ? C.accent : C.ink, out ? 0.35 : 1, small ? 0.7 : 0.8, small ? 5 : 7);
     });
     /* the ground closes the scene and carries the words under it */
-    var gr = g.createLinearGradient(0, floor - 30, 0, floor + 90);
-    gr.addColorStop(0, css(ground, 0)); gr.addColorStop(0.7, css(ground, 1)); gr.addColorStop(1, css(ground, 1));
-    g.fillStyle = gr; g.fillRect(0, floor - 30, W, H - floor + 30);
+    var gr = g.createLinearGradient(0, fl - 24, 0, fl + 76);
+    gr.addColorStop(0, css(C.ground, 0)); gr.addColorStop(0.45, css(C.ground, 0.5)); gr.addColorStop(1, css(C.ground, 1));
+    g.fillStyle = gr; g.fillRect(0, fl - 24, W, H - fl + 24);
     sec.classList.add("wooded");
+    count_over(mask);
   }
+
+  /* a small leader over what has crossed, in the hand of the globe's labels */
+  var tag = el("p", "wd-stand", plate);
+  function count_over(mask) {
+    var lit = TREES.filter(function (t) { return t.k && kept(t, mask) && t.s > CUT; });
+    tag.hidden = !lit.length || geo.small;
+    if (tag.hidden) return;
+    var x = lit.map(function (t) { return t.x; });
+    tag.style.left = (Math.min.apply(null, x) + Math.max.apply(null, x)) / 2 + "px";
+    tag.style.top = Math.min.apply(null, lit.map(function (t) { return t.top; })) - 40 + "px";
+    tag.textContent = lit.length + " cross";
+  }
+
+  /* draw when something changed; a change the reader makes fades over 200 ms */
+  var dpr = 1, anim = 0;
+  function draw(fade) {
+    var r = plate.getBoundingClientRect(), W = r.width, H = r.height; if (!W || !H) return;
+    if (isNaN(palette().paper[0])) return;          /* no style sheet, no colours: the readings keep their stems */
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    var next = el("canvas"); next.width = Math.round(W * dpr); next.height = Math.round(H * dpr);
+    var ng = next.getContext("2d"); ng.setTransform(dpr, 0, 0, dpr, 0, 0);
+    paint(ng, W, H);
+    cancelAnimationFrame(anim);
+    var g = cv.getContext("2d");
+    if (fade !== true || cv.width !== next.width || cv.height !== next.height || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      cv.width = next.width; cv.height = next.height; g.drawImage(next, 0, 0);
+    } else {
+      var old = el("canvas"); old.width = cv.width; old.height = cv.height; old.getContext("2d").drawImage(cv, 0, 0);
+      var start = 0, frame = function (now) {
+        start = start || now; var k = Math.min(1, (now - start) / 200);
+        g.clearRect(0, 0, cv.width, cv.height); g.drawImage(old, 0, 0); g.globalAlpha = k; g.drawImage(next, 0, 0); g.globalAlpha = 1;
+        if (k < 1) anim = requestAnimationFrame(frame);
+      };
+      anim = requestAnimationFrame(frame);
+    }
+    show(picked);
+  }
+
+  /* ---- one tree can be asked what it is: pointer, tap or arrow keys ---- */
+  var SAYS = ["TATA", "SGI", "DSRI", "LVGI", "DEPI", "AQI", "SGAI", "GMI"];
+  function words(list) { return list.length < 2 ? list.join("") : list.slice(0, -1).join(", ") + " and " + list[list.length - 1]; }
+  function cap1(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function neutral(k) { return k === "TATA" ? "no accruals" : NAME[k] + " at 1"; }
+  function holds(h) {
+    var on = SAYS.filter(function (k) { return h & BIT[k]; });
+    return !on.length ? "The filing as filed" : on.length === 8 ? "Every index at 1 and no accruals" : cap1(words(on.map(neutral)));
+  }
+  function num(s) { return s.toFixed(2).replace("-", "\u2212"); }
+  function where(s) { return s > CUT ? "over both cut-offs" : s > LOOSE ? "over " + num(LOOSE) + ", under " + num(CUT) : "under both cut-offs"; }
+  var picked = null, tip = el("p", "wd-tip", sec), said = el("p", "vh", sec);
+  tip.hidden = true; tip.setAttribute("aria-hidden", "true"); said.setAttribute("aria-live", "polite");
+  function show(t) {
+    picked = t;
+    var r = plate.getBoundingClientRect(), W = Math.round(r.width * dpr), H = Math.round(r.height * dpr);
+    if (hi.width !== W || hi.height !== H) { hi.width = W; hi.height = H; }
+    var g = hi.getContext("2d"); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (!t) { tip.hidden = true; return; }
+    dress(t);
+    tree(g, t.x, t.top, Math.max(t.top + 12, Math.min(t.foot, geo.floor - 6)), t.half * 0.95, css(pal.night ? [6, 12, 26] : [222, 232, 248], 0.94), pal.accent, 1, 1.1, Math.max(t.step, 4.4), { tip: 1, fat: 3 });
+    tip.textContent = "";
+    el("b", "", tip).textContent = num(t.s);
+    tip.appendChild(document.createTextNode(holds(t.h)));
+    el("span", "", tip).textContent = kept(t, heldMask()) ? where(t.s) : "set aside: it keeps a ratio you set to neutral";
+    tip.hidden = false;
+    var sr = sec.getBoundingClientRect(), px = t.x + r.left - sr.left, py = Math.min(t.top, geo.floor - 60) + r.top - sr.top;
+    var w = tip.offsetWidth, left = px + 14; if (left + w > r.right - sr.left - 8) left = px - 14 - w;
+    tip.style.left = Math.max(r.left - sr.left + 8, left) + "px"; tip.style.top = Math.max(8, py - tip.offsetHeight - 6) + "px";
+  }
+  function hit(x, y) {
+    var best = null, near = 1e9;
+    TREES.forEach(function (t) {
+      if (!t.k) return;
+      var dx = Math.abs(x - t.x);
+      if (dx > Math.max(geo.small ? 10 : 7, t.half * 0.5) || y < t.top - 9 || y > geo.floor - 6 || y > t.base + 10) return;
+      var s = dx + Math.abs(y - t.top) * 0.06 + t.k * 0.4;
+      if (s < near) { near = s; best = t; }
+    });
+    return best;
+  }
+  var key = el("button", "wd-key"); key.type = "button"; key.textContent = "Trees: use left and right";
+  function point(e) {
+    if (e.target.closest("a,button,p,h2,li,figcaption,summary,.wd-ctl")) { if (picked && e.pointerType === "mouse" && document.activeElement !== key) show(null); return; }
+    var r = plate.getBoundingClientRect(), t = hit(e.clientX - r.left, e.clientY - r.top);
+    if (t !== picked) show(t);
+  }
+  sec.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") point(e); });
+  sec.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") point(e); });
+  sec.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse" && document.activeElement !== key) show(null); });
+  /* the keyboard's way in: one stop, shown when it has focus, then left and right */
+  function walk(t) { show(t); said.textContent = "Score " + num(t.s) + ", " + where(t.s) + ". " + holds(t.h) + "."; }
+  function inOrder() { return TREES.filter(function (t) { return t.k; }).sort(function (a, b) { return a.x - b.x; }); }
+  function open() { if (geo) walk(picked || inOrder().filter(function (t) { return t.s > CUT; })[0]); }
+  key.addEventListener("focus", open); key.addEventListener("click", open);
+  key.addEventListener("blur", function () { show(null); });
+  key.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { show(null); said.textContent = "Cleared."; return; }
+    var o = inOrder(), i = picked ? o.indexOf(picked) : -1, to = { ArrowRight: i + 1, ArrowLeft: i < 0 ? o.length - 1 : i - 1, Home: 0, End: o.length - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault(); walk(o[Math.max(0, Math.min(o.length - 1, to))]);
+  });
+
+  /* ---- the reader sets to neutral any of the three ratios that decide ---- */
+  var wrap = el("div", "wd-ctl", sec.querySelector(".scene")), group = el("div", "wd-hold", wrap), count = el("p", "wd-count"), B = [];
+  group.setAttribute("role", "group"); group.setAttribute("aria-labelledby", "wd-hold-l");
+  el("span", "", group).textContent = "Set to neutral"; group.firstChild.id = "wd-hold-l";
+  function tell() {
+    var m = heldMask(), on = SAYS.filter(function (k) { return held[k]; }), left = TREES.filter(function (t) { return kept(t, m); });
+    var over = left.filter(function (t) { return t.s > CUT; }).length;
+    count.textContent = !on.length ? D.all : cap1(words(on.map(neutral))) + ": " + over + " of the " + left.length + " versions left cross.";
+    B.forEach(function (b) { b.setAttribute("aria-pressed", String(!!held[b.value])); });
+  }
+  function only(b) { B.forEach(function (q) { q.tabIndex = q === b ? 0 : -1; }); }
+  ["TATA", "SGI", "DSRI"].forEach(function (k) {
+    var b = el("button", "", group); b.type = "button"; b.value = k; b.textContent = cap1(NAME[k]); B.push(b);
+    b.addEventListener("click", function () { held[k] = !held[k]; only(b); tell(); draw(true); });
+  });
+  only(B[0]);
+  group.addEventListener("keydown", function (e) {
+    var i = B.indexOf(document.activeElement), to = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : -1;
+    if (B[to]) { e.preventDefault(); only(B[to]); B[to].focus(); }
+    else if (e.key === "Escape") { held = {}; tell(); draw(true); }
+  });
+  wrap.appendChild(count); wrap.appendChild(key); count.setAttribute("aria-live", "polite");
+  tell();
+  box.setAttribute("aria-label", box.getAttribute("aria-label") + " " + D.label);
+
   var wait, last = "";
   function again() {
     clearTimeout(wait);
     wait = setTimeout(function () {
       var r = plate.getBoundingClientRect(), k = Math.round(r.width) + "x" + Math.round(r.height);
-      if (k !== last) { last = k; draw(); }
+      if (k !== last) { last = k; show(null); draw(); }
     }, 120);
   }
   if ("requestIdleCallback" in window) requestIdleCallback(again, { timeout: 1200 }); else setTimeout(again, 200);
   if ("ResizeObserver" in window) new ResizeObserver(again).observe(plate); else addEventListener("resize", again);
-  new MutationObserver(function () { last = ""; again(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-  sec.addEventListener("reading", draw);
+  new MutationObserver(function () { last = ""; misted = {}; again(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  sec.addEventListener("reading", function () { draw(); });
 })();

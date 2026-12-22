@@ -211,12 +211,15 @@ def page_ok(key, rec, declared_overflow=()):
                    and sh.get("framesAtTop", 1) == 0 and sh.get("canvasAtTop", 0) == 0 for sh in shapes)
     if key == "scenes":
         # each drawing photographed alone in both themes at both widths shows
-        # detail; the forest's four marked trees each stand
+        # detail; the forest's four marked trees each stand, and of all its
+        # trees the ones over the cut-off line are the ones whose score is
         names = ("globe", "forest", "zero", "map", "strokes", "claims")
         return all(isinstance(r.get(at), dict) and r[at].get("theme") == at.split(".")[1]
                    and all((r[at].get(d) or {}).get("present") and (r[at].get(d) or {}).get("edges", 0) >= SCENE_MIN_DETAIL for d in names)
                    and (r[at].get("forest") or {}).get("marked", 0) > 0
                    and r[at]["forest"].get("trees") == r[at]["forest"].get("marked")
+                   and r[at]["forest"].get("tips", 0) == r[at]["forest"].get("tipsWanted", -1) > 0
+                   and r[at]["forest"].get("over", 0) == r[at]["forest"].get("overWanted", -1) > 0
                    for at in SCENE_STATES)
     if key == "contrast":
         return all(isinstance(r.get(at), dict) and r[at].get("lines", 0) > 0 and r[at].get("below", 1) == 0 for at in SCENE_STATES)
@@ -347,7 +350,9 @@ def agg(key, recs, names, declared_overflow=()):
         trees = sum(((r.get(at) or {}).get("forest") or {}).get("trees", 0) for at in SCENE_STATES)
         marked = sum(((r.get(at) or {}).get("forest") or {}).get("marked", 0) for at in SCENE_STATES)
         return (f"{shown} of {len(names_) * len(SCENE_STATES)} drawings show detail, the globe, the forest, the zero, the map, the price steps and the claim lines, "
-                f"each photographed alone in both themes at 1440 and 390; {trees} of {marked} marked trees stand", bool(page_ok("scenes", {"scenes": r})))
+                f"each photographed alone in both themes at 1440 and 390; {trees} of {marked} marked trees stand; "
+                f"{(((r.get('wide.dark') or {}).get('forest') or {}).get('tips') or 0)} trees drawn each time, "
+                f"{(((r.get('wide.dark') or {}).get('forest') or {}).get('over') or 0)} of them over the standard cut-off line", bool(page_ok("scenes", {"scenes": r})))
     if key == "contrast":
         r = rs[0] if rs else {}
         lines = sum((r.get(at) or {}).get("lines", 0) for at in SCENE_STATES)
@@ -622,7 +627,7 @@ def build(ctx):
     rt("Each of the five role links on the home page lands on its role's scene with the heading in view, at desktop and phone widths; where the side locator is shown it names that role and the sphere faces the scene's document; once the scroll has stopped no frame is requested and no canvas is drawn.",
        "descent", runtime_pages("descent", shell, allp, aux), ["index.html"])
     rt("No page logs a console error or throws an uncaught exception while it is measured.", "errors", runtime_pages("errors", shell, allp, aux), ["colophon.html"])
-    rt("Every drawing the home page is made of is drawn: the globe, the audit forest with its four marked trees, the tax zero, the FP&A map, the price steps and the claim lines, in both themes at desktop and phone widths.",
+    rt("Every drawing the home page is made of is drawn: the globe, the audit forest with its four marked trees, the tax zero, the FP&A map, the price steps and the claim lines, in both themes at desktop and phone widths. Of the trees in the forest, those that stand over the cut-off line are as many as score over it.",
        "scenes", runtime_pages("scenes", shell, allp, aux), ["index.html"])
     rt("Text over the audit forest reaches 4.5:1 against the pixels the forest draws behind it, in both themes.",
        "contrast", runtime_pages("contrast", shell, allp, aux), ["index.html"],
@@ -1084,6 +1089,13 @@ def build(ctx):
             f"{t.get('weeks', 0)} weeks and {t.get('months', 0)} months measured, the furthest {100 * t.get('worst', 0):.2f}% from its amount; {t.get('wrong', 0)} disagreements",
             ["would-you-pass.html", "afm321-baby-us-investing.html", "controls.html"],
             note="It measures the drawing sent with the page: the weeks, the two halves and the index fund's months. The other eight options, and what the drawings do when a reader chooses, are drawn in the browser by the same geometry and are not measured here.")
+
+    t = T.get("the_wood", {})
+    checked("The wood behind the four audit readings on the home page is one filing 256 ways: the ratios and weights it is drawn from are the recorded ones, and the page's count of the versions over the standard cut-off, what they share, and that none would cross at the year before's accruals, are worked out again and hold.",
+            ["73"],
+            f"{t.get('versions', 0)} versions scored again from mscore-results.csv and the formula in mscore.py, {t.get('over', 0)} over the cut-off; {t.get('wrong', 0)} disagreements",
+            ["index.html", "controls.html"],
+            note="The versions are a calculation made for the drawing: they ask which ratios decide the screen, not how likely a flag is. That a tree stands where its score puts it is measured in a browser, in the row on the home page's drawings.")
 
     t = T.get("editor", {})
     checked("The editor, admin.html, exists and the build never writes it: every stylesheet, script and local asset it references resolves to a file, "
