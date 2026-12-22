@@ -86,7 +86,7 @@ hr.rule{border:0;border-top:1px solid var(--gridline);margin:3.25rem 0}
 h1,h2,h3,h4{margin:0 0 .5rem;line-height:1.18;letter-spacing:-.014em;font-weight:660}
 h1{font-size:clamp(2.3rem,6vw,4rem);letter-spacing:-.035em;line-height:1;font-weight:700}
 h4{font-size:.95rem;font-weight:680}
-.kicker{font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;color:var(--text-secondary);
+.kicker{font-size:.78rem;color:var(--text-secondary);
         font-weight:680;margin:0 0 .6rem}
 .small{font-size:.88rem;color:var(--text-secondary)}
 .lede{font-size:1.22rem;line-height:1.5;max-width:40rem;color:var(--text-secondary)}
@@ -109,11 +109,11 @@ button.plain:focus-visible,a:focus-visible,summary:focus-visible{outline:2px sol
 /* ------------------------------------------------------------------- toc */
 nav.toc{grid-column:1;position:sticky;top:4.1rem;align-self:start;max-height:calc(100vh - 5.6rem);
   overflow-y:auto;padding:2.25rem 0 3rem;font-size:.8rem;line-height:1.34;scrollbar-width:thin}
-nav.toc h2{font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:var(--text-secondary);
+nav.toc h2{font-size:.78rem;color:var(--text-secondary);
   font-weight:680;margin:0 0 .75rem}
 nav.toc ol{list-style:none;margin:0;padding:0;max-width:none}
 nav.toc li{margin:0}
-nav.toc .grp{margin:1.1rem 0 .3rem;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;
+nav.toc .grp{margin:1.1rem 0 .3rem;font-size:.78rem;
   color:var(--text-muted);font-weight:680}
 nav.toc .grp:first-child{margin-top:0}
 nav.toc a{display:flex;gap:.5rem;text-decoration:none;color:var(--text-secondary);
@@ -146,28 +146,27 @@ header.mast h1{max-width:14ch}
 /* ------------------------------------------------ the repeating template */
 section.q{scroll-margin-top:4.5rem;margin:0 0 1rem}
 .qhead{border-top:2px solid var(--text-primary);padding-top:1.1rem;margin:3.5rem 0 1.5rem}
-.qnum{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;
+.qnum{font-size:.78rem;font-weight:700;
   color:var(--text-secondary);margin:0 0 .45rem}
 .qhead h2{font-size:clamp(1.7rem,3.8vw,2.6rem);letter-spacing:-.028em;margin:0 0 .8rem;max-width:20ch;
   font-weight:620}
 .takeaway{background:var(--plane);border-left:3px solid var(--text-primary);
   padding:.85rem 1.1rem;margin:0;max-width:44rem;font-size:1.04rem;line-height:1.5}
 .takeaway .lb{display:block;font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;
-  font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;
+  font-size:.78rem;font-weight:700;
   color:var(--text-secondary);margin-bottom:.25rem}
 
 /* the anomaly: why competent people disagree */
 .anomaly{margin:2rem 0 1.75rem;max-width:40rem;padding-left:1.1rem;border-left:2px solid var(--outside)}
-.anomaly .lb{font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;
+.anomaly .lb{font-size:.78rem;font-weight:700;
   color:var(--outside);margin:0 0 .3rem}
 .anomaly p{margin:0;font-size:1.02rem}
 
 /* the model, stated as something that could be false */
 .claim{border:1px solid var(--hairline);background:var(--surface-1);margin:2rem 0;max-width:42rem}
-.claim .ch{background:var(--plane);max-width:none;padding:.55rem .95rem;font-size:.68rem;letter-spacing:.13em;
-  text-transform:uppercase;font-weight:700;color:var(--text-secondary);border-bottom:1px solid var(--hairline)}
+.claim .ch{background:var(--plane);max-width:none;padding:.55rem .95rem;font-size:.78rem;font-weight:700;color:var(--text-secondary);border-bottom:1px solid var(--hairline)}
 .claim dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0;margin:0}
-.claim dt{padding:.6rem .5rem .6rem .95rem;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;
+.claim dt{padding:.6rem .5rem .6rem .95rem;font-size:.78rem;
   font-weight:700;color:var(--text-secondary);white-space:nowrap;border-bottom:1px solid var(--gridline)}
 .claim dd{margin:0;padding:.6rem .95rem .6rem .5rem;border-bottom:1px solid var(--gridline);font-size:.97rem}
 .claim dl>dt:last-of-type,.claim dl>dd:last-of-type{border-bottom:0}
@@ -176,7 +175,7 @@ section.q{scroll-margin-top:4.5rem;margin:0 0 1rem}
 /* the spine: every boundary call, marked identically */
 .bnd{background:var(--plane);border-top:2px solid var(--text-primary);
   padding:1rem 1.15rem 1.05rem;margin:1.9rem 0;max-width:42rem;position:relative}
-.bnd .lb{font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;
+.bnd .lb{font-size:.78rem;font-weight:700;
   margin:0 0 .35rem;display:flex;gap:.45rem;align-items:center}
 .bnd .lb .g{font-size:1rem;line-height:1}
 .bnd p{margin:0;max-width:none;font-size:1rem}
@@ -185,7 +184,7 @@ section.q{scroll-margin-top:4.5rem;margin:0 0 1rem}
 /* what the section leaves open */
 .contested{border-top:1px solid var(--gridline);border-bottom:1px solid var(--gridline);
   padding:.9rem 0 .95rem;margin:2rem 0 0;max-width:40rem}
-.contested .lb{font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;
+.contested .lb{font-size:.78rem;font-weight:700;
   color:var(--text-secondary);margin:0 0 .3rem}
 .contested p{margin:0;font-size:.97rem;color:var(--text-secondary)}
 .contested p b{color:var(--text-primary)}
@@ -193,7 +192,7 @@ section.q{scroll-margin-top:4.5rem;margin:0 0 1rem}
 /* worked arithmetic, set apart so it can be checked line by line */
 .worked{border:1px dashed var(--baseline);padding:.9rem 1.1rem;margin:1.6rem 0;max-width:40rem;
   font-size:.96rem}
-.worked .lb{font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;
+.worked .lb{font-size:.78rem;font-weight:700;
   color:var(--text-secondary);margin:0 0 .4rem}
 .worked p{margin:0 0 .5rem;max-width:none}
 .worked p:last-child{margin:0}
@@ -206,8 +205,7 @@ section.q{scroll-margin-top:4.5rem;margin:0 0 1rem}
 .chain i{color:var(--text-muted);font-style:normal}
 
 /* ----------------------------------------------------------- evidence chips */
-.tag{display:inline-flex;max-width:100%;gap:.28rem;align-items:center;font-size:.66rem;font-weight:700;
-  letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--baseline);
+.tag{display:inline-flex;max-width:100%;gap:.28rem;align-items:center;font-size:.78rem;font-weight:700;border:1px solid var(--baseline);
   padding:.06rem .34rem;white-space:nowrap;vertical-align:.08em;color:var(--text-secondary);
   border-radius:2px}
 .tag.v{border-color:var(--text-primary);color:var(--text-primary)}
@@ -235,11 +233,11 @@ dl.grades dd{margin:0;color:var(--text-secondary);line-height:1.45}
 /* ------------------------------------------------------------------ tables */
 .tw{overflow-x:auto;margin:1.5rem 0 .5rem;scrollbar-width:thin}
 table{border-collapse:collapse;font-size:.87rem;line-height:1.45;min-width:100%}
-caption{text-align:left;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;
+caption{text-align:left;font-size:.8rem;font-weight:700;
   color:var(--text-secondary);padding-bottom:.55rem}
 th,td{text-align:left;vertical-align:top;padding:.5rem .85rem .5rem 0;border-bottom:1px solid var(--gridline)}
 thead th{border-bottom:1.5px solid var(--text-primary);font-weight:680;color:var(--text-primary);
-  font-size:.76rem;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+  font-size:.78rem;white-space:nowrap}
 tbody tr:hover{background:var(--plane)}
 td.n,th.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 td:first-child{font-weight:600;color:var(--text-primary)}
@@ -250,7 +248,7 @@ table.tight td,table.tight th{padding:.38rem .7rem .38rem 0;font-size:.84rem}
 /* ------------------------------------------------------- figures (only 3) */
 figure.fig{margin:2.5rem 0 2.75rem;scroll-margin-top:4.5rem}
 .fig-head{margin-bottom:1.1rem}
-.folio{font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;
+.folio{font-size:.78rem;font-weight:700;
   color:var(--text-secondary);margin:0 0 .35rem}
 .fig-title{font-size:clamp(1.1rem,2.3vw,1.4rem);font-weight:640;letter-spacing:-.018em;margin:0 0 .4rem;
   max-width:36ch;line-height:1.22}
@@ -268,7 +266,7 @@ figcaption{font-size:.87rem;color:var(--text-secondary);margin-top:.9rem;max-wid
 .records{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1px;
   background:var(--gridline);border:1px solid var(--gridline);margin:1.75rem 0 1.25rem;max-width:52rem}
 .rec{background:var(--surface-1);padding:1.1rem 1.2rem 1.2rem}
-.rec h4{font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;
+.rec h4{font-size:.78rem;font-weight:700;
   color:var(--text-secondary);margin:0 0 .7rem}
 .rec .big{font-size:1.7rem;font-weight:720;letter-spacing:-.028em;line-height:1.1;display:block;margin-bottom:.15rem}
 .rec ul{margin:.7rem 0 0;padding-left:1.1rem;font-size:.92rem}
@@ -280,14 +278,14 @@ figcaption{font-size:.87rem;color:var(--text-secondary);margin-top:.9rem;max-wid
 .thread .row{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:0 1rem;
   padding:.8rem 0;border-top:1px solid var(--gridline);align-items:baseline}
 .thread .row:last-child{border-bottom:1px solid var(--gridline)}
-.thread .dom{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;
+.thread .dom{font-size:.78rem;font-weight:700;
   color:var(--text-secondary)}
 .thread .row p{margin:0;max-width:none;font-size:.98rem}
 
 /* ------------------------------------------------------------ the cram card */
 .cram{background:var(--plane-2);border:2px solid var(--text-primary);padding:1.5rem 1.6rem 1.6rem;
   margin:1.5rem 0;max-width:50rem}
-.cram h3{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;margin:0 0 .3rem}
+.cram h3{font-size:.78rem;font-weight:700;margin:0 0 .3rem}
 .cram .sub2{font-size:.85rem;color:var(--text-secondary);margin:0 0 1.1rem}
 .cram ol{counter-reset:c;list-style:none;padding:0;margin:0;max-width:none}
 /* The marker is positioned, not a grid track. As a grid the list item's own
@@ -316,7 +314,7 @@ figcaption{font-size:.87rem;color:var(--text-secondary);margin-top:.9rem;max-wid
 /* ------------------------------------------------------------- colophon */
 .colophon{margin-top:4rem;padding-top:1.4rem;border-top:2px solid var(--text-primary);
   font-size:.86rem;color:var(--text-secondary);max-width:44rem}
-.colophon h3{font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;
+.colophon h3{font-size:.78rem;font-weight:700;
   color:var(--text-primary);margin:0 0 .5rem}
 .colophon p{max-width:none;margin:0 0 .8rem}
 

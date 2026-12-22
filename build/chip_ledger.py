@@ -334,7 +334,7 @@ def _margins(f):
 
 def _css():
     return """<style id="cl-extra">
-.cl-lbl{display:inline-block;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--rule-strong);padding:1px 7px;color:var(--ink-2);margin-left:6px}
+.cl-lbl{display:inline-block;font-size:.78rem;border:1px solid var(--rule-strong);padding:1px 7px;color:var(--ink-2);margin-left:6px}
 .cl-wafer{margin:18px 0 8px;max-width:560px}
 .cl-wafer svg{display:block;width:100%;height:auto}
 .cl-wafer text{fill:var(--ink);font-size:11px;font-family:inherit}
@@ -350,7 +350,7 @@ def _css():
 .cl-dies{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-top:18px}
 .cl-die{border:1px solid var(--rule);background:var(--panel);padding:18px 20px}
 .cl-die h3{margin:0 0 10px}
-.cl-kicker{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin:0 0 8px}
+.cl-kicker{font-size:.82rem;color:var(--ink-3);margin:0 0 8px}
 .cl-chat,.cl-rule,.cl-real,.cl-case,.cl-exam{margin:0 0 12px;font-size:.97rem;line-height:1.55}
 .cl-chat{border-left:3px solid var(--rule-strong);padding-left:12px;color:var(--ink-2)}
 .cl-case{background:var(--paper);border:1px solid var(--rule);padding:12px 14px}

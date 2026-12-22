@@ -59,7 +59,7 @@ main{min-width:0; padding:0 clamp(20px,4.2vw,72px) 140px}
 
 .railhead{font-family:"InterVar",ui-sans-serif,system-ui,sans-serif; margin-bottom:22px}
 .railhead .rt{font-weight:700; font-size:15px; letter-spacing:.005em; line-height:1.2}
-.railhead .rs{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); margin-top:7px}
+.railhead .rs{font-family:InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; font-size:12.5px; color:var(--ink-3); margin-top:7px}
 
 .rail nav{display:flex; flex-direction:column; gap:1px; font-family:"InterVar",ui-sans-serif,system-ui,sans-serif}
 .rail nav a{text-decoration:none; color:var(--ink-2); display:block; border-left:2px solid transparent; transition:color .12s,border-color .12s}
@@ -74,7 +74,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 
 /* ---------- masthead ---------- */
 .masthead{padding:clamp(46px,7vw,86px) 0 0; max-width:52rem}
-.kicker{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:10.5px; letter-spacing:.15em; text-transform:uppercase; color:var(--ink-3); display:flex; flex-wrap:wrap; gap:14px; align-items:center}
+.kicker{font-family:InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; font-size:12.5px; color:var(--ink-3); display:flex; flex-wrap:wrap; gap:14px; align-items:center}
 .kicker .pip{width:26px;height:1px;background:var(--rule);display:inline-block}
 h1.title{
   font-size:clamp(40px,6.6vw,76px); line-height:.95; font-weight:700; letter-spacing:-.022em;
@@ -102,7 +102,7 @@ h1.title em{font-style:normal; color:var(--pb); display:block}
   line-height:1; letter-spacing:-.02em; font-variant-numeric:tabular-nums lining-nums}
 .key:nth-child(1) .kv{color:var(--pb)} .key:nth-child(2) .kv{color:var(--pa)}
 .key:nth-child(3) .kv{color:var(--pc)} .key:nth-child(4) .kv{color:var(--ink)}
-.key .kl{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:10px; letter-spacing:.09em; text-transform:uppercase;
+.key .kl{font-family:InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; font-size:12.5px;
   color:var(--ink-3); margin-top:11px; line-height:1.45}
 
 /* ---------- instrument ---------- */
@@ -110,21 +110,21 @@ h1.title em{font-style:normal; color:var(--pb); display:block}
 .instrhead{display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap;
   padding:14px 20px; border-bottom:1px solid var(--rule); background:var(--panel)}
 .instrhead .ih{font-family:"InterVar",ui-sans-serif,system-ui,sans-serif; font-weight:600; font-size:15px}
-.instrhead .is{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:10px; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-3)}
+.instrhead .is{font-family:InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; font-size:12.5px; color:var(--ink-3)}
 .instrbody{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,300px); gap:0}
 @media (max-width:860px){ .instrbody{grid-template-columns:1fr} }
 .venn{padding:18px 20px; min-width:0; display:flex; align-items:center; justify-content:center}
 .venn svg{width:100%; height:auto; display:block; max-height:300px}
 .ctrl{padding:20px 22px 24px; border-left:1px solid var(--rule); display:flex; flex-direction:column; gap:16px; min-width:0}
 @media (max-width:860px){ .ctrl{border-left:0; border-top:1px solid var(--rule)} }
-.ctrl label{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-3); display:block; margin-bottom:9px}
+.ctrl label{font-family:InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; font-size:12.5px; color:var(--ink-3); display:block; margin-bottom:9px}
 .rhoval{font-family:"InterVar",ui-sans-serif,system-ui,sans-serif; font-weight:700; font-size:34px; line-height:1;
   font-variant-numeric:tabular-nums lining-nums; letter-spacing:-.02em}
 input[type=range]{width:100%; accent-color:var(--pa); margin:12px 0 0}
 .rng{display:flex; justify-content:space-between; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:10px; color:var(--ink-3); margin-top:3px}
 .readouts{display:flex; flex-direction:column; gap:0; border-top:1px solid var(--rule-2)}
 .ro{display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:8px 0; border-bottom:1px solid var(--rule-2)}
-.ro span{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:10.5px; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-3); line-height:1.3}
+.ro span{font-family:InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; font-size:12.5px; color:var(--ink-3); line-height:1.3}
 .ro b{font-family:"InterVar",ui-sans-serif,system-ui,sans-serif; font-weight:700; font-size:19px;
   font-variant-numeric:tabular-nums lining-nums; letter-spacing:-.01em; white-space:nowrap}
 .ro.hl b{color:var(--pb)}
@@ -165,8 +165,8 @@ ul li::marker{font-size:.8em}
 .tw{overflow-x:auto; margin:26px 0; border:1px solid var(--rule); background:var(--card)}
 .tw::-webkit-scrollbar{height:8px} .tw::-webkit-scrollbar-thumb{background:var(--rule); border-radius:4px}
 table{border-collapse:collapse; width:100%; font-family:"InterVar",ui-sans-serif,system-ui,sans-serif; font-size:13.5px; line-height:1.45}
-th{background:var(--panel); text-align:left; font-weight:600; font-size:11px; letter-spacing:.06em; text-transform:uppercase;
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; color:var(--ink-2); padding:10px 13px; border-bottom:1px solid var(--rule); white-space:nowrap; vertical-align:bottom}
+th{background:var(--panel); text-align:left; font-weight:600; font-size:12.5px;
+  font-family:InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; color:var(--ink-2); padding:10px 13px; border-bottom:1px solid var(--rule); white-space:nowrap; vertical-align:bottom}
 td{padding:9px 13px; border-bottom:1px solid var(--rule-2); vertical-align:top}
 tbody tr:nth-child(even){background:var(--stripe)}
 tbody tr:last-child td{border-bottom:0}
@@ -185,8 +185,7 @@ code{font-size:.86em; background:var(--panel); padding:.1em .35em; border-radius
 /* ---------- figure ---------- */
 figure.fig{margin:32px 0; border:1px solid var(--rule); background:var(--card); max-width:46rem}
 figure.fig figcaption{border-top:1px solid var(--rule); padding:11px 18px; font-size:13px; color:var(--ink-3); line-height:1.5}
-figure.fig figcaption b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:10.5px; letter-spacing:.08em;
-  text-transform:uppercase; color:var(--ink-2); font-weight:500; margin-right:8px}
+figure.fig figcaption b{font-family:InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; font-size:12.5px; color:var(--ink-2); font-weight:500; margin-right:8px}
 .chart{display:block; width:100%; height:auto; padding:16px 12px 4px}
 .chart .gl{stroke:var(--rule-2); stroke-width:1}
 .chart .band{fill:var(--pb-soft)}

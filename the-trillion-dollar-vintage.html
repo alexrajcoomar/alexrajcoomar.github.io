@@ -135,7 +135,7 @@ code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font
 hr.rule{border:0;border-top:1px solid var(--gridline);margin:3.5rem 0 3rem}
 
 .kicker{font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;
-        font-size:.72rem;letter-spacing:.11em;text-transform:uppercase;
+        font-size:.78rem;
         color:var(--text-secondary);margin:0 0 .55rem;font-weight:640}
 .small{font-size:.9rem;color:var(--text-secondary)}
 .lede{font-size:1.2rem;line-height:1.55;color:var(--text-secondary);max-width:40rem}
@@ -160,11 +160,11 @@ button.plain:focus-visible,a:focus-visible,summary:focus-visible,.rul:focus-visi
 nav.toc{grid-column:1;position:sticky;top:4.2rem;align-self:start;max-height:calc(100vh - 6rem);
         overflow-y:auto;padding:2.5rem 0 3rem;font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;
         font-size:.8rem;line-height:1.35;scrollbar-width:thin}
-nav.toc h2{font-size:.7rem;letter-spacing:.11em;text-transform:uppercase;color:var(--text-secondary);
+nav.toc h2{font-size:.78rem;color:var(--text-secondary);
            font-weight:640;margin:0 0 .8rem}
 nav.toc ol{list-style:none;margin:0;padding:0;max-width:none}
 nav.toc li{margin:0}
-nav.toc .part{margin:1.15rem 0 .35rem;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;
+nav.toc .part{margin:1.15rem 0 .35rem;font-size:.78rem;
               color:var(--text-muted);font-weight:640}
 nav.toc .part:first-child{margin-top:0}
 nav.toc a{display:flex;gap:.55rem;text-decoration:none;color:var(--text-secondary);
@@ -182,8 +182,7 @@ header.mast{padding:4.5rem 0 2rem;border-bottom:1px solid var(--gridline);margin
 /* outline, not a shared background plane: an auto-fit grid can leave an empty
    cell at the end of the row, and a plane would print it as a grey block. */
 .vs-cell{background:var(--surface-1);outline:1px solid var(--gridline);padding:.85rem 1rem .95rem}
-.vs-k{font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;font-size:.68rem;
-      letter-spacing:.08em;text-transform:uppercase;color:var(--text-secondary);font-weight:640;margin:0 0 .3rem}
+.vs-k{font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;font-size:.78rem;color:var(--text-secondary);font-weight:640;margin:0 0 .3rem}
 .vs-v{font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;font-size:1.6rem;
       font-weight:700;letter-spacing:-.025em;margin:0;line-height:1.05}
 .vs-n{font-size:.78rem;color:var(--text-secondary);margin:.3rem 0 0;line-height:1.35;
@@ -192,7 +191,7 @@ header.mast{padding:4.5rem 0 2rem;border-bottom:1px solid var(--gridline);margin
 /* ------------------------------ parts ------------------------------ */
 .part-open{margin:5rem 0 2.75rem;padding-top:1.5rem;border-top:3px solid var(--text-primary)}
 .part-open .pnum{font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;
-  font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin:0 0 .35rem}
+  font-size:.78rem;font-weight:700;margin:0 0 .35rem}
 .part-open h2{font-size:clamp(1.9rem,4.4vw,2.9rem);letter-spacing:-.028em;margin:0 0 .7rem}
 .bearing{font-style:italic;color:var(--text-secondary);max-width:40rem;margin:0}
 
@@ -206,7 +205,7 @@ section.sec{scroll-margin-top:5rem}
 .mm{background:var(--plane-2);border-left:3px solid var(--text-primary);
     padding:1.15rem 1.35rem 1.2rem;margin:2rem 0 2.25rem;max-width:40rem}
 .mm .mm-k{font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;
-  font-size:.68rem;letter-spacing:.11em;text-transform:uppercase;font-weight:700;margin:0 0 .45rem;
+  font-size:.78rem;font-weight:700;margin:0 0 .45rem;
   color:var(--text-primary)}
 .mm p{margin:0 0 .65rem;max-width:none;font-size:1rem}
 .mm p:last-child{margin:0}
@@ -215,14 +214,14 @@ section.sec{scroll-margin-top:5rem}
      background:var(--surface-1);padding:.95rem 1.2rem 1rem;margin:1.75rem 0 1.9rem;max-width:40rem;
      scroll-margin-top:5.5rem}
 .pat .pat-k{font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;
-  font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--anchor-b);margin:0 0 .3rem}
+  font-size:.78rem;font-weight:700;color:var(--anchor-b);margin:0 0 .3rem}
 .pat p{margin:0;max-width:none;font-size:1rem}
 .pat p b:first-child{font-weight:700}
 
 .glance{background:var(--plane-2);border:1px solid var(--gridline);padding:1.35rem 1.5rem 1.4rem;
         margin:0 0 2.5rem;max-width:44rem}
 .glance .mm-k{font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;
-  font-size:.68rem;letter-spacing:.11em;text-transform:uppercase;font-weight:700;margin:0 0 .55rem}
+  font-size:.78rem;font-weight:700;margin:0 0 .55rem}
 .glance p{max-width:none;margin:0 0 .7rem;font-size:1rem}
 .glance p:last-child{margin:0}
 
@@ -234,7 +233,7 @@ section.sec{scroll-margin-top:5rem}
 figure.fig{margin:2.75rem 0 3rem;padding:0;scroll-margin-top:5rem}
 .fig-head{display:grid;grid-template-columns:3.4rem minmax(0,1fr);gap:0 1rem;margin-bottom:1.35rem}
 .folio{grid-column:1;font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;
-  font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  font-size:.78rem;font-weight:700;
   color:var(--text-secondary);margin:.42rem 0 0;line-height:1.2}
 .fig-title{grid-column:2;font-size:clamp(1.2rem,2.5vw,1.55rem);font-weight:640;letter-spacing:-.018em;
   margin:0 0 .4rem;max-width:34ch;line-height:1.2}
@@ -256,7 +255,7 @@ figcaption{font-size:.9rem;color:var(--text-secondary);margin-top:1.1rem;max-wid
 /* apparatus rail — the doubt sits beside the drawing, never inside it */
 .a-rail{font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;
   font-size:.82rem;line-height:1.45;color:var(--text-secondary);min-width:0}
-.a-rail h4{font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--text-secondary);
+.a-rail h4{font-size:.78rem;color:var(--text-secondary);
   font-weight:700;margin:0 0 .55rem}
 .a-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem .55rem;
        padding:.36rem 0;border-top:1px solid var(--gridline);align-items:start}
@@ -368,7 +367,7 @@ ol.pidx a:hover{border-bottom-color:var(--text-primary)}
   font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;font-size:.85rem;
   color:var(--text-secondary);max-width:44rem}
 .colophon p{max-width:none;margin:0 0 .8rem}
-.colophon h3{font-size:.72rem;letter-spacing:.11em;text-transform:uppercase;font-weight:700;
+.colophon h3{font-size:.78rem;font-weight:700;
   color:var(--text-primary);margin:0 0 .6rem}
 
 /* --------------------------- svg mark classes --------------------------- */
