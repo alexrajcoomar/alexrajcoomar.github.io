@@ -108,10 +108,14 @@ table :is(td,th){font-variant-numeric:lining-nums tabular-nums}
   .sec-grid>.rail{break-after:avoid;break-inside:avoid;margin-bottom:.4rem}
   .desk-ctl{break-after:avoid;break-inside:avoid}
   .desk-kpis,.rail>*{break-inside:avoid}
-  h1,h2,h3,h4,caption,.fig-head,.kicker{break-after:avoid;break-inside:avoid}
+  h1,h2,h3,h4,caption,.fig-head,.kicker,.pnum,.sec__num{break-after:avoid;break-inside:avoid}
   :is(p,ul):has(+ :is(figure,.flow,.tw,table,pre[hidden])){break-after:avoid}
   .cal.cal{break-inside:auto}
   .cal .ch{break-after:avoid}
+  /* a printed answer is open: nothing to press, and rules above and below, not a box */
+  html details.cal-q{border-inline:0 !important}
+  html details.cal-q>summary{padding-inline:0 !important}
+  html details.cal-q>summary::after{content:none !important}
   table:not(:has(tr:nth-child(18))){break-inside:avoid}
   /* the piece prints its own title under this line, so the line names the source */
   #__report strong{display:none !important}

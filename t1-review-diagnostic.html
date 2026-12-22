@@ -6,6 +6,8 @@
 <title>T1 second review</title>
 <link rel="stylesheet" href="site.css?v=196b9f2c">
 <style id="t1-style">/* Review ledger: structural rules use the existing page tokens in both faces. */
+/* the title and the section heads are in the site's serif, as on every piece */
+#t1-review :is(h1, h2) { font-family: SourceSerif4, "Source Serif 4", Georgia, serif; font-weight: 400; letter-spacing: -.022em; line-height: 1.12; }
 #t1-review [hidden] { display: none !important; }
 #t1-review .t1-casebar { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule-strong); padding: 1.25rem 0; }
 #t1-review .t1-case-options, #t1-case { display: flex; flex-wrap: wrap; gap: .5rem; }
@@ -29,7 +31,7 @@
 #t1-editors details { border-bottom: 1px solid var(--rule-strong); }
 #t1-editors summary { cursor: pointer; padding: 1rem .25rem; font-weight: 600; line-height: 1.35; }
 #t1-editors summary [data-editor-state] { float: right; margin-left: .35rem; }
-#t1-editors details.is-flagged { border-left: 3px solid var(--tool); padding-left: .75rem; }
+#t1-editors details.is-flagged { border-left: 1px solid var(--accent); padding-left: .75rem; }
 #t1-review .t1-editor-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding: .25rem 0 1rem; }
 #t1-review .t1-editor-fields label { display: block; font-size: .9rem; line-height: 1.4; }
 #t1-review input[type="number"] { display: block; width: 100%; min-width: 0; margin-top: .35rem; padding: .55rem; border: 1px solid var(--edge); background: var(--paper); }
@@ -44,7 +46,7 @@
   #t1-editors summary [data-editor-state] {float: none; margin: 0; display: block;}
 }
 #t1-review { margin: 0 auto 4rem; padding-top: clamp(1.35rem, 4vw, 3rem); }
-#t1-review .t1-kicker { color: var(--tool); font-size: var(--meta-size); font-weight: 660; letter-spacing: var(--meta-track); margin-bottom: .65rem; }
+#t1-review .t1-kicker { color: var(--ink-3); font-size: var(--meta-size); font-weight: 500; letter-spacing: var(--meta-track); margin-bottom: .65rem; }
 #t1-review h1 { font-size: clamp(2.1rem, 6.3vw, 4.6rem); line-height: 1; letter-spacing: -.05em; }
 #t1-review .t1-lead { margin: .85rem 0 1.5rem; color: var(--ink-2); }
 #t1-review a { color: var(--accent); }
@@ -128,7 +130,7 @@
   addEventListener('afterprint',function(){ set(t); setTimeout(function(){ paper=false; },0); });
 })();
 </script>
-<link rel="stylesheet" href="pieces.css?v=4ae79239">
+<link rel="stylesheet" href="pieces.css?v=20d54846">
 
 <style id="__title">@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}h1{view-transition-name:piece-title;width:fit-content}</style>
 <!--/__meta-->
@@ -641,9 +643,9 @@
     last=y; }
   function q(){ if(!t){ t=true; requestAnimationFrame(run); } }
   addEventListener('scroll',q,{passive:true}); run();
-  /* a tool on a phone: the two links head the page instead of floating on it */
+  /* a tool on a phone or a tablet: the two links head the page instead of floating on it */
   if(TH<0&&window.matchMedia&&!document.querySelector('header.top')){
-    var phone=matchMedia('(max-width:44rem)');
+    var phone=matchMedia('(max-width:64rem),(max-height:40rem)');
     var place=function(){ if(phone.matches) document.body.insertBefore(p,document.body.firstChild); else document.body.appendChild(p); };
     if(phone.matches) place();
     if(phone.addEventListener) phone.addEventListener('change',place);

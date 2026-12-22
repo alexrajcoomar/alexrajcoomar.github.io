@@ -5556,9 +5556,9 @@ __PILLS__
     last=y; }
   function q(){ if(!t){ t=true; requestAnimationFrame(run); } }
   addEventListener('scroll',q,{passive:true}); run();
-  /* a tool on a phone: the two links head the page instead of floating on it */
+  /* a tool on a phone or a tablet: the two links head the page instead of floating on it */
   if(TH<0&&window.matchMedia&&!document.querySelector('header.top')){
-    var phone=matchMedia('(max-width:44rem)');
+    var phone=matchMedia('(max-width:64rem),(max-height:40rem)');
     var place=function(){ if(phone.matches) document.body.insertBefore(p,document.body.firstChild); else document.body.appendChild(p); };
     if(phone.matches) place();
     if(phone.addEventListener) phone.addEventListener('change',place);
