@@ -3322,7 +3322,7 @@ def fig_readings():
             f'<p class="wd-cut loose" style="--y:{Y(cuts[0])}"><b>{_minus(cuts[0])}</b> loose<span class="wd-co"> cut-off</span></p>'
             f'<ol class="wd">{trees}</ol></div>'
             f'<figcaption><b class="jsonly">Choose a tree.</b> Height is the score: above a line, that cut-off flags the filing. '
-            f'The rest of the forest is drawn, and measures nothing.</figcaption></figure>', reads, cuts, over, verdict(reads[0][2]))
+            f'<span class="wd-rest">The rest of the forest is drawn, and measures nothing.</span></figcaption></figure>', reads, cuts, over, verdict(reads[0][2]))
 
 
 def fig_slips():
