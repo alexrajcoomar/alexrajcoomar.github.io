@@ -316,7 +316,7 @@ def _digest(text):
 def stamp_assets(generated):
     """generated: name -> the text this build is about to write. Anything not
     generated is read from disk, because it is hand-written and already there."""
-    for name in ("site.css", "figures.css", "site.js", "atlas.js", "atlas-sample.js", "long.css", "long.js"):
+    for name in ("site.css", "figures.css", "site.js", "atlas.js", "atlas-sample.js", "long.css", "long.js", "pieces.css"):
         if name in generated:
             ASSET_V[name] = _digest(generated[name])
             continue
@@ -5281,19 +5281,25 @@ RETURN_BAR = """
 @font-face{font-family:"SourceSerif4";font-style:italic;font-weight:400;font-display:swap;src:url("fonts/sourceserif4-chrome-italic.woff2") format("woff2")}
 h1{font-family:"SourceSerif4","Iowan Old Style",Georgia,serif !important;font-weight:400 !important;letter-spacing:-.024em !important;line-height:1.04 !important;font-optical-sizing:auto}
 h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spacing:-.016em}
+/* The main header, line for line: the same column, the same height, the name
+   in the same serif at the same size, so the bar holds still when a reader
+   comes in from the site. --u is the site's rem, for a page that sets its own,
+   and it grows on a wide screen by the rule the site's own does. */
+@media (min-width:100rem){#__rb#__rb{--u:clamp(16px,min(8px + .5vw,1.76svh),20px)}}
 #__rb{
-  box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:0 1.6rem;
-  margin:0;padding:0 clamp(1rem,4vw,2rem);border:0;border-bottom:1px solid #ddd9cf;border-radius:0;background:#faf9f6;
-  font:500 15px/1.4 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  letter-spacing:-.006em;color:#55524a;
+  --u:max(16px,1rem);--g:clamp(20px,4vw,48px);
+  box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:0 calc(var(--u)*2);
+  width:auto;max-width:none;margin:0;padding:0 calc(var(--g) + max(0px,50% - var(--u)*41));border:0;border-bottom:1px solid #ddd9cf;border-radius:0;background:#faf9f6;
+  font:520 calc(var(--u)*.95)/1.6 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  letter-spacing:-.005em;color:#55524a;text-align:left;
 }
 #__rb a{color:#55524a;border:0;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;min-height:44px}
-#__rb a:hover{color:#14509b;text-decoration:underline;text-underline-offset:.25em}
-#__rb .__rb-home{min-height:60px;margin-right:auto;font-weight:680;font-size:1.2em;letter-spacing:-.035em;white-space:nowrap;color:#16150f}
-#__rb .__rb-go{display:flex;align-items:center;gap:0 1.75rem;font-weight:520}
-#__rb .__rb-right{display:flex;align-items:center;gap:0 .75rem}
-#__rb .__rb-right .__rb-cv{padding:0 1.05rem;min-height:42px;background:#16150f;color:#faf9f6;font-size:14.5px;font-weight:600}
-#__rb .__rb-right .__rb-cv:hover{background:#14509b;color:#faf9f6;text-decoration:none}
+#__rb a:hover{color:#14509b}
+#__rb .__rb-home{min-height:calc(var(--u)*4.25);margin-right:auto;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;font-optical-sizing:auto;font-weight:400;font-size:calc(var(--u)*1.5);line-height:1.6;letter-spacing:-.022em;white-space:nowrap;color:#16150f}
+#__rb .__rb-go{display:flex;align-items:center;gap:0 calc(var(--u)*1.9);margin-right:44px}
+#__rb .__rb-right{display:flex;align-items:center;gap:0 calc(var(--u)*.75)}
+#__rb .__rb-right .__rb-cv{padding:0 calc(var(--u)*1.15);min-height:44px;box-sizing:border-box;background:#16150f;color:#faf9f6;font-size:calc(var(--u)*.92);font-weight:600;letter-spacing:normal}
+#__rb .__rb-right .__rb-cv:hover{background:#14509b;color:#faf9f6}
 /* the other theme, as the main pages offer it; without scripts it is absent */
 #__rb #__rb-theme{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:#55524a;cursor:pointer}
 #__rb #__rb-theme[hidden]{display:none}
@@ -5306,12 +5312,16 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
 /* a piece's own theme button gives way to the bar's, which presses it */
 :root #themeBtn,:root #themebtn{display:none !important}
 /* the piece's own facts, from the measurement that counts every page, and
-   how it was made, in the owner's words from pieces.json */
-#__rb .__rb-row,#__rb .__rb-from{font-size:14px;line-height:1.5;padding:.55rem 0;border:0}
-#__rb .__rb-row{order:3;flex:1 1 auto;color:#55524a;font-variant-numeric:tabular-nums}
+   how it was made, in the owner's words from pieces.json. They stand under
+   the bar's one line, on the page's own ground. */
+#__rb:has(.__rb-row){border-bottom-width:0}
+#__rb:has(.__rb-row)::after{content:"";order:2;flex:0 0 100%;height:1px;background:#ddd9cf;box-shadow:-50vw 0 #ddd9cf,50vw 0 #ddd9cf}
+#__rb.__rb-under:has(.__rb-row)::after{display:none}
+#__rb#__rb .__rb-row,#__rb#__rb .__rb-from{font-size:calc(var(--u)*.875);line-height:1.5;letter-spacing:0;margin:0;padding:calc(var(--u)*.85) 0 0;border:0;background:none;box-shadow:none}
+#__rb .__rb-row{order:3;flex:1 1 auto;color:#55524a}
 #__rb .__rb-from{order:4;flex:0 1 auto;font-weight:400;color:#55524a}
 #__rb .__rb-from[open]{flex-basis:100%}
-#__rb .__rb-from summary{cursor:pointer;font-weight:500;list-style:none}
+#__rb .__rb-from summary{cursor:pointer;min-height:0;padding:0;border:0;font:inherit;font-weight:500;list-style:none;background:none;color:inherit}
 #__rb .__rb-from summary::-webkit-details-marker{display:none}
 #__rb .__rb-from summary::before{content:"+";display:inline-block;width:1em}
 #__rb .__rb-from[open] summary::before{content:"\\2212"}
@@ -5319,22 +5329,27 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
 #__rb .__rb-from summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 #__rb .__rb-from p{margin:.35rem 0 .3rem;max-width:72ch;font:inherit;color:inherit}
 #__rb .__rb-from b{font-weight:600}
-#__rb:has(.__rb-row)::after{content:"";order:2;flex:0 0 calc(100% + 2*clamp(1rem,4vw,2rem));margin:0 calc(-1*clamp(1rem,4vw,2rem));border-top:1px solid #ddd9cf}
-#__rb.__rb-under:has(.__rb-row)::after{display:none}
+@media (max-width:60rem){#__rb{column-gap:calc(var(--u)*1.2)}#__rb .__rb-go{gap:0 calc(var(--u)*1.35)}}
 @media (max-width:44rem){
   /* two rows, as on the main pages: the name and the controls, then the places */
-  #__rb{column-gap:.3rem}
-  #__rb .__rb-home{min-height:54px;font-size:1.08em}
-  #__rb .__rb-right{gap:0 .3rem}
-  #__rb .__rb-right .__rb-cv{padding:0 .85rem;min-height:38px;font-size:14px}
-  #__rb .__rb-go{order:1;flex:1 0 100%;gap:0 1.6rem;border-top:1px solid #ddd9cf}
-  #__rb .__rb-row{flex-basis:100%;padding-bottom:.1rem}
+  #__rb{column-gap:0}
+  #__rb .__rb-home{min-height:calc(var(--u)*3.45);font-size:calc(var(--u)*1.32)}
+  #__rb .__rb-right{gap:0 calc(var(--u)*.3)}
+  #__rb .__rb-right .__rb-cv{padding:0 calc(var(--u)*.85);min-height:38px;font-size:calc(var(--u)*.88)}
+  #__rb .__rb-go{order:1;flex:1 0 100%;gap:0 calc(var(--u)*1.75);margin:0;border-top:1px solid #ddd9cf}
+  /* the facts take two short lines, the second shared with how it was made */
+  #__rb#__rb .__rb-row{display:contents}
+  #__rb .__rb-row>*{order:3;padding-top:calc(var(--u)*.7);margin-right:calc(var(--u)*.75)}
+  #__rb .__rb-row>.dossier-counts{flex:1 1 60%;margin-right:0}
+  #__rb .__rb-row>.dossier-cites{padding-top:0}
+  #__rb#__rb .__rb-from{padding-top:0}
+  #__rb .__rb-from[open]{order:5}
   #__rb .__rb-from summary{display:flex;align-items:center;min-height:44px}
-  #__rb .__rb-row+.__rb-from,#__rb .__rb-from{padding-top:0}
   #__rb-pill a,#__rb-pill.__rb-pair a,#__rb-hire .hire-links a{
     min-height:44px;min-width:44px;align-items:center;padding-block:.35rem
   }
 }
+@media (max-width:22.5rem){#__rb .__rb-home{font-size:calc(var(--u)*1.2)}#__rb .__rb-right .__rb-cv{padding:0 calc(var(--u)*.65)}#__rb #__rb-theme{width:38px}}
 /* The script in the head puts the reader's choice on <html>, or dark where
    there is none, before anything is painted. The media query is for a browser
    that runs no scripts, which gets the theme its system asks for. Keyed to the
@@ -5350,7 +5365,7 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
   :root:not([data-theme="light"]) #__rb .__rb-row{color:#b9bbc1}
   :root:not([data-theme="light"]) #__rb .__rb-from{color:#b9bbc1}
   :root:not([data-theme="light"]) #__rb .__rb-from summary:hover{color:#8fb6ee}
-  :root:not([data-theme="light"]) #__rb::after{border-top-color:#26282d}
+  :root:not([data-theme="light"]) #__rb::after{background:#26282d;box-shadow:-50vw 0 #26282d,50vw 0 #26282d}
   :root:not([data-theme="light"]) #__rb .__rb-go{border-color:#26282d}
   :root:not([data-theme="light"]) #__rb #__rb-theme{color:#b9bbc1}
   :root:not([data-theme="light"]) #__rb #__rb-theme:hover{color:#8fb6ee}
@@ -5364,7 +5379,7 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
 :root[data-theme="dark"] #__rb .__rb-row{color:#b9bbc1}
 :root[data-theme="dark"] #__rb .__rb-from{color:#b9bbc1}
 :root[data-theme="dark"] #__rb .__rb-from summary:hover{color:#8fb6ee}
-:root[data-theme="dark"] #__rb::after{border-top-color:#26282d}
+:root[data-theme="dark"] #__rb::after{background:#26282d;box-shadow:-50vw 0 #26282d,50vw 0 #26282d}
 :root[data-theme="dark"] #__rb .__rb-go{border-color:#26282d}
 :root[data-theme="dark"] #__rb #__rb-theme{color:#b9bbc1}
 :root[data-theme="dark"] #__rb #__rb-theme:hover{color:#8fb6ee}
@@ -5436,61 +5451,59 @@ RETURN_PILL = """
      pill now carries its style. -->
 <style id="__rbp-style">
 #__rb-pill{
-  position:fixed;left:14px;bottom:14px;z-index:2147483000;
-  display:inline-flex;align-items:center;gap:.45rem;padding:.58rem .9rem;
-  background:rgba(22,21,15,.93);color:#faf9f6;text-decoration:none;border-radius:99px;
-  font:600 12.5px/1 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  border:1px solid rgba(255,255,255,.16);box-shadow:0 6px 22px rgba(0,0,0,.28);
+  position:fixed;left:14px;bottom:14px;z-index:2147483000;box-sizing:border-box;
+  display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .9rem;
+  background:#faf9f6;color:#55524a;text-decoration:none;border:1px solid #bfb9aa;border-radius:0;
+  font:560 14.7px/1 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:0;
   opacity:0;transform:translateY(6px);pointer-events:none;
   transition:opacity .2s ease,transform .2s ease;
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
 }
 #__rb-pill.__on,#__rb-pill:focus-visible{opacity:1;transform:none;pointer-events:auto}
-#__rb-pill:hover{background:#16150f;color:#fff}
+#__rb-pill:hover{background:#16150f;border-color:#16150f;color:#faf9f6}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
-  :root:not([data-theme="light"]) #__rb-pill:hover{background:#fff;color:#000}
+  :root:not([data-theme="light"]) #__rb-pill{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
+  :root:not([data-theme="light"]) #__rb-pill:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 }
-:root[data-theme="dark"] #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
-:root[data-theme="dark"] #__rb-pill:hover{background:#fff;color:#000}
+:root[data-theme="dark"] #__rb-pill{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
+:root[data-theme="dark"] #__rb-pill:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 @media (prefers-reduced-motion:reduce){#__rb-pill{transition:none}}
 @media print{#__rb-pill{display:none !important}}
 /* On a phone nothing floats over the words. The way back stands in the flow:
    at the foot of a page that has the bar, and at the head of one that has not. */
 @media (max-width:44rem){
   #__rb-pill:not(.__rb-pair){position:static;margin:1.25rem 1rem;opacity:1;transform:none;pointer-events:auto;transition:none;
-    padding:.35rem 0;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:#14509b;font-size:15px;font-weight:560}
+    padding:.35rem 0;background:none;border:0;color:#14509b;font-size:15px;font-weight:560}
   :root[data-theme="dark"] #__rb-pill:not(.__rb-pair){background:none;color:#8fb6ee}
 }
 #__rb-pill.__rb-pair{
-  max-width:calc(100% - 28px);padding:0;border:0;background:none;
-  box-shadow:none;border-radius:0;backdrop-filter:none;gap:6px;
+  max-width:calc(100% - 28px);padding:0;border:0;background:none;gap:6px;
 }
 /* The single pill's dark-face and hover fills outrank the rule above, and
    showed as a light block in the gap between the two links. The pair is a
    container, not a surface: only its links are painted. */
 :root #__rb-pill.__rb-pair,:root #__rb-pill.__rb-pair:hover{
-  background:none;border-color:transparent;box-shadow:none;
-  -webkit-backdrop-filter:none;backdrop-filter:none
+  background:none;border-color:transparent
 }
 #__rb-pill.__rb-pair a{
-  display:block;min-width:0;box-sizing:border-box;padding:10px 8px;
+  display:inline-flex;align-items:center;min-width:0;min-height:44px;box-sizing:border-box;padding:0 .9rem;
   font:inherit;line-height:1.25;text-align:center;overflow-wrap:anywhere;
-  background:#16150f;color:#faf9f6;border:1px solid #8a847c;border-radius:0;text-decoration:none
+  background:#faf9f6;color:#55524a;border:1px solid #bfb9aa;border-radius:0;text-decoration:none
 }
+#__rb-pill.__rb-pair a:hover{background:#16150f;border-color:#16150f;color:#faf9f6}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
+  :root:not([data-theme="light"]) #__rb-pill.__rb-pair a{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
+  :root:not([data-theme="light"]) #__rb-pill.__rb-pair a:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 }
-:root[data-theme="dark"] #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
-#__rb-pill.__rb-pair a:hover{ text-decoration:underline }
+:root[data-theme="dark"] #__rb-pill.__rb-pair a{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
+:root[data-theme="dark"] #__rb-pill.__rb-pair a:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 #__rb-pill.__rb-pair a:focus-visible,#__rb a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
 @media (min-width:44.001rem){body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}}
 @media (max-width:44rem){
   :root #__rb-pill.__rb-pair,:root[data-theme] #__rb-pill.__rb-pair{position:static;display:flex;justify-content:space-between;gap:1rem;width:100%;max-width:none !important;margin:0 !important;box-sizing:border-box;
     padding:0 1rem;opacity:1;transform:none;pointer-events:auto;transition:none;background:#faf9f6;border:0;border-bottom:1px solid #ddd9cf}
   :root[data-theme="dark"] #__rb-pill.__rb-pair{background:#0d0e11;border-color:#26282d}
-  :root[data-theme] #__rb-pill.__rb-pair a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0;background:none;border:0;color:#55524a;font-size:14px;font-weight:520}
-  :root[data-theme="dark"] #__rb-pill.__rb-pair a{color:#b9bbc1}
+  :root[data-theme] #__rb-pill.__rb-pair a,:root[data-theme] #__rb-pill.__rb-pair a:hover{min-height:2.75rem;padding:0;background:none;border:0;color:#55524a;font-size:14px;font-weight:520}
+  :root[data-theme="dark"] #__rb-pill.__rb-pair a,:root[data-theme="dark"] #__rb-pill.__rb-pair a:hover{color:#b9bbc1}
 }
 /* A tool keeps its original provenance line in the end card. */
 #__rb-from{margin:0;font:400 13px/1.45 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#66635a;max-width:70ch}
@@ -6038,7 +6051,8 @@ def add_return(path, up="index.html", upname="Home", bar=True, p=None):
     # pass. Give them the shared icon so Chromium never asks for favicon.ico,
     # and the theme script, so a transcript opens in the theme its run did.
     if p is None and not re.search(r'<link\b[^>]*\brel=["\']icon["\']', text, re.I):
-        icon = f'<!--__hire--><link rel="icon" href="{FAVICON}">{THEME_JS}<!--/__hire-->'
+        icon = (f'<!--__hire--><link rel="icon" href="{FAVICON}">{THEME_JS}'
+                f'<link rel="stylesheet" href="{asset("pieces.css")}">{title_style("h1")}<!--/__hire-->')
         text = text.replace("</head>", icon + "</head>", 1)
 
     # A page under the site's own header needs no second name and menu: it
@@ -6290,6 +6304,29 @@ _HEAD_START, _HEAD_END = "<!--__meta-->", "<!--/__meta-->"
 # about a pixel and a quarter at that size and fills in.
 FAVICON = marks_mod.favicon_uri("#16150f", "#faf9f6")
 
+# Which element is a piece's title, for the piece whose page holds more than
+# one top heading, or none. Everywhere else it is the page's one h1; a note
+# that was converted shows its title in the masthead, and there it is that.
+TITLE_AT = {
+    "revenue-recognition.html": ".hero-title",
+    "price-of-divergence.html": "h1.title",
+    "afm291-field-manual.html": "#afm-291-midterm-01-field-manual",
+    "law-arena.html": "#scr-home h1",
+    "skill-forge.html": "#scr-home h1",
+    "practice-arena.html": "#scr-home h1",
+    "daily-learning-cockpit.html": "header .brand",
+}
+
+def title_at(url, text):
+    if url in TITLE_AT:
+        return TITLE_AT[url]
+    return ".docmast-h1" if 'class="docmast-h1"' in text or '<header class="docmast">' in text else "h1"
+
+def title_style(sel):
+    """The title is named, so the browser can move the title that was pressed
+    into it, and its box is its words, so the move keeps their proportions."""
+    return '<style id="__title">%s{view-transition-name:piece-title;width:fit-content}</style>' % sel
+
 def head_block(p):
     url  = SITE_URL + "/" + p["url"]
     desc = (p.get("blurb") or p.get("s") or "").strip()
@@ -6318,6 +6355,8 @@ def head_block(p):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{SITE_URL}/{_card_for(p)}">
 {THEME_JS}
+<link rel="stylesheet" href="{asset('pieces.css')}">
+{title_style(p.get('_title') or 'h1')}
 {_HEAD_END}"""
 
 # One tag, matched properly: [^>]* is wrong for any tag whose attribute value
@@ -6373,6 +6412,7 @@ def normalise_head(path, p):
                     if re.search(r'href="site\.css', own)
                     or re.search(r"prefers-color-scheme\s*:\s*dark", own)
                     else "light")
+    p["_title"] = title_at(p["url"], own)
     text = re.sub(re.escape(_HEAD_START) + r".*?" + re.escape(_HEAD_END) + r"\n?",
                   "", text, flags=re.S)
     text = _OWNED.sub("", text)

@@ -1,0 +1,44 @@
+/* One voice for the pieces. Each piece is a file with styles of its own, made
+   at a different time; this sheet comes after them and gives every one the
+   ground, inks, titles and controls of the page the reader came from. It
+   changes no word and no number. Colour that carries a meaning with a key is
+   left alone, and so is a sheet drawn for letter paper. build/build_site.py
+   links it from the head of every piece; checks 69 to 71 read it back. */
+
+@font-face{font-family:"InterVar";font-style:normal;font-weight:100 900;font-display:swap;src:url("InterVariable-sub.woff2") format("woff2")}
+@font-face{font-family:"SourceSerif4";font-style:normal;font-weight:400 640;font-display:swap;src:url("fonts/sourceserif4-chrome.woff2") format("woff2")}
+@font-face{font-family:"SourceSerif4";font-style:italic;font-weight:400;font-display:swap;src:url("fonts/sourceserif4-chrome-italic.woff2") format("woff2")}
+
+/* ---- the title carries across: the page a reader leaves names the title
+   that was pressed, the head of each piece names its own title the same way,
+   and the browser moves one into the other. The name in the bar stays put.
+   With less motion asked for, or in a browser without the feature, a page
+   change is a page change. ---- */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.32s;animation-timing-function:cubic-bezier(.16,.84,.24,1)}
+::view-transition-group(piece-title){animation-duration:.32s;animation-timing-function:cubic-bezier(.3,0,.1,1)}
+#__rb .__rb-home{view-transition-name:brand}
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  ::view-transition-old(root),::view-transition-new(root),::view-transition-group(piece-title){animation:none !important}
+}
+
+/* ---- the ground and the inks, one set in each theme. The pieces call them by
+   many names; each name takes the site's value on screen. Paper keeps what the
+   piece prints with. ---- */
+@media screen{
+  :root,.viz-root{
+    --pc-paper:#faf9f6;--pc-panel:#f2f0e9;--pc-panel-2:#ebe8df;--pc-ink:#16150f;--pc-ink-2:#55524a;--pc-ink-3:#66635a;
+    --pc-rule:#ddd9cf;--pc-rule-strong:#bfb9aa;--pc-accent:#14509b;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]),:root:not([data-theme="light"]) .viz-root{
+      --pc-paper:#0d0e11;--pc-panel:#15161a;--pc-panel-2:#1c1d22;--pc-ink:#f3f3f0;--pc-ink-2:#b9bbc1;--pc-ink-3:#8f929a;
+      --pc-rule:#26282d;--pc-rule-strong:#3c3e45;--pc-accent:#8fb6ee;
+    }
+  }
+  :root[data-theme="dark"],:root[data-theme="dark"] .viz-root{
+    --pc-paper:#0d0e11;--pc-panel:#15161a;--pc-panel-2:#1c1d22;--pc-ink:#f3f3f0;--pc-ink-2:#b9bbc1;--pc-ink-3:#8f929a;
+    --pc-rule:#26282d;--pc-rule-strong:#3c3e45;--pc-accent:#8fb6ee;
+  }
+}
