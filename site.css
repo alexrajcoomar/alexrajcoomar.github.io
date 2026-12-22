@@ -6468,7 +6468,7 @@ html.shelf-page .denom-l > div{flex-direction:row-reverse}
      it stands on without a script; a switch prints as its words, when it is on */
   :root:has(.home){font-size:90%}
   .wooded .wd-t::before{display:block}
-  .wd-box{height:18rem}
+  .wd-box{height:15rem}
   .wd-t.on b{font-size:1.75rem}
   .wd-t span{padding-top:1.5rem}
   .wd-cut.loose{padding-left:14%}
@@ -6478,6 +6478,8 @@ html.shelf-page .denom-l > div{flex-direction:row-reverse}
   .home .exhibit{padding-block:1.2rem !important}
   .home .ex-more{margin-top:1rem;padding-top:.8rem;break-inside:avoid}
   .home .ex-more h3{break-after:avoid}
+  :root:has(.home) :is(.results .item,.close){break-inside:avoid}
+  :root:has(.home) .close h2{break-after:avoid}
   .atlas-stage{display:block;height:auto;max-height:none;aspect-ratio:auto;break-inside:avoid;margin:0 0 1rem}
   .atlas-stage > :not(canvas){display:none !important}
   .atlas-stage canvas{position:static !important;width:auto !important;height:3.8in !important;max-width:100%;margin:0 auto;object-fit:contain}
@@ -6491,5 +6493,5 @@ html.shelf-page .denom-l > div{flex-direction:row-reverse}
 :is(.inlink,.prose a:not(.pbtn),.note a,.rcontact a,.caselead a,.lens-find-line a,.rg-a,.register a,.sechead a):hover{text-decoration-line:underline;text-decoration-thickness:2px}
 :is(.stmt a,.hirebrief summary):hover,.full-audit summary:hover > :last-child{text-decoration:underline;text-underline-offset:.25em}
 :is(.what,.specimen) summary:hover,.sortset select:hover{color:var(--accent)}
-:is(.tools-bar,.atlas-controls) input:hover{border-color:var(--ink)}
+:is(.tools-bar,.atlas-controls) input:hover,html.shelf-page .tools-bar input[type=search]:hover{border-color:var(--ink)}
 @media screen{:is(a[href],button,summary,label.sw,[role="button"]):active{opacity:.65}}
