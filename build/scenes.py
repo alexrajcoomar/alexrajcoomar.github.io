@@ -11,8 +11,11 @@ zero(n)      Tax: an engraved nought, one stroke for each dollar of the
              the missing slip below it.
 value_map()  FP&A: contours of value over the two assumptions, read off the
              grid build/valuation.py recorded.
-price_lines()  Data: every purchase and selling line as one stroke, drawn
-             under both ways of averaging.
+price_steps()  Data: one product's purchases and sales, a stroke for each
+             unit. A step's height is its price and its length is what the
+             average lets it weigh.
+claim_lines()  Consulting: one line for each claim an audit run filed, and
+             what became of it.
 
 The forest behind the audit readings is drawn by site.js, from the places
 the four readings already hold on the page.
@@ -61,8 +64,10 @@ def zero_strokes(n):
     return out
 
 
-def zero(n_over, n_under, over, under, label):
-    """over and under are (figure, words) for the two halves."""
+def zero(n_over, n_under, over, under, label, shut=None):
+    """over and under are (figure, words) for the two halves; shut is the
+    figure and words the nought shows while it is whole. A reader with a
+    script can pull the halves apart; without one it stands with both named."""
     up = "".join(zero_strokes(n_over))
     lo = "".join(zero_strokes(n_under)) if n_under != n_over else None
     half = ('<use href="#z-up" transform="matrix(1 0 0 -1 0 %d)"/>' % ZH if lo is None
@@ -71,7 +76,11 @@ def zero(n_over, n_under, over, under, label):
             f'<svg viewBox="0 0 {ZW} {ZH}" fill="none" aria-hidden="true" focusable="false"><g class="z-over"><path id="z-up" d="{up}"/></g>'
             f'<g class="z-under">{half}</g><path class="z-axis" d="M-70 {ZH // 2}H{ZW + 70}"/></svg>'
             f'<p class="z-a" aria-hidden="true"><span>{over[1]}</span><b>{over[0]}</b></p>'
-            f'<p class="z-b" aria-hidden="true"><b>{under[0]}</b><span>{under[1]}</span></p></div>')
+            f'<p class="z-b" aria-hidden="true"><b>{under[0]}</b><span>{under[1]}</span></p>'
+            + (f'<p class="z-c jsonly" aria-hidden="true"><b>{shut[0]}</b><span>{shut[1]}</span></p>'
+               f'<input class="z-pull jsonly" type="range" min="0" max="100" value="0" aria-label="Pull the zero apart" '
+               f'data-shut="Whole. {shut[1]}, {shut[0]}" data-open="Apart. {over[0]}, {over[1]}. {under[0]}, {under[1]}">' if shut else "")
+            + '</div>')
 
 
 # --------------------------------------------------------- the value map
@@ -132,33 +141,74 @@ def value_map(grid, close, reads, step=1.0, index=10):
     return svg, labels, cl, (lambda t, g: (X(t) / W * 100, Y(g) / H * 100)), len(fine) + len(main)
 
 
-# ------------------------------------------------------- the price lines
-PL_TOP, PL_BOT = 1.40, .64            # price over average price, top and foot of a column
-LEVEL = (PL_TOP - 1.0) / (PL_TOP - PL_BOT)
+# ------------------------------------------------------- the price steps
+def step_scale(cost, sell):
+    """The price at the foot and at the top of a product's drawing. A step's
+    average is where its level line balances it, which holds from any foot,
+    so the foot is set to leave the lowest price something to stand on."""
+    ps = [p for _u, p in cost + sell]
+    lo, hi = min(ps), max(ps)
+    return lo - .36 * (hi - lo), hi + .06 * (hi - lo)
 
 
-def price_lines(prods, avgs):
-    """One stroke per recorded line, a small drawing per product. Height is
-    the line's price against that product's average selling price, which is
-    the level rule; length is the line's weight in the average: every line
-    alike, or by the units it moved."""
-    W, H = 24, 300
-    Y = lambda r: (PL_TOP - r) / (PL_TOP - PL_BOT) * H
-    out = []
-    for i, q in enumerate(prods):
-        g = ""
-        for how in (0, 1):
-            c_av, s_av = avgs[i][how]
-            d = {}
-            for key in ("cost", "sell"):
-                wt = [1.0 if how == 0 else float(u) for u, _p in q[key]]
-                big = max(wt)
-                bits = []
-                for w, (_u, p) in zip(wt, q[key]):
-                    ln = 20 * (.42 if how == 0 else max(.16, w / big))
-                    bits.append("M%s %sh%s" % (_n(2 if key == "cost" else 22 - ln), _n(Y(p / 100.0 / s_av)), _n(ln)))
-                d[key] = "".join(bits)
-            g += ('<g class="w%d"><path class="pl-s" d="%s"/><path class="pl-c" d="%s"/><path class="pl-a" d="M0 %sh24"/></g>'
-                  % (how, d["sell"], d["cost"], _n(Y(c_av / s_av))))
-        out.append('<svg viewBox="0 0 %d %d" preserveAspectRatio="none" aria-hidden="true" focusable="false">%s</svg>' % (W, H, g))
-    return out
+def price_steps(lines, scale, weighted=True):
+    """One half of the drawing, as the two paths site.js also writes: a
+    stroke for each unit, and the step each line makes. Weighted, a line is
+    as long as its units; counted equally, every line is as long as the next,
+    and a heavy one shows as strokes crowded into the same room."""
+    lo, hi = scale
+    Y = lambda p: (hi - p) / (hi - lo) * 100
+    whole = float(sum(u for u, _p in lines))
+    x, units, tops = 0.0, [], []
+    for u, p in lines:
+        w = 1000 * (u / whole if weighted else 1.0 / len(lines))
+        y = Y(p)
+        h = _n(100 - y, 2)
+        units.append("M%s 100v-%s" % (_n(x + w / u / 2, 2), h) + ("m%s %sv-%s" % (_n(w / u, 3), h, h)) * (u - 1))
+        tops.append("M%s %sh%s" % (_n(x, 2), _n(y, 2), _n(w, 2)))
+        x += w
+    return "".join(units), "".join(tops)
+
+
+# ------------------------------------------------------- the claim lines
+CL_W, CL_GATE, CL_PITCH, CL_SWAY, CL_PAD = 720, 300, 3.0, 13.0, 13.0
+CL_FATES = ("HELD", "NARROWED", "CONTESTED", "UNDETERMINED", "KILLED")
+CL_DOUBT = ("CONTESTED", "UNDETERMINED")
+
+
+def claim_lines(claims, rests):
+    """claims: id to fate, in the order filed; rests: the ids the verdict
+    rests on. Every claim enters at one pitch and meets the attack at the
+    rule. One that held goes on; one that was narrowed goes on thinner; one
+    left in doubt goes on dotted; one that was killed stops there. The lines
+    the verdict rests on run on to it, broken where the claim did not hold."""
+    loose = {f: [k for k, v in claims.items() if v == f and k not in rests] for f in CL_FATES}
+    order = loose["HELD"] + [k for k in claims if k in rests] + [k for f in CL_FATES[1:] for k in loose[f]]
+    n, first = len(order), len(loose["HELD"])
+    H = (n - 1) * CL_PITCH + 2 * (CL_SWAY + CL_PAD)
+    mid, basis = H / 2, [k for k in order if k in rests]
+    before, after = {}, {}
+
+    def to(x0, y0, x1, y1):
+        # a smooth step from one level to another, as one cubic
+        w = (x1 - x0) / 3.0
+        return "C%s %s %s %s %s %s" % (_n(x0 + w), _n(y0), _n(x1 - w), _n(y1), _n(x1), _n(y1))
+    for i, k in enumerate(order):
+        fate, on = claims[k], k in rests
+        y = mid + (i - (n - 1) / 2.0) * CL_PITCH
+        neck = mid + (i - first - 1) * CL_PITCH * .86
+        turn = CL_GATE * .7
+        before.setdefault("b" if on else fate[0].lower(), []).append(
+            "M0 %s" % _n(y - CL_SWAY) + to(0, y - CL_SWAY, turn, y + CL_SWAY) + to(turn, y + CL_SWAY, CL_GATE, neck))
+        if on:
+            end, x1 = mid + (basis.index(k) - (len(basis) - 1) / 2.0) * 9, CL_W
+        elif fate == "KILLED":
+            continue
+        else:
+            end, x1 = neck + (-13 if i < first else 13), CL_W * .8
+        way = ("bx" if fate == "KILLED" or fate in CL_DOUBT else "b") if on else ("d" if fate in CL_DOUBT else fate[0].lower())
+        after.setdefault(way, []).append("M%d %s" % (CL_GATE, _n(neck)) + to(CL_GATE, neck, CL_GATE + (x1 - CL_GATE) * .72, end) + "H%d" % x1)
+    draw = lambda part, d: "".join('<path class="cl-%s %s" d="%s"/>' % (k, part, "".join(v)) for k, v in d.items())
+    return ('<svg viewBox="0 0 %d %s" style="height:%spx" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
+            '<path class="cl-gate" d="M%d 0V%s"/>%s%s</svg>'
+            % (CL_W, _n(H), _n(H), CL_GATE, _n(H), draw("in", before), draw("out", after)))

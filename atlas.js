@@ -40,7 +40,7 @@
      check 27 holds this list and the key on the page to each other, so a
      channel drawn without a key entry, or a key entry nothing draws, fails
      the build. The label stages carry their own keys beside them. */
-  var CHANNELS = ["ind", "per", "cou", "too", "shr", "vis", "lnk", "dsc", "zon", "aut", "cor", "lgt", "lns"];
+  var CHANNELS = ["ind", "per", "cou", "too", "shr", "vis", "lnk", "dsc", "zon", "aut", "lgt", "lns"];
   /* Narrow: the sphere leads and the index follows. Tiny: there is no clear
      ring around the sphere to put type in at all. A tablet is the first and
      not the second. */
@@ -3618,8 +3618,10 @@
       }
       driftUntil = 0;
     } else {
-      flyTo({ pitch: -0.28, zoom: cam.zoom }, 800);
-      driftUntil = performance.now() + ((reduced || narrow()) ? 0 : 5200);
+      /* the page opens on its face, still; only a reader's own step out of
+         the tour is carried by a turn */
+      if (booted) flyTo({ pitch: -0.28, zoom: cam.zoom }, 800); else cam.pitch = -0.28;
+      driftUntil = 0;
     }
     showDocList();
     setView(view);
@@ -4145,11 +4147,12 @@
       if (on) shown = asides[i];
     }
     var slot = document.getElementById("atlas-lens");
-    if (slot && shown) {
+    var old = slot && slot.parentNode.querySelector(".atlas-find");
+    if (old) old.parentNode.removeChild(old);
+    /* with no role chosen there is no one finding to lead with */
+    if (slot && shown && v && v !== "all") {
       var clone = shown.cloneNode(true);
       clone.hidden = false;
-      var old = slot.parentNode.querySelector(".atlas-find");
-      if (old) old.parentNode.removeChild(old);
       /* Beside the sphere the finding is one line, the figure and the piece
          it comes from; the full finding and its check open under it. The
          instruments, not the finding, own the first screen here. */
@@ -4341,7 +4344,7 @@
         "\u201d: its territory is front and centre. Drag to turn the rest.";
     }
   }
-  else { toTour(0); }
+  else { toFree(false); }
 
   /* ------------------------------------ URL composer & passage return --- */
   function recordPassageReturn(p, ownerSlug, explicitHref) {

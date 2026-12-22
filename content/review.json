@@ -5,7 +5,7 @@
       "label": "Primary review",
       "unit": "capabilities",
       "title": "Three capabilities, one file each.",
-      "intent": "The three files this page leads with, one to a capability. Each card opens at the section that carries the working model rather than at the front of the document. Every count on a card is measured on this build; which three lead is a reading, declared in content/review.json and open to disagreement."
+      "intent": "The three files this page leads with, one to a capability. Each card opens at the section that carries the working model rather than at the front of the document. Every count on a card is measured; which three lead is my own reading, open to disagreement."
     },
     "supporting": {
       "label": "Supporting dossiers",

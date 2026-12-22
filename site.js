@@ -738,6 +738,24 @@
     });
   })();
 
+  /* ------------------------------------ a title keeps its place --
+     When a link opens a piece, the title on this page is named just before
+     the page is swapped out, and the piece's own title carries the same name,
+     so the browser moves one into the other. Browsers without cross-page
+     transitions never fire the event, and a reader who asked for less motion
+     gets no transition at all. */
+  (function () {
+    var last = null;
+    addEventListener("click", function (e) { last = e.target.closest && e.target.closest("a[href]"); }, true);
+    addEventListener("pageswap", function (e) {
+      if (!e.viewTransition || !last || reduced) return;
+      var row = last.querySelector(".sx-t,.rp-t") || (last.closest("h3,.res,.item,.priority-title,.support-title-card") && last);
+      if (!row || row.getBoundingClientRect().bottom < 0) return;
+      row.style.viewTransitionName = "piece-title";
+      e.viewTransition.finished.then(function () { row.style.viewTransitionName = ""; }, function () {});
+    });
+  })();
+
   /* ------------------------------------------------ back to the top --
      Only on pages long enough to need it, and only once the reader has
      gone far enough that the header is out of reach. */
@@ -745,6 +763,7 @@
     if (document.documentElement.scrollHeight < 3400) return;
     if (document.querySelector(".docbar")) return;   // documents carry their own
     var b = document.createElement("button");
+    var foot = document.querySelector("footer.site .fine");
     b.className = "totop"; b.type = "button";
     b.innerHTML = '<span aria-hidden="true">&#8593;</span> Top';
     b.setAttribute("aria-label", "Back to the top of the page");
@@ -757,7 +776,8 @@
     var tick = false;
     function run() {
       tick = false;
-      b.classList.toggle("on", (window.scrollY || document.documentElement.scrollTop) > 900);
+      /* and never over the last line of the footer, which has its own links */
+      b.classList.toggle("on", (window.scrollY || document.documentElement.scrollTop) > 900 && !(foot && foot.getBoundingClientRect().top < innerHeight));
     }
     addEventListener("scroll", function () {
       if (!tick) { tick = true; requestAnimationFrame(run); }
@@ -1264,7 +1284,7 @@
        on the Atlas page, which is this sphere's key; check 27 holds the two
        lists to each other. A channel drawn here and not listed there fails
        the build, and so does a key entry nothing draws. */
-    var CHANNELS = ["ind", "cou", "per", "too", "shr", "vis", "lnk", "dsc", "zon", "aut", "cor", "lns", "bcn", "cnt"];
+    var CHANNELS = ["ind", "cou", "per", "too", "shr", "vis", "lnk", "dsc", "zon", "aut", "lns", "bcn", "cnt"];
 
     /* This block sits outside the file's main closure, so it reads the motion
        preference for itself rather than borrowing a variable that is not in
@@ -1696,25 +1716,13 @@
     function damped(t, w) { if (t <= 0) return 0; var x = w * t; return 1 - (1 + x) * Math.exp(-x); }
     var SPRING_W = 17, CHORD_W = 30;
     var chordT0 = 0, corT0 = 0;
-    /* The corona: the light behind the sphere takes the hue of the faced
-       document's recorded origin, the field the statement sorts by. On
-       the dark ground independent work reads indigo over slate, coursework
-       cobalt, personal interest bronze over slate; on paper the same
-       origins read parchment, ivory and bone. Nothing faced: the accent,
-       as the sphere is lit at rest. The pair is the ground glow and the
-       limb halo. */
-    var CORONA = {
-      dark:  { independent: ["#6d5ce0", "#6b7aa6"], course: ["#2e6fe0", "#4a68a8"], personal: ["#b98a4c", "#6b7aa6"], author: ["#f3f3f0", "#6b7aa6"] },
-      light: { independent: ["#c9b27a", "#b8a374"], course: ["#e6dcbc", "#cfc39c"], personal: ["#c9bfa6", "#b3a88c"], author: ["#8a847c", "#8a847c"], none: ["#ddd9cf", "#bfb9aa"] }
-    };
+    /* The light behind the sphere: one quiet ground glow and one limb halo in
+       the site's one blue, the same whatever document is faced. */
     var corOrigin = "none", corFrom = null, corTo = null, COR_MS = 240;
     function hexRgb(h) { h = h.replace("#", ""); if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2]; var n = parseInt(h, 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
     function rgbaArr(c, a) { return "rgba(" + Math.round(c[0]) + "," + Math.round(c[1]) + "," + Math.round(c[2]) + "," + a.toFixed(3) + ")"; }
     function coronaPair(origin) {
-      /* at rest the plate keeps its own glass light: the accent's blue,
-         deeper on paper */
-      var tab = CORONA[DK ? "dark" : "light"][origin];
-      if (!tab || origin === "none") tab = DK ? ["#8fb6ee", "#6f93cc"] : ["#5b7fb3", "#6a8cbd"];
+      var tab = DK ? ["#8fb6ee", "#6f93cc"] : ["#5b7fb3", "#6a8cbd"];
       return [hexRgb(tab[0]), hexRgb(tab[1])];
     }
     /* A change of origin crossfades over COR_MS and then stops asking for
@@ -2099,8 +2107,8 @@
       if (lit) {
         var ga = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.13);
         ga.addColorStop(0, sea);
-        ga.addColorStop(0.884, rgbaArr(cor[0], isDark ? 0.3 : 0.2));
-        ga.addColorStop(0.93, rgbaArr(cor[1], 0.13));
+        ga.addColorStop(0.884, rgbaArr(cor[0], isDark ? 0.1 : 0.12));
+        ga.addColorStop(0.93, rgbaArr(cor[1], 0.05));
         ga.addColorStop(1, rgbaArr(cor[1], 0));
         ctx.fillStyle = ga;
         ctx.beginPath();
@@ -2261,9 +2269,9 @@
         if (!isStarLit && si2 !== hd) continue;
         var sp = project(nrm(sd.p));
         if (sp[2] <= 0.04) continue;
-        var haloR = (si2 === hd ? 13 : lensLit ? 9.5 : 7.5) * Math.max(0.75, S);
+        var haloR = (si2 === hd ? 11 : lensLit ? 7.5 : 5) * Math.max(0.75, S);
         var gh = ctx.createRadialGradient(sp[0], sp[1], 0, sp[0], sp[1], haloR);
-        gh.addColorStop(0, rgba(brassCore, isDark ? (si2 === hd ? 0.82 : 0.56) : (si2 === hd ? 0.52 : 0.34)));
+        gh.addColorStop(0, rgba(brassCore, isDark ? (si2 === hd ? 0.7 : lensLit ? 0.4 : 0.2) : (si2 === hd ? 0.46 : lensLit ? 0.3 : 0.16)));
         gh.addColorStop(0.38, rgba(brassCore, isDark ? 0.18 : 0.12));
         gh.addColorStop(1, rgba(brassCore, 0));
         ctx.fillStyle = gh;
@@ -2272,7 +2280,7 @@
         ctx.fill();
         ctx.fillStyle = isDark ? "#f3f3f0" : "#0d3a73";
         ctx.beginPath();
-        ctx.arc(sp[0], sp[1], si2 === hd ? 2.1 : 1.45, 0, Math.PI * 2);
+        ctx.arc(sp[0], sp[1], si2 === hd ? 2.1 : 1.3, 0, Math.PI * 2);
         ctx.fill();
       }
 
@@ -2280,8 +2288,8 @@
       var gr = ctx.createRadialGradient(cx, cy, 0, cx, cy, R);
       gr.addColorStop(0, rgba(cool, 0));
       gr.addColorStop(0.84, rgba(cool, 0));
-      gr.addColorStop(0.975, rgba(ice, 0.15));
-      gr.addColorStop(1, rgba(ice, 0.42));
+      gr.addColorStop(0.975, rgba(ice, 0.05));
+      gr.addColorStop(1, rgba(ice, 0.16));
       ctx.fillStyle = gr;
       ctx.beginPath();
       ctx.arc(cx, cy, R, 0, Math.PI * 2);
@@ -2289,10 +2297,10 @@
       ctx.restore();
 
       /* 5. Crisp limb stroke at r + hairline at r+2 */
-      ctx.strokeStyle = rgba(ice, 0.9);
-      ctx.lineWidth = 1.05;
+      ctx.strokeStyle = rgba(ice, 0.62);
+      ctx.lineWidth = 1;
       ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
-      ctx.strokeStyle = rgba(ice, 0.6);
+      ctx.strokeStyle = rgba(ice, 0.28);
       ctx.lineWidth = 0.5;
       ctx.beginPath(); ctx.arc(cx, cy, R + 2, 0, Math.PI * 2); ctx.stroke();
 
@@ -3409,45 +3417,92 @@
   });
 })();
 
-/* ---- the inventory test on the home page: one switch over forty products.
-   Every figure comes from the build's own payload; the total and the count
-   are sums of the cents it lists, and nothing here rounds an average before
-   comparing it. ---- */
+/* ---- the price test on the home page. Each side holds one product's lines
+   as steps, a stroke for each unit; the switch decides how much each line
+   weighs, and the steps and the average they balance on move together, which
+   is the whole argument. The figures printed are the end state at once: only
+   the drawing travels, and only after a reader's own action. ---- */
 (function () {
   var box = document.getElementById("iv"), src = document.getElementById("iv-data");
   if (!box || !src) return;
-  var rows = JSON.parse(src.textContent), how = 1;
-  var tiles = [].slice.call(box.querySelectorAll(".iv-p"));
-  var modes = [].slice.call(box.querySelectorAll(".iv-modes button"));
-  var line = box.closest(".exhibit") || box;
-  var total = line.querySelector(".ex-fig b"), count = line.querySelector(".ex-fig span");
-  var read = box.querySelector(".iv-read"), sel = 0;
+  var data = JSON.parse(src.textContent), rows = data.rows, all = function (q) { return [].slice.call(box.querySelectorAll(q)); };
+  var tiles = all(".iv-p"), plot = box.querySelector(".ps"), mid = box.querySelector(".ps-mid"), read = box.querySelector(".iv-read");
+  var line = box.closest(".exhibit") || box, total = line.querySelector(".ex-fig b"), count = line.querySelector(".ex-fig span");
+  var still = matchMedia("(prefers-reduced-motion:reduce)"), sel = 0, raf = 0;
+  var side = { c: { on: 1, t: 1 }, s: { on: 1, t: 1 } };
+  ["c", "s"].forEach(function (k) {
+    var h = box.querySelector(".ps-" + k), d = side[k];
+    d.units = h.querySelector(".ps-u"); d.tops = h.querySelector(".ps-t"); d.note = h.querySelector(".ps-n"); d.box = h.querySelector("input");
+    d.box.checked = true;
+    d.box.addEventListener("change", function () { d.on = d.box.checked ? 1 : 0; tell(); travel(); });
+  });
   function money(cents) { return "$" + (cents / 100).toLocaleString("en-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function part(tag, text) { var e = document.createElement(tag); e.textContent = text; return e; }
+  function sum(l, f) { return l.reduce(function (a, x) { return a + f(x); }, 0); }
+  /* an average as a numerator and a denominator, so two are compared exactly */
+  function ratio(l, on) { return on ? [sum(l, function (x) { return x[0] * x[1]; }), sum(l, function (x) { return x[0]; })] : [sum(l, function (x) { return x[1]; }), l.length]; }
+  function over(r) { var a = ratio(r[2], side.c.on), b = ratio(r[3], side.s.on); return a[0] * b[1] > b[0] * a[1]; }
+  function lines(k) { return rows[sel][k === "c" ? 2 : 3]; }
+  function scale() {
+    var ps = rows[sel][2].concat(rows[sel][3]).map(function (x) { return x[1]; }), lo = Math.min.apply(0, ps), hi = Math.max.apply(0, ps);
+    return [lo - 0.36 * (hi - lo), hi + 0.06 * (hi - lo)];
+  }
+  function draw() {
+    var sc = scale(), Y = function (p) { return (sc[1] - p) / (sc[1] - sc[0]) * 100; }, f = function (x, n) { return +x.toFixed(n); };
+    ["c", "s"].forEach(function (k) {
+      var l = lines(k), whole = sum(l, function (x) { return x[0]; }), x = 0, units = "", tops = "", level = 0;
+      l.forEach(function (q) {
+        var w = 1000 * (side[k].t * q[0] / whole + (1 - side[k].t) / l.length), y = Y(q[1]), h = f(100 - y, 2);
+        units += "M" + f(x + w / q[0] / 2, 2) + " 100v-" + h + ("m" + f(w / q[0], 3) + " " + h + "v-" + h).repeat(q[0] - 1);
+        tops += "M" + f(x, 2) + " " + f(y, 2) + "h" + f(w, 2);
+        level += w / 1000 * q[1]; x += w;
+      });
+      side[k].units.setAttribute("d", units); side[k].tops.setAttribute("d", tops);
+      plot.style.setProperty("--" + k, (Y(level) / 100).toFixed(4));
+    });
+  }
+  function travel() {
+    cancelAnimationFrame(raf);
+    var from = [side.c.t, side.s.t], t0 = 0;
+    if (still.matches) { side.c.t = side.c.on; side.s.t = side.s.on; draw(); return; }
+    raf = requestAnimationFrame(function step(now) {
+      t0 = t0 || now;
+      var u = Math.min(1, (now - t0) / 420), e = 1 - Math.pow(1 - u, 3);
+      side.c.t = from[0] + (side.c.on - from[0]) * e; side.s.t = from[1] + (side.s.on - from[1]) * e;
+      draw();
+      if (u < 1) raf = requestAnimationFrame(step);
+    });
+  }
+  /* everything in words and figures, for the state just chosen */
+  function tell() {
+    var at = side.c.on + 2 * side.s.on, r = rows[sel], n = 0;
+    rows.forEach(function (q, i) {
+      var on = over(q);
+      if (on) n++;
+      tiles[i].classList.toggle("on", on);
+      tiles[i].setAttribute("aria-label", q[0] + (on ? ", flagged" : ", no exception"));
+    });
+    total.textContent = data.sums[at];
+    count.textContent = "to investigate, " + n + " of " + rows.length + " products flagged";
+    var a = ratio(r[2], side.c.on), b = ratio(r[3], side.s.on), c = a[0] / a[1], s = b[0] / b[1], up = over(r);
+    mid.classList.toggle("over", up);
+    mid.querySelector(".ps-ca b").textContent = money(c); mid.querySelector(".ps-sa b").textContent = money(s);
+    read.textContent = "";
+    read.appendChild(part("b", "Product " + r[0]));
+    read.appendChild(part("strong", up ? money(r[4][at]) + " to investigate" : "No exception"));
+    read.appendChild(part("span", up ? "Cost is above price, across " + r[1] + " in stock, on unrounded averages." : "Price stays above cost."));
+    ["c", "s"].forEach(function (k) {
+      var l = lines(k), big = l.reduce(function (m, x) { return x[0] > m[0] || (x[0] === m[0] && x[1] > m[1]) ? x : m; });
+      side[k].note.textContent = l.length + " lines, " + sum(l, function (x) { return x[0]; }) + " units. The largest is " + big[0] + " units at " + money(big[1]) + ".";
+    });
+    plot.setAttribute("aria-label", r[0] + ": average cost " + money(c) + " against average price " + money(s) + ".");
+  }
   function show(i) {
     tiles[sel].setAttribute("aria-pressed", "false"); tiles[sel].tabIndex = -1;
     sel = i;
     tiles[i].setAttribute("aria-pressed", "true"); tiles[i].tabIndex = 0;
-    var r = rows[i], av = r[2][how], ct = r[3][how];
-    read.textContent = "";
-    read.appendChild(part("b", r[0] + ", " + r[1] + " in stock"));
-    read.appendChild(part("strong", ct ? money(ct) + " to investigate" : "No exception"));
-    read.appendChild(part("span", "Average cost $" + av[0].toFixed(4) + ", average price $" + av[1].toFixed(4)));
-  }
-  function weigh(h) {
-    how = h;
-    box.querySelector(".iv-grid").setAttribute("data-w", String(h));
-    var sum = 0, n = 0;
-    modes.forEach(function (b, k) { b.setAttribute("aria-pressed", String(k === h)); });
-    rows.forEach(function (r, i) {
-      var on = r[2][h][0] > r[2][h][1];
-      if (on) { sum += r[3][h]; n++; }
-      tiles[i].classList.toggle("on", on);
-      tiles[i].setAttribute("aria-label", r[0] + (on ? ", flagged" : ", no exception"));
-    });
-    total.textContent = money(sum);
-    count.textContent = "to investigate, " + n + " of " + rows.length + " products flagged";
-    show(sel);
+    cancelAnimationFrame(raf); side.c.t = side.c.on; side.s.t = side.s.on;
+    tell(); draw();
   }
   tiles.forEach(function (b, i) {
     if (b.getAttribute("aria-pressed") === "true") sel = i;
@@ -3460,7 +3515,72 @@
       if (to >= 0 && to < tiles.length) { show(to); tiles[to].focus(); }
     });
   });
-  modes.forEach(function (b, h) { b.addEventListener("click", function () { weigh(h); }); });
+})();
+
+/* ---- the nought in the tax scene comes apart in the reader's hand. The
+   slider on its centre line is the control, for a mouse, a finger or the
+   arrow keys; pressing the nought itself opens or closes it. ---- */
+(function () {
+  var fig = document.querySelector(".fig-zero"), pull = fig && fig.querySelector(".z-pull");
+  if (!pull) return;
+  var still = matchMedia("(prefers-reduced-motion:reduce)"), raf = 0;
+  fig.classList.add("z-live");
+  function set(v) {
+    pull.value = v; v = +pull.value;
+    fig.style.setProperty("--o", v / 100);
+    pull.setAttribute("aria-valuetext", v < 25 ? pull.dataset.shut : pull.dataset.open);
+  }
+  function go(to) {
+    cancelAnimationFrame(raf);
+    var from = +pull.value, t0 = 0;
+    if (still.matches) { set(to); return; }
+    raf = requestAnimationFrame(function step(now) {
+      t0 = t0 || now;
+      var u = Math.min(1, (now - t0) / 420);
+      set(from + (to - from) * (1 - Math.pow(1 - u, 3)));
+      if (u < 1) raf = requestAnimationFrame(step);
+    });
+  }
+  pull.step = "any";
+  pull.addEventListener("input", function () { cancelAnimationFrame(raf); set(+pull.value); });
+  pull.addEventListener("keydown", function (e) {
+    var to = { ArrowRight: 10, ArrowUp: 10, ArrowLeft: -10, ArrowDown: -10 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault(); cancelAnimationFrame(raf); set(+pull.value + to);
+  });
+  fig.querySelector("svg").addEventListener("click", function () { go(+pull.value > 50 ? 0 : 100); });
+  set(0);
+})();
+
+/* ---- the audit readings can be chosen. A reading is a tree; choosing one
+   puts its score, its verdict and its name beside the wood, and the wood
+   lights that tree. The page already holds all four, so nothing is computed
+   here. ---- */
+(function () {
+  var sec = document.getElementById("audit"), trees = sec ? [].slice.call(sec.querySelectorAll(".wd-t")) : [];
+  if (!trees.length) return;
+  var fig = sec.querySelector(".ex-fig b"), say = sec.querySelector(".ex-v");
+  sec.querySelector(".wd-box").setAttribute("role", "group");
+  trees.forEach(function (t, i) {
+    var b = document.createElement("button"), words = [].slice.call(t.children);
+    b.type = "button"; b.className = "wd-b";
+    b.setAttribute("aria-label", words.map(function (e) { return e.textContent; }).reverse().join(": "));
+    b.setAttribute("aria-pressed", String(t.classList.contains("on")));
+    words.forEach(function (e) { e.setAttribute("aria-hidden", "true"); });
+    t.appendChild(b);
+    b.addEventListener("click", function () {
+      if (t.classList.contains("on")) return;
+      trees.forEach(function (o) { var on = o === t; o.classList.toggle("on", on); o.lastChild.setAttribute("aria-pressed", String(on)); });
+      fig.textContent = words[0].textContent;
+      say.textContent = t.dataset.say;
+      sec.dispatchEvent(new CustomEvent("reading"));
+    });
+    b.addEventListener("keydown", function (e) {
+      var to = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!to || !trees[i + to]) return;
+      e.preventDefault(); trees[i + to].lastChild.focus(); trees[i + to].lastChild.click();
+    });
+  });
 })();
 
 /* ---- the forest behind the audit readings. The page already holds four
@@ -3581,4 +3701,5 @@
   if ("requestIdleCallback" in window) requestIdleCallback(again, { timeout: 1200 }); else setTimeout(again, 200);
   if ("ResizeObserver" in window) new ResizeObserver(again).observe(plate); else addEventListener("resize", again);
   new MutationObserver(function () { last = ""; again(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  sec.addEventListener("reading", draw);
 })();
