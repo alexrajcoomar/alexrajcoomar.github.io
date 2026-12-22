@@ -429,8 +429,8 @@ details.tblwrap summary:hover{color:var(--acc)}
   addEventListener('afterprint',function(){ set(t); setTimeout(function(){ paper=false; },0); });
 })();
 </script>
-<link rel="stylesheet" href="pieces.css?v=4ae79239">
-<link rel="stylesheet" href="voice.css?v=95940e6a">
+<link rel="stylesheet" href="pieces.css?v=20d54846">
+<link rel="stylesheet" href="voice.css?v=d803514b">
 <style id="__title">@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}header .brand{view-transition-name:piece-title;width:fit-content}</style>
 <!--/__meta-->
 </head>
@@ -2650,9 +2650,9 @@ document.addEventListener('DOMContentLoaded', function () {
     last=y; }
   function q(){ if(!t){ t=true; requestAnimationFrame(run); } }
   addEventListener('scroll',q,{passive:true}); run();
-  /* a tool on a phone: the two links head the page instead of floating on it */
+  /* a tool on a phone or a tablet: the two links head the page instead of floating on it */
   if(TH<0&&window.matchMedia&&!document.querySelector('header.top')){
-    var phone=matchMedia('(max-width:44rem)');
+    var phone=matchMedia('(max-width:64rem),(max-height:40rem)');
     var place=function(){ if(phone.matches) document.body.insertBefore(p,document.body.firstChild); else document.body.appendChild(p); };
     if(phone.matches) place();
     if(phone.addEventListener) phone.addEventListener('change',place);
