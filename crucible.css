@@ -165,7 +165,7 @@ header.cm-mast { padding: 1.75rem 0; margin: 0; border: none }
   .tiles a { font-size: .72rem }
   #runs .cm-grid > :last-child { display: flex; flex-direction: column }
   #runs h2 { order: -2; margin: 0 }
-  #runs .run-index { order: -1 }
+  #runs :is(.strip-key, .run-index) { order: -1 }
   #runs table { display: flex; flex-direction: column }
   #runs caption { order: 1; padding: .8rem 0 0 }
   #runs tbody { grid-template-columns: 1fr }
@@ -199,4 +199,18 @@ header.cm-mast { padding: 1.75rem 0; margin: 0; border: none }
   .return { display: none }
   .cm-wrap details::details-content { content-visibility: visible }
   .cm-wrap .claim[hidden] { display: block }
+}
+
+/* The key to the strips: each swatch is a cell of a strip, at its own height,
+   and on paper the strips and the key keep their colours. */
+.strip-key { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1.4rem; margin: 1.4rem 0 .4rem; color: var(--ink-2); font-size: .9rem; max-width: none }
+.strip-key span { display: inline-flex; align-items: baseline; gap: .5rem }
+.strip-key i { background: var(--fate); width: .55rem; height: 1rem; align-self: end; margin-bottom: .15rem }
+.strip-key [data-fate="CONTESTED"] i { height: .65rem }
+.strip-key [data-fate="UNDETERMINED"] i { height: .35rem }
+@media print {
+  .strip i, .strip-key i { -webkit-print-color-adjust: exact; print-color-adjust: exact }
+  .cm-wrap :is(.strip, .strip-key) [data-fate="HELD"] { --fate: #0f6b58 }
+  .cm-wrap :is(.strip, .strip-key) [data-fate="NARROWED"] { --fate: #b08a52 }
+  .cm-wrap :is(.strip, .strip-key) [data-fate="KILLED"] { --fate: #a5382b }
 }

@@ -101,6 +101,10 @@ def render(root=ROOT):
         tally["runs"] += 1
         tally["claims"] += len(claims)
         tally["basis"] += len(rests)
+    # the strips' key, in the words the run pages set beside their own totals
+    names = ''.join(f'<span data-fate="{fate}"><i></i>{fate.capitalize()}</span>' for fate in MARKS)
+    page = re.sub(r'(?:<!--__key-->.*?<!--/__key-->\n)?(<div class="cm-tblwrap run-index">)',
+                  lambda m: f'<!--__key--><p class="strip-key">{names}</p><!--/__key-->\n{m[1]}', page, count=1, flags=re.S)
     updates[cockpit] = page
     return updates, tally
 
