@@ -2327,8 +2327,7 @@ def corpus_svg():
            f'The independent block and the coursework block are close to the same size." '
            f'class="corpusfig">']
     out.append('<style>'
-      '.cf-h{font:600 11px/1 InterVar,Helvetica,Arial,sans-serif;letter-spacing:.09em;'
-      'text-transform:uppercase;fill:var(--ink-3)}'
+      '.cf-h{font:600 12.5px/1 InterVar,Helvetica,Arial,sans-serif;fill:var(--ink)}'
       '.cf-n{font:400 11.5px/1 InterVar,Helvetica,Arial,sans-serif;fill:var(--ink-2)}'
       '.cf-t{font:500 11.5px/1 InterVar,Helvetica,Arial,sans-serif;fill:var(--ink)}'
       '.cf-v{font:400 11px/1 InterVar,Helvetica,Arial,sans-serif;fill:var(--ink-3);'
@@ -3558,7 +3557,11 @@ def exhibits():
                        f'{icon("go") if ic == "go" else ""}</a>' for h, t, ic in c["links"])
         also = "".join(f'<li><a href="{esc(evidence_href(r, p))}">{esc(plain_name(p)[0])}</a><span>{esc(plain_name(p)[1])}</span></li>'
                        for p in exhibit_more(r, f["slug"]))
-        steps = "".join("<li>%s</li>" % esc(x) for x in f["prov"])
+        # a file this list names is one press away, when the tree holds it
+        steps = "".join("<li>%s</li>" % re.sub(
+            r"[A-Za-z0-9][\w/-]*(?:\.[\w-]+)*\.(?:csv|json|html|py)\b",
+            lambda m: '<a href="%s">%s</a>' % (m[0], m[0]) if os.path.isfile(os.path.join(ROOT, m[0])) else m[0],
+            esc(x)) for x in f["prov"])
         head = "".join("<span>%s</span> " % esc(x) for x in re.split(r"(?<=[.]) ", c["h"])).strip()
         head = head.replace(esc(c["em"]), "<em>%s</em>" % esc(c["em"]), 1)
         out.append(f"""<section class="exhibit" id="{rid}" data-role="{rid}" data-url="{esc(f['href'].split('#')[0])}" aria-labelledby="{rid}-h">
@@ -4672,7 +4675,6 @@ def marks_block():
     # a mark whose file is missing has no reading; check 34 refuses the build
     # over that, and this page says so rather than falling over first
     thin = min([v["thinnest_px"] for v in V.values() if v["thinnest_px"]] or [0])
-    ins = V["brand"].get("inspect") or {}
 
     def srow(lbl, mark, cell, scale, px, tpx):
         return ('<tr><th scope="row">{}</th><td>{}</td><td class="tnum">{}</td>'
@@ -4687,19 +4689,9 @@ def marks_block():
     rows = "".join(
         srow(lbl, V[k]["mark"], share(V[k]["drawn"], V[k]["of"]), V[k]["scale"], V[k]["px"],
              V[k]["thinnest_px"])
-        for k, lbl in (("brand", "The header, at rest"),
-                       ("favicon", "The tab icon"),
+        for k, lbl in (("favicon", "The tab icon"),
                        ("controls", "The tests of controls"),
-                       ("atlas", "The Atlas"),
-                       ("author", "Beside the author's name"),
                        ("card", "The link-preview card")))
-    if ins:
-        rows += srow("The header, under a pointer", V["brand"]["mark"],
-                     share(ins["drawn"], V["brand"]["of"]), ins["scale"], V["brand"]["px"],
-                     ins["thinnest_px"])
-    if not SL.get("missing"):
-        rows += srow("The seal, above the facts", "seal", share(SL["drawn"], SL["elements"]),
-                     SL["scale"], SL["px"], SL["thinnest_px"])
     # the figure is generated rather than reduced from a file, so its cell
     # counts what the statement's figures draw between them
     rows += srow("The figure on every statement row", "fingerprint",
@@ -4728,9 +4720,9 @@ def marks_block():
     band on a real arc, and a calibration band of {SL['stations']} stations exactly {SL['step']:g} degrees apart,
     {SL['ticks']} of them fine ticks, {SL['cardinals']} cardinal rules, and the north station left to the observer
     rather than drawn as a tick. The sheet intends divisions every {SL['step']:g} degrees for the polar datum and that
-    file carries them every 45; this one carries them every {SL['step']:g}. Of its {SL['elements']} elements the site draws {SL['drawn']}: the innermost ring is
-    {marks_mod.SEAL_DROP:g} units and could not hold an edge at any size this
-    site uses, so it is dropped rather than drawn as a smear.</p>""")
+    file carries them every 45; this one carries them every {SL['step']:g}. Its innermost ring is
+    {marks_mod.SEAL_DROP:g} units and could not hold an edge at the size it was drawn for, so a drawing of it keeps
+    {SL['drawn']} of its {SL['elements']} elements. The build still checks the file, and no page shows it.</p>""")
 
     return f"""
 <section class="band colo ground" id="marks">
@@ -4739,16 +4731,12 @@ def marks_block():
     <span class="count">{F['elements'] + G['elements'] + SL.get('elements', 0)} elements in {len(F['marks']) + G['n'] + (0 if SL.get('missing') else 1)} files</span></div>
   <div class="prose measure">
     <p>The identity is drawn rather than typed: a monogram whose A and R stand on one vertical datum, in the
-    header of every generated page, on the bar at the top of every standalone piece, in the tab icon, and
-    on the link-preview card a pasted link shows.
-    In the header it holds two layers. At rest it draws the {V['brand']['drawn']} strokes of the letters;
-    point at it or reach it with a keyboard and it draws the {ins.get('drawn', 0)} construction elements those
-    letters were measured from, which are the circle the A sits in, the datum both letters stand on, and the
-    ticks at the apex and the two feet. The other two marks stand where they mean something. The delta heads the
+    tab icon of every page and on the link-preview card a pasted link shows. The header carries the name in
+    type and no mark. The delta heads the
     tests of controls because its own sequence is that page's: evidence, a change, a verified datum, a ledger
-    record. The polar datum stands beside the author's name because it is this site's own
-    sphere abstracted, and the filled node at its north pole is the author's mark among the
-    {format(len(ATLAS['points']), ',')} on that sphere.</p>
+    record. The polar datum is this site's own sphere abstracted, and the filled node at its north pole is the
+    author's mark among the {format(len(ATLAS['points']), ',')} on that sphere. The Atlas draws the sphere itself,
+    so the datum is kept in the files and no page shows it.</p>
     <p>A stroke renders at its width times the size it is drawn, over the {F['grid']} unit grid the marks are
     authored on, so a line thinner than one device pixel cannot hold an edge. Each surface therefore draws
     only what it can hold and multiplies every stroke it keeps by one factor. The thinnest line any surface
@@ -5048,12 +5036,9 @@ def page_colophon(summary=None):
       shell pages paint no drop shadow; the search panel sits on the browser's own backdrop. On a
       piece a shadow sits only under what floats over its text: the contents drawer on a phone, the
       reading-position pill, the section menu and the tips; a piece's own sheet keeps whatever it
-      declared. One accent, blue, for the independent work on the sphere and for links. A second
-      accent, violet, means one thing: a link one document's prose makes to another. It is the colour
-      of the chords on the Atlas, of the key entry that names them and of the link counts in the
-      sphere's card, and it appears nowhere else; it is violet because no figure on this site has spent
-      that hue. The home sphere is a smaller plate with one thing to say at a time, so its chords take the
-      blue. A panel sits one step above the ground behind a one-pixel edge. Dark mode is a selected set of tokens rather than an inversion, and the
+      declared. One accent, blue: the independent work on the sphere, the links on a page, and on both
+      spheres the chords, a chord being a link one document's prose makes to another. A chord is told from
+      a mark by being a line. A panel sits one step above the ground behind a one-pixel edge. Dark mode is a selected set of tokens rather than an inversion, and the
       manual toggle wins over the system setting in both directions.</dd>
 
       <dt>An exhibit for each role</dt>
