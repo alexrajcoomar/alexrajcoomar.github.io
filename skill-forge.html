@@ -278,14 +278,25 @@ h1{font-size:21px;margin:12px 0 4px}
 <meta name="twitter:image" content="https://alexrajcoomar.net/cards/skill-forge.png">
 <script>
 (function(){
-  var d=document.documentElement;
-  try{var t=localStorage.getItem('theme'); if(t) d.setAttribute('data-theme',t);}catch(e){}
+  var d=document.documentElement,t='dark',paper=false;
+  function kept(){ try{ return localStorage.getItem('theme')==='light'?'light':'dark'; }catch(e){ return t; } }
+  function set(v){
+    if(v===d.getAttribute('data-theme')) return;
+    var own=document.getElementById('themeBtn')||document.getElementById('themebtn');
+    if(own) own.click();
+    if(d.getAttribute('data-theme')!==v) d.setAttribute('data-theme',v);
+  }
+  t=kept(); d.setAttribute('data-theme',t); window.__theme=set;
   new MutationObserver(function(){
-    try{
-      var v=d.getAttribute('data-theme');
-      if(v) localStorage.setItem('theme',v); else localStorage.removeItem('theme');
-    }catch(e){}
+    var v=d.getAttribute('data-theme');
+    if(v!=='light'&&v!=='dark'){ d.setAttribute('data-theme','dark'); return; }
+    if(paper||v===t) return;
+    t=v; try{ localStorage.setItem('theme',v); }catch(e){}
   }).observe(d,{attributes:true,attributeFilter:['data-theme']});
+  addEventListener('storage',function(e){ if(e.key==='theme') set(kept()); });
+  addEventListener('pageshow',function(e){ if(e.persisted) set(kept()); });
+  addEventListener('beforeprint',function(){ paper=true; set('light'); });
+  addEventListener('afterprint',function(){ set(t); setTimeout(function(){ paper=false; },0); });
 })();
 </script>
 <!--/__meta-->
@@ -2239,6 +2250,13 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http")){
 :root[data-theme="dark"] #__rb-pill:hover{background:#fff;color:#000}
 @media (prefers-reduced-motion:reduce){#__rb-pill{transition:none}}
 @media print{#__rb-pill{display:none !important}}
+/* On a phone nothing floats over the words. The way back stands in the flow:
+   at the foot of a page that has the bar, and at the head of one that has not. */
+@media (max-width:44rem){
+  #__rb-pill:not(.__rb-pair){position:static;margin:1.25rem 1rem;opacity:1;transform:none;pointer-events:auto;transition:none;
+    padding:.35rem 0;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:#14509b;font-size:15px;font-weight:560}
+  :root[data-theme="dark"] #__rb-pill:not(.__rb-pair){background:none;color:#8fb6ee}
+}
 #__rb-pill.__rb-pair{
   max-width:calc(100% - 28px);padding:0;border:0;background:none;
   box-shadow:none;border-radius:0;backdrop-filter:none;gap:6px;
@@ -2261,7 +2279,14 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http")){
 :root[data-theme="dark"] #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
 #__rb-pill.__rb-pair a:hover{ text-decoration:underline }
 #__rb-pill.__rb-pair a:focus-visible,#__rb a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
-body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
+@media (min-width:44.001rem){body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}}
+@media (max-width:44rem){
+  :root #__rb-pill.__rb-pair,:root[data-theme] #__rb-pill.__rb-pair{position:static;display:flex;justify-content:space-between;gap:1rem;width:100%;max-width:none !important;margin:0 !important;box-sizing:border-box;
+    padding:0 1rem;opacity:1;transform:none;pointer-events:auto;transition:none;background:#faf9f6;border:0;border-bottom:1px solid #ddd9cf}
+  :root[data-theme="dark"] #__rb-pill.__rb-pair{background:#0d0e11;border-color:#26282d}
+  :root[data-theme] #__rb-pill.__rb-pair a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0;background:none;border:0;color:#55524a;font-size:14px;font-weight:520}
+  :root[data-theme="dark"] #__rb-pill.__rb-pair a{color:#b9bbc1}
+}
 /* A tool keeps its original provenance line in the end card. */
 #__rb-from{margin:0;font:400 13px/1.45 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#66635a;max-width:70ch}
 #__rb-from b{font-weight:600;color:#55524a}
@@ -2287,6 +2312,22 @@ body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
 :root[data-theme="dark"] #passage-return .passage-ret-link{background:#0d0e11;border-color:#3c3e45;color:#8fb6ee}
 :root[data-theme="dark"] #passage-return .passage-ret-x{border-color:#3c3e45;color:#b9bbc1}
 @media print{#passage-return{display:none !important}}
+/* A drawing too wide to read on a phone keeps a readable size in a frame of
+   its own that scrolls: a line over it says so, its far edge fades while there
+   is more to see, and the arrow keys scroll it. The page never does. */
+.__fs-cue{display:none}
+@media screen and (max-width:44rem){
+  .__fs-cue{display:block;box-sizing:border-box;width:100%;max-width:none;margin:0 0 .35rem;text-align:right;color:#14509b;
+    font:500 13px/1.4 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:0;text-transform:none}
+  :root[data-theme="dark"] .__fs-cue{color:#8fb6ee}
+  .__fso{width:100%;min-width:0;max-width:100%}
+  .__fs{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding-bottom:.35rem;
+    -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 2.25rem),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 2.25rem),transparent)}
+  .__fs.__end{-webkit-mask-image:none;mask-image:none}
+  .__fs:focus-visible{outline:2px solid #14509b;outline-offset:2px}
+  :root[data-theme="dark"] .__fs:focus-visible{outline-color:#8fb6ee}
+  svg.__fsd{display:block;width:var(--fsw) !important;min-width:var(--fsw) !important;max-width:none !important;height:auto !important}
+}
 </style>
 <!-- With scripts off nothing ever adds the __on class, and the only way
      back from a tool page vanished. The pill needs its script for the
@@ -2313,6 +2354,57 @@ body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
     last=y; }
   function q(){ if(!t){ t=true; requestAnimationFrame(run); } }
   addEventListener('scroll',q,{passive:true}); run();
+  /* a tool on a phone: the two links head the page instead of floating on it */
+  if(TH<0&&window.matchMedia&&!document.querySelector('header.top')){
+    var phone=matchMedia('(max-width:44rem)');
+    var place=function(){ if(phone.matches) document.body.insertBefore(p,document.body.firstChild); else document.body.appendChild(p); };
+    if(phone.matches) place();
+    if(phone.addEventListener) phone.addEventListener('change',place);
+  }
+})();
+/* a drawing on a phone: where its smallest label would be drawn well under 9px
+   (under 8.5, so that no frame scrolls for a hair), the drawing is set wide
+   enough for 9 and scrolls in a frame of its own */
+(function(){
+  if(!window.matchMedia) return;
+  var phone=matchMedia('(max-width:44rem)'),FLOOR=9;
+  function smallest(s){
+    var m=0;
+    [].forEach.call(s.querySelectorAll('text'),function(t){
+      if(!t.textContent.trim()) return;
+      var c=t.getScreenCTM(); if(!c) return;
+      var v=parseFloat(getComputedStyle(t).fontSize)*Math.hypot(c.a,c.b);
+      if(v>0&&(!m||v<m)) m=v;
+    });
+    return m;
+  }
+  function frame(s){
+    var o=document.createElement('div'),f=document.createElement('div'),cue=document.createElement('p'),name=s.getAttribute('aria-label')||'';
+    if(!name){ var t=s.querySelector('title'); name=t?t.textContent.trim():''; }
+    f.className='__fs'; f.tabIndex=0; f.setAttribute('role','region');
+    f.setAttribute('aria-label',(name?(name.length>110?name.slice(0,110).replace(/[\s,;:]+\S*$/,''):name.replace(/\.$/,''))+', ':'')+'scrolls sideways');
+    cue.className='__fs-cue'; cue.setAttribute('aria-hidden','true'); cue.textContent='Scroll sideways →';
+    o.className='__fso'; s.parentNode.insertBefore(o,s); o.appendChild(cue); o.appendChild(f); f.appendChild(s);
+    s.classList.add('__fsd');
+    /* a grid or flex cell would otherwise grow to the drawing's width */
+    for(var a=o;a&&a!==document.body;a=a.parentElement)
+      if(/grid|flex/.test(getComputedStyle(a.parentElement).display)) a.style.minWidth='0';
+    f.addEventListener('scroll',function(){ f.classList.toggle('__end',f.scrollLeft+f.clientWidth>=f.scrollWidth-4); },{passive:true});
+  }
+  function fit(){
+    if(!phone.matches) return;
+    [].forEach.call(document.querySelectorAll('svg[viewBox]'),function(s){
+      if(s.classList.contains('__fsd')||s.closest('.flow,#__rb,#__rb-pill,#__long-idx,button,a')||s.parentElement.closest('svg')) return;
+      var w=s.getBoundingClientRect().width; if(w<30) return;
+      var m=smallest(s); if(!m||m>=FLOOR-.5) return;
+      s.style.setProperty('--fsw',Math.ceil(w*FLOOR/m)+'px'); frame(s);
+    });
+  }
+  var due=null;
+  function soon(){ clearTimeout(due); due=setTimeout(fit,120); }
+  addEventListener('load',soon); addEventListener('resize',soon,{passive:true});
+  document.addEventListener('toggle',soon,true); document.addEventListener('click',soon);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(soon);
 })();
 /* the trail, for the pages that carry only the pill (the tools) */
 (function(){
