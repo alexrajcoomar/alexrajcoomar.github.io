@@ -6259,3 +6259,10 @@ html.quiet-404 .pskip{min-height:44px;display:inline-flex;align-items:center;fon
 .flow .dash{stroke-dasharray:4 4}
 .flow .d{fill:var(--ink-3)}
 @media print{.flow{break-inside:avoid}.flow .flow-wide{display:block}.flow .flow-narrow{display:none}}
+
+/* ---- the strip that names the section: the header above it scrolls away, so
+   it stands at the very top, and nothing shows over it. Headings land clear
+   of it, and the contents rail starts under it. ---- */
+.docbar{top:0}
+.docbody :is(h2,h3,h4,h5){scroll-margin-top:4rem}
+@media (min-width:68rem){.toc{top:3.25rem;max-height:calc(100vh - 4.25rem)}}
