@@ -114,4 +114,84 @@
     @media (max-width:60rem){.sidebar .sb-link{padding-right:1.1rem}}
     p,li{font-size:1.0625rem}
   }
+
+  /* the study tools: arenas, study system, cockpit and trainer. They stand
+     without the bar, so they start on the column of the row above them. A mode
+     or a chapter is a line with its name, not a tile, and the picture beside
+     the name is left out, because the name and the words under it say it. */
+  body:has(>.__rb-pair){--pc-tool:calc(clamp(16px,4vw,48px) + max(0px,50% - 41rem))}
+  body:has(>.__rb-pair)>:is(.hdr,main,nav.nav){max-width:none;margin-inline:0;padding-inline:var(--pc-tool)}
+  body:has(>.__rb-pair)>.wrap:has(>header.mast),body:has(>.__rb-pair)>nav.jump>.inner{max-width:none;padding-inline:var(--pc-tool) max(var(--pc-tool),100% - var(--pc-tool) - 60rem)}
+  .hdr:not(#__rb *){background:var(--pc-paper);backdrop-filter:none}
+  .hdr .iconbtn{border-color:transparent;background:none}
+  .hdr .iconbtn:hover{border-color:transparent;color:var(--pc-accent)}
+  .hdr .seg{border-radius:0}
+  .screen>h1,body:has(>.__rb-pair)>main>h1{font-size:clamp(1.9rem,3.2vw,2.75rem) !important;line-height:1.08;margin-top:1.4rem}
+  .screen>.tag,.tagline{font-size:1rem;line-height:1.55;max-width:44rem;margin-bottom:1.6rem}
+  :is(.sect,.panel>h3){font-size:.875rem;font-weight:600;color:var(--pc-ink-3)}
+  .btn{font-weight:600}
+
+  body:has(#modGrid){
+    .chip{border:0;background:none;padding:0;margin-right:.6rem;font-size:0;gap:.3rem;color:var(--pc-ink-3)}
+    .chip>*{font-size:.8125rem;font-weight:500}
+    .chip.chip b{color:var(--pc-ink) !important;font-weight:600}
+    @media (max-width:44rem){.dash{gap:.5rem}.chip{margin-right:0}.dash .iconbtn{width:28px}}
+    .chip .l{display:inline;color:var(--pc-ink-3);font-size:.8125rem}
+    #scr-quiz,#scr-sim,#scr-review{max-width:56rem}
+    .modes{grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:0 1.6rem;margin-bottom:2.2rem}
+    .mode,.mtile,.gentile{background:none;border:0;border-top:1px solid var(--pc-rule-strong);padding:.9rem 0 1.2rem;transition:color .2s;display:flex;flex-direction:column;align-items:flex-start}
+    .mprog{align-self:stretch}
+    .mode:hover{transform:none}
+    :is(.mode,.mtile:not(.locked),.gentile):hover{border-color:var(--pc-accent)}
+    :is(.mode,.mtile:not(.locked),.gentile):hover :is(h3,h4,.t){color:var(--pc-accent)}
+    :is(.mode,.mtile:not(.locked),.gentile):active{border-color:var(--pc-ink)}
+    .mode .mi,.mtile .lock{display:none}
+    .mode h3{font-size:1.0625rem;margin-bottom:.25rem}
+    .mode p{font-size:.875rem;line-height:1.5}
+    .mods{gap:0 1.6rem;grid-template-columns:repeat(auto-fill,minmax(8.6rem,1fr))}
+    .mtile{border-top-color:var(--pc-rule)}
+    .mtile{display:grid;grid-template-columns:auto 1fr;column-gap:.5rem;align-content:start}
+    .mtile>:is(.n,.t,.mprog),.mtile>.best:not(.stars + .best){grid-column:1/-1}
+    .mtile .n{font-size:.8125rem;font-weight:500;color:var(--pc-ink-3)}
+    .mtile .t{font-size:.9375rem;font-weight:600;line-height:1.3}
+    .mtile.locked .t{color:var(--pc-ink-3)}
+    .mtile .best{font-family:inherit;font-size:.8125rem;font-weight:400;color:var(--pc-ink-3)}
+    :is(.mode .hs,.mtile .stars,.res .rstars){color:var(--pc-ink-2)}
+    .mprog{height:2px;border-radius:0}
+    .mprog i{background:var(--pc-accent)}
+    @media (min-width:60rem){
+      .mods{grid-template-columns:repeat(5,1fr)}
+      .mods:has(>:nth-child(11)){grid-template-columns:repeat(6,1fr)}
+      .modes:has(>:nth-child(6)){grid-template-columns:repeat(4,1fr)}
+    }
+    .qcard,.revinfo{background:none;border:0;border-top:1px solid var(--pc-rule-strong);padding-inline:0}
+    .opt,.recall,.given,.numin input,.res,.banner,.scen{border-radius:0}
+    .toolsrow{margin-top:1.8rem}
+    .note{border-top:0 !important;font-size:.8125rem;max-width:44rem}
+  }
+
+  body:has(>main>#onepage){
+    :is(.panel,.card,.bl,details.audit,.homestats>.stat){background:none;border:0;border-top:1px solid var(--pc-rule-strong);padding-inline:0}
+    :is(.bl,.homestats>.stat){border-top-color:var(--pc-rule)}
+    #q{max-width:15rem}
+    .homestats{gap:0 1.6rem;margin-top:1.6rem}
+    .homestats .v{font-family:SourceSerif4,"Source Serif 4",Georgia,serif;font-weight:400;font-size:1.6rem;line-height:1.2}
+    details.audit>summary{padding-inline:0}
+    .snode{border-radius:0}
+    .snode:hover{transform:none}
+    .mhead{border-bottom:1px solid var(--pc-rule-strong)}
+    .threadrow{padding-inline:0;border-radius:0;border:0}
+    .threadrow:hover{background:none}
+    .threadrow:hover .tn,.threadrow.on .tn{color:var(--pc-accent)}
+    .threadrow .tn{flex:0 0 17rem;font-weight:600;font-size:.875rem;white-space:normal}
+    .threadrow .tp{font-size:.875rem;line-height:1.5;max-width:46rem}
+    @media (max-width:60rem){.threadrow{flex-wrap:wrap}.threadrow .tn{flex:1 1 calc(100% - 2rem)}.threadrow .tp{padding-left:calc(11px + 9px)}}
+  }
+
+  /* a card that names itself (Takeaway, Pitfall) needs no colour to be told apart */
+  .cards>.cd{background:none;border:0;border-top:1px solid var(--pc-rule-strong);padding:.8rem 0 1rem}
+  .cards>.cd>b:first-child{color:var(--pc-ink);font-size:.9375rem;font-weight:600}
+  .cards:has(>.cd){gap:0 1.6rem}
+  :is(.widget,.oral){border-top-width:1px !important}
+  body:has(>nav.nav)>main .screen>.card{background:none;border:0;border-top:1px solid var(--pc-rule-strong);padding-inline:0}
 }

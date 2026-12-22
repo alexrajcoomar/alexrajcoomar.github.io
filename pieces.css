@@ -72,6 +72,12 @@
 /* the note's own h1 repeats the title in the masthead. It is out of sight and
    still a heading, so a screen reader finds the page's title. */
 .docbody>h1:first-of-type{display:block;position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+/* one rule closes the masthead, and one stands between two parts: a rule the
+   note drew beside a heading that has its own is left out */
+.docmast .dossier{margin-top:1.1rem}
+.docbody>h1:first-of-type+h2,.docbody>h2:first-child{border-top:0;margin-top:0;padding-top:.4rem}
+.docbody>h1:first-of-type+:is(.cal.cal,hr){border-top:0;margin-top:0;padding-top:.2rem}
+.docbody>hr:is(:has(+ h1),:has(+ h2),:has(+ hr),:last-child),.docbody>h1:first-of-type+hr{display:none}
 .docbody{position:relative;font-size:1.0625rem;line-height:1.65}
 .docbody h1,.docbody h2,.docbody h3{font-family:SourceSerif4,"Source Serif 4",Georgia,serif;font-weight:400;text-wrap:balance}
 .docbody h1{font-size:clamp(1.8rem,3.2vw,2.5rem);line-height:1.1;letter-spacing:-.022em}
