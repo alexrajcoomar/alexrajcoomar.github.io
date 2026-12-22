@@ -790,9 +790,9 @@ def build(ctx):
             note="The build checks the print inputs against their digest in the file and reads the text back from the PDF.")
 
     t = T.get("cards", {})
-    checked("Every link-preview card was drawn for this site's own address and in the self-hosted face: the tool that "
-            "draws the cards records the host each one prints and the digest of the font it was set in, and the build "
-            "holds every record to the host of the site's URL and to the digest of the font file this site ships.",
+    checked("Every link-preview card was drawn in the self-hosted faces, and every piece's card for this site's own "
+            "address: the tool that draws the cards records the digest of each font it set and the host a piece's card "
+            "prints, and the build holds every record to the font files this site ships and to the host of its URL.",
             ["45"],
             f"{t.get('cards', 0)} cards, {t.get('recorded', 0)} recorded; {t.get('host', 0)} drawn for another host, "
             f"{t.get('font', 0)} in another face, {t.get('unrecorded', 0)} with no record",
@@ -857,9 +857,9 @@ def build(ctx):
 
     t = T.get("preview", {})
     checked("A link to the site says what the site records before anyone clicks it: the site card was drawn saying the "
-            "eyebrow and co-op term content/pieces.json records and the first paid-work proof content/resume.json "
-            "declares, in the resume's own words, and the home, about and selected-work pages each give search and "
-            "link previews one description that carries the same availability and proof.",
+            "name and the headline content/pieces.json records, and the home, about and selected-work pages each give "
+            "search and link previews one description that carries the recorded co-op term and the first paid-work "
+            "proof content/resume.json declares, in the resume's own words.",
             ["48"],
             f"{t.get('cards', 0)} site card of {t.get('lines', 0)} lines and {t.get('pages', 0)} page descriptions, "
             f"{t.get('held', 0)} holding; {t.get('wrong', 0)} that disagree",

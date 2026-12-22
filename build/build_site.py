@@ -421,7 +421,7 @@ def head(title, desc, page, extra="", cls=""):
 <meta property="og:image" content="{SITE_URL}/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{esc(SHORT)} · portfolio">
+<meta property="og:image:alt" content="{esc(". ".join(x.rstrip(".") for x in preview_says()))}. The words stand beside the globe the home page opens on.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{SITE_URL}/og-card.png">
 <link rel="canonical" href="{SITE_URL}/{'' if page=='index.html' else page}">
@@ -1020,18 +1020,23 @@ def proof_callout():
 
 # The link preview. A link to this site pasted into a message, a post or a
 # search result is read before anyone clicks it, and it is the only part of
-# the site that reader sees. It says what the site already records and
-# nothing more: the eyebrow and the co-op term from content/pieces.json, and
-# the first paid-work proof content/resume.json declares, in the resume's own
-# words. build/cards.js draws the same lines onto og-card.png from the same
-# two files, and check 48 holds the card's record and every shell page's
-# description to what is derived here.
+# the site that reader sees. The picture carries two lines, the name and the
+# headline, beside the home page's own globe; the description under it
+# carries the co-op term and the first paid-work proof. All four come from
+# content/pieces.json and content/resume.json and nothing is typed here.
+# build/cards.js draws the two lines onto og-card.png from the same file, and
+# check 48 holds the card's record and every shell page's description to what
+# is derived here.
 def preview_says():
-    """The four lines the site card draws, as plain text: kicker, title,
-    the availability line, and the paid-work proof (empty when the resume
-    declares none)."""
-    kicker = html.unescape(re.sub(r"<[^>]+>", "", S.get("eyebrow") or "")).strip() or "Portfolio"
-    sub = ("Available for co-op, %s" % COOP_TERM) if COOP_TERM else "Research, interactive study tools and references"
+    """The two lines the site card draws, as plain text: the name and the
+    headline the home page opens on."""
+    return [SHORT, html.unescape(re.sub(r"<[^>]+>", "", S.get("headline") or "")).strip()]
+
+
+def preview_hire():
+    """The availability and the first paid-work proof the resume declares, as
+    one sentence pair for a page's description, or nothing when the site
+    records neither."""
     proof = ""
     for entry in (RESUME_D.get("experience") or []):
         pr = entry.get("proof") or {}
@@ -1042,14 +1047,7 @@ def preview_says():
                 fig += ", " + pr["when"].strip()
             proof = " \u00b7 ".join(x for x in (role, fig) if x)
             break
-    return [kicker, SHORT, sub, proof]
-
-
-def preview_hire():
-    """The availability and the proof as one sentence pair for a page's
-    description, or nothing when the site records neither."""
-    _k, _t, sub, proof = preview_says()
-    return " ".join(x + "." for x in ((sub if COOP_TERM else ""), proof) if x)
+    return " ".join(x + "." for x in (("Available for co-op, %s" % COOP_TERM) if COOP_TERM else "", proof) if x)
 
 
 RESUME_PDF = "Alex-Rajcoomar-Resume.pdf"
@@ -5023,12 +5021,14 @@ def page_colophon(summary=None):
 
       <dt>The link-preview cards</dt>
       <dd>The picture a pasted link shows is drawn by <code>build/cards.js</code> from
-      <code>content/pieces.json</code>, one for each listed piece and one for the site. Its type is the
-      same subset, read from this repository and embedded in the card as a data URI, so drawing a card
-      asks the network for nothing; its mark is the monogram's card reduction in the ledger of marks
-      below; its address is the host of the site's own URL, {esc(SITE_HOST)}. The tool records the host
-      and the digest of the face each card was drawn with in <code>content/cards.json</code>, and the
-      build fails on a card drawn for another host or from another font file.</dd>
+      <code>content/pieces.json</code>, one for each listed piece and one for the site. The site's card is
+      the globe the home page opens on, taken from that page as it is drawn there, beside the name and the
+      headline; it is drawn again when a piece is added or taken away, or when the drawing itself changes.
+      A piece's card prints its title, its line, its kind and date, the monogram's card reduction from the
+      ledger of marks below, and the host of the site's own URL, {esc(SITE_HOST)}. The type is this
+      repository's own subsets, embedded in the card as data URIs, so drawing a card asks the network for
+      nothing. The tool records that host and the digest of each face in <code>content/cards.json</code>,
+      and the build fails on a card drawn for another host or from another font file.</dd>
 
       <dt>A number you can open</dt>
       <dd>A counted number on these pages is set with a dotted underline. Pointing at it or pressing it
@@ -10615,15 +10615,16 @@ def check_site():
             seen44.add(s44)
 
     # 45. the link-preview cards. build/cards.js draws them before the build
-    # runs and records, for each card, the host it printed and the digest of
-    # the face it was set in. A card is a picture, so nothing here can read
-    # its text back: that record, written by the tool that drew the card and
-    # never by hand, is the witness. Every card on disk must be recorded as
-    # drawn for the host of the site's own URL and from the
-    # InterVariable-sub.woff2 this tree ships, so a site that moves, or a face
-    # re-subset, without a redraw names every card it leaves behind. The
-    # host and the digest are worked out here from the site's URL and the
-    # file's bytes, not taken from the tool that wrote the record.
+    # runs and records, for each card, the digest of every face it was set in
+    # and, for a piece's card, the host it printed. A card is a picture, so
+    # nothing here can read its text back: that record, written by the tool
+    # that drew the card and never by hand, is the witness. Every card on disk
+    # must be recorded as drawn from the font files this tree ships, and every
+    # piece's card for the host of the site's own URL, so a site that moves, or
+    # a face re-subset, without a redraw names every card it leaves behind. The
+    # site's own card prints no address, so it records none. The host and the
+    # digests are worked out here from the site's URL and the files' bytes,
+    # not taken from the tool that wrote the record.
     t45 = T["cards"] = {"cards": 0, "recorded": 0, "host": 0, "font": 0, "unrecorded": 0}
     try:
         rec45 = json.load(open(os.path.join(OUT, "content", "cards.json"), encoding="utf-8"))
@@ -10631,8 +10632,12 @@ def check_site():
         rec45 = {}
     cards45 = rec45.get("cards") if isinstance(rec45, dict) and isinstance(rec45.get("cards"), dict) else {}
     host45 = urllib.parse.urlparse(S["url"]).netloc
-    fp45 = os.path.join(OUT, "InterVariable-sub.woff2")
-    font45 = hashlib.sha256(open(fp45, "rb").read()).hexdigest() if os.path.exists(fp45) else ""
+    face45 = {}
+    for key45, file45 in (("font", "InterVariable-sub.woff2"), ("serif", "fonts/sourceserif4-chrome.woff2"),
+                          ("italic", "fonts/sourceserif4-chrome-italic.woff2"),
+                          ("mono", "fonts/ibmplexmono-chrome-500.woff2")):
+        fp45 = os.path.join(OUT, file45)
+        face45[key45] = (file45, hashlib.sha256(open(fp45, "rb").read()).hexdigest() if os.path.exists(fp45) else "")
     for slug45, png45 in [(p["slug"], "cards/%s.png" % p["slug"]) for p in P] + [("__site", "og-card.png")]:
         if not os.path.exists(os.path.join(OUT, png45)):
             if slug45 == "__site":
@@ -10642,19 +10647,21 @@ def check_site():
         r45 = cards45.get(slug45)
         if not isinstance(r45, dict):
             t45["unrecorded"] += 1
-            problems.append(_p("45", "%s: content/cards.json holds no record of the host and face it was drawn with; "
+            problems.append(_p("45", "%s: content/cards.json holds no record of the host and faces it was drawn with; "
                                      "node build/cards.js redraws it" % png45))
             continue
         t45["recorded"] += 1
-        if r45.get("host") != host45:
+        if slug45 != "__site" and r45.get("host") != host45:
             t45["host"] += 1
             problems.append(_p("45", "%s: drawn for %s, and the site is at %s; node build/cards.js redraws it"
                                      % (png45, r45.get("host") or "no recorded host", host45)))
-        if r45.get("font") != font45:
-            t45["font"] += 1
-            problems.append(_p("45", "%s: set in a face whose digest is %s, not the shipped InterVariable-sub.woff2's %s; "
+        wrong45 = [k for k in (("serif", "italic", "mono") if slug45 == "__site" else ("font", "serif"))
+                   if r45.get(k) != face45[k][1]]
+        t45["font"] += bool(wrong45)
+        for k45 in wrong45:
+            problems.append(_p("45", "%s: set in a face whose digest is %s, not the shipped %s's %s; "
                                      "node build/cards.js redraws it"
-                                     % (png45, (r45.get("font") or "unrecorded")[:12], font45[:12])))
+                                     % (png45, (r45.get(k45) or "unrecorded")[:12], face45[k45][0], face45[k45][1][:12])))
 
     # 46. the desk. dollarama-desk.html prints figures read off the recorded
     # valuation, and carries a script the browser runs over them. Held here,
@@ -10878,10 +10885,9 @@ def check_site():
 
     # 48. the link preview says what the site records. The site card is a
     # picture, so its words are held through the record build/cards.js wrote
-    # when it drew them: they must be the four lines preview_says() derives
-    # from the eyebrow and co-op term in content/pieces.json and the first
-    # paid-work proof in content/resume.json, so a term or a proof that moves
-    # without a redraw is named. Each shell page that describes the person
+    # when it drew them: they must be the two lines preview_says() derives
+    # from content/pieces.json, the name and the headline, so a headline that
+    # moves without a redraw is named. Each shell page that describes the person
     # (home, about, selected work) gives search and link previews one
     # description, the same in both tags, and it carries the availability and
     # the proof sentence exactly as derived.
@@ -10895,7 +10901,7 @@ def check_site():
         got48 = rec48.get("says")
         if got48 != says48:
             t48["wrong"] += 1
-            problems.append(_p("48", "og-card.png: drawn saying %s, and the site and resume now say %s; "
+            problems.append(_p("48", "og-card.png: drawn saying %s, and the site now says %s; "
                                      "node build/cards.js redraws it"
                                      % (" | ".join(x for x in (got48 or []) if x) or "nothing recorded",
                                         " | ".join(x for x in says48 if x))))
