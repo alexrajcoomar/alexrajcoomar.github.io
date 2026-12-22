@@ -6,7 +6,11 @@
    1. A section index, built from the same heading anchors the Atlas
       harvests (h2 and h3 with ids), on pages that carry no contents rail of
       their own. It sits as a small panel that opens from a button, tracks
-      the section in view, and is skipped where the page already has one.
+      the section in view, and is skipped where the page already has one. On
+      a phone the button is a strip under the bar that stays at the top of the
+      screen, unless the page pins furniture of its own there. On
+      a phone the button is a strip under the bar: it stays at the top of the
+      screen, unless the page pins furniture of its own there.
    2. A reading position: where the reader was on this page, kept in
       localStorage under the page's own name and restored on the next visit
       when the page opens without a hash. Nothing leaves the machine.
@@ -48,7 +52,19 @@
     });
     panel.appendChild(ol);
     wrap.appendChild(btn); wrap.appendChild(panel);
-    doc.body.appendChild(wrap);
+    /* after the bar in the page, so a keyboard and a phone both meet it there */
+    var bar = doc.getElementById("__rb");
+    if (bar) bar.parentNode.insertBefore(wrap, bar.nextSibling); else doc.body.insertBefore(wrap, doc.body.firstChild);
+    function pinned() {
+      if (innerWidth > 704) return;
+      wrap.classList.toggle("still", [].slice.call(doc.body.querySelectorAll("*")).some(function (el) {
+        if (wrap.contains(el) || el.closest("table")) return false;
+        var cs = getComputedStyle(el);
+        return (cs.position === "sticky" || cs.position === "fixed") && cs.display !== "none" && cs.visibility !== "hidden"
+          && parseFloat(cs.top) < 9 && el.offsetWidth > innerWidth * 0.6 && el.offsetHeight < innerHeight * 0.6;
+      }));
+    }
+    pinned(); addEventListener("resize", pinned, { passive: true });
     function open(o) { panel.hidden = !o; btn.setAttribute("aria-expanded", String(o)); wrap.classList.toggle("open", o); }
     btn.addEventListener("click", function () { open(panel.hidden); });
     wrap.addEventListener("focusout", function (e) {

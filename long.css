@@ -83,8 +83,20 @@ main table, [role="main"] table { font-variant-numeric: tabular-nums; }
 }
 :where(:root[data-theme="dark"]) { color-scheme: dark; }
 :where(:root:has(meta[name="color-scheme"][content="light"])) { color-scheme: light; }
-/* the return pill sits bottom-left; the index bottom-right: they never meet */
-@media (max-width: 30rem) { #__long-idx { bottom: 60px; } }
+/* On a phone nothing floats over the words: the button is a strip across the
+   page, under the bar, and the list opens below it. */
+@media (max-width: 44rem) {
+  #__long-idx {
+    position: sticky; top: 0; right: auto; bottom: auto; overflow: visible !important;
+    width: 100%; max-width: none; box-sizing: border-box;
+    background: var(--sheet); border-bottom: 1px solid var(--wash); font-size: 14px;
+  }
+  #__long-idx.still { position: relative; }
+  /* a heading the list leads to lands below the strip, not under it */
+  body:has(#__long-idx:not(.still)) :is(h1, h2, h3, h4, section, article)[id] { scroll-margin-top: 3.75rem; }
+  #__long-btn { width: 100%; justify-content: space-between; padding: .5rem clamp(1rem, 4vw, 2rem); border: 0; font-weight: 560; }
+  #__long-list { top: 100%; bottom: auto; left: 0; width: 100%; max-height: 70vh; max-height: 70dvh; border-width: 1px 0; }
+}
 @media (prefers-reduced-motion: reduce) { #__long-idx * { transition: none; } }
 
 /* ---- print ---- */
