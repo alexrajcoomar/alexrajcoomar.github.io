@@ -463,8 +463,8 @@ figure.shelf-open{margin:0 0 1.7rem;border-top:0;max-width:40rem;font-family:var
   addEventListener('afterprint',function(){ set(t); setTimeout(function(){ paper=false; },0); });
 })();
 </script>
-<link rel="stylesheet" href="pieces.css?v=20d54846">
-<link rel="stylesheet" href="voice.css?v=d803514b">
+<link rel="stylesheet" href="pieces.css?v=8abecad5">
+<link rel="stylesheet" href="voice.css?v=2d22b88c">
 <style id="__title">@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}h1{view-transition-name:piece-title;width:fit-content}</style>
 <!--/__meta-->
 </head>
@@ -546,7 +546,7 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
   #__rb#__rb .__rb-from{padding-top:0}
   #__rb .__rb-from[open]{order:5}
   #__rb .__rb-from summary{display:flex;align-items:center;min-height:44px}
-  #__rb-pill a,#__rb-pill.__rb-pair a,#__rb-hire .hire-links a{
+  #__rb-pill a,#__rb-hire .hire-links a{
     min-height:44px;min-width:44px;align-items:center;padding-block:.35rem
   }
 }
@@ -2463,7 +2463,7 @@ const CLAIMS={"IRAN-WAR-START-DATE":{"claim":"The war began 28 February 2026","r
 
 </script>
 
-<!--__long--><link rel="stylesheet" href="long.css?v=1d8ce470"><script src="long.js?v=4e1d0edf" defer></script><!--/__long-->
+<!--__long--><link rel="stylesheet" href="long.css?v=fdd638fb"><script src="long.js?v=e5c8b988" defer></script><!--/__long-->
 <!--__hire-->
 <style>
 #__rb-hire{
@@ -2476,6 +2476,8 @@ const CLAIMS={"IRAN-WAR-START-DATE":{"claim":"The war began 28 February 2026","r
 }
 @media (min-width:100rem){#__rb-hire{--u:clamp(16px,min(8px + .5vw,1.76svh),20px)}}
 #__rb-hire > div{max-width:none;margin:0;padding-inline:max(0px,50% - var(--u)*41 + var(--g))}
+/* inside a piece's own column the column is the edge, so it adds none */
+:not(body) > #__rb-hire,:not(body) > #__rb-hire > div{padding-inline:0}
 #__rb-hire > div > *{max-width:70ch}
 #__rb-hire .hire-links{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-block:.65rem}
 #__rb-hire a{color:#14509b;font:inherit;text-decoration:underline;text-underline-offset:.2em}
@@ -2553,10 +2555,9 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script><!--/__hire-->
 <!--__rbp-->
-<!-- The pill styles itself: this block used to live only with the top bar,
-     so the seven tool pages, which carry the pill alone, rendered it as an
-     unstyled link at the very end of the document. Whatever carries the
-     pill now carries its style. -->
+<!-- The way back that follows a reader down a long page, and what every
+     standalone piece shares at its foot. A tool's own two links stand in a
+     row at its top. -->
 <style id="__rbp-style">
 #__rb-pill{
   position:fixed;left:14px;bottom:14px;z-index:2147483000;box-sizing:border-box;
@@ -2576,42 +2577,15 @@ document.addEventListener('DOMContentLoaded', function () {
 :root[data-theme="dark"] #__rb-pill:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 @media (prefers-reduced-motion:reduce){#__rb-pill{transition:none}}
 @media print{#__rb-pill{display:none !important}}
-/* On a phone nothing floats over the words. The way back stands in the flow:
-   at the foot of a page that has the bar, and at the head of one that has not. */
-@media (max-width:44rem){
-  #__rb-pill:not(.__rb-pair){position:static;margin:1.25rem 1rem;opacity:1;transform:none;pointer-events:auto;transition:none;
-    padding:.35rem 0;background:none;border:0;color:#14509b;font-size:15px;font-weight:560}
-  :root[data-theme="dark"] #__rb-pill:not(.__rb-pair){background:none;color:#8fb6ee}
-}
-#__rb-pill.__rb-pair{
-  max-width:calc(100% - 28px);padding:0;border:0;background:none;gap:6px;
-}
-/* The single pill's dark-face and hover fills outrank the rule above, and
-   showed as a light block in the gap between the two links. The pair is a
-   container, not a surface: only its links are painted. */
-:root #__rb-pill.__rb-pair,:root #__rb-pill.__rb-pair:hover{
-  background:none;border-color:transparent
-}
-#__rb-pill.__rb-pair a{
-  display:inline-flex;align-items:center;min-width:0;min-height:44px;box-sizing:border-box;padding:0 .9rem;
-  font:inherit;line-height:1.25;text-align:center;overflow-wrap:anywhere;
-  background:#faf9f6;color:#55524a;border:1px solid #bfb9aa;border-radius:0;text-decoration:none
-}
-#__rb-pill.__rb-pair a:hover{background:#16150f;border-color:#16150f;color:#faf9f6}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) #__rb-pill.__rb-pair a{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
-  :root:not([data-theme="light"]) #__rb-pill.__rb-pair a:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
-}
-:root[data-theme="dark"] #__rb-pill.__rb-pair a{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
-:root[data-theme="dark"] #__rb-pill.__rb-pair a:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
-#__rb-pill.__rb-pair a:focus-visible,#__rb a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
-@media (min-width:64.001rem) and (min-height:40.001rem){body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}}
-@media (max-width:64rem),(max-height:40rem){
-  :root #__rb-pill.__rb-pair,:root[data-theme] #__rb-pill.__rb-pair{position:static;display:flex;justify-content:space-between;gap:1rem;width:100%;max-width:none !important;margin:0 !important;box-sizing:border-box;
-    padding:0 1rem;opacity:1;transform:none;pointer-events:auto;transition:none;background:#faf9f6;border:0;border-bottom:1px solid #ddd9cf}
-  :root[data-theme="dark"] #__rb-pill.__rb-pair{background:#0d0e11;border-color:#26282d}
-  :root[data-theme] #__rb-pill.__rb-pair a,:root[data-theme] #__rb-pill.__rb-pair a:hover{min-height:2.75rem;padding:0;background:none;border:0;color:#55524a;font-size:14px;font-weight:520}
-  :root[data-theme="dark"] #__rb-pill.__rb-pair a,:root[data-theme="dark"] #__rb-pill.__rb-pair a:hover{color:#b9bbc1}
+/* It floats only where the margin holds it. Anywhere narrower it would lie on
+   the first words of every line, so it stands at the foot of the page. */
+@media (max-width:95.99rem){
+  #__rb-pill{position:static;display:flex;width:auto;margin:0;padding:.75rem calc(clamp(20px,4vw,48px) + max(0px,50% - 656px)) 1.25rem;opacity:1;transform:none;pointer-events:auto;transition:none;
+    background:none;border:0;color:#14509b;font-size:15px;font-weight:560}
+  :root[data-theme="dark"] #__rb-pill{background:none;color:#8fb6ee}
+  #__rb-pill:hover,:root[data-theme="dark"] #__rb-pill:hover{background:none;text-decoration:underline;text-underline-offset:.25em}
+  #__rb-pill:hover{color:#14509b}
+  :root[data-theme="dark"] #__rb-pill:hover{color:#8fb6ee}
 }
 /* A tool keeps its original provenance line in the end card. */
 #__rb-from{margin:0;font:400 13px/1.45 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#66635a;max-width:70ch}
@@ -2663,28 +2637,16 @@ document.addEventListener('DOMContentLoaded', function () {
 <script>
 (function(){
   var p=document.getElementById('__rb-pill'); if(!p) return;
-  /* On a page with the top bar the pill waits until the bar has scrolled
-     out of reach. On a page without one (the tools carry no bar, because a
-     bar inside a full-screen application sits in the wrong place) the pill
-     is the only way back, so it is there from the first paint: a tool
-     screen shorter than the threshold used to strand the reader entirely. */
-  var TH=document.getElementById('__rb')?160:-1;
+  /* the pill waits until the bar at the top has scrolled out of reach */
+  var TH=160;
   var t=false, last=0;
   function run(){ t=false;
     var y=window.scrollY||document.documentElement.scrollTop;
-    if(TH<0) p.classList.add('__on');
-    else if(y<=TH||y>last+4) p.classList.remove('__on');
+    if(y<=TH||y>last+4) p.classList.remove('__on');
     else if(y<last-4) p.classList.add('__on');
     last=y; }
   function q(){ if(!t){ t=true; requestAnimationFrame(run); } }
   addEventListener('scroll',q,{passive:true}); run();
-  /* a tool on a phone or a tablet: the two links head the page instead of floating on it */
-  if(TH<0&&window.matchMedia&&!document.querySelector('header.top')){
-    var phone=matchMedia('(max-width:64rem),(max-height:40rem)');
-    var place=function(){ if(phone.matches) document.body.insertBefore(p,document.body.firstChild); else document.body.appendChild(p); };
-    if(phone.matches) place();
-    if(phone.addEventListener) phone.addEventListener('change',place);
-  }
 })();
 /* a drawing on a phone: where its smallest label would be drawn well under 9px
    (under 8.5, so that no frame scrolls for a hair), the drawing is set wide
@@ -2739,7 +2701,7 @@ document.addEventListener('DOMContentLoaded', function () {
   document.addEventListener('toggle',soon,true); document.addEventListener('click',soon);
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(soon);
 })();
-/* the trail, for the pages that carry only the pill (the tools) */
+/* the trail, for the pages without the bar (the tools) */
 (function(){
   if(window.__trailed) return; window.__trailed=1;
   if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){
