@@ -46,6 +46,10 @@
   :root,.viz-root{
     --page-ground:var(--pc-paper) !important;
   }
+
+  /* a figure is there when the reader arrives at it. Three pieces faded theirs
+     in, and a quick scroll met blank ground. */
+  .js .rise{opacity:1 !important;transform:none !important;transition:none !important}
 }
 
 /* ---- the notes that were typeset from Markdown. site.css draws them for the

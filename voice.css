@@ -40,13 +40,13 @@
   :is(pre,code,kbd,samp){font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 
   /* titles and section heads. A head inside a contents list is a label. */
-  :is(h1,h2):not(#__rb *,#__rb-hire *,#__long *,nav *,.toc *,[class*="rail"] *){
+  :is(h1,h2):not(#__rb *,#__rb-hire *,#__long *,nav *,.toc *,[class*="rail"]:not(.withrail) *){
     font-family:SourceSerif4,"Source Serif 4",Georgia,serif !important;font-weight:400 !important;text-transform:none !important;letter-spacing:-.022em !important}
   h1:not(#__rb *) :is(em,i){font-style:italic;font-weight:400;color:var(--pc-accent)}
   h3:not(#__rb *,#__rb-hire *,nav *){font-weight:600}
   :is(h4,h5,h6):not(#__rb *){font-weight:600}
 
-  :is(section,.wrap,main,.main)>:is(h2,.sechead h2):not(.parthead,.fig-title){font-size:clamp(1.45rem,2.1vw,1.8rem) !important;line-height:1.18}
+  :is(section,.wrap,main,.main,.withrail>div)>:is(h2,.sechead h2):not(.parthead,.fig-title){font-size:clamp(1.45rem,2.1vw,1.8rem) !important;line-height:1.18}
   :is(.verdict>h2,h2.parthead):not(#__rb *){font-family:InterVar,system-ui,sans-serif !important;font-weight:500 !important;letter-spacing:0 !important;font-size:.875rem;color:var(--pc-ink-3)}
   body:has(>#__rb) :is(header:not([class]),div.mast,main:not(.wrap))>h1{font-size:clamp(2.1rem,3.9vw,3.5rem) !important;line-height:1.06}
   body:has(>#__rb) :is(header:not([class]),div.mast):has(>h1){padding-top:clamp(1.8rem,4vw,3.2rem) !important}
