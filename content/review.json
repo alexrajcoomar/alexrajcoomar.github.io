@@ -5,13 +5,13 @@
    "label": "Primary review",
    "unit": "capabilities",
    "title": "Three capabilities, one file each.",
-   "intent": "The three files this page leads with, one to a capability. Where a piece is long, its card opens at the section that does the work rather than at the front. Every count on a card is measured; which three lead is my own reading, open to disagreement."
+   "intent": "The three files this page leads with, one to a capability. Where a piece is long, its card opens at the section that does the work rather than at the front. Which three lead is my own reading, open to disagreement."
   },
   "supporting": {
    "label": "Supporting dossiers",
    "unit": "files",
    "title": "The rest of the record, one move away.",
-   "intent": "Four further files under the same measurement, kept off the first screen rather than out of the record. The complete case reading for all seven is below."
+   "intent": "Four further files, kept off the first screen rather than out of the record. The complete case reading for all seven is below."
   },
   "audit": {
    "label": "Audit index",
@@ -56,6 +56,18 @@
  ],
  "supporting": [
   {
+   "slug": "would-you-sign",
+   "archetype": "Tax review",
+   "callout": "The two totals agree, and the preparer recommends a signature",
+   "note": "A fictional T1 and its slips. The reader marks the file before any test runs."
+  },
+  {
+   "slug": "disappearing-exception",
+   "archetype": "Audit analytics",
+   "callout": "Rounding early hides products, and weighting changes who is on the list",
+   "note": "One inventory test on synthetic price lines, run four ways, with the answer to report and the reasons for it."
+  },
+  {
    "slug": "crucible-cockpit",
    "archetype": "Adversarial research",
    "callout": "Three recorded runs, each with its graveyard and its unabridged transcript"
@@ -65,18 +77,6 @@
    "archetype": "Institutional valuation",
    "callout": "Two rival anchors carried to the end, never averaged",
    "note": "Study edition. The fork between the two anchors is never closed, any mark arithmetic produced rather than an instrument measured is drawn open, and the page corrects its own arithmetic in public."
-  },
-  {
-   "slug": "brittle-network",
-   "archetype": "Systems fragility",
-   "callout": "A research protocol: methodology only, no results",
-   "note": "Synthetic network demonstration. The protocol declares its hypotheses and falsification conditions before any data is touched, and claims no historical results."
-  },
-  {
-   "slug": "predictive-history",
-   "archetype": "Probabilistic forecasting",
-   "callout": "Fifteen systems and 148 couplings, under an instrument that failed its own test",
-   "note": "The audit instrument was run against its own falsification test and failed it. The finding is published in its narrow form rather than its strong one."
   }
  ]
 }

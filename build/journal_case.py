@@ -425,7 +425,7 @@ def region(d=None):
     </section>
     <section class="marking" id="mark" aria-labelledby="mark-h">
       <h2 id="mark-h">Mark the journal</h2>
-      <p class="ask">No test is shown until you choose.</p>
+      <p class="ask" id="ask">No test is shown until you choose.</p>
       <div class="marks" id="marks" role="group" aria-labelledby="mark-h" hidden>
         <button type="button" data-mark="pass"><b>Pass</b><span>The trial balance is zero.</span></button>
         <button type="button" data-mark="hold"><b>Hold</b><span>Keep the file open.</span></button>
@@ -439,7 +439,7 @@ def region(d=None):
   <p class="whycase">Why this case: it stages a test an audit co-op is asked to run, checking journal entries against the documents behind them.</p>
   {_journal(f)}
   <section class="after" id="after" aria-live="polite"></section>
-  <p class="src">Every amount on this page is generated or computed by <code>build/journal_case.py</code> from the seed and the rows in <code>content/journal-case.json</code>. Your mark and your line are kept in this browser only.</p>
+  <p class="src">Every amount on this page is computed from one fixed seed, never typed. Your mark and your line are kept in this browser only.</p>
 </main>{tpl}
 <template id="line"><fieldset class="line" id="line-set"><legend>Your line for amounts too small to pursue</legend>
     <div class="lopts">{opts}</div>
@@ -452,7 +452,7 @@ def region(d=None):
 (function(){{
   var K="{STORE}", names={names}, L={len(f["lines"])}, DEF={d["line_default"]};
   var marks=document.getElementById("marks"), kept=document.getElementById("kept"),
-      keptDo=document.getElementById("kept-do"), after=document.getElementById("after");
+      keptDo=document.getElementById("kept-do"), ask=document.getElementById("ask"), after=document.getElementById("after");
   function read(){{ try{{ var v=JSON.parse(localStorage.getItem(K)||"null"); if(!v||!names[v.m]) return null;
     if(!(v.l>=0&&v.l<L)) v.l=DEF; return v; }}catch(e){{ return null; }} }}
   function save(v){{ try{{ localStorage.setItem(K,JSON.stringify(v)); }}catch(e){{}} }}
@@ -466,9 +466,9 @@ def region(d=None):
   }}
   function show(v, fresh){{
     after.innerHTML="";
-    if(!v){{ marks.hidden=false; kept.hidden=true; keptDo.hidden=true; document.documentElement.removeAttribute("data-mark"); return; }}
+    if(!v){{ marks.hidden=ask.hidden=false; kept.hidden=true; keptDo.hidden=true; document.documentElement.removeAttribute("data-mark"); return; }}
     document.documentElement.setAttribute("data-mark", v.m);
-    marks.hidden=true; kept.hidden=false; keptDo.hidden=false;
+    marks.hidden=ask.hidden=true; kept.hidden=false; keptDo.hidden=false;
     var w=when(v.t);
     kept.innerHTML=(fresh?"You marked this journal ":"Welcome back. You marked this journal ")+"<b>"+names[v.m]+"</b>"+(w?" on "+w:"")+".";
     var own=document.createElement("div"); own.id="own"; own.className="own"; after.appendChild(own);
@@ -507,7 +507,7 @@ CSS = r"""
   --paper:#faf9f6;--panel:#f2f0e9;--panel-2:#ebe8df;
   --ink:#16150f;--ink-2:#55524a;--ink-3:#66635a;
   --rule:#ddd9cf;--rule-strong:#bfb9aa;--edge:#8a847c;
-  --accent:#14509b;--tuned:#b3362a;--pass:#1f6b3a;
+  --accent:#14509b;--doubt:#8a6200;
   --seg:#d3cec2;--seg-pick:#55524a;
   --meta-size:1rem;--meta-track:0em;--meta-weight:500;
 }
@@ -517,7 +517,7 @@ CSS = r"""
     --paper:#0d0e11;--panel:#15161a;--panel-2:#1c1d22;
     --ink:#f3f3f0;--ink-2:#b9bbc1;--ink-3:#8f929a;
     --rule:#26282d;--rule-strong:#3c3e45;--edge:#6f727b;
-    --accent:#8fb6ee;--tuned:#e66767;--pass:#5fb37f;
+    --accent:#8fb6ee;--doubt:#e6c067;
     --seg:#34363d;--seg-pick:#b9bbc1;
   }
 }
@@ -526,7 +526,7 @@ CSS = r"""
   --paper:#0d0e11;--panel:#15161a;--panel-2:#1c1d22;
   --ink:#f3f3f0;--ink-2:#b9bbc1;--ink-3:#8f929a;
   --rule:#26282d;--rule-strong:#3c3e45;--edge:#6f727b;
-  --accent:#8fb6ee;--tuned:#e66767;--pass:#5fb37f;
+  --accent:#8fb6ee;--doubt:#e6c067;
   --seg:#34363d;--seg-pick:#b9bbc1;
 }
 *{box-sizing:border-box}
@@ -584,8 +584,8 @@ h1{margin:.7rem 0 0;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;f
 .t tfoot th,.t tfoot td{border-top:1px solid var(--ink);font-weight:600}
 .t .num{text-align:right;white-space:nowrap}
 .why{display:block;font-size:.8rem;font-weight:500;color:var(--ink-3)}
-.t tr.open th,.t tr.open td{color:var(--tuned)}
-.t tr.open .why{color:var(--tuned)}
+.t tr.open th,.t tr.open td{color:var(--doubt)}
+.t tr.open .why{color:var(--doubt)}
 .after:empty{display:none}
 .after{margin-top:2rem;border-top:1px solid var(--ink);padding-top:1.1rem;display:grid;gap:1rem;max-width:56rem;min-width:0}
 .own{display:grid;gap:.6rem}
@@ -594,7 +594,6 @@ h1{margin:.7rem 0 0;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;f
    the drawing, where the mark is seen to act, stays on the screen */
 .out-h{scroll-margin-bottom:5rem}
 .out-p{margin:0;max-width:40rem;font-size:1.04rem;line-height:1.55}
-[data-mark="pass"] .out-h{color:var(--tuned)}
 .line{margin:0;padding:.7rem .9rem .8rem;border:1px solid var(--edge);border-radius:0;max-width:40rem;min-width:0}
 .line legend{padding:0 .3rem}
 .lopts{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:.2rem}
@@ -607,18 +606,18 @@ h1{margin:.7rem 0 0;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;f
 .tests li p{margin:0 0 .5rem;max-width:40rem}
 .tests li p:first-child{display:flex;flex-wrap:wrap;gap:.2rem .7rem;align-items:baseline}
 .tests b{font-weight:600}
-.pass .verdict{color:var(--pass)}
-.fail .verdict{color:var(--tuned)}
+/* what is wrong is gold here and in the drawing; what holds is plain ink */
+.fail .verdict{color:var(--doubt)}
 .fig{margin:.8rem 0 1rem;max-width:40rem}
 .strip{display:block;width:100%;height:auto}
 .strip .seg{fill:var(--seg)}
 .strip .picked{fill:var(--seg-pick)}
-.strip .ex{fill:var(--tuned)}
+.strip .ex{fill:var(--doubt)}
 .strip .start{stroke:var(--ink);stroke-width:1.2}
 .fig figcaption{margin-top:.5rem;font-size:.86rem;color:var(--ink-2)}
 .key{display:inline-flex;align-items:center;gap:.35rem;margin-right:.9rem;white-space:nowrap}
 .key i{display:inline-block;width:.9rem;height:.55rem}
-.k-seg{background:var(--seg)}.k-pick{background:var(--seg-pick)}.k-ex{background:var(--tuned)}
+.k-seg{background:var(--seg)}.k-pick{background:var(--seg-pick)}.k-ex{background:var(--doubt)}
 .t-je,.t-eff{max-width:40rem}
 .alts{list-style:none;margin:0;padding:0;display:grid;gap:.9rem;max-width:40rem}
 .alts li{border-top:1px solid var(--rule);padding-top:.55rem}

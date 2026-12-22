@@ -11,7 +11,7 @@
   --paper:#faf9f6;--panel:#f2f0e9;--panel-2:#ebe8df;
   --ink:#16150f;--ink-2:#55524a;--ink-3:#66635a;
   --rule:#ddd9cf;--rule-strong:#bfb9aa;--edge:#8a847c;
-  --accent:#14509b;--tuned:#b3362a;--pass:#1f6b3a;
+  --accent:#14509b;--doubt:#8a6200;
   --meta-size:1rem;--meta-track:0em;--meta-weight:500;
 }
 @media (prefers-color-scheme:dark){
@@ -20,7 +20,7 @@
     --paper:#0d0e11;--panel:#15161a;--panel-2:#1c1d22;
     --ink:#f3f3f0;--ink-2:#b9bbc1;--ink-3:#8f929a;
     --rule:#26282d;--rule-strong:#3c3e45;--edge:#6f727b;
-    --accent:#8fb6ee;--tuned:#e66767;--pass:#5fb37f;
+    --accent:#8fb6ee;--doubt:#e6c067;
   }
 }
 :root[data-theme="dark"]{
@@ -28,7 +28,7 @@
   --paper:#0d0e11;--panel:#15161a;--panel-2:#1c1d22;
   --ink:#f3f3f0;--ink-2:#b9bbc1;--ink-3:#8f929a;
   --rule:#26282d;--rule-strong:#3c3e45;--edge:#6f727b;
-  --accent:#8fb6ee;--tuned:#e66767;--pass:#5fb37f;
+  --accent:#8fb6ee;--doubt:#e6c067;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -84,13 +84,12 @@ h1{margin:.7rem 0 0;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;f
 .t tfoot th,.t tfoot td{border-top:1px solid var(--ink);font-weight:600}
 .t .num{text-align:right;white-space:nowrap}
 .why{display:block;font-size:.8rem;font-weight:500;color:var(--ink-3)}
-.t td .why{color:var(--tuned)}
-.t tr.open th,.t tr.open td:last-child{color:var(--tuned)}
+.t td .why{color:var(--doubt)}
+.t tr.open th,.t tr.open td:last-child{color:var(--doubt)}
 .after:empty{display:none}
 .after{margin-top:2rem;border-top:1px solid var(--ink);padding-top:1.1rem;display:grid;gap:1rem;max-width:52rem}
 .out-h{margin:0;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.1;letter-spacing:-.022em;font-weight:400}
 .out-p{margin:0;max-width:40rem;font-size:1.06rem;line-height:1.55}
-[data-mark="sign"] .out-h{color:var(--tuned)}
 .tieout{margin:1rem 0 0;max-width:52rem;break-inside:avoid;border-top:1px solid currentColor;padding-top:.6rem}
 .tie-panels{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem}
 .tieout svg{display:block;width:100%;height:auto;overflow:visible;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -105,16 +104,16 @@ h1{margin:.7rem 0 0;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;f
 .tie-key,.tie-line-key{fill:var(--ink)}
 .tie-connector,.tie-gap{fill:none;stroke:var(--ink-2);stroke-width:1.5}
 .tie-gap{stroke-dasharray:4 3}
-.tieout svg .tie-env-mark .tie-note,.tieout svg .tie-line:has([data-diff]:not([data-diff="0"])) .tie-note{fill:var(--tuned)}
-.tie-env-mark:has(.tie-note) .tie-slip,.tie-key-mark[data-repeat] .tie-key{fill:var(--tuned)}
-.tie-env-mark:has(.missing) .tie-slip{fill:var(--paper);stroke:var(--tuned);stroke-dasharray:3 2;stroke-width:1.5}
-.tie-over{fill:var(--tuned)}
-.tie-short{fill:var(--panel);stroke:var(--tuned);stroke-width:1.5;stroke-dasharray:3 2}
+.tieout svg .tie-env-mark .tie-note,.tieout svg .tie-line:has([data-diff]:not([data-diff="0"])) .tie-note{fill:var(--doubt)}
+.tie-env-mark:has(.tie-note) .tie-slip,.tie-key-mark[data-repeat] .tie-key{fill:var(--doubt)}
+.tie-env-mark:has(.missing) .tie-slip{fill:var(--paper);stroke:var(--doubt);stroke-dasharray:3 2;stroke-width:1.5}
+.tie-over{fill:var(--doubt)}
+.tie-short{fill:var(--panel);stroke:var(--doubt);stroke-width:1.5;stroke-dasharray:3 2}
 .tieout figcaption strong{display:block;font-size:1.05rem;font-variant-numeric:tabular-nums;color:var(--ink);margin-bottom:.3rem}
 .tieout figcaption{border-top:1px solid var(--rule-strong);padding-top:.65rem;color:var(--ink-2);font-size:.85rem;line-height:1.45}
 @media (min-width:42rem),print{.tie-panels{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}.tie-panels svg{max-width:none}}
 @media print{
-  .tieout{--ink:black;--ink-2:black;--tuned:black;--panel:white;--paper:white;color:black}
+  .tieout{--ink:black;--ink-2:black;--doubt:black;--panel:white;--paper:white;color:black}
   .tie-diff.tie-over{stroke:white;stroke-width:1}
 }
 .tests-h{margin:1rem 0 0;font-size:1.12rem;font-weight:600}
@@ -123,8 +122,8 @@ h1{margin:.7rem 0 0;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;f
 .tests li p{margin:0 0 .2rem}
 .tests li p:first-child{display:flex;gap:.7rem;align-items:baseline}
 .tests b{font-weight:600}
-.pass .verdict{color:var(--pass)}
-.fail .verdict{color:var(--tuned)}
+/* what is wrong is gold, as on the journal case; what holds is plain ink */
+.fail .verdict{color:var(--doubt)}
 .t-slips{margin-top:.6rem}
 .src{margin:1.4rem 0 0;max-width:40rem;font-size:.88rem;color:var(--ink-2)}
 .cite{font-size:.78em;font-weight:560;text-decoration:none;white-space:nowrap}
@@ -417,7 +416,7 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
     </section>
     <section class="marking" id="mark" aria-labelledby="mark-h">
       <h2 id="mark-h">Mark the file</h2>
-      <p class="ask">No test runs until you choose.</p>
+      <p class="ask" id="ask">No test runs until you choose.</p>
       <div class="marks" id="marks" role="group" aria-labelledby="mark-h" hidden>
         <button type="button" data-mark="sign"><b>Sign</b><span>The totals tie.</span></button>
         <button type="button" data-mark="withhold"><b>Withhold</b><span>Hold it for now.</span></button>
@@ -446,7 +445,7 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
 </details>
   <section class="after" id="after" aria-live="polite"></section>
   <section class="sources" aria-labelledby="src-h"><h2 id="src-h">Sources</h2><p class="src-note">The forms, boxes and lines are those of the 2025 return.</p><ol><li id="src-1"><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-10100-employment-income.html">Line 10100: Employment income</a>, Canada Revenue Agency. <span class="says">Report on line 10100 the total of the amounts in box 14 of all your T4 slips.</span></li><li id="src-2"><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/tax-slips/understand-your-tax-slips/t5-slips/t5-statement-investment-income-slip-information-individuals.html">T5 Statement of Investment Income: slip information for individuals</a>, Canada Revenue Agency. <span class="says">The interest in box 13 of a T5 slip goes on line 12100, Interest and other investment income.</span></li><li id="src-3"><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-12100-interest-other-investment-income.html">Line 12100: Interest and other investment income</a>, Canada Revenue Agency. <span class="says">If you hold a joint bank account, generally you report your share of the interest based on how much you contributed to the account.</span></li><li id="src-4"><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-13000-other-income.html">Line 13000: Other income</a>, Canada Revenue Agency. <span class="says">Box 028 of a T4A slip is other income reported on line 13000 when it is not reported anywhere else on the return.</span></li><li id="src-5"><a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/5000-g.html">Federal income tax and benefit information for 2025 (5000-G)</a>, Canada Revenue Agency. <span class="says">The guide to the 2025 return, covering each income line and total income on line 15000.</span></li><li id="src-6"><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-23600-net-income.html">Line 23600: Net income</a>, Canada Revenue Agency. <span class="says">Claim on line 23600 the result of line 15000 minus the total of lines 20700 to 23500.</span></li><li id="src-7"><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-26000-taxable-income.html">Line 26000: Taxable income</a>, Canada Revenue Agency. <span class="says">Report on line 26000 the amount from line 23600 minus the amount from line 25700. Taxable income is the amount used to calculate federal tax and, except Quebec, provincial tax on Form 428.</span></li><li id="src-8"><a href="https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s7/5000-s7-25e.pdf">Line 20800 and Schedule 7: RRSP deduction</a>, Canada Revenue Agency. <span class="says">Schedule 7 records the RRSP deduction claimed on line 20800, within the deduction limit on the latest notice of assessment.</span></li><li id="src-9"><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/change-your-return.html">Changing a tax return</a>, Canada Revenue Agency. <span class="says">After the notice of assessment, a filed return is changed online through Change my return or ReFILE, or on paper with Form T1-ADJ.</span></li><li id="src-10"><a href="https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-2.html">Income Tax Act, section 2</a>, Justice Laws Website. <span class="says">Tax is paid on taxable income. Taxable income is income for the year plus Division C additions and minus Division C deductions.</span></li><li id="src-11"><a href="https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-3.html">Income Tax Act, section 3</a>, Justice Laws Website. <span class="says">Income for a taxation year starts with income from each office, employment, business and property, then applies the remaining section 3 rules.</span></li><li id="src-12"><a href="https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-5.html">Income Tax Act, subsection 5(1)</a>, Justice Laws Website. <span class="says">Income from an office or employment is the salary, wages and other remuneration, including gratuities, received in the year.</span></li><li id="src-13"><a href="https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-12.html">Income Tax Act, paragraph 12(1)(c)</a>, Justice Laws Website. <span class="says">Interest received or receivable in the year is included in income from property, subject to the method regularly followed by the taxpayer.</span></li></ol></section>
-  <p class="src">Every amount on this page is computed by <code>build/sign_case.py</code> from the rows in <code>content/sign-case.json</code>. Your mark is kept in this browser only.</p>
+  <p class="src">Every amount on this page is computed, never typed. Your mark is kept in this browser only.</p>
 </main>
 <template id="out-sign"><h2 class="out-h" id="outcome" tabindex="-1">You signed</h2><p class="out-p">The return goes out reporting $1,250.00 on line 12100, where the slips support $800.00, and $0.00 on line 13000, where Corvale Agency&#8217;s T4A reports $450.00. Total income is $2,450.00 and right, but only because the two errors are the same size. Once it is filed, the fix is a request to the CRA to change the return after the notice of assessment: Change my return or ReFILE online, or Form T1-ADJ on paper <a class="cite" href="#src-9" aria-label="source 9">[9]</a>.</p></template>
 <template id="out-withhold"><h2 class="out-h" id="outcome" tabindex="-1">You withheld</h2><p class="out-p">A wrong return did not go out. But a hold with no question leaves the file where it was: Bank of Halden&#8217;s T5 is still keyed twice, Corvale Agency&#8217;s T4A is still not keyed, and the client is still waiting.</p></template>
@@ -632,14 +631,14 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
 (function(){
   var K="sign-case.mark", names={sign:"Sign",withhold:"Withhold",request:"Request"};
   var marks=document.getElementById("marks"), kept=document.getElementById("kept"),
-      keptDo=document.getElementById("kept-do"), after=document.getElementById("after");
+      keptDo=document.getElementById("kept-do"), ask=document.getElementById("ask"), after=document.getElementById("after");
   function read(){ try{ var v=JSON.parse(localStorage.getItem(K)||"null"); return v&&names[v.m]?v:null; }catch(e){ return null; } }
   function when(t){ try{ return new Date(t).toLocaleString("en-CA",{dateStyle:"long",timeStyle:"short"}).replace(/\.$/,""); }catch(e){ return ""; } }
   function show(v, fresh){
     after.innerHTML="";
-    if(!v){ marks.hidden=false; kept.hidden=true; keptDo.hidden=true; document.documentElement.removeAttribute("data-mark"); return; }
+    if(!v){ marks.hidden=ask.hidden=false; kept.hidden=true; keptDo.hidden=true; document.documentElement.removeAttribute("data-mark"); return; }
     document.documentElement.setAttribute("data-mark", v.m);
-    marks.hidden=true; kept.hidden=false; keptDo.hidden=false;
+    marks.hidden=ask.hidden=true; kept.hidden=false; keptDo.hidden=false;
     var w=when(v.t);
     kept.innerHTML=(fresh?"You marked this file ":"Welcome back. You marked this file ")+"<b>"+names[v.m]+"</b>"+(w?" on "+w:"")+".";
     after.appendChild(document.getElementById("out-"+v.m).content.cloneNode(true));

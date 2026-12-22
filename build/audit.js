@@ -685,20 +685,24 @@ async function measureScenes(browser, base, name, errs) {
       const c = { lines: 0, below: 0, worst: null, worstText: null, worstPixel: null, worstPixelText: null, windows: 0 };
       const seen = new Map();
       const span = await page.evaluate(() => { const p = document.querySelector('#audit .wood'); if (!p) return null; const r = p.getBoundingClientRect(); return { top: scrollY + r.top, bottom: scrollY + r.bottom, vh: innerHeight }; }).catch(() => null);
-      for (let y = span ? span.top : 0, k = 0; span && k < 8 && (k === 0 || y - span.vh + 120 + span.vh < span.bottom); y += span.vh - 120, k++) {
+      for (let y = span ? span.top - (shape.key === 'phone' ? 64 : 0) : 0, k = 0; span && k < 8 && (k === 0 || y - span.vh + 120 + span.vh < span.bottom); y += span.vh - 120, k++) {
         await page.evaluate(y => window.scrollTo({ top: y, behavior: 'instant' }), Math.max(0, y)).catch(() => {});
         await page.waitForTimeout(450);
         const clip = await clipOf(page, '#audit .wood');
         if (!clip) continue;
         c.windows++;
         const runs = await page.evaluate(c => {
+          // on a phone the header's first row stands over the top of the
+          // window: a line under it is hidden there, and is read in the
+          // window before, which holds it clear
+          const bar = document.querySelector('header.top'), lid = bar && getComputedStyle(bar).position === 'fixed' ? bar.getBoundingClientRect().bottom : 0;
           const out = [], plate = { left: c.x, top: c.y, right: c.x + c.width, bottom: c.y + c.height };
           const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), range = document.createRange();
           const parse = s => { const m = s.match(/rgba?\(([^)]+)\)/); if (!m) return null; const v = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return [v[0], v[1], v[2], v.length > 3 ? v[3] : 1]; };
           for (let t = walk.nextNode(); t; t = walk.nextNode()) {
             if (!t.nodeValue.trim()) continue;
             const el = t.parentElement;
-            if (!el || el.closest('svg, script, style, noscript, dialog:not([open]), [hidden]')) continue;
+            if (!el || el.closest('svg, script, style, noscript, dialog:not([open]), [hidden]') || (lid && bar.contains(el))) continue;
             const cs = getComputedStyle(el);
             // text in a closed disclosure, or otherwise not drawn, is not read
             if (cs.visibility === 'hidden' || (el.checkVisibility && !el.checkVisibility({ contentVisibilityAuto: true, visibilityProperty: true }))) continue;
@@ -712,7 +716,7 @@ async function measureScenes(browser, base, name, errs) {
             range.selectNodeContents(t);
             const all = [...range.getClientRects()].filter(r => r.width >= 2 && r.height >= 4);
             // read only where the whole line is in this window
-            if (!all.length || all.some(r => r.top < 0 || r.bottom > innerHeight)) continue;
+            if (!all.length || all.some(r => r.top < lid || r.bottom > innerHeight)) continue;
             const rects = all.map(r => ({ l: Math.max(r.left, plate.left), t: Math.max(r.top, plate.top), r: Math.min(r.right, plate.right), b: Math.min(r.bottom, plate.bottom) }))
               .filter(r => r.r - r.l >= 2 && r.b - r.t >= 4);
             if (!rects.length) continue;

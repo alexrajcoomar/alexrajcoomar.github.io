@@ -5036,6 +5036,16 @@ nav.main a[aria-current="page"]{color:var(--ink);font-weight:620;box-shadow:inse
   nav.main{order:3;flex:1 0 100%;gap:1.75rem;border-top:1px solid var(--rule);margin-top:.35rem}
 }
 @media (max-width:22.5rem){.brand{font-size:1.2rem}.hbtns .hire{padding:0 .65rem}.iconbtn,.tsel{width:38px}}
+/* Home on a phone, past the header: one row of it holds at the top (site.js) */
+@media screen and (max-width:44rem){
+  .home .exhibit{scroll-margin-top:1.4rem}
+  /* a control reached with the keyboard stops clear of the row; the page's own
+     scroll-padding would move a landing after it had landed */
+  :root:has(.home) :is(main,.home,.band) :is(a,button,input,summary){scroll-margin-top:4.2rem}
+  .toprow .top{position:fixed;top:0;left:0;right:0}
+  .toprow .top .bar{padding-bottom:.35rem}
+  .toprow nav.main{display:none}
+}
 @media print{.top{display:none !important}}
 
 /* ==================================================================
@@ -5761,6 +5771,10 @@ main:has(.home){overflow-x:clip}
   .z-live .z-pull{left:-3%;width:106%}
   .fig-cl li{display:block}
   .cl-d{margin:.7rem 0}
+  /* the first run is the one the words are about; the other two keep their
+     counts, their verdicts and their links, and give back two screens */
+  .fig-cl li:nth-child(n+2) .cl-d{display:none}
+  .fig-cl li:nth-child(n+2) .cl-v{margin-top:.7rem}
   .cl-v{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;text-align:left}
   .cl-on{justify-content:flex-end}.cl-on span{text-align:right}
 }
@@ -5788,7 +5802,7 @@ main:has(.home){overflow-x:clip}
 @media (min-width:64rem){.team .shell{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}.team h2{min-height:2.2em;display:flex;align-items:flex-end;gap:.25em;flex-wrap:wrap;align-content:flex-end}}
 
 /* the rail: the globe as a locator, and where the reader is */
-.rail-nav{display:none}
+.rail-nav,.globe-go .rail-cv{display:none}
 @media (min-width:64rem){
   .home{grid-template-columns:minmax(0,1fr) var(--rail);column-gap:var(--rail-gap)}
   .home>.intro{grid-column:1/-1;grid-row:1;width:47.5%}
@@ -5809,7 +5823,9 @@ main:has(.home){overflow-x:clip}
   .rail-nav a:hover{color:var(--accent)}
   .rail-nav a[aria-current]{color:var(--accent);font-weight:640}
   .rail-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .railed .globe-go{padding-top:.3rem}
+  .railed .globe-go{flex-direction:column;align-items:flex-start;gap:.35rem;padding-top:.3rem}
+  .railed .globe-go .rail-cv{display:inline-flex;padding:0 1.15rem;background:var(--ink);color:var(--paper);font-weight:600}
+  .railed .globe-go .rail-cv:hover{background:var(--accent);text-decoration:none}
   .exhibit{min-height:0}
   #audit .scene{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);column-gap:clamp(1.5rem,3vw,3rem);align-items:start}
   #audit .ex-head{grid-column:1/-1}
@@ -6513,7 +6529,7 @@ html.shelf-page .denom-l > div{flex-direction:row-reverse}
   .wd-t.on b{font-size:1.75rem}
   .wd-t span{padding-top:1.5rem}
   .wd-cut.loose{padding-left:14%}
-  /* and the sentence about the rest of the forest stays with the forest */
+  /* and the words about the versions behind stay with the forest */
   .wd-rest{display:none}
   .fig figcaption .jsonly,.sw i,.sw input:not(:checked)~span{display:none !important}
   .home .exhibit{padding-block:1.2rem !important}

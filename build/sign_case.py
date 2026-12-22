@@ -543,7 +543,7 @@ def region(d=None):
     </section>
     <section class="marking" id="mark" aria-labelledby="mark-h">
       <h2 id="mark-h">Mark the file</h2>
-      <p class="ask">No test runs until you choose.</p>
+      <p class="ask" id="ask">No test runs until you choose.</p>
       <div class="marks" id="marks" role="group" aria-labelledby="mark-h" hidden>
         <button type="button" data-mark="sign"><b>Sign</b><span>The totals tie.</span></button>
         <button type="button" data-mark="withhold"><b>Withhold</b><span>Hold it for now.</span></button>
@@ -557,7 +557,7 @@ def region(d=None):
   {_papers(f)}
   <section class="after" id="after" aria-live="polite"></section>
   {_sources(f)}
-  <p class="src">Every amount on this page is computed by <code>build/sign_case.py</code> from the rows in <code>content/sign-case.json</code>. Your mark is kept in this browser only.</p>
+  <p class="src">Every amount on this page is computed, never typed. Your mark is kept in this browser only.</p>
 </main>{tpl}
 <template id="tests">{_figure(f)}<h2 class="tests-h">Three tests</h2>
     {_tests(f)}{_engagement(f)}</template>
@@ -565,14 +565,14 @@ def region(d=None):
 (function(){{
   var K="{STORE}", names={{sign:"Sign",withhold:"Withhold",request:"Request"}};
   var marks=document.getElementById("marks"), kept=document.getElementById("kept"),
-      keptDo=document.getElementById("kept-do"), after=document.getElementById("after");
+      keptDo=document.getElementById("kept-do"), ask=document.getElementById("ask"), after=document.getElementById("after");
   function read(){{ try{{ var v=JSON.parse(localStorage.getItem(K)||"null"); return v&&names[v.m]?v:null; }}catch(e){{ return null; }} }}
   function when(t){{ try{{ return new Date(t).toLocaleString("en-CA",{{dateStyle:"long",timeStyle:"short"}}).replace(/\\.$/,""); }}catch(e){{ return ""; }} }}
   function show(v, fresh){{
     after.innerHTML="";
-    if(!v){{ marks.hidden=false; kept.hidden=true; keptDo.hidden=true; document.documentElement.removeAttribute("data-mark"); return; }}
+    if(!v){{ marks.hidden=ask.hidden=false; kept.hidden=true; keptDo.hidden=true; document.documentElement.removeAttribute("data-mark"); return; }}
     document.documentElement.setAttribute("data-mark", v.m);
-    marks.hidden=true; kept.hidden=false; keptDo.hidden=false;
+    marks.hidden=ask.hidden=true; kept.hidden=false; keptDo.hidden=false;
     var w=when(v.t);
     kept.innerHTML=(fresh?"You marked this file ":"Welcome back. You marked this file ")+"<b>"+names[v.m]+"</b>"+(w?" on "+w:"")+".";
     after.appendChild(document.getElementById("out-"+v.m).content.cloneNode(true));
@@ -603,7 +603,7 @@ CSS = r"""
   --paper:#faf9f6;--panel:#f2f0e9;--panel-2:#ebe8df;
   --ink:#16150f;--ink-2:#55524a;--ink-3:#66635a;
   --rule:#ddd9cf;--rule-strong:#bfb9aa;--edge:#8a847c;
-  --accent:#14509b;--tuned:#b3362a;--pass:#1f6b3a;
+  --accent:#14509b;--doubt:#8a6200;
   --meta-size:1rem;--meta-track:0em;--meta-weight:500;
 }
 @media (prefers-color-scheme:dark){
@@ -612,7 +612,7 @@ CSS = r"""
     --paper:#0d0e11;--panel:#15161a;--panel-2:#1c1d22;
     --ink:#f3f3f0;--ink-2:#b9bbc1;--ink-3:#8f929a;
     --rule:#26282d;--rule-strong:#3c3e45;--edge:#6f727b;
-    --accent:#8fb6ee;--tuned:#e66767;--pass:#5fb37f;
+    --accent:#8fb6ee;--doubt:#e6c067;
   }
 }
 :root[data-theme="dark"]{
@@ -620,7 +620,7 @@ CSS = r"""
   --paper:#0d0e11;--panel:#15161a;--panel-2:#1c1d22;
   --ink:#f3f3f0;--ink-2:#b9bbc1;--ink-3:#8f929a;
   --rule:#26282d;--rule-strong:#3c3e45;--edge:#6f727b;
-  --accent:#8fb6ee;--tuned:#e66767;--pass:#5fb37f;
+  --accent:#8fb6ee;--doubt:#e6c067;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -676,13 +676,12 @@ h1{margin:.7rem 0 0;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;f
 .t tfoot th,.t tfoot td{border-top:1px solid var(--ink);font-weight:600}
 .t .num{text-align:right;white-space:nowrap}
 .why{display:block;font-size:.8rem;font-weight:500;color:var(--ink-3)}
-.t td .why{color:var(--tuned)}
-.t tr.open th,.t tr.open td:last-child{color:var(--tuned)}
+.t td .why{color:var(--doubt)}
+.t tr.open th,.t tr.open td:last-child{color:var(--doubt)}
 .after:empty{display:none}
 .after{margin-top:2rem;border-top:1px solid var(--ink);padding-top:1.1rem;display:grid;gap:1rem;max-width:52rem}
 .out-h{margin:0;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.1;letter-spacing:-.022em;font-weight:400}
 .out-p{margin:0;max-width:40rem;font-size:1.06rem;line-height:1.55}
-[data-mark="sign"] .out-h{color:var(--tuned)}
 .tieout{margin:1rem 0 0;max-width:52rem;break-inside:avoid;border-top:1px solid currentColor;padding-top:.6rem}
 .tie-panels{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem}
 .tieout svg{display:block;width:100%;height:auto;overflow:visible;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -697,16 +696,16 @@ h1{margin:.7rem 0 0;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;f
 .tie-key,.tie-line-key{fill:var(--ink)}
 .tie-connector,.tie-gap{fill:none;stroke:var(--ink-2);stroke-width:1.5}
 .tie-gap{stroke-dasharray:4 3}
-.tieout svg .tie-env-mark .tie-note,.tieout svg .tie-line:has([data-diff]:not([data-diff="0"])) .tie-note{fill:var(--tuned)}
-.tie-env-mark:has(.tie-note) .tie-slip,.tie-key-mark[data-repeat] .tie-key{fill:var(--tuned)}
-.tie-env-mark:has(.missing) .tie-slip{fill:var(--paper);stroke:var(--tuned);stroke-dasharray:3 2;stroke-width:1.5}
-.tie-over{fill:var(--tuned)}
-.tie-short{fill:var(--panel);stroke:var(--tuned);stroke-width:1.5;stroke-dasharray:3 2}
+.tieout svg .tie-env-mark .tie-note,.tieout svg .tie-line:has([data-diff]:not([data-diff="0"])) .tie-note{fill:var(--doubt)}
+.tie-env-mark:has(.tie-note) .tie-slip,.tie-key-mark[data-repeat] .tie-key{fill:var(--doubt)}
+.tie-env-mark:has(.missing) .tie-slip{fill:var(--paper);stroke:var(--doubt);stroke-dasharray:3 2;stroke-width:1.5}
+.tie-over{fill:var(--doubt)}
+.tie-short{fill:var(--panel);stroke:var(--doubt);stroke-width:1.5;stroke-dasharray:3 2}
 .tieout figcaption strong{display:block;font-size:1.05rem;font-variant-numeric:tabular-nums;color:var(--ink);margin-bottom:.3rem}
 .tieout figcaption{border-top:1px solid var(--rule-strong);padding-top:.65rem;color:var(--ink-2);font-size:.85rem;line-height:1.45}
 @media (min-width:42rem),print{.tie-panels{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}.tie-panels svg{max-width:none}}
 @media print{
-  .tieout{--ink:black;--ink-2:black;--tuned:black;--panel:white;--paper:white;color:black}
+  .tieout{--ink:black;--ink-2:black;--doubt:black;--panel:white;--paper:white;color:black}
   .tie-diff.tie-over{stroke:white;stroke-width:1}
 }
 .tests-h{margin:1rem 0 0;font-size:1.12rem;font-weight:600}
@@ -715,8 +714,8 @@ h1{margin:.7rem 0 0;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;f
 .tests li p{margin:0 0 .2rem}
 .tests li p:first-child{display:flex;gap:.7rem;align-items:baseline}
 .tests b{font-weight:600}
-.pass .verdict{color:var(--pass)}
-.fail .verdict{color:var(--tuned)}
+/* what is wrong is gold, as on the journal case; what holds is plain ink */
+.fail .verdict{color:var(--doubt)}
 .t-slips{margin-top:.6rem}
 .src{margin:1.4rem 0 0;max-width:40rem;font-size:.88rem;color:var(--ink-2)}
 .cite{font-size:.78em;font-weight:560;text-decoration:none;white-space:nowrap}

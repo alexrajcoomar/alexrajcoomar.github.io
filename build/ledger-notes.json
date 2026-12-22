@@ -1418,10 +1418,22 @@
   },
   "would-you-sign": {
    "changes": [
-    "GB-23 tax-core upgrade"
+    "GB-23 tax-core upgrade",
+    "plain words"
    ],
    "notes": [
-    "GB-23: signature pack kept; three further illustrative T1 files, income bridges through lines 23600 and 26000, ITA and CRA mechanics, and sign-off criteria added. Every amount computed by build/sign_case.py. Accepted with build/invariance.py --accept would-you-sign."
+    "GB-23: signature pack kept; three further illustrative T1 files, income bridges through lines 23600 and 26000, ITA and CRA mechanics, and sign-off criteria added. Every amount computed by build/sign_case.py. Accepted with build/invariance.py --accept would-you-sign.",
+    "The closing line no longer names two build files; what is wrong is gold and what holds is plain ink, as on the journal case; the line before the choice leaves once the choice is made."
+   ],
+   "additions": [
+    {
+     "for": "plain words",
+     "text": "\nEvery amount on this page is computed, never typed.\n",
+     "ids": [
+      "ask"
+     ],
+     "urls": []
+    }
    ]
   },
   "t1-review-diagnostic": {
@@ -3660,7 +3672,8 @@
   },
   "would-you-pass": {
    "changes": [
-    "drawing"
+    "drawing",
+    "plain words"
    ],
    "additions": [
     {
@@ -3674,10 +3687,19 @@
       "#wg-half",
       "#wg-half"
      ]
+    },
+    {
+     "for": "plain words",
+     "text": "\nEvery amount on this page is computed from one fixed seed, never typed.\n",
+     "ids": [
+      "ask"
+     ],
+     "urls": []
     }
    ],
    "notes": [
-    "The quarter's journal is drawn beside the trial balance in two matching halves, from the same rows as the table: a vein is a week, a band is an account, and area is dollars. It names no entry until the reader marks."
+    "The quarter's journal is drawn beside the trial balance in two matching halves, from the same rows as the table: a vein is a week, a band is an account, and area is dollars. It names no entry until the reader marks.",
+    "The closing line no longer names two build files; the errors are gold, as in the drawing, and what holds is plain ink; the line before the choice leaves once the choice is made."
    ]
   },
   "afm321-baby-us-investing": {

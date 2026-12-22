@@ -3502,7 +3502,7 @@
     read.textContent = "";
     read.appendChild(part("b", "Product " + r[0]));
     read.appendChild(part("strong", up ? money(r[4][at]) + " to investigate" : "No exception"));
-    read.appendChild(part("span", up ? "Cost is above price, across " + r[1] + " in stock, on unrounded averages." : "Price stays above cost."));
+    read.appendChild(part("span", up ? "Cost is above price, across a synthetic stock count of " + r[1] + ", on unrounded averages." : "Price stays above cost."));
     ["c", "s"].forEach(function (k) {
       var l = lines(k), big = l.reduce(function (m, x) { return x[0] > m[0] || (x[0] === m[0] && x[1] > m[1]) ? x : m; });
       side[k].note.textContent = l.length + " lines, " + sum(l, function (x) { return x[0]; }) + " units. The largest is " + big[0] + " units at " + money(big[1]) + ".";
@@ -3822,10 +3822,11 @@
     var s = g.createLinearGradient(0, 0, 0, fl);
     s.addColorStop(0, css(C.paper, 1)); s.addColorStop(0.28, css(C.sky, 1)); s.addColorStop(1, css(C.far, 1));
     g.fillStyle = s; g.fillRect(0, 0, W, H);
-    /* light from where the globe stands */
+    /* light from where the globe stands; on a phone the globe is not beside the
+       words, and the same light only fogs the heading */
     var hm = sec.closest(".home").getBoundingClientRect(), mx = small ? W * 0.78 : hm.right - r.left - (hm.width - sec.offsetWidth) * 0.36, moon = g.createRadialGradient(mx, 120, 40, mx, 120, W * 0.6);
     moon.addColorStop(0, css(C.night ? mix(C.far, C.ink, 0.28) : C.paper, C.night ? 0.75 : 0.95)); moon.addColorStop(0.4, css(C.night ? C.far : C.paper, 0.5)); moon.addColorStop(1, css(C.night ? C.far : C.paper, 0));
-    g.fillStyle = moon; if (!small || C.night) g.fillRect(0, 0, W, H);
+    g.fillStyle = moon; if (!small) g.fillRect(0, 0, W, H);
     /* the scene opens out of the page above it */
     var up = g.createLinearGradient(0, 0, 0, 170); up.addColorStop(0, css(C.paper, 1)); up.addColorStop(1, css(C.paper, 0));
     g.fillStyle = up; g.fillRect(0, 0, W, 170);
@@ -3994,4 +3995,29 @@
   if ("ResizeObserver" in window) new ResizeObserver(again).observe(plate); else addEventListener("resize", again);
   new MutationObserver(function () { last = ""; misted = {}; again(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   sec.addEventListener("reading", function () { draw(); });
+})();
+
+/* ------------------- on a phone, Home's first row stays -------------------
+   The exhibits run for many screens, and a reader convinced halfway down
+   wants the resume. Once the header has scrolled away, its first row (the
+   name, the controls, Resume) holds at the top; scrolled back, it is the
+   whole header again. It is the same header, so nothing is said twice, and
+   the page keeps the height the header had, so nothing under it moves. */
+(function () {
+  "use strict";
+  var bar = document.querySelector("header.top"), home = document.querySelector(".home");
+  if (!bar || !home || !window.matchMedia) return;
+  var phone = matchMedia("(max-width:44rem)"), root = document.documentElement, on = false, h = tall();
+  /* to the fraction of a pixel, or the page would shift by the rounding */
+  function tall() { return bar.getBoundingClientRect().height; }
+  function set() {
+    var want = phone.matches && scrollY > h;
+    if (want === on) return;
+    on = want;
+    document.body.style.paddingTop = on ? h + "px" : "";
+    root.classList.toggle("toprow", on);
+  }
+  addEventListener("scroll", set, { passive: true });
+  addEventListener("resize", function () { if (on && !phone.matches) set(); if (!on) { h = tall(); set(); } });
+  set();
 })();

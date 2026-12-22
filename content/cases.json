@@ -21,23 +21,19 @@
       "limitation": {"sec": "the-fork-two-instruments-2-3-apart"},
       "artifact":   {"rec": "piece"}
     },
-    "predictive-history": {
-      "question":   {"sec": "a-prophet-with-a-scoreboard"},
-      "context":    {"sec": "fifteen-systems-and-what-moves-between-them"},
-      "approach":   {"sec": "how-the-method-annotates-the-map"},
-      "evidence":   {"sec": "what-the-evidence-actually-rests-on"},
-      "build":      {"sec": "the-ledger-as-an-instrument"},
-      "finding":    {"sec": "the-finding-in-its-narrow-form"},
-      "limitation": {"sec": "two-gaps-still-open-stated-rather-than-skipped"},
+    "would-you-sign": {
+      "question":   {"sec": "mark-h"},
+      "evidence":   {"sec": "src-h"},
+      "build":      {"rec": "built_from"},
       "artifact":   {"rec": "piece"}
     },
-    "brittle-network": {
-      "question":   {"sec": "scope-premise-audit-and-the-epistemic-contract"},
-      "context":    {"sec": "the-historiographical-arc"},
-      "approach":   {"sec": "formal-specification"},
-      "evidence":   {"sec": "evidence-tiers"},
-      "build":      {"sec": "data-infrastructure"},
-      "limitation": {"sec": "prove-or-disprove-is-not-an-available-inferentia"},
+    "disappearing-exception": {
+      "question":   {"sec": "objective"},
+      "context":    {"sec": "population"},
+      "approach":   {"sec": "procedure"},
+      "evidence":   {"sec": "data"},
+      "build":      {"sec": "reconcile"},
+      "finding":    {"sec": "compare"},
       "artifact":   {"rec": "piece"}
     },
     "crucible-cockpit": {

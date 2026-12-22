@@ -1032,7 +1032,7 @@ def proof_callout():
 def preview_says():
     """The lines the site card draws, as plain text: the name, the
     availability while a term is open, and the headline the home page opens on."""
-    return [x for x in (SHORT, "Available for co-op, %s" % COOP_TERM if COOP_TERM else "",
+    return [x for x in (SHORT, "Accounting and finance co-op, %s" % COOP_TERM if COOP_TERM else "",
                         html.unescape(re.sub(r"<[^>]+>", "", S.get("headline") or "")).strip()) if x]
 
 
@@ -1243,14 +1243,16 @@ def page_resume(summary=None):
         _np = len(RESUME_D.get("projects") or [])
         blocks.append(sect("Class projects and competitions", pj,
                            "%d %s" % (_np, "entry" if _np == 1 else "entries")))
-    blocks.append(sect("Capability, and what evidences it", evid,
-                       "%d %s" % (len(resume_evidence()),
-                                  "claim" if len(resume_evidence()) == 1 else "claims")))
     blocks.append(sect("Selected work", sel, "%d of %d" % (len(feats), len(P))))
     if sk:
         blocks.append(sect("Tools and methods", sk))
     if sv:
         blocks.append(sect("Volunteering", sv))
+    # the index of evidence comes last: a reader hiring wants the work, the
+    # tools and the person before a list of which piece backs which claim
+    blocks.append(sect("Capability, and what evidences it", evid,
+                       "%d %s" % (len(resume_evidence()),
+                                  "claim" if len(resume_evidence()) == 1 else "claims")))
     body = f"""<div class="hero tight shell">
   <div class="herowrap">
   <div class="herolead">
@@ -1382,10 +1384,8 @@ def review_seq(n, first=1):
 
 def priority_card(i, d, p):
     """One primary card: the position and the archetype, the piece's own
-    title, subtitle and figure, the declared callout, the three measured
-    figures, the declared note, and the piece itself at the end of it."""
-    facts = ", ".join(cn(v, lab) for lab, v in
-                      (("word", p["words"]), ("figure", p["figures"]), ("table", p["tables"])))
+    title and subtitle, the declared callout, the declared note, and the
+    piece itself at the end of it. Its length is in the library, not here."""
     # A card whose action opened the front door asked a reader to scroll twenty
     # thousand pixels for the thing the card had just promised. The route is a
     # section the piece's own invariance record holds, declared beside the
@@ -1399,7 +1399,6 @@ def priority_card(i, d, p):
           <p class="priority-sequence"><b>{review_seq(i)}</b> {esc(d["archetype"])}</p>
           <h3 class="priority-title"><a href="{esc(p["url"])}">{esc(p["t"])}</a></h3>
           <p class="priority-subtitle">{esc(p["s"])}</p>
-          <p class="pc-facts">{facts}</p>
         </div>
         <div class="pc-r">
           <p class="priority-proof">{esc(d["callout"])}</p>
@@ -1410,10 +1409,8 @@ def priority_card(i, d, p):
 
 
 def support_card(i, d, p, first):
-    """One supporting card, in the quieter register: the same measured
-    figures on one line, and the piece's own title carrying the link."""
-    measures = ", ".join(cn(v, lab) for lab, v in
-                         (("word", p["words"]), ("figure", p["figures"]), ("table", p["tables"])))
+    """One supporting card, in the quieter register, with the piece's own
+    title carrying the link."""
     return f"""      <article class="support-card" data-piece="{esc(p["slug"])}">
         <div class="pc-l">
           <p class="support-sequence"><b>{review_seq(i, first)}</b> {esc(d["archetype"])}</p>
@@ -1422,7 +1419,6 @@ def support_card(i, d, p, first):
         </div>
         <div class="pc-r">
           <p class="support-proof">{esc(d["callout"])}</p>
-          <p class="support-measures">{measures}</p>
         </div>
       </article>"""
 
@@ -1511,7 +1507,7 @@ def hire_brief():
             + f'    </div>\n'
             + (f'    {role}\n' if role else "")
             + (f'    {proof}\n' if proof else "")
-            + (f'    {lens_finding(rid)}\n' if lens_finding(rid) else "")
+            + (f'    {lens_finding(rid, ask=False)}\n' if lens_finding(rid) else "")
             + (f'    <p class="hb-acts">{"".join(acts)}</p>\n' if acts else "")
             + '  </section>')
     return "\n".join(out)
@@ -3218,11 +3214,13 @@ def _am_box(f):
         '</div></div>')
 
 
-def lens_finding(role_id, fold=False):
+def lens_finding(role_id, fold=False, ask=True):
     """One recorded finding beside a role's professional proof, with a
     commit-before-reveal accounting judgment and provenance a reader can open.
     Before a pick the finding shows its figure and unit, and only what does
-    not answer the question; numbers come from lens_finding_facts()."""
+    not answer the question; numbers come from lens_finding_facts(). The hire
+    brief leaves the question out: someone reading it is deciding about a
+    person, and the piece asks the question where it belongs."""
     f = lens_finding_facts().get(role_id)
     if not f:
         return ""
@@ -3237,7 +3235,7 @@ def lens_finding(role_id, fold=False):
         + (f["fx"] if f["fx_pre"] else "") +
         f'<p class="lens-find-line">{esc(f["line"])} <a href="{esc(f["href"])}">{esc(f["piece"])}</a></p>'
         f'{a}'
-        f'{_am_box(f)}'
+        f'{_am_box(f) if ask else ""}'
         f'<details class="lens-find-prov"><summary>Trace the claim</summary>'
         f'<ol>{steps}</ol></details>{b}</aside>'
     )
@@ -3348,8 +3346,8 @@ def fig_readings():
     Y = lambda m: _pct((hi - m) / (hi - lo) * 100)
     def verdict(m):
         std, loose = m > cuts[-1], m > cuts[0]
-        return ("Fails both cut-offs." if std and loose else "Passes both cut-offs." if not (std or loose)
-                else "Passes the standard cut-off, fails the loose one.")
+        return ("Flagged at both cut-offs." if std and loose else "Passes both cut-offs." if not (std or loose)
+                else "Passes the standard cut-off, flagged at the lower one.")
     trees = "".join(
         f'<li class="wd-t{" on" if i == 0 else ""}{" up" if m > cuts[-1] else ""}" data-say="{verdict(m)}" style="--x:{_pct((i + .5) / len(reads) * 100)};--y:{Y(m)}">'
         f'<b>{_minus(m)}</b><span><em>{esc(n_)}</em> {esc(d)}</span></li>'
@@ -3363,7 +3361,7 @@ def fig_readings():
     std = _minus(cuts[-1])
     return (f'<figure class="fig fig-wood"><div class="wd-box" role="img" aria-label="{esc(label)}">'
             f'<p class="wd-cut" style="--y:{Y(cuts[-1])}"><b>{_minus(cuts[-1])}</b> standard<span class="wd-co"> cut-off</span></p>'
-            f'<p class="wd-cut loose" style="--y:{Y(cuts[0])}"><b>{_minus(cuts[0])}</b> loose<span class="wd-co"> cut-off</span></p>'
+            f'<p class="wd-cut loose" style="--y:{Y(cuts[0])}"><b>{_minus(cuts[0])}</b> lower<span class="wd-co"> cut-off</span></p>'
             f'<ol class="wd">{trees}</ol></div>'
             f'<script type="application/json" id="wd-data">{blob}</script>'
             f'<figcaption><b class="jsonly">Choose a tree.</b> '
@@ -3534,8 +3532,8 @@ def exhibit_copy():
             "unit": "Sino-Forest\u2019s FY2010 M-score",
             "fig": rd,
             "say": said,
-            "p": (f"The filing and the model stay the same. Every reading fails the loose cut-off and {words[over].lower()} of the {words[len(reads)].lower()} "
-                  "fail the standard one too, so the verdict turns on which reading you can defend."),
+            "p": (f"The filing and the model stay the same, and higher is more suspicious. All {words[len(reads)].lower()} are flagged at the lower cut-off, "
+                  f"{words[over].lower()} at the standard one too. The verdict is the reading you can defend."),
             "links": [("flagged-in-hindsight.html", "Read Flagged in Hindsight", "go")],
         },
         "tax": {
@@ -3563,7 +3561,7 @@ def exhibit_copy():
             "fig": fig_exceptions(),
             "p": (f"The same {iv['lines']} price lines give {iv['total']['plain']} or {iv['total']['units']}, depending on how the prices are "
                   f"averaged. It takes both sides to see why: one purchase holds {iv['star_big']} of {iv['star']}\u2019s {iv['star_units']} units bought, and one sale "
-                  f"{iv['star_out']} of its {iv['star_sold']} sold. Weight either side alone and its {iv['star_cents']} exception never appears. The data is synthetic."),
+                  f"{iv['star_out']} of its {iv['star_sold']} sold. Weight either side alone and its {iv['star_cents']} exception never appears. The data is synthetic, and so is each stock count: it is not purchases less sales."),
             "links": [(exception_page(), "Read the working paper", "go"),
                       ("disappearing-exception.csv", f"The {iv['lines']} lines, CSV", "down")],
         },
@@ -3571,7 +3569,7 @@ def exhibit_copy():
             "h": "When the evidence does not settle it, say so.", "em": "say so.",
             "unit": f"probability, on evidence to {cb['cutoff_s']}",
             "fig": fig_claims(),
-            "p": ("The engine splits a question into claims, attacks each one and grades what survives. Asked whether the Bank of Canada "
+            "p": ("Crucible Cockpit splits a question into claims, attacks each one and grades what survives. Asked whether the Bank of Canada "
                   "would cut its rate below 4.00% before July 31, 2024, it found the evidence undecided, and the output says so."),
             "links": [("crucible-cockpit.html", "Open Crucible Cockpit", "go"),
                       ("crucible-run-0.html", "Read this run", "go")],
@@ -3755,7 +3753,7 @@ def inventory_readout(row, how):
     pid, stock, av, ct = row
     c, s = av[how]
     state = f"${ct[how] / 100:,.2f} to investigate" if ct[how] else "No exception"
-    say = (f"Cost is above price, across {stock} in stock, on unrounded averages." if c > s
+    say = (f"Cost is above price, across a synthetic stock count of {stock}, on unrounded averages." if c > s
            else "Price stays above cost.")
     return f'<b>Product {pid}</b><strong>{state}</strong><span>{say}</span>'
 
@@ -3944,7 +3942,7 @@ def page_index():
         <p class="facing" aria-live="off"></p>
         <p class="globe-t"><b>Atlas of the work</b> <span>{ATLAS_N} sections, every one a link</span></p>
         <nav class="rail-nav jsonly" aria-label="Role sections">{"".join(f'<a href="#{esc(r["id"])}" data-rail="{esc(r["id"])}">{esc(r["label"])}</a>' for r in LENSES)}</nav>
-        <p class="globe-go"><button type="button" class="sphere-expand-btn jsonly" id="sphere-expand-btn" aria-expanded="false" aria-controls="sphere-stage-wrap">Enlarge</button><a id="horizon-atlas-link" href="atlas.html">Open the Atlas {icon("go")}</a></p>
+        <p class="globe-go"><button type="button" class="sphere-expand-btn jsonly" id="sphere-expand-btn" aria-expanded="false" aria-controls="sphere-stage-wrap">Enlarge</button><a id="horizon-atlas-link" href="atlas.html">Open the Atlas {icon("go")}</a><a class="rail-cv" href="resume.html">Resume</a></p>
       </div>
       <details class="plate-spec">
         <summary>How this globe is drawn</summary>
@@ -4047,27 +4045,13 @@ def page_research():
 
 def page_tools():
     items = [p for p in P if p["k"] == "Tool"]
-    # A laboratory computes its specimen live rather than holding a question
-    # bank, so it is counted apart from the drill engines it would otherwise
-    # join; the tag in content/pieces.json says which is which.
-    n_lab   = sum(1 for p in items if not p["is_doc"] and "Simulation" in p["tags"])
-    # a case file is marked once, not drilled: counted apart the same way
-    n_case  = sum(1 for p in items if not p["is_doc"] and "Case file" in p["tags"])
-    n_drill = sum(1 for p in items if not p["is_doc"]) - n_lab - n_case
-    n_full  = len(items) - n_drill - n_lab - n_case
-    lab = (f" {n_lab} {'is a laboratory that computes its specimens' if n_lab == 1 else 'are laboratories that compute their specimens'}"
-           f" live, and carr{'ies' if n_lab == 1 else 'y'} no reading time either." if n_lab else "")
-    lab += (f" {n_case} {'is a case file' if n_case == 1 else 'are case files'} the reader marks once rather than drills,"
-            f" and carr{'ies' if n_case == 1 else 'y'} no reading time either." if n_case else "")
     rows = [shelf_list_head()] + [shelf_row(k, p) for k, p in enumerate(items, 1)]
     rows.append(shelf_subtotal(f"Tools, {len(items)} pieces, counted once on their own shelves", items))
     body = f"""<div class="hero tight shell">
   {section_eyebrow("tools.html")}
   <h1 class="h1">Interactive tools</h1>
-  <p class="lede">{len(items)} things you use rather than read. {N_PWA} of them install to a phone home
-  screen. {n_drill} are drill engines that hold their question banks in code, so they carry no reading
-  time: a drill has no length, only a session.{lab} The other {n_full} render{'s' if n_full == 1 else ''} a full document on load and
-  {'is' if n_full == 1 else 'are'} measured like one.</p>
+  <p class="lede">{len(items)} things you use rather than read: drills in accounting, law and economics, cases you mark before
+  any test runs, and a laboratory of pattern. {N_PWA} of them install to a phone home screen.</p>
 {section_guide("tools.html")}
 </div>
 <section class="band shell">
@@ -4345,7 +4329,7 @@ CAP_BLOCKS = [
      "rather than the summary: revenue recognition through the five-step model, a journal entry reference "
      "built for retrieval under time pressure, and a coverage audit that records what is still missing.</p>"),
     ("canadian", "Canadian tax and law, kept Canadian",
-     "<p>Co-op work preparing Canadian corporate and personal "
+     "<p>Co-op work preparing Canadian tax "
      "returns, and a primer that holds the Canadian and American legal positions apart at every point they "
      "diverge instead of blending them. The valuation takes the same discipline to a public issuer: capital "
      "cost allowance computed from the Income Tax Regulations in force rather than proxied by book "
@@ -4425,7 +4409,7 @@ def page_about():
   <h2>The short version</h2>
   <dl class="facts-l">
     <div><dt>Programme</dt><dd>Accounting and Financial Management, Analytics stream, University of Waterloo.</dd></div>
-    <div><dt>Co-op</dt><dd>Preparing Canadian corporate and personal tax returns.</dd></div>
+    <div><dt>Co-op</dt><dd>Preparing Canadian tax returns.</dd></div>
     <div><dt>Focus</dt><dd>Financial reporting under IFRS and ASPE, Canadian tax, and the analytics side of accounting.</dd></div>
     <div><dt>Standing interests</dt><dd>The science of learning, judgment under uncertainty, and capital cycles. Outside coursework, AI in medicine and commercial spaceflight.</dd></div>{recruit_rows}
     {now_line()}
@@ -5063,11 +5047,13 @@ def page_colophon(summary=None):
       <code>content/pieces.json</code>, one for each listed piece and one for the site. The site's card is
       the globe the home page opens on, taken from that page as it is drawn there, beside the name and the
       headline; it is drawn again when a piece is added or taken away, or when the drawing itself changes.
-      A piece's card prints its title, its line, its kind and date, the monogram's card reduction from the
-      ledger of marks below, and the host of the site's own URL, {esc(SITE_HOST)}. The type is this
+      A piece's card prints its title, its line, its kind and date, and the host of the site's own URL,
+      {esc(SITE_HOST)}. Beside them stands the monogram's card reduction from the ledger of marks below or, where
+      a piece has a drawing made from its own record, that drawing as the site shows it. The type is this
       repository's own subsets, embedded in the card as data URIs, so drawing a card asks the network for
       nothing. The tool records that host and the digest of each face in <code>content/cards.json</code>,
-      and the build fails on a card drawn for another host or from another font file.</dd>
+      and the build fails on a card drawn for another host, from another font file, or with a drawing its page
+      no longer carries.</dd>
 
       <dt>A number you can open</dt>
       <dd>A counted number on these pages is set with a dotted underline. Pointing at it or pressing it
@@ -5094,7 +5080,9 @@ def page_colophon(summary=None):
 
       <dt>An exhibit for each role</dt>
       <dd>Each role on the home page opens on one figure, and each figure is drawn in line. A tree stands at each
-      reading of a score, its crown at the height of that score, and the wood around it measures nothing. A nought is
+      reading of a score, its crown at the height of that score. Behind them stand the same filing's 255 other
+      versions, each of its eight ratios as filed or set to neutral, with the standard cut-off at eye level, so a
+      tree near or far breaks that line only when its score is over it. A nought is
       engraved from the two errors that make it, one stroke for each dollar. Two assumptions about one company
       become a map whose lines join equal values. A price test is drawn as steps, one stroke for each unit, a
       step as high as its price and as long as the weight its line is given. An audit of a question is drawn as its
@@ -10077,11 +10065,11 @@ def check_site():
     # and that split is a reading. What is held: every slug is a listed piece
     # recorded as featured, no slug is named twice, the two sets together are
     # exactly the featured set with nothing left out and nothing added, every
-    # card carries the reading its record declares, and the title, link and
-    # three figures the page prints on a card are the piece's own. The cards
+    # card carries the reading its record declares, and the title, subtitle
+    # and link the page prints on a card are the piece's own. The cards
     # are read back from the file, not from the generator that wrote them.
     t38r = T["review"] = {"primary": 0, "supporting": 0, "cards": 0, "routes": 0,
-                          "broken": 0, "mismeasured": 0}
+                          "broken": 0, "misnamed": 0}
     _seen38 = {}
     for _side38 in ("primary", "supporting"):
         for _d38 in (REVIEW.get(_side38) or ()):
@@ -10155,18 +10143,11 @@ def check_site():
                 t38r["broken"] += 1
                 problems.append(_p("38", "selected.html: the %s card does not open %s"
                                          % (_slug_c38, _pc38["url"])))
-            _txt38 = html.unescape(re.sub(r"<[^>]+>", " ", re.sub(
-                r"<svg\b[^>]*>.*?</svg>", " ", _inner38, flags=re.S)))
-            for _v38, _lab38 in ((_pc38["words"], "words"), (_pc38["figures"], "figures"),
-                                 (_pc38["tables"], "tables")):
-                # the noun agrees with its count: "1 table", "2 tables"
-                _noun38 = _lab38[:-1] if _v38 == 1 else _lab38
-                if not re.search(r"(?<![\d,])%s\s+%s\b" % (re.escape(format(_v38, ",")), _noun38),
-                                 _txt38, re.I):
-                    t38r["mismeasured"] += 1
+            for _v38, _lab38 in ((_pc38["t"], "title"), (_pc38["s"], "subtitle")):
+                if (">%s<" % esc(_v38)) not in _inner38:
+                    t38r["misnamed"] += 1
                     problems.append(_p("38", "selected.html: the %s card does not print the %s the files "
-                                             "hold for it, which is %s"
-                                             % (_slug_c38, _lab38, format(_v38, ","))))
+                                             "hold for it, which is %s" % (_slug_c38, _lab38, _v38)))
         if t38r["cards"] != t38r["primary"] + t38r["supporting"]:
             problems.append(_p("38", "selected.html: draws %d review cards where the map places %d"
                                      % (t38r["cards"], t38r["primary"] + t38r["supporting"])))

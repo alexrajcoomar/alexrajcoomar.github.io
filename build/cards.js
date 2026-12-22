@@ -211,7 +211,7 @@ function artCardHTML(p, a) {
    48 holds the record written below to them, so a headline that moves without
    a redraw is named. */
 const plain = h => String(h || '').replace(/<[^>]+>/g, '').trim();
-const term = String(site.coop_term || '').trim() && 'Available for co-op, ' + String(site.coop_term).trim();
+const term = String(site.coop_term || '').trim() && 'Accounting and finance co-op, ' + String(site.coop_term).trim();
 const siteCard = { slug: '__site', says: [String(site.short || '').trim(), term, plain(site.headline)].filter(Boolean) };
 
 /* The globe on the card: painted in a box this many pixels wide, shown at this
