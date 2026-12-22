@@ -195,7 +195,10 @@ figure{margin:2rem 0}
 .figbox,.tw{overflow-x:auto;border-block:1px solid var(--rule-2);background:var(--panel)}
 .figbox{padding:.85rem 0}
 .figbox svg{width:100%;min-width:47.5rem;height:auto;display:block}
-.wrap #fs-vroot :is(text,.vr-title){font-family:var(--code)}
+.wrap #fs-vroot{--vr-surface:var(--panel);--vr-label:var(--ink-2);--vr-value-ink:var(--ink)}
+.wrap #fs-vroot :is(text,.vr-title){font-family:var(--sans)}
+.wrap #fs-vroot .vr-title{font-size:.95rem;letter-spacing:0;text-transform:none}
+.wrap #fs-vroot .vr-node text:not(.vr-value){font-size:13px;letter-spacing:0;text-transform:none}
 .wrap #fs-vroot{display:grid;gap:1.25rem;align-items:center}
 @media(min-width:48rem){.wrap #fs-vroot{grid-template-columns:1fr 1fr;padding:2rem}}
 figcaption,.cite,.foot,.limit,.key,.scale,.lever,.tw,details{

@@ -5323,7 +5323,7 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
 #__rb .__rb-from[open]{flex-basis:100%}
 #__rb .__rb-from summary{cursor:pointer;gap:0;min-height:0;padding:0;border:0;font:inherit;font-weight:500;list-style:none;background:none;color:inherit}
 #__rb .__rb-from summary::-webkit-details-marker{display:none}
-#__rb .__rb-from summary::before{content:"+";display:inline-block;width:1em}
+#__rb .__rb-from summary::before{content:"+";display:inline-block;width:.9em}
 #__rb .__rb-from[open] summary::before{content:"\\2212"}
 #__rb .__rb-from summary:hover{color:#14509b}
 #__rb .__rb-from summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
@@ -5339,8 +5339,8 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
   #__rb .__rb-go{order:1;flex:1 0 100%;gap:0 calc(var(--u)*1.75);margin:0;border-top:1px solid #ddd9cf}
   /* the facts take two short lines, the second shared with how it was made */
   #__rb#__rb .__rb-row{display:contents}
-  #__rb#__rb .__rb-row,#__rb#__rb .__rb-from{font-size:calc(var(--u)*.84)}
-  #__rb .__rb-row>*{order:3;padding-top:calc(var(--u)*.7);margin-right:calc(var(--u)*.6)}
+  #__rb#__rb .__rb-row,#__rb#__rb .__rb-from{font-size:calc(var(--u)*.8125)}
+  #__rb .__rb-row>*{order:3;padding-top:calc(var(--u)*.7);margin-right:calc(var(--u)*.45)}
   #__rb .__rb-row>.dossier-counts{flex:1 1 60%;margin-right:0}
   #__rb .__rb-row>.dossier-cites{padding-top:0}
   #__rb#__rb .__rb-from{padding-top:0}
