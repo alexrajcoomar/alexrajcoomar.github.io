@@ -13,7 +13,7 @@ import hashlib, json, os, re, sys
 ROOT  = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHELL = {"index.html", "library.html", "about.html", "404.html", "research.html",
          "coursework.html", "tools.html", "colophon.html", "admin.html",
-         "atlas.html",
+         "atlas.html", "controls.html", "resume.html", "selected.html",
          # the Search Console token, not a piece
          "googlec5e9495193e427b6.html"}
 
