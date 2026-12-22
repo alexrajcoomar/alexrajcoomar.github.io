@@ -1763,7 +1763,7 @@ def shelf_row(k, p, extra="", fp=False):
             <h3><a href="{p['url']}">{esc(p['t'])}</a></h3>
             <p class="s">{esc(p['s'])}</p>
             {rule}
-            <p class="meta dossier" data-dossier="{esc(p['slug'])}">{kind_chip(p)}{surf(p, dossier=True)}{mins}<span class="metadate">{esc(p['d'])}</span>{tags}<span class="dossier-cites">Linked pieces: {link_degree(p['slug'])}</span></p>
+            <p class="meta dossier" data-dossier="{esc(p['slug'])}">{kind_chip(p)}{surf(p, dossier=True)}{mins}<span class="metadate">{esc(p['d'])}</span>{tags}{cites_span(p)}</p>
             {extra}
           </div>
           <div class="sr-n"><span class="tnum">{md(p['words'], 'words', p['slug'])}</span><span class="tnum">{md(p['figures'], 'figures', p['slug'], str(p['figures']))}</span><span class="tnum">{md(p['tables'], 'tables', p['slug'], str(p['tables']))}</span></div>
@@ -2999,7 +2999,7 @@ def _lens_finding_facts():
         "prov": [
             "mscore-results.csv records the Sino-Forest FY2010 score (%s)." % _minus(m_c, 6),
             "inputs-as-filed.csv records continuing operations ($%s) vs net income ($%s)." % (k(sf["cont"]), k(sf["net"])),
-            "The same row records the Beneish flags at %s and %s." % (_minus(cut_hi), _minus(cut_lo)),
+            "The Sino-Forest FY2010 row of mscore-results.csv records the Beneish flags at %s and %s." % (_minus(cut_hi), _minus(cut_lo)),
             "flagged-in-hindsight.html scores the same filing under %d readings of the model: %s."
             % (len(reads), ", ".join(_minus(m) for _n, _d, m in reads)),
         ],
@@ -3008,7 +3008,7 @@ def _lens_finding_facts():
         "mscore-results.csv records the Sino-Forest FY2010 score (%s)." % _minus(m_c, 6),
         "inputs-as-filed.csv records continuing operations ($%s), net income ($%s), CFO ($%s) and total assets ($%s)."
         % (k(sf["cont"]), k(sf["net"]), k(sf["cfo"]), k(sf["ta"])),
-        "The same row records the Beneish flags at %s and %s." % (_minus(cut_hi), _minus(cut_lo)),
+        "The Sino-Forest FY2010 row of mscore-results.csv records the Beneish flags at %s and %s." % (_minus(cut_hi), _minus(cut_lo)),
         "flagged-in-hindsight.html scores the same filing under %d readings of the model: %s."
         % (len(reads), ", ".join(_minus(m) for _n, _d, m in reads)),
     ])
@@ -5770,7 +5770,14 @@ def piece_row(p):
         return ""
     return (f'<span class="dossier-origin">{SURF_LABEL[p["surface"]]}</span>'
             f'<span class="dossier-counts">{cn(p["words"], "word")}, {cn(p["figures"], "figure")}, {cn(p["tables"], "table")}</span>'
-            f'<span class="dossier-cites">Linked pieces: {link_degree(p["slug"])}</span>')
+            + cites_span(p))
+
+
+def cites_span(p):
+    """The count of linked pieces, printed only where there is one."""
+    if not link_degree(p["slug"]):
+        return ""
+    return f'<span class="dossier-cites">Linked pieces: {link_degree(p["slug"])}</span>'
 
 
 def dossier_chrome_css():
@@ -10308,8 +10315,13 @@ def check_site():
             p40, children40 = by40[slug40], reg40["children"]
             shelf40 = _ancestor40(reg40, cls="sr-t") is not None
             t40["rows" if shelf40 else "headers"] += 1
-            want40 = {"dossier-origin": origins40[p40["surface"]],
-                      "dossier-cites": "Linked pieces: %d" % degree40.get(slug40, 0)}
+            want40 = {"dossier-origin": origins40[p40["surface"]]}
+            # the count of linked pieces is printed where there is one, and only there
+            cites40 = degree40.get(slug40, 0)
+            if cites40:
+                want40["dossier-cites"] = "Linked pieces: %d" % cites40
+            elif any("dossier-cites" in _classes40(n) for n in children40):
+                _fail40(f40, slug40 + " prints a count of linked pieces and has none")
             if not shelf40:
                 want40["dossier-counts"] = "%s, %s, %s" % (cn(p40["words"], "word"), cn(p40["figures"], "figure"), cn(p40["tables"], "table"))
             else:
@@ -10322,7 +10334,8 @@ def check_site():
                     _fail40(f40, "%s has an incorrect or duplicate %s" % (slug40, cls40))
             # No wrappers, hidden stamps or decorative descendants can enter
             # a register. The shelf retains its original tags and date.
-            expected40 = 4 + len(p40["tags"]) + int(p40["k"] != "Tool" and p40["words"] >= DOC_MIN) if shelf40 else 3
+            expected40 = ((3 + len(p40["tags"]) + int(p40["k"] != "Tool" and p40["words"] >= DOC_MIN) if shelf40 else 2)
+                          + int(bool(cites40)))
             if len(children40) != expected40 or any(n["tag"] != "span" or n["children"] or "style" in n["attrs"] or "hidden" in n["attrs"] for n in children40):
                 _fail40(f40, slug40 + " exceeds the dossier's flat, recorded field budget")
             if "style" in reg40["attrs"] or "hidden" in reg40["attrs"]:
