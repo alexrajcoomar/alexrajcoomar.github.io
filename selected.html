@@ -22,7 +22,7 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="InterVariable-sub.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=8352bf37">
+<link rel="stylesheet" href="site.css?v=2ae682f3">
 <link rel="stylesheet" href="figures.css?v=6b6db02a">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%2316150f'/><g fill='none' stroke='%23faf9f6' stroke-linecap='round' stroke-linejoin='round'><path d='M12 56 L32 6 L52 56' stroke-width='4.95'/><path d='M20 38 H44' stroke-width='4.95'/><path d='M32 36 L51 56' stroke-width='4.95'/></g></svg>">
 <script>
@@ -68,7 +68,76 @@ document.documentElement.className+=' js';})();
   </div>
   <script type="application/json" id="ctx-roles">{"audit":{"label":"Audit","urls":["would-you-pass.html","flagged-in-hindsight.html","five-shall-paragraphs.html","disappearing-exception.html","chip-ledger.html","ifrs15-verification-memo.html","crucible-run-c.html","crucible-cockpit.html","epistemic-quality-directive.html","ifrs15-judgment-trainer.html","afm291-reconciliation.html","afm291-inventory-gap-map.html"]},"tax":{"label":"Tax","urls":["would-you-sign.html","canadian-dcf-cca.html","us-canada-legal-architecture.html","business-law-primer.html","law-arena.html","afm321-retirement-plan.html"]},"fpa":{"label":"FP&A","urls":["dollarama-desk.html","afm321-retirement-plan.html","canadian-dcf-cca.html","the-trillion-dollar-vintage.html","chip-ledger.html","potter-ledger.html","crucible-run-b.html","afm274-capital-structure.html","afm274-financial-distress.html","global-spending-and-wealth.html","afm321-baby-us-investing.html"]},"data":{"label":"Data","urls":["disappearing-exception.html","afm321-baby-us-investing.html","dollarama-desk.html","global-spending-and-wealth.html","price-of-divergence.html","crucible-run-0.html","morphogenesis.html","brittle-network.html","daily-learning-cockpit.html","transformers-study-guide.html"]},"consulting":{"label":"Consulting","urls":["crucible-cockpit.html","the-trillion-dollar-vintage.html","whose-losses-count.html","predictive-history.html","price-of-divergence.html","zakaria-putin-audited.html"]}}</script>
 </aside>
-<div class="hero tight shell">
+<div class="hero tight shell sel-hero">
+  <p class="eyebrow accent kick"><span class="kick-l">Selected work</span> <span class="kick-r">7 files, one shape</span></p>
+  <h1 class="h1">The strongest pieces, put through one shape.</h1>
+  <p class="sel-avail"><b>Available for co-op</b> <span>January to April 2027</span></p>
+</div>
+<div class="shell">
+  <section class="rp jsonly" aria-labelledby="rp-k">
+    <div class="rp-bar"><h2 class="rp-k" id="rp-k">Work by role</h2>
+      <div class="rp-tabs" role="group" aria-labelledby="rp-k"><a data-ctx="audit" href="selected.html?lens=audit">Audit</a><a data-ctx="tax" href="selected.html?lens=tax">Tax</a><a data-ctx="fpa" href="selected.html?lens=fpa">FP&amp;A</a><a data-ctx="data" href="selected.html?lens=data">Data</a><a data-ctx="consulting" href="selected.html?lens=consulting">Consulting</a></div></div>
+    <div class="rp-panel" data-role="audit" hidden>
+      <p class="rp-note"><span>The brief opens on this role. 12 pieces carry it across the archive.</span> <span class="rp-nav"><a href="index.html">&#8592; Home sphere</a> <a href="atlas.html">Atlas &#8594;</a> <a data-ctx="all" href="selected.html">Clear role</a></span></p>
+    </div>
+    <div class="rp-panel" data-role="tax" hidden>
+      <p class="rp-note"><span>The brief opens on this role. 6 pieces carry it across the archive.</span> <span class="rp-nav"><a href="index.html">&#8592; Home sphere</a> <a href="atlas.html">Atlas &#8594;</a> <a data-ctx="all" href="selected.html">Clear role</a></span></p>
+    </div>
+    <div class="rp-panel" data-role="fpa" hidden>
+      <p class="rp-note"><span>The brief opens on this role. 11 pieces carry it across the archive.</span> <span class="rp-nav"><a href="index.html">&#8592; Home sphere</a> <a href="atlas.html">Atlas &#8594;</a> <a data-ctx="all" href="selected.html">Clear role</a></span></p>
+    </div>
+    <div class="rp-panel" data-role="data" hidden>
+      <p class="rp-note"><span>The brief opens on this role. 10 pieces carry it across the archive.</span> <span class="rp-nav"><a href="index.html">&#8592; Home sphere</a> <a href="atlas.html">Atlas &#8594;</a> <a data-ctx="all" href="selected.html">Clear role</a></span></p>
+    </div>
+    <div class="rp-panel" data-role="consulting" hidden>
+      <p class="rp-note"><span>The brief opens on this role. 6 pieces carry it across the archive.</span> <span class="rp-nav"><a href="index.html">&#8592; Home sphere</a> <a href="atlas.html">Atlas &#8594;</a> <a data-ctx="all" href="selected.html">Clear role</a></span></p>
+    </div>
+  </section>
+  <script>
+  (function () {
+    var box = document.querySelector(".rp");
+    if (!box) return;
+    function now() { return document.documentElement.getAttribute("data-lens") || "all"; }
+    function sync() {
+      var v = now(), known = false;
+      box.querySelectorAll(".rp-tabs a").forEach(function (a) {
+        if (a.getAttribute("data-ctx") === v) { known = true; a.setAttribute("aria-current", "true"); }
+        else a.removeAttribute("aria-current");
+      });
+      box.querySelectorAll(".rp-panel").forEach(function (p) { p.hidden = p.getAttribute("data-role") !== v; });
+      document.querySelectorAll(".sel-index li").forEach(function (li) {
+        var has = (" " + li.getAttribute("data-roles") + " ").indexOf(" " + v + " ") > -1;
+        li.classList.toggle("rp-on", known && has);
+        li.classList.toggle("rp-off", known && !has);
+      });
+    }
+    box.addEventListener("click", function (e) {
+      var a = e.target.closest("a[data-ctx]");
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var pick = a.getAttribute("data-ctx"), was = now();
+      var sw = document.querySelector('#ctx [data-ctx="' + pick + '"]');
+      if (!sw) return;
+      e.preventDefault();
+      sw.click();
+      sync();
+      /* Clear takes its own link away, so focus goes back to the role */
+      var back = pick === "all" && box.querySelector('.rp-tabs a[data-ctx="' + was + '"]');
+      if (back) back.focus();
+    });
+    document.addEventListener("lenschange", sync);
+    document.addEventListener("DOMContentLoaded", sync);
+    addEventListener("pageshow", function () { setTimeout(sync, 0); });
+  })();
+  </script>
+  <ol class="sel-index" aria-label="Selected work">
+    <li data-roles="data"><a href="brittle-network.html"><span class="num tnum">01</span> <span class="sx-r">Data</span> <span class="sx-t">The Brittle Network</span> <span class="sx-s">A pre-registered protocol on the Late Bronze Age collapse</span><span class="sx-i" aria-hidden="true">&#8594;</span></a></li>
+    <li data-roles="fpa consulting"><a href="the-trillion-dollar-vintage.html"><span class="num tnum">02</span> <span class="sx-r">FP&amp;A, Consulting</span> <span class="sx-t">The Trillion-Dollar Vintage</span> <span class="sx-s">A study edition of the AI capital-cycle adjudication</span><span class="sx-i" aria-hidden="true">&#8594;</span></a></li>
+    <li data-roles="consulting"><a href="predictive-history.html"><span class="num tnum">03</span> <span class="sx-r">Consulting</span> <span class="sx-t">Predictive History</span> <span class="sx-s">The map, and the method that audits it</span><span class="sx-i" aria-hidden="true">&#8594;</span></a></li>
+    <li data-roles="audit"><a href="flagged-in-hindsight.html"><span class="num tnum">04</span> <span class="sx-r">Audit</span> <span class="sx-t">Flagged in Hindsight</span> <span class="sx-s">Five Canadian frauds, put back through the forensic screen ex ante</span><span class="sx-i" aria-hidden="true">&#8594;</span></a></li>
+    <li data-roles="audit consulting"><a href="crucible-cockpit.html"><span class="num tnum">05</span> <span class="sx-r">Audit, Consulting</span> <span class="sx-t">Crucible Cockpit</span> <span class="sx-s">Adversarial claim auditing: decompose, attack, grade what survives</span><span class="sx-i" aria-hidden="true">&#8594;</span></a></li>
+    <li data-roles="audit"><a href="ifrs15-judgment-trainer.html"><span class="num tnum">06</span> <span class="sx-r">Audit</span> <span class="sx-t">IFRS 15 Judgment Trainer</span> <span class="sx-s">Sixty-two revenue scenarios, every answer anchored to the Handbook</span><span class="sx-i" aria-hidden="true">&#8594;</span></a></li>
+    <li data-roles="tax fpa"><a href="canadian-dcf-cca.html"><span class="num tnum">07</span> <span class="sx-r">Tax, FP&amp;A</span> <span class="sx-t">The tax base nobody discloses</span> <span class="sx-s">A Dollarama valuation built on capital cost allowance</span><span class="sx-i" aria-hidden="true">&#8594;</span></a></li>
+  </ol>
 <div class="hirebriefs">
   <section class="hirebrief" data-lens="all" aria-label="Hire brief">
     <div class="hb-who">
@@ -142,40 +211,6 @@ document.documentElement.className+=' js';})();
     <p class="hb-acts"><a class="handoff-go hb-go" href="resume.html">Read the resume <span aria-hidden="true">&#8599;</span></a><a class="handoff-go hb-go" href="mailto:leesharamrajcoomar@gmail.com">Email Alex <span aria-hidden="true">&#8599;</span></a></p>
   </section>
 </div>
-  <div class="herowrap">
-  <div class="herolead">
-  <p class="eyebrow accent kick"><span class="kick-l">Selected work</span> <span class="kick-r">7 files, one shape</span></p>
-  <h1 class="h1">The strongest pieces, put through one shape.</h1>
-  <p class="lede">The 7 pieces recorded as featured, 55,918 words, 48 figures and 66 tables between them,
-  each put through one shape: question, context, approach, evidence, build, finding, limitation, artifact.
-  A slot is filled only by something already on the site, and 8 of 56 are not filled at all.
-  The whole corpus is on <a href="library.html">Work</a>.</p>
-  </div>
-  <aside class="slotwrap" aria-labelledby="slots-h">
-    <h2 id="slots-h" class="slots-h">The shape, filled</h2>
-    <p class="slotcount">7 files, 8 tests</p>
-    <div class="slotscroll">
-    <table class="slots">
-      <caption class="sr">7 featured pieces by eight slots: 56 slots,
-      35 answered by a section, 2 by a linked document,
-      11 by a record, 8 not carried.</caption>
-      <thead><tr><td></td><th scope="col"><abbr title="Flagged in Hindsight">01</abbr></th><th scope="col"><abbr title="Crucible Cockpit">02</abbr></th><th scope="col"><abbr title="The Brittle Network">03</abbr></th><th scope="col"><abbr title="IFRS 15 Judgment Trainer">04</abbr></th><th scope="col"><abbr title="Predictive History">05</abbr></th><th scope="col"><abbr title="The Trillion-Dollar Vintage">06</abbr></th><th scope="col"><abbr title="The tax base nobody discloses">07</abbr></th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Question</th><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">Flagged in Hindsight, Question: section</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">Crucible Cockpit, Question: section</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">The Brittle Network, Question: section</span></td><td class="sk-gap"><span class="sk" aria-hidden="true"></span><span class="sr">IFRS 15 Judgment Trainer, Question: not carried</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">Predictive History, Question: section</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">The Trillion-Dollar Vintage, Question: section</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">The tax base nobody discloses, Question: section</span></td></tr>
-        <tr><th scope="row">Context</th><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">Flagged in Hindsight, Context: section</span></td><td class="sk-gap"><span class="sk" aria-hidden="true"></span><span class="sr">Crucible Cockpit, Context: not carried</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">The Brittle Network, Context: section</span></td><td class="sk-gap"><span class="sk" aria-hidden="true"></span><span class="sr">IFRS 15 Judgment Trainer, Context: not carried</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">Predictive History, Context: section</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">The Trillion-Dollar Vintage, Context: section</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">The tax base nobody discloses, Context: section</span></td></tr>
-        <tr><th scope="row">Approach</th><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">Flagged in Hindsight, Approach: section</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">Crucible Cockpit, Approach: section</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">The Brittle Network, Approach: section</span></td><td class="sk-gap"><span class="sk" aria-hidden="true"></span><span class="sr">IFRS 15 Judgment Trainer, Approach: not carried</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">Predictive History, Approach: section</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">The Trillion-Dollar Vintage, Approach: section</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">The tax base nobody discloses, Approach: section</span></td></tr>
-        <tr><th scope="row">Evidence</th><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">Flagged in Hindsight, Evidence: section</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">Crucible Cockpit, Evidence: section</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">The Brittle Network, Evidence: section</span></td><td class="sk-doc"><span class="sk" aria-hidden="true"></span><span class="sr">IFRS 15 Judgment Trainer, Evidence: linked document</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">Predictive History, Evidence: section</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">The Trillion-Dollar Vintage, Evidence: section</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">The tax base nobody discloses, Evidence: section</span></td></tr>
-        <tr><th scope="row">Build</th><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">Flagged in Hindsight, Build: section</span></td><td class="sk-rec"><span class="sk" aria-hidden="true"></span><span class="sr">Crucible Cockpit, Build: record</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">The Brittle Network, Build: section</span></td><td class="sk-rec"><span class="sk" aria-hidden="true"></span><span class="sr">IFRS 15 Judgment Trainer, Build: record</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">Predictive History, Build: section</span></td><td class="sk-rec"><span class="sk" aria-hidden="true"></span><span class="sr">The Trillion-Dollar Vintage, Build: record</span></td><td class="sk-rec"><span class="sk" aria-hidden="true"></span><span class="sr">The tax base nobody discloses, Build: record</span></td></tr>
-        <tr><th scope="row">Finding</th><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">Flagged in Hindsight, Finding: section</span></td><td class="sk-doc"><span class="sk" aria-hidden="true"></span><span class="sr">Crucible Cockpit, Finding: linked document</span></td><td class="sk-gap"><span class="sk" aria-hidden="true"></span><span class="sr">The Brittle Network, Finding: not carried</span></td><td class="sk-gap"><span class="sk" aria-hidden="true"></span><span class="sr">IFRS 15 Judgment Trainer, Finding: not carried</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">Predictive History, Finding: section</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">The Trillion-Dollar Vintage, Finding: section</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">The tax base nobody discloses, Finding: section</span></td></tr>
-        <tr><th scope="row">Limitation</th><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">Flagged in Hindsight, Limitation: section</span></td><td class="sk-gap"><span class="sk" aria-hidden="true"></span><span class="sr">Crucible Cockpit, Limitation: not carried</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">The Brittle Network, Limitation: section</span></td><td class="sk-gap"><span class="sk" aria-hidden="true"></span><span class="sr">IFRS 15 Judgment Trainer, Limitation: not carried</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">Predictive History, Limitation: section</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">The Trillion-Dollar Vintage, Limitation: section</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">The tax base nobody discloses, Limitation: section</span></td></tr>
-        <tr><th scope="row">Artifact</th><td class="sk-rec"><span class="sk" aria-hidden="true"></span><span class="sr">Flagged in Hindsight, Artifact: record</span></td><td class="sk-rec"><span class="sk" aria-hidden="true"></span><span class="sr">Crucible Cockpit, Artifact: record</span></td><td class="sk-rec"><span class="sk" aria-hidden="true"></span><span class="sr">The Brittle Network, Artifact: record</span></td><td class="sk-rec"><span class="sk" aria-hidden="true"></span><span class="sr">IFRS 15 Judgment Trainer, Artifact: record</span></td><td class="sk-rec"><span class="sk" aria-hidden="true"></span><span class="sr">Predictive History, Artifact: record</span></td><td class="sk-rec"><span class="sk" aria-hidden="true"></span><span class="sr">The Trillion-Dollar Vintage, Artifact: record</span></td><td class="sk-rec"><span class="sk" aria-hidden="true"></span><span class="sr">The tax base nobody discloses, Artifact: record</span></td></tr>
-      </tbody>
-    </table>
-    </div>
-    <ol class="slotnames" aria-label="The files, by column"><li><span class="num tnum">01</span> Flagged in Hindsight</li><li><span class="num tnum">02</span> Crucible Cockpit</li><li><span class="num tnum">03</span> The Brittle Network</li><li><span class="num tnum">04</span> IFRS 15 Judgment Trainer</li><li><span class="num tnum">05</span> Predictive History</li><li><span class="num tnum">06</span> The Trillion-Dollar Vintage</li><li><span class="num tnum">07</span> The tax base nobody discloses</li></ol>
-    <ul class="slotkey"><li class="sk-sec"><span class="sk" aria-hidden="true"></span>section <b>35</b></li><li class="sk-doc"><span class="sk" aria-hidden="true"></span>linked document <b>2</b></li><li class="sk-rec"><span class="sk" aria-hidden="true"></span>record <b>11</b></li><li class="sk-gap"><span class="sk" aria-hidden="true"></span>not carried <b>8</b></li></ul>
-  </aside>
-  </div>
 </div>
 <section class="shell stack-end">
   <section class="review-console" aria-labelledby="primary-review-title">
@@ -283,6 +318,36 @@ document.documentElement.className+=' js';})();
       </article>
     </div>
   </section>
+  <div class="sel-shape">
+  <p class="lede">The 7 pieces recorded as featured, 55,918 words, 48 figures and 66 tables between them,
+  each put through one shape: question, context, approach, evidence, build, finding, limitation, artifact.
+  A slot is filled only by something already on the site, and 8 of 56 are not filled at all.
+  The whole corpus is on <a href="library.html">Work</a>.</p>
+  <aside class="slotwrap" aria-labelledby="slots-h">
+    <h2 id="slots-h" class="slots-h">The shape, filled</h2>
+    <p class="slotcount">7 files, 8 tests</p>
+    <div class="slotscroll">
+    <table class="slots">
+      <caption class="sr">7 featured pieces by eight slots: 56 slots,
+      35 answered by a section, 2 by a linked document,
+      11 by a record, 8 not carried.</caption>
+      <thead><tr><td></td><th scope="col"><abbr title="Flagged in Hindsight">01</abbr></th><th scope="col"><abbr title="Crucible Cockpit">02</abbr></th><th scope="col"><abbr title="The Brittle Network">03</abbr></th><th scope="col"><abbr title="IFRS 15 Judgment Trainer">04</abbr></th><th scope="col"><abbr title="Predictive History">05</abbr></th><th scope="col"><abbr title="The Trillion-Dollar Vintage">06</abbr></th><th scope="col"><abbr title="The tax base nobody discloses">07</abbr></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Question</th><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">Flagged in Hindsight, Question: section</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">Crucible Cockpit, Question: section</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">The Brittle Network, Question: section</span></td><td class="sk-gap"><span class="sk" aria-hidden="true"></span><span class="sr">IFRS 15 Judgment Trainer, Question: not carried</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">Predictive History, Question: section</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">The Trillion-Dollar Vintage, Question: section</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">The tax base nobody discloses, Question: section</span></td></tr>
+        <tr><th scope="row">Context</th><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">Flagged in Hindsight, Context: section</span></td><td class="sk-gap"><span class="sk" aria-hidden="true"></span><span class="sr">Crucible Cockpit, Context: not carried</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">The Brittle Network, Context: section</span></td><td class="sk-gap"><span class="sk" aria-hidden="true"></span><span class="sr">IFRS 15 Judgment Trainer, Context: not carried</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">Predictive History, Context: section</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">The Trillion-Dollar Vintage, Context: section</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">The tax base nobody discloses, Context: section</span></td></tr>
+        <tr><th scope="row">Approach</th><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">Flagged in Hindsight, Approach: section</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">Crucible Cockpit, Approach: section</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">The Brittle Network, Approach: section</span></td><td class="sk-gap"><span class="sk" aria-hidden="true"></span><span class="sr">IFRS 15 Judgment Trainer, Approach: not carried</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">Predictive History, Approach: section</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">The Trillion-Dollar Vintage, Approach: section</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">The tax base nobody discloses, Approach: section</span></td></tr>
+        <tr><th scope="row">Evidence</th><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">Flagged in Hindsight, Evidence: section</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">Crucible Cockpit, Evidence: section</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">The Brittle Network, Evidence: section</span></td><td class="sk-doc"><span class="sk" aria-hidden="true"></span><span class="sr">IFRS 15 Judgment Trainer, Evidence: linked document</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">Predictive History, Evidence: section</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">The Trillion-Dollar Vintage, Evidence: section</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">The tax base nobody discloses, Evidence: section</span></td></tr>
+        <tr><th scope="row">Build</th><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">Flagged in Hindsight, Build: section</span></td><td class="sk-rec"><span class="sk" aria-hidden="true"></span><span class="sr">Crucible Cockpit, Build: record</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">The Brittle Network, Build: section</span></td><td class="sk-rec"><span class="sk" aria-hidden="true"></span><span class="sr">IFRS 15 Judgment Trainer, Build: record</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">Predictive History, Build: section</span></td><td class="sk-rec"><span class="sk" aria-hidden="true"></span><span class="sr">The Trillion-Dollar Vintage, Build: record</span></td><td class="sk-rec"><span class="sk" aria-hidden="true"></span><span class="sr">The tax base nobody discloses, Build: record</span></td></tr>
+        <tr><th scope="row">Finding</th><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">Flagged in Hindsight, Finding: section</span></td><td class="sk-doc"><span class="sk" aria-hidden="true"></span><span class="sr">Crucible Cockpit, Finding: linked document</span></td><td class="sk-gap"><span class="sk" aria-hidden="true"></span><span class="sr">The Brittle Network, Finding: not carried</span></td><td class="sk-gap"><span class="sk" aria-hidden="true"></span><span class="sr">IFRS 15 Judgment Trainer, Finding: not carried</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">Predictive History, Finding: section</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">The Trillion-Dollar Vintage, Finding: section</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">The tax base nobody discloses, Finding: section</span></td></tr>
+        <tr><th scope="row">Limitation</th><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">Flagged in Hindsight, Limitation: section</span></td><td class="sk-gap"><span class="sk" aria-hidden="true"></span><span class="sr">Crucible Cockpit, Limitation: not carried</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">The Brittle Network, Limitation: section</span></td><td class="sk-gap"><span class="sk" aria-hidden="true"></span><span class="sr">IFRS 15 Judgment Trainer, Limitation: not carried</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">Predictive History, Limitation: section</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">The Trillion-Dollar Vintage, Limitation: section</span></td><td class="sk-sec"><span class="sk" aria-hidden="true"></span><span class="sr">The tax base nobody discloses, Limitation: section</span></td></tr>
+        <tr><th scope="row">Artifact</th><td class="sk-rec"><span class="sk" aria-hidden="true"></span><span class="sr">Flagged in Hindsight, Artifact: record</span></td><td class="sk-rec"><span class="sk" aria-hidden="true"></span><span class="sr">Crucible Cockpit, Artifact: record</span></td><td class="sk-rec"><span class="sk" aria-hidden="true"></span><span class="sr">The Brittle Network, Artifact: record</span></td><td class="sk-rec"><span class="sk" aria-hidden="true"></span><span class="sr">IFRS 15 Judgment Trainer, Artifact: record</span></td><td class="sk-rec"><span class="sk" aria-hidden="true"></span><span class="sr">Predictive History, Artifact: record</span></td><td class="sk-rec"><span class="sk" aria-hidden="true"></span><span class="sr">The Trillion-Dollar Vintage, Artifact: record</span></td><td class="sk-rec"><span class="sk" aria-hidden="true"></span><span class="sr">The tax base nobody discloses, Artifact: record</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ol class="slotnames" aria-label="The files, by column"><li><span class="num tnum">01</span> Flagged in Hindsight</li><li><span class="num tnum">02</span> Crucible Cockpit</li><li><span class="num tnum">03</span> The Brittle Network</li><li><span class="num tnum">04</span> IFRS 15 Judgment Trainer</li><li><span class="num tnum">05</span> Predictive History</li><li><span class="num tnum">06</span> The Trillion-Dollar Vintage</li><li><span class="num tnum">07</span> The tax base nobody discloses</li></ol>
+    <ul class="slotkey"><li class="sk-sec"><span class="sk" aria-hidden="true"></span>section <b>35</b></li><li class="sk-doc"><span class="sk" aria-hidden="true"></span>linked document <b>2</b></li><li class="sk-rec"><span class="sk" aria-hidden="true"></span>record <b>11</b></li><li class="sk-gap"><span class="sk" aria-hidden="true"></span>not carried <b>8</b></li></ul>
+  </aside>
+  </div>
   <aside class="review-handoff">
     <div>
       <p class="handoff-label">Available for co-op</p>
