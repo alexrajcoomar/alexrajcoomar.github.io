@@ -6438,6 +6438,18 @@ html.shelf-page .denom-l > div{flex-direction:row-reverse}
   :is(.btn,.pbtn-go,.handoff-go:first-child,.hb-acts a:first-child,.close-act .btn){background:none !important;color:#000 !important;border:1px solid #000 !important}
   :is(.ainstr,.ainstr-tools,.amob-bar,.amob-sheet,.atlas-roles,.atlas-go,.atlas-under .chip,.adoc-past,.freebar .atlas-controls){display:none !important}
   :root:has(.home) footer.site{display:none}
+  /* Home: the forest stays on the screen, so each score gets back the plain line
+     it stands on without a script; a switch prints as its words, when it is on */
+  :root:has(.home){font-size:90%}
+  .wooded .wd-t::before{display:block}
+  .wd-box{height:18rem}
+  .wd-t.on b{font-size:1.75rem}
+  .wd-t span{padding-top:1.5rem}
+  .wd-cut.loose{padding-left:14%}
+  .fig figcaption .jsonly,.sw i,.sw input:not(:checked)~span{display:none !important}
+  .home .exhibit{padding-block:1.2rem !important}
+  .home .ex-more{margin-top:1rem;padding-top:.8rem;break-inside:avoid}
+  .home .ex-more h3{break-after:avoid}
   .atlas-stage{display:block;height:auto;max-height:none;aspect-ratio:auto;break-inside:avoid;margin:0 0 1rem}
   .atlas-stage > :not(canvas){display:none !important}
   .atlas-stage canvas{position:static !important;width:auto !important;height:3.8in !important;max-width:100%;margin:0 auto;object-fit:contain}
