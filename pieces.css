@@ -166,6 +166,8 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 
 /* a cell is as wide as its longest word: "narrowed" was cut into two lines */
 @media screen{:is(.cm-wrap,.wrap) :is(th,td){overflow-wrap:break-word;word-break:normal}}
+/* and a long address in a transcript folds instead of widening the page */
+@media screen and (min-width:48.01rem){.claim-body-html{overflow-wrap:break-word}}
 
 /* ---- the piece's own controls answer the pointer and the press. The line
    under a link in the text thickens; whatever is pressed goes quieter while it
@@ -184,6 +186,8 @@ table :is(td,th){font-variant-numeric:lining-nums tabular-nums}
 /* ---- on paper: the reading, and none of the controls ---- */
 @media print{
   #__rb,#__rb-pill,#__long-idx,.docbar,.toc,.scrim,.totop,#__rb-hire,.hire-back-standalone{display:none !important}
+  /* the workbook's contents are longer than one page, and ran under the next */
+  main:has(>.cover+.wk)>.cover{height:auto !important}
   html,body{background:#fff !important}
   /* a section's number or label stays with the head it stands beside */
   .sec-grid{display:block !important}
