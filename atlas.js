@@ -496,6 +496,15 @@
      while something is moving. A held stop costs nothing. */
   var raf = 0, dirty = true, last = 0, visible = true;
   function invalidate() { dirty = true; kick(); }
+  /* On paper the plate scales with the sheet and the names over it do not, so
+     the globe prints without them, and without the leaders that ran to them.
+     The list under it names every document. */
+  var printing = false;
+  window.addEventListener("beforeprint", function () {
+    if (stage.hidden || !W || !H) return;
+    printing = true; draw();
+  });
+  window.addEventListener("afterprint", function () { printing = false; invalidate(); });
   function kick() {
     if (raf || !visible || stage.hidden) return;
     raf = requestAnimationFrame(frame);
@@ -1666,7 +1675,7 @@
     ctx.lineWidth = 1;
     for (var q = 0; q < labels.length; q++) {
       var L = labels[q];
-      if (L.hidden || !L.lead) continue;
+      if (L.hidden || !L.lead || printing) continue;
       var lp = L.p;
       ctx.beginPath();
       ctx.moveTo(lp.sx, lp.sy);
@@ -2044,7 +2053,8 @@
       two = Math.min(two, 12 + Math.max(measure(words.slice(0, i).join(" "), font),
                                         measure(words.slice(i).join(" "), font)));
     }
-    return { one: Math.ceil(one), two: Math.ceil(two) + 1 };
+    /* the sheet stops one line at 12.5rem, so a longer name takes two or stays off */
+    return { one: one > 196 ? Infinity : Math.ceil(one), two: Math.ceil(two) + 1 };
   }
   function pickPlate() {
     var cand = pts.filter(function (p) {
