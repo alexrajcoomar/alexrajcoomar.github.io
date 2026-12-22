@@ -98,6 +98,21 @@ ol.beats li::before{content:counter(b);position:absolute;left:0;top:.6mm;width:4
 @media print{
   .companion{display:none}
 }
+/* the site's dark ground and inks, on a screen only: paper stays white */
+@media screen{
+  html[data-theme="dark"],[data-theme="dark"] body{background:#0d0e11}
+  [data-theme="dark"] body{color:#f3f3f0}
+  [data-theme="dark"] :is(.lede,.thesis){color:#b9bbc1}
+  [data-theme="dark"] :is(.cover-foot,.gw,.lab,.notelab){color:#9a9da5}
+  [data-theme="dark"] :is(.kick,.wk .n,.companion a,ol.beats li::before){color:#8fb6ee}
+  [data-theme="dark"] :is(.howto,.cover-foot,.rec,.rec-h,.rule,.rule:first-of-type,.thesis){border-color:#34363d}
+  [data-theme="dark"] :is(.howto,.cover,.wk){border-top-color:#f3f3f0;border-bottom-color:#34363d}
+  [data-theme="dark"] .wk{border-bottom-color:#f3f3f0}
+  [data-theme="dark"] :is(.box,.wbox,ol.beats li::before){border-color:#8a8d95}
+  [data-theme="dark"] .eyeb{background:#1c2a3e;color:#cfe0f6}
+  [data-theme="dark"] .figs{background:#15161a;border-color:#34363d}
+  [data-theme="dark"] .figs b{color:#f3f3f0}
+}
 </style><!--__meta-->
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="A recording sheet for every pre-lecture video across Weeks 2 to 11: the beats to follow, the figures worth having in front of you, and ruled space for the…">

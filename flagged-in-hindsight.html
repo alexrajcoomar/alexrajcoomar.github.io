@@ -1312,14 +1312,12 @@ thrEl.addEventListener("input",renderCut);
 
 /* ---------------- theme toggle ---------------- */
 var btn=document.getElementById("themeBtn");
-try{ var saved=localStorage.getItem("fih-theme"); if(saved) document.documentElement.setAttribute("data-theme",saved); }catch(e){}
 btn.addEventListener("click",function(){
   var cur=document.documentElement.getAttribute("data-theme");
   var next;
   if(cur==="dark") next="light"; else if(cur==="light") next="dark";
   else next = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "light":"dark";
   document.documentElement.setAttribute("data-theme",next);
-  try{ localStorage.setItem("fih-theme",next); }catch(e){}
   drawTimeline(); render();
 });
 

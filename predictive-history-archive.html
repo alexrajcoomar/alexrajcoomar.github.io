@@ -464,8 +464,10 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
   font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   border-bottom:3px solid var(--sup-amber);padding:1.5rem 1.4rem 1.7rem;margin:0;
   -webkit-font-smoothing:antialiased}
-@media (prefers-color-scheme: dark){#supersede{--sup-ink:#f2f0ea;--sup-bg:#141413;
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #supersede{--sup-ink:#f2f0ea;--sup-bg:#141413;
   --sup-rule:#33322e;--sup-amber:#e0973f;--sup-blue:#5b9fe3}}
+:root[data-theme="dark"] #supersede{--sup-ink:#f2f0ea;--sup-bg:#141413;
+  --sup-rule:#33322e;--sup-amber:#e0973f;--sup-blue:#5b9fe3}
 #supersede .in{max-width:64rem;margin:0 auto}
 #supersede .tag{display:inline-block;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;
   font-weight:700;color:var(--sup-bg);background:var(--sup-amber);padding:.28em .6em;border-radius:2px}
@@ -1167,9 +1169,9 @@ one he set.</p>
 <script>
 (function(){
 var r=document.documentElement,tb=document.getElementById("themebtn");
-function set(m){r.setAttribute("data-theme",m);try{localStorage.setItem("ph-theme",m)}catch(e){}
- tb.textContent=m==="dark"?"Light":"Dark";tb.setAttribute("aria-pressed",m==="dark")}
-try{var s=localStorage.getItem("ph-theme");if(s)set(s);else tb.textContent=matchMedia("(prefers-color-scheme:dark)").matches?"Light":"Dark"}catch(e){}
+function set(m){r.setAttribute("data-theme",m);say(m)}
+function say(m){tb.textContent=m==="dark"?"Light":"Dark";tb.setAttribute("aria-pressed",m==="dark")}
+say(r.getAttribute("data-theme")==="light"?"light":"dark");
 tb.addEventListener("click",function(){set(r.getAttribute("data-theme")==="dark"?"light":"dark")});
 var tc=document.getElementById("toc"),tbn=document.getElementById("tocbtn"),tcl=document.getElementById("tocclose");
 tbn.addEventListener("click",function(){tc.classList.add("open")});

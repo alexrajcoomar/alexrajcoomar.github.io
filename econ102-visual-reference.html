@@ -19,12 +19,20 @@
   :root:where(:not([data-theme="light"])){
     color-scheme: dark;
     --bg:#1a1a19; --panel:#232322; --panel2:#2b2b29;
-    --ink-1:#ffffff; --ink-2:#c3c2b7; --ink-3:#8d8c84; --ink-4:#4a4a46; --line:#33332f;
-    --s1:#3987e5; --s2:#d95926; --s3:#199e70;
+    --ink-1:#ffffff; --ink-2:#c3c2b7; --ink-3:#98978f; --ink-4:#4a4a46; --line:#33332f;
+    --s1:#5b9cec; --s2:#e87a4c; --s3:#199e70;
     --flag:#f08a8a; --flag-bg:#361c1c;
     --gold:#e3ab5c; --gold-bg:#2f2513;
   }
 }
+:root[data-theme="dark"]{
+    color-scheme: dark;
+    --bg:#1a1a19; --panel:#232322; --panel2:#2b2b29;
+    --ink-1:#ffffff; --ink-2:#c3c2b7; --ink-3:#98978f; --ink-4:#4a4a46; --line:#33332f;
+    --s1:#5b9cec; --s2:#e87a4c; --s3:#199e70;
+    --flag:#f08a8a; --flag-bg:#361c1c;
+    --gold:#e3ab5c; --gold-bg:#2f2513;
+  }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;padding:38px 26px 90px;background:var(--bg);color:var(--ink-1);
@@ -138,6 +146,8 @@ code,.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-si
   .dials{grid-template-columns:1fr}
 }
 @media print{.ctl{display:none}}
+/* on a phone the controls stand at the foot of the page, not on its words */
+@media screen and (max-width:44rem){.ctl{position:static;justify-content:flex-end;margin:1.5rem 0 0}}
 
 /* ---------- tables ---------- */
 table{width:100%;border-collapse:collapse;font-size:14.3px;margin:0 0 16px}

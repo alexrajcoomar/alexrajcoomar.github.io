@@ -12,13 +12,19 @@
     --flag:#8b1a1a; --flag-bg:#fcecec;
   }
   @media (prefers-color-scheme: dark){
-    :root{
+  :root:where(:not([data-theme="light"])){
       --bg:#101216; --fg:#e8eaee; --muted:#9aa2ae; --line:#2a2f38; --panel:#171a20;
       --pos:#6aa6f8; --pos-bg:#12233d; --pos-line:#2d4c7d;
       --norm:#e3ab5c; --norm-bg:#332512; --norm-line:#6b4f22;
       --flag:#f08a8a; --flag-bg:#3a1c1c;
     }
-  }
+}
+:root[data-theme="dark"]{
+      --bg:#101216; --fg:#e8eaee; --muted:#9aa2ae; --line:#2a2f38; --panel:#171a20;
+      --pos:#6aa6f8; --pos-bg:#12233d; --pos-line:#2d4c7d;
+      --norm:#e3ab5c; --norm-bg:#332512; --norm-line:#6b4f22;
+      --flag:#f08a8a; --flag-bg:#3a1c1c;
+    }
   *{box-sizing:border-box}
   body{
     margin:0; padding:40px 28px 72px; background:var(--bg); color:var(--fg);

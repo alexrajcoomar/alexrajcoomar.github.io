@@ -5985,9 +5985,10 @@ def add_return(path, up="index.html", upname="Home", bar=True, p=None):
     before = text
     text = inject_hire(strip_injected(text), p)
     # Transcript appendices get the return bar but have no piece metadata
-    # pass. Give them the shared icon so Chromium never asks for favicon.ico.
+    # pass. Give them the shared icon so Chromium never asks for favicon.ico,
+    # and the theme script, so a transcript opens in the theme its run did.
     if p is None and not re.search(r'<link\b[^>]*\brel=["\']icon["\']', text, re.I):
-        icon = f'<!--__hire--><link rel="icon" href="{FAVICON}"><!--/__hire-->'
+        icon = f'<!--__hire--><link rel="icon" href="{FAVICON}">{THEME_JS}<!--/__hire-->'
         text = text.replace("</head>", icon + "</head>", 1)
 
     # A page under the site's own header needs no second name and menu: it
@@ -6198,21 +6199,34 @@ def _card_for(p):
     own = "cards/" + p["slug"] + ".png"
     return own if os.path.exists(os.path.join(OUT, own)) else "og-card.png"
 
-# Every piece already styles itself off data-theme on <html>; none of them read
-# the choice the reader made on the site, so switching to dark on the home page
-# and opening an essay put them back in daylight. This applies the stored
-# choice before first paint, and mirrors a toggle inside a piece back to the
-# same place, so there is one preference rather than fifty-eight.
+# One theme on every page. A piece styles itself off data-theme on <html>, so
+# this puts the reader's stored choice there before first paint, and dark where
+# there is none, as the main pages do. A toggle inside a piece is mirrored back
+# to the same place; __theme() presses a piece's own toggle where it has one,
+# because some redraw their charts on it. A choice made in another tab, or on
+# the page a reader comes back from, is taken up as well. Paper is white: a
+# page prints in its light theme and goes back to the reader's afterwards.
 THEME_JS = """<script>
 (function(){
-  var d=document.documentElement;
-  try{var t=localStorage.getItem('theme'); if(t) d.setAttribute('data-theme',t);}catch(e){}
+  var d=document.documentElement,t='dark',paper=false;
+  function kept(){ try{ return localStorage.getItem('theme')==='light'?'light':'dark'; }catch(e){ return t; } }
+  function set(v){
+    if(v===d.getAttribute('data-theme')) return;
+    var own=document.getElementById('themeBtn')||document.getElementById('themebtn');
+    if(own) own.click();
+    if(d.getAttribute('data-theme')!==v) d.setAttribute('data-theme',v);
+  }
+  t=kept(); d.setAttribute('data-theme',t); window.__theme=set;
   new MutationObserver(function(){
-    try{
-      var v=d.getAttribute('data-theme');
-      if(v) localStorage.setItem('theme',v); else localStorage.removeItem('theme');
-    }catch(e){}
+    var v=d.getAttribute('data-theme');
+    if(v!=='light'&&v!=='dark'){ d.setAttribute('data-theme','dark'); return; }
+    if(paper||v===t) return;
+    t=v; try{ localStorage.setItem('theme',v); }catch(e){}
   }).observe(d,{attributes:true,attributeFilter:['data-theme']});
+  addEventListener('storage',function(e){ if(e.key==='theme') set(kept()); });
+  addEventListener('pageshow',function(e){ if(e.persisted) set(kept()); });
+  addEventListener('beforeprint',function(){ paper=true; set('light'); });
+  addEventListener('afterprint',function(){ set(t); setTimeout(function(){ paper=false; },0); });
 })();
 </script>"""
 
@@ -6301,7 +6315,7 @@ def normalise_head(path, p):
     # the return bar carries its own dark rules, and the theme script mentions
     # data-theme, so both would make every piece look dark-capable.
     own = re.sub(r"<!--__rb-->.*?<!--/__rb-->", "", text, flags=re.S)
-    own = re.sub(r"<!--__meta-->.*?<!--/__meta-->", "", own, flags=re.S)
+    own = re.sub(r"<!--__(meta|rbp|hire|long)-->.*?<!--/__\1-->", "", own, flags=re.S)
     # A piece is dark-capable if it links the site stylesheet, which carries
     # the dark palette, or if its own CSS answers the media query. Six do
     # neither, and those are the ones that were flashing white at a reader who

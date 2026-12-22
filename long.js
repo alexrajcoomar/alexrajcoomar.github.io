@@ -117,11 +117,9 @@
     line("div", [author, counts && counts.textContent].filter(Boolean).join(" · "));
     line("small", source && source.href);
 
-    var theme, released, closed;
+    var released, closed;
     addEventListener("beforeprint", function () {
       if (report.isConnected) return;
-      theme = root.getAttribute("data-theme");
-      root.setAttribute("data-theme", "light");
       root.style.setProperty("--report-title", JSON.stringify(title));
       root.style.setProperty("--report-author", JSON.stringify(author));
       doc.body.prepend(report);
@@ -139,8 +137,6 @@
     addEventListener("afterprint", function () {
       if (!report.isConnected) return;
       report.remove();
-      if (theme === null) root.removeAttribute("data-theme");
-      else root.setAttribute("data-theme", theme);
       root.style.removeProperty("--report-title");
       root.style.removeProperty("--report-author");
       released.forEach(function (r) { r[0].style.setProperty("position", r[1], r[2]); });

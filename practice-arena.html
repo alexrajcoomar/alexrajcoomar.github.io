@@ -225,6 +225,13 @@ h1{font-size:21px;margin:12px 0 4px}
   .dash .chip .l{display:none}
   .numin input,.simin input{width:130px}
 }
+/* gold and orange words at a readable depth on the light ground; the marks and
+   bars keep their own colours */
+:root{--t2tx:#b8440f;--t4tx:#8a5f00}
+:root[data-theme="dark"]{--t2tx:#e8794a;--t4tx:#d99a1c}
+:is(.mode .hs,.mtile .stars,.res .rstars){color:var(--t4tx)}
+:is(.combo,#dStreak){color:var(--t2tx) !important}
+[data-theme="dark"] .btn.pri{background:#2168b6;border-color:#2168b6}
 </style>
 <!--__meta-->
 <meta name="color-scheme" content="light dark">
@@ -1087,7 +1094,7 @@ for(const k of["best","leit","calc"])if(!ST[k]||typeof ST[k]!=="object"||Array.i
 for(const k in ST.leit)if(!ST.leit[k]||typeof ST.leit[k]!=="object")delete ST.leit[k];
 ST.xp=+ST.xp||0;ST.rapidHigh=+ST.rapidHigh||0;
 const save=()=>store.set(ST_KEY,JSON.stringify(ST));
-if(ST.theme)D.documentElement.dataset.theme=ST.theme;
+
 
 /* ---- daily streak ---- */
 (function(){

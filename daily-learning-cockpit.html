@@ -548,7 +548,7 @@ if(!ST.seen||typeof ST.seen!=="object")ST.seen={};
 if(!ST.streak||typeof ST.streak!=="object")ST.streak={last:"",days:0,best:0};
 if(!ST.settings)ST.settings={lastExport:"",firstGap:3,secondGap:10,maxGap:21};
 const save=()=>store.set(ST_KEY,JSON.stringify(ST));
-if(ST.theme)D.documentElement.dataset.theme=ST.theme;
+
 
 /* ---- substantive-action streak: attendance is not practice ---- */
 function act(n){

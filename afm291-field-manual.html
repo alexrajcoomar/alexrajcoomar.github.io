@@ -353,6 +353,9 @@
   .mvd .m2 div:last-child{ white-space:nowrap; }
 
   .docline{ display:flex; justify-content:space-between; font-size:5.3pt; font-weight:700; letter-spacing:.13em; text-transform:uppercase; color:var(--charcoal); flex:none; }
+/* the sheets are printed paper and stay white in both themes; the desk they
+   lie on follows the reader's choice */
+@media screen{html[data-theme="dark"],[data-theme="dark"] body{background:#0d0e11}html[data-theme="light"],[data-theme="light"] body{background:#ebe8df}}
 </style>
 <style id="__mobile_fit">
 /* Injected by the site build. These pages were laid out for letter paper and
