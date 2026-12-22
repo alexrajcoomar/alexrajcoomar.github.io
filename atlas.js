@@ -324,6 +324,7 @@
   var cardT = card.querySelector(".ac-t");
   var cardD = card.querySelector(".ac-d");
   var countEl = document.getElementById("acount");
+  if (countEl) countEl.classList.add("sr");
   var hintEl = document.getElementById("ahint");
   var crumb = document.getElementById("acrumb");
   var crumbNow = document.getElementById("acrumbnow");
@@ -3843,6 +3844,9 @@
         ? "No section matches “" + qt + "”."
         : "Showing " + shown.toLocaleString("en-CA") + " of " +
           pts.length.toLocaleString("en-CA") + " sections matching “" + qt + "”.";
+    /* with no search it says what the page's first line has said, so it is
+       left to a screen reader; a search brings it back for everyone */
+    countEl.classList.toggle("sr", !filter);
     showResults(hits, qt);
     /* a search is also a move: turn to where the word actually lives */
     if (filter && hits.length && !focus) {
@@ -5188,6 +5192,9 @@
     el.appendChild(document.createTextNode("Today\u2019s section: "));
     el.appendChild(a);
     el.appendChild(document.createTextNode(" \u00b7 " + p.r.title));
+    /* it stands with the study tools, not between the search and its list */
+    var foot = document.getElementById("afoot");
+    if (foot) foot.appendChild(el);
     el.hidden = false;
   })();
   whenIdle(enhanceIndex);
