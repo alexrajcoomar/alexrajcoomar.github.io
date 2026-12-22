@@ -522,36 +522,38 @@ CSS = r"""
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
+/* the page grows with the site on a wide screen, by the site's own rule */
+@media (min-width:100rem){html{font-size:clamp(100%,min(.5rem + .5vw,1.76svh),125%)}}
 body{margin:0;background:var(--paper);color:var(--ink);
   font:400 1rem/1.55 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
   font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 a{color:var(--accent)}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;overflow-wrap:anywhere}
-.case{max-width:76rem;margin:0 auto;padding:clamp(1.25rem,4vw,3rem) clamp(1rem,4vw,3rem) 4rem}
+.case{max-width:82rem;margin:0 auto;padding:clamp(1.9rem,4.4vw,3.4rem) clamp(1.25rem,4vw,3rem) 4rem}
 .first{display:grid;gap:1.4rem 0;min-width:0}
 .kicker,.tl,.tn,.ask,caption,.verdict,.papers summary,.line legend{font-size:var(--meta-size);letter-spacing:var(--meta-track);
   text-transform:none;font-weight:var(--meta-weight);color:var(--ink-3)}
-.kicker{margin:0}
-h1{margin:.35rem 0 0;font-size:clamp(2.1rem,6.2vw,4.4rem);line-height:.98;letter-spacing:-.045em;font-weight:680}
-.tie{margin:.9rem 0 0;max-width:36rem;font-size:1rem;line-height:1.5;color:var(--ink-2)}
+.kicker{margin:0;font-size:.95rem;font-weight:480}
+h1{margin:.7rem 0 0;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;font-size:clamp(2.5rem,5.4vw,4.9rem);line-height:1.02;letter-spacing:-.028em;font-weight:400}
+.tie{margin:1.2rem 0 0;max-width:38rem;font-size:1.06rem;line-height:1.5;color:var(--ink-2)}
 .totals{display:grid;grid-template-columns:minmax(0,1fr);gap:.8rem;min-width:0;margin:0}
 .totals p{margin:0;display:grid;gap:.15rem;padding-top:.6rem;border-top:1px solid var(--rule)}
 .totals strong{font-size:clamp(2.3rem,7.2vw,4.4rem);line-height:.95;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;font-weight:400;letter-spacing:-.032em;
-  font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+  font-variant-numeric:lining-nums;color:var(--ink);white-space:nowrap}
 .totals .tn{text-transform:none;letter-spacing:0;font-size:.86rem;font-variant-numeric:tabular-nums}
 .totals .prep{border-top:0;padding-top:0;font-size:1.06rem;font-weight:560;color:var(--ink)}
-.marking h2{margin:0;font-size:1.2rem;font-weight:640;letter-spacing:-.01em}
+.marking h2{margin:0;font-size:1.2rem;font-weight:600;letter-spacing:-.01em}
 .ask{margin:.3rem 0 0}
 .marks{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;margin-top:.8rem;max-width:36rem}
 .marks button{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:.1rem;
   min-height:48px;padding:.55rem .9rem;text-align:left;cursor:pointer;
   font:inherit;color:var(--ink);background:transparent;border:1px solid var(--edge);border-radius:0}
-.marks button b{font-size:1.02rem;font-weight:660}
+.marks button b{font-size:1.02rem;font-weight:600}
 .marks button span{color:var(--ink-2);font-size:.9rem}
 .marks button:hover{background:var(--panel)}
 .marks[hidden],.kept[hidden],.kept-do[hidden]{display:none}
-.kept{margin:.9rem 0 0;max-width:36rem;padding:.7rem .9rem;border-left:3px solid var(--ink);background:var(--panel);font-size:1rem}
+.kept{margin:.9rem 0 0;max-width:36rem;padding:.8rem 0 0;border-top:1px solid var(--ink);font-size:1rem}
 .kept-do{margin:.55rem 0 0}
 .kept-do button{min-height:44px;padding:0 .85rem;font:inherit;font-size:.88rem;color:var(--ink);
   background:transparent;border:1px solid var(--edge);border-radius:0;cursor:pointer}
@@ -570,15 +572,15 @@ h1{margin:.35rem 0 0;font-size:clamp(2.1rem,6.2vw,4.4rem);line-height:.98;letter
 .t thead th{font-size:.8rem;font-weight:620;color:var(--ink-2);border-top:0;border-bottom:1px solid var(--ink)}
 .t tbody th{font-weight:560}
 .t-sample tbody th{white-space:nowrap}
-.t tfoot th,.t tfoot td{border-top:1px solid var(--ink);font-weight:640}
+.t tfoot th,.t tfoot td{border-top:1px solid var(--ink);font-weight:600}
 .t .num{text-align:right;white-space:nowrap}
 .why{display:block;font-size:.8rem;font-weight:500;color:var(--ink-3)}
 .t tr.open th,.t tr.open td{color:var(--tuned)}
 .t tr.open .why{color:var(--tuned)}
 .after:empty{display:none}
-.after{margin-top:2rem;border-top:2px solid var(--ink);padding-top:1.1rem;display:grid;gap:1rem;max-width:56rem;min-width:0}
+.after{margin-top:2rem;border-top:1px solid var(--ink);padding-top:1.1rem;display:grid;gap:1rem;max-width:56rem;min-width:0}
 .own{display:grid;gap:.6rem}
-.out-h{margin:0;font-size:clamp(1.4rem,3vw,1.9rem);letter-spacing:-.02em;font-weight:660}
+.out-h{margin:0;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.1;letter-spacing:-.022em;font-weight:400}
 .out-p{margin:0;max-width:40rem;font-size:1.04rem;line-height:1.55}
 [data-mark="pass"] .out-h{color:var(--tuned)}
 .line{margin:0;padding:.7rem .9rem .8rem;border:1px solid var(--edge);border-radius:0;max-width:40rem;min-width:0}
@@ -587,12 +589,12 @@ h1{margin:.35rem 0 0;font-size:clamp(2.1rem,6.2vw,4.4rem);line-height:.98;letter
 .lopt{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;font-variant-numeric:tabular-nums;cursor:pointer}
 .lopt input{width:1.1rem;height:1.1rem;margin:0;accent-color:var(--ink)}
 .lnote{margin:.2rem 0 0;font-size:.9rem;color:var(--ink-2)}
-.tests-h{margin:1.2rem 0 0;font-size:1.12rem;font-weight:640}
+.tests-h{margin:1.2rem 0 0;font-size:1.12rem;font-weight:600}
 .tests{list-style:none;margin:0;padding:0;display:grid;gap:1.1rem;min-width:0}
 .tests li{border-top:1px solid var(--rule);padding-top:.55rem;min-width:0}
 .tests li p{margin:0 0 .5rem;max-width:40rem}
 .tests li p:first-child{display:flex;flex-wrap:wrap;gap:.2rem .7rem;align-items:baseline}
-.tests b{font-weight:660}
+.tests b{font-weight:600}
 .pass .verdict{color:var(--pass)}
 .fail .verdict{color:var(--tuned)}
 .fig{margin:.8rem 0 1rem;max-width:40rem}
@@ -608,7 +610,7 @@ h1{margin:.35rem 0 0;font-size:clamp(2.1rem,6.2vw,4.4rem);line-height:.98;letter
 .t-je,.t-eff{max-width:40rem}
 .alts{list-style:none;margin:0;padding:0;display:grid;gap:.9rem;max-width:40rem}
 .alts li{border-top:1px solid var(--rule);padding-top:.55rem}
-.alts h3{margin:0 0 .2rem;font-size:1rem;font-weight:640}
+.alts h3{margin:0 0 .2rem;font-size:1rem;font-weight:600}
 .alts p{margin:0;color:var(--ink-2)}
 .src{margin:2.4rem 0 0;max-width:40rem;font-size:.88rem;color:var(--ink-2)}
 @media (min-width:48rem){

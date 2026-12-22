@@ -694,25 +694,25 @@ UI = r"""(function(){
 CSS = r"""
 /* The desk. No new hue: ink for the record, ink-3 for the lesser lever,
    the accent for the close and for the published reading. */
-.desk-head{padding:2.2rem 0 0}
+.desk-head{padding:clamp(1.9rem,4.4vw,3.4rem) 0 0}
 .desk-kick{margin:0;font-size:var(--meta-size);letter-spacing:var(--meta-track);text-transform:none;
   font-weight:var(--meta-weight);color:var(--ink-3)}
 .desk-kick a{color:var(--ink);border-bottom:1px solid var(--rule-strong)}
-.desk h1{margin:.4rem 0 0;font-size:clamp(1.6rem,3.2vw,2.4rem);line-height:1.14;letter-spacing:-.02em;max-width:26ch}
-.desk-ans{margin:.9rem 0 0;font-size:clamp(2.4rem,8vw,4.6rem);line-height:.95;font-family:var(--serif);letter-spacing:-.032em;font-weight:400;color:var(--ink)}
+.desk h1{margin:.7rem 0 0;font-family:var(--serif);font-size:clamp(1.75rem,3.2vw,2.6rem);line-height:1.12;letter-spacing:-.022em;font-weight:400;max-width:26ch}
+.desk-ans{margin:.7rem 0 0;font-size:clamp(2.75rem,5.4vw,4.9rem);line-height:1.02;font-family:var(--serif);letter-spacing:-.032em;font-weight:400;color:var(--ink)}
 .desk-why{margin:.7rem 0 0;max-width:40rem;line-height:1.5;color:var(--ink);font-size:1.05rem}
-.desk-why b{font-weight:650;font-variant-numeric:tabular-nums}
+.desk-why b{font-weight:600}
 .desk-first{display:grid;gap:1.4rem 2.75rem;margin-top:1.4rem;min-width:0}
 .desk-first > *{min-width:0}
 .desk-fig{margin:0;min-width:0}
 .desk-fig figcaption{margin-top:.55rem;font-size:.84rem;color:var(--ink-3);line-height:1.45}
 .tor{list-style:none;margin:0;padding:0;position:relative}
 .tor li{padding:.55rem 0 .6rem;border-top:1px solid var(--rule)}
-.tor li:first-child{border-top:2px solid var(--ink)}
+.tor li:first-child{border-top:1px solid var(--ink)}
 .tor-lab{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem .8rem;font-size:.92rem;line-height:1.35}
 .tor-lab b{font-weight:620;color:var(--ink)}
 .tor-lab span{color:var(--ink-3);font-size:.84rem}
-.tor-sw{font-variant-numeric:tabular-nums;font-weight:650;color:var(--ink);white-space:nowrap}
+.tor-sw{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink);white-space:nowrap}
 .trk{position:relative;height:1.35rem;margin-top:.35rem}
 .trk i{position:absolute;top:0;bottom:0;display:block;min-width:2px}
 .trk .b1{background:var(--ink)}
@@ -726,18 +726,18 @@ CSS = r"""
 .desk-legend i{display:inline-block;width:0;height:.85rem;margin-right:.4rem;vertical-align:-.1rem}
 .desk-legend .lpx{border-left:2px solid var(--accent)}
 .desk-legend .lpub{border-left:2px dotted var(--ink)}
-.desk-dec{margin:0;padding-top:.9rem;border-top:2px solid var(--ink)}
+.desk-dec{margin:0;padding-top:.9rem;border-top:1px solid var(--ink)}
 .desk-dec h2{margin:0;font-size:var(--meta-size);letter-spacing:var(--meta-track);text-transform:none;
   font-weight:var(--meta-weight);color:var(--ink-3)}
 .desk-dec p{margin:.5rem 0 0;line-height:1.55;color:var(--ink)}
 .desk-dec .wb{color:var(--ink-2);font-size:.95rem}
-.desk-sec{margin-top:2.8rem;max-width:46rem}
-.desk-sec h2{margin:0;font-size:1.2rem;letter-spacing:-.01em}
+.desk-sec{margin-top:3.4rem;max-width:46rem}
+.desk-sec h2{margin:0;font-family:var(--serif);font-size:clamp(1.7rem,2.8vw,2.2rem);line-height:1.12;font-weight:400;letter-spacing:-.022em;text-wrap:balance}
 .desk-sec p{margin:.6rem 0 0;line-height:1.55;color:var(--ink-2)}
 .desk-sec p b{color:var(--ink);font-weight:620}
 .wf{list-style:none;margin:1rem 0 0;padding:0}
 .wf li{padding:.5rem 0 .55rem;border-top:1px solid var(--rule)}
-.wf li.end{border-top:2px solid var(--ink)}
+.wf li.end{border-top:1px solid var(--ink)}
 .wf .tor-lab b{font-weight:600}
 .wf .b0{background:var(--ink)}
 .wf .bs{background:var(--ink-3)}
@@ -750,19 +750,19 @@ CSS = r"""
 .desk-orders th[scope=row]{text-align:left;font-weight:600}
 .desk-orders thead th:first-child,.desk-grid thead th:first-child{text-align:left}
 .desk-orders thead th{font-weight:560;color:var(--ink-3);font-size:.78rem;border-top:0}
-.desk-orders tr.avg th,.desk-orders tr.avg td{border-top:2px solid var(--ink);font-weight:650;color:var(--ink)}
+.desk-orders tr.avg th,.desk-orders tr.avg td{border-top:1px solid var(--ink);font-weight:600;color:var(--ink)}
 .desk-orders small{display:block;font-size:.76rem;color:var(--ink-3);font-weight:400}
 .desk-limits{margin:.8rem 0 0;padding:0;list-style:none}
 .desk-limits li{padding:.6rem 0;border-top:1px solid var(--rule);line-height:1.55;color:var(--ink-2)}
 .desk-limits li b{color:var(--ink);font-weight:620}
 .desk-ctl{display:none}
-.js .desk-ctl{display:grid;gap:.9rem;margin-top:1rem;padding:1rem 0 .2rem;border-top:2px solid var(--ink)}
+.js .desk-ctl{display:grid;gap:.9rem;margin-top:1rem;padding:1rem 0 .2rem;border-top:1px solid var(--ink)}
 .desk-ctl label{display:grid;gap:.15rem;font-size:var(--meta-size);letter-spacing:var(--meta-track);
   text-transform:none;font-weight:var(--meta-weight);color:var(--ink-3)}
 .desk-ctl label output{color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:0}
 .desk-ctl input{width:100%;min-height:44px;margin:0;accent-color:var(--accent)}
 .desk-out{margin:0;font-size:1.05rem;color:var(--ink);font-variant-numeric:tabular-nums}
-.desk-out b{font-size:1.6rem;font-weight:650;letter-spacing:-.02em;margin-right:.5rem}
+.desk-out b{font-family:var(--serif);font-size:clamp(2.2rem,4vw,3.2rem);line-height:1.05;font-weight:400;letter-spacing:-.028em;margin-right:.6rem}
 .desk-out span{color:var(--ink-2)}
 .desk-grid{width:100%;margin-top:1.2rem;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.9rem}
 .desk-grid caption{text-align:left;font-size:.82rem;color:var(--ink-3);padding-bottom:.25rem;line-height:1.4}
@@ -772,11 +772,11 @@ CSS = r"""
 .desk-grid td.up{color:var(--ink);font-weight:620}
 .desk-grid td.no{color:var(--ink-3)}
 .desk-src{margin-top:2.6rem;font-size:.88rem;color:var(--ink-3);max-width:46rem;line-height:1.5}
-.desk-note{margin:.7rem 0 0;padding:.7rem .9rem;border-left:3px solid var(--ink);background:transparent;color:var(--ink-2);font-size:.92rem;line-height:1.5}
+.desk-note{margin:1rem 0 0;padding:.8rem 0 0;border-top:1px solid var(--rule-strong);max-width:44rem;color:var(--ink-2);font-size:.92rem;line-height:1.5}
 .desk-note b{color:var(--ink)}
 .desk-kpis{display:grid;gap:.8rem;grid-template-columns:repeat(2,minmax(0,1fr));margin:1rem 0 0}
-.desk-kpis div{border-top:2px solid var(--ink);padding-top:.45rem}
-.desk-kpis b{display:block;font-size:1.25rem;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.desk-kpis div{border-top:1px solid var(--ink);padding-top:.6rem}
+.desk-kpis b{display:block;font-family:var(--serif);font-size:clamp(1.7rem,2.6vw,2.2rem);line-height:1.1;font-weight:400;letter-spacing:-.022em}
 .desk-kpis span{display:block;margin-top:.15rem;font-size:.8rem;color:var(--ink-3);line-height:1.35}
 .desk-wide{max-width:none}
 .desk,.desk-sec,.desk-wide{min-width:0;max-width:100%}

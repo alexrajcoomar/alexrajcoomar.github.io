@@ -624,38 +624,40 @@ CSS = r"""
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
+/* the page grows with the site on a wide screen, by the site's own rule */
+@media (min-width:100rem){html{font-size:clamp(100%,min(.5rem + .5vw,1.76svh),125%)}}
 body{margin:0;background:var(--paper);color:var(--ink);
   font:400 1rem/1.55 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
   font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 a{color:var(--accent)}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em}
-.case{max-width:76rem;margin:0 auto;padding:clamp(1.25rem,4vw,3rem) clamp(1rem,4vw,3rem) 4rem}
+.case{max-width:82rem;margin:0 auto;padding:clamp(1.9rem,4.4vw,3.4rem) clamp(1.25rem,4vw,3rem) 4rem}
 .first{display:grid;gap:1.15rem 0;min-width:0}
 .kicker,.tl,.tn,.ask,caption,.verdict,.papers summary{font-size:var(--meta-size);letter-spacing:var(--meta-track);
   text-transform:none;font-weight:var(--meta-weight);color:var(--ink-3)}
-.kicker{margin:0}
-h1{margin:.35rem 0 0;font-size:clamp(2.3rem,6.4vw,4.6rem);line-height:.95;letter-spacing:-.045em;font-weight:680}
-.tie{margin:1rem 0 0;max-width:36rem;font-size:1.02rem;line-height:1.5;color:var(--ink-2)}
+.kicker{margin:0;font-size:.95rem;font-weight:480}
+h1{margin:.7rem 0 0;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;font-size:clamp(2.5rem,5.4vw,4.9rem);line-height:1.02;letter-spacing:-.028em;font-weight:400}
+.tie{margin:1.2rem 0 0;max-width:38rem;font-size:1.06rem;line-height:1.5;color:var(--ink-2)}
 /* the two totals sit side by side until the wide layout gives them a
    column of their own, so on a phone the marks are on the first screen */
 .totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem 1rem;min-width:0;margin:0}
 .totals .prep{grid-column:1 / -1}
 .totals p{margin:0;display:grid;gap:.15rem;padding-top:.6rem;border-top:1px solid var(--rule)}
 .totals strong{font-size:clamp(1.3rem,7vw,3.4rem);line-height:.95;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;font-weight:400;letter-spacing:-.032em;
-  font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+  font-variant-numeric:lining-nums;color:var(--ink);white-space:nowrap}
 .totals .prep{border-top:0;padding-top:0;font-size:1.06rem;font-weight:560;color:var(--ink)}
-.marking h2{margin:0;font-size:1.2rem;font-weight:640;letter-spacing:-.01em}
+.marking h2{margin:0;font-size:1.2rem;font-weight:600;letter-spacing:-.01em}
 .ask{margin:.3rem 0 0}
 .marks{display:grid;grid-template-columns:minmax(0,1fr);gap:.55rem;margin-top:.9rem;max-width:36rem}
 .marks button{display:grid;grid-template-columns:6.2rem minmax(0,1fr);align-items:baseline;gap:.6rem;
   min-height:48px;padding:.65rem .9rem;text-align:left;cursor:pointer;
   font:inherit;color:var(--ink);background:transparent;border:1px solid var(--edge);border-radius:0}
-.marks button b{font-size:1.02rem;font-weight:660}
+.marks button b{font-size:1.02rem;font-weight:600}
 .marks button span{color:var(--ink-2);font-size:.92rem}
 .marks button:hover{background:var(--panel)}
 .marks[hidden],.kept[hidden],.kept-do[hidden]{display:none}
-.kept{margin:.9rem 0 0;max-width:36rem;padding:.7rem .9rem;border-left:3px solid var(--ink);background:var(--panel);font-size:1rem}
+.kept{margin:.9rem 0 0;max-width:36rem;padding:.8rem 0 0;border-top:1px solid var(--ink);font-size:1rem}
 .kept-do{margin:.55rem 0 0}
 .kept-do button{min-height:44px;padding:0 .85rem;font:inherit;font-size:.88rem;color:var(--ink);
   background:transparent;border:1px solid var(--edge);border-radius:0;cursor:pointer}
@@ -671,23 +673,23 @@ h1{margin:.35rem 0 0;font-size:clamp(2.3rem,6.4vw,4.6rem);line-height:.95;letter
 .t th,.t td{padding:.45rem .5rem .45rem 0;border-top:1px solid var(--rule);text-align:left;vertical-align:baseline}
 .t thead th{font-size:.8rem;font-weight:620;color:var(--ink-2);border-top:0;border-bottom:1px solid var(--ink)}
 .t tbody th{font-weight:560}
-.t tfoot th,.t tfoot td{border-top:1px solid var(--ink);font-weight:640}
+.t tfoot th,.t tfoot td{border-top:1px solid var(--ink);font-weight:600}
 .t .num{text-align:right;white-space:nowrap}
 .why{display:block;font-size:.8rem;font-weight:500;color:var(--ink-3)}
 .t td .why{color:var(--tuned)}
 .t tr.open th,.t tr.open td:last-child{color:var(--tuned)}
 .after:empty{display:none}
-.after{margin-top:2rem;border-top:2px solid var(--ink);padding-top:1.1rem;display:grid;gap:1rem;max-width:52rem}
-.out-h{margin:0;font-size:clamp(1.4rem,3vw,1.9rem);letter-spacing:-.02em;font-weight:660}
+.after{margin-top:2rem;border-top:1px solid var(--ink);padding-top:1.1rem;display:grid;gap:1rem;max-width:52rem}
+.out-h{margin:0;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.1;letter-spacing:-.022em;font-weight:400}
 .out-p{margin:0;max-width:40rem;font-size:1.06rem;line-height:1.55}
 [data-mark="sign"] .out-h{color:var(--tuned)}
-.tieout{margin:1rem 0 0;max-width:52rem;break-inside:avoid;border-top:2px solid currentColor;padding-top:.6rem}
+.tieout{margin:1rem 0 0;max-width:52rem;break-inside:avoid;border-top:1px solid currentColor;padding-top:.6rem}
 .tie-panels{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem}
 .tieout svg{display:block;width:100%;height:auto;overflow:visible;color:var(--ink);font-variant-numeric:tabular-nums}
 .tie-panels svg{max-width:300px}
 .tieout svg text{fill:var(--ink);font-family:inherit;font-size:12px}
-.tieout svg .tie-heading{font-size:11.5px;text-transform:none;letter-spacing:.07em;font-weight:650;fill:var(--ink-2)}
-.tieout svg .tie-line-title,.tieout svg g:not(.tie-line) text:first-child{font-weight:680}
+.tieout svg .tie-heading{font-size:11.5px;font-weight:650;fill:var(--ink-2)}
+.tieout svg .tie-line-title,.tieout svg g:not(.tie-line) text:first-child{font-weight:620}
 .tieout svg .tie-amount{fill:var(--ink-2)}
 .tieout svg .tie-note{fill:var(--ink-2);font-weight:650}
 .tieout svg .tie-env-mark .tie-note{font-size:11.5px}
@@ -707,12 +709,12 @@ h1{margin:.35rem 0 0;font-size:clamp(2.3rem,6.4vw,4.6rem);line-height:.95;letter
   .tieout{--ink:black;--ink-2:black;--tuned:black;--panel:white;--paper:white;color:black}
   .tie-diff.tie-over{stroke:white;stroke-width:1}
 }
-.tests-h{margin:1rem 0 0;font-size:1.12rem;font-weight:640}
+.tests-h{margin:1rem 0 0;font-size:1.12rem;font-weight:600}
 .tests{list-style:none;margin:0;padding:0;display:grid;gap:.9rem}
 .tests li{border-top:1px solid var(--rule);padding-top:.55rem}
 .tests li p{margin:0 0 .2rem}
 .tests li p:first-child{display:flex;gap:.7rem;align-items:baseline}
-.tests b{font-weight:660}
+.tests b{font-weight:600}
 .pass .verdict{color:var(--pass)}
 .fail .verdict{color:var(--tuned)}
 .t-slips{margin-top:.6rem}
@@ -722,14 +724,14 @@ h1{margin:.35rem 0 0;font-size:clamp(2.3rem,6.4vw,4.6rem);line-height:.95;letter
 .boxes{margin:1rem 0 0;max-width:44rem;font-size:.92rem;color:var(--ink-2)}
 .practice{margin:.8rem 0 0;max-width:36rem;font-size:1rem;color:var(--ink)}
 .engage{margin:1.4rem 0 0;display:grid;gap:1rem}
-.engage h2,.engage h3{margin:0;font-weight:640}
+.engage h2,.engage h3{margin:0;font-weight:600}
 .engage h2{font-size:1.12rem}
 .engage h3{font-size:1.02rem}
 .engage p{margin:0;max-width:44rem}
 .file{display:grid;gap:.7rem;padding-top:.4rem;border-top:1px solid var(--rule)}
 .criteria{margin:0;padding-left:1.3rem;display:grid;gap:.45rem;max-width:44rem}
 .sources{margin:2.4rem 0 0;max-width:48rem;border-top:1px solid var(--rule);padding-top:.8rem}
-.sources h2{margin:0;font-size:1rem;font-weight:640}
+.sources h2{margin:0;font-size:1rem;font-weight:600}
 .src-note{margin:.3rem 0 0;font-size:.88rem;color:var(--ink-2)}
 .sources ol{margin:.6rem 0 0;padding-left:1.4rem;display:grid;gap:.55rem;font-size:.9rem}
 .sources li{overflow-wrap:anywhere}
@@ -756,7 +758,7 @@ h1{margin:.35rem 0 0;font-size:clamp(2.3rem,6.4vw,4.6rem);line-height:.95;letter
   .t-slips th,.t-slips td,.t-lines th,.t-lines td{border:0;padding:.1rem 0}
   .t-slips tbody th,.t-lines tbody th,.t-lines tfoot th{grid-column:1 / -1}
   .t-slips td::before,.t-lines td::before{content:attr(data-h);display:block;font-size:.7rem;
-    letter-spacing:.06em;text-transform:none;color:var(--ink-3);font-weight:560;white-space:normal}
+    color:var(--ink-3);font-weight:560;white-space:normal}
   .t-lines tfoot tr{border-top:1px solid var(--ink)}
   .t-lines tfoot th,.t-lines tfoot td{border:0;padding:.1rem 0}
   .t-slips .num,.t-lines .num{text-align:left}

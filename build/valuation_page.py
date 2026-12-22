@@ -64,9 +64,9 @@ def esc(s):
 CSS = """
 :root{
   color-scheme: light;
-  --plane:#faf9f6; --panel:#ffffff; --sunk:#f2f0e9;
-  --ink:#16150f; --ink-2:#3d3c39; --ink-3:#615e56;
-  --rule:#dcdbd3; --rule-2:#c2c0b6; --hair:rgba(8,8,8,.09);
+  --plane:#faf9f6; --panel:#faf9f6; --sunk:#f2f0e9;
+  --ink:#16150f; --ink-2:#55524a; --ink-3:#66635a;
+  --rule:#ddd9cf; --rule-2:#bfb9aa; --hair:rgba(8,8,8,.09);
   --accent:#14509b;  /* the site's accent, used for the tax basis */
   --accent-2:#0047ab;
   --book:#615e56; --edge:#807b72;    /* the book basis, deliberately inert */
@@ -74,62 +74,63 @@ CSS = """
   --good:#1f6b3a;
   --grid:#e7e6df;
   --s1:#14509b; --s2:#0d7a86; --s3:#b3541e; --s4:#1f6b3a; --s5:#6c5ba8;
+  --serif:"Source Serif 4","SourceSerif4","Iowan Old Style",Georgia,serif;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     color-scheme: dark;
-    --plane:#0d0e11; --panel:#15161a; --sunk:#1b1c21;
-    --ink:#f3f3ef; --ink-2:#c0bfb8; --ink-3:#9a9ca4;
-    --rule:#2a2a27; --rule-2:#3a3a36; --hair:rgba(243,243,239,.10);
-    --accent:#7fb0e8; --accent-2:#9cc4f0;
+    --plane:#0d0e11; --panel:#0d0e11; --sunk:#15161a;
+    --ink:#f3f3f0; --ink-2:#b9bbc1; --ink-3:#8f929a;
+    --rule:#26282d; --rule-2:#3c3e45; --hair:rgba(243,243,239,.10);
+    --accent:#8fb6ee; --accent-2:#b2ccf5;
     --book:#a6a6a0; --edge:#777982; --warn:#e08163; --good:#5fb37f;
     --grid:#1e1e1c;
-    --s1:#7fb0e8; --s2:#4fb5c0; --s3:#e08a5a; --s4:#5fb37f; --s5:#ab9ce8;
+    --s1:#8fb6ee; --s2:#4fb5c0; --s3:#e08a5a; --s4:#5fb37f; --s5:#ab9ce8;
   }
 }
 :root[data-theme="dark"]{
   color-scheme: dark;
-  --plane:#0d0e11; --panel:#15161a; --sunk:#1b1c21;
-  --ink:#f3f3ef; --ink-2:#c0bfb8; --ink-3:#9a9ca4;
-  --rule:#2a2a27; --rule-2:#3a3a36; --hair:rgba(243,243,239,.10);
-  --accent:#7fb0e8; --accent-2:#9cc4f0;
+  --plane:#0d0e11; --panel:#0d0e11; --sunk:#15161a;
+  --ink:#f3f3f0; --ink-2:#b9bbc1; --ink-3:#8f929a;
+  --rule:#26282d; --rule-2:#3c3e45; --hair:rgba(243,243,239,.10);
+  --accent:#8fb6ee; --accent-2:#b2ccf5;
   --book:#a6a6a0; --edge:#777982; --warn:#e08163; --good:#5fb37f;
   --grid:#1e1e1c;
-  --s1:#7fb0e8; --s2:#4fb5c0; --s3:#e08a5a; --s4:#5fb37f; --s5:#ab9ce8;
+  --s1:#8fb6ee; --s2:#4fb5c0; --s3:#e08a5a; --s4:#5fb37f; --s5:#ab9ce8;
 }
-/* Reuse the manifest's OFL subsets. All glyphs used by this piece are
-   already in the revenue-recognition cuts, including the tabular figures. */
+/* Reuse the manifest's OFL subset for the headings and result figures; the
+   words and the columns of figures are the site's Inter. */
 @font-face{font-family:"Source Serif 4";font-weight:200 900;font-display:swap;src:url("fonts/sourceserif4-revenue-recognition.woff2") format("woff2")}
-@font-face{font-family:"JetBrains Mono";font-weight:100 800;font-display:swap;src:url("fonts/jetbrainsmono-revenue-recognition.woff2") format("woff2")}
 @font-face{font-family:"Article Sans";font-weight:100 900;font-display:swap;src:url("InterVariable-sub.woff2") format("woff2")}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
+@media (min-width:100rem){html{font-size:clamp(100%,min(.5rem + .5vw,1.76svh),125%)}}
 body{
-  --code:"JetBrains Mono",monospace;--sans:"Article Sans",sans-serif;
-  background:var(--plane);color:var(--ink);font:1.125rem/1.62 "Source Serif 4",serif;
+  --code:"Article Sans",sans-serif;--sans:"Article Sans",sans-serif;
+  background:var(--plane);color:var(--ink);font:1.0625rem/1.62 var(--sans);
   -webkit-font-smoothing:antialiased;accent-color:var(--accent)
 }
-.wrap{max-width:63rem;margin:auto;padding:clamp(1rem,3vw,2rem) clamp(1rem,4vw,2.5rem) 5rem;
+.wrap{max-width:82rem;margin:auto;padding:clamp(1.9rem,4.4vw,3.4rem) clamp(1.25rem,4vw,3rem) 5rem;
   overflow-wrap:anywhere}
-.wrap > p,.foot p,.limit,.against,.measure,.stakes p{max-width:38rem;margin-inline:auto}
+.wrap > p,.foot p,.limit,.against,.measure,.stakes p{max-width:41rem}
 p{margin:0 0 1.15em}
 a{color:var(--accent);text-underline-offset:.18em}
 .wrap :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-code,.mono,svg text,.num,.rule-no,.big,.v,.readout .n{
-  font-family:var(--code);font-variant-numeric:tabular-nums}
-code{font-size:.86em}
+svg text,td.num,.scale-plot b{font-family:var(--code);font-variant-numeric:tabular-nums}
+.big,.v,.readout .n,.readings b{font-family:var(--serif);font-weight:400;font-variant-numeric:lining-nums}
+code{font:.9em ui-monospace,SFMono-Regular,Menlo,monospace}
 .eyebrow,.byline b,.fork h3,.rule-no,figcaption b,.kpi b,.limit b,.lever legend,.slab,.readout b,
 .v-plate figcaption,thead th{
-  display:block;font:600 .72rem/1.4 var(--code);letter-spacing:.075em;text-transform:uppercase;
-  color:var(--ink-2);margin:0 0 .45rem
+  display:block;font:560 .875rem/1.45 var(--sans);
+  color:var(--ink-3);margin:0 0 .45rem
 }
 
 /* Opening plate. The gap bridge's three inks keep their meanings here.
    The labels reflow in HTML while the marks share one continuous scale. */
 .wrap > .eyebrow{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;max-width:none;margin-bottom:.6rem}
-h1,h2,h3{font-weight:620;line-height:1.08;letter-spacing:-.032em;text-wrap:balance}
-h1{font-size:clamp(2.1rem,9.5vw,4.3rem);margin:0 0 .34em}
-.v-plate{border-block:2px solid var(--ink);margin:0 0 .55rem;padding:1rem 0;
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;letter-spacing:-.022em;text-wrap:balance}
+h1{font-size:clamp(2.5rem,5.4vw,4.9rem);line-height:1.02;letter-spacing:-.028em;margin:0 0 .4em}
+.v-plate{border-block:1px solid var(--ink);margin:0 0 .55rem;padding:1rem 0;
   font:520 clamp(.8rem,1.5vw,1rem)/1.4 var(--sans);font-variant-numeric:tabular-nums}
 .v-plate figcaption{display:flex;justify-content:space-between;max-width:none;margin:0 0 .9rem;
   padding-bottom:.6rem;border-bottom:1px solid var(--rule-2)}
@@ -139,8 +140,8 @@ h1{font-size:clamp(2.1rem,9.5vw,4.3rem);margin:0 0 .34em}
 .readings div:nth-child(2),.parts :where(div:nth-child(2)){text-align:center}
 .readings div:last-child,.parts :where(div:last-child){text-align:right}
 .readings{color:var(--ink-2);margin-bottom:.4rem}
-.readings b,.parts b,.scale-plot b{font:600 1.08em/1.2 var(--code);letter-spacing:-.035em}
-.readings b{font-size:clamp(1.2rem,6vw,3.25rem);line-height:1;color:var(--ink);letter-spacing:-.06em}
+.parts b,.scale-plot b{font:600 1em/1.2 var(--code)}
+.readings b{font-size:clamp(1.6rem,5.4vw,4rem);line-height:1.05;color:var(--ink);letter-spacing:-.03em}
 .readings div:nth-child(2) b{color:var(--ink-2)}
 .scale-plot{position:relative}
 .scale-plot svg{display:block;width:100%;height:72px}
@@ -149,45 +150,45 @@ h1{font-size:clamp(2.1rem,9.5vw,4.3rem);margin:0 0 .34em}
 .scale-plot .close{transform:translate(-100%,-50%);padding-right:.6rem}
 .scale-plot span.tax{left:calc(1.25% + .55rem);transform:translateY(-50%);color:var(--accent)}
 .v-plate .tax{--part:var(--accent)}
-.v-plate .capital{--part:var(--s2)}
-.v-plate .growth{--part:var(--s3)}
-.v-plate .adjust{--part:var(--s5)}
+.v-plate .capital{--part:var(--ink-3)}
+.v-plate .growth{--part:var(--ink)}
+.v-plate .adjust{--part:var(--rule-2)}
 .v-plate rect{fill:var(--part)}
 .parts{margin-top:.65rem;padding-top:.75rem;border-top:1px solid var(--rule)}
 .parts div{display:block;white-space:nowrap}
 .parts div::before{content:"";display:inline-block;width:.6em;height:.6em;background:var(--part);margin-right:.42em}
 .parts b{margin-left:.3em}
-.wrap > .trace{display:flex;gap:1.5rem;max-width:none;margin:0 0 1.1rem;
+.wrap > .trace{display:flex;gap:1.5rem;max-width:none;margin:0 0 1.6rem;
   font:560 .875rem/1.45 var(--sans)}
 .trace a{padding-block:.35rem}
 #gap-arithmetic,.wrap > h2{scroll-margin-top:1.25rem}
-.wrap > .finding{font-size:clamp(1.2rem,2.5vw,1.65rem);line-height:1.32;letter-spacing:-.018em;
-  font-weight:540;max-width:46rem;text-wrap:pretty;margin:1.3rem auto 1rem}
-.wrap > .dek{color:var(--ink-2);max-width:46rem}
+.wrap > .finding{font-family:var(--serif);font-size:clamp(1.45rem,2.6vw,2rem);line-height:1.25;letter-spacing:-.018em;
+  font-weight:400;max-width:50rem;text-wrap:pretty;margin:1.3rem 0 1rem}
+.wrap > .dek{color:var(--ink-2)}
 .byline{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:1rem 2rem;
   padding:1.15rem 0;border-block:1px solid var(--rule-2);font:.825rem/1.5 var(--sans)}
 .byline div:nth-child(4){grid-column:span 2}
 
 /* The two readings, then the relative importance of their assumptions. */
 h2{margin:3.4rem 0 1rem;font-size:clamp(1.78rem,4vw,2.65rem)}
-.wrap > h2,.verdict h2{border-top:2px solid var(--ink);padding-top:.8rem}
-.rule-no{color:var(--accent);font-size:.88rem}
+.wrap > h2,.verdict h2{border-top:1px solid var(--ink);padding-top:1rem}
+.rule-no{color:var(--ink-3);font-size:.875rem;letter-spacing:0}
 .verdict h2{margin-top:2.5rem}
 .fork{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin:1.5rem 0}
 .fork > div,.kpi{border-top:1px solid var(--rule-2);padding-top:.85rem}
-.big{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:580;letter-spacing:-.045em;line-height:1.1;margin:0}
+.big{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.028em;line-height:1.05;margin:0}
 .big small{font:500 .8rem var(--sans);color:var(--ink-2);letter-spacing:0}
 .forknote,.kpi .u,.lever .hint,.readout .s,.noscript-note{
   font:.925rem/1.55 var(--sans);color:var(--ink-2);margin:.65rem 0 0}
-.stakes{border-top:2px solid var(--ink);padding:1.2rem 0 0;margin:2.6rem 0 1.75rem}
+.stakes{border-top:1px solid var(--ink);padding:1.2rem 0 0;margin:2.6rem 0 1.75rem}
 .stakes h2,.lever h3{margin:0 0 1rem;font-size:clamp(1.65rem,3.5vw,2.2rem)}
 .stakes .lead{font-weight:600}
 .kpis,.readout{grid-template-columns:repeat(3,1fr);gap:1.4rem}
-.kpi .v,.readout .n{font-size:clamp(1.25rem,2.35vw,1.5rem);font-weight:600;letter-spacing:-.04em;line-height:1.15}
+.kpi .v,.readout .n{font-size:clamp(1.7rem,2.6vw,2.2rem);letter-spacing:-.024em;line-height:1.1}
 .kpi .u,.readout .s{display:block;font-size:.86rem}
 .wrap > .takeaway{font:520 1rem/1.5 var(--sans);color:var(--ink-2);
-  border-left:2px solid var(--accent);padding-left:1rem;margin-bottom:1.6rem}
-.kicker{font:500 .88rem/1.6 var(--code);color:var(--ink-2)}
+  margin-bottom:1.6rem}
+.kicker{font:480 .95rem/1.6 var(--sans);color:var(--ink-2)}
 
 /* Full-width evidence, then a return to the text measure. */
 figure{margin:2rem 0}
@@ -199,17 +200,17 @@ figure{margin:2rem 0}
 @media(min-width:48rem){.wrap #fs-vroot{grid-template-columns:1fr 1fr;padding:2rem}}
 figcaption,.cite,.foot,.limit,.key,.scale,.lever,.tw,details{
   font:.91rem/1.55 var(--sans);color:var(--ink-2)}
-figcaption{margin:1rem auto 0}
+figcaption{margin:1rem 0 0;max-width:50rem}
 .key{display:flex;flex-wrap:wrap;gap:.35rem 1.2rem;font-size:.82rem;margin:.8rem 0}
 .key span{display:inline-flex;align-items:center;gap:.4rem}
 .key i{width:10px;height:10px;display:inline-block}
 .key .dash{width:16px;height:0;border-top:2px dashed var(--book)}
 .tw{margin:1.4rem 0}
-table{border-collapse:collapse;width:100%;font-size:.84rem;line-height:1.45;color:var(--ink)}
-caption{text-align:left;padding:.7rem}
-th,td{padding:.65rem .6rem;text-align:right;border-bottom:1px solid var(--rule);vertical-align:top}
+table{border-collapse:collapse;width:100%;font-size:.84rem;line-height:1.45;color:var(--ink);font-variant-numeric:tabular-nums}
+caption{text-align:left;padding:.7rem 0}
+th,td{padding:.65rem .6rem .65rem 0;text-align:right;border-bottom:1px solid var(--rule);vertical-align:top}
 th:first-child,td:first-child{text-align:left;min-width:9rem}
-thead th{display:table-cell;font-size:.69rem;letter-spacing:.045em;background:var(--sunk);
+thead th{display:table-cell;font-size:.75rem;background:none;
   border-bottom:1px solid var(--rule-2);vertical-align:bottom;overflow-wrap:normal}
 td.num{white-space:nowrap}
 td.cite{min-width:16rem;text-align:left;font-size:.81rem}
@@ -219,9 +220,8 @@ tr.tot td{border-top:2px solid var(--rule-2);font-weight:600}
 tbody tr:hover{background:var(--sunk)}
 
 /* The levers and their static readout. */
-.lever,.limit{border-top:2px solid var(--ink);padding:1.3rem;margin-block:2rem;background:var(--panel)}
+.lever,.limit{border-top:1px solid var(--ink);padding:1.3rem 0 0;margin-block:2.4rem}
 .lever h3,.readout .n{color:var(--ink)}
-.lever h3{font-family:"Source Serif 4",serif}
 .lever .hint,.lever fieldset,.scale{margin:0 0 1.1rem}
 .lever fieldset{border:0;padding:0;min-width:0}
 .lever legend{padding:0}
@@ -232,23 +232,21 @@ tbody tr:hover{background:var(--sunk)}
 .scale span:last-child{text-align:right}
 .readout,.noscript-note{border-top:1px solid var(--rule);padding-top:1rem}
 :root.js .noscript-note{display:none}
-.limit{border-color:var(--warn);font-size:.96rem}
-.limit b{color:var(--warn)}
-details{border:1px solid var(--edge);padding:.75rem .95rem;margin:1.3rem 0;background:var(--panel)}
+.limit{font-size:.96rem}
+.limit b{color:var(--ink)}
+details{border-block:1px solid var(--rule);padding:.8rem 0;margin:1.3rem 0}
 details + details{margin-top:-1px}
 summary{cursor:pointer;font-weight:560;color:var(--ink)}
 summary::marker{color:var(--accent)}
 details[open] summary{margin-bottom:.7rem}
-.foot{margin-top:4rem;border-top:2px solid var(--ink);padding-top:1.5rem}
+.foot{margin-top:4rem;border-top:1px solid var(--ink);padding-top:1.5rem}
 @media(max-width:48rem){
   .parts b{display:block;margin:.18rem 0 0}
   .byline{grid-template-columns:1fr 1fr;gap:1rem}
   .byline div:nth-child(n+3){grid-column:span 2}
   .kpis,.readout{grid-template-columns:1fr}
-  .kpi .v{font-size:1.55rem}
 }
 @media(max-width:36rem){
-  .wrap > .eyebrow{font-size:.655rem;gap:.18rem 1rem}
   .v-plate{padding:.65rem 0}
   .wrap > .trace{font-size:.82rem;gap:1.15rem}
   .wrap > .finding{margin-top:1rem}
@@ -258,7 +256,6 @@ details[open] summary{margin-bottom:.7rem}
   .parts{font-size:clamp(.69rem,3.13vw,.8rem);gap:.18rem;padding-top:.6rem;margin-top:.45rem}
   .parts b{font-size:1.16em}
   .fork{grid-template-columns:1fr;gap:1.15rem}
-  .lever,.limit{padding:1rem}
   .wrap > h2{margin-top:2.5rem}
 }
 @media(max-width:23.5rem){
@@ -707,12 +704,12 @@ def fig_gapbridge():
         (A1["anchor"], ["growth share nil", "%s per cent terminal" % p(A1["terminal"]["growth"], 1)],
          lo, "total", "var(--book)"),
         ("Growth share", ["nil to %s per cent" % Bd["corner_growth_share_percent"],
-                          "both orders averaged"], sh, "up", "var(--s2)"),
+                          "both orders averaged"], sh, "up", "var(--ink-3)"),
         ("Terminal growth", ["%s to %s per cent" % (p(A1["terminal"]["growth"], 1),
                                                     p(A0["terminal"]["growth"], 1)),
-                             "both orders averaged"], tg, "up", "var(--s3)"),
+                             "both orders averaged"], tg, "up", "var(--ink)"),
         ("Adjustment", ["lattice cell %s" % Bd["corner_growth_share_percent"],
-                        "to published share"], adj, "up", "var(--s5)"),
+                        "to published share"], adj, "up", "var(--rule-2)"),
         (A0["anchor"], ["growth share %s per cent" % p(A0["growth_capex_share"], 1),
                         "%s per cent terminal" % p(A0["terminal"]["growth"], 1)], hi, "total",
          "var(--accent)"),
