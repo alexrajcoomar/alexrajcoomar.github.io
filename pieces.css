@@ -79,6 +79,11 @@
 .docbody>h1:first-of-type+:is(.cal.cal,hr){border-top:0;margin-top:0;padding-top:.2rem}
 .docbody>hr:is(:has(+ h1),:has(+ h2),:has(+ hr),:last-child),.docbody>h1:first-of-type+hr{display:none}
 .docbody{position:relative;font-size:1.0625rem;line-height:1.65}
+/* the words keep their measure; a table of five columns or more takes the width
+   there is, because at the measure its cells were four words wide */
+.docbody{max-width:none}
+.docbody>*{max-width:44rem}
+.docbody>.tw:has(tr>:nth-child(5)),.docbody>.tw:has(td>:nth-child(3)){max-width:none}
 .docbody h1,.docbody h2,.docbody h3{font-family:SourceSerif4,"Source Serif 4",Georgia,serif;font-weight:400;text-wrap:balance}
 .docbody h1{font-size:clamp(1.8rem,3.2vw,2.5rem);line-height:1.1;letter-spacing:-.022em}
 .docbody h2{font-size:clamp(1.6rem,2.7vw,2.1rem);line-height:1.14;letter-spacing:-.02em;margin-top:3.25rem;padding-top:1.4rem}
@@ -109,8 +114,10 @@ details.cal-q .cb{padding:0 0 1rem;border-top:0}
    the bar inside its page. They stand on the bar's column, at reading size, under
    a title like every other. Their section colours are theirs. ---- */
 @media screen{
+  :root{--pc-u:16px}
+  @media (min-width:1600px){:root{--pc-u:clamp(16px,min(8px + .5vw,1.76svh),20px)}}
   body:has(>#__rb)>main:has(>:is(.hero+.lens,.cover+.keybox,.head+.idea,.cover+.wk)){
-    --pc-edge:calc(max(0px,(100% - 82rem)/2) + clamp(1.25rem,4vw,3rem));
+    --pc-edge:calc(max(0px,50% - var(--pc-u)*41) + clamp(20px,4vw,48px));
     box-sizing:border-box;margin:0 var(--pc-edge) 0;width:auto;max-width:64rem;padding:clamp(1.6rem,4vw,3rem) 0 1.5rem}
   main:has(>:is(.hero+.lens,.cover+.keybox,.head+.idea))>*{border-radius:0}
   main:has(>:is(.hero+.lens,.cover+.keybox,.head+.idea)) :is(.hero,.cover,.head,.keybox,.sech,.tab,.card,.dia,.stat,.stage,.trap,.traps,.mem,.watch,.cmp,.diagramwrap){border-radius:0}
@@ -125,6 +132,18 @@ details.cal-q .cb{padding:0 0 1rem;border-top:0}
   main>.hero .chip{background:none;border:0;padding:0;margin-right:.8rem;color:var(--pc-ink-2) !important;font-weight:600}
   main>.hero .chip.chip.warn{background:none;color:var(--red) !important}
   @media (min-width:48rem){main:has(>:is(.hero+.lens,.cover+.keybox,.head+.idea))>*{zoom:1.24}}
+
+  /* three more sheets, each one column of paper in the middle of the window: the
+     same column as the rest, on the page's own ground */
+  body:has(>#__rb)>:is(.page,.toolbar){--pc-edge:calc(max(0px,50% - var(--pc-u)*41) + clamp(20px,4vw,48px))}
+  html:has(>body>.page),body:has(>#__rb):has(>.page){background:var(--pc-paper) !important}
+  body:has(>#__rb)>.page{margin:0 var(--pc-edge) 0 !important;padding:clamp(1.4rem,3vw,2.4rem) 0 1.5rem;background:none;box-shadow:none;border-radius:0;width:auto}
+  body:has(>#__rb)>.toolbar{padding-inline:var(--pc-edge);justify-content:flex-start;text-align:left}
+  body:has(>#__rb)>.page:has(>.how-strip){max-width:1000px}
+  @media (min-width:48rem){body:has(>#__rb)>.page:has(>.how-strip)>*{zoom:1.2}body:has(>#__rb)>.toolbar+.page{max-width:56rem}body:has(>#__rb)>.toolbar+.page>*{zoom:1.1}}
+  body:has(>#__rb)>.page h1{font-family:SourceSerif4,"Source Serif 4",Georgia,serif;font-weight:400;letter-spacing:-.022em;font-size:30px;color:var(--pc-ink)}
+  body:has(>#__rb)>.page :is(.card,.callout,.decide,.legend,.howto,.cheat){border-radius:0;box-shadow:none}
+  :root:has(body>.page>.how-strip){--paper:var(--pc-paper) !important;--paper-edge:var(--pc-panel) !important;--rule:var(--pc-rule-strong) !important;--rule-soft:var(--pc-rule) !important;--ink:var(--pc-ink) !important;--ink-soft:var(--pc-ink-2) !important;--ink-muted:var(--pc-ink-3) !important}
 
   html:has(main>.cover+.wk),body:has(>main>.cover+.wk){background:var(--pc-paper) !important}
   body:has(>main>.cover+.wk){max-width:none;padding:0;color:var(--pc-ink)}
