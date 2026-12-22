@@ -112,22 +112,22 @@ body{
 }
 .ui{font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 
-.shell{max-width:96rem;margin:0 auto;padding:0 1.75rem 8rem;display:grid;
+.shell{max-width:82rem;margin:0 auto;padding:0 clamp(1.25rem,4vw,3rem) 8rem;display:grid;
        grid-template-columns:minmax(0,15rem) minmax(0,1fr);column-gap:3rem}
 .body-col{min-width:0;max-width:68rem}
 .measure{max-width:36rem}
 
-h1,h2,h3,h4{line-height:1.18;margin:0 0 .55rem;font-weight:600;letter-spacing:-.012em}
-h1{font-size:clamp(2.1rem,5.2vw,3.5rem);letter-spacing:-.026em;max-width:22ch;line-height:1.06}
+h1,h2,h3,h4{line-height:1.18;margin:0 0 .55rem;font-weight:400;font-family:SourceSerif4,"Source Serif 4",Georgia,serif;letter-spacing:-.012em}
+h1{font-size:clamp(2.5rem,5.8vw,4.9rem);letter-spacing:-.028em;max-width:16ch;line-height:1.02;text-wrap:balance}
 h2{font-size:clamp(1.5rem,3.1vw,2.05rem);letter-spacing:-.018em}
 h3{font-size:clamp(1.18rem,2.2vw,1.4rem)}
-h4{font-size:1.02rem;font-weight:640}
+h4{font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;font-size:1.02rem;font-weight:600}
 p{margin:0 0 1.05rem;max-width:36rem}
 ul,ol{max-width:36rem;padding-left:1.35rem;margin:0 0 1.15rem}
 li{margin-bottom:.6rem}
 a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
-strong,b{font-weight:680}
+strong,b{font-weight:600}
 em{font-style:italic}
 code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
 .num{font-variant-numeric:tabular-nums}
@@ -136,15 +136,15 @@ hr.rule{border:0;border-top:1px solid var(--gridline);margin:3.5rem 0 3rem}
 
 .kicker{font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;
         font-size:.78rem;
-        color:var(--text-secondary);margin:0 0 .55rem;font-weight:640}
+        color:var(--text-secondary);margin:0 0 .55rem;font-weight:600}
 .small{font-size:.9rem;color:var(--text-secondary)}
 .lede{font-size:1.2rem;line-height:1.55;color:var(--text-secondary);max-width:40rem}
-.lede b{color:var(--text-primary);font-weight:640}
+.lede b{color:var(--text-primary);font-weight:600}
 
 /* ------------------------- progress + top bar ------------------------- */
 .topbar{position:sticky;top:0;z-index:40;background:var(--surface-1);
-        border-bottom:1px solid var(--gridline);margin:0;padding:.5rem 1.75rem .55rem}
-.topbar-in{display:flex;gap:1rem;align-items:center;justify-content:space-between;max-width:96rem;margin:0 auto}
+        border-bottom:1px solid var(--gridline);margin:0;padding:.5rem clamp(1.25rem,4vw,3rem) .55rem}
+.topbar-in{display:flex;gap:1rem;align-items:center;justify-content:space-between;max-width:76rem;margin:0 auto}
 .topbar .where{font-size:.8rem;color:var(--text-secondary);min-width:0;
                overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;letter-spacing:.01em}
 .topbar .where b{color:var(--text-primary)}
@@ -159,40 +159,36 @@ button.plain:focus-visible,a:focus-visible,summary:focus-visible,.rul:focus-visi
 /* ------------------------------ TOC rail ------------------------------ */
 nav.toc{grid-column:1;position:sticky;top:4.2rem;align-self:start;max-height:calc(100vh - 6rem);
         overflow-y:auto;padding:2.5rem 0 3rem;font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;
-        font-size:.8rem;line-height:1.35;scrollbar-width:thin}
-nav.toc h2{font-size:.78rem;color:var(--text-secondary);
-           font-weight:640;margin:0 0 .8rem}
+        font-size:.8125rem;line-height:1.35;scrollbar-width:thin}
+nav.toc h2{font-family:inherit;letter-spacing:0;font-size:.8125rem;color:var(--text-secondary);
+           font-weight:600;margin:0 0 .8rem}
 nav.toc ol{list-style:none;margin:0;padding:0;max-width:none}
 nav.toc li{margin:0}
 nav.toc .part{margin:1.15rem 0 .35rem;font-size:.78rem;
-              color:var(--text-muted);font-weight:640}
+              color:var(--text-muted);font-weight:600}
 nav.toc .part:first-child{margin-top:0}
 nav.toc a{display:flex;gap:.55rem;text-decoration:none;color:var(--text-secondary);
-          padding:.24rem .5rem .24rem .55rem;border-left:2px solid transparent;margin-left:-.05rem}
-nav.toc a:hover{color:var(--text-primary);background:var(--plane-2)}
+          padding:.24rem .5rem .24rem 0}
+nav.toc a:hover{color:var(--text-primary);text-decoration:underline;text-underline-offset:.2em}
 nav.toc a .n{flex:none;font-variant-numeric:tabular-nums;color:var(--text-muted);min-width:1.1rem}
-nav.toc a[aria-current="true"]{color:var(--text-primary);border-left-color:var(--text-primary);font-weight:640}
+nav.toc a[aria-current="true"]{color:var(--text-primary);font-weight:600}
 nav.toc a[aria-current="true"] .n{color:var(--text-primary)}
 .toc-close{display:none}
 
 /* ------------------------------ masthead ------------------------------ */
-header.mast{padding:4.5rem 0 2rem;border-bottom:1px solid var(--gridline);margin-bottom:1rem}
-.verdict-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:1px;
-  background:var(--surface-1);border:1px solid var(--gridline);margin:2.25rem 0 0;max-width:56rem}
-/* outline, not a shared background plane: an auto-fit grid can leave an empty
-   cell at the end of the row, and a plane would print it as a grey block. */
-.vs-cell{background:var(--surface-1);outline:1px solid var(--gridline);padding:.85rem 1rem .95rem}
-.vs-k{font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;font-size:.78rem;color:var(--text-secondary);font-weight:640;margin:0 0 .3rem}
-.vs-v{font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;font-size:1.6rem;
-      font-weight:700;letter-spacing:-.025em;margin:0;line-height:1.05}
+header.mast{padding:clamp(1.8rem,4vw,3.2rem) 0 2rem;border-bottom:1px solid var(--gridline);margin-bottom:1rem}
+.verdict-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:1.4rem 1.6rem;border-top:1px solid var(--baseline);padding-top:1.1rem;margin:2.25rem 0 0;max-width:56rem}
+.vs-cell{padding:0}
+.vs-k{font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;font-size:.78rem;color:var(--text-secondary);font-weight:600;margin:0 0 .3rem}
+.vs-v{font-family:SourceSerif4,"Source Serif 4",Georgia,serif;font-size:2.1rem;font-weight:400;letter-spacing:-.024em;margin:0;line-height:1.05}
 .vs-n{font-size:.78rem;color:var(--text-secondary);margin:.3rem 0 0;line-height:1.35;
       font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;max-width:none}
 
 /* ------------------------------ parts ------------------------------ */
-.part-open{margin:5rem 0 2.75rem;padding-top:1.5rem;border-top:3px solid var(--text-primary)}
+.part-open{margin:5rem 0 2.75rem;padding-top:1.5rem;border-top:1px solid var(--baseline)}
 .part-open .pnum{font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;
-  font-size:.78rem;font-weight:700;margin:0 0 .35rem}
-.part-open h2{font-size:clamp(1.9rem,4.4vw,2.9rem);letter-spacing:-.028em;margin:0 0 .7rem}
+  font-size:.78rem;font-weight:500;color:var(--text-muted);margin:0 0 .35rem}
+.part-open h2{font-size:clamp(1.9rem,4.4vw,3.2rem);letter-spacing:-.026em;margin:0 0 .7rem}
 .bearing{font-style:italic;color:var(--text-secondary);max-width:40rem;margin:0}
 
 section.sec{scroll-margin-top:5rem}
@@ -202,23 +198,21 @@ section.sec{scroll-margin-top:5rem}
 .sec-head h3{margin:0;max-width:26ch}
 
 /* --------------------------- inset planes --------------------------- */
-.mm{background:var(--plane-2);border-left:3px solid var(--text-primary);
-    padding:1.15rem 1.35rem 1.2rem;margin:2rem 0 2.25rem;max-width:40rem}
+.mm{border-top:1px solid var(--baseline);padding:1rem 0 .2rem;margin:2rem 0 2.25rem;max-width:40rem}
 .mm .mm-k{font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;
   font-size:.78rem;font-weight:700;margin:0 0 .45rem;
   color:var(--text-primary)}
 .mm p{margin:0 0 .65rem;max-width:none;font-size:1rem}
 .mm p:last-child{margin:0}
 
-.pat{border:1px solid var(--hairline);border-left:3px solid var(--anchor-b);
-     background:var(--surface-1);padding:.95rem 1.2rem 1rem;margin:1.75rem 0 1.9rem;max-width:40rem;
+.pat{border-top:1px solid var(--baseline);padding:1rem 0 .2rem;margin:1.75rem 0 1.9rem;max-width:40rem;
      scroll-margin-top:5.5rem}
 .pat .pat-k{font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;
-  font-size:.78rem;font-weight:700;color:var(--anchor-b);margin:0 0 .3rem}
+  font-size:.78rem;font-weight:600;color:var(--text-primary);margin:0 0 .3rem}
 .pat p{margin:0;max-width:none;font-size:1rem}
 .pat p b:first-child{font-weight:700}
 
-.glance{background:var(--plane-2);border:1px solid var(--gridline);padding:1.35rem 1.5rem 1.4rem;
+.glance{border-block:1px solid var(--baseline);padding:1.2rem 0;
         margin:0 0 2.5rem;max-width:44rem}
 .glance .mm-k{font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;
   font-size:.78rem;font-weight:700;margin:0 0 .55rem}
@@ -235,11 +229,11 @@ figure.fig{margin:2.75rem 0 3rem;padding:0;scroll-margin-top:5rem}
 .folio{grid-column:1;font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;
   font-size:.78rem;font-weight:700;
   color:var(--text-secondary);margin:.42rem 0 0;line-height:1.2}
-.fig-title{grid-column:2;font-size:clamp(1.2rem,2.5vw,1.55rem);font-weight:640;letter-spacing:-.018em;
+.fig-title{grid-column:2;font-size:clamp(1.2rem,2.5vw,1.55rem);font-weight:400;font-family:SourceSerif4,"Source Serif 4",Georgia,serif;letter-spacing:-.018em;
   margin:0 0 .4rem;max-width:34ch;line-height:1.2}
 .fig-look{grid-column:2;font-size:.98rem;color:var(--text-secondary);margin:0;max-width:40rem;
   font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;line-height:1.5}
-.fig-look b{color:var(--text-primary);font-weight:640}
+.fig-look b{color:var(--text-primary);font-weight:600}
 
 .fig-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15.5rem);gap:1.5rem 2rem;align-items:start}
 .fig-plot{min-width:0}
@@ -250,7 +244,7 @@ figcaption{font-size:.9rem;color:var(--text-secondary);margin-top:1.1rem;max-wid
   font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;line-height:1.5}
 .takeaway{font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;
   font-size:.94rem;font-weight:600;color:var(--text-primary);margin:.9rem 0 0;max-width:40rem;
-  border-left:2px solid var(--text-primary);padding-left:.75rem;line-height:1.45}
+  line-height:1.45}
 
 /* apparatus rail — the doubt sits beside the drawing, never inside it */
 .a-rail{font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;
@@ -262,7 +256,7 @@ figcaption{font-size:.9rem;color:var(--text-secondary);margin-top:1.1rem;max-wid
 .a-row:first-of-type{border-top:1px solid var(--baseline)}
 .a-row .a-g{grid-column:1;padding-top:.16rem}
 .a-row .a-t{grid-column:2;min-width:0}
-.a-row b{color:var(--text-primary);font-weight:640;display:block}
+.a-row b{color:var(--text-primary);font-weight:600;display:block}
 .a-row .v{font-variant-numeric:tabular-nums;color:var(--text-primary);font-weight:600}
 .a-note{margin:.75rem 0 0;font-size:.8rem;color:var(--text-secondary)}
 .a-note p{max-width:none;margin:0 0 .5rem}
@@ -283,19 +277,18 @@ figcaption{font-size:.9rem;color:var(--text-secondary);margin-top:1.1rem;max-wid
 .gl-stroke{stroke:var(--text-primary);stroke-width:2;fill:none}
 .gl-knock{fill:var(--surface-1)}
 .tag{display:inline-flex;gap:.3rem;align-items:center;font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;
-  font-size:.7rem;font-weight:700;letter-spacing:.03em;border:1px solid var(--baseline);
-  padding:.02rem .3rem;color:var(--text-primary);white-space:nowrap;vertical-align:.05em}
+  font-size:.7rem;font-weight:700;letter-spacing:.03em;border:1px solid var(--baseline);padding:.02rem .3rem;color:var(--text-primary);white-space:nowrap;vertical-align:.05em}
 .tag.void{border-style:dashed;color:var(--text-secondary)}
 dl.prov{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.55rem 1rem;margin:0 0 1.5rem;max-width:44rem;
   font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;font-size:.9rem}
-dl.prov dt{display:flex;gap:.45rem;align-items:center;font-weight:660;white-space:nowrap}
+dl.prov dt{display:flex;gap:.45rem;align-items:center;font-weight:600;white-space:nowrap}
 dl.prov dd{margin:0;color:var(--text-secondary);line-height:1.45}
-dl.prov dd em{color:var(--text-primary);font-style:normal;font-weight:640}
+dl.prov dd em{color:var(--text-primary);font-style:normal;font-weight:600}
 
 /* --------------------------- tables --------------------------- */
 details.tv{margin-top:1.25rem;border-top:1px solid var(--gridline);padding-top:.6rem;max-width:62rem}
 details.tv summary{font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;
-  font-size:.84rem;font-weight:640;cursor:pointer;padding:.2rem 0;color:var(--text-secondary);list-style:none}
+  font-size:.84rem;font-weight:600;cursor:pointer;padding:.2rem 0;color:var(--text-secondary);list-style:none}
 details.tv summary::-webkit-details-marker{display:none}
 details.tv summary::before{content:"+ ";font-variant-numeric:tabular-nums}
 details.tv[open] summary::before{content:"\2212 "}
@@ -306,10 +299,9 @@ table{border-collapse:collapse;font-family:"InterVar","InterFallback",ui-sans-se
 caption{text-align:left;font-size:.84rem;color:var(--text-secondary);padding-bottom:.5rem;
   font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif}
 th,td{text-align:left;vertical-align:top;padding:.38rem .8rem .38rem 0;border-bottom:1px solid var(--gridline)}
-th{font-weight:660;white-space:nowrap;color:var(--text-primary)}
+th{font-weight:600;white-space:nowrap;color:var(--text-primary)}
 td.n,th.n{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;padding-right:.9rem}
 table.lined{margin:1.5rem 0 .5rem;max-width:52rem}
-table.lined tbody tr:hover{background:var(--plane-2)}
 .t-take{font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;font-size:.86rem;
   font-style:normal;color:var(--text-secondary);margin:.55rem 0 2rem;max-width:44rem}
 .t-take b{color:var(--text-primary)}
@@ -318,20 +310,19 @@ table.lined tbody tr:hover{background:var(--plane-2)}
 .ledger{margin:1rem 0 0}
 .led-filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.1rem;
   font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif}
-.led-filters button{font:inherit;font-size:.8rem;font-weight:600;padding:.3rem .7rem;cursor:pointer;
+.led-filters button{font:inherit;font-size:.875rem;font-weight:500;min-height:2.75rem;padding:0 .9rem;cursor:pointer;
   background:var(--surface-1);color:var(--text-secondary);border:1px solid var(--baseline)}
 .led-filters button[aria-pressed="true"]{background:var(--text-primary);color:var(--surface-1);border-color:var(--text-primary)}
-.led-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(16.5rem,1fr));gap:1px;
-  background:var(--surface-1);border:1px solid var(--gridline)}
-.rul{background:var(--surface-1);outline:1px solid var(--gridline);padding:.75rem .9rem .85rem;text-align:left;font:inherit;
-  font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;border:0;cursor:pointer;
+.led-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(16.5rem,1fr));gap:0 1.6rem}
+.rul{background:none;padding:.9rem 0 1rem;text-align:left;font:inherit;
+  font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;border:0;border-top:1px solid var(--gridline);cursor:pointer;
   display:block;width:100%;color:inherit}
-.rul:hover{background:var(--plane-2)}
+.rul:hover .rul-claim{text-decoration:underline;text-underline-offset:.2em}
 .rul[hidden]{display:none}
 .rul-top{display:flex;gap:.5rem;align-items:baseline;margin-bottom:.2rem}
 .rul-id{font-size:.72rem;font-weight:700;letter-spacing:.06em;color:var(--text-secondary);flex:none}
-.rul-claim{font-size:.9rem;font-weight:640;color:var(--text-primary);line-height:1.3}
-.rul-verdict{display:flex;gap:.4rem;align-items:center;font-size:.76rem;font-weight:660;margin:.4rem 0 0}
+.rul-claim{font-size:.9rem;font-weight:600;color:var(--text-primary);line-height:1.3}
+.rul-verdict{display:flex;gap:.4rem;align-items:center;font-size:.76rem;font-weight:600;margin:.4rem 0 0}
 .rul-axis{font-size:.76rem;color:var(--text-secondary);margin:.3rem 0 0;line-height:1.4}
 .rul-line{font-size:.83rem;color:var(--text-secondary);line-height:1.5;margin:.55rem 0 0;
   padding-top:.5rem;border-top:1px solid var(--gridline)}
@@ -353,7 +344,7 @@ ol.pidx{counter-reset:p;list-style:none;padding:0;max-width:46rem}
 ol.pidx li{counter-increment:p;display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:0 .8rem;
   padding:.7rem 0;border-top:1px solid var(--gridline);margin:0;align-items:baseline}
 ol.pidx li::before{content:"\2116" counter(p);font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;
-  font-variant-numeric:tabular-nums;font-size:.85rem;color:var(--text-secondary);font-weight:640}
+  font-variant-numeric:tabular-nums;font-size:.85rem;color:var(--text-secondary);font-weight:600}
 ol.pidx a{text-decoration:none;border-bottom:1px solid var(--gridline)}
 ol.pidx a:hover{border-bottom-color:var(--text-primary)}
 
@@ -383,9 +374,9 @@ ol.pidx a:hover{border-bottom-color:var(--text-primary)}
     font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif}
 .lb-s{fill:var(--text-secondary);font-size:10.5px;
     font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif}
-.lb-p{fill:var(--text-primary);font-size:11.5px;font-weight:640;
+.lb-p{fill:var(--text-primary);font-size:11.5px;font-weight:600;
     font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif}
-.val{fill:var(--text-primary);font-size:12px;font-weight:680;font-variant-numeric:tabular-nums;
+.val{fill:var(--text-primary);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;
     font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif}
 .val-a{fill:var(--anchor-a)}
 .val-b{fill:var(--anchor-b)}
@@ -521,6 +512,9 @@ ol.pidx a:hover{border-bottom-color:var(--text-primary)}
   addEventListener('afterprint',function(){ set(t); setTimeout(function(){ paper=false; },0); });
 })();
 </script>
+<link rel="stylesheet" href="pieces.css?v=2d25f5c4">
+<link rel="stylesheet" href="voice.css?v=f6cb4a8f">
+<style id="__title">h1{view-transition-name:piece-title;width:fit-content}</style>
 <!--/__meta-->
 </head>
 <body class="viz-root">
@@ -536,19 +530,25 @@ ol.pidx a:hover{border-bottom-color:var(--text-primary)}
 @font-face{font-family:"SourceSerif4";font-style:italic;font-weight:400;font-display:swap;src:url("fonts/sourceserif4-chrome-italic.woff2") format("woff2")}
 h1{font-family:"SourceSerif4","Iowan Old Style",Georgia,serif !important;font-weight:400 !important;letter-spacing:-.024em !important;line-height:1.04 !important;font-optical-sizing:auto}
 h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spacing:-.016em}
+/* The main header, line for line: the same column, the same height, the name
+   in the same serif at the same size, so the bar holds still when a reader
+   comes in from the site. --u is the site's rem, for a page that sets its own,
+   and it grows on a wide screen by the rule the site's own does. */
+@media (min-width:100rem){#__rb#__rb{--u:clamp(16px,min(8px + .5vw,1.76svh),20px)}}
 #__rb{
-  box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:0 1.6rem;
-  margin:0;padding:0 clamp(1rem,4vw,2rem);border:0;border-bottom:1px solid #ddd9cf;border-radius:0;background:#faf9f6;
-  font:500 15px/1.4 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  letter-spacing:-.006em;color:#55524a;
+  --u:max(16px,1rem);--g:clamp(20px,4vw,48px);
+  box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:0 calc(var(--u)*2);
+  width:auto;max-width:none;margin:0;padding:0 calc(var(--g) + max(0px,50% - var(--u)*41));border:0;border-bottom:1px solid #ddd9cf;border-radius:0;background:#faf9f6;
+  font:520 calc(var(--u)*.95)/1.6 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  letter-spacing:-.005em;color:#55524a;text-align:left;
 }
 #__rb a{color:#55524a;border:0;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;min-height:44px}
-#__rb a:hover{color:#14509b;text-decoration:underline;text-underline-offset:.25em}
-#__rb .__rb-home{min-height:60px;margin-right:auto;font-weight:680;font-size:1.2em;letter-spacing:-.035em;white-space:nowrap;color:#16150f}
-#__rb .__rb-go{display:flex;align-items:center;gap:0 1.75rem;font-weight:520}
-#__rb .__rb-right{display:flex;align-items:center;gap:0 .75rem}
-#__rb .__rb-right .__rb-cv{padding:0 1.05rem;min-height:42px;background:#16150f;color:#faf9f6;font-size:14.5px;font-weight:600}
-#__rb .__rb-right .__rb-cv:hover{background:#14509b;color:#faf9f6;text-decoration:none}
+#__rb a:hover{color:#14509b}
+#__rb .__rb-home{min-height:calc(var(--u)*4.25);margin-right:auto;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;font-optical-sizing:auto;font-weight:400;font-size:calc(var(--u)*1.5);line-height:1.6;letter-spacing:-.022em;white-space:nowrap;color:#16150f}
+#__rb .__rb-go{display:flex;align-items:center;gap:0 calc(var(--u)*1.9);margin-right:44px}
+#__rb .__rb-right{display:flex;align-items:center;gap:0 calc(var(--u)*.75)}
+#__rb .__rb-right .__rb-cv{padding:0 calc(var(--u)*1.15);min-height:44px;box-sizing:border-box;background:#16150f;color:#faf9f6;font-size:calc(var(--u)*.92);font-weight:600;letter-spacing:normal}
+#__rb .__rb-right .__rb-cv:hover{background:#14509b;color:#faf9f6}
 /* the other theme, as the main pages offer it; without scripts it is absent */
 #__rb #__rb-theme{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:#55524a;cursor:pointer}
 #__rb #__rb-theme[hidden]{display:none}
@@ -561,12 +561,16 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
 /* a piece's own theme button gives way to the bar's, which presses it */
 :root #themeBtn,:root #themebtn{display:none !important}
 /* the piece's own facts, from the measurement that counts every page, and
-   how it was made, in the owner's words from pieces.json */
-#__rb .__rb-row,#__rb .__rb-from{font-size:14px;line-height:1.5;padding:.55rem 0;border:0}
-#__rb .__rb-row{order:3;flex:1 1 auto;color:#55524a;font-variant-numeric:tabular-nums}
+   how it was made, in the owner's words from pieces.json. They stand under
+   the bar's one line, on the page's own ground. */
+#__rb:has(.__rb-row){border-bottom-width:0}
+#__rb:has(.__rb-row)::after{content:"";order:2;flex:0 0 100%;height:1px;background:#ddd9cf;box-shadow:-50vw 0 #ddd9cf,50vw 0 #ddd9cf}
+#__rb.__rb-under:has(.__rb-row)::after{display:none}
+#__rb#__rb .__rb-row,#__rb#__rb .__rb-from{font-size:calc(var(--u)*.875);line-height:1.5;letter-spacing:0;margin:0;padding:calc(var(--u)*.85) 0 0;border:0;background:none;box-shadow:none}
+#__rb .__rb-row{order:3;flex:1 1 auto;color:#55524a}
 #__rb .__rb-from{order:4;flex:0 1 auto;font-weight:400;color:#55524a}
 #__rb .__rb-from[open]{flex-basis:100%}
-#__rb .__rb-from summary{cursor:pointer;font-weight:500;list-style:none}
+#__rb .__rb-from summary{cursor:pointer;min-height:0;padding:0;border:0;font:inherit;font-weight:500;list-style:none;background:none;color:inherit}
 #__rb .__rb-from summary::-webkit-details-marker{display:none}
 #__rb .__rb-from summary::before{content:"+";display:inline-block;width:1em}
 #__rb .__rb-from[open] summary::before{content:"\2212"}
@@ -574,22 +578,27 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
 #__rb .__rb-from summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 #__rb .__rb-from p{margin:.35rem 0 .3rem;max-width:72ch;font:inherit;color:inherit}
 #__rb .__rb-from b{font-weight:600}
-#__rb:has(.__rb-row)::after{content:"";order:2;flex:0 0 calc(100% + 2*clamp(1rem,4vw,2rem));margin:0 calc(-1*clamp(1rem,4vw,2rem));border-top:1px solid #ddd9cf}
-#__rb.__rb-under:has(.__rb-row)::after{display:none}
+@media (max-width:60rem){#__rb{column-gap:calc(var(--u)*1.2)}#__rb .__rb-go{gap:0 calc(var(--u)*1.35)}}
 @media (max-width:44rem){
   /* two rows, as on the main pages: the name and the controls, then the places */
-  #__rb{column-gap:.3rem}
-  #__rb .__rb-home{min-height:54px;font-size:1.08em}
-  #__rb .__rb-right{gap:0 .3rem}
-  #__rb .__rb-right .__rb-cv{padding:0 .85rem;min-height:38px;font-size:14px}
-  #__rb .__rb-go{order:1;flex:1 0 100%;gap:0 1.6rem;border-top:1px solid #ddd9cf}
-  #__rb .__rb-row{flex-basis:100%;padding-bottom:.1rem}
+  #__rb{column-gap:0}
+  #__rb .__rb-home{min-height:calc(var(--u)*3.45);font-size:calc(var(--u)*1.32)}
+  #__rb .__rb-right{gap:0 calc(var(--u)*.3)}
+  #__rb .__rb-right .__rb-cv{padding:0 calc(var(--u)*.85);min-height:38px;font-size:calc(var(--u)*.88)}
+  #__rb .__rb-go{order:1;flex:1 0 100%;gap:0 calc(var(--u)*1.75);margin:0;border-top:1px solid #ddd9cf}
+  /* the facts take two short lines, the second shared with how it was made */
+  #__rb#__rb .__rb-row{display:contents}
+  #__rb .__rb-row>*{order:3;padding-top:calc(var(--u)*.7);margin-right:calc(var(--u)*.75)}
+  #__rb .__rb-row>.dossier-counts{flex:1 1 60%;margin-right:0}
+  #__rb .__rb-row>.dossier-cites{padding-top:0}
+  #__rb#__rb .__rb-from{padding-top:0}
+  #__rb .__rb-from[open]{order:5}
   #__rb .__rb-from summary{display:flex;align-items:center;min-height:44px}
-  #__rb .__rb-row+.__rb-from,#__rb .__rb-from{padding-top:0}
   #__rb-pill a,#__rb-pill.__rb-pair a,#__rb-hire .hire-links a{
     min-height:44px;min-width:44px;align-items:center;padding-block:.35rem
   }
 }
+@media (max-width:22.5rem){#__rb .__rb-home{font-size:calc(var(--u)*1.2)}#__rb .__rb-right .__rb-cv{padding:0 calc(var(--u)*.65)}#__rb #__rb-theme{width:38px}}
 /* The script in the head puts the reader's choice on <html>, or dark where
    there is none, before anything is painted. The media query is for a browser
    that runs no scripts, which gets the theme its system asks for. Keyed to the
@@ -605,7 +614,7 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
   :root:not([data-theme="light"]) #__rb .__rb-row{color:#b9bbc1}
   :root:not([data-theme="light"]) #__rb .__rb-from{color:#b9bbc1}
   :root:not([data-theme="light"]) #__rb .__rb-from summary:hover{color:#8fb6ee}
-  :root:not([data-theme="light"]) #__rb::after{border-top-color:#26282d}
+  :root:not([data-theme="light"]) #__rb::after{background:#26282d;box-shadow:-50vw 0 #26282d,50vw 0 #26282d}
   :root:not([data-theme="light"]) #__rb .__rb-go{border-color:#26282d}
   :root:not([data-theme="light"]) #__rb #__rb-theme{color:#b9bbc1}
   :root:not([data-theme="light"]) #__rb #__rb-theme:hover{color:#8fb6ee}
@@ -619,7 +628,7 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
 :root[data-theme="dark"] #__rb .__rb-row{color:#b9bbc1}
 :root[data-theme="dark"] #__rb .__rb-from{color:#b9bbc1}
 :root[data-theme="dark"] #__rb .__rb-from summary:hover{color:#8fb6ee}
-:root[data-theme="dark"] #__rb::after{border-top-color:#26282d}
+:root[data-theme="dark"] #__rb::after{background:#26282d;box-shadow:-50vw 0 #26282d,50vw 0 #26282d}
 :root[data-theme="dark"] #__rb .__rb-go{border-color:#26282d}
 :root[data-theme="dark"] #__rb #__rb-theme{color:#b9bbc1}
 :root[data-theme="dark"] #__rb #__rb-theme:hover{color:#8fb6ee}
@@ -2216,61 +2225,59 @@ document.addEventListener('DOMContentLoaded', function () {
      pill now carries its style. -->
 <style id="__rbp-style">
 #__rb-pill{
-  position:fixed;left:14px;bottom:14px;z-index:2147483000;
-  display:inline-flex;align-items:center;gap:.45rem;padding:.58rem .9rem;
-  background:rgba(22,21,15,.93);color:#faf9f6;text-decoration:none;border-radius:99px;
-  font:600 12.5px/1 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  border:1px solid rgba(255,255,255,.16);box-shadow:0 6px 22px rgba(0,0,0,.28);
+  position:fixed;left:14px;bottom:14px;z-index:2147483000;box-sizing:border-box;
+  display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .9rem;
+  background:#faf9f6;color:#55524a;text-decoration:none;border:1px solid #bfb9aa;border-radius:0;
+  font:560 14.7px/1 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:0;
   opacity:0;transform:translateY(6px);pointer-events:none;
   transition:opacity .2s ease,transform .2s ease;
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
 }
 #__rb-pill.__on,#__rb-pill:focus-visible{opacity:1;transform:none;pointer-events:auto}
-#__rb-pill:hover{background:#16150f;color:#fff}
+#__rb-pill:hover{background:#16150f;border-color:#16150f;color:#faf9f6}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
-  :root:not([data-theme="light"]) #__rb-pill:hover{background:#fff;color:#000}
+  :root:not([data-theme="light"]) #__rb-pill{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
+  :root:not([data-theme="light"]) #__rb-pill:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 }
-:root[data-theme="dark"] #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
-:root[data-theme="dark"] #__rb-pill:hover{background:#fff;color:#000}
+:root[data-theme="dark"] #__rb-pill{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
+:root[data-theme="dark"] #__rb-pill:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 @media (prefers-reduced-motion:reduce){#__rb-pill{transition:none}}
 @media print{#__rb-pill{display:none !important}}
 /* On a phone nothing floats over the words. The way back stands in the flow:
    at the foot of a page that has the bar, and at the head of one that has not. */
 @media (max-width:44rem){
   #__rb-pill:not(.__rb-pair){position:static;margin:1.25rem 1rem;opacity:1;transform:none;pointer-events:auto;transition:none;
-    padding:.35rem 0;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:#14509b;font-size:15px;font-weight:560}
+    padding:.35rem 0;background:none;border:0;color:#14509b;font-size:15px;font-weight:560}
   :root[data-theme="dark"] #__rb-pill:not(.__rb-pair){background:none;color:#8fb6ee}
 }
 #__rb-pill.__rb-pair{
-  max-width:calc(100% - 28px);padding:0;border:0;background:none;
-  box-shadow:none;border-radius:0;backdrop-filter:none;gap:6px;
+  max-width:calc(100% - 28px);padding:0;border:0;background:none;gap:6px;
 }
 /* The single pill's dark-face and hover fills outrank the rule above, and
    showed as a light block in the gap between the two links. The pair is a
    container, not a surface: only its links are painted. */
 :root #__rb-pill.__rb-pair,:root #__rb-pill.__rb-pair:hover{
-  background:none;border-color:transparent;box-shadow:none;
-  -webkit-backdrop-filter:none;backdrop-filter:none
+  background:none;border-color:transparent
 }
 #__rb-pill.__rb-pair a{
-  display:block;min-width:0;box-sizing:border-box;padding:10px 8px;
+  display:inline-flex;align-items:center;min-width:0;min-height:44px;box-sizing:border-box;padding:0 .9rem;
   font:inherit;line-height:1.25;text-align:center;overflow-wrap:anywhere;
-  background:#16150f;color:#faf9f6;border:1px solid #8a847c;border-radius:0;text-decoration:none
+  background:#faf9f6;color:#55524a;border:1px solid #bfb9aa;border-radius:0;text-decoration:none
 }
+#__rb-pill.__rb-pair a:hover{background:#16150f;border-color:#16150f;color:#faf9f6}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
+  :root:not([data-theme="light"]) #__rb-pill.__rb-pair a{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
+  :root:not([data-theme="light"]) #__rb-pill.__rb-pair a:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 }
-:root[data-theme="dark"] #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
-#__rb-pill.__rb-pair a:hover{ text-decoration:underline }
+:root[data-theme="dark"] #__rb-pill.__rb-pair a{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
+:root[data-theme="dark"] #__rb-pill.__rb-pair a:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 #__rb-pill.__rb-pair a:focus-visible,#__rb a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
 @media (min-width:44.001rem){body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}}
 @media (max-width:44rem){
   :root #__rb-pill.__rb-pair,:root[data-theme] #__rb-pill.__rb-pair{position:static;display:flex;justify-content:space-between;gap:1rem;width:100%;max-width:none !important;margin:0 !important;box-sizing:border-box;
     padding:0 1rem;opacity:1;transform:none;pointer-events:auto;transition:none;background:#faf9f6;border:0;border-bottom:1px solid #ddd9cf}
   :root[data-theme="dark"] #__rb-pill.__rb-pair{background:#0d0e11;border-color:#26282d}
-  :root[data-theme] #__rb-pill.__rb-pair a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0;background:none;border:0;color:#55524a;font-size:14px;font-weight:520}
-  :root[data-theme="dark"] #__rb-pill.__rb-pair a{color:#b9bbc1}
+  :root[data-theme] #__rb-pill.__rb-pair a,:root[data-theme] #__rb-pill.__rb-pair a:hover{min-height:2.75rem;padding:0;background:none;border:0;color:#55524a;font-size:14px;font-weight:520}
+  :root[data-theme="dark"] #__rb-pill.__rb-pair a,:root[data-theme="dark"] #__rb-pill.__rb-pair a:hover{color:#b9bbc1}
 }
 /* A tool keeps its original provenance line in the end card. */
 #__rb-from{margin:0;font:400 13px/1.45 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#66635a;max-width:70ch}
