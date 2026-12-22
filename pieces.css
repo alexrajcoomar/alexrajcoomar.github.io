@@ -167,6 +167,17 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 /* a cell is as wide as its longest word: "narrowed" was cut into two lines */
 @media screen{:is(.cm-wrap,.wrap) :is(th,td){overflow-wrap:break-word;word-break:normal}}
 
+/* ---- the piece's own controls answer the pointer and the press. The line
+   under a link in the text thickens; whatever is pressed goes quieter while it
+   is held. Nothing moves, so there is nothing to switch off. ---- */
+@media screen{
+  :is(p,li,td,dd,figcaption,blockquote,.docend) a[href]:not(#__rb *,#__rb-hire *,#__rb-pill *,.bar *,footer.site *):hover{text-decoration-thickness:2px}
+  :is(summary,.toolsrow .btn,.rcq,.cp-toggle,.t1-sources a,.t1-editor-return,:is(.cl-in,.pl-mark,.rate,.t1-case-options,.paths,.maptools,.links,.cl-pick) button,button.cl-pick):not(#__rb *,:disabled,.on,[aria-pressed="true"],[aria-selected="true"]):hover{color:var(--pc-accent)}
+  .toolbar button:not(#__rb *):hover{opacity:.86}
+  :is(.cm-wrap,.cp-try,.cp-more,.t1-sources) :is(summary,a):not(#__rb *):hover,:is(.cp-try,.cp-more)>summary:hover,.t1-editor-return:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+  :is(a[href],button,summary,[role="button"],[role="tab"]):not(#__rb *,#__rb-hire *,#__rb-pill *,#__long-idx *,.bar *,footer.site *,:disabled,[aria-disabled="true"]):active{opacity:.62}
+}
+
 /* ---- figures in a column line up, and only there ---- */
 table :is(td,th){font-variant-numeric:lining-nums tabular-nums}
 

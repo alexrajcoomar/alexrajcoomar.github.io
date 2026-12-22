@@ -127,6 +127,13 @@
   .corner .m{background:none;padding:0}
   .traps{display:block}
 
+  /* the gap map and the revenue atlas: a week, a step or a topic opens with a line */
+  .gapc,.wrap .step:has(>details,>summary,.num),.mx,.tbl,ol.spine>li,.topic,.dl{background:none !important;border:0 !important;border-top:1px solid var(--pc-rule-strong) !important;border-radius:0 !important;box-shadow:none !important}
+  :is(.gapc,.dl){padding-inline:0 !important}
+  :has(>.gapc){column-gap:1.8rem}
+  .topic{padding-inline:0 !important;margin-inline:0 !important}
+  body:has(#revpanel) :is(.sp-go,.dlbtn,.qbtn,.q,.src,.je,.co,.panel,.fig,.defn,.facts-line,.formula,.rule2 div,.ind5,.recap,.decision,.figsrc,#revpanel,.stepdots i),section.verdict,.gapc *{border-radius:0 !important}
+
   /* the two dossiers start at the left like every other piece */
   .masthead.reveal{text-align:left;border-bottom:1px solid var(--pc-rule);padding-top:clamp(1.8rem,4vw,3.2rem);animation:none}
   .masthead.reveal h1{font-size:clamp(2.6rem,5.8vw,4.9rem);line-height:1.02;margin-inline:0}
@@ -214,6 +221,7 @@
     :is(.panel,.card,.bl,details.audit,.homestats>.stat){background:none;border:0;border-top:1px solid var(--pc-rule-strong);padding-inline:0}
     :is(.bl,.homestats>.stat){border-top-color:var(--pc-rule)}
     #q{max-width:15rem}
+    input:focus-visible{outline:2px solid var(--pc-accent);outline-offset:2px}
     .homestats{gap:0 1.6rem;margin-top:1.6rem}
     .homestats .v{font-family:SourceSerif4,"Source Serif 4",Georgia,serif;font-weight:400;font-size:1.6rem;line-height:1.2}
     details.audit>summary{padding-inline:0}
