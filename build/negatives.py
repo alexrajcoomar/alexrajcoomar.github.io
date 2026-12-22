@@ -909,6 +909,9 @@ CASES += [
     C("53a", "finding-figure-not-in-record", "a role's finding prints a figure its record does not give",
       lambda t: _edit(t, BS, '<p class="lens-find-fig"><b>{esc(f["fig"])}</b>', '<p class="lens-find-fig"><b>9{esc(f["fig"])}</b>'),
       expect="finding prints"),
+    C("22", "another-origin-without-a-scheme", "a listed piece names a picture on another host, with no scheme and only in srcset",
+      lambda t: _before_body_end(t, PIECE_SMALL, '<img src="apple-touch-icon.png" srcset="//not-this-origin.invalid/x.png 2x" alt="">'),
+      expect="from another origin"),
 ]
 
 

@@ -8876,29 +8876,34 @@ def check_site():
     # cookie API. Check 2 holds hostnames; this holds what is fetched.
     te = T["external"] = {"pages": 0, "refs": 0, "allowed": 0, "cookie": 0}
     allowed_pages = {p["url"] for p in exceptions()["fonts"]}
+    def styled22(css):
+        return (re.findall(r"url\((?:'|\")?((?:https?:)?//[^)'\"]+)", css)
+                + re.findall(r"@import\s+['\"]((?:https?:)?//[^'\"]+)", css))
+
+    def hold22(f, asks):
+        for u in asks:
+            te["refs"] += 1
+            host = re.sub(r"^(?:https?:)?//", "", u).split("/")[0]
+            if host == HOST or f in allowed_pages and host in ("fonts.googleapis.com", "fonts.gstatic.com"):
+                te["allowed"] += 1
+            else:
+                problems.append(_p("22", f"{f}: loads {u} from another origin"))
+
     for f in html_files:
         text = open(os.path.join(OUT, f), encoding="utf-8", errors="ignore").read()
         te["pages"] += 1
         look("22", f)
         te["cookie"] += len(re.findall(r"document\.cookie", text))
-        for m in re.finditer(r'<(?:script|link|img|iframe|source|video|audio|embed|object)\b[^>]*\b(?:src|href)="(https?://[^"]+)"', text):
-            te["refs"] += 1
-            host = re.sub(r"^https?://", "", m.group(1)).split("/")[0]
-            if f in allowed_pages and host in ("fonts.googleapis.com", "fonts.gstatic.com"):
-                te["allowed"] += 1
-            elif host == HOST:
-                te["allowed"] += 1
-            else:
-                problems.append(_p("22", f"{f}: loads {m.group(1)} from another origin"))
-        for m in re.finditer(r"url\((?:'|\")?(https?://[^)'\"]+)", text):
-            te["refs"] += 1
-            host = re.sub(r"^https?://", "", m.group(1)).split("/")[0]
-            if f in allowed_pages and host in ("fonts.googleapis.com", "fonts.gstatic.com"):
-                te["allowed"] += 1
-            elif host == HOST:
-                te["allowed"] += 1
-            else:
-                problems.append(_p("22", f"{f}: loads {m.group(1)} from another origin"))
+        asks = re.findall(r'<(?:script|link|img|iframe|source|video|audio|embed|object)\b[^>]*\b(?:src|href)="((?:https?:)?//[^"]+)"', text)
+        # a srcset names several files, each before its width or density
+        for value in re.findall(r'<(?:img|source|link)\b[^>]*\b(?:srcset|imagesrcset)="([^"]+)"', text):
+            asks += [u for word in value.split() if not word.startswith("data:")
+                     for u in word.split(",") if re.match(r"(?:https?:)?//", u)]
+        asks += styled22(text)
+        hold22(f, asks)
+    for f in sorted(x for x in files if x.endswith(".css")):
+        look("22", f)
+        hold22(f, styled22(open(os.path.join(OUT, f), encoding="utf-8", errors="ignore").read()))
     for jsname in ("site.js", "atlas.js"):
         jp = os.path.join(OUT, jsname)
         if os.path.exists(jp):
@@ -12249,7 +12254,14 @@ console.log(JSON.stringify(out));
         t69["pages"] += 1
         raw69 = open(os.path.join(OUT, f69), encoding="utf-8", errors="ignore").read()
         opts69(f69, "".join(re.findall(r'<style id="__title">(.*?)</style>', raw69, re.S)))
-        rules69 = re.findall(r"([^{}<>]*)\{[^{}]*view-transition-name:\s*piece-title", raw69)
+        # each rule that names the title, and its selector: the text back to the
+        # last brace or angle bracket. Found from the brace; one expression that
+        # tried every position as the selector's start took half of the build
+        rules69, end69 = [], 0
+        for m69 in re.finditer(r"\{[^{}]*view-transition-name:\s*piece-title", raw69):
+            head69 = raw69[end69:m69.start()]
+            rules69.append(head69[max(head69.rfind(c) for c in "{}<>") + 1:])
+            end69 = m69.end()
         if len(rules69) != 1:
             fail69(f69, "%d rules name a title to carry across, not one" % len(rules69))
             continue

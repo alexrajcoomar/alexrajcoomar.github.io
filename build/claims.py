@@ -512,10 +512,10 @@ def build(ctx):
     checked("No page names another GitHub Pages address, except a work it cites by name.", ["2"], f"{t.get('pages', 0)} pages, 0 other github.io hosts", ["colophon.html"],
             note="A piece that names the site's former address is corrected by the build before this check runs, so the check can fail only on a generated page. Another person's site is never rewritten: the build names each one it cites, with the work it hosts.")
     t = T.get("external", {})
-    checked("No src or href on a tag that loads, and no url() written in a page, names an http or https address on another origin, except the typefaces the exceptions name.", ["22"],
+    checked("No tag or style sheet of this site names a file on another origin to load, except the typefaces the exceptions name.", ["22"],
             f"{n(t.get('refs', 0))} references on {t.get('pages', 0)} pages, {t.get('allowed', 0)} to the named typefaces, 0 others; {t.get('cookie', 0)} uses of the cookie API",
             ["colophon.html", "index.html"],
-            note="Addresses written without a scheme, srcset and the separate style sheets are not read. What the pages actually request is measured by the audit, in the row on runtime requests.")
+            note="It reads src, href and srcset on the tags that load, and url() and @import in pages and style sheets, with or without a scheme. What a script asks for is measured by the audit, in the row on runtime requests.")
     t = T.get("invariance", {})
     checked("Nothing a piece claims has moved since its record was written: not a numeral, a reference, a label, an anchor or a result sentence.",
             ["15"], f"{t.get('held', 0)} of {t.get('checked', 0)} records hold ({t.get('listed', 0)} listed pieces and {t.get('transcripts', 0)} transcripts); {t.get('declared', 0)} carry declared changes",
