@@ -10739,7 +10739,7 @@ def check_site():
     # digests are worked out here from the site's URL and the files' bytes,
     # not taken from the tool that wrote the record.
     _ran("45")
-    t45 = T["cards"] = {"cards": 0, "recorded": 0, "host": 0, "font": 0, "unrecorded": 0}
+    t45 = T["cards"] = {"cards": 0, "recorded": 0, "host": 0, "font": 0, "unrecorded": 0, "art": 0, "art_wrong": 0}
     try:
         rec45 = json.load(open(os.path.join(OUT, "content", "cards.json"), encoding="utf-8"))
     except (OSError, ValueError):
@@ -10769,6 +10769,14 @@ def check_site():
             t45["host"] += 1
             problems.append(_p("45", "%s: drawn for %s, and the site is at %s; node build/cards.js redraws it"
                                      % (png45, r45.get("host") or "no recorded host", host45)))
+        # a card that shows its piece's drawing shows the one the page carries
+        if r45.get("art"):
+            page45 = open(os.path.join(OUT, slug45 + ".html"), encoding="utf-8").read() if os.path.exists(os.path.join(OUT, slug45 + ".html")) else ""
+            t45["art"] += 1
+            if r45["art"] not in [hashlib.sha256(m45.encode("utf-8")).hexdigest()
+                                  for m45 in re.findall(r'<svg class="[a-z]+-svg".*?</svg>', page45, re.S)]:
+                t45["art_wrong"] += 1
+                problems.append(_p("45", "%s: shows a drawing its page no longer carries; node build/cards.js redraws it" % png45))
         wrong45 = [k for k in (("font", "serif", "italic", "mono") if slug45 == "__site" else ("font", "serif"))
                    if r45.get(k) != face45[k][1]]
         t45["font"] += bool(wrong45)
@@ -11060,6 +11068,16 @@ def check_site():
         t49["exceptions"] = sum(1 for r49 in f49["sample"] if r49["booked"] != r49["belongs"])
         t49["outcomes"] = len(journal_case._outcomes(f49))
         why49 = journal_case.stale()
+        # the drawing a reader meets before marking may not give the answer:
+        # it names no entry, and neither the vendor nor the amount of the one
+        # in the wrong account
+        fig49 = re.search(r'<figure class="wg".*?</figure>', open(os.path.join(OUT, file49), encoding="utf-8").read(), re.S)
+        told49 = [w for w in (f49["ex"]["ref"], f49["ex"]["vendor"], journal_case.money(f49["a"]))
+                  if fig49 and w in html.unescape(fig49.group(0))]
+        if not why49 and not fig49:
+            why49 = "the journal is no longer drawn"
+        elif not why49 and told49:
+            why49 = "its drawing says %r before the reader marks" % told49[0]
     except SystemExit as e49:
         why49 = str(e49)
     if why49:
@@ -12396,6 +12414,55 @@ console.log(JSON.stringify(out));
             bad71 = [s.strip() for s in sel71.split(",") if loose71.search(s.strip())]
             if bad71:
                 fail71(f71, "%s sets table figures on running text" % ", ".join(bad71))
+
+    # 72. Where a drawing says area is dollars, its area is. build/drawn.py reads
+    # the published curves alone, without the modules that drew them, and hands
+    # back what each area says; the record says what it should. On the journal
+    # the square of a week's vein and the area inside each half's outline, on the
+    # deposits every one of the 249 months. A hundredth is allowed, for whole-
+    # number paths; the rings' own module must also give the page's region.
+    import drawn, deposit_rings
+    t72 = T["areas_are_dollars"] = {"weeks": 0, "months": 0, "worst": 0.0, "wrong": 0}
+
+    def fail72(page, message):
+        t72["wrong"] += 1
+        problems.append(_p("72", "%s: %s" % (page, message)))
+
+    def hold72(page, says, want, what):
+        if len(says) != len(want) or not sum(says):
+            fail72(page, "draws %d %ss where the record has %d" % (len(says), what, len(want)))
+            return 0
+        scale = sum(want) / sum(says)
+        off = [abs(a * scale / b - 1) for a, b in zip(says, want)]
+        t72["worst"] = max(t72["worst"], max(off))
+        if max(off) > .01:
+            k = off.index(max(off))
+            fail72(page, "the drawing gives %s %d %s where the record has %s"
+                   % (what, k + 1, "${:,.2f}".format(says[k] * scale / 100), "${:,.2f}".format(want[k] / 100)))
+        return len(want)
+
+    page72 = {f: open(os.path.join(OUT, f), encoding="utf-8").read() for f in (journal_case.PAGE, deposit_rings.PAGE)}
+    look("72", journal_case.PAGE)
+    look("72", deposit_rings.PAGE)
+    try:
+        week72 = {}
+        for r72 in journal_case.generate(journal_case.load())[0]:
+            week72.setdefault(r72["day"].isocalendar()[1], []).append(r72["cents"])
+        want72 = [sum(week72[w]) for w in sorted(week72)]
+        reach72, lobes72, sides72 = drawn.journal(page72[journal_case.PAGE])
+        half72 = len(want72) // 2
+        t72["weeks"] = (hold72(journal_case.PAGE, reach72[:half72], want72[:half72], "week")
+                        + hold72(journal_case.PAGE, reach72[half72:], want72[half72:], "later week"))
+        hold72(journal_case.PAGE, lobes72, [sum(want72[:half72]), sum(want72[half72:])], "half")
+        if sides72 != 2:
+            fail72(journal_case.PAGE, "does not draw one shape twice, once for the debits and once for the credits")
+        t72["months"] = hold72(deposit_rings.PAGE, drawn.ring_months(page72[deposit_rings.PAGE]),
+                               deposit_rings.months()[0]["cells"], "month")
+        why72 = deposit_rings.stale()
+        if why72:
+            fail72(deposit_rings.PAGE, why72)
+    except (SystemExit, ValueError, KeyError, IndexError) as e72:
+        fail72(deposit_rings.PAGE, "its drawing cannot be measured: %s" % e72)
 
     # 33. the editor. admin.html is hand-maintained and the build never
     # writes it. Held here: the file is byte-identical to the bytes this run

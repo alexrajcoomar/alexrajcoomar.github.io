@@ -806,10 +806,12 @@ def build(ctx):
     t = T.get("cards", {})
     checked("Every link-preview card was drawn in the self-hosted faces, and every piece's card for this site's own "
             "address: the tool that draws the cards records the digest of each font it set and the host a piece's card "
-            "prints, and the build holds every record to the font files this site ships and to the host of its URL.",
+            "prints, and the build holds every record to the font files this site ships and to the host of its URL. A card "
+            "that shows its piece's own drawing shows the one the page carries.",
             ["45"],
             f"{t.get('cards', 0)} cards, {t.get('recorded', 0)} recorded; {t.get('host', 0)} drawn for another host, "
-            f"{t.get('font', 0)} in another face, {t.get('unrecorded', 0)} with no record",
+            f"{t.get('font', 0)} in another face, {t.get('unrecorded', 0)} with no record; "
+            f"{t.get('art', 0)} with a drawing, {t.get('art_wrong', 0)} of them no longer the page's",
             ["colophon.html"],
             note="A card is a picture, so its text cannot be read back here; the record written by build/cards.js "
                  "when it drew the card is the witness, and that tool refuses to record a card whose face did not load "
@@ -1075,6 +1077,13 @@ def build(ctx):
             f"{t.get('sheets', 0)} styles read, {t.get('rules', 0)} rules that set tabular figures, {t.get('wrong', 0)} on running text",
             ["controls.html"],
             note="It reads selectors that end in those element names. A class that sets them on a sentence is not caught, nor is a piece's own style that switches them off in a table.")
+
+    t = T.get("areas_are_dollars", {})
+    checked("Where a drawing says area is dollars, its area is. The journal drawn on the audit case and the deposits drawn on the AFM 321 assignment are read back from their published curves alone, and every week and every month is within one part in a hundred of the amount in the record.",
+            ["72"],
+            f"{t.get('weeks', 0)} weeks and {t.get('months', 0)} months measured, the furthest {100 * t.get('worst', 0):.2f}% from its amount; {t.get('wrong', 0)} disagreements",
+            ["would-you-pass.html", "afm321-baby-us-investing.html", "controls.html"],
+            note="It measures the drawing sent with the page: the weeks, the two halves and the index fund's months. The other eight options, and what the drawings do when a reader chooses, are drawn in the browser by the same geometry and are not measured here.")
 
     t = T.get("editor", {})
     checked("The editor, admin.html, exists and the build never writes it: every stylesheet, script and local asset it references resolves to a file, "

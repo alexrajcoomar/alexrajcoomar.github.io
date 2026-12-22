@@ -3,7 +3,8 @@
    Every social platform, every chat app and every search result that shows a
    picture reads og:image. Without one, a link to this site pastes as a bare
    grey rectangle. The card is drawn from content/pieces.json in the site's own
-   typography, so editing a title in the editor updates the card too.
+   typography, so editing a title in the editor updates the card too. A piece
+   whose page draws its own record shows that drawing beside its title.
 
    Only cards whose inputs changed are redrawn, on the same principle as the
    measurement step: the browser is expensive, so it opens for work that
@@ -86,13 +87,33 @@ function globeKey() {
 const oldRec = readJSON(STAMP, {});
 const old = (oldRec && typeof oldRec.cards === 'object') ? oldRec.cards : {};
 
+/* A piece whose page draws its own record shows that drawing on its card, cut
+   large by the edge and by the rule. The drawing is not redrawn here: it is the
+   SVG the page carries, taken as it stands, so the two cannot disagree. Its
+   digest is recorded, and check 45 holds it to the page. */
+const ART = {
+  'would-you-pass': { cls: 'wg-svg', at: 'width:760px;left:690px;top:-30px', css: `
+    .wf,.wb,.wo,.wv{stroke:currentColor;stroke-linejoin:round}
+    .wf{stroke-width:1.5;stroke-opacity:.8}.wf0{stroke-opacity:.6}.wb{stroke-width:2.2}.wo{stroke-width:3}.wv{stroke-width:3.2}
+    .wg-dr{color:#8fb6ee}.wg-cr{color:#d98d76}.wg-rule{display:none}` },
+  'afm321-baby-us-investing': { cls: 'rg-svg', at: 'width:1200px;left:650px;top:-40px', css: `
+    .rg-e{stroke:#f3f3f0;stroke-width:1.9}.rg-f{stroke:#8f929a;stroke-width:.6;stroke-opacity:.8}.rg-open{stroke:#8fb6ee;stroke-width:3}
+    .rg-lead,.rg-dot,.rg-ref,.rg-halo,.rg-hl{display:none}` }
+};
+function art(p) {
+  const a = ART[p.slug];
+  if (!a) return null;
+  const m = String(readOr(path.join(ROOT, p.url)) || '').match(new RegExp('<svg class="' + a.cls + '"[\\s\\S]*?</svg>'));
+  return m ? { svg: m[0], sha: sha256(m[0]), at: a.at, css: a.css } : null;
+}
+
 /* what a card depends on, and nothing else forces a redraw: its words, its
    faces, its mark or its globe, and the layout below that sets them */
 function key(p) {
   const of = p.says
     ? ['site', p.says, site.headline, GLOBE, globeKey(), SITE_FACES.map(k => FACE_SHA[k]), BASE, String(siteCardHTML)]
     : [p.t, p.s, p.k, p.c, p.d, p.surface, site.short, HOST, MARK_SHA,
-       PIECE_FACES.map(k => FACE_SHA[k]), BASE, String(cardHTML)];
+       PIECE_FACES.map(k => FACE_SHA[k]), BASE, String(cardHTML)].concat(ART[p.slug] ? [(art(p) || {}).sha || '', ART[p.slug], String(artCardHTML)] : []);
   return crypto.createHash('sha1').update(JSON.stringify(of)).digest('hex').slice(0, 12);
 }
 
@@ -144,6 +165,26 @@ function cardHTML(p) {
     border-top:1px solid #2c2f36;padding-top:22px;font-size:25px;line-height:1.3;color:#9a9da5}
 </style></head><body>
   <p class="name">${esc(site.short)}</p><span class="mark">${MARK_SVG}</span>
+  <div class="title"><h1>${esc(p.t)}</h1>${p.s ? `<p class="sub">${esc(p.s)}</p>` : ''}</div>
+  <div class="foot"><span>${about}</span><span>${esc(HOST)}</span></div>
+</body></html>`;
+}
+
+/* A card with its piece's own drawing: the words keep to the left half. */
+function artCardHTML(p, a) {
+  const about = [p.k, p.c || SURFACE[p.surface], p.d].filter(Boolean).map(esc).join(' &middot; ');
+  return `<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>
+  ${faceCSS(PIECE_FACES)}${BASE}
+  .art{position:absolute;left:0;top:0;width:1200px;height:527px;overflow:hidden}
+  .art svg{position:absolute;display:block;fill:none;overflow:visible;${a.at}}${a.css}
+  .title{position:absolute;left:64px;bottom:132px}
+  h1{margin-left:-3px;font-size:${String(p.t).length > 28 ? 84 : 104}px;max-width:640px}
+  .sub{font-size:30px;line-height:1.35;color:#b9bbc1;max-width:600px;margin-top:22px;text-wrap:balance}
+  .foot{position:absolute;left:64px;right:64px;bottom:48px;display:flex;justify-content:space-between;
+    border-top:1px solid #2c2f36;padding-top:22px;font-size:25px;line-height:1.3;color:#9a9da5}
+</style></head><body>
+  <div class="art">${a.svg}</div><p class="name">${esc(site.short)}</p>
   <div class="title"><h1>${esc(p.t)}</h1>${p.s ? `<p class="sub">${esc(p.s)}</p>` : ''}</div>
   <div class="foot"><span>${about}</span><span>${esc(HOST)}</span></div>
 </body></html>`;
@@ -296,7 +337,9 @@ function record(cards, order) {
   for (const { p, out } of todo) {
     try {
       asked = [];
-      await page.setContent(p.says ? siteCardHTML(await takeGlobe(browser)) : cardHTML(p), { waitUntil: 'load' });
+      const drawing = art(p);
+      if (ART[p.slug] && !drawing) throw new Error('its page no longer carries the drawing the card shows');
+      await page.setContent(p.says ? siteCardHTML(await takeGlobe(browser)) : drawing ? artCardHTML(p, drawing) : cardHTML(p), { waitUntil: 'load' });
       await page.evaluate(() => document.fonts.ready);
       const face = await page.evaluate(() => Array.from(document.fonts).map(f => f.status));
       if (face.length !== (p.says ? 3 : 2) || face.some(x => x !== 'loaded')) {
@@ -314,7 +357,9 @@ function record(cards, order) {
       if (!p.says) next[p.slug].host = HOST;
       for (const k of p.says ? SITE_FACES : PIECE_FACES) next[p.slug][k] = FACE_SHA[k];
       // the site card records the words it drew, which check 48 reads back
-      if (p.says) next[p.slug].says = p.says; else next[p.slug].mark = MARK_SHA;
+      if (p.says) next[p.slug].says = p.says;
+      else if (drawing) next[p.slug].art = drawing.sha;
+      else next[p.slug].mark = MARK_SHA;
       drawn++;
     } catch (e) {
       console.log('could not draw a card for ' + p.slug + ': ' + e.message);

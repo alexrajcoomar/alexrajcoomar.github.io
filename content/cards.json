@@ -170,11 +170,11 @@
    "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
   },
   "afm321-baby-us-investing": {
-   "key": "f1012421271d",
+   "key": "64595a565a4c",
    "host": "alexrajcoomar.net",
    "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
    "serif": "6babf56f09958874757a8825d60b8541179684728c07f6c6d3cd1133b965862f",
-   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+   "art": "271057b91ca4218a6708423d8162f19f4b408380ffa577bda86923a1a66b996d"
   },
   "afm321-retirement-plan": {
    "key": "1f20ae29d3aa",
@@ -513,11 +513,11 @@
    "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
   },
   "would-you-pass": {
-   "key": "3c9733468207",
+   "key": "6268284d7637",
    "host": "alexrajcoomar.net",
    "font": "9733a4c6d5a68730744655a007a96dd8907b504ff5bf9088e5e7c779967af712",
    "serif": "6babf56f09958874757a8825d60b8541179684728c07f6c6d3cd1133b965862f",
-   "mark": "4002d56926cdb713703b58032172fa23f6fadc2b8043a1f60fe8fa66776c94d8"
+   "art": "db14ab7ca24f8c9c2482c68ae0ac4489e64db3a60946c1b2625938263bffc3e8"
   },
   "potter-ledger": {
    "key": "2b125b4877f3",

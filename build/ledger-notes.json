@@ -3657,6 +3657,46 @@
     "Accepted as a content change with build/invariance.py --accept disappearing-exception. The four-method test, the seed, the downloadable price lines and the seed-382 falsification are unchanged. The page now carries a working paper: objective, population, procedure, a multi-stage reconciliation that foots, a modeled materiality threshold, rounding-cutoff bands, a modeled net-realizable-value screen, and the auditor judgment. Materiality and the cost-to-sell rate are declared modeled assumptions in content/exception-case.json.",
     "The three sentences that placed the materiality threshold after the test now set it in planning, before the result is known, and apply it after. No figure changed. Accepted with build/invariance.py --accept disappearing-exception."
    ]
+  },
+  "would-you-pass": {
+   "changes": [
+    "drawing"
+   ],
+   "additions": [
+    {
+     "for": "drawing",
+     "text": "\nDebit\nCredit: Bank\n‹ ›\n180 fictional entries. Left, what was debited; right, the same entries credited to Bank. A vein is a week, a band is an account, and area is dollars. Between veins, lines only join one week to the next. The two sides match because every entry balances.\n",
+     "ids": [
+      "wg",
+      "wg-half"
+     ],
+     "urls": [
+      "#wg-half",
+      "#wg-half"
+     ]
+    }
+   ],
+   "notes": [
+    "The quarter's journal is drawn beside the trial balance in two matching halves, from the same rows as the table: a vein is a week, a band is an account, and area is dollars. It names no entry until the reader marks."
+   ]
+  },
+  "afm321-baby-us-investing": {
+   "changes": [
+    "drawing"
+   ],
+   "additions": [
+    {
+     "for": "drawing",
+     "text": "\nMarch 2009 $7,637.42\nShow S&P 500 index fund Goldman Sachs Mylan / Viatris Harley-Davidson APC, then Emerson Lexmark, then HP Inc. Microsoft Costco Seven-stock portfolio All nine, at one scale ‹ ›\n$174,300 of deposits, worth $668,633.06.\nOne ring is a year of $700 deposits in the index fund , oldest at the centre, January at the top. Area is what each month’s $700 was worth on 30 September 2026, dividends left out. A fine line for each $500 ; the outer ring, 2026, stops after September. Drawn from the monthly tabs of the workbook.\n",
+     "ids": [
+      "rg-option"
+     ],
+     "urls": []
+    }
+   ],
+   "notes": [
+    "The index fund's 249 deposits are drawn beside the answer as rings, from the monthly tabs of the workbook the page offers. No figure or sentence the team wrote was changed."
+   ]
   }
  },
  "shell": [

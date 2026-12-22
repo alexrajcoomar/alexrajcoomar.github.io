@@ -36,6 +36,7 @@ BS = "build/build_site.py"
 # they call, this file, and the workflow the deploy gate reads
 BUILD_CODE = ["build/build_site.py", "build/claims.py", "build/atlas.py", "build/invariance.py",
               "build/ledger.py", "build/marks.py", "build/fingerprint.py", "build/negatives.py", "build/desk.py", "build/sign_case.py", "build/journal_case.py", "build/valuation_page.py",
+              "build/journal_wings.py", "build/deposit_rings.py", "build/drawn.py",
               "build/crucible_figures.py", "build/t1_review.py", "build/t1_review.js", "build/t1_review.css",
               "build/case_page.py", "build/potter_ledger.py", "build/chip_ledger.py", "build/exception_case.py",
               "build/shelf_openings.py", "build/scenes.py", "build/titleprint.py", "site.js",
@@ -81,6 +82,11 @@ def _json(tree, rel, fn):
     d = json.load(open(p, encoding="utf-8"))
     fn(d)
     json.dump(d, open(p, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+
+
+def _run(tree, rel):
+    """Run one of the copy's own page writers, so the page agrees with it."""
+    subprocess.run([sys.executable, os.path.join(tree, rel)], cwd=tree, check=True, capture_output=True)
 
 
 def _append_bytes(tree, rel, data):
@@ -515,6 +521,8 @@ CASES = [
       lambda t: _append_bytes(t, "InterVariable-sub.woff2", b"\0")),
     C("45", "headline-face-replaced-without-redraw", "the headline's italic is replaced by other bytes and the site card is not redrawn",
       lambda t: _append_bytes(t, "fonts/sourceserif4-chrome-italic.woff2", b"\0"), expect="og-card.png"),
+    C("45", "drawing-moved-without-redraw", "a week is drawn too long on the journal's page and its link-preview card is not redrawn",
+      lambda t: _regex(t, "would-you-pass.html", r'(class="wv" d="M\d+ \d+l-?\d+)', lambda m: m.group(1) + "0"), expect="shows a drawing"),
     C("46", "desk-typed-figure", "a figure on the desk is retyped by hand and no longer matches a fresh render of the record",
       lambda t: _edit(t, "dollarama-desk.html", "<b>$44.75</b>", "<b>$44.80</b>"), expect="fresh render"),
     C("46", "desk-engine-drift", "the script on the desk adds a cent to the growth share's order-independent share",
@@ -683,6 +691,9 @@ CASES += [
       lambda t: _regex(t, "would-you-pass.html", r"<strong>\$0\.00</strong>", "<strong>$0.01</strong>")),
     C("49", "journal-case-outcome-shown", "the page shows an outcome before the reader marks instead of keeping it in a template",
       lambda t: _edit(t, "would-you-pass.html", '<template id="out-pass-1">', '<div id="out-pass-1">')),
+    C("49", "journal-case-drawing-tells", "the drawing of the journal is changed to name the entry in the wrong account, and the page is written again to match",
+      lambda t: (_edit(t, "build/journal_wings.py", "%d fictional entries. Left,", "%d fictional entries, J0140 among them. Left,"),
+                 _run(t, "build/journal_case.py"))),
     C("49", "journal-case-sample-misses", "the sample is cut to a size whose draw no longer reaches the entry in the wrong account",
       lambda t: _json(t, "content/journal-case.json", lambda d: d["sample"].update({"picks": 10}))),
 
@@ -896,6 +907,14 @@ CASES += [
     C("70", "old-voice", "the older pieces stop loading the sheet that gives them the site's voice",
       lambda t: _edit(t, BS, "if p['url'] in OLD_VOICE else ''", "if False else ''"),
       expect="old voice"),
+    C("72", "area-week-stretched", "one week is drawn too long in the journal's module, and the page is written again to match",
+      lambda t: (_edit(t, "build/journal_wings.py", "veins.append(self.vein(wi, n, total))", "veins.append(self.vein(wi, n, total * (1.06 if n == 3 else 1)))"),
+                 _run(t, "build/journal_case.py"))),
+    C("72", "area-length-for-area", "the rings are drawn with length for dollars instead of area, and the page is written again to match",
+      lambda t: (_edit(t, "build/deposit_rings.py", "r = math.sqrt(max(r2, 0))", "r = max(r2, 0) / 476"),
+                 _run(t, "build/deposit_rings.py"))),
+    C("72", "area-rings-moved", "the published rings are moved twelve units off their centre by hand",
+      lambda t: _regex(t, "afm321-baby-us-investing.html", r'(class="rg-e" d="M500 )(\d+)', lambda m: m.group(1) + str(int(m.group(2)) - 12))),
     C("71", "cells-do-not-line-up", "the shared rule stops lining up the figures in a table",
       lambda t: _regex(t, "pieces.css", r"(table :is\(td,th\)\{[^}]*?) tabular-nums", r"\1"),
       expect="lines up the figures"),

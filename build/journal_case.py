@@ -21,6 +21,10 @@ region, so this module rewrites only the region when the page exists, and
 the two can run in either order. Check 49 in build/build_site.py renders
 the region again and refuses the build when the page differs from it.
 
+build/journal_wings.py draws the journal in two matching halves under the
+trial balance. The drawing as published names, sizes and separates no entry,
+so it does not give the answer away before the reader marks.
+
 The case is adapted from Grok's study "The file" (branch
 grok/explore-investigation, file 02, "Would you pass the journal?").
 
@@ -29,6 +33,8 @@ Run:  python3 build/journal_case.py
 import datetime
 import html as H
 import json, math, os, random, re
+
+import journal_wings
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = "would-you-pass.html"
@@ -415,6 +421,7 @@ def region(d=None):
     <section class="totals" aria-label="The trial balance">
       <p><span class="tl">Trial balance</span><strong>{zero}</strong><span class="tn">Debits {money(f["D"])} &#183; credits {money(f["C"])}</span></p>
       <p class="prep">Every entry balances. The preparer recommends a pass.</p>
+{journal_wings.figure(f["rows"], f["accts"])}
     </section>
     <section class="marking" id="mark" aria-labelledby="mark-h">
       <h2 id="mark-h">Mark the journal</h2>
@@ -473,7 +480,7 @@ def region(d=None):
       if(e.target.name!=="line") return; v.l=+e.target.value; save(v); fill(v);
     }});
     fill(v);
-    if(fresh){{ var h=document.getElementById("outcome"); if(h) h.focus(); }}
+    if(fresh){{ var h=document.getElementById("outcome"); if(h){{ h.focus({{preventScroll:true}}); h.scrollIntoView({{block:"nearest"}}); }} }}
   }}
   marks.addEventListener("click",function(e){{
     var b=e.target.closest("button[data-mark]"); if(!b) return;
@@ -488,6 +495,8 @@ def region(d=None):
   show(read(),false);
 }})();
 </script>
+<script>
+{journal_wings.SCRIPT}</script>
 {END}'''
 
 
@@ -581,6 +590,9 @@ h1{margin:.7rem 0 0;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;f
 .after{margin-top:2rem;border-top:1px solid var(--ink);padding-top:1.1rem;display:grid;gap:1rem;max-width:56rem;min-width:0}
 .own{display:grid;gap:.6rem}
 .out-h{margin:0;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.1;letter-spacing:-.022em;font-weight:400}
+/* after a mark the page moves only as far as it must to show this heading, so
+   the drawing, where the mark is seen to act, stays on the screen */
+.out-h{scroll-margin-bottom:5rem}
 .out-p{margin:0;max-width:40rem;font-size:1.04rem;line-height:1.55}
 [data-mark="pass"] .out-h{color:var(--tuned)}
 .line{margin:0;padding:.7rem .9rem .8rem;border:1px solid var(--edge);border-radius:0;max-width:40rem;min-width:0}
@@ -648,7 +660,7 @@ h1{margin:.7rem 0 0;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;f
   .t-j td[data-h="Vendor"]{grid-column:span 2}
 }
 @media print{.marks,.kept-do,.papers summary{display:none}.papers{display:block}.jscroll{max-height:none;overflow:visible}}
-"""
+""" + journal_wings.CSS
 
 
 def page(d=None):
