@@ -125,7 +125,7 @@
   }
   .tokbtn:hover{background:#fff}
   .tokbtn[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
-  .tokbtn .idx{opacity:.55;font-size:11px;margin-right:5px}
+  .tokbtn .idx{opacity:.85;font-size:11px;margin-right:5px}
   .tokbtn[aria-pressed="true"] .idx{opacity:.75}
   .switches{display:flex;flex-wrap:wrap;gap:20px;margin:4px 0 18px}
   .sw{
@@ -331,6 +331,8 @@
 :root[data-theme="dark"] .mono,code{color:var(--ink-soft)}
 :root[data-theme="dark"] [style*="--dk:"]{color:var(--dk)!important}
 @media print{ :root{ --ink:#14201e; --ink-soft:#4b5c55; --paper:#eef2ec; --ledger:#dce7db; --ledger-2:#e6eee5; --rule:#a9bca8; --rule-soft:#c4d3c3; --blue:#1f3a5f; --red:#8c2f39; --amber:#9c6927; } }
+td.deep,[data-theme="dark"] td.mid{color:#fff}[data-theme="light"] td.mid{color:#000}
+[data-theme="light"] td.deep{box-shadow:inset 0 0 0 99px rgba(60,0,10,.12)}
 </style>
 <!--__meta-->
 <meta name="color-scheme" content="light dark">
@@ -948,9 +950,9 @@ document.addEventListener('DOMContentLoaded', function () {
         if(w===null){ html += '<td class="masked">—</td>'; }
         else{
           tot += w;
-          var light = w>0.55;
-          html += '<td style="background:rgba(140,47,57,'+w.toFixed(3)+');'
-               + (light?'color:#fff;':'') + '">'+fmt(w)+"</td>";
+          /* white from the depth where it clears 4.5 to 1; black just below it, on the light ground */
+          var ink = w>0.68 ? ' class="deep"' : (w>0.5 ? ' class="mid"' : '');
+          html += '<td'+ink+' style="background:rgba(140,47,57,'+w.toFixed(3)+')">'+fmt(w)+"</td>";
         }
       }
       html += '<td class="total">'+tot.toFixed(3)+"</td></tr>";
