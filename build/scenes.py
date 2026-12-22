@@ -128,8 +128,9 @@ def value_map(grid, close, reads, step=1.0, index=10):
             if abs(v / index - round(v / index)) < 1e-9:
                 main.append(path(pts))
                 # the label rides its line where a slope across the map meets it
+                # and keeps out of the room over the way's right end, where the value stands
                 mid = min(pts, key=lambda p: abs(p[1] - H * (.78 - .5 * p[0] / W)) + (1000 if not 45 < p[0] < W - 45 else 0)
-                          + (500 if any(abs(p[1] - y) < .07 * H for y in level) else 0))
+                          + (500 if any(abs(p[1] - y) < .07 * H or (p[0] > .8 * W and 0 < y - p[1] < .25 * H) for y in level) else 0))
                 labels.append((int(round(v)), mid[0] / W * 100, mid[1] / H * 100))
             else:
                 fine.append(path(pts))
