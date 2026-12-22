@@ -35,11 +35,11 @@ main table, [role="main"] table { font-variant-numeric: tabular-nums; }
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) #__long-idx {
-    --sheet: #1a1a19; --type: #f7f5ef; --wash: #26261f; --nav: #85adea;
+    --sheet: #0d0e11; --type: #f3f3f0; --wash: #15161a; --nav: #8fb6ee;
   }
 }
 :root[data-theme="dark"] #__long-idx {
-  --sheet: #1a1a19; --type: #f7f5ef; --wash: #26261f; --nav: #85adea;
+  --sheet: #0d0e11; --type: #f3f3f0; --wash: #15161a; --nav: #8fb6ee;
 }
 #__long-btn, #__long-list, #__long-list a {
   box-sizing: border-box; border-radius: 0; box-shadow: none;
