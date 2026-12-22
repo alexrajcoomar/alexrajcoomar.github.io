@@ -184,9 +184,8 @@ def page_ok(key, rec, declared_overflow=()):
     if key == "idle":
         # frames and canvas calls; on the home page, the second after each
         # role link has landed counts too
-        return (r.get("frames", 0) == 0 and r.get("canvas", 0) == 0
-                and all(v == 0 for v in (r.get("lenses") or {}).values())
-                and all(v == 0 for v in (r.get("lensesCanvas") or {}).values()))
+        return (r.get("frames", 0) == 0 and r.get("canvas", 0) == 0 and r.get("animations", 0) == 0
+                and all(v == 0 for o in ("lenses", "lensesCanvas", "lensesAnimations") for v in (r.get(o) or {}).values()))
     if key == "errors":
         return r == 0
     if key == "keyboard":
@@ -287,10 +286,12 @@ def agg(key, recs, names, declared_overflow=()):
     if key == "idle":
         fr = sum(r.get("frames", 0) for r in rs) + sum(sum((r.get("lenses") or {}).values()) for r in rs)
         cv = sum(r.get("canvas", 0) for r in rs) + sum(sum((r.get("lensesCanvas") or {}).values()) for r in rs)
-        return (f"{fr} frames requested and {cv} canvas calls made in the second after load, over {len(rs)} pages", fr == 0 and cv == 0)
+        an = sum(r.get("animations", 0) for r in rs) + sum(sum((r.get("lensesAnimations") or {}).values()) for r in rs)
+        return (f"{fr} frames requested, {cv} canvas calls made and {an} animations running in three seconds left alone, over {len(rs)} pages",
+                fr == 0 and cv == 0 and an == 0)
     if key == "keyboard":
         st = sum(r.get("stops", 0) for r in rs); bad = sum(r.get("noRing", 0) for r in rs)
-        return (f"{n(st)} Tab stops on {len(rs)} pages, {bad} without a visible ring", bad == 0)
+        return (f"{n(st)} Tab stops on {len(rs)} pages, {bad} where focus changed no outline, shadow or underline border", bad == 0)
     if key == "print":
         sticky = sum(r.get("stickyLeft", 0) for r in rs); hidden = sum(r.get("hidden", 0) for r in rs)
         figs = sum(r.get("figures", 0) for r in rs); nobreak = sum(r.get("figuresBreakable", 0) for r in rs)
@@ -502,17 +503,19 @@ def build(ctx):
             ["13"], f"{n(t.get('n', 0))} numerals on {t.get('pages', 0)} pages, 0 typed. Not scanned: the Atlas index and the last pass's notes, which are quoted records",
             ["controls.html", "index.html"])
     t1, t3, t4, t9 = T.get("canonicals", {}), T.get("links", {}), T.get("icons", {}), T.get("listed", {})
-    checked("Every link, canonical address, manifest icon and listed file resolves to a file that exists.",
+    checked("Every link from a page to a file of this site, every canonical address, manifest icon and listed file resolves to a file that exists.",
             ["1", "3", "4", "9"],
             f"{n(t3.get('n', 0))} links on {t3.get('pages', 0)} pages, {n(t1.get('n', 0))} canonicals, {t4.get('n', 0)} icons, {t9.get('n', 0)} listed files, 0 unresolved",
-            ["colophon.html"])
+            ["colophon.html"],
+            note="Links to other sites are not opened. The check reads href and src in the markup, not the links a script builds, and not the place within a page a link names.")
     t = T.get("hosts", {})
-    checked("No page names an address other than this site's, except a work it cites by name.", ["2"], f"{t.get('pages', 0)} pages, 0 other hosts", ["colophon.html"],
+    checked("No page names another GitHub Pages address, except a work it cites by name.", ["2"], f"{t.get('pages', 0)} pages, 0 other github.io hosts", ["colophon.html"],
             note="A piece that names the site's former address is corrected by the build before this check runs, so the check can fail only on a generated page. Another person's site is never rewritten: the build names each one it cites, with the work it hosts.")
     t = T.get("external", {})
-    checked("Nothing on any page is loaded from another origin, except the typefaces the exceptions name.", ["22"],
+    checked("No src or href on a tag that loads, and no url() written in a page, names an http or https address on another origin, except the typefaces the exceptions name.", ["22"],
             f"{n(t.get('refs', 0))} references on {t.get('pages', 0)} pages, {t.get('allowed', 0)} to the named typefaces, 0 others; {t.get('cookie', 0)} uses of the cookie API",
-            ["colophon.html", "index.html"])
+            ["colophon.html", "index.html"],
+            note="Addresses written without a scheme, srcset and the separate style sheets are not read. What the pages actually request is measured by the audit, in the row on runtime requests.")
     t = T.get("invariance", {})
     checked("Nothing a piece claims has moved since its record was written: not a numeral, a reference, a label, an anchor or a result sentence.",
             ["15"], f"{t.get('held', 0)} of {t.get('checked', 0)} records hold ({t.get('listed', 0)} listed pieces and {t.get('transcripts', 0)} transcripts); {t.get('declared', 0)} carry declared changes",
@@ -599,8 +602,12 @@ def build(ctx):
         rows.append(_row(claim, "build/audit.js", [], text, status, where, note, when, key))
 
     rt("At runtime the pages request nothing from another origin.", "ext", runtime_pages("ext", shell, allp, aux), ["index.html", "colophon.html"])
-    rt("Nothing on a page moves while the reader is idle: no frame is requested and no canvas is drawn once a page has loaded.", "idle", runtime_pages("idle", shell, allp, aux), ["atlas.html", "index.html"])
-    rt("Focus is visible at every keyboard stop on the generated pages.", "keyboard", runtime_pages("keyboard", shell, allp, aux), ["colophon.html"])
+    rt("Left alone for three seconds after it has loaded, no page requests a frame, makes a canvas call or has a CSS or web animation running.",
+       "idle", runtime_pages("idle", shell, allp, aux), ["atlas.html", "index.html"],
+       note="On the home page the three seconds after each role link has settled are read too. A script that changes a page on a timer by none of these is not seen.")
+    rt("At every keyboard stop on the generated pages, focus gives the control an outline, a shadow or an underline border it does not have without focus.",
+       "keyboard", runtime_pages("keyboard", shell, allp, aux), ["colophon.html"],
+       note="Each stop is compared with the same element at rest; a drawn marker's filled hit area counts too. The mark's contrast and size are not measured.")
     rt("The generated pages print: sticky elements release, nothing stays hidden, figures do not break across pages.", "print", runtime_pages("print", shell, allp, aux), ["colophon.html"])
     rt("Reduced motion is respected: nothing animates for a reader who asked for none.", "motion", runtime_pages("motion", shell, allp, aux), ["colophon.html"])
     rt("Every page fits a 320px viewport, except the pages declared in content/declared.json, each of which must still need the exception.", "fit", runtime_pages("fit", shell, allp, aux), ["colophon.html"])

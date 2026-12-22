@@ -896,6 +896,19 @@ CASES += [
     C("23", "dash-printed-by-a-style-sheet", "a style sheet in a listed piece writes an em dash into the page",
       lambda t: _edit(t, PIECE_SMALL, "</head>", '<style>li::before{content:"\\2014 "}</style>\n</head>'),
       expect="style sheet prints"),
+    C("10b", "address-written-elsewhere", "a script writes the Atlas address outside the one block that spells it",
+      lambda t: _append_bytes(t, "atlas.js", b'\nhistory.replaceState(null, "", "?neg=1");\n'),
+      expect="outside the atlas-url block"),
+    C("10d", "mono-weight-no-file-has", "a rule asks the mono for a weight none of its files supplies",
+      lambda t: _append_bytes(t, "site.css", b'\n.neg-mono{font-family:"IBMPlexMono";font-weight:700}\n'),
+      expect="asks IBMPlexMono for weight 700"),
+    C("11b", "tail-writer-strays", "the writer of a converted piece's foot also changes a byte outside its own blocks",
+      lambda t: _edit(t, BS, "text = text[:m.start()] + new_docend + text[m.end():]",
+                      "text = (text[:m.start()] + new_docend + text[m.end():]).replace('<body', '<body data-neg', 1)"),
+      expect="bytes outside the owned blocks changed"),
+    C("53a", "finding-figure-not-in-record", "a role's finding prints a figure its record does not give",
+      lambda t: _edit(t, BS, '<p class="lens-find-fig"><b>{esc(f["fig"])}</b>', '<p class="lens-find-fig"><b>9{esc(f["fig"])}</b>'),
+      expect="finding prints"),
 ]
 
 

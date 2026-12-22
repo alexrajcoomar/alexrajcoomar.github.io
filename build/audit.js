@@ -169,10 +169,18 @@ const RAF_COUNTER = `(function(){var n=0,c=0,o=window.requestAnimationFrame;
       P[k]=function(){c++;return f.apply(this,arguments)};});});
   window.__rafReset=function(){n=0;c=0};window.__pageRaf=function(){return n};window.__pageCanvas=function(){return c};})();`;
 
-/* The second after a page has settled: frames requested and canvas calls. */
+/* A settled page over a stretch of time: frames requested, canvas calls, and
+   the most CSS and web animations seen running at once, looked at every
+   100ms. An animation asks for no frame and draws on no canvas, so only this
+   last one sees it. */
+const IDLE_MS = 3000;
 function quiet(page, ms) {
-  return page.evaluate(async ms => { window.__rafReset(); await new Promise(r => setTimeout(r, ms)); return { frames: window.__pageRaf(), canvas: window.__pageCanvas() }; }, ms || 1000)
-    .catch(() => ({ frames: 99, canvas: 99 }));
+  return page.evaluate(async ms => {
+    const running = () => document.getAnimations().filter(a => a.playState === 'running').length;
+    window.__rafReset(); let most = running();
+    for (const until = performance.now() + ms; performance.now() < until;) { await new Promise(r => setTimeout(r, 100)); most = Math.max(most, running()); }
+    return { frames: window.__pageRaf(), canvas: window.__pageCanvas(), animations: most }; }, ms || 1000)
+    .catch(() => ({ frames: 99, canvas: 99, animations: 99 }));
 }
 
 /* Waits for the page to stop scrolling: three readings 100ms apart that
@@ -246,7 +254,8 @@ async function measureEditor(browser, base) {
     page.on('dialog', d => { if (d.type() === 'prompt') a.promptShown = true; if (d.type() === 'confirm') d.accept(); else d.dismiss(); });
     try { await page.goto(base + '/' + EDITOR, { waitUntil: 'networkidle', timeout: 60000 }); } catch (e) { a.errors++; }
     await page.waitForTimeout(700);
-    a.idleFrames = await page.evaluate(async () => { window.__rafReset(); await new Promise(r => setTimeout(r, 1000)); return window.__pageRaf(); }).catch(() => 99);
+    const still = await quiet(page, IDLE_MS);
+    a.idleFrames = still.frames; a.idleCanvas = still.canvas; a.idleAnimations = still.animations;
     // the tabs and the search, before any connection exists
     const before = a.errors;
     for (const t of ['files', 'text', 'setup', 'pieces']) {
@@ -315,7 +324,7 @@ async function measureEditor(browser, base) {
     await ctx.close();
   }
   rec.ext = { requests: a.requests, external: a.external };
-  rec.idle = { frames: a.idleFrames };
+  rec.idle = { frames: a.idleFrames, canvas: a.idleCanvas, animations: a.idleAnimations };
   rec.errors = a.errors;
   rec.fit = { scrollWidth: a.scrollWidth, overflow: a.overflow };
   rec.admin = a;
@@ -848,9 +857,9 @@ async function measurePage(browser, base, name, shell, want) {
     await page.addInitScript(RAF_COUNTER);
     try { await page.goto(base + '/' + name, { waitUntil: 'networkidle', timeout: 60000 }); } catch (e) { errs.note('load: ' + e.message); }
     await page.waitForTimeout(700);
-    const q = await quiet(page);
+    const q = await quiet(page, IDLE_MS);
     rec.ext = { requests, external };
-    rec.idle = { frames: q.frames, canvas: q.canvas };
+    rec.idle = { frames: q.frames, canvas: q.canvas, animations: q.animations };
     // does the word count leave the chrome out: the count by the measurement's
     // own rule, against the count with every element the build injects removed
     // as well, named by the ids and classes the build's own blocks carry and
@@ -872,14 +881,14 @@ async function measurePage(browser, base, name, shell, want) {
       // in the second after all of that has settled nothing may be
       // requested or drawn
       const roles = await page.$$eval('#lens a.pick[data-role]', xs => xs.map(x => x.getAttribute('data-role'))).catch(() => []);
-      rec.idle.lenses = {}; rec.idle.lensesCanvas = {};
+      rec.idle.lenses = {}; rec.idle.lensesCanvas = {}; rec.idle.lensesAnimations = {};
       for (const v of roles) {
         await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' })).catch(() => {});
         await page.waitForTimeout(700);
         await page.click('#lens a.pick[data-role="' + v + '"]').catch(() => {});
         await scrollSettled(page); await page.waitForTimeout(800);
-        const s = await quiet(page);
-        rec.idle.lenses[v] = s.frames; rec.idle.lensesCanvas[v] = s.canvas;
+        const s = await quiet(page, IDLE_MS);
+        rec.idle.lenses[v] = s.frames; rec.idle.lensesCanvas[v] = s.canvas; rec.idle.lensesAnimations[v] = s.animations;
       }
     }
     if (shell && need('print')) {
@@ -973,12 +982,27 @@ async function measurePage(browser, base, name, shell, want) {
       const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
       const page = errs.on(await ctx.newPage());
       try { await page.goto(base + '/' + name, { waitUntil: 'networkidle', timeout: 60000 }); } catch (e) { /* measured anyway */ }
-      const seen = []; let noRing = 0;
+      // how each element is drawn at rest, in the ways a focus mark can
+      // change it. An outline that is there without focus marks nothing.
+      await page.evaluate(() => {
+        const clear = c => c === 'transparent' || /,\s*0\)$/.test(c);
+        window.__look = el => {
+          const cs = getComputedStyle(el), hit = el.querySelector('.cf-hit'), fill = hit ? getComputedStyle(hit).fill : 'none';
+          return [
+            parseFloat(cs.outlineWidth) > 0 && cs.outlineStyle !== 'none' && !clear(cs.outlineColor) ? [cs.outlineStyle, cs.outlineWidth, cs.outlineColor, cs.outlineOffset].join(' ') : '',
+            cs.boxShadow !== 'none' ? cs.boxShadow : '',
+            parseFloat(cs.borderBottomWidth) >= 2 && !clear(cs.borderBottomColor) ? [cs.borderBottomStyle, cs.borderBottomWidth, cs.borderBottomColor].join(' ') : '',
+            fill !== 'none' && !clear(fill) ? fill : ''];
+        };
+        window.__rest = new WeakMap();
+        for (const el of document.querySelectorAll('body *')) window.__rest.set(el, window.__look(el));
+      }).catch(() => {});
+      const seen = [], bare = []; let noRing = 0;
       const readStop = () => page.evaluate(() => {
           const el = document.activeElement; if (!el || el === document.body) return null;
           const cs = getComputedStyle(el); const r = el.getBoundingClientRect();
-          let ring = (parseFloat(cs.outlineWidth) > 0 && cs.outlineStyle !== 'none') || (cs.boxShadow && cs.boxShadow !== 'none') || (parseFloat(cs.borderBottomWidth) >= 2);
-          if (!ring) { const hit = el.querySelector('.cf-hit'); if (hit) { const hs = getComputedStyle(hit); ring = hs.fill !== 'rgba(0, 0, 0, 0)' && hs.fill !== 'transparent' && hs.fill !== 'none'; } }
+          const rest = window.__rest && window.__rest.get(el), now = window.__look ? window.__look(el) : [];
+          const ring = !!rest && now.some((v, i) => v !== '' && v !== rest[i]);
           const name = (el.id ? '#' + el.id : el.tagName.toLowerCase() + '.' + String(el.getAttribute('class') || '').split(' ')[0]) + '|' + (el.getAttribute('href') || '') + '|' + (el.textContent || '').trim().slice(0, 30);
           const visible = cs.visibility !== 'hidden' && cs.opacity !== '0' && r.width > 0 && r.height > 0;
           return { name, ok: ring && visible };
@@ -993,9 +1017,9 @@ async function measurePage(browser, base, name, shell, want) {
         // a ring that arrives on a transition is read again after it has
         // had time to; only a stop still without one after that counts
         if (!info.ok) { await page.waitForTimeout(250); const again = await readStop(); if (again && again.name === info.name) info = again; }
-        if (!info.ok) noRing++;
+        if (!info.ok) { noRing++; if (bare.length < 6) bare.push(info.name); }
       }
-      rec.keyboard = { stops: seen.length, noRing };
+      rec.keyboard = { stops: seen.length, noRing, bare };
       await ctx.close();
     }
     // the theme selector: two named states, one of them pressed; nothing on
@@ -1147,8 +1171,12 @@ const FALSIFICATIONS = [
     apply: h => h.replace('</body>', '<img src="https://not-this-origin.invalid/x.png" alt=""></body>') },
   { key: 'idle', page: 'about.html', what: 'a script requests a new frame on every frame after load',
     apply: h => h.replace('</body>', '<script>(function f(){requestAnimationFrame(f)})()</script></body>') },
+  { key: 'idle', page: 'about.html', what: 'an animation that never ends starts three seconds in, with no frame requested and no canvas drawn',
+    apply: h => h.replace('</body>', '<script>setTimeout(function(){document.body.animate([{opacity:1},{opacity:.9}],{duration:900,iterations:Infinity})},3200)</script></body>') },
   { key: 'keyboard', page: 'about.html', what: 'a stylesheet removes the focus ring from every element',
     apply: h => h.replace('</head>', '<style>*:focus,*:focus-visible{outline:none!important;box-shadow:none!important;border-bottom-width:0!important}</style></head>') },
+  { key: 'keyboard', page: 'about.html', what: 'every control wears an outline all the time, so focus changes nothing',
+    apply: h => h.replace('</head>', '<style>a,button,input,select,textarea,summary,[tabindex]{outline:2px solid #c00!important;box-shadow:none!important;border-bottom-width:0!important}</style></head>') },
   { key: 'print', page: 'index.html', what: 'under print media the figures may break across pages and the header stays pinned',
     apply: h => h.replace('</head>', '<style>@media print{figure,.spec,.plot{break-inside:auto!important;page-break-inside:auto!important}header.top{position:sticky!important;top:0;display:block!important}}</style></head>') },
   { key: 'motion', page: 'about.html', what: 'the brand mark spins under reduced motion',
@@ -1247,8 +1275,8 @@ function grade(key, r, page, declared) {
   const decl = declared || [];
   switch (key) {
     case 'ext': return r.external === 0;
-    case 'idle': return r.frames === 0 && (r.canvas || 0) === 0
-      && Object.values(r.lenses || {}).every(v => v === 0) && Object.values(r.lensesCanvas || {}).every(v => v === 0);
+    case 'idle': return r.frames === 0 && (r.canvas || 0) === 0 && (r.animations || 0) === 0
+      && [r.lenses, r.lensesCanvas, r.lensesAnimations].every(o => Object.values(o || {}).every(v => v === 0));
     case 'errors': return r === 0;
     case 'keyboard': return (r.noRing || 0) === 0;
     case 'print': return !r.stickyLeft && !r.hidden && !r.figuresBreakable;
@@ -1406,7 +1434,7 @@ async function main() {
       rec.measured = new Date().toISOString().slice(0, 10);
       pages[nm] = rec;
       done++;
-      process.stdout.write(`measured ${nm}: ${rec.ext.requests} requests, ${rec.ext.external} external, ${rec.idle.frames} idle frames, ${rec.idle.canvas || 0} idle canvas calls, ${rec.errors || 0} errors, fit ${rec.fit.overflow ? 'no' : 'yes'}` +
+      process.stdout.write(`measured ${nm}: ${rec.ext.requests} requests, ${rec.ext.external} external, ${rec.idle.frames} idle frames, ${rec.idle.canvas || 0} idle canvas calls, ${rec.idle.animations || 0} running animations, ${rec.errors || 0} errors, fit ${rec.fit.overflow ? 'no' : 'yes'}` +
         (rec.keyboard ? `, ${rec.keyboard.stops} stops, ${rec.keyboard.noRing} without a ring` : '') + '\n');
     }
   } finally {
