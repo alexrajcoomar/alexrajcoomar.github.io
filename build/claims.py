@@ -1039,6 +1039,27 @@ def build(ctx):
             ["controls.html"],
             note="The check reads the source with its own patterns and the drawings off the finished page. It holds the drawings to the source, not the source to the textbook it restates.")
 
+    t = T.get("title_carried", {})
+    checked("Every piece names exactly one element to receive the title pressed on this site's own pages, under the name site.js gives that title, and turns the move between pages off for a reader who asks for less motion.",
+            ["69"],
+            f"{t.get('pages', 0)} pieces, {t.get('named', 0)} titles named, {t.get('wrong', 0)} disagreements",
+            ["controls.html"],
+            note="The check counts the named element in the finished markup and reads the two style rules. It does not read which element carries the name, or watch the browser move it. A browser without the feature changes the page plainly.")
+
+    t = T.get("one_ground", {})
+    checked("The name in each piece's return bar is set with the face, weight and size of the header on the site's own pages, and the sheet the pieces share holds the same nine colours as the site's: paper, panels, inks, rules and the accent, in light and in dark.",
+            ["70"],
+            f"{t.get('bars', 0)} bars, {t.get('tokens', 0)} values compared, {t.get('old', 0)} older pieces given the shared voice, {t.get('wrong', 0)} disagreements",
+            ["controls.html"],
+            note="It compares written values, not how a page looks. The dark values it reads are the ones the theme switch sets, not the copy that follows the system setting. A piece without the bar is not read for the name.")
+
+    t = T.get("figures_line_up", {})
+    checked("The sheet the pieces share gives every table cell figures of one width, so columns line up, and no piece's style puts them on the page body, a paragraph, a list item, a heading or a label element.",
+            ["71"],
+            f"{t.get('sheets', 0)} styles read, {t.get('rules', 0)} rules that set tabular figures, {t.get('wrong', 0)} on running text",
+            ["controls.html"],
+            note="It reads selectors that end in those element names. A class that sets them on a sentence is not caught, nor is a piece's own style that switches them off in a table.")
+
     t = T.get("editor", {})
     checked("The editor, admin.html, exists and the build never writes it: every stylesheet, script and local asset it references resolves to a file, "
             "every custom property its styles read is defined by the stylesheet it loads, every element id its script names is in its markup, "
