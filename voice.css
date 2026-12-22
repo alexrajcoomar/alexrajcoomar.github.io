@@ -177,6 +177,7 @@
   .screen>.tag,.tagline{font-size:1rem;line-height:1.55;max-width:44rem;margin-bottom:1.6rem}
   :is(.sect,.panel>h3){font-size:.875rem;font-weight:600;color:var(--pc-ink-3)}
   .btn{font-weight:600}
+  .screen>.btn.ghost.back{padding-inline:0}
 
   body:has(#modGrid){
     .chip{border:0;background:none;padding:0;margin-right:.6rem;font-size:0;gap:.3rem;color:var(--pc-ink-3)}
@@ -212,7 +213,7 @@
       .modes:has(>:nth-child(6)){grid-template-columns:repeat(4,1fr)}
     }
     .qcard,.revinfo{background:none;border:0;border-top:1px solid var(--pc-rule-strong);padding-inline:0}
-    .opt,.recall,.given,.numin input,.res,.banner,.scen{border-radius:0}
+    .qcard,.revinfo,.boxpill,.opt,.recall,.given,.numin input,.res,.banner,.scen{border-radius:0}
     .toolsrow{margin-top:1.8rem}
     .note{border-top:0 !important;font-size:.8125rem;max-width:44rem}
   }
@@ -241,5 +242,14 @@
   .cards>.cd>b:first-child{color:var(--pc-ink);font-size:.9375rem;font-weight:600}
   .cards:has(>.cd){gap:0 1.6rem}
   :is(.widget,.oral){border-top-width:1px !important}
-  body:has(>nav.nav)>main .screen>.card{background:none;border:0;border-top:1px solid var(--pc-rule-strong);padding-inline:0}
+  body:has(>nav.nav)>main :is(.card,.done,.drillbox,.qi,.panel):not(button){background:none !important;border:0 !important;border-top:1px solid var(--pc-rule-strong) !important;padding-inline:0 !important}
+  /* a screen takes the focus so that a reader hears it; it is not a control, and
+     a ring round the whole of it read as a box */
+  .screen:is(:focus,:focus-visible){outline:none}
+  /* the trap drill is added after the end of the page, and belongs before it */
+  body.mode-trap>main{display:flex;flex-direction:column}
+  body.mode-trap>main>#trapdrill{width:100%;max-width:52rem;margin:0;padding-inline:0}
+  #trapdrill *{border-radius:0 !important}
+  body.mode-trap>main>#__rb-hire{order:1}
+  body.mode-trap>main>footer{order:2}
 }
