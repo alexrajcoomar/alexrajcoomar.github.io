@@ -343,6 +343,11 @@ def icon(name):
     return f'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{ICONS[name]}</svg>'
 
 
+def icon_named(name, cls):
+    """The same drawing for a page that does not load the site's stylesheet."""
+    return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{ICONS[name]}</svg>'
+
+
 def hire_control(page=""):
     # On the resume itself the control names where the reader already is,
     # the way the main navigation marks its current page.
@@ -4734,7 +4739,6 @@ def marks_block():
         srow(lbl, V[k]["mark"], share(V[k]["drawn"], V[k]["of"]), V[k]["scale"], V[k]["px"],
              V[k]["thinnest_px"])
         for k, lbl in (("brand", "The header, at rest"),
-                       ("bar", "The bar at the top of every piece"),
                        ("favicon", "The tab icon"),
                        ("controls", "The tests of controls"),
                        ("atlas", "The Atlas"),
@@ -5337,16 +5341,28 @@ h1{font-family:"SourceSerif4","Iowan Old Style",Georgia,serif !important;font-we
 h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spacing:-.016em}
 #__rb{
   box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:0 1.6rem;
-  padding:0 clamp(1rem,4vw,2rem);border-bottom:1px solid #ddd9cf;background:#faf9f6;
+  margin:0;padding:0 clamp(1rem,4vw,2rem);border:0;border-bottom:1px solid #ddd9cf;border-radius:0;background:#faf9f6;
   font:500 15px/1.4 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
   letter-spacing:-.006em;color:#55524a;
 }
-#__rb a{color:#55524a;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;min-height:44px}
+#__rb a{color:#55524a;border:0;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;min-height:44px}
 #__rb a:hover{color:#14509b;text-decoration:underline;text-underline-offset:.25em}
-#__rb .__rb-home{min-height:60px;font-weight:640;font-size:16px;color:#16150f}
-#__rb .__rb-right{margin-left:auto;display:flex;align-items:center;gap:0 1.5rem;flex-wrap:wrap}
-#__rb .__rb-right .__rb-cv{padding:0 1.05rem;min-height:40px;background:#16150f;color:#faf9f6;font-weight:600}
+#__rb .__rb-home{min-height:60px;margin-right:auto;font-weight:680;font-size:1.2em;letter-spacing:-.035em;white-space:nowrap;color:#16150f}
+#__rb .__rb-go{display:flex;align-items:center;gap:0 1.75rem;font-weight:520}
+#__rb .__rb-right{display:flex;align-items:center;gap:0 .75rem}
+#__rb .__rb-right .__rb-cv{padding:0 1.05rem;min-height:42px;background:#16150f;color:#faf9f6;font-size:14.5px;font-weight:600}
 #__rb .__rb-right .__rb-cv:hover{background:#14509b;color:#faf9f6;text-decoration:none}
+/* the other theme, as the main pages offer it; without scripts it is absent */
+#__rb #__rb-theme{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:#55524a;cursor:pointer}
+#__rb #__rb-theme[hidden]{display:none}
+#__rb #__rb-theme:hover{color:#14509b}
+#__rb #__rb-theme:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+#__rb #__rb-theme svg{display:block;width:18px;height:18px;min-width:0;max-width:none;margin:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#__rb #__rb-theme .__rb-sun{display:none}
+:root[data-theme="dark"] #__rb #__rb-theme .__rb-sun{display:block}
+:root[data-theme="dark"] #__rb #__rb-theme .__rb-moon{display:none}
+/* a piece's own theme button gives way to the bar's, which presses it */
+:root #themeBtn,:root #themebtn{display:none !important}
 /* the piece's own facts, from the measurement that counts every page, and
    how it was made, in the owner's words from pieces.json */
 #__rb .__rb-row,#__rb .__rb-from{font-size:14px;line-height:1.5;padding:.55rem 0;border:0}
@@ -5364,8 +5380,12 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
 #__rb:has(.__rb-row)::after{content:"";order:2;flex:0 0 calc(100% + 2*clamp(1rem,4vw,2rem));margin:0 calc(-1*clamp(1rem,4vw,2rem));border-top:1px solid #ddd9cf}
 #__rb.__rb-under:has(.__rb-row)::after{display:none}
 @media (max-width:44rem){
-  #__rb .__rb-right{gap:0 1.1rem}
-  #__rb .__rb-far{display:none}
+  /* two rows, as on the main pages: the name and the controls, then the places */
+  #__rb{column-gap:.3rem}
+  #__rb .__rb-home{min-height:54px;font-size:1.08em}
+  #__rb .__rb-right{gap:0 .3rem}
+  #__rb .__rb-right .__rb-cv{padding:0 .85rem;min-height:38px;font-size:14px}
+  #__rb .__rb-go{order:1;flex:1 0 100%;gap:0 1.6rem;border-top:1px solid #ddd9cf}
   #__rb .__rb-row{flex-basis:100%;padding-bottom:.1rem}
   #__rb .__rb-from summary{display:flex;align-items:center;min-height:44px}
   #__rb .__rb-row+.__rb-from,#__rb .__rb-from{padding-top:0}
@@ -5373,19 +5393,11 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
     min-height:44px;min-width:44px;align-items:center;padding-block:.35rem
   }
 }
-#__rb .__mark{
-  flex:none;align-self:center;color:inherit;
-  /* pinned: six pieces give every svg a width of 100 per cent, and this
-     mark's stroke factor was computed for the size named here. Check 34
-     holds the two to each other. */
-  width:__MARKPX__px;height:__MARKPX__px;
-}
-/* Dark has to answer to two things: the reader's system setting, and the
-   theme button on the page, which sets data-theme on <html>. Keyed to the
+/* The script in the head puts the reader's choice on <html>, or dark where
+   there is none, before anything is painted. The media query is for a browser
+   that runs no scripts, which gets the theme its system asks for. Keyed to the
    media query alone, the bar stayed paper-white across the top of an essay
-   the reader had just switched to dark, and read as a rendering fault. The
-   media query is scoped so an explicit light choice wins, and the attribute
-   selector is repeated so an explicit dark choice wins on a light system. */
+   the reader had just switched to dark, and read as a rendering fault. */
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) #__rb{background:#0d0e11;border-bottom-color:#26282d;color:#b9bbc1}
   :root:not([data-theme="light"]) #__rb a{color:#b9bbc1}
@@ -5397,7 +5409,9 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
   :root:not([data-theme="light"]) #__rb .__rb-from{color:#b9bbc1}
   :root:not([data-theme="light"]) #__rb .__rb-from summary:hover{color:#8fb6ee}
   :root:not([data-theme="light"]) #__rb::after{border-top-color:#26282d}
-  :root:not([data-theme="light"]) #__rb .__mark{background:#f3f3f0;color:#0d0e11}
+  :root:not([data-theme="light"]) #__rb .__rb-go{border-color:#26282d}
+  :root:not([data-theme="light"]) #__rb #__rb-theme{color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb #__rb-theme:hover{color:#8fb6ee}
 }
 :root[data-theme="dark"] #__rb{background:#0d0e11;border-bottom-color:#26282d;color:#b9bbc1}
 :root[data-theme="dark"] #__rb a{color:#b9bbc1}
@@ -5409,7 +5423,9 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
 :root[data-theme="dark"] #__rb .__rb-from{color:#b9bbc1}
 :root[data-theme="dark"] #__rb .__rb-from summary:hover{color:#8fb6ee}
 :root[data-theme="dark"] #__rb::after{border-top-color:#26282d}
-:root[data-theme="dark"] #__rb .__mark{background:#f3f3f0;color:#0d0e11}
+:root[data-theme="dark"] #__rb .__rb-go{border-color:#26282d}
+:root[data-theme="dark"] #__rb #__rb-theme{color:#b9bbc1}
+:root[data-theme="dark"] #__rb #__rb-theme:hover{color:#8fb6ee}
 /* The browser's own scrollbars and form controls follow the face in force,
    not the operating system: the lines the site stylesheet carries, wrapped
    in :where() so they weigh nothing. This block sits after the piece's own
@@ -5423,12 +5439,23 @@ __DOSSIER_CSS__
 @media print{#__rb{display:none !important}}
 </style>
 <nav id="__rb" aria-label="Portfolio">
-  <a class="__rb-home" href="index.html">__MARK__Alex Rajcoomar</a>
-  <span class="__rb-right"><a href="library.html">Work</a><a class="__rb-far" href="__UP__">__UPNAME__</a><a class="__rb-far" href="atlas.html">Atlas</a><span class="__rb-far">__EMAIL__</span><a class="__rb-cv" href="resume.html">Resume</a></span>
+  <a class="__rb-home" href="index.html">__NAME__</a>
+  <span class="__rb-go">__NAV__</span>
+  <span class="__rb-right"><button type="button" id="__rb-theme" aria-label="Light theme" title="Light theme" hidden>__SUN____MOON__</button><a class="__rb-cv" href="resume.html">Resume</a></span>
   <span class="__rb-row dossier" data-dossier="__DOSSIER__">__ROW__</span>
   __FROM__
 </nav>
 <script>
+/* the bar's theme button: one press, the other theme, kept for every page */
+(function(){
+  var b=document.getElementById('__rb-theme'),d=document.documentElement;
+  if(!b||!window.__theme) return;
+  function other(){ return d.getAttribute('data-theme')==='light'?'dark':'light'; }
+  function say(){ var t=other()==='light'?'Light theme':'Dark theme'; b.setAttribute('aria-label',t); b.title=t; }
+  b.addEventListener('click',function(){ window.__theme(other()); });
+  new MutationObserver(say).observe(d,{attributes:true,attributeFilter:['data-theme']});
+  say(); b.hidden=false;
+})();
 /* the trail: which passages this browser has opened. The atlas reads it and
    rings them; the record lives in localStorage and never leaves the machine. */
 (function(){
@@ -6013,8 +6040,8 @@ document.addEventListener('DOMContentLoaded', function () {
   back.className = 'hire-back';
   back.href = target;
   back.textContent = 'Back to ' + label;
-  var right = document.querySelector('#__rb .__rb-right');
-  if (right) right.insertBefore(back, right.firstChild);
+  var places = document.querySelector('#__rb .__rb-go');
+  if (places) places.insertBefore(back, places.firstChild);
   else {
     back.classList.add('hire-back-standalone');
     document.body.insertBefore(back, document.body.firstChild);
@@ -6082,12 +6109,11 @@ def add_return(path, up="index.html", upname="Home", bar=True, p=None):
     pill = (RETURN_PILL.replace("__PILLS__", links).replace("__NAME__", esc(SHORT))
             .replace("__UP__", up).replace("__UPNAME__", upname))
     if bar:
-        top = (RETURN_BAR.replace("__MARKPX__", str(marks_mod.VARIANTS["bar"]["px"]))
-               .replace("__MARK__", marks_mod.svg("bar", cls="__mark mk-bar"))
-               .replace("__UP__", up).replace("__UPNAME__", upname)
+        places = "".join(f'<a href="{u}">{t}</a>' for u, t in NAV)
+        top = (RETURN_BAR.replace("__NAME__", esc(SHORT)).replace("__NAV__", places)
+               .replace("__SUN__", icon_named("sun", "__rb-sun")).replace("__MOON__", icon_named("moon", "__rb-moon"))
                .replace("__DOSSIER__", esc(p["slug"]) if p else "")
                .replace("__DOSSIER_CSS__", dossier_chrome_css())
-               .replace("__EMAIL__", hire_email(named=True))
                .replace("__ROW__", piece_row(p)).replace("__FROM__", piece_from(p)))
         if not p:
             top = top.replace('  <span class="__rb-row dossier" data-dossier=""></span>\n', "")
@@ -9381,13 +9407,6 @@ def check_site():
             if want is None or val.strip() != "%dpx" % want:
                 problems.append(_p("34", "site.css: a rule on the marks sets %s to %s; a mark may only be pinned to "
                                          "the size its stroke rule was computed for" % (prop, val.strip())))
-    # the bar injected into a piece meets that piece's stylesheet, so its box is
-    # pinned there; the pin must name the size the bar's mark is drawn at
-    barpx = marks_mod.VARIANTS["bar"]["px"]
-    barcss = re.search(r"#__rb \.__mark\{([^}]*)\}", RETURN_BAR.replace("__MARKPX__", str(barpx)), re.S)
-    if not barcss or not re.search(r"width:%dpx;height:%dpx" % (barpx, barpx), re.sub(r"\s+", "", barcss.group(1))):
-        problems.append(_p("34", "the bar injected into every piece does not pin its mark to %dpx, so a piece's own "
-                                 "stylesheet can draw it at a size its stroke rule was not computed for" % barpx))
     aud34 = marks_mod.audit(os.path.join(OUT, "content", "marks"))
     t34["invariants"], t34["carried"] = aud34["n"], aud34["carried"]
     t34["grid"] = marks_mod.grid(os.path.join(OUT, "content", "marks"))
