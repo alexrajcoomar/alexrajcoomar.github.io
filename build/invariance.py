@@ -38,6 +38,8 @@ unchanged, while any change to a word does not.
 import hashlib, html, json, os, re, sys
 from collections import Counter
 
+from remember import remember
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE_PATH = os.path.join(ROOT, "content", "invariants.json")
 LEDGER_PATH = os.path.join(ROOT, "content", "ledger.json")
@@ -106,6 +108,7 @@ _BLOCK_TAG = re.compile(
     r"details|ul|ol|table|thead|tbody|header|footer|main|body|br|hr|pre|nav|aside|figure)\b[^>]*>", re.I)
 
 
+@remember
 def readable(raw):
     """The body of the piece as text: owned blocks, head, scripts and styles
     removed, block tags turned to line breaks and other tags to spaces,
@@ -122,6 +125,7 @@ def readable(raw):
     return re.sub(r"\n+", "\n", t).strip()
 
 
+@remember
 def stripped(raw):
     """The file with the owned blocks and the head removed, for the byte
     record. The head is the build's: it stamps asset versions there on every
@@ -165,6 +169,7 @@ def _h(s):
     return hashlib.sha1(s.encode("utf-8")).hexdigest()[:12]
 
 
+@remember
 def extract_text_sets(text):
     """The sets a run of readable text carries. Used both for a whole piece and
     for a declared strike, so what a strike removes can be measured the same
@@ -181,6 +186,7 @@ def extract_text_sets(text):
     return {"numerals": nums, "refs": refs, "labels": labels, "sentences": sents}
 
 
+@remember
 def extract(raw):
     """Everything the check holds constant for one piece file."""
     body = _OWNED.sub(" ", raw)

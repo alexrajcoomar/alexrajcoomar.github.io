@@ -43,6 +43,8 @@ usage: python3 build/emdash.py --dry [files...]     report only
 """
 import json, os, re, sys
 
+from remember import remember
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DASH = "—"
 EN = "–"
@@ -163,6 +165,7 @@ def convert_html(raw):
     return "".join(parts), stats
 
 
+@remember
 def prose_dashes(raw):
     """How many em dashes stand in a page's prose: in text nodes outside
     script, style, textarea, pre, code, svg and the head, not counting a dash

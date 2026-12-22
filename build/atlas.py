@@ -40,6 +40,8 @@ import os
 import re
 import zlib
 
+from remember import remember
+
 # Headings that are page furniture rather than passages. Anything repeated
 # this many times inside one document is furniture by construction, which is a
 # rule rather than a list that has to be maintained by hand.
@@ -275,6 +277,7 @@ def _start(entry):
     return (math.cos(entry["theta"]) * r, y, math.sin(entry["theta"]) * r)
 
 
+@remember(key=lambda rule, zones: repr((rule, zones)))
 def settle(rule, zones):
     """Push the discs apart until no two touch, each kept inside its zone.
     A fixed number of steps in a fixed order, with no randomness, so the
