@@ -952,7 +952,15 @@ footer.site .cols{display:none !important}
   --cf-2:#86b6ef;   /* same hue, lighter ordinal step */
   display:grid;gap:var(--gap);align-items:start;
 }
-@media (min-width:64rem){ .corpus{grid-template-columns:minmax(0,1fr) 17rem} }
+/* The drawing takes the whole measure, because in a column beside its key the
+   names of the documents came out under seven pixels. The key stands over it,
+   where the line that names a row is still in sight of the row. */
+@media (min-width:64rem){
+  .corpus > .rail-app{order:-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem 2.4rem;align-items:start}
+  .corpus > .rail-app :is(h3,p:last-child){grid-column:1/-1}
+  .corpus > .rail-app > p:last-child{max-width:62rem}
+  .corpus > .rail-app > *{margin-top:0}
+}
 @media (prefers-color-scheme:dark){
   :root:where(:not([data-theme="light"])) .corpus{--cf-1:#3987e5;--cf-2:#cde2fb}
 }
@@ -1020,10 +1028,11 @@ footer.site .cols{display:none !important}
   font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif}
 #spec-vintage .axis{stroke:var(--baseline);stroke-width:1;fill:none}
 #spec-vintage .gridl{stroke:var(--gridline);stroke-width:1;fill:none}
-#spec-vintage .tk{fill:var(--text-muted);font-size:11px;font-variant-numeric:tabular-nums}
-#spec-vintage .lb-s{fill:var(--text-secondary);font-size:10.5px}
-#spec-vintage .lb-p{fill:var(--text-primary);font-size:11.5px;font-weight:640}
-#spec-vintage .val{fill:var(--text-primary);font-size:12px;font-weight:680;font-variant-numeric:tabular-nums}
+#spec-vintage .tk{fill:var(--text-muted);font-size:12.5px;font-variant-numeric:tabular-nums}
+#spec-vintage .lb-s{fill:var(--text-secondary);font-size:11.6px}
+#spec-vintage .lb-p{fill:var(--text-primary);font-size:13px;font-weight:640}
+#spec-vintage .val{fill:var(--text-primary);font-size:13px;font-weight:680;font-variant-numeric:tabular-nums}
+@media (max-width:63.99rem){#spec-vintage svg{min-width:54rem !important}}
 #spec-vintage .opened{fill:none;stroke:var(--text-primary);stroke-width:2}
 #spec-vintage .band{fill:var(--text-primary);opacity:.055}
 #spec-vintage .band-line{stroke:var(--text-primary);stroke-width:1;stroke-opacity:.35;fill:none}
@@ -1110,6 +1119,13 @@ footer.site .cols{display:none !important}
 /* table scroll wrapper: narrow screens clip the table rather than
    crushing the type below legibility */
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw:has(> .ctab) + .prose{margin-top:1.8rem}
+/* a column of figures is headed on the side the figures stand on */
+.ctab:has(tbody td:nth-child(2).tnum) thead th:nth-child(2),
+.ctab:has(tbody td:nth-child(3).tnum) thead th:nth-child(3),
+.ctab:has(tbody td:nth-child(4).tnum) thead th:nth-child(4),
+.ctab:has(tbody td:nth-child(5).tnum) thead th:nth-child(5),
+.ctab:has(tbody td:nth-child(6).tnum) thead th:nth-child(6){text-align:right}
 .tw > .ctab{min-width:30rem}
 
 /* the values table under a figure, folded away by default */
@@ -1656,6 +1672,7 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
   cursor:pointer;text-decoration:underline;text-underline-offset:2px;
   text-decoration-color:var(--rule-strong)
 }
+.offline-controls{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem 1.6rem}
 .linkbtn:hover{color:var(--accent);text-decoration-color:currentColor}
 .linkbtn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
@@ -1790,7 +1807,7 @@ body.atlas-free .atlas-h1{font-size:clamp(1.2rem,1.7vw,1.42rem);max-width:24em;
 .atlas-roles .chip[aria-checked="true"]{border-color:var(--accent);color:var(--ink);background:var(--panel)}
 .atlas-find{margin:.55rem 0 0}
 /* one passage a day, handed back to the owner and anyone else */
-.atoday{margin:.2rem 0 0;font-size:.82rem;color:var(--ink-3)}
+.atoday{margin:.6rem 0 0;font-size:.875rem;line-height:1.5;color:var(--ink-3)}
 .atoday a{color:var(--ink-2)}
 .atoday a:hover{color:var(--accent)}
 /* Meridian pooled-owner ledger & MUS sampling drawer */
@@ -4436,24 +4453,32 @@ body:not(.atlas-free) .atlas-find,body:not(.atlas-free) .atlas-lens{display:none
 .alab.full{box-shadow:none}
 .arlab{background:color-mix(in srgb,var(--paper) 84%,transparent);padding:.14rem .45rem .12rem;
   text-shadow:none;border-top:1px solid var(--rule-strong)}
-/* On a narrow screen the free view puts its controls under the sphere,
-   where a thumb that turns a mode can see what the mode did; the title,
-   the role and its finding follow. */
+/* On a narrow screen the page reads in four steps: what it is, the sphere
+   with its zoom and its key, the search with the role and the list it
+   filters, and last the plate's specification and the study tools, which no
+   first reader needs between the sphere and the list. */
 @media (max-width:63.99rem){
   body.atlas-free .atlas-side,body.atlas-free .freebar{display:contents}
   body.atlas-free .atlas-grid{row-gap:0}
   /* the page says what it is before it shows it */
-  body.atlas-free .atlas-h1{order:-5;margin:1.2rem 0 .5rem}
-  body.atlas-free .atlas-lede{order:-4;margin:0}
-  body.atlas-free .atlas-stagewrap{order:-3}
-  body.atlas-free .atlas-controls{order:-2;display:flex;margin:.35rem 0 0}
-  body.atlas-free .atlas-roles{order:-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;margin:.4rem 0 0}
+  body.atlas-free .atlas-stagewrap{display:contents}
+  body.atlas-free .atlas-h1{order:-20;margin:1.2rem 0 .5rem}
+  body.atlas-free .atlas-lede{order:-19;margin:0}
+  body.atlas-free .atlas-go{order:-18}
+  body.atlas-free .atlas-stage{order:-17}
+  body.atlas-free .atlas-under{order:-16}
+  body.atlas-free .ainstr{order:-15;margin:.35rem 0 0;padding:0}
+  body.atlas-free .atlas-tally{order:-14;margin:.7rem 0 0}
+  body.atlas-free .atlas-enc{order:-13;margin:0 0 .6rem}
+  body.atlas-free .atlas-controls{order:-12;display:flex;margin:.35rem 0 0}
+  body.atlas-free .atlas-roles{order:-11;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;margin:.4rem 0 0}
   body.atlas-free .atlas-controls input{min-height:44px}
   body.atlas-free .atlas-roles .chip{min-height:44px;padding:0 .4rem;font-size:.85rem}
   body.atlas-free .atlas-head{margin-top:1.4rem;padding-top:0}
   body.atlas-free .atlas-key{margin-top:1.4rem}
   body.atlas-free .atlas-count{margin-top:.75rem}
   body.atlas-free .adoc{margin-top:1rem}
+  body.atlas-free .afoot{order:1;margin-top:1.6rem;border-top:1px solid var(--rule);padding-top:1rem}
 }
 
 /* ---- the home page --------------------------------------------------
@@ -4890,11 +4915,6 @@ aside.ctx .ctx-sw a.on{
   .atlas-under .atlas-cap,.atlas-under .arestore{bottom:1.35rem}
 }
 @media (max-width:63.99rem){
-  body.atlas-free .atlas-stagewrap{display:flex;flex-direction:column}
-  body.atlas-free .atlas-stagewrap > .atlas-stage{order:1}
-  body.atlas-free .atlas-stagewrap > .atlas-under{order:2}
-  body.atlas-free .atlas-stagewrap > .ainstr{order:3;border-bottom:0;margin:.35rem 0 0;padding:0}
-  body.atlas-free .atlas-stagewrap > .afoot{order:4}
   .ainstr .atlas-modes{flex:1 1 100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
   .ainstr .chip,.ainstr-tools .chip,.atourbar .chip{min-height:44px;padding:0 .4rem;font-size:.85rem}
 }
@@ -5449,6 +5469,7 @@ html.selected-review h1.h1{max-width:16em;font-size:clamp(2.3rem,4vw,3.5rem);lin
 .prose .plate-nav{position:static;display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin-top:1.6rem;padding:0;border:0;background:none}
 .prose .pbtn{display:inline-flex;align-items:center;gap:.4rem;min-height:46px;font-size:1rem;font-weight:600}
 .prose .pbtn-go{padding:0 1.25rem}
+@media (max-width:40rem){.prose .pbtn-go{justify-content:space-between;padding-block:.6rem;text-align:left}}
 .prose .pbtn:not(.pbtn-go){flex:none;padding:0;border:0;color:var(--accent);font-weight:560}
 .prose .pbtn:not(.pbtn-go):hover{text-decoration:underline;text-underline-offset:.25em}
 .about-capabilities{display:grid;gap:0 clamp(2.4rem,5vw,4.5rem);border:0;background:none}
@@ -5824,6 +5845,7 @@ main:has(.home){overflow-x:clip}
 .atlas-tally li{display:flex;align-items:baseline;gap:.42rem}
 .atlas-tally .ak{align-self:center}
 .atlas-tally b{font-family:var(--serif);font-weight:400;font-size:1.4rem;line-height:1.2;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+@media (max-width:30rem){.atlas-tally{gap:.35rem .7rem;font-size:.875rem;justify-content:space-between}.atlas-tally b{font-size:1.2rem}.atlas-tally li{gap:.3rem}}
 .atlas-enc{margin:0 0 .8rem;max-width:34em;font-size:.97rem;color:var(--ink-2)}
 .atlas-enc summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;list-style:none;font-weight:540}
 .atlas-enc summary::-webkit-details-marker{display:none}
@@ -5957,7 +5979,7 @@ html.shelf-page .tools-bar .sortset{margin-left:auto}
 html.shelf-page .tools-bar .sortset select{min-height:44px;padding-block:0;padding-left:0;border:0;background-color:transparent;font-size:.97rem;font-weight:500}
 
 /* the standing readout: one line, not a second panel */
-html.shelf-page .denom{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem 1.6rem;margin:.35rem 0 0;padding:.65rem 0 0;border:0;border-top:1px solid var(--rule)}
+html.shelf-page .denom{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .5rem;margin:.35rem 0 0;padding:.65rem 0 0;border:0;border-top:1px solid var(--rule)}
 html.shelf-page .denom-h{margin:0;font-size:.95rem;color:var(--ink-3)}
 html.shelf-page .denom-l{display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;margin:0}
 html.shelf-page .denom-l > div{display:flex;align-items:baseline;gap:.4rem;padding:0;border:0}
@@ -6042,7 +6064,9 @@ html.selected-review .slotcount{position:static;margin:.2rem 0 .8rem;font:480 .9
 html.selected-review :is(.slots,.slotnames,.slotkey){font-size:.875rem}
 
 /* the two ways on, and the register behind its summary */
-html.selected-review .review-handoff{margin-top:clamp(3rem,6vw,4.5rem);padding:1.5rem 0 0;border:0;border-top:1px solid var(--ink);background:none}
+html.selected-review .review-handoff{margin-top:0;padding:1.5rem 0 0;border:0;border-top:1px solid var(--ink);background:none}
+/* one rule closes the list and opens what follows it */
+html.selected-review .support-card:last-child{border-bottom:0;padding-bottom:clamp(2.4rem,4vw,3.4rem)}
 html.selected-review .handoff-label{font-size:.95rem;font-weight:600}
 html.selected-review .handoff-line{font-size:1rem}
 html.selected-review .handoff-who{font-size:.9rem;font-weight:480}
@@ -6301,12 +6325,15 @@ html.quiet-404 .lost-h{font-size:clamp(2.5rem,5.2vw,4.2rem);text-align:center}
 .lost-p{margin:0 auto;max-width:34rem;text-align:center;font-size:1.08rem;line-height:1.55;color:var(--ink-2)}
 .lost-go{display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem 2rem;margin:.9rem 0 0}
 .lost-go .lost-r{flex:1 0 100%;justify-content:center;color:var(--ink-2)}
+@media (max-width:40rem){html.quiet-404 .lost-r{display:block;padding-block:.6rem;text-align:center}}
 
 /* About */
 .about-facts{border-top:1px solid var(--rule)}
 .about-facts h2,.about-page .sechead h2{margin:0;font-family:var(--serif);font-size:clamp(2rem,3.2vw,2.8rem);font-weight:400;letter-spacing:-.024em;line-height:1.08}
 .facts-l{margin:1.5rem 0 0;border-top:1px solid var(--ink)}
 .facts-l div{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:.2rem 2rem;padding:.95rem 0;border-bottom:1px solid var(--rule)}
+/* the next section is ruled off already */
+.facts-l div:last-child{border-bottom:0}
 .facts-l dt{font-weight:600;color:var(--ink)}
 .facts-l dd{margin:0;max-width:46rem;line-height:1.55;color:var(--ink-2)}
 .about-page .sechead{border-bottom:1px solid var(--ink);padding-bottom:.8rem}
@@ -6378,7 +6405,8 @@ html.shelf-page .denom-l > div{flex-direction:row-reverse}
   .amob-ochip,.amob-go,.amob-sec{font-family:"InterVar","InterFallback",system-ui,sans-serif;font-size:.86rem}
 }
 @media (max-width:47.49rem){
-  .wd-co{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  /* the drawing's own label says cut-off, so nobody loses the word */
+  .wd-co{display:none}
   .fig-wood figcaption{margin-top:9.6rem}
   .ps-s .ps-h{align-items:flex-end}
   .ps-h .sw{white-space:nowrap}
@@ -6442,15 +6470,30 @@ html.shelf-page .denom-l > div{flex-direction:row-reverse}
      it stands on without a script; a switch prints as its words, when it is on */
   :root:has(.home){font-size:90%}
   .wooded .wd-t::before{display:block}
-  .wd-box{height:18rem}
+  .wd-box{height:15rem}
   .wd-t.on b{font-size:1.75rem}
   .wd-t span{padding-top:1.5rem}
   .wd-cut.loose{padding-left:14%}
+  /* and the sentence about the rest of the forest stays with the forest */
+  .wd-rest{display:none}
   .fig figcaption .jsonly,.sw i,.sw input:not(:checked)~span{display:none !important}
   .home .exhibit{padding-block:1.2rem !important}
   .home .ex-more{margin-top:1rem;padding-top:.8rem;break-inside:avoid}
   .home .ex-more h3{break-after:avoid}
+  :root:has(.home) :is(.results .item,.close){break-inside:avoid}
+  :root:has(.home) .close h2{break-after:avoid}
   .atlas-stage{display:block;height:auto;max-height:none;aspect-ratio:auto;break-inside:avoid;margin:0 0 1rem}
   .atlas-stage > :not(canvas){display:none !important}
   .atlas-stage canvas{position:static !important;width:auto !important;height:3.8in !important;max-width:100%;margin:0 auto;object-fit:contain}
 }
+
+/* ---- one hand for every control ----
+   Hover: a link already underlined thickens its line; a link that is not is
+   underlined; a control in plain ink turns the accent. Pressed: whatever is
+   under the finger dims at once and returns when it is let go. Focus keeps the
+   one blue ring each control already has. */
+:is(.inlink,.prose a:not(.pbtn),.note a,.rcontact a,.caselead a,.lens-find-line a,.rg-a,.register a,.sechead a):hover{text-decoration-line:underline;text-decoration-thickness:2px}
+:is(.stmt a,.hirebrief summary):hover,.full-audit summary:hover > :last-child{text-decoration:underline;text-underline-offset:.25em}
+:is(.what,.specimen) summary:hover,.sortset select:hover{color:var(--accent)}
+:is(.tools-bar,.atlas-controls) input:hover,html.shelf-page .tools-bar input[type=search]:hover{border-color:var(--ink)}
+@media screen{:is(a[href],button,summary,label.sw,[role="button"]):active{opacity:.65}}

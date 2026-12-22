@@ -56,12 +56,14 @@
     var bar = doc.getElementById("__rb");
     if (bar) bar.parentNode.insertBefore(wrap, bar.nextSibling); else doc.body.insertBefore(wrap, doc.body.firstChild);
     function pinned() {
-      if (innerWidth > 1024) return;
+      if (innerWidth >= 1408) return;
       wrap.classList.toggle("still", [].slice.call(doc.body.querySelectorAll("*")).some(function (el) {
         if (wrap.contains(el) || el.closest("table")) return false;
         var cs = getComputedStyle(el);
         return (cs.position === "sticky" || cs.position === "fixed") && cs.display !== "none" && cs.visibility !== "hidden"
-          && parseFloat(cs.top) < 9 && el.offsetWidth > innerWidth * 0.6 && el.offsetHeight < innerHeight * 0.6;
+          && (parseFloat(cs.top) < 9 && el.offsetWidth > innerWidth * 0.6 && el.offsetHeight < innerHeight * 0.6
+            /* or a contents rail beside the text, which starts where the strip would lie */
+            || cs.position === "sticky" && parseFloat(cs.top) < 45 && el.offsetWidth > 120 && el.offsetHeight > innerHeight * 0.6);
       }));
     }
     pinned(); addEventListener("resize", pinned, { passive: true });
@@ -89,7 +91,12 @@
         if (cur > -1) links[cur].removeAttribute("aria-current");
         cur = best;
         if (cur > -1) links[cur].setAttribute("aria-current", "true");
-        btn.textContent = cur > -1 ? "Sections · " + (cur + 1) + " of " + heads.length : "Sections";
+        btn.textContent = "Sections";
+        if (cur > -1) {
+          var at = doc.createElement("span");
+          at.textContent = " · " + (cur + 1) + " of " + heads.length;
+          btn.appendChild(at);
+        }
       }
     }
     function queue() { if (!ticking) { ticking = true; requestAnimationFrame(run); } }

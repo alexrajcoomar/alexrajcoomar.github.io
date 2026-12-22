@@ -3322,7 +3322,7 @@ def fig_readings():
             f'<p class="wd-cut loose" style="--y:{Y(cuts[0])}"><b>{_minus(cuts[0])}</b> loose<span class="wd-co"> cut-off</span></p>'
             f'<ol class="wd">{trees}</ol></div>'
             f'<figcaption><b class="jsonly">Choose a tree.</b> Height is the score: above a line, that cut-off flags the filing. '
-            f'The rest of the forest is drawn, and measures nothing.</figcaption></figure>', reads, cuts, over, verdict(reads[0][2]))
+            f'<span class="wd-rest">The rest of the forest is drawn, and measures nothing.</span></figcaption></figure>', reads, cuts, over, verdict(reads[0][2]))
 
 
 def fig_slips():
@@ -5331,7 +5331,7 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
   #__rb#__rb .__rb-from{padding-top:0}
   #__rb .__rb-from[open]{order:5}
   #__rb .__rb-from summary{display:flex;align-items:center;min-height:44px}
-  #__rb-pill a,#__rb-pill.__rb-pair a,#__rb-hire .hire-links a{
+  #__rb-pill a,#__rb-hire .hire-links a{
     min-height:44px;min-width:44px;align-items:center;padding-block:.35rem
   }
 }
@@ -5425,16 +5425,50 @@ __DOSSIER_CSS__
 <!--/__rb-->
 """
 
-TOOL_PILLS = """<div id="__rb-pill" class="__rb-pair">
+# A tool that fills the screen carries no bar, so its two ways out stand in one
+# quiet row at the very top, in the page's own markup: there on arrival at every
+# width and with scripts off, over nothing, on the column the bar keeps. It used
+# to float over the tool on a laptop, or fall to the foot of the page where the
+# tool's own sheet stopped it floating.
+TOOL_ROW = """
+<!--__rbp-->
+<style id="__rbt-style">
+:root #__rb-pill.__rb-pair{
+  --u:max(16px,1rem);position:static;inset:auto;z-index:auto;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  width:auto;min-width:0;max-width:none;min-height:0;margin:0;padding:0 calc(clamp(16px,4vw,48px) + max(0px,50% - var(--u)*41));
+  background:#faf9f6;border:0;border-bottom:1px solid #ddd9cf;border-radius:0;box-shadow:none;opacity:1;transform:none;pointer-events:auto;
+  font:520 14px/1.25 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:0;text-align:left;text-transform:none
+}
+:root #__rb-pill.__rb-pair a{
+  display:inline-flex;align-items:center;min-width:0;min-height:44px;margin:0;padding:0;
+  background:none;border:0;border-radius:0;box-shadow:none;color:#55524a;font:inherit;letter-spacing:0;text-decoration:none
+}
+:root #__rb-pill.__rb-pair a:hover{color:#14509b}
+:root #__rb-pill.__rb-pair a:active{color:#16150f}
+:root #__rb-pill.__rb-pair a:focus-visible{outline:2px solid #14509b;outline-offset:-3px}
+:root[data-theme="dark"] #__rb-pill.__rb-pair{background:#0d0e11;border-bottom-color:#26282d}
+:root[data-theme="dark"] #__rb-pill.__rb-pair a{color:#b9bbc1}
+:root[data-theme="dark"] #__rb-pill.__rb-pair a:hover{color:#8fb6ee}
+:root[data-theme="dark"] #__rb-pill.__rb-pair a:active{color:#f3f3f0}
+:root[data-theme="dark"] #__rb-pill.__rb-pair a:focus-visible{outline-color:#8fb6ee}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme]) #__rb-pill.__rb-pair{background:#0d0e11;border-bottom-color:#26282d}
+  :root:not([data-theme]) #__rb-pill.__rb-pair a{color:#b9bbc1}
+  :root:not([data-theme]) #__rb-pill.__rb-pair a:hover{color:#8fb6ee}
+}
+@media print{:root #__rb-pill.__rb-pair{display:none !important}}
+</style>
+<nav id="__rb-pill" class="__rb-pair" aria-label="Portfolio">
 <a href="__UP__">&#8592; __UPNAME__</a><a href="resume.html">__NAME__ · Resume</a>
-</div>"""
+</nav>
+<!--/__rbp-->
+"""
 
 RETURN_PILL = """
 <!--__rbp-->
-<!-- The pill styles itself: this block used to live only with the top bar,
-     so the seven tool pages, which carry the pill alone, rendered it as an
-     unstyled link at the very end of the document. Whatever carries the
-     pill now carries its style. -->
+<!-- The way back that follows a reader down a long page, and what every
+     standalone piece shares at its foot. A tool's own two links stand in a
+     row at its top. -->
 <style id="__rbp-style">
 #__rb-pill{
   position:fixed;left:14px;bottom:14px;z-index:2147483000;box-sizing:border-box;
@@ -5454,42 +5488,15 @@ RETURN_PILL = """
 :root[data-theme="dark"] #__rb-pill:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 @media (prefers-reduced-motion:reduce){#__rb-pill{transition:none}}
 @media print{#__rb-pill{display:none !important}}
-/* On a phone nothing floats over the words. The way back stands in the flow:
-   at the foot of a page that has the bar, and at the head of one that has not. */
-@media (max-width:44rem){
-  #__rb-pill:not(.__rb-pair){position:static;margin:1.25rem 1rem;opacity:1;transform:none;pointer-events:auto;transition:none;
-    padding:.35rem 0;background:none;border:0;color:#14509b;font-size:15px;font-weight:560}
-  :root[data-theme="dark"] #__rb-pill:not(.__rb-pair){background:none;color:#8fb6ee}
-}
-#__rb-pill.__rb-pair{
-  max-width:calc(100% - 28px);padding:0;border:0;background:none;gap:6px;
-}
-/* The single pill's dark-face and hover fills outrank the rule above, and
-   showed as a light block in the gap between the two links. The pair is a
-   container, not a surface: only its links are painted. */
-:root #__rb-pill.__rb-pair,:root #__rb-pill.__rb-pair:hover{
-  background:none;border-color:transparent
-}
-#__rb-pill.__rb-pair a{
-  display:inline-flex;align-items:center;min-width:0;min-height:44px;box-sizing:border-box;padding:0 .9rem;
-  font:inherit;line-height:1.25;text-align:center;overflow-wrap:anywhere;
-  background:#faf9f6;color:#55524a;border:1px solid #bfb9aa;border-radius:0;text-decoration:none
-}
-#__rb-pill.__rb-pair a:hover{background:#16150f;border-color:#16150f;color:#faf9f6}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) #__rb-pill.__rb-pair a{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
-  :root:not([data-theme="light"]) #__rb-pill.__rb-pair a:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
-}
-:root[data-theme="dark"] #__rb-pill.__rb-pair a{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
-:root[data-theme="dark"] #__rb-pill.__rb-pair a:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
-#__rb-pill.__rb-pair a:focus-visible,#__rb a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
-@media (min-width:64.001rem) and (min-height:40.001rem){body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}}
-@media (max-width:64rem),(max-height:40rem){
-  :root #__rb-pill.__rb-pair,:root[data-theme] #__rb-pill.__rb-pair{position:static;display:flex;justify-content:space-between;gap:1rem;width:100%;max-width:none !important;margin:0 !important;box-sizing:border-box;
-    padding:0 1rem;opacity:1;transform:none;pointer-events:auto;transition:none;background:#faf9f6;border:0;border-bottom:1px solid #ddd9cf}
-  :root[data-theme="dark"] #__rb-pill.__rb-pair{background:#0d0e11;border-color:#26282d}
-  :root[data-theme] #__rb-pill.__rb-pair a,:root[data-theme] #__rb-pill.__rb-pair a:hover{min-height:2.75rem;padding:0;background:none;border:0;color:#55524a;font-size:14px;font-weight:520}
-  :root[data-theme="dark"] #__rb-pill.__rb-pair a,:root[data-theme="dark"] #__rb-pill.__rb-pair a:hover{color:#b9bbc1}
+/* It floats only where the margin holds it. Anywhere narrower it would lie on
+   the first words of every line, so it stands at the foot of the page. */
+@media (max-width:95.99rem){
+  #__rb-pill{position:static;display:flex;width:auto;margin:0;padding:.75rem calc(clamp(20px,4vw,48px) + max(0px,50% - 656px)) 1.25rem;opacity:1;transform:none;pointer-events:auto;transition:none;
+    background:none;border:0;color:#14509b;font-size:15px;font-weight:560}
+  :root[data-theme="dark"] #__rb-pill{background:none;color:#8fb6ee}
+  #__rb-pill:hover,:root[data-theme="dark"] #__rb-pill:hover{background:none;text-decoration:underline;text-underline-offset:.25em}
+  #__rb-pill:hover{color:#14509b}
+  :root[data-theme="dark"] #__rb-pill:hover{color:#8fb6ee}
 }
 /* A tool keeps its original provenance line in the end card. */
 #__rb-from{margin:0;font:400 13px/1.45 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#66635a;max-width:70ch}
@@ -5541,28 +5548,16 @@ __PILLS__
 <script>
 (function(){
   var p=document.getElementById('__rb-pill'); if(!p) return;
-  /* On a page with the top bar the pill waits until the bar has scrolled
-     out of reach. On a page without one (the tools carry no bar, because a
-     bar inside a full-screen application sits in the wrong place) the pill
-     is the only way back, so it is there from the first paint: a tool
-     screen shorter than the threshold used to strand the reader entirely. */
-  var TH=document.getElementById('__rb')?160:-1;
+  /* the pill waits until the bar at the top has scrolled out of reach */
+  var TH=160;
   var t=false, last=0;
   function run(){ t=false;
     var y=window.scrollY||document.documentElement.scrollTop;
-    if(TH<0) p.classList.add('__on');
-    else if(y<=TH||y>last+4) p.classList.remove('__on');
+    if(y<=TH||y>last+4) p.classList.remove('__on');
     else if(y<last-4) p.classList.add('__on');
     last=y; }
   function q(){ if(!t){ t=true; requestAnimationFrame(run); } }
   addEventListener('scroll',q,{passive:true}); run();
-  /* a tool on a phone or a tablet: the two links head the page instead of floating on it */
-  if(TH<0&&window.matchMedia&&!document.querySelector('header.top')){
-    var phone=matchMedia('(max-width:64rem),(max-height:40rem)');
-    var place=function(){ if(phone.matches) document.body.insertBefore(p,document.body.firstChild); else document.body.appendChild(p); };
-    if(phone.matches) place();
-    if(phone.addEventListener) phone.addEventListener('change',place);
-  }
 })();
 /* a drawing on a phone: where its smallest label would be drawn well under 9px
    (under 8.5, so that no frame scrolls for a hair), the drawing is set wide
@@ -5617,7 +5612,7 @@ __PILLS__
   document.addEventListener('toggle',soon,true); document.addEventListener('click',soon);
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(soon);
 })();
-/* the trail, for the pages that carry only the pill (the tools) */
+/* the trail, for the pages without the bar (the tools) */
 (function(){
   if(window.__trailed) return; window.__trailed=1;
   if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){
@@ -5909,6 +5904,8 @@ HIRE_STYLE = """
 }
 @media (min-width:100rem){#__rb-hire{--u:clamp(16px,min(8px + .5vw,1.76svh),20px)}}
 #__rb-hire > div{max-width:none;margin:0;padding-inline:max(0px,50% - var(--u)*41 + var(--g))}
+/* inside a piece's own column the column is the edge, so it adds none */
+:not(body) > #__rb-hire,:not(body) > #__rb-hire > div{padding-inline:0}
 #__rb-hire > div > *{max-width:70ch}
 #__rb-hire .hire-links{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-block:.65rem}
 #__rb-hire a{color:#14509b;font:inherit;text-decoration:underline;text-underline-offset:.2em}
@@ -6066,9 +6063,13 @@ def add_return(path, up="index.html", upname="Home", bar=True, p=None):
     # made from stands in its end card.
     under = bar and '<header class="top">' in text
     case = bar and p is not None and p["k"] == "Tool"
-    links = '<a id="__rb-pill" href="__UP__">&#8592; __UPNAME__</a>' if bar else TOOL_PILLS
-    pill = (RETURN_PILL.replace("__PILLS__", links).replace("__NAME__", esc(SHORT))
-            .replace("__UP__", up).replace("__UPNAME__", upname))
+    links = '<a id="__rb-pill" href="__UP__">&#8592; __UPNAME__</a>' if bar else ""
+    pill = RETURN_PILL.replace("__PILLS__", links).replace("__UPNAME__", upname).replace("__UP__", up)
+    if not bar and '<header class="top">' not in text:
+        # under the site's own header the row would only say it twice
+        row = TOOL_ROW.replace("__NAME__", esc(SHORT)).replace("__UPNAME__", upname).replace("__UP__", up)
+        m = _body_tag(text)
+        text = (text[:m.end()] + row + text[m.end():]) if m else (row + text)
     if bar:
         places = "".join(f'<a href="{u}">{t}</a>' for u, t in NAV)
         top = (RETURN_BAR.replace("__NAME__", esc(SHORT)).replace("__NAV__", places)
@@ -6335,23 +6336,19 @@ afm321-retirement-plan afm291-revenue-atlas business-law-primer law-arena skill-
 practice-arena econ102-exam-trainer revenue-recognition afm291-inventory-gap-map econ102-visual-reference
 positive-vs-normative kennedy-dossier monroe-case-file transformers-study-guide spanish-a1-cafe""".split()}
 
-# a title set in the middle of its page stays there
-TITLE_CENTRED = {"kennedy-dossier.html", "monroe-case-file.html"}
-
 def title_at(url, text):
     if url in TITLE_AT:
         return TITLE_AT[url]
     return ".docmast-h1" if 'class="docmast-h1"' in text or '<header class="docmast">' in text else "h1"
 
-def title_style(sel, centred=False):
+def title_style(sel):
     """The title is named, so the browser can move the title that was pressed
     into it, and its box is its words, so the move keeps their proportions. The
     page opts in here and not in a linked sheet: a sheet that arrives after the
     first frame is too late, and the browser then drops the move with an error."""
     return ('<style id="__title">@view-transition{navigation:auto}'
             '@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}'
-            '%s{view-transition-name:piece-title;width:fit-content%s}</style>'
-            % (sel, ";margin-inline:auto!important" if centred else ""))
+            '%s{view-transition-name:piece-title;width:fit-content}</style>' % sel)
 
 def head_block(p):
     url  = SITE_URL + "/" + p["url"]
@@ -6383,7 +6380,7 @@ def head_block(p):
 {THEME_JS}
 <link rel="stylesheet" href="{asset('pieces.css')}">
 {'<link rel="stylesheet" href="' + asset('voice.css') + '">' if p['url'] in OLD_VOICE else ''}
-{title_style(p.get('_title') or 'h1', p['url'] in TITLE_CENTRED)}
+{title_style(p.get('_title') or 'h1')}
 {_HEAD_END}"""
 
 # One tag, matched properly: [^>]* is wrong for any tag whose attribute value
@@ -6663,8 +6660,8 @@ def own_flowcharts(path):
 def add_returns_everywhere():
     """Two things per standalone piece: the head metadata the build owns, and a
     way back into the site. The bar is skipped where a page already carries full
-    navigation, and the tools get the floating pill only, because a bar inside a
-    full-screen application sits in the wrong place. The head is normalised on
+    navigation, and the tools get one quiet row of two links at the top, because
+    a full bar over a full-screen application sits in the wrong place. The head is normalised on
     every piece regardless, including the converted notes."""
     # the generated pages carry full navigation; the editor is the other
     # page that is not a piece
@@ -8422,7 +8419,7 @@ def check_site():
         return out
     try:
         _vocab = _hexes(open(os.path.join(OUT, "site.css"), encoding="utf-8").read())
-        _chrome = _hexes(RETURN_BAR) | _hexes(RETURN_PILL)
+        _chrome = _hexes(RETURN_BAR) | _hexes(RETURN_PILL) | _hexes(TOOL_ROW)
         T["chrome"] = {"n": len(_chrome)}
         look("11", "site")
         _stray = _chrome - _vocab - {"ffffff", "000000"}

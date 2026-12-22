@@ -730,16 +730,35 @@
   /* ------------------------------------ a title keeps its place --
      When a link opens a piece, the title on this page is named just before
      the page is swapped out, and the piece's own title carries the same name,
-     so the browser moves one into the other. Browsers without cross-page
-     transitions never fire the event, and a reader who asked for less motion
-     gets no transition at all. */
+     so the browser moves one into the other. On the way back the title that
+     was pressed takes the name again, if it is on the screen, and the piece's
+     title returns to it. A converted note loads this file too and its own title
+     carries the name already, so nothing is named there. Browsers without
+     cross-page transitions never fire the events, and a reader who asked for
+     less motion gets no transition at all. */
   (function () {
     var last = null;
     addEventListener("click", function (e) { last = e.target.closest && e.target.closest("a[href]"); }, true);
     addEventListener("pageswap", function (e) {
-      if (!e.viewTransition || !last || reduced) return;
+      if (!e.viewTransition || !last || reduced || document.getElementById("__title")) return;
       var row = last.querySelector(".sx-t,.rp-t") || (last.closest("h3,.res,.item,.priority-title,.support-title-card") && last);
       if (!row || row.getBoundingClientRect().bottom < 0) return;
+      row.style.viewTransitionName = "piece-title";
+      e.viewTransition.finished.then(function () { row.style.viewTransitionName = ""; }, function () {});
+    });
+    addEventListener("pagereveal", function (e) {
+      if (!e.viewTransition || reduced || document.getElementById("__title")) return;
+      var act = window.navigation && navigation.activation;
+      if (!act || act.navigationType !== "traverse" || !act.from || !act.from.url) return;
+      var file = act.from.url.split(/[?#]/)[0].split("/").pop();
+      if (!file) return;
+      var links = document.querySelectorAll('a[href^="' + file + '"]'), row = null;
+      for (var i = 0; i < links.length && !row; i++) {
+        var a = links[i], t = a.querySelector(".sx-t,.rp-t") || (a.closest("h3,.res,.item,.priority-title,.support-title-card") && a);
+        var box = t && t.getBoundingClientRect();
+        if (box && box.width && box.bottom > 0 && box.top < innerHeight) row = t;
+      }
+      if (!row) return;
       row.style.viewTransitionName = "piece-title";
       e.viewTransition.finished.then(function () { row.style.viewTransitionName = ""; }, function () {});
     });
@@ -2011,8 +2030,9 @@
         if (best && !small) tags.push([best[0], best[1], k]);
       }
       /* the index contours carry their level, so the field states what it
-         measures; the plate specification names the kernel */
-      if (!tags.length || dragT) return;
+         measures; the plate specification names the kernel. The link preview
+         shows the globe without its key, so it asks for no levels. */
+      if (!tags.length || dragT || host.hasAttribute("data-no-levels")) return;
       ctx.save();
       ctx.font = "500 8px 'IBMPlexMono', ui-monospace, monospace";
       ctx.textAlign = "center";
