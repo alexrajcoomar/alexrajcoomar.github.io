@@ -871,7 +871,7 @@ def build(ctx):
 
     t = T.get("preview", {})
     checked("A link to the site says what the site records before anyone clicks it: the site card was drawn saying the "
-            "name and the headline content/pieces.json records, and the home, about and selected-work pages each give "
+            "name, the co-op term and the headline content/pieces.json records, and the home, about and selected-work pages each give "
             "search and link previews one description that carries the recorded co-op term and the first paid-work "
             "proof content/resume.json declares, in the resume's own words.",
             ["48"],

@@ -58,7 +58,7 @@ const FACES = {
   italic: 'fonts/sourceserif4-chrome-italic.woff2',
   mono:   'fonts/ibmplexmono-chrome-500.woff2'
 };
-const PIECE_FACES = ['font', 'serif'], SITE_FACES = ['serif', 'italic', 'mono'];
+const PIECE_FACES = ['font', 'serif'], SITE_FACES = ['font', 'serif', 'italic', 'mono'];
 const faceBytes = {}, FACE_SHA = {};
 for (const k of Object.keys(FACES)) {
   faceBytes[k] = readOr(path.join(ROOT, FACES[k]));
@@ -150,14 +150,15 @@ function cardHTML(p) {
 }
 
 /* The site card is what a link to the home page, the about page or the
-   selected work shows before anyone clicks it. It carries two lines and
-   nothing else: the name and the headline, both from content/pieces.json,
-   beside the globe the first screen opens on. Nothing is typed here. The same
-   two lines are derived by preview_says() in build/build_site.py, and check
+   selected work shows before anyone clicks it. It carries three lines and
+   nothing else: the name, the co-op term and the headline, all from
+   content/pieces.json, beside the globe the first screen opens on. Nothing is
+   typed here. The same lines are derived by preview_says() in build/build_site.py, and check
    48 holds the record written below to them, so a headline that moves without
    a redraw is named. */
 const plain = h => String(h || '').replace(/<[^>]+>/g, '').trim();
-const siteCard = { slug: '__site', says: [String(site.short || '').trim(), plain(site.headline)] };
+const term = String(site.coop_term || '').trim() && 'Available for co-op, ' + String(site.coop_term).trim();
+const siteCard = { slug: '__site', says: [String(site.short || '').trim(), term, plain(site.headline)].filter(Boolean) };
 
 /* The globe on the card: painted in a box this many pixels wide, shown at this
    width, with its centre here. The box is smaller than the picture so lines
@@ -169,13 +170,14 @@ function siteCardHTML(globe) {
   const line = esc(site.headline).replace(/&lt;(\/?)em&gt;/g, '<$1em>');
   return `<!DOCTYPE html><html><head><meta charset="utf-8">
 <style>
-  ${faceCSS(['serif', 'italic'])}${BASE}
+  ${faceCSS(['font', 'serif', 'italic'])}${BASE}
   img{position:absolute;width:${GLOBE.shown}px;height:${GLOBE.shown}px;
     left:${GLOBE.x - GLOBE.shown / 2}px;top:${GLOBE.y - GLOBE.shown / 2}px}
   h1{position:absolute;left:61px;bottom:56px;width:640px;font-size:88px}
   em{color:#8fb6ee}
+  .term{position:absolute;left:65px;top:122px;font:450 29px/1.3 "InterVar",sans-serif;letter-spacing:-.006em;color:#b9bbc1}
 </style></head><body>
-  <img src="${globe}" alt=""><p class="name">${esc(site.short)}</p><h1>${line}</h1>
+  <img src="${globe}" alt=""><p class="name">${esc(site.short)}</p>${term ? `<p class="term">${esc(term)}</p>` : ''}<h1>${line}</h1>
 </body></html>`;
 }
 
@@ -297,13 +299,13 @@ function record(cards, order) {
       await page.setContent(p.says ? siteCardHTML(await takeGlobe(browser)) : cardHTML(p), { waitUntil: 'load' });
       await page.evaluate(() => document.fonts.ready);
       const face = await page.evaluate(() => Array.from(document.fonts).map(f => f.status));
-      if (face.length !== 2 || face.some(x => x !== 'loaded')) {
+      if (face.length !== (p.says ? 3 : 2) || face.some(x => x !== 'loaded')) {
         throw new Error('an embedded face did not load (' + (face.join(', ') || 'no face') + ')');
       }
       if (asked.length) throw new Error('the card asked for ' + asked[0]);
       // type that no longer fits its place is a fault in the card, not a card
       const fits = await page.evaluate(() => {
-        const n = document.querySelector('.name').getBoundingClientRect(), h = document.querySelector('h1').getBoundingClientRect();
+        const n = (document.querySelector('.term') || document.querySelector('.name')).getBoundingClientRect(), h = document.querySelector('h1').getBoundingClientRect();
         return h.top >= n.bottom + 24 && document.querySelector('h1').scrollWidth <= document.querySelector('h1').clientWidth;
       });
       if (!fits) throw new Error('its words no longer fit');

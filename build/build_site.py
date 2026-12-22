@@ -711,12 +711,14 @@ HOME_ROWS = 7
 
 
 def featured_pieces():
-    """The pieces recorded as featured, in the order content/pieces.json
-    lists them. The count is not fixed here: it is whatever the file
+    """The pieces recorded as featured. The count is not fixed here: it is whatever the file
     declares, so the selected page and the resume cannot print different
     numbers of the same set. The home band takes the first HOME_ROWS of
-    them and says so."""
-    return [q for q in P if q["featured"]]
+    them and says so. They stand in the order the review map gives them, so
+    the resume and the home page lead with the same work the selected page does."""
+    order = [d["slug"] for side in ("primary", "supporting") for d in REVIEW.get(side) or ()]
+    return sorted((q for q in P if q["featured"]),
+                  key=lambda q: order.index(q["slug"]) if q["slug"] in order else len(order))
 _CASE_H = re.compile(r"<(h[1-6])\b([^>]*)>(.*?)</\1>", re.S | re.I)
 
 
@@ -1024,13 +1026,14 @@ def proof_callout():
 # headline, beside the home page's own globe; the description under it
 # carries the co-op term and the first paid-work proof. All four come from
 # content/pieces.json and content/resume.json and nothing is typed here.
-# build/cards.js draws the two lines onto og-card.png from the same file, and
+# build/cards.js draws its lines onto og-card.png from the same file, and
 # check 48 holds the card's record and every shell page's description to what
 # is derived here.
 def preview_says():
-    """The two lines the site card draws, as plain text: the name and the
-    headline the home page opens on."""
-    return [SHORT, html.unescape(re.sub(r"<[^>]+>", "", S.get("headline") or "")).strip()]
+    """The lines the site card draws, as plain text: the name, the
+    availability while a term is open, and the headline the home page opens on."""
+    return [x for x in (SHORT, "Available for co-op, %s" % COOP_TERM if COOP_TERM else "",
+                        html.unescape(re.sub(r"<[^>]+>", "", S.get("headline") or "")).strip()) if x]
 
 
 def preview_hire():
@@ -10766,7 +10769,7 @@ def check_site():
             t45["host"] += 1
             problems.append(_p("45", "%s: drawn for %s, and the site is at %s; node build/cards.js redraws it"
                                      % (png45, r45.get("host") or "no recorded host", host45)))
-        wrong45 = [k for k in (("serif", "italic", "mono") if slug45 == "__site" else ("font", "serif"))
+        wrong45 = [k for k in (("font", "serif", "italic", "mono") if slug45 == "__site" else ("font", "serif"))
                    if r45.get(k) != face45[k][1]]
         t45["font"] += bool(wrong45)
         for k45 in wrong45:
@@ -10998,9 +11001,9 @@ def check_site():
 
     # 48. the link preview says what the site records. The site card is a
     # picture, so its words are held through the record build/cards.js wrote
-    # when it drew them: they must be the two lines preview_says() derives
-    # from content/pieces.json, the name and the headline, so a headline that
-    # moves without a redraw is named. Each shell page that describes the person
+    # when it drew them: they must be the lines preview_says() derives
+    # from content/pieces.json, the name, the co-op term and the headline, so a
+    # term or a headline that moves without a redraw is named. Each shell page that describes the person
     # (home, about, selected work) gives search and link previews one
     # description, the same in both tags, and it carries the availability and
     # the proof sentence exactly as derived.
