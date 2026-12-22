@@ -91,7 +91,7 @@ def _readable(text):
     # every block the build writes into a piece is chrome, whatever it holds:
     # the keyboard sheet inside the owned tail carries an <h2>, and the day
     # the tail was first written it became a "section" of 22 documents
-    t = re.sub(r"<!--__(?:docend[^>]*|foot|tail|from|long)-->.*?<!--/__(?:docend|foot|tail|from|long)-->", "", t, flags=re.S)
+    t = re.sub(r"<!--__(?:docend[^>]*|foot|tail|from|long|flow|key)-->.*?<!--/__(?:docend|foot|tail|from|long|flow|key)-->", "", t, flags=re.S)
     t = re.sub(r"<(script|style)\b[^>]*>.*?</\1>", "", t, flags=re.S | re.I)
     # dialogs are controls, not passages
     t = re.sub(r'<div\b[^>]*role="dialog"[^>]*>.*?</div>\s*</div>\s*</div>', "", t, flags=re.S | re.I)

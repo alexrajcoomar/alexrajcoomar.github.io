@@ -39,7 +39,7 @@ BUILD_CODE = ["build/build_site.py", "build/claims.py", "build/atlas.py", "build
               "build/crucible_figures.py", "build/t1_review.py", "build/t1_review.js", "build/t1_review.css",
               "build/case_page.py", "build/potter_ledger.py", "build/chip_ledger.py", "build/exception_case.py",
               "build/shelf_openings.py", "build/scenes.py", "build/titleprint.py", "site.js",
-              "build/flagged_figures.py",
+              "build/flagged_figures.py", "build/flowcharts.py",
               ".github/workflows/build.yml"]
 PIECE_SMALL = "positive-vs-normative.html"          # a short listed piece, not a record
 PIECE_CONVERTED = "afm291-ch1-theory-and-analytics.html"   # a converted document with a body
@@ -803,6 +803,21 @@ CASES += [
     C("67", "origin-count-unmarked", "an origin subtotal prints its piece count as plain text rather than a counted number",
       lambda t: _edit(t, BS, '<td>{md(ST[k]["n"], "pieces", None, str(ST[k]["n"]))}</td>', '<td>{ST[k]["n"]}</td>'),
       expect="origin piece counts"),
+    C("68", "flowchart-arrow-dropped", "the first arrow of every wide flowchart is left out",
+      lambda t: _edit(t, "build/flowcharts.py", "    for e, chain in zip(edges, chains):\n        pts = []",
+                      "    for e, chain in list(zip(edges, chains))[1:]:\n        pts = []"),
+      expect="arrows that are not the source's"),
+    C("68", "flowchart-words-cut", "a flowchart cuts a long line of a step or an arrow short",
+      lambda t: _edit(t, "build/flowcharts.py", "html.escape(t, quote=False))\n                   for t, c, dy in rows",
+                      "html.escape(t[:24], quote=False))\n                   for t, c, dy in rows"),
+      expect="steps that are not the source's"),
+    C("68", "flowchart-arrow-astray", "an arrow on the phone drawing stops short of the step it points at",
+      lambda t: _edit(t, "build/flowcharts.py", "pts = [(lx, a[\"y\"] + _mid(a[\"b\"]) + 6), (lx, y_)]",
+                      "pts = [(lx, a[\"y\"] + _mid(a[\"b\"]) + 6), (lx, y_ - 40)]"),
+      expect="does not meet"),
+    C("68", "flowchart-source-shown", "the build leaves a flowchart's source in the reader's view",
+      lambda t: _edit(t, "build/flowcharts.py", "return ('<pre hidden><code", "return ('<pre><code"),
+      expect="are hidden source with a drawing after it"),
 
 
     C("36", "beacon-ink-under-the-floor", "the beacons' numbers are set in the edge token, which is drawn for borders and never measured as text",

@@ -227,6 +227,7 @@ try:
 except (OSError, ValueError):
     DECLARED = {}
 import emdash
+import flowcharts
 import desk as desk_mod
 import scenes
 import titleprint
@@ -6516,6 +6517,19 @@ def label_figures(path):
     return n_done
 
 
+def own_flowcharts(path):
+    """A flowchart a piece carries as source, drawn beside it; the source is
+    hidden and stays the record. Refilled on every run, written on a change."""
+    text = open(path, encoding="utf-8", errors="ignore").read()
+    if "language-mermaid" not in text:
+        return 0
+    new, n = flowcharts.redraw(text)
+    if new != text:
+        os.chmod(path, 0o644)
+        open(path, "w", encoding="utf-8").write(new)
+    return n
+
+
 def add_returns_everywhere():
     """Two things per standalone piece: the head metadata the build owns, and a
     way back into the site. The bar is skipped where a page already carries full
@@ -6576,6 +6590,7 @@ def add_returns_everywhere():
             heads += 1
         fix_stale_host(path)
         version_assets(path)
+        own_flowcharts(path)
         figs_named += label_figures(path)
         size_images(path)
         demote_docmast_h1(path)
@@ -12046,6 +12061,115 @@ console.log(JSON.stringify(out));
         body59 = re.sub(r"\s+", "", text59(re.sub(r"<(script|style)\b.*?</\1>", " ", body59, flags=re.S)))
         if re.sub(r"\s+", "", r59["proof"]) not in body59:
             fail59("%s no longer prints \u201c%s\u201d, which its result rests on" % (p59["url"], r59["proof"]))
+
+    # 68. Every flowchart a piece carries as source is drawn, and the drawing is
+    # its source. Eight pieces hold Mermaid source, which nothing here runs, so
+    # readers were shown the statements. build/flowcharts.py draws each one
+    # twice, wide and narrow. This check never asks it: it reads the source with
+    # its own few patterns and reads both drawings off the finished page, and
+    # the two must agree on every step, every arrow and every word, in both.
+    # Each arrow must leave the step it leaves and point at the step it points
+    # at, no word may stand outside the drawing, no word may be set under 11px
+    # at the width the drawing is shown, and the source must be hidden.
+    t68 = T["flowcharts"] = {"pages": 0, "charts": 0, "steps": 0, "arrows": 0, "labels": 0, "groups": 0, "wrong": 0}
+
+    def fail68(page, message):
+        t68["wrong"] += 1
+        problems.append(_p("68", "%s: %s" % (page, message)))
+
+    def words68(s):
+        return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]*>", " ", s)).replace("\u00a0", " ")).strip()
+
+    def source68(src):
+        """Steps, arrows and groups, read off the statements."""
+        steps, arrows, groups, group = {}, [], {}, None
+        for ln in src.strip().split("\n")[1:]:
+            ln = ln.strip()
+            m = re.match(r'subgraph (\w+)\["(.*)"\]$', ln)
+            if m or ln in ("", "end"):
+                group = m.group(1) if m else None
+                if m:
+                    groups[group] = (words68(m.group(2)), set())
+                continue
+
+            def named(m):
+                steps[m.group(1)] = words68(m.group(2)[1:-1])
+                if group:
+                    groups[group][1].add(m.group(1))
+                return m.group(1)
+            bare = re.sub(r'(\w+)(?:\[|\{)("[^"]*")(?:\]|\})', named, ln)
+            parts = re.split(r'\s*(-->|-\.->)\s*(?:\|"([^"]*)"\|)?\s*', bare)
+            for i in range(0, len(parts) - 3, 3):
+                arrows.append((parts[i], parts[i + 3], words68(parts[i + 2] or ""), parts[i + 1] != "-->"))
+        return steps, arrows, groups
+
+    css68 = open(os.path.join(OUT, "site.css"), encoding="utf-8", errors="ignore").read()
+    # the narrowest screen the site fits is 320px, which leaves a note 272
+    for kind68, shown68 in (("wide", 704), ("narrow", 272)):
+        sizes68 = [float(x) for x in re.findall(r"\.flow-%s [^{}]*\{[^{}]*font-size:([\d.]+)px" % kind68, css68)]
+        if not sizes68 or min(sizes68) * shown68 / {"wide": 704, "narrow": 342}[kind68] < 11:
+            fail68("site.css", "the %s flowcharts set words at %s px, under 11 as shown" % (kind68, min(sizes68) if sizes68 else "no"))
+    for f68 in html_files:
+        raw68 = open(os.path.join(OUT, f68), encoding="utf-8", errors="ignore").read()
+        if "language-mermaid" not in raw68:
+            continue
+        look("68", f68)
+        t68["pages"] += 1
+        n68 = raw68.count("language-mermaid")
+        pairs68 = re.findall(r'<pre hidden><code class="language-mermaid">(.*?)</code></pre>\s*<!--__flow-->(.*?)<!--/__flow-->', raw68, re.S)
+        if len(pairs68) != n68:
+            fail68(f68, "%d of its %d flowcharts are hidden source with a drawing after it" % (len(pairs68), n68))
+        for i68, (src68, fig68) in enumerate(pairs68, 1):
+            t68["charts"] += 1
+            steps68, arrows68, groups68 = source68(html.unescape(src68))
+            t68["steps"] += len(steps68); t68["arrows"] += len(arrows68)
+            t68["labels"] += sum(1 for a in arrows68 if a[2]); t68["groups"] += len(groups68)
+            for kind68 in ("wide", "narrow"):
+                at68 = "flowchart %d, %s" % (i68, kind68)
+                m68 = re.search(r'<svg class="flow-%s" viewBox="0 0 (\d+) (\d+)"[^>]*\brole="img"[^>]*>(.*?)</svg>' % kind68, fig68, re.S)
+                if not m68:
+                    fail68(f68, at68 + ": not drawn")
+                    continue
+                w68, h68, body68 = int(m68.group(1)), int(m68.group(2)), m68.group(3)
+                said68 = words68(" ".join(re.findall(r"<desc[^>]*>(.*?)</desc>", body68, re.S)))
+                drawn68, boxes68 = {}, {}
+                for nid, box, inner in re.findall(r'<g class="n" data-n="(\w+)" data-box="([^"]*)">(.*?)</g>', body68, re.S):
+                    drawn68[nid] = words68(inner)
+                    boxes68[nid] = [float(v) for v in box.split()]
+                if drawn68 != steps68:
+                    fail68(f68, "%s: steps that are not the source's: %s" % (at68, ", ".join(sorted(
+                        k for k in set(drawn68) | set(steps68) if drawn68.get(k) != steps68.get(k)))))
+                got68 = []
+                for ab, inner in re.findall(r'<g class="e" data-e="([^"]*)">(.*?)</g>', body68, re.S):
+                    a, _, b = html.unescape(ab).partition(">")
+                    got68.append((a, b, words68(inner), 'class="k dash"' in inner))
+                    if a not in boxes68 or b not in boxes68:
+                        continue
+                    line = re.search(r'<path class="k[^"]*" d="([^"]*)"', inner).group(1)
+                    pts = [(float(x), float(y)) for x, y in re.findall(r"[MLQ ](-?[\d.]+) (-?[\d.]+)(?=[MLQ]|$)", re.sub(r"Q(\S+) (\S+) (\S+) (\S+)", r"L\3 \4", line))]
+                    # the words on the arrow head the step on a phone, so the
+                    # arrow may point at them
+                    tops = [float(y) for y in re.findall(r'<text class="l"[^>]*\by="([\d.]+)"', inner)]
+                    for (x, y), nid, extra in ((pts[0], a, []), (pts[-1], b, tops)):
+                        bx, by, bw, bh = boxes68[nid]
+                        top = min([by] + [t - 14 for t in extra])
+                        if not (bx - 20 <= x <= bx + bw + 20 and top - 20 <= y <= by + bh + 20):
+                            fail68(f68, "%s: the arrow from %s to %s does not meet %s" % (at68, a, b, nid))
+                if sorted(got68) != sorted(arrows68):
+                    fail68(f68, "%s: arrows that are not the source's: %s" % (at68, "; ".join(
+                        "%s to %s %s" % x[:3] for x in sorted(set(got68) ^ set(arrows68))) or "one drawn twice"))
+                gr68 = {g: words68(inner) for g, inner in re.findall(r'<g class="gr" data-g="(\w+)">(.*?)</g>', body68, re.S)}
+                if gr68 != {g: v[0] for g, v in groups68.items()}:
+                    fail68(f68, at68 + ": the groups are not the source's")
+                for a, b, lab, _d in arrows68:
+                    if not all(x in said68 for x in (steps68.get(a, ""), steps68.get(b, ""), lab)):
+                        fail68(f68, "%s: the description leaves out %s to %s" % (at68, a, b))
+                for x, y in re.findall(r'<text class="\w+" x="(-?[\d.]+)" y="(-?[\d.]+)"', body68):
+                    if not (0 <= float(x) <= w68 and 0 <= float(y) <= h68):
+                        fail68(f68, at68 + ": a word stands outside the drawing")
+                        break
+    if not t68["charts"]:
+        fail68("flowcharts", "no flowchart was read")
 
     # 33. the editor. admin.html is hand-maintained and the build never
     # writes it. Held here: the file is byte-identical to the bytes this run

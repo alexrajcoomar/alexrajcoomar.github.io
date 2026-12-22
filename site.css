@@ -6230,3 +6230,32 @@ html.quiet-404 .pskip{min-height:44px;display:inline-flex;align-items:center;fon
 @media (prefers-reduced-motion:reduce){.links a .ic:last-child,.stmore a .ic,.pick .ic{transition:none}}
 /* at 320 the Tax reconciliation keeps its Difference column in view */
 @media (max-width:23.4rem){.fig-rec{font-size:.8125rem}}
+
+
+/* lane F: the pieces */
+
+/* ---- the flowcharts build/flowcharts.py draws: a question in the serif, a
+   step in the sans, the words on an arrow in the accent, and no boxes. Two
+   drawings of each; the text column decides which is shown. ---- */
+.docbody pre[hidden]{display:none}
+.flow{margin:1.6rem 0 2.4rem}
+.flow svg{display:block;height:auto;max-width:100%;overflow:visible}
+.flow .flow-wide{display:none}
+.flow .flow-narrow{width:100%;max-width:26rem}
+@media (min-width:47.5rem){.flow .flow-wide{display:block}.flow .flow-narrow{display:none}}
+.flow text{font-family:"InterVar","InterFallback",system-ui,sans-serif;font-weight:500;letter-spacing:0;fill:var(--ink)}
+.flow .q{font-family:var(--serif);font-weight:400}
+.flow :is(.h,.g){font-weight:650}
+.flow .b{fill:var(--ink-2)}
+.flow .l{fill:var(--accent)}
+.flow-wide :is(.s,.h,.b,.g){font-size:13px}
+.flow-wide .q{font-size:16.5px}
+.flow-wide .l{font-size:12.25px}
+.flow-narrow :is(.s,.h,.b,.g){font-size:14.5px}
+.flow-narrow .q{font-size:18px}
+.flow-narrow .l{font-size:14px}
+.flow :is(.k,.a){fill:none;stroke:var(--ink-3);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.flow .gr .k{stroke:var(--ink)}
+.flow .dash{stroke-dasharray:4 4}
+.flow .d{fill:var(--ink-3)}
+@media print{.flow{break-inside:avoid}.flow .flow-wide{display:block}.flow .flow-narrow{display:none}}
