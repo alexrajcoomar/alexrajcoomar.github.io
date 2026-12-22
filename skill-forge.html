@@ -57,7 +57,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 .dash{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto;align-items:center}
 .chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--grid);
   border-radius:999px;padding:4px 11px;font:700 12px var(--sans);background:var(--surface)}
-.chip .l{font-weight:600;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.5px}
+.chip .l{font-weight:600;color:var(--muted);font-size:12.5px;}
 .chip.streak{color:var(--t2)} .chip.xp{color:var(--acc)} .chip.mast{color:var(--goodtx)}
 .iconbtn{border:1px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:999px;
   width:34px;height:34px;cursor:pointer;font-size:15px;line-height:1}
@@ -85,7 +85,7 @@ h1{font-size:21px;margin:12px 0 4px}
 .mode .due{position:absolute;top:10px;right:12px;font:800 11px var(--sans);color:#fff;
   background:var(--crit);border-radius:999px;padding:2px 8px}
 
-.sect{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);
+.sect{font-size:12.5px;font-weight:800;color:var(--muted);
   margin:18px 0 8px}
 .mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
 .mtile{border:1px solid var(--grid);border-radius:11px;background:var(--surface);padding:10px 11px;
@@ -111,7 +111,7 @@ h1{font-size:21px;margin:12px 0 4px}
 .qbar i.warn{background:var(--crit)}
 .combo{font:800 12px var(--sans);color:var(--t2)}
 .qcard{border:1px solid var(--grid);border-radius:14px;background:var(--surface);padding:18px 18px 14px}
-.qmod{font:700 10px var(--sans);letter-spacing:.5px;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+.qmod{font:700 12.5px var(--sans);color:var(--acc);margin-bottom:6px}
 .qtext{font-size:16px;font-weight:600;line-height:1.45;margin:0 0 14px}
 .opts{display:grid;gap:8px}
 .opt{border:1px solid var(--line);border-radius:10px;background:var(--page);padding:11px 13px;
@@ -190,7 +190,7 @@ h1{font-size:21px;margin:12px 0 4px}
   cursor:pointer;text-align:left}
 .gentile:hover{border-color:var(--acc)}
 .gentile h4{margin:0 0 3px;font-size:13px}
-.gentile .gm{font:700 9.5px var(--sans);color:var(--acc);text-transform:uppercase;letter-spacing:.5px}
+.gentile .gm{font:700 12.5px var(--sans);color:var(--acc);}
 .gentile .gs{font:600 10.5px var(--mono);color:var(--muted);margin-top:4px}
 .simin{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:7px 0}
 .simin label{font-size:12.5px;color:var(--ink2);min-width:150px}
@@ -217,14 +217,14 @@ h1{font-size:21px;margin:12px 0 4px}
 .tilereset{position:absolute;top:7px;right:8px;font:700 11px var(--sans);color:var(--muted);cursor:pointer;padding:2px 5px;border-radius:5px}
 .tilereset:hover{color:var(--crit);background:color-mix(in srgb,var(--crit) 10%,transparent)}
 .misslist{max-height:260px;overflow-y:auto;text-align:left;margin-top:12px;border:1px solid var(--grid);border-radius:9px;padding:8px 11px}
-.mlh{font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.5px;color:var(--crit);margin-bottom:6px}
+.mlh{font:700 12.5px var(--sans);color:var(--crit);margin-bottom:6px}
 .mlitem{border-bottom:1px solid var(--grid);padding:7px 0;font-size:12px}
 .mlitem:last-child{border-bottom:0}
 .mlq{font-weight:600;margin-bottom:3px}
 .mlrow .no{color:var(--crit)} .mlrow .yes{color:var(--goodtx);margin-left:10px}
 .mlx{color:var(--ink2);margin-top:3px;font-size:11.5px}
 .mig{color:var(--acc);font-size:12px}
-.leechh{font:700 10.5px var(--sans);text-transform:uppercase;letter-spacing:.5px;color:var(--crit);margin-top:10px}
+.leechh{font:700 12.5px var(--sans);color:var(--crit);margin-top:10px}
 .leech{font-size:12px;padding:3px 0;border-bottom:1px dotted var(--grid)}
 .leech .lm{font:700 10.5px var(--mono);color:var(--crit)}
 .chkrow{margin:10px 0;font-size:12.5px;color:var(--ink2)}
@@ -247,8 +247,15 @@ h1{font-size:21px;margin:12px 0 4px}
 .weakrow{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 6px}
 .weakpill{font:700 11px var(--sans);border:1px solid color-mix(in srgb,var(--crit) 40%,var(--grid));
   color:var(--crit);border-radius:999px;padding:3px 10px;background:color-mix(in srgb,var(--crit) 6%,var(--surface))}
-.tierline{font:700 10px var(--sans);color:var(--t7);text-transform:uppercase;letter-spacing:.5px;margin-left:auto}
+.tierline{font:700 12.5px var(--sans);color:var(--t7);margin-left:auto}
 .calibnote{font-size:12.5px;color:var(--ink2);border-top:1px dashed var(--line);margin-top:10px;padding-top:8px;text-align:left}
+/* gold and orange words at a readable depth on the light ground; the marks and
+   bars keep their own colours */
+:root{--t2tx:#b8440f;--t4tx:#8a5f00}
+:root[data-theme="dark"]{--t2tx:#e8794a;--t4tx:#d99a1c}
+:is(.mode .hs,.mtile .stars,.res .rstars){color:var(--t4tx)}
+:is(.combo,#dStreak){color:var(--t2tx) !important}
+[data-theme="dark"] .btn.pri{background:#2168b6;border-color:#2168b6}
 </style>
 <!--__meta-->
 <meta name="color-scheme" content="light dark">
@@ -271,14 +278,25 @@ h1{font-size:21px;margin:12px 0 4px}
 <meta name="twitter:image" content="https://alexrajcoomar.net/cards/skill-forge.png">
 <script>
 (function(){
-  var d=document.documentElement;
-  try{var t=localStorage.getItem('theme'); if(t) d.setAttribute('data-theme',t);}catch(e){}
+  var d=document.documentElement,t='dark',paper=false;
+  function kept(){ try{ return localStorage.getItem('theme')==='light'?'light':'dark'; }catch(e){ return t; } }
+  function set(v){
+    if(v===d.getAttribute('data-theme')) return;
+    var own=document.getElementById('themeBtn')||document.getElementById('themebtn');
+    if(own) own.click();
+    if(d.getAttribute('data-theme')!==v) d.setAttribute('data-theme',v);
+  }
+  t=kept(); d.setAttribute('data-theme',t); window.__theme=set;
   new MutationObserver(function(){
-    try{
-      var v=d.getAttribute('data-theme');
-      if(v) localStorage.setItem('theme',v); else localStorage.removeItem('theme');
-    }catch(e){}
+    var v=d.getAttribute('data-theme');
+    if(v!=='light'&&v!=='dark'){ d.setAttribute('data-theme','dark'); return; }
+    if(paper||v===t) return;
+    t=v; try{ localStorage.setItem('theme',v); }catch(e){}
   }).observe(d,{attributes:true,attributeFilter:['data-theme']});
+  addEventListener('storage',function(e){ if(e.key==='theme') set(kept()); });
+  addEventListener('pageshow',function(e){ if(e.persisted) set(kept()); });
+  addEventListener('beforeprint',function(){ paper=true; set('light'); });
+  addEventListener('afterprint',function(){ set(t); setTimeout(function(){ paper=false; },0); });
 })();
 </script>
 <!--/__meta-->
@@ -1271,7 +1289,7 @@ for(const k of["best","leit","calc"])if(!ST[k]||typeof ST[k]!=="object"||Array.i
 for(const k in ST.leit)if(!ST.leit[k]||typeof ST.leit[k]!=="object")delete ST.leit[k];
 ST.xp=+ST.xp||0;ST.rapidHigh=+ST.rapidHigh||0;
 const save=()=>store.set(ST_KEY,JSON.stringify(ST));
-if(ST.theme)D.documentElement.dataset.theme=ST.theme;
+
 
 /* ---- daily streak ---- */
 (function(){
@@ -2232,6 +2250,13 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http")){
 :root[data-theme="dark"] #__rb-pill:hover{background:#fff;color:#000}
 @media (prefers-reduced-motion:reduce){#__rb-pill{transition:none}}
 @media print{#__rb-pill{display:none !important}}
+/* On a phone nothing floats over the words. The way back stands in the flow:
+   at the foot of a page that has the bar, and at the head of one that has not. */
+@media (max-width:44rem){
+  #__rb-pill:not(.__rb-pair){position:static;margin:1.25rem 1rem;opacity:1;transform:none;pointer-events:auto;transition:none;
+    padding:.35rem 0;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:#14509b;font-size:15px;font-weight:560}
+  :root[data-theme="dark"] #__rb-pill:not(.__rb-pair){background:none;color:#8fb6ee}
+}
 #__rb-pill.__rb-pair{
   max-width:calc(100% - 28px);padding:0;border:0;background:none;
   box-shadow:none;border-radius:0;backdrop-filter:none;gap:6px;
@@ -2254,7 +2279,14 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http")){
 :root[data-theme="dark"] #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
 #__rb-pill.__rb-pair a:hover{ text-decoration:underline }
 #__rb-pill.__rb-pair a:focus-visible,#__rb a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
-body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
+@media (min-width:44.001rem){body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}}
+@media (max-width:44rem){
+  :root #__rb-pill.__rb-pair,:root[data-theme] #__rb-pill.__rb-pair{position:static;display:flex;justify-content:space-between;gap:1rem;width:100%;max-width:none !important;margin:0 !important;box-sizing:border-box;
+    padding:0 1rem;opacity:1;transform:none;pointer-events:auto;transition:none;background:#faf9f6;border:0;border-bottom:1px solid #ddd9cf}
+  :root[data-theme="dark"] #__rb-pill.__rb-pair{background:#0d0e11;border-color:#26282d}
+  :root[data-theme] #__rb-pill.__rb-pair a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0;background:none;border:0;color:#55524a;font-size:14px;font-weight:520}
+  :root[data-theme="dark"] #__rb-pill.__rb-pair a{color:#b9bbc1}
+}
 /* A tool keeps its original provenance line in the end card. */
 #__rb-from{margin:0;font:400 13px/1.45 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#66635a;max-width:70ch}
 #__rb-from b{font-weight:600;color:#55524a}
@@ -2280,6 +2312,22 @@ body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
 :root[data-theme="dark"] #passage-return .passage-ret-link{background:#0d0e11;border-color:#3c3e45;color:#8fb6ee}
 :root[data-theme="dark"] #passage-return .passage-ret-x{border-color:#3c3e45;color:#b9bbc1}
 @media print{#passage-return{display:none !important}}
+/* A drawing too wide to read on a phone keeps a readable size in a frame of
+   its own that scrolls: a line over it says so, its far edge fades while there
+   is more to see, and the arrow keys scroll it. The page never does. */
+.__fs-cue{display:none}
+@media screen and (max-width:44rem){
+  .__fs-cue{display:block;box-sizing:border-box;width:100%;max-width:none;margin:0 0 .35rem;text-align:right;color:#14509b;
+    font:500 13px/1.4 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:0;text-transform:none}
+  :root[data-theme="dark"] .__fs-cue{color:#8fb6ee}
+  .__fso{width:100%;min-width:0;max-width:100%}
+  .__fs{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding-bottom:.35rem;
+    -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 2.25rem),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 2.25rem),transparent)}
+  .__fs.__end{-webkit-mask-image:none;mask-image:none}
+  .__fs:focus-visible{outline:2px solid #14509b;outline-offset:2px}
+  :root[data-theme="dark"] .__fs:focus-visible{outline-color:#8fb6ee}
+  svg.__fsd{display:block;width:var(--fsw) !important;min-width:var(--fsw) !important;max-width:none !important;height:auto !important}
+}
 </style>
 <!-- With scripts off nothing ever adds the __on class, and the only way
      back from a tool page vanished. The pill needs its script for the
@@ -2306,6 +2354,57 @@ body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
     last=y; }
   function q(){ if(!t){ t=true; requestAnimationFrame(run); } }
   addEventListener('scroll',q,{passive:true}); run();
+  /* a tool on a phone: the two links head the page instead of floating on it */
+  if(TH<0&&window.matchMedia&&!document.querySelector('header.top')){
+    var phone=matchMedia('(max-width:44rem)');
+    var place=function(){ if(phone.matches) document.body.insertBefore(p,document.body.firstChild); else document.body.appendChild(p); };
+    if(phone.matches) place();
+    if(phone.addEventListener) phone.addEventListener('change',place);
+  }
+})();
+/* a drawing on a phone: where its smallest label would be drawn well under 9px
+   (under 8.5, so that no frame scrolls for a hair), the drawing is set wide
+   enough for 9 and scrolls in a frame of its own */
+(function(){
+  if(!window.matchMedia) return;
+  var phone=matchMedia('(max-width:44rem)'),FLOOR=9;
+  function smallest(s){
+    var m=0;
+    [].forEach.call(s.querySelectorAll('text'),function(t){
+      if(!t.textContent.trim()) return;
+      var c=t.getScreenCTM(); if(!c) return;
+      var v=parseFloat(getComputedStyle(t).fontSize)*Math.hypot(c.a,c.b);
+      if(v>0&&(!m||v<m)) m=v;
+    });
+    return m;
+  }
+  function frame(s){
+    var o=document.createElement('div'),f=document.createElement('div'),cue=document.createElement('p'),name=s.getAttribute('aria-label')||'';
+    if(!name){ var t=s.querySelector('title'); name=t?t.textContent.trim():''; }
+    f.className='__fs'; f.tabIndex=0; f.setAttribute('role','region');
+    f.setAttribute('aria-label',(name?(name.length>110?name.slice(0,110).replace(/[\s,;:]+\S*$/,''):name.replace(/\.$/,''))+', ':'')+'scrolls sideways');
+    cue.className='__fs-cue'; cue.setAttribute('aria-hidden','true'); cue.textContent='Scroll sideways →';
+    o.className='__fso'; s.parentNode.insertBefore(o,s); o.appendChild(cue); o.appendChild(f); f.appendChild(s);
+    s.classList.add('__fsd');
+    /* a grid or flex cell would otherwise grow to the drawing's width */
+    for(var a=o;a&&a!==document.body;a=a.parentElement)
+      if(/grid|flex/.test(getComputedStyle(a.parentElement).display)) a.style.minWidth='0';
+    f.addEventListener('scroll',function(){ f.classList.toggle('__end',f.scrollLeft+f.clientWidth>=f.scrollWidth-4); },{passive:true});
+  }
+  function fit(){
+    if(!phone.matches) return;
+    [].forEach.call(document.querySelectorAll('svg[viewBox]'),function(s){
+      if(s.classList.contains('__fsd')||s.closest('.flow,#__rb,#__rb-pill,#__long-idx,button,a')||s.parentElement.closest('svg')) return;
+      var w=s.getBoundingClientRect().width; if(w<30) return;
+      var m=smallest(s); if(!m||m>=FLOOR-.5) return;
+      s.style.setProperty('--fsw',Math.ceil(w*FLOOR/m)+'px'); frame(s);
+    });
+  }
+  var due=null;
+  function soon(){ clearTimeout(due); due=setTimeout(fit,120); }
+  addEventListener('load',soon); addEventListener('resize',soon,{passive:true});
+  document.addEventListener('toggle',soon,true); document.addEventListener('click',soon);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(soon);
 })();
 /* the trail, for the pages that carry only the pill (the tools) */
 (function(){

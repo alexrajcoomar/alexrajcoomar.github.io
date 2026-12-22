@@ -31,7 +31,7 @@
 
   /* THE ONLY THING COLOUR MEANS HERE */
   --inside:#2672ca;        /* counted: inside the accounting boundary */
-  --outside:#db2928;       /* uncounted: outside it */
+  --outside:#c42120;       /* uncounted: outside it */
   --neutral:#8d8b85;
 
   --accent:#0b0b0b;
@@ -86,7 +86,7 @@ hr.rule{border:0;border-top:1px solid var(--gridline);margin:3.25rem 0}
 h1,h2,h3,h4{margin:0 0 .5rem;line-height:1.18;letter-spacing:-.014em;font-weight:660}
 h1{font-size:clamp(2.3rem,6vw,4rem);letter-spacing:-.035em;line-height:1;font-weight:700}
 h4{font-size:.95rem;font-weight:680}
-.kicker{font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;color:var(--text-secondary);
+.kicker{font-size:.78rem;color:var(--text-secondary);
         font-weight:680;margin:0 0 .6rem}
 .small{font-size:.88rem;color:var(--text-secondary)}
 .lede{font-size:1.22rem;line-height:1.5;max-width:40rem;color:var(--text-secondary)}
@@ -109,11 +109,11 @@ button.plain:focus-visible,a:focus-visible,summary:focus-visible{outline:2px sol
 /* ------------------------------------------------------------------- toc */
 nav.toc{grid-column:1;position:sticky;top:4.1rem;align-self:start;max-height:calc(100vh - 5.6rem);
   overflow-y:auto;padding:2.25rem 0 3rem;font-size:.8rem;line-height:1.34;scrollbar-width:thin}
-nav.toc h2{font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:var(--text-secondary);
+nav.toc h2{font-size:.78rem;color:var(--text-secondary);
   font-weight:680;margin:0 0 .75rem}
 nav.toc ol{list-style:none;margin:0;padding:0;max-width:none}
 nav.toc li{margin:0}
-nav.toc .grp{margin:1.1rem 0 .3rem;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;
+nav.toc .grp{margin:1.1rem 0 .3rem;font-size:.78rem;
   color:var(--text-muted);font-weight:680}
 nav.toc .grp:first-child{margin-top:0}
 nav.toc a{display:flex;gap:.5rem;text-decoration:none;color:var(--text-secondary);
@@ -146,28 +146,27 @@ header.mast h1{max-width:14ch}
 /* ------------------------------------------------ the repeating template */
 section.q{scroll-margin-top:4.5rem;margin:0 0 1rem}
 .qhead{border-top:2px solid var(--text-primary);padding-top:1.1rem;margin:3.5rem 0 1.5rem}
-.qnum{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;
+.qnum{font-size:.78rem;font-weight:700;
   color:var(--text-secondary);margin:0 0 .45rem}
 .qhead h2{font-size:clamp(1.7rem,3.8vw,2.6rem);letter-spacing:-.028em;margin:0 0 .8rem;max-width:20ch;
   font-weight:620}
 .takeaway{background:var(--plane);border-left:3px solid var(--text-primary);
   padding:.85rem 1.1rem;margin:0;max-width:44rem;font-size:1.04rem;line-height:1.5}
 .takeaway .lb{display:block;font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;
-  font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;
+  font-size:.78rem;font-weight:700;
   color:var(--text-secondary);margin-bottom:.25rem}
 
 /* the anomaly: why competent people disagree */
 .anomaly{margin:2rem 0 1.75rem;max-width:40rem;padding-left:1.1rem;border-left:2px solid var(--outside)}
-.anomaly .lb{font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;
+.anomaly .lb{font-size:.78rem;font-weight:700;
   color:var(--outside);margin:0 0 .3rem}
 .anomaly p{margin:0;font-size:1.02rem}
 
 /* the model, stated as something that could be false */
 .claim{border:1px solid var(--hairline);background:var(--surface-1);margin:2rem 0;max-width:42rem}
-.claim .ch{background:var(--plane);max-width:none;padding:.55rem .95rem;font-size:.68rem;letter-spacing:.13em;
-  text-transform:uppercase;font-weight:700;color:var(--text-secondary);border-bottom:1px solid var(--hairline)}
+.claim .ch{background:var(--plane);max-width:none;padding:.55rem .95rem;font-size:.78rem;font-weight:700;color:var(--text-secondary);border-bottom:1px solid var(--hairline)}
 .claim dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0;margin:0}
-.claim dt{padding:.6rem .5rem .6rem .95rem;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;
+.claim dt{padding:.6rem .5rem .6rem .95rem;font-size:.78rem;
   font-weight:700;color:var(--text-secondary);white-space:nowrap;border-bottom:1px solid var(--gridline)}
 .claim dd{margin:0;padding:.6rem .95rem .6rem .5rem;border-bottom:1px solid var(--gridline);font-size:.97rem}
 .claim dl>dt:last-of-type,.claim dl>dd:last-of-type{border-bottom:0}
@@ -176,7 +175,7 @@ section.q{scroll-margin-top:4.5rem;margin:0 0 1rem}
 /* the spine: every boundary call, marked identically */
 .bnd{background:var(--plane);border-top:2px solid var(--text-primary);
   padding:1rem 1.15rem 1.05rem;margin:1.9rem 0;max-width:42rem;position:relative}
-.bnd .lb{font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;
+.bnd .lb{font-size:.78rem;font-weight:700;
   margin:0 0 .35rem;display:flex;gap:.45rem;align-items:center}
 .bnd .lb .g{font-size:1rem;line-height:1}
 .bnd p{margin:0;max-width:none;font-size:1rem}
@@ -185,7 +184,7 @@ section.q{scroll-margin-top:4.5rem;margin:0 0 1rem}
 /* what the section leaves open */
 .contested{border-top:1px solid var(--gridline);border-bottom:1px solid var(--gridline);
   padding:.9rem 0 .95rem;margin:2rem 0 0;max-width:40rem}
-.contested .lb{font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;
+.contested .lb{font-size:.78rem;font-weight:700;
   color:var(--text-secondary);margin:0 0 .3rem}
 .contested p{margin:0;font-size:.97rem;color:var(--text-secondary)}
 .contested p b{color:var(--text-primary)}
@@ -193,7 +192,7 @@ section.q{scroll-margin-top:4.5rem;margin:0 0 1rem}
 /* worked arithmetic, set apart so it can be checked line by line */
 .worked{border:1px dashed var(--baseline);padding:.9rem 1.1rem;margin:1.6rem 0;max-width:40rem;
   font-size:.96rem}
-.worked .lb{font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;
+.worked .lb{font-size:.78rem;font-weight:700;
   color:var(--text-secondary);margin:0 0 .4rem}
 .worked p{margin:0 0 .5rem;max-width:none}
 .worked p:last-child{margin:0}
@@ -206,8 +205,7 @@ section.q{scroll-margin-top:4.5rem;margin:0 0 1rem}
 .chain i{color:var(--text-muted);font-style:normal}
 
 /* ----------------------------------------------------------- evidence chips */
-.tag{display:inline-flex;max-width:100%;gap:.28rem;align-items:center;font-size:.66rem;font-weight:700;
-  letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--baseline);
+.tag{display:inline-flex;max-width:100%;gap:.28rem;align-items:center;font-size:.78rem;font-weight:700;border:1px solid var(--baseline);
   padding:.06rem .34rem;white-space:nowrap;vertical-align:.08em;color:var(--text-secondary);
   border-radius:2px}
 .tag.v{border-color:var(--text-primary);color:var(--text-primary)}
@@ -235,11 +233,11 @@ dl.grades dd{margin:0;color:var(--text-secondary);line-height:1.45}
 /* ------------------------------------------------------------------ tables */
 .tw{overflow-x:auto;margin:1.5rem 0 .5rem;scrollbar-width:thin}
 table{border-collapse:collapse;font-size:.87rem;line-height:1.45;min-width:100%}
-caption{text-align:left;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;
+caption{text-align:left;font-size:.8rem;font-weight:700;
   color:var(--text-secondary);padding-bottom:.55rem}
 th,td{text-align:left;vertical-align:top;padding:.5rem .85rem .5rem 0;border-bottom:1px solid var(--gridline)}
 thead th{border-bottom:1.5px solid var(--text-primary);font-weight:680;color:var(--text-primary);
-  font-size:.76rem;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+  font-size:.78rem;white-space:nowrap}
 tbody tr:hover{background:var(--plane)}
 td.n,th.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 td:first-child{font-weight:600;color:var(--text-primary)}
@@ -250,7 +248,7 @@ table.tight td,table.tight th{padding:.38rem .7rem .38rem 0;font-size:.84rem}
 /* ------------------------------------------------------- figures (only 3) */
 figure.fig{margin:2.5rem 0 2.75rem;scroll-margin-top:4.5rem}
 .fig-head{margin-bottom:1.1rem}
-.folio{font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;
+.folio{font-size:.78rem;font-weight:700;
   color:var(--text-secondary);margin:0 0 .35rem}
 .fig-title{font-size:clamp(1.1rem,2.3vw,1.4rem);font-weight:640;letter-spacing:-.018em;margin:0 0 .4rem;
   max-width:36ch;line-height:1.22}
@@ -268,7 +266,7 @@ figcaption{font-size:.87rem;color:var(--text-secondary);margin-top:.9rem;max-wid
 .records{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1px;
   background:var(--gridline);border:1px solid var(--gridline);margin:1.75rem 0 1.25rem;max-width:52rem}
 .rec{background:var(--surface-1);padding:1.1rem 1.2rem 1.2rem}
-.rec h4{font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;
+.rec h4{font-size:.78rem;font-weight:700;
   color:var(--text-secondary);margin:0 0 .7rem}
 .rec .big{font-size:1.7rem;font-weight:720;letter-spacing:-.028em;line-height:1.1;display:block;margin-bottom:.15rem}
 .rec ul{margin:.7rem 0 0;padding-left:1.1rem;font-size:.92rem}
@@ -280,14 +278,14 @@ figcaption{font-size:.87rem;color:var(--text-secondary);margin-top:.9rem;max-wid
 .thread .row{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:0 1rem;
   padding:.8rem 0;border-top:1px solid var(--gridline);align-items:baseline}
 .thread .row:last-child{border-bottom:1px solid var(--gridline)}
-.thread .dom{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;
+.thread .dom{font-size:.78rem;font-weight:700;
   color:var(--text-secondary)}
 .thread .row p{margin:0;max-width:none;font-size:.98rem}
 
 /* ------------------------------------------------------------ the cram card */
 .cram{background:var(--plane-2);border:2px solid var(--text-primary);padding:1.5rem 1.6rem 1.6rem;
   margin:1.5rem 0;max-width:50rem}
-.cram h3{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;margin:0 0 .3rem}
+.cram h3{font-size:.78rem;font-weight:700;margin:0 0 .3rem}
 .cram .sub2{font-size:.85rem;color:var(--text-secondary);margin:0 0 1.1rem}
 .cram ol{counter-reset:c;list-style:none;padding:0;margin:0;max-width:none}
 /* The marker is positioned, not a grid track. As a grid the list item's own
@@ -316,7 +314,7 @@ figcaption{font-size:.87rem;color:var(--text-secondary);margin-top:.9rem;max-wid
 /* ------------------------------------------------------------- colophon */
 .colophon{margin-top:4rem;padding-top:1.4rem;border-top:2px solid var(--text-primary);
   font-size:.86rem;color:var(--text-secondary);max-width:44rem}
-.colophon h3{font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;
+.colophon h3{font-size:.78rem;font-weight:700;
   color:var(--text-primary);margin:0 0 .5rem}
 .colophon p{max-width:none;margin:0 0 .8rem}
 
@@ -443,14 +441,25 @@ tbody th[scope="row"]{font-weight:inherit;text-align:inherit;color:inherit;backg
 <meta name="twitter:image" content="https://alexrajcoomar.net/cards/whose-losses-count.png">
 <script>
 (function(){
-  var d=document.documentElement;
-  try{var t=localStorage.getItem('theme'); if(t) d.setAttribute('data-theme',t);}catch(e){}
+  var d=document.documentElement,t='dark',paper=false;
+  function kept(){ try{ return localStorage.getItem('theme')==='light'?'light':'dark'; }catch(e){ return t; } }
+  function set(v){
+    if(v===d.getAttribute('data-theme')) return;
+    var own=document.getElementById('themeBtn')||document.getElementById('themebtn');
+    if(own) own.click();
+    if(d.getAttribute('data-theme')!==v) d.setAttribute('data-theme',v);
+  }
+  t=kept(); d.setAttribute('data-theme',t); window.__theme=set;
   new MutationObserver(function(){
-    try{
-      var v=d.getAttribute('data-theme');
-      if(v) localStorage.setItem('theme',v); else localStorage.removeItem('theme');
-    }catch(e){}
+    var v=d.getAttribute('data-theme');
+    if(v!=='light'&&v!=='dark'){ d.setAttribute('data-theme','dark'); return; }
+    if(paper||v===t) return;
+    t=v; try{ localStorage.setItem('theme',v); }catch(e){}
   }).observe(d,{attributes:true,attributeFilter:['data-theme']});
+  addEventListener('storage',function(e){ if(e.key==='theme') set(kept()); });
+  addEventListener('pageshow',function(e){ if(e.persisted) set(kept()); });
+  addEventListener('beforeprint',function(){ paper=true; set('light'); });
+  addEventListener('afterprint',function(){ set(t); setTimeout(function(){ paper=false; },0); });
 })();
 </script>
 <!--/__meta-->
@@ -470,16 +479,28 @@ h1{font-family:"SourceSerif4","Iowan Old Style",Georgia,serif !important;font-we
 h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spacing:-.016em}
 #__rb{
   box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:0 1.6rem;
-  padding:0 clamp(1rem,4vw,2rem);border-bottom:1px solid #ddd9cf;background:#faf9f6;
+  margin:0;padding:0 clamp(1rem,4vw,2rem);border:0;border-bottom:1px solid #ddd9cf;border-radius:0;background:#faf9f6;
   font:500 15px/1.4 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
   letter-spacing:-.006em;color:#55524a;
 }
-#__rb a{color:#55524a;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;min-height:44px}
+#__rb a{color:#55524a;border:0;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;min-height:44px}
 #__rb a:hover{color:#14509b;text-decoration:underline;text-underline-offset:.25em}
-#__rb .__rb-home{min-height:60px;font-weight:640;font-size:16px;color:#16150f}
-#__rb .__rb-right{margin-left:auto;display:flex;align-items:center;gap:0 1.5rem;flex-wrap:wrap}
-#__rb .__rb-right .__rb-cv{padding:0 1.05rem;min-height:40px;background:#16150f;color:#faf9f6;font-weight:600}
+#__rb .__rb-home{min-height:60px;margin-right:auto;font-weight:680;font-size:1.2em;letter-spacing:-.035em;white-space:nowrap;color:#16150f}
+#__rb .__rb-go{display:flex;align-items:center;gap:0 1.75rem;font-weight:520}
+#__rb .__rb-right{display:flex;align-items:center;gap:0 .75rem}
+#__rb .__rb-right .__rb-cv{padding:0 1.05rem;min-height:42px;background:#16150f;color:#faf9f6;font-size:14.5px;font-weight:600}
 #__rb .__rb-right .__rb-cv:hover{background:#14509b;color:#faf9f6;text-decoration:none}
+/* the other theme, as the main pages offer it; without scripts it is absent */
+#__rb #__rb-theme{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:#55524a;cursor:pointer}
+#__rb #__rb-theme[hidden]{display:none}
+#__rb #__rb-theme:hover{color:#14509b}
+#__rb #__rb-theme:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+#__rb #__rb-theme svg{display:block;width:18px;height:18px;min-width:0;max-width:none;margin:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#__rb #__rb-theme .__rb-sun{display:none}
+:root[data-theme="dark"] #__rb #__rb-theme .__rb-sun{display:block}
+:root[data-theme="dark"] #__rb #__rb-theme .__rb-moon{display:none}
+/* a piece's own theme button gives way to the bar's, which presses it */
+:root #themeBtn,:root #themebtn{display:none !important}
 /* the piece's own facts, from the measurement that counts every page, and
    how it was made, in the owner's words from pieces.json */
 #__rb .__rb-row,#__rb .__rb-from{font-size:14px;line-height:1.5;padding:.55rem 0;border:0}
@@ -497,8 +518,12 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
 #__rb:has(.__rb-row)::after{content:"";order:2;flex:0 0 calc(100% + 2*clamp(1rem,4vw,2rem));margin:0 calc(-1*clamp(1rem,4vw,2rem));border-top:1px solid #ddd9cf}
 #__rb.__rb-under:has(.__rb-row)::after{display:none}
 @media (max-width:44rem){
-  #__rb .__rb-right{gap:0 1.1rem}
-  #__rb .__rb-far{display:none}
+  /* two rows, as on the main pages: the name and the controls, then the places */
+  #__rb{column-gap:.3rem}
+  #__rb .__rb-home{min-height:54px;font-size:1.08em}
+  #__rb .__rb-right{gap:0 .3rem}
+  #__rb .__rb-right .__rb-cv{padding:0 .85rem;min-height:38px;font-size:14px}
+  #__rb .__rb-go{order:1;flex:1 0 100%;gap:0 1.6rem;border-top:1px solid #ddd9cf}
   #__rb .__rb-row{flex-basis:100%;padding-bottom:.1rem}
   #__rb .__rb-from summary{display:flex;align-items:center;min-height:44px}
   #__rb .__rb-row+.__rb-from,#__rb .__rb-from{padding-top:0}
@@ -506,19 +531,11 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
     min-height:44px;min-width:44px;align-items:center;padding-block:.35rem
   }
 }
-#__rb .__mark{
-  flex:none;align-self:center;color:inherit;
-  /* pinned: six pieces give every svg a width of 100 per cent, and this
-     mark's stroke factor was computed for the size named here. Check 34
-     holds the two to each other. */
-  width:19px;height:19px;
-}
-/* Dark has to answer to two things: the reader's system setting, and the
-   theme button on the page, which sets data-theme on <html>. Keyed to the
+/* The script in the head puts the reader's choice on <html>, or dark where
+   there is none, before anything is painted. The media query is for a browser
+   that runs no scripts, which gets the theme its system asks for. Keyed to the
    media query alone, the bar stayed paper-white across the top of an essay
-   the reader had just switched to dark, and read as a rendering fault. The
-   media query is scoped so an explicit light choice wins, and the attribute
-   selector is repeated so an explicit dark choice wins on a light system. */
+   the reader had just switched to dark, and read as a rendering fault. */
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) #__rb{background:#0d0e11;border-bottom-color:#26282d;color:#b9bbc1}
   :root:not([data-theme="light"]) #__rb a{color:#b9bbc1}
@@ -530,7 +547,9 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
   :root:not([data-theme="light"]) #__rb .__rb-from{color:#b9bbc1}
   :root:not([data-theme="light"]) #__rb .__rb-from summary:hover{color:#8fb6ee}
   :root:not([data-theme="light"]) #__rb::after{border-top-color:#26282d}
-  :root:not([data-theme="light"]) #__rb .__mark{background:#f3f3f0;color:#0d0e11}
+  :root:not([data-theme="light"]) #__rb .__rb-go{border-color:#26282d}
+  :root:not([data-theme="light"]) #__rb #__rb-theme{color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb #__rb-theme:hover{color:#8fb6ee}
 }
 :root[data-theme="dark"] #__rb{background:#0d0e11;border-bottom-color:#26282d;color:#b9bbc1}
 :root[data-theme="dark"] #__rb a{color:#b9bbc1}
@@ -542,7 +561,9 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
 :root[data-theme="dark"] #__rb .__rb-from{color:#b9bbc1}
 :root[data-theme="dark"] #__rb .__rb-from summary:hover{color:#8fb6ee}
 :root[data-theme="dark"] #__rb::after{border-top-color:#26282d}
-:root[data-theme="dark"] #__rb .__mark{background:#f3f3f0;color:#0d0e11}
+:root[data-theme="dark"] #__rb .__rb-go{border-color:#26282d}
+:root[data-theme="dark"] #__rb #__rb-theme{color:#b9bbc1}
+:root[data-theme="dark"] #__rb #__rb-theme:hover{color:#8fb6ee}
 /* The browser's own scrollbars and form controls follow the face in force,
    not the operating system: the lines the site stylesheet carries, wrapped
    in :where() so they weigh nothing. This block sits after the piece's own
@@ -569,12 +590,23 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
 @media print{#__rb{display:none !important}}
 </style>
 <nav id="__rb" aria-label="Portfolio">
-  <a class="__rb-home" href="index.html"><svg class="__mark mk-bar" viewBox="0 0 64 64" width="19" height="19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 56 L32 6 L52 56" stroke-width="3.6"/><path d="M20 38 H44" stroke-width="3.6"/><path d="M32 18 H42 C51 18 51 35 42 36 H32" stroke-width="3.6"/><path d="M32 36 L51 56" stroke-width="3.6"/></svg>Alex Rajcoomar</a>
-  <span class="__rb-right"><a href="library.html">Work</a><a class="__rb-far" href="research.html">Research</a><a class="__rb-far" href="atlas.html">Atlas</a><span class="__rb-far"><a href="mailto:leesharamrajcoomar@gmail.com">Email Alex</a></span><a class="__rb-cv" href="resume.html">Resume</a></span>
+  <a class="__rb-home" href="index.html">Alex Rajcoomar</a>
+  <span class="__rb-go"><a href="library.html">Work</a><a href="atlas.html">Atlas</a><a href="about.html">About</a></span>
+  <span class="__rb-right"><button type="button" id="__rb-theme" aria-label="Light theme" title="Light theme" hidden><svg class="__rb-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="__rb-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.2A8 8 0 0 1 9.8 4 8 8 0 1 0 20 14.2Z"/></svg></button><a class="__rb-cv" href="resume.html">Resume</a></span>
   <span class="__rb-row dossier" data-dossier="whose-losses-count"><span class="dossier-origin">Independent</span><span class="dossier-counts">6,960 words, 2 figures, 7 tables</span><span class="dossier-cites">Linked pieces: 0</span></span>
   <details class="__rb-from"><summary>How it was made</summary><p><b>Built from</b> an audited research dossier compiled on 6 August 2026, with each figure traced to the dossier section it came from and graded as retrieved.</p></details>
 </nav>
 <script>
+/* the bar's theme button: one press, the other theme, kept for every page */
+(function(){
+  var b=document.getElementById('__rb-theme'),d=document.documentElement;
+  if(!b||!window.__theme) return;
+  function other(){ return d.getAttribute('data-theme')==='light'?'dark':'light'; }
+  function say(){ var t=other()==='light'?'Light theme':'Dark theme'; b.setAttribute('aria-label',t); b.title=t; }
+  b.addEventListener('click',function(){ window.__theme(other()); });
+  new MutationObserver(say).observe(d,{attributes:true,attributeFilter:['data-theme']});
+  say(); b.hidden=false;
+})();
 /* the trail: which passages this browser has opened. The atlas reads it and
    rings them; the record lives in localStorage and never leaves the machine. */
 (function(){
@@ -1148,7 +1180,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"){openToc(fal
 })();
 </script>
 
-<!--__long--><link rel="stylesheet" href="long.css?v=6df73c14"><script src="long.js?v=47f64e4b" defer></script><!--/__long-->
+<!--__long--><link rel="stylesheet" href="long.css?v=855a8335"><script src="long.js?v=0a4164a2" defer></script><!--/__long-->
 <!--__hire-->
 <style>
 #__rb-hire{
@@ -1226,8 +1258,8 @@ document.addEventListener('DOMContentLoaded', function () {
   back.className = 'hire-back';
   back.href = target;
   back.textContent = 'Back to ' + label;
-  var right = document.querySelector('#__rb .__rb-right');
-  if (right) right.insertBefore(back, right.firstChild);
+  var places = document.querySelector('#__rb .__rb-go');
+  if (places) places.insertBefore(back, places.firstChild);
   else {
     back.classList.add('hire-back-standalone');
     document.body.insertBefore(back, document.body.firstChild);
@@ -1260,6 +1292,13 @@ document.addEventListener('DOMContentLoaded', function () {
 :root[data-theme="dark"] #__rb-pill:hover{background:#fff;color:#000}
 @media (prefers-reduced-motion:reduce){#__rb-pill{transition:none}}
 @media print{#__rb-pill{display:none !important}}
+/* On a phone nothing floats over the words. The way back stands in the flow:
+   at the foot of a page that has the bar, and at the head of one that has not. */
+@media (max-width:44rem){
+  #__rb-pill:not(.__rb-pair){position:static;margin:1.25rem 1rem;opacity:1;transform:none;pointer-events:auto;transition:none;
+    padding:.35rem 0;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:#14509b;font-size:15px;font-weight:560}
+  :root[data-theme="dark"] #__rb-pill:not(.__rb-pair){background:none;color:#8fb6ee}
+}
 #__rb-pill.__rb-pair{
   max-width:calc(100% - 28px);padding:0;border:0;background:none;
   box-shadow:none;border-radius:0;backdrop-filter:none;gap:6px;
@@ -1282,7 +1321,14 @@ document.addEventListener('DOMContentLoaded', function () {
 :root[data-theme="dark"] #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
 #__rb-pill.__rb-pair a:hover{ text-decoration:underline }
 #__rb-pill.__rb-pair a:focus-visible,#__rb a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
-body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
+@media (min-width:44.001rem){body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}}
+@media (max-width:44rem){
+  :root #__rb-pill.__rb-pair,:root[data-theme] #__rb-pill.__rb-pair{position:static;display:flex;justify-content:space-between;gap:1rem;width:100%;max-width:none !important;margin:0 !important;box-sizing:border-box;
+    padding:0 1rem;opacity:1;transform:none;pointer-events:auto;transition:none;background:#faf9f6;border:0;border-bottom:1px solid #ddd9cf}
+  :root[data-theme="dark"] #__rb-pill.__rb-pair{background:#0d0e11;border-color:#26282d}
+  :root[data-theme] #__rb-pill.__rb-pair a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0;background:none;border:0;color:#55524a;font-size:14px;font-weight:520}
+  :root[data-theme="dark"] #__rb-pill.__rb-pair a{color:#b9bbc1}
+}
 /* A tool keeps its original provenance line in the end card. */
 #__rb-from{margin:0;font:400 13px/1.45 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#66635a;max-width:70ch}
 #__rb-from b{font-weight:600;color:#55524a}
@@ -1308,6 +1354,22 @@ body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
 :root[data-theme="dark"] #passage-return .passage-ret-link{background:#0d0e11;border-color:#3c3e45;color:#8fb6ee}
 :root[data-theme="dark"] #passage-return .passage-ret-x{border-color:#3c3e45;color:#b9bbc1}
 @media print{#passage-return{display:none !important}}
+/* A drawing too wide to read on a phone keeps a readable size in a frame of
+   its own that scrolls: a line over it says so, its far edge fades while there
+   is more to see, and the arrow keys scroll it. The page never does. */
+.__fs-cue{display:none}
+@media screen and (max-width:44rem){
+  .__fs-cue{display:block;box-sizing:border-box;width:100%;max-width:none;margin:0 0 .35rem;text-align:right;color:#14509b;
+    font:500 13px/1.4 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:0;text-transform:none}
+  :root[data-theme="dark"] .__fs-cue{color:#8fb6ee}
+  .__fso{width:100%;min-width:0;max-width:100%}
+  .__fs{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding-bottom:.35rem;
+    -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 2.25rem),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 2.25rem),transparent)}
+  .__fs.__end{-webkit-mask-image:none;mask-image:none}
+  .__fs:focus-visible{outline:2px solid #14509b;outline-offset:2px}
+  :root[data-theme="dark"] .__fs:focus-visible{outline-color:#8fb6ee}
+  svg.__fsd{display:block;width:var(--fsw) !important;min-width:var(--fsw) !important;max-width:none !important;height:auto !important}
+}
 </style>
 <!-- With scripts off nothing ever adds the __on class, and the only way
      back from a tool page vanished. The pill needs its script for the
@@ -1332,6 +1394,57 @@ body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
     last=y; }
   function q(){ if(!t){ t=true; requestAnimationFrame(run); } }
   addEventListener('scroll',q,{passive:true}); run();
+  /* a tool on a phone: the two links head the page instead of floating on it */
+  if(TH<0&&window.matchMedia&&!document.querySelector('header.top')){
+    var phone=matchMedia('(max-width:44rem)');
+    var place=function(){ if(phone.matches) document.body.insertBefore(p,document.body.firstChild); else document.body.appendChild(p); };
+    if(phone.matches) place();
+    if(phone.addEventListener) phone.addEventListener('change',place);
+  }
+})();
+/* a drawing on a phone: where its smallest label would be drawn well under 9px
+   (under 8.5, so that no frame scrolls for a hair), the drawing is set wide
+   enough for 9 and scrolls in a frame of its own */
+(function(){
+  if(!window.matchMedia) return;
+  var phone=matchMedia('(max-width:44rem)'),FLOOR=9;
+  function smallest(s){
+    var m=0;
+    [].forEach.call(s.querySelectorAll('text'),function(t){
+      if(!t.textContent.trim()) return;
+      var c=t.getScreenCTM(); if(!c) return;
+      var v=parseFloat(getComputedStyle(t).fontSize)*Math.hypot(c.a,c.b);
+      if(v>0&&(!m||v<m)) m=v;
+    });
+    return m;
+  }
+  function frame(s){
+    var o=document.createElement('div'),f=document.createElement('div'),cue=document.createElement('p'),name=s.getAttribute('aria-label')||'';
+    if(!name){ var t=s.querySelector('title'); name=t?t.textContent.trim():''; }
+    f.className='__fs'; f.tabIndex=0; f.setAttribute('role','region');
+    f.setAttribute('aria-label',(name?(name.length>110?name.slice(0,110).replace(/[\s,;:]+\S*$/,''):name.replace(/\.$/,''))+', ':'')+'scrolls sideways');
+    cue.className='__fs-cue'; cue.setAttribute('aria-hidden','true'); cue.textContent='Scroll sideways →';
+    o.className='__fso'; s.parentNode.insertBefore(o,s); o.appendChild(cue); o.appendChild(f); f.appendChild(s);
+    s.classList.add('__fsd');
+    /* a grid or flex cell would otherwise grow to the drawing's width */
+    for(var a=o;a&&a!==document.body;a=a.parentElement)
+      if(/grid|flex/.test(getComputedStyle(a.parentElement).display)) a.style.minWidth='0';
+    f.addEventListener('scroll',function(){ f.classList.toggle('__end',f.scrollLeft+f.clientWidth>=f.scrollWidth-4); },{passive:true});
+  }
+  function fit(){
+    if(!phone.matches) return;
+    [].forEach.call(document.querySelectorAll('svg[viewBox]'),function(s){
+      if(s.classList.contains('__fsd')||s.closest('.flow,#__rb,#__rb-pill,#__long-idx,button,a')||s.parentElement.closest('svg')) return;
+      var w=s.getBoundingClientRect().width; if(w<30) return;
+      var m=smallest(s); if(!m||m>=FLOOR-.5) return;
+      s.style.setProperty('--fsw',Math.ceil(w*FLOOR/m)+'px'); frame(s);
+    });
+  }
+  var due=null;
+  function soon(){ clearTimeout(due); due=setTimeout(fit,120); }
+  addEventListener('load',soon); addEventListener('resize',soon,{passive:true});
+  document.addEventListener('toggle',soon,true); document.addEventListener('click',soon);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(soon);
 })();
 /* the trail, for the pages that carry only the pill (the tools) */
 (function(){

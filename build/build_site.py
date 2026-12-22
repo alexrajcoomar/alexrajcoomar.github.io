@@ -228,6 +228,7 @@ try:
 except (OSError, ValueError):
     DECLARED = {}
 import emdash
+import flowcharts
 import desk as desk_mod
 import scenes
 import titleprint
@@ -341,6 +342,11 @@ SERIF_PRELOAD = '<link rel="preload" href="fonts/sourceserif4-chrome.woff2" as="
 
 def icon(name):
     return f'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{ICONS[name]}</svg>'
+
+
+def icon_named(name, cls):
+    """The same drawing for a page that does not load the site's stylesheet."""
+    return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{ICONS[name]}</svg>'
 
 
 def hire_control(page=""):
@@ -4684,7 +4690,6 @@ def marks_block():
         srow(lbl, V[k]["mark"], share(V[k]["drawn"], V[k]["of"]), V[k]["scale"], V[k]["px"],
              V[k]["thinnest_px"])
         for k, lbl in (("brand", "The header, at rest"),
-                       ("bar", "The bar at the top of every piece"),
                        ("favicon", "The tab icon"),
                        ("controls", "The tests of controls"),
                        ("atlas", "The Atlas"),
@@ -5278,16 +5283,28 @@ h1{font-family:"SourceSerif4","Iowan Old Style",Georgia,serif !important;font-we
 h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spacing:-.016em}
 #__rb{
   box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:0 1.6rem;
-  padding:0 clamp(1rem,4vw,2rem);border-bottom:1px solid #ddd9cf;background:#faf9f6;
+  margin:0;padding:0 clamp(1rem,4vw,2rem);border:0;border-bottom:1px solid #ddd9cf;border-radius:0;background:#faf9f6;
   font:500 15px/1.4 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
   letter-spacing:-.006em;color:#55524a;
 }
-#__rb a{color:#55524a;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;min-height:44px}
+#__rb a{color:#55524a;border:0;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;min-height:44px}
 #__rb a:hover{color:#14509b;text-decoration:underline;text-underline-offset:.25em}
-#__rb .__rb-home{min-height:60px;font-weight:640;font-size:16px;color:#16150f}
-#__rb .__rb-right{margin-left:auto;display:flex;align-items:center;gap:0 1.5rem;flex-wrap:wrap}
-#__rb .__rb-right .__rb-cv{padding:0 1.05rem;min-height:40px;background:#16150f;color:#faf9f6;font-weight:600}
+#__rb .__rb-home{min-height:60px;margin-right:auto;font-weight:680;font-size:1.2em;letter-spacing:-.035em;white-space:nowrap;color:#16150f}
+#__rb .__rb-go{display:flex;align-items:center;gap:0 1.75rem;font-weight:520}
+#__rb .__rb-right{display:flex;align-items:center;gap:0 .75rem}
+#__rb .__rb-right .__rb-cv{padding:0 1.05rem;min-height:42px;background:#16150f;color:#faf9f6;font-size:14.5px;font-weight:600}
 #__rb .__rb-right .__rb-cv:hover{background:#14509b;color:#faf9f6;text-decoration:none}
+/* the other theme, as the main pages offer it; without scripts it is absent */
+#__rb #__rb-theme{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:#55524a;cursor:pointer}
+#__rb #__rb-theme[hidden]{display:none}
+#__rb #__rb-theme:hover{color:#14509b}
+#__rb #__rb-theme:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+#__rb #__rb-theme svg{display:block;width:18px;height:18px;min-width:0;max-width:none;margin:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#__rb #__rb-theme .__rb-sun{display:none}
+:root[data-theme="dark"] #__rb #__rb-theme .__rb-sun{display:block}
+:root[data-theme="dark"] #__rb #__rb-theme .__rb-moon{display:none}
+/* a piece's own theme button gives way to the bar's, which presses it */
+:root #themeBtn,:root #themebtn{display:none !important}
 /* the piece's own facts, from the measurement that counts every page, and
    how it was made, in the owner's words from pieces.json */
 #__rb .__rb-row,#__rb .__rb-from{font-size:14px;line-height:1.5;padding:.55rem 0;border:0}
@@ -5305,8 +5322,12 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
 #__rb:has(.__rb-row)::after{content:"";order:2;flex:0 0 calc(100% + 2*clamp(1rem,4vw,2rem));margin:0 calc(-1*clamp(1rem,4vw,2rem));border-top:1px solid #ddd9cf}
 #__rb.__rb-under:has(.__rb-row)::after{display:none}
 @media (max-width:44rem){
-  #__rb .__rb-right{gap:0 1.1rem}
-  #__rb .__rb-far{display:none}
+  /* two rows, as on the main pages: the name and the controls, then the places */
+  #__rb{column-gap:.3rem}
+  #__rb .__rb-home{min-height:54px;font-size:1.08em}
+  #__rb .__rb-right{gap:0 .3rem}
+  #__rb .__rb-right .__rb-cv{padding:0 .85rem;min-height:38px;font-size:14px}
+  #__rb .__rb-go{order:1;flex:1 0 100%;gap:0 1.6rem;border-top:1px solid #ddd9cf}
   #__rb .__rb-row{flex-basis:100%;padding-bottom:.1rem}
   #__rb .__rb-from summary{display:flex;align-items:center;min-height:44px}
   #__rb .__rb-row+.__rb-from,#__rb .__rb-from{padding-top:0}
@@ -5314,19 +5335,11 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
     min-height:44px;min-width:44px;align-items:center;padding-block:.35rem
   }
 }
-#__rb .__mark{
-  flex:none;align-self:center;color:inherit;
-  /* pinned: six pieces give every svg a width of 100 per cent, and this
-     mark's stroke factor was computed for the size named here. Check 34
-     holds the two to each other. */
-  width:__MARKPX__px;height:__MARKPX__px;
-}
-/* Dark has to answer to two things: the reader's system setting, and the
-   theme button on the page, which sets data-theme on <html>. Keyed to the
+/* The script in the head puts the reader's choice on <html>, or dark where
+   there is none, before anything is painted. The media query is for a browser
+   that runs no scripts, which gets the theme its system asks for. Keyed to the
    media query alone, the bar stayed paper-white across the top of an essay
-   the reader had just switched to dark, and read as a rendering fault. The
-   media query is scoped so an explicit light choice wins, and the attribute
-   selector is repeated so an explicit dark choice wins on a light system. */
+   the reader had just switched to dark, and read as a rendering fault. */
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) #__rb{background:#0d0e11;border-bottom-color:#26282d;color:#b9bbc1}
   :root:not([data-theme="light"]) #__rb a{color:#b9bbc1}
@@ -5338,7 +5351,9 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
   :root:not([data-theme="light"]) #__rb .__rb-from{color:#b9bbc1}
   :root:not([data-theme="light"]) #__rb .__rb-from summary:hover{color:#8fb6ee}
   :root:not([data-theme="light"]) #__rb::after{border-top-color:#26282d}
-  :root:not([data-theme="light"]) #__rb .__mark{background:#f3f3f0;color:#0d0e11}
+  :root:not([data-theme="light"]) #__rb .__rb-go{border-color:#26282d}
+  :root:not([data-theme="light"]) #__rb #__rb-theme{color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb #__rb-theme:hover{color:#8fb6ee}
 }
 :root[data-theme="dark"] #__rb{background:#0d0e11;border-bottom-color:#26282d;color:#b9bbc1}
 :root[data-theme="dark"] #__rb a{color:#b9bbc1}
@@ -5350,7 +5365,9 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
 :root[data-theme="dark"] #__rb .__rb-from{color:#b9bbc1}
 :root[data-theme="dark"] #__rb .__rb-from summary:hover{color:#8fb6ee}
 :root[data-theme="dark"] #__rb::after{border-top-color:#26282d}
-:root[data-theme="dark"] #__rb .__mark{background:#f3f3f0;color:#0d0e11}
+:root[data-theme="dark"] #__rb .__rb-go{border-color:#26282d}
+:root[data-theme="dark"] #__rb #__rb-theme{color:#b9bbc1}
+:root[data-theme="dark"] #__rb #__rb-theme:hover{color:#8fb6ee}
 /* The browser's own scrollbars and form controls follow the face in force,
    not the operating system: the lines the site stylesheet carries, wrapped
    in :where() so they weigh nothing. This block sits after the piece's own
@@ -5364,12 +5381,23 @@ __DOSSIER_CSS__
 @media print{#__rb{display:none !important}}
 </style>
 <nav id="__rb" aria-label="Portfolio">
-  <a class="__rb-home" href="index.html">__MARK__Alex Rajcoomar</a>
-  <span class="__rb-right"><a href="library.html">Work</a><a class="__rb-far" href="__UP__">__UPNAME__</a><a class="__rb-far" href="atlas.html">Atlas</a><span class="__rb-far">__EMAIL__</span><a class="__rb-cv" href="resume.html">Resume</a></span>
+  <a class="__rb-home" href="index.html">__NAME__</a>
+  <span class="__rb-go">__NAV__</span>
+  <span class="__rb-right"><button type="button" id="__rb-theme" aria-label="Light theme" title="Light theme" hidden>__SUN____MOON__</button><a class="__rb-cv" href="resume.html">Resume</a></span>
   <span class="__rb-row dossier" data-dossier="__DOSSIER__">__ROW__</span>
   __FROM__
 </nav>
 <script>
+/* the bar's theme button: one press, the other theme, kept for every page */
+(function(){
+  var b=document.getElementById('__rb-theme'),d=document.documentElement;
+  if(!b||!window.__theme) return;
+  function other(){ return d.getAttribute('data-theme')==='light'?'dark':'light'; }
+  function say(){ var t=other()==='light'?'Light theme':'Dark theme'; b.setAttribute('aria-label',t); b.title=t; }
+  b.addEventListener('click',function(){ window.__theme(other()); });
+  new MutationObserver(say).observe(d,{attributes:true,attributeFilter:['data-theme']});
+  say(); b.hidden=false;
+})();
 /* the trail: which passages this browser has opened. The atlas reads it and
    rings them; the record lives in localStorage and never leaves the machine. */
 (function(){
@@ -5427,6 +5455,13 @@ RETURN_PILL = """
 :root[data-theme="dark"] #__rb-pill:hover{background:#fff;color:#000}
 @media (prefers-reduced-motion:reduce){#__rb-pill{transition:none}}
 @media print{#__rb-pill{display:none !important}}
+/* On a phone nothing floats over the words. The way back stands in the flow:
+   at the foot of a page that has the bar, and at the head of one that has not. */
+@media (max-width:44rem){
+  #__rb-pill:not(.__rb-pair){position:static;margin:1.25rem 1rem;opacity:1;transform:none;pointer-events:auto;transition:none;
+    padding:.35rem 0;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:#14509b;font-size:15px;font-weight:560}
+  :root[data-theme="dark"] #__rb-pill:not(.__rb-pair){background:none;color:#8fb6ee}
+}
 #__rb-pill.__rb-pair{
   max-width:calc(100% - 28px);padding:0;border:0;background:none;
   box-shadow:none;border-radius:0;backdrop-filter:none;gap:6px;
@@ -5449,7 +5484,14 @@ RETURN_PILL = """
 :root[data-theme="dark"] #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
 #__rb-pill.__rb-pair a:hover{ text-decoration:underline }
 #__rb-pill.__rb-pair a:focus-visible,#__rb a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
-body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
+@media (min-width:44.001rem){body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}}
+@media (max-width:44rem){
+  :root #__rb-pill.__rb-pair,:root[data-theme] #__rb-pill.__rb-pair{position:static;display:flex;justify-content:space-between;gap:1rem;width:100%;max-width:none !important;margin:0 !important;box-sizing:border-box;
+    padding:0 1rem;opacity:1;transform:none;pointer-events:auto;transition:none;background:#faf9f6;border:0;border-bottom:1px solid #ddd9cf}
+  :root[data-theme="dark"] #__rb-pill.__rb-pair{background:#0d0e11;border-color:#26282d}
+  :root[data-theme] #__rb-pill.__rb-pair a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0;background:none;border:0;color:#55524a;font-size:14px;font-weight:520}
+  :root[data-theme="dark"] #__rb-pill.__rb-pair a{color:#b9bbc1}
+}
 /* A tool keeps its original provenance line in the end card. */
 #__rb-from{margin:0;font:400 13px/1.45 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#66635a;max-width:70ch}
 #__rb-from b{font-weight:600;color:#55524a}
@@ -5475,6 +5517,22 @@ body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
 :root[data-theme="dark"] #passage-return .passage-ret-link{background:#0d0e11;border-color:#3c3e45;color:#8fb6ee}
 :root[data-theme="dark"] #passage-return .passage-ret-x{border-color:#3c3e45;color:#b9bbc1}
 @media print{#passage-return{display:none !important}}
+/* A drawing too wide to read on a phone keeps a readable size in a frame of
+   its own that scrolls: a line over it says so, its far edge fades while there
+   is more to see, and the arrow keys scroll it. The page never does. */
+.__fs-cue{display:none}
+@media screen and (max-width:44rem){
+  .__fs-cue{display:block;box-sizing:border-box;width:100%;max-width:none;margin:0 0 .35rem;text-align:right;color:#14509b;
+    font:500 13px/1.4 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:0;text-transform:none}
+  :root[data-theme="dark"] .__fs-cue{color:#8fb6ee}
+  .__fso{width:100%;min-width:0;max-width:100%}
+  .__fs{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding-bottom:.35rem;
+    -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 2.25rem),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 2.25rem),transparent)}
+  .__fs.__end{-webkit-mask-image:none;mask-image:none}
+  .__fs:focus-visible{outline:2px solid #14509b;outline-offset:2px}
+  :root[data-theme="dark"] .__fs:focus-visible{outline-color:#8fb6ee}
+  svg.__fsd{display:block;width:var(--fsw) !important;min-width:var(--fsw) !important;max-width:none !important;height:auto !important}
+}
 </style>
 <!-- With scripts off nothing ever adds the __on class, and the only way
      back from a tool page vanished. The pill needs its script for the
@@ -5499,6 +5557,57 @@ __PILLS__
     last=y; }
   function q(){ if(!t){ t=true; requestAnimationFrame(run); } }
   addEventListener('scroll',q,{passive:true}); run();
+  /* a tool on a phone: the two links head the page instead of floating on it */
+  if(TH<0&&window.matchMedia&&!document.querySelector('header.top')){
+    var phone=matchMedia('(max-width:44rem)');
+    var place=function(){ if(phone.matches) document.body.insertBefore(p,document.body.firstChild); else document.body.appendChild(p); };
+    if(phone.matches) place();
+    if(phone.addEventListener) phone.addEventListener('change',place);
+  }
+})();
+/* a drawing on a phone: where its smallest label would be drawn well under 9px
+   (under 8.5, so that no frame scrolls for a hair), the drawing is set wide
+   enough for 9 and scrolls in a frame of its own */
+(function(){
+  if(!window.matchMedia) return;
+  var phone=matchMedia('(max-width:44rem)'),FLOOR=9;
+  function smallest(s){
+    var m=0;
+    [].forEach.call(s.querySelectorAll('text'),function(t){
+      if(!t.textContent.trim()) return;
+      var c=t.getScreenCTM(); if(!c) return;
+      var v=parseFloat(getComputedStyle(t).fontSize)*Math.hypot(c.a,c.b);
+      if(v>0&&(!m||v<m)) m=v;
+    });
+    return m;
+  }
+  function frame(s){
+    var o=document.createElement('div'),f=document.createElement('div'),cue=document.createElement('p'),name=s.getAttribute('aria-label')||'';
+    if(!name){ var t=s.querySelector('title'); name=t?t.textContent.trim():''; }
+    f.className='__fs'; f.tabIndex=0; f.setAttribute('role','region');
+    f.setAttribute('aria-label',(name?(name.length>110?name.slice(0,110).replace(/[\\s,;:]+\\S*$/,''):name.replace(/\\.$/,''))+', ':'')+'scrolls sideways');
+    cue.className='__fs-cue'; cue.setAttribute('aria-hidden','true'); cue.textContent='Scroll sideways \u2192';
+    o.className='__fso'; s.parentNode.insertBefore(o,s); o.appendChild(cue); o.appendChild(f); f.appendChild(s);
+    s.classList.add('__fsd');
+    /* a grid or flex cell would otherwise grow to the drawing's width */
+    for(var a=o;a&&a!==document.body;a=a.parentElement)
+      if(/grid|flex/.test(getComputedStyle(a.parentElement).display)) a.style.minWidth='0';
+    f.addEventListener('scroll',function(){ f.classList.toggle('__end',f.scrollLeft+f.clientWidth>=f.scrollWidth-4); },{passive:true});
+  }
+  function fit(){
+    if(!phone.matches) return;
+    [].forEach.call(document.querySelectorAll('svg[viewBox]'),function(s){
+      if(s.classList.contains('__fsd')||s.closest('.flow,#__rb,#__rb-pill,#__long-idx,button,a')||s.parentElement.closest('svg')) return;
+      var w=s.getBoundingClientRect().width; if(w<30) return;
+      var m=smallest(s); if(!m||m>=FLOOR-.5) return;
+      s.style.setProperty('--fsw',Math.ceil(w*FLOOR/m)+'px'); frame(s);
+    });
+  }
+  var due=null;
+  function soon(){ clearTimeout(due); due=setTimeout(fit,120); }
+  addEventListener('load',soon); addEventListener('resize',soon,{passive:true});
+  document.addEventListener('toggle',soon,true); document.addEventListener('click',soon);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(soon);
 })();
 /* the trail, for the pages that carry only the pill (the tools) */
 (function(){
@@ -5873,8 +5982,8 @@ document.addEventListener('DOMContentLoaded', function () {
   back.className = 'hire-back';
   back.href = target;
   back.textContent = 'Back to ' + label;
-  var right = document.querySelector('#__rb .__rb-right');
-  if (right) right.insertBefore(back, right.firstChild);
+  var places = document.querySelector('#__rb .__rb-go');
+  if (places) places.insertBefore(back, places.firstChild);
   else {
     back.classList.add('hire-back-standalone');
     document.body.insertBefore(back, document.body.firstChild);
@@ -5926,9 +6035,10 @@ def add_return(path, up="index.html", upname="Home", bar=True, p=None):
     before = text
     text = inject_hire(strip_injected(text), p)
     # Transcript appendices get the return bar but have no piece metadata
-    # pass. Give them the shared icon so Chromium never asks for favicon.ico.
+    # pass. Give them the shared icon so Chromium never asks for favicon.ico,
+    # and the theme script, so a transcript opens in the theme its run did.
     if p is None and not re.search(r'<link\b[^>]*\brel=["\']icon["\']', text, re.I):
-        icon = f'<!--__hire--><link rel="icon" href="{FAVICON}"><!--/__hire-->'
+        icon = f'<!--__hire--><link rel="icon" href="{FAVICON}">{THEME_JS}<!--/__hire-->'
         text = text.replace("</head>", icon + "</head>", 1)
 
     # A page under the site's own header needs no second name and menu: it
@@ -5941,12 +6051,11 @@ def add_return(path, up="index.html", upname="Home", bar=True, p=None):
     pill = (RETURN_PILL.replace("__PILLS__", links).replace("__NAME__", esc(SHORT))
             .replace("__UP__", up).replace("__UPNAME__", upname))
     if bar:
-        top = (RETURN_BAR.replace("__MARKPX__", str(marks_mod.VARIANTS["bar"]["px"]))
-               .replace("__MARK__", marks_mod.svg("bar", cls="__mark mk-bar"))
-               .replace("__UP__", up).replace("__UPNAME__", upname)
+        places = "".join(f'<a href="{u}">{t}</a>' for u, t in NAV)
+        top = (RETURN_BAR.replace("__NAME__", esc(SHORT)).replace("__NAV__", places)
+               .replace("__SUN__", icon_named("sun", "__rb-sun")).replace("__MOON__", icon_named("moon", "__rb-moon"))
                .replace("__DOSSIER__", esc(p["slug"]) if p else "")
                .replace("__DOSSIER_CSS__", dossier_chrome_css())
-               .replace("__EMAIL__", hire_email(named=True))
                .replace("__ROW__", piece_row(p)).replace("__FROM__", piece_from(p)))
         if not p:
             top = top.replace('  <span class="__rb-row dossier" data-dossier=""></span>\n', "")
@@ -6139,21 +6248,34 @@ def _card_for(p):
     own = "cards/" + p["slug"] + ".png"
     return own if os.path.exists(os.path.join(OUT, own)) else "og-card.png"
 
-# Every piece already styles itself off data-theme on <html>; none of them read
-# the choice the reader made on the site, so switching to dark on the home page
-# and opening an essay put them back in daylight. This applies the stored
-# choice before first paint, and mirrors a toggle inside a piece back to the
-# same place, so there is one preference rather than fifty-eight.
+# One theme on every page. A piece styles itself off data-theme on <html>, so
+# this puts the reader's stored choice there before first paint, and dark where
+# there is none, as the main pages do. A toggle inside a piece is mirrored back
+# to the same place; __theme() presses a piece's own toggle where it has one,
+# because some redraw their charts on it. A choice made in another tab, or on
+# the page a reader comes back from, is taken up as well. Paper is white: a
+# page prints in its light theme and goes back to the reader's afterwards.
 THEME_JS = """<script>
 (function(){
-  var d=document.documentElement;
-  try{var t=localStorage.getItem('theme'); if(t) d.setAttribute('data-theme',t);}catch(e){}
+  var d=document.documentElement,t='dark',paper=false;
+  function kept(){ try{ return localStorage.getItem('theme')==='light'?'light':'dark'; }catch(e){ return t; } }
+  function set(v){
+    if(v===d.getAttribute('data-theme')) return;
+    var own=document.getElementById('themeBtn')||document.getElementById('themebtn');
+    if(own) own.click();
+    if(d.getAttribute('data-theme')!==v) d.setAttribute('data-theme',v);
+  }
+  t=kept(); d.setAttribute('data-theme',t); window.__theme=set;
   new MutationObserver(function(){
-    try{
-      var v=d.getAttribute('data-theme');
-      if(v) localStorage.setItem('theme',v); else localStorage.removeItem('theme');
-    }catch(e){}
+    var v=d.getAttribute('data-theme');
+    if(v!=='light'&&v!=='dark'){ d.setAttribute('data-theme','dark'); return; }
+    if(paper||v===t) return;
+    t=v; try{ localStorage.setItem('theme',v); }catch(e){}
   }).observe(d,{attributes:true,attributeFilter:['data-theme']});
+  addEventListener('storage',function(e){ if(e.key==='theme') set(kept()); });
+  addEventListener('pageshow',function(e){ if(e.persisted) set(kept()); });
+  addEventListener('beforeprint',function(){ paper=true; set('light'); });
+  addEventListener('afterprint',function(){ set(t); setTimeout(function(){ paper=false; },0); });
 })();
 </script>"""
 
@@ -6242,7 +6364,7 @@ def normalise_head(path, p):
     # the return bar carries its own dark rules, and the theme script mentions
     # data-theme, so both would make every piece look dark-capable.
     own = re.sub(r"<!--__rb-->.*?<!--/__rb-->", "", text, flags=re.S)
-    own = re.sub(r"<!--__meta-->.*?<!--/__meta-->", "", own, flags=re.S)
+    own = re.sub(r"<!--__(meta|rbp|hire|long)-->.*?<!--/__\1-->", "", own, flags=re.S)
     # A piece is dark-capable if it links the site stylesheet, which carries
     # the dark palette, or if its own CSS answers the media query. Six do
     # neither, and those are the ones that were flashing white at a reader who
@@ -6458,6 +6580,19 @@ def label_figures(path):
     return n_done
 
 
+def own_flowcharts(path):
+    """A flowchart a piece carries as source, drawn beside it; the source is
+    hidden and stays the record. Refilled on every run, written on a change."""
+    text = open(path, encoding="utf-8", errors="ignore").read()
+    if "language-mermaid" not in text:
+        return 0
+    new, n = flowcharts.redraw(text)
+    if new != text:
+        os.chmod(path, 0o644)
+        open(path, "w", encoding="utf-8").write(new)
+    return n
+
+
 def add_returns_everywhere():
     """Two things per standalone piece: the head metadata the build owns, and a
     way back into the site. The bar is skipped where a page already carries full
@@ -6518,6 +6653,7 @@ def add_returns_everywhere():
             heads += 1
         fix_stale_host(path)
         version_assets(path)
+        own_flowcharts(path)
         figs_named += label_figures(path)
         size_images(path)
         demote_docmast_h1(path)
@@ -9194,13 +9330,6 @@ def check_site():
             if want is None or val.strip() != "%dpx" % want:
                 problems.append(_p("34", "site.css: a rule on the marks sets %s to %s; a mark may only be pinned to "
                                          "the size its stroke rule was computed for" % (prop, val.strip())))
-    # the bar injected into a piece meets that piece's stylesheet, so its box is
-    # pinned there; the pin must name the size the bar's mark is drawn at
-    barpx = marks_mod.VARIANTS["bar"]["px"]
-    barcss = re.search(r"#__rb \.__mark\{([^}]*)\}", RETURN_BAR.replace("__MARKPX__", str(barpx)), re.S)
-    if not barcss or not re.search(r"width:%dpx;height:%dpx" % (barpx, barpx), re.sub(r"\s+", "", barcss.group(1))):
-        problems.append(_p("34", "the bar injected into every piece does not pin its mark to %dpx, so a piece's own "
-                                 "stylesheet can draw it at a size its stroke rule was not computed for" % barpx))
     aud34 = marks_mod.audit(os.path.join(OUT, "content", "marks"))
     t34["invariants"], t34["carried"] = aud34["n"], aud34["carried"]
     t34["grid"] = marks_mod.grid(os.path.join(OUT, "content", "marks"))
@@ -11848,6 +11977,123 @@ console.log(JSON.stringify(out));
         body59 = re.sub(r"\s+", "", text59(re.sub(r"<(script|style)\b.*?</\1>", " ", body59, flags=re.S)))
         if re.sub(r"\s+", "", r59["proof"]) not in body59:
             fail59("%s no longer prints \u201c%s\u201d, which its result rests on" % (p59["url"], r59["proof"]))
+
+    # 68. Every flowchart a piece carries as source is drawn, and the drawing is
+    # its source. Eight pieces hold Mermaid source, which nothing here runs, so
+    # readers were shown the statements. build/flowcharts.py draws each one
+    # twice, wide and narrow. This check never asks it: it reads the source with
+    # its own few patterns and reads both drawings off the finished page, and
+    # the two must agree on every step, every arrow and every word, in both.
+    # Each arrow must leave the step it leaves and point at the step it points
+    # at, no word may stand outside the drawing, no word may be set under 11px
+    # at the width the drawing is shown, and the source must be hidden.
+    t68 = T["flowcharts"] = {"pages": 0, "charts": 0, "steps": 0, "arrows": 0, "labels": 0, "groups": 0, "wrong": 0}
+
+    def fail68(page, message):
+        t68["wrong"] += 1
+        problems.append(_p("68", "%s: %s" % (page, message)))
+
+    def words68(s):
+        return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]*>", " ", s)).replace("\u00a0", " ")).strip()
+
+    def label68(s):
+        """A label's words; its em dash is a colon on the page, and a pair is commas."""
+        s = words68(s)
+        parts = [x.strip() for x in s.split("\u2014")]
+        return (": " if len(parts) == 2 else ", ").join(parts)
+
+    def source68(src):
+        """Steps, arrows and groups, read off the statements."""
+        steps, arrows, groups, group = {}, [], {}, None
+        for ln in src.strip().split("\n")[1:]:
+            ln = ln.strip()
+            m = re.match(r'subgraph (\w+)\["(.*)"\]$', ln)
+            if m or ln in ("", "end"):
+                group = m.group(1) if m else None
+                if m:
+                    groups[group] = (label68(m.group(2)), set())
+                continue
+
+            def named(m):
+                steps[m.group(1)] = label68(m.group(2)[1:-1])
+                if group:
+                    groups[group][1].add(m.group(1))
+                return m.group(1)
+            bare = re.sub(r'(\w+)(?:\[|\{)("[^"]*")(?:\]|\})', named, ln)
+            parts = re.split(r'\s*(-->|-\.->)\s*(?:\|"([^"]*)"\|)?\s*', bare)
+            for i in range(0, len(parts) - 3, 3):
+                arrows.append((parts[i], parts[i + 3], label68(parts[i + 2] or ""), parts[i + 1] != "-->"))
+        return steps, arrows, groups
+
+    css68 = open(os.path.join(OUT, "site.css"), encoding="utf-8", errors="ignore").read()
+    # the narrowest screen the site fits is 320px, which leaves a note 272
+    for kind68, shown68 in (("wide", 704), ("narrow", 272)):
+        sizes68 = [float(x) for x in re.findall(r"\.flow-%s [^{}]*\{[^{}]*font-size:([\d.]+)px" % kind68, css68)]
+        if not sizes68 or min(sizes68) * shown68 / {"wide": 704, "narrow": 342}[kind68] < 11:
+            fail68("site.css", "the %s flowcharts set words at %s px, under 11 as shown" % (kind68, min(sizes68) if sizes68 else "no"))
+    for f68 in html_files:
+        raw68 = open(os.path.join(OUT, f68), encoding="utf-8", errors="ignore").read()
+        if "language-mermaid" not in raw68:
+            continue
+        look("68", f68)
+        t68["pages"] += 1
+        n68 = raw68.count("language-mermaid")
+        pairs68 = re.findall(r'<pre hidden><code class="language-mermaid">(.*?)</code></pre>\s*<!--__flow-->(.*?)<!--/__flow-->', raw68, re.S)
+        if len(pairs68) != n68:
+            fail68(f68, "%d of its %d flowcharts are hidden source with a drawing after it" % (len(pairs68), n68))
+        for i68, (src68, fig68) in enumerate(pairs68, 1):
+            t68["charts"] += 1
+            if "\u2014" in html.unescape(fig68):
+                fail68(f68, "flowchart %d: an em dash is drawn" % i68)
+            steps68, arrows68, groups68 = source68(html.unescape(src68))
+            t68["steps"] += len(steps68); t68["arrows"] += len(arrows68)
+            t68["labels"] += sum(1 for a in arrows68 if a[2]); t68["groups"] += len(groups68)
+            for kind68 in ("wide", "narrow"):
+                at68 = "flowchart %d, %s" % (i68, kind68)
+                m68 = re.search(r'<svg class="flow-%s" viewBox="0 0 (\d+) (\d+)"[^>]*\brole="img"[^>]*>(.*?)</svg>' % kind68, fig68, re.S)
+                if not m68:
+                    fail68(f68, at68 + ": not drawn")
+                    continue
+                w68, h68, body68 = int(m68.group(1)), int(m68.group(2)), m68.group(3)
+                said68 = words68(" ".join(re.findall(r"<desc[^>]*>(.*?)</desc>", body68, re.S)))
+                drawn68, boxes68 = {}, {}
+                for nid, box, inner in re.findall(r'<g class="n" data-n="(\w+)" data-box="([^"]*)">(.*?)</g>', body68, re.S):
+                    drawn68[nid] = words68(inner)
+                    boxes68[nid] = [float(v) for v in box.split()]
+                if drawn68 != steps68:
+                    fail68(f68, "%s: steps that are not the source's: %s" % (at68, ", ".join(sorted(
+                        k for k in set(drawn68) | set(steps68) if drawn68.get(k) != steps68.get(k)))))
+                got68 = []
+                for ab, inner in re.findall(r'<g class="e" data-e="([^"]*)">(.*?)</g>', body68, re.S):
+                    a, _, b = html.unescape(ab).partition(">")
+                    got68.append((a, b, words68(inner), 'class="k dash"' in inner))
+                    if a not in boxes68 or b not in boxes68:
+                        continue
+                    line = re.search(r'<path class="k[^"]*" d="([^"]*)"', inner).group(1)
+                    pts = [(float(x), float(y)) for x, y in re.findall(r"[MLQ ](-?[\d.]+) (-?[\d.]+)(?=[MLQ]|$)", re.sub(r"Q(\S+) (\S+) (\S+) (\S+)", r"L\3 \4", line))]
+                    # the words on the arrow head the step on a phone, so the
+                    # arrow may point at them
+                    tops = [float(y) for y in re.findall(r'<text class="l"[^>]*\by="([\d.]+)"', inner)]
+                    for (x, y), nid, extra in ((pts[0], a, []), (pts[-1], b, tops)):
+                        bx, by, bw, bh = boxes68[nid]
+                        top = min([by] + [t - 14 for t in extra])
+                        if not (bx - 20 <= x <= bx + bw + 20 and top - 20 <= y <= by + bh + 20):
+                            fail68(f68, "%s: the arrow from %s to %s does not meet %s" % (at68, a, b, nid))
+                if sorted(got68) != sorted(arrows68):
+                    fail68(f68, "%s: arrows that are not the source's: %s" % (at68, "; ".join(
+                        "%s to %s %s" % x[:3] for x in sorted(set(got68) ^ set(arrows68))) or "one drawn twice"))
+                gr68 = {g: words68(inner) for g, inner in re.findall(r'<g class="gr" data-g="(\w+)">(.*?)</g>', body68, re.S)}
+                if gr68 != {g: v[0] for g, v in groups68.items()}:
+                    fail68(f68, at68 + ": the groups are not the source's")
+                for a, b, lab, _d in arrows68:
+                    if not all(x in said68 for x in (steps68.get(a, ""), steps68.get(b, ""), lab)):
+                        fail68(f68, "%s: the description leaves out %s to %s" % (at68, a, b))
+                for x, y in re.findall(r'<text class="\w+" x="(-?[\d.]+)" y="(-?[\d.]+)"', body68):
+                    if not (0 <= float(x) <= w68 and 0 <= float(y) <= h68):
+                        fail68(f68, at68 + ": a word stands outside the drawing")
+                        break
+    if not t68["charts"]:
+        fail68("flowcharts", "no flowchart was read")
 
     # 33. the editor. admin.html is hand-maintained and the build never
     # writes it. Held here: the file is byte-identical to the bytes this run

@@ -58,6 +58,8 @@ _OWNED = re.compile(
     r"|<!--__tail-->.*?<!--/__tail-->"
     r"|\s*<!--__from-->.*?<!--/__from-->"
     r"|\s*<!--__long-->.*?<!--/__long-->"
+    r"|\s*<!--__flow-->.*?<!--/__flow-->"
+    r"|\s*<!--__key-->.*?<!--/__key-->"
     r'|<style id="__mobile_fit">.*?</style>'
     r"|<!-- injected by the site build.*?-->", re.S)
 _HEAD = re.compile(r"<head\b.*?</head>", re.S | re.I)

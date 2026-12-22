@@ -71,7 +71,11 @@ const INJECTED = new RegExp([
   '<!--__foot-->[\\s\\S]*?<!--\\/__foot-->',
   '<!--__tail-->[\\s\\S]*?<!--\\/__tail-->',
   '<!--__from-->[\\s\\S]*?<!--\\/__from-->',
-  '<!--__long-->[\\s\\S]*?<!--\\/__long-->'
+  '<!--__long-->[\\s\\S]*?<!--\\/__long-->',
+  // a flowchart drawn from the source beside it, which is what is counted
+  '<!--__flow-->[\\s\\S]*?<!--\\/__flow-->',
+  // the key to the cockpit's strips, set by build/crucible_figures.py
+  '<!--__key-->[\\s\\S]*?<!--\\/__key-->'
 ].join('|'), 'g');
 const now = {};
 for (const f of files) {
@@ -128,14 +132,14 @@ for (const slug of Object.keys(metrics)) {
     try {
       metrics[f.replace(/\.html$/, '')] = await page.evaluate(() => {
         const clone = document.body.cloneNode(true);
-        clone.querySelectorAll('script,style,noscript,#__rb,#__rb-pill,#__rb-hire,#__rb-from,#__long-idx,.docfrom,header.top,footer.site,.docbar,.toc,nav.main,.cmdk')
+        clone.querySelectorAll('script,style,noscript,#__rb,#__rb-pill,#__rb-hire,#__rb-from,#__long-idx,.docfrom,.flow,.strip-key,header.top,footer.site,.docbar,.toc,nav.main,.cmdk')
              .forEach(n => n.remove());
         const txt = (clone.textContent || '').replace(/\s+/g, ' ').trim();
         const words = txt.split(' ').filter(w => /[A-Za-z0-9]/.test(w)).length;
         // a figure is a top-level svg drawn on a real artboard, not an icon glyph
         let figures = 0;
         document.querySelectorAll('svg').forEach(s => {
-          if (s.closest('header.top, footer.site, .docbar, #__rb, #__rb-pill')) return;
+          if (s.closest('header.top, footer.site, .docbar, .flow, #__rb, #__rb-pill')) return;
           if (s.parentElement && s.parentElement.closest('svg')) return;
           const vb = s.getAttribute('viewBox');
           let area = 0;
@@ -145,7 +149,7 @@ for (const slug of Object.keys(metrics)) {
         });
         return { words, figures,
                  tables: document.querySelectorAll('table').length,
-                 details: document.querySelectorAll('details').length };
+                 details: [].filter.call(document.querySelectorAll('details'), d => !d.closest('header.top, footer.site, .docbar, .docfrom, #__rb, #__rb-pill, #__rb-hire, #__rb-from, #__long-idx')).length };
       });
       done++;
     } catch (e) {

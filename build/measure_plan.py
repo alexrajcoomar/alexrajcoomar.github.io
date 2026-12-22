@@ -34,6 +34,8 @@ _INJECTED = re.compile(
     r"|<!--__rbp-->.*?<!--/__rbp-->"
     r"|<!--__hire-->.*?<!--/__hire-->"
     r"|<!--__meta-->.*?<!--/__meta-->"
+    r"|<!--__docend[^>]*-->.*?<!--/__docend-->"
+    r"|<!--__(foot|tail|from|long|flow|key)-->.*?<!--/__\1-->"
     r"|<!-- injected by the site build.*?-->"
     r'|<style id="__rb-style">.*?</style>'
     r'|<div id="__rb">.*?</div>'

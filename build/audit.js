@@ -854,7 +854,7 @@ async function measurePage(browser, base, name, shell, want) {
     rec.chrome = await page.evaluate(() => {
       const count = extra => {
         const clone = document.body.cloneNode(true);
-        clone.querySelectorAll('script,style,noscript,#__rb,#__rb-pill,#__rb-hire,#__rb-from,#__long-idx,.docfrom,header.top,footer.site,.docbar,.toc,nav.main,.cmdk' + (extra ? ',' + extra : ''))
+        clone.querySelectorAll('script,style,noscript,#__rb,#__rb-pill,#__rb-hire,#__rb-from,#__long-idx,.docfrom,.flow,.strip-key,header.top,footer.site,.docbar,.toc,nav.main,.cmdk' + (extra ? ',' + extra : ''))
              .forEach(n => n.remove());
         const txt = (clone.textContent || '').replace(/\s+/g, ' ').trim();
         return txt.split(' ').filter(w => /[A-Za-z0-9]/.test(w)).length;

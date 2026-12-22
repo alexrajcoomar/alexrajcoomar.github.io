@@ -63,7 +63,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .brand .sub{display:block;font:500 .81rem/1.5 var(--mono);color:var(--ink2);letter-spacing:0}
 .dash{display:flex;gap:1rem;margin-left:auto;align-items:center}
 .chip{display:flex;flex-direction:column;font:600 1rem/1.3 var(--mono);min-width:3.2rem}
-.chip .l{font:600 .68rem/1.5 var(--sans);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.chip .l{font:600 .78rem/1.5 var(--sans);color:var(--muted);}
 .chip.due{color:var(--tool)}.chip.debt:not(.zero){color:var(--crit)}
 .iconbtn{border:1px solid var(--edge);background:var(--surface);color:var(--ink2);
   width:42px;height:42px;font-size:1.2rem;line-height:1}
@@ -91,7 +91,7 @@ main{max-width:920px;margin:0 auto;padding:12px 14px 1.75rem}
 }
 h1{font-size:21px;margin:10px 0 4px}
 .tag{color:var(--ink2);font-size:13px;margin:0 0 16px}
-.sect{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);
+.sect{font-size:12.5px;font-weight:800;color:var(--muted);
   margin:20px 0 8px;display:flex;align-items:center;gap:8px}
 .sect .ct{background:var(--grid);color:var(--ink2);padding:1px 7px;font-size:10px}
 .sect .ct.hot{background:color-mix(in srgb,var(--crit) 16%,transparent);color:var(--crit)}
@@ -107,8 +107,7 @@ h1{font-size:21px;margin:10px 0 4px}
 .qi .qm b{color:var(--ink2);font-weight:700}
 .acts{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
 .acts .btn{flex:1 1 auto;min-width:96px;max-width:210px;min-height:42px}
-.pill{display:inline-flex;align-items:center;gap:4px;font:700 10px var(--sans);letter-spacing:.3px;
-  text-transform:uppercase;padding:2px 8px;border:1px solid var(--grid);color:var(--ink2)}
+.pill{display:inline-flex;align-items:center;gap:4px;font:700 12.5px var(--sans);padding:2px 8px;border:1px solid var(--grid);color:var(--ink2)}
 .pill.p1{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 45%,var(--grid))}
 .pill.p2{color:var(--t2);border-color:color-mix(in srgb,var(--t2) 45%,var(--grid))}
 .pill.p3{color:var(--t3);border-color:color-mix(in srgb,var(--t3) 45%,var(--grid))}
@@ -177,7 +176,7 @@ body:has(.overlay.on){overflow:hidden}
 /* ============ REVIEW: TILES + CHARTS ============ */
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:9px;margin-bottom:16px}
 .tile{border:1px solid var(--grid);background:var(--surface);padding:12px 13px}
-.tile .tl{font:700 10px var(--sans);text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+.tile .tl{font:700 12.5px var(--sans);color:var(--muted)}
 .tile .tv{font:800 25px/1.15 var(--sans);font-variant-numeric:tabular-nums;margin:3px 0 1px}
 .tile .ts{font-size:11.5px;color:var(--ink2)}
 .tile .tv.good{color:var(--goodtx)} .tile .tv.bad{color:var(--crit)} .tile .tv.mid{color:var(--t4)}
@@ -203,7 +202,7 @@ figure.fig .fsub{font-size:11.5px;color:var(--ink2);margin-bottom:10px}
 .tt.on{display:block}
 .tt b{display:block;font-size:12.5px;margin-bottom:2px}
 .tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
-.tbl th{text-align:left;font:700 10.5px var(--sans);text-transform:uppercase;letter-spacing:.4px;
+.tbl th{text-align:left;font:700 12.5px var(--sans);
   color:var(--muted);padding:5px 7px;border-bottom:1px solid var(--line)}
 .tbl td{padding:5px 7px;border-bottom:1px solid var(--grid);font-variant-numeric:tabular-nums}
 .tbl td.n,.tbl th.n{text-align:right;font-family:var(--mono);font-size:11.5px}
@@ -340,7 +339,7 @@ details.tblwrap summary:hover{color:var(--acc)}
 .mvdots i{width:7px;height:7px;background:var(--grid);display:inline-block}
 .mvdots i.on{background:var(--acc);transform:scale(1.25)}
 .mvdots i.seen{background:color-mix(in srgb,var(--acc) 45%,var(--grid))}
-.rkick{font:700 10.5px var(--sans);text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin:0 0 4px}
+.rkick{font:700 12.5px var(--sans);color:var(--muted);margin:0 0 4px}
 .reader h2.rt{font:700 23px/1.25 var(--serif);margin:0 0 2px}
 .reader .rsub{font:italic 14px/1.5 var(--serif);color:var(--ink2);margin:0 0 18px}
 .reader h3.mv{font:700 17.5px/1.3 var(--serif);margin:26px 0 10px}
@@ -356,7 +355,7 @@ details.tblwrap summary:hover{color:var(--acc)}
   border:1px solid var(--grid);padding:13px 15px;margin:14px 0 6px;white-space:pre-wrap;
   color:var(--ink);overflow-x:auto}
 .tenlines b{color:var(--ink)}
-.tencap{font:600 11px var(--sans);text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:18px 0 0}
+.tencap{font:600 12.5px var(--sans);color:var(--muted);margin:18px 0 0}
 .tennote{font:12px var(--sans);color:var(--muted);line-height:1.55;margin:8px 0 0}
 .prov{font:11.5px var(--sans);color:var(--muted);border-top:1px solid var(--grid);margin-top:20px;padding-top:10px;line-height:1.6}
 .claimrows{margin:10px 0}
@@ -367,7 +366,7 @@ details.tblwrap summary:hover{color:var(--acc)}
 .crow .cw{color:var(--ink)}
 .crow .cw small{color:var(--muted);font-size:11.5px}
 .mtx{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;margin:12px 0;font:12.5px var(--sans)}
-.mtx .mh{font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.4px;color:var(--muted);
+.mtx .mh{font:700 12.5px var(--sans);color:var(--muted);
   display:flex;align-items:center;justify-content:center;text-align:center;padding:4px}
 .mtx .mhl{justify-content:flex-start;text-align:left}
 .mtx .mc{border:1px solid var(--grid);padding:10px 11px;background:var(--surface);line-height:1.45;color:var(--ink2)}
@@ -409,14 +408,25 @@ details.tblwrap summary:hover{color:var(--acc)}
 <meta name="twitter:image" content="https://alexrajcoomar.net/cards/daily-learning-cockpit.png">
 <script>
 (function(){
-  var d=document.documentElement;
-  try{var t=localStorage.getItem('theme'); if(t) d.setAttribute('data-theme',t);}catch(e){}
+  var d=document.documentElement,t='dark',paper=false;
+  function kept(){ try{ return localStorage.getItem('theme')==='light'?'light':'dark'; }catch(e){ return t; } }
+  function set(v){
+    if(v===d.getAttribute('data-theme')) return;
+    var own=document.getElementById('themeBtn')||document.getElementById('themebtn');
+    if(own) own.click();
+    if(d.getAttribute('data-theme')!==v) d.setAttribute('data-theme',v);
+  }
+  t=kept(); d.setAttribute('data-theme',t); window.__theme=set;
   new MutationObserver(function(){
-    try{
-      var v=d.getAttribute('data-theme');
-      if(v) localStorage.setItem('theme',v); else localStorage.removeItem('theme');
-    }catch(e){}
+    var v=d.getAttribute('data-theme');
+    if(v!=='light'&&v!=='dark'){ d.setAttribute('data-theme','dark'); return; }
+    if(paper||v===t) return;
+    t=v; try{ localStorage.setItem('theme',v); }catch(e){}
   }).observe(d,{attributes:true,attributeFilter:['data-theme']});
+  addEventListener('storage',function(e){ if(e.key==='theme') set(kept()); });
+  addEventListener('pageshow',function(e){ if(e.persisted) set(kept()); });
+  addEventListener('beforeprint',function(){ paper=true; set('light'); });
+  addEventListener('afterprint',function(){ set(t); setTimeout(function(){ paper=false; },0); });
 })();
 </script>
 <!--/__meta-->
@@ -548,7 +558,7 @@ if(!ST.seen||typeof ST.seen!=="object")ST.seen={};
 if(!ST.streak||typeof ST.streak!=="object")ST.streak={last:"",days:0,best:0};
 if(!ST.settings)ST.settings={lastExport:"",firstGap:3,secondGap:10,maxGap:21};
 const save=()=>store.set(ST_KEY,JSON.stringify(ST));
-if(ST.theme)D.documentElement.dataset.theme=ST.theme;
+
 
 /* ---- substantive-action streak: attendance is not practice ---- */
 function act(n){
@@ -2498,8 +2508,8 @@ document.addEventListener('DOMContentLoaded', function () {
   back.className = 'hire-back';
   back.href = target;
   back.textContent = 'Back to ' + label;
-  var right = document.querySelector('#__rb .__rb-right');
-  if (right) right.insertBefore(back, right.firstChild);
+  var places = document.querySelector('#__rb .__rb-go');
+  if (places) places.insertBefore(back, places.firstChild);
   else {
     back.classList.add('hire-back-standalone');
     document.body.insertBefore(back, document.body.firstChild);
@@ -2532,6 +2542,13 @@ document.addEventListener('DOMContentLoaded', function () {
 :root[data-theme="dark"] #__rb-pill:hover{background:#fff;color:#000}
 @media (prefers-reduced-motion:reduce){#__rb-pill{transition:none}}
 @media print{#__rb-pill{display:none !important}}
+/* On a phone nothing floats over the words. The way back stands in the flow:
+   at the foot of a page that has the bar, and at the head of one that has not. */
+@media (max-width:44rem){
+  #__rb-pill:not(.__rb-pair){position:static;margin:1.25rem 1rem;opacity:1;transform:none;pointer-events:auto;transition:none;
+    padding:.35rem 0;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:#14509b;font-size:15px;font-weight:560}
+  :root[data-theme="dark"] #__rb-pill:not(.__rb-pair){background:none;color:#8fb6ee}
+}
 #__rb-pill.__rb-pair{
   max-width:calc(100% - 28px);padding:0;border:0;background:none;
   box-shadow:none;border-radius:0;backdrop-filter:none;gap:6px;
@@ -2554,7 +2571,14 @@ document.addEventListener('DOMContentLoaded', function () {
 :root[data-theme="dark"] #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
 #__rb-pill.__rb-pair a:hover{ text-decoration:underline }
 #__rb-pill.__rb-pair a:focus-visible,#__rb a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
-body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
+@media (min-width:44.001rem){body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}}
+@media (max-width:44rem){
+  :root #__rb-pill.__rb-pair,:root[data-theme] #__rb-pill.__rb-pair{position:static;display:flex;justify-content:space-between;gap:1rem;width:100%;max-width:none !important;margin:0 !important;box-sizing:border-box;
+    padding:0 1rem;opacity:1;transform:none;pointer-events:auto;transition:none;background:#faf9f6;border:0;border-bottom:1px solid #ddd9cf}
+  :root[data-theme="dark"] #__rb-pill.__rb-pair{background:#0d0e11;border-color:#26282d}
+  :root[data-theme] #__rb-pill.__rb-pair a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0;background:none;border:0;color:#55524a;font-size:14px;font-weight:520}
+  :root[data-theme="dark"] #__rb-pill.__rb-pair a{color:#b9bbc1}
+}
 /* A tool keeps its original provenance line in the end card. */
 #__rb-from{margin:0;font:400 13px/1.45 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#66635a;max-width:70ch}
 #__rb-from b{font-weight:600;color:#55524a}
@@ -2580,6 +2604,22 @@ body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
 :root[data-theme="dark"] #passage-return .passage-ret-link{background:#0d0e11;border-color:#3c3e45;color:#8fb6ee}
 :root[data-theme="dark"] #passage-return .passage-ret-x{border-color:#3c3e45;color:#b9bbc1}
 @media print{#passage-return{display:none !important}}
+/* A drawing too wide to read on a phone keeps a readable size in a frame of
+   its own that scrolls: a line over it says so, its far edge fades while there
+   is more to see, and the arrow keys scroll it. The page never does. */
+.__fs-cue{display:none}
+@media screen and (max-width:44rem){
+  .__fs-cue{display:block;box-sizing:border-box;width:100%;max-width:none;margin:0 0 .35rem;text-align:right;color:#14509b;
+    font:500 13px/1.4 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:0;text-transform:none}
+  :root[data-theme="dark"] .__fs-cue{color:#8fb6ee}
+  .__fso{width:100%;min-width:0;max-width:100%}
+  .__fs{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding-bottom:.35rem;
+    -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 2.25rem),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 2.25rem),transparent)}
+  .__fs.__end{-webkit-mask-image:none;mask-image:none}
+  .__fs:focus-visible{outline:2px solid #14509b;outline-offset:2px}
+  :root[data-theme="dark"] .__fs:focus-visible{outline-color:#8fb6ee}
+  svg.__fsd{display:block;width:var(--fsw) !important;min-width:var(--fsw) !important;max-width:none !important;height:auto !important}
+}
 </style>
 <!-- With scripts off nothing ever adds the __on class, and the only way
      back from a tool page vanished. The pill needs its script for the
@@ -2606,6 +2646,57 @@ body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
     last=y; }
   function q(){ if(!t){ t=true; requestAnimationFrame(run); } }
   addEventListener('scroll',q,{passive:true}); run();
+  /* a tool on a phone: the two links head the page instead of floating on it */
+  if(TH<0&&window.matchMedia&&!document.querySelector('header.top')){
+    var phone=matchMedia('(max-width:44rem)');
+    var place=function(){ if(phone.matches) document.body.insertBefore(p,document.body.firstChild); else document.body.appendChild(p); };
+    if(phone.matches) place();
+    if(phone.addEventListener) phone.addEventListener('change',place);
+  }
+})();
+/* a drawing on a phone: where its smallest label would be drawn well under 9px
+   (under 8.5, so that no frame scrolls for a hair), the drawing is set wide
+   enough for 9 and scrolls in a frame of its own */
+(function(){
+  if(!window.matchMedia) return;
+  var phone=matchMedia('(max-width:44rem)'),FLOOR=9;
+  function smallest(s){
+    var m=0;
+    [].forEach.call(s.querySelectorAll('text'),function(t){
+      if(!t.textContent.trim()) return;
+      var c=t.getScreenCTM(); if(!c) return;
+      var v=parseFloat(getComputedStyle(t).fontSize)*Math.hypot(c.a,c.b);
+      if(v>0&&(!m||v<m)) m=v;
+    });
+    return m;
+  }
+  function frame(s){
+    var o=document.createElement('div'),f=document.createElement('div'),cue=document.createElement('p'),name=s.getAttribute('aria-label')||'';
+    if(!name){ var t=s.querySelector('title'); name=t?t.textContent.trim():''; }
+    f.className='__fs'; f.tabIndex=0; f.setAttribute('role','region');
+    f.setAttribute('aria-label',(name?(name.length>110?name.slice(0,110).replace(/[\s,;:]+\S*$/,''):name.replace(/\.$/,''))+', ':'')+'scrolls sideways');
+    cue.className='__fs-cue'; cue.setAttribute('aria-hidden','true'); cue.textContent='Scroll sideways →';
+    o.className='__fso'; s.parentNode.insertBefore(o,s); o.appendChild(cue); o.appendChild(f); f.appendChild(s);
+    s.classList.add('__fsd');
+    /* a grid or flex cell would otherwise grow to the drawing's width */
+    for(var a=o;a&&a!==document.body;a=a.parentElement)
+      if(/grid|flex/.test(getComputedStyle(a.parentElement).display)) a.style.minWidth='0';
+    f.addEventListener('scroll',function(){ f.classList.toggle('__end',f.scrollLeft+f.clientWidth>=f.scrollWidth-4); },{passive:true});
+  }
+  function fit(){
+    if(!phone.matches) return;
+    [].forEach.call(document.querySelectorAll('svg[viewBox]'),function(s){
+      if(s.classList.contains('__fsd')||s.closest('.flow,#__rb,#__rb-pill,#__long-idx,button,a')||s.parentElement.closest('svg')) return;
+      var w=s.getBoundingClientRect().width; if(w<30) return;
+      var m=smallest(s); if(!m||m>=FLOOR-.5) return;
+      s.style.setProperty('--fsw',Math.ceil(w*FLOOR/m)+'px'); frame(s);
+    });
+  }
+  var due=null;
+  function soon(){ clearTimeout(due); due=setTimeout(fit,120); }
+  addEventListener('load',soon); addEventListener('resize',soon,{passive:true});
+  document.addEventListener('toggle',soon,true); document.addEventListener('click',soon);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(soon);
 })();
 /* the trail, for the pages that carry only the pill (the tools) */
 (function(){

@@ -72,7 +72,7 @@
   "details": 13
  },
  "afm291-field-manual": {
-  "words": 2470,
+  "words": 2426,
   "figures": 0,
   "tables": 4,
   "details": 0
@@ -114,7 +114,7 @@
   "details": 10
  },
  "afm291-study-system": {
-  "words": 14072,
+  "words": 14097,
   "figures": 6,
   "tables": 38,
   "details": 1
@@ -192,10 +192,10 @@
   "details": 6
  },
  "chip-ledger": {
-  "words": 1555,
-  "figures": 2,
+  "words": 5531,
+  "figures": 23,
   "tables": 3,
-  "details": 6
+  "details": 21
  },
  "crucible-cockpit": {
   "words": 616,
@@ -246,7 +246,7 @@
   "details": 0
  },
  "disappearing-exception": {
-  "words": 1666,
+  "words": 1678,
   "figures": 0,
   "tables": 11,
   "details": 1
@@ -276,7 +276,7 @@
   "details": 0
  },
  "exam-day-final-load": {
-  "words": 476,
+  "words": 432,
   "figures": 7,
   "tables": 0,
   "details": 0
@@ -378,10 +378,10 @@
   "details": 0
  },
  "potter-ledger": {
-  "words": 2469,
+  "words": 3941,
   "figures": 1,
   "tables": 0,
-  "details": 19
+  "details": 22
  },
  "practice-arena": {
   "words": 221,
@@ -426,10 +426,10 @@
   "details": 0
  },
  "t1-review-diagnostic": {
-  "words": 736,
+  "words": 999,
   "figures": 0,
-  "tables": 0,
-  "details": 9
+  "tables": 3,
+  "details": 10
  },
  "the-calibrated-mind": {
   "words": 1876,
@@ -456,7 +456,7 @@
   "details": 7
  },
  "us-canada-legal-architecture": {
-  "words": 1342,
+  "words": 2646,
   "figures": 0,
   "tables": 3,
   "details": 0
@@ -474,7 +474,7 @@
   "details": 1
  },
  "would-you-sign": {
-  "words": 337,
+  "words": 591,
   "figures": 0,
   "tables": 2,
   "details": 1

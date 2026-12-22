@@ -72,7 +72,7 @@ details.audit>summary::-webkit-details-marker{display:none}
 details.audit>summary::after{content:"▸";margin-left:auto;color:var(--muted);transition:transform .15s}
 details.audit[open]>summary::after{transform:rotate(90deg)}
 .auditbody{padding:2px 16px 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.auditcol h4{margin:8px 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+.auditcol h4{margin:8px 0 6px;font-size:12.5px;color:var(--muted)}
 .auditcol ul{margin:0;padding-left:16px}
 .auditcol li{font-size:12.5px;color:var(--ink2);margin:4px 0}
 .auditcol li b{color:var(--ink)}
@@ -88,7 +88,7 @@ details.audit[open]>summary::after{transform:rotate(90deg)}
 
 /* ================= HOME: SPINE + THREADS ================= */
 .panel{border:1px solid var(--grid);border-radius:12px;background:var(--surface);padding:14px 16px;margin:12px 0}
-.panel h3{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted)}
+.panel h3{margin:0 0 10px;font-size:13px;color:var(--muted)}
 .spine{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
 .snode{border:1px solid var(--line);background:var(--page);border-radius:9px;padding:5px 9px;cursor:pointer;
   font:600 12px var(--sans);color:var(--ink);display:flex;flex-direction:column;gap:3px;min-width:74px;transition:all .12s}
@@ -107,7 +107,7 @@ details.audit[open]>summary::after{transform:rotate(90deg)}
 .homestats{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
 .stat{flex:1 1 110px;border:1px solid var(--grid);border-radius:10px;background:var(--surface);padding:10px 12px}
 .stat .v{font-size:20px;font-weight:800}
-.stat .l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.stat .l{font-size:12.5px;color:var(--muted);}
 
 /* ================= MODULES & CONCEPT CARDS ================= */
 .module{margin:30px 0 8px;scroll-margin-top:70px}
@@ -132,10 +132,10 @@ details.audit[open]>summary::after{transform:rotate(90deg)}
 .core{margin:8px 0 2px;font-size:13.5px}
 .core b{font-weight:700}
 .why{margin:4px 0 2px;color:var(--ink2);font-size:12.5px}
-.why::before{content:"Why it exists — ";font-weight:700;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+.why::before{content:"Why it exists: ";font-weight:700;color:var(--muted);font-size:12.5px;}
 .blocks{margin-top:10px;display:grid;gap:10px}
 .bl{border:1px solid var(--grid);border-radius:10px;padding:10px 12px;background:var(--page)}
-.bl .blt{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:7px;display:flex;align-items:center;gap:6px}
+.bl .blt{font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:7px;display:flex;align-items:center;gap:6px}
 .bl .blt::before{font-size:11px}
 .blnote{color:var(--ink2);font-size:12px;margin-top:7px;border-top:1px dashed var(--grid);padding-top:6px}
 
@@ -158,7 +158,7 @@ details.audit[open]>summary::after{transform:rotate(90deg)}
 /* --- mechanism --- */
 .bl.mech .blt::before{content:"⟶";color:var(--t3)}
 .mtrack{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:4px 0}
-.mtname{flex:none;font:800 11px var(--sans);color:var(--ink2);text-transform:uppercase;letter-spacing:.5px;min-width:74px}
+.mtname{flex:none;font:800 12.5px var(--sans);color:var(--ink2);min-width:74px}
 .stg{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:5px 10px;font-size:12.5px;font-weight:600}
 .stg .sub{display:block;font-weight:500;font-size:11px;color:var(--ink2);font-family:var(--mono)}
 .stg.hot{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,transparent)}
@@ -167,7 +167,7 @@ details.audit[open]>summary::after{transform:rotate(90deg)}
 /* --- comparison matrix --- */
 .bl.mx .blt::before{content:"⇄";color:var(--t2)}
 .mxt{width:100%;border-collapse:collapse;font-size:12.5px}
-.mxt th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--ink2);
+.mxt th{text-align:left;font-size:12.5px;color:var(--ink2);
   border-bottom:2px solid var(--line);padding:4px 8px}
 .mxt th:not(:first-child){border-left:1px solid var(--grid)}
 .mxt td{border-bottom:1px solid var(--grid);padding:5px 8px;vertical-align:top}
@@ -214,7 +214,7 @@ details.audit[open]>summary::after{transform:rotate(90deg)}
 .mode-draw .blocks,.mode-draw .core,.mode-draw .why,.mode-draw .crumbs{display:none}
 .mode-draw .card.showdraw .blocks{display:none}
 .drawpanel{border:2px dashed color-mix(in srgb,var(--ink) 30%,transparent);border-radius:12px;background:var(--surface);padding:12px 14px}
-.drawmeta{display:flex;gap:12px;align-items:center;font:600 11px var(--sans);color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.drawmeta{display:flex;gap:12px;align-items:center;font:600 12.5px var(--sans);color:var(--muted);margin-bottom:6px;}
 .drawpre{font-family:var(--mono);font-size:13.5px;line-height:1.4;margin:0;overflow-x:auto;color:var(--ink)}
 .mode-draw .drawpre{font-size:14.5px}
 .drawcap{margin-top:8px;font-size:12px;color:var(--ink2);border-top:1px dashed var(--grid);padding-top:6px}
@@ -232,7 +232,7 @@ details.audit[open]>summary::after{transform:rotate(90deg)}
 .opwide{grid-column:1 / -1}
 .formulas{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:6px}
 .fx{font-family:var(--mono);font-size:11.5px;border:1px solid var(--grid);border-radius:7px;padding:5px 9px;background:var(--page)}
-.fx b{color:var(--acc);font-family:var(--sans);font-size:11px;text-transform:uppercase;letter-spacing:.4px;display:block}
+.fx b{color:var(--acc);font-family:var(--sans);font-size:12.5px;display:block}
 
 /* ================= SEARCH ================= */
 .card.hidden,.module.hidden{display:none}
@@ -302,14 +302,25 @@ footer{margin-top:40px;border-top:1px solid var(--grid);padding-top:12px;color:v
 <meta name="twitter:image" content="https://alexrajcoomar.net/cards/afm291-study-system.png">
 <script>
 (function(){
-  var d=document.documentElement;
-  try{var t=localStorage.getItem('theme'); if(t) d.setAttribute('data-theme',t);}catch(e){}
+  var d=document.documentElement,t='dark',paper=false;
+  function kept(){ try{ return localStorage.getItem('theme')==='light'?'light':'dark'; }catch(e){ return t; } }
+  function set(v){
+    if(v===d.getAttribute('data-theme')) return;
+    var own=document.getElementById('themeBtn')||document.getElementById('themebtn');
+    if(own) own.click();
+    if(d.getAttribute('data-theme')!==v) d.setAttribute('data-theme',v);
+  }
+  t=kept(); d.setAttribute('data-theme',t); window.__theme=set;
   new MutationObserver(function(){
-    try{
-      var v=d.getAttribute('data-theme');
-      if(v) localStorage.setItem('theme',v); else localStorage.removeItem('theme');
-    }catch(e){}
+    var v=d.getAttribute('data-theme');
+    if(v!=='light'&&v!=='dark'){ d.setAttribute('data-theme','dark'); return; }
+    if(paper||v===t) return;
+    t=v; try{ localStorage.setItem('theme',v); }catch(e){}
   }).observe(d,{attributes:true,attributeFilter:['data-theme']});
+  addEventListener('storage',function(e){ if(e.key==='theme') set(kept()); });
+  addEventListener('pageshow',function(e){ if(e.persisted) set(kept()); });
+  addEventListener('beforeprint',function(){ paper=true; set('light'); });
+  addEventListener('afterprint',function(){ set(t); setTimeout(function(){ paper=false; },0); });
 })();
 </script>
 <!--/__meta-->
@@ -2038,7 +2049,7 @@ init();
 .vizcap{font-size:11.5px;color:var(--muted);margin-top:6px;text-align:center;font-style:italic}
 .v-lab{font-size:11px;font-weight:600;letter-spacing:.02em}
 .v-sub{font-size:11px;fill:var(--ink2)}
-.v-tiny{font-size:11px;fill:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.v-tiny{font-size:12.5px;fill:var(--muted);}
 .v-num{font-family:var(--mono);font-size:11px}
 .v-box{fill:var(--surface);stroke:var(--line);stroke-width:1}
 .v-rule{stroke:var(--line);stroke-width:1}
@@ -2056,14 +2067,13 @@ init();
 .drbtn.pri:hover{color:#fff;filter:brightness(1.08)}
 .drbtn:disabled{opacity:.4;cursor:default}
 .drbtn:focus-visible,.rcq:focus-visible,.mkbtn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.drtag{font:600 11px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;
+.drtag{font:600 12.5px/1 var(--sans);
   color:var(--muted);margin-left:auto}
 .drgiven{border:1px solid var(--grid);border-radius:7px;padding:9px 11px;margin-bottom:10px;
   background:color-mix(in srgb,var(--ink) 2.5%,transparent)}
-.drgiven h5{margin:0 0 6px;font:600 11px/1 var(--sans);letter-spacing:.05em;
-  text-transform:uppercase;color:var(--muted)}
+.drgiven h5{margin:0 0 6px;font:600 12.5px/1 var(--sans);color:var(--muted)}
 .drtable{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:11.5px}
-.drtable th{font:600 11px/1.3 var(--sans);letter-spacing:.05em;text-transform:uppercase;
+.drtable th{font:600 12.5px/1.3 var(--sans);
   color:var(--muted);text-align:right;padding:3px 7px;border-bottom:1px solid var(--grid)}
 .drtable th:first-child{text-align:left}
 .drtable td{padding:3px 7px;text-align:right;border-bottom:1px solid var(--dim)}
@@ -2081,8 +2091,7 @@ init();
 .drmark{font:700 12px/1 var(--sans);width:14px;display:inline-block}
 .drmark.y{color:var(--goodtx)} .drmark.n{color:var(--crit)}
 .drwork{margin-top:10px;border-top:1px dashed var(--line);padding-top:9px}
-.drwork h5{margin:0 0 6px;font:600 11px/1 var(--sans);letter-spacing:.06em;
-  text-transform:uppercase;color:var(--muted)}
+.drwork h5{margin:0 0 6px;font:600 12.5px/1 var(--sans);color:var(--muted)}
 .drstep{display:grid;grid-template-columns:20px 1fr auto;gap:8px;align-items:baseline;
   padding:4px 0;border-bottom:1px solid var(--dim);font-size:12px}
 .drstep .n{font:700 11px/1.5 var(--mono);color:var(--muted)}
@@ -2107,7 +2116,7 @@ init();
 .tdwrap{border:1px solid var(--line);border-radius:9px;background:var(--surface);
   padding:14px 15px;margin:0 0 14px}
 .tdmeta{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:9px}
-.tdsrc{font:600 11px/1 var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.tdsrc{font:600 12.5px/1 var(--sans);color:var(--muted)}
 .tdclaim{font-size:14px;line-height:1.55;margin:0 0 12px;padding:10px 12px;border-radius:7px;
   background:color-mix(in srgb,var(--crit) 8%,transparent);
   border-left:3px solid var(--crit)}
@@ -2167,6 +2176,9 @@ body:not(.mode-trap) #trapdrill{display:none}
 
 /* the widest text block on the page holds the reading measure */
 .blnote{max-width:66ch}
+/* white words on a solid blue, and blue words on a blue wash, dark theme */
+[data-theme="dark"] :is(.seg button.on,.drbtn.pri){background:#2168b6;border-color:#2168b6}
+[data-theme="dark"] .badge.open{color:#6ea8ee}
 </style>
 <script>
 /* ══════════ AFM 291 OVERLAY v2 ══════════════════════════════════════════
@@ -3158,7 +3170,7 @@ if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",boot);else boo
 
 </script>
 
-<!--__long--><link rel="stylesheet" href="long.css?v=6df73c14"><script src="long.js?v=47f64e4b" defer></script><!--/__long-->
+<!--__long--><link rel="stylesheet" href="long.css?v=855a8335"><script src="long.js?v=0a4164a2" defer></script><!--/__long-->
 
 <!--__rbp-->
 <!-- The pill styles itself: this block used to live only with the top bar,
@@ -3186,6 +3198,13 @@ if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",boot);else boo
 :root[data-theme="dark"] #__rb-pill:hover{background:#fff;color:#000}
 @media (prefers-reduced-motion:reduce){#__rb-pill{transition:none}}
 @media print{#__rb-pill{display:none !important}}
+/* On a phone nothing floats over the words. The way back stands in the flow:
+   at the foot of a page that has the bar, and at the head of one that has not. */
+@media (max-width:44rem){
+  #__rb-pill:not(.__rb-pair){position:static;margin:1.25rem 1rem;opacity:1;transform:none;pointer-events:auto;transition:none;
+    padding:.35rem 0;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:#14509b;font-size:15px;font-weight:560}
+  :root[data-theme="dark"] #__rb-pill:not(.__rb-pair){background:none;color:#8fb6ee}
+}
 #__rb-pill.__rb-pair{
   max-width:calc(100% - 28px);padding:0;border:0;background:none;
   box-shadow:none;border-radius:0;backdrop-filter:none;gap:6px;
@@ -3208,7 +3227,14 @@ if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",boot);else boo
 :root[data-theme="dark"] #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
 #__rb-pill.__rb-pair a:hover{ text-decoration:underline }
 #__rb-pill.__rb-pair a:focus-visible,#__rb a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
-body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
+@media (min-width:44.001rem){body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}}
+@media (max-width:44rem){
+  :root #__rb-pill.__rb-pair,:root[data-theme] #__rb-pill.__rb-pair{position:static;display:flex;justify-content:space-between;gap:1rem;width:100%;max-width:none !important;margin:0 !important;box-sizing:border-box;
+    padding:0 1rem;opacity:1;transform:none;pointer-events:auto;transition:none;background:#faf9f6;border:0;border-bottom:1px solid #ddd9cf}
+  :root[data-theme="dark"] #__rb-pill.__rb-pair{background:#0d0e11;border-color:#26282d}
+  :root[data-theme] #__rb-pill.__rb-pair a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0;background:none;border:0;color:#55524a;font-size:14px;font-weight:520}
+  :root[data-theme="dark"] #__rb-pill.__rb-pair a{color:#b9bbc1}
+}
 /* A tool keeps its original provenance line in the end card. */
 #__rb-from{margin:0;font:400 13px/1.45 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#66635a;max-width:70ch}
 #__rb-from b{font-weight:600;color:#55524a}
@@ -3234,6 +3260,22 @@ body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
 :root[data-theme="dark"] #passage-return .passage-ret-link{background:#0d0e11;border-color:#3c3e45;color:#8fb6ee}
 :root[data-theme="dark"] #passage-return .passage-ret-x{border-color:#3c3e45;color:#b9bbc1}
 @media print{#passage-return{display:none !important}}
+/* A drawing too wide to read on a phone keeps a readable size in a frame of
+   its own that scrolls: a line over it says so, its far edge fades while there
+   is more to see, and the arrow keys scroll it. The page never does. */
+.__fs-cue{display:none}
+@media screen and (max-width:44rem){
+  .__fs-cue{display:block;box-sizing:border-box;width:100%;max-width:none;margin:0 0 .35rem;text-align:right;color:#14509b;
+    font:500 13px/1.4 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:0;text-transform:none}
+  :root[data-theme="dark"] .__fs-cue{color:#8fb6ee}
+  .__fso{width:100%;min-width:0;max-width:100%}
+  .__fs{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding-bottom:.35rem;
+    -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 2.25rem),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 2.25rem),transparent)}
+  .__fs.__end{-webkit-mask-image:none;mask-image:none}
+  .__fs:focus-visible{outline:2px solid #14509b;outline-offset:2px}
+  :root[data-theme="dark"] .__fs:focus-visible{outline-color:#8fb6ee}
+  svg.__fsd{display:block;width:var(--fsw) !important;min-width:var(--fsw) !important;max-width:none !important;height:auto !important}
+}
 </style>
 <!-- With scripts off nothing ever adds the __on class, and the only way
      back from a tool page vanished. The pill needs its script for the
@@ -3260,6 +3302,57 @@ body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
     last=y; }
   function q(){ if(!t){ t=true; requestAnimationFrame(run); } }
   addEventListener('scroll',q,{passive:true}); run();
+  /* a tool on a phone: the two links head the page instead of floating on it */
+  if(TH<0&&window.matchMedia&&!document.querySelector('header.top')){
+    var phone=matchMedia('(max-width:44rem)');
+    var place=function(){ if(phone.matches) document.body.insertBefore(p,document.body.firstChild); else document.body.appendChild(p); };
+    if(phone.matches) place();
+    if(phone.addEventListener) phone.addEventListener('change',place);
+  }
+})();
+/* a drawing on a phone: where its smallest label would be drawn well under 9px
+   (under 8.5, so that no frame scrolls for a hair), the drawing is set wide
+   enough for 9 and scrolls in a frame of its own */
+(function(){
+  if(!window.matchMedia) return;
+  var phone=matchMedia('(max-width:44rem)'),FLOOR=9;
+  function smallest(s){
+    var m=0;
+    [].forEach.call(s.querySelectorAll('text'),function(t){
+      if(!t.textContent.trim()) return;
+      var c=t.getScreenCTM(); if(!c) return;
+      var v=parseFloat(getComputedStyle(t).fontSize)*Math.hypot(c.a,c.b);
+      if(v>0&&(!m||v<m)) m=v;
+    });
+    return m;
+  }
+  function frame(s){
+    var o=document.createElement('div'),f=document.createElement('div'),cue=document.createElement('p'),name=s.getAttribute('aria-label')||'';
+    if(!name){ var t=s.querySelector('title'); name=t?t.textContent.trim():''; }
+    f.className='__fs'; f.tabIndex=0; f.setAttribute('role','region');
+    f.setAttribute('aria-label',(name?(name.length>110?name.slice(0,110).replace(/[\s,;:]+\S*$/,''):name.replace(/\.$/,''))+', ':'')+'scrolls sideways');
+    cue.className='__fs-cue'; cue.setAttribute('aria-hidden','true'); cue.textContent='Scroll sideways →';
+    o.className='__fso'; s.parentNode.insertBefore(o,s); o.appendChild(cue); o.appendChild(f); f.appendChild(s);
+    s.classList.add('__fsd');
+    /* a grid or flex cell would otherwise grow to the drawing's width */
+    for(var a=o;a&&a!==document.body;a=a.parentElement)
+      if(/grid|flex/.test(getComputedStyle(a.parentElement).display)) a.style.minWidth='0';
+    f.addEventListener('scroll',function(){ f.classList.toggle('__end',f.scrollLeft+f.clientWidth>=f.scrollWidth-4); },{passive:true});
+  }
+  function fit(){
+    if(!phone.matches) return;
+    [].forEach.call(document.querySelectorAll('svg[viewBox]'),function(s){
+      if(s.classList.contains('__fsd')||s.closest('.flow,#__rb,#__rb-pill,#__long-idx,button,a')||s.parentElement.closest('svg')) return;
+      var w=s.getBoundingClientRect().width; if(w<30) return;
+      var m=smallest(s); if(!m||m>=FLOOR-.5) return;
+      s.style.setProperty('--fsw',Math.ceil(w*FLOOR/m)+'px'); frame(s);
+    });
+  }
+  var due=null;
+  function soon(){ clearTimeout(due); due=setTimeout(fit,120); }
+  addEventListener('load',soon); addEventListener('resize',soon,{passive:true});
+  document.addEventListener('toggle',soon,true); document.addEventListener('click',soon);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(soon);
 })();
 /* the trail, for the pages that carry only the pill (the tools) */
 (function(){

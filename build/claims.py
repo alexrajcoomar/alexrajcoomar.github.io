@@ -1033,6 +1033,13 @@ def build(ctx):
             ["index.html", "colophon.html"],
             note="The check reads the rendered totals, the provenance dialog and the corpus figure. It holds the counted addends and the role attributes, not the wording of the footing sentence.")
 
+    t = T.get("flowcharts", {})
+    checked("Every flowchart a piece carries as source is drawn from that source, once for a wide screen and once for a phone: every step, every arrow and every word on one is in both drawings, no more and no fewer, and the source itself is hidden.",
+            ["68"],
+            f"{t.get('charts', 0)} flowcharts on {t.get('pages', 0)} pages: {t.get('steps', 0)} steps, {t.get('arrows', 0)} arrows, {t.get('labels', 0)} of them with words, {t.get('groups', 0)} groups; {t.get('wrong', 0)} disagreements",
+            ["controls.html"],
+            note="The check reads the source with its own patterns and the drawings off the finished page. It holds the drawings to the source, not the source to the textbook it restates.")
+
     t = T.get("editor", {})
     checked("The editor, admin.html, exists and the build never writes it: every stylesheet, script and local asset it references resolves to a file, "
             "every custom property its styles read is defined by the stylesheet it loads, every element id its script names is in its markup, "
