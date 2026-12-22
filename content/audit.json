@@ -4,7 +4,7 @@
   "tool": "build/audit.js",
   "browser": "Chromium 159.0.8154.113",
   "date": "2026-12-22",
-  "commit": "db8eb7f",
+  "commit": "5521bd6d",
   "runs": [
    {
     "commit": "ddfe71f",
@@ -211,16 +211,17 @@
  "pages": {
   "404.html": {
    "ext": {
-    "requests": 6,
+    "requests": 7,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
-    "a": 129,
-    "b": 53
+    "a": 122,
+    "b": 46
    },
    "print": {
     "stickyLeft": 0,
@@ -234,34 +235,23 @@
     "overflow": false
    },
    "keyboard": {
-    "stops": 32,
-    "noRing": 0
+    "stops": 29,
+    "noRing": 0,
+    "bare": []
    },
    "theme": {
     "options": 2,
     "pressed": 1,
-    "pulsed": true,
-    "pulseEnded": true,
-    "repeated": false,
+    "moved": 0,
     "switched": true,
     "framesAfterSwitch": 0,
     "focusRing": true
-   },
-   "inspect": {
-    "layers": 2,
-    "rest": 0,
-    "hover": 1,
-    "focus": 1,
-    "ms": 220,
-    "moved": 0,
-    "framesAfter": 0,
-    "reducedMs": 0
    },
    "motion": {
     "animations": 0
    },
    "errors": 0,
-   "inputs": "08a20905014a",
+   "inputs": "4fbf922db7fa",
    "measured": "2026-12-22"
   },
   "about.html": {
@@ -271,16 +261,17 @@
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
-    "a": 1664,
-    "b": 1588
+    "a": 1335,
+    "b": 1259
    },
    "print": {
     "stickyLeft": 0,
     "hidden": 0,
-    "figures": 1,
+    "figures": 0,
     "figuresBreakable": 0
    },
    "fit": {
@@ -289,57 +280,23 @@
     "overflow": false
    },
    "keyboard": {
-    "stops": 55,
-    "noRing": 0
+    "stops": 36,
+    "noRing": 0,
+    "bare": []
    },
    "theme": {
     "options": 2,
     "pressed": 1,
-    "pulsed": true,
-    "pulseEnded": true,
-    "repeated": false,
+    "moved": 0,
     "switched": true,
     "framesAfterSwitch": 0,
     "focusRing": true
    },
-   "inspect": {
-    "layers": 2,
-    "rest": 0,
-    "hover": 1,
-    "focus": 1,
-    "ms": 220,
-    "moved": 0,
-    "framesAfter": 0,
-    "reducedMs": 0
-   },
    "motion": {
     "animations": 0
    },
-   "thumbs": {
-    "tabs": 3,
-    "wide": {
-     "stops": 3,
-     "positions": 4,
-     "matched": 4,
-     "landed": 3,
-     "covered": 0,
-     "framesAfter": 0
-    },
-    "phone": {
-     "stops": 3,
-     "positions": 4,
-     "matched": 4,
-     "landed": 3,
-     "covered": 0,
-     "framesAfter": 0
-    },
-    "reduced": {
-     "animations": 0,
-     "matched": true
-    }
-   },
    "errors": 0,
-   "inputs": "3f68499a6859",
+   "inputs": "c431addfb779",
    "measured": "2026-12-22"
   },
   "admin.html": {
@@ -348,7 +305,9 @@
     "external": 0
    },
    "idle": {
-    "frames": 0
+    "frames": 0,
+    "canvas": 0,
+    "animations": 0
    },
    "errors": 0,
    "fit": {
@@ -380,23 +339,26 @@
     "promptShown": true,
     "forgotten": true,
     "guardHeld": true,
-    "files": 152,
-    "filesExpected": 152,
+    "files": 154,
+    "filesExpected": 154,
     "siteFields": 13,
     "scrollWidth": 320,
-    "overflow": false
+    "overflow": false,
+    "idleCanvas": 0,
+    "idleAnimations": 0
    },
-   "inputs": "6007987b57a0",
+   "inputs": "f92f531f7d95",
    "measured": "2026-12-22"
   },
   "afm241-cheat-sheet.html": {
    "ext": {
-    "requests": 2,
+    "requests": 4,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 644,
@@ -408,17 +370,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "ccc0dc32adce",
+   "inputs": "a05ed7f702ac",
    "measured": "2026-12-22"
   },
   "afm241-study-reference.html": {
    "ext": {
-    "requests": 2,
+    "requests": 4,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 3141,
@@ -430,17 +393,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "fe23e4d57229",
+   "inputs": "318889621af5",
    "measured": "2026-12-22"
   },
   "afm274-capital-structure.html": {
    "ext": {
-    "requests": 2,
+    "requests": 4,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 1230,
@@ -452,17 +416,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "7eab187d2c0f",
+   "inputs": "e375ee7c3ee8",
    "measured": "2026-12-22"
   },
   "afm274-financial-distress.html": {
    "ext": {
-    "requests": 2,
+    "requests": 4,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 958,
@@ -474,17 +439,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "af49ddedb5c1",
+   "inputs": "2cb19792642e",
    "measured": "2026-12-22"
   },
   "afm291-ch1-theory-and-analytics.html": {
    "ext": {
-    "requests": 6,
+    "requests": 10,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 11096,
@@ -496,17 +462,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "2eecf9b55fe0",
+   "inputs": "0fa111b36403",
    "measured": "2026-12-22"
   },
   "afm291-ch10-fair-value.html": {
    "ext": {
-    "requests": 6,
+    "requests": 9,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 19000,
@@ -518,17 +485,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "889ec0c2baf9",
+   "inputs": "cc69c2439167",
    "measured": "2026-12-22"
   },
   "afm291-ch2-conceptual-frameworks.html": {
    "ext": {
-    "requests": 6,
+    "requests": 9,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 13383,
@@ -540,17 +508,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "47afc5bcbeb4",
+   "inputs": "4f97f16bb8c6",
    "measured": "2026-12-22"
   },
   "afm291-ch3-accrual-accounting.html": {
    "ext": {
-    "requests": 6,
+    "requests": 9,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 12436,
@@ -562,17 +531,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "99d199c306b5",
+   "inputs": "50ebdd50cc62",
    "measured": "2026-12-22"
   },
   "afm291-ch4-revenue-recognition.html": {
    "ext": {
-    "requests": 6,
+    "requests": 9,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 11916,
@@ -584,17 +554,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "95e75c6ab046",
+   "inputs": "7372f3b6156e",
    "measured": "2026-12-22"
   },
   "afm291-ch6-inventories.html": {
    "ext": {
-    "requests": 6,
+    "requests": 9,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 14090,
@@ -606,17 +577,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "967c4a855642",
+   "inputs": "bb7c9989a01a",
    "measured": "2026-12-22"
   },
   "afm291-ch9-intangibles-and-goodwill.html": {
    "ext": {
-    "requests": 6,
+    "requests": 10,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 12747,
@@ -628,21 +600,22 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "b7177583b850",
+   "inputs": "ca3551194519",
    "measured": "2026-12-22"
   },
   "afm291-field-manual.html": {
    "ext": {
-    "requests": 2,
+    "requests": 4,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
-    "a": 2470,
-    "b": 2470
+    "a": 2426,
+    "b": 2426
    },
    "fit": {
     "scrollWidth": 320,
@@ -650,17 +623,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "01be10e71ab4",
+   "inputs": "7c5518ba5031",
    "measured": "2026-12-22"
   },
   "afm291-inventory-gap-map.html": {
    "ext": {
-    "requests": 4,
+    "requests": 7,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 7032,
@@ -672,17 +646,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "69a00a581187",
+   "inputs": "ab671b2639ca",
    "measured": "2026-12-22"
   },
   "afm291-journal-entries.html": {
    "ext": {
-    "requests": 7,
+    "requests": 9,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 1329,
@@ -694,17 +669,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "b1c13649bf66",
+   "inputs": "5381afab51dc",
    "measured": "2026-12-22"
   },
   "afm291-key-takeaways.html": {
    "ext": {
-    "requests": 6,
+    "requests": 8,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 14480,
@@ -716,17 +692,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "c3fe52163462",
+   "inputs": "165bc8637c84",
    "measured": "2026-12-22"
   },
   "afm291-reconciliation.html": {
    "ext": {
-    "requests": 4,
+    "requests": 6,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 3932,
@@ -738,17 +715,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "70d730a08d91",
+   "inputs": "02bff4c098db",
    "measured": "2026-12-22"
   },
   "afm291-revenue-atlas.html": {
    "ext": {
-    "requests": 5,
+    "requests": 8,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 18868,
@@ -760,17 +738,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "36e5fe404e2a",
+   "inputs": "70fce014680a",
    "measured": "2026-12-22"
   },
   "afm291-study-plan.html": {
    "ext": {
-    "requests": 4,
+    "requests": 6,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 4000,
@@ -782,21 +761,22 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "793bcc17fb72",
+   "inputs": "29d9abf4b7e2",
    "measured": "2026-12-22"
   },
   "afm291-study-system.html": {
    "ext": {
-    "requests": 3,
+    "requests": 7,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
-    "a": 14152,
-    "b": 14152
+    "a": 14154,
+    "b": 14154
    },
    "fit": {
     "scrollWidth": 320,
@@ -804,17 +784,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "c73ef36c24cd",
+   "inputs": "4b1113615d3f",
    "measured": "2026-12-22"
   },
   "afm291-w7-cases.html": {
    "ext": {
-    "requests": 4,
+    "requests": 6,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 3121,
@@ -826,17 +807,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "055772f7c531",
+   "inputs": "dadc2d58fe7f",
    "measured": "2026-12-22"
   },
   "afm291-w7-financial-assets.html": {
    "ext": {
-    "requests": 4,
+    "requests": 7,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 3959,
@@ -848,17 +830,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "996fc775ef61",
+   "inputs": "1a611b0c3c19",
    "measured": "2026-12-22"
   },
   "afm291-w8-cases.html": {
    "ext": {
-    "requests": 4,
+    "requests": 7,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 3368,
@@ -870,17 +853,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "d6d90ebf8cd3",
+   "inputs": "28b27b5c5d53",
    "measured": "2026-12-22"
   },
   "afm291-w8-financial-assets.html": {
    "ext": {
-    "requests": 4,
+    "requests": 7,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 4507,
@@ -892,17 +876,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "bd4f49b00fe7",
+   "inputs": "3b0c6975a658",
    "measured": "2026-12-22"
   },
   "afm291-w9-cases.html": {
    "ext": {
-    "requests": 4,
+    "requests": 7,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 3547,
@@ -914,17 +899,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "56cf208a31a4",
+   "inputs": "60d866837f2d",
    "measured": "2026-12-22"
   },
   "afm291-w9-ppe.html": {
    "ext": {
-    "requests": 4,
+    "requests": 7,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 4442,
@@ -936,7 +922,7 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "5355512fce8d",
+   "inputs": "3c2859c3e733",
    "measured": "2026-12-22"
   },
   "afm291-workbook.html": {
@@ -946,7 +932,8 @@
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 4287,
@@ -958,17 +945,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "f6323d6c758d",
+   "inputs": "a3c136772a93",
    "measured": "2026-12-22"
   },
   "afm291.html": {
    "ext": {
-    "requests": 4,
+    "requests": 7,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 1153,
@@ -980,17 +968,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "610da46fc56c",
+   "inputs": "6296b6811512",
    "measured": "2026-12-22"
   },
   "afm321-baby-us-investing.html": {
    "ext": {
-    "requests": 2,
+    "requests": 5,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 1907,
@@ -1002,17 +991,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "3e0852e8e1aa",
+   "inputs": "c3afbca3e4f1",
    "measured": "2026-12-22"
   },
   "afm321-retirement-plan.html": {
    "ext": {
-    "requests": 2,
+    "requests": 5,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 2056,
@@ -1024,7 +1014,7 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "f7d65bbc9040",
+   "inputs": "8754cfbe9911",
    "measured": "2026-12-22"
   },
   "atlas.html": {
@@ -1034,11 +1024,12 @@
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
-    "a": 19051,
-    "b": 18975
+    "a": 19144,
+    "b": 19068
    },
    "print": {
     "stickyLeft": 0,
@@ -1052,44 +1043,34 @@
     "overflow": false
    },
    "keyboard": {
-    "stops": 42,
-    "noRing": 0
+    "stops": 123,
+    "noRing": 0,
+    "bare": []
    },
    "theme": {
     "options": 2,
     "pressed": 1,
-    "pulsed": true,
-    "pulseEnded": true,
-    "repeated": false,
+    "moved": 0,
     "switched": true,
     "framesAfterSwitch": 0,
     "focusRing": true
-   },
-   "inspect": {
-    "layers": 2,
-    "rest": 0,
-    "hover": 1,
-    "focus": 1,
-    "ms": 220,
-    "moved": 0,
-    "framesAfter": 0,
-    "reducedMs": 0
    },
    "motion": {
     "animations": 0
    },
    "errors": 0,
-   "inputs": "80c274c2fd7e",
+   "inputs": "f173360dd03e",
    "measured": "2026-12-22"
   },
   "brittle-network.html": {
    "ext": {
-    "requests": 6,
+    "requests": 9,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 9237,
@@ -1101,17 +1082,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "923cde34138a",
+   "inputs": "cbc06edd2803",
    "measured": "2026-12-22"
   },
   "business-law-primer.html": {
    "ext": {
-    "requests": 4,
+    "requests": 8,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 10195,
@@ -1123,7 +1105,7 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "3585480c1252",
+   "inputs": "c88b325dd027",
    "measured": "2026-12-22"
   },
   "canadian-dcf-cca.html": {
@@ -1133,7 +1115,8 @@
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 7428,
@@ -1145,17 +1128,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "73d5fb281dd4",
+   "inputs": "55fa0e717c10",
    "measured": "2026-12-22"
   },
   "chip-ledger.html": {
    "ext": {
-    "requests": 4,
+    "requests": 7,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 5531,
@@ -1167,7 +1151,7 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "c649f6888596",
+   "inputs": "e01f432c10f8",
    "measured": "2026-12-22"
   },
   "colophon.html": {
@@ -1177,11 +1161,12 @@
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
-    "a": 6276,
-    "b": 6200
+    "a": 6024,
+    "b": 5948
    },
    "print": {
     "stickyLeft": 0,
@@ -1195,57 +1180,23 @@
     "overflow": false
    },
    "keyboard": {
-    "stops": 134,
-    "noRing": 0
+    "stops": 122,
+    "noRing": 0,
+    "bare": []
    },
    "theme": {
     "options": 2,
     "pressed": 1,
-    "pulsed": true,
-    "pulseEnded": true,
-    "repeated": false,
+    "moved": 0,
     "switched": true,
     "framesAfterSwitch": 0,
     "focusRing": true
    },
-   "inspect": {
-    "layers": 2,
-    "rest": 0,
-    "hover": 1,
-    "focus": 1,
-    "ms": 220,
-    "moved": 0,
-    "framesAfter": 0,
-    "reducedMs": 0
-   },
    "motion": {
     "animations": 0
    },
-   "thumbs": {
-    "tabs": 9,
-    "wide": {
-     "stops": 9,
-     "positions": 10,
-     "matched": 10,
-     "landed": 9,
-     "covered": 0,
-     "framesAfter": 0
-    },
-    "phone": {
-     "stops": 9,
-     "positions": 10,
-     "matched": 10,
-     "landed": 9,
-     "covered": 0,
-     "framesAfter": 0
-    },
-    "reduced": {
-     "animations": 0,
-     "matched": true
-    }
-   },
    "errors": 0,
-   "inputs": "b0b150c0db61",
+   "inputs": "4cf989ecbe57",
    "measured": "2026-12-22"
   },
   "controls.html": {
@@ -1255,11 +1206,12 @@
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
-    "a": 13449,
-    "b": 13373
+    "a": 13938,
+    "b": 13862
    },
    "print": {
     "stickyLeft": 0,
@@ -1273,34 +1225,23 @@
     "overflow": false
    },
    "keyboard": {
-    "stops": 129,
-    "noRing": 0
+    "stops": 126,
+    "noRing": 0,
+    "bare": []
    },
    "theme": {
     "options": 2,
     "pressed": 1,
-    "pulsed": true,
-    "pulseEnded": true,
-    "repeated": false,
+    "moved": 0,
     "switched": true,
     "framesAfterSwitch": 0,
     "focusRing": true
-   },
-   "inspect": {
-    "layers": 2,
-    "rest": 0,
-    "hover": 1,
-    "focus": 1,
-    "ms": 220,
-    "moved": 0,
-    "framesAfter": 0,
-    "reducedMs": 0
    },
    "motion": {
     "animations": 0
    },
    "errors": 0,
-   "inputs": "2271e62fec6a",
+   "inputs": "344bf51f8cc3",
    "measured": "2026-12-22"
   },
   "coursework.html": {
@@ -1310,11 +1251,12 @@
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
-    "a": 1300,
-    "b": 1224
+    "a": 1093,
+    "b": 1017
    },
    "print": {
     "stickyLeft": 0,
@@ -1328,44 +1270,34 @@
     "overflow": false
    },
    "keyboard": {
-    "stops": 80,
-    "noRing": 0
+    "stops": 77,
+    "noRing": 0,
+    "bare": []
    },
    "theme": {
     "options": 2,
     "pressed": 1,
-    "pulsed": true,
-    "pulseEnded": true,
-    "repeated": false,
+    "moved": 0,
     "switched": true,
     "framesAfterSwitch": 0,
     "focusRing": true
-   },
-   "inspect": {
-    "layers": 2,
-    "rest": 0,
-    "hover": 1,
-    "focus": 1,
-    "ms": 220,
-    "moved": 0,
-    "framesAfter": 0,
-    "reducedMs": 0
    },
    "motion": {
     "animations": 0
    },
    "errors": 0,
-   "inputs": "7457202d8f67",
+   "inputs": "faf87cd79a95",
    "measured": "2026-12-22"
   },
   "crucible-cockpit.html": {
    "ext": {
-    "requests": 6,
+    "requests": 7,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 616,
@@ -1377,17 +1309,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "771f2985bba9",
+   "inputs": "4326fc24b894",
    "measured": "2026-12-22"
   },
   "crucible-run-0-transcript.html": {
    "ext": {
-    "requests": 4,
+    "requests": 5,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 22248,
@@ -1399,17 +1332,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "cdedd82c453c",
+   "inputs": "ce15c08b21f1",
    "measured": "2026-12-22"
   },
   "crucible-run-0.html": {
    "ext": {
-    "requests": 8,
+    "requests": 9,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 18739,
@@ -1421,17 +1355,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "117fbff79d9c",
+   "inputs": "4fa10a8f4d96",
    "measured": "2026-12-22"
   },
   "crucible-run-b-transcript.html": {
    "ext": {
-    "requests": 4,
+    "requests": 5,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 74118,
@@ -1443,17 +1378,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "e576a8771ad8",
+   "inputs": "b9e8636bb3dc",
    "measured": "2026-12-22"
   },
   "crucible-run-b.html": {
    "ext": {
-    "requests": 8,
+    "requests": 9,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 60535,
@@ -1465,17 +1401,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "813c67e3f76b",
+   "inputs": "15f575948323",
    "measured": "2026-12-22"
   },
   "crucible-run-c-transcript.html": {
    "ext": {
-    "requests": 4,
+    "requests": 5,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 70442,
@@ -1487,17 +1424,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "13780edc09ab",
+   "inputs": "4233fea73c0e",
    "measured": "2026-12-22"
   },
   "crucible-run-c.html": {
    "ext": {
-    "requests": 8,
+    "requests": 9,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 53490,
@@ -1509,17 +1447,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "f9416ae6d9f9",
+   "inputs": "e119ba46defb",
    "measured": "2026-12-22"
   },
   "daily-learning-cockpit.html": {
    "ext": {
-    "requests": 1,
+    "requests": 5,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 236,
@@ -1531,17 +1470,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "240ca820525e",
+   "inputs": "fbae594593c0",
    "measured": "2026-12-22"
   },
   "disappearing-exception.html": {
    "ext": {
-    "requests": 4,
+    "requests": 5,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 1678,
@@ -1553,17 +1493,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "5a79290f6576",
+   "inputs": "d64156e5a3d3",
    "measured": "2026-12-22"
   },
   "dollarama-desk.html": {
    "ext": {
-    "requests": 5,
+    "requests": 6,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 1587,
@@ -1575,17 +1516,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "4b0076893a21",
+   "inputs": "5560549d7669",
    "measured": "2026-12-22"
   },
   "econ102-exam-trainer.html": {
    "ext": {
-    "requests": 1,
+    "requests": 5,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 2643,
@@ -1597,17 +1539,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "66e37018c339",
+   "inputs": "ceabac51d546",
    "measured": "2026-12-22"
   },
   "econ102-visual-reference.html": {
    "ext": {
-    "requests": 4,
+    "requests": 7,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 5908,
@@ -1619,17 +1562,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "c4e2dae4d785",
+   "inputs": "fe4ab002c7ac",
    "measured": "2026-12-22"
   },
   "epistemic-quality-directive.html": {
    "ext": {
-    "requests": 4,
+    "requests": 7,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 2549,
@@ -1641,21 +1585,22 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "6daf40894cc8",
+   "inputs": "8202fd993bd9",
    "measured": "2026-12-22"
   },
   "exam-day-final-load.html": {
    "ext": {
-    "requests": 2,
+    "requests": 5,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
-    "a": 476,
-    "b": 476
+    "a": 432,
+    "b": 432
    },
    "fit": {
     "scrollWidth": 320,
@@ -1663,17 +1608,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "7494ae897270",
+   "inputs": "95ca2bed584d",
    "measured": "2026-12-22"
   },
   "five-shall-paragraphs.html": {
    "ext": {
-    "requests": 9,
+    "requests": 11,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 19342,
@@ -1685,17 +1631,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "7959eae32f35",
+   "inputs": "2cbdebdf753b",
    "measured": "2026-12-22"
   },
   "flagged-in-hindsight.html": {
    "ext": {
-    "requests": 7,
+    "requests": 8,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 5899,
@@ -1707,17 +1654,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "85cf62161991",
+   "inputs": "01ca9643f28d",
    "measured": "2026-12-22"
   },
   "french-a1-cafe.html": {
    "ext": {
-    "requests": 4,
+    "requests": 6,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 4675,
@@ -1729,17 +1677,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "ac102eb73128",
+   "inputs": "f4ee30084b9a",
    "measured": "2026-12-22"
   },
   "global-spending-and-wealth.html": {
    "ext": {
-    "requests": 5,
+    "requests": 7,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 6521,
@@ -1751,17 +1700,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "29bd86aff636",
+   "inputs": "ec9c2c225381",
    "measured": "2026-12-22"
   },
   "heartbeat-budget.html": {
    "ext": {
-    "requests": 2,
+    "requests": 5,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 1434,
@@ -1773,17 +1723,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "7528b7ef4314",
+   "inputs": "83db806f23a7",
    "measured": "2026-12-22"
   },
   "how-to-judge-a-president.html": {
    "ext": {
-    "requests": 6,
+    "requests": 9,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 7043,
@@ -1795,17 +1746,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "e330f6c4b9e6",
+   "inputs": "2e4536e3468b",
    "measured": "2026-12-22"
   },
   "hype-cycle.html": {
    "ext": {
-    "requests": 2,
+    "requests": 4,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 830,
@@ -1817,7 +1769,7 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "f8acc7133e8e",
+   "inputs": "092a443f2fb9",
    "measured": "2026-12-22"
   },
   "ifrs15-judgment-trainer.html": {
@@ -1827,7 +1779,8 @@
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 4449,
@@ -1839,17 +1792,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "cf278ec35d07",
+   "inputs": "7b9ed4aefd4b",
    "measured": "2026-12-22"
   },
   "ifrs15-verification-memo.html": {
    "ext": {
-    "requests": 2,
+    "requests": 5,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 2989,
@@ -1861,7 +1815,7 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "a14ace1b38b4",
+   "inputs": "c4b919c31a93",
    "measured": "2026-12-22"
   },
   "index.html": {
@@ -1872,6 +1826,7 @@
    "idle": {
     "frames": 0,
     "canvas": 0,
+    "animations": 0,
     "lenses": {
      "audit": 0,
      "tax": 0,
@@ -1885,16 +1840,23 @@
      "fpa": 0,
      "data": 0,
      "consulting": 0
+    },
+    "lensesAnimations": {
+     "audit": 0,
+     "tax": 0,
+     "fpa": 0,
+     "data": 0,
+     "consulting": 0
     }
    },
    "chrome": {
-    "a": 1605,
-    "b": 1529
+    "a": 1720,
+    "b": 1644
    },
    "print": {
     "stickyLeft": 0,
     "hidden": 0,
-    "figures": 3,
+    "figures": 4,
     "figuresBreakable": 0
    },
    "fit": {
@@ -1946,7 +1908,7 @@
        "facing": "Would you sign?",
        "want": "Would you sign?",
        "top": 0,
-       "head": 140,
+       "head": 141,
        "roleName": "Tax",
        "ok": true
       },
@@ -2000,7 +1962,7 @@
        "facing": "Crucible Cockpit",
        "want": "Crucible Cockpit",
        "top": 0,
-       "head": 198,
+       "head": 140,
        "roleName": "Consulting",
        "ok": true
       }
@@ -2083,7 +2045,7 @@
        "facing": null,
        "want": "Crucible Cockpit",
        "top": 0,
-       "head": 120,
+       "head": 94,
        "roleName": "Consulting",
        "ok": true
       }
@@ -2117,20 +2079,20 @@
       "present": true,
       "w": 603,
       "h": 675,
-      "edges": 0.1412
+      "edges": 0.1429
      },
      "forest": {
       "present": true,
       "w": 1440,
       "h": 900,
-      "edges": 0.0341,
+      "edges": 0.0244,
       "trees": 4,
       "marked": 4,
       "treeDetail": [
-       0.466,
-       0.455,
-       0.5243,
-       0.4373
+       0.4209,
+       0.4136,
+       0.4846,
+       0.4057
       ]
      },
      "zero": {
@@ -2148,8 +2110,14 @@
      "strokes": {
       "present": true,
       "w": 967,
-      "h": 369,
-      "edges": 0.0261
+      "h": 394,
+      "edges": 0.1525
+     },
+     "claims": {
+      "present": true,
+      "w": 967,
+      "h": 550,
+      "edges": 0.2248
      }
     },
     "wide.light": {
@@ -2158,20 +2126,20 @@
       "present": true,
       "w": 200,
       "h": 200,
-      "edges": 0.3531
+      "edges": 0.3496
      },
      "forest": {
       "present": true,
       "w": 1440,
       "h": 900,
-      "edges": 0.012,
+      "edges": 0.0073,
       "trees": 4,
       "marked": 4,
       "treeDetail": [
-       0.4034,
-       0.2435,
-       0.2015,
-       0.2358
+       0.3522,
+       0.1606,
+       0.1213,
+       0.1599
       ]
      },
      "zero": {
@@ -2189,8 +2157,14 @@
      "strokes": {
       "present": true,
       "w": 967,
-      "h": 369,
-      "edges": 0.0261
+      "h": 394,
+      "edges": 0.1525
+     },
+     "claims": {
+      "present": true,
+      "w": 967,
+      "h": 550,
+      "edges": 0.2251
      }
     },
     "phone.light": {
@@ -2199,39 +2173,45 @@
       "present": true,
       "w": 350,
       "h": 350,
-      "edges": 0.3055
+      "edges": 0.3031
      },
      "forest": {
       "present": true,
       "w": 390,
       "h": 844,
-      "edges": 0.0181,
+      "edges": 0.0185,
       "trees": 4,
       "marked": 4,
       "treeDetail": [
-       0.3928,
-       0.152,
-       0.1647,
-       0.1451
+       0.4021,
+       0.1505,
+       0.1671,
+       0.1462
       ]
      },
      "zero": {
       "present": true,
       "w": 350,
       "h": 416,
-      "edges": 0.3691
+      "edges": 0.3689
      },
      "map": {
       "present": true,
       "w": 350,
       "h": 304,
-      "edges": 0.4792
+      "edges": 0.478
      },
      "strokes": {
       "present": true,
       "w": 350,
-      "h": 449,
-      "edges": 0.0566
+      "h": 360,
+      "edges": 0.0131
+     },
+     "claims": {
+      "present": true,
+      "w": 350,
+      "h": 844,
+      "edges": 0.2647
      }
     },
     "phone.dark": {
@@ -2240,81 +2220,87 @@
       "present": true,
       "w": 350,
       "h": 350,
-      "edges": 0.3033
+      "edges": 0.301
      },
      "forest": {
       "present": true,
       "w": 390,
       "h": 844,
-      "edges": 0.0488,
+      "edges": 0.0494,
       "trees": 4,
       "marked": 4,
       "treeDetail": [
-       0.4747,
-       0.4487,
-       0.4251,
-       0.4174
+       0.4952,
+       0.4457,
+       0.4337,
+       0.4216
       ]
      },
      "zero": {
       "present": true,
       "w": 350,
       "h": 416,
-      "edges": 0.3691
+      "edges": 0.3689
      },
      "map": {
       "present": true,
       "w": 350,
       "h": 304,
-      "edges": 0.4789
+      "edges": 0.4778
      },
      "strokes": {
       "present": true,
       "w": 350,
-      "h": 449,
-      "edges": 0.0566
+      "h": 360,
+      "edges": 0.014
+     },
+     "claims": {
+      "present": true,
+      "w": 350,
+      "h": 844,
+      "edges": 0.2647
      }
     }
    },
    "contrast": {
     "min": 4.5,
     "wide.dark": {
-     "lines": 52,
+     "lines": 51,
      "below": 0,
      "worst": 6.22,
      "worstText": "Audit",
-     "worstPixel": 5.59,
+     "worstPixel": 5.22,
      "worstPixelText": "Read Flagged in Hindsight",
      "windows": 2,
      "failing": []
     },
     "wide.light": {
-     "lines": 52,
+     "lines": 51,
      "below": 0,
-     "worst": 4.68,
+     "worst": 4.69,
      "worstText": "Read Flagged in Hindsight",
-     "worstPixel": 4.26,
+     "worstPixel": 4.53,
      "worstPixelText": "Read Flagged in Hindsight",
      "windows": 2,
      "failing": []
     },
     "phone.light": {
-     "lines": 36,
+     "lines": 34,
      "below": 0,
-     "worst": 5.8,
+     "worst": 5.76,
      "worstText": "−1.95",
-     "worstPixel": 5.8,
-     "worstPixelText": "−1.95",
+     "worstPixel": 5.7,
+     "worstPixelText": "Cash-flow accruals",
      "windows": 3,
      "failing": []
     },
     "phone.dark": {
-     "lines": 36,
+     "lines": 34,
      "below": 0,
-     "worst": 5.66,
-     "worstText": "standard cut-off",
-     "worstPixel": 2.81,
-     "worstPixelText": "standard cut-off",
+     "worst": 7.23,
+     "worstText": "−1.95",
+     "worstPixel": 7.23,
+     "worstPixelText": "−1.95",
      "windows": 3,
      "failing": []
     }
@@ -2337,6 +2323,26 @@
      "animations": 0,
      "framesAfter": 0,
      "canvasAfter": 0
+    }
+   },
+   "hands": {
+    "wide": {
+     "controls": 4,
+     "done": 4,
+     "frames": 0,
+     "framesAfter": 0
+    },
+    "phone": {
+     "controls": 4,
+     "done": 4,
+     "frames": 0,
+     "framesAfter": 0
+    },
+    "reduced": {
+     "controls": 4,
+     "done": 4,
+     "frames": 0,
+     "framesAfter": 0
     }
    },
    "figband": {
@@ -2366,43 +2372,33 @@
    },
    "keyboard": {
     "stops": 16,
-    "noRing": 0
+    "noRing": 0,
+    "bare": []
    },
    "theme": {
     "options": 2,
     "pressed": 1,
-    "pulsed": true,
-    "pulseEnded": true,
-    "repeated": false,
+    "moved": 0,
     "switched": true,
     "framesAfterSwitch": 0,
     "focusRing": true
-   },
-   "inspect": {
-    "layers": 2,
-    "rest": 0,
-    "hover": 1,
-    "focus": 1,
-    "ms": 220,
-    "moved": 0,
-    "framesAfter": 0,
-    "reducedMs": 0
    },
    "motion": {
     "animations": 0
    },
    "errors": 0,
-   "inputs": "2425b29320c5",
+   "inputs": "98e4e2458f18",
    "measured": "2026-12-22"
   },
   "kennedy-dossier.html": {
    "ext": {
-    "requests": 5,
+    "requests": 7,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 712,
@@ -2414,17 +2410,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "b1494b3615c7",
+   "inputs": "d2a2813e5384",
    "measured": "2026-12-22"
   },
   "law-arena.html": {
    "ext": {
-    "requests": 1,
+    "requests": 5,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 316,
@@ -2436,17 +2433,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "1fc9ce2ca40c",
+   "inputs": "3ed57792d8ed",
    "measured": "2026-12-22"
   },
   "leadership-evaluation-kit.html": {
    "ext": {
-    "requests": 4,
+    "requests": 7,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 4241,
@@ -2458,21 +2456,22 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "a39241a29e70",
+   "inputs": "07f972f20acf",
    "measured": "2026-12-22"
   },
   "library.html": {
    "ext": {
-    "requests": 6,
+    "requests": 7,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
-    "a": 4129,
-    "b": 4053
+    "a": 3753,
+    "b": 3677
    },
    "print": {
     "stickyLeft": 0,
@@ -2486,34 +2485,23 @@
     "overflow": false
    },
    "keyboard": {
-    "stops": 127,
-    "noRing": 0
+    "stops": 124,
+    "noRing": 0,
+    "bare": []
    },
    "theme": {
     "options": 2,
     "pressed": 1,
-    "pulsed": true,
-    "pulseEnded": true,
-    "repeated": false,
+    "moved": 0,
     "switched": true,
     "framesAfterSwitch": 0,
     "focusRing": true
-   },
-   "inspect": {
-    "layers": 2,
-    "rest": 0,
-    "hover": 1,
-    "focus": 1,
-    "ms": 220,
-    "moved": 0,
-    "framesAfter": 0,
-    "reducedMs": 0
    },
    "motion": {
     "animations": 0
    },
    "errors": 0,
-   "inputs": "103507fee113",
+   "inputs": "102e4eb8a9b7",
    "measured": "2026-12-22"
   },
   "monroe-case-file.html": {
@@ -2523,7 +2511,8 @@
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 332,
@@ -2535,17 +2524,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "23b72883d7e4",
+   "inputs": "24e86184e501",
    "measured": "2026-12-22"
   },
   "morphogenesis.html": {
    "ext": {
-    "requests": 5,
+    "requests": 8,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 484,
@@ -2557,17 +2547,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "d35bbf0338ae",
+   "inputs": "4829719279a1",
    "measured": "2026-12-22"
   },
   "not-significant.html": {
    "ext": {
-    "requests": 5,
+    "requests": 7,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 6319,
@@ -2579,17 +2570,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "a3a6d9e291d0",
+   "inputs": "f21c7bc9da3b",
    "measured": "2026-12-22"
   },
   "positive-vs-normative.html": {
    "ext": {
-    "requests": 2,
+    "requests": 5,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 597,
@@ -2601,17 +2593,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "642c3d1f1810",
+   "inputs": "dc5f0d48414d",
    "measured": "2026-12-22"
   },
   "potter-ledger.html": {
    "ext": {
-    "requests": 4,
+    "requests": 5,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 3941,
@@ -2623,17 +2616,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "7613c3025053",
+   "inputs": "60c01bb7c666",
    "measured": "2026-12-22"
   },
   "practice-arena.html": {
    "ext": {
-    "requests": 1,
+    "requests": 5,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 221,
@@ -2645,17 +2639,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "59f63cfa4863",
+   "inputs": "edf83ee710a0",
    "measured": "2026-12-22"
   },
   "predictive-history-archive.html": {
    "ext": {
-    "requests": 5,
+    "requests": 8,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 11695,
@@ -2667,17 +2662,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "730b7b5ac42c",
+   "inputs": "ede416ba034f",
    "measured": "2026-12-22"
   },
   "predictive-history.html": {
    "ext": {
-    "requests": 4,
+    "requests": 7,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 9679,
@@ -2689,17 +2685,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "7b7069e472eb",
+   "inputs": "ca2a2da64d2c",
    "measured": "2026-12-22"
   },
   "price-of-divergence.html": {
    "ext": {
-    "requests": 7,
+    "requests": 9,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 11964,
@@ -2711,7 +2708,7 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "247dc6b89f1b",
+   "inputs": "babeb11280cd",
    "measured": "2026-12-22"
   },
   "research.html": {
@@ -2721,11 +2718,12 @@
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
-    "a": 2814,
-    "b": 2738
+    "a": 2716,
+    "b": 2640
    },
    "print": {
     "stickyLeft": 0,
@@ -2764,34 +2762,23 @@
     ]
    },
    "keyboard": {
-    "stops": 90,
-    "noRing": 0
+    "stops": 87,
+    "noRing": 0,
+    "bare": []
    },
    "theme": {
     "options": 2,
     "pressed": 1,
-    "pulsed": true,
-    "pulseEnded": true,
-    "repeated": false,
+    "moved": 0,
     "switched": true,
     "framesAfterSwitch": 0,
     "focusRing": true
-   },
-   "inspect": {
-    "layers": 2,
-    "rest": 0,
-    "hover": 1,
-    "focus": 1,
-    "ms": 220,
-    "moved": 0,
-    "framesAfter": 0,
-    "reducedMs": 0
    },
    "motion": {
     "animations": 0
    },
    "errors": 0,
-   "inputs": "e30d4dcfae3f",
+   "inputs": "a4e1e9a78a37",
    "measured": "2026-12-22"
   },
   "resume.html": {
@@ -2801,11 +2788,12 @@
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
-    "a": 931,
-    "b": 855
+    "a": 741,
+    "b": 665
    },
    "print": {
     "stickyLeft": 0,
@@ -2819,67 +2807,34 @@
     "overflow": false
    },
    "keyboard": {
-    "stops": 76,
-    "noRing": 0
+    "stops": 63,
+    "noRing": 0,
+    "bare": []
    },
    "theme": {
     "options": 2,
     "pressed": 1,
-    "pulsed": true,
-    "pulseEnded": true,
-    "repeated": false,
+    "moved": 0,
     "switched": true,
     "framesAfterSwitch": 0,
     "focusRing": true
    },
-   "inspect": {
-    "layers": 2,
-    "rest": 0,
-    "hover": 1,
-    "focus": 1,
-    "ms": 220,
-    "moved": 0,
-    "framesAfter": 0,
-    "reducedMs": 0
-   },
    "motion": {
     "animations": 0
    },
-   "thumbs": {
-    "tabs": 8,
-    "wide": {
-     "stops": 8,
-     "positions": 9,
-     "matched": 9,
-     "landed": 8,
-     "covered": 0,
-     "framesAfter": 0
-    },
-    "phone": {
-     "stops": 8,
-     "positions": 9,
-     "matched": 9,
-     "landed": 8,
-     "covered": 0,
-     "framesAfter": 0
-    },
-    "reduced": {
-     "animations": 0,
-     "matched": true
-    }
-   },
    "errors": 0,
-   "inputs": "5264aef123c7",
+   "inputs": "dfb6c95303da",
    "measured": "2026-12-22"
   },
   "revenue-recognition.html": {
    "ext": {
-    "requests": 7,
+    "requests": 11,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 5323,
@@ -2891,21 +2846,22 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "bc4c6cda23c7",
+   "inputs": "5b5b819cfdbe",
    "measured": "2026-12-22"
   },
   "selected.html": {
    "ext": {
-    "requests": 8,
+    "requests": 6,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
-    "a": 4629,
-    "b": 4553
+    "a": 4615,
+    "b": 4539
    },
    "print": {
     "stickyLeft": 0,
@@ -2919,44 +2875,34 @@
     "overflow": false
    },
    "keyboard": {
-    "stops": 61,
-    "noRing": 0
+    "stops": 57,
+    "noRing": 0,
+    "bare": []
    },
    "theme": {
     "options": 2,
     "pressed": 1,
-    "pulsed": true,
-    "pulseEnded": true,
-    "repeated": false,
+    "moved": 0,
     "switched": true,
     "framesAfterSwitch": 0,
     "focusRing": true
-   },
-   "inspect": {
-    "layers": 2,
-    "rest": 0,
-    "hover": 1,
-    "focus": 1,
-    "ms": 220,
-    "moved": 0,
-    "framesAfter": 0,
-    "reducedMs": 0
    },
    "motion": {
     "animations": 0
    },
    "errors": 0,
-   "inputs": "1d26eabeb691",
+   "inputs": "5723a2e21df4",
    "measured": "2026-12-22"
   },
   "skill-forge.html": {
    "ext": {
-    "requests": 1,
+    "requests": 5,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 375,
@@ -2968,17 +2914,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "0e0e2f3c40dc",
+   "inputs": "b365d95257c6",
    "measured": "2026-12-22"
   },
   "spanish-a1-cafe.html": {
    "ext": {
-    "requests": 2,
+    "requests": 5,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 3000,
@@ -2990,17 +2937,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "54a6b25238ca",
+   "inputs": "aa2055ba18ed",
    "measured": "2026-12-22"
   },
   "t1-review-diagnostic.html": {
    "ext": {
-    "requests": 3,
+    "requests": 5,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 999,
@@ -3012,17 +2960,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "0f5c8768fbb0",
+   "inputs": "41bf25258794",
    "measured": "2026-12-22"
   },
   "the-calibrated-mind.html": {
    "ext": {
-    "requests": 4,
+    "requests": 7,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 1876,
@@ -3034,17 +2983,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "22fab43687d8",
+   "inputs": "199314b9f8f0",
    "measured": "2026-12-22"
   },
   "the-delayed-test.html": {
    "ext": {
-    "requests": 6,
+    "requests": 8,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 5377,
@@ -3056,17 +3006,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "7b796a634748",
+   "inputs": "a1b475a6015d",
    "measured": "2026-12-22"
   },
   "the-trillion-dollar-vintage.html": {
    "ext": {
-    "requests": 5,
+    "requests": 8,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 18610,
@@ -3078,7 +3029,7 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "e268b1be1495",
+   "inputs": "303e0169bb6a",
    "measured": "2026-12-22"
   },
   "tools.html": {
@@ -3088,11 +3039,12 @@
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
-    "a": 691,
-    "b": 615
+    "a": 644,
+    "b": 568
    },
    "print": {
     "stickyLeft": 0,
@@ -3106,34 +3058,23 @@
     "overflow": false
    },
    "keyboard": {
-    "stops": 45,
-    "noRing": 0
+    "stops": 43,
+    "noRing": 0,
+    "bare": []
    },
    "theme": {
     "options": 2,
     "pressed": 1,
-    "pulsed": true,
-    "pulseEnded": true,
-    "repeated": false,
+    "moved": 0,
     "switched": true,
     "framesAfterSwitch": 0,
     "focusRing": true
-   },
-   "inspect": {
-    "layers": 2,
-    "rest": 0,
-    "hover": 1,
-    "focus": 1,
-    "ms": 220,
-    "moved": 0,
-    "framesAfter": 0,
-    "reducedMs": 0
    },
    "motion": {
     "animations": 0
    },
    "errors": 0,
-   "inputs": "d2bc65770a00",
+   "inputs": "beef51cd7464",
    "measured": "2026-12-22"
   },
   "transformers-study-guide.html": {
@@ -3143,7 +3084,8 @@
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 2102,
@@ -3155,17 +3097,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "b8876f323e3a",
+   "inputs": "da34c46135ee",
    "measured": "2026-12-22"
   },
   "us-canada-legal-architecture.html": {
    "ext": {
-    "requests": 4,
+    "requests": 6,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 2646,
@@ -3177,17 +3120,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "567dd5446b1c",
+   "inputs": "e96dfadaac0a",
    "measured": "2026-12-22"
   },
   "whose-losses-count.html": {
    "ext": {
-    "requests": 5,
+    "requests": 7,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 6960,
@@ -3199,17 +3143,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "692a599735b6",
+   "inputs": "a45152c38960",
    "measured": "2026-12-22"
   },
   "would-you-pass.html": {
    "ext": {
-    "requests": 3,
+    "requests": 4,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 564,
@@ -3221,17 +3166,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "ef297d0c9807",
+   "inputs": "0e3d58123f97",
    "measured": "2026-12-22"
   },
   "would-you-sign.html": {
    "ext": {
-    "requests": 3,
+    "requests": 4,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 591,
@@ -3243,17 +3189,18 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "8f314a4eab57",
+   "inputs": "c24ef9db8089",
    "measured": "2026-12-22"
   },
   "zakaria-putin-audited.html": {
    "ext": {
-    "requests": 10,
+    "requests": 6,
     "external": 0
    },
    "idle": {
     "frames": 0,
-    "canvas": 0
+    "canvas": 0,
+    "animations": 0
    },
    "chrome": {
     "a": 4209,
@@ -3265,20 +3212,20 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "0b21b35a7a76",
+   "inputs": "083faf2fb020",
    "measured": "2026-12-22"
   }
  },
  "offline": {
-  "before": 211,
-  "of": 211,
-  "after": 211,
+  "before": 213,
+  "of": 213,
+  "after": 213,
   "refreshed": true,
   "editor": {
    "stored": false,
    "fresh": true
   },
   "inputs": "f401bb5b3b76",
-  "measured": "2026-12-21"
+  "measured": "2026-12-22"
  }
 }

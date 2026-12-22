@@ -3444,7 +3444,7 @@ def claim_runs():
     out = []
     for url in CLAIM_RUNS:
         raw = open(os.path.join(ROOT, url), encoding="utf-8").read()
-        claims, rests = cf.records(raw)
+        claims, rests = cf.records(raw, add_up=False)      # check 55 holds the totals
         stat = re.search(r'class="cm-bigstat num">([A-Z]+)<small>direction · probability ([\d.]+)</small>', raw)
         name = html.unescape(re.sub(r"<[^>]+>", "", re.search(r"<h1[^>]*>(.*?)</h1>", raw, re.S).group(1))).strip()
         out.append({"url": url, "name": name, "claims": {k: v[0] for k, v in claims.items()},
@@ -7805,6 +7805,7 @@ def _claims_ctx(problems=()):
     all_pages = list(SHELL_PAGES) + [p["url"] for p in P] + [k + ".html" for k in exceptions()["transcripts"]]
     fired = {m.group(1) for m in (re.match(r"check (\S+):", x) for x in problems) if m}
     return {"tally": getattr(check_site, "tally", {}), "records": getattr(check_site, "records", {}),
+            "ran": getattr(check_site, "ran", set()),
             "shell_pages": list(SHELL_PAGES), "all_pages": all_pages, "aux_pages": list(claims.AUX),
             "audit": claims.audit_state(OUT, set(SHELL_PAGES), all_pages + list(claims.AUX)),
             "negatives": claims.negatives_state(ROOT), "fired": fired, "problems": []}
@@ -7929,8 +7930,17 @@ def _moment_records(problems):
     return out
 
 
+def _ran(cid):
+    """A check ran in this build. One that looks at pages says so through
+    _look; one that reads the style sheet or the cards says so here. A claim
+    citing a check that said neither rests on nothing, and claims.build()
+    refuses it."""
+    check_site.ran.add(cid)
+
+
 def _look(cid, page):
     """A check looked at a page: recorded as held until a problem names it."""
+    _ran(cid)
     check_site.records.setdefault(cid, {}).setdefault(page, True)
 
 
@@ -7971,6 +7981,8 @@ def check_site():
     # and which pages each check looked at, with the outcome per page, so the
     # instrument on the controls page can draw one glyph per (page, check)
     R = check_site.records = {}
+    # and which ran at all
+    check_site.ran = set()
     look = _look
     # check 13's coverage is known up front (the scan runs in main's fixpoint,
     # after the pages are written), so the controls page can be read back
@@ -9693,6 +9705,7 @@ def check_site():
     # simpler and stricter: no --lamp- name may be declared or used at all.
     # The floor for a control's border is 3:1 (WCAG 2.2 SC 1.4.11), because on
     # a control the border is the only thing telling a reader it is there.
+    _ran("36")
     t36 = T["contrast"] = {"tokens": 0, "pairs": 0, "themes": 0, "floor": 4.5,
                            "worst": None, "worst_at": "", "under": 0, "mirrored": 0,
                            "lamps": 0, "beacon_states": 0, "beacon_pairs": 0}
@@ -10619,6 +10632,12 @@ def check_site():
         if actual41.get(selector41, {}).get(property41) != value41:
             fail41("the lineage omits a required visible, measured mark style")
 
+    # 54. the downloadable resume, read back as text and against the page
+    look("54", "resume.html")
+    pdf_error = check_resume_pdf()
+    if pdf_error:
+        problems.append(_p("54", "resume.html: " + pdf_error))
+
     # 44. the hire brief and the matrix key on selected.html, read back off
     # the page as written. One brief per lens and one for Everything, the
     # Everything brief the only one shown with scripts off; every brief
@@ -10716,6 +10735,7 @@ def check_site():
     # site's own card prints no address, so it records none. The host and the
     # digests are worked out here from the site's URL and the files' bytes,
     # not taken from the tool that wrote the record.
+    _ran("45")
     t45 = T["cards"] = {"cards": 0, "recorded": 0, "host": 0, "font": 0, "unrecorded": 0}
     try:
         rec45 = json.load(open(os.path.join(OUT, "content", "cards.json"), encoding="utf-8"))

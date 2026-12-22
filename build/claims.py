@@ -85,8 +85,9 @@ def git_short():
 # measured. A page whose inputs moved since is unmeasured for this build.
 
 def page_input_digest(out_dir, name, shell):
-    """The inputs a runtime measurement of a page depends on. A piece is
-    self-contained, so its own file as rendered, the build's blocks included.
+    """The inputs a runtime measurement of a page depends on. For a piece, its
+    own file as rendered, the build's blocks included, and every style sheet
+    and script of the site's that it loads.
     A generated page is a function of its sources, so the text of the page
     with what prints the records removed (the register, the instrument and
     the lines under them print the audit, and a measurement must not go
@@ -98,6 +99,7 @@ def page_input_digest(out_dir, name, shell):
     raw = open(path, encoding="utf-8", errors="ignore").read()
     h = hashlib.sha1()
     if shell:
+        raw = re.sub(r'<aside class="register-top".*?</aside>', "", raw, flags=re.S)
         raw = re.sub(r'<section[^>]*id="claims".*?</section>', "", raw, flags=re.S)
         raw = re.sub(r'<section[^>]*id="register".*?</section>', "", raw, flags=re.S)
         raw = re.sub(r'<section[^>]*id="instrument".*?</section>', "", raw, flags=re.S)
@@ -121,6 +123,10 @@ def page_input_digest(out_dir, name, shell):
     else:
         raw = re.sub(r"\?v=[0-9a-f]{8}", "", raw)
         h.update(raw.encode("utf-8"))
+        for dep in re.findall(r'<(?:link\b[^>]*\brel="stylesheet"[^>]*\bhref|script\b[^>]*\bsrc)="([\w./-]+\.(?:css|js))"', raw):
+            dp = os.path.join(out_dir, dep)
+            if os.path.exists(dp):
+                h.update(open(dp, "rb").read())
     return h.hexdigest()[:12]
 
 
@@ -475,6 +481,7 @@ def build(ctx):
     state = ctx["audit"]
     neg = ctx["negatives"]
     fired = set(ctx.get("fired") or ())
+    ran = ctx["ran"]
     shell = ctx["shell_pages"]
     allp = ctx["all_pages"]
     aux = ctx.get("aux_pages") or []
@@ -485,7 +492,7 @@ def build(ctx):
         by = ("check " if len(checks) == 1 else "checks ") + ", ".join(checks)
         cases = [c for cid in checks for c in neg["build"].get(cid, [])]
         when, gate = _when_false(cases)
-        if any(c in fired for c in checks):
+        if any(c in fired or c not in ran for c in checks):
             status = "failed"
         elif gate:
             status, note = "untested", (note + " " if note else "") + gate.capitalize() + "."
@@ -533,7 +540,7 @@ def build(ctx):
             f"{t.get('documents', 0)} documents in {t.get('zones', 0)} zones; {t.get('read_back', 0)} centres and radii read back from {t.get('pages', 0)} pages against the rule, 0 out of place; {t.get('overlap', 0)} of {n(t.get('pairs', 0))} disc pairs overlap; {n(t.get('marks', 0))} marks held at their spiral positions and inside their discs, {t.get('off', 0)} off, {t.get('outside', 0)} outside; {t.get('shared', 0)} shared marks placed between their owners",
             ["atlas.html", "index.html"])
     t = T.get("author", {})
-    checked("The author is an entry in the section register, placed by the rule every document follows: one mark in an origin of its own, in a zone of latitude with the area of its share, linking to the passage that names Alex; Alex's card is the recorded standing, the recorded co-op term and the featured pieces' subtotal. The Now block on the about page gives that term and the date of measurement.", ["32"],
+    checked("The author is an entry in the section register, placed by the rule every document follows: one mark in an origin of its own, in a zone of latitude with the area of its share, linking to the passage that names Alex; Alex's card is the recorded standing, the recorded co-op term and the featured pieces' subtotal. The facts on the about page give that term and the month of this build.", ["32"],
             f"{t.get('marks', 0)} mark of {n(t.get('total', 0))}, zone {t.get('zone') or 'none'} of {t.get('share', 0.0):.3%} of the sphere, linked to {t.get('link') or 'nothing'}; the card read back from {t.get('cards', 0)} pages, {t.get('off', 0)} off: {t.get('card') or ''}",
             ["atlas.html", "index.html", "about.html"])
     t = T.get("channels", {})
@@ -979,6 +986,7 @@ def build(ctx):
                  "a chord can come from, not that every chord drawn is seen.")
 
     from flagged_figures import check_cutoff
+    ran.add("66")
     for problem in check_cutoff():
         fired.add("66")
         ctx["problems"].append("check 66: flagged-in-hindsight.html: " + problem)
@@ -1098,6 +1106,11 @@ def build(ctx):
                 msg = "check %s: unrelated controls share this id" % cid
                 if msg not in ctx["problems"]:
                     ctx["problems"].append(msg)
+
+    # and none may rest on a check the build no longer calls: with nothing to
+    # report it, that reads as a check that found nothing wrong
+    for cid in sorted(set(owners) - ran):
+        ctx["problems"].append("check 29: controls.html: a claim cites check %s, and no such check ran in this build" % cid)
 
     summary = {"rows": len(rows)}
     for st in ("held", "untested", "open", "asserted", "failed"):

@@ -8,7 +8,11 @@ MARKS = {"HELD": "+", "NARROWED": "/", "CONTESTED": "?", "UNDETERMINED": "·", "
 ROLES = {"LOAD-BEARING": "solid", "SUPPORTING": "open", "COLOR": "cross"}
 
 
-def records(page):
+def records(page, add_up=True):
+    """The claims a run page files and the ones its verdict rests on. With
+    add_up, a page whose cards disagree with its own totals is refused; the
+    home page reads the cards without it, so that the disagreement is named
+    by check 55 instead of stopping the build before its checks."""
     claims = {}
     for header, body in re.findall(r'<article class="claim ([^>]*)>(.*?)</article>', page, re.S):
         key = re.search(r'id="(C-\d+)"', header)[1]
@@ -20,11 +24,11 @@ def records(page):
         claims[key] = fate, tier, role
 
     meta = dict(re.findall(r'<dt>(.*?)</dt><dd>(.*?)</dd>', page))
-    if len(claims) != int(meta['claims filed']):
+    if add_up and len(claims) != int(meta['claims filed']):
         raise ValueError("Incomplete docket")
     for column, field in enumerate(('verdicts', 'evidence tiers')):
         expected = {name: int(n) for n, name in re.findall(r'(\d+) ([A-Z0-9]+)', meta[field])}
-        if Counter(row[column] for row in claims.values()) != Counter(expected):
+        if add_up and Counter(row[column] for row in claims.values()) != Counter(expected):
             raise ValueError(f"Claims disagree with {field}")
     rests = set(re.findall(r'C-\d+', re.search(r'verdict rests on (.*?)</p>', page)[1]))
     if not rests or rests - claims.keys():
