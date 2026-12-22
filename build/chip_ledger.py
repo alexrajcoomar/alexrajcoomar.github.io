@@ -334,7 +334,7 @@ def _margins(f):
 
 def _css():
     return """<style id="cl-extra">
-.cl-lbl{display:inline-block;font-size:.78rem;border:1px solid var(--rule-strong);padding:1px 7px;color:var(--ink-2);margin-left:6px}
+.cl-lbl{display:inline-block;font-size:.875rem;color:var(--ink-3);margin-left:.4rem}
 .cl-wafer{margin:18px 0 8px;max-width:560px}
 .cl-wafer svg{display:block;width:100%;height:auto}
 .cl-wafer text{fill:var(--ink);font-size:11px;font-family:inherit}
@@ -342,19 +342,19 @@ def _css():
 .cl-diebtn.on rect{fill:var(--accent)}
 .cl-diebtn.on text{fill:var(--paper)}
 .cl-diebtn:focus-visible rect{stroke:var(--accent);stroke-width:3}
-.cl-prog{font-variant-numeric:tabular-nums;color:var(--ink-2);margin:8px 0 0}
+.cl-prog{color:var(--ink-2);margin:8px 0 0}
 .cl-legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.88rem;color:var(--ink-2);margin:8px 0 0}
 .cl-sw{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;border:1px solid var(--rule-strong)}
 .cl-sw.a{background:var(--accent)}
 .cl-sw.b{background:var(--tool)}
 .cl-dies{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-top:18px}
-.cl-die{border:1px solid var(--rule);background:var(--panel);padding:18px 20px}
+.cl-die{border-top:1px solid var(--rule-strong);padding:1.1rem 0 0}
 .cl-die h3{margin:0 0 10px}
 .cl-kicker{font-size:.82rem;color:var(--ink-3);margin:0 0 8px}
 .cl-chat,.cl-rule,.cl-real,.cl-case,.cl-exam{margin:0 0 12px;font-size:.97rem;line-height:1.55}
-.cl-chat{border-left:3px solid var(--rule-strong);padding-left:12px;color:var(--ink-2)}
-.cl-case{background:var(--paper);border:1px solid var(--rule);padding:12px 14px}
-.cl-q{display:grid;gap:8px;padding:10px 0;border-top:1px dashed var(--rule-strong)}
+.cl-chat{border-left:1px solid var(--rule-strong);padding-left:12px;color:var(--ink-2)}
+.cl-case{border-block:1px solid var(--rule);padding:.8rem 0}
+.cl-q{display:grid;gap:8px;padding:10px 0;border-top:1px solid var(--rule)}
 .cl-q label,.cl-q p{margin:0;font-size:.95rem}
 .cl-in{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .cl-in input[type=text]{font:inherit;flex:1 1 8em;min-width:0;max-width:12em;padding:8px 10px;border:1px solid var(--edge);background:var(--paper);color:var(--ink);text-align:right}
@@ -367,12 +367,12 @@ def _css():
 .cl-trap{color:var(--accent);font-weight:640}
 .cl-sheet{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);margin-top:14px}
 @media (min-width:800px){.cl-sheet{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.cl-side{border:1px solid var(--rule);background:var(--panel);padding:12px}
-.cl-blk{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--rule);margin:0 0 6px;color:var(--ink-2);text-decoration:none}
-.cl-blk.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.cl-side{border-top:1px solid var(--rule-strong);padding:.8rem 0}
+.cl-blk{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:8px;align-items:center;padding:.6rem 0;border-top:1px solid var(--rule);color:var(--ink-2);text-decoration:none}
+.cl-blk.on{color:var(--ink);font-weight:600}
 .cl-jobs{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);margin-top:14px}
 @media (min-width:800px){.cl-jobs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.cl-jobs article{border-top:3px solid var(--ink);padding-top:10px}
+.cl-jobs article{border-top:1px solid var(--rule-strong);padding-top:10px}
 .cl-fig{margin:12px 0;max-width:520px}
 .cl-fig svg{display:block;width:100%;height:auto;overflow:visible}
 .cl-fig .t{fill:var(--ink);font-size:13px;font-family:inherit}

@@ -22,7 +22,7 @@
     --rule:var(--pc-rule) !important;--rule-soft:var(--pc-rule) !important;--grid:var(--pc-rule) !important;--gridline:var(--pc-rule) !important;
     --hairline:var(--pc-rule) !important;--border:var(--pc-rule) !important;--ring:var(--pc-rule) !important;--bd:var(--pc-rule) !important;
     --rule-2:var(--pc-rule-strong) !important;--baseline:var(--pc-rule-strong) !important;--axis:var(--pc-rule-strong) !important;
-    --card-light:var(--pc-panel) !important;--accent-bg:var(--pc-panel) !important;--accent-line:var(--pc-rule-strong) !important;
+    --card-light:var(--pc-panel) !important;--ledger:var(--pc-panel) !important;--ledger-2:var(--pc-panel) !important;--accent-bg:var(--pc-panel) !important;--accent-line:var(--pc-rule-strong) !important;
     --shadow:none !important;--radius:0px !important;
     /* type */
     --f-display:SourceSerif4,"Source Serif 4",Georgia,serif !important;--serif:SourceSerif4,"Source Serif 4",Georgia,serif !important;
@@ -34,6 +34,7 @@
     --accent:var(--pc-accent) !important;--accent-ink:var(--pc-accent) !important;--accent-soft:var(--pc-panel) !important;--acc:var(--pc-accent) !important;--tool:var(--pc-accent) !important;
   }
   body.viz-root{--accent:var(--pc-ink) !important}
+  :root[data-theme="light"]{--norm:#8a4f0a !important}
   @media (min-width:100rem){html{font-size:clamp(100%,min(.5rem + .5vw,1.76svh),125%)}}
   body{background:var(--pc-paper) !important;color:var(--pc-ink);font-family:InterVar,system-ui,-apple-system,"Segoe UI",sans-serif}
   :is(pre,code,kbd,samp){font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -64,10 +65,12 @@
   body:has(>#__rb)>:is(.topbar,nav.rail){padding-inline:var(--pc-edge) !important}
   body:has(>#__rb)>:is(.topbar,nav.rail)>:is(.topbar-in,.rail-in){max-width:none;margin:0;padding-inline:0}
   .shell>aside.rail{padding-left:0;border-right:0;background:none}
+  @media (max-width:68rem){.shell>main{padding-inline:0 !important}}
 
   /* hairlines instead of boxes */
   :is(.tiles>li,.stats>.stat,.facts>div,.tiles>.tile):not(#__rb *){background:none !important;border:0 !important;border-top:1px solid var(--pc-rule) !important;padding-inline:0 !important;outline:0}
-  :is(.answer,.thesis,.opinion,.callout,.howto>*):not(#__rb *){background:none !important;border:0 !important;border-top:1px solid var(--pc-rule-strong) !important;padding-inline:0 !important}
+  :is(.tiles,.stats,.facts):not(#__rb *){background:none !important;border:0 !important;gap:1.4rem 1.6rem !important}
+  :is(.answer,.thesis,.opinion,.callout,.verdict,.howto>*):not(#__rb *){background:none !important;border:0 !important;border-top:1px solid var(--pc-rule-strong) !important;padding-inline:0 !important}
 
   /* chips, cards and buttons: square, flat, and quiet */
   :is(.card,.panel,.tile,.kpi,.stat,.box,.note,.callout,.pill,.chip,.tag,.badge,.btn,.fig,.lab,.tablewrap,.tw,details,select,input,textarea,button):not(#__rb *,#__rb-pill,#__rb-pill *,[type="range"],[type="radio"]){border-radius:0 !important;box-shadow:none !important}
@@ -81,8 +84,8 @@
   body:has(#revpanel){
     h1 .dot{color:inherit}
     .stripe{display:none}
-    .facts{background:none;border:0;border-radius:0;gap:1.4rem 1.6rem}
-    :is(.howto .k,.fignum,.dlfmt,.sp-num,.facts .count){background:none;color:var(--pc-ink-3);padding-inline:0;letter-spacing:0;font-weight:500;width:auto}
+    .dlfmt{background:none;color:inherit;padding:0;letter-spacing:0;font-weight:500}
+    :is(.howto .k,.fignum,.sp-num,.facts .count){background:none;color:var(--pc-ink-3);padding-inline:0;letter-spacing:0;font-weight:500;width:auto}
     .sp-num{font:400 2.4rem/1 SourceSerif4,Georgia,serif;color:var(--pc-ink)}
     :is(.decision,.patterns div,.defn){background:none;border:0;border-top:1px solid var(--pc-rule-strong);border-radius:0;padding-inline:0}
     .rule2 p,details.work:not([open])>summary{background:none;color:var(--pc-ink);border-block:1px solid var(--pc-rule);text-align:left;border-radius:0}
@@ -107,7 +110,8 @@
     .sidebar{background:none;border-right:0;padding-right:1.5rem}
     .sidebar :is(.sb-logo,.sb-section,.sb-link){padding-inline:0;border-left:0;background:none}
     .sb-link.active{color:var(--pc-ink);font-weight:600}
-    .layout{gap:3.5rem}
+    .layout{gap:0 3.5rem}
+    @media (max-width:60rem){.sidebar .sb-link{padding-right:1.1rem}}
     p,li{font-size:1.0625rem}
   }
 }

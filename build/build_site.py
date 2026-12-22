@@ -5321,7 +5321,7 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
 #__rb .__rb-row{order:3;flex:1 1 auto;color:#55524a}
 #__rb .__rb-from{order:4;flex:0 1 auto;font-weight:400;color:#55524a}
 #__rb .__rb-from[open]{flex-basis:100%}
-#__rb .__rb-from summary{cursor:pointer;min-height:0;padding:0;border:0;font:inherit;font-weight:500;list-style:none;background:none;color:inherit}
+#__rb .__rb-from summary{cursor:pointer;gap:0;min-height:0;padding:0;border:0;font:inherit;font-weight:500;list-style:none;background:none;color:inherit}
 #__rb .__rb-from summary::-webkit-details-marker{display:none}
 #__rb .__rb-from summary::before{content:"+";display:inline-block;width:1em}
 #__rb .__rb-from[open] summary::before{content:"\\2212"}
@@ -5339,7 +5339,8 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
   #__rb .__rb-go{order:1;flex:1 0 100%;gap:0 calc(var(--u)*1.75);margin:0;border-top:1px solid #ddd9cf}
   /* the facts take two short lines, the second shared with how it was made */
   #__rb#__rb .__rb-row{display:contents}
-  #__rb .__rb-row>*{order:3;padding-top:calc(var(--u)*.7);margin-right:calc(var(--u)*.75)}
+  #__rb#__rb .__rb-row,#__rb#__rb .__rb-from{font-size:calc(var(--u)*.84)}
+  #__rb .__rb-row>*{order:3;padding-top:calc(var(--u)*.7);margin-right:calc(var(--u)*.6)}
   #__rb .__rb-row>.dossier-counts{flex:1 1 60%;margin-right:0}
   #__rb .__rb-row>.dossier-cites{padding-top:0}
   #__rb#__rb .__rb-from{padding-top:0}
@@ -5497,8 +5498,8 @@ RETURN_PILL = """
 :root[data-theme="dark"] #__rb-pill.__rb-pair a{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
 :root[data-theme="dark"] #__rb-pill.__rb-pair a:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 #__rb-pill.__rb-pair a:focus-visible,#__rb a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
-@media (min-width:44.001rem){body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}}
-@media (max-width:44rem){
+@media (min-width:64.001rem) and (min-height:40.001rem){body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}}
+@media (max-width:64rem),(max-height:40rem){
   :root #__rb-pill.__rb-pair,:root[data-theme] #__rb-pill.__rb-pair{position:static;display:flex;justify-content:space-between;gap:1rem;width:100%;max-width:none !important;margin:0 !important;box-sizing:border-box;
     padding:0 1rem;opacity:1;transform:none;pointer-events:auto;transition:none;background:#faf9f6;border:0;border-bottom:1px solid #ddd9cf}
   :root[data-theme="dark"] #__rb-pill.__rb-pair{background:#0d0e11;border-color:#26282d}
@@ -5544,7 +5545,7 @@ RETURN_PILL = """
   .__fs.__end{-webkit-mask-image:none;mask-image:none}
   .__fs:focus-visible{outline:2px solid #14509b;outline-offset:2px}
   :root[data-theme="dark"] .__fs:focus-visible{outline-color:#8fb6ee}
-  svg.__fsd{display:block;width:var(--fsw) !important;min-width:var(--fsw) !important;max-width:none !important;height:auto !important}
+  :is(svg,canvas).__fsd{display:block;width:var(--fsw) !important;min-width:var(--fsw) !important;max-width:none !important;height:auto !important}
 }
 </style>
 <!-- With scripts off nothing ever adds the __on class, and the only way
@@ -5606,6 +5607,8 @@ __PILLS__
     for(var a=o;a&&a!==document.body;a=a.parentElement)
       if(/grid|flex/.test(getComputedStyle(a.parentElement).display)) a.style.minWidth='0';
     f.addEventListener('scroll',function(){ f.classList.toggle('__end',f.scrollLeft+f.clientWidth>=f.scrollWidth-4); },{passive:true});
+    /* a drawing whose left edge is mostly ground opens at its middle */
+    if(s.getAttribute('data-open')==='middle') f.scrollLeft=(f.scrollWidth-f.clientWidth)/2;
   }
   function fit(){
     if(!phone.matches) return;
@@ -5614,6 +5617,13 @@ __PILLS__
       var w=s.getBoundingClientRect().width; if(w<30) return;
       var m=smallest(s); if(!m||m>=FLOOR-.5) return;
       s.style.setProperty('--fsw',Math.ceil(w*FLOOR/m)+'px'); frame(s);
+    });
+    /* a canvas has no text to measure: it states the size it sets its words at,
+       and its own script redraws it at the new width */
+    [].forEach.call(document.querySelectorAll('canvas[data-words]:not(.__fsd)'),function(c){
+      var r=c.getBoundingClientRect(),d=c.__wide||(c.__wide=+c.getAttribute('data-wide')||1100),m=c.getAttribute('data-words')*r.width/d;
+      if(r.width<30||m>=FLOOR-.5) return;
+      c.style.setProperty('--fsw',Math.ceil(d*FLOOR/c.getAttribute('data-words'))+'px'); frame(c); dispatchEvent(new Event('resize'));
     });
   }
   var due=null;
@@ -5899,12 +5909,15 @@ HIRE_STYLE = """
 <style>
 #__rb-hire{
   display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;
-  padding:1.25rem clamp(1rem,4vw,2rem);margin:1.5rem auto 0;
+  --u:max(16px,1rem);--g:clamp(20px,4vw,48px);
+  padding:1.6rem var(--g);margin:1.5rem auto 0;
   border-block:1px solid #ddd9cf;background:#faf9f6;color:#16150f;
   font:500 15px/1.5 InterVar,system-ui,sans-serif;letter-spacing:normal;
   text-align:left;text-transform:none;white-space:normal;overflow-wrap:anywhere
 }
-#__rb-hire > div{max-width:70ch;margin:auto}
+@media (min-width:100rem){#__rb-hire{--u:clamp(16px,min(8px + .5vw,1.76svh),20px)}}
+#__rb-hire > div{max-width:none;margin:0;padding-inline:max(0px,50% - var(--u)*41 + var(--g))}
+#__rb-hire > div > *{max-width:70ch}
 #__rb-hire .hire-links{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-block:.65rem}
 #__rb-hire a{color:#14509b;font:inherit;text-decoration:underline;text-underline-offset:.2em}
 #__rb-hire a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
@@ -6340,8 +6353,12 @@ def title_at(url, text):
 
 def title_style(sel, centred=False):
     """The title is named, so the browser can move the title that was pressed
-    into it, and its box is its words, so the move keeps their proportions."""
-    return ('<style id="__title">%s{view-transition-name:piece-title;width:fit-content%s}</style>'
+    into it, and its box is its words, so the move keeps their proportions. The
+    page opts in here and not in a linked sheet: a sheet that arrives after the
+    first frame is too late, and the browser then drops the move with an error."""
+    return ('<style id="__title">@view-transition{navigation:auto}'
+            '@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}'
+            '%s{view-transition-name:piece-title;width:fit-content%s}</style>'
             % (sel, ";margin-inline:auto!important" if centred else ""))
 
 def head_block(p):
@@ -12168,9 +12185,9 @@ console.log(JSON.stringify(out));
     # one element, its own title, piece-title, which is the name site.js gives
     # the pressed title; two elements with one name on a page and the browser
     # drops the move and says so in the console. The elements are counted in the
-    # finished markup, by the selector the page's own style uses. The piece must
-    # opt in through pieces.css, and both sheets must opt out where a reader has
-    # asked for less motion.
+    # finished markup, by the selector the page's own style uses. The same style
+    # must opt the page in, and out again where a reader has asked for less
+    # motion, as site.css does for the site's own pages.
     t69 = T["title_carried"] = {"pages": 0, "named": 0, "wrong": 0}
 
     def fail69(page, message):
@@ -12210,14 +12227,17 @@ console.log(JSON.stringify(out));
                     break
 
     pieces69 = open(os.path.join(OUT, "pieces.css"), encoding="utf-8", errors="ignore").read()
-    for f69, css69 in (("pieces.css", pieces69), ("site.css", css68)):
-        look("69", f69)
+
+    def opts69(f69, css69):
         bare69 = re.sub(r"/\*.*?\*/", "", css69, flags=re.S)
         calm69 = "".join(re.findall(r"@media \(prefers-reduced-motion:\s*reduce\)\s*\{((?:[^{}]|\{[^{}]*\})*)\}", bare69))
         if not re.search(r"@view-transition\s*\{\s*navigation:\s*auto", bare69):
-            fail69(f69, "does not opt its pages in to the move between pages")
+            fail69(f69, "does not opt in to the move between pages")
         if not re.search(r"@view-transition\s*\{\s*navigation:\s*none", calm69):
             fail69(f69, "keeps the move between pages for a reader who asked for less motion")
+
+    look("69", "site.css")
+    opts69("site.css", css68)
     if '"piece-title"' not in open(os.path.join(OUT, "site.js"), encoding="utf-8", errors="ignore").read():
         fail69("site.js", "no longer names the pressed title piece-title")
     for p69 in P:
@@ -12227,6 +12247,7 @@ console.log(JSON.stringify(out));
         look("69", f69)
         t69["pages"] += 1
         raw69 = open(os.path.join(OUT, f69), encoding="utf-8", errors="ignore").read()
+        opts69(f69, "".join(re.findall(r'<style id="__title">(.*?)</style>', raw69, re.S)))
         rules69 = re.findall(r"([^{}<>]*)\{[^{}]*view-transition-name:\s*piece-title", raw69)
         if len(rules69) != 1:
             fail69(f69, "%d rules name a title to carry across, not one" % len(rules69))
@@ -12237,7 +12258,7 @@ console.log(JSON.stringify(out));
         if seen69.n != 1:
             fail69(f69, "%d elements carry the title's name, not one" % seen69.n)
         if not re.search(r'<link rel="stylesheet" href="pieces\.css(?:\?[^"]*)?">', raw69):
-            fail69(f69, "does not load pieces.css, which opts it in")
+            fail69(f69, "does not load pieces.css, which times the move")
 
     # 70. One bar and one ground. The bar in a piece states the name in the face,
     # weight and size of the header on the site's own pages, and pieces.css, which

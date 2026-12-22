@@ -796,7 +796,9 @@ CSS = r"""
   .desk-orders th,.desk-orders td,.desk-grid th,.desk-grid td{padding:.32rem .1rem}
   .desk-orders thead th,.desk-grid thead th{font-size:.66rem}
 }
-@media print{.desk-ctl{display:none}}
+/* on paper a slider is a line that says nothing: its label and value stay, and
+   the bars print with their ink */
+@media print{.desk-ctl input{display:none}.trk i{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 """
 
 
