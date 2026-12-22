@@ -236,7 +236,7 @@ CASES = [
     # GitHub Pages host in a piece to this site's before the check runs, so
     # the check can only ever fail on a page the build writes from a template
     C("2", "other-host-named", "the footer of every generated page names another GitHub Pages host",
-      lambda t: _edit(t, BS, "no framework, nothing external at runtime", "formerly at someone-else.github.io, nothing external at runtime")),
+      lambda t: _edit(t, BS, "all of them running rather than described.", "all of them running rather than described, formerly at someone-else.github.io.")),
     C("3", "dead-link", "a piece links to a file that does not exist",
       lambda t: _before_body_end(t, PIECE_SMALL, '<p><a href="no-such-page.html">a page that is not there</a></p>')),
     C("4", "icon-missing", "the site manifest names an icon file that does not exist",
@@ -289,7 +289,7 @@ CASES = [
     C("22", "script-from-elsewhere", "every generated page loads a script from another origin",
       lambda t: _edit(t, BS, "</footer>\n", '<script src="https://cdn.elsewhere.invalid/x.js"></script>\n</footer>\n')),
     C("23", "dash-on-generated-page", "the footer of every generated page carries an em dash",
-      lambda t: _edit(t, BS, "no framework, nothing external at runtime", "no framework — nothing external at runtime")),
+      lambda t: _edit(t, BS, "all of them running rather than described.", "all of them running \u2014 rather than described.")),
     C("23", "dash-in-piece-prose", "a listed piece that is not a declared record carries an em dash in its prose",
       lambda t: _before_body_end(t, PIECE_SMALL, "<p>A dash — in the prose.</p>")),
     C("23", "dash-entity-in-piece", "a listed piece carries an em dash entity in its prose",
@@ -395,8 +395,8 @@ CASES = [
       lambda t: _edit(t, "site.css", "    --panel-2:     #1c1d22;", "    --panel-2:     #2a2b33;")),
 
     C("37", "header-without-scope", "a generated table header no longer says which cells it heads",
-      lambda t: _edit(t, "build/build_site.py", '''<thead><tr><th scope="col">Piece</th>''' + "'",
-                      '''<thead><tr><th>Piece</th>''' + "'")),
+      lambda t: _edit(t, BS, '<thead><tr><th scope="col">Piece</th><th scope="col">Kind</th>',
+                      '<thead><tr><th>Piece</th><th scope="col">Kind</th>')),
 
     C("38", "anchor-that-is-not-there", "a case slot points at a heading the piece does not carry",
       lambda t: _json(t, "content/cases.json",
@@ -422,9 +422,8 @@ CASES = [
       lambda t: _json(t, "content/review.json",
                       lambda d: d["supporting"][0].update({"slug": d["primary"][0]["slug"]}))),
     C("38", "review-card-prints-another-piece-s-count", "a review card prints the first piece's word count instead of its own",
-      lambda t: _edit(t, "build/build_site.py",
-                      '''    measures = (("word", p["words"]), ("figure", p["figures"]), ("table", p["tables"]))''',
-                      '''    measures = (("word", P[0]["words"]), ("figure", p["figures"]), ("table", p["tables"]))''')),
+      lambda t: _in_block(t, BS, "def support_card(i, d, p, first):", "def handoff():",
+                          r'\("word", p\["words"\]\)', '("word", P[0]["words"])')),
     C("38", "review-routes-to-a-section-that-is-not-there", "a review card opens at a heading the piece does not carry",
       lambda t: _json(t, "content/review.json",
                       lambda d: d["primary"][0].update({"route": "the-section-nobody-wrote"}))),
@@ -869,7 +868,15 @@ CASES += [
 
 # ------------------------------------------------------------- running --
 def _copy_tree(dst):
-    shutil.copytree(ROOT, dst, ignore=shutil.ignore_patterns(".git", "node_modules", "__pycache__", ".pytest_cache"))
+    # .github/pr is 130 MB of before and after pictures that nothing reads;
+    # the workflow beside it is what check 24 reads, so only the pictures stay
+    skip = shutil.ignore_patterns(".git", "node_modules", "__pycache__", ".pytest_cache")
+    def ignore(folder, names):
+        out = set(skip(folder, names))
+        if os.path.basename(folder) == ".github":
+            out.add("pr")
+        return out
+    shutil.copytree(ROOT, dst, ignore=ignore)
 
 
 def run_case(case, keep=False):
