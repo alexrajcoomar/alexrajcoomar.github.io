@@ -12164,6 +12164,175 @@ console.log(JSON.stringify(out));
     if not t68["charts"]:
         fail68("flowcharts", "no flowchart was read")
 
+    # 69. The title a reader presses is the title that arrives. Each piece names
+    # one element, its own title, piece-title, which is the name site.js gives
+    # the pressed title; two elements with one name on a page and the browser
+    # drops the move and says so in the console. The elements are counted in the
+    # finished markup, by the selector the page's own style uses. The piece must
+    # opt in through pieces.css, and both sheets must opt out where a reader has
+    # asked for less motion.
+    t69 = T["title_carried"] = {"pages": 0, "named": 0, "wrong": 0}
+
+    def fail69(page, message):
+        t69["wrong"] += 1
+        problems.append(_p("69", "%s: %s" % (page, message)))
+
+    class Named69(HTMLParser):
+        """How many elements in the page a short selector matches: a tag, a
+        class or an id, alone or below one other."""
+        VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+
+        def __init__(self, sel):
+            super().__init__(convert_charrefs=True)
+            self.want = [re.match(r"([a-z0-9]*)([.#]?)([\w-]*)$", part).groups() for part in sel.split()]
+            self.open, self.n = [], 0
+
+        def fits(self, want, tag, attrs):
+            name, kind, value = want
+            if name and name != tag:
+                return False
+            if kind == ".":
+                return value in (attrs.get("class") or "").split()
+            return kind != "#" or attrs.get("id") == value
+
+        def handle_starttag(self, tag, attrs):
+            attrs = dict(attrs)
+            if self.fits(self.want[-1], tag, attrs) and (
+                    len(self.want) == 1 or any(self.fits(self.want[0], a, b) for a, b in self.open)):
+                self.n += 1
+            if tag not in self.VOID:
+                self.open.append((tag, attrs))
+
+        def handle_endtag(self, tag):
+            for i in range(len(self.open) - 1, -1, -1):
+                if self.open[i][0] == tag:
+                    del self.open[i:]
+                    break
+
+    pieces69 = open(os.path.join(OUT, "pieces.css"), encoding="utf-8", errors="ignore").read()
+    for f69, css69 in (("pieces.css", pieces69), ("site.css", css68)):
+        look("69", f69)
+        bare69 = re.sub(r"/\*.*?\*/", "", css69, flags=re.S)
+        calm69 = "".join(re.findall(r"@media \(prefers-reduced-motion:\s*reduce\)\s*\{((?:[^{}]|\{[^{}]*\})*)\}", bare69))
+        if not re.search(r"@view-transition\s*\{\s*navigation:\s*auto", bare69):
+            fail69(f69, "does not opt its pages in to the move between pages")
+        if not re.search(r"@view-transition\s*\{\s*navigation:\s*none", calm69):
+            fail69(f69, "keeps the move between pages for a reader who asked for less motion")
+    if '"piece-title"' not in open(os.path.join(OUT, "site.js"), encoding="utf-8", errors="ignore").read():
+        fail69("site.js", "no longer names the pressed title piece-title")
+    for p69 in P:
+        f69 = p69["url"]
+        if f69 not in files:
+            continue                          # check 9 has named it
+        look("69", f69)
+        t69["pages"] += 1
+        raw69 = open(os.path.join(OUT, f69), encoding="utf-8", errors="ignore").read()
+        rules69 = re.findall(r"([^{}<>]*)\{[^{}]*view-transition-name:\s*piece-title", raw69)
+        if len(rules69) != 1:
+            fail69(f69, "%d rules name a title to carry across, not one" % len(rules69))
+            continue
+        seen69 = Named69(rules69[0].strip())
+        seen69.feed(re.sub(r"<(script|style|template)\b.*?</\1>|<!--.*?-->", "", raw69, flags=re.S))
+        t69["named"] += seen69.n
+        if seen69.n != 1:
+            fail69(f69, "%d elements carry the title's name, not one" % seen69.n)
+        if not re.search(r'<link rel="stylesheet" href="pieces\.css(?:\?[^"]*)?">', raw69):
+            fail69(f69, "does not load pieces.css, which opts it in")
+
+    # 70. One bar and one ground. The bar in a piece states the name in the face,
+    # weight and size of the header on the site's own pages, and pieces.css, which
+    # gives every piece its paper, inks, lines and accent, holds the same values
+    # as site.css in both themes. Each side is read out of its own file. A piece
+    # drawn before the site had one voice must load the sheet that gives it one.
+    t70 = T["one_ground"] = {"bars": 0, "tokens": 0, "old": 0, "wrong": 0}
+
+    def fail70(page, message):
+        t70["wrong"] += 1
+        problems.append(_p("70", "%s: %s" % (page, message)))
+
+    def tokens70(css, prefix):
+        """{(theme, name): value} for the nine values, from the first rule of each theme."""
+        css, out70 = re.sub(r"/\*.*?\*/", "", css, flags=re.S), {}
+        names = ("paper", "panel", "panel-2", "ink", "ink-2", "ink-3", "rule", "rule-strong", "accent")
+        blocks = re.findall(r"([^{}]*)\{([^{}]*)\}", css)
+        for theme, fits in (("light", lambda s: re.match(r":root(,\.viz-root)?$", s)),
+                            ("dark", lambda s: s.startswith(':root[data-theme="dark"]') and not re.search(r"dark\"\] [#a-z]", s))):
+            for sel, body in blocks:
+                sel = re.split(r"[;}]", sel)[-1].strip()
+                if not fits(sel):
+                    continue
+                for name in names:
+                    m = re.search(r"(?:^|[;\s])--%s%s:\s*(#[0-9a-fA-F]{3,6})" % (prefix, name), body)
+                    if m:
+                        out70.setdefault((theme, name), m.group(1).lower())
+        return out70
+
+    look("70", "pieces.css")
+    ours70, site70 = tokens70(pieces69, "pc-"), tokens70(css68, "")
+    for key70 in sorted(set(ours70) | set(site70)):
+        t70["tokens"] += 1
+        if ours70.get(key70) != site70.get(key70):
+            fail70("pieces.css", "%s in the %s theme is %s here and %s in site.css"
+                   % (key70[1], key70[0], ours70.get(key70, "missing"), site70.get(key70, "missing")))
+    if t70["tokens"] != 18:
+        fail70("pieces.css", "%d of 18 values could be read" % t70["tokens"])
+    brand70 = re.search(r"(?:^|\})\s*\.brand\{([^{}]*)\}", css68)
+    brand70 = brand70.group(1) if brand70 else ""
+    size70 = re.search(r"font-size:([\d.]+)rem", brand70)
+    weight70 = re.search(r"font-weight:(\d+)", brand70)
+    for p70 in P:
+        f70 = p70["url"]
+        if f70 not in files:
+            continue
+        raw70 = open(os.path.join(OUT, f70), encoding="utf-8", errors="ignore").read()
+        if f70 in OLD_VOICE:
+            look("70", f70)
+            t70["old"] += 1
+            if not re.search(r'<link rel="stylesheet" href="voice\.css(?:\?[^"]*)?">', raw70):
+                fail70(f70, "is drawn in its old voice: it does not load voice.css")
+        bar70 = re.search(r'<style id="__rb-style">(.*?)</style>', raw70, re.S)
+        if not bar70:
+            continue
+        look("70", f70)
+        t70["bars"] += 1
+        home70 = re.search(r"#__rb \.__rb-home\{([^{}]*)\}", bar70.group(1))
+        want70 = (size70 and weight70
+                  and re.search(r"font(?:-weight)?:%s\b" % weight70.group(1), home70.group(1) if home70 else "")
+                  and "var(--u)*%s)" % size70.group(1).lstrip("0") in home70.group(1).replace(" ", "")
+                  and "SourceSerif4" in home70.group(1))
+        if not want70:
+            fail70(f70, "the name in its bar is not set as the header of the site sets it")
+        if 'url("fonts/sourceserif4-chrome.woff2")' not in bar70.group(1):
+            fail70(f70, "its bar does not carry the face of the name, so a saved copy would lose it")
+
+    # 71. Figures line up in a table and nowhere else. The shared sheet gives
+    # every table cell tabular figures; set on a page, a paragraph, a heading or
+    # a label they open gaps around every 1, so no style may put them there.
+    t71 = T["figures_line_up"] = {"sheets": 0, "rules": 0, "wrong": 0}
+
+    def fail71(page, message):
+        t71["wrong"] += 1
+        problems.append(_p("71", "%s: %s" % (page, message)))
+
+    look("71", "pieces.css")
+    if not re.search(r"(?:^|\})\s*table :is\(td,th\)\{[^{}]*tabular-nums", re.sub(r"/\*.*?\*/", "", pieces69, flags=re.S)):
+        fail71("pieces.css", "no longer lines up the figures in a table's cells")
+    loose71 = re.compile(r"(?:^|[\s>+~,(])(?:html|body|:root|main|article|section|p|li|dd|dt|h[1-6]|label|figcaption|blockquote)$")
+    for f71 in [p["url"] for p in P] + ["pieces.css", "voice.css", "long.css", "case-method.css", "crucible.css"]:
+        if f71 not in files:
+            continue
+        look("71", f71)
+        raw71 = open(os.path.join(OUT, f71), encoding="utf-8", errors="ignore").read()
+        css71 = raw71 if f71.endswith(".css") else "\n".join(re.findall(r"<style\b[^>]*>(.*?)</style>", raw71, re.S))
+        t71["sheets"] += 1
+        for sel71, body71 in re.findall(r"([^{}]*)\{([^{}]*)\}", re.sub(r"/\*.*?\*/", "", css71, flags=re.S)):
+            if "tabular-nums" not in body71:
+                continue
+            t71["rules"] += 1
+            bad71 = [s.strip() for s in sel71.split(",") if loose71.search(s.strip())]
+            if bad71:
+                fail71(f71, "%s sets table figures on running text" % ", ".join(bad71))
+
     # 33. the editor. admin.html is hand-maintained and the build never
     # writes it. Held here: the file is byte-identical to the bytes this run
     # started from; it is a whole document (the doctype at one end, </html> at

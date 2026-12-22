@@ -97,7 +97,7 @@ table :is(td,th){font-variant-numeric:lining-nums tabular-nums}
 
 /* ---- on paper: the reading, and none of the controls ---- */
 @media print{
-  #__rb,#__rb-pill,.__rb-pill,#__long,#__long-btn,.docbar,#__rb-hire,.hire-back-standalone{display:none !important}
+  #__rb,#__rb-pill,#__long-idx,.docbar,.toc,.scrim,.totop,#__rb-hire,.hire-back-standalone{display:none !important}
   html,body{background:#fff !important}
   h1,h2,h3,h4{break-after:avoid;break-inside:avoid}
   p,li{orphans:3;widows:3}
