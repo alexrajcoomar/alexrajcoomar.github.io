@@ -1,6 +1,6 @@
 {
- "version": "1feaf86430ec",
- "bytes": 25904893,
+ "version": "750cff4baf42",
+ "bytes": 25907455,
  "files": [
   "Alex-Rajcoomar-Resume.pdf",
   "InterVariable-sub.woff2",
@@ -269,8 +269,8 @@
   "canadian-dcf-cca.html": "aeaec4662a9c",
   "case-method.css": "c04502f5aea6",
   "chip-ledger.html": "c649f6888596",
-  "colophon.html": "32cf9a82454d",
-  "controls.html": "dac6919fb9aa",
+  "colophon.html": "fd274ae77a1a",
+  "controls.html": "d2bc31301fae",
   "coursework.html": "863d9f54a7b3",
   "crucible-cockpit.html": "771f2985bba9",
   "crucible-run-0-transcript.html": "cdedd82c453c",
@@ -400,7 +400,7 @@
   "predictive-history.html": "3d92040d68fe",
   "price-of-divergence.html": "6fa8d89720a8",
   "research.html": "4928c7e6743d",
-  "resume.html": "8a235c78cfc2",
+  "resume.html": "492fcb3ce4b8",
   "revenue-recognition.html": "a1fdcfe2c4cc",
   "selected.html": "29434ab95464",
   "site-192.png": "dbad8f0bc626",

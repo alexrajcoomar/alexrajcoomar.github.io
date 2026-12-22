@@ -2557,9 +2557,9 @@
  "runtime": {
   "meta": {
    "tool": "build/audit.js --falsify",
-   "date": "2026-12-21",
-   "commit": "707c3a3",
-   "code": "dd3a7063f906"
+   "date": "2026-12-22",
+   "commit": "db8eb7f",
+   "code": "24c4b24f3df4"
   },
   "cases": [
    {
@@ -2568,7 +2568,7 @@
     "what": "the page loads an image from another origin",
     "rec": {
      "ext": {
-      "requests": 10,
+      "requests": 8,
       "external": 1
      }
     }
@@ -2579,7 +2579,8 @@
     "what": "a script requests a new frame on every frame after load",
     "rec": {
      "idle": {
-      "frames": 61
+      "frames": 60,
+      "canvas": 0
      }
     }
    },
@@ -2589,8 +2590,8 @@
     "what": "a stylesheet removes the focus ring from every element",
     "rec": {
      "keyboard": {
-      "stops": 58,
-      "noRing": 58
+      "stops": 55,
+      "noRing": 55
      }
     }
    },
@@ -2624,6 +2625,7 @@
     "rec": {
      "fit": {
       "scrollWidth": 900,
+      "cut": 0,
       "overflow": true
      }
     }
@@ -2646,20 +2648,190 @@
     "rec": {
      "descent": {
       "wide": {
-       "rows": 7,
-       "aimed": 7,
-       "faced": 7,
-       "framesSettle": 1176,
-       "framesAfter": 1680,
-       "framesAtTop": 480
+       "rows": 5,
+       "links": 5,
+       "aimed": 5,
+       "faced": 5,
+       "framesSettle": 29484,
+       "framesAfter": 42120,
+       "canvasAfter": 0,
+       "framesAtTop": 16958,
+       "canvasAtTop": 0,
+       "stops": [
+        {
+         "role": "audit",
+         "hash": "#audit",
+         "landed": true,
+         "railShown": 5,
+         "named": [
+          "audit"
+         ],
+         "namedText": [
+          "Audit"
+         ],
+         "facing": "Flagged in Hindsight",
+         "want": "Flagged in Hindsight",
+         "top": 0,
+         "head": 112,
+         "roleName": "Audit",
+         "ok": true
+        },
+        {
+         "role": "tax",
+         "hash": "#tax",
+         "landed": true,
+         "railShown": 5,
+         "named": [
+          "tax"
+         ],
+         "namedText": [
+          "Tax"
+         ],
+         "facing": "Would you sign?",
+         "want": "Would you sign?",
+         "top": 0,
+         "head": 140,
+         "roleName": "Tax",
+         "ok": true
+        },
+        {
+         "role": "fpa",
+         "hash": "#fpa",
+         "landed": true,
+         "railShown": 5,
+         "named": [
+          "fpa"
+         ],
+         "namedText": [
+          "FP&A"
+         ],
+         "facing": "The Dollarama desk",
+         "want": "The Dollarama desk",
+         "top": 0,
+         "head": 141,
+         "roleName": "FP&A",
+         "ok": true
+        },
+        {
+         "role": "data",
+         "hash": "#data",
+         "landed": true,
+         "railShown": 5,
+         "named": [
+          "data"
+         ],
+         "namedText": [
+          "Data"
+         ],
+         "facing": "The disappearing exception",
+         "want": "The disappearing exception",
+         "top": 0,
+         "head": 141,
+         "roleName": "Data",
+         "ok": true
+        },
+        {
+         "role": "consulting",
+         "hash": "#consulting",
+         "landed": true,
+         "railShown": 5,
+         "named": [
+          "consulting"
+         ],
+         "namedText": [
+          "Consulting"
+         ],
+         "facing": "Crucible Cockpit",
+         "want": "Crucible Cockpit",
+         "top": 0,
+         "head": 198,
+         "roleName": "Consulting",
+         "ok": true
+        }
+       ]
       },
       "phone": {
-       "rows": 7,
-       "aimed": 7,
-       "faced": 7,
-       "framesSettle": 2100,
-       "framesAfter": 3000,
-       "framesAtTop": 780
+       "rows": 5,
+       "links": 5,
+       "aimed": 5,
+       "faced": 5,
+       "framesSettle": 36708,
+       "framesAfter": 52777,
+       "canvasAfter": 0,
+       "framesAtTop": 20280,
+       "canvasAtTop": 0,
+       "stops": [
+        {
+         "role": "audit",
+         "hash": "#audit",
+         "landed": true,
+         "railShown": 0,
+         "named": [],
+         "namedText": [],
+         "facing": null,
+         "want": "Flagged in Hindsight",
+         "top": 0,
+         "head": 94,
+         "roleName": "Audit",
+         "ok": true
+        },
+        {
+         "role": "tax",
+         "hash": "#tax",
+         "landed": true,
+         "railShown": 0,
+         "named": [],
+         "namedText": [],
+         "facing": null,
+         "want": "Would you sign?",
+         "top": 0,
+         "head": 94,
+         "roleName": "Tax",
+         "ok": true
+        },
+        {
+         "role": "fpa",
+         "hash": "#fpa",
+         "landed": true,
+         "railShown": 0,
+         "named": [],
+         "namedText": [],
+         "facing": null,
+         "want": "The Dollarama desk",
+         "top": 0,
+         "head": 94,
+         "roleName": "FP&A",
+         "ok": true
+        },
+        {
+         "role": "data",
+         "hash": "#data",
+         "landed": true,
+         "railShown": 0,
+         "named": [],
+         "namedText": [],
+         "facing": null,
+         "want": "The disappearing exception",
+         "top": 0,
+         "head": 94,
+         "roleName": "Data",
+         "ok": true
+        },
+        {
+         "role": "consulting",
+         "hash": "#consulting",
+         "landed": true,
+         "railShown": 0,
+         "named": [],
+         "namedText": [],
+         "facing": null,
+         "want": "Crucible Cockpit",
+         "top": 0,
+         "head": 120,
+         "roleName": "Consulting",
+         "ok": true
+        }
+       ]
       }
      }
     }
@@ -2699,51 +2871,32 @@
     }
    },
    {
-    "key": "corona",
-    "page": "index.html",
-    "what": "the sphere's payload records the wrong origin for two featured documents, so the corona names an origin the row does not have",
-    "rec": {
-     "corona": {
-      "wide": {
-       "rows": 7,
-       "matched": 5,
-       "atTop": "none"
-      },
-      "phone": {
-       "rows": 7,
-       "matched": 5,
-       "atTop": "none"
-      }
-     }
-    }
-   },
-   {
     "key": "figband",
     "page": "index.html",
-    "what": "the wide figures are put back into two columns, so each frame is half the band and its figure scrolls",
+    "what": "the value map is given a fixed width wider than its scene, so its frame scrolls sideways",
     "rec": {
      "figband": {
       "viewports": [
        {
         "width": 1280,
         "height": 800,
-        "frames": 2,
-        "whole": 0,
-        "widest": 563
+        "frames": 6,
+        "whole": 5,
+        "widest": 1013
        },
        {
         "width": 1440,
         "height": 900,
-        "frames": 2,
-        "whole": 0,
-        "widest": 565
+        "frames": 6,
+        "whole": 5,
+        "widest": 999
        },
        {
         "width": 1920,
         "height": 1080,
-        "frames": 2,
-        "whole": 0,
-        "widest": 565
+        "frames": 6,
+        "whole": 5,
+        "widest": 946
        }
       ]
      }
@@ -2752,7 +2905,7 @@
    {
     "key": "figband",
     "page": "research.html",
-    "what": "the browser's default figure margin is put back on the shelf's lifted figures, so each frame loses 80px and the widest figures scroll",
+    "what": "the shelf's lifted figures are inset by 100px a side, so each frame loses 200px and the widest figures scroll",
     "rec": {
      "figband": {
       "viewports": [
@@ -2761,21 +2914,21 @@
         "height": 800,
         "frames": 5,
         "whole": 2,
-        "widest": 44
+        "widest": 93
        },
        {
         "width": 1440,
         "height": 900,
         "frames": 5,
         "whole": 2,
-        "widest": 44
+        "widest": 61
        },
        {
         "width": 1920,
         "height": 1080,
         "frames": 5,
-        "whole": 2,
-        "widest": 44
+        "whole": 5,
+        "widest": 0
        }
       ]
      }
@@ -2784,24 +2937,194 @@
    {
     "key": "descent",
     "page": "index.html",
-    "what": "the sphere's document payload names the wrong document for the first two featured rows",
+    "what": "the sphere's document payload swaps the documents of the Audit and Consulting scenes, so the sphere faces the wrong one",
     "rec": {
      "descent": {
       "wide": {
-       "rows": 7,
-       "aimed": 7,
-       "faced": 5,
+       "rows": 5,
+       "links": 5,
+       "aimed": 5,
+       "faced": 3,
        "framesSettle": 0,
        "framesAfter": 0,
-       "framesAtTop": 0
+       "canvasAfter": 0,
+       "framesAtTop": 0,
+       "canvasAtTop": 0,
+       "stops": [
+        {
+         "role": "audit",
+         "hash": "#audit",
+         "landed": true,
+         "railShown": 5,
+         "named": [
+          "audit"
+         ],
+         "namedText": [
+          "Audit"
+         ],
+         "facing": "Crucible Cockpit",
+         "want": "Flagged in Hindsight",
+         "top": 0,
+         "head": 112,
+         "roleName": "Audit",
+         "ok": false
+        },
+        {
+         "role": "tax",
+         "hash": "#tax",
+         "landed": true,
+         "railShown": 5,
+         "named": [
+          "tax"
+         ],
+         "namedText": [
+          "Tax"
+         ],
+         "facing": "Would you sign?",
+         "want": "Would you sign?",
+         "top": 0,
+         "head": 140,
+         "roleName": "Tax",
+         "ok": true
+        },
+        {
+         "role": "fpa",
+         "hash": "#fpa",
+         "landed": true,
+         "railShown": 5,
+         "named": [
+          "fpa"
+         ],
+         "namedText": [
+          "FP&A"
+         ],
+         "facing": "The Dollarama desk",
+         "want": "The Dollarama desk",
+         "top": 0,
+         "head": 141,
+         "roleName": "FP&A",
+         "ok": true
+        },
+        {
+         "role": "data",
+         "hash": "#data",
+         "landed": true,
+         "railShown": 5,
+         "named": [
+          "data"
+         ],
+         "namedText": [
+          "Data"
+         ],
+         "facing": "The disappearing exception",
+         "want": "The disappearing exception",
+         "top": 0,
+         "head": 141,
+         "roleName": "Data",
+         "ok": true
+        },
+        {
+         "role": "consulting",
+         "hash": "#consulting",
+         "landed": true,
+         "railShown": 5,
+         "named": [
+          "consulting"
+         ],
+         "namedText": [
+          "Consulting"
+         ],
+         "facing": "Flagged in Hindsight",
+         "want": "Crucible Cockpit",
+         "top": 0,
+         "head": 198,
+         "roleName": "Consulting",
+         "ok": false
+        }
+       ]
       },
       "phone": {
-       "rows": 7,
-       "aimed": 7,
+       "rows": 5,
+       "links": 5,
+       "aimed": 5,
        "faced": 5,
        "framesSettle": 0,
        "framesAfter": 0,
-       "framesAtTop": 0
+       "canvasAfter": 0,
+       "framesAtTop": 0,
+       "canvasAtTop": 0,
+       "stops": [
+        {
+         "role": "audit",
+         "hash": "#audit",
+         "landed": true,
+         "railShown": 0,
+         "named": [],
+         "namedText": [],
+         "facing": null,
+         "want": "Flagged in Hindsight",
+         "top": 0,
+         "head": 94,
+         "roleName": "Audit",
+         "ok": true
+        },
+        {
+         "role": "tax",
+         "hash": "#tax",
+         "landed": true,
+         "railShown": 0,
+         "named": [],
+         "namedText": [],
+         "facing": null,
+         "want": "Would you sign?",
+         "top": 0,
+         "head": 94,
+         "roleName": "Tax",
+         "ok": true
+        },
+        {
+         "role": "fpa",
+         "hash": "#fpa",
+         "landed": true,
+         "railShown": 0,
+         "named": [],
+         "namedText": [],
+         "facing": null,
+         "want": "The Dollarama desk",
+         "top": 0,
+         "head": 94,
+         "roleName": "FP&A",
+         "ok": true
+        },
+        {
+         "role": "data",
+         "hash": "#data",
+         "landed": true,
+         "railShown": 0,
+         "named": [],
+         "namedText": [],
+         "facing": null,
+         "want": "The disappearing exception",
+         "top": 0,
+         "head": 94,
+         "roleName": "Data",
+         "ok": true
+        },
+        {
+         "role": "consulting",
+         "hash": "#consulting",
+         "landed": true,
+         "railShown": 0,
+         "named": [],
+         "namedText": [],
+         "facing": null,
+         "want": "Crucible Cockpit",
+         "top": 0,
+         "head": 120,
+         "roleName": "Consulting",
+         "ok": true
+        }
+       ]
       }
      }
     }
@@ -2823,19 +3146,20 @@
        1440,
        1920
       ],
-      "expected": 60,
-      "placed": 60,
-      "overlap": 60,
+      "expected": 40,
+      "placed": 40,
+      "overlap": 20,
       "outside": 0,
       "wider": 0,
-      "framesAfter": 0
+      "framesAfter": 0,
+      "canvasAfter": 0
      }
     }
    },
    {
     "key": "lens",
     "page": "index.html",
-    "what": "choosing a role starts a loop that keeps requesting frames after the turn",
+    "what": "a role chosen in the address starts a loop that keeps requesting frames after the sphere has turned",
     "rec": {
      "lens": {
       "roles": 5,
@@ -2849,12 +3173,13 @@
        1440,
        1920
       ],
-      "expected": 60,
-      "placed": 60,
+      "expected": 40,
+      "placed": 40,
       "overlap": 0,
       "outside": 0,
       "wider": 0,
-      "framesAfter": 2402
+      "framesAfter": 2402,
+      "canvasAfter": 0
      }
     }
    },
@@ -2865,12 +3190,20 @@
     "rec": {
      "idle": {
       "frames": 0,
+      "canvas": 0,
       "lenses": {
        "audit": 60,
        "tax": 60,
        "fpa": 60,
        "data": 60,
        "consulting": 60
+      },
+      "lensesCanvas": {
+       "audit": 0,
+       "tax": 0,
+       "fpa": 0,
+       "data": 0,
+       "consulting": 0
       }
      }
     }
@@ -2900,7 +3233,7 @@
      "inspect": {
       "layers": 2,
       "rest": 0,
-      "hover": 0.66665,
+      "hover": 0.777643,
       "focus": 1,
       "ms": 900,
       "moved": 0,
@@ -2959,7 +3292,7 @@
        "positions": 9,
        "matched": 9,
        "landed": 8,
-       "covered": 10,
+       "covered": 4,
        "framesAfter": 0
       },
       "reduced": {
@@ -3030,6 +3363,1327 @@
     }
    },
    {
+    "key": "descent",
+    "page": "index.html",
+    "what": "the Tax role link points at the FP&A scene",
+    "rec": {
+     "descent": {
+      "wide": {
+       "rows": 5,
+       "links": 5,
+       "aimed": 5,
+       "faced": 4,
+       "framesSettle": 0,
+       "framesAfter": 0,
+       "canvasAfter": 0,
+       "framesAtTop": 0,
+       "canvasAtTop": 0,
+       "stops": [
+        {
+         "role": "audit",
+         "hash": "#audit",
+         "landed": true,
+         "railShown": 5,
+         "named": [
+          "audit"
+         ],
+         "namedText": [
+          "Audit"
+         ],
+         "facing": "Flagged in Hindsight",
+         "want": "Flagged in Hindsight",
+         "top": 0,
+         "head": 112,
+         "roleName": "Audit",
+         "ok": true
+        },
+        {
+         "role": "tax",
+         "hash": "#fpa",
+         "landed": false,
+         "railShown": 5,
+         "named": [
+          "fpa"
+         ],
+         "namedText": [
+          "FP&A"
+         ],
+         "facing": "The Dollarama desk",
+         "want": "Would you sign?",
+         "top": -1164,
+         "head": -1024,
+         "roleName": "Tax",
+         "ok": false
+        },
+        {
+         "role": "fpa",
+         "hash": "#fpa",
+         "landed": true,
+         "railShown": 5,
+         "named": [
+          "fpa"
+         ],
+         "namedText": [
+          "FP&A"
+         ],
+         "facing": "The Dollarama desk",
+         "want": "The Dollarama desk",
+         "top": 0,
+         "head": 141,
+         "roleName": "FP&A",
+         "ok": true
+        },
+        {
+         "role": "data",
+         "hash": "#data",
+         "landed": true,
+         "railShown": 5,
+         "named": [
+          "data"
+         ],
+         "namedText": [
+          "Data"
+         ],
+         "facing": "The disappearing exception",
+         "want": "The disappearing exception",
+         "top": 0,
+         "head": 141,
+         "roleName": "Data",
+         "ok": true
+        },
+        {
+         "role": "consulting",
+         "hash": "#consulting",
+         "landed": true,
+         "railShown": 5,
+         "named": [
+          "consulting"
+         ],
+         "namedText": [
+          "Consulting"
+         ],
+         "facing": "Crucible Cockpit",
+         "want": "Crucible Cockpit",
+         "top": 0,
+         "head": 198,
+         "roleName": "Consulting",
+         "ok": true
+        }
+       ]
+      },
+      "phone": {
+       "rows": 5,
+       "links": 5,
+       "aimed": 5,
+       "faced": 4,
+       "framesSettle": 0,
+       "framesAfter": 0,
+       "canvasAfter": 0,
+       "framesAtTop": 0,
+       "canvasAtTop": 0,
+       "stops": [
+        {
+         "role": "audit",
+         "hash": "#audit",
+         "landed": true,
+         "railShown": 0,
+         "named": [],
+         "namedText": [],
+         "facing": null,
+         "want": "Flagged in Hindsight",
+         "top": 0,
+         "head": 94,
+         "roleName": "Audit",
+         "ok": true
+        },
+        {
+         "role": "tax",
+         "hash": "#fpa",
+         "landed": false,
+         "railShown": 0,
+         "named": [],
+         "namedText": [],
+         "facing": null,
+         "want": "Would you sign?",
+         "top": -1912,
+         "head": -1818,
+         "roleName": "Tax",
+         "ok": false
+        },
+        {
+         "role": "fpa",
+         "hash": "#fpa",
+         "landed": true,
+         "railShown": 0,
+         "named": [],
+         "namedText": [],
+         "facing": null,
+         "want": "The Dollarama desk",
+         "top": 0,
+         "head": 94,
+         "roleName": "FP&A",
+         "ok": true
+        },
+        {
+         "role": "data",
+         "hash": "#data",
+         "landed": true,
+         "railShown": 0,
+         "named": [],
+         "namedText": [],
+         "facing": null,
+         "want": "The disappearing exception",
+         "top": 0,
+         "head": 94,
+         "roleName": "Data",
+         "ok": true
+        },
+        {
+         "role": "consulting",
+         "hash": "#consulting",
+         "landed": true,
+         "railShown": 0,
+         "named": [],
+         "namedText": [],
+         "facing": null,
+         "want": "Crucible Cockpit",
+         "top": 0,
+         "head": 120,
+         "roleName": "Consulting",
+         "ok": true
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "key": "descent",
+    "page": "index.html",
+    "what": "the side locator carries the FP&A mark on its Tax entry, so it names the wrong role",
+    "rec": {
+     "descent": {
+      "wide": {
+       "rows": 5,
+       "links": 5,
+       "aimed": 5,
+       "faced": 3,
+       "framesSettle": 0,
+       "framesAfter": 0,
+       "canvasAfter": 0,
+       "framesAtTop": 0,
+       "canvasAtTop": 0,
+       "stops": [
+        {
+         "role": "audit",
+         "hash": "#audit",
+         "landed": true,
+         "railShown": 5,
+         "named": [
+          "audit"
+         ],
+         "namedText": [
+          "Audit"
+         ],
+         "facing": "Flagged in Hindsight",
+         "want": "Flagged in Hindsight",
+         "top": 0,
+         "head": 112,
+         "roleName": "Audit",
+         "ok": true
+        },
+        {
+         "role": "tax",
+         "hash": "#tax",
+         "landed": true,
+         "railShown": 5,
+         "named": [],
+         "namedText": [],
+         "facing": "Would you sign?",
+         "want": "Would you sign?",
+         "top": 0,
+         "head": 140,
+         "roleName": "Tax",
+         "ok": false
+        },
+        {
+         "role": "fpa",
+         "hash": "#fpa",
+         "landed": true,
+         "railShown": 5,
+         "named": [
+          "fpa",
+          "fpa"
+         ],
+         "namedText": [
+          "Tax",
+          "FP&A"
+         ],
+         "facing": "The Dollarama desk",
+         "want": "The Dollarama desk",
+         "top": 0,
+         "head": 141,
+         "roleName": "FP&A",
+         "ok": false
+        },
+        {
+         "role": "data",
+         "hash": "#data",
+         "landed": true,
+         "railShown": 5,
+         "named": [
+          "data"
+         ],
+         "namedText": [
+          "Data"
+         ],
+         "facing": "The disappearing exception",
+         "want": "The disappearing exception",
+         "top": 0,
+         "head": 141,
+         "roleName": "Data",
+         "ok": true
+        },
+        {
+         "role": "consulting",
+         "hash": "#consulting",
+         "landed": true,
+         "railShown": 5,
+         "named": [
+          "consulting"
+         ],
+         "namedText": [
+          "Consulting"
+         ],
+         "facing": "Crucible Cockpit",
+         "want": "Crucible Cockpit",
+         "top": 0,
+         "head": 198,
+         "roleName": "Consulting",
+         "ok": true
+        }
+       ]
+      },
+      "phone": {
+       "rows": 5,
+       "links": 5,
+       "aimed": 5,
+       "faced": 5,
+       "framesSettle": 0,
+       "framesAfter": 0,
+       "canvasAfter": 0,
+       "framesAtTop": 0,
+       "canvasAtTop": 0,
+       "stops": [
+        {
+         "role": "audit",
+         "hash": "#audit",
+         "landed": true,
+         "railShown": 0,
+         "named": [],
+         "namedText": [],
+         "facing": null,
+         "want": "Flagged in Hindsight",
+         "top": 0,
+         "head": 94,
+         "roleName": "Audit",
+         "ok": true
+        },
+        {
+         "role": "tax",
+         "hash": "#tax",
+         "landed": true,
+         "railShown": 0,
+         "named": [],
+         "namedText": [],
+         "facing": null,
+         "want": "Would you sign?",
+         "top": 0,
+         "head": 94,
+         "roleName": "Tax",
+         "ok": true
+        },
+        {
+         "role": "fpa",
+         "hash": "#fpa",
+         "landed": true,
+         "railShown": 0,
+         "named": [],
+         "namedText": [],
+         "facing": null,
+         "want": "The Dollarama desk",
+         "top": 0,
+         "head": 94,
+         "roleName": "FP&A",
+         "ok": true
+        },
+        {
+         "role": "data",
+         "hash": "#data",
+         "landed": true,
+         "railShown": 0,
+         "named": [],
+         "namedText": [],
+         "facing": null,
+         "want": "The disappearing exception",
+         "top": 0,
+         "head": 94,
+         "roleName": "Data",
+         "ok": true
+        },
+        {
+         "role": "consulting",
+         "hash": "#consulting",
+         "landed": true,
+         "railShown": 0,
+         "named": [],
+         "namedText": [],
+         "facing": null,
+         "want": "Crucible Cockpit",
+         "top": 0,
+         "head": 120,
+         "roleName": "Consulting",
+         "ok": true
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "key": "errors",
+    "page": "index.html",
+    "what": "a script error in the forest code, the fault of 21 December",
+    "rec": {
+     "errors": 2
+    }
+   },
+   {
+    "key": "scenes",
+    "page": "index.html",
+    "what": "a script error in the forest code leaves the sky drawn and no tree",
+    "rec": {
+     "scenes": {
+      "wide.dark": {
+       "theme": "dark",
+       "globe": {
+        "present": true,
+        "w": 603,
+        "h": 675,
+        "edges": 0.1412
+       },
+       "forest": {
+        "present": true,
+        "w": 1440,
+        "h": 900,
+        "edges": 0,
+        "trees": 0,
+        "marked": 4,
+        "treeDetail": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       "zero": {
+        "present": true,
+        "w": 399,
+        "h": 475,
+        "edges": 0.3699
+       },
+       "map": {
+        "present": true,
+        "w": 552,
+        "h": 464,
+        "edges": 0.3105
+       },
+       "strokes": {
+        "present": true,
+        "w": 967,
+        "h": 369,
+        "edges": 0.0261
+       }
+      },
+      "wide.light": {
+       "theme": "light",
+       "globe": {
+        "present": true,
+        "w": 200,
+        "h": 200,
+        "edges": 0.353
+       },
+       "forest": {
+        "present": true,
+        "w": 1440,
+        "h": 900,
+        "edges": 0,
+        "trees": 0,
+        "marked": 4,
+        "treeDetail": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       "zero": {
+        "present": true,
+        "w": 399,
+        "h": 475,
+        "edges": 0.3698
+       },
+       "map": {
+        "present": true,
+        "w": 552,
+        "h": 464,
+        "edges": 0.3105
+       },
+       "strokes": {
+        "present": true,
+        "w": 967,
+        "h": 369,
+        "edges": 0.0261
+       }
+      },
+      "phone.light": {
+       "theme": "light",
+       "globe": {
+        "present": true,
+        "w": 350,
+        "h": 350,
+        "edges": 0.3055
+       },
+       "forest": {
+        "present": true,
+        "w": 390,
+        "h": 844,
+        "edges": 0,
+        "trees": 0,
+        "marked": 4,
+        "treeDetail": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       "zero": {
+        "present": true,
+        "w": 350,
+        "h": 416,
+        "edges": 0.3691
+       },
+       "map": {
+        "present": true,
+        "w": 350,
+        "h": 304,
+        "edges": 0.4792
+       },
+       "strokes": {
+        "present": true,
+        "w": 350,
+        "h": 449,
+        "edges": 0.0566
+       }
+      },
+      "phone.dark": {
+       "theme": "dark",
+       "globe": {
+        "present": true,
+        "w": 350,
+        "h": 350,
+        "edges": 0.3033
+       },
+       "forest": {
+        "present": true,
+        "w": 390,
+        "h": 844,
+        "edges": 0,
+        "trees": 0,
+        "marked": 4,
+        "treeDetail": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       "zero": {
+        "present": true,
+        "w": 350,
+        "h": 416,
+        "edges": 0.3691
+       },
+       "map": {
+        "present": true,
+        "w": 350,
+        "h": 304,
+        "edges": 0.4789
+       },
+       "strokes": {
+        "present": true,
+        "w": 350,
+        "h": 449,
+        "edges": 0.0566
+       }
+      }
+     }
+    }
+   },
+   {
+    "key": "scenes",
+    "page": "index.html",
+    "what": "the forest returns before drawing anything, with no error anywhere",
+    "rec": {
+     "scenes": {
+      "wide.dark": {
+       "theme": "dark",
+       "globe": {
+        "present": true,
+        "w": 603,
+        "h": 675,
+        "edges": 0.1404
+       },
+       "forest": {
+        "present": true,
+        "w": 1440,
+        "h": 900,
+        "edges": 0,
+        "trees": 0,
+        "marked": 4,
+        "treeDetail": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       "zero": {
+        "present": true,
+        "w": 399,
+        "h": 475,
+        "edges": 0.3698
+       },
+       "map": {
+        "present": true,
+        "w": 552,
+        "h": 464,
+        "edges": 0.3105
+       },
+       "strokes": {
+        "present": true,
+        "w": 967,
+        "h": 369,
+        "edges": 0.0261
+       }
+      },
+      "wide.light": {
+       "theme": "light",
+       "globe": {
+        "present": true,
+        "w": 200,
+        "h": 200,
+        "edges": 0.3531
+       },
+       "forest": {
+        "present": true,
+        "w": 1440,
+        "h": 900,
+        "edges": 0,
+        "trees": 0,
+        "marked": 4,
+        "treeDetail": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       "zero": {
+        "present": true,
+        "w": 399,
+        "h": 475,
+        "edges": 0.3698
+       },
+       "map": {
+        "present": true,
+        "w": 552,
+        "h": 464,
+        "edges": 0.3105
+       },
+       "strokes": {
+        "present": true,
+        "w": 967,
+        "h": 369,
+        "edges": 0.0261
+       }
+      },
+      "phone.light": {
+       "theme": "light",
+       "globe": {
+        "present": true,
+        "w": 350,
+        "h": 350,
+        "edges": 0.3055
+       },
+       "forest": {
+        "present": true,
+        "w": 390,
+        "h": 844,
+        "edges": 0,
+        "trees": 0,
+        "marked": 4,
+        "treeDetail": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       "zero": {
+        "present": true,
+        "w": 350,
+        "h": 416,
+        "edges": 0.3691
+       },
+       "map": {
+        "present": true,
+        "w": 350,
+        "h": 304,
+        "edges": 0.4792
+       },
+       "strokes": {
+        "present": true,
+        "w": 350,
+        "h": 449,
+        "edges": 0.0566
+       }
+      },
+      "phone.dark": {
+       "theme": "dark",
+       "globe": {
+        "present": true,
+        "w": 350,
+        "h": 350,
+        "edges": 0.3033
+       },
+       "forest": {
+        "present": true,
+        "w": 390,
+        "h": 844,
+        "edges": 0,
+        "trees": 0,
+        "marked": 4,
+        "treeDetail": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       "zero": {
+        "present": true,
+        "w": 350,
+        "h": 416,
+        "edges": 0.3691
+       },
+       "map": {
+        "present": true,
+        "w": 350,
+        "h": 304,
+        "edges": 0.4789
+       },
+       "strokes": {
+        "present": true,
+        "w": 350,
+        "h": 449,
+        "edges": 0.0566
+       }
+      }
+     }
+    }
+   },
+   {
+    "key": "scenes",
+    "page": "index.html",
+    "what": "the tax zero's strokes are lost from the page, with no error anywhere",
+    "rec": {
+     "scenes": {
+      "wide.dark": {
+       "theme": "dark",
+       "globe": {
+        "present": true,
+        "w": 603,
+        "h": 675,
+        "edges": 0.1412
+       },
+       "forest": {
+        "present": true,
+        "w": 1440,
+        "h": 900,
+        "edges": 0.0341,
+        "trees": 4,
+        "marked": 4,
+        "treeDetail": [
+         0.466,
+         0.455,
+         0.5243,
+         0.4373
+        ]
+       },
+       "zero": {
+        "present": true,
+        "w": 399,
+        "h": 475,
+        "edges": 0
+       },
+       "map": {
+        "present": true,
+        "w": 552,
+        "h": 464,
+        "edges": 0.3105
+       },
+       "strokes": {
+        "present": true,
+        "w": 967,
+        "h": 369,
+        "edges": 0.0261
+       }
+      },
+      "wide.light": {
+       "theme": "light",
+       "globe": {
+        "present": true,
+        "w": 200,
+        "h": 200,
+        "edges": 0.353
+       },
+       "forest": {
+        "present": true,
+        "w": 1440,
+        "h": 900,
+        "edges": 0.012,
+        "trees": 4,
+        "marked": 4,
+        "treeDetail": [
+         0.4034,
+         0.2435,
+         0.2015,
+         0.2358
+        ]
+       },
+       "zero": {
+        "present": true,
+        "w": 399,
+        "h": 475,
+        "edges": 0
+       },
+       "map": {
+        "present": true,
+        "w": 552,
+        "h": 464,
+        "edges": 0.3105
+       },
+       "strokes": {
+        "present": true,
+        "w": 967,
+        "h": 369,
+        "edges": 0.0261
+       }
+      },
+      "phone.light": {
+       "theme": "light",
+       "globe": {
+        "present": true,
+        "w": 350,
+        "h": 350,
+        "edges": 0.3055
+       },
+       "forest": {
+        "present": true,
+        "w": 390,
+        "h": 844,
+        "edges": 0.0181,
+        "trees": 4,
+        "marked": 4,
+        "treeDetail": [
+         0.3928,
+         0.152,
+         0.1647,
+         0.1451
+        ]
+       },
+       "zero": {
+        "present": true,
+        "w": 350,
+        "h": 416,
+        "edges": 0
+       },
+       "map": {
+        "present": true,
+        "w": 350,
+        "h": 304,
+        "edges": 0.4792
+       },
+       "strokes": {
+        "present": true,
+        "w": 350,
+        "h": 449,
+        "edges": 0.0566
+       }
+      },
+      "phone.dark": {
+       "theme": "dark",
+       "globe": {
+        "present": true,
+        "w": 350,
+        "h": 350,
+        "edges": 0.3033
+       },
+       "forest": {
+        "present": true,
+        "w": 390,
+        "h": 844,
+        "edges": 0.0488,
+        "trees": 4,
+        "marked": 4,
+        "treeDetail": [
+         0.4747,
+         0.4487,
+         0.4251,
+         0.4174
+        ]
+       },
+       "zero": {
+        "present": true,
+        "w": 350,
+        "h": 416,
+        "edges": 0
+       },
+       "map": {
+        "present": true,
+        "w": 350,
+        "h": 304,
+        "edges": 0.4789
+       },
+       "strokes": {
+        "present": true,
+        "w": 350,
+        "h": 449,
+        "edges": 0.0566
+       }
+      }
+     }
+    }
+   },
+   {
+    "key": "scenes",
+    "page": "index.html",
+    "what": "a stylesheet hides the globe",
+    "rec": {
+     "scenes": {
+      "wide.dark": {
+       "theme": "dark",
+       "globe": {
+        "present": true,
+        "w": 603,
+        "h": 675,
+        "edges": 0
+       },
+       "forest": {
+        "present": true,
+        "w": 1440,
+        "h": 900,
+        "edges": 0.0341,
+        "trees": 4,
+        "marked": 4,
+        "treeDetail": [
+         0.466,
+         0.455,
+         0.5243,
+         0.4373
+        ]
+       },
+       "zero": {
+        "present": true,
+        "w": 399,
+        "h": 475,
+        "edges": 0.3698
+       },
+       "map": {
+        "present": true,
+        "w": 552,
+        "h": 464,
+        "edges": 0.3105
+       },
+       "strokes": {
+        "present": true,
+        "w": 967,
+        "h": 369,
+        "edges": 0.0261
+       }
+      },
+      "wide.light": {
+       "theme": "light",
+       "globe": {
+        "present": true,
+        "w": 200,
+        "h": 200,
+        "edges": 0
+       },
+       "forest": {
+        "present": true,
+        "w": 1440,
+        "h": 900,
+        "edges": 0.012,
+        "trees": 4,
+        "marked": 4,
+        "treeDetail": [
+         0.4034,
+         0.2435,
+         0.2015,
+         0.2358
+        ]
+       },
+       "zero": {
+        "present": true,
+        "w": 399,
+        "h": 475,
+        "edges": 0.3698
+       },
+       "map": {
+        "present": true,
+        "w": 552,
+        "h": 464,
+        "edges": 0.3105
+       },
+       "strokes": {
+        "present": true,
+        "w": 967,
+        "h": 369,
+        "edges": 0.0261
+       }
+      },
+      "phone.light": {
+       "theme": "light",
+       "globe": {
+        "present": true,
+        "w": 350,
+        "h": 350,
+        "edges": 0
+       },
+       "forest": {
+        "present": true,
+        "w": 390,
+        "h": 844,
+        "edges": 0.0181,
+        "trees": 4,
+        "marked": 4,
+        "treeDetail": [
+         0.3928,
+         0.152,
+         0.1647,
+         0.1451
+        ]
+       },
+       "zero": {
+        "present": true,
+        "w": 350,
+        "h": 416,
+        "edges": 0.3691
+       },
+       "map": {
+        "present": true,
+        "w": 350,
+        "h": 304,
+        "edges": 0.4792
+       },
+       "strokes": {
+        "present": true,
+        "w": 350,
+        "h": 449,
+        "edges": 0.0566
+       }
+      },
+      "phone.dark": {
+       "theme": "dark",
+       "globe": {
+        "present": true,
+        "w": 350,
+        "h": 350,
+        "edges": 0
+       },
+       "forest": {
+        "present": true,
+        "w": 390,
+        "h": 844,
+        "edges": 0.0488,
+        "trees": 4,
+        "marked": 4,
+        "treeDetail": [
+         0.4747,
+         0.4487,
+         0.4251,
+         0.4174
+        ]
+       },
+       "zero": {
+        "present": true,
+        "w": 350,
+        "h": 416,
+        "edges": 0.3691
+       },
+       "map": {
+        "present": true,
+        "w": 350,
+        "h": 304,
+        "edges": 0.4789
+       },
+       "strokes": {
+        "present": true,
+        "w": 350,
+        "h": 449,
+        "edges": 0.0566
+       }
+      }
+     }
+    }
+   },
+   {
+    "key": "contrast",
+    "page": "index.html",
+    "what": "the reading labels over the forest are faded to 35% opacity",
+    "rec": {
+     "contrast": {
+      "min": 4.5,
+      "wide.dark": {
+       "lines": 52,
+       "below": 8,
+       "worst": 2.95,
+       "worstText": "Cash-flow accruals",
+       "worstPixel": 2.89,
+       "worstPixelText": "Working-capital accruals",
+       "windows": 2,
+       "failing": [
+        {
+         "text": "Cash-flow accruals",
+         "glyphs": 780,
+         "ratio": 2.95,
+         "worstPixel": 2.95,
+         "median": 2.97
+        },
+        {
+         "text": "the form used on this page",
+         "glyphs": 857,
+         "ratio": 2.98,
+         "worstPixel": 2.98,
+         "median": 2.98
+        },
+        {
+         "text": "Working-capital accruals",
+         "glyphs": 1082,
+         "ratio": 2.95,
+         "worstPixel": 2.95,
+         "median": 2.97
+        },
+        {
+         "text": "timber depletion left out",
+         "glyphs": 821,
+         "ratio": 2.98,
+         "worstPixel": 2.98,
+         "median": 2.98
+        }
+       ]
+      },
+      "wide.light": {
+       "lines": 52,
+       "below": 8,
+       "worst": 2.15,
+       "worstText": "Cash-flow accruals",
+       "worstPixel": 2.14,
+       "worstPixelText": "Cash-flow accruals",
+       "windows": 2,
+       "failing": [
+        {
+         "text": "Cash-flow accruals",
+         "glyphs": 776,
+         "ratio": 2.15,
+         "worstPixel": 2.14,
+         "median": 2.19
+        },
+        {
+         "text": "the form used on this page",
+         "glyphs": 859,
+         "ratio": 2.23,
+         "worstPixel": 2.23,
+         "median": 2.23
+        },
+        {
+         "text": "Working-capital accruals",
+         "glyphs": 1078,
+         "ratio": 2.18,
+         "worstPixel": 2.17,
+         "median": 2.21
+        },
+        {
+         "text": "timber depletion left out",
+         "glyphs": 825,
+         "ratio": 2.23,
+         "worstPixel": 2.23,
+         "median": 2.23
+        }
+       ]
+      },
+      "phone.light": {
+       "lines": 36,
+       "below": 8,
+       "worst": 2.15,
+       "worstText": "Cash-flow accruals",
+       "worstPixel": 2.14,
+       "worstPixelText": "Cash-flow accruals",
+       "windows": 3,
+       "failing": [
+        {
+         "text": "Cash-flow accruals",
+         "glyphs": 642,
+         "ratio": 2.15,
+         "worstPixel": 2.14,
+         "median": 2.19
+        },
+        {
+         "text": "the form used on this page",
+         "glyphs": 761,
+         "ratio": 2.23,
+         "worstPixel": 2.22,
+         "median": 2.23
+        },
+        {
+         "text": "Working-capital accruals",
+         "glyphs": 885,
+         "ratio": 2.17,
+         "worstPixel": 2.17,
+         "median": 2.21
+        },
+        {
+         "text": "timber depletion left out",
+         "glyphs": 726,
+         "ratio": 2.23,
+         "worstPixel": 2.23,
+         "median": 2.23
+        }
+       ]
+      },
+      "phone.dark": {
+       "lines": 36,
+       "below": 8,
+       "worst": 2.95,
+       "worstText": "Cash-flow accruals",
+       "worstPixel": 2.81,
+       "worstPixelText": "standard cut-off",
+       "windows": 3,
+       "failing": [
+        {
+         "text": "Cash-flow accruals",
+         "glyphs": 646,
+         "ratio": 2.95,
+         "worstPixel": 2.94,
+         "median": 2.98
+        },
+        {
+         "text": "the form used on this page",
+         "glyphs": 755,
+         "ratio": 2.98,
+         "worstPixel": 2.97,
+         "median": 2.98
+        },
+        {
+         "text": "Working-capital accruals",
+         "glyphs": 886,
+         "ratio": 2.95,
+         "worstPixel": 2.95,
+         "median": 2.98
+        },
+        {
+         "text": "timber depletion left out",
+         "glyphs": 724,
+         "ratio": 2.98,
+         "worstPixel": 2.98,
+         "median": 2.98
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "key": "jump",
+    "page": "index.html",
+    "what": "the page scrolls smoothly to a role for a reader who asked for no motion",
+    "rec": {
+     "jump": {
+      "wide": {
+       "stops": 5,
+       "jumped": 0,
+       "landed": 4,
+       "between": 179,
+       "animations": 0,
+       "framesAfter": 464,
+       "canvasAfter": 403398
+      },
+      "phone": {
+       "stops": 5,
+       "jumped": 0,
+       "landed": 3,
+       "between": 188,
+       "animations": 0,
+       "framesAfter": 518,
+       "canvasAfter": 0
+      }
+     }
+    }
+   },
+   {
+    "key": "idle",
+    "page": "index.html",
+    "what": "a timer redraws a corner of the globe's canvas every tenth of a second without asking for a frame",
+    "rec": {
+     "idle": {
+      "frames": 0,
+      "canvas": 10,
+      "lenses": {
+       "audit": 0,
+       "tax": 0,
+       "fpa": 0,
+       "data": 0,
+       "consulting": 0
+      },
+      "lensesCanvas": {
+       "audit": 10,
+       "tax": 10,
+       "fpa": 10,
+       "data": 10,
+       "consulting": 10
+      }
+     }
+    }
+   },
+   {
+    "key": "fit",
+    "page": "index.html",
+    "what": "a 400px wide element in the audit scene, which the page clips rather than scrolls",
+    "rec": {
+     "fit": {
+      "scrollWidth": 320,
+      "cut": 1,
+      "overflow": true,
+      "cutWhat": [
+       "div 20 to 420px"
+      ]
+     }
+    }
+   },
+   {
     "key": "admin",
     "page": "admin.html",
     "what": "a syntax error in the editor's script",
@@ -3060,7 +4714,7 @@
       "forgotten": true,
       "guardHeld": false,
       "files": 0,
-      "filesExpected": 154,
+      "filesExpected": 152,
       "siteFields": 0,
       "scrollWidth": 320,
       "overflow": false
@@ -3097,8 +4751,8 @@
       "promptShown": true,
       "forgotten": true,
       "guardHeld": true,
-      "files": 154,
-      "filesExpected": 154,
+      "files": 152,
+      "filesExpected": 152,
       "siteFields": 13,
       "scrollWidth": 320,
       "overflow": false
@@ -3135,8 +4789,8 @@
       "promptShown": true,
       "forgotten": true,
       "guardHeld": true,
-      "files": 154,
-      "filesExpected": 154,
+      "files": 152,
+      "filesExpected": 152,
       "siteFields": 13,
       "scrollWidth": 320,
       "overflow": false
