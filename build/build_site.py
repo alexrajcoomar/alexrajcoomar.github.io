@@ -316,7 +316,7 @@ def _digest(text):
 def stamp_assets(generated):
     """generated: name -> the text this build is about to write. Anything not
     generated is read from disk, because it is hand-written and already there."""
-    for name in ("site.css", "figures.css", "site.js", "atlas.js", "atlas-sample.js", "long.css", "long.js", "pieces.css"):
+    for name in ("site.css", "figures.css", "site.js", "atlas.js", "atlas-sample.js", "long.css", "long.js", "pieces.css", "voice.css"):
         if name in generated:
             ASSET_V[name] = _digest(generated[name])
             continue
@@ -6317,15 +6317,32 @@ TITLE_AT = {
     "daily-learning-cockpit.html": "header .brand",
 }
 
+# The pieces drawn before the site had one voice: a system sans or a book serif,
+# bold titles, tinted cards, an accent of their own. voice.css gives them the
+# site's. Left out on purpose: the pieces made in the shared frame, the notes
+# that site.css already dresses, and the sheets laid out for letter paper
+# (a wider face there would push a line onto the next page).
+OLD_VOICE = {u + ".html" for u in """
+brittle-network price-of-divergence ifrs15-judgment-trainer ifrs15-verification-memo zakaria-putin-audited
+predictive-history predictive-history-archive the-trillion-dollar-vintage whose-losses-count not-significant
+global-spending-and-wealth heartbeat-budget exam-day-final-load daily-learning-cockpit afm321-baby-us-investing
+afm321-retirement-plan afm291-revenue-atlas business-law-primer law-arena skill-forge afm291-study-system
+practice-arena econ102-exam-trainer revenue-recognition afm291-inventory-gap-map econ102-visual-reference
+positive-vs-normative kennedy-dossier monroe-case-file transformers-study-guide spanish-a1-cafe""".split()}
+
+# a title set in the middle of its page stays there
+TITLE_CENTRED = {"kennedy-dossier.html", "monroe-case-file.html"}
+
 def title_at(url, text):
     if url in TITLE_AT:
         return TITLE_AT[url]
     return ".docmast-h1" if 'class="docmast-h1"' in text or '<header class="docmast">' in text else "h1"
 
-def title_style(sel):
+def title_style(sel, centred=False):
     """The title is named, so the browser can move the title that was pressed
     into it, and its box is its words, so the move keeps their proportions."""
-    return '<style id="__title">%s{view-transition-name:piece-title;width:fit-content}</style>' % sel
+    return ('<style id="__title">%s{view-transition-name:piece-title;width:fit-content%s}</style>'
+            % (sel, ";margin-inline:auto!important" if centred else ""))
 
 def head_block(p):
     url  = SITE_URL + "/" + p["url"]
@@ -6356,7 +6373,8 @@ def head_block(p):
 <meta name="twitter:image" content="{SITE_URL}/{_card_for(p)}">
 {THEME_JS}
 <link rel="stylesheet" href="{asset('pieces.css')}">
-{title_style(p.get('_title') or 'h1')}
+{'<link rel="stylesheet" href="' + asset('voice.css') + '">' if p['url'] in OLD_VOICE else ''}
+{title_style(p.get('_title') or 'h1', p['url'] in TITLE_CENTRED)}
 {_HEAD_END}"""
 
 # One tag, matched properly: [^>]* is wrong for any tag whose attribute value
@@ -8267,6 +8285,8 @@ def check_site():
     _have10 = {k: set((_man10.get("files") or {}).get("fonts/sourceserif4-chrome%s.woff2" % x, {}).get("codepoints") or [])
                for k, x in (("up", ""), ("it", "-italic"))}
     for _q10 in P:
+        if _q10["url"] not in files:
+            continue                      # check 9 has named it
         _t10 = open(os.path.join(OUT, _q10["url"]), encoding="utf-8", errors="ignore").read()
         if 'id="__rb-style"' not in _t10:
             continue
@@ -8950,9 +8970,16 @@ def check_site():
         script_hits = emdash.script_dashes(text)
         if script_hits:
             problems.append(_p("23", f"{f}: em dash in {len(script_hits)} script text segment(s)"))
+        css_hits = emdash.css_dashes("\n".join(re.findall(r"<style\b[^>]*>(.*?)</style>", text, re.S | re.I)))
+        if css_hits:
+            problems.append(_p("23", f"{f}: a style sheet prints an em dash in {len(css_hits)} string(s)"))
         if pr:
             td["prose"] += pr
             problems.append(_p("23", f"{f}: carries {pr} em dash(es) in its prose"))
+    for f in sorted(x for x in files if x.endswith(".css")):
+        css_hits = emdash.css_dashes(open(os.path.join(OUT, f), encoding="utf-8", errors="ignore").read())
+        if css_hits:
+            problems.append(_p("23", f"{f}: a style sheet prints an em dash in {len(css_hits)} string(s)"))
     for f in records:
         if f not in html_files:
             problems.append(_p("23", f"content/declared.json: {f} is declared a record but is not a page here"))
@@ -10830,9 +10857,11 @@ def check_site():
             # every numeral a reader sees is one a fresh render prints
             try:
                 fresh46 = nums46(desk_mod.render(want46))
-            except SystemExit as e46:
+            except (SystemExit, KeyError) as e46:
+                # a record that has lost a field is refused here, so that the
+                # checks after this one still run and name what was lost
                 fresh46 = None
-                fail46("a fresh render refuses: %s" % e46)
+                fail46("a fresh render refuses: %s%s" % ("no record of " if isinstance(e46, KeyError) else "", e46))
             if fresh46 is not None:
                 seen46 = nums46(text46)
                 t46["numerals"] = len(seen46)
