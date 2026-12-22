@@ -560,7 +560,7 @@ def build(ctx):
     t = T.get("fignames", {})
     checked("Every figure on the generated pages carries an accessible name.", ["21"], f"{t.get('figures', 0)} figures on {t.get('pages', 0)} pages, 0 unnamed", ["colophon.html"])
     t = T.get("emdash", {})
-    checked("Page prose contains no em dashes, including HTML entities and text written by inline scripts. The editor and the six declared records are excluded.", ["23"],
+    checked("Page prose contains no em dashes, including the words in a drawing, labels and tips, HTML entities and text written by inline scripts. The editor and the six declared records are excluded.", ["23"],
             f"{t.get('pages', 0)} pages, 0 in prose; {n(t.get('alone', 0))} standing alone as a cell or a chip and {n(t.get('code', 0))} inside code and data, counted and not held; "
             f"the {t.get('records', 0)} declared records carry {n(t.get('in_records', 0))}",
             ["colophon.html"])

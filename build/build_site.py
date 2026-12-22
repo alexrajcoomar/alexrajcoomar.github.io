@@ -4905,6 +4905,7 @@ def corpus_section():
   <div class="sechead"><h2 id="corpus-h">The whole file, drawn to scale</h2><span class="count">{TOTAL_WORDS:,} words</span></div>
   <div class="corpus">
     <a class="skip" href="#corpus-table">Skip the drawing to the table of its numbers</a>
+    <p class="plot-cue" aria-hidden="true">Scroll sideways {icon("go")}</p>
     <div class="plot">
       {figs.corpus_svg()}
     </div>
@@ -6506,6 +6507,9 @@ def demote_docmast_h1(path):
     except Exception:
         return False
     fixed = _DOCMAST_H1.sub(r'\1<p class="docmast-h1">\2</p>', text, count=1)
+    if not re.search(r"<h1\b", fixed):
+        # nothing else on the page is its title, so a screen reader has none
+        fixed = re.sub(r'<p class="docmast-h1">(.*?)</p>', r'<h1 class="docmast-h1">\1</h1>', fixed, count=1, flags=re.S)
     if fixed != text:
         os.chmod(path, 0o644)
         open(path, "w", encoding="utf-8").write(fixed)
@@ -8981,6 +8985,9 @@ def check_site():
         script_hits = emdash.script_dashes(text)
         if script_hits:
             problems.append(_p("23", f"{f}: em dash in {len(script_hits)} script text segment(s)"))
+        label_hits = emdash.label_dashes(text)
+        if label_hits:
+            problems.append(_p("23", f"{f}: em dash in {label_hits} label(s) or tip(s)"))
         css_hits = emdash.css_dashes("\n".join(re.findall(r"<style\b[^>]*>(.*?)</style>", text, re.S | re.I)))
         if css_hits:
             problems.append(_p("23", f"{f}: a style sheet prints an em dash in {len(css_hits)} string(s)"))

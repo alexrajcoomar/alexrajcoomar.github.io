@@ -7,7 +7,7 @@ converted then; this converts the rest the same way, and prints what it
 did per file so the ledger can carry it.
 
 The rules, applied to each text node of the document in turn, never inside
-script, style, pre, code, svg or textarea, never inside a tag, and never to
+script, style, pre, code or textarea, never inside a tag, and never to
 a dash that stands alone as a cell or a chip (a dash inside quotation marks
 is converted like any other: the quoted words do not move):
 
@@ -48,7 +48,7 @@ from remember import remember
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DASH = "—"
 EN = "–"
-SKIP = {"script", "style", "pre", "code", "svg", "textarea", "noscript"}
+SKIP = {"script", "style", "pre", "code", "textarea", "noscript"}
 COLON_CTX = {"h1", "h2", "h3", "h4", "h5", "h6", "th", "caption", "summary", "figcaption", "dt"}
 TOKEN = re.compile(r"(<script\b.*?</script\s*>|<style\b.*?</style\s*>|<textarea\b.*?</textarea\s*>|<!--.*?-->|<[^>]+>)", re.S | re.I)
 OPAQUE = re.compile(r"<(script|style|textarea)\b", re.I)
@@ -168,7 +168,7 @@ def convert_html(raw):
 @remember
 def prose_dashes(raw):
     """How many em dashes stand in a page's prose: in text nodes outside
-    script, style, textarea, pre, code, svg and the head, not counting a dash
+    script, style, textarea, pre, code and the head, not counting a dash
     that stands alone as a cell or a chip. Returns (prose, alone, code)."""
     parts = TOKEN.split(raw)
     stack, in_head = [], False
@@ -292,6 +292,38 @@ def script_dashes(raw):
             if SCRIPT_DASH.search(lit):
                 hits.extend(_lit_prose(lit))
     return hits
+
+
+# words a tag carries: a label a screen reader speaks, a tip a pointer opens
+LABEL = re.compile(r"""\b((?:aria-[a-z]+|alt|title|placeholder|data-[\w-]+)\s*=\s*)("[^"]*"|'[^']*')""", re.I)
+
+
+def _label_dash(value):
+    norm = ENTITY.sub(DASH, value[1:-1])
+    return norm if DASH in norm and norm.strip() != DASH else None
+
+
+@remember
+def label_dashes(raw):
+    """How many labels and tips carry an em dash, a dash standing alone aside."""
+    n = 0
+    for tag in TOKEN.findall(raw):
+        if DASH in tag or ENTITY.search(tag):
+            if not tag.startswith("<!--") and not OPAQUE.match(tag):
+                n += sum(1 for m in LABEL.finditer(tag) if _label_dash(m.group(2)))
+    return n
+
+
+def convert_labels(raw, stats):
+    """The labels and tips by the rule for prose."""
+    def one(m):
+        norm = _label_dash(m.group(2))
+        return m.group(0) if norm is None else m.group(1) + m.group(2)[0] + convert_text(norm, set(), stats) + m.group(2)[0]
+    parts = TOKEN.split(raw)
+    for i in range(1, len(parts), 2):
+        if not parts[i].startswith("<!--") and not OPAQUE.match(parts[i]):
+            parts[i] = LABEL.sub(one, parts[i])
+    return "".join(parts)
 
 
 # what a style sheet prints: the strings of a content declaration and of a
