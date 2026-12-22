@@ -1277,6 +1277,8 @@
     addEventListener("pageshow", function (e) { if (e.persisted) show(current()); });
   })();
 
+  /* globe: drawn from here. build/cards.js takes this globe for the link
+     preview, and a change between the two marks redraws that picture. */
   (function () {
     var host = document.getElementById("atlasmini");
     if (!host || !host.getAttribute("data-pts")) return;
@@ -3171,6 +3173,7 @@
       window.location.href = (hd >= 0 && docs[hd] && docs[hd].u) ? docs[hd].u : "atlas.html";
     });
   })();
+  /* globe: to here */
 
 /* ------------------------------------------------------------ trail ----
    Which passages this browser has opened. The atlas reads it and rings
