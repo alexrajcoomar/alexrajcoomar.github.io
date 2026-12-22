@@ -6038,6 +6038,9 @@ html.selected-review .cmeasure{padding-inline:0;border-color:var(--rule);backgro
   .rp{display:none}
 }
 
+/* One accent: the Tool mark is told by its round shape, as on the quieter pages */
+html:is(.shelf-page,.selected-review) .stmt-list .kind-tool{color:var(--ink-2)}
+
 /* lane D: quieter pages */
 /* Resume, Research, Coursework, Tools, Controls and 404 in the voice of the
    rest of the site: a serif headline, plain words, and lines and space in
