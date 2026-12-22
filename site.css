@@ -6405,7 +6405,8 @@ html.shelf-page .denom-l > div{flex-direction:row-reverse}
   .amob-ochip,.amob-go,.amob-sec{font-family:"InterVar","InterFallback",system-ui,sans-serif;font-size:.86rem}
 }
 @media (max-width:47.49rem){
-  .wd-co{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  /* the drawing's own label says cut-off, so nobody loses the word */
+  .wd-co{display:none}
   .fig-wood figcaption{margin-top:9.6rem}
   .ps-s .ps-h{align-items:flex-end}
   .ps-h .sw{white-space:nowrap}
