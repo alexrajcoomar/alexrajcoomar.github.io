@@ -6336,23 +6336,19 @@ afm321-retirement-plan afm291-revenue-atlas business-law-primer law-arena skill-
 practice-arena econ102-exam-trainer revenue-recognition afm291-inventory-gap-map econ102-visual-reference
 positive-vs-normative kennedy-dossier monroe-case-file transformers-study-guide spanish-a1-cafe""".split()}
 
-# a title set in the middle of its page stays there
-TITLE_CENTRED = {"kennedy-dossier.html", "monroe-case-file.html"}
-
 def title_at(url, text):
     if url in TITLE_AT:
         return TITLE_AT[url]
     return ".docmast-h1" if 'class="docmast-h1"' in text or '<header class="docmast">' in text else "h1"
 
-def title_style(sel, centred=False):
+def title_style(sel):
     """The title is named, so the browser can move the title that was pressed
     into it, and its box is its words, so the move keeps their proportions. The
     page opts in here and not in a linked sheet: a sheet that arrives after the
     first frame is too late, and the browser then drops the move with an error."""
     return ('<style id="__title">@view-transition{navigation:auto}'
             '@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}'
-            '%s{view-transition-name:piece-title;width:fit-content%s}</style>'
-            % (sel, ";margin-inline:auto!important" if centred else ""))
+            '%s{view-transition-name:piece-title;width:fit-content}</style>' % sel)
 
 def head_block(p):
     url  = SITE_URL + "/" + p["url"]
@@ -6384,7 +6380,7 @@ def head_block(p):
 {THEME_JS}
 <link rel="stylesheet" href="{asset('pieces.css')}">
 {'<link rel="stylesheet" href="' + asset('voice.css') + '">' if p['url'] in OLD_VOICE else ''}
-{title_style(p.get('_title') or 'h1', p['url'] in TITLE_CENTRED)}
+{title_style(p.get('_title') or 'h1')}
 {_HEAD_END}"""
 
 # One tag, matched properly: [^>]* is wrong for any tag whose attribute value

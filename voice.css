@@ -60,7 +60,7 @@
 
   /* one edge: the page starts where its bar starts, on every screen */
   body:has(>#__rb){padding-inline:0 !important;padding-top:0 !important;--pc-edge:calc(max(0px,(100% - 82rem)/2) + clamp(1.25rem,4vw,3rem))}
-  body:has(>#__rb)>:is(.wrap,.shell,.layout,main):not(:has(>.masthead.reveal)){
+  body:has(>#__rb)>:is(.wrap,.shell,.layout,main){
     box-sizing:border-box;width:calc(100% - 2*var(--pc-edge));margin-inline:var(--pc-edge) auto !important;padding-inline:0 !important}
   body:has(>#__rb)>:is(.topbar,nav.rail){padding-inline:var(--pc-edge) !important}
   body:has(>#__rb)>:is(.topbar,nav.rail)>:is(.topbar-in,.rail-in){max-width:none;margin:0;padding-inline:0}
@@ -114,6 +114,45 @@
     @media (max-width:60rem){.sidebar .sb-link{padding-right:1.1rem}}
     p,li{font-size:1.0625rem}
   }
+
+  /* asides and cards on the study sheets. What each one is stands in its first
+     words, so a line above it is enough; a tint and a coloured bar said it twice. */
+  body:has(>#__rb) :is(.warn,.gold,.core,.thesis,.chain,.amb,.traps>li,.fbox,.test,.qbox,.eq,.fxbox,.corner,.split>.card,.arrow,.grid7>.card,.pcard,.dial):not(#__rb *){
+    background:none;border:0;border-top:1px solid var(--pc-rule-strong);border-radius:0;padding-inline:0;color:var(--pc-ink)}
+  body:has(>#__rb) :is(.traps>li,.dial){border-top-color:var(--pc-rule)}
+  body:has(>#__rb) :is(.qbox,.warn,.gold,.core,.eq){border-bottom:0}
+  body:has(>#__rb) :is(figure,.branch,.chip,.wrap>nav,.wrap pre,.ctl button,.rv,h2 .n,.corner .m,.drill,.struct,.figbox,.gapc,.mx,.tbl,.why,.case,.ca,.us,.dl,.dlbtn,.sp-go,.howto,.sm,.checkpoint,.info-box,.step-box,.w-card,.timeline):not(#__rb *){border-radius:0}
+  h2>.n:first-child{background:none !important;color:var(--pc-ink-3);padding:0;margin-right:.6rem;font:inherit}
+  .corner .m{background:none;padding:0}
+  .traps{display:block}
+
+  /* the two dossiers start at the left like every other piece */
+  .masthead.reveal{text-align:left;border-bottom:1px solid var(--pc-rule);padding-top:clamp(1.8rem,4vw,3.2rem);animation:none}
+  .masthead.reveal h1{font-size:clamp(2.6rem,5.8vw,4.9rem);line-height:1.02;margin-inline:0}
+  .masthead.reveal .kicker{color:var(--pc-ink-3)}
+  .masthead.reveal .dek{margin-inline:0;font:400 1.125rem/1.55 InterVar,system-ui,sans-serif;color:var(--pc-ink-2);max-width:42rem}
+  .stat-row{background:none !important;border:0 !important;gap:0 1.6rem;margin-inline:0 !important;max-width:none !important}
+  .stat-row>.stat{border:0;border-top:1px solid var(--pc-rule-strong);padding:.8rem 0 0;text-align:left}
+  .sec-head>.roman{border:0;width:auto;height:auto;font:400 1rem/1 SourceSerif4,Georgia,serif;color:var(--pc-ink-3)}
+  .sec-head .tag{color:var(--pc-ink-3)}
+  .wrap:has(>.masthead.reveal){max-width:62rem;padding-inline:0}
+  .wrap:has(>.masthead.reveal) :is(.founders,.nine,.today){column-gap:2rem}
+  .wrap:has(>.masthead.reveal) :is(.name,.claim){font:600 1rem/1.35 InterVar,system-ui,sans-serif}
+  .wrap>h2{color:var(--pc-ink)}
+  .wrap:has(>.masthead.reveal) :is(.card,.col,.rung-label,.rung-body,.camelot){background:none;border:0;padding-inline:0;color:var(--pc-ink)}
+  .wrap:has(>.masthead.reveal) :is(.card,.camelot){border-top:1px solid var(--pc-rule-strong)}
+  .wrap:has(>.masthead.reveal) :is(.card,.wire-item,.rung,.col) :is(p,.desc,.wire-body){font-size:.9375rem;line-height:1.55;color:var(--pc-ink-2)}
+  .wrap:has(>.masthead.reveal) :is(.dates,.time,.wire-tag,.now-flag,.sub){font-family:InterVar,system-ui,sans-serif;font-size:.8125rem;font-weight:500;color:var(--pc-ink-3)}
+  .wrap:has(>.masthead.reveal) :is(.wire-tag,.now-flag){background:none;border:0;padding:0}
+  .wrap:has(>.masthead.reveal) :is(.camelot p,.camelot .kicker,.lede){color:var(--pc-ink-2)}
+  .wrap:has(>.masthead.reveal) .camelot blockquote{color:var(--pc-ink)}
+  .wires{border-color:var(--pc-rule-strong)}
+  .timelines{border:0 !important;border-top:1px solid var(--pc-rule-strong) !important;column-gap:3rem !important}
+  .ladder{border:0 !important;border-top:1px solid var(--pc-rule-strong) !important}
+  .rung{border-bottom:1px solid var(--pc-rule) !important}
+  .rung-label{font-weight:600;align-items:flex-start !important}
+  .doc .col-head{color:var(--pc-ink-2)}
+  .wrap:has(>.masthead.reveal)>footer{text-align:left}
 
   /* the study tools: arenas, study system, cockpit and trainer. They stand
      without the bar, so they start on the column of the row above them. A mode
