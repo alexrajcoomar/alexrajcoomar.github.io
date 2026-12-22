@@ -55,7 +55,7 @@
   .hdr :is(.brand,.logo){font-family:SourceSerif4,"Source Serif 4",Georgia,serif;font-weight:400;letter-spacing:-.018em}
 
   /* a figure that is the finding is set in the serif, as on the home page */
-  :is(.tiles .big,.rec .big,.stat>b,.stat>.v,.stat>.n,.stat .g,.hero-num,.hero-unit,.tile .val,.display,.display-sm,.odo-fig,.key .kv,.rhoval,.ro b,.v-in,.vs-v,.tally .n,.verdict .n,.wire-year){
+  :is(.tiles .big,.rec .big,.stat>b,.stat>.v,.stat>.n,.stat .g,.hero-num,.hero-unit,.tile .val,.display,.display-sm,.odo-fig,.key .kv,.rhoval,.ro b,.v-in,.v-out,.vs-v,.tally .n,.verdict .n,.wire-year){
     font-family:SourceSerif4,"Source Serif 4",Georgia,serif !important;font-weight:400 !important;letter-spacing:-.022em !important;font-variant-numeric:lining-nums !important}
 
   /* one edge: the page starts where its bar starts, on every screen */

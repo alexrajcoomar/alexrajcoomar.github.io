@@ -52,6 +52,12 @@ main table, [role="main"] table { font-variant-numeric: tabular-nums; }
   color: var(--soft);
 }
 #__long-btn::after { content: "+"; font-size: 1rem; }
+/* beside the page and not on it: at 1440 the margin is seven rem, and the
+   button fits inside it */
+@media (min-width: 64.001rem) {
+  #__long-idx { right: 8px; }
+  #__long-btn { gap: .4rem; padding-inline: .6rem; font-size: .8125rem; }
+}
 #__long-btn[aria-expanded="true"]::after { content: "−"; }
 #__long-list {
   position: absolute; right: 0; bottom: calc(100% + 6px);
