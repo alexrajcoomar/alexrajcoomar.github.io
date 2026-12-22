@@ -35,8 +35,8 @@
                beacons placed, clear of each other, inside the sphere's box
      scenes    each drawing the page is made of, photographed alone in both
                themes at 1440 and at 390: the globe, the audit forest (and
-               each of its four marked trees), the tax zero, the FP&A map
-               and the data strokes. A drawing that is missing, hidden or
+               each of its four marked trees), the tax zero, the FP&A map,
+               the price steps and the claim lines. A drawing that is missing, hidden or
                blank (a canvas a script error left empty) has no detail
                and fails, whether or not anything reached the console
      contrast  every line of text over the audit forest, both themes, 1440
@@ -47,6 +47,11 @@
      jump      under prefers-reduced-motion each role link pressed at 1440
                and at 390: one jump to the scene, no position between, no
                animation running, and no frame or canvas call after it
+     hands     the four controls a reader works, a second reading of the
+               audit, the zero pulled apart, and each side of the price test
+               counted equally, at 1440 and at 390: each reaches its end
+               state and asks for no frame once it has; and at 1440 under
+               prefers-reduced-motion each arrives with no frame at all
    On the home page and the research page:
      figband   every figure whole, its frame not scrolling, at 1280, 1440
                and 1920 wide: on the home page the five scenes' figures, on
@@ -573,7 +578,8 @@ const DRAWINGS = [
   // the zero's strokes only: its axis line alone is a drawing of nothing
   { key: 'zero', box: '#tax .z-box svg', show: '#tax .z-box svg, #tax .z-box .z-over, #tax .z-box .z-over *, #tax .z-box .z-under, #tax .z-box .z-under *' },
   { key: 'map', box: '#fpa .vm-plot svg', show: '#fpa .vm-plot svg, #fpa .vm-plot svg *' },
-  { key: 'strokes', box: '#data .iv-grid', show: '#data .iv-grid svg, #data .iv-grid svg *' },
+  { key: 'strokes', box: '#data .ps', show: '#data .ps svg, #data .ps svg *' },
+  { key: 'claims', box: '#consulting .fig-cl ol', show: '#consulting .cl-d svg, #consulting .cl-d svg *' },
 ];
 // the least detail a drawing may show: the thinnest of them, the light
 // theme's data strokes, measures several times this
@@ -742,6 +748,54 @@ async function measureJump(browser, base, name, errs) {
   return out;
 }
 
+/* What a reader can work on the home page. Each control is pressed as a
+   reader would, its end state is read off the page, and the second after it
+   must ask for nothing. Under reduced motion the end state must be there at
+   once, with no frame asked for on the way. */
+const HANDS = [
+  { at: '#audit', press: '#audit .wd-t:nth-child(2) .wd-b',
+    done: () => { const t = document.querySelectorAll('#audit .wd-t'); return t[1].classList.contains('on') && !t[0].classList.contains('on')
+      && document.querySelector('#audit .ex-fig b').textContent === t[1].querySelector('b').textContent
+      && document.querySelector('#audit .ex-v').textContent === t[1].dataset.say; } },
+  { at: '#tax', press: '#tax .fig-zero svg', where: { x: 12, y: 40 },
+    done: () => { const z = document.querySelector('#tax .z-pull'); return +z.value === 100 && z.getAttribute('aria-valuetext') === z.dataset.open; } },
+  { at: '#data', press: '#data .ps-c .sw', done: () => window.__side('c') },
+  { at: '#data', press: '#data .ps-s .sw', done: () => window.__side('s') },
+];
+// a side counted equally: its average line stands at the plain average of its lines
+const SIDE_PROBE = () => {
+  window.__side = k => {
+    const d = JSON.parse(document.getElementById('iv-data').textContent), i = [...document.querySelectorAll('.iv-p')].findIndex(b => b.getAttribute('aria-pressed') === 'true');
+    const r = d.rows[i], l = r[k === 'c' ? 2 : 3], ps = r[2].concat(r[3]).map(x => x[1]), lo = Math.min(...ps), hi = Math.max(...ps);
+    const top = hi + 0.06 * (hi - lo), foot = lo - 0.36 * (hi - lo), av = l.reduce((a, x) => a + x[1], 0) / l.length;
+    return Math.abs(parseFloat(document.querySelector('.ps').style.getPropertyValue('--' + k)) - (top - av) / (top - foot)) < 1e-3;
+  };
+};
+async function measureHands(browser, base, name, errs) {
+  const out = {};
+  for (const shape of [...ROLE_SHAPES, { ...ROLE_SHAPES[0], key: 'reduced' }]) {
+    const red = shape.key === 'reduced';
+    const { ctx, page } = await newShape(browser, shape, errs, red ? { reducedMotion: 'reduce' } : {});
+    try { await page.goto(base + '/' + name, { waitUntil: 'networkidle', timeout: 60000 }); } catch (e) { /* measured anyway */ }
+    await page.waitForTimeout(600);
+    await page.evaluate(SIDE_PROBE).catch(() => {});
+    const sh = { controls: HANDS.length, done: 0, frames: 0, framesAfter: 0 };
+    for (const h of HANDS) {
+      await page.evaluate(q => document.querySelector(q).scrollIntoView({ behavior: 'instant', block: 'center' }), h.press).catch(() => {});
+      await page.waitForTimeout(450);
+      await page.evaluate(() => window.__rafReset()).catch(() => {});
+      await page.click(h.press, { timeout: 4000, position: h.where }).catch(() => {});
+      await page.waitForTimeout(red ? 60 : 800);
+      if (red) sh.frames += await page.evaluate(() => window.__pageRaf()).catch(() => 99);
+      if (await page.evaluate(h.done).catch(() => false)) sh.done++;
+      sh.framesAfter += (await quiet(page, 1000)).frames;
+    }
+    out[shape.key] = sh;
+    await ctx.close();
+  }
+  return out;
+}
+
 /* Elements a page cuts off at the window's sideways edge: partly in the
    window and partly past it, clipped there by an ancestor as wide as the
    window (the page's own overflow clip), not by a box the reader can
@@ -876,6 +930,7 @@ async function measurePage(browser, base, name, shell, want) {
     if (need('lens')) rec.lens = await measureLens(browser, base, name, errs);
     if (need('scenes') || need('contrast')) Object.assign(rec, await measureScenes(browser, base, name, errs));
     if (need('jump')) rec.jump = await measureJump(browser, base, name, errs);
+    if (need('hands')) rec.hands = await measureHands(browser, base, name, errs);
   }
   if ((name === 'index.html' || name === 'research.html') && need('figband')) {
     // the figures: at three desktop viewports, every figure on the home
@@ -974,50 +1029,6 @@ async function measurePage(browser, base, name, shell, want) {
       rec.theme = theme;
       await ctx.close();
     }
-    /* The header mark: the letters at rest, the construction under a pointer
-       or a keyboard focus, and the page still at rest the frame after it
-       settles. Opacity only, so the brand's box may not move by a pixel. */
-    if (need('inspect')) {
-      const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
-      const page = errs.on(await ctx.newPage());
-      await page.addInitScript(RAF_COUNTER);
-      try { await page.goto(base + '/' + name, { waitUntil: 'networkidle', timeout: 60000 }); } catch (e) { /* measured anyway */ }
-      const ins = { layers: 0, rest: -1, hover: -1, focus: -1, ms: -1, moved: -1, framesAfter: -1, reducedMs: -1 };
-      const has = await page.evaluate(() => !!document.querySelector('.brand .mk-ins'));
-      if (has) {
-        const read = () => page.evaluate(() => {
-          const el = document.querySelector('.brand .mk-ins');
-          const b = document.querySelector('.brand').getBoundingClientRect();
-          return { o: parseFloat(getComputedStyle(el).opacity),
-                   ms: (parseFloat(getComputedStyle(el).transitionDuration) || 0) * 1000,
-                   box: [Math.round(b.width), Math.round(b.height)] };
-        });
-        ins.layers = await page.evaluate(() => document.querySelectorAll('.brand .mk-nom, .brand .mk-ins').length);
-        const a = await read();
-        ins.rest = a.o; ins.ms = Math.round(a.ms);
-        await page.hover('.brand'); await page.waitForTimeout(600);
-        const b = await read();
-        ins.hover = b.o;
-        ins.moved = (a.box[0] === b.box[0] && a.box[1] === b.box[1]) ? 0 : 1;
-        ins.framesAfter = await page.evaluate(async () => { window.__rafReset(); await new Promise(r => setTimeout(r, 1000)); return window.__pageRaf(); }).catch(() => 99);
-        await page.mouse.move(0, 0); await page.waitForTimeout(400);
-        for (let i = 0; i < 6; i++) {
-          await page.keyboard.press('Tab'); await page.waitForTimeout(80);
-          const on = await page.evaluate(() => document.activeElement && document.activeElement.classList.contains('brand'));
-          if (on) { await page.waitForTimeout(500); ins.focus = (await read()).o; break; }
-        }
-      }
-      await ctx.close();
-      const rc = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
-      const rp = errs.on(await rc.newPage());
-      try { await rp.goto(base + '/' + name, { waitUntil: 'networkidle', timeout: 60000 }); } catch (e) { /* measured anyway */ }
-      ins.reducedMs = await rp.evaluate(() => {
-        const el = document.querySelector('.brand .mk-ins');
-        return el ? Math.round((parseFloat(getComputedStyle(el).transitionDuration) || 0) * 1000) : -1;
-      }).catch(() => -1);
-      await rc.close();
-      rec.inspect = ins;
-    }
     // reduced motion: nothing animating after load
     if (need('motion')) {
       const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
@@ -1027,129 +1038,6 @@ async function measurePage(browser, base, name, shell, want) {
       const animations = await page.evaluate(() => document.getAnimations().filter(a => a.playState === 'running').length).catch(() => -1);
       rec.motion = { animations };
       await ctx.close();
-    }
-    /* The thumb index, on a page that carries one. Every tab is pressed at a
-       desktop width and a phone width. After each press, and at the top of
-       the page, the tab that is pulled must be the one the rule stated here
-       picks (the last heading at or above the reading line, 48px under the
-       header, or under the top of the window once a header that does not
-       pin has scrolled away, or at the foot of the page the last heading in
-       view); the
-       pressed tab's heading must be in view and clear of the header; the
-       index at rest must cover no text the page shows, clipped where the page
-       clips it; and once a stop has settled no frame may be requested. Under
-       reduced motion a press must run no transition in the index and still
-       pull the right tab. */
-    if (need('thumbs')) {
-      const THUMB_LEAD = 48;
-      const readThumbs = pg => pg.evaluate(lead => {
-        const nav = document.querySelector('nav.thumbs');
-        if (!nav) return null;
-        const tabs = [...nav.querySelectorAll('a[href^="#"]')];
-        const heads = tabs.map(a => document.getElementById(a.getAttribute('href').slice(1)));
-        // the header's lower edge, or the top of the window once a header
-        // that does not pin has scrolled away above it
-        const hb = Math.max(0, (document.querySelector('header.top') || { getBoundingClientRect: () => ({ bottom: 0 }) }).getBoundingClientRect().bottom);
-        let want = -1;
-        heads.forEach((h, i) => { if (h && h.getBoundingClientRect().top <= hb + lead) want = i; });
-        if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
-          for (let i = heads.length - 1; i > want; i--) { if (heads[i] && heads[i].getBoundingClientRect().top < innerHeight) { want = i; break; } }
-        }
-        const pulled = tabs.map((a, i) => a.hasAttribute('aria-current') ? i : -1).filter(i => i > -1);
-        return { tabs: tabs.length, want, pulled, hb, tops: heads.map(h => h ? Math.round(h.getBoundingClientRect().top) : null) };
-      }, THUMB_LEAD).catch(() => null);
-      const covered = pg => pg.evaluate(() => {
-        const nav = document.querySelector('nav.thumbs');
-        if (!nav) return -1;
-        const boxes = [...nav.querySelectorAll('a')].map(a => a.getBoundingClientRect()).filter(r => r.width > 0 && r.height > 0);
-        const hit = (r, b) => r.right > b.left + 0.5 && r.left < b.right - 0.5 && r.bottom > b.top + 0.5 && r.top < b.bottom - 0.5;
-        const clipCache = new Map();
-        const clipOf = el => {
-          if (clipCache.has(el)) return clipCache.get(el);
-          let box = { left: -1e9, top: -1e9, right: 1e9, bottom: 1e9 };
-          for (let e = el; e && e !== document.documentElement; e = e.parentElement) {
-            const cs = getComputedStyle(e);
-            if (cs.overflowX !== 'visible' || cs.overflowY !== 'visible' || cs.clipPath !== 'none') {
-              const b = e.getBoundingClientRect();
-              box = { left: Math.max(box.left, b.left), top: Math.max(box.top, b.top), right: Math.min(box.right, b.right), bottom: Math.min(box.bottom, b.bottom) };
-            }
-          }
-          clipCache.set(el, box);
-          return box;
-        };
-        let n = 0;
-        const walk = document.createTreeWalker(document.querySelector('main') || document.body, NodeFilter.SHOW_TEXT);
-        const range = document.createRange();
-        for (let t = walk.nextNode(); t; t = walk.nextNode()) {
-          if (!t.nodeValue.trim() || nav.contains(t)) continue;
-          const el = t.parentElement;
-          if (!el || el.closest('[hidden], [aria-hidden="true"], dialog:not([open])')) continue;
-          range.selectNodeContents(t);
-          const all = range.getBoundingClientRect();
-          if (!boxes.some(b => hit(all, b))) continue;
-          const cs = getComputedStyle(el);
-          if (cs.visibility === 'hidden' || cs.opacity === '0') continue;
-          const clip = clipOf(el);
-          for (const r of range.getClientRects()) {
-            const v = { left: Math.max(r.left, clip.left), top: Math.max(r.top, clip.top), right: Math.min(r.right, clip.right), bottom: Math.min(r.bottom, clip.bottom) };
-            if (v.right - v.left < 1 || v.bottom - v.top < 1) continue;
-            if (boxes.some(b => hit(v, b))) n++;
-          }
-        }
-        return n;
-      }).catch(() => -1);
-      const th = { tabs: 0, wide: null, phone: null, reduced: null };
-      for (const shape of [{ key: 'wide', vp: { width: 1440, height: 900 }, touch: false }, { key: 'phone', vp: { width: 390, height: 844 }, touch: true }]) {
-        const ctx = await browser.newContext({ viewport: shape.vp, hasTouch: shape.touch, isMobile: shape.touch, deviceScaleFactor: 1 });
-        const page = errs.on(await ctx.newPage());
-        await page.addInitScript(RAF_COUNTER);
-        try { await page.goto(base + '/' + name, { waitUntil: 'networkidle', timeout: 60000 }); } catch (e) { /* measured anyway */ }
-        await page.addStyleTag({ content: 'html{scroll-behavior:auto!important}' });
-        await page.waitForTimeout(400);
-        const sh = { stops: 0, positions: 0, matched: 0, landed: 0, covered: 0, framesAfter: 0 };
-        const settle = async () => {
-          // a stop is read once the page has come to rest: on the home page
-          // the globe's own spring takes up to 700ms after a scroll, and that
-          // is the descent's to measure, not the index's. Then the pointer
-          // leaves the index for the margin, so the tab it pressed folds back.
-          await page.waitForTimeout(800);
-          await page.mouse.move(8, shape.vp.height / 2); await page.waitForTimeout(300);
-          const r = await readThumbs(page);
-          sh.positions++;
-          if (r && r.pulled.length === (r.want > -1 ? 1 : 0) && (r.want === -1 || r.pulled[0] === r.want)) sh.matched++;
-          const cv = await covered(page);
-          sh.covered += cv < 0 ? 99 : cv;
-          sh.framesAfter += await page.evaluate(async () => { window.__rafReset(); await new Promise(r => setTimeout(r, 1000)); return window.__pageRaf(); }).catch(() => 99);
-          return r;
-        };
-        const first = await readThumbs(page);
-        if (!first) { await ctx.close(); break; }          // a page with no index
-        th.tabs = first.tabs;
-        await settle();                                    // the top of the page
-        for (let k = 0; k < th.tabs; k++) {
-          await page.click('nav.thumbs li:nth-child(' + (k + 1) + ') a').catch(() => {});
-          const r = await settle();
-          sh.stops++;
-          if (r && r.tops[k] !== null && r.tops[k] >= Math.floor(r.hb) - 1 && r.tops[k] < shape.vp.height) sh.landed++;
-        }
-        th[shape.key] = sh;
-        await ctx.close();
-      }
-      if (th.wide) {
-        const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
-        const page = errs.on(await ctx.newPage());
-        try { await page.goto(base + '/' + name, { waitUntil: 'networkidle', timeout: 60000 }); } catch (e) { /* measured anyway */ }
-        await page.waitForTimeout(300);
-        const k = Math.min(2, Math.max(1, th.tabs));
-        await page.click('nav.thumbs li:nth-child(' + k + ') a').catch(() => {});
-        await page.waitForTimeout(120);
-        const animations = await page.evaluate(() => { const n = document.querySelector('nav.thumbs'); return n ? n.getAnimations({ subtree: true }).filter(a => a.playState === 'running').length : -1; }).catch(() => -1);
-        await page.mouse.move(8, 450); await page.waitForTimeout(300);
-        const r = await readThumbs(page);
-        th.reduced = { animations, matched: !!(r && r.want > -1 && r.pulled.length === 1 && r.pulled[0] === r.want) };
-        await ctx.close();
-      }
-      if (th.wide) rec.thumbs = th;
     }
   }
   if (need('errors')) rec.errors = errs.n;
@@ -1276,18 +1164,6 @@ const FALSIFICATIONS = [
     apply: h => h.replace('</body>', '<script>addEventListener("load",function(){if(document.documentElement.getAttribute("data-lens")!=="all")(function f(){requestAnimationFrame(f)})()})</script></body>') },
   { key: 'idle', page: 'index.html', what: 'choosing a role starts a loop that keeps requesting frames while the reader is idle',
     apply: h => h.replace('</body>', '<script>document.addEventListener("lenschange",function(){if(window.__spin)return;window.__spin=1;(function f(){requestAnimationFrame(f)})()})</script></body>') },
-  { key: 'inspect', page: 'about.html', what: 'the construction layer is drawn at rest, so the mark has one state and not two',
-    apply: h => h.replace('</head>', '<style>.mk-ins{opacity:1!important}</style></head>') },
-  { key: 'inspect', page: 'about.html', what: 'the transition runs past the 260ms cap and keeps running for a reader who asked for no motion',
-    apply: h => h.replace('</head>', '<style>.mk-ins{transition:opacity 900ms linear!important}@media (prefers-reduced-motion:reduce){.mk-ins{transition:opacity 900ms linear!important}}</style></head>') },
-  { key: 'thumbs', page: 'resume.html', what: 'a script pulls the tab after the part being read',
-    apply: h => h.replace('</body>', '<script>addEventListener("scroll",function(){setTimeout(function(){var t=[].slice.call(document.querySelectorAll("nav.thumbs a")),i=t.findIndex(function(a){return a.hasAttribute("aria-current")});if(i>-1&&i<t.length-1){t[i].removeAttribute("aria-current");t[i+1].setAttribute("aria-current","location")}},0)},{passive:true})</script></body>') },
-  { key: 'thumbs', page: 'resume.html', what: 'the index is widened at rest until it lies over the text column',
-    apply: h => h.replace('</head>', '<style>.thumbs a{min-width:3rem!important}</style></head>') },
-  { key: 'thumbs', page: 'resume.html', what: 'the pulled tab keeps its transition for a reader who asked for no motion',
-    apply: h => h.replace('</head>', '<style>@media (prefers-reduced-motion:reduce){.thumbs a{transition:padding 900ms linear,background 900ms linear!important}}</style></head>') },
-  { key: 'thumbs', page: 'resume.html', what: 'a pressed tab starts a loop that keeps requesting frames after the stop',
-    apply: h => h.replace('</body>', '<script>document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("nav.thumbs"))(function f(){requestAnimationFrame(f)})()})</script></body>') },
   { key: 'descent', page: 'index.html', what: 'the Tax role link points at the FP&A scene',
     apply: h => h.replace('href="#tax" data-role="tax"', 'href="#fpa" data-role="tax"') },
   { key: 'descent', page: 'index.html', what: 'the side locator carries the FP&A mark on its Tax entry, so it names the wrong role',
@@ -1306,6 +1182,14 @@ const FALSIFICATIONS = [
     apply: h => h.replace('</head>', '<style>#audit .wd-t span{opacity:.35}</style></head>') },
   { key: 'jump', page: 'index.html', what: 'the page scrolls smoothly to a role for a reader who asked for no motion',
     apply: h => h.replace('</head>', '<style>@media (prefers-reduced-motion:reduce){html{scroll-behavior:smooth!important}}</style></head>') },
+  { key: 'scenes', page: 'index.html', what: "the claim lines are lost from the page, with no error anywhere",
+    apply: h => h.replace(/<path class="cl-[a-z]+ (?:in|out)" d="[^"]*"/g, '<path d=""') },
+  { key: 'hands', page: 'index.html', what: 'the zero has no control, so it cannot be pulled apart',
+    apply: h => h.replace('<input class="z-pull jsonly"', '<input class="z-gone jsonly"') },
+  { key: 'hands', page: 'index.html', what: 'weighting a side starts a loop that keeps asking for frames',
+    apply: h => h.replace('</body>', '<script>document.addEventListener("change",function(){(function f(){requestAnimationFrame(f)})()})</script></body>') },
+  { key: 'hands', page: 'index.html', file: 'site.js', what: 'the controls travel for a reader who asked for reduced motion',
+    apply: h => h.replace(/if \(still\.matches\)/g, 'if (false)') },
   { key: 'idle', page: 'index.html', what: "a timer redraws a corner of the globe's canvas every tenth of a second without asking for a frame",
     apply: h => h.replace('</body>', '<script>setInterval(function(){var c=document.querySelector("#atlasmini canvas");if(c)c.getContext("2d").clearRect(0,0,1,1)},100)</script></body>') },
   { key: 'fit', page: 'index.html', what: 'a 400px wide element in the audit scene, which the page clips rather than scrolls',
@@ -1364,13 +1248,8 @@ function grade(key, r, page, declared) {
       && r.outside === 0 && r.wider === 0 && r.framesAfter === 0 && (r.canvasAfter || 0) === 0;
     case 'theme': return r.options === 2 && r.pressed === 1 && !!r.pulsed && !!r.pulseEnded && !r.repeated
       && !!r.switched && r.framesAfterSwitch === 0 && !!r.focusRing;
-    case 'inspect': return r.layers === 2 && r.rest === 0 && r.hover === 1 && r.focus === 1 && r.ms > 0 && r.ms <= 260
-      && r.reducedMs === 0 && r.moved === 0 && r.framesAfter === 0;
-    case 'thumbs': {
-      const red = r.reduced || {};
-      return r.tabs > 0 && SHAPES_OK(r, sh => sh.stops === r.tabs && sh.positions === sh.stops + 1 && sh.matched === sh.positions
-        && sh.landed === sh.stops && sh.covered === 0 && sh.framesAfter === 0) && red.animations === 0 && red.matched === true;
-    }
+    case 'hands': return ['wide', 'phone', 'reduced'].every(k => r[k] && r[k].controls > 0 && r[k].done === r[k].controls && r[k].framesAfter === 0)
+      && r.reduced.frames === 0;
     case 'admin': return r.errors === 0 && r.failed === 0 && r.external === 0 && r.idleFrames === 0 && r.tabs > 0 && r.switched === r.tabs
       && r.threwUnconnected === 0 && r.themeSwitched && r.themeStored && r.cfgSaved && r.tokenInSession && !r.tokenInLocal
       && r.pieces > 0 && r.rows === r.pieces && r.searched === r.searchExpected && r.editorOpened && r.editEnabledPublish
@@ -1389,7 +1268,7 @@ function grade(key, r, page, declared) {
   }
   return null;
 }
-const GRADED = ['ext', 'idle', 'errors', 'keyboard', 'print', 'motion', 'fit', 'chrome', 'descent', 'figband', 'lens', 'theme', 'inspect', 'thumbs', 'admin', 'scenes', 'contrast', 'jump'];
+const GRADED = ['ext', 'idle', 'errors', 'keyboard', 'print', 'motion', 'fit', 'chrome', 'descent', 'figband', 'lens', 'theme', 'hands', 'admin', 'scenes', 'contrast', 'jump'];
 
 function offlineOk(off) {
   const ed = (off || {}).editor || {};
