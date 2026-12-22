@@ -2839,59 +2839,119 @@
    "changes": [
     "em dashes",
     "built_from",
-    "heading order"
+    "heading order",
+    "title as a heading"
    ],
    "notes": [
     "Em dashes: 114 replaced by rule (commas 1, parentheses 1, colon 11, colon in a heading 38, comma 63); 5 kept (a nil placeholder standing alone 3, inside a quotation 2).",
     "Heading order: 1 headings that skipped a level keep their tag and text and carry aria-level for the level the outline needs (h4 read as level 3).",
     "Em dashes, this phase: 1 replaced by rule (commas 1); 3 kept (a nil placeholder standing alone 3). The rule is build/emdash.py; a dash inside quotation marks was converted like any other, and no word moved."
+   ],
+   "additions": [
+    {
+     "text": "",
+     "headings": [
+      "AFM 291 Financial Assets I"
+     ],
+     "why": "The title at the head of the page is now its level one heading. It was a paragraph, so a screen reader found no title. No word changed."
+    }
    ]
   },
   "afm291-w7-cases": {
    "changes": [
     "em dashes",
-    "built_from"
+    "built_from",
+    "title as a heading"
    ],
    "notes": [
     "Em dashes: 81 replaced by rule (commas 1, colon 10, colon in a heading 40, comma 30); 11 kept (a nil placeholder standing alone 8, inside a quotation 3).",
     "Em dashes, this phase: 3 replaced by rule (colon 2, comma 1); 8 kept (a nil placeholder standing alone 8). The rule is build/emdash.py; a dash inside quotation marks was converted like any other, and no word moved."
+   ],
+   "additions": [
+    {
+     "text": "",
+     "headings": [
+      "AFM 291 Case Guide Equity Investments"
+     ],
+     "why": "The title at the head of the page is now its level one heading. It was a paragraph, so a screen reader found no title. No word changed."
+    }
    ]
   },
   "afm291-w8-financial-assets": {
    "changes": [
     "em dashes",
-    "built_from"
+    "built_from",
+    "title as a heading"
    ],
    "notes": [
     "Em dashes: 130 replaced by rule (commas 4, parentheses 1, colon 8, colon in a heading 68, comma 49); 6 kept (a nil placeholder standing alone 6)."
+   ],
+   "additions": [
+    {
+     "text": "",
+     "headings": [
+      "AFM 291 Financial Assets II"
+     ],
+     "why": "The title at the head of the page is now its level one heading. It was a paragraph, so a screen reader found no title. No word changed."
+    }
    ]
   },
   "afm291-w8-cases": {
    "changes": [
     "em dashes",
-    "built_from"
+    "built_from",
+    "title as a heading"
    ],
    "notes": [
     "Em dashes: 94 replaced by rule (commas 1, parentheses 2, colon 8, colon in a heading 41, comma 42); 5 kept (a nil placeholder standing alone 5)."
+   ],
+   "additions": [
+    {
+     "text": "",
+     "headings": [
+      "AFM 291 Case Guide Debt Investments"
+     ],
+     "why": "The title at the head of the page is now its level one heading. It was a paragraph, so a screen reader found no title. No word changed."
+    }
    ]
   },
   "afm291-w9-ppe": {
    "changes": [
     "em dashes",
-    "built_from"
+    "built_from",
+    "title as a heading"
    ],
    "notes": [
     "Em dashes: 130 replaced by rule (commas 4, parentheses 1, colon 15, colon in a heading 51, comma 59); 2 kept (a nil placeholder standing alone 2)."
+   ],
+   "additions": [
+    {
+     "text": "",
+     "headings": [
+      "AFM 291 Property Plant and Equipment"
+     ],
+     "why": "The title at the head of the page is now its level one heading. It was a paragraph, so a screen reader found no title. No word changed."
+    }
    ]
   },
   "afm291-w9-cases": {
    "changes": [
     "em dashes",
-    "built_from"
+    "built_from",
+    "title as a heading"
    ],
    "notes": [
     "Em dashes: 153 replaced by rule (colon 27, colon in a heading 73, comma 53); 1 kept (inside a quotation 1).",
     "Em dashes, this phase: 1 replaced by rule (comma 1). The rule is build/emdash.py; a dash inside quotation marks was converted like any other, and no word moved."
+   ],
+   "additions": [
+    {
+     "text": "",
+     "headings": [
+      "AFM 291 Case Guide AceSpin Inc."
+     ],
+     "why": "The title at the head of the page is now its level one heading. It was a paragraph, so a screen reader found no title. No word changed."
+    }
    ]
   },
   "kennedy-dossier": {

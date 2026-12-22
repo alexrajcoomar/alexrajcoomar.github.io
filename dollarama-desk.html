@@ -6,7 +6,7 @@
 <title>The Dollarama desk</title>
 <meta name="author" content="Leesharam Alexander Rajcoomar">
 <link rel="preload" href="InterVariable-sub.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=ecbcb963">
+<link rel="stylesheet" href="site.css?v=248939ad">
 <style>
 /* The desk. No new hue: ink for the record, ink-3 for the lesser lever,
    the accent for the close and for the published reading. */
@@ -114,7 +114,7 @@
 }
 /* on paper a slider is a line that says nothing: its label and value stay, and
    the bars print with their ink */
-@media print{.desk-ctl input{display:none}.trk i{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{.desk-sec h2,.desk-sec h2+p{break-after:avoid}.desk-ctl{break-inside:avoid}.desk-ctl input{display:none}.trk i{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 <script>
 (function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}
@@ -162,7 +162,7 @@ document.documentElement.className+=' js';})();
   addEventListener('afterprint',function(){ set(t); setTimeout(function(){ paper=false; },0); });
 })();
 </script>
-<link rel="stylesheet" href="pieces.css?v=8abecad5">
+<link rel="stylesheet" href="pieces.css?v=e4b90c49">
 
 <style id="__title">@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}h1{view-transition-name:piece-title;width:fit-content}</style>
 <!--/__meta-->

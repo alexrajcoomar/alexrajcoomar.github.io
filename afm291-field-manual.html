@@ -362,6 +362,10 @@
   .sheet :is(.crumb,.decision,.panels,.panels.p4,.tiers,.binwrap,.changes,.traps,.protocol,.cadence,.pvwrap,.gaterow,.doctrine,.flow){grid-template-columns:minmax(0,1fr) !important}
   .sheet .blind .bbody{grid-template-columns:minmax(0,1fr)}
   .sheet .arrow{transform:rotate(90deg);padding:.1in 0}
+  .sheet .zlabel{flex-wrap:wrap}
+  .sheet .zlabel .name{flex:1 1 60%}
+  .sheet .zlabel .rule{display:none}
+  .sheet .zlabel .sub{flex:1 0 100%;max-width:none;text-align:left}
   .sheet{zoom:1.3}
 }
 </style>
@@ -433,7 +437,7 @@
   addEventListener('afterprint',function(){ set(t); setTimeout(function(){ paper=false; },0); });
 })();
 </script>
-<link rel="stylesheet" href="pieces.css?v=8abecad5">
+<link rel="stylesheet" href="pieces.css?v=e4b90c49">
 
 <style id="__title">@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}#afm-291-midterm-01-field-manual{view-transition-name:piece-title;width:fit-content}</style>
 <!--/__meta-->

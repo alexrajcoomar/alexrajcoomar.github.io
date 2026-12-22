@@ -798,7 +798,7 @@ CSS = r"""
 }
 /* on paper a slider is a line that says nothing: its label and value stay, and
    the bars print with their ink */
-@media print{.desk-ctl input{display:none}.trk i{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{.desk-sec h2,.desk-sec h2+p{break-after:avoid}.desk-ctl{break-inside:avoid}.desk-ctl input{display:none}.trk i{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 """
 
 

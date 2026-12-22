@@ -57,7 +57,7 @@
    bar. Here they are set like the rest of the site: the serif for the title
    and the chapters, plain labels, one hairline above each aside. The word on
    an aside (Warning, Tip) says what it is, so it needs no colour. ---- */
-.doc{padding-inline:clamp(1.25rem,4vw,3rem)}
+.doc:has(.docmast){padding-inline:clamp(1.25rem,4vw,3rem)}
 .docbar .inner{padding-inline:clamp(1.25rem,4vw,3rem)}
 .docbar{border-bottom-color:var(--rule)}
 .docmast{padding:clamp(2rem,4.4vw,3.6rem) 0 1.6rem;border-bottom:1px solid var(--rule)}

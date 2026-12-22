@@ -6497,3 +6497,12 @@ html.shelf-page .denom-l > div{flex-direction:row-reverse}
 :is(.what,.specimen) summary:hover,.sortset select:hover{color:var(--accent)}
 :is(.tools-bar,.atlas-controls) input:hover,html.shelf-page .tools-bar input[type=search]:hover{border-color:var(--ink)}
 @media screen{:is(a[href],button,summary,label.sw,[role="button"]):active{opacity:.65}}
+
+/* the drawing of the whole file is wider than a phone, and says so */
+.plot-cue{display:none}
+@media screen and (max-width:44rem){.corpus > .plot-cue{display:flex;align-items:center;justify-content:flex-end;gap:.35rem;margin:0;font-size:.875rem;color:var(--ink-3)}}
+/* on paper a heading stays with what it heads */
+@media print{
+  #stmt-h,.priority-sequence,.priority-title{break-after:avoid}
+  .statement .stmt > :first-child,.stmt-foot .foots,.pc-l{break-inside:avoid}
+}

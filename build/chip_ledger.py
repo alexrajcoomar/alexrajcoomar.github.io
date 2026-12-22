@@ -394,13 +394,16 @@ def _fig(svg, cap, label, w=420, h=160):
 
 def _bars(rows, w=420, h=150):
     top = max(abs(v) for _n, v in rows) or 1
+    said = [num(v, 2) if abs(v) < 1000 else num(v) for _n, v in rows]
+    # the bars give way to the longest figure, so that none runs off a phone
+    span = min(240, w - 156 - 7.4 * max(len(s) for s in said))
     out = []
     for i, (n, v) in enumerate(rows):
         y = 8 + i * 34
-        bw = 240 * abs(v) / top
+        bw = span * abs(v) / top
         out.append('<text class="l" x="0" y="%d">%s</text><rect class="%s" x="150" y="%d" width="%.1f" height="14"/>'
                    '<text class="t" x="%.1f" y="%d">%s</text>'
-                   % (y + 12, esc(n), "hot" if i == len(rows) - 1 else "bar", y, bw, 156 + bw, y + 12, num(v, 2) if abs(v) < 1000 else num(v)))
+                   % (y + 12, esc(n), "hot" if i == len(rows) - 1 else "bar", y, bw, 156 + bw, y + 12, said[i]))
     return "".join(out)
 
 
