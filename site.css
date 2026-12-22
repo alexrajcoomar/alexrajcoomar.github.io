@@ -6224,3 +6224,9 @@ html.quiet-404 .pbtn:not(.pbtn-go):hover{text-decoration:underline;text-underlin
 html.quiet-404 .pbtn-go{padding:0 1.25rem}
 html.quiet-404 .pskip{min-height:44px;display:inline-flex;align-items:center;font-size:.97rem}
 }
+
+/* lead: faults the browser audit found */
+/* the role arrows do not ease under reduced motion */
+@media (prefers-reduced-motion:reduce){.links a .ic:last-child,.stmore a .ic,.pick .ic{transition:none}}
+/* at 320 the Tax reconciliation keeps its Difference column in view */
+@media (max-width:23.4rem){.fig-rec{font-size:.8125rem}}

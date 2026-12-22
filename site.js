@@ -3287,7 +3287,7 @@
       land = want;
       document.documentElement.style.setProperty("--thumb-land", want + "px");
     }
-    var line = bottom + LEAD;
+    var line = Math.max(0, bottom) + LEAD;
     var k = -1, i;
     for (i = 0; i < heads.length; i++) {
       if (heads[i].getBoundingClientRect().top <= line) k = i;
@@ -3477,7 +3477,7 @@
   sec.insertBefore(plate, sec.firstChild);
   var seed;
   function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-  function rgb(h) { h = h.trim().replace("#", ""); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
+  function rgb(h) { h = h.trim().replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&"); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
   function mix(a, b, t) { return a.map(function (v, i) { return v + (b[i] - v) * t; }); }
   function css(c, a) { return "rgba(" + c.map(Math.round).join(",") + "," + a + ")"; }
   /* a conifer: boughs at uneven heights, each a drooping curve feathered with
