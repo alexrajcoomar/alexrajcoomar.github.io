@@ -55,6 +55,9 @@ document.documentElement.className+=' js';})();
   addEventListener('afterprint',function(){ set(t); setTimeout(function(){ paper=false; },0); });
 })();
 </script>
+<link rel="stylesheet" href="pieces.css?v=4ae79239">
+
+<style id="__title">@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}.docmast-h1{view-transition-name:piece-title;width:fit-content}</style>
 <!--/__meta-->
 </head>
 <body>
@@ -549,12 +552,15 @@ document.documentElement.className+=' js';})();
 <style>
 #__rb-hire{
   display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;
-  padding:1.25rem clamp(1rem,4vw,2rem);margin:1.5rem auto 0;
+  --u:max(16px,1rem);--g:clamp(20px,4vw,48px);
+  padding:1.6rem var(--g);margin:1.5rem auto 0;
   border-block:1px solid #ddd9cf;background:#faf9f6;color:#16150f;
   font:500 15px/1.5 InterVar,system-ui,sans-serif;letter-spacing:normal;
   text-align:left;text-transform:none;white-space:normal;overflow-wrap:anywhere
 }
-#__rb-hire > div{max-width:70ch;margin:auto}
+@media (min-width:100rem){#__rb-hire{--u:clamp(16px,min(8px + .5vw,1.76svh),20px)}}
+#__rb-hire > div{max-width:none;margin:0;padding-inline:max(0px,50% - var(--u)*41 + var(--g))}
+#__rb-hire > div > *{max-width:70ch}
 #__rb-hire .hire-links{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-block:.65rem}
 #__rb-hire a{color:#14509b;font:inherit;text-decoration:underline;text-underline-offset:.2em}
 #__rb-hire a:focus-visible{outline:2px solid currentColor;outline-offset:3px}

@@ -429,9 +429,9 @@ details.tblwrap summary:hover{color:var(--acc)}
   addEventListener('afterprint',function(){ set(t); setTimeout(function(){ paper=false; },0); });
 })();
 </script>
-<link rel="stylesheet" href="pieces.css?v=2d25f5c4">
-<link rel="stylesheet" href="voice.css?v=f6cb4a8f">
-<style id="__title">header .brand{view-transition-name:piece-title;width:fit-content}</style>
+<link rel="stylesheet" href="pieces.css?v=4ae79239">
+<link rel="stylesheet" href="voice.css?v=95940e6a">
+<style id="__title">@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}header .brand{view-transition-name:piece-title;width:fit-content}</style>
 <!--/__meta-->
 </head>
 <body>
@@ -2438,12 +2438,15 @@ renderToday();
 <style>
 #__rb-hire{
   display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;
-  padding:1.25rem clamp(1rem,4vw,2rem);margin:1.5rem auto 0;
+  --u:max(16px,1rem);--g:clamp(20px,4vw,48px);
+  padding:1.6rem var(--g);margin:1.5rem auto 0;
   border-block:1px solid #ddd9cf;background:#faf9f6;color:#16150f;
   font:500 15px/1.5 InterVar,system-ui,sans-serif;letter-spacing:normal;
   text-align:left;text-transform:none;white-space:normal;overflow-wrap:anywhere
 }
-#__rb-hire > div{max-width:70ch;margin:auto}
+@media (min-width:100rem){#__rb-hire{--u:clamp(16px,min(8px + .5vw,1.76svh),20px)}}
+#__rb-hire > div{max-width:none;margin:0;padding-inline:max(0px,50% - var(--u)*41 + var(--g))}
+#__rb-hire > div > *{max-width:70ch}
 #__rb-hire .hire-links{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-block:.65rem}
 #__rb-hire a{color:#14509b;font:inherit;text-decoration:underline;text-underline-offset:.2em}
 #__rb-hire a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
@@ -2572,8 +2575,8 @@ document.addEventListener('DOMContentLoaded', function () {
 :root[data-theme="dark"] #__rb-pill.__rb-pair a{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
 :root[data-theme="dark"] #__rb-pill.__rb-pair a:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 #__rb-pill.__rb-pair a:focus-visible,#__rb a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
-@media (min-width:44.001rem){body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}}
-@media (max-width:44rem){
+@media (min-width:64.001rem) and (min-height:40.001rem){body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}}
+@media (max-width:64rem),(max-height:40rem){
   :root #__rb-pill.__rb-pair,:root[data-theme] #__rb-pill.__rb-pair{position:static;display:flex;justify-content:space-between;gap:1rem;width:100%;max-width:none !important;margin:0 !important;box-sizing:border-box;
     padding:0 1rem;opacity:1;transform:none;pointer-events:auto;transition:none;background:#faf9f6;border:0;border-bottom:1px solid #ddd9cf}
   :root[data-theme="dark"] #__rb-pill.__rb-pair{background:#0d0e11;border-color:#26282d}
@@ -2619,7 +2622,7 @@ document.addEventListener('DOMContentLoaded', function () {
   .__fs.__end{-webkit-mask-image:none;mask-image:none}
   .__fs:focus-visible{outline:2px solid #14509b;outline-offset:2px}
   :root[data-theme="dark"] .__fs:focus-visible{outline-color:#8fb6ee}
-  svg.__fsd{display:block;width:var(--fsw) !important;min-width:var(--fsw) !important;max-width:none !important;height:auto !important}
+  :is(svg,canvas).__fsd{display:block;width:var(--fsw) !important;min-width:var(--fsw) !important;max-width:none !important;height:auto !important}
 }
 </style>
 <!-- With scripts off nothing ever adds the __on class, and the only way
@@ -2683,6 +2686,8 @@ document.addEventListener('DOMContentLoaded', function () {
     for(var a=o;a&&a!==document.body;a=a.parentElement)
       if(/grid|flex/.test(getComputedStyle(a.parentElement).display)) a.style.minWidth='0';
     f.addEventListener('scroll',function(){ f.classList.toggle('__end',f.scrollLeft+f.clientWidth>=f.scrollWidth-4); },{passive:true});
+    /* a drawing whose left edge is mostly ground opens at its middle */
+    if(s.getAttribute('data-open')==='middle') f.scrollLeft=(f.scrollWidth-f.clientWidth)/2;
   }
   function fit(){
     if(!phone.matches) return;
@@ -2691,6 +2696,13 @@ document.addEventListener('DOMContentLoaded', function () {
       var w=s.getBoundingClientRect().width; if(w<30) return;
       var m=smallest(s); if(!m||m>=FLOOR-.5) return;
       s.style.setProperty('--fsw',Math.ceil(w*FLOOR/m)+'px'); frame(s);
+    });
+    /* a canvas has no text to measure: it states the size it sets its words at,
+       and its own script redraws it at the new width */
+    [].forEach.call(document.querySelectorAll('canvas[data-words]:not(.__fsd)'),function(c){
+      var r=c.getBoundingClientRect(),d=c.__wide||(c.__wide=+c.getAttribute('data-wide')||1100),m=c.getAttribute('data-words')*r.width/d;
+      if(r.width<30||m>=FLOOR-.5) return;
+      c.style.setProperty('--fsw',Math.ceil(d*FLOOR/c.getAttribute('data-words'))+'px'); frame(c); dispatchEvent(new Event('resize'));
     });
   }
   var due=null;

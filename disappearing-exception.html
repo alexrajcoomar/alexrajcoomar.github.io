@@ -6,15 +6,15 @@
 <title>The disappearing exception</title>
 <link rel="stylesheet" href="case-method.css">
 <style id="case-page">
-.cp-note{margin:26px 0 0;padding:16px 20px;border:1px solid var(--rule-strong);border-left:4px solid var(--ref);background:var(--panel);font-size:.98rem;color:var(--ink-2);max-width:76ch}
-.cp-note b{color:var(--ink)}
-.cm-mast + .cm-sec{border-top:0;padding-top:8px}
+.cp-note{margin:1.6rem 0 0;padding:1rem 0 0;border-top:1px solid var(--rule-strong);font-size:1rem;line-height:1.6;color:var(--ink-2);max-width:44rem}
+.cp-note b{color:var(--ink);font-weight:600}
+.cm-mast + .cm-sec{border-top:0;padding-top:.5rem}
 .cp-skip{position:absolute;left:-9999px}
 .cp-skip:focus{left:12px;top:12px;background:var(--paper);color:var(--ink);padding:8px 14px;border:2px solid var(--accent);z-index:9}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.cp-fig{margin:24px 0;max-width:460px}
+.cp-fig{margin:1.5rem 0;max-width:29rem}
 .cp-fig svg{display:block;width:100%;height:auto}
-.cp-fig figcaption{font-size:.88rem;color:var(--ink-2);margin-top:8px;line-height:1.5}
+.cp-fig figcaption{font-size:.88rem;color:var(--ink-2);margin-top:.5rem;line-height:1.5}
 .cp-fig .t{fill:var(--ink);font-size:13px;font-variant-numeric:tabular-nums}
 .cp-fig .l{fill:var(--ink-2);font-size:12px}
 .cp-fig .ax{stroke:var(--rule-strong);stroke-width:1}
@@ -22,95 +22,51 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .cp-fig .bar{fill:var(--ink-3)}
 .cp-fig .hot{fill:var(--accent)}
 .cp-fig .ln{fill:none;stroke:var(--accent);stroke-width:2}
-.cp-cards{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);margin-top:20px}
-@media (min-width:1100px){.cp-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.cp-card{border:1px solid var(--rule);background:var(--panel);padding:18px 20px;min-width:0}
-.cp-card h3{margin:0 0 10px}
-.cp-card p{margin:0 0 12px;font-size:.97rem;line-height:1.55}
-.cp-try{border-top:1px solid var(--rule-strong);padding-top:12px}
+.cp-cards{display:grid;gap:0 clamp(1.5rem,3.4vw,3rem);grid-template-columns:minmax(0,1fr);margin-top:1.25rem}
+@media (min-width:68.75rem){.cp-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cp-card{border-top:1px solid var(--rule-strong);padding:1.1rem 0 2rem;min-width:0}
+.cp-card h3{margin:0 0 .6rem}
+.cp-card p{margin:0 0 .75rem;font-size:.97rem;line-height:1.55}
+.cp-try{border-top:1px solid var(--rule);padding-top:.75rem}
 .cp-try summary{cursor:pointer;color:var(--accent);min-height:44px;display:flex;align-items:center;font-size:.95rem}
 .cp-card .why{color:var(--ink-2)}
-.cp-v{display:inline-block;font-weight:640;font-size:.9rem;margin:0 0 6px}
-.cp-v.ok{color:var(--tool)}
+.cp-v{display:inline-block;font-weight:600;font-size:.9rem;margin:0 0 .4rem}
+.cp-v.ok{color:var(--ink)}
 .cp-v.part{color:var(--ref)}
 .cp-v.no{color:var(--accent)}
 .cp-src{padding-left:1.4rem}
-.cp-src li{margin:0 0 8px;overflow-wrap:anywhere;max-width:var(--measure)}
-.cm-tblwrap table{font-variant-numeric:tabular-nums}
-.cm-tblwrap td.num,.cm-tblwrap th.num{text-align:right;padding-right:14px;white-space:nowrap}
-.cm-tblwrap tbody th,.cm-tblwrap tfoot th{font-family:inherit;font-size:.92rem;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:560;border-bottom:1px solid var(--rule);padding:8px 14px 8px 0;vertical-align:top}
-.cm-tblwrap tfoot td,.cm-tblwrap tfoot th{font-weight:640;color:var(--ink)}
-.cm-tblwrap caption{color:var(--ink-2)}
+.cp-src li{margin:0 0 .5rem;overflow-wrap:anywhere;max-width:var(--measure)}
+.cm-tblwrap td.num,.cm-tblwrap th.num{text-align:right;padding-right:.9rem;white-space:nowrap}
+.cm-tblwrap tbody th,.cm-tblwrap tfoot th{font-size:.92rem;color:var(--ink);font-weight:560;border-bottom:1px solid var(--rule);padding:.5rem .9rem .5rem 0;vertical-align:top}
+.cm-tblwrap tfoot td,.cm-tblwrap tfoot th{font-weight:600;color:var(--ink)}
 .cm-sec ul{max-width:var(--measure);padding-left:1.2rem}
-.cm-sec li{margin:0 0 8px}
-.cp-more{margin:18px 0}
+.cm-sec li{margin:0 0 .5rem}
+.cp-more{margin:1.1rem 0}
 .cp-more summary{cursor:pointer;color:var(--accent);min-height:44px;display:flex;align-items:center}
-.cp-set{display:flex;flex-wrap:wrap;gap:14px 28px;margin:0 0 18px}
+.cp-set{display:flex;flex-wrap:wrap;gap:.9rem 1.75rem;margin:0 0 1.1rem}
 .cp-set[hidden]{display:none}
 .cp-set fieldset{border:0;padding:0;margin:0;min-width:0}
-.cp-set legend{font-size:.9rem;color:var(--ink-2);padding:0 0 6px}
-.cp-set button{font:inherit;font-size:.92rem;min-height:44px;padding:8px 16px;margin:0 8px 6px 0;border:1px solid var(--edge);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:2px}
+.cp-set legend{font-size:.9rem;color:var(--ink-2);padding:0 0 .4rem}
+.cp-set button{font:inherit;font-size:.92rem;min-height:44px;padding:.5rem 1rem;margin:0 .5rem .4rem 0;border:1px solid var(--edge);border-radius:0;background:var(--paper);color:var(--ink);cursor:pointer}
 .cp-set button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .cp-res[hidden]{display:none}
 .cp-res h3{margin-top:0}
-.cp-big{font-size:clamp(2rem,6vw,3rem);line-height:1.05;letter-spacing:-.03em;font-weight:640;margin:0 0 6px;font-variant-numeric:tabular-nums}
+.cp-big{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,7vw,4.6rem);line-height:1;letter-spacing:-.03em;margin:.25rem 0 .6rem}
 @media (max-width:40rem){
-.cm-tblwrap th,.cm-tblwrap tbody th,.cm-tblwrap tfoot th,.cm-tblwrap td,.cm-tblwrap td.num,.cm-tblwrap th.num{padding-right:8px;letter-spacing:0}
-.cm-tblwrap td.num,.cm-tblwrap tbody th,.cm-tblwrap tfoot th{font-family:inherit;font-size:.78rem}
-.cm-tblwrap thead th{font-size:.62rem}
+.cm-tblwrap th,.cm-tblwrap tbody th,.cm-tblwrap tfoot th,.cm-tblwrap td,.cm-tblwrap td.num,.cm-tblwrap th.num{padding-right:.5rem;font-size:.8125rem}
+.cm-tblwrap thead th{font-size:.75rem}
 .cm-tblwrap table tr > :last-child{padding-right:0}
 }
 @media print{.cp-set{display:none}.cp-card{break-inside:avoid}}
 </style>
 <style id="exception-case">
-/* Grounds and inks are the site's own tokens, copied from site.css (this page
-   does not load it), so it sits on the home page's ground in both themes. */
-:root{
-  --paper:#faf9f6;--panel:#f2f0e9;--panel-2:#ebe8df;
-  --ink:#16150f;--ink-2:#55524a;--ink-3:#66635a;
-  --rule:#ddd9cf;--rule-strong:#bfb9aa;--edge:#8a847c;
-  --accent:#14509b;--accent-2:#1a5fb4;--tool:#0f6b58;--selection:#cfe0f6;
-  --serif:"SourceSerif4","Iowan Old Style",Georgia,serif;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --paper:#0d0e11;--panel:#15161a;--panel-2:#1c1d22;
-    --ink:#f3f3f0;--ink-2:#b9bbc1;--ink-3:#8f929a;
-    --rule:#26282d;--rule-strong:#3c3e45;--edge:#6f727b;
-    --accent:#8fb6ee;--accent-2:#b2ccf5;--tool:#4fc4a6;--selection:#223b5c;
-  }
-}
-:root[data-theme="dark"]{
-  --paper:#0d0e11;--panel:#15161a;--panel-2:#1c1d22;
-  --ink:#f3f3f0;--ink-2:#b9bbc1;--ink-3:#8f929a;
-  --rule:#26282d;--rule-strong:#3c3e45;--edge:#6f727b;
-  --accent:#8fb6ee;--accent-2:#b2ccf5;--tool:#4fc4a6;--selection:#223b5c;
-}
-
-/* Labels: sentence case Inter. */
-.cm-wrap{font-variant-numeric:lining-nums}
-.cm-kicker,.cm-rail,.cm-rail b{font-family:inherit;font-size:.875rem;letter-spacing:0;text-transform:none}
-.cm-kicker{font-size:.95rem}
-.cm-rail{color:var(--ink-3)}
-.cm-rail b{color:var(--ink)}
-.cm-tblwrap th,.cm-tblwrap thead th{font-family:inherit;font-size:.8125rem;letter-spacing:0;text-transform:none}
-.cm-tblwrap td.num{font-family:inherit;font-size:.92rem}
-
-/* Headlines and large figures in the serif. */
-.cm-sec h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,3.6vw,2.4rem);line-height:1.1;letter-spacing:-.022em}
-.cp-big{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,7vw,4.6rem);line-height:1;letter-spacing:-.03em;margin:4px 0 10px}
-
-/* Lines and space, not boxes. */
-header.cm-mast,.cm-sec{border-color:var(--rule)}
-.cp-note{background:none;border:0;border-top:1px solid var(--rule-strong);padding:16px 0 0}
-.cp-set button{border-radius:0}
-@media (max-width:40rem){
-.cm-tblwrap thead th{font-size:.75rem}
-.cm-tblwrap td.num{font-size:.8125rem}
-}
+/* The grounds, inks, serif and lines come from case-method.css. What is this
+   page's own: the result a setting gives stands alone, close under its name. */
+.cp-res{border-top:1px solid var(--rule);padding-top:1rem}
+.cp-res h3{margin-bottom:0}
 </style>
 <!--__meta-->
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <meta name="description" content="Which products sit in stock at more than they sell for? The same test on the same synthetic price lines gives four different totals, depending on how the…">
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%2316150f'/><g fill='none' stroke='%23faf9f6' stroke-linecap='round' stroke-linejoin='round'><path d='M12 56 L32 6 L52 56' stroke-width='4.95'/><path d='M20 38 H44' stroke-width='4.95'/><path d='M32 36 L51 56' stroke-width='4.95'/></g></svg>">
@@ -151,6 +107,9 @@ header.cm-mast,.cm-sec{border-color:var(--rule)}
   addEventListener('afterprint',function(){ set(t); setTimeout(function(){ paper=false; },0); });
 })();
 </script>
+<link rel="stylesheet" href="pieces.css?v=4ae79239">
+
+<style id="__title">@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}h1{view-transition-name:piece-title;width:fit-content}</style>
 <!--/__meta-->
 </head>
 <body>
@@ -166,19 +125,25 @@ header.cm-mast,.cm-sec{border-color:var(--rule)}
 @font-face{font-family:"SourceSerif4";font-style:italic;font-weight:400;font-display:swap;src:url("fonts/sourceserif4-chrome-italic.woff2") format("woff2")}
 h1{font-family:"SourceSerif4","Iowan Old Style",Georgia,serif !important;font-weight:400 !important;letter-spacing:-.024em !important;line-height:1.04 !important;font-optical-sizing:auto}
 h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spacing:-.016em}
+/* The main header, line for line: the same column, the same height, the name
+   in the same serif at the same size, so the bar holds still when a reader
+   comes in from the site. --u is the site's rem, for a page that sets its own,
+   and it grows on a wide screen by the rule the site's own does. */
+@media (min-width:100rem){#__rb#__rb{--u:clamp(16px,min(8px + .5vw,1.76svh),20px)}}
 #__rb{
-  box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:0 1.6rem;
-  margin:0;padding:0 clamp(1rem,4vw,2rem);border:0;border-bottom:1px solid #ddd9cf;border-radius:0;background:#faf9f6;
-  font:500 15px/1.4 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  letter-spacing:-.006em;color:#55524a;
+  --u:max(16px,1rem);--g:clamp(20px,4vw,48px);
+  box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:0 calc(var(--u)*2);
+  width:auto;max-width:none;margin:0;padding:0 calc(var(--g) + max(0px,50% - var(--u)*41));border:0;border-bottom:1px solid #ddd9cf;border-radius:0;background:#faf9f6;
+  font:520 calc(var(--u)*.95)/1.6 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  letter-spacing:-.005em;color:#55524a;text-align:left;
 }
 #__rb a{color:#55524a;border:0;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;min-height:44px}
-#__rb a:hover{color:#14509b;text-decoration:underline;text-underline-offset:.25em}
-#__rb .__rb-home{min-height:60px;margin-right:auto;font-weight:680;font-size:1.2em;letter-spacing:-.035em;white-space:nowrap;color:#16150f}
-#__rb .__rb-go{display:flex;align-items:center;gap:0 1.75rem;font-weight:520}
-#__rb .__rb-right{display:flex;align-items:center;gap:0 .75rem}
-#__rb .__rb-right .__rb-cv{padding:0 1.05rem;min-height:42px;background:#16150f;color:#faf9f6;font-size:14.5px;font-weight:600}
-#__rb .__rb-right .__rb-cv:hover{background:#14509b;color:#faf9f6;text-decoration:none}
+#__rb a:hover{color:#14509b}
+#__rb .__rb-home{min-height:calc(var(--u)*4.25);margin-right:auto;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;font-optical-sizing:auto;font-weight:400;font-size:calc(var(--u)*1.5);line-height:1.6;letter-spacing:-.022em;white-space:nowrap;color:#16150f}
+#__rb .__rb-go{display:flex;align-items:center;gap:0 calc(var(--u)*1.9);margin-right:44px}
+#__rb .__rb-right{display:flex;align-items:center;gap:0 calc(var(--u)*.75)}
+#__rb .__rb-right .__rb-cv{padding:0 calc(var(--u)*1.15);min-height:44px;box-sizing:border-box;background:#16150f;color:#faf9f6;font-size:calc(var(--u)*.92);font-weight:600;letter-spacing:normal}
+#__rb .__rb-right .__rb-cv:hover{background:#14509b;color:#faf9f6}
 /* the other theme, as the main pages offer it; without scripts it is absent */
 #__rb #__rb-theme{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:#55524a;cursor:pointer}
 #__rb #__rb-theme[hidden]{display:none}
@@ -191,35 +156,45 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
 /* a piece's own theme button gives way to the bar's, which presses it */
 :root #themeBtn,:root #themebtn{display:none !important}
 /* the piece's own facts, from the measurement that counts every page, and
-   how it was made, in the owner's words from pieces.json */
-#__rb .__rb-row,#__rb .__rb-from{font-size:14px;line-height:1.5;padding:.55rem 0;border:0}
-#__rb .__rb-row{order:3;flex:1 1 auto;color:#55524a;font-variant-numeric:tabular-nums}
+   how it was made, in the owner's words from pieces.json. They stand under
+   the bar's one line, on the page's own ground. */
+#__rb:has(.__rb-row){border-bottom-width:0}
+#__rb:has(.__rb-row)::after{content:"";order:2;flex:0 0 100%;height:1px;background:#ddd9cf;box-shadow:-50vw 0 #ddd9cf,50vw 0 #ddd9cf}
+#__rb.__rb-under:has(.__rb-row)::after{display:none}
+#__rb#__rb .__rb-row,#__rb#__rb .__rb-from{font-size:calc(var(--u)*.875);line-height:1.5;letter-spacing:0;margin:0;padding:calc(var(--u)*.85) 0 0;border:0;background:none;box-shadow:none}
+#__rb .__rb-row{order:3;flex:1 1 auto;color:#55524a}
 #__rb .__rb-from{order:4;flex:0 1 auto;font-weight:400;color:#55524a}
 #__rb .__rb-from[open]{flex-basis:100%}
-#__rb .__rb-from summary{cursor:pointer;font-weight:500;list-style:none}
+#__rb .__rb-from summary{cursor:pointer;gap:0;min-height:0;padding:0;border:0;font:inherit;font-weight:500;list-style:none;background:none;color:inherit}
 #__rb .__rb-from summary::-webkit-details-marker{display:none}
-#__rb .__rb-from summary::before{content:"+";display:inline-block;width:1em}
+#__rb .__rb-from summary::before{content:"+";display:inline-block;width:.9em}
 #__rb .__rb-from[open] summary::before{content:"\2212"}
 #__rb .__rb-from summary:hover{color:#14509b}
 #__rb .__rb-from summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 #__rb .__rb-from p{margin:.35rem 0 .3rem;max-width:72ch;font:inherit;color:inherit}
 #__rb .__rb-from b{font-weight:600}
-#__rb:has(.__rb-row)::after{content:"";order:2;flex:0 0 calc(100% + 2*clamp(1rem,4vw,2rem));margin:0 calc(-1*clamp(1rem,4vw,2rem));border-top:1px solid #ddd9cf}
-#__rb.__rb-under:has(.__rb-row)::after{display:none}
+@media (max-width:60rem){#__rb{column-gap:calc(var(--u)*1.2)}#__rb .__rb-go{gap:0 calc(var(--u)*1.35)}}
 @media (max-width:44rem){
   /* two rows, as on the main pages: the name and the controls, then the places */
-  #__rb{column-gap:.3rem}
-  #__rb .__rb-home{min-height:54px;font-size:1.08em}
-  #__rb .__rb-right{gap:0 .3rem}
-  #__rb .__rb-right .__rb-cv{padding:0 .85rem;min-height:38px;font-size:14px}
-  #__rb .__rb-go{order:1;flex:1 0 100%;gap:0 1.6rem;border-top:1px solid #ddd9cf}
-  #__rb .__rb-row{flex-basis:100%;padding-bottom:.1rem}
+  #__rb{column-gap:0}
+  #__rb .__rb-home{min-height:calc(var(--u)*3.45);font-size:calc(var(--u)*1.32)}
+  #__rb .__rb-right{gap:0 calc(var(--u)*.3)}
+  #__rb .__rb-right .__rb-cv{padding:0 calc(var(--u)*.85);min-height:38px;font-size:calc(var(--u)*.88)}
+  #__rb .__rb-go{order:1;flex:1 0 100%;gap:0 calc(var(--u)*1.75);margin:0;border-top:1px solid #ddd9cf}
+  /* the facts take two short lines, the second shared with how it was made */
+  #__rb#__rb .__rb-row{display:contents}
+  #__rb#__rb .__rb-row,#__rb#__rb .__rb-from{font-size:calc(var(--u)*.8125)}
+  #__rb .__rb-row>*{order:3;padding-top:calc(var(--u)*.7);margin-right:calc(var(--u)*.45)}
+  #__rb .__rb-row>.dossier-counts{flex:1 1 60%;margin-right:0}
+  #__rb .__rb-row>.dossier-cites{padding-top:0}
+  #__rb#__rb .__rb-from{padding-top:0}
+  #__rb .__rb-from[open]{order:5}
   #__rb .__rb-from summary{display:flex;align-items:center;min-height:44px}
-  #__rb .__rb-row+.__rb-from,#__rb .__rb-from{padding-top:0}
   #__rb-pill a,#__rb-pill.__rb-pair a,#__rb-hire .hire-links a{
     min-height:44px;min-width:44px;align-items:center;padding-block:.35rem
   }
 }
+@media (max-width:22.5rem){#__rb .__rb-home{font-size:calc(var(--u)*1.2)}#__rb .__rb-right .__rb-cv{padding:0 calc(var(--u)*.65)}#__rb #__rb-theme{width:38px}}
 /* The script in the head puts the reader's choice on <html>, or dark where
    there is none, before anything is painted. The media query is for a browser
    that runs no scripts, which gets the theme its system asks for. Keyed to the
@@ -235,7 +210,7 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
   :root:not([data-theme="light"]) #__rb .__rb-row{color:#b9bbc1}
   :root:not([data-theme="light"]) #__rb .__rb-from{color:#b9bbc1}
   :root:not([data-theme="light"]) #__rb .__rb-from summary:hover{color:#8fb6ee}
-  :root:not([data-theme="light"]) #__rb::after{border-top-color:#26282d}
+  :root:not([data-theme="light"]) #__rb::after{background:#26282d;box-shadow:-50vw 0 #26282d,50vw 0 #26282d}
   :root:not([data-theme="light"]) #__rb .__rb-go{border-color:#26282d}
   :root:not([data-theme="light"]) #__rb #__rb-theme{color:#b9bbc1}
   :root:not([data-theme="light"]) #__rb #__rb-theme:hover{color:#8fb6ee}
@@ -249,7 +224,7 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
 :root[data-theme="dark"] #__rb .__rb-row{color:#b9bbc1}
 :root[data-theme="dark"] #__rb .__rb-from{color:#b9bbc1}
 :root[data-theme="dark"] #__rb .__rb-from summary:hover{color:#8fb6ee}
-:root[data-theme="dark"] #__rb::after{border-top-color:#26282d}
+:root[data-theme="dark"] #__rb::after{background:#26282d;box-shadow:-50vw 0 #26282d,50vw 0 #26282d}
 :root[data-theme="dark"] #__rb .__rb-go{border-color:#26282d}
 :root[data-theme="dark"] #__rb #__rb-theme{color:#b9bbc1}
 :root[data-theme="dark"] #__rb #__rb-theme:hover{color:#8fb6ee}
@@ -423,12 +398,15 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
 <style>
 #__rb-hire{
   display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;
-  padding:1.25rem clamp(1rem,4vw,2rem);margin:1.5rem auto 0;
+  --u:max(16px,1rem);--g:clamp(20px,4vw,48px);
+  padding:1.6rem var(--g);margin:1.5rem auto 0;
   border-block:1px solid #ddd9cf;background:#faf9f6;color:#16150f;
   font:500 15px/1.5 InterVar,system-ui,sans-serif;letter-spacing:normal;
   text-align:left;text-transform:none;white-space:normal;overflow-wrap:anywhere
 }
-#__rb-hire > div{max-width:70ch;margin:auto}
+@media (min-width:100rem){#__rb-hire{--u:clamp(16px,min(8px + .5vw,1.76svh),20px)}}
+#__rb-hire > div{max-width:none;margin:0;padding-inline:max(0px,50% - var(--u)*41 + var(--g))}
+#__rb-hire > div > *{max-width:70ch}
 #__rb-hire .hire-links{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-block:.65rem}
 #__rb-hire a{color:#14509b;font:inherit;text-decoration:underline;text-underline-offset:.2em}
 #__rb-hire a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
@@ -511,61 +489,59 @@ document.addEventListener('DOMContentLoaded', function () {
      pill now carries its style. -->
 <style id="__rbp-style">
 #__rb-pill{
-  position:fixed;left:14px;bottom:14px;z-index:2147483000;
-  display:inline-flex;align-items:center;gap:.45rem;padding:.58rem .9rem;
-  background:rgba(22,21,15,.93);color:#faf9f6;text-decoration:none;border-radius:99px;
-  font:600 12.5px/1 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  border:1px solid rgba(255,255,255,.16);box-shadow:0 6px 22px rgba(0,0,0,.28);
+  position:fixed;left:14px;bottom:14px;z-index:2147483000;box-sizing:border-box;
+  display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .9rem;
+  background:#faf9f6;color:#55524a;text-decoration:none;border:1px solid #bfb9aa;border-radius:0;
+  font:560 14.7px/1 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:0;
   opacity:0;transform:translateY(6px);pointer-events:none;
   transition:opacity .2s ease,transform .2s ease;
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
 }
 #__rb-pill.__on,#__rb-pill:focus-visible{opacity:1;transform:none;pointer-events:auto}
-#__rb-pill:hover{background:#16150f;color:#fff}
+#__rb-pill:hover{background:#16150f;border-color:#16150f;color:#faf9f6}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
-  :root:not([data-theme="light"]) #__rb-pill:hover{background:#fff;color:#000}
+  :root:not([data-theme="light"]) #__rb-pill{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
+  :root:not([data-theme="light"]) #__rb-pill:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 }
-:root[data-theme="dark"] #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
-:root[data-theme="dark"] #__rb-pill:hover{background:#fff;color:#000}
+:root[data-theme="dark"] #__rb-pill{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
+:root[data-theme="dark"] #__rb-pill:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 @media (prefers-reduced-motion:reduce){#__rb-pill{transition:none}}
 @media print{#__rb-pill{display:none !important}}
 /* On a phone nothing floats over the words. The way back stands in the flow:
    at the foot of a page that has the bar, and at the head of one that has not. */
 @media (max-width:44rem){
   #__rb-pill:not(.__rb-pair){position:static;margin:1.25rem 1rem;opacity:1;transform:none;pointer-events:auto;transition:none;
-    padding:.35rem 0;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:#14509b;font-size:15px;font-weight:560}
+    padding:.35rem 0;background:none;border:0;color:#14509b;font-size:15px;font-weight:560}
   :root[data-theme="dark"] #__rb-pill:not(.__rb-pair){background:none;color:#8fb6ee}
 }
 #__rb-pill.__rb-pair{
-  max-width:calc(100% - 28px);padding:0;border:0;background:none;
-  box-shadow:none;border-radius:0;backdrop-filter:none;gap:6px;
+  max-width:calc(100% - 28px);padding:0;border:0;background:none;gap:6px;
 }
 /* The single pill's dark-face and hover fills outrank the rule above, and
    showed as a light block in the gap between the two links. The pair is a
    container, not a surface: only its links are painted. */
 :root #__rb-pill.__rb-pair,:root #__rb-pill.__rb-pair:hover{
-  background:none;border-color:transparent;box-shadow:none;
-  -webkit-backdrop-filter:none;backdrop-filter:none
+  background:none;border-color:transparent
 }
 #__rb-pill.__rb-pair a{
-  display:block;min-width:0;box-sizing:border-box;padding:10px 8px;
+  display:inline-flex;align-items:center;min-width:0;min-height:44px;box-sizing:border-box;padding:0 .9rem;
   font:inherit;line-height:1.25;text-align:center;overflow-wrap:anywhere;
-  background:#16150f;color:#faf9f6;border:1px solid #8a847c;border-radius:0;text-decoration:none
+  background:#faf9f6;color:#55524a;border:1px solid #bfb9aa;border-radius:0;text-decoration:none
 }
+#__rb-pill.__rb-pair a:hover{background:#16150f;border-color:#16150f;color:#faf9f6}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
+  :root:not([data-theme="light"]) #__rb-pill.__rb-pair a{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
+  :root:not([data-theme="light"]) #__rb-pill.__rb-pair a:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 }
-:root[data-theme="dark"] #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
-#__rb-pill.__rb-pair a:hover{ text-decoration:underline }
+:root[data-theme="dark"] #__rb-pill.__rb-pair a{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
+:root[data-theme="dark"] #__rb-pill.__rb-pair a:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 #__rb-pill.__rb-pair a:focus-visible,#__rb a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
-@media (min-width:44.001rem){body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}}
-@media (max-width:44rem){
+@media (min-width:64.001rem) and (min-height:40.001rem){body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}}
+@media (max-width:64rem),(max-height:40rem){
   :root #__rb-pill.__rb-pair,:root[data-theme] #__rb-pill.__rb-pair{position:static;display:flex;justify-content:space-between;gap:1rem;width:100%;max-width:none !important;margin:0 !important;box-sizing:border-box;
     padding:0 1rem;opacity:1;transform:none;pointer-events:auto;transition:none;background:#faf9f6;border:0;border-bottom:1px solid #ddd9cf}
   :root[data-theme="dark"] #__rb-pill.__rb-pair{background:#0d0e11;border-color:#26282d}
-  :root[data-theme] #__rb-pill.__rb-pair a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0;background:none;border:0;color:#55524a;font-size:14px;font-weight:520}
-  :root[data-theme="dark"] #__rb-pill.__rb-pair a{color:#b9bbc1}
+  :root[data-theme] #__rb-pill.__rb-pair a,:root[data-theme] #__rb-pill.__rb-pair a:hover{min-height:2.75rem;padding:0;background:none;border:0;color:#55524a;font-size:14px;font-weight:520}
+  :root[data-theme="dark"] #__rb-pill.__rb-pair a,:root[data-theme="dark"] #__rb-pill.__rb-pair a:hover{color:#b9bbc1}
 }
 /* A tool keeps its original provenance line in the end card. */
 #__rb-from{margin:0;font:400 13px/1.45 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#66635a;max-width:70ch}
@@ -606,7 +582,7 @@ document.addEventListener('DOMContentLoaded', function () {
   .__fs.__end{-webkit-mask-image:none;mask-image:none}
   .__fs:focus-visible{outline:2px solid #14509b;outline-offset:2px}
   :root[data-theme="dark"] .__fs:focus-visible{outline-color:#8fb6ee}
-  svg.__fsd{display:block;width:var(--fsw) !important;min-width:var(--fsw) !important;max-width:none !important;height:auto !important}
+  :is(svg,canvas).__fsd{display:block;width:var(--fsw) !important;min-width:var(--fsw) !important;max-width:none !important;height:auto !important}
 }
 </style>
 <!-- With scripts off nothing ever adds the __on class, and the only way
@@ -668,6 +644,8 @@ document.addEventListener('DOMContentLoaded', function () {
     for(var a=o;a&&a!==document.body;a=a.parentElement)
       if(/grid|flex/.test(getComputedStyle(a.parentElement).display)) a.style.minWidth='0';
     f.addEventListener('scroll',function(){ f.classList.toggle('__end',f.scrollLeft+f.clientWidth>=f.scrollWidth-4); },{passive:true});
+    /* a drawing whose left edge is mostly ground opens at its middle */
+    if(s.getAttribute('data-open')==='middle') f.scrollLeft=(f.scrollWidth-f.clientWidth)/2;
   }
   function fit(){
     if(!phone.matches) return;
@@ -676,6 +654,13 @@ document.addEventListener('DOMContentLoaded', function () {
       var w=s.getBoundingClientRect().width; if(w<30) return;
       var m=smallest(s); if(!m||m>=FLOOR-.5) return;
       s.style.setProperty('--fsw',Math.ceil(w*FLOOR/m)+'px'); frame(s);
+    });
+    /* a canvas has no text to measure: it states the size it sets its words at,
+       and its own script redraws it at the new width */
+    [].forEach.call(document.querySelectorAll('canvas[data-words]:not(.__fsd)'),function(c){
+      var r=c.getBoundingClientRect(),d=c.__wide||(c.__wide=+c.getAttribute('data-wide')||1100),m=c.getAttribute('data-words')*r.width/d;
+      if(r.width<30||m>=FLOOR-.5) return;
+      c.style.setProperty('--fsw',Math.ceil(d*FLOOR/c.getAttribute('data-words'))+'px'); frame(c); dispatchEvent(new Event('resize'));
     });
   }
   var due=null;

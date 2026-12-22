@@ -7,9 +7,9 @@
 <style>
 :root{
   color-scheme: light;
-  --plane:#faf9f6; --panel:#ffffff; --sunk:#f2f0e9;
-  --ink:#16150f; --ink-2:#3d3c39; --ink-3:#615e56;
-  --rule:#dcdbd3; --rule-2:#c2c0b6; --hair:rgba(8,8,8,.09);
+  --plane:#faf9f6; --panel:#faf9f6; --sunk:#f2f0e9;
+  --ink:#16150f; --ink-2:#55524a; --ink-3:#66635a;
+  --rule:#ddd9cf; --rule-2:#bfb9aa; --hair:rgba(8,8,8,.09);
   --accent:#14509b;  /* the site's accent, used for the tax basis */
   --accent-2:#0047ab;
   --book:#615e56; --edge:#807b72;    /* the book basis, deliberately inert */
@@ -17,62 +17,63 @@
   --good:#1f6b3a;
   --grid:#e7e6df;
   --s1:#14509b; --s2:#0d7a86; --s3:#b3541e; --s4:#1f6b3a; --s5:#6c5ba8;
+  --serif:"Source Serif 4","SourceSerif4","Iowan Old Style",Georgia,serif;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     color-scheme: dark;
-    --plane:#0d0e11; --panel:#15161a; --sunk:#1b1c21;
-    --ink:#f3f3ef; --ink-2:#c0bfb8; --ink-3:#9a9ca4;
-    --rule:#2a2a27; --rule-2:#3a3a36; --hair:rgba(243,243,239,.10);
-    --accent:#7fb0e8; --accent-2:#9cc4f0;
+    --plane:#0d0e11; --panel:#0d0e11; --sunk:#15161a;
+    --ink:#f3f3f0; --ink-2:#b9bbc1; --ink-3:#8f929a;
+    --rule:#26282d; --rule-2:#3c3e45; --hair:rgba(243,243,239,.10);
+    --accent:#8fb6ee; --accent-2:#b2ccf5;
     --book:#a6a6a0; --edge:#777982; --warn:#e08163; --good:#5fb37f;
     --grid:#1e1e1c;
-    --s1:#7fb0e8; --s2:#4fb5c0; --s3:#e08a5a; --s4:#5fb37f; --s5:#ab9ce8;
+    --s1:#8fb6ee; --s2:#4fb5c0; --s3:#e08a5a; --s4:#5fb37f; --s5:#ab9ce8;
   }
 }
 :root[data-theme="dark"]{
   color-scheme: dark;
-  --plane:#0d0e11; --panel:#15161a; --sunk:#1b1c21;
-  --ink:#f3f3ef; --ink-2:#c0bfb8; --ink-3:#9a9ca4;
-  --rule:#2a2a27; --rule-2:#3a3a36; --hair:rgba(243,243,239,.10);
-  --accent:#7fb0e8; --accent-2:#9cc4f0;
+  --plane:#0d0e11; --panel:#0d0e11; --sunk:#15161a;
+  --ink:#f3f3f0; --ink-2:#b9bbc1; --ink-3:#8f929a;
+  --rule:#26282d; --rule-2:#3c3e45; --hair:rgba(243,243,239,.10);
+  --accent:#8fb6ee; --accent-2:#b2ccf5;
   --book:#a6a6a0; --edge:#777982; --warn:#e08163; --good:#5fb37f;
   --grid:#1e1e1c;
-  --s1:#7fb0e8; --s2:#4fb5c0; --s3:#e08a5a; --s4:#5fb37f; --s5:#ab9ce8;
+  --s1:#8fb6ee; --s2:#4fb5c0; --s3:#e08a5a; --s4:#5fb37f; --s5:#ab9ce8;
 }
-/* Reuse the manifest's OFL subsets. All glyphs used by this piece are
-   already in the revenue-recognition cuts, including the tabular figures. */
+/* Reuse the manifest's OFL subset for the headings and result figures; the
+   words and the columns of figures are the site's Inter. */
 @font-face{font-family:"Source Serif 4";font-weight:200 900;font-display:swap;src:url("fonts/sourceserif4-revenue-recognition.woff2") format("woff2")}
-@font-face{font-family:"JetBrains Mono";font-weight:100 800;font-display:swap;src:url("fonts/jetbrainsmono-revenue-recognition.woff2") format("woff2")}
 @font-face{font-family:"Article Sans";font-weight:100 900;font-display:swap;src:url("InterVariable-sub.woff2") format("woff2")}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
+@media (min-width:100rem){html{font-size:clamp(100%,min(.5rem + .5vw,1.76svh),125%)}}
 body{
-  --code:"JetBrains Mono",monospace;--sans:"Article Sans",sans-serif;
-  background:var(--plane);color:var(--ink);font:1.125rem/1.62 "Source Serif 4",serif;
+  --code:"Article Sans",sans-serif;--sans:"Article Sans",sans-serif;
+  background:var(--plane);color:var(--ink);font:1.0625rem/1.62 var(--sans);
   -webkit-font-smoothing:antialiased;accent-color:var(--accent)
 }
-.wrap{max-width:63rem;margin:auto;padding:clamp(1rem,3vw,2rem) clamp(1rem,4vw,2.5rem) 5rem;
+.wrap{max-width:82rem;margin:auto;padding:clamp(1.9rem,4.4vw,3.4rem) clamp(1.25rem,4vw,3rem) 5rem;
   overflow-wrap:anywhere}
-.wrap > p,.foot p,.limit,.against,.measure,.stakes p{max-width:38rem;margin-inline:auto}
+.wrap > p,.foot p,.limit,.against,.measure,.stakes p{max-width:41rem}
 p{margin:0 0 1.15em}
 a{color:var(--accent);text-underline-offset:.18em}
 .wrap :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-code,.mono,svg text,.num,.rule-no,.big,.v,.readout .n{
-  font-family:var(--code);font-variant-numeric:tabular-nums}
-code{font-size:.86em}
+svg text,td.num,.scale-plot b{font-family:var(--code);font-variant-numeric:tabular-nums}
+.big,.v,.readout .n,.readings b{font-family:var(--serif);font-weight:400;font-variant-numeric:lining-nums}
+code{font:.9em ui-monospace,SFMono-Regular,Menlo,monospace}
 .eyebrow,.byline b,.fork h3,.rule-no,figcaption b,.kpi b,.limit b,.lever legend,.slab,.readout b,
 .v-plate figcaption,thead th{
-  display:block;font:600 .78rem/1.4 var(--code);
-  color:var(--ink-2);margin:0 0 .45rem
+  display:block;font:560 .875rem/1.45 var(--sans);
+  color:var(--ink-3);margin:0 0 .45rem
 }
 
 /* Opening plate. The gap bridge's three inks keep their meanings here.
    The labels reflow in HTML while the marks share one continuous scale. */
 .wrap > .eyebrow{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;max-width:none;margin-bottom:.6rem}
-h1,h2,h3{font-weight:620;line-height:1.08;letter-spacing:-.032em;text-wrap:balance}
-h1{font-size:clamp(2.1rem,9.5vw,4.3rem);margin:0 0 .34em}
-.v-plate{border-block:2px solid var(--ink);margin:0 0 .55rem;padding:1rem 0;
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;letter-spacing:-.022em;text-wrap:balance}
+h1{font-size:clamp(2.5rem,5.4vw,4.9rem);line-height:1.02;letter-spacing:-.028em;margin:0 0 .4em}
+.v-plate{border-block:1px solid var(--ink);margin:0 0 .55rem;padding:1rem 0;
   font:520 clamp(.8rem,1.5vw,1rem)/1.4 var(--sans);font-variant-numeric:tabular-nums}
 .v-plate figcaption{display:flex;justify-content:space-between;max-width:none;margin:0 0 .9rem;
   padding-bottom:.6rem;border-bottom:1px solid var(--rule-2)}
@@ -82,8 +83,8 @@ h1{font-size:clamp(2.1rem,9.5vw,4.3rem);margin:0 0 .34em}
 .readings div:nth-child(2),.parts :where(div:nth-child(2)){text-align:center}
 .readings div:last-child,.parts :where(div:last-child){text-align:right}
 .readings{color:var(--ink-2);margin-bottom:.4rem}
-.readings b,.parts b,.scale-plot b{font:600 1.08em/1.2 var(--code);letter-spacing:-.035em}
-.readings b{font-size:clamp(1.2rem,6vw,3.25rem);line-height:1;color:var(--ink);letter-spacing:-.06em}
+.parts b,.scale-plot b{font:600 1em/1.2 var(--code)}
+.readings b{font-size:clamp(1.6rem,5.4vw,4rem);line-height:1.05;color:var(--ink);letter-spacing:-.03em}
 .readings div:nth-child(2) b{color:var(--ink-2)}
 .scale-plot{position:relative}
 .scale-plot svg{display:block;width:100%;height:72px}
@@ -92,67 +93,70 @@ h1{font-size:clamp(2.1rem,9.5vw,4.3rem);margin:0 0 .34em}
 .scale-plot .close{transform:translate(-100%,-50%);padding-right:.6rem}
 .scale-plot span.tax{left:calc(1.25% + .55rem);transform:translateY(-50%);color:var(--accent)}
 .v-plate .tax{--part:var(--accent)}
-.v-plate .capital{--part:var(--s2)}
-.v-plate .growth{--part:var(--s3)}
-.v-plate .adjust{--part:var(--s5)}
+.v-plate .capital{--part:var(--ink-3)}
+.v-plate .growth{--part:var(--ink)}
+.v-plate .adjust{--part:var(--rule-2)}
 .v-plate rect{fill:var(--part)}
 .parts{margin-top:.65rem;padding-top:.75rem;border-top:1px solid var(--rule)}
 .parts div{display:block;white-space:nowrap}
 .parts div::before{content:"";display:inline-block;width:.6em;height:.6em;background:var(--part);margin-right:.42em}
 .parts b{margin-left:.3em}
-.wrap > .trace{display:flex;gap:1.5rem;max-width:none;margin:0 0 1.1rem;
+.wrap > .trace{display:flex;gap:1.5rem;max-width:none;margin:0 0 1.6rem;
   font:560 .875rem/1.45 var(--sans)}
 .trace a{padding-block:.35rem}
 #gap-arithmetic,.wrap > h2{scroll-margin-top:1.25rem}
-.wrap > .finding{font-size:clamp(1.2rem,2.5vw,1.65rem);line-height:1.32;letter-spacing:-.018em;
-  font-weight:540;max-width:46rem;text-wrap:pretty;margin:1.3rem auto 1rem}
-.wrap > .dek{color:var(--ink-2);max-width:46rem}
+.wrap > .finding{font-family:var(--serif);font-size:clamp(1.45rem,2.6vw,2rem);line-height:1.25;letter-spacing:-.018em;
+  font-weight:400;max-width:50rem;text-wrap:pretty;margin:1.3rem 0 1rem}
+.wrap > .dek{color:var(--ink-2)}
 .byline{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:1rem 2rem;
   padding:1.15rem 0;border-block:1px solid var(--rule-2);font:.825rem/1.5 var(--sans)}
 .byline div:nth-child(4){grid-column:span 2}
 
 /* The two readings, then the relative importance of their assumptions. */
 h2{margin:3.4rem 0 1rem;font-size:clamp(1.78rem,4vw,2.65rem)}
-.wrap > h2,.verdict h2{border-top:2px solid var(--ink);padding-top:.8rem}
-.rule-no{color:var(--accent);font-size:.88rem}
+.wrap > h2,.verdict h2{border-top:1px solid var(--ink);padding-top:1rem}
+.rule-no{color:var(--ink-3);font-size:.875rem;letter-spacing:0}
 .verdict h2{margin-top:2.5rem}
 .fork{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin:1.5rem 0}
 .fork > div,.kpi{border-top:1px solid var(--rule-2);padding-top:.85rem}
-.big{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:580;letter-spacing:-.045em;line-height:1.1;margin:0}
+.big{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.028em;line-height:1.05;margin:0}
 .big small{font:500 .8rem var(--sans);color:var(--ink-2);letter-spacing:0}
 .forknote,.kpi .u,.lever .hint,.readout .s,.noscript-note{
   font:.925rem/1.55 var(--sans);color:var(--ink-2);margin:.65rem 0 0}
-.stakes{border-top:2px solid var(--ink);padding:1.2rem 0 0;margin:2.6rem 0 1.75rem}
+.stakes{border-top:1px solid var(--ink);padding:1.2rem 0 0;margin:2.6rem 0 1.75rem}
 .stakes h2,.lever h3{margin:0 0 1rem;font-size:clamp(1.65rem,3.5vw,2.2rem)}
 .stakes .lead{font-weight:600}
 .kpis,.readout{grid-template-columns:repeat(3,1fr);gap:1.4rem}
-.kpi .v,.readout .n{font-size:clamp(1.25rem,2.35vw,1.5rem);font-weight:600;letter-spacing:-.04em;line-height:1.15}
+.kpi .v,.readout .n{font-size:clamp(1.7rem,2.6vw,2.2rem);letter-spacing:-.024em;line-height:1.1}
 .kpi .u,.readout .s{display:block;font-size:.86rem}
 .wrap > .takeaway{font:520 1rem/1.5 var(--sans);color:var(--ink-2);
-  border-left:2px solid var(--accent);padding-left:1rem;margin-bottom:1.6rem}
-.kicker{font:500 .88rem/1.6 var(--code);color:var(--ink-2)}
+  margin-bottom:1.6rem}
+.kicker{font:480 .95rem/1.6 var(--sans);color:var(--ink-2)}
 
 /* Full-width evidence, then a return to the text measure. */
 figure{margin:2rem 0}
 .figbox,.tw{overflow-x:auto;border-block:1px solid var(--rule-2);background:var(--panel)}
 .figbox{padding:.85rem 0}
 .figbox svg{width:100%;min-width:47.5rem;height:auto;display:block}
-.wrap #fs-vroot :is(text,.vr-title){font-family:var(--code)}
+.wrap #fs-vroot{--vr-surface:var(--panel);--vr-label:var(--ink-2);--vr-value-ink:var(--ink)}
+.wrap #fs-vroot :is(text,.vr-title){font-family:var(--sans)}
+.wrap #fs-vroot .vr-title{font-size:.95rem;letter-spacing:0;text-transform:none}
+.wrap #fs-vroot .vr-node text:not(.vr-value){font-size:13px;letter-spacing:0;text-transform:none}
 .wrap #fs-vroot{display:grid;gap:1.25rem;align-items:center}
 @media(min-width:48rem){.wrap #fs-vroot{grid-template-columns:1fr 1fr;padding:2rem}}
 figcaption,.cite,.foot,.limit,.key,.scale,.lever,.tw,details{
   font:.91rem/1.55 var(--sans);color:var(--ink-2)}
-figcaption{margin:1rem auto 0}
+figcaption{margin:1rem 0 0;max-width:50rem}
 .key{display:flex;flex-wrap:wrap;gap:.35rem 1.2rem;font-size:.82rem;margin:.8rem 0}
 .key span{display:inline-flex;align-items:center;gap:.4rem}
 .key i{width:10px;height:10px;display:inline-block}
 .key .dash{width:16px;height:0;border-top:2px dashed var(--book)}
 .tw{margin:1.4rem 0}
-table{border-collapse:collapse;width:100%;font-size:.84rem;line-height:1.45;color:var(--ink)}
-caption{text-align:left;padding:.7rem}
-th,td{padding:.65rem .6rem;text-align:right;border-bottom:1px solid var(--rule);vertical-align:top}
+table{border-collapse:collapse;width:100%;font-size:.84rem;line-height:1.45;color:var(--ink);font-variant-numeric:tabular-nums}
+caption{text-align:left;padding:.7rem 0}
+th,td{padding:.65rem .6rem .65rem 0;text-align:right;border-bottom:1px solid var(--rule);vertical-align:top}
 th:first-child,td:first-child{text-align:left;min-width:9rem}
-thead th{display:table-cell;font-size:.69rem;letter-spacing:.045em;background:var(--sunk);
+thead th{display:table-cell;font-size:.75rem;background:none;
   border-bottom:1px solid var(--rule-2);vertical-align:bottom;overflow-wrap:normal}
 td.num{white-space:nowrap}
 td.cite{min-width:16rem;text-align:left;font-size:.81rem}
@@ -162,9 +166,8 @@ tr.tot td{border-top:2px solid var(--rule-2);font-weight:600}
 tbody tr:hover{background:var(--sunk)}
 
 /* The levers and their static readout. */
-.lever,.limit{border-top:2px solid var(--ink);padding:1.3rem;margin-block:2rem;background:var(--panel)}
+.lever,.limit{border-top:1px solid var(--ink);padding:1.3rem 0 0;margin-block:2.4rem}
 .lever h3,.readout .n{color:var(--ink)}
-.lever h3{font-family:"Source Serif 4",serif}
 .lever .hint,.lever fieldset,.scale{margin:0 0 1.1rem}
 .lever fieldset{border:0;padding:0;min-width:0}
 .lever legend{padding:0}
@@ -175,23 +178,21 @@ tbody tr:hover{background:var(--sunk)}
 .scale span:last-child{text-align:right}
 .readout,.noscript-note{border-top:1px solid var(--rule);padding-top:1rem}
 :root.js .noscript-note{display:none}
-.limit{border-color:var(--warn);font-size:.96rem}
-.limit b{color:var(--warn)}
-details{border:1px solid var(--edge);padding:.75rem .95rem;margin:1.3rem 0;background:var(--panel)}
+.limit{font-size:.96rem}
+.limit b{color:var(--ink)}
+details{border-block:1px solid var(--rule);padding:.8rem 0;margin:1.3rem 0}
 details + details{margin-top:-1px}
 summary{cursor:pointer;font-weight:560;color:var(--ink)}
 summary::marker{color:var(--accent)}
 details[open] summary{margin-bottom:.7rem}
-.foot{margin-top:4rem;border-top:2px solid var(--ink);padding-top:1.5rem}
+.foot{margin-top:4rem;border-top:1px solid var(--ink);padding-top:1.5rem}
 @media(max-width:48rem){
   .parts b{display:block;margin:.18rem 0 0}
   .byline{grid-template-columns:1fr 1fr;gap:1rem}
   .byline div:nth-child(n+3){grid-column:span 2}
   .kpis,.readout{grid-template-columns:1fr}
-  .kpi .v{font-size:1.55rem}
 }
 @media(max-width:36rem){
-  .wrap > .eyebrow{font-size:.655rem;gap:.18rem 1rem}
   .v-plate{padding:.65rem 0}
   .wrap > .trace{font-size:.82rem;gap:1.15rem}
   .wrap > .finding{margin-top:1rem}
@@ -201,7 +202,6 @@ details[open] summary{margin-bottom:.7rem}
   .parts{font-size:clamp(.69rem,3.13vw,.8rem);gap:.18rem;padding-top:.6rem;margin-top:.45rem}
   .parts b{font-size:1.16em}
   .fork{grid-template-columns:1fr;gap:1.15rem}
-  .lever,.limit{padding:1rem}
   .wrap > h2{margin-top:2.5rem}
 }
 @media(max-width:23.5rem){
@@ -266,6 +266,9 @@ details[open] summary{margin-bottom:.7rem}
   addEventListener('afterprint',function(){ set(t); setTimeout(function(){ paper=false; },0); });
 })();
 </script>
+<link rel="stylesheet" href="pieces.css?v=4ae79239">
+
+<style id="__title">@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}h1{view-transition-name:piece-title;width:fit-content}</style>
 <!--/__meta-->
 </head>
 <body>
@@ -281,19 +284,25 @@ details[open] summary{margin-bottom:.7rem}
 @font-face{font-family:"SourceSerif4";font-style:italic;font-weight:400;font-display:swap;src:url("fonts/sourceserif4-chrome-italic.woff2") format("woff2")}
 h1{font-family:"SourceSerif4","Iowan Old Style",Georgia,serif !important;font-weight:400 !important;letter-spacing:-.024em !important;line-height:1.04 !important;font-optical-sizing:auto}
 h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spacing:-.016em}
+/* The main header, line for line: the same column, the same height, the name
+   in the same serif at the same size, so the bar holds still when a reader
+   comes in from the site. --u is the site's rem, for a page that sets its own,
+   and it grows on a wide screen by the rule the site's own does. */
+@media (min-width:100rem){#__rb#__rb{--u:clamp(16px,min(8px + .5vw,1.76svh),20px)}}
 #__rb{
-  box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:0 1.6rem;
-  margin:0;padding:0 clamp(1rem,4vw,2rem);border:0;border-bottom:1px solid #ddd9cf;border-radius:0;background:#faf9f6;
-  font:500 15px/1.4 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  letter-spacing:-.006em;color:#55524a;
+  --u:max(16px,1rem);--g:clamp(20px,4vw,48px);
+  box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:0 calc(var(--u)*2);
+  width:auto;max-width:none;margin:0;padding:0 calc(var(--g) + max(0px,50% - var(--u)*41));border:0;border-bottom:1px solid #ddd9cf;border-radius:0;background:#faf9f6;
+  font:520 calc(var(--u)*.95)/1.6 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  letter-spacing:-.005em;color:#55524a;text-align:left;
 }
 #__rb a{color:#55524a;border:0;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;min-height:44px}
-#__rb a:hover{color:#14509b;text-decoration:underline;text-underline-offset:.25em}
-#__rb .__rb-home{min-height:60px;margin-right:auto;font-weight:680;font-size:1.2em;letter-spacing:-.035em;white-space:nowrap;color:#16150f}
-#__rb .__rb-go{display:flex;align-items:center;gap:0 1.75rem;font-weight:520}
-#__rb .__rb-right{display:flex;align-items:center;gap:0 .75rem}
-#__rb .__rb-right .__rb-cv{padding:0 1.05rem;min-height:42px;background:#16150f;color:#faf9f6;font-size:14.5px;font-weight:600}
-#__rb .__rb-right .__rb-cv:hover{background:#14509b;color:#faf9f6;text-decoration:none}
+#__rb a:hover{color:#14509b}
+#__rb .__rb-home{min-height:calc(var(--u)*4.25);margin-right:auto;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;font-optical-sizing:auto;font-weight:400;font-size:calc(var(--u)*1.5);line-height:1.6;letter-spacing:-.022em;white-space:nowrap;color:#16150f}
+#__rb .__rb-go{display:flex;align-items:center;gap:0 calc(var(--u)*1.9);margin-right:44px}
+#__rb .__rb-right{display:flex;align-items:center;gap:0 calc(var(--u)*.75)}
+#__rb .__rb-right .__rb-cv{padding:0 calc(var(--u)*1.15);min-height:44px;box-sizing:border-box;background:#16150f;color:#faf9f6;font-size:calc(var(--u)*.92);font-weight:600;letter-spacing:normal}
+#__rb .__rb-right .__rb-cv:hover{background:#14509b;color:#faf9f6}
 /* the other theme, as the main pages offer it; without scripts it is absent */
 #__rb #__rb-theme{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:#55524a;cursor:pointer}
 #__rb #__rb-theme[hidden]{display:none}
@@ -306,35 +315,45 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
 /* a piece's own theme button gives way to the bar's, which presses it */
 :root #themeBtn,:root #themebtn{display:none !important}
 /* the piece's own facts, from the measurement that counts every page, and
-   how it was made, in the owner's words from pieces.json */
-#__rb .__rb-row,#__rb .__rb-from{font-size:14px;line-height:1.5;padding:.55rem 0;border:0}
-#__rb .__rb-row{order:3;flex:1 1 auto;color:#55524a;font-variant-numeric:tabular-nums}
+   how it was made, in the owner's words from pieces.json. They stand under
+   the bar's one line, on the page's own ground. */
+#__rb:has(.__rb-row){border-bottom-width:0}
+#__rb:has(.__rb-row)::after{content:"";order:2;flex:0 0 100%;height:1px;background:#ddd9cf;box-shadow:-50vw 0 #ddd9cf,50vw 0 #ddd9cf}
+#__rb.__rb-under:has(.__rb-row)::after{display:none}
+#__rb#__rb .__rb-row,#__rb#__rb .__rb-from{font-size:calc(var(--u)*.875);line-height:1.5;letter-spacing:0;margin:0;padding:calc(var(--u)*.85) 0 0;border:0;background:none;box-shadow:none}
+#__rb .__rb-row{order:3;flex:1 1 auto;color:#55524a}
 #__rb .__rb-from{order:4;flex:0 1 auto;font-weight:400;color:#55524a}
 #__rb .__rb-from[open]{flex-basis:100%}
-#__rb .__rb-from summary{cursor:pointer;font-weight:500;list-style:none}
+#__rb .__rb-from summary{cursor:pointer;gap:0;min-height:0;padding:0;border:0;font:inherit;font-weight:500;list-style:none;background:none;color:inherit}
 #__rb .__rb-from summary::-webkit-details-marker{display:none}
-#__rb .__rb-from summary::before{content:"+";display:inline-block;width:1em}
+#__rb .__rb-from summary::before{content:"+";display:inline-block;width:.9em}
 #__rb .__rb-from[open] summary::before{content:"\2212"}
 #__rb .__rb-from summary:hover{color:#14509b}
 #__rb .__rb-from summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 #__rb .__rb-from p{margin:.35rem 0 .3rem;max-width:72ch;font:inherit;color:inherit}
 #__rb .__rb-from b{font-weight:600}
-#__rb:has(.__rb-row)::after{content:"";order:2;flex:0 0 calc(100% + 2*clamp(1rem,4vw,2rem));margin:0 calc(-1*clamp(1rem,4vw,2rem));border-top:1px solid #ddd9cf}
-#__rb.__rb-under:has(.__rb-row)::after{display:none}
+@media (max-width:60rem){#__rb{column-gap:calc(var(--u)*1.2)}#__rb .__rb-go{gap:0 calc(var(--u)*1.35)}}
 @media (max-width:44rem){
   /* two rows, as on the main pages: the name and the controls, then the places */
-  #__rb{column-gap:.3rem}
-  #__rb .__rb-home{min-height:54px;font-size:1.08em}
-  #__rb .__rb-right{gap:0 .3rem}
-  #__rb .__rb-right .__rb-cv{padding:0 .85rem;min-height:38px;font-size:14px}
-  #__rb .__rb-go{order:1;flex:1 0 100%;gap:0 1.6rem;border-top:1px solid #ddd9cf}
-  #__rb .__rb-row{flex-basis:100%;padding-bottom:.1rem}
+  #__rb{column-gap:0}
+  #__rb .__rb-home{min-height:calc(var(--u)*3.45);font-size:calc(var(--u)*1.32)}
+  #__rb .__rb-right{gap:0 calc(var(--u)*.3)}
+  #__rb .__rb-right .__rb-cv{padding:0 calc(var(--u)*.85);min-height:38px;font-size:calc(var(--u)*.88)}
+  #__rb .__rb-go{order:1;flex:1 0 100%;gap:0 calc(var(--u)*1.75);margin:0;border-top:1px solid #ddd9cf}
+  /* the facts take two short lines, the second shared with how it was made */
+  #__rb#__rb .__rb-row{display:contents}
+  #__rb#__rb .__rb-row,#__rb#__rb .__rb-from{font-size:calc(var(--u)*.8125)}
+  #__rb .__rb-row>*{order:3;padding-top:calc(var(--u)*.7);margin-right:calc(var(--u)*.45)}
+  #__rb .__rb-row>.dossier-counts{flex:1 1 60%;margin-right:0}
+  #__rb .__rb-row>.dossier-cites{padding-top:0}
+  #__rb#__rb .__rb-from{padding-top:0}
+  #__rb .__rb-from[open]{order:5}
   #__rb .__rb-from summary{display:flex;align-items:center;min-height:44px}
-  #__rb .__rb-row+.__rb-from,#__rb .__rb-from{padding-top:0}
   #__rb-pill a,#__rb-pill.__rb-pair a,#__rb-hire .hire-links a{
     min-height:44px;min-width:44px;align-items:center;padding-block:.35rem
   }
 }
+@media (max-width:22.5rem){#__rb .__rb-home{font-size:calc(var(--u)*1.2)}#__rb .__rb-right .__rb-cv{padding:0 calc(var(--u)*.65)}#__rb #__rb-theme{width:38px}}
 /* The script in the head puts the reader's choice on <html>, or dark where
    there is none, before anything is painted. The media query is for a browser
    that runs no scripts, which gets the theme its system asks for. Keyed to the
@@ -350,7 +369,7 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
   :root:not([data-theme="light"]) #__rb .__rb-row{color:#b9bbc1}
   :root:not([data-theme="light"]) #__rb .__rb-from{color:#b9bbc1}
   :root:not([data-theme="light"]) #__rb .__rb-from summary:hover{color:#8fb6ee}
-  :root:not([data-theme="light"]) #__rb::after{border-top-color:#26282d}
+  :root:not([data-theme="light"]) #__rb::after{background:#26282d;box-shadow:-50vw 0 #26282d,50vw 0 #26282d}
   :root:not([data-theme="light"]) #__rb .__rb-go{border-color:#26282d}
   :root:not([data-theme="light"]) #__rb #__rb-theme{color:#b9bbc1}
   :root:not([data-theme="light"]) #__rb #__rb-theme:hover{color:#8fb6ee}
@@ -364,7 +383,7 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
 :root[data-theme="dark"] #__rb .__rb-row{color:#b9bbc1}
 :root[data-theme="dark"] #__rb .__rb-from{color:#b9bbc1}
 :root[data-theme="dark"] #__rb .__rb-from summary:hover{color:#8fb6ee}
-:root[data-theme="dark"] #__rb::after{border-top-color:#26282d}
+:root[data-theme="dark"] #__rb::after{background:#26282d;box-shadow:-50vw 0 #26282d,50vw 0 #26282d}
 :root[data-theme="dark"] #__rb .__rb-go{border-color:#26282d}
 :root[data-theme="dark"] #__rb #__rb-theme{color:#b9bbc1}
 :root[data-theme="dark"] #__rb #__rb-theme:hover{color:#8fb6ee}
@@ -1106,19 +1125,19 @@ this piece is about, the split of the capital programme, is the smaller of the t
 <text x="109.0" y="289.0" font-size="9.5" text-anchor="middle" fill="var(--ink-3)">growth share nil</text>
 <text x="109.0" y="302.0" font-size="9.5" text-anchor="middle" fill="var(--ink-3)">2.0 per cent terminal</text>
 <line x1="144.9" y1="207.0" x2="211.1" y2="207.0" stroke="var(--rule-2)" stroke-dasharray="3 3"/>
-<rect x="211.1" y="178.0" width="71.8" height="28.9" fill="var(--s2)" opacity=".92"/>
+<rect x="211.1" y="178.0" width="71.8" height="28.9" fill="var(--ink-3)" opacity=".92"/>
 <text x="247.0" y="169.0" font-size="12.5" text-anchor="middle" fill="var(--ink)" font-weight="600">plus 14.50</text>
 <text x="247.0" y="274.0" font-size="11.5" text-anchor="middle" fill="var(--ink)">Growth share</text>
 <text x="247.0" y="289.0" font-size="9.5" text-anchor="middle" fill="var(--ink-3)">nil to 59 per cent</text>
 <text x="247.0" y="302.0" font-size="9.5" text-anchor="middle" fill="var(--ink-3)">both orders averaged</text>
 <line x1="282.9" y1="178.0" x2="349.1" y2="178.0" stroke="var(--rule-2)" stroke-dasharray="3 3"/>
-<rect x="349.1" y="82.5" width="71.8" height="95.5" fill="var(--s3)" opacity=".92"/>
+<rect x="349.1" y="82.5" width="71.8" height="95.5" fill="var(--ink)" opacity=".92"/>
 <text x="385.0" y="73.5" font-size="12.5" text-anchor="middle" fill="var(--ink)" font-weight="600">plus 47.86</text>
 <text x="385.0" y="274.0" font-size="11.5" text-anchor="middle" fill="var(--ink)">Terminal growth</text>
 <text x="385.0" y="289.0" font-size="9.5" text-anchor="middle" fill="var(--ink-3)">2.0 to 3.0 per cent</text>
 <text x="385.0" y="302.0" font-size="9.5" text-anchor="middle" fill="var(--ink-3)">both orders averaged</text>
 <line x1="420.9" y1="82.5" x2="487.1" y2="82.5" stroke="var(--rule-2)" stroke-dasharray="3 3"/>
-<rect x="487.1" y="82.3" width="71.8" height="2.0" fill="var(--s5)" opacity=".92"/>
+<rect x="487.1" y="82.3" width="71.8" height="2.0" fill="var(--rule-2)" opacity=".92"/>
 <text x="523.0" y="73.3" font-size="12.5" text-anchor="middle" fill="var(--ink)" font-weight="600">plus 0.10</text>
 <text x="523.0" y="274.0" font-size="11.5" text-anchor="middle" fill="var(--ink)">Adjustment</text>
 <text x="523.0" y="289.0" font-size="9.5" text-anchor="middle" fill="var(--ink-3)">lattice cell 59</text>
@@ -1612,17 +1631,20 @@ independently verified figure by figure against the pages cited.</p>
 </div>
 </main>
 
-<!--__long--><link rel="stylesheet" href="long.css?v=855a8335"><script src="long.js?v=0a4164a2" defer></script><!--/__long-->
+<!--__long--><link rel="stylesheet" href="long.css?v=84e91bbf"><script src="long.js?v=4e1d0edf" defer></script><!--/__long-->
 <!--__hire-->
 <style>
 #__rb-hire{
   display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;
-  padding:1.25rem clamp(1rem,4vw,2rem);margin:1.5rem auto 0;
+  --u:max(16px,1rem);--g:clamp(20px,4vw,48px);
+  padding:1.6rem var(--g);margin:1.5rem auto 0;
   border-block:1px solid #ddd9cf;background:#faf9f6;color:#16150f;
   font:500 15px/1.5 InterVar,system-ui,sans-serif;letter-spacing:normal;
   text-align:left;text-transform:none;white-space:normal;overflow-wrap:anywhere
 }
-#__rb-hire > div{max-width:70ch;margin:auto}
+@media (min-width:100rem){#__rb-hire{--u:clamp(16px,min(8px + .5vw,1.76svh),20px)}}
+#__rb-hire > div{max-width:none;margin:0;padding-inline:max(0px,50% - var(--u)*41 + var(--g))}
+#__rb-hire > div > *{max-width:70ch}
 #__rb-hire .hire-links{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-block:.65rem}
 #__rb-hire a{color:#14509b;font:inherit;text-decoration:underline;text-underline-offset:.2em}
 #__rb-hire a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
@@ -1705,61 +1727,59 @@ document.addEventListener('DOMContentLoaded', function () {
      pill now carries its style. -->
 <style id="__rbp-style">
 #__rb-pill{
-  position:fixed;left:14px;bottom:14px;z-index:2147483000;
-  display:inline-flex;align-items:center;gap:.45rem;padding:.58rem .9rem;
-  background:rgba(22,21,15,.93);color:#faf9f6;text-decoration:none;border-radius:99px;
-  font:600 12.5px/1 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  border:1px solid rgba(255,255,255,.16);box-shadow:0 6px 22px rgba(0,0,0,.28);
+  position:fixed;left:14px;bottom:14px;z-index:2147483000;box-sizing:border-box;
+  display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .9rem;
+  background:#faf9f6;color:#55524a;text-decoration:none;border:1px solid #bfb9aa;border-radius:0;
+  font:560 14.7px/1 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:0;
   opacity:0;transform:translateY(6px);pointer-events:none;
   transition:opacity .2s ease,transform .2s ease;
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
 }
 #__rb-pill.__on,#__rb-pill:focus-visible{opacity:1;transform:none;pointer-events:auto}
-#__rb-pill:hover{background:#16150f;color:#fff}
+#__rb-pill:hover{background:#16150f;border-color:#16150f;color:#faf9f6}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
-  :root:not([data-theme="light"]) #__rb-pill:hover{background:#fff;color:#000}
+  :root:not([data-theme="light"]) #__rb-pill{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
+  :root:not([data-theme="light"]) #__rb-pill:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 }
-:root[data-theme="dark"] #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
-:root[data-theme="dark"] #__rb-pill:hover{background:#fff;color:#000}
+:root[data-theme="dark"] #__rb-pill{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
+:root[data-theme="dark"] #__rb-pill:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 @media (prefers-reduced-motion:reduce){#__rb-pill{transition:none}}
 @media print{#__rb-pill{display:none !important}}
 /* On a phone nothing floats over the words. The way back stands in the flow:
    at the foot of a page that has the bar, and at the head of one that has not. */
 @media (max-width:44rem){
   #__rb-pill:not(.__rb-pair){position:static;margin:1.25rem 1rem;opacity:1;transform:none;pointer-events:auto;transition:none;
-    padding:.35rem 0;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:#14509b;font-size:15px;font-weight:560}
+    padding:.35rem 0;background:none;border:0;color:#14509b;font-size:15px;font-weight:560}
   :root[data-theme="dark"] #__rb-pill:not(.__rb-pair){background:none;color:#8fb6ee}
 }
 #__rb-pill.__rb-pair{
-  max-width:calc(100% - 28px);padding:0;border:0;background:none;
-  box-shadow:none;border-radius:0;backdrop-filter:none;gap:6px;
+  max-width:calc(100% - 28px);padding:0;border:0;background:none;gap:6px;
 }
 /* The single pill's dark-face and hover fills outrank the rule above, and
    showed as a light block in the gap between the two links. The pair is a
    container, not a surface: only its links are painted. */
 :root #__rb-pill.__rb-pair,:root #__rb-pill.__rb-pair:hover{
-  background:none;border-color:transparent;box-shadow:none;
-  -webkit-backdrop-filter:none;backdrop-filter:none
+  background:none;border-color:transparent
 }
 #__rb-pill.__rb-pair a{
-  display:block;min-width:0;box-sizing:border-box;padding:10px 8px;
+  display:inline-flex;align-items:center;min-width:0;min-height:44px;box-sizing:border-box;padding:0 .9rem;
   font:inherit;line-height:1.25;text-align:center;overflow-wrap:anywhere;
-  background:#16150f;color:#faf9f6;border:1px solid #8a847c;border-radius:0;text-decoration:none
+  background:#faf9f6;color:#55524a;border:1px solid #bfb9aa;border-radius:0;text-decoration:none
 }
+#__rb-pill.__rb-pair a:hover{background:#16150f;border-color:#16150f;color:#faf9f6}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
+  :root:not([data-theme="light"]) #__rb-pill.__rb-pair a{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
+  :root:not([data-theme="light"]) #__rb-pill.__rb-pair a:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 }
-:root[data-theme="dark"] #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
-#__rb-pill.__rb-pair a:hover{ text-decoration:underline }
+:root[data-theme="dark"] #__rb-pill.__rb-pair a{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
+:root[data-theme="dark"] #__rb-pill.__rb-pair a:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 #__rb-pill.__rb-pair a:focus-visible,#__rb a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
-@media (min-width:44.001rem){body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}}
-@media (max-width:44rem){
+@media (min-width:64.001rem) and (min-height:40.001rem){body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}}
+@media (max-width:64rem),(max-height:40rem){
   :root #__rb-pill.__rb-pair,:root[data-theme] #__rb-pill.__rb-pair{position:static;display:flex;justify-content:space-between;gap:1rem;width:100%;max-width:none !important;margin:0 !important;box-sizing:border-box;
     padding:0 1rem;opacity:1;transform:none;pointer-events:auto;transition:none;background:#faf9f6;border:0;border-bottom:1px solid #ddd9cf}
   :root[data-theme="dark"] #__rb-pill.__rb-pair{background:#0d0e11;border-color:#26282d}
-  :root[data-theme] #__rb-pill.__rb-pair a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0;background:none;border:0;color:#55524a;font-size:14px;font-weight:520}
-  :root[data-theme="dark"] #__rb-pill.__rb-pair a{color:#b9bbc1}
+  :root[data-theme] #__rb-pill.__rb-pair a,:root[data-theme] #__rb-pill.__rb-pair a:hover{min-height:2.75rem;padding:0;background:none;border:0;color:#55524a;font-size:14px;font-weight:520}
+  :root[data-theme="dark"] #__rb-pill.__rb-pair a,:root[data-theme="dark"] #__rb-pill.__rb-pair a:hover{color:#b9bbc1}
 }
 /* A tool keeps its original provenance line in the end card. */
 #__rb-from{margin:0;font:400 13px/1.45 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#66635a;max-width:70ch}
@@ -1800,7 +1820,7 @@ document.addEventListener('DOMContentLoaded', function () {
   .__fs.__end{-webkit-mask-image:none;mask-image:none}
   .__fs:focus-visible{outline:2px solid #14509b;outline-offset:2px}
   :root[data-theme="dark"] .__fs:focus-visible{outline-color:#8fb6ee}
-  svg.__fsd{display:block;width:var(--fsw) !important;min-width:var(--fsw) !important;max-width:none !important;height:auto !important}
+  :is(svg,canvas).__fsd{display:block;width:var(--fsw) !important;min-width:var(--fsw) !important;max-width:none !important;height:auto !important}
 }
 </style>
 <!-- With scripts off nothing ever adds the __on class, and the only way
@@ -1862,6 +1882,8 @@ document.addEventListener('DOMContentLoaded', function () {
     for(var a=o;a&&a!==document.body;a=a.parentElement)
       if(/grid|flex/.test(getComputedStyle(a.parentElement).display)) a.style.minWidth='0';
     f.addEventListener('scroll',function(){ f.classList.toggle('__end',f.scrollLeft+f.clientWidth>=f.scrollWidth-4); },{passive:true});
+    /* a drawing whose left edge is mostly ground opens at its middle */
+    if(s.getAttribute('data-open')==='middle') f.scrollLeft=(f.scrollWidth-f.clientWidth)/2;
   }
   function fit(){
     if(!phone.matches) return;
@@ -1870,6 +1892,13 @@ document.addEventListener('DOMContentLoaded', function () {
       var w=s.getBoundingClientRect().width; if(w<30) return;
       var m=smallest(s); if(!m||m>=FLOOR-.5) return;
       s.style.setProperty('--fsw',Math.ceil(w*FLOOR/m)+'px'); frame(s);
+    });
+    /* a canvas has no text to measure: it states the size it sets its words at,
+       and its own script redraws it at the new width */
+    [].forEach.call(document.querySelectorAll('canvas[data-words]:not(.__fsd)'),function(c){
+      var r=c.getBoundingClientRect(),d=c.__wide||(c.__wide=+c.getAttribute('data-wide')||1100),m=c.getAttribute('data-words')*r.width/d;
+      if(r.width<30||m>=FLOOR-.5) return;
+      c.style.setProperty('--fsw',Math.ceil(d*FLOOR/c.getAttribute('data-words'))+'px'); frame(c); dispatchEvent(new Event('resize'));
     });
   }
   var due=null;
