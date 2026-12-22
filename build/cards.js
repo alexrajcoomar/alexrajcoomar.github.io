@@ -161,8 +161,9 @@ const siteCard = { slug: '__site', says: [String(site.short || '').trim(), plain
 
 /* The globe on the card: painted in a box this many pixels wide, shown at this
    width, with its centre here. The box is smaller than the picture so lines
-   and marks keep enough weight to read when the card is shown 300 wide. */
-const GLOBE = { box: 600, shown: 1080, x: 1178, y: 324 };
+   and marks keep enough weight to read when the card is shown 300 wide. The
+   contours leave out their levels: a lone 12 says nothing without the key. */
+const GLOBE = { box: 600, shown: 1080, x: 1178, y: 324, levels: false };
 
 function siteCardHTML(globe) {
   const line = esc(site.headline).replace(/&lt;(\/?)em&gt;/g, '<$1em>');
@@ -200,8 +201,9 @@ async function takeGlobe(browser) {
       const g = document.getElementById('atlasmini');
       return g && g.__repaint && g.hasAttribute('data-contours-ms');
     }, null, { timeout: 20000 });
-    const png = await page.evaluate(async box => {
+    const png = await page.evaluate(async ({ box, levels }) => {
       const g = document.getElementById('atlasmini');
+      if (!levels) g.setAttribute('data-no-levels', '');
       await Promise.all(["500 9.5px 'IBMPlexMono'", "600 10px 'IBMPlexMono'"].map(f => document.fonts.load(f)));
       for (const k of ['width', 'height']) g.style.setProperty(k, box + 'px', 'important');
       g.style.setProperty('max-width', 'none', 'important');
@@ -209,7 +211,7 @@ async function takeGlobe(browser) {
       g.__repaint();
       const c = g.querySelector('canvas');
       return c.width === box * 2 && c.height === box * 2 ? c.toDataURL('image/png') : '';
-    }, GLOBE.box);
+    }, GLOBE);
     if (!png) throw new Error('the globe did not take the box the card asks for');
     if (refused.length) throw new Error('the home page asked for ' + refused[0]);
     return png;

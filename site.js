@@ -2030,8 +2030,9 @@
         if (best && !small) tags.push([best[0], best[1], k]);
       }
       /* the index contours carry their level, so the field states what it
-         measures; the plate specification names the kernel */
-      if (!tags.length || dragT) return;
+         measures; the plate specification names the kernel. The link preview
+         shows the globe without its key, so it asks for no levels. */
+      if (!tags.length || dragT || host.hasAttribute("data-no-levels")) return;
       ctx.save();
       ctx.font = "500 8px 'IBMPlexMono', ui-monospace, monospace";
       ctx.textAlign = "center";
