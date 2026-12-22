@@ -56,7 +56,7 @@
     var bar = doc.getElementById("__rb");
     if (bar) bar.parentNode.insertBefore(wrap, bar.nextSibling); else doc.body.insertBefore(wrap, doc.body.firstChild);
     function pinned() {
-      if (innerWidth > 704) return;
+      if (innerWidth > 1024) return;
       wrap.classList.toggle("still", [].slice.call(doc.body.querySelectorAll("*")).some(function (el) {
         if (wrap.contains(el) || el.closest("table")) return false;
         var cs = getComputedStyle(el);

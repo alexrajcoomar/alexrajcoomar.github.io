@@ -8,8 +8,8 @@
  },
  "summary": {
   "copy": 51,
-  "styling": 10,
-  "untouched": 8,
+  "styling": 11,
+  "untouched": 7,
   "new": 9,
   "pieces": 78
  },
@@ -2649,7 +2649,7 @@
   "potter-ledger": {
    "url": "potter-ledger.html",
    "title": "The Potter Ledger",
-   "class": "untouched",
+   "class": "styling",
    "changes": [
     "restored cards, method notes, stat tiles and marking"
    ],

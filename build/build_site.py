@@ -316,7 +316,7 @@ def _digest(text):
 def stamp_assets(generated):
     """generated: name -> the text this build is about to write. Anything not
     generated is read from disk, because it is hand-written and already there."""
-    for name in ("site.css", "figures.css", "site.js", "atlas.js", "atlas-sample.js", "long.css", "long.js"):
+    for name in ("site.css", "figures.css", "site.js", "atlas.js", "atlas-sample.js", "long.css", "long.js", "pieces.css", "voice.css"):
         if name in generated:
             ASSET_V[name] = _digest(generated[name])
             continue
@@ -421,7 +421,7 @@ def head(title, desc, page, extra="", cls=""):
 <meta property="og:image" content="{SITE_URL}/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{esc(SHORT)} · portfolio">
+<meta property="og:image:alt" content="{esc(". ".join(x.rstrip(".") for x in preview_says()))}. The words stand beside the globe the home page opens on.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{SITE_URL}/og-card.png">
 <link rel="canonical" href="{SITE_URL}/{'' if page=='index.html' else page}">
@@ -1020,18 +1020,23 @@ def proof_callout():
 
 # The link preview. A link to this site pasted into a message, a post or a
 # search result is read before anyone clicks it, and it is the only part of
-# the site that reader sees. It says what the site already records and
-# nothing more: the eyebrow and the co-op term from content/pieces.json, and
-# the first paid-work proof content/resume.json declares, in the resume's own
-# words. build/cards.js draws the same lines onto og-card.png from the same
-# two files, and check 48 holds the card's record and every shell page's
-# description to what is derived here.
+# the site that reader sees. The picture carries two lines, the name and the
+# headline, beside the home page's own globe; the description under it
+# carries the co-op term and the first paid-work proof. All four come from
+# content/pieces.json and content/resume.json and nothing is typed here.
+# build/cards.js draws the two lines onto og-card.png from the same file, and
+# check 48 holds the card's record and every shell page's description to what
+# is derived here.
 def preview_says():
-    """The four lines the site card draws, as plain text: kicker, title,
-    the availability line, and the paid-work proof (empty when the resume
-    declares none)."""
-    kicker = html.unescape(re.sub(r"<[^>]+>", "", S.get("eyebrow") or "")).strip() or "Portfolio"
-    sub = ("Available for co-op, %s" % COOP_TERM) if COOP_TERM else "Research, interactive study tools and references"
+    """The two lines the site card draws, as plain text: the name and the
+    headline the home page opens on."""
+    return [SHORT, html.unescape(re.sub(r"<[^>]+>", "", S.get("headline") or "")).strip()]
+
+
+def preview_hire():
+    """The availability and the first paid-work proof the resume declares, as
+    one sentence pair for a page's description, or nothing when the site
+    records neither."""
     proof = ""
     for entry in (RESUME_D.get("experience") or []):
         pr = entry.get("proof") or {}
@@ -1042,14 +1047,7 @@ def preview_says():
                 fig += ", " + pr["when"].strip()
             proof = " \u00b7 ".join(x for x in (role, fig) if x)
             break
-    return [kicker, SHORT, sub, proof]
-
-
-def preview_hire():
-    """The availability and the proof as one sentence pair for a page's
-    description, or nothing when the site records neither."""
-    _k, _t, sub, proof = preview_says()
-    return " ".join(x + "." for x in ((sub if COOP_TERM else ""), proof) if x)
+    return " ".join(x + "." for x in (("Available for co-op, %s" % COOP_TERM) if COOP_TERM else "", proof) if x)
 
 
 RESUME_PDF = "Alex-Rajcoomar-Resume.pdf"
@@ -1765,7 +1763,7 @@ def shelf_row(k, p, extra="", fp=False):
             <h3><a href="{p['url']}">{esc(p['t'])}</a></h3>
             <p class="s">{esc(p['s'])}</p>
             {rule}
-            <p class="meta dossier" data-dossier="{esc(p['slug'])}">{kind_chip(p)}{surf(p, dossier=True)}{mins}<span class="metadate">{esc(p['d'])}</span>{tags}<span class="dossier-cites">Linked pieces: {link_degree(p['slug'])}</span></p>
+            <p class="meta dossier" data-dossier="{esc(p['slug'])}">{kind_chip(p)}{surf(p, dossier=True)}{mins}<span class="metadate">{esc(p['d'])}</span>{tags}{cites_span(p)}</p>
             {extra}
           </div>
           <div class="sr-n"><span class="tnum">{md(p['words'], 'words', p['slug'])}</span><span class="tnum">{md(p['figures'], 'figures', p['slug'], str(p['figures']))}</span><span class="tnum">{md(p['tables'], 'tables', p['slug'], str(p['tables']))}</span></div>
@@ -2329,8 +2327,7 @@ def corpus_svg():
            f'The independent block and the coursework block are close to the same size." '
            f'class="corpusfig">']
     out.append('<style>'
-      '.cf-h{font:600 11px/1 InterVar,Helvetica,Arial,sans-serif;letter-spacing:.09em;'
-      'text-transform:uppercase;fill:var(--ink-3)}'
+      '.cf-h{font:600 12.5px/1 InterVar,Helvetica,Arial,sans-serif;fill:var(--ink)}'
       '.cf-n{font:400 11.5px/1 InterVar,Helvetica,Arial,sans-serif;fill:var(--ink-2)}'
       '.cf-t{font:500 11.5px/1 InterVar,Helvetica,Arial,sans-serif;fill:var(--ink)}'
       '.cf-v{font:400 11px/1 InterVar,Helvetica,Arial,sans-serif;fill:var(--ink-3);'
@@ -3002,7 +2999,7 @@ def _lens_finding_facts():
         "prov": [
             "mscore-results.csv records the Sino-Forest FY2010 score (%s)." % _minus(m_c, 6),
             "inputs-as-filed.csv records continuing operations ($%s) vs net income ($%s)." % (k(sf["cont"]), k(sf["net"])),
-            "The same row records the Beneish flags at %s and %s." % (_minus(cut_hi), _minus(cut_lo)),
+            "The Sino-Forest FY2010 row of mscore-results.csv records the Beneish flags at %s and %s." % (_minus(cut_hi), _minus(cut_lo)),
             "flagged-in-hindsight.html scores the same filing under %d readings of the model: %s."
             % (len(reads), ", ".join(_minus(m) for _n, _d, m in reads)),
         ],
@@ -3011,7 +3008,7 @@ def _lens_finding_facts():
         "mscore-results.csv records the Sino-Forest FY2010 score (%s)." % _minus(m_c, 6),
         "inputs-as-filed.csv records continuing operations ($%s), net income ($%s), CFO ($%s) and total assets ($%s)."
         % (k(sf["cont"]), k(sf["net"]), k(sf["cfo"]), k(sf["ta"])),
-        "The same row records the Beneish flags at %s and %s." % (_minus(cut_hi), _minus(cut_lo)),
+        "The Sino-Forest FY2010 row of mscore-results.csv records the Beneish flags at %s and %s." % (_minus(cut_hi), _minus(cut_lo)),
         "flagged-in-hindsight.html scores the same filing under %d readings of the model: %s."
         % (len(reads), ", ".join(_minus(m) for _n, _d, m in reads)),
     ])
@@ -3560,7 +3557,11 @@ def exhibits():
                        f'{icon("go") if ic == "go" else ""}</a>' for h, t, ic in c["links"])
         also = "".join(f'<li><a href="{esc(evidence_href(r, p))}">{esc(plain_name(p)[0])}</a><span>{esc(plain_name(p)[1])}</span></li>'
                        for p in exhibit_more(r, f["slug"]))
-        steps = "".join("<li>%s</li>" % esc(x) for x in f["prov"])
+        # a file this list names is one press away, when the tree holds it
+        steps = "".join("<li>%s</li>" % re.sub(
+            r"[A-Za-z0-9][\w/-]*(?:\.[\w-]+)*\.(?:csv|json|html|py)\b",
+            lambda m: '<a href="%s">%s</a>' % (m[0], m[0]) if os.path.isfile(os.path.join(ROOT, m[0])) else m[0],
+            esc(x)) for x in f["prov"])
         head = "".join("<span>%s</span> " % esc(x) for x in re.split(r"(?<=[.]) ", c["h"])).strip()
         head = head.replace(esc(c["em"]), "<em>%s</em>" % esc(c["em"]), 1)
         out.append(f"""<section class="exhibit" id="{rid}" data-role="{rid}" data-url="{esc(f['href'].split('#')[0])}" aria-labelledby="{rid}-h">
@@ -4674,7 +4675,6 @@ def marks_block():
     # a mark whose file is missing has no reading; check 34 refuses the build
     # over that, and this page says so rather than falling over first
     thin = min([v["thinnest_px"] for v in V.values() if v["thinnest_px"]] or [0])
-    ins = V["brand"].get("inspect") or {}
 
     def srow(lbl, mark, cell, scale, px, tpx):
         return ('<tr><th scope="row">{}</th><td>{}</td><td class="tnum">{}</td>'
@@ -4689,19 +4689,9 @@ def marks_block():
     rows = "".join(
         srow(lbl, V[k]["mark"], share(V[k]["drawn"], V[k]["of"]), V[k]["scale"], V[k]["px"],
              V[k]["thinnest_px"])
-        for k, lbl in (("brand", "The header, at rest"),
-                       ("favicon", "The tab icon"),
+        for k, lbl in (("favicon", "The tab icon"),
                        ("controls", "The tests of controls"),
-                       ("atlas", "The Atlas"),
-                       ("author", "Beside the author's name"),
                        ("card", "The link-preview card")))
-    if ins:
-        rows += srow("The header, under a pointer", V["brand"]["mark"],
-                     share(ins["drawn"], V["brand"]["of"]), ins["scale"], V["brand"]["px"],
-                     ins["thinnest_px"])
-    if not SL.get("missing"):
-        rows += srow("The seal, above the facts", "seal", share(SL["drawn"], SL["elements"]),
-                     SL["scale"], SL["px"], SL["thinnest_px"])
     # the figure is generated rather than reduced from a file, so its cell
     # counts what the statement's figures draw between them
     rows += srow("The figure on every statement row", "fingerprint",
@@ -4730,9 +4720,9 @@ def marks_block():
     band on a real arc, and a calibration band of {SL['stations']} stations exactly {SL['step']:g} degrees apart,
     {SL['ticks']} of them fine ticks, {SL['cardinals']} cardinal rules, and the north station left to the observer
     rather than drawn as a tick. The sheet intends divisions every {SL['step']:g} degrees for the polar datum and that
-    file carries them every 45; this one carries them every {SL['step']:g}. Of its {SL['elements']} elements the site draws {SL['drawn']}: the innermost ring is
-    {marks_mod.SEAL_DROP:g} units and could not hold an edge at any size this
-    site uses, so it is dropped rather than drawn as a smear.</p>""")
+    file carries them every 45; this one carries them every {SL['step']:g}. Its innermost ring is
+    {marks_mod.SEAL_DROP:g} units and could not hold an edge at the size it was drawn for, so a drawing of it keeps
+    {SL['drawn']} of its {SL['elements']} elements. The build still checks the file, and no page shows it.</p>""")
 
     return f"""
 <section class="band colo ground" id="marks">
@@ -4741,16 +4731,12 @@ def marks_block():
     <span class="count">{F['elements'] + G['elements'] + SL.get('elements', 0)} elements in {len(F['marks']) + G['n'] + (0 if SL.get('missing') else 1)} files</span></div>
   <div class="prose measure">
     <p>The identity is drawn rather than typed: a monogram whose A and R stand on one vertical datum, in the
-    header of every generated page, on the bar at the top of every standalone piece, in the tab icon, and
-    on the link-preview card a pasted link shows.
-    In the header it holds two layers. At rest it draws the {V['brand']['drawn']} strokes of the letters;
-    point at it or reach it with a keyboard and it draws the {ins.get('drawn', 0)} construction elements those
-    letters were measured from, which are the circle the A sits in, the datum both letters stand on, and the
-    ticks at the apex and the two feet. The other two marks stand where they mean something. The delta heads the
+    tab icon of every page and on the link-preview card a pasted link shows. The header carries the name in
+    type and no mark. The delta heads the
     tests of controls because its own sequence is that page's: evidence, a change, a verified datum, a ledger
-    record. The polar datum stands beside the author's name because it is this site's own
-    sphere abstracted, and the filled node at its north pole is the author's mark among the
-    {format(len(ATLAS['points']), ',')} on that sphere.</p>
+    record. The polar datum is this site's own sphere abstracted, and the filled node at its north pole is the
+    author's mark among the {format(len(ATLAS['points']), ',')} on that sphere. The Atlas draws the sphere itself,
+    so the datum is kept in the files and no page shows it.</p>
     <p>A stroke renders at its width times the size it is drawn, over the {F['grid']} unit grid the marks are
     authored on, so a line thinner than one device pixel cannot hold an edge. Each surface therefore draws
     only what it can hold and multiplies every stroke it keeps by one factor. The thinnest line any surface
@@ -5023,12 +5009,14 @@ def page_colophon(summary=None):
 
       <dt>The link-preview cards</dt>
       <dd>The picture a pasted link shows is drawn by <code>build/cards.js</code> from
-      <code>content/pieces.json</code>, one for each listed piece and one for the site. Its type is the
-      same subset, read from this repository and embedded in the card as a data URI, so drawing a card
-      asks the network for nothing; its mark is the monogram's card reduction in the ledger of marks
-      below; its address is the host of the site's own URL, {esc(SITE_HOST)}. The tool records the host
-      and the digest of the face each card was drawn with in <code>content/cards.json</code>, and the
-      build fails on a card drawn for another host or from another font file.</dd>
+      <code>content/pieces.json</code>, one for each listed piece and one for the site. The site's card is
+      the globe the home page opens on, taken from that page as it is drawn there, beside the name and the
+      headline; it is drawn again when a piece is added or taken away, or when the drawing itself changes.
+      A piece's card prints its title, its line, its kind and date, the monogram's card reduction from the
+      ledger of marks below, and the host of the site's own URL, {esc(SITE_HOST)}. The type is this
+      repository's own subsets, embedded in the card as data URIs, so drawing a card asks the network for
+      nothing. The tool records that host and the digest of each face in <code>content/cards.json</code>,
+      and the build fails on a card drawn for another host or from another font file.</dd>
 
       <dt>A number you can open</dt>
       <dd>A counted number on these pages is set with a dotted underline. Pointing at it or pressing it
@@ -5048,12 +5036,9 @@ def page_colophon(summary=None):
       shell pages paint no drop shadow; the search panel sits on the browser's own backdrop. On a
       piece a shadow sits only under what floats over its text: the contents drawer on a phone, the
       reading-position pill, the section menu and the tips; a piece's own sheet keeps whatever it
-      declared. One accent, blue, for the independent work on the sphere and for links. A second
-      accent, violet, means one thing: a link one document's prose makes to another. It is the colour
-      of the chords on the Atlas, of the key entry that names them and of the link counts in the
-      sphere's card, and it appears nowhere else; it is violet because no figure on this site has spent
-      that hue. The home sphere is a smaller plate with one thing to say at a time, so its chords take the
-      blue. A panel sits one step above the ground behind a one-pixel edge. Dark mode is a selected set of tokens rather than an inversion, and the
+      declared. One accent, blue: the independent work on the sphere, the links on a page, and on both
+      spheres the chords, a chord being a link one document's prose makes to another. A chord is told from
+      a mark by being a line. A panel sits one step above the ground behind a one-pixel edge. Dark mode is a selected set of tokens rather than an inversion, and the
       manual toggle wins over the system setting in both directions.</dd>
 
       <dt>An exhibit for each role</dt>
@@ -5281,19 +5266,25 @@ RETURN_BAR = """
 @font-face{font-family:"SourceSerif4";font-style:italic;font-weight:400;font-display:swap;src:url("fonts/sourceserif4-chrome-italic.woff2") format("woff2")}
 h1{font-family:"SourceSerif4","Iowan Old Style",Georgia,serif !important;font-weight:400 !important;letter-spacing:-.024em !important;line-height:1.04 !important;font-optical-sizing:auto}
 h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spacing:-.016em}
+/* The main header, line for line: the same column, the same height, the name
+   in the same serif at the same size, so the bar holds still when a reader
+   comes in from the site. --u is the site's rem, for a page that sets its own,
+   and it grows on a wide screen by the rule the site's own does. */
+@media (min-width:100rem){#__rb#__rb{--u:clamp(16px,min(8px + .5vw,1.76svh),20px)}}
 #__rb{
-  box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:0 1.6rem;
-  margin:0;padding:0 clamp(1rem,4vw,2rem);border:0;border-bottom:1px solid #ddd9cf;border-radius:0;background:#faf9f6;
-  font:500 15px/1.4 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  letter-spacing:-.006em;color:#55524a;
+  --u:max(16px,1rem);--g:clamp(20px,4vw,48px);
+  box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:0 calc(var(--u)*2);
+  width:auto;max-width:none;margin:0;padding:0 calc(var(--g) + max(0px,50% - var(--u)*41));border:0;border-bottom:1px solid #ddd9cf;border-radius:0;background:#faf9f6;
+  font:520 calc(var(--u)*.95)/1.6 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  letter-spacing:-.005em;color:#55524a;text-align:left;
 }
 #__rb a{color:#55524a;border:0;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;min-height:44px}
-#__rb a:hover{color:#14509b;text-decoration:underline;text-underline-offset:.25em}
-#__rb .__rb-home{min-height:60px;margin-right:auto;font-weight:680;font-size:1.2em;letter-spacing:-.035em;white-space:nowrap;color:#16150f}
-#__rb .__rb-go{display:flex;align-items:center;gap:0 1.75rem;font-weight:520}
-#__rb .__rb-right{display:flex;align-items:center;gap:0 .75rem}
-#__rb .__rb-right .__rb-cv{padding:0 1.05rem;min-height:42px;background:#16150f;color:#faf9f6;font-size:14.5px;font-weight:600}
-#__rb .__rb-right .__rb-cv:hover{background:#14509b;color:#faf9f6;text-decoration:none}
+#__rb a:hover{color:#14509b}
+#__rb .__rb-home{min-height:calc(var(--u)*4.25);margin-right:auto;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;font-optical-sizing:auto;font-weight:400;font-size:calc(var(--u)*1.5);line-height:1.6;letter-spacing:-.022em;white-space:nowrap;color:#16150f}
+#__rb .__rb-go{display:flex;align-items:center;gap:0 calc(var(--u)*1.9);margin-right:44px}
+#__rb .__rb-right{display:flex;align-items:center;gap:0 calc(var(--u)*.75)}
+#__rb .__rb-right .__rb-cv{padding:0 calc(var(--u)*1.15);min-height:44px;box-sizing:border-box;background:#16150f;color:#faf9f6;font-size:calc(var(--u)*.92);font-weight:600;letter-spacing:normal}
+#__rb .__rb-right .__rb-cv:hover{background:#14509b;color:#faf9f6}
 /* the other theme, as the main pages offer it; without scripts it is absent */
 #__rb #__rb-theme{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:#55524a;cursor:pointer}
 #__rb #__rb-theme[hidden]{display:none}
@@ -5306,35 +5297,45 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
 /* a piece's own theme button gives way to the bar's, which presses it */
 :root #themeBtn,:root #themebtn{display:none !important}
 /* the piece's own facts, from the measurement that counts every page, and
-   how it was made, in the owner's words from pieces.json */
-#__rb .__rb-row,#__rb .__rb-from{font-size:14px;line-height:1.5;padding:.55rem 0;border:0}
-#__rb .__rb-row{order:3;flex:1 1 auto;color:#55524a;font-variant-numeric:tabular-nums}
+   how it was made, in the owner's words from pieces.json. They stand under
+   the bar's one line, on the page's own ground. */
+#__rb:has(.__rb-row){border-bottom-width:0}
+#__rb:has(.__rb-row)::after{content:"";order:2;flex:0 0 100%;height:1px;background:#ddd9cf;box-shadow:-50vw 0 #ddd9cf,50vw 0 #ddd9cf}
+#__rb.__rb-under:has(.__rb-row)::after{display:none}
+#__rb#__rb .__rb-row,#__rb#__rb .__rb-from{font-size:calc(var(--u)*.875);line-height:1.5;letter-spacing:0;margin:0;padding:calc(var(--u)*.85) 0 0;border:0;background:none;box-shadow:none}
+#__rb .__rb-row{order:3;flex:1 1 auto;color:#55524a}
 #__rb .__rb-from{order:4;flex:0 1 auto;font-weight:400;color:#55524a}
 #__rb .__rb-from[open]{flex-basis:100%}
-#__rb .__rb-from summary{cursor:pointer;font-weight:500;list-style:none}
+#__rb .__rb-from summary{cursor:pointer;gap:0;min-height:0;padding:0;border:0;font:inherit;font-weight:500;list-style:none;background:none;color:inherit}
 #__rb .__rb-from summary::-webkit-details-marker{display:none}
-#__rb .__rb-from summary::before{content:"+";display:inline-block;width:1em}
+#__rb .__rb-from summary::before{content:"+";display:inline-block;width:.9em}
 #__rb .__rb-from[open] summary::before{content:"\\2212"}
 #__rb .__rb-from summary:hover{color:#14509b}
 #__rb .__rb-from summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 #__rb .__rb-from p{margin:.35rem 0 .3rem;max-width:72ch;font:inherit;color:inherit}
 #__rb .__rb-from b{font-weight:600}
-#__rb:has(.__rb-row)::after{content:"";order:2;flex:0 0 calc(100% + 2*clamp(1rem,4vw,2rem));margin:0 calc(-1*clamp(1rem,4vw,2rem));border-top:1px solid #ddd9cf}
-#__rb.__rb-under:has(.__rb-row)::after{display:none}
+@media (max-width:60rem){#__rb{column-gap:calc(var(--u)*1.2)}#__rb .__rb-go{gap:0 calc(var(--u)*1.35)}}
 @media (max-width:44rem){
   /* two rows, as on the main pages: the name and the controls, then the places */
-  #__rb{column-gap:.3rem}
-  #__rb .__rb-home{min-height:54px;font-size:1.08em}
-  #__rb .__rb-right{gap:0 .3rem}
-  #__rb .__rb-right .__rb-cv{padding:0 .85rem;min-height:38px;font-size:14px}
-  #__rb .__rb-go{order:1;flex:1 0 100%;gap:0 1.6rem;border-top:1px solid #ddd9cf}
-  #__rb .__rb-row{flex-basis:100%;padding-bottom:.1rem}
+  #__rb{column-gap:0}
+  #__rb .__rb-home{min-height:calc(var(--u)*3.45);font-size:calc(var(--u)*1.32)}
+  #__rb .__rb-right{gap:0 calc(var(--u)*.3)}
+  #__rb .__rb-right .__rb-cv{padding:0 calc(var(--u)*.85);min-height:38px;font-size:calc(var(--u)*.88)}
+  #__rb .__rb-go{order:1;flex:1 0 100%;gap:0 calc(var(--u)*1.75);margin:0;border-top:1px solid #ddd9cf}
+  /* the facts take two short lines, the second shared with how it was made */
+  #__rb#__rb .__rb-row{display:contents}
+  #__rb#__rb .__rb-row,#__rb#__rb .__rb-from{font-size:calc(var(--u)*.8125)}
+  #__rb .__rb-row>*{order:3;padding-top:calc(var(--u)*.7);margin-right:calc(var(--u)*.45)}
+  #__rb .__rb-row>.dossier-counts{flex:1 1 60%;margin-right:0}
+  #__rb .__rb-row>.dossier-cites{padding-top:0}
+  #__rb#__rb .__rb-from{padding-top:0}
+  #__rb .__rb-from[open]{order:5}
   #__rb .__rb-from summary{display:flex;align-items:center;min-height:44px}
-  #__rb .__rb-row+.__rb-from,#__rb .__rb-from{padding-top:0}
   #__rb-pill a,#__rb-pill.__rb-pair a,#__rb-hire .hire-links a{
     min-height:44px;min-width:44px;align-items:center;padding-block:.35rem
   }
 }
+@media (max-width:22.5rem){#__rb .__rb-home{font-size:calc(var(--u)*1.2)}#__rb .__rb-right .__rb-cv{padding:0 calc(var(--u)*.65)}#__rb #__rb-theme{width:38px}}
 /* The script in the head puts the reader's choice on <html>, or dark where
    there is none, before anything is painted. The media query is for a browser
    that runs no scripts, which gets the theme its system asks for. Keyed to the
@@ -5350,7 +5351,7 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
   :root:not([data-theme="light"]) #__rb .__rb-row{color:#b9bbc1}
   :root:not([data-theme="light"]) #__rb .__rb-from{color:#b9bbc1}
   :root:not([data-theme="light"]) #__rb .__rb-from summary:hover{color:#8fb6ee}
-  :root:not([data-theme="light"]) #__rb::after{border-top-color:#26282d}
+  :root:not([data-theme="light"]) #__rb::after{background:#26282d;box-shadow:-50vw 0 #26282d,50vw 0 #26282d}
   :root:not([data-theme="light"]) #__rb .__rb-go{border-color:#26282d}
   :root:not([data-theme="light"]) #__rb #__rb-theme{color:#b9bbc1}
   :root:not([data-theme="light"]) #__rb #__rb-theme:hover{color:#8fb6ee}
@@ -5364,7 +5365,7 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
 :root[data-theme="dark"] #__rb .__rb-row{color:#b9bbc1}
 :root[data-theme="dark"] #__rb .__rb-from{color:#b9bbc1}
 :root[data-theme="dark"] #__rb .__rb-from summary:hover{color:#8fb6ee}
-:root[data-theme="dark"] #__rb::after{border-top-color:#26282d}
+:root[data-theme="dark"] #__rb::after{background:#26282d;box-shadow:-50vw 0 #26282d,50vw 0 #26282d}
 :root[data-theme="dark"] #__rb .__rb-go{border-color:#26282d}
 :root[data-theme="dark"] #__rb #__rb-theme{color:#b9bbc1}
 :root[data-theme="dark"] #__rb #__rb-theme:hover{color:#8fb6ee}
@@ -5436,61 +5437,59 @@ RETURN_PILL = """
      pill now carries its style. -->
 <style id="__rbp-style">
 #__rb-pill{
-  position:fixed;left:14px;bottom:14px;z-index:2147483000;
-  display:inline-flex;align-items:center;gap:.45rem;padding:.58rem .9rem;
-  background:rgba(22,21,15,.93);color:#faf9f6;text-decoration:none;border-radius:99px;
-  font:600 12.5px/1 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  border:1px solid rgba(255,255,255,.16);box-shadow:0 6px 22px rgba(0,0,0,.28);
+  position:fixed;left:14px;bottom:14px;z-index:2147483000;box-sizing:border-box;
+  display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .9rem;
+  background:#faf9f6;color:#55524a;text-decoration:none;border:1px solid #bfb9aa;border-radius:0;
+  font:560 14.7px/1 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:0;
   opacity:0;transform:translateY(6px);pointer-events:none;
   transition:opacity .2s ease,transform .2s ease;
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
 }
 #__rb-pill.__on,#__rb-pill:focus-visible{opacity:1;transform:none;pointer-events:auto}
-#__rb-pill:hover{background:#16150f;color:#fff}
+#__rb-pill:hover{background:#16150f;border-color:#16150f;color:#faf9f6}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
-  :root:not([data-theme="light"]) #__rb-pill:hover{background:#fff;color:#000}
+  :root:not([data-theme="light"]) #__rb-pill{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
+  :root:not([data-theme="light"]) #__rb-pill:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 }
-:root[data-theme="dark"] #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
-:root[data-theme="dark"] #__rb-pill:hover{background:#fff;color:#000}
+:root[data-theme="dark"] #__rb-pill{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
+:root[data-theme="dark"] #__rb-pill:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 @media (prefers-reduced-motion:reduce){#__rb-pill{transition:none}}
 @media print{#__rb-pill{display:none !important}}
 /* On a phone nothing floats over the words. The way back stands in the flow:
    at the foot of a page that has the bar, and at the head of one that has not. */
 @media (max-width:44rem){
   #__rb-pill:not(.__rb-pair){position:static;margin:1.25rem 1rem;opacity:1;transform:none;pointer-events:auto;transition:none;
-    padding:.35rem 0;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:#14509b;font-size:15px;font-weight:560}
+    padding:.35rem 0;background:none;border:0;color:#14509b;font-size:15px;font-weight:560}
   :root[data-theme="dark"] #__rb-pill:not(.__rb-pair){background:none;color:#8fb6ee}
 }
 #__rb-pill.__rb-pair{
-  max-width:calc(100% - 28px);padding:0;border:0;background:none;
-  box-shadow:none;border-radius:0;backdrop-filter:none;gap:6px;
+  max-width:calc(100% - 28px);padding:0;border:0;background:none;gap:6px;
 }
 /* The single pill's dark-face and hover fills outrank the rule above, and
    showed as a light block in the gap between the two links. The pair is a
    container, not a surface: only its links are painted. */
 :root #__rb-pill.__rb-pair,:root #__rb-pill.__rb-pair:hover{
-  background:none;border-color:transparent;box-shadow:none;
-  -webkit-backdrop-filter:none;backdrop-filter:none
+  background:none;border-color:transparent
 }
 #__rb-pill.__rb-pair a{
-  display:block;min-width:0;box-sizing:border-box;padding:10px 8px;
+  display:inline-flex;align-items:center;min-width:0;min-height:44px;box-sizing:border-box;padding:0 .9rem;
   font:inherit;line-height:1.25;text-align:center;overflow-wrap:anywhere;
-  background:#16150f;color:#faf9f6;border:1px solid #8a847c;border-radius:0;text-decoration:none
+  background:#faf9f6;color:#55524a;border:1px solid #bfb9aa;border-radius:0;text-decoration:none
 }
+#__rb-pill.__rb-pair a:hover{background:#16150f;border-color:#16150f;color:#faf9f6}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
+  :root:not([data-theme="light"]) #__rb-pill.__rb-pair a{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
+  :root:not([data-theme="light"]) #__rb-pill.__rb-pair a:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 }
-:root[data-theme="dark"] #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
-#__rb-pill.__rb-pair a:hover{ text-decoration:underline }
+:root[data-theme="dark"] #__rb-pill.__rb-pair a{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
+:root[data-theme="dark"] #__rb-pill.__rb-pair a:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 #__rb-pill.__rb-pair a:focus-visible,#__rb a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
-@media (min-width:44.001rem){body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}}
-@media (max-width:44rem){
+@media (min-width:64.001rem) and (min-height:40.001rem){body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}}
+@media (max-width:64rem),(max-height:40rem){
   :root #__rb-pill.__rb-pair,:root[data-theme] #__rb-pill.__rb-pair{position:static;display:flex;justify-content:space-between;gap:1rem;width:100%;max-width:none !important;margin:0 !important;box-sizing:border-box;
     padding:0 1rem;opacity:1;transform:none;pointer-events:auto;transition:none;background:#faf9f6;border:0;border-bottom:1px solid #ddd9cf}
   :root[data-theme="dark"] #__rb-pill.__rb-pair{background:#0d0e11;border-color:#26282d}
-  :root[data-theme] #__rb-pill.__rb-pair a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0;background:none;border:0;color:#55524a;font-size:14px;font-weight:520}
-  :root[data-theme="dark"] #__rb-pill.__rb-pair a{color:#b9bbc1}
+  :root[data-theme] #__rb-pill.__rb-pair a,:root[data-theme] #__rb-pill.__rb-pair a:hover{min-height:2.75rem;padding:0;background:none;border:0;color:#55524a;font-size:14px;font-weight:520}
+  :root[data-theme="dark"] #__rb-pill.__rb-pair a,:root[data-theme="dark"] #__rb-pill.__rb-pair a:hover{color:#b9bbc1}
 }
 /* A tool keeps its original provenance line in the end card. */
 #__rb-from{margin:0;font:400 13px/1.45 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#66635a;max-width:70ch}
@@ -5531,7 +5530,7 @@ RETURN_PILL = """
   .__fs.__end{-webkit-mask-image:none;mask-image:none}
   .__fs:focus-visible{outline:2px solid #14509b;outline-offset:2px}
   :root[data-theme="dark"] .__fs:focus-visible{outline-color:#8fb6ee}
-  svg.__fsd{display:block;width:var(--fsw) !important;min-width:var(--fsw) !important;max-width:none !important;height:auto !important}
+  :is(svg,canvas).__fsd{display:block;width:var(--fsw) !important;min-width:var(--fsw) !important;max-width:none !important;height:auto !important}
 }
 </style>
 <!-- With scripts off nothing ever adds the __on class, and the only way
@@ -5557,9 +5556,9 @@ __PILLS__
     last=y; }
   function q(){ if(!t){ t=true; requestAnimationFrame(run); } }
   addEventListener('scroll',q,{passive:true}); run();
-  /* a tool on a phone: the two links head the page instead of floating on it */
+  /* a tool on a phone or a tablet: the two links head the page instead of floating on it */
   if(TH<0&&window.matchMedia&&!document.querySelector('header.top')){
-    var phone=matchMedia('(max-width:44rem)');
+    var phone=matchMedia('(max-width:64rem),(max-height:40rem)');
     var place=function(){ if(phone.matches) document.body.insertBefore(p,document.body.firstChild); else document.body.appendChild(p); };
     if(phone.matches) place();
     if(phone.addEventListener) phone.addEventListener('change',place);
@@ -5593,6 +5592,8 @@ __PILLS__
     for(var a=o;a&&a!==document.body;a=a.parentElement)
       if(/grid|flex/.test(getComputedStyle(a.parentElement).display)) a.style.minWidth='0';
     f.addEventListener('scroll',function(){ f.classList.toggle('__end',f.scrollLeft+f.clientWidth>=f.scrollWidth-4); },{passive:true});
+    /* a drawing whose left edge is mostly ground opens at its middle */
+    if(s.getAttribute('data-open')==='middle') f.scrollLeft=(f.scrollWidth-f.clientWidth)/2;
   }
   function fit(){
     if(!phone.matches) return;
@@ -5601,6 +5602,13 @@ __PILLS__
       var w=s.getBoundingClientRect().width; if(w<30) return;
       var m=smallest(s); if(!m||m>=FLOOR-.5) return;
       s.style.setProperty('--fsw',Math.ceil(w*FLOOR/m)+'px'); frame(s);
+    });
+    /* a canvas has no text to measure: it states the size it sets its words at,
+       and its own script redraws it at the new width */
+    [].forEach.call(document.querySelectorAll('canvas[data-words]:not(.__fsd)'),function(c){
+      var r=c.getBoundingClientRect(),d=c.__wide||(c.__wide=+c.getAttribute('data-wide')||1100),m=c.getAttribute('data-words')*r.width/d;
+      if(r.width<30||m>=FLOOR-.5) return;
+      c.style.setProperty('--fsw',Math.ceil(d*FLOOR/c.getAttribute('data-words'))+'px'); frame(c); dispatchEvent(new Event('resize'));
     });
   }
   var due=null;
@@ -5762,7 +5770,14 @@ def piece_row(p):
         return ""
     return (f'<span class="dossier-origin">{SURF_LABEL[p["surface"]]}</span>'
             f'<span class="dossier-counts">{cn(p["words"], "word")}, {cn(p["figures"], "figure")}, {cn(p["tables"], "table")}</span>'
-            f'<span class="dossier-cites">Linked pieces: {link_degree(p["slug"])}</span>')
+            + cites_span(p))
+
+
+def cites_span(p):
+    """The count of linked pieces, printed only where there is one."""
+    if not link_degree(p["slug"]):
+        return ""
+    return f'<span class="dossier-cites">Linked pieces: {link_degree(p["slug"])}</span>'
 
 
 def dossier_chrome_css():
@@ -5886,12 +5901,15 @@ HIRE_STYLE = """
 <style>
 #__rb-hire{
   display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;
-  padding:1.25rem clamp(1rem,4vw,2rem);margin:1.5rem auto 0;
+  --u:max(16px,1rem);--g:clamp(20px,4vw,48px);
+  padding:1.6rem var(--g);margin:1.5rem auto 0;
   border-block:1px solid #ddd9cf;background:#faf9f6;color:#16150f;
   font:500 15px/1.5 InterVar,system-ui,sans-serif;letter-spacing:normal;
   text-align:left;text-transform:none;white-space:normal;overflow-wrap:anywhere
 }
-#__rb-hire > div{max-width:70ch;margin:auto}
+@media (min-width:100rem){#__rb-hire{--u:clamp(16px,min(8px + .5vw,1.76svh),20px)}}
+#__rb-hire > div{max-width:none;margin:0;padding-inline:max(0px,50% - var(--u)*41 + var(--g))}
+#__rb-hire > div > *{max-width:70ch}
 #__rb-hire .hire-links{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-block:.65rem}
 #__rb-hire a{color:#14509b;font:inherit;text-decoration:underline;text-underline-offset:.2em}
 #__rb-hire a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
@@ -6038,7 +6056,8 @@ def add_return(path, up="index.html", upname="Home", bar=True, p=None):
     # pass. Give them the shared icon so Chromium never asks for favicon.ico,
     # and the theme script, so a transcript opens in the theme its run did.
     if p is None and not re.search(r'<link\b[^>]*\brel=["\']icon["\']', text, re.I):
-        icon = f'<!--__hire--><link rel="icon" href="{FAVICON}">{THEME_JS}<!--/__hire-->'
+        icon = (f'<!--__hire--><link rel="icon" href="{FAVICON}">{THEME_JS}'
+                f'<link rel="stylesheet" href="{asset("pieces.css")}">{title_style("h1")}<!--/__hire-->')
         text = text.replace("</head>", icon + "</head>", 1)
 
     # A page under the site's own header needs no second name and menu: it
@@ -6290,6 +6309,50 @@ _HEAD_START, _HEAD_END = "<!--__meta-->", "<!--/__meta-->"
 # about a pixel and a quarter at that size and fills in.
 FAVICON = marks_mod.favicon_uri("#16150f", "#faf9f6")
 
+# Which element is a piece's title, for the piece whose page holds more than
+# one top heading, or none. Everywhere else it is the page's one h1; a note
+# that was converted shows its title in the masthead, and there it is that.
+TITLE_AT = {
+    "revenue-recognition.html": ".hero-title",
+    "price-of-divergence.html": "h1.title",
+    "afm291-field-manual.html": "#afm-291-midterm-01-field-manual",
+    "law-arena.html": "#scr-home h1",
+    "skill-forge.html": "#scr-home h1",
+    "practice-arena.html": "#scr-home h1",
+    "daily-learning-cockpit.html": "header .brand",
+}
+
+# The pieces drawn before the site had one voice: a system sans or a book serif,
+# bold titles, tinted cards, an accent of their own. voice.css gives them the
+# site's. Left out on purpose: the pieces made in the shared frame, the notes
+# that site.css already dresses, and the sheets laid out for letter paper
+# (a wider face there would push a line onto the next page).
+OLD_VOICE = {u + ".html" for u in """
+brittle-network price-of-divergence ifrs15-judgment-trainer ifrs15-verification-memo zakaria-putin-audited
+predictive-history predictive-history-archive the-trillion-dollar-vintage whose-losses-count not-significant
+global-spending-and-wealth heartbeat-budget exam-day-final-load daily-learning-cockpit afm321-baby-us-investing
+afm321-retirement-plan afm291-revenue-atlas business-law-primer law-arena skill-forge afm291-study-system
+practice-arena econ102-exam-trainer revenue-recognition afm291-inventory-gap-map econ102-visual-reference
+positive-vs-normative kennedy-dossier monroe-case-file transformers-study-guide spanish-a1-cafe""".split()}
+
+# a title set in the middle of its page stays there
+TITLE_CENTRED = {"kennedy-dossier.html", "monroe-case-file.html"}
+
+def title_at(url, text):
+    if url in TITLE_AT:
+        return TITLE_AT[url]
+    return ".docmast-h1" if 'class="docmast-h1"' in text or '<header class="docmast">' in text else "h1"
+
+def title_style(sel, centred=False):
+    """The title is named, so the browser can move the title that was pressed
+    into it, and its box is its words, so the move keeps their proportions. The
+    page opts in here and not in a linked sheet: a sheet that arrives after the
+    first frame is too late, and the browser then drops the move with an error."""
+    return ('<style id="__title">@view-transition{navigation:auto}'
+            '@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}'
+            '%s{view-transition-name:piece-title;width:fit-content%s}</style>'
+            % (sel, ";margin-inline:auto!important" if centred else ""))
+
 def head_block(p):
     url  = SITE_URL + "/" + p["url"]
     desc = (p.get("blurb") or p.get("s") or "").strip()
@@ -6318,6 +6381,9 @@ def head_block(p):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{SITE_URL}/{_card_for(p)}">
 {THEME_JS}
+<link rel="stylesheet" href="{asset('pieces.css')}">
+{'<link rel="stylesheet" href="' + asset('voice.css') + '">' if p['url'] in OLD_VOICE else ''}
+{title_style(p.get('_title') or 'h1', p['url'] in TITLE_CENTRED)}
 {_HEAD_END}"""
 
 # One tag, matched properly: [^>]* is wrong for any tag whose attribute value
@@ -6373,6 +6439,7 @@ def normalise_head(path, p):
                     if re.search(r'href="site\.css', own)
                     or re.search(r"prefers-color-scheme\s*:\s*dark", own)
                     else "light")
+    p["_title"] = title_at(p["url"], own)
     text = re.sub(re.escape(_HEAD_START) + r".*?" + re.escape(_HEAD_END) + r"\n?",
                   "", text, flags=re.S)
     text = _OWNED.sub("", text)
@@ -8227,6 +8294,8 @@ def check_site():
     _have10 = {k: set((_man10.get("files") or {}).get("fonts/sourceserif4-chrome%s.woff2" % x, {}).get("codepoints") or [])
                for k, x in (("up", ""), ("it", "-italic"))}
     for _q10 in P:
+        if _q10["url"] not in files:
+            continue                      # check 9 has named it
         _t10 = open(os.path.join(OUT, _q10["url"]), encoding="utf-8", errors="ignore").read()
         if 'id="__rb-style"' not in _t10:
             continue
@@ -8910,9 +8979,16 @@ def check_site():
         script_hits = emdash.script_dashes(text)
         if script_hits:
             problems.append(_p("23", f"{f}: em dash in {len(script_hits)} script text segment(s)"))
+        css_hits = emdash.css_dashes("\n".join(re.findall(r"<style\b[^>]*>(.*?)</style>", text, re.S | re.I)))
+        if css_hits:
+            problems.append(_p("23", f"{f}: a style sheet prints an em dash in {len(css_hits)} string(s)"))
         if pr:
             td["prose"] += pr
             problems.append(_p("23", f"{f}: carries {pr} em dash(es) in its prose"))
+    for f in sorted(x for x in files if x.endswith(".css")):
+        css_hits = emdash.css_dashes(open(os.path.join(OUT, f), encoding="utf-8", errors="ignore").read())
+        if css_hits:
+            problems.append(_p("23", f"{f}: a style sheet prints an em dash in {len(css_hits)} string(s)"))
     for f in records:
         if f not in html_files:
             problems.append(_p("23", f"content/declared.json: {f} is declared a record but is not a page here"))
@@ -10239,8 +10315,13 @@ def check_site():
             p40, children40 = by40[slug40], reg40["children"]
             shelf40 = _ancestor40(reg40, cls="sr-t") is not None
             t40["rows" if shelf40 else "headers"] += 1
-            want40 = {"dossier-origin": origins40[p40["surface"]],
-                      "dossier-cites": "Linked pieces: %d" % degree40.get(slug40, 0)}
+            want40 = {"dossier-origin": origins40[p40["surface"]]}
+            # the count of linked pieces is printed where there is one, and only there
+            cites40 = degree40.get(slug40, 0)
+            if cites40:
+                want40["dossier-cites"] = "Linked pieces: %d" % cites40
+            elif any("dossier-cites" in _classes40(n) for n in children40):
+                _fail40(f40, slug40 + " prints a count of linked pieces and has none")
             if not shelf40:
                 want40["dossier-counts"] = "%s, %s, %s" % (cn(p40["words"], "word"), cn(p40["figures"], "figure"), cn(p40["tables"], "table"))
             else:
@@ -10253,7 +10334,8 @@ def check_site():
                     _fail40(f40, "%s has an incorrect or duplicate %s" % (slug40, cls40))
             # No wrappers, hidden stamps or decorative descendants can enter
             # a register. The shelf retains its original tags and date.
-            expected40 = 4 + len(p40["tags"]) + int(p40["k"] != "Tool" and p40["words"] >= DOC_MIN) if shelf40 else 3
+            expected40 = ((3 + len(p40["tags"]) + int(p40["k"] != "Tool" and p40["words"] >= DOC_MIN) if shelf40 else 2)
+                          + int(bool(cites40)))
             if len(children40) != expected40 or any(n["tag"] != "span" or n["children"] or "style" in n["attrs"] or "hidden" in n["attrs"] for n in children40):
                 _fail40(f40, slug40 + " exceeds the dossier's flat, recorded field budget")
             if "style" in reg40["attrs"] or "hidden" in reg40["attrs"]:
@@ -10615,15 +10697,16 @@ def check_site():
             seen44.add(s44)
 
     # 45. the link-preview cards. build/cards.js draws them before the build
-    # runs and records, for each card, the host it printed and the digest of
-    # the face it was set in. A card is a picture, so nothing here can read
-    # its text back: that record, written by the tool that drew the card and
-    # never by hand, is the witness. Every card on disk must be recorded as
-    # drawn for the host of the site's own URL and from the
-    # InterVariable-sub.woff2 this tree ships, so a site that moves, or a face
-    # re-subset, without a redraw names every card it leaves behind. The
-    # host and the digest are worked out here from the site's URL and the
-    # file's bytes, not taken from the tool that wrote the record.
+    # runs and records, for each card, the digest of every face it was set in
+    # and, for a piece's card, the host it printed. A card is a picture, so
+    # nothing here can read its text back: that record, written by the tool
+    # that drew the card and never by hand, is the witness. Every card on disk
+    # must be recorded as drawn from the font files this tree ships, and every
+    # piece's card for the host of the site's own URL, so a site that moves, or
+    # a face re-subset, without a redraw names every card it leaves behind. The
+    # site's own card prints no address, so it records none. The host and the
+    # digests are worked out here from the site's URL and the files' bytes,
+    # not taken from the tool that wrote the record.
     t45 = T["cards"] = {"cards": 0, "recorded": 0, "host": 0, "font": 0, "unrecorded": 0}
     try:
         rec45 = json.load(open(os.path.join(OUT, "content", "cards.json"), encoding="utf-8"))
@@ -10631,8 +10714,12 @@ def check_site():
         rec45 = {}
     cards45 = rec45.get("cards") if isinstance(rec45, dict) and isinstance(rec45.get("cards"), dict) else {}
     host45 = urllib.parse.urlparse(S["url"]).netloc
-    fp45 = os.path.join(OUT, "InterVariable-sub.woff2")
-    font45 = hashlib.sha256(open(fp45, "rb").read()).hexdigest() if os.path.exists(fp45) else ""
+    face45 = {}
+    for key45, file45 in (("font", "InterVariable-sub.woff2"), ("serif", "fonts/sourceserif4-chrome.woff2"),
+                          ("italic", "fonts/sourceserif4-chrome-italic.woff2"),
+                          ("mono", "fonts/ibmplexmono-chrome-500.woff2")):
+        fp45 = os.path.join(OUT, file45)
+        face45[key45] = (file45, hashlib.sha256(open(fp45, "rb").read()).hexdigest() if os.path.exists(fp45) else "")
     for slug45, png45 in [(p["slug"], "cards/%s.png" % p["slug"]) for p in P] + [("__site", "og-card.png")]:
         if not os.path.exists(os.path.join(OUT, png45)):
             if slug45 == "__site":
@@ -10642,19 +10729,21 @@ def check_site():
         r45 = cards45.get(slug45)
         if not isinstance(r45, dict):
             t45["unrecorded"] += 1
-            problems.append(_p("45", "%s: content/cards.json holds no record of the host and face it was drawn with; "
+            problems.append(_p("45", "%s: content/cards.json holds no record of the host and faces it was drawn with; "
                                      "node build/cards.js redraws it" % png45))
             continue
         t45["recorded"] += 1
-        if r45.get("host") != host45:
+        if slug45 != "__site" and r45.get("host") != host45:
             t45["host"] += 1
             problems.append(_p("45", "%s: drawn for %s, and the site is at %s; node build/cards.js redraws it"
                                      % (png45, r45.get("host") or "no recorded host", host45)))
-        if r45.get("font") != font45:
-            t45["font"] += 1
-            problems.append(_p("45", "%s: set in a face whose digest is %s, not the shipped InterVariable-sub.woff2's %s; "
+        wrong45 = [k for k in (("serif", "italic", "mono") if slug45 == "__site" else ("font", "serif"))
+                   if r45.get(k) != face45[k][1]]
+        t45["font"] += bool(wrong45)
+        for k45 in wrong45:
+            problems.append(_p("45", "%s: set in a face whose digest is %s, not the shipped %s's %s; "
                                      "node build/cards.js redraws it"
-                                     % (png45, (r45.get("font") or "unrecorded")[:12], font45[:12])))
+                                     % (png45, (r45.get(k45) or "unrecorded")[:12], face45[k45][0], face45[k45][1][:12])))
 
     # 46. the desk. dollarama-desk.html prints figures read off the recorded
     # valuation, and carries a script the browser runs over them. Held here,
@@ -10790,9 +10879,11 @@ def check_site():
             # every numeral a reader sees is one a fresh render prints
             try:
                 fresh46 = nums46(desk_mod.render(want46))
-            except SystemExit as e46:
+            except (SystemExit, KeyError) as e46:
+                # a record that has lost a field is refused here, so that the
+                # checks after this one still run and name what was lost
                 fresh46 = None
-                fail46("a fresh render refuses: %s" % e46)
+                fail46("a fresh render refuses: %s%s" % ("no record of " if isinstance(e46, KeyError) else "", e46))
             if fresh46 is not None:
                 seen46 = nums46(text46)
                 t46["numerals"] = len(seen46)
@@ -10878,10 +10969,9 @@ def check_site():
 
     # 48. the link preview says what the site records. The site card is a
     # picture, so its words are held through the record build/cards.js wrote
-    # when it drew them: they must be the four lines preview_says() derives
-    # from the eyebrow and co-op term in content/pieces.json and the first
-    # paid-work proof in content/resume.json, so a term or a proof that moves
-    # without a redraw is named. Each shell page that describes the person
+    # when it drew them: they must be the two lines preview_says() derives
+    # from content/pieces.json, the name and the headline, so a headline that
+    # moves without a redraw is named. Each shell page that describes the person
     # (home, about, selected work) gives search and link previews one
     # description, the same in both tags, and it carries the availability and
     # the proof sentence exactly as derived.
@@ -10895,7 +10985,7 @@ def check_site():
         got48 = rec48.get("says")
         if got48 != says48:
             t48["wrong"] += 1
-            problems.append(_p("48", "og-card.png: drawn saying %s, and the site and resume now say %s; "
+            problems.append(_p("48", "og-card.png: drawn saying %s, and the site now says %s; "
                                      "node build/cards.js redraws it"
                                      % (" | ".join(x for x in (got48 or []) if x) or "nothing recorded",
                                         " | ".join(x for x in says48 if x))))
@@ -12094,6 +12184,179 @@ console.log(JSON.stringify(out));
                         break
     if not t68["charts"]:
         fail68("flowcharts", "no flowchart was read")
+
+    # 69. The title a reader presses is the title that arrives. Each piece names
+    # one element, its own title, piece-title, which is the name site.js gives
+    # the pressed title; two elements with one name on a page and the browser
+    # drops the move and says so in the console. The elements are counted in the
+    # finished markup, by the selector the page's own style uses. The same style
+    # must opt the page in, and out again where a reader has asked for less
+    # motion, as site.css does for the site's own pages.
+    t69 = T["title_carried"] = {"pages": 0, "named": 0, "wrong": 0}
+
+    def fail69(page, message):
+        t69["wrong"] += 1
+        problems.append(_p("69", "%s: %s" % (page, message)))
+
+    class Named69(HTMLParser):
+        """How many elements in the page a short selector matches: a tag, a
+        class or an id, alone or below one other."""
+        VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+
+        def __init__(self, sel):
+            super().__init__(convert_charrefs=True)
+            self.want = [re.match(r"([a-z0-9]*)([.#]?)([\w-]*)$", part).groups() for part in sel.split()]
+            self.open, self.n = [], 0
+
+        def fits(self, want, tag, attrs):
+            name, kind, value = want
+            if name and name != tag:
+                return False
+            if kind == ".":
+                return value in (attrs.get("class") or "").split()
+            return kind != "#" or attrs.get("id") == value
+
+        def handle_starttag(self, tag, attrs):
+            attrs = dict(attrs)
+            if self.fits(self.want[-1], tag, attrs) and (
+                    len(self.want) == 1 or any(self.fits(self.want[0], a, b) for a, b in self.open)):
+                self.n += 1
+            if tag not in self.VOID:
+                self.open.append((tag, attrs))
+
+        def handle_endtag(self, tag):
+            for i in range(len(self.open) - 1, -1, -1):
+                if self.open[i][0] == tag:
+                    del self.open[i:]
+                    break
+
+    pieces69 = open(os.path.join(OUT, "pieces.css"), encoding="utf-8", errors="ignore").read()
+
+    def opts69(f69, css69):
+        bare69 = re.sub(r"/\*.*?\*/", "", css69, flags=re.S)
+        calm69 = "".join(re.findall(r"@media \(prefers-reduced-motion:\s*reduce\)\s*\{((?:[^{}]|\{[^{}]*\})*)\}", bare69))
+        if not re.search(r"@view-transition\s*\{\s*navigation:\s*auto", bare69):
+            fail69(f69, "does not opt in to the move between pages")
+        if not re.search(r"@view-transition\s*\{\s*navigation:\s*none", calm69):
+            fail69(f69, "keeps the move between pages for a reader who asked for less motion")
+
+    look("69", "site.css")
+    opts69("site.css", css68)
+    if '"piece-title"' not in open(os.path.join(OUT, "site.js"), encoding="utf-8", errors="ignore").read():
+        fail69("site.js", "no longer names the pressed title piece-title")
+    for p69 in P:
+        f69 = p69["url"]
+        if f69 not in files:
+            continue                          # check 9 has named it
+        look("69", f69)
+        t69["pages"] += 1
+        raw69 = open(os.path.join(OUT, f69), encoding="utf-8", errors="ignore").read()
+        opts69(f69, "".join(re.findall(r'<style id="__title">(.*?)</style>', raw69, re.S)))
+        rules69 = re.findall(r"([^{}<>]*)\{[^{}]*view-transition-name:\s*piece-title", raw69)
+        if len(rules69) != 1:
+            fail69(f69, "%d rules name a title to carry across, not one" % len(rules69))
+            continue
+        seen69 = Named69(rules69[0].strip())
+        seen69.feed(re.sub(r"<(script|style|template)\b.*?</\1>|<!--.*?-->", "", raw69, flags=re.S))
+        t69["named"] += seen69.n
+        if seen69.n != 1:
+            fail69(f69, "%d elements carry the title's name, not one" % seen69.n)
+        if not re.search(r'<link rel="stylesheet" href="pieces\.css(?:\?[^"]*)?">', raw69):
+            fail69(f69, "does not load pieces.css, which times the move")
+
+    # 70. One bar and one ground. The bar in a piece states the name in the face,
+    # weight and size of the header on the site's own pages, and pieces.css, which
+    # gives every piece its paper, inks, lines and accent, holds the same values
+    # as site.css in both themes. Each side is read out of its own file. A piece
+    # drawn before the site had one voice must load the sheet that gives it one.
+    t70 = T["one_ground"] = {"bars": 0, "tokens": 0, "old": 0, "wrong": 0}
+
+    def fail70(page, message):
+        t70["wrong"] += 1
+        problems.append(_p("70", "%s: %s" % (page, message)))
+
+    def tokens70(css, prefix):
+        """{(theme, name): value} for the nine values, from the first rule of each theme."""
+        css, out70 = re.sub(r"/\*.*?\*/", "", css, flags=re.S), {}
+        names = ("paper", "panel", "panel-2", "ink", "ink-2", "ink-3", "rule", "rule-strong", "accent")
+        blocks = re.findall(r"([^{}]*)\{([^{}]*)\}", css)
+        for theme, fits in (("light", lambda s: re.match(r":root(,\.viz-root)?$", s)),
+                            ("dark", lambda s: s.startswith(':root[data-theme="dark"]') and not re.search(r"dark\"\] [#a-z]", s))):
+            for sel, body in blocks:
+                sel = re.split(r"[;}]", sel)[-1].strip()
+                if not fits(sel):
+                    continue
+                for name in names:
+                    m = re.search(r"(?:^|[;\s])--%s%s:\s*(#[0-9a-fA-F]{3,6})" % (prefix, name), body)
+                    if m:
+                        out70.setdefault((theme, name), m.group(1).lower())
+        return out70
+
+    look("70", "pieces.css")
+    ours70, site70 = tokens70(pieces69, "pc-"), tokens70(css68, "")
+    for key70 in sorted(set(ours70) | set(site70)):
+        t70["tokens"] += 1
+        if ours70.get(key70) != site70.get(key70):
+            fail70("pieces.css", "%s in the %s theme is %s here and %s in site.css"
+                   % (key70[1], key70[0], ours70.get(key70, "missing"), site70.get(key70, "missing")))
+    if t70["tokens"] != 18:
+        fail70("pieces.css", "%d of 18 values could be read" % t70["tokens"])
+    brand70 = re.search(r"(?:^|\})\s*\.brand\{([^{}]*)\}", css68)
+    brand70 = brand70.group(1) if brand70 else ""
+    size70 = re.search(r"font-size:([\d.]+)rem", brand70)
+    weight70 = re.search(r"font-weight:(\d+)", brand70)
+    for p70 in P:
+        f70 = p70["url"]
+        if f70 not in files:
+            continue
+        raw70 = open(os.path.join(OUT, f70), encoding="utf-8", errors="ignore").read()
+        if f70 in OLD_VOICE:
+            look("70", f70)
+            t70["old"] += 1
+            if not re.search(r'<link rel="stylesheet" href="voice\.css(?:\?[^"]*)?">', raw70):
+                fail70(f70, "is drawn in its old voice: it does not load voice.css")
+        bar70 = re.search(r'<style id="__rb-style">(.*?)</style>', raw70, re.S)
+        if not bar70:
+            continue
+        look("70", f70)
+        t70["bars"] += 1
+        home70 = re.search(r"#__rb \.__rb-home\{([^{}]*)\}", bar70.group(1))
+        want70 = (size70 and weight70
+                  and re.search(r"font(?:-weight)?:%s\b" % weight70.group(1), home70.group(1) if home70 else "")
+                  and "var(--u)*%s)" % size70.group(1).lstrip("0") in home70.group(1).replace(" ", "")
+                  and "SourceSerif4" in home70.group(1))
+        if not want70:
+            fail70(f70, "the name in its bar is not set as the header of the site sets it")
+        if 'url("fonts/sourceserif4-chrome.woff2")' not in bar70.group(1):
+            fail70(f70, "its bar does not carry the face of the name, so a saved copy would lose it")
+
+    # 71. Figures line up in a table and nowhere else. The shared sheet gives
+    # every table cell tabular figures; set on a page, a paragraph, a heading or
+    # a label they open gaps around every 1, so no style may put them there.
+    t71 = T["figures_line_up"] = {"sheets": 0, "rules": 0, "wrong": 0}
+
+    def fail71(page, message):
+        t71["wrong"] += 1
+        problems.append(_p("71", "%s: %s" % (page, message)))
+
+    look("71", "pieces.css")
+    if not re.search(r"(?:^|\})\s*table :is\(td,th\)\{[^{}]*tabular-nums", re.sub(r"/\*.*?\*/", "", pieces69, flags=re.S)):
+        fail71("pieces.css", "no longer lines up the figures in a table's cells")
+    loose71 = re.compile(r"(?:^|[\s>+~,(])(?:html|body|:root|main|article|section|p|li|dd|dt|h[1-6]|label|figcaption|blockquote)$")
+    for f71 in [p["url"] for p in P] + ["pieces.css", "voice.css", "long.css", "case-method.css", "crucible.css"]:
+        if f71 not in files:
+            continue
+        look("71", f71)
+        raw71 = open(os.path.join(OUT, f71), encoding="utf-8", errors="ignore").read()
+        css71 = raw71 if f71.endswith(".css") else "\n".join(re.findall(r"<style\b[^>]*>(.*?)</style>", raw71, re.S))
+        t71["sheets"] += 1
+        for sel71, body71 in re.findall(r"([^{}]*)\{([^{}]*)\}", re.sub(r"/\*.*?\*/", "", css71, flags=re.S)):
+            if "tabular-nums" not in body71:
+                continue
+            t71["rules"] += 1
+            bad71 = [s.strip() for s in sel71.split(",") if loose71.search(s.strip())]
+            if bad71:
+                fail71(f71, "%s sets table figures on running text" % ", ".join(bad71))
 
     # 33. the editor. admin.html is hand-maintained and the build never
     # writes it. Held here: the file is byte-identical to the bytes this run

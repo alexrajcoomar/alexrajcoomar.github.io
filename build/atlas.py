@@ -1004,11 +1004,13 @@ def labels(F):
                         _n(F["couMarks"]), F["couD"]),
                 "A document's area grows with what it holds, so the same "
                 "circle around a short piece would be small. It also means "
-                "areas run into each other: {} marks from {} other documents "
-                "sit inside this one's circle. The sphere has two dimensions "
+                "areas run into each other: {} from {} "
+                "{} inside this one's circle. The sphere has two dimensions "
                 "and the corpus does not, so overlap is the price, and it is "
                 "shown rather than hidden."
-                .format(_n(F["overlapN"]), F["overlapD"]),
+                .format(_count(F["overlapN"], "mark"),
+                        _count(F["overlapD"], "other document"),
+                        "sits" if F["overlapN"] == 1 else "sit"),
             ],
         },
         {
@@ -1016,10 +1018,10 @@ def labels(F):
             "title": "Where the encoding strains.",
             "stage": "knot",
             "body": [
-                "{} headings are carried by {} documents at once, the AFM 291 "
+                "{} carried by {} documents at once, the AFM 291 "
                 "chapter template: {}, and the rest of the scaffolding every "
                 "chapter is built on."
-                .format(_n(F["knotN"]), F["knotShare"],
+                .format(_count(F["knotN"], "heading") + (" is" if F["knotN"] == 1 else " are"), F["knotShare"],
                         ", ".join("<i>%s</i>" % _esc(x) for x in F["knotNames"])),
                 "Averaging {} positions strands them between {}&deg; and "
                 "{}&deg; from the chapters that use them, which is to say "

@@ -294,6 +294,28 @@ def script_dashes(raw):
     return hits
 
 
+# what a style sheet prints: the strings of a content declaration and of a
+# custom property, which a content declaration may read. A dash written there
+# as an escape is in no file as a dash and still reaches the reader.
+CSS_ESCAPE = re.compile(r"\\([0-9a-fA-F]{1,6})[ \t\n]?")
+CSS_STRING = r"""(?:"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')"""
+CSS_VALUE = re.compile(r"(?<![-\w])(?:content|--[\w-]+)[ \t]*:[ \t]*((?:" + CSS_STRING
+                       + r"|[\w-]+\((?:" + CSS_STRING + r"|[^()\n\"'])*\)|[\w./#%-]+|[ \t,])+)")
+
+
+def css_dashes(css):
+    """The strings of a style sheet that would print an em dash."""
+    def char(m):
+        n = int(m.group(1), 16)
+        return chr(n) if 0 < n <= 0x10FFFF else m.group(0)
+    out = []
+    for m in CSS_VALUE.finditer(re.sub(r"/\*.*?\*/", " ", css, flags=re.S)):
+        for quoted in re.findall(CSS_STRING, m.group(1)):
+            if DASH in ENTITY.sub(DASH, CSS_ESCAPE.sub(char, quoted[1:-1])):
+                out.append(quoted)
+    return out
+
+
 def _convert_lit_text(seg, stats):
     norm = SCRIPT_DASH.sub(DASH, seg)
     if DASH not in norm or norm == DASH:

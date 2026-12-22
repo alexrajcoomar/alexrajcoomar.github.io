@@ -102,12 +102,10 @@
   /* ---------------------------------------------------- theme -----
      Two named states, Obsidian and Archival light, as a group of two
      buttons: the pressed one is the theme in force, the other is the
-     offer. On the first visit only the offer pulses once, so a reader
-     learns the site has two faces without a tour; the flag is kept in
-     this browser and the pulse never repeats. A switch is an exposure
-     change: a view transition where the browser has one, a synchronised
-     transition of the colour properties elsewhere, 320ms decelerating
-     into the new state, and nothing moving once it has settled. */
+     offer. It never calls for attention. A switch is an exposure change: a
+     view transition where the browser has one, a synchronised transition of
+     the colour properties elsewhere, 220ms decelerating into the new state,
+     and nothing moving once it has settled. */
   var themesel = document.getElementById("themesel");
   var picks = themesel ? [].slice.call(themesel.querySelectorAll(".tsel")) : [];
   function isDark() {
@@ -140,7 +138,7 @@
     if (!reduced) {
       root.classList.add("theme-switching");
       clearTimeout(switching);
-      switching = setTimeout(function () { root.classList.remove("theme-switching"); }, 380);
+      switching = setTimeout(function () { root.classList.remove("theme-switching"); }, 260);
     }
     setTheme(next);
   }
@@ -155,15 +153,6 @@
     }
     /* the pressed chip follows the attribute however it is set */
     new MutationObserver(paintTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-    /* the first visit's one pulse, and the flag that ends it */
-    var SEEN = "theme.seen", first = false;
-    try { first = !localStorage.getItem(SEEN); localStorage.setItem(SEEN, "1"); } catch (e) { first = false; }
-    if (first && !reduced) {
-      themesel.setAttribute("data-pulse", "1");
-      var endPulse = function () { themesel.removeAttribute("data-pulse"); };
-      themesel.addEventListener("animationend", endPulse, { once: true });
-      setTimeout(endPulse, 2600);
-    }
   }
 
   /* The flat library-filter block that used to sit here targeted a
@@ -1277,6 +1266,8 @@
     addEventListener("pageshow", function (e) { if (e.persisted) show(current()); });
   })();
 
+  /* globe: drawn from here. build/cards.js takes this globe for the link
+     preview, and a change between the two marks redraws that picture. */
   (function () {
     var host = document.getElementById("atlasmini");
     if (!host || !host.getAttribute("data-pts")) return;
@@ -3171,6 +3162,7 @@
       window.location.href = (hd >= 0 && docs[hd] && docs[hd].u) ? docs[hd].u : "atlas.html";
     });
   })();
+  /* globe: to here */
 
 /* ------------------------------------------------------------ trail ----
    Which passages this browser has opened. The atlas reads it and rings

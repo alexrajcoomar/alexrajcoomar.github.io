@@ -27,7 +27,7 @@ STYLE = """<style>
 .pl-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0 8px}
 @media (max-width:800px){.pl-keys{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:480px){.pl-keys{grid-template-columns:minmax(0,1fr)}}
-.pl-key{border-top:3px solid var(--ink);padding:10px 0 0}
+.pl-key{border-top:1px solid var(--rule-strong);padding:10px 0 0}
 .pl-key p{margin:4px 0 0;font-size:.9rem;color:var(--ink-2);line-height:1.45}
 .pl-where{font-size:.82rem;color:var(--accent);font-weight:640;margin:0 0 8px;letter-spacing:.01em}
 .pl-how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 0;padding:0;list-style:none}
@@ -41,7 +41,7 @@ STYLE = """<style>
 .pl-done{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;cursor:pointer;margin-top:8px}
 .pl-ok{color:var(--tool);font-weight:640}
 .pl-no{color:var(--accent);font-weight:640}
-.pl-prog{margin:10px 0 0;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.pl-prog{margin:10px 0 0;color:var(--ink-2)}
 </style>
 """
 

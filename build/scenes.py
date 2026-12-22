@@ -119,6 +119,8 @@ def value_map(grid, close, reads, step=1.0, index=10):
         return "M" + "L".join("%s %s" % (_n(x), _n(y)) for x, y in pts)
     lo, hi = min(map(min, V)), max(map(max, V))
     fine, main, labels = [], [], []
+    # a level's label keeps off a way that runs level across the map
+    level = {Y(a[1]) for _k, way in reads for a, b in zip(way, way[1:]) if a[1] == b[1] and 0 < Y(a[1]) < H}
     v = math.ceil(lo / step) * step
     while v < hi:
         pts = contour(v)
@@ -126,7 +128,8 @@ def value_map(grid, close, reads, step=1.0, index=10):
             if abs(v / index - round(v / index)) < 1e-9:
                 main.append(path(pts))
                 # the label rides its line where a slope across the map meets it
-                mid = min(pts, key=lambda p: abs(p[1] - H * (.78 - .5 * p[0] / W)) + (1000 if not 45 < p[0] < W - 45 else 0))
+                mid = min(pts, key=lambda p: abs(p[1] - H * (.78 - .5 * p[0] / W)) + (1000 if not 45 < p[0] < W - 45 else 0)
+                          + (500 if any(abs(p[1] - y) < .07 * H for y in level) else 0))
                 labels.append((int(round(v)), mid[0] / W * 100, mid[1] / H * 100))
             else:
                 fine.append(path(pts))

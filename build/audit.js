@@ -993,25 +993,33 @@ async function measurePage(browser, base, name, shell, want) {
       rec.keyboard = { stops: seen.length, noRing };
       await ctx.close();
     }
-    // the theme selector: two named states, one of them pressed; a pulse on
-    // the first visit that ends, and none on the second; a switch that
-    // changes the theme and requests no frame once it has settled; a
-    // focus ring on the offer when reached from the keyboard
+    // the theme selector: two named states, one of them pressed; nothing on
+    // the page moving by itself on a first visit; a switch that changes the
+    // theme and requests no frame once it has settled; a focus ring on the
+    // offer when reached from the keyboard
     if (need('theme')) {
       const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
       const page = errs.on(await ctx.newPage());
       await page.addInitScript(RAF_COUNTER);
       try { await page.goto(base + '/' + name, { waitUntil: 'networkidle', timeout: 60000 }); } catch (e) { /* measured anyway */ }
-      const theme = { options: 0, pressed: 0, pulsed: false, pulseEnded: false, repeated: true, switched: false, framesAfterSwitch: -1, focusRing: false };
+      const theme = { options: 0, pressed: 0, moved: 99, switched: false, framesAfterSwitch: -1, focusRing: false };
       const sel = await page.evaluate(() => {
         const g = document.getElementById('themesel'); if (!g) return null;
         const opts = [...g.querySelectorAll('.tsel')];
-        return { options: opts.length, pressed: opts.filter(o => o.getAttribute('aria-pressed') === 'true').length, pulsed: g.getAttribute('data-pulse') === '1' };
+        return { options: opts.length, pressed: opts.filter(o => o.getAttribute('aria-pressed') === 'true').length };
       }).catch(() => null);
       if (sel) {
-        theme.options = sel.options; theme.pressed = sel.pressed; theme.pulsed = sel.pulsed;
-        await page.waitForTimeout(3000);
-        theme.pulseEnded = await page.evaluate(() => !document.getElementById('themesel').hasAttribute('data-pulse') && document.getAnimations().filter(a => a.playState === 'running').length === 0).catch(() => false);
+        theme.options = sel.options; theme.pressed = sel.pressed;
+        // the most animations seen running at once in the three seconds after
+        // the first visit loads, before the reader has touched anything
+        theme.moved = await page.evaluate(async () => {
+          let most = 0;
+          for (let i = 0; i < 30; i++) {
+            most = Math.max(most, document.getAnimations().filter(a => a.playState === 'running').length);
+            await new Promise(r => setTimeout(r, 100));
+          }
+          return most;
+        }).catch(() => 99);
         for (let i = 0; i < 16; i++) {
           await page.keyboard.press('Tab'); await page.waitForTimeout(60);
           const on = await page.evaluate(() => { const el = document.activeElement; if (!el || !el.classList.contains('tsel') || el.getAttribute('aria-pressed') === 'true') return null; const cs = getComputedStyle(el); return (parseFloat(cs.outlineWidth) > 0 && cs.outlineStyle !== 'none') || (cs.boxShadow && cs.boxShadow !== 'none'); }).catch(() => null);
@@ -1023,8 +1031,6 @@ async function measurePage(browser, base, name, shell, want) {
         const after = await page.evaluate(() => document.documentElement.getAttribute('data-theme') || '');
         theme.switched = !!after && after !== before;
         theme.framesAfterSwitch = await page.evaluate(async () => { window.__rafReset(); await new Promise(r => setTimeout(r, 1000)); return window.__pageRaf(); }).catch(() => 99);
-        try { await page.reload({ waitUntil: 'networkidle', timeout: 60000 }); } catch (e) { /* measured anyway */ }
-        theme.repeated = await page.evaluate(() => document.getElementById('themesel').getAttribute('data-pulse') === '1').catch(() => true);
       }
       rec.theme = theme;
       await ctx.close();
@@ -1148,8 +1154,8 @@ const FALSIFICATIONS = [
     apply: h => h.replace('</body>', '<p id="__meta-negative">words the count must leave out</p></body>') },
   { key: 'descent', page: 'index.html', what: 'a script keeps requesting frames after the scroll has stopped',
     apply: h => h.replace('</body>', '<script>addEventListener("scroll",function(){(function f(){requestAnimationFrame(f)})()},{passive:true})</script></body>') },
-  { key: 'theme', page: 'index.html', what: 'the first-visit pulse repeats on every visit',
-    apply: h => h.replace('<script src="site.js', '<script>try{localStorage.removeItem("theme.seen")}catch(e){}</script><script src="site.js') },
+  { key: 'theme', page: 'index.html', what: 'the theme button glows by itself on a first visit',
+    apply: h => h.replace('</head>', '<style>@keyframes ng{50%{box-shadow:0 0 0 8px #8fb6ee}}.tsel[aria-pressed="false"]{animation:ng 1.6s .5s 1 both}</style></head>') },
   { key: 'theme', page: 'index.html', what: 'a switch of theme starts a loop that keeps requesting frames',
     apply: h => h.replace('</body>', '<script>document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".tsel"))(function f(){requestAnimationFrame(f)})()})</script></body>') },
   { key: 'figband', page: 'index.html', what: 'the value map is given a fixed width wider than its scene, so its frame scrolls sideways',
@@ -1246,7 +1252,7 @@ function grade(key, r, page, declared) {
     case 'figband': return (r.viewports || []).length > 0 && r.viewports.every(v => v.frames > 0 && v.whole === v.frames);
     case 'lens': return r.roles > 0 && (r.widths || []).length > 0 && r.placed === r.expected && r.overlap === 0
       && r.outside === 0 && r.wider === 0 && r.framesAfter === 0 && (r.canvasAfter || 0) === 0;
-    case 'theme': return r.options === 2 && r.pressed === 1 && !!r.pulsed && !!r.pulseEnded && !r.repeated
+    case 'theme': return r.options === 2 && r.pressed === 1 && r.moved === 0
       && !!r.switched && r.framesAfterSwitch === 0 && !!r.focusRing;
     case 'hands': return ['wide', 'phone', 'reduced'].every(k => r[k] && r[k].controls > 0 && r[k].done === r[k].controls && r[k].framesAfter === 0)
       && r.reduced.frames === 0;

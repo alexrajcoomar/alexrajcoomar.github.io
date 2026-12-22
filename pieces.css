@@ -1,0 +1,125 @@
+/* One voice for the pieces. Each piece is a file with styles of its own, made
+   at a different time; this sheet comes after them and gives every one the
+   ground, inks, titles and controls of the page the reader came from. It
+   changes no word and no number. Colour that carries a meaning with a key is
+   left alone, and so is a sheet drawn for letter paper. build/build_site.py
+   links it from the head of every piece; checks 69 to 71 read it back. */
+
+@font-face{font-family:"InterVar";font-style:normal;font-weight:100 900;font-display:swap;src:url("InterVariable-sub.woff2") format("woff2")}
+@font-face{font-family:"SourceSerif4";font-style:normal;font-weight:400 640;font-display:swap;src:url("fonts/sourceserif4-chrome.woff2") format("woff2")}
+@font-face{font-family:"SourceSerif4";font-style:italic;font-weight:400;font-display:swap;src:url("fonts/sourceserif4-chrome-italic.woff2") format("woff2")}
+
+/* ---- the title carries across: the page a reader leaves names the title
+   that was pressed, the head of each piece names its own title the same way
+   and opts in there, where the browser reads it before the first frame, and
+   the browser moves one into the other. The name in the bar stays put.
+   With less motion asked for, or in a browser without the feature, a page
+   change is a page change. ---- */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.32s;animation-timing-function:cubic-bezier(.16,.84,.24,1)}
+::view-transition-group(piece-title){animation-duration:.32s;animation-timing-function:cubic-bezier(.3,0,.1,1)}
+#__rb .__rb-home{view-transition-name:brand}
+@media (prefers-reduced-motion:reduce){
+  ::view-transition-old(root),::view-transition-new(root),::view-transition-group(piece-title){animation:none !important}
+}
+
+/* ---- the ground and the inks, one set in each theme. The pieces call them by
+   many names; each name takes the site's value on screen. Paper keeps what the
+   piece prints with. ---- */
+@media screen{
+  :root,.viz-root{
+    --pc-paper:#faf9f6;--pc-panel:#f2f0e9;--pc-panel-2:#ebe8df;--pc-ink:#16150f;--pc-ink-2:#55524a;--pc-ink-3:#66635a;
+    --pc-rule:#ddd9cf;--pc-rule-strong:#bfb9aa;--pc-accent:#14509b;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]),:root:not([data-theme="light"]) .viz-root{
+      --pc-paper:#0d0e11;--pc-panel:#15161a;--pc-panel-2:#1c1d22;--pc-ink:#f3f3f0;--pc-ink-2:#b9bbc1;--pc-ink-3:#8f929a;
+      --pc-rule:#26282d;--pc-rule-strong:#3c3e45;--pc-accent:#8fb6ee;
+    }
+  }
+  :root[data-theme="dark"],:root[data-theme="dark"] .viz-root{
+    --pc-paper:#0d0e11;--pc-panel:#15161a;--pc-panel-2:#1c1d22;--pc-ink:#f3f3f0;--pc-ink-2:#b9bbc1;--pc-ink-3:#8f929a;
+    --pc-rule:#26282d;--pc-rule-strong:#3c3e45;--pc-accent:#8fb6ee;
+  }
+
+  /* the names the pieces use for those values. A name that means something
+     else on some page (line, edge, s1, gold) is not here. */
+  :root,.viz-root{
+    --page-ground:var(--pc-paper) !important;
+  }
+}
+
+/* ---- the notes that were typeset from Markdown. site.css draws them for the
+   screen of a manual: a heavy sans title, chips, tinted boxes with a coloured
+   bar. Here they are set like the rest of the site: the serif for the title
+   and the chapters, plain labels, one hairline above each aside. The word on
+   an aside (Warning, Tip) says what it is, so it needs no colour. ---- */
+.doc{padding-inline:clamp(1.25rem,4vw,3rem)}
+.docbar .inner{padding-inline:clamp(1.25rem,4vw,3rem)}
+.docbar{border-bottom-color:var(--rule)}
+.docmast{padding:clamp(2rem,4.4vw,3.6rem) 0 1.6rem;border-bottom:1px solid var(--rule)}
+.docmast .kick{color:var(--ink-3)}
+.docmast h1,.docmast .docmast-h1{
+  font-family:SourceSerif4,"Source Serif 4",Georgia,serif;font-weight:400;
+  font-size:clamp(2.35rem,4.8vw,4rem);line-height:1.04;letter-spacing:-.026em;max-width:20ch;text-wrap:balance;margin-bottom:.9rem}
+.docmast .dek{font-size:1.125rem;line-height:1.55;max-width:42rem}
+.docmeta{gap:.3rem 1.25rem}
+.docmeta .mchip{border:0;padding:0;white-space:normal;font-weight:500}
+.docmeta .mchip b{font-weight:600}
+/* the note's own h1 repeats the title in the masthead. It is out of sight and
+   still a heading, so a screen reader finds the page's title. */
+.docbody>h1:first-of-type{display:block;position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.docbody{position:relative;font-size:1.0625rem;line-height:1.65}
+.docbody h1,.docbody h2,.docbody h3{font-family:SourceSerif4,"Source Serif 4",Georgia,serif;font-weight:400;text-wrap:balance}
+.docbody h1{font-size:clamp(1.8rem,3.2vw,2.5rem);line-height:1.1;letter-spacing:-.022em}
+.docbody h2{font-size:clamp(1.6rem,2.7vw,2.1rem);line-height:1.14;letter-spacing:-.02em;margin-top:3.25rem;padding-top:1.4rem}
+.docbody h3{font-size:clamp(1.28rem,1.9vw,1.5rem);line-height:1.22;letter-spacing:-.014em;margin-top:2.3rem}
+.docbody h4,.docbody h5{font-weight:600}
+.docbody h4{font-size:1.0625rem;color:var(--ink)}
+.docbody strong,.docmast .docfrom b{font-weight:600}
+.docbody table{font-size:.9rem}
+.docbody :is(th,td){padding-left:0;padding-right:1.1rem}
+.docbody tbody tr:hover{background:none}
+.docbody pre{border-width:1px 0}
+.toc{border-right:0}
+.toc a,.toc a.on{border-left:0;padding-left:0;background:none}
+.toc a.on{font-weight:600}
+.toc a:hover{background:none;color:var(--accent)}
+.toc .l3 a{padding-left:.9rem}
+.cal.cal,details.cal-q.cal-q{padding:1rem 0 .2rem;background:none;border-left:0;border-top:1px solid var(--rule-strong)}
+.cal .ct{font-weight:600;font-size:1.0625rem}
+.cal .cb p{font-size:1rem}
+.cal.cal .cw{color:var(--ink-3);font-weight:500}
+details.cal-q.cal-q{padding:0;margin-bottom:0}
+details.cal-q + :not(details.cal-q){margin-top:1.5rem}
+details.cal-q > summary{padding:.85rem 0;min-height:2.75rem;box-sizing:border-box}
+details.cal-q .cb{padding:0 0 1rem;border-top:0}
+
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+
+/* ---- figures in a column line up, and only there ---- */
+table :is(td,th){font-variant-numeric:lining-nums tabular-nums}
+
+/* ---- on paper: the reading, and none of the controls ---- */
+@media print{
+  #__rb,#__rb-pill,#__long-idx,.docbar,.toc,.scrim,.totop,#__rb-hire,.hire-back-standalone{display:none !important}
+  html,body{background:#fff !important}
+  /* a section's number or label stays with the head it stands beside */
+  .sec-grid{display:block !important}
+  .sec-grid>.rail{break-after:avoid;break-inside:avoid;margin-bottom:.4rem}
+  .desk-ctl{break-after:avoid;break-inside:avoid}
+  .desk-kpis,.rail>*{break-inside:avoid}
+  h1,h2,h3,h4,caption,.fig-head,.kicker,.pnum,.sec__num{break-after:avoid;break-inside:avoid}
+  :is(p,ul):has(+ :is(figure,.flow,.tw,table,pre[hidden])){break-after:avoid}
+  .cal.cal{break-inside:auto}
+  .cal .ch{break-after:avoid}
+  /* a printed answer is open: nothing to press, and rules above and below, not a box */
+  html details.cal-q{border-inline:0 !important}
+  html details.cal-q>summary{padding-inline:0 !important}
+  html details.cal-q>summary::after{content:none !important}
+  table:not(:has(tr:nth-child(18))){break-inside:avoid}
+  /* the piece prints its own title under this line, so the line names the source */
+  #__report strong{display:none !important}
+  p,li{orphans:3;widows:3}
+  tr,figure,blockquote{break-inside:avoid}
+  thead{display:table-header-group}
+}
