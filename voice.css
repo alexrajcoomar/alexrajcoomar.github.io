@@ -64,8 +64,9 @@
     box-sizing:border-box;width:calc(100% - 2*var(--pc-edge));margin-inline:var(--pc-edge) auto !important;padding-inline:0 !important}
   body:has(>#__rb)>:is(.topbar,nav.rail){padding-inline:var(--pc-edge) !important}
   body:has(>#__rb)>:is(.topbar,nav.rail)>:is(.topbar-in,.rail-in){max-width:none;margin:0;padding-inline:0}
-  .shell>aside.rail{padding-left:0;border-right:0;background:none}
+  .shell>aside.rail{padding-left:0;border-right:0;background:var(--pc-paper)}
   @media (max-width:68rem){.shell>main{padding-inline:0 !important}}
+  @media (max-width:68rem){.shell>aside.rail{padding-left:clamp(1.25rem,4vw,3rem);scroll-padding-left:clamp(1.25rem,4vw,3rem)}}
 
   /* hairlines instead of boxes */
   :is(.tiles>li,.stats>.stat,.facts>div,.tiles>.tile):not(#__rb *){background:none !important;border:0 !important;border-top:1px solid var(--pc-rule) !important;padding-inline:0 !important;outline:0}
