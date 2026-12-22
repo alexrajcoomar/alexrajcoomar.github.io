@@ -496,6 +496,15 @@
      while something is moving. A held stop costs nothing. */
   var raf = 0, dirty = true, last = 0, visible = true;
   function invalidate() { dirty = true; kick(); }
+  /* On paper the plate scales with the sheet and the names over it do not, so
+     the globe prints without them, and without the leaders that ran to them.
+     The list under it names every document. */
+  var printing = false;
+  window.addEventListener("beforeprint", function () {
+    if (stage.hidden || !W || !H) return;
+    printing = true; draw();
+  });
+  window.addEventListener("afterprint", function () { printing = false; invalidate(); });
   function kick() {
     if (raf || !visible || stage.hidden) return;
     raf = requestAnimationFrame(frame);
@@ -796,8 +805,8 @@
     var r = R(), dk = dark();
     ctx.save();
     var g = ctx.createRadialGradient(cx, cy, r, cx, cy, r * 1.13);
-    g.addColorStop(0, rgba(C.ind, dk ? 0.34 : 0.2));
-    g.addColorStop(0.4, rgba(C.ind, dk ? 0.12 : 0.07));
+    g.addColorStop(0, rgba(C.ind, dk ? 0.15 : 0.12));
+    g.addColorStop(0.4, rgba(C.ind, dk ? 0.05 : 0.04));
     g.addColorStop(1, rgba(C.ind, 0));
     ctx.fillStyle = g;
     ctx.beginPath();
@@ -812,8 +821,8 @@
 
     ctx.beginPath();
     ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    ctx.strokeStyle = tone2(C.ind, dk ? 0.85 : 0.7);
-    ctx.lineWidth = 1.4;
+    ctx.strokeStyle = tone2(C.ind, dk ? 0.75 : 0.7);
+    ctx.lineWidth = 1.1;
     ctx.stroke();
   }
 
@@ -1666,7 +1675,7 @@
     ctx.lineWidth = 1;
     for (var q = 0; q < labels.length; q++) {
       var L = labels[q];
-      if (L.hidden || !L.lead) continue;
+      if (L.hidden || !L.lead || printing) continue;
       var lp = L.p;
       ctx.beginPath();
       ctx.moveTo(lp.sx, lp.sy);
@@ -1977,7 +1986,7 @@
        sphere only has to identify a dot, and a short one fits beside it. */
     var lim = focus ? (tiny() ? 20 : 24) : tiny() ? 30 : 44;
     return p.t.length > lim
-      ? p.t.slice(0, lim - 2).replace(/[ ,:;—-]+$/, "") + "…" : p.t;
+      ? p.t.slice(0, lim - 2).replace(/[ ,:;\u2014-]+$/, "") + "\u2026" : p.t;
   }
   var _mc = {}, _mcn = 0;
   function measure(text, font) {
@@ -2004,8 +2013,8 @@
     return _font;
   }
 
-  /* Which marks earn a name. Occlusion first — a mark on the far side is not a
-     candidate at all — then relevance: a mark the current label is about, or
+  /* Which marks earn a name. Occlusion first: a mark on the far side is not a
+     candidate at all. Then relevance: a mark the current label is about, or
      one the search matched, or a shallower heading, outranks a fourth-level
      heading nobody asked about. */
   function priority(p) {
@@ -2028,10 +2037,81 @@
     return s;
   }
 
+  /* ------------------------------------------------- the plate's names ---
+     The whole sphere at rest, or with a role chosen, names documents in the
+     margin beside the ring. A name is the document's own title, it is
+     never cut short, and it stands clear of the ring and its numerals; one
+     that no place in the margin can hold whole is left to the index. */
+  function plateMode() {
+    return !focus && !filter && !(staged && staged.lit) && !tiny() &&
+      unfold < 0.45 && eqA <= 0.5 && cam.zoom < 1.6;
+  }
+  /* one line, or the split into two that makes the narrower block */
+  function nameBlock(text) {
+    var font = labelFont(), one = measure(text, font) + 12, words = text.split(" "), two = one;
+    for (var i = 1; i < words.length; i++) {
+      two = Math.min(two, 12 + Math.max(measure(words.slice(0, i).join(" "), font),
+                                        measure(words.slice(i).join(" "), font)));
+    }
+    /* the sheet stops one line at 12.5rem, so a longer name takes two or stays off */
+    return { one: one > 196 ? Infinity : Math.ceil(one), two: Math.ceil(two) + 1 };
+  }
+  function pickPlate() {
+    var cand = pts.filter(function (p) {
+      return p.k === 1 && p.r && p.sz > 0.12 && (!lensWant || inLens(p, lensWant));
+    });
+    cand.sort(function (a, b) { return (b.r.n - a.r.n) || (b.sz - a.sz); });
+    cand.forEach(function (p) {
+      p.ltxt = p.r.title;
+      p.block = nameBlock(p.ltxt);
+    });
+    return cand;
+  }
+  function placePlate(take) {
+    var out = [], boxes = [], runs = [], rim = ringX();
+    var top = padTop(), bot = H - padBot() - 14, most = lensWant ? 14 : 10;
+    function crosses(a, b, c, d) {
+      function o(p, q, r) { return (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]); }
+      return o(a, b, c) * o(a, b, d) < 0 && o(c, d, a) * o(c, d, b) < 0;
+    }
+    take.forEach(function (p) {
+      p.lx = undefined;
+      if (out.length >= most || p.sz < 0.12) return;
+      var left = p.sx < cx;
+      for (var step = 0; step <= 16; step++) {
+        for (var sgn = step ? -1 : 1; sgn <= 1; sgn += 2) {
+          for (var rows = 1; rows <= 2; rows++) {
+            var w = rows === 1 ? p.block.one : p.block.two, h = rows * 15 + 3;
+            var y = p.sy + sgn * step * 7, y0 = y - h / 2, y1 = y + h / 2;
+            if (y0 < top || y1 > bot) continue;
+            var dy = y0 <= cy && y1 >= cy ? 0 : Math.min(Math.abs(y0 - cy), Math.abs(y1 - cy));
+            var half = Math.sqrt(Math.max(0, rim * rim - dy * dy)) + 6;
+            var x0 = left ? cx - half - w : cx + half;
+            if (x0 < 2 || x0 + w > W - 2) continue;
+            var box = [x0, y0, x0 + w, y1], lx = left ? x0 + w : x0;
+            if (Math.abs(y - p.sy) > SLOPE * Math.abs(lx - p.sx) + 6) continue;
+            if (boxHits(box, boxes, 8, 7)) continue;
+            var a = [p.sx, p.sy], b = [lx, y], bad = false;
+            for (var r = 0; r < runs.length && !bad; r++) bad = crosses(a, b, runs[r][0], runs[r][1]);
+            if (bad) continue;
+            boxes.push(box); runs.push([a, b]);
+            p.lft = left; p.lx = lx; p.ly = y; p.rows = rows; p.lw = w;
+            out.push(p);
+            return;
+          }
+        }
+      }
+    });
+    return out;
+  }
+
   function pickLabels() {
+    if (plateMode()) return pickPlate();
     /* At phone width there is no clear ring to put type in, so the names go
        to the index: one caption a reader can read beats eight they cannot. */
-    if (tiny() && !(staged && staged.name) && !(lensWant || unfold > 0.45)) return [];
+    /* the tour's own prose names what steps two to six point at, and on a phone
+       those names had nowhere to stand but on the globe */
+    if (tiny() && !(staged && staged.full) && unfold <= 0.45) return [];
 
     var cand = [];
     for (var i = 0; i < pts.length; i++) {
@@ -2057,7 +2137,7 @@
     var font = labelFont(), full = !!(staged && staged.full);
     take.forEach(function (p) {
       p.ltxt = labelText(p, full);
-      p.lw = Math.min(labelMax(), measure(p.ltxt, font) + 10);
+      p.lw = Math.min(full && tiny() ? W - 6 : labelMax(), measure(p.ltxt, font) + 12);
     });
     return take;
   }
@@ -2097,6 +2177,18 @@
      other as they travel. */
   function placeLadder(take) {
     if (!take || !take.length) return [];
+    if (take[0].block && plateMode()) return placePlate(take);
+    /* on a phone the tour's one name stands in the clear strip over the ring,
+       never across the marks it is naming */
+    if (tiny() && staged && staged.full && !focus) {
+      var one = take[0], strip = Math.max(9, cy - ringX() - 9);
+      one.rows = 1; one.lft = false; one.ly = strip;
+      one.lw = Math.min(W - 6, one.lw);
+      one.lx = Math.max(3, cx - one.lw / 2);
+      take.slice(1).forEach(function (p) { p.lx = undefined; });
+      return [one];
+    }
+    take.forEach(function (p) { p.rows = 1; });
     var g = gap();
     var top = padTop(), bot = H - padBot();
     var perCol = Math.max(3, Math.floor((bot - top) / g));
@@ -2255,6 +2347,13 @@
         L.hidden = true; L.el.classList.add("off"); L.el.style.opacity = 0; continue;
       }
       L.el.classList.toggle("lft", !!L.p.lft);
+      /* a name in the margin may take two lines, at the width it was placed */
+      if (L.rows !== (L.p.rows || 1)) {
+        L.rows = L.p.rows || 1;
+        L.el.classList.toggle("two", L.rows === 2);
+        L.el.style.width = L.rows === 2 ? L.p.lw + "px" : "";
+        L.w = 0;
+      }
       /* Measured once, not once a frame: offsetWidth in the draw loop forced
          a synchronous layout sixty times a second. */
       if (!L.w) { L.w = L.el.offsetWidth || L.p.lw || 120; L.h = L.el.offsetHeight || 17; }
@@ -2273,7 +2372,7 @@
       L.el.style.transform = "translate(" + Math.round(lx) + "px," + Math.round(ly) + "px)";
       L.hidden = clash;
       /* Unfolded, nothing is on a far side, so no name is faded for depth. */
-      L.el.style.opacity = clash ? 0 : unfold > 0.45 ? 1 : Math.max(0, Math.min(1, (L.p.sz - 0.02) * 4.4));
+      L.el.style.opacity = clash ? 0 : unfold > 0.45 || L.p.block && plateMode() ? 1 : Math.max(0, Math.min(1, (L.p.sz - 0.02) * 4.4));
       /* a name sitting on its own mark needs no line to it */
       if (!clash) {
         L.ax = L.p.lft ? box[2] + 3 : box[0] - 3;
@@ -2297,12 +2396,25 @@
 
   /* ---------------------------------------------------- region names -- */
   var rlabels = [], rlabelAt = 0;
+  /* A document's name on the sphere is never cut. A long one may stop at its
+     own colon, unless what is left is the name of another document: the
+     withdrawn first edition of Predictive History is not Predictive History. */
+  function shortName(r) {
+    var at = r.title.indexOf(":");
+    if (r.title.length <= 30 || at < 1) return r.title;
+    var head = r.title.slice(0, at);
+    for (var i = 0; i < regions.length; i++) {
+      if (regions[i] !== r && regions[i].title.split(":")[0] === head) return r.title;
+    }
+    return head;
+  }
+
   function syncRegions(force) {
     var now = performance.now();
     if (force || now - rlabelAt > 900) {
       rlabelAt = now;
       var cand = regions.filter(function (r) {
-        if (tiny()) return false;
+        if (tiny() || plateMode()) return false;
         if (focus) return r === focus;
         if (staged && staged.lit) {
           return !!(staged.regions && staged.regions.indexOf(r) > -1);
@@ -2332,7 +2444,7 @@
         var r = cand[i];
         if (r.sz < 0.1) continue;
         /* a long name in tracked capitals runs clear across the sphere */
-        var ttl = r.title.length > 26 ? r.title.slice(0, 24).replace(/[ ,:;—-]+$/, "") + "…" : r.title;
+        var ttl = shortName(r);
         r.cap = ttl;
         var w = measure(ttl.toUpperCase(), font) + ttl.length * 1.5 + 10;
         var capY = r.sy;
@@ -2673,8 +2785,7 @@
         var el = document.createElement("a");
         el.className = "arlab on";
         el.href = gg.url;
-        el.textContent = gg.title.length > 26
-          ? gg.title.slice(0, 24).replace(/[ ,:;-]+$/, "") + "\u2026" : gg.title;
+        el.textContent = shortName(gg);
         el.setAttribute("tabindex", "-1");
         el.setAttribute("aria-hidden", "true");
         el.draggable = false;
@@ -3423,7 +3534,7 @@
   }
 
   /* The hint said "choose a document" over a page with no visible list of
-     documents. Free mode names all fifty, in library order, which is the order
+     documents. Free mode names every one, in library order, which is the order
      stop five explains. Sphere, document, section becomes three visible steps
      rather than a model the reader has to infer. */
   function showDocList() {
@@ -3432,7 +3543,7 @@
     h.className = "adoc-h";
     var t = document.createElement("p");
     t.className = "adoc-k";
-    t.textContent = "Fifty documents";
+    t.textContent = regions.filter(function (r) { return r.surface !== "author"; }).length + " documents";
     var n = document.createElement("p");
     n.className = "adoc-n";
     n.textContent = "Independent work first. Choose one and the camera flies to it.";
@@ -3460,12 +3571,22 @@
       li.appendChild(b);
       ol.appendChild(li);
     });
+    /* one stop past the whole list, for a reader on the keyboard */
+    var past = document.createElement("button");
+    past.type = "button";
+    past.className = "adoc-past";
+    past.textContent = "Skip the list to the views";
+    past.addEventListener("click", function () {
+      var b0 = document.querySelector("#amodes [aria-pressed='true']") || bGlobe;
+      if (b0 && b0.offsetParent) b0.focus(); else cv.focus();
+    });
     docPanel.innerHTML = "";
+    docPanel.appendChild(past);
     docPanel.appendChild(h);
     docPanel.appendChild(ol);
     docPanel.hidden = false;
   }
-  /* pointing at a name lights its territory: one set of fifty, two views */
+  /* pointing at a name lights its territory: one set, two views */
   var peeked = null;
   function peek(r) {
     if (peeked === r) return;
@@ -3592,6 +3713,7 @@
     mode = "free";
     staged = null;
     turned = false;
+    document.body.classList.remove("atlas-tour");
     if (restore) restore.hidden = true;
     if (caption) caption.textContent = "";
     document.body.classList.add("atlas-free");
@@ -3632,6 +3754,7 @@
   }
   function toTour(i) {
     mode = "tour";
+    document.body.classList.add("atlas-tour");
     focus = null;
     showDoc(null);
     document.body.classList.remove("atlas-free");
@@ -3864,7 +3987,7 @@
     var globe = view !== "list";
     stage.hidden = !globe;
     if (under) under.hidden = !globe;
-    list.hidden = globe && (!narrow() || mode === "tour");
+    list.hidden = globe;
     list.classList.toggle("as-compact", globe && narrow());
     bGlobe.setAttribute("aria-pressed", String(view === "globe"));
     if (bPlan) bPlan.setAttribute("aria-pressed", String(view === "plan"));
@@ -3967,6 +4090,9 @@
         e.preventDefault(); if (step > 0) setStep(step - 1, true);
       } else if (e.key === "Escape") {
         e.preventDefault(); toFree(true);
+        /* the tour's own buttons are gone, so focus goes back to the one
+           that opened it rather than to the top of the page */
+        document.getElementById("preplay").focus({ preventScroll: true });
       }
       return;
     }
@@ -3988,7 +4114,7 @@
     if (singles && mode === "free" && (e.key === "e" || e.key === "E")) {
       e.preventDefault(); setView(view === "equal" ? "globe" : "equal");
     }
-    /* In free view the sphere sits after fifty document buttons in the tab
+    /* In free view the sphere sits after the document buttons in the tab
        order. An arrow pressed with nothing in particular focused goes
        straight to it, so the light is one key away from page load. */
     if (KEYS[e.key] && (e.target === document.body || e.target === document.documentElement) &&
@@ -4183,7 +4309,7 @@
       more.type = "button";
       more.className = "atlas-find-more";
       more.setAttribute("aria-expanded", "false");
-      more.textContent = "Finding";
+      more.textContent = "The finding";
       var body = clone;
       body.classList.add("atlas-find-b");
       body.id = "atlas-find-b";
@@ -4222,7 +4348,7 @@
     var note = document.getElementById("atlas-lens");
     if (note) {
       note.hidden = !lensWant;
-      if (lensWant) note.textContent = "Role: " + roleName(lensRole) + " \u00b7 " + nLit + " documents lit. Search covers " + pts.length.toLocaleString("en-CA") + " sections.";
+      if (lensWant) note.textContent = "Role: " + roleName(lensRole) + " \u00b7 " + nLit + " documents lit.";
     }
     document.documentElement.setAttribute("data-lens", lensRole);
     try { sessionStorage.setItem("lens", lensRole === "all" ? "all" : lensRole); } catch (e) {}

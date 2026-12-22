@@ -97,20 +97,13 @@
   --alt-ink:      #f3f3f0;
   --alt-accent:   #8fb6ee;
   --accent-2:     #1a5fb4;
-  /* The second accent means one thing: a link one document's prose makes
-     to another. It is the colour of the chords on both spheres, of the key
-     entry that names them, and of the link counts in the sphere's card,
-     and it appears nowhere else. Violet because no figure on the site has
-     spent it: blue is inside the number and red outside it in Whose Losses
-     Count, orange and blue are the two anchors of the Trillion-Dollar
-     Vintage, green is the tools and the investment share, amber is a
-     heading carried by several documents. 7.1:1 on paper. */
-  --link:         #5a36c9;
-  /* A third hue, and it means one thing too: two capabilities evidenced by
-     the same piece. It is not the violet above, because that is reserved
-     for a link one document's prose makes to another and a shared piece is
-     not a citation; and it is not the accent, because the accent is already
-     the independent work and every link on the site. Cobalt, 8.0:1 on paper
+  /* A link one document's prose makes to another: the chords on both
+     spheres, the key entry that names them and the counts in the sphere's
+     card. It is the accent, because a chord is told by being a line. */
+  --link:         #14509b;
+  /* A second blue, and it means one thing: two capabilities evidenced by
+     the same piece. It is not the accent, because the accent is already the
+     independent work and every link on the site. Cobalt, 8.0:1 on paper
      and 7.4:1 on the panel, so it clears the same floor the accent does. */
   --cobalt:       #0047ab;
   --tool:         #0f6b58;   /*  5.9:1 on paper */
@@ -205,7 +198,7 @@
     --alt-paper:   #faf9f6;
     --alt-ink:     #16150f;
     --alt-accent:  #14509b;
-    --link:#bfa2ff;   /* 9.0:1 on paper, 7.9 on panel-2 */
+    --link:        #8fb6ee;
     --cobalt:      #7fb0e8;   /* 8.5:1 on paper, 8.0 on panel */
     --tool:        #4fc4a6;
     --ref:         #b9bbc1;
@@ -231,7 +224,7 @@
   --alt-paper:   #faf9f6;
   --alt-ink:     #16150f;
   --alt-accent:  #14509b;
-    --link:#bfa2ff;   /* 9.0:1 on paper, 7.9 on panel-2 */
+  --link:        #8fb6ee;
   --cobalt:      #7fb0e8;   /* 8.5:1 on paper, 8.0 on panel */
   --tool:        #4fc4a6;
   --ref:         #b9bbc1;
@@ -372,15 +365,6 @@ kbd{
 .atlas-mark .mk{color:var(--ink-2)}
 .namerow .h1{display:flex;align-items:center;gap:.75rem}
 .namerow .h1 .mk{color:var(--ink-2)}
-/* The header mark holds two layers. At rest it is the letters; point at it or
-   reach it with a keyboard and it draws the construction they were measured
-   from, which is the claim the mark makes about itself. Opacity only: nothing
-   moves, nothing reflows, no frame is scheduled after the transition ends, and
-   a reader who asked for no motion gets the state with no transition at all. */
-.mk-ins{opacity:0;transition:opacity 220ms cubic-bezier(.2,.6,.2,1)}
-
-@media (prefers-reduced-motion:reduce){.mk-ins{transition:none}}
-@media print{.mk-ins{display:none}}
 /* neither light survives onto paper: a gradient prints as a grey field */
 
 /* The six verification glyphs. Authored on a 24 unit grid at stroke 1.25,
@@ -552,9 +536,7 @@ a.open:hover,.openlink:hover{text-decoration:underline}
    The about page says in prose that the four sets overlap and that their
    subtotals therefore do not add to the corpus line. This draws that
    sentence. A chord is cobalt, which here means two capabilities resting
-   on the same piece; it is deliberately not the violet reserved for a link
-   one document's prose makes to another, because a shared piece is not a
-   citation. Every value is restated in the table under the drawing. */
+   on the same piece. Every value is restated in the table under the drawing. */
 .ovwrap{border-top:1px solid var(--ink);padding-top:.9rem;min-width:0}
 .ovwrap h3{
   margin:0 0 .5rem;font-size:var(--meta-size);letter-spacing:0;
@@ -1632,20 +1614,13 @@ dialog.cmdk::backdrop,dialog.keys::backdrop{
    palette (its paper, ink and accent), so the switch says what it does
    before it is pressed. */
 
-/* the first visit: one soft glow on the offer, 1.6s, once, and never again from this browser */
-@keyframes tsel-pulse{
-  0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 0%,transparent)}
-  40%{box-shadow:0 0 0 8px color-mix(in srgb,var(--accent) 36%,transparent)}
-  100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 0%,transparent)}
-}
-
-/* the switch: an exposure change, 320ms decelerating, then still. A view
+/* the switch: an exposure change, 220ms decelerating, then still. A view
    transition where the browser has one; elsewhere every colour property
-   moves together for the same 320ms and the class comes off. */
-::view-transition-old(root),::view-transition-new(root){animation-duration:.32s;animation-timing-function:var(--ease-weight)}
+   moves together for the same 220ms and the class comes off. */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s;animation-timing-function:var(--ease-weight)}
 html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.theme-switching *::after{
-  transition:background-color .32s var(--ease-weight),color .32s var(--ease-weight),border-color .32s var(--ease-weight),
-  fill .32s var(--ease-weight),stroke .32s var(--ease-weight),box-shadow .32s var(--ease-weight) !important}
+  transition:background-color .22s var(--ease-weight),color .22s var(--ease-weight),border-color .22s var(--ease-weight),
+  fill .22s var(--ease-weight),stroke .22s var(--ease-weight),box-shadow .22s var(--ease-weight) !important}
 /* on a narrow bar only the offer is shown: the theme in force is the page itself */
 
 /* ---------------------------- feature tiles ------------------- */
@@ -2044,6 +2019,7 @@ body.atlas-indoc .atlas-key,body.atlas-indoc .replay{display:none}
   background:var(--paper);border-left:1px solid var(--accent);
   padding:.18rem .4rem;text-shadow:none}
 .alab.tight{font-size:.71rem;line-height:1.15;padding-block:0;max-width:10rem}
+.alab.two{max-width:none;white-space:normal;text-wrap:balance}
 .alab.lft{text-align:right}
 .alab:hover,.alab:focus-visible{color:var(--accent);text-decoration:underline}
 .arlab{position:absolute;top:0;left:0;pointer-events:auto;white-space:nowrap;
@@ -3707,7 +3683,6 @@ html.selected-review .stack-end{
 @media (max-width:640px){
   .review-handoff{grid-template-columns:1fr;padding:.85rem}
   .handoff-acts{gap:.5rem}
-  .handoff-go{flex:1 1 auto;justify-content:space-between}
   .rproof{grid-template-columns:1fr;gap:.5rem}
   .rproof-fig span{max-width:none}
 }
@@ -3796,17 +3771,6 @@ html.selected-review .stack-end{
   background: var(--panel-2);
   outline: 1px solid var(--edge);
   outline-offset: -1px;
-}
-
-/* The ring is already site-wide; these two rules only restate it in --edge on
-   the pages this polish scopes. They carry no !important: at (0,2,1) they
-   already outrank the base :focus-visible, and forcing them would also outrank
-   a stylesheet that removes the ring, which is the one thing the audit
-   falsifies to prove it can still see a missing one. */
-.about-page :is(a, button, input, select, summary, [tabindex]):focus-visible,
-.facts :is(a, button, input, select, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--edge);
-  outline-offset: 2px;
 }
 
 .facts {
@@ -3936,11 +3900,6 @@ html.selected-review .stack-end{
 .shelf .stmt-list > li,
 .shelf .stmt-list > li * {
   transition: none !important;
-}
-
-.shelf-page :is(a, button, input, select, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--edge);
-  outline-offset: 2px;
 }
 
 .shelf .stmt-list > li.sr-sub {
@@ -4150,8 +4109,7 @@ html.selected-review .stack-end{
 
 /* ---- type-moments:end ---- */
 
-.atlas-lens{margin:.55rem 0 0;padding:.45rem .65rem;border:1px solid var(--edge);background:var(--panel);
-  color:var(--ink);font-size:.84rem;line-height:1.4}
+.atlas-lens{margin:.7rem 0 0;color:var(--ink-2);font-size:.95rem;line-height:1.5}
 .atlas-lens[hidden]{display:none}
 .areg.is-lens .areg-h{border-bottom-color:var(--accent)}
 .areg.is-lens .areg-h a{color:var(--ink)}
@@ -4234,7 +4192,6 @@ html.selected-review .stack-end{
 }
 @media (max-width:640px){
   .hirebrief{grid-template-columns:minmax(0,1fr);grid-template-areas:"who" "role" "proof" "acts"}
-  .hb-acts .handoff-go{flex:1 1 auto;justify-content:space-between}
 }
 @media print{.hb-acts{display:none}}
 
@@ -4485,6 +4442,9 @@ body:not(.atlas-free) .atlas-find,body:not(.atlas-free) .atlas-lens{display:none
 @media (max-width:63.99rem){
   body.atlas-free .atlas-side,body.atlas-free .freebar{display:contents}
   body.atlas-free .atlas-grid{row-gap:0}
+  /* the page says what it is before it shows it */
+  body.atlas-free .atlas-h1{order:-5;margin:1.2rem 0 .5rem}
+  body.atlas-free .atlas-lede{order:-4;margin:0}
   body.atlas-free .atlas-stagewrap{order:-3}
   body.atlas-free .atlas-controls{order:-2;display:flex;margin:.35rem 0 0}
   body.atlas-free .atlas-roles{order:-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;margin:.4rem 0 0}
@@ -4804,6 +4764,8 @@ aside.ctx .ctx-sw a.on{
 }
 @media (max-width:48rem){
   body:has(#amob-bar:not([hidden])){padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}
+  /* the bar is fixed, so what takes focus stops above it */
+  html:has(#amob-bar:not([hidden])){scroll-padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   .amob-bar:not([hidden]){
     display:grid;
     grid-template-columns:repeat(5,minmax(0,1fr));
@@ -4911,7 +4873,6 @@ aside.ctx .ctx-sw a.on{
 .atlas-find-1{display:flex;align-items:center;flex-wrap:wrap;gap:.2rem .5rem;margin:0;font-size:.84rem;
   line-height:1.35;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .atlas-find-1 b{color:var(--ink);font-weight:650}
-.atlas-find-l{flex:1 1 8rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .atlas-find-1 a{color:var(--accent);display:inline-flex;align-items:center;min-height:2.75rem}
 .atlas-roles .chip{min-height:2.75rem}
 .atlas-find-more{font:inherit;font-size:.76rem;min-height:2.75rem;padding:0 .6rem;background:none;
@@ -4927,8 +4888,6 @@ aside.ctx .ctx-sw a.on{
   .atlas-under{position:relative;height:0}
   .atlas-under .atlas-hint,.atlas-under .atlas-cap,.atlas-under .arestore,.atlas-under .stagekey{bottom:0}
   .atlas-under .atlas-cap,.atlas-under .arestore{bottom:1.35rem}
-  .afoot{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}
-  .aproj{flex:1 1 18rem;min-width:0}
 }
 @media (max-width:63.99rem){
   body.atlas-free .atlas-stagewrap{display:flex;flex-direction:column}
@@ -4938,8 +4897,6 @@ aside.ctx .ctx-sw a.on{
   body.atlas-free .atlas-stagewrap > .afoot{order:4}
   .ainstr .atlas-modes{flex:1 1 100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
   .ainstr .chip,.ainstr-tools .chip,.atourbar .chip{min-height:44px;padding:0 .4rem;font-size:.85rem}
-  .ainstr-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-  .ainstr-tools .chip{white-space:normal;line-height:1.2;text-align:center}
 }
 @media (max-width:40rem){
   .atlas-stage[data-view="equal"]{aspect-ratio:1/0.56}
@@ -5045,11 +5002,12 @@ nav.main a[aria-current="page"]{color:var(--ink);font-weight:620;box-shadow:inse
 /* the bar offers the other theme only; before the script marks one, the
    attribute and the system preference decide which that is */
 .tsel[aria-pressed="true"]{display:none}
+/* the head sets the theme before the first paint, so the header is one button
+   wide from the start and does not fold on a phone while the script loads */
+:root[data-theme="dark"] .tsel[data-pick="dark"],:root[data-theme="light"] .tsel[data-pick="light"]{display:none}
 .hbtns .hire{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;margin-left:.75rem;padding:0 1.15rem;background:var(--ink);color:var(--paper);text-decoration:none;font-size:.92rem;font-weight:600}
 .hbtns .hire:hover{background:var(--accent);color:var(--paper)}
 .top a:focus-visible,.top button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.themesel[data-pulse="1"] .tsel[aria-pressed="false"]{animation:tsel-pulse 1.6s var(--ease-weight) .5s 1 both}
-@media (prefers-reduced-motion:reduce){.themesel[data-pulse] .tsel{animation:none !important}}
 @media (max-width:60rem){.top .bar{gap:1.2rem}nav.main{gap:1.35rem}}
 @media (max-width:44rem){
   .top .bar{flex-wrap:wrap;gap:0;min-height:0;padding-block:.35rem 0}
@@ -5112,7 +5070,6 @@ nav.main a[aria-current="page"]{color:var(--ink);font-weight:620;box-shadow:inse
    rule stands under a total and nowhere else.
    ================================================================== */
 .home{position:relative}
-:root:has(.home){--link:var(--accent)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .home h1,.home h2,.statement h2,.close h2,.ex-fig b,.paid-n,.res b{font-family:var(--serif);font-optical-sizing:auto}
 .intro{min-width:0;padding-top:clamp(1.6rem,3vw,2.7rem)}
@@ -5179,6 +5136,8 @@ nav.main a[aria-current="page"]{color:var(--ink);font-weight:620;box-shadow:inse
 .trace summary:hover{color:var(--accent)}
 .trace ol{margin:.1rem 0 0;padding-left:1.2rem;font-size:.92rem;line-height:1.55;color:var(--ink-2);overflow-wrap:anywhere}
 .trace li{margin:.25rem 0}
+.trace li a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule-strong);text-underline-offset:.2em}
+.trace li a:hover{color:var(--accent);text-decoration-color:currentColor}
 
 /* The five figures, set in per cent of their own width so their words keep
    the size of the text around them at every width. */
@@ -5239,6 +5198,7 @@ nav.main a[aria-current="page"]{color:var(--ink);font-weight:620;box-shadow:inse
 .tease-globe.hero-globe canvas{touch-action:pan-y}
 .globe-cap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 1rem;border-top:1px solid var(--rule)}
 .globe-cap p{margin:0}
+.globe-cap p > span{display:inline-block}
 .globe-t,.facing{padding:.7rem 0;font-size:.95rem;line-height:1.4;color:var(--ink-2)}
 .globe-t b,.facing b{color:var(--ink);font-weight:600}
 .globe-t b{margin-right:.35rem}
@@ -5486,7 +5446,11 @@ html.selected-review h1.h1{max-width:16em;font-size:clamp(2.3rem,4vw,3.5rem);lin
 .handoff,.audit-index,details.audit-index{background:none}
 
 /* About: four abilities on an open grid, and no control that sticks over the text */
-.prose .plate-nav{position:static;display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;padding:0;background:none}
+.prose .plate-nav{position:static;display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin-top:1.6rem;padding:0;border:0;background:none}
+.prose .pbtn{display:inline-flex;align-items:center;gap:.4rem;min-height:46px;font-size:1rem;font-weight:600}
+.prose .pbtn-go{padding:0 1.25rem}
+.prose .pbtn:not(.pbtn-go){flex:none;padding:0;border:0;color:var(--accent);font-weight:560}
+.prose .pbtn:not(.pbtn-go):hover{text-decoration:underline;text-underline-offset:.25em}
 .about-capabilities{display:grid;gap:0 clamp(2.4rem,5vw,4.5rem);border:0;background:none}
 .about-capability{padding:1.6rem 0;border:0;border-bottom:1px solid var(--rule);background:none}
 .about-capability h3{font-family:var(--serif);font-weight:400;font-size:1.55rem;line-height:1.15;letter-spacing:-.018em}
@@ -5634,7 +5598,7 @@ main:has(.home){overflow-x:clip}
 .vm-way{stroke:var(--ink);stroke-width:2.2}
 .vm-b{stroke-dasharray:7 5}
 .vm-l{position:absolute;transform:translate(-50%,-50%);padding:.05rem .3rem;background:var(--paper);font-size:.92rem;line-height:1.25;color:var(--accent);font-weight:560}
-.vm-lc{color:var(--ink);white-space:nowrap;transform:translate(-88%,-50%)}
+.vm-lc{color:var(--ink);white-space:nowrap;transform:translate(calc(-100% - .5rem),-50%)}
 .vm-step{color:var(--ink);font-weight:600;white-space:nowrap}
 @media (max-width:47.49rem){.vm-more{display:none}}
 .vm-p{position:absolute;width:0;height:0}
@@ -5750,7 +5714,8 @@ main:has(.home){overflow-x:clip}
 .tm{list-style:none;margin:1.6rem 0 0;padding:0;border-top:1px solid var(--ink)}
 .tm li{padding:1.2rem 0;border-bottom:1px solid var(--rule)}
 .tm h3{margin:0;font-size:1.05rem;font-weight:600;line-height:1.4;color:var(--ink)}
-.tm h3 span{margin-left:.5rem;font-weight:480;color:var(--ink-2)}
+.tm h3{display:flex;flex-wrap:wrap;gap:0 .6rem}
+.tm h3 span{font-weight:480;color:var(--ink-2)}
 .tm p{margin:.45rem 0 0;max-width:38rem;font-size:1.02rem;line-height:1.55;color:var(--ink-2)}
 .tm-fig b{font-family:var(--serif);font-size:2.3rem;line-height:1.1;font-weight:400;letter-spacing:-.025em;color:var(--ink);font-variant-numeric:lining-nums}
 .sk-by{margin:1.6rem 0 0;border-top:1px solid var(--ink)}
@@ -5758,6 +5723,8 @@ main:has(.home){overflow-x:clip}
 .sk-by dt{font-weight:600;color:var(--ink)}
 .sk-by dd{margin:0;line-height:1.5;color:var(--ink-2)}
 .sk-by dd span{display:block}
+.sk-by dd span + span{margin-top:.3rem}
+@media (max-width:30rem){.sk-by div{grid-template-columns:5.6rem minmax(0,1fr);gap:.2rem .7rem}.sk-by dd{line-height:1.4}.sk-by dd span + span{margin-top:.45rem}}
 @media (min-width:64rem){.team .shell{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}.team h2{min-height:2.2em;display:flex;align-items:flex-end;gap:.25em;flex-wrap:wrap;align-content:flex-end}}
 
 /* the rail: the globe as a locator, and where the reader is */
@@ -5837,6 +5804,18 @@ main:has(.home){overflow-x:clip}
 .atlas-side .atlas-h1,body.atlas-free .atlas-h1{max-width:none;margin:0 0 1rem;font-size:clamp(2.1rem,3.3vw,3.1rem);line-height:1.05;letter-spacing:-.026em;font-weight:400}
 .atlas-lede{margin:0 0 .3rem;font-size:1.05rem;line-height:1.52;color:var(--ink)}
 .atlas-go{margin:0}
+.atlas-tour :is(.atlas-lede,.atlas-go,.atlas-tally,.atlas-enc){display:none}
+/* what runs on under the bar fades into it, so nothing is sliced through a line */
+.atlas-tour .plate-nav::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:2.4rem;pointer-events:none;background:linear-gradient(transparent,var(--paper))}
+@media (max-width:63.99rem){
+  /* the globe and the label under it are the whole screen, so the page's name
+     stays for a screen reader and gives its room to the label */
+  .atlas-tour .atlas-h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+  .atlas-tour .alab.full{max-width:none;white-space:nowrap}
+}
+/* seen only when the keyboard reaches it, on its own line over the list */
+.adoc-past{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;background:none;font:inherit}
+.adoc-past:focus{position:static;width:auto;height:auto;min-height:44px;clip-path:none;font-size:.95rem;font-weight:560;color:var(--accent)}
 .atlas-go a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:560;text-decoration:none}
 .atlas-go a:hover{text-decoration:underline;text-underline-offset:.25em}
 /* the three origins, each beside the mark it is drawn with, so the first
@@ -5861,13 +5840,18 @@ main:has(.home){overflow-x:clip}
 .atlas-band .chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .ainstr .atlas-modes{gap:1.4rem}.ainstr .atlas-zoom{gap:.2rem}
 .atlas-roles{display:flex;flex-wrap:wrap;gap:0 1.3rem}
-.ainstr-tools{gap:0 1.5rem}
+.ainstr-tools{display:flex;flex-wrap:wrap;gap:0 1.5rem}
+.ainstr-tools .chip{white-space:nowrap}
+@media (min-width:64rem){.atlas-roles{flex-wrap:nowrap;justify-content:space-between;gap:0}.atlas-band .atlas-roles .chip{font-size:.95rem}}
 .aproj{font-size:.9rem;color:var(--ink-2)}
 .plate{border-top:1px solid var(--rule)}
-.atlas-find-1{font-size:.97rem}
+.atlas-find-1{align-items:baseline;gap:0 .55rem;font-size:.97rem;line-height:1.5}
+.atlas-find-1 b{font-family:var(--serif);font-size:1.5rem;font-weight:400;line-height:1.2;font-variant-numeric:lining-nums}
+.atlas-find-l{flex:1 1 calc(100% - 6rem)}
+.atlas-find-1 a{margin-right:.9rem;min-height:44px;font-weight:560;text-decoration:none}
+.atlas-find-1 a:hover{text-decoration:underline;text-underline-offset:.25em}
 .atlas-find-more{padding:0;border:0;color:var(--accent);font-size:.97rem;font-weight:560}
 .atlas-find-more:hover{text-decoration:underline;text-underline-offset:.25em}
-.atlas-find-l{flex:1 1 6rem}
 /* the list stands where the globe stood, beside the search that filters it */
 @media (min-width:64rem){
   body.atlas-listview .atlas-band{display:grid;grid-template-columns:minmax(0,25rem) minmax(0,1fr);gap:0 3rem;align-items:start;
@@ -5919,7 +5903,7 @@ html:is(.shelf-page,.selected-review) aside.ctx{display:none}
 .rp-bar{display:flex;flex-wrap:wrap;align-items:flex-end;column-gap:2.25rem;border-bottom:1px solid var(--ink)}
 .rp-bar .rp-k{margin:0;padding-bottom:.66rem;font-family:inherit;font-size:.97rem;font-weight:610;line-height:1.4;letter-spacing:-.008em;color:var(--ink)}
 .rp-tabs{display:flex;flex-wrap:wrap;column-gap:1.75rem}
-.rp-tabs a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:46px;margin-bottom:-1px;border-bottom:3px solid transparent;color:var(--ink-2);font-size:1.05rem;font-weight:520;text-decoration:none}
+.rp-tabs a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:46px;margin-bottom:-1px;border-bottom:2px solid transparent;color:var(--ink-2);font-size:1.05rem;font-weight:520;text-decoration:none}
 .rp-tabs a:hover{color:var(--accent)}
 .rp-tabs a[aria-current]{color:var(--accent);border-bottom-color:var(--accent)}
 .rp-note{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 1.5rem;margin:.45rem 0 .2rem;font-size:.97rem;line-height:1.5;color:var(--ink-2)}
@@ -6042,9 +6026,9 @@ html:not(.js) .sel-index{margin-top:1.75rem;border-top:1px solid var(--ink)}
   .sx-i{grid-column:5}
 }
 
-html.selected-review .hirebriefs{margin:clamp(3.5rem,7vw,5.5rem) 0 clamp(3rem,6vw,4.5rem)}
+html.selected-review .hirebriefs{margin:clamp(2.4rem,4.5vw,3.6rem) 0 clamp(3rem,6vw,4.5rem)}
 html.selected-review .hirebrief,
-html.selected-review .hirebrief:not(:has(.hb-role)){padding:1.5rem 0 0;border:0;border-top:1px solid var(--ink)}
+html.selected-review .hirebrief:not(:has(.hb-role)){padding:0;border:0}
 
 /* the same eight slots, beside the sentence that explains them */
 .sel-shape{display:grid;grid-template-columns:minmax(0,1fr);gap:1.8rem;margin-top:clamp(3rem,6vw,5rem);padding-top:1.5rem;border-top:1px solid var(--ink)}
@@ -6127,7 +6111,7 @@ html.quiet .guide.sections{display:flex;flex-wrap:wrap;align-items:flex-end;colu
 html.quiet .guide .guide-h{display:flex;flex-wrap:wrap;gap:0 .7rem;justify-content:flex-start;margin:0;padding-bottom:.66rem;font-size:.97rem;font-weight:610;line-height:1.4;color:var(--ink)}
 html.quiet .guide .guide-c{font-weight:450;letter-spacing:0;color:var(--ink-3)}
 html.quiet .guide ol{display:flex;flex-wrap:wrap;column-gap:1.75rem;font-size:1.05rem}
-html.quiet .guide a{display:inline-flex;align-items:center;gap:.45rem;min-height:46px;margin-bottom:-1px;padding:0;border-bottom:3px solid transparent;color:var(--ink-2);font-weight:520}
+html.quiet .guide a{display:inline-flex;align-items:center;gap:.45rem;min-height:46px;margin-bottom:-1px;padding:0;border-bottom:2px solid transparent;color:var(--ink-2);font-weight:520}
 html.quiet .guide a b{min-width:0;font-size:.875rem;font-weight:500;color:var(--ink-3)}
 html.quiet .guide a:hover{color:var(--accent)}
 html.quiet .guide a[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent)}
@@ -6346,15 +6330,30 @@ html.quiet-404 .lost-h{font-size:clamp(2.5rem,5.2vw,4.2rem);text-align:center}
 
 /* The resume, on paper: one name, the paid job, then the record */
 .herowrap:not(:has(.rtwrap)){display:block}
+@page webresume{margin:12mm 16mm}
 @media print{
-  html.quiet-resume{font-size:10.4pt}
-  html.quiet-resume :is(.hire-row,.fine,footer.site,.resume-download,.kick){display:none !important}
-  html.quiet-resume .hero{padding-block:0}
-  html.quiet-resume .band{padding-block:0;margin-top:14pt}
-  html.quiet-resume h1.h1{font-size:26pt}
-  html.quiet-resume .sechead{break-after:avoid;margin-bottom:4pt}
-  html.quiet-resume .sechead h2{font-size:14pt}
-  html.quiet-resume .rrow{grid-template-columns:32mm minmax(0,1fr);break-inside:avoid;padding:5pt 0}
+  html.quiet-resume body{page:webresume}
+  html.quiet-resume{font-size:9.2pt}
+  html.quiet-resume :is(.hire-row,.fine,footer.site,.resume-download,.kick,.sechead .count){display:none !important}
+  html.quiet-resume .shell{max-width:none;padding-inline:0}
+  html.quiet-resume .hero{padding:0;border:0}
+  html.quiet-resume h1.h1{margin:0 0 3pt;font-size:26pt}
+  html.quiet-resume .band{margin:0;padding:12pt 0 0;border:0}
+  html.quiet-resume .sechead{display:block;margin:0;padding:0 0 3pt;border:0;border-bottom:.75pt solid var(--ink);break-after:avoid}
+  html.quiet-resume .sechead h2{margin:0;font-size:14pt}
+  html.quiet-resume .rrow{grid-template-columns:30mm minmax(0,1fr);gap:0 4mm;padding:4pt 0;border:0;border-top:.5pt solid var(--rule);break-inside:avoid}
+  html.quiet-resume .sechead + .rrow{border-top:0}
+  html.quiet-resume .rrow:last-child{border-bottom:0}
+  html.quiet-resume a{color:inherit;border:0;text-decoration:none}
+  html.quiet-resume a[href^="http"]::after{content:none}
+  html.quiet-resume :is(.rwhen,.rwhat h3,.rwhat h3:has(a),.rwhere,.rnote,.rlist,.rlines,.rsub,.rcontact,.rproof p,.rproof span){font-size:1em;line-height:1.36}
+  html.quiet-resume .rwhat h3:has(a){font-family:inherit;font-weight:600;letter-spacing:0}
+  html.quiet-resume :is(.rwhen,.rwhat h3,.rwhere,.rlist,.rlist li,.rlines,.rsub){margin-top:0;margin-bottom:0}
+  html.quiet-resume .rsub{margin-top:2pt}
+  html.quiet-resume .rproof{margin-top:6pt;padding-top:6pt}
+  html.quiet-resume .rproof-what{max-width:none}
+  html.quiet-resume .rproof-fig b{font-size:19pt}
+  html.quiet-resume .rwhat:has(> h3 > a){display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .7em}
 }
 
 /* The looks after the first look, at 390, 1440 and 2000 */
@@ -6368,7 +6367,6 @@ html.quiet-404 .lost-h{font-size:clamp(2.5rem,5.2vw,4.2rem);text-align:center}
 .review-console .review-console-head .review-intent{font-size:1rem;font-weight:400;line-height:1.55}
 .fx text{font-family:"InterVar","InterFallback",system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .am-opts{display:grid;grid-template-columns:minmax(0,26rem);gap:.5rem}
-html.selected-review .hirebrief{border-top:0;padding-top:0}
 html.shelf-page .denom-l > div{flex-direction:row-reverse}
 :is(html.shelf-page,html.quiet) .tag + .tag::before{content:none}
 .team .tm h3 span{white-space:nowrap}
@@ -6390,6 +6388,12 @@ html.shelf-page .denom-l > div{flex-direction:row-reverse}
   html.shelf-page .tools-bar .chipset{flex:1 1 100%;flex-wrap:nowrap;justify-content:space-between;column-gap:.5rem}
   html.shelf-page .tools-bar .chip{font-size:.93rem;white-space:nowrap}
   html.shelf-page .tools-bar #chips{justify-content:flex-start;column-gap:1.4rem}
+  /* the drawing keeps the size its names were set at, and pans */
+  #corpus .plot{overflow-x:auto}
+  #corpus .corpusfig{width:80rem;max-width:none}
+}
+@media (max-width:22rem){
+  html.shelf-page .tools-bar .chipset{flex-wrap:wrap;justify-content:flex-start;column-gap:1.1rem}
 }
 
 
@@ -6427,3 +6431,26 @@ html.shelf-page .denom-l > div{flex-direction:row-reverse}
 .docbar{top:0}
 .docbody :is(h2,h3,h4,h5){scroll-margin-top:4rem}
 @media (min-width:68rem){.toc{top:3.25rem;max-height:calc(100vh - 4.25rem)}}
+
+/* On paper: a filled button loses its fill, so it takes an outline and black
+   type, and the Atlas leaves out the controls that only work on a screen. */
+@media print{
+  :is(.btn,.pbtn-go,.handoff-go:first-child,.hb-acts a:first-child,.close-act .btn){background:none !important;color:#000 !important;border:1px solid #000 !important}
+  :is(.ainstr,.ainstr-tools,.amob-bar,.amob-sheet,.atlas-roles,.atlas-go,.atlas-under .chip,.adoc-past,.freebar .atlas-controls){display:none !important}
+  :root:has(.home) footer.site{display:none}
+  /* Home: the forest stays on the screen, so each score gets back the plain line
+     it stands on without a script; a switch prints as its words, when it is on */
+  :root:has(.home){font-size:90%}
+  .wooded .wd-t::before{display:block}
+  .wd-box{height:18rem}
+  .wd-t.on b{font-size:1.75rem}
+  .wd-t span{padding-top:1.5rem}
+  .wd-cut.loose{padding-left:14%}
+  .fig figcaption .jsonly,.sw i,.sw input:not(:checked)~span{display:none !important}
+  .home .exhibit{padding-block:1.2rem !important}
+  .home .ex-more{margin-top:1rem;padding-top:.8rem;break-inside:avoid}
+  .home .ex-more h3{break-after:avoid}
+  .atlas-stage{display:block;height:auto;max-height:none;aspect-ratio:auto;break-inside:avoid;margin:0 0 1rem}
+  .atlas-stage > :not(canvas){display:none !important}
+  .atlas-stage canvas{position:static !important;width:auto !important;height:3.8in !important;max-width:100%;margin:0 auto;object-fit:contain}
+}

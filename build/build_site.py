@@ -421,7 +421,7 @@ def head(title, desc, page, extra="", cls=""):
 <meta property="og:image" content="{SITE_URL}/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{esc(SHORT)} · portfolio">
+<meta property="og:image:alt" content="{esc(". ".join(x.rstrip(".") for x in preview_says()))}. The words stand beside the globe the home page opens on.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{SITE_URL}/og-card.png">
 <link rel="canonical" href="{SITE_URL}/{'' if page=='index.html' else page}">
@@ -1020,18 +1020,23 @@ def proof_callout():
 
 # The link preview. A link to this site pasted into a message, a post or a
 # search result is read before anyone clicks it, and it is the only part of
-# the site that reader sees. It says what the site already records and
-# nothing more: the eyebrow and the co-op term from content/pieces.json, and
-# the first paid-work proof content/resume.json declares, in the resume's own
-# words. build/cards.js draws the same lines onto og-card.png from the same
-# two files, and check 48 holds the card's record and every shell page's
-# description to what is derived here.
+# the site that reader sees. The picture carries two lines, the name and the
+# headline, beside the home page's own globe; the description under it
+# carries the co-op term and the first paid-work proof. All four come from
+# content/pieces.json and content/resume.json and nothing is typed here.
+# build/cards.js draws the two lines onto og-card.png from the same file, and
+# check 48 holds the card's record and every shell page's description to what
+# is derived here.
 def preview_says():
-    """The four lines the site card draws, as plain text: kicker, title,
-    the availability line, and the paid-work proof (empty when the resume
-    declares none)."""
-    kicker = html.unescape(re.sub(r"<[^>]+>", "", S.get("eyebrow") or "")).strip() or "Portfolio"
-    sub = ("Available for co-op, %s" % COOP_TERM) if COOP_TERM else "Research, interactive study tools and references"
+    """The two lines the site card draws, as plain text: the name and the
+    headline the home page opens on."""
+    return [SHORT, html.unescape(re.sub(r"<[^>]+>", "", S.get("headline") or "")).strip()]
+
+
+def preview_hire():
+    """The availability and the first paid-work proof the resume declares, as
+    one sentence pair for a page's description, or nothing when the site
+    records neither."""
     proof = ""
     for entry in (RESUME_D.get("experience") or []):
         pr = entry.get("proof") or {}
@@ -1042,14 +1047,7 @@ def preview_says():
                 fig += ", " + pr["when"].strip()
             proof = " \u00b7 ".join(x for x in (role, fig) if x)
             break
-    return [kicker, SHORT, sub, proof]
-
-
-def preview_hire():
-    """The availability and the proof as one sentence pair for a page's
-    description, or nothing when the site records neither."""
-    _k, _t, sub, proof = preview_says()
-    return " ".join(x + "." for x in ((sub if COOP_TERM else ""), proof) if x)
+    return " ".join(x + "." for x in (("Available for co-op, %s" % COOP_TERM) if COOP_TERM else "", proof) if x)
 
 
 RESUME_PDF = "Alex-Rajcoomar-Resume.pdf"
@@ -2329,8 +2327,7 @@ def corpus_svg():
            f'The independent block and the coursework block are close to the same size." '
            f'class="corpusfig">']
     out.append('<style>'
-      '.cf-h{font:600 11px/1 InterVar,Helvetica,Arial,sans-serif;letter-spacing:.09em;'
-      'text-transform:uppercase;fill:var(--ink-3)}'
+      '.cf-h{font:600 12.5px/1 InterVar,Helvetica,Arial,sans-serif;fill:var(--ink)}'
       '.cf-n{font:400 11.5px/1 InterVar,Helvetica,Arial,sans-serif;fill:var(--ink-2)}'
       '.cf-t{font:500 11.5px/1 InterVar,Helvetica,Arial,sans-serif;fill:var(--ink)}'
       '.cf-v{font:400 11px/1 InterVar,Helvetica,Arial,sans-serif;fill:var(--ink-3);'
@@ -3560,7 +3557,11 @@ def exhibits():
                        f'{icon("go") if ic == "go" else ""}</a>' for h, t, ic in c["links"])
         also = "".join(f'<li><a href="{esc(evidence_href(r, p))}">{esc(plain_name(p)[0])}</a><span>{esc(plain_name(p)[1])}</span></li>'
                        for p in exhibit_more(r, f["slug"]))
-        steps = "".join("<li>%s</li>" % esc(x) for x in f["prov"])
+        # a file this list names is one press away, when the tree holds it
+        steps = "".join("<li>%s</li>" % re.sub(
+            r"[A-Za-z0-9][\w/-]*(?:\.[\w-]+)*\.(?:csv|json|html|py)\b",
+            lambda m: '<a href="%s">%s</a>' % (m[0], m[0]) if os.path.isfile(os.path.join(ROOT, m[0])) else m[0],
+            esc(x)) for x in f["prov"])
         head = "".join("<span>%s</span> " % esc(x) for x in re.split(r"(?<=[.]) ", c["h"])).strip()
         head = head.replace(esc(c["em"]), "<em>%s</em>" % esc(c["em"]), 1)
         out.append(f"""<section class="exhibit" id="{rid}" data-role="{rid}" data-url="{esc(f['href'].split('#')[0])}" aria-labelledby="{rid}-h">
@@ -4674,7 +4675,6 @@ def marks_block():
     # a mark whose file is missing has no reading; check 34 refuses the build
     # over that, and this page says so rather than falling over first
     thin = min([v["thinnest_px"] for v in V.values() if v["thinnest_px"]] or [0])
-    ins = V["brand"].get("inspect") or {}
 
     def srow(lbl, mark, cell, scale, px, tpx):
         return ('<tr><th scope="row">{}</th><td>{}</td><td class="tnum">{}</td>'
@@ -4689,19 +4689,9 @@ def marks_block():
     rows = "".join(
         srow(lbl, V[k]["mark"], share(V[k]["drawn"], V[k]["of"]), V[k]["scale"], V[k]["px"],
              V[k]["thinnest_px"])
-        for k, lbl in (("brand", "The header, at rest"),
-                       ("favicon", "The tab icon"),
+        for k, lbl in (("favicon", "The tab icon"),
                        ("controls", "The tests of controls"),
-                       ("atlas", "The Atlas"),
-                       ("author", "Beside the author's name"),
                        ("card", "The link-preview card")))
-    if ins:
-        rows += srow("The header, under a pointer", V["brand"]["mark"],
-                     share(ins["drawn"], V["brand"]["of"]), ins["scale"], V["brand"]["px"],
-                     ins["thinnest_px"])
-    if not SL.get("missing"):
-        rows += srow("The seal, above the facts", "seal", share(SL["drawn"], SL["elements"]),
-                     SL["scale"], SL["px"], SL["thinnest_px"])
     # the figure is generated rather than reduced from a file, so its cell
     # counts what the statement's figures draw between them
     rows += srow("The figure on every statement row", "fingerprint",
@@ -4730,9 +4720,9 @@ def marks_block():
     band on a real arc, and a calibration band of {SL['stations']} stations exactly {SL['step']:g} degrees apart,
     {SL['ticks']} of them fine ticks, {SL['cardinals']} cardinal rules, and the north station left to the observer
     rather than drawn as a tick. The sheet intends divisions every {SL['step']:g} degrees for the polar datum and that
-    file carries them every 45; this one carries them every {SL['step']:g}. Of its {SL['elements']} elements the site draws {SL['drawn']}: the innermost ring is
-    {marks_mod.SEAL_DROP:g} units and could not hold an edge at any size this
-    site uses, so it is dropped rather than drawn as a smear.</p>""")
+    file carries them every 45; this one carries them every {SL['step']:g}. Its innermost ring is
+    {marks_mod.SEAL_DROP:g} units and could not hold an edge at the size it was drawn for, so a drawing of it keeps
+    {SL['drawn']} of its {SL['elements']} elements. The build still checks the file, and no page shows it.</p>""")
 
     return f"""
 <section class="band colo ground" id="marks">
@@ -4741,16 +4731,12 @@ def marks_block():
     <span class="count">{F['elements'] + G['elements'] + SL.get('elements', 0)} elements in {len(F['marks']) + G['n'] + (0 if SL.get('missing') else 1)} files</span></div>
   <div class="prose measure">
     <p>The identity is drawn rather than typed: a monogram whose A and R stand on one vertical datum, in the
-    header of every generated page, on the bar at the top of every standalone piece, in the tab icon, and
-    on the link-preview card a pasted link shows.
-    In the header it holds two layers. At rest it draws the {V['brand']['drawn']} strokes of the letters;
-    point at it or reach it with a keyboard and it draws the {ins.get('drawn', 0)} construction elements those
-    letters were measured from, which are the circle the A sits in, the datum both letters stand on, and the
-    ticks at the apex and the two feet. The other two marks stand where they mean something. The delta heads the
+    tab icon of every page and on the link-preview card a pasted link shows. The header carries the name in
+    type and no mark. The delta heads the
     tests of controls because its own sequence is that page's: evidence, a change, a verified datum, a ledger
-    record. The polar datum stands beside the author's name because it is this site's own
-    sphere abstracted, and the filled node at its north pole is the author's mark among the
-    {format(len(ATLAS['points']), ',')} on that sphere.</p>
+    record. The polar datum is this site's own sphere abstracted, and the filled node at its north pole is the
+    author's mark among the {format(len(ATLAS['points']), ',')} on that sphere. The Atlas draws the sphere itself,
+    so the datum is kept in the files and no page shows it.</p>
     <p>A stroke renders at its width times the size it is drawn, over the {F['grid']} unit grid the marks are
     authored on, so a line thinner than one device pixel cannot hold an edge. Each surface therefore draws
     only what it can hold and multiplies every stroke it keeps by one factor. The thinnest line any surface
@@ -5023,12 +5009,14 @@ def page_colophon(summary=None):
 
       <dt>The link-preview cards</dt>
       <dd>The picture a pasted link shows is drawn by <code>build/cards.js</code> from
-      <code>content/pieces.json</code>, one for each listed piece and one for the site. Its type is the
-      same subset, read from this repository and embedded in the card as a data URI, so drawing a card
-      asks the network for nothing; its mark is the monogram's card reduction in the ledger of marks
-      below; its address is the host of the site's own URL, {esc(SITE_HOST)}. The tool records the host
-      and the digest of the face each card was drawn with in <code>content/cards.json</code>, and the
-      build fails on a card drawn for another host or from another font file.</dd>
+      <code>content/pieces.json</code>, one for each listed piece and one for the site. The site's card is
+      the globe the home page opens on, taken from that page as it is drawn there, beside the name and the
+      headline; it is drawn again when a piece is added or taken away, or when the drawing itself changes.
+      A piece's card prints its title, its line, its kind and date, the monogram's card reduction from the
+      ledger of marks below, and the host of the site's own URL, {esc(SITE_HOST)}. The type is this
+      repository's own subsets, embedded in the card as data URIs, so drawing a card asks the network for
+      nothing. The tool records that host and the digest of each face in <code>content/cards.json</code>,
+      and the build fails on a card drawn for another host or from another font file.</dd>
 
       <dt>A number you can open</dt>
       <dd>A counted number on these pages is set with a dotted underline. Pointing at it or pressing it
@@ -5048,12 +5036,9 @@ def page_colophon(summary=None):
       shell pages paint no drop shadow; the search panel sits on the browser's own backdrop. On a
       piece a shadow sits only under what floats over its text: the contents drawer on a phone, the
       reading-position pill, the section menu and the tips; a piece's own sheet keeps whatever it
-      declared. One accent, blue, for the independent work on the sphere and for links. A second
-      accent, violet, means one thing: a link one document's prose makes to another. It is the colour
-      of the chords on the Atlas, of the key entry that names them and of the link counts in the
-      sphere's card, and it appears nowhere else; it is violet because no figure on this site has spent
-      that hue. The home sphere is a smaller plate with one thing to say at a time, so its chords take the
-      blue. A panel sits one step above the ground behind a one-pixel edge. Dark mode is a selected set of tokens rather than an inversion, and the
+      declared. One accent, blue: the independent work on the sphere, the links on a page, and on both
+      spheres the chords, a chord being a link one document's prose makes to another. A chord is told from
+      a mark by being a line. A panel sits one step above the ground behind a one-pixel edge. Dark mode is a selected set of tokens rather than an inversion, and the
       manual toggle wins over the system setting in both directions.</dd>
 
       <dt>An exhibit for each role</dt>
@@ -10699,15 +10684,16 @@ def check_site():
             seen44.add(s44)
 
     # 45. the link-preview cards. build/cards.js draws them before the build
-    # runs and records, for each card, the host it printed and the digest of
-    # the face it was set in. A card is a picture, so nothing here can read
-    # its text back: that record, written by the tool that drew the card and
-    # never by hand, is the witness. Every card on disk must be recorded as
-    # drawn for the host of the site's own URL and from the
-    # InterVariable-sub.woff2 this tree ships, so a site that moves, or a face
-    # re-subset, without a redraw names every card it leaves behind. The
-    # host and the digest are worked out here from the site's URL and the
-    # file's bytes, not taken from the tool that wrote the record.
+    # runs and records, for each card, the digest of every face it was set in
+    # and, for a piece's card, the host it printed. A card is a picture, so
+    # nothing here can read its text back: that record, written by the tool
+    # that drew the card and never by hand, is the witness. Every card on disk
+    # must be recorded as drawn from the font files this tree ships, and every
+    # piece's card for the host of the site's own URL, so a site that moves, or
+    # a face re-subset, without a redraw names every card it leaves behind. The
+    # site's own card prints no address, so it records none. The host and the
+    # digests are worked out here from the site's URL and the files' bytes,
+    # not taken from the tool that wrote the record.
     t45 = T["cards"] = {"cards": 0, "recorded": 0, "host": 0, "font": 0, "unrecorded": 0}
     try:
         rec45 = json.load(open(os.path.join(OUT, "content", "cards.json"), encoding="utf-8"))
@@ -10715,8 +10701,12 @@ def check_site():
         rec45 = {}
     cards45 = rec45.get("cards") if isinstance(rec45, dict) and isinstance(rec45.get("cards"), dict) else {}
     host45 = urllib.parse.urlparse(S["url"]).netloc
-    fp45 = os.path.join(OUT, "InterVariable-sub.woff2")
-    font45 = hashlib.sha256(open(fp45, "rb").read()).hexdigest() if os.path.exists(fp45) else ""
+    face45 = {}
+    for key45, file45 in (("font", "InterVariable-sub.woff2"), ("serif", "fonts/sourceserif4-chrome.woff2"),
+                          ("italic", "fonts/sourceserif4-chrome-italic.woff2"),
+                          ("mono", "fonts/ibmplexmono-chrome-500.woff2")):
+        fp45 = os.path.join(OUT, file45)
+        face45[key45] = (file45, hashlib.sha256(open(fp45, "rb").read()).hexdigest() if os.path.exists(fp45) else "")
     for slug45, png45 in [(p["slug"], "cards/%s.png" % p["slug"]) for p in P] + [("__site", "og-card.png")]:
         if not os.path.exists(os.path.join(OUT, png45)):
             if slug45 == "__site":
@@ -10726,19 +10716,21 @@ def check_site():
         r45 = cards45.get(slug45)
         if not isinstance(r45, dict):
             t45["unrecorded"] += 1
-            problems.append(_p("45", "%s: content/cards.json holds no record of the host and face it was drawn with; "
+            problems.append(_p("45", "%s: content/cards.json holds no record of the host and faces it was drawn with; "
                                      "node build/cards.js redraws it" % png45))
             continue
         t45["recorded"] += 1
-        if r45.get("host") != host45:
+        if slug45 != "__site" and r45.get("host") != host45:
             t45["host"] += 1
             problems.append(_p("45", "%s: drawn for %s, and the site is at %s; node build/cards.js redraws it"
                                      % (png45, r45.get("host") or "no recorded host", host45)))
-        if r45.get("font") != font45:
-            t45["font"] += 1
-            problems.append(_p("45", "%s: set in a face whose digest is %s, not the shipped InterVariable-sub.woff2's %s; "
+        wrong45 = [k for k in (("serif", "italic", "mono") if slug45 == "__site" else ("font", "serif"))
+                   if r45.get(k) != face45[k][1]]
+        t45["font"] += bool(wrong45)
+        for k45 in wrong45:
+            problems.append(_p("45", "%s: set in a face whose digest is %s, not the shipped %s's %s; "
                                      "node build/cards.js redraws it"
-                                     % (png45, (r45.get("font") or "unrecorded")[:12], font45[:12])))
+                                     % (png45, (r45.get(k45) or "unrecorded")[:12], face45[k45][0], face45[k45][1][:12])))
 
     # 46. the desk. dollarama-desk.html prints figures read off the recorded
     # valuation, and carries a script the browser runs over them. Held here,
@@ -10964,10 +10956,9 @@ def check_site():
 
     # 48. the link preview says what the site records. The site card is a
     # picture, so its words are held through the record build/cards.js wrote
-    # when it drew them: they must be the four lines preview_says() derives
-    # from the eyebrow and co-op term in content/pieces.json and the first
-    # paid-work proof in content/resume.json, so a term or a proof that moves
-    # without a redraw is named. Each shell page that describes the person
+    # when it drew them: they must be the two lines preview_says() derives
+    # from content/pieces.json, the name and the headline, so a headline that
+    # moves without a redraw is named. Each shell page that describes the person
     # (home, about, selected work) gives search and link previews one
     # description, the same in both tags, and it carries the availability and
     # the proof sentence exactly as derived.
@@ -10981,7 +10972,7 @@ def check_site():
         got48 = rec48.get("says")
         if got48 != says48:
             t48["wrong"] += 1
-            problems.append(_p("48", "og-card.png: drawn saying %s, and the site and resume now say %s; "
+            problems.append(_p("48", "og-card.png: drawn saying %s, and the site now says %s; "
                                      "node build/cards.js redraws it"
                                      % (" | ".join(x for x in (got48 or []) if x) or "nothing recorded",
                                         " | ".join(x for x in says48 if x))))

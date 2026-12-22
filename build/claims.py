@@ -232,8 +232,8 @@ def page_ok(key, rec, declared_overflow=()):
                 and r.get("outside", 1) == 0 and r.get("wider", 1) == 0 and r.get("framesAfter", 1) == 0
                 and r.get("canvasAfter", 0) == 0)
     if key == "theme":
-        return (r.get("options") == 2 and r.get("pressed") == 1 and bool(r.get("pulsed")) and bool(r.get("pulseEnded"))
-                and not r.get("repeated", True) and bool(r.get("switched")) and r.get("framesAfterSwitch", 1) == 0 and bool(r.get("focusRing")))
+        return (r.get("options") == 2 and r.get("pressed") == 1 and r.get("moved", 1) == 0
+                and bool(r.get("switched")) and r.get("framesAfterSwitch", 1) == 0 and bool(r.get("focusRing")))
     if key == "hands":
         # the four things a reader can work on the home page, by hand at both
         # widths and once with reduced motion: each reaches its end state,
@@ -365,15 +365,14 @@ def agg(key, recs, names, declared_overflow=()):
                 + (f"; the widest overflow is {widest}px" if widest else ""), ok)
     if key == "theme":
         two = sum(1 for r in rs if r.get("options") == 2 and r.get("pressed") == 1)
-        pulsed = sum(1 for r in rs if r.get("pulsed") and r.get("pulseEnded"))
-        rep = sum(1 for r in rs if r.get("repeated"))
+        still = sum(1 for r in rs if r.get("moved", 1) == 0)
         sw = sum(1 for r in rs if r.get("switched"))
         fr = sum(max(0, r.get("framesAfterSwitch", 0)) for r in rs)
         ring = sum(1 for r in rs if r.get("focusRing"))
-        return (f"{two} of {len(rs)} pages show two named states with one pressed; the first visit pulsed once and the pulse ended on {pulsed}, "
-                f"and repeated on a second visit on {rep}; the switch changed the theme on {sw}, with {fr} frames requested in the second after settling; "
+        return (f"{two} of {len(rs)} pages show two named states with one pressed; nothing moved by itself on a first visit on {still}; "
+                f"the switch changed the theme on {sw}, with {fr} frames requested in the second after settling; "
                 f"a focus ring on the offer from the keyboard on {ring}",
-                two == len(rs) and pulsed == len(rs) and rep == 0 and sw == len(rs) and fr == 0 and ring == len(rs))
+                two == len(rs) and still == len(rs) and sw == len(rs) and fr == 0 and ring == len(rs))
     if key == "hands":
         r = rs[0] if rs else {}
         w, ph, red = r.get("wide") or {}, r.get("phone") or {}, r.get("reduced") or {}
@@ -624,7 +623,7 @@ def build(ctx):
        "box, and below 64rem none is shown; at no width does the page scroll sideways, and once the sphere has turned to the role no "
        "frame is requested.",
        "lens", runtime_pages("lens", shell, allp, aux), ["index.html"])
-    rt("The theme selector is an offer, not an icon: two named states, Obsidian and Archival light, one pressed; a single soft pulse on the first visit from a browser and none after; a switch that settles with no frame requested; a focus ring on the offer from the keyboard.",
+    rt("The theme selector is an offer, not an icon: two named states, Obsidian and Archival light, one pressed; nothing that moves by itself on a first visit; a switch that settles with no frame requested; a focus ring on the offer from the keyboard.",
        "theme", runtime_pages("theme", shell, allp, aux), ["index.html"])
     rt("What a reader can work on the home page answers the hand and then rests: choosing a reading, pulling the zero apart, and weighting either side "
        "of the price test each reach their end state at desktop and phone widths, no frame is requested once they have, and for a reader who asked for "
@@ -790,9 +789,9 @@ def build(ctx):
             note="The build checks the print inputs against their digest in the file and reads the text back from the PDF.")
 
     t = T.get("cards", {})
-    checked("Every link-preview card was drawn for this site's own address and in the self-hosted face: the tool that "
-            "draws the cards records the host each one prints and the digest of the font it was set in, and the build "
-            "holds every record to the host of the site's URL and to the digest of the font file this site ships.",
+    checked("Every link-preview card was drawn in the self-hosted faces, and every piece's card for this site's own "
+            "address: the tool that draws the cards records the digest of each font it set and the host a piece's card "
+            "prints, and the build holds every record to the font files this site ships and to the host of its URL.",
             ["45"],
             f"{t.get('cards', 0)} cards, {t.get('recorded', 0)} recorded; {t.get('host', 0)} drawn for another host, "
             f"{t.get('font', 0)} in another face, {t.get('unrecorded', 0)} with no record",
@@ -857,9 +856,9 @@ def build(ctx):
 
     t = T.get("preview", {})
     checked("A link to the site says what the site records before anyone clicks it: the site card was drawn saying the "
-            "eyebrow and co-op term content/pieces.json records and the first paid-work proof content/resume.json "
-            "declares, in the resume's own words, and the home, about and selected-work pages each give search and "
-            "link previews one description that carries the same availability and proof.",
+            "name and the headline content/pieces.json records, and the home, about and selected-work pages each give "
+            "search and link previews one description that carries the recorded co-op term and the first paid-work "
+            "proof content/resume.json declares, in the resume's own words.",
             ["48"],
             f"{t.get('cards', 0)} site card of {t.get('lines', 0)} lines and {t.get('pages', 0)} page descriptions, "
             f"{t.get('held', 0)} holding; {t.get('wrong', 0)} that disagree",
