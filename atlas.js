@@ -2099,7 +2099,9 @@
     if (plateMode()) return pickPlate();
     /* At phone width there is no clear ring to put type in, so the names go
        to the index: one caption a reader can read beats eight they cannot. */
-    if (tiny() && !(staged && staged.name) && unfold <= 0.45) return [];
+    /* the tour's own prose names what steps two to six point at, and on a phone
+       those names had nowhere to stand but on the globe */
+    if (tiny() && !(staged && staged.full) && unfold <= 0.45) return [];
 
     var cand = [];
     for (var i = 0; i < pts.length; i++) {
@@ -2384,6 +2386,19 @@
 
   /* ---------------------------------------------------- region names -- */
   var rlabels = [], rlabelAt = 0;
+  /* A document's name on the sphere is never cut. A long one may stop at its
+     own colon, unless what is left is the name of another document: the
+     withdrawn first edition of Predictive History is not Predictive History. */
+  function shortName(r) {
+    var at = r.title.indexOf(":");
+    if (r.title.length <= 30 || at < 1) return r.title;
+    var head = r.title.slice(0, at);
+    for (var i = 0; i < regions.length; i++) {
+      if (regions[i] !== r && regions[i].title.split(":")[0] === head) return r.title;
+    }
+    return head;
+  }
+
   function syncRegions(force) {
     var now = performance.now();
     if (force || now - rlabelAt > 900) {
@@ -2419,7 +2434,7 @@
         var r = cand[i];
         if (r.sz < 0.1) continue;
         /* a long name in tracked capitals runs clear across the sphere */
-        var ttl = r.title.length > 26 ? r.title.slice(0, 24).replace(/[ ,:;\u2014-]+$/, "") + "\u2026" : r.title;
+        var ttl = shortName(r);
         r.cap = ttl;
         var w = measure(ttl.toUpperCase(), font) + ttl.length * 1.5 + 10;
         var capY = r.sy;
@@ -2760,8 +2775,7 @@
         var el = document.createElement("a");
         el.className = "arlab on";
         el.href = gg.url;
-        el.textContent = gg.title.length > 26
-          ? gg.title.slice(0, 24).replace(/[ ,:;-]+$/, "") + "\u2026" : gg.title;
+        el.textContent = shortName(gg);
         el.setAttribute("tabindex", "-1");
         el.setAttribute("aria-hidden", "true");
         el.draggable = false;

@@ -3683,7 +3683,6 @@ html.selected-review .stack-end{
 @media (max-width:640px){
   .review-handoff{grid-template-columns:1fr;padding:.85rem}
   .handoff-acts{gap:.5rem}
-  .handoff-go{flex:1 1 auto;justify-content:space-between}
   .rproof{grid-template-columns:1fr;gap:.5rem}
   .rproof-fig span{max-width:none}
 }
@@ -5019,6 +5018,9 @@ nav.main a[aria-current="page"]{color:var(--ink);font-weight:620;box-shadow:inse
 /* the bar offers the other theme only; before the script marks one, the
    attribute and the system preference decide which that is */
 .tsel[aria-pressed="true"]{display:none}
+/* the head sets the theme before the first paint, so the header is one button
+   wide from the start and does not fold on a phone while the script loads */
+:root[data-theme="dark"] .tsel[data-pick="dark"],:root[data-theme="light"] .tsel[data-pick="light"]{display:none}
 .hbtns .hire{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;margin-left:.75rem;padding:0 1.15rem;background:var(--ink);color:var(--paper);text-decoration:none;font-size:.92rem;font-weight:600}
 .hbtns .hire:hover{background:var(--accent);color:var(--paper)}
 .top a:focus-visible,.top button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -5212,6 +5214,7 @@ nav.main a[aria-current="page"]{color:var(--ink);font-weight:620;box-shadow:inse
 .tease-globe.hero-globe canvas{touch-action:pan-y}
 .globe-cap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 1rem;border-top:1px solid var(--rule)}
 .globe-cap p{margin:0}
+.globe-cap p > span{display:inline-block}
 .globe-t,.facing{padding:.7rem 0;font-size:.95rem;line-height:1.4;color:var(--ink-2)}
 .globe-t b,.facing b{color:var(--ink);font-weight:600}
 .globe-t b{margin-right:.35rem}
@@ -5818,6 +5821,8 @@ main:has(.home){overflow-x:clip}
 .atlas-lede{margin:0 0 .3rem;font-size:1.05rem;line-height:1.52;color:var(--ink)}
 .atlas-go{margin:0}
 .atlas-tour :is(.atlas-lede,.atlas-go,.atlas-tally,.atlas-enc){display:none}
+/* what runs on under the bar fades into it, so nothing is sliced through a line */
+.atlas-tour .plate-nav::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:2.4rem;pointer-events:none;background:linear-gradient(transparent,var(--paper))}
 @media (max-width:63.99rem){
   /* the globe and the label under it are the whole screen, so the page's name
      stays for a screen reader and gives its room to the label */
@@ -6352,12 +6357,12 @@ html.quiet-404 .lost-h{font-size:clamp(2.5rem,5.2vw,4.2rem);text-align:center}
   html.quiet-resume .band{margin:0;padding:12pt 0 0;border:0}
   html.quiet-resume .sechead{display:block;margin:0;padding:0 0 3pt;border:0;border-bottom:.75pt solid var(--ink);break-after:avoid}
   html.quiet-resume .sechead h2{margin:0;font-size:14pt}
-  html.quiet-resume .rrow{grid-template-columns:33mm minmax(0,1fr);gap:0 4mm;padding:4pt 0;border:0;border-top:.5pt solid var(--rule);break-inside:avoid}
+  html.quiet-resume .rrow{grid-template-columns:30mm minmax(0,1fr);gap:0 4mm;padding:4pt 0;border:0;border-top:.5pt solid var(--rule);break-inside:avoid}
   html.quiet-resume .sechead + .rrow{border-top:0}
   html.quiet-resume .rrow:last-child{border-bottom:0}
   html.quiet-resume a{color:inherit;border:0;text-decoration:none}
   html.quiet-resume a[href^="http"]::after{content:none}
-  html.quiet-resume :is(.rwhen,.rwhat h3,.rwhat h3:has(a),.rwhere,.rnote,.rlist,.rlines,.rsub,.rcontact,.rproof p,.rproof span){font-size:1em;line-height:1.42}
+  html.quiet-resume :is(.rwhen,.rwhat h3,.rwhat h3:has(a),.rwhere,.rnote,.rlist,.rlines,.rsub,.rcontact,.rproof p,.rproof span){font-size:1em;line-height:1.36}
   html.quiet-resume .rwhat h3:has(a){font-family:inherit;font-weight:600;letter-spacing:0}
   html.quiet-resume :is(.rwhen,.rwhat h3,.rwhere,.rlist,.rlist li,.rlines,.rsub){margin-top:0;margin-bottom:0}
   html.quiet-resume .rsub{margin-top:2pt}
