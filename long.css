@@ -47,17 +47,19 @@ main table, [role="main"] table { font-variant-numeric: tabular-nums; }
   font: inherit; overflow-wrap: anywhere;
 }
 #__long-btn {
-  display: inline-flex; align-items: center; gap: .8rem; min-height: 44px;
+  display: inline-flex; align-items: center; min-height: 44px; white-space: pre;
   padding: .6rem .9rem; cursor: pointer; font-weight: 560;
   color: var(--soft);
 }
-#__long-btn::after { content: "+"; font-size: 1rem; }
-/* beside the page and not on it: at 1440 the margin is seven rem, and the
-   button fits inside it */
-@media (min-width: 64.001rem) {
+#__long-btn::after { content: "+"; font-size: 1rem; margin-left: auto; padding-left: .4rem; }
+/* beside the page and not on it. From 1408 the margin holds the word, and from
+   1536 the count as well; under that the button is a strip (below), because
+   there is no margin and it lay over the last column of every wide table. */
+@media (min-width: 88rem) {
   #__long-idx { right: 8px; }
-  #__long-btn { gap: .4rem; padding-inline: .6rem; font-size: .8125rem; }
+  #__long-btn { padding-inline: .55rem; font-size: .8125rem; }
 }
+@media (min-width: 88rem) and (max-width: 95.99rem) { #__long-btn span { display: none; } }
 #__long-btn[aria-expanded="true"]::after { content: "−"; }
 #__long-list {
   position: absolute; right: 0; bottom: calc(100% + 6px);
@@ -89,9 +91,10 @@ main table, [role="main"] table { font-variant-numeric: tabular-nums; }
 }
 :where(:root[data-theme="dark"]) { color-scheme: dark; }
 :where(:root:has(meta[name="color-scheme"][content="light"])) { color-scheme: light; }
-/* On a phone or a tablet nothing floats over the words: the button is a strip
-   across the page, under the bar, and the list opens below it. */
-@media (max-width: 64rem) {
+/* Where the margin cannot hold it nothing floats over the words: the button is
+   a strip across the page, under the bar and on the bar's own column, and the
+   list opens below it. */
+@media (max-width: 87.99rem) {
   #__long-idx {
     position: sticky; top: 0; right: auto; bottom: auto; overflow: visible !important;
     width: 100%; max-width: none; box-sizing: border-box;
@@ -100,8 +103,8 @@ main table, [role="main"] table { font-variant-numeric: tabular-nums; }
   #__long-idx.still { position: relative; }
   /* a heading the list leads to lands below the strip, not under it */
   body:has(#__long-idx:not(.still)) :is(h1, h2, h3, h4, section, article)[id] { scroll-margin-top: 3.75rem; }
-  #__long-btn { width: 100%; justify-content: space-between; padding: .5rem clamp(20px, 4vw, 48px); border: 0; }
-  #__long-list { top: 100%; bottom: auto; left: 0; width: 100%; max-height: 70vh; max-height: 70dvh; border-width: 1px 0; }
+  #__long-btn { width: 100%; justify-content: space-between; padding: .5rem calc(clamp(20px, 4vw, 48px) + max(0px, 50% - 656px)); border: 0; }
+  #__long-list { top: 100%; bottom: auto; left: 0; width: 100%; max-height: 70vh; max-height: 70dvh; border-width: 1px 0; padding-inline: calc(clamp(20px, 4vw, 48px) + max(0px, 50% - 656px) - .6rem); }
 }
 @media (prefers-reduced-motion: reduce) { #__long-idx * { transition: none; } }
 

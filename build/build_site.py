@@ -5488,12 +5488,15 @@ RETURN_PILL = """
 :root[data-theme="dark"] #__rb-pill:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 @media (prefers-reduced-motion:reduce){#__rb-pill{transition:none}}
 @media print{#__rb-pill{display:none !important}}
-/* On a phone nothing floats over the words. The way back stands in the flow:
-   at the foot of a page that has the bar, and at the head of one that has not. */
-@media (max-width:44rem){
-  #__rb-pill{position:static;margin:1.25rem 1rem;opacity:1;transform:none;pointer-events:auto;transition:none;
-    padding:.35rem 0;background:none;border:0;color:#14509b;font-size:15px;font-weight:560}
+/* It floats only where the margin holds it. Anywhere narrower it would lie on
+   the first words of every line, so it stands at the foot of the page. */
+@media (max-width:95.99rem){
+  #__rb-pill{position:static;display:flex;width:auto;margin:0;padding:.75rem calc(clamp(20px,4vw,48px) + max(0px,50% - 656px)) 1.25rem;opacity:1;transform:none;pointer-events:auto;transition:none;
+    background:none;border:0;color:#14509b;font-size:15px;font-weight:560}
   :root[data-theme="dark"] #__rb-pill{background:none;color:#8fb6ee}
+  #__rb-pill:hover,:root[data-theme="dark"] #__rb-pill:hover{background:none;text-decoration:underline;text-underline-offset:.25em}
+  #__rb-pill:hover{color:#14509b}
+  :root[data-theme="dark"] #__rb-pill:hover{color:#8fb6ee}
 }
 /* A tool keeps its original provenance line in the end card. */
 #__rb-from{margin:0;font:400 13px/1.45 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#66635a;max-width:70ch}

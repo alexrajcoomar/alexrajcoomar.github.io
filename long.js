@@ -89,7 +89,12 @@
         if (cur > -1) links[cur].removeAttribute("aria-current");
         cur = best;
         if (cur > -1) links[cur].setAttribute("aria-current", "true");
-        btn.textContent = cur > -1 ? "Sections · " + (cur + 1) + " of " + heads.length : "Sections";
+        btn.textContent = "Sections";
+        if (cur > -1) {
+          var at = doc.createElement("span");
+          at.textContent = " · " + (cur + 1) + " of " + heads.length;
+          btn.appendChild(at);
+        }
       }
     }
     function queue() { if (!ticking) { ticking = true; requestAnimationFrame(run); } }
