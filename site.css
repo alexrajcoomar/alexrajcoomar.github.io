@@ -3773,17 +3773,6 @@ html.selected-review .stack-end{
   outline-offset: -1px;
 }
 
-/* The ring is already site-wide; these two rules only restate it in --edge on
-   the pages this polish scopes. They carry no !important: at (0,2,1) they
-   already outrank the base :focus-visible, and forcing them would also outrank
-   a stylesheet that removes the ring, which is the one thing the audit
-   falsifies to prove it can still see a missing one. */
-.about-page :is(a, button, input, select, summary, [tabindex]):focus-visible,
-.facts :is(a, button, input, select, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--edge);
-  outline-offset: 2px;
-}
-
 .facts {
   background: var(--panel);
   border: 1px solid var(--rule-strong);
@@ -3911,11 +3900,6 @@ html.selected-review .stack-end{
 .shelf .stmt-list > li,
 .shelf .stmt-list > li * {
   transition: none !important;
-}
-
-.shelf-page :is(a, button, input, select, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--edge);
-  outline-offset: 2px;
 }
 
 .shelf .stmt-list > li.sr-sub {
