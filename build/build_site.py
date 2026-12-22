@@ -1395,7 +1395,7 @@ def page_resume(summary=None):
     return head(f"Resume · {SHORT}",
                 f"Resume of {NAME}: Accounting and Financial Management, Analytics stream at Waterloo, with the "
                 f"portfolio evidence counted by the build rather than claimed.",
-                "resume.html") + body + foot()
+                "resume.html", cls="quiet quiet-resume") + body + foot()
 
 
 # What each kind of fill is called where a reader meets it, and the mark that
@@ -4005,7 +4005,7 @@ def page_research():
                 f"{len(items)} independent research pieces by Alex Rajcoomar: {n_essay} essays, "
                 f"{n_ref} references and {n_tool} tool{'s' if n_tool != 1 else ''}, "
                 f"{iw:,} words, every figure carrying its source.",
-                "research.html") + body + foot()
+                "research.html", cls="quiet quiet-research") + body + foot()
 
 def page_tools():
     items = [p for p in P if p["k"] == "Tool"]
@@ -4051,7 +4051,7 @@ def page_tools():
 """
     return head(f"Interactive tools \u00b7 {SHORT}",
                 f"{len(items)} interactive study tools built by Alex Rajcoomar, {N_PWA} of them installable to a phone home screen.",
-                "tools.html") + body + foot()
+                "tools.html", cls="quiet quiet-tools") + body + foot()
 
 # The sentinel admin.html tells the owner to write when a piece has no
 # recorded provenance. It is already a whole sentence, so the label would
@@ -4134,7 +4134,7 @@ def page_coursework():
 """
     return head(f"Coursework \u00b7 {SHORT}",
                 f"{len(items)} references and trainers across {len(COURSES)} courses, with a coverage table counted from the files.",
-                "coursework.html") + body + foot()
+                "coursework.html", cls="quiet quiet-coursework") + body + foot()
 
 PROFILE_ORDER = ["independent", "course", "personal"]
 PROFILE_H = 40          # the drawing's height in its own units: the tallest piece's bar
@@ -7205,7 +7205,7 @@ def page_controls(register, instrument, counts, summary):
 """
     return head(f"Controls · {SHORT}",
                 "Every claim this site makes about itself, the check that tests it, and what happened when the claim was deliberately made false.",
-                "controls.html") + body + foot()
+                "controls.html", cls="quiet quiet-controls") + body + foot()
 
 
 def page_404():
@@ -7230,7 +7230,7 @@ def page_404():
 """
     out = head("Page not found \u00b7 " + SHORT,
                f"That address is not on this site. The library holds all {len(P)} pieces.",
-               "404.html") + body + foot()
+               "404.html", cls="quiet quiet-404") + body + foot()
     # GitHub Pages serves this file's content at ANY missing path, including
     # nested ones, where relative URLs stop resolving: /foo/bar rendered the
     # page unstyled with every link broken. Every static relative reference

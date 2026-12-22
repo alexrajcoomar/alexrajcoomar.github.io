@@ -6037,3 +6037,187 @@ html.selected-review .cmeasure{padding-inline:0;border-color:var(--rule);backgro
 @media print{
   .rp{display:none}
 }
+
+/* lane D: quieter pages */
+/* Resume, Research, Coursework, Tools, Controls and 404 in the voice of the
+   rest of the site: a serif headline, plain words, and lines and space in
+   place of boxes and chips. Screen only, so the print rules above, the
+   resume's among them, stay as they were. */
+@media screen{
+
+html.quiet main :is(a,button,input,select,summary,[tabindex]):not(nav.thumbs a):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ------------------------------------- research, coursework, tools -- */
+html:is(.quiet-research,.quiet-coursework,.quiet-tools) .hero.tight{padding-block:clamp(2.25rem,4vw,3.25rem) 0}
+html.quiet .hero .eyebrow.accent:not(.kick){display:block;margin:0 0 .4rem;padding:0;border:0;font-size:.97rem;font-weight:560;color:var(--ink-2)}
+html.quiet .hero .eyebrow.accent .tnum{letter-spacing:0;font-weight:600}
+html:is(.quiet-research,.quiet-coursework,.quiet-tools) .hero h1.h1{margin:0 0 .9rem;font-size:clamp(2.4rem,4.2vw,3.6rem);line-height:1.05;letter-spacing:-.026em}
+html:is(.quiet-research,.quiet-coursework,.quiet-tools) .hero .lede{max-width:38rem;margin:0;font-size:1.02rem;line-height:1.6}
+
+/* the three sections, as words on a rule, the current one marked */
+html.quiet .guide.sections{display:flex;flex-wrap:wrap;align-items:flex-end;column-gap:2.25rem;max-width:none;margin:1.6rem 0 0;padding:0;border:0;border-bottom:1px solid var(--ink)}
+html.quiet .guide .guide-h{display:flex;flex-wrap:wrap;gap:0 .7rem;justify-content:flex-start;margin:0;padding-bottom:.66rem;font-size:.97rem;font-weight:610;line-height:1.4;color:var(--ink)}
+html.quiet .guide .guide-c{font-weight:450;letter-spacing:0;color:var(--ink-3)}
+html.quiet .guide ol{display:flex;flex-wrap:wrap;column-gap:1.75rem;font-size:1.05rem}
+html.quiet .guide a{display:inline-flex;align-items:center;gap:.45rem;min-height:46px;margin-bottom:-1px;padding:0;border-bottom:3px solid transparent;color:var(--ink-2);font-weight:520}
+html.quiet .guide a b{min-width:0;font-size:.875rem;font-weight:500;color:var(--ink-3)}
+html.quiet .guide a:hover{color:var(--accent)}
+html.quiet .guide a[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent)}
+html.quiet .guide a[aria-current="page"] b{color:var(--accent);font-weight:600}
+
+@media (min-width:64rem){
+  html:is(.quiet-research,.quiet-coursework,.quiet-tools) .hero.tight{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-rows:auto 1fr auto;column-gap:clamp(2.4rem,5vw,4.5rem);align-items:start}
+  html.quiet .hero.tight > .eyebrow{grid-column:1;grid-row:1}
+  html.quiet .hero.tight > h1{grid-column:1;grid-row:2}
+  html:is(.quiet-research,.quiet-coursework,.quiet-tools) .hero.tight > .lede{grid-column:2;grid-row:1 / span 2;padding-top:.35rem}
+  html.quiet .hero.tight > .guide{grid-column:1 / -1;grid-row:3}
+}
+
+html:is(.quiet-research,.quiet-coursework,.quiet-tools) section.band{padding-block:clamp(2.5rem,4vw,3.5rem)}
+html.quiet section.band + section.band{border-top:0}
+html.quiet section.band.ground{background:none;border:0}
+
+/* the statement as ruled rows, as the Work page sets them */
+html.quiet .stmt-list{padding-inline:0;background:none}
+html.quiet .stmt-list > li{border-top:0;border-bottom:1px solid var(--rule)}
+html.quiet .stmt-list > li.sr-head{border-bottom:1px solid var(--ink)}
+html.quiet .stmt-list > li.sr-sub{border-top:1px solid var(--ink);border-bottom:0}
+html.quiet .stmt-list > li.sr-head,
+html.quiet .stmt-list > li[data-kind="tool"],
+html.quiet .stmt-list > li.sr-sub{margin-inline:0;padding-inline:0;background:none;box-shadow:none}
+html.quiet .stmt-list > li[data-kind]:hover,
+html.quiet .stmt-list > li[data-kind]:has(a:focus-visible){background:none;outline:0}
+html.quiet .stmt-list h3{font-family:var(--serif);font-size:1.3rem;font-weight:400;line-height:1.22;letter-spacing:-.012em}
+html.quiet .stmt-list h3 a:hover{color:var(--accent)}
+html.quiet .stmt-list .sr-t .num{font-size:.875rem;letter-spacing:0}
+html.quiet .stmt-list .s{font-size:.97rem}
+html.quiet .stmt-list .rule{font-size:.93rem}
+html.quiet .stmt-list .meta{border-top:0;padding-top:0}
+html.quiet .stmt-list .kind-tool{color:var(--ink-2)}
+html.quiet .stmt-list .sr-head .stcol svg,
+html.quiet .stmt-list .sr-sub .sr-f{display:none}
+html.quiet .stmt-list :is(.spec,.specimen){padding:.75rem 0 .5rem;border:0;border-top:1px solid var(--rule);background:none}
+@media (min-width:64rem){
+  html.quiet .stmt-list > li[data-kind] .sr-t{display:grid;grid-template-columns:1.6rem minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:.9rem;align-content:start}
+  html.quiet .stmt-list > li[data-kind] .sr-t > .num{grid-column:1;grid-row:1;margin:0;align-self:baseline}
+  html.quiet .stmt-list > li[data-kind] .sr-t > h3{grid-column:2;grid-row:1;align-self:baseline}
+  html.quiet .stmt-list > li[data-kind] .sr-t > .s{grid-column:2;grid-row:2}
+  html.quiet .stmt-list > li[data-kind] .sr-t > .rule{grid-column:3;grid-row:1 / span 2;margin:.2rem 0 0}
+  html.quiet .stmt-list > li[data-kind] .sr-t > .meta{grid-column:2 / span 2;grid-row:3}
+  html.quiet .stmt-list > li[data-kind] .sr-t > :is(.spec,.specimen){grid-column:2 / -1;min-width:0}
+}
+
+/* --------------------------------------------------------- coursework -- */
+html.quiet-coursework section.band.ground .pane{padding:0;border:0;background:none}
+html.quiet-coursework .ctab{margin:0;font-size:.97rem}
+html.quiet-coursework .ctab :is(th,td){padding:.55rem .5rem;border-bottom:1px solid var(--rule)}
+html.quiet-coursework .ctab tr > :first-child{padding-left:0}
+html.quiet-coursework .ctab tr > :last-child{padding-right:0}
+html.quiet-coursework .ctab thead th{border-bottom-color:var(--ink);font-size:.875rem}
+html.quiet-coursework .ctab tbody th{font-size:.97rem;color:var(--ink)}
+html.quiet-coursework .ctab tbody tr.grp :is(th,td){padding-top:.65rem;border-top:1px solid var(--ink);border-bottom-color:var(--ink);font-weight:640}
+@media (min-width:64rem){
+  html.quiet-coursework .band.ground > .shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);column-gap:clamp(2.4rem,5vw,4.5rem);align-content:start;align-items:start}
+  html.quiet-coursework .band.ground .sechead{grid-column:1 / -1}
+  html.quiet-coursework .band.ground .prose{grid-column:1;margin:0}
+  html.quiet-coursework .band.ground .pane{grid-column:2}
+}
+/* a phone holds all five columns, so none sits off to the side */
+@media (max-width:30rem){
+  html.quiet-coursework .tw > .ctab{min-width:0}
+  html.quiet-coursework .ctab,
+  html.quiet-coursework .ctab tbody th{font-size:.875rem}
+  html.quiet-coursework .ctab :is(th,td){padding-inline:.2rem}
+  html.quiet-coursework .ctab thead th{font-size:.8rem}
+}
+@media (max-width:22.5rem){
+  html.quiet-coursework .ctab,
+  html.quiet-coursework .ctab tbody th{font-size:.8125rem}
+  html.quiet-coursework .ctab :is(th,td){padding-inline:.075rem}
+  html.quiet-coursework .ctab thead th{font-size:.75rem}
+}
+/* the header bar does not stay, so a course's name holds at the very top */
+html.quiet-coursework details.cgroup > summary.grouphead{top:0;gap:.75rem;margin:0;padding:.75rem 0;border:0;border-bottom:1px solid var(--ink);background:var(--paper)}
+html.quiet-coursework details.cgroup > summary.grouphead::after{display:none}
+html.quiet-coursework details.cgroup > summary.grouphead::before{margin:0;color:var(--accent);font-weight:500}
+html.quiet-coursework summary.grouphead h3{font-family:var(--serif);font-size:1.75rem;font-weight:400;line-height:1.15;letter-spacing:-.018em}
+html.quiet-coursework summary.grouphead .gnote{font-size:.93rem}
+html.quiet-coursework details.cgroup + details.cgroup{margin-top:2.25rem}
+@media (min-width:48rem){ html.quiet-coursework{scroll-padding-top:4.5rem} }
+
+/* ------------------------------------------------------------- resume -- */
+html.quiet-resume .hero.tight{padding-block:clamp(2.25rem,4vw,3.25rem) 0;border:0}
+html.quiet-resume .herowrap{align-items:start}
+html.quiet-resume .rtwrap{border-top-color:var(--rule-strong)}
+html.quiet-resume .rtl .rt-y{font-size:12px}
+html.quiet-resume :is(.rtspan,.rtkey){font-size:.875rem}
+html.quiet-resume .rtkey{max-width:17rem}
+html.quiet-resume .rcontact{font-size:1rem}
+html.quiet-resume section.rsec{padding-block:clamp(2.25rem,4vw,3.25rem) 0;border-top:0}
+html.quiet-resume section.rsec:last-of-type{padding-bottom:clamp(2.75rem,5vw,4rem)}
+html.quiet-resume .rsec .sechead{margin-bottom:0;padding-bottom:.6rem}
+html.quiet-resume .rrow{padding:.95rem 0}
+html.quiet-resume .sechead + .rrow{border-top:0}
+html.quiet-resume .rwhen{font-size:.95rem}
+html.quiet-resume .rwhat h3{font-size:1.1rem;font-weight:610;line-height:1.35}
+html.quiet-resume .rwhat h3:has(a){font-family:var(--serif);font-size:1.3rem;font-weight:400;line-height:1.22;letter-spacing:-.012em}
+html.quiet-resume :is(.rwhere,.rnote,.rlist,.rlines,.rsub){font-size:1rem;line-height:1.6}
+html.quiet-resume .rsub{margin:.55rem 0 0;color:var(--ink-2)}
+html.quiet-resume .rsub b{color:var(--ink);font-weight:610}
+html.quiet-resume .rmeasure{font-size:.875rem}
+
+/* ----------------------------------------------------------- controls -- */
+html.quiet-controls #controls-top .markhead{align-items:flex-start}
+html.quiet-controls #controls-top .markhead .mk{flex:none;margin-top:.5rem}
+html.quiet-controls #controls-top h1{max-width:22em;font-family:var(--serif);font-optical-sizing:auto;font-weight:400;font-size:clamp(2rem,3.8vw,3.4rem);line-height:1.07;letter-spacing:-.026em;text-wrap:balance}
+html.quiet-controls section.band{padding-block:clamp(2.25rem,4vw,3.25rem)}
+@media (max-width:40rem){
+  html.quiet-controls #controls-top .sechead{grid-template-columns:minmax(0,1fr)}
+  html.quiet-controls #controls-top .markhead{flex-direction:column;gap:.75rem}
+  html.quiet-controls #controls-top .markhead .mk{margin:0}
+  html.quiet-controls #controls-top .sechead .count{justify-self:start}
+}
+@media (min-width:64rem){
+  html.quiet-controls #controls-top .prose{max-width:none;columns:2;column-gap:clamp(2.4rem,5vw,4.5rem)}
+  html.quiet-controls #controls-top .prose p{break-inside:avoid}
+}
+html.quiet-controls :is(.audit-line,.register-line){max-width:56rem;font-size:.97rem;line-height:1.55}
+html.quiet-controls .register{font-size:.95rem}
+html.quiet-controls .register caption{max-width:56rem;font-size:.875rem;line-height:1.55;color:var(--ink-2)}
+html.quiet-controls .register thead th{border-bottom-color:var(--ink)}
+html.quiet-controls .register tr.grp th{padding-top:1.4rem;border-bottom-color:var(--ink);font-family:var(--serif);font-size:1.4rem;font-weight:400;letter-spacing:-.012em;color:var(--ink)}
+html.quiet-controls .register :is(.rg-note,.rg-when){font-size:.875rem;line-height:1.5}
+html.quiet-controls .register .rg-st{margin-right:.45rem;padding:0;border:0;font-size:.95rem;vertical-align:baseline}
+html.quiet-controls .register .rg-failed .rg-st{background:none;color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+html.quiet-controls .register td{vertical-align:top}
+html.quiet-controls .register tr > :first-child{padding-left:0}
+html.quiet-controls .register tr > :last-child{padding-right:0}
+@media (min-width:64rem){
+  html.quiet-controls .register .rg-claim{width:32%;min-width:20rem}
+  html.quiet-controls .register .rg-when{width:25%;min-width:15rem}
+}
+/* the glyphs stay in the code face; the words around them are set as words */
+html.quiet-controls .inst :is(caption,.ip,thead th,.is,.iw,tfoot th){font-family:"InterVar","InterFallback",system-ui,sans-serif;letter-spacing:0}
+html.quiet-controls .inst .ip{font-size:.8rem}
+html.quiet-controls .inst thead .ic span{font-size:.8rem;letter-spacing:0}
+html.quiet-controls .inst :is(.is,.iw),
+html.quiet-controls .inst tfoot .isum :is(th,td){font-size:.8rem}
+html.quiet-controls .inst caption{font-size:.875rem}
+/* the wall's rows are 24px apart: a taller hit area on one covered the row above */
+@media (max-width:44rem){ html.quiet-controls .inst th a:not(.nref)::after{inset:0 -.25rem} }
+@media (max-width:48rem){
+  html.quiet-controls .inst{font-size:.75rem}
+  html.quiet-controls .inst .ip{font-size:.75rem}
+}
+
+/* ---------------------------------------------------------------- 404 -- */
+html.quiet-404 .lost-h{max-width:none;font-family:var(--serif);font-optical-sizing:auto;font-weight:400;font-size:clamp(2.5rem,5.5vw,4.3rem);line-height:1.04;letter-spacing:-.028em}
+html.quiet-404 .lost kbd{padding:0 .1em;border:0;background:none;box-shadow:none;font:inherit;font-weight:650;color:var(--ink)}
+html.quiet-404 .plate-nav{position:static;column-gap:1.75rem;margin-top:1.75rem;padding:1.25rem 0 0;border-top:1px solid var(--ink);background:none}
+html.quiet-404 .plate-nav::before{display:none}
+html.quiet-404 .pbtn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:46px;font-size:1rem;font-weight:600}
+html.quiet-404 .pbtn:not(.pbtn-go){flex:none;padding:0;border:0;color:var(--accent);font-weight:560}
+html.quiet-404 .pbtn:not(.pbtn-go):hover{text-decoration:underline;text-underline-offset:.25em}
+html.quiet-404 .pbtn-go{padding:0 1.25rem}
+html.quiet-404 .pskip{min-height:44px;display:inline-flex;align-items:center;font-size:.97rem}
+}
