@@ -252,6 +252,61 @@ td.eq{text-align:center;color:var(--ink-3);width:2rem}
 }
 .live{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 
+/* The name test stays shut until a mark is in the URL. Scripts are not
+   required: the mark is a link, and :target opens this section. */
+#finding{display:none}
+#finding:has(:target){display:block}
+#finding .consequence{display:none}
+#finding .consequence:target{display:block;margin:0 0 1rem;font-size:1.15rem;max-width:38rem}
+#finding .world{display:none}
+#finding .sumline,#finding .amtline{max-width:38rem}
+#finding h2{font-size:1.35rem;margin:1.2rem 0 .6rem}
+.papers{margin:1.4rem 0 0;max-width:44rem}
+.papers summary{cursor:pointer;color:var(--ink-2)}
+.marknote:empty,.sheet-mark:empty{display:none}
+.marknote{margin:.2rem 0 .35rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.opened-count:empty{display:none}
+.opened-count{margin:0 0 .4rem;color:var(--ink-2);font-size:var(--meta-size);letter-spacing:var(--meta-track);font-weight:var(--meta-weight)}
+
+.desk{display:block}
+.stack{display:none}
+
+@media (min-width:60rem){
+  .desk{
+    display:grid;
+    grid-template-columns:minmax(0, 40rem) minmax(16rem, 1fr);
+    gap:3rem;
+    align-items:start;
+  }
+  .stack{
+    display:block;
+    position:relative;
+    min-height:32rem;
+    color:var(--link);
+  }
+  .stack-thread{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+  }
+  .sheet{
+    position:absolute;
+    width:min(18rem, 100%);
+    background:var(--panel);
+    color:var(--ink);
+    border:1px solid var(--ink);
+    padding:.9rem 1rem 1rem;
+  }
+  .sheet .num{display:block;font-variant-numeric:tabular-nums;font-weight:640;letter-spacing:-.03em}
+  .sheet b{display:block;font-size:1.2rem;font-weight:640;letter-spacing:-.02em;margin:.15rem 0 .35rem}
+  .sheet-mark{display:block;color:var(--ink-2);font-size:.95rem}
+  .sheet.s1{top:0;left:0}
+  .sheet.s2{top:8.2rem;left:1.6rem}
+  .sheet.s3{top:16.4rem;left:3.2rem}
+}
+
 @media (min-width:60rem){
   .spread{grid-template-columns:12.5rem minmax(0, 1fr);gap:2.25rem;align-items:start}
   .rail{position:sticky;top:1.15rem}
@@ -304,7 +359,8 @@ td.eq{text-align:center;color:var(--ink-3);width:2rem}
 }
 
 @media print{
-  .filebar .themesel, #keys, .rail{display:none !important}
+  .filebar .themesel, #keys, .rail, .stack{display:none !important}
   .lab .wrap{max-width:none;padding:0}
   a.thread{color:inherit}
+  #finding, #finding .consequence, #finding .world{display:block !important}
 }

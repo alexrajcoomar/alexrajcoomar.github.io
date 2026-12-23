@@ -15,11 +15,12 @@
 /* Theme before first paint. Same rule as the rest of the site: no stored
    choice lands dark, and only the stored word light lands light. */
 (function(){var t=null;try{t=localStorage.getItem("theme");}catch(e){}
-document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");})();
+document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");
+document.documentElement.classList.add("js");})();
 </script>
 <noscript><style>.themesel{display:none !important}</style></noscript>
 </head>
-<body class="lab" data-worlds="" data-marks="">
+<body class="lab" data-file="docket" data-worlds="" data-marks="">
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
 <header class="filebar">
@@ -38,12 +39,15 @@ document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}
 <h1>A total can agree while the things inside it do not.</h1>
 <p class="lede">Three files. Each one asks you to mark a conclusion, move one assumption, and follow the thread into the next question.</p>
 <p class="fiction">Files 01 and 02 are fictional. The desk is called Vireo Slips, and every figure in those files is written by <a href="generate.py">generate.py</a>. File 03 reads <a href="../../flagged-in-hindsight.html">Flagged in Hindsight</a>, the working paper on this site.</p>
+<p id="opened-count" class="opened-count"></p>
+<div class="desk">
 <ol class="docket">
   <li class="folder">
     <span class="num">01</span>
     <div>
       <h2><a href="sign.html">Would you sign?</a></h2>
       <p>Source slips $2,450.00. Import $2,450.00. The preparer recommends a signature.</p>
+      <p class="marknote" data-file="sign"></p>
       <p class="threadline"><a class="thread" href="entry.html">Thread. The same fictional desk, the next morning: a journal in which every entry balances.</a></p>
     </div>
   </li>
@@ -52,6 +56,7 @@ document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}
     <div>
       <h2><a href="entry.html">Would you pass the journal?</a></h2>
       <p>600 entries. Trial balance $0.00. The preparer recommends a pass.</p>
+      <p class="marknote" data-file="entry"></p>
       <p class="threadline"><a class="thread" href="screen.html">Thread. The working paper tests a quiet total on real filings. The scores there are the paper's.</a></p>
     </div>
   </li>
@@ -60,10 +65,20 @@ document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}
     <div>
       <h2><a href="screen.html">Would you call it flagged?</a></h2>
       <p>Sino-Forest FY2010, printed as M = −1.93. The paper's standard cut-off is −1.78.</p>
+      <p class="marknote" data-file="screen"></p>
       <p class="threadline"><a class="thread" href="sign.html">Thread. Back to the fictional slips, where two books of the same total ask for a signature.</a></p>
     </div>
   </li>
 </ol>
+<aside class="stack" aria-hidden="true">
+  <svg class="stack-thread" viewBox="0 0 320 520" preserveAspectRatio="xMidYMin meet">
+    <path d="M48 78 V 196 H 88 V 314 H 128 V 430" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  </svg>
+  <div class="sheet s1"><span class="num">01</span><b>Would you sign?</b><span class="sheet-mark" data-file="sign"></span></div>
+  <div class="sheet s2"><span class="num">02</span><b>Would you pass the journal?</b><span class="sheet-mark" data-file="entry"></span></div>
+  <div class="sheet s3"><span class="num">03</span><b>Would you call it flagged?</b><span class="sheet-mark" data-file="screen"></span></div>
+</aside>
+</div>
 <section class="map">
   <h2>How a visit moves</h2>
   <div>

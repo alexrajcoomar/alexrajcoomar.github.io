@@ -15,11 +15,12 @@
 /* Theme before first paint. Same rule as the rest of the site: no stored
    choice lands dark, and only the stored word light lands light. */
 (function(){var t=null;try{t=localStorage.getItem("theme");}catch(e){}
-document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");})();
+document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");
+document.documentElement.classList.add("js");})();
 </script>
 <noscript><style>.themesel{display:none !important}</style></noscript>
 </head>
-<body class="lab" data-worlds="strict waiver" data-marks="pass hold reclass">
+<body class="lab" data-file="entry" data-worlds="strict waiver" data-marks="pass hold reclass">
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
 <header class="filebar">

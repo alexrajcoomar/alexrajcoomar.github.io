@@ -8,17 +8,23 @@ html:has(#documents-request:target) .rail a[data-world="documents"] {
   color: var(--ink);
   font-weight: 640;
 }
-html:has(#documents-sign:target) a[href="#documents-sign"] {
+html:has(#world-documents:target) #world-documents,
+html:has(#documents-sign:target) #world-documents,
+html:has(#documents-withhold:target) #world-documents,
+html:has(#documents-request:target) #world-documents {
+  display: block;
+}
+html:has(#documents-sign:target) .marks a[data-mark-for="sign"] {
   background: var(--ink);
   color: var(--paper);
   border-color: var(--ink);
 }
-html:has(#documents-withhold:target) a[href="#documents-withhold"] {
+html:has(#documents-withhold:target) .marks a[data-mark-for="withhold"] {
   background: var(--ink);
   color: var(--paper);
   border-color: var(--ink);
 }
-html:has(#documents-request:target) a[href="#documents-request"] {
+html:has(#documents-request:target) .marks a[data-mark-for="request"] {
   background: var(--ink);
   color: var(--paper);
   border-color: var(--ink);
@@ -30,17 +36,23 @@ html:has(#void-request:target) .rail a[data-world="void"] {
   color: var(--ink);
   font-weight: 640;
 }
-html:has(#void-sign:target) a[href="#void-sign"] {
+html:has(#world-void:target) #world-void,
+html:has(#void-sign:target) #world-void,
+html:has(#void-withhold:target) #world-void,
+html:has(#void-request:target) #world-void {
+  display: block;
+}
+html:has(#void-sign:target) .marks a[data-mark-for="sign"] {
   background: var(--ink);
   color: var(--paper);
   border-color: var(--ink);
 }
-html:has(#void-withhold:target) a[href="#void-withhold"] {
+html:has(#void-withhold:target) .marks a[data-mark-for="withhold"] {
   background: var(--ink);
   color: var(--paper);
   border-color: var(--ink);
 }
-html:has(#void-request:target) a[href="#void-request"] {
+html:has(#void-request:target) .marks a[data-mark-for="request"] {
   background: var(--ink);
   color: var(--paper);
   border-color: var(--ink);
@@ -52,17 +64,23 @@ html:has(#payment-request:target) .rail a[data-world="payment"] {
   color: var(--ink);
   font-weight: 640;
 }
-html:has(#payment-sign:target) a[href="#payment-sign"] {
+html:has(#world-payment:target) #world-payment,
+html:has(#payment-sign:target) #world-payment,
+html:has(#payment-withhold:target) #world-payment,
+html:has(#payment-request:target) #world-payment {
+  display: block;
+}
+html:has(#payment-sign:target) .marks a[data-mark-for="sign"] {
   background: var(--ink);
   color: var(--paper);
   border-color: var(--ink);
 }
-html:has(#payment-withhold:target) a[href="#payment-withhold"] {
+html:has(#payment-withhold:target) .marks a[data-mark-for="withhold"] {
   background: var(--ink);
   color: var(--paper);
   border-color: var(--ink);
 }
-html:has(#payment-request:target) a[href="#payment-request"] {
+html:has(#payment-request:target) .marks a[data-mark-for="request"] {
   background: var(--ink);
   color: var(--paper);
   border-color: var(--ink);
@@ -74,17 +92,23 @@ html:has(#both-request:target) .rail a[data-world="both"] {
   color: var(--ink);
   font-weight: 640;
 }
-html:has(#both-sign:target) a[href="#both-sign"] {
+html:has(#world-both:target) #world-both,
+html:has(#both-sign:target) #world-both,
+html:has(#both-withhold:target) #world-both,
+html:has(#both-request:target) #world-both {
+  display: block;
+}
+html:has(#both-sign:target) .marks a[data-mark-for="sign"] {
   background: var(--ink);
   color: var(--paper);
   border-color: var(--ink);
 }
-html:has(#both-withhold:target) a[href="#both-withhold"] {
+html:has(#both-withhold:target) .marks a[data-mark-for="withhold"] {
   background: var(--ink);
   color: var(--paper);
   border-color: var(--ink);
 }
-html:has(#both-request:target) a[href="#both-request"] {
+html:has(#both-request:target) .marks a[data-mark-for="request"] {
   background: var(--ink);
   color: var(--paper);
   border-color: var(--ink);
@@ -96,17 +120,23 @@ html:has(#strict-reclass:target) .rail a[data-world="strict"] {
   color: var(--ink);
   font-weight: 640;
 }
-html:has(#strict-pass:target) a[href="#strict-pass"] {
+html:has(#world-strict:target) #world-strict,
+html:has(#strict-pass:target) #world-strict,
+html:has(#strict-hold:target) #world-strict,
+html:has(#strict-reclass:target) #world-strict {
+  display: block;
+}
+html:has(#strict-pass:target) .marks a[data-mark-for="pass"] {
   background: var(--ink);
   color: var(--paper);
   border-color: var(--ink);
 }
-html:has(#strict-hold:target) a[href="#strict-hold"] {
+html:has(#strict-hold:target) .marks a[data-mark-for="hold"] {
   background: var(--ink);
   color: var(--paper);
   border-color: var(--ink);
 }
-html:has(#strict-reclass:target) a[href="#strict-reclass"] {
+html:has(#strict-reclass:target) .marks a[data-mark-for="reclass"] {
   background: var(--ink);
   color: var(--paper);
   border-color: var(--ink);
@@ -118,17 +148,23 @@ html:has(#waiver-reclass:target) .rail a[data-world="waiver"] {
   color: var(--ink);
   font-weight: 640;
 }
-html:has(#waiver-pass:target) a[href="#waiver-pass"] {
+html:has(#world-waiver:target) #world-waiver,
+html:has(#waiver-pass:target) #world-waiver,
+html:has(#waiver-hold:target) #world-waiver,
+html:has(#waiver-reclass:target) #world-waiver {
+  display: block;
+}
+html:has(#waiver-pass:target) .marks a[data-mark-for="pass"] {
   background: var(--ink);
   color: var(--paper);
   border-color: var(--ink);
 }
-html:has(#waiver-hold:target) a[href="#waiver-hold"] {
+html:has(#waiver-hold:target) .marks a[data-mark-for="hold"] {
   background: var(--ink);
   color: var(--paper);
   border-color: var(--ink);
 }
-html:has(#waiver-reclass:target) a[href="#waiver-reclass"] {
+html:has(#waiver-reclass:target) .marks a[data-mark-for="reclass"] {
   background: var(--ink);
   color: var(--paper);
   border-color: var(--ink);
@@ -140,17 +176,23 @@ html:has(#cut178-ask:target) .rail a[data-world="cut178"] {
   color: var(--ink);
   font-weight: 640;
 }
-html:has(#cut178-rely:target) a[href="#cut178-rely"] {
+html:has(#world-cut178:target) #world-cut178,
+html:has(#cut178-rely:target) #world-cut178,
+html:has(#cut178-doubt:target) #world-cut178,
+html:has(#cut178-ask:target) #world-cut178 {
+  display: block;
+}
+html:has(#cut178-rely:target) .marks a[data-mark-for="rely"] {
   background: var(--ink);
   color: var(--paper);
   border-color: var(--ink);
 }
-html:has(#cut178-doubt:target) a[href="#cut178-doubt"] {
+html:has(#cut178-doubt:target) .marks a[data-mark-for="doubt"] {
   background: var(--ink);
   color: var(--paper);
   border-color: var(--ink);
 }
-html:has(#cut178-ask:target) a[href="#cut178-ask"] {
+html:has(#cut178-ask:target) .marks a[data-mark-for="ask"] {
   background: var(--ink);
   color: var(--paper);
   border-color: var(--ink);
@@ -162,17 +204,23 @@ html:has(#cut222-ask:target) .rail a[data-world="cut222"] {
   color: var(--ink);
   font-weight: 640;
 }
-html:has(#cut222-rely:target) a[href="#cut222-rely"] {
+html:has(#world-cut222:target) #world-cut222,
+html:has(#cut222-rely:target) #world-cut222,
+html:has(#cut222-doubt:target) #world-cut222,
+html:has(#cut222-ask:target) #world-cut222 {
+  display: block;
+}
+html:has(#cut222-rely:target) .marks a[data-mark-for="rely"] {
   background: var(--ink);
   color: var(--paper);
   border-color: var(--ink);
 }
-html:has(#cut222-doubt:target) a[href="#cut222-doubt"] {
+html:has(#cut222-doubt:target) .marks a[data-mark-for="doubt"] {
   background: var(--ink);
   color: var(--paper);
   border-color: var(--ink);
 }
-html:has(#cut222-ask:target) a[href="#cut222-ask"] {
+html:has(#cut222-ask:target) .marks a[data-mark-for="ask"] {
   background: var(--ink);
   color: var(--paper);
   border-color: var(--ink);

@@ -262,9 +262,13 @@ def checks(essay: str, minus: str, ledger, totals) -> dict:
     ):
         if f'id="{anchor}"' not in essay:
             raise SystemExit(f"essay is missing #{anchor}")
-    for rel in ("mscore.py", "inputs-as-filed.csv", "mscore-results.csv", "index.html", "atlas.html"):
+    for rel in ("mscore.py", "inputs-as-filed.csv", "mscore-results.csv", "index.html", "atlas.html", "resume.html", "content/resume.json"):
         if not (REPO / rel).is_file():
             raise SystemExit(f"missing {rel}")
+    resume = json.loads((REPO / "content/resume.json").read_text(encoding="utf-8"))
+    slip_line = "Reconciled each return to its source slips before it went out for signature"
+    if not any(slip_line in line for job in resume.get("experience", []) for line in job.get("lines", [])):
+        raise SystemExit("the résumé no longer says the source slips are reconciled before signature")
 
     if rng.getstate() != state:
         raise SystemExit("the seed was drawn from; figures would not be a closed form")
@@ -339,6 +343,7 @@ def chrome(slug, title, description, body, worlds, marks, key_html, foot, state_
     # data-escape lives on the brand for inner pages; the line above sets it.
     # Keep the unused name from confusing a later edit.
     del escape
+    file_id = {"index.html": "docket", "sign.html": "sign", "entry.html": "entry", "screen.html": "screen"}[slug]
     return f"""<!DOCTYPE html>
 <html lang="en-CA">
 <head>
@@ -356,11 +361,12 @@ def chrome(slug, title, description, body, worlds, marks, key_html, foot, state_
 /* Theme before first paint. Same rule as the rest of the site: no stored
    choice lands dark, and only the stored word light lands light. */
 (function(){{var t=null;try{{t=localStorage.getItem("theme");}}catch(e){{}}
-document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}})();
+document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");
+document.documentElement.classList.add("js");}})();
 </script>
 <noscript><style>.themesel{{display:none !important}}</style></noscript>
 </head>
-<body class="lab" data-worlds="{esc(world_attr)}" data-marks="{esc(mark_attr)}">
+<body class="lab" data-file="{file_id}" data-worlds="{esc(world_attr)}" data-marks="{esc(mark_attr)}">
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
 <header class="filebar">
@@ -533,155 +539,54 @@ def sign_page(ctx) -> str:
     p = ctx["worlds"]["payment"]
     b = ctx["worlds"]["both"]
 
+    x01, x03 = align[0]["source"], align[2]["source"]
+    amount_bits = [money(amt) for amt in sorted(row["slip"] for row in align)]
+    amount_sentence = ", ".join(amount_bits[:-1]) + " and " + amount_bits[-1]
+    consequences = {
+        ("documents", "sign"): f"You signed. The extra {gap} of {x01} stands in for the missing {x03}.",
+        ("documents", "withhold"): f"You withheld. {x01} is open and {x03} is open, and both books stay at {slip_m}.",
+        ("documents", "request"): f"You asked for {x03}, and for why {x01} was keyed twice.",
+        ("void", "sign"): f"You signed. Both believed books are {money(v['slip_cents'])}, after removing {x03} and one {x01}.",
+        ("void", "withhold"): f"You withheld. Believed slips would be {money(v['slip_cents'])} only with a void notice for {x03}.",
+        ("void", "request"): f"You asked for the void notice for {x03}.",
+        ("payment", "sign"): f"You signed. Believed slips are {money(p['slip_cents'])} against an import of {money(p['import_cents'])}, and the raw books still match.",
+        ("payment", "withhold"): f"You withheld. Each side is short {gap}, so the raw totals still match.",
+        ("payment", "request"): f"You asked for the second {x01} slip and for {x03}.",
+        ("both", "sign"): f"You signed. The names agree only with a void notice and a second {x01} slip, and neither is in the file.",
+        ("both", "withhold"): f"You withheld. Believed books would both be {money(b['slip_cents'])}, and the raw books are unchanged.",
+        ("both", "request"): f"You asked for the void notice and the second {x01} slip.",
+    }
+    facts = {
+        "documents": f"Read the second {x01} as a keying error and the believed import is {money(d['import_cents'])} against slips of {money(d['slip_cents'])}.",
+        "void": f"Drop {x03} and the extra {x01} and both believed books are {money(v['slip_cents'])}, names in agreement.",
+        "payment": f"Treat the second {x01} as real and the believed slips are {money(p['slip_cents'])} against the import of {money(p['import_cents'])}.",
+        "both": f"Void {x03} and add a second {x01} slip and both believed books are {money(b['slip_cents'])}, names in agreement.",
+    }
+    titles = {
+        "documents": "Papers as filed",
+        "void": f"{x03} void",
+        "payment": f"Second {x01} real",
+        "both": "Both assumptions",
+    }
+    slot = []
     worlds_html = []
-
-    def add_world(wid, title, live, paras, marks):
-        parts = [world_open(wid, title, live)]
-        for para in paras:
-            parts.append(f"<p>{para}</p>")
-        parts.append('<p class="acts">')
+    for wid in ("documents", "void", "payment", "both"):
+        worlds_html.append(
+            f'<article class="world" id="world-{wid}" tabindex="-1" data-live="{esc(facts[wid])}">'
+            f"<h2>{esc(titles[wid])}</h2><p>{facts[wid]}</p></article>"
+        )
         for key, label in (("sign", "Sign"), ("withhold", "Withhold"), ("request", "Request the slip")):
-            parts.append(f'<a href="#{wid}-{key}">{label}</a>')
-        parts.append("</p>")
-        for key, heading, sentence, detail in marks:
-            parts.append(mark_head(wid, key, heading, sentence))
-            parts.append(f"<p>{detail}</p>")
-        parts.append("</article>")
-        worlds_html.append("".join(parts))
-
-    add_world(
-        "documents",
-        "Papers as filed",
-        f"Papers as filed. Withhold the signature and request {align[2]['source']}.",
-        [
-            f"As filed, both books total {slip_m}.",
-            f"Read the second {align[0]['source']} as a keying error and the believed import falls to {money(d['import_cents'])}. The slips stay at {money(d['slip_cents'])}. {align[2]['source']} is in the slips and absent from the import.",
-            f"The raw totals agree because the extra {align[0]['source']} and the missing {align[2]['source']} are each {gap}.",
-        ],
-        [
-            (
-                "sign",
-                "If you sign",
-                f"Signing on the papers as filed pairs the extra {align[0]['source']} with the missing {align[2]['source']}.",
-                f"A signature treats the extra {gap} of {align[0]['source']} as a stand-in for {align[2]['source']}. The source names are different.",
-            ),
-            (
-                "withhold",
-                "If you withhold",
-                "Withholding leaves the two open names on the file.",
-                f"The name test stays open on {align[0]['source']} and {align[2]['source']}. The sums stay at {slip_m}.",
-            ),
-            (
-                "request",
-                "If you request the slip",
-                f"Request {align[2]['source']}, and a reason for the second keying of {align[0]['source']}.",
-                f"The papers support this request. {align[2]['source']} is a slip with no import row.",
-            ),
-        ],
-    )
-    add_world(
-        "void",
-        f"{align[2]['source']} treated as void",
-        f"Treating {align[2]['source']} as void clears the names only if a void notice is in the file. It is not.",
-        [
-            f"Drop {align[2]['source']} from the slips and drop the second {align[0]['source']} from the import. Believed slips {money(v['slip_cents'])}. Believed import {money(v['import_cents'])}. The names then agree.",
-            f"The void notice for {align[2]['source']} is not in this file. The second {align[0]['source']} row is still in the import.",
-        ],
-        [
-            (
-                "sign",
-                "If you sign",
-                f"Signing here accepts a void of {align[2]['source']} that is not in the file.",
-                f"The clean match appears after two edits: void {align[2]['source']}, and delete a keyed {align[0]['source']}. Neither edit is a paper in the file.",
-            ),
-            (
-                "withhold",
-                "If you withhold",
-                "Withholding waits for the void notice.",
-                "Until that notice is in the file, the slip is still a slip.",
-            ),
-            (
-                "request",
-                "If you request the slip",
-                f"Request the void notice for {align[2]['source']}.",
-                "The arithmetic clears only after that notice arrives.",
-            ),
-        ],
-    )
-    add_world(
-        "payment",
-        f"Second {align[0]['source']} treated as real",
-        f"Calling the second {align[0]['source']} real moves the hole. The raw totals still match.",
-        [
-            f"Both {align[0]['source']} rows are read as real payments, so the slip book owes a second {align[0]['source']} slip. Believed slips {money(p['slip_cents'])}. The import stays at {money(p['import_cents'])}.",
-            f"The gap is {money(p['slip_cents'] - p['import_cents'])}, the size of {align[2]['source']}. The raw books still total {slip_m} each, because the slip book is short one {align[0]['source']} and the import is short {align[2]['source']}.",
-        ],
-        [
-            (
-                "sign",
-                "If you sign",
-                "Signing the raw match pairs two different missing documents of the same amount.",
-                f"One hole is a second {align[0]['source']} slip the book does not contain. The other is {align[2]['source']}, unimported.",
-            ),
-            (
-                "withhold",
-                "If you withhold",
-                "Withholding keeps both holes open.",
-                f"Changing the assumption did not make the {slip_m} match into evidence. It moved the missing {gap}.",
-            ),
-            (
-                "request",
-                "If you request the slip",
-                f"Request the second {align[0]['source']} slip and {align[2]['source']}.",
-                "Each of those papers would close one side of the match.",
-            ),
-        ],
-    )
-    add_world(
-        "both",
-        f"Void {align[2]['source']}, and a real second {align[0]['source']}",
-        "Both levers together make the names agree. Both levers depend on papers this file does not contain.",
-        [
-            f"Void {align[2]['source']} and add a second {align[0]['source']} slip. Believed slips {money(b['slip_cents'])}. Import {money(b['import_cents'])}. The names agree: {align[0]['source']} twice, then {align[1]['source']} and {align[3]['source']}.",
-            "The void notice is not in the file. The second slip is not in the file.",
-        ],
-        [
-            (
-                "sign",
-                "If you sign",
-                "Signing closes the file on two papers you do not have.",
-                f"The totals are {money(b['slip_cents'])} on each believed book. The agreement is the product of the two assumptions.",
-            ),
-            (
-                "withhold",
-                "If you withhold",
-                "Withholding declines to treat either assumption as a document.",
-                "The raw books are unchanged by the levers.",
-            ),
-            (
-                "request",
-                "If you request the slip",
-                f"Request the void notice for {align[2]['source']} and the second {align[0]['source']} slip.",
-                "Those are the two papers this reading adds.",
-            ),
-        ],
-    )
-
-    exhibits = [
-        (1, "Slips"),
-        (2, "Import"),
-        (3, "Three tests"),
-        (4, "Readings"),
-    ]
+            sentence = consequences[(wid, key)]
+            slot.append(
+                f'<p class="consequence" id="{wid}-{key}" tabindex="-1" data-world="{wid}" data-mark="{key}" data-live="{esc(sentence)}">{sentence}</p>'
+            )
     rail = (
-        '<nav class="rail" aria-label="Exhibits and readings">'
-        '<p class="kicker">Exhibits</p>'
-        + exhibit_links(exhibits)
-        + '<p class="kicker levername">Readings</p>'
+        '<nav class="rail" aria-label="Readings">'
+        '<p class="kicker">Reading</p>'
         + lever_links([
             ("documents", "Papers as filed"),
-            ("void", f"{align[2]['source']} void"),
-            ("payment", f"Second {align[0]['source']} real"),
+            ("void", f"{x03} void"),
+            ("payment", f"Second {x01} real"),
             ("both", "Both"),
         ])
         + '<p class="kicker levername">Thread</p>'
@@ -691,7 +596,7 @@ def sign_page(ctx) -> str:
     body = f"""
 <p class="kicker">File 01 · Fictional · {esc(DESK)} · {esc(FILE_NO)}</p>
 <h1>Would you sign?</h1>
-<p class="fiction">{esc(DESK)} is fictional. The figures on this page are written by <a href="generate.py">generate.py</a>.</p>
+<p class="lede">Reconciling source slips before a signature is the tax work named on the <a href="../../resume.html">résumé</a>. {esc(DESK)} is fictional, and these figures are not a client file.</p>
 <div class="pair" role="group" aria-label="The two totals">
   <p><span>Source slips</span><strong>{slip_m}</strong></p>
   <p><span>Import</span><strong>{imp_m}</strong></p>
@@ -702,44 +607,27 @@ def sign_page(ctx) -> str:
     ("documents-withhold", "Withhold", "withhold"),
     ("documents-request", "Request the slip", "request"),
 ])}
-<p id="markscope" class="markscope" data-base="These marks use the papers as filed.">These marks use the papers as filed.</p>
-<div class="spread">
-{rail}
-<div class="document">
-<section class="exhibit" id="exhibit-1" tabindex="-1">
-  <p class="exnum">Exhibit 01</p>
-  <h2>The slips</h2>
-  <p>Four source slips. This is the book the import claims to have keyed.</p>
-  {slip_table}
-</section>
-<section class="exhibit" id="exhibit-2" tabindex="-1">
-  <p class="exnum">Exhibit 02</p>
-  <h2>The import, in keying order</h2>
-  <p>Four rows were keyed. Read them in the order they arrived, before any alignment.</p>
-  {imp_table}
-</section>
-<section class="exhibit" id="exhibit-3" tabindex="-1">
-  <p class="exnum">Exhibit 03</p>
-  <h2>Three tests</h2>
-  <p class="stamp">Sum test · passes</p>
-  {sum_table}
-  <p>Both books total {slip_m}. The difference is {money(0)}.</p>
-  <p class="stamp">Amount test · passes</p>
-  {amt_table}
-  <p>Sort both books by amount and the pairs agree. The same four figures are on each side.</p>
-  <p class="stamp">Name test · open</p>
+<section id="finding">
+  <div class="verdict-slot">{''.join(slot)}</div>
+  <p class="sumline">The sums agree. Both books are {slip_m}.</p>
+  <p class="amtline">Sorted by amount, both books are {amount_sentence}.</p>
+  <h2 id="names" tabindex="-1">The names</h2>
   {name_table}
-  <p>{esc(align[0]['source'])} is imported twice and {esc(align[2]['source'])} is imported not at all. Each difference is {gap}. The name test is open. A sum can pass, and a match on amount can pass, while the names stay open, because the two differences are the same size.</p>
+  <p>{esc(x01)} is imported twice and {esc(x03)} is imported not at all. Each difference is {gap}.</p>
+  <div class="spread">
+    {rail}
+    <div class="document">
+      {''.join(worlds_html)}
+      <details class="papers" id="exhibit-2">
+        <summary>The papers</summary>
+        <h3 id="exhibit-1" tabindex="-1">Slips and import</h3>
+        {slip_table}
+        {imp_table}
+      </details>
+      <p class="threadline"><a class="thread" href="entry.html">Thread. The same fictional desk, the next morning: a journal in which every entry balances.</a></p>
+    </div>
+  </div>
 </section>
-<section class="exhibit" id="exhibit-4" tabindex="-1">
-  <p class="exnum">Exhibit 04</p>
-  <h2>Change one assumption</h2>
-  <p>The name test calls the extra {esc(align[0]['source'])} an error, and it keeps {esc(align[2]['source'])} as a real slip. Either call can be changed. The raw books do not change with them.</p>
-  {''.join(worlds_html)}
-  <p class="threadline"><a class="thread" href="entry.html">Thread. The same fictional desk, the next morning: a journal in which every entry balances. The trial balance is a sum test for a daybook.</a></p>
-</section>
-</div>
-</div>
 """
     foot = (
         "<p>Figures from <a href=\"generate.py\">generate.py</a>, seed 20261215, recorded and not drawn. "
@@ -748,9 +636,9 @@ def sign_page(ctx) -> str:
         "Answer key: <a href=\"data/expected.json\">data/expected.json</a>.</p>"
     )
     keys = keys_block([
-        "<kbd>1</kbd> to <kbd>4</kbd> move through the exhibits",
-        "<kbd>[</kbd> and <kbd>]</kbd> move the reading",
-        "<kbd>S</kbd> sign, <kbd>W</kbd> withhold, <kbd>R</kbd> request, in the reading that is open",
+        "<kbd>S</kbd> sign, <kbd>W</kbd> withhold, <kbd>R</kbd> request. The names open after the mark",
+        "<kbd>[</kbd> and <kbd>]</kbd> move the reading and keep the mark",
+        "<kbd>1</kbd> moves to the names, after a mark",
         "<kbd>Esc</kbd> returns to the docket",
         "<kbd>?</kbd> opens this list",
     ])
@@ -1116,12 +1004,15 @@ def index_page(ctx) -> str:
 <h1>A total can agree while the things inside it do not.</h1>
 <p class="lede">Three files. Each one asks you to mark a conclusion, move one assumption, and follow the thread into the next question.</p>
 <p class="fiction">Files 01 and 02 are fictional. The desk is called {esc(DESK)}, and every figure in those files is written by <a href="generate.py">generate.py</a>. File 03 reads <a href="../../flagged-in-hindsight.html">Flagged in Hindsight</a>, the working paper on this site.</p>
+<p id="opened-count" class="opened-count"></p>
+<div class="desk">
 <ol class="docket">
   <li class="folder">
     <span class="num">01</span>
     <div>
       <h2><a href="sign.html">Would you sign?</a></h2>
       <p>Source slips {slip_m}. Import {slip_m}. The preparer recommends a signature.</p>
+      <p class="marknote" data-file="sign"></p>
       <p class="threadline"><a class="thread" href="entry.html">Thread. The same fictional desk, the next morning: a journal in which every entry balances.</a></p>
     </div>
   </li>
@@ -1130,6 +1021,7 @@ def index_page(ctx) -> str:
     <div>
       <h2><a href="entry.html">Would you pass the journal?</a></h2>
       <p>{JOURNAL_N} entries. Trial balance {zero}. The preparer recommends a pass.</p>
+      <p class="marknote" data-file="entry"></p>
       <p class="threadline"><a class="thread" href="screen.html">Thread. The working paper tests a quiet total on real filings. The scores there are the paper's.</a></p>
     </div>
   </li>
@@ -1138,10 +1030,20 @@ def index_page(ctx) -> str:
     <div>
       <h2><a href="screen.html">Would you call it flagged?</a></h2>
       <p>Sino-Forest FY2010, printed as M = {esc(sino)}. The paper's standard cut-off is {esc(cut)}.</p>
+      <p class="marknote" data-file="screen"></p>
       <p class="threadline"><a class="thread" href="sign.html">Thread. Back to the fictional slips, where two books of the same total ask for a signature.</a></p>
     </div>
   </li>
 </ol>
+<aside class="stack" aria-hidden="true">
+  <svg class="stack-thread" viewBox="0 0 320 520" preserveAspectRatio="xMidYMin meet">
+    <path d="M48 78 V 196 H 88 V 314 H 128 V 430" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  </svg>
+  <div class="sheet s1"><span class="num">01</span><b>Would you sign?</b><span class="sheet-mark" data-file="sign"></span></div>
+  <div class="sheet s2"><span class="num">02</span><b>Would you pass the journal?</b><span class="sheet-mark" data-file="entry"></span></div>
+  <div class="sheet s3"><span class="num">03</span><b>Would you call it flagged?</b><span class="sheet-mark" data-file="screen"></span></div>
+</aside>
+</div>
 <section class="map">
   <h2>How a visit moves</h2>
   <div>
@@ -1198,9 +1100,12 @@ def state_css() -> str:
         for mark in marks:
             selectors.append(f"html:has(#{wid}-{mark}:target) .rail a[data-world=\"{wid}\"]")
         lines.append(",\n".join(selectors) + " {\n  color: var(--ink);\n  font-weight: 640;\n}")
+        show = [f"html:has(#world-{wid}:target) #world-{wid}"]
+        show += [f"html:has(#{wid}-{mark}:target) #world-{wid}" for mark in marks]
+        lines.append(",\n".join(show) + " {\n  display: block;\n}")
         for mark in marks:
             lines.append(
-                f'html:has(#{wid}-{mark}:target) a[href="#{wid}-{mark}"] {{\n'
+                f'html:has(#{wid}-{mark}:target) .marks a[data-mark-for="{mark}"] {{\n'
                 "  background: var(--ink);\n  color: var(--paper);\n  border-color: var(--ink);\n}"
             )
     lines.append(
