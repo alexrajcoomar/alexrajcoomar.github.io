@@ -1,0 +1,88 @@
+/* Data: the steps. A stroke is a unit, height is price, length is weight. */
+.ps{--mid:9.5rem;--top:3.5rem;--h:clamp(14rem,23vw,19rem);position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--mid) minmax(0,1fr);border-top:1px solid var(--ink)}
+.ps-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 1rem;height:var(--top);margin:0;font-size:1rem;color:var(--ink)}
+.ps-h b{font-weight:600}
+.ps-half svg{display:block;width:100%;height:var(--h);overflow:visible}
+.ps-half path{fill:none;vector-effect:non-scaling-stroke}
+.ps-u{stroke:var(--ink-3);stroke-width:.55}.ps-t{stroke:var(--ink-2);stroke-width:2}
+.ps-c .ps-u{stroke:var(--accent)}.ps-c .ps-t{stroke:var(--accent)}
+.ps-n{margin:.7rem 0 0;max-width:24rem;font-size:.95rem;line-height:1.45;color:var(--ink-2)}
+.ps-l{position:absolute;height:0;pointer-events:none;border-top:2px solid var(--ink)}
+.ps-cl{left:0;right:calc((100% - var(--mid))/2);top:calc(var(--top) + var(--h)*var(--c));border-color:var(--accent)}
+.ps-sl{right:0;left:calc((100% - var(--mid))/2);top:calc(var(--top) + var(--h)*var(--s))}
+.ps-mid{position:relative}
+.ps-mid p{position:absolute;left:0;right:0;margin:0;text-align:center;font-size:.92rem;line-height:1.2;color:var(--ink)}
+.ps-mid p span,.ps-mid p b{display:block}
+.ps-mid p b{font-family:var(--serif);font-size:1.75rem;line-height:1.1;font-weight:400;letter-spacing:-.02em;font-variant-numeric:lining-nums}
+.ps-ca b{color:var(--accent)}
+.ps-ca{top:calc(var(--top) + var(--h)*var(--c) + .5rem)}.ps-sa{bottom:calc(100% - var(--top) - var(--h)*var(--s) + .5rem)}
+.ps-mid.over .ps-ca{top:auto;bottom:calc(100% - var(--top) - var(--h)*var(--c) + .5rem)}
+.ps-mid.over .ps-sa{bottom:auto;top:calc(var(--top) + var(--h)*var(--s) + .5rem)}
+/* with a script both places have their own pair, and one of the two is seen: the old
+   pair is nearly gone before the new one stands in the same place */
+.ps-mid .ps-ca.ps-under{top:calc(var(--top) + var(--h)*var(--c) + .5rem);bottom:auto}.ps-mid .ps-sa.ps-under{top:auto;bottom:calc(100% - var(--top) - var(--h)*var(--s) + .5rem)}
+.ps-mid .ps-ca.ps-over{top:auto;bottom:calc(100% - var(--top) - var(--h)*var(--c) + .5rem)}.ps-mid .ps-sa.ps-over{bottom:auto;top:calc(var(--top) + var(--h)*var(--s) + .5rem)}
+.ps-mid :is(.ps-under,.ps-over){transition:opacity .12s ease-out .05s}
+.ps-mid.over .ps-under,.ps-mid:not(.over) .ps-over{opacity:0;transition:opacity .1s ease-out}
+@media (prefers-reduced-motion:reduce){.ps-mid :is(.ps-under,.ps-over){transition:none!important}}
+@media print{.ps-mid :is(.ps-under,.ps-over){transition:none!important}}
+.ps-gap{position:absolute;left:0;right:0;display:none;top:calc(var(--top) + var(--h)*var(--c));height:calc(var(--h)*(var(--s) - var(--c)));background:color-mix(in srgb,var(--accent) 32%,transparent)}
+.over .ps-gap{display:block}
+.iv-read{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:.1rem 1.2rem;margin:1.3rem 0 0;padding-top:.9rem;border-top:1px solid var(--rule);font-size:1rem;color:var(--ink)}
+.iv-read b{font-weight:600}
+.iv-read strong{justify-self:end;font-family:var(--serif);font-size:1.6rem;line-height:1.15;font-weight:400;letter-spacing:-.02em;color:var(--accent);font-variant-numeric:lining-nums}
+.iv-read span{grid-column:1/-1;color:var(--ink-2)}
+.iv-pick{margin-top:1.2rem}
+.iv-pick p{margin:0 0 .3rem;font-size:.97rem;color:var(--ink-2)}
+.iv-grid{display:grid;grid-template-columns:repeat(40,minmax(0,1fr))}
+.iv .iv-p{position:relative;min-height:44px;padding:0;font-size:.82rem;font-weight:500;color:var(--ink-3);font-variant-numeric:tabular-nums lining-nums;border-top:1px solid var(--rule)}
+.iv .iv-p.on{color:var(--accent);font-weight:680;box-shadow:inset 0 3px 0 var(--accent)}
+.iv .iv-p:hover{color:var(--ink)}
+.iv .iv-p[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+@media (max-width:79.99rem){.iv-grid{grid-template-columns:repeat(20,minmax(0,1fr))}}
+@media (max-width:47.49rem){
+  .ps{--mid:6.1rem;--top:5rem;--h:13rem}
+  .ps-h{flex-direction:column;align-items:flex-start;justify-content:center;flex-wrap:nowrap}
+  .ps-mid p{font-size:.8rem}.ps-mid p b{font-size:1.35rem}
+  .ps-n{font-size:.86rem}.ps-s .ps-n{padding-left:.4rem}
+  /* eight to a row, so that each is as wide as a thumb needs */
+  .iv-grid{grid-template-columns:repeat(8,minmax(0,1fr))}
+}
+/* the figure, the drawing that explains it, then the words about it: the steps
+   are all on screen while the scroll weighs them */
+#data .scene{display:grid;grid-template-columns:minmax(0,1fr)}
+#data .ex-say{display:contents}
+#data .ex-fig{grid-row:2;margin-top:.9rem}
+#data .ex-draw{grid-row:3;margin-top:.9rem}
+@media (min-width:64rem){
+  #data .scene{grid-template-columns:minmax(0,1fr) auto;gap:0 clamp(2rem,4vw,4rem);align-items:start}
+  #data .ex-head,#data .ex-fig,#data .ex-draw{grid-column:1/-1}
+  #data .ex-p{grid-row:4;max-width:42rem;margin-top:1.6rem}
+  #data .links{grid-row:4;grid-column:2;flex-direction:column;align-items:flex-start;gap:0;margin-top:1.3rem}
+}
+@media (max-width:47.49rem){
+  .ps-s .ps-h{align-items:flex-end}
+}
+
+/* the four ways to average: one row of choices, each with its total */
+.pw{display:none}
+.pw-live .pw{display:block;margin:0 0 1.1rem}
+.pw-k{margin:0 0 .35rem;font-size:.95rem;color:var(--ink-2)}
+.pw-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--rule)}
+.pw .pw-o{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:.1rem;min-height:64px;padding:.45rem .6rem .55rem;border:0;border-radius:0;background:none;text-align:left;cursor:pointer;color:var(--ink-2);font:inherit}
+.pw .pw-o span{font-size:.95rem;line-height:1.2}
+.pw .pw-o b{font-family:var(--serif);font-weight:400;font-size:clamp(1.25rem,1.7vw,1.6rem);line-height:1.15;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:lining-nums;white-space:nowrap}
+.pw .pw-o::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:transparent}
+.pw .pw-o[aria-checked="true"]{color:var(--ink)}
+.pw .pw-o[aria-checked="true"] b{color:var(--accent)}
+.pw .pw-o[aria-checked="true"]::after{background:var(--accent)}
+.pw .pw-o:hover span{color:var(--ink)}
+.pw .pw-o:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.pw-live .iv-read{min-height:4.6rem}
+@media (max-width:47.49rem){
+  .pw-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pw .pw-o{min-height:56px;padding:.35rem .4rem .45rem}
+  .pw .pw-o span{font-size:.9rem}
+  .pw-live .iv-read{min-height:6.2rem}
+}
+@media print{.pw{display:none!important}}

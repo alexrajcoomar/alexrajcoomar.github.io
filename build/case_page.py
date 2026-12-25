@@ -9,6 +9,7 @@ region, and the comparison checks 63, 64 and 65 ask for. The build writes its
 own blocks around the region, so the two can run in either order.
 """
 import html as H
+import heads
 import os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -16,15 +17,15 @@ START, END = "<!--__case-->", "<!--/__case-->"
 CSS_START, CSS_END = "<style id=\"case-page\">", "</style>"
 
 CSS = r"""
-.cp-note{margin:26px 0 0;padding:16px 20px;border:1px solid var(--rule-strong);border-left:4px solid var(--ref);background:var(--panel);font-size:.98rem;color:var(--ink-2);max-width:76ch}
-.cp-note b{color:var(--ink)}
-.cm-mast + .cm-sec{border-top:0;padding-top:8px}
+.cp-note{margin:1.6rem 0 0;padding:1rem 0 0;border-top:1px solid var(--rule-strong);font-size:1rem;line-height:1.6;color:var(--ink-2);max-width:44rem}
+.cp-note b{color:var(--ink);font-weight:600}
+.cm-mast + .cm-sec{border-top:0;padding-top:.5rem}
 .cp-skip{position:absolute;left:-9999px}
 .cp-skip:focus{left:12px;top:12px;background:var(--paper);color:var(--ink);padding:8px 14px;border:2px solid var(--accent);z-index:9}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.cp-fig{margin:24px 0;max-width:460px}
+.cp-fig{margin:1.5rem 0;max-width:29rem}
 .cp-fig svg{display:block;width:100%;height:auto}
-.cp-fig figcaption{font-size:.88rem;color:var(--ink-2);margin-top:8px;line-height:1.5}
+.cp-fig figcaption{font-size:.88rem;color:var(--ink-2);margin-top:.5rem;line-height:1.5}
 .cp-fig .t{fill:var(--ink);font-size:13px;font-variant-numeric:tabular-nums}
 .cp-fig .l{fill:var(--ink-2);font-size:12px}
 .cp-fig .ax{stroke:var(--rule-strong);stroke-width:1}
@@ -32,42 +33,39 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .cp-fig .bar{fill:var(--ink-3)}
 .cp-fig .hot{fill:var(--accent)}
 .cp-fig .ln{fill:none;stroke:var(--accent);stroke-width:2}
-.cp-cards{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);margin-top:20px}
-@media (min-width:1100px){.cp-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.cp-card{border:1px solid var(--rule);background:var(--panel);padding:18px 20px;min-width:0}
-.cp-card h3{margin:0 0 10px}
-.cp-card p{margin:0 0 12px;font-size:.97rem;line-height:1.55}
-.cp-try{border-top:1px solid var(--rule-strong);padding-top:12px}
+.cp-cards{display:grid;gap:0 clamp(1.5rem,3.4vw,3rem);grid-template-columns:minmax(0,1fr);margin-top:1.25rem}
+@media (min-width:68.75rem){.cp-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cp-card{border-top:1px solid var(--rule-strong);padding:1.1rem 0 2rem;min-width:0}
+.cp-card h3{margin:0 0 .6rem}
+.cp-card p{margin:0 0 .75rem;font-size:.97rem;line-height:1.55}
+.cp-try{border-top:1px solid var(--rule);padding-top:.75rem}
 .cp-try summary{cursor:pointer;color:var(--accent);min-height:44px;display:flex;align-items:center;font-size:.95rem}
 .cp-card .why{color:var(--ink-2)}
-.cp-v{display:inline-block;font-weight:640;font-size:.9rem;margin:0 0 6px}
-.cp-v.ok{color:var(--tool)}
+.cp-v{display:inline-block;font-weight:600;font-size:.9rem;margin:0 0 .4rem}
+.cp-v.ok{color:var(--ink)}
 .cp-v.part{color:var(--ref)}
 .cp-v.no{color:var(--accent)}
 .cp-src{padding-left:1.4rem}
-.cp-src li{margin:0 0 8px;overflow-wrap:anywhere;max-width:var(--measure)}
-.cm-tblwrap table{font-variant-numeric:tabular-nums}
-.cm-tblwrap td.num,.cm-tblwrap th.num{text-align:right;padding-right:14px;white-space:nowrap}
-.cm-tblwrap tbody th,.cm-tblwrap tfoot th{font-family:inherit;font-size:.92rem;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:560;border-bottom:1px solid var(--rule);padding:8px 14px 8px 0;vertical-align:top}
-.cm-tblwrap tfoot td,.cm-tblwrap tfoot th{font-weight:640;color:var(--ink)}
-.cm-tblwrap caption{color:var(--ink-2)}
+.cp-src li{margin:0 0 .5rem;overflow-wrap:anywhere;max-width:var(--measure)}
+.cm-tblwrap td.num,.cm-tblwrap th.num{text-align:right;padding-right:.9rem;white-space:nowrap}
+.cm-tblwrap tbody th,.cm-tblwrap tfoot th{font-size:.92rem;color:var(--ink);font-weight:560;border-bottom:1px solid var(--rule);padding:.5rem .9rem .5rem 0;vertical-align:top}
+.cm-tblwrap tfoot td,.cm-tblwrap tfoot th{font-weight:600;color:var(--ink)}
 .cm-sec ul{max-width:var(--measure);padding-left:1.2rem}
-.cm-sec li{margin:0 0 8px}
-.cp-more{margin:18px 0}
+.cm-sec li{margin:0 0 .5rem}
+.cp-more{margin:1.1rem 0}
 .cp-more summary{cursor:pointer;color:var(--accent);min-height:44px;display:flex;align-items:center}
-.cp-set{display:flex;flex-wrap:wrap;gap:14px 28px;margin:0 0 18px}
+.cp-set{display:flex;flex-wrap:wrap;gap:.9rem 1.75rem;margin:0 0 1.1rem}
 .cp-set[hidden]{display:none}
 .cp-set fieldset{border:0;padding:0;margin:0;min-width:0}
-.cp-set legend{font-size:.9rem;color:var(--ink-2);padding:0 0 6px}
-.cp-set button{font:inherit;font-size:.92rem;min-height:44px;padding:8px 16px;margin:0 8px 6px 0;border:1px solid var(--edge);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:2px}
+.cp-set legend{font-size:.9rem;color:var(--ink-2);padding:0 0 .4rem}
+.cp-set button{font:inherit;font-size:.92rem;min-height:44px;padding:.5rem 1rem;margin:0 .5rem .4rem 0;border:1px solid var(--edge);border-radius:0;background:var(--paper);color:var(--ink);cursor:pointer}
 .cp-set button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .cp-res[hidden]{display:none}
 .cp-res h3{margin-top:0}
-.cp-big{font-size:clamp(2rem,6vw,3rem);line-height:1.05;letter-spacing:-.03em;font-weight:640;margin:0 0 6px;font-variant-numeric:tabular-nums}
+.cp-big{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,7vw,4.6rem);line-height:1;letter-spacing:-.03em;margin:.25rem 0 .6rem}
 @media (max-width:40rem){
-.cm-tblwrap th,.cm-tblwrap tbody th,.cm-tblwrap tfoot th,.cm-tblwrap td,.cm-tblwrap td.num,.cm-tblwrap th.num{padding-right:8px;letter-spacing:0}
-.cm-tblwrap td.num,.cm-tblwrap tbody th,.cm-tblwrap tfoot th{font-family:inherit;font-size:.78rem}
-.cm-tblwrap thead th{font-size:.62rem}
+.cm-tblwrap th,.cm-tblwrap tbody th,.cm-tblwrap tfoot th,.cm-tblwrap td,.cm-tblwrap td.num,.cm-tblwrap th.num{padding-right:.5rem;font-size:.8125rem}
+.cm-tblwrap thead th{font-size:.75rem}
 .cm-tblwrap table tr > :last-child{padding-right:0}
 }
 @media print{.cp-set{display:none}.cp-card{break-inside:avoid}}
@@ -184,7 +182,8 @@ def stale(name, reg, how):
     path = os.path.join(ROOT, name)
     if not os.path.exists(path):
         return "the page does not exist"
-    s = open(path, encoding="utf-8").read()
+    # the drawing in the page's head is the build's (build/heads.py)
+    s = heads.strip(open(path, encoding="utf-8").read())
     at = _cut(s, START, END)
     if not at:
         return "the page has lost its generated region"

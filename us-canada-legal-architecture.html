@@ -6,7 +6,7 @@
 <title>US and Canada Legal Architecture · One page, two systems</title>
 <meta name="author" content="Leesharam Alexander Rajcoomar">
 <link rel="preload" href="InterVariable-sub.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=a65c1df6">
+<link rel="stylesheet" href="site.css?v=421478ce">
 <script>
 /* Theme before first paint, so there is no flash. Wrapped because some
    embedded contexts throw on storage access. */
@@ -34,35 +34,49 @@ document.documentElement.className+=' js';})();
 <meta name="twitter:image" content="https://alexrajcoomar.net/cards/us-canada-legal-architecture.png">
 <script>
 (function(){
-  var d=document.documentElement;
-  try{var t=localStorage.getItem('theme'); if(t) d.setAttribute('data-theme',t);}catch(e){}
+  var d=document.documentElement,t='dark',paper=false;
+  function kept(){ try{ return localStorage.getItem('theme')==='light'?'light':'dark'; }catch(e){ return t; } }
+  function set(v){
+    if(v===d.getAttribute('data-theme')) return;
+    var own=document.getElementById('themeBtn')||document.getElementById('themebtn');
+    if(own) own.click();
+    if(d.getAttribute('data-theme')!==v) d.setAttribute('data-theme',v);
+  }
+  t=kept(); d.setAttribute('data-theme',t); window.__theme=set;
   new MutationObserver(function(){
-    try{
-      var v=d.getAttribute('data-theme');
-      if(v) localStorage.setItem('theme',v); else localStorage.removeItem('theme');
-    }catch(e){}
+    var v=d.getAttribute('data-theme');
+    if(v!=='light'&&v!=='dark'){ d.setAttribute('data-theme','dark'); return; }
+    if(paper||v===t) return;
+    t=v; try{ localStorage.setItem('theme',v); }catch(e){}
   }).observe(d,{attributes:true,attributeFilter:['data-theme']});
+  addEventListener('storage',function(e){ if(e.key==='theme') set(kept()); });
+  addEventListener('pageshow',function(e){ if(e.persisted) set(kept()); });
+  addEventListener('beforeprint',function(){ paper=true; set('light'); });
+  addEventListener('afterprint',function(){ set(t); setTimeout(function(){ paper=false; },0); });
 })();
 </script>
+<link rel="stylesheet" href="pieces.css?v=76c41817">
+
+<style id="__title">@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}.docmast-h1{view-transition-name:piece-title;width:fit-content}</style>
 <!--/__meta-->
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="bar">
-    <a class="brand" href="index.html"><span class="mark" aria-hidden="true">A</span>Alex Rajcoomar <span class="sub">portfolio</span></a>
+    <a class="brand" href="index.html"><span>Alex Rajcoomar</span></a>
     <nav class="main" aria-label="Sections">
-      <a href="index.html">Home</a>
       <a href="library.html">Work</a>
       <a href="atlas.html">Atlas</a>
       <a href="about.html">About</a>
-      <a href="colophon.html">Notes</a>
     </nav>
-    <div class="hbtns"><!--__hire--><a class="hire" href="resume.html">Resume <span>January to April 2027</span></a><!--/__hire-->
-      <button class="iconbtn searchbtn" type="button" id="searchbtn" aria-label="Search all work">
-        <span aria-hidden="true">&#9906;</span><span class="lbl">Search</span> <kbd>/</kbd>
-      </button>
-      <button class="iconbtn" type="button" id="themebtn" aria-label="Switch between light and dark">&#9686;</button>
+    <div class="hbtns">
+      <button class="iconbtn searchbtn" type="button" id="searchbtn" aria-label="Search all work" title="Search (/)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+      <div class="themesel" id="themesel" role="group" aria-label="Theme">
+        <button type="button" class="tsel" data-pick="dark" aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.2A8 8 0 0 1 9.8 4 8 8 0 1 0 20 14.2Z"/></svg></button>
+        <button type="button" class="tsel" data-pick="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+      </div>
+      <a class="hire" href="resume.html">Resume</a>
     </div>
   </div>
 </header>
@@ -78,32 +92,32 @@ document.documentElement.className+=' js';})();
 <div class="scrim" id="scrim"></div>
 <div class="doc">
   <div class="doc-grid">
-    <nav class="toc" id="toc" aria-label="Contents"><button class="close" id="tocclose" type="button">Close</button><h2>Contents</h2><ol><li class="l2"><a href="#core-architecture">Core Architecture</a></li><li class="l3"><a href="#1-one-origin-two-trajectories">1. One Origin, Two Trajectories</a></li><li class="l3"><a href="#2-structural-dna-at-a-glance">2. Structural DNA at a Glance</a></li><li class="l3"><a href="#3-conflict-doctrines-when-both-levels-legislate">3. Conflict Doctrines: When Both Levels Legislate</a></li><li class="l3"><a href="#4-rights-two-incompatible-logics">4. Rights: Two Incompatible Logics</a></li><li class="l3"><a href="#5-the-third-dimensions-most-people-miss">5. The Third Dimensions Most People Miss</a></li><li class="l3"><a href="#6-private-law-where-money-actually-changes-hands">6. Private Law: Where Money Actually Changes Hands</a></li><li class="l2"><a href="#actionable-leverage">Actionable Leverage</a></li><li class="l3"><a href="#finance-amp-risk-afm-241-lens">Finance &amp; Risk (AFM 241 lens)</a></li><li class="l3"><a href="#career">Career</a></li><li class="l3"><a href="#academics">Academics</a></li><li class="l3"><a href="#decision-frameworks">Decision Frameworks</a></li><li class="l2"><a href="#knowledge-network">Knowledge Network</a></li></ol></nav>
+    <nav class="toc" id="toc" aria-label="Contents"><button class="close" id="tocclose" type="button">Close</button><h2>Contents</h2><ol><li class="l2"><a href="#core-architecture">Core Architecture</a></li><li class="l3"><a href="#1-one-origin-two-trajectories">1. One Origin, Two Trajectories</a></li><li class="l3"><a href="#2-structural-dna-at-a-glance">2. Structural comparison</a></li><li class="l3"><a href="#3-conflict-doctrines-when-both-levels-legislate">3. Conflict Doctrines: When Both Levels Legislate</a></li><li class="l3"><a href="#4-rights-two-incompatible-logics">4. Rights: two methods of review</a></li><li class="l3"><a href="#5-the-third-dimensions-most-people-miss">5. Bijural private law and section 35</a></li><li class="l3"><a href="#6-private-law-where-money-actually-changes-hands">6. Private Law: Where Money Actually Changes Hands</a></li><li class="l2"><a href="#actionable-leverage">Implications for finance, career and study</a></li><li class="l3"><a href="#finance-amp-risk-afm-241-lens">Finance &amp; Risk (AFM 241 lens)</a></li><li class="l3"><a href="#career">Career</a></li><li class="l3"><a href="#academics">Academics</a></li><li class="l3"><a href="#decision-frameworks">Decision Frameworks</a></li><li class="l2"><a href="#knowledge-network">Knowledge Network</a></li></ol></nav>
     <div>
       <header class="docmast">
         <p class="kick">Independent research · Comparative reference</p>
         <p class="docmast-h1">US and Canada Legal Architecture</p>
-        <p class="dek">Both systems grew from English common law. The split was in how they left Britain, and that difference still decides which level of government wins a conflict.</p>
+        <p class="dek">Both systems grew from English common law. The split was in how they left Britain, and that difference still decides which level of government wins a conflict, which statute receives a treaty, and which head of power supports a tax.</p>
         <div class="docmeta"><span class="mchip">Comparative</span><span class="mchip">Canada and United States</span></div>
-        <!--__from--><p class="dossier" id="__rb-from" data-dossier="us-canada-legal-architecture"><span class="dossier-origin">Origin / Independent</span><span class="dossier-counts">1,342 words / 0 figures / 3 tables</span><span class="dossier-cites">Citation chords / 0</span><span class="dossier-status">Metadata verified by build</span></p><p class="docfrom">Not declared on file.</p><!--/__from-->
+        <!--__from--><p class="dossier" id="__rb-from" data-dossier="us-canada-legal-architecture"><span class="dossier-origin">Independent</span><span class="dossier-counts">2,646 words, 0 figures, 3 tables</span></p><p class="docfrom">Not declared on file.</p><!--/__from-->
       </header>
       <article class="docbody">
-<h1 id="uscanada-legal-architecture-master-reference">US–Canada Legal Architecture: Master Reference</h1>
-<div class="cal cal-abstract"><p class="ch"><span class="cw">In brief</span><span class="ct">The Executive Edge</span></p><div class="cb"><p>Legal structure is a <strong>priced input</strong>: litigation environment, employment liability, and treaty mechanics move valuations, risk premiums, and career decisions across the world's largest trading border. This note gives you the full architecture of both systems in one skim, and its meta-lesson is a durable analytical weapon: ==the written rule and the operating reality diverged in <em>opposite directions</em> in each country==, so <strong>never infer who holds power from the document alone</strong>. See Path Dependence and Rules vs Standards.</p></div></div>
+<h1 id="uscanada-legal-architecture-master-reference">US–Canada Legal Architecture</h1>
+<div class="cal cal-abstract"><p class="ch"><span class="cw">In brief</span><span class="ct">How to read the two systems</span></p><div class="cb"><p>The two federations share an English common-law origin and then diverge on residual power, conflict rules, rights review, treaty reception, taxing heads, and private-law remedies. Those divergences change employment exposure, litigation cost, and the way a tax treaty becomes domestic law. The written allocation of power is not a reliable map of operating power: after 1937 the United States federal government grew through the Commerce Clause, while Canadian courts read provincial property and civil rights broadly enough to leave Canada, on many measures, the more decentralized federation. Read the text, then read the doctrine that applied it.</p></div></div>
 <hr>
 <h2 id="core-architecture">Core Architecture</h2>
 <h3 id="1-one-origin-two-trajectories">1. One Origin, Two Trajectories</h3>
-<p>Both systems grew from English Common Law. The split was in <em>how</em> they left Britain.</p>
-<p><strong>The U.S. path, rupture.</strong> One revolutionary break (1776), one founding document (1789), no metropolitan supervision afterward.</p>
-<p><strong>The Canadian path, a 115-year taper:</strong></p>
+<p>Both systems grew from English common law. The constitutional break with Britain took different forms, and that difference still governs amendment, final appeal, and rights review.</p>
+<p><strong>United States: rupture.</strong> Independence in 1776 and the Constitution of 1789 produced a founding document that could be amended only through its own Article V process. No imperial legislature remained in the chain of title.</p>
+<p><strong>Canada: a staged exit from imperial amendment.</strong></p>
 <ol>
-<li><strong>1867</strong> — <em>British North America Act</em> federates the colonies; amendments still require a UK statute.</li>
-<li><strong>1931</strong> — <em>Statute of Westminster</em> grants legislative equality with Britain.</li>
-<li><strong>1949</strong>: Appeals to the Privy Council abolished; the Supreme Court of Canada becomes truly supreme.</li>
-<li><strong>1982</strong>: Patriation: domestic amending formula + the <em>Charter of Rights and Freedoms</em>.</li>
+<li><strong>1867:</strong> the <em>British North America Act</em> federates the colonies. Amendment of the Canadian constitution still requires a United Kingdom statute.</li>
+<li><strong>1931:</strong> the <em>Statute of Westminster</em> ends imperial legislative supremacy over the Dominions, subject to the Canadian constitution then in force.</li>
+<li><strong>1949:</strong> appeals to the Judicial Committee of the Privy Council end. The Supreme Court of Canada becomes the final domestic appellate court.</li>
+<li><strong>1982:</strong> patriation adds a domestic amending formula and the <em>Canadian Charter of Rights and Freedoms</em>.</li>
 </ol>
-<div class="cal cal-imp"><p class="ch"><span class="cw">Important</span><span class="ct">The Great Inversion</span></p><div class="cb"><p>The texts assign the <strong>residual power</strong> (everything not listed) in opposite directions, to the <em>states</em> in the U.S. (10th Amendment), to <em>Parliament</em> in Canada (<strong>POGG</strong>: "Peace, Order, and good Government"). Then practice flipped both: U.S. federal power exploded via the Commerce Clause after 1937, while Canadian federal power was cut back by courts reading provincial "property and civil rights" broadly. ==Canada is now, on many measures, the <em>more decentralized</em> federation, the opposite of its text.==</p></div></div>
-<h3 id="2-structural-dna-at-a-glance">2. Structural DNA at a Glance</h3>
+<div class="cal cal-imp"><p class="ch"><span class="cw">Important</span><span class="ct">Residual power and later doctrine</span></p><div class="cb"><p>The texts assign residual power in opposite directions. The Tenth Amendment reserves to the states, or to the people, powers not delegated to the United States. Canada's opening grant to Parliament is peace, order, and good government, with enumerated provincial heads that include property and civil rights. Later doctrine moved each federation away from that first reading. After 1937, Commerce Clause cases enlarged federal economic regulation in the United States. Canadian courts treated property and civil rights as a broad provincial field and confined POGG to national concern, emergency, and the residual gap. The result is a Canadian federation whose operating centre of gravity is more provincial than the 1867 text alone suggests, and an American federation whose operating centre of gravity is more federal than the Tenth Amendment alone suggests.</p></div></div>
+<h3 id="2-structural-dna-at-a-glance">2. Structural comparison</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -158,8 +172,14 @@ document.documentElement.className+=' js';})();
 <td>Partially self-executing</td>
 <td><strong>Dualist</strong>, need implementing legislation</td>
 </tr>
+<tr>
+<td>Taxing power</td>
+<td>Congress taxes under Art. I; states tax unless federal law or the dormant Commerce Clause bars the levy</td>
+<td>Parliament: any mode of taxation (s. 91(3)). Provinces: direct taxation in the province (s. 92(2))</td>
+</tr>
 </tbody>
 </table></div>
+<p>The taxing heads matter because a Canadian income tax is not one statute sitting on one legislature. Parliament's power under section 91(3) of the <em>Constitution Act, 1867</em> is the raising of money by any mode or system of taxation. A province is confined by section 92(2) to direct taxation within the province for provincial purposes. That is why a T1 for an Ontario resident is a federal return that also computes provincial tax on federal taxable income, except in Quebec. The United States comparison is different in structure: federal income tax rests on Article I, and state income taxes operate beside it unless a federal statute or constitutional limit displaces them.</p>
 <h3 id="3-conflict-doctrines-when-both-levels-legislate">3. Conflict Doctrines: When Both Levels Legislate</h3>
 <div class="tw"><table>
 <thead>
@@ -178,7 +198,7 @@ document.documentElement.className+=' js';})();
 <tr>
 <td>Effect on the losing law</td>
 <td>Displaced</td>
-<td>==<strong>Inoperative</strong>, not invalid==, revives if the federal law is repealed</td>
+<td><strong>Inoperative</strong>, not invalid; it revives if the federal law is repealed</td>
 </tr>
 <tr>
 <td>Can Ottawa/Washington conscript the other level?</td>
@@ -187,29 +207,23 @@ document.documentElement.className+=' js';})();
 </tr>
 </tbody>
 </table></div>
-<div class="cal cal-tip"><p class="ch"><span class="cw">Tip</span><span class="ct">Framing Decides Cases: and Analyses</span></p><div class="cb"><p>Canadian federalism cases are won at the <strong>characterization</strong> step: the 2021 carbon-pricing reference survived because the "matter" was framed narrowly as <em>minimum national standards of GHG price stringency</em>, not "climate policy." The transferable skill: ==whoever defines the question usually wins the answer==. Apply it to case competitions, memos, and valuation debates. See Framing Effects.</p></div></div>
-<h3 id="4-rights-two-incompatible-logics">4. Rights: Two Incompatible Logics</h3>
-<p><strong>Canada asks "is the limit worth it?"</strong> Every right is subject to s.1's "reasonable limits… demonstrably justified", a single Proportionality funnel with the burden on government.</p>
-<p><strong>The U.S. asks "what category is this?"</strong> No limitations clause exists, so protection depends on the tier: <strong>strict scrutiny</strong> (race, core speech), <strong>intermediate</strong> (sex), <strong>rational basis</strong> (economic regulation), and, post-2022, <em>text, history and tradition</em> in some areas.</p>
-<pre><code class="language-mermaid">graph TD
-    A[Law or government act challenged] --&gt; B{Charter right infringed?&lt;br/&gt;Purposive, generous reading}
-    B --&gt;|No| C[Law stands]
-    B --&gt;|Yes| D{Valid s.33 override in force?&lt;br/&gt;Reaches only s.2 and ss.7-15}
-    D --&gt;|Yes| E[Law operates despite breach&lt;br/&gt;5-year sunset, renewable]
-    D --&gt;|No| F{s.1 Oakes Test&lt;br/&gt;Burden on GOVERNMENT}
-    F --&gt; G[1. Pressing and substantial objective]
-    G --&gt; H[2. Rational connection]
-    H --&gt; I[3. Minimal impairment]
-    I --&gt; J[4. Effects proportionate?]
-    J --&gt;|All four pass| K[Limit justified - law stands]
-    J --&gt;|Any step fails| L[Remedy: strike down, read in,&lt;br/&gt;sever, or suspend]
-</code></pre>
+<div class="cal cal-tip"><p class="ch"><span class="cw">Tip</span><span class="ct">Characterization comes first</span></p><div class="cb"><p>A Canadian federalism case is usually decided at characterization. In the 2021 greenhouse-gas pricing references, 2021 SCC 11, the matter was framed as minimum national standards of greenhouse-gas price stringency, not as climate policy at large. That narrower pith and substance let the federal statute survive as a matter of national concern. The same discipline applies to a tax or finance memo: the legal question has to be stated at the level of the statutory head, not at the level of the policy slogan.</p></div></div>
+<p>Paramountcy and pre-emption are not the same instrument. American pre-emption can occupy a field, so a valid state law falls because Congress left no room. Canadian paramountcy requires a genuine conflict: either the two laws cannot both be obeyed, or the provincial law frustrates the federal purpose. Absent that conflict, both laws operate. If the federal law is later repealed, the provincial law that was merely inoperative revives. That is why a Canadian reviewer asks first whether the two enactments actually collide, and only then which one yields.</p>
+<h3 id="4-rights-two-incompatible-logics">4. Rights: two methods of review</h3>
+<p><strong>Canada asks whether the limit is justified.</strong> Charter rights are subject to section 1: reasonable limits prescribed by law that can be demonstrably justified in a free and democratic society. The <em>Oakes</em> sequence is a single funnel. The claimant shows an infringement. The government then bears the burden on a pressing and substantial objective, rational connection, minimal impairment, and proportionate effects.</p>
+<p><strong>The United States asks which category the claim occupies.</strong> The Bill of Rights has no general limitations clause. Protection therefore depends on the tier or the historical test the Court applies: strict scrutiny for race and core speech, intermediate scrutiny for sex, rational basis for ordinary economic regulation, and, in some post-2022 cases, text, history, and tradition.</p>
+<ol>
+<li><strong>Is a Charter right infringed?</strong> The right is read purposively and generously. If it is not infringed, the law stands.</li>
+<li><strong>Is a valid section 33 override in force?</strong> It reaches only section 2 and sections 7 to 15. If it is, the law operates despite the breach, for up to 5 years at a time, renewable.</li>
+<li><strong>If not, does the limit pass section 1?</strong> The burden is on the government, at every step of the <em>Oakes</em> test: a pressing and substantial objective, a rational connection, minimal impairment, and proportionate effects.</li>
+<li><strong>The result.</strong> If all four steps pass, the limit is justified and the law stands. If any step fails, the court strikes the law down, reads in, severs, or suspends.</li>
+</ol>
 <p><em>No U.S. equivalent to this funnel exists, the American analysis forks by tier at the outset.</em></p>
-<p><strong>The override has edges.</strong> s.33 cannot touch democratic rights, mobility, or language rights. Ontario shielded election-spending limits from <em>expression</em> (s.2), and lost anyway under the <em>right to vote</em> (s.3), which s.33 cannot reach (<strong>2025 SCC 5</strong>). ==Every hedge has an uncovered flank.==</p>
-<div class="cal cal-warn"><p class="ch"><span class="cw">Watch out</span><span class="ct">Live Uncertainty: Do Not Overcommit</span></p><div class="cb"><p>Whether s.33 has <em>substantive</em> limits is before the Supreme Court of Canada right now (<em>English Montreal School Board v AG Quebec</em>, the Bill 21 case), argued March 2026, <strong>judgment still reserved as of 8 Aug 2026</strong>. Several cited U.S. decisions (2025–26) lack final reporter citations. Verify any judicial quotation against the official report before graded work.</p></div></div>
-<h3 id="5-the-third-dimensions-most-people-miss">5. The Third Dimensions Most People Miss</h3>
-<p><strong>Quebec is civilian.</strong> The <em>Civil Code of Québec</em> (1994) governs private law: <strong>no consideration</strong> requirement in contract, good faith codified (arts. 6, 7, 1375), one general liability clause (art. 1457) instead of nominate torts. Federal statutes are drafted <strong>bijurally</strong> to speak to both traditions, no U.S. analogue.</p>
-<p><strong>Indigenous rights sit outside the Charter.</strong> Section 35 (Aboriginal and treaty rights) is in Part II: ==immune from both the s.1 limitations clause <em>and</em> the s.33 override==. The U.S. instead treats tribes as pre-constitutional sovereigns with their own courts, subject to Congress's plenary power.</p>
+<p><strong>The override has edges.</strong> Section 33 can reach section 2 and sections 7 to 15. It cannot reach democratic rights, mobility rights, or language rights. Ontario used section 33 to shield election-spending limits from a section 2 expression challenge and still lost under the section 3 right to vote, which section 33 cannot override (2025 SCC 5). A protection that covers one Charter right does not cover a neighbouring right that the same facts also engage.</p>
+<div class="cal cal-warn"><p class="ch"><span class="cw">Watch out</span><span class="ct">Section 33 after the Bill 21 judgment</span></p><div class="cb"><p>On 27 November 2026 the Supreme Court of Canada decided <em>English Montreal School Board v. Quebec (Attorney General)</em>, 2026 SCC 41. The Court held that Quebec had validly used section 33 of the Canadian Charter and section 52 of the Quebec Charter to enact the <em>Act respecting the laicity of the State</em>. It also held that section 8 of that Act infringes section 3 democratic rights to the extent it applies to members of the National Assembly. The Court confirmed that a court may still consider consistency with the Charter despite an override, and it made no declaration of inconsistency in this case. The appeals were dismissed. Verify any quotation against the official reasons before graded work.</p></div></div>
+<h3 id="5-the-third-dimensions-most-people-miss">5. Bijural private law and section 35</h3>
+<p><strong>Quebec private law is civilian.</strong> The <em>Civil Code of Québec</em> (1994) governs contracts, civil liability, and related private obligations. Contract formation does not use the common-law consideration requirement. Good faith is codified, including articles 6, 7, and 1375. Extra-contractual liability sits in the general clause of article 1457 rather than in a list of nominate torts. Federal statutes that must operate in both Quebec and the common-law provinces are drafted bijurally so that one enactment can speak to both traditions. The United States has no equivalent bijural federal drafting problem of this kind.</p>
+<p><strong>Indigenous rights sit outside the Charter's limitations machinery.</strong> Section 35, which recognizes and affirms existing Aboriginal and treaty rights, is in Part II of the <em>Constitution Act, 1982</em>. It is not subject to the section 1 limitations clause or to the section 33 override. The United States instead treats tribes as pre-constitutional sovereigns with their own courts, subject to Congress's plenary power. A cross-border comparison that stops at the Charter and the Bill of Rights misses this third constitutional layer.</p>
 <h3 id="6-private-law-where-money-actually-changes-hands">6. Private Law: Where Money Actually Changes Hands</h3>
 <div class="tw"><table>
 <thead>
@@ -228,7 +242,7 @@ document.documentElement.className+=' js';})();
 <tr>
 <td>Litigation costs</td>
 <td>Each side pays own fees</td>
-<td>==<strong>Loser pays</strong>==</td>
+<td>Costs generally follow the event, subject to judicial discretion</td>
 </tr>
 <tr>
 <td>Civil juries</td>
@@ -253,26 +267,29 @@ document.documentElement.className+=' js';})();
 </tbody>
 </table></div>
 <hr>
-<h2 id="actionable-leverage">Actionable Leverage</h2>
+<p>The private-law table is where the constitutional differences become cash. Canadian reasonable notice on dismissal without cause is a common-law damages measure; American at-will employment, with Montana the usual statutory exception, does not imply that measure. Civil juries and uncapped punitive awards are ordinary features of American litigation and rare in Canadian civil cases. Canadian pain-and-suffering awards in the Andrews trilogy are capped and indexed. Contract performance in Canada carries a duty of honest performance after <em>Bhasin v. Hrynew</em>, 2014 SCC 71. American contract doctrine recognizes good faith more narrowly, mainly through the UCC and the Restatement. After <em>Erie</em>, there is no general federal common law of private rights in the United States; the Supreme Court of Canada states common-law private-law rules for the common-law provinces.</p>
+<hr>
+<h2 id="actionable-leverage">Implications for finance, career and study</h2>
 <h3 id="finance-amp-risk-afm-241-lens">Finance &amp; Risk (AFM 241 lens)</h3>
-<p><strong>Jurisdiction is a risk factor, not trivia.</strong> A U.S.-revenue issuer carries structural exposure (opt-out class actions, jury verdicts, punitive damages) that a Canadian-market peer does not; the reverse holds for employment-termination liability. Price it into any Litigation Risk assessment rather than treating legal environment as background noise.</p>
-<p><strong>Treaty mechanics you already touch.</strong> Canada's dualism is <em>why</em> cross-border withholding-tax relief runs through implementing legislation, not the treaty text directly. When you flag withholding drag on U.S. dividends, you are describing this architecture.</p>
+<p>Jurisdiction is a risk factor. An issuer with material United States revenue carries structural exposure to opt-out class actions, civil juries, and punitive damages that a Canadian-market peer does not. The reverse holds for employment-termination liability: Canadian reasonable notice can produce months of severance, while at-will dismissal in most American states does not. A litigation-risk assessment that treats the legal environment as background will mis-rank the two exposures.</p>
+<p>Treaty reception is the tax counterpart of that structural difference. Canada is dualist. The <em>Canada-United States Tax Convention Act, 1984</em> approves the Convention and declares that it has the force of law in Canada while the Convention is in force. Section 3(2) of that Act provides that, on inconsistency with any other law, the Act and the Convention prevail to the extent of the inconsistency. Section 3(2.1) then gives the <em>Income Tax Conventions Interpretation Act</em> priority over the Convention on inconsistency. A reviewer who reads only the treaty pamphlet has skipped the statutes that receive it.</p>
+<p>The domestic starting point is still the <em>Income Tax Act</em>. Subsection 212(1) imposes a 25 percent tax on specified amounts that a Canadian resident pays or credits to a non-resident. Section 215 requires the payer to withhold and remit that tax. Article II of the Convention covers Canadian taxes under Parts I, XIII and XIV of the Act. Article X, as amended by the 1995 Protocol, limits source-state tax on dividends beneficially owned by a resident of the other state to 5 percent where the beneficial owner is a company owning at least 10 percent of the voting stock, and to 15 percent otherwise. The 2007 Protocol replaced Article XI: interest beneficially owned by a resident of the other state may be taxed only in that other state, with stated exceptions for specified contingent and participating interest. The Income Tax Conventions Interpretation Act then supplies Canadian meaning: section 3 gives an undefined treaty term the meaning it has under the Income Tax Act as amended, and section 4.1 applies the section 245 general anti-avoidance rule to a benefit under a convention. Withholding drag on a cross-border dividend is therefore a sequence: Part XIII, then the implementing Act, then the Convention as amended, then the Interpretation Act.</p>
 <h3 id="career">Career</h3>
-<p>==Never carry Canadian severance intuition into a U.S. offer.== At-will employment means lawful dismissal without notice or cause in 49 states. For any U.S. co-op or return offer: negotiate written notice/severance terms, or treat the income stream as higher-variance.</p>
+<p>Canadian severance intuition does not travel. In 49 states, at-will employment permits dismissal without notice or cause, subject to statutory and contractual exceptions. A United States co-op or return offer should be read for written notice and severance terms. If those terms are absent, the income stream is higher-variance than a Canadian reasonable-notice baseline.</p>
 <h3 id="academics">Academics</h3>
-<p><strong>The rules-vs-standards parallel is free marks.</strong> Proportionality vs. tiers of scrutiny maps directly onto IFRS vs US GAAP, principles that flex vs. bright lines that are gameable. One mental model, two courses.</p>
-<p><strong>The carbon-pricing reference (2021 SCC 11)</strong> is a live, citable case study where federalism doctrine set national climate policy, high-leverage for any econ or policy essay.</p>
+<p>Proportionality and tiers of scrutiny are a rules-versus-standards pair. IFRS and US GAAP present a related pair: principles that flex, and brighter lines that can be applied mechanically. The comparison is useful because it forces the reader to say which institution is allowed to fill the gap.</p>
+<p>The 2021 greenhouse-gas pricing references, 2021 SCC 11, are a worked federalism case in which characterization of the matter decided whether a national pricing floor could stand. The case is usable in a policy essay only if the pith-and-substance step is stated, not merely the climate outcome.</p>
 <h3 id="decision-frameworks">Decision Frameworks</h3>
 <ol>
-<li><strong>Buy the cheap check.</strong> Canada's reference power = an authoritative answer <em>before</em> irreversible commitment. Personal version: pilot, ask, verify before locking in capital or contracts. See Optionality.</li>
-<li><strong>Sunset hard commitments.</strong> s.33 expires every five years, forcing re-justification. Build the same forced-review clock into your own big decisions. See Sunset Clause.</li>
-<li><strong>Audit the hedge's edges.</strong> Ontario armoured one flank and lost on the other. Before relying on any protection (contractual, insurance, portfolio) list what it <em>doesn't</em> cover.</li>
-<li><strong>Discount survivor-filtered evidence.</strong> Apex courts hear ~1% (SCOTUS) to ~6% (SCC) of applicants; famous cases are the weird tail, not the base rate of legal reality.</li>
+<li><strong>Identify the receiving statute before the treaty article.</strong> A Canadian claim to a reduced withholding rate depends on the implementing Act and on the Income Tax Act provisions the Convention modifies. The treaty text is not self-executing domestic law.</li>
+<li><strong>Characterize the matter before arguing paramountcy or pre-emption.</strong> A Canadian conflict analysis starts with pith and substance. An American pre-emption analysis asks whether Congress occupied the field or left a genuine conflict. The two questions are not interchangeable.</li>
+<li><strong>List the rights a limitations clause or override does not reach.</strong> Section 33 covers section 2 and sections 7 to 15. It does not cover democratic rights, mobility rights, or language rights. Section 35 sits outside both section 1 and section 33.</li>
+<li><strong>Separate the statutory rate from the treaty rate.</strong> Part XIII states a 25 percent charge. The Convention may reduce or eliminate that charge for a beneficial owner who is a resident of the other state. The Interpretation Act can still apply domestic anti-avoidance rules to the treaty benefit.</li>
 </ol>
 <hr>
 <h2 id="knowledge-network">Knowledge Network</h2>
-<p>Federalism · POGG · Commerce Clause · Notwithstanding Clause · Proportionality · Rules vs Standards · Path Dependence · Framing Effects · Stare Decisis · Common Law · Civil Law · Charter of Rights and Freedoms · At-Will Employment · Reasonable Notice · Litigation Risk · IFRS vs US GAAP · Optionality · Sunset Clause · Base Rates</p>
-<p><strong>Source:</strong> <em>Two Common-Law Federations</em> (session research document, 8 Aug 2026; primary sources: laws-lois.justice.gc.ca, constitution.congress.gov, supremecourt.gov, scc-csc.ca, uscourts.gov).</p>
+<p>Federalism · POGG · Commerce Clause · Notwithstanding Clause · Proportionality · Rules vs Standards · Path Dependence · Framing Effects · Stare Decisis · Common Law · Civil Law · Charter of Rights and Freedoms · At-Will Employment · Reasonable Notice · Litigation Risk · Dualism · Part XIII withholding · IFRS vs US GAAP</p>
+<p><strong>Sources:</strong> session research document <em>Two Common-Law Federations</em> (8 Aug 2026); <em>Constitution Act, 1867</em>, ss. 91(3) and 92(2); <em>Income Tax Act</em>, ss. 212(1) and 215(1); <em>Canada-United States Tax Convention Act, 1984</em>, including the Convention and the Fifth Protocol; <em>Income Tax Conventions Interpretation Act</em>, ss. 3 and 4.1. Primary texts at laws-lois.justice.gc.ca. The Bill 21 judgment is <em>English Montreal School Board v. Quebec (Attorney General)</em>, 2026 SCC 41, decided 27 November 2026. The greenhouse-gas pricing references are 2021 SCC 11. The Ontario election-spending case is 2025 SCC 5. <em>Bhasin v. Hrynew</em> is 2014 SCC 71.</p>
       </article>
       <!--__docend md--><p class="docend">Converted once from my own markdown note by a script outside this repository. The HTML is the record, and this page is the published form of it. <a href="colophon.html">How the site counts it</a>.</p><!--/__docend-->
     </div>
@@ -283,12 +300,17 @@ document.documentElement.className+=' js';})();
 <style>
 #__rb-hire{
   display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;
-  padding:1.25rem clamp(1rem,4vw,2rem);margin:1.5rem auto 0;
+  --u:max(16px,1rem);--g:clamp(20px,4vw,48px);
+  padding:1.6rem var(--g);margin:1.5rem auto 0;
   border-block:1px solid #ddd9cf;background:#faf9f6;color:#16150f;
   font:500 15px/1.5 InterVar,system-ui,sans-serif;letter-spacing:normal;
   text-align:left;text-transform:none;white-space:normal;overflow-wrap:anywhere
 }
-#__rb-hire > div{max-width:70ch;margin:auto}
+@media (min-width:100rem){#__rb-hire{--u:clamp(16px,min(8px + .5vw,1.76svh),20px)}}
+#__rb-hire > div{max-width:none;margin:0;padding-inline:max(0px,50% - var(--u)*41 + var(--g))}
+/* inside a piece's own column the column is the edge, so it adds none */
+:not(body) > #__rb-hire,:not(body) > #__rb-hire > div{padding-inline:0}
+#__rb-hire > div > *{max-width:70ch}
 #__rb-hire .hire-links{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-block:.65rem}
 #__rb-hire a{color:#14509b;font:inherit;text-decoration:underline;text-underline-offset:.2em}
 #__rb-hire a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
@@ -302,7 +324,7 @@ document.documentElement.className+=' js';})();
 </style>
 <nav id="__rb-hire" aria-label="Contact Alex Rajcoomar" data-hire-roles="{&quot;audit&quot;: &quot;Audit&quot;, &quot;tax&quot;: &quot;Tax&quot;, &quot;fpa&quot;: &quot;FP&amp;A&quot;, &quot;data&quot;: &quot;Data&quot;, &quot;consulting&quot;: &quot;Consulting&quot;}">
   <div>Alex Rajcoomar, Bachelor of Accounting and Financial Management (Honours, Co-op), Analytics stream. Available for co-op January to April 2027.
-    <div class="hire-links"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email</a><a class="hire-more" href="/?lens=tax">More Tax work</a></div>
+    <div class="hire-links"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email</a><a class="hire-more" href="index.html?lens=tax#tax">More Tax work</a></div>
     <div class="hire-source">Not declared on file.</div>
   </div>
 </nav><style>
@@ -322,15 +344,31 @@ document.addEventListener('DOMContentLoaded', function () {
     var entry = performance.getEntriesByType('navigation')[0];
     if (entry) search = new URL(entry.name).search;
   }
-  var role = new URLSearchParams(search).get('lens');
-  if (!role || !Object.prototype.hasOwnProperty.call(roles, role)) return;
+  var role = new URLSearchParams(search).get('lens'), at = '', has = Object.prototype.hasOwnProperty;
+  if (!role) { try { role = sessionStorage.getItem('lens'); } catch (e) {} }
+  if (role && has.call(roles, role)) { at = role; try { sessionStorage.setItem('lens', role); } catch (e) {} }
+  // opened from a scene on the home page: the way back is that scene, whether
+  // or not the reader has chosen a role (build/home/06-back.js leaves the note)
+  try {
+    var from = JSON.parse(sessionStorage.getItem('from') || 'null');
+    if (from && from.to === location.pathname.split('/').pop() && has.call(roles, from.role)) { role = from.role; at = from.at; }
+  } catch (e) {}
+  if (!at) return;
   var label = roles[role];
-  var target = '/?lens=' + encodeURIComponent(role);
+  var hrefFor = window.__hrefFor || function (dest, st) {
+    var h = dest.indexOf('#') >= 0 ? dest.slice(dest.indexOf('#')) : '';
+    var base = h ? dest.slice(0, dest.indexOf('#')) : dest;
+    var u = new URL(base, location.href);
+    if (st && st.lens && st.lens !== 'all') u.searchParams.set('lens', st.lens);
+    else u.searchParams.delete('lens');
+    var file = u.pathname.split('/').pop() || 'index.html';
+    return file + u.search + h;
+  };
+  var target = hrefFor('index.html#' + at, { lens: role });
   document.querySelectorAll('a[href*="resume.html"]').forEach(function (link) {
     var url = new URL(link.getAttribute('href'), location.href);
     if (url.origin === location.origin && /(^|\/)resume\.html$/.test(url.pathname)) {
-      url.searchParams.set('lens', role);
-      link.setAttribute('href', 'resume.html' + url.search + url.hash);
+      link.setAttribute('href', hrefFor('resume.html' + url.search + url.hash, { lens: role }));
     }
   });
   var more = nav.querySelector('.hire-more');
@@ -346,8 +384,8 @@ document.addEventListener('DOMContentLoaded', function () {
   back.className = 'hire-back';
   back.href = target;
   back.textContent = 'Back to ' + label;
-  var right = document.querySelector('#__rb .__rb-right');
-  if (right) right.insertBefore(back, right.firstChild);
+  var places = document.querySelector('#__rb .__rb-go');
+  if (places) places.insertBefore(back, places.firstChild);
   else {
     back.classList.add('hire-back-standalone');
     document.body.insertBefore(back, document.body.firstChild);
@@ -357,7 +395,7 @@ document.addEventListener('DOMContentLoaded', function () {
   <div class="hire-row">
     <strong>Available for co-op January to April 2027</strong>
     <a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email</a>
-    <nav aria-labelledby="hire-roles"><span class="hire-label" id="hire-roles">Work by role</span><a href="/?lens=audit">Audit</a><a href="/?lens=tax">Tax</a><a href="/?lens=fpa">FP&amp;A</a><a href="/?lens=data">Data</a><a href="/?lens=consulting">Consulting</a></nav>
+    <nav aria-labelledby="hire-roles"><span class="hire-label" id="hire-roles">Work by role</span><a href="index.html?lens=audit">Audit</a><a href="index.html?lens=tax">Tax</a><a href="index.html?lens=fpa">FP&amp;A</a><a href="index.html?lens=data">Data</a><a href="index.html?lens=consulting">Consulting</a></nav>
   </div>
   <div class="cols">
     <div>
@@ -382,7 +420,7 @@ document.addEventListener('DOMContentLoaded', function () {
   </div>
   <div class="fine">
     <span>&copy; 2026 Leesharam Alexander Rajcoomar</span>
-    <span><b><data class="m" value="78" data-m="pieces">78</data></b> pieces &middot; <b><data class="m" value="527300" data-m="words">527,300</data></b> words &middot; <b><data class="m" value="227" data-m="figures">227</data></b> figures &middot; no framework, nothing external at runtime, one build you can read</span>
+    <span><b><data class="m" value="78" data-m="pieces">78</data></b> pieces</span>
   </div>
 </footer><!--/__foot-->
 
@@ -401,7 +439,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <script>
 window.WORK = [{"t":"Flagged in Hindsight","s":"Five Canadian frauds, put back through the forensic screen ex ante","u":"flagged-in-hindsight.html","k":"Essay","c":"","d":"August 2026"},{"t":"Crucible Cockpit","s":"Adversarial claim auditing: decompose, attack, grade what survives","u":"crucible-cockpit.html","k":"Essay","c":"","d":"August 2026"},{"t":"Crucible Run 0: the Bank of Canada backtest","s":"Evidence locked at January 2023; the engine says what was knowable","u":"crucible-run-0.html","k":"Reference","c":"","d":"August 2026"},{"t":"Crucible Run B: the maturity-wall thesis","s":"The 2026 coupon step-up claim, audited and refuted","u":"crucible-run-b.html","k":"Reference","c":"","d":"August 2026"},{"t":"Crucible Run C: the goodwill-impairment thesis","s":"The too-little-too-late critique, audited against TSX issuers","u":"crucible-run-c.html","k":"Reference","c":"","d":"August 2026"},{"t":"Epistemic Quality Directive","s":"The evidentiary standard distilled from the claim-audit engine, in four modes","u":"epistemic-quality-directive.html","k":"Reference","c":"","d":"September 2026"},{"t":"The Brittle Network","s":"A pre-registered protocol on the Late Bronze Age collapse","u":"brittle-network.html","k":"Reference","c":"","d":"August 2026"},{"t":"The Price of Divergence","s":"A pre-registered protocol on ESG-rating disagreement and portfolios","u":"price-of-divergence.html","k":"Reference","c":"","d":"August 2026"},{"t":"Morphogenesis","s":"A laboratory of emergent pattern, computed live","u":"morphogenesis.html","k":"Tool","c":"","d":"September 2026"},{"t":"IFRS 15 Judgment Trainer","s":"Sixty-two revenue scenarios, every answer anchored to the Handbook","u":"ifrs15-judgment-trainer.html","k":"Tool","c":"","d":"August 2026"},{"t":"IFRS 15 Item Bank: Verification and Backfill","s":"The verification memo behind the trainer","u":"ifrs15-verification-memo.html","k":"Reference","c":"","d":"August 2026"},{"t":"The Five Shall Paragraphs","s":"Materiality and sampling under the CAS, requirements separated from habit","u":"five-shall-paragraphs.html","k":"Reference","c":"","d":"August 2026"},{"t":"Zakaria's Putin, Audited","s":"A 2022 documentary, claim by claim, against the 2026 record","u":"zakaria-putin-audited.html","k":"Essay","c":"","d":"August 2026"},{"t":"Predictive History","s":"The map, and the method that audits it","u":"predictive-history.html","k":"Essay","c":"","d":"August 2026"},{"t":"Predictive History: the withdrawn first edition","s":"Kept uncorrected, with the divergence computed rather than described","u":"predictive-history-archive.html","k":"Reference","c":"","d":"August 2026"},{"t":"The Trillion-Dollar Vintage","s":"A study edition of the AI capital-cycle adjudication","u":"the-trillion-dollar-vintage.html","k":"Essay","c":"","d":"August 2026"},{"t":"Whose Losses Count","s":"Corporate ethics and the micro/macro foundations of strategy","u":"whose-losses-count.html","k":"Essay","c":"","d":"August 2026"},{"t":"Not Significant","s":"An essay on the accounting of harm","u":"not-significant.html","k":"Essay","c":"","d":"August 2026"},{"t":"Global Spending and Wealth","s":"Scale, structure, concentration","u":"global-spending-and-wealth.html","k":"Essay","c":"","d":"August 2026"},{"t":"Does chronic caffeine spend your heartbeat budget faster?","s":"A question taken seriously","u":"heartbeat-budget.html","k":"Essay","c":"","d":"August 2026"},{"t":"Exam Day Final Load","s":"The last hour","u":"exam-day-final-load.html","k":"Reference","c":"","d":"August 2026"},{"t":"Daily Learning Cockpit","s":"Prediction log, spaced rotation, calibration","u":"daily-learning-cockpit.html","k":"Tool","c":"","d":"August 2026"},{"t":"The Delayed Test","s":"Learning, judgment, and seeing clearly","u":"the-delayed-test.html","k":"Essay","c":"","d":"August 2026"},{"t":"The Calibrated Mind","s":"Operating principles for being right on purpose","u":"the-calibrated-mind.html","k":"Reference","c":"","d":"August 2026"},{"t":"AFM 321 Data Assignment","s":"Investing $700 a month for \u201cbaby us\u201d: nine options, 2006 to 2026","u":"afm321-baby-us-investing.html","k":"Essay","c":"AFM 321","d":"December 2026"},{"t":"AFM 321 Assignment 4","s":"A retirement plan for an Ontario couple","u":"afm321-retirement-plan.html","k":"Essay","c":"AFM 321","d":"December 2026"},{"t":"AFM 291 Vault","s":"Map of content","u":"afm291.html","k":"Reference","c":"AFM 291","d":"July 2026"},{"t":"AFM 291 Revenue Atlas","s":"Revenue recognition as one connected system","u":"afm291-revenue-atlas.html","k":"Reference","c":"AFM 291","d":"September 2026"},{"t":"US and Canada Legal Architecture","s":"One page, two systems","u":"us-canada-legal-architecture.html","k":"Reference","c":"","d":"August 2026"},{"t":"Business Law for Accountants","s":"Canada and the United States","u":"business-law-primer.html","k":"Reference","c":"Business law","d":"August 2026"},{"t":"Law Arena","s":"Business law for accountants","u":"law-arena.html","k":"Tool","c":"Business law","d":"August 2026"},{"t":"Skill Forge","s":"AFM 291 drill engine","u":"skill-forge.html","k":"Tool","c":"AFM 291","d":"August 2026"},{"t":"AFM 291 Interactive Study System","s":"Intermediate Financial Accounting 1","u":"afm291-study-system.html","k":"Tool","c":"AFM 291","d":"August 2026"},{"t":"AFM 291 Practice Arena","s":"Timed question practice","u":"practice-arena.html","k":"Tool","c":"AFM 291","d":"August 2026"},{"t":"ECON 102 Interactive Exam Trainer","s":"Macroeconomics practice","u":"econ102-exam-trainer.html","k":"Tool","c":"ECON 102","d":"August 2026"},{"t":"Revenue Recognition","s":"Complete study guide","u":"revenue-recognition.html","k":"Reference","c":"AFM 291","d":"May 2026"},{"t":"AFM 291 Midterm Field Manual","s":"Revision C","u":"afm291-field-manual.html","k":"Reference","c":"AFM 291","d":"June 2026"},{"t":"AFM 291 Journal Entry Reference","s":"Every entry, one page","u":"afm291-journal-entries.html","k":"Reference","c":"AFM 291","d":"June 2026"},{"t":"AFM 291 Inventory and Gap Map","s":"What is covered, what is missing","u":"afm291-inventory-gap-map.html","k":"Reference","c":"AFM 291","d":"August 2026"},{"t":"AFM 274 Chapter 17","s":"Capital structure in a perfect market","u":"afm274-capital-structure.html","k":"Reference","c":"AFM 274","d":"June 2026"},{"t":"AFM 274 Chapter 19","s":"Financial distress, agency costs and information","u":"afm274-financial-distress.html","k":"Reference","c":"AFM 274","d":"June 2026"},{"t":"AFM 241 Exam Study Reference","s":"Full course reference","u":"afm241-study-reference.html","k":"Reference","c":"AFM 241","d":"June 2026"},{"t":"AFM 241 Two-Page Cheat Sheet","s":"Compressed to what fits","u":"afm241-cheat-sheet.html","k":"Reference","c":"AFM 241","d":"June 2026"},{"t":"The Gartner Hype Cycle","s":"The complete picture","u":"hype-cycle.html","k":"Reference","c":"AFM 241","d":"June 2026"},{"t":"ECON 102 Master Visual Reference","s":"Every model in one place","u":"econ102-visual-reference.html","k":"Reference","c":"ECON 102","d":"August 2026"},{"t":"Positive vs Normative","s":"ECON 102, slides 5 to 6","u":"positive-vs-normative.html","k":"Reference","c":"ECON 102","d":"August 2026"},{"t":"AFM 291 Chapter 1","s":"Financial accounting theory and data analytics","u":"afm291-ch1-theory-and-analytics.html","k":"Reference","c":"AFM 291","d":"July 2026"},{"t":"AFM 291 Chapter 2","s":"Conceptual frameworks for financial reporting","u":"afm291-ch2-conceptual-frameworks.html","k":"Reference","c":"AFM 291","d":"July 2026"},{"t":"AFM 291 Chapter 3","s":"Accrual accounting, changes and statement structure","u":"afm291-ch3-accrual-accounting.html","k":"Reference","c":"AFM 291","d":"July 2026"},{"t":"AFM 291 Chapter 4","s":"Revenue recognition, in course-week order","u":"afm291-ch4-revenue-recognition.html","k":"Reference","c":"AFM 291","d":"July 2026"},{"t":"AFM 291 Chapter 6","s":"Inventories: costing, cost flow, measurement and errors","u":"afm291-ch6-inventories.html","k":"Reference","c":"AFM 291","d":"July 2026"},{"t":"AFM 291 Chapter 9","s":"Intangibles, goodwill, mineral resources and grants","u":"afm291-ch9-intangibles-and-goodwill.html","k":"Reference","c":"AFM 291","d":"July 2026"},{"t":"AFM 291 Chapter 10","s":"Applications of fair value to non-current assets","u":"afm291-ch10-fair-value.html","k":"Reference","c":"AFM 291","d":"July 2026"},{"t":"AFM 291 Key Takeaways","s":"One reference map for the whole course","u":"afm291-key-takeaways.html","k":"Reference","c":"AFM 291","d":"August 2026"},{"t":"AFM 291 Study Plan","s":"What to do, in what order","u":"afm291-study-plan.html","k":"Reference","c":"AFM 291","d":"August 2026"},{"t":"AFM 291 Reconciliation","s":"Two indexes of the same course, reconciled","u":"afm291-reconciliation.html","k":"Reference","c":"AFM 291","d":"August 2026"},{"t":"AFM 291 Financial Assets I","s":"Equity investments and receivables","u":"afm291-w7-financial-assets.html","k":"Reference","c":"AFM 291","d":"July 2026"},{"t":"AFM 291 Case Guide: Equity Investments","s":"Week 7 problem-solving companion","u":"afm291-w7-cases.html","k":"Reference","c":"AFM 291","d":"July 2026"},{"t":"AFM 291 Financial Assets II","s":"Non-strategic debt investments","u":"afm291-w8-financial-assets.html","k":"Reference","c":"AFM 291","d":"July 2026"},{"t":"AFM 291 Case Guide: Debt Investments","s":"Week 8 problem-solving companion","u":"afm291-w8-cases.html","k":"Reference","c":"AFM 291","d":"July 2026"},{"t":"AFM 291 Property, Plant and Equipment","s":"Acquisition, cost and components","u":"afm291-w9-ppe.html","k":"Reference","c":"AFM 291","d":"July 2026"},{"t":"AFM 291 Case Guide: AceSpin Inc.","s":"Week 9 problem-solving companion","u":"afm291-w9-cases.html","k":"Reference","c":"AFM 291","d":"July 2026"},{"t":"AFM 291 Watch-Along Workbook","s":"One sheet per pre-lecture recording, in the order the videos run","u":"afm291-workbook.html","k":"Reference","c":"AFM 291","d":"September 2026"},{"t":"The Kennedys","s":"A dossier","u":"kennedy-dossier.html","k":"Reference","c":"","d":"August 2026"},{"t":"Case file: 4 to 5 August 1962","s":"One night, sourced","u":"monroe-case-file.html","k":"Reference","c":"","d":"August 2026"},{"t":"How to Judge a President","s":"A teaching companion, not a verdict","u":"how-to-judge-a-president.html","k":"Essay","c":"","d":"August 2026"},{"t":"The Portable Kit","s":"A five-stage audit of an evaluation framework","u":"leadership-evaluation-kit.html","k":"Reference","c":"","d":"August 2026"},{"t":"Attention, Worked on Paper","s":"The transformer's one mechanism, worked by hand, with the mask as the real difference between models","u":"transformers-study-guide.html","k":"Reference","c":"","d":"September 2026"},{"t":"Unit\u00e9 1: Au Caf\u00e9","s":"Essential caf\u00e9 interactions and ordering, at CEFR A1","u":"french-a1-cafe.html","k":"Reference","c":"","d":"September 2026"},{"t":"Unidad 1: En el Caf\u00e9","s":"The same caf\u00e9 in Spanish, read against the French unit","u":"spanish-a1-cafe.html","k":"Reference","c":"","d":"September 2026"},{"t":"The tax base nobody discloses","s":"A Dollarama valuation built on capital cost allowance","u":"canadian-dcf-cca.html","k":"Reference","c":"","d":"September 2026"},{"t":"The Dollarama desk","s":"Which assumption moves a valuation, answered before the method","u":"dollarama-desk.html","k":"Reference","c":"","d":"December 2026"},{"t":"Would you sign?","s":"A T1 slip reconciliation you mark before it is tested","u":"would-you-sign.html","k":"Tool","c":"","d":"December 2026"},{"t":"Would you pass the journal?","s":"A journal sample you mark before it is tested","u":"would-you-pass.html","k":"Tool","c":"","d":"December 2026"},{"t":"The Potter Ledger","s":"Costing and decisions worked on one studio's reported numbers","u":"potter-ledger.html","k":"Reference","c":"","d":"December 2026"},{"t":"The Chip Ledger","s":"An AI's account of NVIDIA's margins, checked against the filings","u":"chip-ledger.html","k":"Essay","c":"","d":"December 2026"},{"t":"The disappearing exception","s":"One inventory test, one synthetic file, four answers","u":"disappearing-exception.html","k":"Tool","c":"","d":"December 2026"},{"t":"T1 second review","s":"Questions to ask before filing an Ontario return","u":"t1-review-diagnostic.html","k":"Tool","c":"","d":"December 2026"}];
 </script><!--/__tail-->
-<script src="site.js?v=b308c804" defer></script>
+<script src="site.js?v=987ae900" defer></script>
 <script>
 (function(){
   var toc=document.getElementById('toc'), btn=document.getElementById('tocbtn'),

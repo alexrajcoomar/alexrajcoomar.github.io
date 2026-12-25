@@ -21,14 +21,21 @@ region, so this module rewrites only the region when the page exists, and
 the two can run in either order. Check 49 in build/build_site.py renders
 the region again and refuses the build when the page differs from it.
 
+build/journal_wings.py draws the journal in two matching halves under the
+trial balance. The drawing as published names, sizes and separates no entry,
+so it does not give the answer away before the reader marks.
+
 The case is adapted from Grok's study "The file" (branch
 grok/explore-investigation, file 02, "Would you pass the journal?").
 
 Run:  python3 build/journal_case.py
 """
+import bisect
 import datetime
 import html as H
 import json, math, os, random, re
+
+import journal_wings
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = "would-you-pass.html"
@@ -37,8 +44,6 @@ DATA = os.path.join(ROOT, "content", "journal-case.json")
 STORE = "journal-case.mark"
 START, END = "<!--__case-->", "<!--/__case-->"
 MARKS = (("pass", "Pass"), ("hold", "Hold"), ("propose", "Propose an adjustment"))
-# the drawing of the sample: one row per interval, in viewBox units
-CW, ROW, GAP = 300, 10, 5
 
 
 def esc(s):
@@ -221,6 +226,153 @@ def _art(s):
     return ("an " if s[0] in "aeiou" else "a ") + s
 
 
+# ------------------------------------------------------------ the dial --
+# The sample as an instrument. The payments are laid end to end and wrapped
+# round a dial whose full turn is one interval: zero at twelve o'clock,
+# clockwise, one ring to an interval, the first ring at the centre. Units are
+# those of a 1000 square. build/home/20-dial.js turns it; the markup here
+# already holds the answer, the sample from the start the case drew.
+_R0, _SPAN, _GOLD = 158.0, 270.0, 436.0
+
+
+def dial_model(d=None):
+    """What the dial is drawn from. It never refuses: check 49 does that."""
+    d = d or load()
+    rows, T, J, start = generate(d)
+    ends, cum = [], 0
+    for r in rows:
+        cum += r["cents"]
+        ends.append(cum)
+    odd = next(i for i, r in enumerate(rows) if r.get("exception"))
+    rings = -(-T // J)
+    picks = [bisect.bisect_left(ends, start + k * J) for k in range(rings) if start + k * J <= T]
+    a, size = ends[odd] - rows[odd]["cents"], rows[odd]["cents"]
+    # the starts that catch it, as (after, up to) in cents of one turn
+    lo = a % J
+    hi = lo + size
+    catch = [(lo, hi)] if hi <= J else [(0, hi - J), (lo, J)]
+    return {"rows": rows, "J": J, "T": T, "start": start, "ends": ends, "odd": odd, "rings": rings,
+            "picks": picks, "catch": catch, "chance": round(100.0 * size / J)}
+
+
+def _xy(r, turn):
+    a = 2 * math.pi * turn
+    return "%.2f %.2f" % (500 + r * math.sin(a), 500 - r * math.cos(a))
+
+
+def _arc(r, t0, t1):
+    return "M%sA%.2f %.2f 0 %d 1 %s" % (_xy(r, t0), r, r, t1 - t0 > 0.5, _xy(r, t1))
+
+
+def dial_face(m):
+    """The drawing, at the answer."""
+    J, n = m["J"], m["rings"]
+    pitch = _SPAN / n
+    band = pitch * 0.744
+    mid = lambda k: _R0 + pitch * k + pitch / 2
+    arcs, cuts, lo = [], [], 0
+    for i, hi in enumerate(m["ends"]):
+        path, x = "", lo
+        while x < hi:
+            k = x // J
+            y = min(hi, (k + 1) * J)
+            path += _arc(mid(k), (x - k * J) / J, (y - k * J) / J)
+            x = y
+        cls = "dl-pm" + (" x" if i == m["odd"] else "") + (" on" if i in m["picks"] else "")
+        arcs.append('<path class="%s" d="%s"/>' % (cls, path))
+        if hi < m["T"]:
+            k = (hi - 1) // J
+            t = (hi - k * J) / J
+            cuts.append("M%sL%s" % (_xy(mid(k) - band / 2 - 1, t), _xy(mid(k) + band / 2 + 1, t)))
+        lo = hi
+    # the hairs that part a payment into fine strokes: five on a wide dial,
+    # three on a small one
+    def grooves(cls, strokes, gap):
+        line = (band - (strokes - 1) * gap) / strokes
+        out = "".join('<circle cx="500" cy="500" r="%.2f"/>' % (mid(k) - band / 2 + j * (line + gap) - gap / 2)
+                      for k in range(n) for j in range(1, strokes))
+        return '<g class="%s" stroke-width="%.2f">%s</g>' % (cls, gap, out)
+    gold = ""
+    c = m["catch"]
+    if len(c) == 2:
+        gold = _arc(_GOLD, c[1][0] / J, 1 + c[0][1] / J)
+    else:
+        gold = _arc(_GOLD, c[0][0] / J, c[0][1] / J)
+    caps = "".join("M%sL%s" % (_xy(_GOLD - 6, v / J), _xy(_GOLD + 6, v / J))
+                   for v in ((c[1][0], c[0][1]) if len(c) == 2 else c[0]))
+    ticks = "".join("M%sL%s" % (_xy(445, v / J), _xy(445 + (26 if v % 50000 == 0 else 17 if v % 10000 == 0 else 9), v / J))
+                    for v in range(0, J, 1000))
+    turn = m["start"] / J
+    needle = ('<g class="dl-needle" transform="rotate(%.3f 500 500)"><line x1="500" y1="%.2f" x2="500" y2="58"/>%s</g>'
+              % (turn * 360, 500 - _R0 + 12,
+                 "".join('<circle cx="500" cy="%.2f" r="%.2f"/>' % (500 - mid(k), pitch * 0.31) for k in range(n))))
+    labs = "".join('<span class="dl-lab" style="left:%.2f%%;top:%.2f%%">$%s</span>'
+                   % (50 + 49.4 * math.sin(2 * math.pi * v / J), 50 - 49.4 * math.cos(2 * math.pi * v / J), format(v // 100, ","))
+                   for v in range(0, J, 50000))
+    return ('<div class="dl-face" aria-hidden="true">'
+            '<svg class="dl-svg" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false">'
+            '<g class="dl-arcs" stroke-width="%.2f">%s</g><path class="dl-cuts" d="%s"/>%s%s'
+            '<circle class="dl-hair" cx="500" cy="500" r="%.2f"/><circle class="dl-hair" cx="500" cy="500" r="431.5"/>'
+            '<path class="dl-gold" d="%s"/><path class="dl-caps" d="%s"/><path class="dl-ticks" d="%s"/>%s</svg>'
+            '%s<div class="dl-read"><span>Sample start</span><b>%s</b></div>'
+            '<div class="dl-turn" style="transform:rotate(%.3fdeg)"><span class="grip dl-grip"></span></div></div>'
+            % (band, "".join(arcs), "".join(cuts), grooves("dl-g5", 5, 2.0), grooves("dl-g3", 3, 2.4),
+               _R0 - 8, gold, caps, ticks, needle, labs, money(m["start"]), turn * 360))
+
+
+def dial_line(m, valuetext):
+    """The starts unrolled into a straight line, gold where they catch, with
+    the slider that moves along it."""
+    J = m["J"]
+    seg = "".join('<rect class="dl-c" x="%d" y="3" width="%d" height="4"/>' % (a, b - a) for a, b in m["catch"])
+    edges = [0] + [v for ab in m["catch"] for v in ab] + [J]
+    gaps = [(edges[i], edges[i + 1]) for i in range(0, len(edges), 2) if edges[i + 1] > edges[i]]
+    g = max(gaps, key=lambda ab: ab[1] - ab[0])
+    return ('<div class="dl-range"><svg class="dl-line" viewBox="0 0 %d 10" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
+            '<rect class="dl-base" x="0" y="4.5" width="%d" height="1"/>%s</svg>'
+            '<input class="hand dl-in jsonly" type="range" min="1" max="%d" step="1" value="%d" '
+            'aria-label="Where the sample starts" aria-valuetext="%s"></div>'
+            '<p class="dl-ends" aria-hidden="true"><span>$0</span><span class="dl-miss" style="left:%.2f%%">misses</span><span>%s</span></p>'
+            % (J, J, seg, J, m["start"], esc(valuetext), 100.0 * (g[0] + g[1]) / 2 / J, money(J)))
+
+
+def dial_data(m, ident=""):
+    return ('<script type="application/json" class="dl-data"%s>{"j":%d,"s":%d,"e":[%s]}</script>'
+            % (ident, m["J"], m["start"], ",".join(map(str, m["ends"]))))
+
+
+def case_dial(f):
+    """The same dial as on Home, in the case, after the reader has marked.
+    Here it may name everything: the entry, its amount, its invoice, and the
+    payments the start picks. It does not turn with the scroll, because the
+    words beside it are there to be read; the reader turns it by hand."""
+    m = dial_model(f["d"])
+    ex = f["ex"]
+    caught = m["odd"] in m["picks"]
+    hit, miss = "This sample catches it.", "This sample misses it, and the journal still balances."
+    state = hit if caught else miss
+    text = "Start %s. %s" % (money(m["start"]), state)
+    rows = m["rows"]
+    items = "".join('<li data-i="%d"%s>%s, %s, %s</li>' % (
+        i, ' class="odd"' if i == m["odd"] else "", esc(rows[i]["ref"]), esc(rows[i]["vendor"]), money(rows[i]["cents"]))
+        for i in m["picks"])
+    names = json.dumps([[r["ref"], r["vendor"], r["cents"]] for r in rows], separators=(",", ":"))
+    face = dial_face(m).replace('<div class="dl-face" aria-hidden="true">', '<div class="dl-face">', 1)
+    return ('<div class="dl dl-case%s">' % ("" if caught else " miss")
+            + face
+            + '<div class="dl-say">'
+            + '<p class="dl-case-odd">The payment in gold is %s, %s <span class="nb">%s</span> for %s, %s, booked to %s.</p>' % (
+                esc(ex["ref"]), esc(ex["doc"].lower()), esc(ex["docref"]), esc(_art(ex["item"])), money(f["a"]),
+                esc(_acct(f, ex["booked"])))
+            + dial_line(m, text)
+            + '<p class="dl-state" aria-hidden="true" data-hit="%s" data-miss="%s" data-short="The needle finds nothing in the last ring, so it takes %d.">%s</p>' % (hit, miss, m["rings"] - 1, state)
+            + '<p class="dl-sr">%s</p><p class="dl-live dl-sr" aria-live="polite"></p>' % esc(text)
+            + '</div><div class="dl-list"><p class="dl-case-h">The payments this start picks</p><ol class="dl-picks">%s</ol></div>' % items
+            + dial_data(m)
+            + '<script type="application/json" class="dl-names">%s<%s>' % (names, "/script")
+            + '</div>')
+
+
 # ------------------------------------------------------------ the copy --
 def _outcome(f, mark, li):
     """What a mark means, under the reader's line li."""
@@ -273,43 +425,10 @@ def _tb_table(f):
         </table>'''
 
 
-def _strip(f):
-    """The sample, drawn: the quarter's payments laid end to end and cut into
-    rows one interval wide, so the start falls at the same place in every
-    row and picks whichever entry it crosses there."""
-    J, start, n = f["J"], f["start"], len(f["points"])
-    rows_n = -(-f["T"] // J)
-    pick = set(f["picked"])
-    parts = []
-    for i, ((a0, b0), r) in enumerate(zip(f["edges"], f["rows"])):
-        cls = "seg"
-        if i in pick:
-            cls += " picked"
-        if r.get("exception"):
-            cls += " ex"
-        title = "%s, %s, %s" % (r["ref"], r["vendor"], money(r["cents"]))
-        lo = a0
-        while lo < b0:
-            k = lo // J
-            hi = min(b0, (k + 1) * J)
-            x0 = (lo - k * J) * CW / J
-            x1 = (hi - k * J) * CW / J
-            w = max(x1 - x0 - 0.6, 0.4)
-            y = k * (ROW + GAP)
-            parts.append('<rect class="%s" x="%.2f" y="%d" width="%.2f" height="%d"><title>%s</title></rect>'
-                         % (cls, x0 + 0.3, y, w, ROW, esc(title)))
-            lo = hi
-    H_ = rows_n * (ROW + GAP) - GAP
-    xs = (start - 0.5) * CW / J
-    parts.append('<line class="start" x1="%.2f" y1="-3" x2="%.2f" y2="%d"/>' % (xs, xs, H_ + 3))
-    return ('<svg class="strip" viewBox="0 -4 %d %d" role="img" aria-labelledby="strip-cap">%s</svg>'
-            % (CW, H_ + 8, "".join(parts)), rows_n)
-
-
 def _tests(f):
     d, ex, a, J = f["d"], f["ex"], f["a"], f["J"]
     k, N = len(f["sample"]), f["N"]
-    svg, rows_n = _strip(f)
+    dial = case_dial(f)
     srows = []
     for r in f["sample"]:
         bad = r["booked"] != r["belongs"]
@@ -329,9 +448,9 @@ def _tests(f):
       </li>
       <li class="fail"><p><b>Does a sample agree with its documents?</b> <span class="verdict">no</span></p>
         <p>The quarter&#8217;s payments total {money(f["T"])}. The sample takes {len(f["points"])} picks, one every {money(J)}, from a start at {money(f["start"])} drawn from the seed. Every dollar has the same chance of being picked, so an entry&#8217;s chance is its amount over {money(J)}: large entries are likely to be picked and small ones are not. The picks landed in {k} entries, and each was read against its document.</p>
-        <figure class="fig">
-          {svg}
-          <figcaption id="strip-cap">The {N} entries laid end to end and cut into {rows_n} rows of {money(J)} each, so the start falls at {money(f["start"])} in every row and picks the entry it crosses there. <span class="key"><i class="k-seg"></i>an entry</span> <span class="key"><i class="k-pick"></i>picked</span> <span class="key"><i class="k-ex"></i>picked, and in the wrong account</span></figcaption>
+        <figure class="fig fig-dial">
+          {dial}
+          <figcaption id="strip-cap">The same {N} entries, laid end to end and wrapped round a dial whose full turn is {money(J)}. Each ring is one interval, and the needle takes the entry it crosses in every ring: the entries in blue. The needle stands at {money(f["start"])}, the start the case drew. Turn it by its handle or the slider, or with the arrow keys, and you draw another sample.</figcaption>
         </figure>
         <table class="t t-sample"><caption>The {k} picked entries against their documents</caption>
           <thead><tr><th scope="col">Entry</th><th scope="col">Document</th><th scope="col">Booked to</th><th scope="col">Belongs in</th><th scope="col" class="num">Amount</th><th scope="col">Agrees</th></tr></thead>
@@ -390,6 +509,21 @@ def _outcomes(f):
     return {(m, li): _outcome(f, m, li) for m, _n in MARKS for li in range(len(f["lines"]))}
 
 
+
+def _home_part(name):
+    """A drawing's part from build/home/, without the note that says only the
+    home page loads it, so the case is standalone and its dial is Home's."""
+    with open(os.path.join(ROOT, "build", "home", name), encoding="utf-8") as fh:
+        text = fh.read().strip("\n")
+    return re.sub(r"\A/\* =+\n.*?=+ \*/\n+", "", text, flags=re.S)
+
+
+def _home_css():
+    """The dial's styles, less the few that lay out Home's own section."""
+    dial = "\n".join(l for l in _home_part("20-dial.css").split("\n") if not l.startswith(".second"))
+    return "/* ---- the sampling dial, from build/home/ ---- */\n" + _home_part("00-hand.css") + "\n" + dial
+
+
 def region(d=None):
     """The generated region of the page, exactly as check 49 expects it."""
     f = facts(d)
@@ -415,10 +549,12 @@ def region(d=None):
     <section class="totals" aria-label="The trial balance">
       <p><span class="tl">Trial balance</span><strong>{zero}</strong><span class="tn">Debits {money(f["D"])} &#183; credits {money(f["C"])}</span></p>
       <p class="prep">Every entry balances. The preparer recommends a pass.</p>
+{journal_wings.figure(f["rows"], f["accts"])}
     </section>
     <section class="marking" id="mark" aria-labelledby="mark-h">
       <h2 id="mark-h">Mark the journal</h2>
-      <p class="ask">No test is shown until you choose.</p>
+      <p class="ask" id="ask">No test is shown until you choose.</p>
+      <p class="inspect"><a href="#papers" id="inspect">Inspect the {f["N"]} entries</a></p>
       <div class="marks" id="marks" role="group" aria-labelledby="mark-h" hidden>
         <button type="button" data-mark="pass"><b>Pass</b><span>The trial balance is zero.</span></button>
         <button type="button" data-mark="hold"><b>Hold</b><span>Keep the file open.</span></button>
@@ -432,7 +568,7 @@ def region(d=None):
   <p class="whycase">Why this case: it stages a test an audit co-op is asked to run, checking journal entries against the documents behind them.</p>
   {_journal(f)}
   <section class="after" id="after" aria-live="polite"></section>
-  <p class="src">Every amount on this page is generated or computed by <code>build/journal_case.py</code> from the seed and the rows in <code>content/journal-case.json</code>. Your mark and your line are kept in this browser only.</p>
+  <p class="src">Every amount on this page is computed from one fixed seed, never typed. Your mark and your line are kept in this browser only.</p>
 </main>{tpl}
 <template id="line"><fieldset class="line" id="line-set"><legend>Your line for amounts too small to pursue</legend>
     <div class="lopts">{opts}</div>
@@ -445,7 +581,7 @@ def region(d=None):
 (function(){{
   var K="{STORE}", names={names}, L={len(f["lines"])}, DEF={d["line_default"]};
   var marks=document.getElementById("marks"), kept=document.getElementById("kept"),
-      keptDo=document.getElementById("kept-do"), after=document.getElementById("after");
+      keptDo=document.getElementById("kept-do"), ask=document.getElementById("ask"), after=document.getElementById("after");
   function read(){{ try{{ var v=JSON.parse(localStorage.getItem(K)||"null"); if(!v||!names[v.m]) return null;
     if(!(v.l>=0&&v.l<L)) v.l=DEF; return v; }}catch(e){{ return null; }} }}
   function save(v){{ try{{ localStorage.setItem(K,JSON.stringify(v)); }}catch(e){{}} }}
@@ -459,9 +595,9 @@ def region(d=None):
   }}
   function show(v, fresh){{
     after.innerHTML="";
-    if(!v){{ marks.hidden=false; kept.hidden=true; keptDo.hidden=true; document.documentElement.removeAttribute("data-mark"); return; }}
+    if(!v){{ marks.hidden=ask.hidden=false; kept.hidden=true; keptDo.hidden=true; document.documentElement.removeAttribute("data-mark"); return; }}
     document.documentElement.setAttribute("data-mark", v.m);
-    marks.hidden=true; kept.hidden=false; keptDo.hidden=false;
+    marks.hidden=ask.hidden=true; kept.hidden=false; keptDo.hidden=false;
     var w=when(v.t);
     kept.innerHTML=(fresh?"You marked this journal ":"Welcome back. You marked this journal ")+"<b>"+names[v.m]+"</b>"+(w?" on "+w:"")+".";
     var own=document.createElement("div"); own.id="own"; own.className="own"; after.appendChild(own);
@@ -473,7 +609,9 @@ def region(d=None):
       if(e.target.name!=="line") return; v.l=+e.target.value; save(v); fill(v);
     }});
     fill(v);
-    if(fresh){{ var h=document.getElementById("outcome"); if(h) h.focus(); }}
+    var cased=after.querySelector(".dl-case");
+    if(cased&&window.dial) window.dial.mount(cased,false);
+    if(fresh){{ var h=document.getElementById("outcome"); if(h){{ h.focus({{preventScroll:true}}); h.scrollIntoView({{block:"nearest"}}); }} }}
   }}
   marks.addEventListener("click",function(e){{
     var b=e.target.closest("button[data-mark]"); if(!b) return;
@@ -485,9 +623,21 @@ def region(d=None):
     show(null,false);
     var first=marks.querySelector("button"); if(first) first.focus();
   }});
+  var inspect=document.getElementById("inspect");
+  if(inspect) inspect.addEventListener("click",function(e){{
+    var d=document.getElementById("papers"); if(!d) return;
+    e.preventDefault(); d.open=true; d.scrollIntoView({{block:"start"}});
+    var sm=d.querySelector("summary"); if(sm) sm.focus({{preventScroll:true}});
+  }});
   show(read(),false);
 }})();
 </script>
+<script>
+{_home_part('00-hand.js')}
+{_home_part('20-dial.js')}
+</script>
+<script>
+{journal_wings.SCRIPT}</script>
 {END}'''
 
 
@@ -498,9 +648,8 @@ CSS = r"""
   --paper:#faf9f6;--panel:#f2f0e9;--panel-2:#ebe8df;
   --ink:#16150f;--ink-2:#55524a;--ink-3:#66635a;
   --rule:#ddd9cf;--rule-strong:#bfb9aa;--edge:#8a847c;
-  --accent:#14509b;--tuned:#b3362a;--pass:#1f6b3a;
-  --seg:#d3cec2;--seg-pick:#55524a;
-  --meta-size:.72rem;--meta-track:.08em;--meta-weight:560;
+  --accent:#14509b;--doubt:#8a6200;
+  --meta-size:1rem;--meta-track:0em;--meta-weight:500;
 }
 @media (prefers-color-scheme:dark){
   :root:where(:not([data-theme="light"])){
@@ -508,8 +657,7 @@ CSS = r"""
     --paper:#0d0e11;--panel:#15161a;--panel-2:#1c1d22;
     --ink:#f3f3f0;--ink-2:#b9bbc1;--ink-3:#8f929a;
     --rule:#26282d;--rule-strong:#3c3e45;--edge:#6f727b;
-    --accent:#8fb6ee;--tuned:#e66767;--pass:#5fb37f;
-    --seg:#34363d;--seg-pick:#b9bbc1;
+    --accent:#8fb6ee;--doubt:#e6c067;
   }
 }
 :root[data-theme="dark"]{
@@ -517,41 +665,42 @@ CSS = r"""
   --paper:#0d0e11;--panel:#15161a;--panel-2:#1c1d22;
   --ink:#f3f3f0;--ink-2:#b9bbc1;--ink-3:#8f929a;
   --rule:#26282d;--rule-strong:#3c3e45;--edge:#6f727b;
-  --accent:#8fb6ee;--tuned:#e66767;--pass:#5fb37f;
-  --seg:#34363d;--seg-pick:#b9bbc1;
+  --accent:#8fb6ee;--doubt:#e6c067;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
+/* the page grows with the site on a wide screen, by the site's own rule */
+@media (min-width:100rem){html{font-size:clamp(100%,min(.5rem + .5vw,1.76svh),125%)}}
 body{margin:0;background:var(--paper);color:var(--ink);
   font:400 1rem/1.55 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
   font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 a{color:var(--accent)}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;overflow-wrap:anywhere}
-.case{max-width:76rem;margin:0 auto;padding:clamp(1.25rem,4vw,3rem) clamp(1rem,4vw,3rem) 4rem}
+.case{max-width:82rem;margin:0 auto;padding:clamp(1.9rem,4.4vw,3.4rem) clamp(1.25rem,4vw,3rem) 4rem}
 .first{display:grid;gap:1.4rem 0;min-width:0}
 .kicker,.tl,.tn,.ask,caption,.verdict,.papers summary,.line legend{font-size:var(--meta-size);letter-spacing:var(--meta-track);
-  text-transform:uppercase;font-weight:var(--meta-weight);color:var(--ink-3)}
-.kicker{margin:0}
-h1{margin:.35rem 0 0;font-size:clamp(2.1rem,6.2vw,4.4rem);line-height:.98;letter-spacing:-.045em;font-weight:680}
-.tie{margin:.9rem 0 0;max-width:36rem;font-size:1rem;line-height:1.5;color:var(--ink-2)}
+  text-transform:none;font-weight:var(--meta-weight);color:var(--ink-3)}
+.kicker{margin:0;font-size:.95rem;font-weight:480}
+h1{margin:.7rem 0 0;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;font-size:clamp(2.5rem,5.4vw,4.9rem);line-height:1.02;letter-spacing:-.028em;font-weight:400}
+.tie{margin:1.2rem 0 0;max-width:38rem;font-size:1.06rem;line-height:1.5;color:var(--ink-2)}
 .totals{display:grid;grid-template-columns:minmax(0,1fr);gap:.8rem;min-width:0;margin:0}
 .totals p{margin:0;display:grid;gap:.15rem;padding-top:.6rem;border-top:1px solid var(--rule)}
-.totals strong{font-size:clamp(2.3rem,7.2vw,4.4rem);line-height:.95;letter-spacing:-.045em;font-weight:640;
-  font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.totals strong{font-size:clamp(2.3rem,7.2vw,4.4rem);line-height:.95;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;font-weight:400;letter-spacing:-.032em;
+  font-variant-numeric:lining-nums;color:var(--ink);white-space:nowrap}
 .totals .tn{text-transform:none;letter-spacing:0;font-size:.86rem;font-variant-numeric:tabular-nums}
 .totals .prep{border-top:0;padding-top:0;font-size:1.06rem;font-weight:560;color:var(--ink)}
-.marking h2{margin:0;font-size:1.12rem;font-weight:640;letter-spacing:-.01em}
+.marking h2{margin:0;font-size:1.2rem;font-weight:600;letter-spacing:-.01em}
 .ask{margin:.3rem 0 0}
 .marks{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;margin-top:.8rem;max-width:36rem}
 .marks button{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:.1rem;
   min-height:48px;padding:.55rem .9rem;text-align:left;cursor:pointer;
   font:inherit;color:var(--ink);background:transparent;border:1px solid var(--edge);border-radius:0}
-.marks button b{font-size:1.02rem;font-weight:660}
+.marks button b{font-size:1.02rem;font-weight:600}
 .marks button span{color:var(--ink-2);font-size:.9rem}
 .marks button:hover{background:var(--panel)}
 .marks[hidden],.kept[hidden],.kept-do[hidden]{display:none}
-.kept{margin:.9rem 0 0;max-width:36rem;padding:.7rem .9rem;border-left:3px solid var(--ink);background:var(--panel);font-size:1rem}
+.kept{margin:.9rem 0 0;max-width:36rem;padding:.8rem 0 0;border-top:1px solid var(--ink);font-size:1rem}
 .kept-do{margin:.55rem 0 0}
 .kept-do button{min-height:44px;padding:0 .85rem;font:inherit;font-size:.88rem;color:var(--ink);
   background:transparent;border:1px solid var(--edge);border-radius:0;cursor:pointer}
@@ -570,45 +719,39 @@ h1{margin:.35rem 0 0;font-size:clamp(2.1rem,6.2vw,4.4rem);line-height:.98;letter
 .t thead th{font-size:.8rem;font-weight:620;color:var(--ink-2);border-top:0;border-bottom:1px solid var(--ink)}
 .t tbody th{font-weight:560}
 .t-sample tbody th{white-space:nowrap}
-.t tfoot th,.t tfoot td{border-top:1px solid var(--ink);font-weight:640}
+.t tfoot th,.t tfoot td{border-top:1px solid var(--ink);font-weight:600}
 .t .num{text-align:right;white-space:nowrap}
 .why{display:block;font-size:.8rem;font-weight:500;color:var(--ink-3)}
-.t tr.open th,.t tr.open td{color:var(--tuned)}
-.t tr.open .why{color:var(--tuned)}
+.t tr.open th,.t tr.open td{color:var(--doubt)}
+.t tr.open .why{color:var(--doubt)}
 .after:empty{display:none}
-.after{margin-top:2rem;border-top:2px solid var(--ink);padding-top:1.1rem;display:grid;gap:1rem;max-width:56rem;min-width:0}
+.after{margin-top:2rem;border-top:1px solid var(--ink);padding-top:1.1rem;display:grid;gap:1rem;max-width:56rem;min-width:0}
 .own{display:grid;gap:.6rem}
-.out-h{margin:0;font-size:clamp(1.4rem,3vw,1.9rem);letter-spacing:-.02em;font-weight:660}
+.out-h{margin:0;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.1;letter-spacing:-.022em;font-weight:400}
+/* after a mark the page moves only as far as it must to show this heading, so
+   the drawing, where the mark is seen to act, stays on the screen */
+.out-h{scroll-margin-bottom:5rem}
 .out-p{margin:0;max-width:40rem;font-size:1.04rem;line-height:1.55}
-[data-mark="pass"] .out-h{color:var(--tuned)}
 .line{margin:0;padding:.7rem .9rem .8rem;border:1px solid var(--edge);border-radius:0;max-width:40rem;min-width:0}
 .line legend{padding:0 .3rem}
 .lopts{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:.2rem}
 .lopt{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;font-variant-numeric:tabular-nums;cursor:pointer}
 .lopt input{width:1.1rem;height:1.1rem;margin:0;accent-color:var(--ink)}
 .lnote{margin:.2rem 0 0;font-size:.9rem;color:var(--ink-2)}
-.tests-h{margin:1.2rem 0 0;font-size:1.12rem;font-weight:640}
+.tests-h{margin:1.2rem 0 0;font-size:1.12rem;font-weight:600}
 .tests{list-style:none;margin:0;padding:0;display:grid;gap:1.1rem;min-width:0}
 .tests li{border-top:1px solid var(--rule);padding-top:.55rem;min-width:0}
 .tests li p{margin:0 0 .5rem;max-width:40rem}
 .tests li p:first-child{display:flex;flex-wrap:wrap;gap:.2rem .7rem;align-items:baseline}
-.tests b{font-weight:660}
-.pass .verdict{color:var(--pass)}
-.fail .verdict{color:var(--tuned)}
+.tests b{font-weight:600}
+/* what is wrong is gold here and in the drawing; what holds is plain ink */
+.fail .verdict{color:var(--doubt)}
 .fig{margin:.8rem 0 1rem;max-width:40rem}
-.strip{display:block;width:100%;height:auto}
-.strip .seg{fill:var(--seg)}
-.strip .picked{fill:var(--seg-pick)}
-.strip .ex{fill:var(--tuned)}
-.strip .start{stroke:var(--ink);stroke-width:1.2}
 .fig figcaption{margin-top:.5rem;font-size:.86rem;color:var(--ink-2)}
-.key{display:inline-flex;align-items:center;gap:.35rem;margin-right:.9rem;white-space:nowrap}
-.key i{display:inline-block;width:.9rem;height:.55rem}
-.k-seg{background:var(--seg)}.k-pick{background:var(--seg-pick)}.k-ex{background:var(--tuned)}
 .t-je,.t-eff{max-width:40rem}
 .alts{list-style:none;margin:0;padding:0;display:grid;gap:.9rem;max-width:40rem}
 .alts li{border-top:1px solid var(--rule);padding-top:.55rem}
-.alts h3{margin:0 0 .2rem;font-size:1rem;font-weight:640}
+.alts h3{margin:0 0 .2rem;font-size:1rem;font-weight:600}
 .alts p{margin:0;color:var(--ink-2)}
 .src{margin:2.4rem 0 0;max-width:40rem;font-size:.88rem;color:var(--ink-2)}
 @media (min-width:48rem){
@@ -637,7 +780,7 @@ h1{margin:.35rem 0 0;font-size:clamp(2.1rem,6.2vw,4.4rem);line-height:.98;letter
   .t-sample th,.t-sample td,.t-eff th,.t-eff td,.t-j td,.t-j th{border:0;padding:.1rem 0;min-width:0}
   .t-sample td[data-h="Document"],.t-eff tbody th,.t-eff tfoot th,.t-j tfoot th{grid-column:1 / -1}
   .t-sample td[data-h="Booked to"]::before,.t-sample td[data-h="Belongs in"]::before,.t-eff td::before,.t-j td::before{content:attr(data-h);display:block;font-size:.7rem;
-    letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:560;white-space:normal}
+    letter-spacing:.06em;text-transform:none;color:var(--ink-3);font-weight:560;white-space:normal}
   .t-eff tfoot tr,.t-j tfoot tr{border-top:1px solid var(--ink)}
   .t-sample td[data-h="Agrees"]::before{content:"Agrees ";color:var(--ink-3);font-size:.8rem}
   .t-sample td[data-h="Document"]{font-size:.88rem}
@@ -646,7 +789,27 @@ h1{margin:.35rem 0 0;font-size:clamp(2.1rem,6.2vw,4.4rem);line-height:.98;letter
   .t-j td[data-h="Vendor"]{grid-column:span 2}
 }
 @media print{.marks,.kept-do,.papers summary{display:none}.papers{display:block}.jscroll{max-height:none;overflow:visible}}
-"""
+
+""" + _home_css() + """
+/* in the case it names the payments, listed under the dial in columns */
+.dl-case{margin:1.2rem 0 .4rem;--serif:"SourceSerif4","Iowan Old Style",Georgia,serif}
+.dl-case .dl-face{width:min(100% - 1rem,32rem)}
+.dl-case-odd{margin:0 0 1rem;font-size:1.02rem;line-height:1.5;color:var(--ink)}
+.dl-case-h{margin:0 0 .35rem;font-weight:600;font-size:.95rem;color:var(--ink)}
+.dl-picks{margin:0;padding:0;list-style:none;font-size:.9rem;line-height:1.75;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.dl-picks li{margin:0;padding:0;border:0;break-inside:avoid}
+.dl-picks li.odd{color:var(--doubt);font-weight:600}
+.dl-case-odd .nb{white-space:nowrap}
+.fig-dial figcaption{margin-top:1rem}
+.inspect{margin:.2rem 0 .9rem}
+@media (min-width:40rem){.dl-picks{columns:2;column-gap:2rem}}
+@media (min-width:64rem){
+  .dl-case{grid-template-columns:minmax(0,1.25fr) minmax(13rem,.75fr);grid-template-rows:auto auto;column-gap:2.4rem}
+  .dl-case .dl-face{grid-column:1;grid-row:1;justify-self:start;margin:0;width:calc(100% - 1rem)}
+  .dl-case .dl-say{grid-column:2;grid-row:1;align-self:center}
+  .dl-case .dl-list{grid-column:1/-1}
+}
+""" + journal_wings.CSS
 
 
 def page(d=None):

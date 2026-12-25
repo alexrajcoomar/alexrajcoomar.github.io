@@ -1,0 +1,34 @@
+/* ------------------------------------------------- the two returns ----
+   One plot from zero: the case the team recommended in the accent, holding,
+   and the other in ink, falling. Engraved lines, no frame, no grid. */
+.roa{--l:3.1rem;--r:9rem;position:relative;margin:.7rem 0 0;max-width:38rem}
+.roa-plot{position:relative;height:6.6rem}
+.roa-lines{position:absolute;left:var(--l);right:var(--r);top:0;bottom:0;border-bottom:1px solid var(--rule)}
+.roa-lines svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.roa-lines path{fill:none;vector-effect:non-scaling-stroke}
+.roa-f path{stroke:var(--edge);stroke-width:1px;opacity:.45}
+.roa-i .roa-c{stroke:var(--accent);stroke-width:2px}
+.roa-i .roa-a{stroke:var(--ink);stroke-width:1.5px}
+.roa-i{clip-path:inset(-6px calc((1 - var(--p,1)) * (100% + 8px) - 4px) -6px -4px)}
+.tm .roa-v{position:absolute;margin:0;transform:translateY(-50%);white-space:nowrap;line-height:1;font-size:.88rem;color:var(--ink-2)}
+.roa-v b{font-family:var(--serif);font-weight:400;font-size:1.4rem;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.tm .roa-from{left:0}
+.tm .roa-held,.tm .roa-to{left:calc(100% - var(--r) + .7rem)}
+.roa-held b{color:var(--accent)}
+/* the words stand in the empty ground between the lines and nought */
+.roa figcaption{position:absolute;left:var(--l);right:var(--r);bottom:.5rem;margin:0;font-size:.86rem;line-height:1.45;color:var(--ink-2);text-wrap:balance}
+@media (max-width:79.99rem){.roa figcaption{position:static;margin:.45rem 0 0 var(--l)}}
+@media (max-width:47.49rem){
+  .roa{--l:2.6rem;--r:5.6rem;margin-top:1rem}
+  /* too narrow for the words to stand inside: they go under it, and the
+     plot keeps its depth so that the two labels at its right stand clear */
+  .roa figcaption{margin-left:0;font-size:.8rem;line-height:1.4}
+  .tm .roa-v{font-size:.78rem}
+  .roa-v b{font-size:1.2rem}
+  .roa-v span{display:block;margin-top:.15rem}
+  .tm .roa-held,.tm .roa-to{left:calc(100% - var(--r) + .55rem);transform:translateY(-.6rem)}
+}
+@media print{
+  .roa-i{clip-path:none}
+  .roa-f{display:none}
+}

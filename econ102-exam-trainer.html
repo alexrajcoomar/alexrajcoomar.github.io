@@ -22,7 +22,7 @@
     --line:#373941;--s1:#8fb6ee;--s2:#ff996c;--flag:#ff9e95;--flag-bg:#361c1c;
     --gold:#ebbb72;--gold-bg:#2f2513;--ok-bg:#152a22}
 html{scroll-behavior:auto}
-body{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+body{overflow-wrap:anywhere}
 body :focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 body :where(button,summary,select){cursor:pointer}
 body :where(button,summary):hover:not(:disabled){text-decoration:underline;text-underline-offset:.2em}
@@ -69,7 +69,7 @@ nav.jump a:hover{text-decoration:underline;text-underline-offset:.2em}
 /* ---------- modules ---------- */
 section.mod{padding-top:26px;margin-bottom:8px;border-top:1px solid var(--line)}
 section.mod:first-of-type{border-top:0}
-.eyebrow{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);
+.eyebrow{font-size:12.5px;color:var(--ink-3);
   font-weight:700;margin-bottom:4px}
 h2{font-size:21px;margin:0 0 8px;letter-spacing:-.015em}
 .thesis{font-size:15.5px;color:var(--ink-1);margin:0 0 18px;padding-left:13px;
@@ -148,7 +148,7 @@ svg{display:block;width:100%;height:auto;overflow:visible}
 /* ---------- the four cards ---------- */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-bottom:6px}
 .cd{padding:11px 15px;font-size:14px;line-height:1.55}
-.cd b{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.cd b{display:block;font-size:12.5px;margin-bottom:4px}
 .cd.tk{border-left:4px solid var(--s1);background:var(--panel)}
 .cd.tk b{color:var(--s1)}
 .cd.pf{border-left:4px solid var(--flag);background:var(--flag-bg)}
@@ -160,12 +160,12 @@ svg{display:block;width:100%;height:auto;overflow:visible}
 
 /* ---------- stepper ---------- */
 .lanes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
-.lane{text-align:center;font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+.lane{text-align:center;font-size:12.5px;
   font-weight:700;color:var(--ink-3);background:var(--panel2);padding:7px 2px;
   border:1.5px solid transparent}
 .lane.act{color:var(--bg);background:var(--s1);border-color:var(--s1)}
 .stepbox{background:var(--panel2);padding:13px 16px;margin-bottom:12px;min-height:104px}
-.stepbox .n{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);
+.stepbox .n{font-size:12.5px;color:var(--ink-3);
   font-weight:700;margin-bottom:5px}
 .stepbox .t{font-size:15px;font-weight:700;margin-bottom:5px;
   font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -177,7 +177,7 @@ svg{display:block;width:100%;height:auto;overflow:visible}
 .sc .a{font-size:21px;font-weight:700;line-height:1}
 .sc .a.up{color:var(--s3)}
 .sc .a.down{color:var(--s2)}
-.pill{display:inline-block;font-size:11px;letter-spacing:.07em;text-transform:uppercase;
+.pill{display:inline-block;font-size:12.5px;
   font-weight:700;padding:3px 9px;margin-bottom:10px}
 .pill.clear{background:var(--ok-bg);color:var(--s3);border:1px solid var(--s3)}
 .pill.sticky{background:var(--gold-bg);color:var(--gold);border:1px solid var(--gold)}
@@ -185,7 +185,7 @@ svg{display:block;width:100%;height:auto;overflow:visible}
 /* ---------- tables & misc ---------- */
 table{width:100%;border-collapse:collapse;font-size:13.5px;margin:0 0 16px}
 th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);
+th{font-size:12.5px;color:var(--ink-2);
   border-bottom:1.5px solid var(--ink-3)}
 td.up{color:var(--s3);font-weight:700}
 td.dn{color:var(--s2);font-weight:700}
@@ -235,19 +235,65 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
 <meta name="twitter:image" content="https://alexrajcoomar.net/cards/econ102-exam-trainer.png">
 <script>
 (function(){
-  var d=document.documentElement;
-  try{var t=localStorage.getItem('theme'); if(t) d.setAttribute('data-theme',t);}catch(e){}
+  var d=document.documentElement,t='dark',paper=false;
+  function kept(){ try{ return localStorage.getItem('theme')==='light'?'light':'dark'; }catch(e){ return t; } }
+  function set(v){
+    if(v===d.getAttribute('data-theme')) return;
+    var own=document.getElementById('themeBtn')||document.getElementById('themebtn');
+    if(own) own.click();
+    if(d.getAttribute('data-theme')!==v) d.setAttribute('data-theme',v);
+  }
+  t=kept(); d.setAttribute('data-theme',t); window.__theme=set;
   new MutationObserver(function(){
-    try{
-      var v=d.getAttribute('data-theme');
-      if(v) localStorage.setItem('theme',v); else localStorage.removeItem('theme');
-    }catch(e){}
+    var v=d.getAttribute('data-theme');
+    if(v!=='light'&&v!=='dark'){ d.setAttribute('data-theme','dark'); return; }
+    if(paper||v===t) return;
+    t=v; try{ localStorage.setItem('theme',v); }catch(e){}
   }).observe(d,{attributes:true,attributeFilter:['data-theme']});
+  addEventListener('storage',function(e){ if(e.key==='theme') set(kept()); });
+  addEventListener('pageshow',function(e){ if(e.persisted) set(kept()); });
+  addEventListener('beforeprint',function(){ paper=true; set('light'); });
+  addEventListener('afterprint',function(){ set(t); setTimeout(function(){ paper=false; },0); });
 })();
 </script>
+<link rel="stylesheet" href="pieces.css?v=76c41817">
+<link rel="stylesheet" href="voice.css?v=2d22b88c">
+<style id="__title">@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}h1{view-transition-name:piece-title;width:fit-content}</style>
 <!--/__meta-->
 </head>
 <body>
+<!--__rbp-->
+<style id="__rbt-style">
+:root #__rb-pill.__rb-pair{
+  --u:max(16px,1rem);position:static;inset:auto;z-index:auto;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  width:auto;min-width:0;max-width:none;min-height:0;margin:0;padding:0 calc(clamp(16px,4vw,48px) + max(0px,50% - var(--u)*41));
+  background:#faf9f6;border:0;border-bottom:1px solid #ddd9cf;border-radius:0;box-shadow:none;opacity:1;transform:none;pointer-events:auto;
+  font:520 14px/1.25 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:0;text-align:left;text-transform:none
+}
+:root #__rb-pill.__rb-pair a{
+  display:inline-flex;align-items:center;min-width:0;min-height:44px;margin:0;padding:0;
+  background:none;border:0;border-radius:0;box-shadow:none;color:#55524a;font:inherit;letter-spacing:0;text-decoration:none
+}
+:root #__rb-pill.__rb-pair a:hover{color:#14509b}
+:root #__rb-pill.__rb-pair a:active{color:#16150f}
+:root #__rb-pill.__rb-pair a:focus-visible{outline:2px solid #14509b;outline-offset:-3px}
+:root[data-theme="dark"] #__rb-pill.__rb-pair{background:#0d0e11;border-bottom-color:#26282d}
+:root[data-theme="dark"] #__rb-pill.__rb-pair a{color:#b9bbc1}
+:root[data-theme="dark"] #__rb-pill.__rb-pair a:hover{color:#8fb6ee}
+:root[data-theme="dark"] #__rb-pill.__rb-pair a:active{color:#f3f3f0}
+:root[data-theme="dark"] #__rb-pill.__rb-pair a:focus-visible{outline-color:#8fb6ee}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme]) #__rb-pill.__rb-pair{background:#0d0e11;border-bottom-color:#26282d}
+  :root:not([data-theme]) #__rb-pill.__rb-pair a{color:#b9bbc1}
+  :root:not([data-theme]) #__rb-pill.__rb-pair a:hover{color:#8fb6ee}
+}
+@media print{:root #__rb-pill.__rb-pair{display:none !important}}
+</style>
+<nav id="__rb-pill" class="__rb-pair" aria-label="Portfolio">
+<a href="coursework.html">&#8592; Coursework</a><a href="resume.html">Alex Rajcoomar · Resume</a>
+</nav>
+<!--/__rbp-->
+
 
 <nav class="jump"><div class="inner">
   <a href="#m1">1 · MPN</a>
@@ -316,7 +362,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
       <path id="m1mpn" fill="none" stroke="var(--s2)" stroke-width="2.6"/>
       <line id="m1wline" class="gl"/><line id="m1nline" class="gl"/>
       <circle id="m1mpt" class="pt" r="4.6"/>
-      <text class="curvelab" fill="var(--s2)" x="560" y="196" id="m1mlab">N&#8202;ᴰ = MPN</text>
+      <text class="curvelab" fill="var(--s2)" x="560" y="172" id="m1mlab">N&#8202;ᴰ = MPN</text>
       <text class="tick" id="m1wtick" x="366" y="0" text-anchor="end">w</text>
     </svg>
     <div class="legend">
@@ -756,12 +802,17 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
 <style>
 #__rb-hire{
   display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;
-  padding:1.25rem clamp(1rem,4vw,2rem);margin:1.5rem auto 0;
+  --u:max(16px,1rem);--g:clamp(20px,4vw,48px);
+  padding:1.6rem var(--g);margin:1.5rem auto 0;
   border-block:1px solid #ddd9cf;background:#faf9f6;color:#16150f;
   font:500 15px/1.5 InterVar,system-ui,sans-serif;letter-spacing:normal;
   text-align:left;text-transform:none;white-space:normal;overflow-wrap:anywhere
 }
-#__rb-hire > div{max-width:70ch;margin:auto}
+@media (min-width:100rem){#__rb-hire{--u:clamp(16px,min(8px + .5vw,1.76svh),20px)}}
+#__rb-hire > div{max-width:none;margin:0;padding-inline:max(0px,50% - var(--u)*41 + var(--g))}
+/* inside a piece's own column the column is the edge, so it adds none */
+:not(body) > #__rb-hire,:not(body) > #__rb-hire > div{padding-inline:0}
+#__rb-hire > div > *{max-width:70ch}
 #__rb-hire .hire-links{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-block:.65rem}
 #__rb-hire a{color:#14509b;font:inherit;text-decoration:underline;text-underline-offset:.2em}
 #__rb-hire a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
@@ -1353,54 +1404,38 @@ document.querySelectorAll('.btnrow button.on:not(#m4next)').forEach(function(b){
 
 
 <!--__rbp-->
-<!-- The pill styles itself: this block used to live only with the top bar,
-     so the seven tool pages, which carry the pill alone, rendered it as an
-     unstyled link at the very end of the document. Whatever carries the
-     pill now carries its style. -->
+<!-- The way back that follows a reader down a long page, and what every
+     standalone piece shares at its foot. A tool's own two links stand in a
+     row at its top. -->
 <style id="__rbp-style">
 #__rb-pill{
-  position:fixed;left:14px;bottom:14px;z-index:2147483000;
-  display:inline-flex;align-items:center;gap:.45rem;padding:.58rem .9rem;
-  background:rgba(22,21,15,.93);color:#faf9f6;text-decoration:none;border-radius:99px;
-  font:600 12.5px/1 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  border:1px solid rgba(255,255,255,.16);box-shadow:0 6px 22px rgba(0,0,0,.28);
+  position:fixed;left:14px;bottom:14px;z-index:2147483000;box-sizing:border-box;
+  display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .9rem;
+  background:#faf9f6;color:#55524a;text-decoration:none;border:1px solid #bfb9aa;border-radius:0;
+  font:560 14.7px/1 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:0;
   opacity:0;transform:translateY(6px);pointer-events:none;
   transition:opacity .2s ease,transform .2s ease;
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
 }
-#__rb-pill.__on{opacity:1;transform:none;pointer-events:auto}
-#__rb-pill:hover{background:#16150f;color:#fff}
+#__rb-pill.__on,#__rb-pill:focus-visible{opacity:1;transform:none;pointer-events:auto}
+#__rb-pill:hover{background:#16150f;border-color:#16150f;color:#faf9f6}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
-  :root:not([data-theme="light"]) #__rb-pill:hover{background:#fff;color:#000}
+  :root:not([data-theme="light"]) #__rb-pill{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
+  :root:not([data-theme="light"]) #__rb-pill:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 }
-:root[data-theme="dark"] #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
-:root[data-theme="dark"] #__rb-pill:hover{background:#fff;color:#000}
+:root[data-theme="dark"] #__rb-pill{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
+:root[data-theme="dark"] #__rb-pill:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 @media (prefers-reduced-motion:reduce){#__rb-pill{transition:none}}
 @media print{#__rb-pill{display:none !important}}
-#__rb-pill.__rb-pair{
-  max-width:calc(100% - 28px);padding:0;border:0;background:none;
-  box-shadow:none;border-radius:0;backdrop-filter:none;gap:6px;
+/* It floats only where the margin holds it. Anywhere narrower it would lie on
+   the first words of every line, so it stands at the foot of the page. */
+@media (max-width:95.99rem){
+  #__rb-pill{position:static;display:flex;width:auto;margin:0;padding:.75rem calc(clamp(20px,4vw,48px) + max(0px,50% - 656px)) 1.25rem;opacity:1;transform:none;pointer-events:auto;transition:none;
+    background:none;border:0;color:#14509b;font-size:15px;font-weight:560}
+  :root[data-theme="dark"] #__rb-pill{background:none;color:#8fb6ee}
+  #__rb-pill:hover,:root[data-theme="dark"] #__rb-pill:hover{background:none;text-decoration:underline;text-underline-offset:.25em}
+  #__rb-pill:hover{color:#14509b}
+  :root[data-theme="dark"] #__rb-pill:hover{color:#8fb6ee}
 }
-/* The single pill's dark-face and hover fills outrank the rule above, and
-   showed as a light block in the gap between the two links. The pair is a
-   container, not a surface: only its links are painted. */
-:root #__rb-pill.__rb-pair,:root #__rb-pill.__rb-pair:hover{
-  background:none;border-color:transparent;box-shadow:none;
-  -webkit-backdrop-filter:none;backdrop-filter:none
-}
-#__rb-pill.__rb-pair a{
-  display:block;min-width:0;box-sizing:border-box;padding:10px 8px;
-  font:inherit;line-height:1.25;text-align:center;overflow-wrap:anywhere;
-  background:#16150f;color:#faf9f6;border:1px solid #8a847c;border-radius:0;text-decoration:none
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
-}
-:root[data-theme="dark"] #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
-#__rb-pill.__rb-pair a:hover{ text-decoration:underline }
-#__rb-pill.__rb-pair a:focus-visible,#__rb a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
-body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
 /* A tool keeps its original provenance line in the end card. */
 #__rb-from{margin:0;font:400 13px/1.45 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#66635a;max-width:70ch}
 #__rb-from b{font-weight:600;color:#55524a}
@@ -1410,30 +1445,112 @@ body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
 }
 :root[data-theme="dark"] #__rb-from{color:#8f929a}
 :root[data-theme="dark"] #__rb-from b{color:#b9bbc1}
+#passage-return{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem .85rem;padding:.55rem clamp(1rem,4vw,2rem);background:#faf9f6;border-bottom:1px solid #ddd9cf;border-left:3px solid #14509b;font:500 13px/1.4 system-ui,-apple-system,sans-serif;color:#16150f}
+#passage-return .passage-ret-info{color:#55524a}
+#passage-return .passage-ret-acts{display:inline-flex;align-items:center;gap:.5rem}
+#passage-return .passage-ret-link{display:inline-flex;align-items:center;min-height:44px;padding:0 .65rem;background:#faf9f6;border:1px solid #bfb9aa;color:#14509b;text-decoration:none}
+#passage-return .passage-ret-x{min-width:44px;min-height:44px;padding:0;background:transparent;border:1px solid #bfb9aa;color:#55524a;cursor:pointer;font:inherit}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #passage-return{background:#0d0e11;border-color:#26282d;border-left-color:#8fb6ee;color:#f3f3f0}
+  :root:not([data-theme="light"]) #passage-return .passage-ret-info{color:#b9bbc1}
+  :root:not([data-theme="light"]) #passage-return .passage-ret-link{background:#0d0e11;border-color:#3c3e45;color:#8fb6ee}
+  :root:not([data-theme="light"]) #passage-return .passage-ret-x{border-color:#3c3e45;color:#b9bbc1}
+}
+:root[data-theme="dark"] #passage-return{background:#0d0e11;border-color:#26282d;border-left-color:#8fb6ee;color:#f3f3f0}
+:root[data-theme="dark"] #passage-return .passage-ret-info{color:#b9bbc1}
+:root[data-theme="dark"] #passage-return .passage-ret-link{background:#0d0e11;border-color:#3c3e45;color:#8fb6ee}
+:root[data-theme="dark"] #passage-return .passage-ret-x{border-color:#3c3e45;color:#b9bbc1}
+@media print{#passage-return{display:none !important}}
+/* A drawing too wide to read on a phone keeps a readable size in a frame of
+   its own that scrolls: a line over it says so, its far edge fades while there
+   is more to see, and the arrow keys scroll it. The page never does. */
+.__fs-cue{display:none}
+@media screen and (max-width:44rem){
+  .__fs-cue{display:block;box-sizing:border-box;width:100%;max-width:none;margin:0 0 .35rem;text-align:right;color:#14509b;
+    font:500 13px/1.4 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:0;text-transform:none}
+  :root[data-theme="dark"] .__fs-cue{color:#8fb6ee}
+  .__fso{width:100%;min-width:0;max-width:100%}
+  .__fs{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding-bottom:.35rem;
+    -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 2.25rem),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 2.25rem),transparent)}
+  .__fs.__end{-webkit-mask-image:none;mask-image:none}
+  .__fs:focus-visible{outline:2px solid #14509b;outline-offset:2px}
+  :root[data-theme="dark"] .__fs:focus-visible{outline-color:#8fb6ee}
+  :is(svg,canvas).__fsd{display:block;width:var(--fsw) !important;min-width:var(--fsw) !important;max-width:none !important;height:auto !important}
+}
 </style>
 <!-- With scripts off nothing ever adds the __on class, and the only way
      back from a tool page vanished. The pill needs its script for the
      scroll threshold, not for existing. -->
 <noscript><style>#__rb-pill{opacity:1 !important;transform:none !important;pointer-events:auto !important}</style></noscript>
-<div id="__rb-pill" class="__rb-pair">
-<a href="coursework.html">&#8592; Coursework</a><a href="resume.html">Alex Rajcoomar · Resume</a>
-</div>
+
 <script>
 (function(){
   var p=document.getElementById('__rb-pill'); if(!p) return;
-  /* On a page with the top bar the pill waits until the bar has scrolled
-     out of reach. On a page without one (the tools carry no bar, because a
-     bar inside a full-screen application sits in the wrong place) the pill
-     is the only way back, so it is there from the first paint: a tool
-     screen shorter than the threshold used to strand the reader entirely. */
-  var TH=document.getElementById('__rb')?160:-1;
-  var t=false;
+  /* the pill waits until the bar at the top has scrolled out of reach */
+  var TH=160;
+  var t=false, last=0;
   function run(){ t=false;
-    p.classList.toggle('__on',(window.scrollY||document.documentElement.scrollTop)>TH); }
+    var y=window.scrollY||document.documentElement.scrollTop;
+    if(y<=TH||y>last+4) p.classList.remove('__on');
+    else if(y<last-4) p.classList.add('__on');
+    last=y; }
   function q(){ if(!t){ t=true; requestAnimationFrame(run); } }
   addEventListener('scroll',q,{passive:true}); run();
 })();
-/* the trail, for the pages that carry only the pill (the tools) */
+/* a drawing on a phone: where its smallest label would be drawn well under 9px
+   (under 8.5, so that no frame scrolls for a hair), the drawing is set wide
+   enough for 9 and scrolls in a frame of its own */
+(function(){
+  if(!window.matchMedia) return;
+  var phone=matchMedia('(max-width:44rem)'),FLOOR=9;
+  function smallest(s){
+    var m=0;
+    [].forEach.call(s.querySelectorAll('text'),function(t){
+      if(!t.textContent.trim()) return;
+      var c=t.getScreenCTM(); if(!c) return;
+      var v=parseFloat(getComputedStyle(t).fontSize)*Math.hypot(c.a,c.b);
+      if(v>0&&(!m||v<m)) m=v;
+    });
+    return m;
+  }
+  function frame(s){
+    var o=document.createElement('div'),f=document.createElement('div'),cue=document.createElement('p'),name=s.getAttribute('aria-label')||'';
+    if(!name){ var t=s.querySelector('title'); name=t?t.textContent.trim():''; }
+    f.className='__fs'; f.tabIndex=0; f.setAttribute('role','region');
+    f.setAttribute('aria-label',(name?(name.length>110?name.slice(0,110).replace(/[\s,;:]+\S*$/,''):name.replace(/\.$/,''))+', ':'')+'scrolls sideways');
+    cue.className='__fs-cue'; cue.setAttribute('aria-hidden','true'); cue.textContent='Scroll sideways →';
+    o.className='__fso'; s.parentNode.insertBefore(o,s); o.appendChild(cue); o.appendChild(f); f.appendChild(s);
+    s.classList.add('__fsd');
+    /* a grid or flex cell would otherwise grow to the drawing's width */
+    for(var a=o;a&&a!==document.body;a=a.parentElement)
+      if(/grid|flex/.test(getComputedStyle(a.parentElement).display)) a.style.minWidth='0';
+    f.addEventListener('scroll',function(){ f.classList.toggle('__end',f.scrollLeft+f.clientWidth>=f.scrollWidth-4); },{passive:true});
+    /* a drawing whose left edge is mostly ground opens at its middle */
+    if(s.getAttribute('data-open')==='middle') f.scrollLeft=(f.scrollWidth-f.clientWidth)/2;
+  }
+  function fit(){
+    if(!phone.matches) return;
+    [].forEach.call(document.querySelectorAll('svg[viewBox]'),function(s){
+      if(s.classList.contains('__fsd')||s.closest('.flow,#__rb,#__rb-pill,#__long-idx,button,a')||s.parentElement.closest('svg')) return;
+      var w=s.getBoundingClientRect().width; if(w<30) return;
+      var m=smallest(s); if(!m||m>=FLOOR-.5) return;
+      s.style.setProperty('--fsw',Math.ceil(w*FLOOR/m)+'px'); frame(s);
+    });
+    /* a canvas has no text to measure: it states the size it sets its words at,
+       and its own script redraws it at the new width */
+    [].forEach.call(document.querySelectorAll('canvas[data-words]:not(.__fsd)'),function(c){
+      var r=c.getBoundingClientRect(),d=c.__wide||(c.__wide=+c.getAttribute('data-wide')||1100),m=c.getAttribute('data-words')*r.width/d;
+      if(r.width<30||m>=FLOOR-.5) return;
+      c.style.setProperty('--fsw',Math.ceil(d*FLOOR/c.getAttribute('data-words'))+'px'); frame(c); dispatchEvent(new Event('resize'));
+    });
+  }
+  var due=null;
+  function soon(){ clearTimeout(due); due=setTimeout(fit,120); }
+  addEventListener('load',soon); addEventListener('resize',soon,{passive:true});
+  document.addEventListener('toggle',soon,true); document.addEventListener('click',soon);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(soon);
+})();
+/* the trail, for the pages without the bar (the tools) */
 (function(){
   if(window.__trailed) return; window.__trailed=1;
   if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){
@@ -1452,6 +1569,137 @@ body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
     }
     put(u+location.hash);
     addEventListener('hashchange',function(){ put(u+location.hash); });
+  }catch(e){}
+})();
+/* Passage return strip for standalone pieces. The address schema below is
+   site.js's own atlas-url block, copied in by the build; check 10b fails
+   when the two differ. */
+/* atlas-url:begin
+   The one place the Atlas address is spelled. The build copies this block,
+   byte for byte, into atlas.html ahead of atlas.js and into the return
+   script of every standalone piece, and fails when a copy drifts or when a
+   view token used anywhere else is not one of VIEWS. Selection is sel and
+   own; mark and owner are read as older spellings and never written. */
+(function (w) {
+  if (w.__atlasUrl) return;
+  var VIEWS = { globe: "Globe", plan: "Planisphere", equal: "Equal Earth", list: "List" };
+  var ALIAS = { eqearth: "equal", planisphere: "plan" };
+  var ROLES = { audit: "Audit", tax: "Tax", fpa: "FP&A", data: "Data", consulting: "Consulting" };
+  var KEYS = ["yaw", "pitch", "zoom", "view", "plan", "sel", "own", "mark", "owner", "doc", "sample", "compare"];
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  function view(v) {
+    v = String(v == null ? "" : v).toLowerCase();
+    if (has(ALIAS, v)) v = ALIAS[v];
+    return has(VIEWS, v) ? v : "globe";
+  }
+  function read(sp) {
+    var v = sp.has("view") ? view(sp.get("view")) : (sp.get("plan") === "1" ? "plan" : null);
+    return {
+      lens: sp.get("lens"), yaw: sp.get("yaw"), pitch: sp.get("pitch"), zoom: sp.get("zoom"), view: v,
+      sel: sp.get("sel") || sp.get("mark"), own: sp.get("own") || sp.get("owner"),
+      doc: sp.get("doc"), sample: sp.get("sample"), compare: sp.get("compare")
+    };
+  }
+  function put(sp, k, v) { if (v == null || v === "" || v === false) sp.delete(k); else sp.set(k, String(v)); }
+  function apply(sp, st) {
+    if ("lens" in st) put(sp, "lens", st.lens && st.lens !== "all" ? st.lens : null);
+    if ("yaw" in st || "pitch" in st) {
+      var ok = st.yaw != null && st.yaw !== "" && st.pitch != null && st.pitch !== "";
+      put(sp, "yaw", ok ? st.yaw : null); put(sp, "pitch", ok ? st.pitch : null);
+    }
+    if ("zoom" in st) put(sp, "zoom", st.zoom != null && +st.zoom !== 1 ? st.zoom : null);
+    if ("view" in st) { sp.delete("plan"); var v = view(st.view); put(sp, "view", v === "globe" ? null : v); }
+    if ("sel" in st) { sp.delete("mark"); put(sp, "sel", st.sel); }
+    if ("own" in st) { sp.delete("owner"); put(sp, "own", st.own); }
+    if ("doc" in st) put(sp, "doc", st.doc);
+    if ("sample" in st) put(sp, "sample", st.sample);
+    if ("compare" in st) put(sp, "compare", st.compare ? "1" : null);
+    return sp;
+  }
+  function strip(sp) { KEYS.forEach(function (k) { sp.delete(k); }); return sp; }
+  function write(st, push) {
+    try {
+      var u = new URL(location.href);
+      apply(u.searchParams, st);
+      var next = u.pathname + u.search + u.hash;
+      if (next === location.pathname + location.search + location.hash) return;
+      if (push) history.pushState(history.state, "", next);
+      else history.replaceState(history.state, "", next);
+    } catch (e) {}
+  }
+  function fromReturn(ret, lens) {
+    var r = lens === "all" ? null : (lens && lens !== "all" ? lens : (ret.lens && ret.lens !== "all" ? ret.lens : null));
+    return {
+      lens: r,
+      yaw: ret.yaw, pitch: ret.pitch, zoom: ret.zoom, view: ret.view,
+      sel: ret.frag || "", own: ret.owner || "", doc: ret.slug || ""
+    };
+  }
+  function label(ret, lens) {
+    var bits = ["Atlas"];
+    if (ret.markTitle) bits.push(ret.markTitle);
+    var v = view(ret.view);
+    if (v !== "globe") bits.push(VIEWS[v]);
+    var r = lens === "all" ? null : (lens && lens !== "all" ? lens : (ret.lens && ret.lens !== "all" ? ret.lens : null));
+    if (r) bits.push(has(ROLES, r) ? ROLES[r] : r);
+    return bits.join(" \u00b7 ");
+  }
+  function returnHref(ret, lens) {
+    var u = new URL("atlas.html", location.href);
+    apply(u.searchParams, fromReturn(ret, lens));
+    return "atlas.html" + u.search;
+  }
+  w.__atlasUrl = { VIEWS: VIEWS, ROLES: ROLES, view: view, read: read, apply: apply, strip: strip,
+                   write: write, fromReturn: fromReturn, label: label, returnHref: returnHref };
+})(window);
+/* atlas-url:end */
+(function(){
+  if(document.getElementById('passage-return')) return;
+  try{
+    if(location.hash && location.hash.length>1){
+      var fid=decodeURIComponent(location.hash.slice(1));
+      var tel=document.getElementById(fid);
+      if(tel){
+        var anc=tel.parentElement;
+        while(anc){ if(anc.tagName==='DETAILS'&&!anc.open) anc.open=true; anc=anc.parentElement; }
+      }
+    }
+  }catch(e){}
+  try{
+    var U=window.__atlasUrl;
+    var raw=sessionStorage.getItem('atlas.return');
+    if(!raw||!U) return;
+    var ret=JSON.parse(raw);
+    if(!ret||!ret.docUrl) return;
+    var pageFile=location.pathname.split('/').pop()||'index.html';
+    var destFile=String(ret.docUrl).split('#')[0].split('?')[0].split('/').pop();
+    if(destFile && destFile!==pageFile) return;
+    var role=new URLSearchParams(location.search).get('lens')||sessionStorage.getItem('lens')||ret.lens||'all';
+    if(role!=='all'&&!Object.prototype.hasOwnProperty.call(U.ROLES,role)) role='all';
+    var nav=document.createElement('nav');
+    nav.id='passage-return';
+    nav.className='passage-ret';
+    nav.setAttribute('aria-label','Return to Atlas mark');
+    var info=document.createElement('span');
+    info.className='passage-ret-info';
+    info.textContent=U.label(ret,role);
+    var acts=document.createElement('span');
+    acts.className='passage-ret-acts';
+    var a=document.createElement('a');
+    a.className='passage-ret-link';
+    a.href=U.returnHref(ret,role);
+    a.textContent='\u2190 Return to exact Atlas mark';
+    var x=document.createElement('button');
+    x.type='button';
+    x.className='passage-ret-x';
+    x.setAttribute('aria-label','Dismiss Atlas return bar');
+    x.textContent='\u00d7';
+    x.addEventListener('click',function(){ try{sessionStorage.removeItem('atlas.return');}catch(e){} nav.remove(); });
+    acts.appendChild(a); acts.appendChild(x);
+    nav.appendChild(info); nav.appendChild(acts);
+    var rb=document.getElementById('__rb');
+    if(rb&&rb.parentNode) rb.parentNode.insertBefore(nav,rb.nextSibling);
+    else document.body.insertBefore(nav,document.body.firstChild);
   }catch(e){}
 })();
 </script>

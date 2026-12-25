@@ -1,0 +1,14 @@
+/* ------------------------------------------------- what follows a scene ----
+   Two pieces more and the way to trace the figure: one short row, so the next
+   scene is on its way up as soon as this one is done with. */
+.exhibit{padding-bottom:clamp(1.1rem,1.8vw,1.6rem)}
+.exhibit+.exhibit,.second+.exhibit,.exhibit+.second{padding-top:clamp(2.4rem,4vw,3.7rem)}
+.second{padding-bottom:clamp(2rem,3.4vw,3rem)}
+.home .ex-more{margin-top:clamp(1.4rem,2.4vw,2rem);padding-top:.85rem}
+.home .trace{margin-top:.2rem}
+#audit .ex-more{margin-top:0;padding-top:.2rem}
+#audit .trace{padding-bottom:clamp(1.4rem,2.4vw,2.2rem)}
+@media (min-width:47.5rem){
+  .home .ex-more{display:grid;grid-template-columns:9.6rem minmax(0,1fr);gap:0 1rem;align-items:baseline}
+  .home .ex-more h3{margin:0}
+}

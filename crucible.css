@@ -2,7 +2,7 @@
 .cm-wrap {
   --killed: #982e31;
   --ink-3: var(--ink-2);
-  --mono: ui-monospace, "Liberation Mono", monospace;
+  --mono: "InterVar", ui-sans-serif, system-ui, sans-serif;
   --radius: 0px;
   overflow-wrap: anywhere;
 }
@@ -14,23 +14,18 @@
 .cm-wrap :is(a, summary, button, input) { scroll-margin-block: 4rem 6rem }
 .cm-wrap a { text-underline-offset: .19em }
 .cm-wrap :is(button, input[type=search], .chip) { border-radius: var(--radius); border-color: var(--ink-2) }
-header.cm-mast { padding: 1.75rem 0; margin: 0; border: none }
-.cm-kicker, .register, .run-index span, .return {
-  font: 600 .72rem/1.4 var(--mono);
-  letter-spacing: .085em;
-  text-transform: uppercase;
-}
-.cm-kicker { border-bottom: 2px solid var(--ink); padding-bottom: .65rem; gap: .25rem 1rem }
+header.cm-mast { padding: 1.9rem 0; margin: 0; border: none }
+.cm-kicker, .register, .run-index span, .return { font: 500 .875rem/1.45 var(--mono) }
+.cm-kicker { border-bottom: 1px solid var(--rule-strong); padding-bottom: .65rem; gap: .25rem 1.25rem }
 .cm-kicker :last-child { margin-left: auto }
 .run { display: grid; gap: 0 3.5%; grid-template-columns: minmax(0, 41fr) minmax(0, 59fr) }
 .run > :not(.brief, #matrix) { grid-column: 1 / -1 }
-.run h1 { font-size: clamp(2rem,4vw,3.65rem); letter-spacing: -.045em; line-height: 1.02 }
+.run h1 { font-size: clamp(2rem,4vw,3.65rem) }
 .run .cm-standfirst { font-size: 1rem; line-height: 1.5; margin-top: 1.3rem; color: var(--ink) }
 .run .cm-standfirst:last-child { color: var(--ink-2); font-size: .85rem }
 .cm-verdict { display: block; border: none; border-block: 1px solid var(--rule-strong);
-  padding: 1rem; margin: 1.4rem 0 0 }
-.cm-bigstat { font: 680 clamp(1.7rem,3.4vw,3rem)/1 "InterVar",sans-serif; letter-spacing: -.04em }
-.cm-bigstat small { font: 500 .75rem/1.45 var(--mono); letter-spacing: .07em; margin: .4rem 0 }
+  padding: 1rem 0; margin: 1.4rem 0 0 }
+.cm-bigstat small { font: 500 .875rem/1.45 var(--mono); margin: .4rem 0 }
 .cm-verdict p { font-size: .95rem }
 .cm-verdict a { white-space: nowrap; font-family: var(--mono); font-weight: bold }
 .cm-verdict .cm-note { margin-top: .5rem; font-size: .85rem }
@@ -47,7 +42,7 @@ header.cm-mast { padding: 1.75rem 0; margin: 0; border: none }
 .register, .key { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem }
 .tallies { display: flex; justify-content: space-between; gap: .3rem; margin: 1rem 0; flex-wrap: wrap }
 .tallies span { color: var(--fate); font-size: .85rem; font-weight: 560 }
-.tallies b { display: block; font: 620 2rem/1.1 "InterVar", sans-serif; font-variant-numeric: tabular-nums }
+.tallies b { display: block; font: 400 clamp(1.8rem,3vw,2.5rem)/1.05 var(--serif) }
 #matrix i { font: bold 1.1rem/1 var(--mono) }
 .tiles { display: grid; grid-template-columns: repeat(8,minmax(0,1fr)); gap: 5px }
 .tiles a {
@@ -113,7 +108,7 @@ header.cm-mast { padding: 1.75rem 0; margin: 0; border: none }
 }
 
 /* Each strip follows the order of the corresponding claim docket. */
-.cockpit h1 { font-size: clamp(2.1rem,5vw,4rem) }
+.cockpit h1 { font-size: clamp(2.3rem,5vw,4.3rem) }
 .cockpit summary { cursor: pointer; color: var(--accent); margin-top: 1rem; width: fit-content }
 .cockpit .cm-standfirst { max-width: 78ch; margin-top: .75rem }
 #runs .cm-grid { display: block }
@@ -146,9 +141,8 @@ header.cm-mast { padding: 1.75rem 0; margin: 0; border: none }
   #matrix { margin-top: 1.5rem }
 }
 @media (max-width: 48rem) {
-  .cm-wrap { padding-inline: 1rem }
   header.cm-mast { padding-block: 1rem }
-  .cm-kicker { margin-bottom: .7rem; font-size: .66rem; letter-spacing: .04em; gap: .2rem .6rem }
+  .cm-kicker { margin-bottom: .9rem; gap: .2rem .8rem }
   .cm-kicker :last-child { margin-left: 0 }
   .run h1 { font-size: clamp(1.6rem,7vw,2.4rem) }
   .run .cm-standfirst { margin-top: .65rem; font-size: .94rem; line-height: 1.4 }
@@ -165,7 +159,7 @@ header.cm-mast { padding: 1.75rem 0; margin: 0; border: none }
   .tiles a { font-size: .72rem }
   #runs .cm-grid > :last-child { display: flex; flex-direction: column }
   #runs h2 { order: -2; margin: 0 }
-  #runs .run-index { order: -1 }
+  #runs :is(.strip-key, .run-index) { order: -1 }
   #runs table { display: flex; flex-direction: column }
   #runs caption { order: 1; padding: .8rem 0 0 }
   #runs tbody { grid-template-columns: 1fr }
@@ -199,4 +193,18 @@ header.cm-mast { padding: 1.75rem 0; margin: 0; border: none }
   .return { display: none }
   .cm-wrap details::details-content { content-visibility: visible }
   .cm-wrap .claim[hidden] { display: block }
+}
+
+/* The key to the strips: each swatch is a cell of a strip, at its own height,
+   and on paper the strips and the key keep their colours. */
+.strip-key { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1.4rem; margin: 1.4rem 0 .4rem; color: var(--ink-2); font-size: .9rem; max-width: none }
+.strip-key span { display: inline-flex; align-items: baseline; gap: .5rem }
+.strip-key i { background: var(--fate); width: .55rem; height: 1rem; align-self: end; margin-bottom: .15rem }
+.strip-key [data-fate="CONTESTED"] i { height: .65rem }
+.strip-key [data-fate="UNDETERMINED"] i { height: .35rem }
+@media print {
+  .strip i, .strip-key i { -webkit-print-color-adjust: exact; print-color-adjust: exact }
+  .cm-wrap :is(.strip, .strip-key) [data-fate="HELD"] { --fate: #0f6b58 }
+  .cm-wrap :is(.strip, .strip-key) [data-fate="NARROWED"] { --fate: #b08a52 }
+  .cm-wrap :is(.strip, .strip-key) [data-fate="KILLED"] { --fate: #a5382b }
 }

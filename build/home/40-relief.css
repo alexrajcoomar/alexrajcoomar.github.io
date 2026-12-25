@@ -1,0 +1,87 @@
+/* FP&A: the map */
+.vm-box{position:relative;padding:0 0 2.6rem 3.4rem}
+.vm-plot{position:relative;height:clamp(19rem,38vw,29rem)}
+.vm-plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.vm-plot path{fill:none;vector-effect:non-scaling-stroke}
+.vm-fine{stroke:var(--accent);stroke-width:.7;opacity:.62}
+.vm-main{stroke:var(--accent);stroke-width:1.5}
+.vm-plot .vm-reach{fill:color-mix(in srgb,var(--accent) 24%,transparent)}
+.vm-close{stroke:var(--ink);stroke-width:2.2}
+.vm-way{stroke:var(--ink);stroke-width:2.2}
+.vm-b{stroke-dasharray:7 5}
+.vm-l{position:absolute;transform:translate(-50%,-50%);padding:.05rem .3rem;background:var(--paper);font-size:.92rem;line-height:1.25;color:var(--accent);font-weight:560}
+.vm-lc{color:var(--ink);white-space:nowrap;transform:translate(calc(-100% - .5rem),-50%)}
+.vm-step{color:var(--ink);font-weight:600;white-space:nowrap}
+@media (max-width:47.49rem){.vm-more{display:none}}
+.vm-p{position:absolute;width:0;height:0}
+.vm-p::before{content:"";position:absolute;width:13px;height:13px;margin:-6.5px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px var(--paper)}
+.vm-p b{position:absolute;bottom:.75rem;padding:.1rem .35rem;background:var(--paper);font-family:var(--serif);font-size:1.45rem;line-height:1.1;font-weight:420;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:lining-nums}
+.vm-p.ne b{left:.6rem}.vm-p.nw b{right:.6rem}
+.vm-box>p{margin:0;font-size:.95rem;color:var(--ink-2)}
+.vm-box>p b{font-weight:560;color:var(--ink)}
+.vm-x{display:flex;justify-content:space-between;position:absolute;left:3.4rem;right:0;bottom:.7rem}
+.vm-y{position:absolute;left:0;top:0;bottom:2.6rem;width:2.8rem;text-align:right}
+.vm-y span{position:absolute;right:0;transform:translateY(-50%)}
+.vm-y span:nth-child(1){top:0}.vm-y span:nth-child(2){top:41%}.vm-y span:nth-child(3){top:100%}
+.vm-yt{position:absolute;left:3.4rem;top:-2rem}
+.fig-vm{padding-top:2rem}
+@media (max-width:47.49rem){
+  .vm-box{padding-left:0}.vm-y{display:none}.vm-x{left:0}.vm-yt{left:0}
+  .vm-p b{font-size:1.15rem}
+}
+
+/* the relief: a canvas, with every word over it upright and in the page's own type */
+.fig-vm .rl{display:none}
+@media screen{
+  .fig-vm.rl-live .vm-box{display:none}
+  .fig-vm.rl-live .rl{display:block}
+  .fig-vm.rl-live{padding-top:0;margin-top:.6rem}
+}
+.rl-stage{position:relative;height:clamp(25rem,41vw,37rem)}
+.rl-stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.rl-words{position:absolute;inset:0;pointer-events:none}
+.rl-l{position:absolute;left:0;top:0;white-space:nowrap;font-size:.9rem;line-height:1.3;color:var(--ink-2);font-variant-numeric:lining-nums tabular-nums}
+.rl-l i{display:block;font-style:normal;font-size:.86rem;line-height:1.25;color:var(--ink-2)}
+.rl-l b{display:block;font-family:var(--serif);font-weight:420;color:var(--ink);letter-spacing:-.018em}
+.rl-flag{padding:.05rem .35rem .1rem;text-align:center;background:color-mix(in srgb,var(--paper) 86%,transparent)}
+.rl-flag b{font-size:1.65rem;line-height:1.05}
+.rl-base{padding:0 .3rem;background:color-mix(in srgb,var(--paper) 88%,transparent)}
+.rl-base b{font-size:1.2rem;line-height:1.2}
+.rl-mark{padding:0 .22rem;background:var(--paper);font-weight:560;color:var(--accent);font-size:.86rem;line-height:1.2}
+.rl-shut,.rl-step{padding:0 .3rem;background:color-mix(in srgb,var(--paper) 90%,transparent);color:var(--ink);font-weight:560}
+.rl-axis{color:var(--ink);font-weight:560}
+.rl-big{position:absolute;left:0;top:0;margin:0;max-width:18rem;pointer-events:none}
+.rl-big b{display:block;font-family:var(--serif);font-size:2rem;line-height:1;font-weight:400;letter-spacing:-.02em;color:var(--accent);font-variant-numeric:lining-nums}
+.rl-big span{display:block;margin-top:.3rem;font-size:.95rem;line-height:1.4;color:var(--ink-2)}
+.rl-grip{position:absolute;left:0;top:0;z-index:2;touch-action:none}
+.rl-grip::before{content:"";position:absolute;inset:-7px;border-radius:50%}
+.rl-grip:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.rl .invite{margin-top:.4rem}
+.rl-go{display:inline-block;margin:-.65rem 0;padding:.65rem 0;border:0;background:none;font:inherit;color:inherit;cursor:pointer}
+.rl-go b{font-weight:600;color:var(--accent)}
+.rl-go:hover b{text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
+.rl-go:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* the figure the role list promised, then the drawing across the whole width
+   of the scene, then the words about it */
+#fpa .ex-say{display:contents}
+#fpa .ex-fig{margin-top:.9rem}
+@media (min-width:64rem){
+  #fpa .scene{display:grid;grid-template-columns:minmax(0,1fr);gap:.9rem}
+  #fpa .ex-fig{margin-top:0}
+  #fpa .ex-draw{order:1}
+  #fpa .ex-say :is(.ex-p,.links){order:2;margin-top:0;max-width:46rem}
+}
+@media (max-width:63.99rem){
+  #fpa .scene{display:flex;flex-direction:column}
+  #fpa .ex-draw{order:1;margin-top:1.2rem}
+  #fpa .ex-say :is(.ex-p,.links){order:2}
+}
+@media (max-width:47.49rem){
+  .rl-stage{height:25rem}
+  .rl-l,.rl-l i{font-size:.78rem}
+  .rl-flag b{font-size:1.25rem}.rl-base b{font-size:1rem}
+  .rl-mark{font-size:.75rem}
+  .rl-big b{font-size:1.65rem}.rl-big span{font-size:.9rem;max-width:12rem}
+}
+@media print{.fig-vm .rl{display:none!important}}

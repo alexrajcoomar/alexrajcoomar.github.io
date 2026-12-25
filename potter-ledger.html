@@ -6,15 +6,15 @@
 <title>The Potter Ledger</title>
 <link rel="stylesheet" href="case-method.css">
 <style id="case-page">
-.cp-note{margin:26px 0 0;padding:16px 20px;border:1px solid var(--rule-strong);border-left:4px solid var(--ref);background:var(--panel);font-size:.98rem;color:var(--ink-2);max-width:76ch}
-.cp-note b{color:var(--ink)}
-.cm-mast + .cm-sec{border-top:0;padding-top:8px}
+.cp-note{margin:1.6rem 0 0;padding:1rem 0 0;border-top:1px solid var(--rule-strong);font-size:1rem;line-height:1.6;color:var(--ink-2);max-width:44rem}
+.cp-note b{color:var(--ink);font-weight:600}
+.cm-mast + .cm-sec{border-top:0;padding-top:.5rem}
 .cp-skip{position:absolute;left:-9999px}
 .cp-skip:focus{left:12px;top:12px;background:var(--paper);color:var(--ink);padding:8px 14px;border:2px solid var(--accent);z-index:9}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.cp-fig{margin:24px 0;max-width:460px}
+.cp-fig{margin:1.5rem 0;max-width:29rem}
 .cp-fig svg{display:block;width:100%;height:auto}
-.cp-fig figcaption{font-size:.88rem;color:var(--ink-2);margin-top:8px;line-height:1.5}
+.cp-fig figcaption{font-size:.88rem;color:var(--ink-2);margin-top:.5rem;line-height:1.5}
 .cp-fig .t{fill:var(--ink);font-size:13px;font-variant-numeric:tabular-nums}
 .cp-fig .l{fill:var(--ink-2);font-size:12px}
 .cp-fig .ax{stroke:var(--rule-strong);stroke-width:1}
@@ -22,48 +22,45 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .cp-fig .bar{fill:var(--ink-3)}
 .cp-fig .hot{fill:var(--accent)}
 .cp-fig .ln{fill:none;stroke:var(--accent);stroke-width:2}
-.cp-cards{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);margin-top:20px}
-@media (min-width:1100px){.cp-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.cp-card{border:1px solid var(--rule);background:var(--panel);padding:18px 20px;min-width:0}
-.cp-card h3{margin:0 0 10px}
-.cp-card p{margin:0 0 12px;font-size:.97rem;line-height:1.55}
-.cp-try{border-top:1px solid var(--rule-strong);padding-top:12px}
+.cp-cards{display:grid;gap:0 clamp(1.5rem,3.4vw,3rem);grid-template-columns:minmax(0,1fr);margin-top:1.25rem}
+@media (min-width:68.75rem){.cp-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cp-card{border-top:1px solid var(--rule-strong);padding:1.1rem 0 2rem;min-width:0}
+.cp-card h3{margin:0 0 .6rem}
+.cp-card p{margin:0 0 .75rem;font-size:.97rem;line-height:1.55}
+.cp-try{border-top:1px solid var(--rule);padding-top:.75rem}
 .cp-try summary{cursor:pointer;color:var(--accent);min-height:44px;display:flex;align-items:center;font-size:.95rem}
 .cp-card .why{color:var(--ink-2)}
-.cp-v{display:inline-block;font-weight:640;font-size:.9rem;margin:0 0 6px}
-.cp-v.ok{color:var(--tool)}
+.cp-v{display:inline-block;font-weight:600;font-size:.9rem;margin:0 0 .4rem}
+.cp-v.ok{color:var(--ink)}
 .cp-v.part{color:var(--ref)}
 .cp-v.no{color:var(--accent)}
 .cp-src{padding-left:1.4rem}
-.cp-src li{margin:0 0 8px;overflow-wrap:anywhere;max-width:var(--measure)}
-.cm-tblwrap table{font-variant-numeric:tabular-nums}
-.cm-tblwrap td.num,.cm-tblwrap th.num{text-align:right;padding-right:14px;white-space:nowrap}
-.cm-tblwrap tbody th,.cm-tblwrap tfoot th{font-family:inherit;font-size:.92rem;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:560;border-bottom:1px solid var(--rule);padding:8px 14px 8px 0;vertical-align:top}
-.cm-tblwrap tfoot td,.cm-tblwrap tfoot th{font-weight:640;color:var(--ink)}
-.cm-tblwrap caption{color:var(--ink-2)}
+.cp-src li{margin:0 0 .5rem;overflow-wrap:anywhere;max-width:var(--measure)}
+.cm-tblwrap td.num,.cm-tblwrap th.num{text-align:right;padding-right:.9rem;white-space:nowrap}
+.cm-tblwrap tbody th,.cm-tblwrap tfoot th{font-size:.92rem;color:var(--ink);font-weight:560;border-bottom:1px solid var(--rule);padding:.5rem .9rem .5rem 0;vertical-align:top}
+.cm-tblwrap tfoot td,.cm-tblwrap tfoot th{font-weight:600;color:var(--ink)}
 .cm-sec ul{max-width:var(--measure);padding-left:1.2rem}
-.cm-sec li{margin:0 0 8px}
-.cp-more{margin:18px 0}
+.cm-sec li{margin:0 0 .5rem}
+.cp-more{margin:1.1rem 0}
 .cp-more summary{cursor:pointer;color:var(--accent);min-height:44px;display:flex;align-items:center}
-.cp-set{display:flex;flex-wrap:wrap;gap:14px 28px;margin:0 0 18px}
+.cp-set{display:flex;flex-wrap:wrap;gap:.9rem 1.75rem;margin:0 0 1.1rem}
 .cp-set[hidden]{display:none}
 .cp-set fieldset{border:0;padding:0;margin:0;min-width:0}
-.cp-set legend{font-size:.9rem;color:var(--ink-2);padding:0 0 6px}
-.cp-set button{font:inherit;font-size:.92rem;min-height:44px;padding:8px 16px;margin:0 8px 6px 0;border:1px solid var(--edge);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:2px}
+.cp-set legend{font-size:.9rem;color:var(--ink-2);padding:0 0 .4rem}
+.cp-set button{font:inherit;font-size:.92rem;min-height:44px;padding:.5rem 1rem;margin:0 .5rem .4rem 0;border:1px solid var(--edge);border-radius:0;background:var(--paper);color:var(--ink);cursor:pointer}
 .cp-set button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .cp-res[hidden]{display:none}
 .cp-res h3{margin-top:0}
-.cp-big{font-size:clamp(2rem,6vw,3rem);line-height:1.05;letter-spacing:-.03em;font-weight:640;margin:0 0 6px;font-variant-numeric:tabular-nums}
+.cp-big{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,7vw,4.6rem);line-height:1;letter-spacing:-.03em;margin:.25rem 0 .6rem}
 @media (max-width:40rem){
-.cm-tblwrap th,.cm-tblwrap tbody th,.cm-tblwrap tfoot th,.cm-tblwrap td,.cm-tblwrap td.num,.cm-tblwrap th.num{padding-right:8px;letter-spacing:0}
-.cm-tblwrap td.num,.cm-tblwrap tbody th,.cm-tblwrap tfoot th{font-family:inherit;font-size:.78rem}
-.cm-tblwrap thead th{font-size:.62rem}
+.cm-tblwrap th,.cm-tblwrap tbody th,.cm-tblwrap tfoot th,.cm-tblwrap td,.cm-tblwrap td.num,.cm-tblwrap th.num{padding-right:.5rem;font-size:.8125rem}
+.cm-tblwrap thead th{font-size:.75rem}
 .cm-tblwrap table tr > :last-child{padding-right:0}
 }
 @media print{.cp-set{display:none}.cp-card{break-inside:avoid}}
 </style>
 <!--__meta-->
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <meta name="description" content="HBO&#x27;s Harry Potter series had spent £147.4m by the end of 2025. Each card starts from a reported figure about the show, the films, the studio tour or the…">
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%2316150f'/><g fill='none' stroke='%23faf9f6' stroke-linecap='round' stroke-linejoin='round'><path d='M12 56 L32 6 L52 56' stroke-width='4.95'/><path d='M20 38 H44' stroke-width='4.95'/><path d='M32 36 L51 56' stroke-width='4.95'/></g></svg>">
@@ -83,16 +80,30 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <meta name="twitter:image" content="https://alexrajcoomar.net/cards/potter-ledger.png">
 <script>
 (function(){
-  var d=document.documentElement;
-  try{var t=localStorage.getItem('theme'); if(t) d.setAttribute('data-theme',t);}catch(e){}
+  var d=document.documentElement,t='dark',paper=false;
+  function kept(){ try{ return localStorage.getItem('theme')==='light'?'light':'dark'; }catch(e){ return t; } }
+  function set(v){
+    if(v===d.getAttribute('data-theme')) return;
+    var own=document.getElementById('themeBtn')||document.getElementById('themebtn');
+    if(own) own.click();
+    if(d.getAttribute('data-theme')!==v) d.setAttribute('data-theme',v);
+  }
+  t=kept(); d.setAttribute('data-theme',t); window.__theme=set;
   new MutationObserver(function(){
-    try{
-      var v=d.getAttribute('data-theme');
-      if(v) localStorage.setItem('theme',v); else localStorage.removeItem('theme');
-    }catch(e){}
+    var v=d.getAttribute('data-theme');
+    if(v!=='light'&&v!=='dark'){ d.setAttribute('data-theme','dark'); return; }
+    if(paper||v===t) return;
+    t=v; try{ localStorage.setItem('theme',v); }catch(e){}
   }).observe(d,{attributes:true,attributeFilter:['data-theme']});
+  addEventListener('storage',function(e){ if(e.key==='theme') set(kept()); });
+  addEventListener('pageshow',function(e){ if(e.persisted) set(kept()); });
+  addEventListener('beforeprint',function(){ paper=true; set('light'); });
+  addEventListener('afterprint',function(){ set(t); setTimeout(function(){ paper=false; },0); });
 })();
 </script>
+<link rel="stylesheet" href="pieces.css?v=76c41817">
+
+<style id="__title">@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}h1{view-transition-name:piece-title;width:fit-content}</style>
 <!--/__meta-->
 </head>
 <body>
@@ -102,58 +113,115 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
      that appears once you have scrolled past it, so there is always a way out.
      Self-contained, because these pages do not load the site stylesheet. -->
 <style id="__rb-style">
+/* the piece's title in the shell's serif, so the page a reader lands on speaks
+   in the voice of the page they left; everything under the title is its own */
+@font-face{font-family:"SourceSerif4";font-style:normal;font-weight:400 640;font-display:swap;src:url("fonts/sourceserif4-chrome.woff2") format("woff2")}
+@font-face{font-family:"SourceSerif4";font-style:italic;font-weight:400;font-display:swap;src:url("fonts/sourceserif4-chrome-italic.woff2") format("woff2")}
+h1{font-family:"SourceSerif4","Iowan Old Style",Georgia,serif !important;font-weight:400 !important;letter-spacing:-.024em !important;line-height:1.04 !important;font-optical-sizing:auto}
+h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spacing:-.016em}
+/* The main header, line for line: the same column, the same height, the name
+   in the same serif at the same size, so the bar holds still when a reader
+   comes in from the site. --u is the site's rem, for a page that sets its own,
+   and it grows on a wide screen by the rule the site's own does. */
+@media (min-width:100rem){#__rb#__rb{--u:clamp(16px,min(8px + .5vw,1.76svh),20px)}}
 #__rb{
-  box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.25rem;
-  padding:.6rem clamp(1rem,4vw,2rem);border-bottom:1px solid #ddd9cf;background:#faf9f6;
-  font:500 13px/1.35 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  color:#55524a;
+  --u:max(16px,1rem);--g:clamp(20px,4vw,48px);
+  box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:0 calc(var(--u)*2);
+  width:auto;max-width:none;margin:0;padding:0 calc(var(--g) + max(0px,50% - var(--u)*41));border:0;border-bottom:1px solid #ddd9cf;border-radius:0;background:#faf9f6;
+  font:520 calc(var(--u)*.95)/1.6 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  letter-spacing:-.005em;color:#55524a;text-align:left;
 }
-#__rb a{color:#14509b;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem}
-#__rb a:hover{text-decoration:underline}
-#__rb .__rb-home{font-weight:640;color:#16150f}
-#__rb .__rb-home i{font-style:normal;font-weight:400;color:#66635a}
-#__rb .__rb-right{margin-left:auto;display:flex;gap:1.1rem;flex-wrap:wrap}
-/* the piece's own row of the statement: origin, words, figures, tables, the
-   same figures the home page prints for it, from the same measurement */
-#__rb .__rb-row{flex-basis:100%;order:3;color:#66635a;font-variant-numeric:tabular-nums;white-space:normal}
-#__rb .__rb-row b{font-weight:600;color:#55524a}
-@media (max-width:44rem){#__rb .__rb-row{flex-basis:100%;order:3;white-space:normal}}
-/* what the piece was built from, in the owner's words, from pieces.json */
-#__rb .__rb-from{flex-basis:100%;order:5;font-weight:400;color:#66635a;line-height:1.4;max-width:70ch}
-#__rb .__rb-from b{font-weight:600;color:#55524a}
-#__rb .__mark{
-  flex:none;align-self:center;color:inherit;
-  /* pinned: six pieces give every svg a width of 100 per cent, and this
-     mark's stroke factor was computed for the size named here. Check 34
-     holds the two to each other. */
-  width:19px;height:19px;
+#__rb a{color:#55524a;border:0;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;min-height:44px}
+#__rb a:hover{color:#14509b}
+#__rb .__rb-home{min-height:calc(var(--u)*4.25);margin-right:auto;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;font-optical-sizing:auto;font-weight:400;font-size:calc(var(--u)*1.5);line-height:1.6;letter-spacing:-.022em;white-space:nowrap;color:#16150f}
+#__rb .__rb-go{display:flex;align-items:center;gap:0 calc(var(--u)*1.9);margin-right:44px}
+#__rb .__rb-right{display:flex;align-items:center;gap:0 calc(var(--u)*.75)}
+#__rb .__rb-right .__rb-cv{padding:0 calc(var(--u)*1.15);min-height:44px;box-sizing:border-box;background:#16150f;color:#faf9f6;font-size:calc(var(--u)*.92);font-weight:600;letter-spacing:normal}
+#__rb .__rb-right .__rb-cv:hover{background:#14509b;color:#faf9f6}
+/* the other theme, as the main pages offer it; without scripts it is absent */
+#__rb #__rb-theme{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:#55524a;cursor:pointer}
+#__rb #__rb-theme[hidden]{display:none}
+#__rb #__rb-theme:hover{color:#14509b}
+#__rb #__rb-theme:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+#__rb #__rb-theme svg{display:block;width:18px;height:18px;min-width:0;max-width:none;margin:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#__rb #__rb-theme .__rb-sun{display:none}
+:root[data-theme="dark"] #__rb #__rb-theme .__rb-sun{display:block}
+:root[data-theme="dark"] #__rb #__rb-theme .__rb-moon{display:none}
+/* a piece's own theme button gives way to the bar's, which presses it */
+:root #themeBtn,:root #themebtn{display:none !important}
+/* the piece's own facts, from the measurement that counts every page, and
+   how it was made, in the owner's words from pieces.json. They stand under
+   the bar's one line, on the page's own ground. */
+#__rb:has(.__rb-row){border-bottom-width:0}
+#__rb:has(.__rb-row)::after{content:"";order:2;flex:0 0 100%;height:1px;background:#ddd9cf;box-shadow:-50vw 0 #ddd9cf,50vw 0 #ddd9cf}
+#__rb.__rb-under:has(.__rb-row)::after{display:none}
+#__rb#__rb .__rb-row,#__rb#__rb .__rb-from{font-size:calc(var(--u)*.875);line-height:1.5;letter-spacing:0;margin:0;padding:calc(var(--u)*.85) 0 0;border:0;background:none;box-shadow:none}
+#__rb .__rb-row{order:3;flex:1 1 auto;color:#55524a}
+#__rb .__rb-from{order:4;flex:0 1 auto;font-weight:400;color:#55524a}
+#__rb .__rb-from[open]{flex-basis:100%}
+#__rb .__rb-from summary{cursor:pointer;gap:0;min-height:0;padding:0;border:0;font:inherit;font-weight:500;list-style:none;background:none;color:inherit}
+#__rb .__rb-from summary::-webkit-details-marker{display:none}
+#__rb .__rb-from summary::before{content:"+";display:inline-block;width:.9em}
+#__rb .__rb-from[open] summary::before{content:"\2212"}
+#__rb .__rb-from summary:hover{color:#14509b}
+#__rb .__rb-from summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#__rb .__rb-from p{margin:.35rem 0 .3rem;max-width:72ch;font:inherit;color:inherit}
+#__rb .__rb-from b{font-weight:600}
+@media (max-width:60rem){#__rb{column-gap:calc(var(--u)*1.2)}#__rb .__rb-go{gap:0 calc(var(--u)*1.35)}}
+@media (max-width:44rem){
+  /* two rows, as on the main pages: the name and the controls, then the places */
+  #__rb{column-gap:0}
+  #__rb .__rb-home{min-height:calc(var(--u)*3.45);font-size:calc(var(--u)*1.32)}
+  #__rb .__rb-right{gap:0 calc(var(--u)*.3)}
+  #__rb .__rb-right .__rb-cv{padding:0 calc(var(--u)*.85);min-height:38px;font-size:calc(var(--u)*.88)}
+  #__rb .__rb-go{order:1;flex:1 0 100%;gap:0 calc(var(--u)*1.75);margin:0;border-top:1px solid #ddd9cf}
+  /* the facts take two short lines, the second shared with how it was made */
+  #__rb#__rb .__rb-row{display:contents}
+  #__rb#__rb .__rb-row,#__rb#__rb .__rb-from{font-size:calc(var(--u)*.8125)}
+  #__rb .__rb-row>*{order:3;padding-top:calc(var(--u)*.7);margin-right:calc(var(--u)*.45)}
+  #__rb .__rb-row>.dossier-counts{flex:1 1 60%;margin-right:0}
+  #__rb .__rb-row>.dossier-cites{padding-top:0}
+  #__rb#__rb .__rb-from{padding-top:0}
+  #__rb .__rb-from[open]{order:5}
+  #__rb .__rb-from summary{display:flex;align-items:center;min-height:44px}
+  #__rb-pill a,#__rb-hire .hire-links a{
+    min-height:44px;min-width:44px;align-items:center;padding-block:.35rem
+  }
 }
-/* Dark has to answer to two things: the reader's system setting, and the
-   theme button on the page, which sets data-theme on <html>. Keyed to the
+@media (max-width:22.5rem){#__rb .__rb-home{font-size:calc(var(--u)*1.2)}#__rb .__rb-right .__rb-cv{padding:0 calc(var(--u)*.65)}#__rb #__rb-theme{width:38px}}
+/* The script in the head puts the reader's choice on <html>, or dark where
+   there is none, before anything is painted. The media query is for a browser
+   that runs no scripts, which gets the theme its system asks for. Keyed to the
    media query alone, the bar stayed paper-white across the top of an essay
-   the reader had just switched to dark, and read as a rendering fault. The
-   media query is scoped so an explicit light choice wins, and the attribute
-   selector is repeated so an explicit dark choice wins on a light system. */
+   the reader had just switched to dark, and read as a rendering fault. */
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) #__rb{background:#0d0e11;border-bottom-color:#26282d;color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb a{color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb a:hover{color:#8fb6ee}
   :root:not([data-theme="light"]) #__rb .__rb-home{color:#f3f3f0}
-  :root:not([data-theme="light"]) #__rb .__rb-home i{color:#8f929a}
-  :root:not([data-theme="light"]) #__rb .__rb-row{color:#8f929a}
-  :root:not([data-theme="light"]) #__rb .__rb-row b{color:#b9bbc1}
-  :root:not([data-theme="light"]) #__rb .__rb-from{color:#8f929a}
-  :root:not([data-theme="light"]) #__rb .__rb-from b{color:#b9bbc1}
-  :root:not([data-theme="light"]) #__rb a{color:#8fb6ee}
-  :root:not([data-theme="light"]) #__rb .__mark{background:#f3f3f0;color:#0d0e11}
+  :root:not([data-theme="light"]) #__rb .__rb-right .__rb-cv{background:#f3f3f0;color:#0d0e11}
+  :root:not([data-theme="light"]) #__rb .__rb-right .__rb-cv:hover{background:#8fb6ee;color:#0d0e11}
+  :root:not([data-theme="light"]) #__rb .__rb-row{color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb .__rb-from{color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb .__rb-from summary:hover{color:#8fb6ee}
+  :root:not([data-theme="light"]) #__rb::after{background:#26282d;box-shadow:-50vw 0 #26282d,50vw 0 #26282d}
+  :root:not([data-theme="light"]) #__rb .__rb-go{border-color:#26282d}
+  :root:not([data-theme="light"]) #__rb #__rb-theme{color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb #__rb-theme:hover{color:#8fb6ee}
 }
 :root[data-theme="dark"] #__rb{background:#0d0e11;border-bottom-color:#26282d;color:#b9bbc1}
+:root[data-theme="dark"] #__rb a{color:#b9bbc1}
+:root[data-theme="dark"] #__rb a:hover{color:#8fb6ee}
 :root[data-theme="dark"] #__rb .__rb-home{color:#f3f3f0}
-:root[data-theme="dark"] #__rb .__rb-home i{color:#8f929a}
-:root[data-theme="dark"] #__rb .__rb-row{color:#8f929a}
-:root[data-theme="dark"] #__rb .__rb-row b{color:#b9bbc1}
-:root[data-theme="dark"] #__rb .__rb-from{color:#8f929a}
-:root[data-theme="dark"] #__rb .__rb-from b{color:#b9bbc1}
-:root[data-theme="dark"] #__rb a{color:#8fb6ee}
-:root[data-theme="dark"] #__rb .__mark{background:#f3f3f0;color:#0d0e11}
+:root[data-theme="dark"] #__rb .__rb-right .__rb-cv{background:#f3f3f0;color:#0d0e11}
+:root[data-theme="dark"] #__rb .__rb-right .__rb-cv:hover{background:#8fb6ee;color:#0d0e11}
+:root[data-theme="dark"] #__rb .__rb-row{color:#b9bbc1}
+:root[data-theme="dark"] #__rb .__rb-from{color:#b9bbc1}
+:root[data-theme="dark"] #__rb .__rb-from summary:hover{color:#8fb6ee}
+:root[data-theme="dark"] #__rb::after{background:#26282d;box-shadow:-50vw 0 #26282d,50vw 0 #26282d}
+:root[data-theme="dark"] #__rb .__rb-go{border-color:#26282d}
+:root[data-theme="dark"] #__rb #__rb-theme{color:#b9bbc1}
+:root[data-theme="dark"] #__rb #__rb-theme:hover{color:#8fb6ee}
 /* The browser's own scrollbars and form controls follow the face in force,
    not the operating system: the lines the site stylesheet carries, wrapped
    in :where() so they weigh nothing. This block sits after the piece's own
@@ -164,35 +232,39 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 :where(:root[data-theme="dark"]){color-scheme:dark}
 :where(:root:has(meta[name="color-scheme"][content="light"])){color-scheme:light}
 /* dossier-chrome:start */
-#__rb{--meta-size:.72rem;--meta-track:.08em;--meta-weight:560;--thead-weight:670;--radius:0px;--ink-2:#55524a;--ink-3:#66635a;--rule:#ddd9cf;--rule-strong:#bfb9aa;}
-@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) #__rb{--meta-size:.72rem;--meta-track:.08em;--meta-weight:560;--thead-weight:670;--radius:0px;--ink-2:#b9bbc1;--ink-3:#8f929a;--rule:#26282d;--rule-strong:#3c3e45;}}
-:root[data-theme="dark"] #__rb{--meta-size:.72rem;--meta-track:.08em;--meta-weight:560;--thead-weight:670;--radius:0px;--ink-2:#b9bbc1;--ink-3:#8f929a;--rule:#26282d;--rule-strong:#3c3e45;}
+#__rb{--meta-size:.875rem;--meta-track:0em;--meta-weight:500;--thead-weight:670;--radius:0px;--ink-2:#55524a;--ink-3:#66635a;--rule:#ddd9cf;--rule-strong:#bfb9aa;}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) #__rb{--meta-size:.875rem;--meta-track:0em;--meta-weight:500;--thead-weight:670;--radius:0px;--ink-2:#b9bbc1;--ink-3:#8f929a;--rule:#26282d;--rule-strong:#3c3e45;}}
+:root[data-theme="dark"] #__rb{--meta-size:.875rem;--meta-track:0em;--meta-weight:500;--thead-weight:670;--radius:0px;--ink-2:#b9bbc1;--ink-3:#8f929a;--rule:#26282d;--rule-strong:#3c3e45;}
 #__rb .dossier{
   display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem .75rem;
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  font-size:max(var(--meta-size),11.52px);letter-spacing:var(--meta-track);
-  font-weight:var(--meta-weight);line-height:1.5;text-transform:uppercase;
-  font-variant-numeric:tabular-nums;color:var(--ink-3);
-  border-top:1px solid var(--rule);padding-top:.5rem;
+  font-family:inherit;font-size:.875rem;letter-spacing:0;font-weight:480;
+  line-height:1.5;text-transform:none;font-variant-numeric:tabular-nums;
+  color:var(--ink-2);border-top:1px solid var(--rule);padding-top:.5rem;
 }
 #__rb .dossier > *{min-width:0;white-space:normal;overflow-wrap:anywhere}
-#__rb .dossier .dossier-origin,#__rb .dossier .dossier-counts{color:var(--ink-2)}
-#__rb .dossier .kind,#__rb .dossier .surf{font-family:inherit;color:var(--ink-2)}
-#__rb .dossier .tag,#__rb .dossier .metadate{text-transform:none;letter-spacing:.01em}
-#__rb .dossier .dossier-status{
-  display:inline-block;border:1px solid var(--rule-strong);border-radius:var(--radius);
-  padding:.12rem .4rem;color:var(--ink-2);font-weight:var(--thead-weight);
-}
+#__rb .dossier .kind,#__rb .dossier .surf{font-family:inherit}
+#__rb .dossier .tag,#__rb .dossier .metadate{letter-spacing:0}
 /* dossier-chrome:end */
 @media print{#__rb{display:none !important}}
 </style>
 <nav id="__rb" aria-label="Portfolio">
-  <a class="__rb-home" href="index.html"><svg class="__mark mk-bar" viewBox="0 0 64 64" width="19" height="19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 56 L32 6 L52 56" stroke-width="3.6"/><path d="M20 38 H44" stroke-width="3.6"/><path d="M32 18 H42 C51 18 51 35 42 36 H32" stroke-width="3.6"/><path d="M32 36 L51 56" stroke-width="3.6"/></svg>Alex Rajcoomar <i>portfolio</i></a>
-  <span class="__rb-row dossier" data-dossier="potter-ledger"><span class="dossier-origin">Origin / Independent</span><span class="dossier-counts">2,469 words / 1 figure / 0 tables</span><span class="dossier-cites">Citation chords / 0</span><span class="dossier-status">Metadata verified by build</span></span>
-  <span class="__rb-right"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email Alex</a><a href="research.html">Research</a><a href="atlas.html">Atlas</a><a href="library.html">All work</a></span>
-  <span class="__rb-from"><b>Built from</b> Alex&#x27;s own research into the reported costs of the Harry Potter series, begun while studying AFM 382; the inputs are in content/potter-ledger.json and every answer is computed by build/potter_ledger.py, written with AI assistance.</span>
+  <a class="__rb-home" href="index.html">Alex Rajcoomar</a>
+  <span class="__rb-go"><a href="library.html">Work</a><a href="atlas.html">Atlas</a><a href="about.html">About</a></span>
+  <span class="__rb-right"><button type="button" id="__rb-theme" aria-label="Light theme" title="Light theme" hidden><svg class="__rb-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="__rb-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.2A8 8 0 0 1 9.8 4 8 8 0 1 0 20 14.2Z"/></svg></button><a class="__rb-cv" href="resume.html">Resume</a></span>
+  <span class="__rb-row dossier" data-dossier="potter-ledger"><span class="dossier-origin">Independent</span><span class="dossier-counts">3,941 words, 1 figure, 0 tables</span></span>
+  <details class="__rb-from"><summary>How it was made, with AI assistance</summary><p><b>Built from</b> Alex&#x27;s own research into the reported costs of the Harry Potter series, begun while studying AFM 382; the inputs are in content/potter-ledger.json and every answer is computed by build/potter_ledger.py, written with AI assistance.</p></details>
 </nav>
 <script>
+/* the bar's theme button: one press, the other theme, kept for every page */
+(function(){
+  var b=document.getElementById('__rb-theme'),d=document.documentElement;
+  if(!b||!window.__theme) return;
+  function other(){ return d.getAttribute('data-theme')==='light'?'dark':'light'; }
+  function say(){ var t=other()==='light'?'Light theme':'Dark theme'; b.setAttribute('aria-label',t); b.title=t; }
+  b.addEventListener('click',function(){ window.__theme(other()); });
+  new MutationObserver(say).observe(d,{attributes:true,attributeFilter:['data-theme']});
+  say(); b.hidden=false;
+})();
 /* the trail: which passages this browser has opened. The atlas reads it and
    rings them; the record lives in localStorage and never leaves the machine. */
 (function(){
@@ -219,138 +291,237 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <!--/__rb-->
 
 <!--__case-->
+<style>
+.pl-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0 8px}
+@media (max-width:800px){.pl-keys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.pl-keys{grid-template-columns:minmax(0,1fr)}}
+.pl-key{border-top:1px solid var(--rule-strong);padding:10px 0 0}
+.pl-key p{margin:4px 0 0;font-size:.9rem;color:var(--ink-2);line-height:1.45}
+.pl-where{font-size:.82rem;color:var(--accent);font-weight:640;margin:0 0 8px;letter-spacing:.01em}
+.pl-how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 0;padding:0;list-style:none}
+@media (max-width:800px){.pl-how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.pl-how{grid-template-columns:minmax(0,1fr)}}
+.pl-how li{border-top:1px solid var(--rule);padding-top:8px;font-size:.92rem;color:var(--ink-2)}
+.pl-how b{display:block;color:var(--ink);font-size:.98rem;margin-bottom:2px}
+.pl-mark{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px}
+.pl-mark input[type=text]{font:inherit;min-height:44px;padding:6px 10px;border:1px solid var(--rule-strong);background:var(--paper);color:var(--ink);width:8.5rem}
+.pl-mark button{font:inherit;min-height:44px;padding:8px 14px;border:1px solid var(--rule-strong);background:var(--paper);color:var(--ink);cursor:pointer}
+.pl-done{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;cursor:pointer;margin-top:8px}
+.pl-ok{color:var(--tool);font-weight:640}
+.pl-no{color:var(--accent);font-weight:640}
+.pl-prog{margin:10px 0 0;color:var(--ink-2)}
+</style>
+
 <a class="cp-skip" href="#main">Skip to content</a>
 <main class="cm-wrap" id="main">
 <header class="cm-mast">
-<p class="cm-kicker"><span>Costs, decisions and reporting</span><span>19 worked cards</span></p>
+<p class="cm-kicker"><span>Costs, decisions and reporting</span><span>22 worked cards</span></p>
 <h1>The Potter Ledger</h1>
-<p class="cm-standfirst">HBO&#8217;s Harry Potter series had spent £147.4m, about $197m, by the end of 2025, with filming still running. These 19 cards use reported figures like that one to work through costing, decisions, a tax credit and the accounts.</p>
+<p class="cm-standfirst">HBO&#8217;s Harry Potter series had spent £147.4m, about $197m, by the end of 2025, with filming still running. These 22 cards use reported figures like that one to work through costing, decisions, a tax credit and the accounts.</p>
 <p class="cp-note"><b>What is real, and who did what.</b> Figures under &#8220;Reported&#8221; come from the numbered sources. The numbers under &#8220;Try it&#8221; are made up and describe no company. The research and the questions are Alex&#8217;s. An AI agent helped write the practice cases, the code that computes every answer, and this page. It is unofficial and not affiliated with HBO or Warner Bros.</p>
-<figure class="cp-fig"><svg viewBox="0 0 420 184" role="img" aria-label="Reported production cost in US dollars: Half-Blood Prince, the costliest film $250m, The Secrets of Dumbledore $200m, HBO season 1, to the end of 2025 $197m, Game of Thrones, final season $90m"><text class="l" x="0" y="13">Half-Blood Prince, the costliest film</text><rect class="bar" x="0" y="20" width="340.0" height="16"/><text class="t" x="348.0" y="33">$250m</text><text class="l" x="0" y="61">The Secrets of Dumbledore</text><rect class="bar" x="0" y="68" width="272.0" height="16"/><text class="t" x="280.0" y="81">$200m</text><text class="l" x="0" y="109">HBO season 1, to the end of 2025</text><rect class="hot" x="0" y="116" width="267.9" height="16"/><text class="t" x="275.9" y="129">$197m</text><text class="l" x="0" y="157">Game of Thrones, final season</text><rect class="bar" x="0" y="164" width="122.4" height="16"/><text class="t" x="130.4" y="177">$90m</text></svg><figcaption>Reported production cost in US dollars. Season 1 is spending to date only, converted by the source. The Game of Thrones figure is the widely reported $15m an episode, for 6 episodes. <a href="#src-cbm" aria-label="Source 1">[1]</a> <a href="#src-yahoo" aria-label="Source 2">[2]</a> <a href="#src-hbp" aria-label="Source 10">[10]</a> <a href="#src-fb" aria-label="Source 8">[8]</a></figcaption></figure>
+<figure class="cp-fig"><svg viewBox="0 0 420 184" role="img" aria-label="Reported production cost in US dollars: Half-Blood Prince, the costliest film $250m, The Secrets of Dumbledore $200m, HBO season 1, to the end of 2025 $197m, Game of Thrones, final season $90m"><text class="l" x="0" y="13">Half-Blood Prince, the costliest film</text><rect class="bar" x="0" y="20" width="340.0" height="16"/><text class="t" x="348.0" y="33">$250m</text><text class="l" x="0" y="61">The Secrets of Dumbledore</text><rect class="bar" x="0" y="68" width="272.0" height="16"/><text class="t" x="280.0" y="81">$200m</text><text class="l" x="0" y="109">HBO season 1, to the end of 2025</text><rect class="hot" x="0" y="116" width="267.9" height="16"/><text class="t" x="275.9" y="129">$197m</text><text class="l" x="0" y="157">Game of Thrones, final season</text><rect class="bar" x="0" y="164" width="122.4" height="16"/><text class="t" x="130.4" y="177">$90m</text></svg><figcaption>Reported production cost in US dollars. Season 1 is spending to date only, converted by the source. The Game of Thrones figure is the widely reported $15m an episode, for 6 episodes. <a href="#src-cbm" aria-label="Source 1">[1]</a> <a href="#src-yahoo" aria-label="Source 2">[2]</a> <a href="#src-hbp" aria-label="Source 11">[11]</a> <a href="#src-fb" aria-label="Source 9">[9]</a></figcaption></figure>
+<div class="pl-keys" aria-label="Key figures"><div class="pl-key"><p class="cp-big">£113.4m</p><p>Studio tour pre-tax profit, 2024, up 12.5% on 2023. The same lot where the series films. <a href="#src-t24" aria-label="Source 4">[4]</a> <a href="#src-t23" aria-label="Source 5">[5]</a></p></div><div class="pl-key"><p class="cp-big">$1bn</p><p>Hogwarts Legacy retail sales by May 2023, 15 million units, about $66.67 each. <a href="#src-vgc" aria-label="Source 7">[7]</a></p></div><div class="pl-key"><p class="cp-big">$31</p><p>Per Warner Bros. Discovery share, cash, the raised Paramount offer. <a href="#src-cnbc" aria-label="Source 17">[17]</a></p></div><div class="pl-key"><p class="cp-big">$15.8bn</p><p>Content amortized by Warner Bros. Discovery in 2023: the cost of shows and films expensed as they earn. <a href="#src-k23" aria-label="Source 20">[20]</a></p></div></div>
+<ol class="pl-how"><li><b>Read the reported figure</b>Each card starts with a sourced number.</li><li><b>Name the course method</b>The session, the v4 sheet block, and the compilation page or IFRS heading.</li><li><b>Try it, then check</b>Practice numbers are made up. Enter the key figure, then open the worked answer.</li><li><b>Tick the card done</b>The ticks stay in this browser. 22 cards in all.</li></ol>
+<p class="pl-prog" id="pl-prog">0 of 22 done</p>
 </header>
 <section class="cm-sec" aria-labelledby="cost"><div class="cm-grid"><div class="cm-rail"><b>01</b>Cost</div><div>
 <h2 id="cost">What does an episode cost?</h2>
 <p class="cm-lede">Filming is one part of it. The harder part is deciding which shared costs belong to which episode.</p>
 <div class="cp-cards">
-<article class="cp-card"><h3 id="a-season-is-a-product-and-its-marketing-is-not">A season is a product, and its marketing is not</h3>
+<article class="cp-card" data-k="ep"><p class="pl-where">S02, sheet A, compilation p. 27</p><h3 id="a-season-is-a-product-and-its-marketing-is-not">A season is a product, and its marketing is not</h3>
 <p><b>Reported.</b> Plum Jam Productions, the UK company behind the series, spent about £18.4m in 2024 and £129m in 2025, or £147.4m in all. The accounts do not split this by episode, and the company has housed other productions. <a href="#src-cbm" aria-label="Source 1">[1]</a> <a href="#src-yahoo" aria-label="Source 2">[2]</a></p>
-<p><b>The idea.</b> Cast, crew, sets and effects are product costs. They sit in an asset until the episodes earn revenue. Marketing and head office are period costs, expensed as they happen.</p>
-<div class="cp-try"><p><b>Try it.</b> One episode needs £10m of cast and crew, £4m of studio overhead and a £3m trailer campaign. What does the episode cost?</p><details><summary>Show the answer</summary><p>£14m: £10m direct plus £4m of production overhead. The £3m of marketing is expensed now.</p></details></div></article>
-<article class="cp-card"><h3 id="sets-built-once-make-a-season-mostly-fixed">Sets built once make a season mostly fixed</h3>
+<p><b>The idea.</b> Product cost sits in an asset until the episodes earn revenue. Period cost, including marketing and head office, is expensed when incurred. Direct versus indirect is about tracing to the episode, not about behaviour. Selling costs never enter the cost of what was made.</p>
+<div class="cp-try"><p><b>Try it.</b> One episode needs £10m of cast and crew, £4m of studio overhead and a £3m trailer campaign. What does the episode cost?</p><div class="pl-mark"><label>Episode cost, in millions of pounds <input type="text" inputmode="decimal" data-ans="14" data-tol="0.05" aria-label="Episode cost, in millions of pounds"></label><button type="button">Check</button><span class="pl-mark-out" aria-live="polite"></span></div>
+<details><summary>Show the answer</summary><p>£14m: £10m direct plus £4m of production overhead. The £3m of marketing is expensed now.</p></details></div><label class="pl-done"><input type="checkbox"> Done</label></article>
+<article class="cp-card" data-k="hl"><p class="pl-where">S03, sheet B, compilation p. 79</p><h3 id="sets-built-once-make-a-season-mostly-fixed">Sets built once make a season mostly fixed</h3>
 <p><b>Reported.</b> The sets at Leavesden are expected to serve all 7 seasons. Deadline&#8217;s rough estimate for season 1 is about £18.8m an episode. <a href="#src-yahoo" aria-label="Source 2">[2]</a></p>
-<p><b>The idea.</b> Cost = fixed part + rate &#215; episodes. Two seasons of different length are enough for a first estimate.</p>
-<div class="cp-try"><p><b>Try it.</b> An 8-episode season costs £150m and a 10-episode season costs £170m. Find the fixed cost and the cost of one more episode.</p><details><summary>Show the answer</summary><p>One more episode costs (170 &#8722; 150) &#247; (10 &#8722; 8) = £10m. The fixed part is 170 &#8722; 10 &#215; 10 = £70m. Per episode, that is £18.75m at 8 episodes and £17m at 10.</p></details></div></article>
-<article class="cp-card"><h3 id="later-sets-go-up-faster-than-the-first">Later sets go up faster than the first</h3>
+<p><b>The idea.</b> High-low: Y = a + bX, where X is the number of episodes. Use the highest and lowest activity, not the highest and lowest cost. Then b = (Y high minus Y low) divided by (X high minus X low), and a = Y high minus b times X high. Regression output reads the same way: intercept = a, slope = b.</p>
+<div class="cp-try"><p><b>Try it.</b> An 8-episode season costs £150m and a 10-episode season costs £170m. Find the fixed cost and the cost of one more episode.</p><div class="pl-mark"><label>Fixed cost per season, in millions of pounds <input type="text" inputmode="decimal" data-ans="70" data-tol="0.05" aria-label="Fixed cost per season, in millions of pounds"></label><button type="button">Check</button><span class="pl-mark-out" aria-live="polite"></span></div>
+<details><summary>Show the answer</summary><p>One more episode costs (170 &#8722; 150) &#247; (10 &#8722; 8) = £10m. The fixed part is 170 &#8722; 10 &#215; 10 = £70m. Per episode, that is £18.75m at 8 episodes and £17m at 10.</p></details></div><label class="pl-done"><input type="checkbox"> Done</label></article>
+<article class="cp-card" data-k="lc"><p class="pl-where">S04, sheet C, compilation p. 109</p><h3 id="later-sets-go-up-faster-than-the-first">Later sets go up faster than the first</h3>
 <p><b>Reported.</b> One season is planned for each of the 7 books, on the same lot. <a href="#src-yahoo" aria-label="Source 2">[2]</a></p>
-<p><b>The idea.</b> On a learning curve, the average time per unit falls by a steady percentage each time total output doubles.</p>
-<div class="cp-try"><p><b>Try it.</b> The first large set takes 1,000 crew-days and the curve is 80%. How long do sets 5 to 8 take?</p><details><summary>Show the answer</summary><p>The first 4 sets average 640 days, 2,560 in total. All 8 average 512, or 4,096 in total. Sets 5 to 8 take 4,096 &#8722; 2,560 = 1,536 crew-days. Using 4 &#215; 512 gives 2,048, which is wrong because it prices the later sets at the average of all 8.</p></details></div></article>
-<article class="cp-card"><h3 id="studio-overhead-follows-the-stage-days">Studio overhead follows the stage-days</h3>
+<p><b>The idea.</b> Cumulative average-time learning: each time cumulative output doubles, the average time per unit falls to L of what it was. b = ln L divided by ln 2. Hours for a later batch = total(n) minus total(m), never a count times one average.</p>
+<div class="cp-try"><p><b>Try it.</b> The first large set takes 1,000 crew-days and the curve is 80%. How long do sets 5 to 8 take?</p><div class="pl-mark"><label>Crew-days for the later sets <input type="text" inputmode="decimal" data-ans="1536" data-tol="0.5" aria-label="Crew-days for the later sets"></label><button type="button">Check</button><span class="pl-mark-out" aria-live="polite"></span></div>
+<details><summary>Show the answer</summary><p>b = ln 0.80 divided by ln 2 = −0.3219. The first 4 sets average 640 days, 2,560 in total. All 8 average 512, or 4,096 in total. Sets 5 to 8 take 4,096 &#8722; 2,560 = 1,536 crew-days. Using 4 &#215; 512 gives 2,048, which is wrong because it prices the later sets at the average of all 8.</p></details></div><label class="pl-done"><input type="checkbox"> Done</label></article>
+<article class="cp-card" data-k="oh"><p class="pl-where">S08, sheet F, compilation p. 207</p><h3 id="studio-overhead-follows-the-stage-days">Studio overhead follows the stage-days</h3>
 <p><b>Reported.</b> Warner Bros. completed its purchase of the Leavesden studios in 2010 and announced plans to invest more than £100m there. <a href="#src-leav" aria-label="Source 3">[3]</a></p>
-<p><b>The idea.</b> Set an overhead rate before the year starts: budgeted overhead &#247; budgeted stage-days. Charge each production for the days it uses, then settle the difference at year-end.</p>
-<div class="cp-try"><p><b>Try it.</b> Budget: £60m over 3,000 stage-days. Season 1 uses 1,800. Actual overhead is £63m, on the budgeted days. What is season 1 charged, and what is left over?</p><details><summary>Show the answer</summary><p>The rate is &#163;20,000 a day, so season 1 is charged £36m. The studio applied £60m against £63m spent, so £3m is under-applied.</p></details></div></article>
-<article class="cp-card"><h3 id="a-set-build-is-a-batch-cost">A set build is a batch cost</h3>
+<p><b>The idea.</b> Set a predetermined overhead rate before the year starts: budgeted overhead divided by budgeted stage-days. Charge each production for the days it uses, then settle the difference at year-end. Write a small difference to cost of goods sold, or prorate it.</p>
+<div class="cp-try"><p><b>Try it.</b> Budget: £60m over 3,000 stage-days. Season 1 uses 1,800. Actual overhead is £63m, on the budgeted days. What is season 1 charged, and what is left over?</p><div class="pl-mark"><label>Season 1 overhead charged, in millions of pounds <input type="text" inputmode="decimal" data-ans="36" data-tol="0.05" aria-label="Season 1 overhead charged, in millions of pounds"></label><button type="button">Check</button><span class="pl-mark-out" aria-live="polite"></span></div>
+<details><summary>Show the answer</summary><p>The rate is &#163;20,000 a day, so season 1 is charged £36m. The studio applied £60m against £63m spent, so £3m is under-applied.</p></details></div><label class="pl-done"><input type="checkbox"> Done</label></article>
+<article class="cp-card" data-k="abc"><p class="pl-where">S14, sheet H, compilation p. 360</p><h3 id="a-set-build-is-a-batch-cost">A set build is a batch cost</h3>
 <p><b>Reported.</b> The standing sets are built once and reused across seasons, which is why later episodes are expected to cost less. <a href="#src-yahoo" aria-label="Source 2">[2]</a></p>
-<p><b>The idea.</b> Some costs follow shooting days, some follow set builds, and some follow the season as a whole. Charging them all per day hides what caused them.</p>
-<div class="cp-try"><p><b>Try it.</b> Set construction costs £24m for 60 builds. Season 1 needs 18. What is its share?</p><details><summary>Show the answer</summary><p>£0.4m a build &#215; 18 = £7.2m. Spreading the pool by shooting day would overcharge a later season that reuses old sets.</p></details></div></article>
-<article class="cp-card"><h3 id="the-power-plant-and-the-security-desk-serve-each">The power plant and the security desk serve each other</h3>
+<p><b>The idea.</b> Activity-based costing uses the cost hierarchy: unit level follows shooting days, batch level follows each set build, product level follows the season, and facility level is usually left unallocated. Charging every pool per day hides what caused the cost.</p>
+<div class="cp-try"><p><b>Try it.</b> Set construction costs £24m for 60 builds. Season 1 needs 18. What is its share?</p><div class="pl-mark"><label>Season 1 set-build share, in millions of pounds <input type="text" inputmode="decimal" data-ans="7.2" data-tol="0.05" aria-label="Season 1 set-build share, in millions of pounds"></label><button type="button">Check</button><span class="pl-mark-out" aria-live="polite"></span></div>
+<details><summary>Show the answer</summary><p>£0.4m a build &#215; 18 = £7.2m. Spreading the pool by shooting day would overcharge a later season that reuses old sets.</p></details></div><label class="pl-done"><input type="checkbox"> Done</label></article>
+<article class="cp-card" data-k="sd"><p class="pl-where">S15 to S16, sheet J, compilation p. 402</p><h3 id="the-power-plant-and-the-security-desk-serve-each">The power plant and the security desk serve each other</h3>
 <p><b>Reported.</b> Leavesden hosts film production and a studio tour. The tour business alone made a pre-tax profit of £113.4m in 2024. <a href="#src-t24" aria-label="Source 4">[4]</a> <a href="#src-leav" aria-label="Source 3">[3]</a></p>
-<p><b>The idea.</b> When two support teams use each other&#8217;s services, solve for both costs at once before passing them on.</p>
-<div class="cp-try"><p><b>Try it.</b> Power costs £17m: 20% goes to Security, 40% to the stages, 40% to the tour. Security costs £8m: 25% goes to Power, 50% to the stages, 25% to the tour. Split the £25m.</p><details><summary>Show the answer</summary><p>P = 17 + 0.25S and S = 8 + 0.20P give P = £20m and S = £12m. The stages pay £14m and the tour £11m. Ignoring the mutual service gives £13.83m and £11.17m.</p></details></div></article>
-<article class="cp-card"><h3 id="one-set-two-products">One set, two products</h3>
-<p><b>Reported.</b> The tour is built around the making of the films, so one set can serve production and later draw visitors. <a href="#src-t24" aria-label="Source 4">[4]</a></p>
-<p><b>The idea.</b> A joint cost is spent before the products separate. Splitting it helps the accounts. It plays no part in deciding what to do next.</p>
-<div class="cp-try"><p><b>Try it.</b> A set costs £40m. It is worth £90m to the series and £30m as an exhibit. Spending £5m more would lift the exhibit to £45m. Split the £40m, then decide.</p><details><summary>Show the answer</summary><p>Split by value: £30m to the series, £10m to the tour. Refurbishing adds 45 &#8722; 30 &#8722; 5 = £10m, so do it. The £40m is already spent either way.</p></details></div></article>
+<p><b>The idea.</b> Direct method ignores services between support departments. Step-down handles one direction. Reciprocal solves both at once with simultaneous equations, then passes the totals on.</p>
+<div class="cp-try"><p><b>Try it.</b> Power costs £17m: 20% goes to Security, 40% to the stages, 40% to the tour. Security costs £8m: 25% goes to Power, 50% to the stages, 25% to the tour. Split the £25m.</p><div class="pl-mark"><label>Stages share after reciprocal allocation, in millions of pounds <input type="text" inputmode="decimal" data-ans="14" data-tol="0.05" aria-label="Stages share after reciprocal allocation, in millions of pounds"></label><button type="button">Check</button><span class="pl-mark-out" aria-live="polite"></span></div>
+<details><summary>Show the answer</summary><p>P = 17 + 0.25S and S = 8 + 0.20P give P = £20m and S = £12m. The stages pay £14m and the tour £11m. Ignoring the mutual service gives £13.83m and £11.17m.</p></details></div><label class="pl-done"><input type="checkbox"> Done</label></article>
+<article class="cp-card" data-k="jt"><p class="pl-where">S17, sheet K, compilation p. 441</p><h3 id="one-set-two-products">One set, two products</h3>
+<p><b>Reported.</b> The tour is built around the making of the films, so one set can serve production and later draw visitors. In 2018 the tour made £107m of revenue and £67.8m of profit, a margin of 63.4%. <a href="#src-t24" aria-label="Source 4">[4]</a> <a href="#src-t18" aria-label="Source 6">[6]</a></p>
+<p><b>The idea.</b> A joint cost is spent before the products separate. Split it by sales value at split-off, physical measure, net realizable value or constant gross margin. The decision to process further uses only incremental revenue and incremental cost. The joint cost is already spent either way.</p>
+<div class="cp-try"><p><b>Try it.</b> A set costs £40m. It is worth £90m to the series and £30m as an exhibit. Spending £5m more would lift the exhibit to £45m. Split the £40m, then decide.</p><div class="pl-mark"><label>Series share of the joint cost, in millions of pounds <input type="text" inputmode="decimal" data-ans="30" data-tol="0.05" aria-label="Series share of the joint cost, in millions of pounds"></label><button type="button">Check</button><span class="pl-mark-out" aria-live="polite"></span></div>
+<details><summary>Show the answer</summary><p>Split by value: £30m to the series, £10m to the tour. Refurbishing adds 45 &#8722; 30 &#8722; 5 = £10m, so do it. The £40m is already spent either way.</p></details></div><label class="pl-done"><input type="checkbox"> Done</label></article>
 </div>
 </div></div></section>
 <section class="cm-sec" aria-labelledby="decide"><div class="cm-grid"><div class="cm-rail"><b>02</b>Decide</div><div>
 <h2 id="decide">Should they go ahead?</h2>
 <p class="cm-lede">Each decision turns on what changes from here.</p>
 <div class="cp-cards">
-<article class="cp-card"><h3 id="a-game-is-nearly-all-fixed-cost">A game is nearly all fixed cost</h3>
-<p><b>Reported.</b> Hogwarts Legacy passed $1bn in retail sales and 15 million units by May 2023, about $66.67 each. It passed 40 million units by December 2025. <a href="#src-vgc" aria-label="Source 6">[6]</a> <a href="#src-gem" aria-label="Source 7">[7]</a></p>
-<p><b>The idea.</b> Contribution margin is the price less the costs that rise with each sale. Break-even is fixed cost &#247; contribution margin.</p>
-<div class="cp-try"><p><b>Try it.</b> Suppose platforms, shops and royalties take 35% of each sale, and development and marketing cost $300m. Find the break-even point, and the effect of a 10% fall from 15 million units.</p><details><summary>Show the answer</summary><p>Margin is 66.67 &#215; 0.65 = $43.33 a unit, so break-even is 6.92 million units. At 15 million, profit is $350m, and a 10% fall in units cuts it by about 18.6%.</p></details></div></article>
-<article class="cp-card"><h3 id="money-already-spent-gets-no-vote">Money already spent gets no vote</h3>
-<p><b>Reported.</b> The Secrets of Dumbledore cost about $200m and took in $407.2m worldwide, about 2.04 times its budget. Half-Blood Prince took in $941.1m on an estimated $250m, about 3.76 times. <a href="#src-fb" aria-label="Source 8">[8]</a> <a href="#src-fbm" aria-label="Source 9">[9]</a> <a href="#src-hbp" aria-label="Source 10">[10]</a> <a href="#src-hbpm" aria-label="Source 11">[11]</a></p>
-<p><b>The idea.</b> Compare only the future costs and income that differ between the choices.</p>
-<div class="cp-try"><p><b>Try it.</b> A fourth film has used $20m already. It needs $200m to make and $100m to market, should gross $450m, and the studio keeps 50%. Make it?</p><details><summary>Show the answer</summary><p>No. The studio&#8217;s share is $225m against $300m still to spend, a $75m loss. The $20m is gone either way. It would need a $600m gross to break even.</p></details></div></article>
-<article class="cp-card"><h3 id="what-is-it-worth-to-wait-for-the-ratings">What is it worth to wait for the ratings?</h3>
+<article class="cp-card" data-k="cvp"><p class="pl-where">S05, sheet D, compilation p. 140</p><h3 id="a-game-is-nearly-all-fixed-cost">A game is nearly all fixed cost</h3>
+<p><b>Reported.</b> Hogwarts Legacy passed $1bn in retail sales and 15 million units by May 2023, about $66.67 each. It passed 40 million units by December 2025. <a href="#src-vgc" aria-label="Source 7">[7]</a> <a href="#src-gem" aria-label="Source 8">[8]</a></p>
+<p><b>The idea.</b> Contribution margin is the price less the costs that rise with each sale. Break-even is fixed cost divided by contribution margin. Degree of operating leverage is contribution margin divided by operating income. Margin of safety is sales minus break-even sales.</p>
+<div class="cp-try"><p><b>Try it.</b> Suppose platforms, shops and royalties take 35% of each sale, and development and marketing cost $300m. Find the break-even point, and the effect of a 10% fall from 15 million units.</p><div class="pl-mark"><label>Break-even, in millions of units <input type="text" inputmode="decimal" data-ans="6.923076923" data-tol="0.02" aria-label="Break-even, in millions of units"></label><button type="button">Check</button><span class="pl-mark-out" aria-live="polite"></span></div>
+<details><summary>Show the answer</summary><p>Margin is 66.67 &#215; 0.65 = $43.33 a unit, so break-even is 6.92 million units. At 15 million, contribution is $650m, profit is $350m, degree of operating leverage is 1.86, and margin of safety is 53.8%. A 10% fall in units cuts profit by about 18.6%.</p></details></div><label class="pl-done"><input type="checkbox"> Done</label></article>
+<article class="cp-card" data-k="rc"><p class="pl-where">S06, sheet E, compilation p. 160</p><h3 id="money-already-spent-gets-no-vote">Money already spent gets no vote</h3>
+<p><b>Reported.</b> The Secrets of Dumbledore cost about $200m and took in $407.2m worldwide, about 2.04 times its budget. Half-Blood Prince took in $941.1m worldwide across all releases, on an estimated $250m, about 3.76 times. Box Office Mojo reports $941,072,854 for all releases. The original 2009 theatrical run closed at $934.0m ($933,959,197). An older Box Office Mojo all-time chart, archived on 1 April 2019, listed the film at $934.5m, which is the figure the 8 December study checks used, about 3.74 times the budget. Wikipedia&#8217;s infobox now prints $941.1m. This page uses the current all-releases total. <a href="#src-fb" aria-label="Source 9">[9]</a> <a href="#src-fbm" aria-label="Source 10">[10]</a> <a href="#src-hbp" aria-label="Source 11">[11]</a> <a href="#src-hbpm" aria-label="Source 12">[12]</a> <a href="#src-hbp09" aria-label="Source 13">[13]</a> <a href="#src-hbp19" aria-label="Source 14">[14]</a></p>
+<p><b>The idea.</b> Relevant costs are future costs that differ between the options. Money already spent is sunk. A studio keeps only part of the box-office gross, and marketing comes on top of the budget.</p>
+<div class="cp-try"><p><b>Try it.</b> A fourth film has used $20m already. It needs $200m to make and $100m to market, should gross $450m, and the studio keeps 50%. Make it?</p><div class="pl-mark"><label>Studio share of the expected gross, in millions of dollars <input type="text" inputmode="decimal" data-ans="225" data-tol="0.05" aria-label="Studio share of the expected gross, in millions of dollars"></label><button type="button">Check</button><span class="pl-mark-out" aria-live="polite"></span></div>
+<details><summary>Show the answer</summary><p>No. The studio&#8217;s share is $225m against $300m still to spend, a $75m loss. The $20m is gone either way. It would need a $600m gross to break even.</p></details></div><label class="pl-done"><input type="checkbox"> Done</label></article>
+<article class="cp-card" data-k="ev"><p class="pl-where">S12, sheet I, compilation p. 318</p><h3 id="what-is-it-worth-to-wait-for-the-ratings">What is it worth to wait for the ratings?</h3>
 <p><b>Reported.</b> HBO plans 7 seasons, one for each book. <a href="#src-yahoo" aria-label="Source 2">[2]</a></p>
-<p><b>The idea.</b> Weight each outcome by its probability. The gain from knowing the outcome first is the most you should pay to wait.</p>
-<div class="cp-try"><p><b>Try it.</b> Season 2 costs £120m. It creates £300m if it is a hit (60%), £150m if solid (30%) and £50m if it is a flop (10%). What is perfect information worth?</p><details><summary>Show the answer</summary><p>Going ahead now is worth 230 &#8722; 120 = £110m. Knowing first, you skip the flop and expect £117m. Waiting is worth at most £7m, so a delay that costs more than that is a bad trade.</p></details></div></article>
-<article class="cp-card"><h3 id="would-the-studio-rebuild-pay-back">Would the studio rebuild pay back?</h3>
-<p><b>Reported.</b> Warner Bros. announced more than £100m of investment in Leavesden. The tour business reported pre-tax profit of £100.8m for 2023 and £113.4m for 2024. <a href="#src-leav" aria-label="Source 3">[3]</a> <a href="#src-t23" aria-label="Source 5">[5]</a> <a href="#src-t24" aria-label="Source 4">[4]</a></p>
-<p><b>The idea.</b> Payback ignores when the cash arrives and everything after it. Net present value counts both.</p>
-<div class="cp-try"><p><b>Try it.</b> Treat the rebuild as £100m today, earning £60m a year for 10 years, at 8%. Find the net present value and the payback.</p><details><summary>Show the answer</summary><p>The annuity factor is 6.7101, so the cash is worth £402.6m and the net present value is £302.6m. Payback takes 1.67 years.</p></details></div></article>
+<p><b>The idea.</b> Expected value weights each outcome by its probability. The expected value of perfect information is the most you should pay, or wait, to learn the outcome first.</p>
+<div class="cp-try"><p><b>Try it.</b> Season 2 costs £120m. It creates £300m if it is a hit (60%), £150m if solid (30%) and £50m if it is a flop (10%). What is perfect information worth?</p><div class="pl-mark"><label>Value of perfect information, in millions of pounds <input type="text" inputmode="decimal" data-ans="7" data-tol="0.05" aria-label="Value of perfect information, in millions of pounds"></label><button type="button">Check</button><span class="pl-mark-out" aria-live="polite"></span></div>
+<details><summary>Show the answer</summary><p>Going ahead now is worth 230 &#8722; 120 = £110m. Knowing first, you skip the flop and expect £117m. Waiting is worth at most £7m, so a delay that costs more than that is a bad trade.</p></details></div><label class="pl-done"><input type="checkbox"> Done</label></article>
+<article class="cp-card" data-k="npv"><p class="pl-where">S21, sheet P, compilation p. 603</p><h3 id="would-the-studio-rebuild-pay-back">Would the studio rebuild pay back?</h3>
+<p><b>Reported.</b> Warner Bros. announced more than £100m of investment in Leavesden. The tour business reported pre-tax profit of £100.8m for 2023 and £113.4m for 2024, growth of 12.5%. <a href="#src-leav" aria-label="Source 3">[3]</a> <a href="#src-t23" aria-label="Source 5">[5]</a> <a href="#src-t24" aria-label="Source 4">[4]</a></p>
+<p><b>The idea.</b> Payback ignores when the cash arrives and everything after it. Net present value discounts every cash flow. The annuity factor is [1 minus (1+r) to the power of minus n] divided by r. Accept a project when net present value is at least zero.</p>
+<div class="cp-try"><p><b>Try it.</b> Treat the rebuild as £100m today, earning £60m a year for 10 years, at 8%. Find the net present value and the payback.</p><div class="pl-mark"><label>Net present value, in millions of pounds <input type="text" inputmode="decimal" data-ans="302.6048839" data-tol="0.05" aria-label="Net present value, in millions of pounds"></label><button type="button">Check</button><span class="pl-mark-out" aria-live="polite"></span></div>
+<details><summary>Show the answer</summary><p>The annuity factor is 6.7101, so the cash is worth £402.6m and the net present value is £302.6m. Payback takes 1.67 years.</p></details></div><label class="pl-done"><input type="checkbox"> Done</label></article>
 </div>
 </div></div></section>
 <section class="cm-sec" aria-labelledby="track"><div class="cm-grid"><div class="cm-rail"><b>03</b>Track</div><div>
 <h2 id="track">Are they on plan?</h2>
 <p class="cm-lede">Compare the spending with a budget for the work that was really done.</p>
 <div class="cp-cards">
-<article class="cp-card"><h3 id="an-overrun-or-just-more-episodes">An overrun, or just more episodes?</h3>
+<article class="cp-card" data-k="fb"><p class="pl-where">S19 to S20, sheets M to O, compilation p. 520</p><h3 id="an-overrun-or-just-more-episodes">An overrun, or just more episodes?</h3>
 <p><b>Reported.</b> The latest accounts stop partway through filming, so nobody outside can compare the season with a budget yet. <a href="#src-cbm" aria-label="Source 1">[1]</a></p>
-<p><b>The idea.</b> Rebuild the budget for the actual number of episodes before judging the spending.</p>
-<div class="cp-try"><p><b>Try it.</b> The budget was £70m plus £10m an episode, for 8 episodes. The season ran 9 and cost £172m. Explain the £22m.</p><details><summary>Show the answer</summary><p>The original budget was £150m. For 9 episodes it would be £160m. So £10m is the extra episode, which was a decision, and £12m is the real overrun.</p></details></div></article>
-<article class="cp-card"><h3 id="a-good-project-that-lowers-the-score">A good project that lowers the score</h3>
+<p><b>The idea.</b> Flex the budget to the actual activity first. Static versus flexible is the activity effect. Flexible versus actual is spending, which price, efficiency, mix and yield variances then split further.</p>
+<div class="cp-try"><p><b>Try it.</b> The budget was £70m plus £10m an episode, for 8 episodes. The season ran 9 and cost £172m. Explain the £22m.</p><div class="pl-mark"><label>Spending variance, in millions of pounds <input type="text" inputmode="decimal" data-ans="12" data-tol="0.05" aria-label="Spending variance, in millions of pounds"></label><button type="button">Check</button><span class="pl-mark-out" aria-live="polite"></span></div>
+<details><summary>Show the answer</summary><p>The original budget was £150m. For 9 episodes it would be £160m. So £10m is the extra episode, which was a decision, and £12m is the real overrun.</p></details></div><label class="pl-done"><input type="checkbox"> Done</label></article>
+<article class="cp-card" data-k="cash"><p class="pl-where">S18, sheet L, compilation p. 487</p><h3 id="spending-runs-a-year-ahead-of-the-cash-coming-ba">Spending runs a year ahead of the cash coming back</h3>
+<p><b>Reported.</b> Plum Jam&#8217;s spending went from £18.4m in 2024 to £129m in 2025, about 7.0 times in a year. The UK Audio-Visual Expenditure Credit pays 34% of qualifying spend. It is taxable, so worth about 25.5% at a 25% tax rate, and it is claimed after the spend. <a href="#src-cbm" aria-label="Source 1">[1]</a> <a href="#src-gov" aria-label="Source 15">[15]</a> <a href="#src-bfi" aria-label="Source 16">[16]</a></p>
+<p><b>The idea.</b> Cash budget: beginning cash + receipts minus payments minus the minimum balance = surplus or deficit, then borrow or repay. Timing matters as much as the amounts. Depreciation is not cash.</p>
+<div class="cp-try"><p><b>Try it.</b> Illustrative: beginning cash £12m, other receipts £8m, qualifying spend £100m, other payments £6m, minimum balance £10m. The credit arrives after the claim. What is the credit, net of tax, and how much cash must be found to hold the minimum?</p><div class="pl-mark"><label>Cash still to be found, in millions of pounds <input type="text" inputmode="decimal" data-ans="96" data-tol="0.05" aria-label="Cash still to be found, in millions of pounds"></label><button type="button">Check</button><span class="pl-mark-out" aria-live="polite"></span></div>
+<details><summary>Show the answer</summary><p>The credit is £34m, taxable, so £25.5m net. Ending cash before the credit is £12m + £8m minus £100m minus £6m = −£86m. Holding the £10m minimum needs £96m from borrowing or the parent. The credit is a later receipt.</p></details></div><label class="pl-done"><input type="checkbox"> Done</label></article>
+<article class="cp-card" data-k="roi"><p class="pl-where">S22, sheet Q, compilation p. 629</p><h3 id="a-good-project-that-lowers-the-score">A good project that lowers the score</h3>
 <p><b>Reported.</b> The tour business made £113.4m before tax on turnover of £263.5m in 2024, a margin of 43%. <a href="#src-t24" aria-label="Source 4">[4]</a></p>
-<p><b>The idea.</b> Return on investment is a percentage, so a manager judged on it may turn down work that adds value. Residual income measures pounds above the required return.</p>
-<div class="cp-try"><p><b>Try it.</b> Say the tour uses £400m of assets and must earn 10%. A £100m expansion would earn £20m a year. What happens to each measure?</p><details><summary>Show the answer</summary><p>Return on investment falls from 28.35% to 26.68%. Residual income rises from £73.4m to £83.4m. Judged on the first, a manager says no. Judged on the second, yes.</p></details></div></article>
+<p><b>The idea.</b> Return on investment is income divided by investment, a percentage, so a manager judged on it may turn down work that adds value. Residual income is income minus the required return times investment.</p>
+<div class="cp-try"><p><b>Try it.</b> Say the tour uses £400m of assets and must earn 10%. A £100m expansion would earn £20m a year. What happens to each measure?</p><div class="pl-mark"><label>Residual income after the expansion, in millions of pounds <input type="text" inputmode="decimal" data-ans="83.4" data-tol="0.05" aria-label="Residual income after the expansion, in millions of pounds"></label><button type="button">Check</button><span class="pl-mark-out" aria-live="polite"></span></div>
+<details><summary>Show the answer</summary><p>Return on investment falls from 28.35% to 26.68%. Residual income rises from £73.4m to £83.4m. Judged on the first, a manager says no. Judged on the second, yes.</p></details></div><label class="pl-done"><input type="checkbox"> Done</label></article>
+<article class="cp-card" data-k="esg"><p class="pl-where">S23, sheet R, compilation p. 651</p><h3 id="the-takeover-came-with-stakeholder-conditions-at">The takeover came with stakeholder conditions attached</h3>
+<p><b>Reported.</b> Paramount closed its acquisition of Warner Bros. Discovery on 6 October 2026, after a settlement with 12 state attorneys general. The consent decree requires $1,500m of additional US production spending over 5 years, at least 30 theatrical films a year in the first two years and 32 a year in the following three, and an independent editorial board over CBS News and CNN. <a href="#src-hill" aria-label="Source 18">[18]</a> <a href="#src-forbes" aria-label="Source 19">[19]</a></p>
+<p><b>The idea.</b> ESG and stakeholder measures sit beside financial ones. Name the observation, the measure, what it can show, and who verifies it. A social commitment and a governance safeguard are both non-financial measures.</p>
+<div class="cp-try"><p><b>Try it.</b> Short answer: name one social and one governance element in those terms, and one measure you would track for each.</p><details><summary>Show the answer</summary><p>Social: US production jobs and spending, tracked as the $1,500m commitment against plan each year, and the theatrical minima of 30 then 32 films. Governance: the independent editorial board, tracked through independence disclosures and reports. Both sit beside profit.</p></details></div><label class="pl-done"><input type="checkbox"> Done</label></article>
 </div>
 </div></div></section>
 <section class="cm-sec" aria-labelledby="credit"><div class="cm-grid"><div class="cm-rail"><b>04</b>Credit</div><div>
 <h2 id="credit">What is the UK film credit worth?</h2>
 <p class="cm-lede">The headline rate is 34%. A producer keeps much less than that.</p>
 <div class="cp-cards">
-<article class="cp-card"><h3 id="34-is-not-34">34% is not 34%</h3>
-<p><b>Reported.</b> High-end television made in the UK can claim an Audio-Visual Expenditure Credit of 34%. The credit is itself taxed, so it is worth 25.5% of qualifying cost. Qualifying cost is the lower of UK core cost and 80% of total core cost. Visual effects have their own rate and are outside that cap. <a href="#src-gov" aria-label="Source 12">[12]</a> <a href="#src-bfi" aria-label="Source 13">[13]</a></p>
-<p><b>The idea.</b> Apply the limits in order: find the qualifying cost, then the credit, then the tax on it.</p>
-<div class="cp-try"><p><b>Try it.</b> A season has £100m of core costs, all spent in the UK and none on visual effects. What does the producer keep, at a 25% tax rate?</p><details><summary>Show the answer</summary><p>Only £80m qualifies. The credit is £27.2m, the tax on it is £6.8m, and £20.4m is left. That is 20.4% of the spending. The credit is claimed after the money is spent, so the cash budget still has to fund the full £100m first.</p></details></div></article>
-<article class="cp-card"><h3 id="where-the-credit-goes-in-the-accounts">Where the credit goes in the accounts</h3>
-<p><b>Reported.</b> The credit is first used to pay the company&#8217;s corporation tax. <a href="#src-gov" aria-label="Source 12">[12]</a></p>
-<p><b>The idea.</b> Under IFRS, a credit like this is commonly treated as a government grant (IAS 20). It is matched to the costs it helps to pay for.</p>
-<div class="cp-try"><p><b>Try it.</b> Using the same £100m season, capitalized and written off over 4 years, how is the £27.2m credit shown?</p><details><summary>Show the answer</summary><p>Either the asset is carried at £72.8m, or £6.8m a year is released to income beside the write-off. It is not credited straight to equity, and it is not all income on day one.</p></details></div></article>
+<article class="cp-card" data-k="cr"><p class="pl-where">S18 and the UK credit rules</p><h3 id="34-is-not-34">34% is not 34%</h3>
+<p><b>Reported.</b> High-end television made in the UK can claim an Audio-Visual Expenditure Credit of 34%. The credit is itself taxed, so it is worth 25.5% of qualifying cost. Qualifying cost is the lower of UK core cost and 80% of total core cost. Visual effects have their own rate and are outside that cap. <a href="#src-gov" aria-label="Source 15">[15]</a> <a href="#src-bfi" aria-label="Source 16">[16]</a></p>
+<p><b>The idea.</b> Apply the limits in order: find the qualifying cost, then the credit, then the tax on it. The headline rate is not the cash the producer keeps.</p>
+<div class="cp-try"><p><b>Try it.</b> A season has £100m of core costs, all spent in the UK and none on visual effects. What does the producer keep, at a 25% tax rate?</p><div class="pl-mark"><label>Credit kept after tax, in millions of pounds <input type="text" inputmode="decimal" data-ans="20.4" data-tol="0.05" aria-label="Credit kept after tax, in millions of pounds"></label><button type="button">Check</button><span class="pl-mark-out" aria-live="polite"></span></div>
+<details><summary>Show the answer</summary><p>Only £80m qualifies. The credit is £27.2m, the tax on it is £6.8m, and £20.4m is left. That is 20.4% of the spending. The credit is claimed after the money is spent, so the cash budget still has to fund the full £100m first.</p></details></div><label class="pl-done"><input type="checkbox"> Done</label></article>
+<article class="cp-card" data-k="gr"><p class="pl-where">AFM 291, guidance K1 to K2, IAS 20</p><h3 id="where-the-credit-goes-in-the-accounts">Where the credit goes in the accounts</h3>
+<p><b>Reported.</b> The credit is first used to pay the company&#8217;s corporation tax. <a href="#src-gov" aria-label="Source 15">[15]</a></p>
+<p><b>The idea.</b> Recognize a grant only with reasonable assurance that the conditions will be met and it will be received. Present it matched to the costs it helps to pay for, never in equity. An above-the-line credit like this one is generally treated as a government grant under IAS 20.</p>
+<div class="cp-try"><p><b>Try it.</b> Using the same £100m season, capitalized and written off over 4 years, how is the £27.2m credit shown?</p><div class="pl-mark"><label>Asset carrying amount net of the grant, in millions of pounds <input type="text" inputmode="decimal" data-ans="72.8" data-tol="0.05" aria-label="Asset carrying amount net of the grant, in millions of pounds"></label><button type="button">Check</button><span class="pl-mark-out" aria-live="polite"></span></div>
+<details><summary>Show the answer</summary><p>Either the asset is carried at £72.8m, or £6.8m a year is released to income beside the write-off. It is not credited straight to equity, and it is not all income on day one.</p></details></div><label class="pl-done"><input type="checkbox"> Done</label></article>
 </div>
 </div></div></section>
 <section class="cm-sec" aria-labelledby="report"><div class="cm-grid"><div class="cm-rail"><b>05</b>Report</div><div>
 <h2 id="report">What do the accounts show?</h2>
 <p class="cm-lede">The same spending, seen by an investor or a lender. The answers use IFRS. Warner Bros. Discovery itself reports under US rules.</p>
 <div class="cp-cards">
-<article class="cp-card"><h3 id="from-a-share-price-to-control">From a share price to control</h3>
-<p><b>Reported.</b> Paramount offered $30 a share in cash for Warner Bros. Discovery, then raised it to $31. <a href="#src-cnbc" aria-label="Source 14">[14]</a></p>
-<p><b>The idea.</b> How an investment is measured depends on influence. Small holdings are at fair value, significant influence means the equity method, and control means consolidation.</p>
-<div class="cp-try"><p><b>Try it.</b> An investor buys 100 million shares at $30 to trade, and they end the year at $31. What is recorded? What if it held a quarter of the company with two board seats, or a majority?</p><details><summary>Show the answer</summary><p>The holding moves from $3,000m to $3,100m, with a $100m gain in net income. At a quarter with board seats, use the equity method. With a majority, consolidate.</p></details></div></article>
-<article class="cp-card"><h3 id="what-goes-into-the-cost-of-a-sound-stage">What goes into the cost of a sound stage?</h3>
+<article class="cp-card" data-k="sh"><p class="pl-where">AFM 291, guidance H1 to H4</p><h3 id="from-a-share-price-to-control">From a share price to control</h3>
+<p><b>Reported.</b> Paramount offered $30 a share in cash for Warner Bros. Discovery, then raised it to $31. <a href="#src-cnbc" aria-label="Source 17">[17]</a></p>
+<p><b>The idea.</b> Shares are a financial asset. Significant influence, often 20% or more or a board seat, means the equity method. Other shares are at fair value through profit or loss, or through OCI if elected on day one and not held for trading. Above 50% is control and consolidation.</p>
+<div class="cp-try"><p><b>Try it.</b> An investor buys 100 million shares at $30 to trade, and they end the year at $31. What is recorded? What if it held a quarter of the company with two board seats, or a majority?</p><div class="pl-mark"><label>Fair-value gain, in millions of dollars <input type="text" inputmode="decimal" data-ans="100" data-tol="0.05" aria-label="Fair-value gain, in millions of dollars"></label><button type="button">Check</button><span class="pl-mark-out" aria-live="polite"></span></div>
+<details><summary>Show the answer</summary><p>The holding moves from $3,000m to $3,100m, with a $100m gain in net income. At a quarter with board seats, use the equity method. With a majority, consolidate.</p></details></div><label class="pl-done"><input type="checkbox"> Done</label></article>
+<article class="cp-card" data-k="ppe"><p class="pl-where">AFM 291, guidance I2 to I4, IAS 16</p><h3 id="what-goes-into-the-cost-of-a-sound-stage">What goes into the cost of a sound stage?</h3>
 <p><b>Reported.</b> Warner Bros. announced more than £100m of investment at Leavesden. <a href="#src-leav" aria-label="Source 3">[3]</a></p>
-<p><b>The idea.</b> Include what it takes to make the asset ready for use, plus interest during a long build.</p>
-<div class="cp-try"><p><b>Try it.</b> Construction £50m, architects £3m, permits £1m, opening event £0.5m, training £0.3m. A £50m loan at 6% runs for the 18-month build. What is the cost?</p><details><summary>Show the answer</summary><p>£50m + £3m + £1m + £4.5m of interest = £58.5m. The opening event and the training, £0.8m, are expensed.</p></details></div></article>
-<article class="cp-card"><h3 id="the-series-is-an-intangible-asset">The series is an intangible asset</h3>
-<p><b>Reported.</b> Warner Bros. Discovery amortized $15,813m of content in 2023: $5,165m for titles that earn on their own and $10,648m for titles that earn as a group. <a href="#src-k23" aria-label="Source 15">[15]</a></p>
-<p><b>The idea.</b> Research is expensed. Development is capitalized once the project is feasible, funded and likely to pay off. Brands built in-house are never capitalized.</p>
-<div class="cp-try"><p><b>Try it.</b> Classify: £2m exploring whether to adapt the books, £6m of scripts after the go-ahead, £30m for the rights, £5m building the brand.</p><details><summary>Show the answer</summary><p>Expense the £2m and the £5m. Capitalize the £6m and the £30m.</p></details></div></article>
-<article class="cp-card"><h3 id="when-content-is-written-down">When content is written down</h3>
-<p><b>Reported.</b> Warner Bros. Discovery recorded $2,807m of content impairments in 2022. Of that, $2,756m came from rethinking its content after the merger. <a href="#src-k22" aria-label="Source 16">[16]</a></p>
-<p><b>The idea.</b> Compare the carrying amount with what the asset can recover. A loss comes off goodwill first, then the other assets in proportion.</p>
-<div class="cp-try"><p><b>Try it.</b> A franchise carries goodwill of £120m, content of £600m and studio assets of £280m. It can recover £850m. Split the loss.</p><details><summary>Show the answer</summary><p>The loss is £150m. Goodwill takes £120m. The other £30m splits into £20.45m for content and £9.55m for the studio. A goodwill write-down is never reversed.</p></details></div></article>
+<p><b>The idea.</b> Capitalize only costs needed to get the asset to its location and condition for use. Capitalize borrowing costs on a qualifying asset that takes substantial time to build. Parts with different lives are separate components.</p>
+<div class="cp-try"><p><b>Try it.</b> Construction £50m, architects £3m, permits £1m, opening event £0.5m, training £0.3m. A £50m loan at 6% runs for the 18-month build. What is the cost?</p><div class="pl-mark"><label>Capitalized cost of the stage, in millions of pounds <input type="text" inputmode="decimal" data-ans="58.5" data-tol="0.05" aria-label="Capitalized cost of the stage, in millions of pounds"></label><button type="button">Check</button><span class="pl-mark-out" aria-live="polite"></span></div>
+<details><summary>Show the answer</summary><p>£50m + £3m + £1m + £4.5m of interest = £58.5m. The opening event and the training, £0.8m, are expensed.</p></details></div><label class="pl-done"><input type="checkbox"> Done</label></article>
+<article class="cp-card" data-k="ias40"><p class="pl-where">AFM 291, guidance J1 to J4, IAS 40</p><h3 id="is-a-rented-stage-an-investment-property">Is a rented stage an investment property?</h3>
+<p><b>Reported.</b> Leavesden is a working studio that hosts productions and runs the studio tour, owned by Warner Bros. since 2010. <a href="#src-leav" aria-label="Source 3">[3]</a> <a href="#src-t24" aria-label="Source 4">[4]</a></p>
+<p><b>The idea.</b> Property held to earn rent is investment property, unless the owner also provides significant services such as crews, power and security. Then it is owner-occupied property, plant and equipment. Under the fair value model, investment-property changes go to net income. A revaluation increase on property, plant and equipment goes to OCI unless it reverses an earlier loss on that asset.</p>
+<div class="cp-try"><p><b>Try it.</b> Classify: (a) stages rented to an outside production with crew, power and security; (b) a car park leased long-term to a third party, no services; (c) a property, plant and equipment building revalued up £20m, no earlier loss.</p><details><summary>Show the answer</summary><p>(a) Property, plant and equipment, because the services are significant. (b) Investment property; under the fair value model, changes go to net income. (c) The £20m goes to OCI, the revaluation surplus.</p></details></div><label class="pl-done"><input type="checkbox"> Done</label></article>
+<article class="cp-card" data-k="ia"><p class="pl-where">AFM 291, guidance L1 to L5, IAS 38</p><h3 id="the-series-is-an-intangible-asset">The series is an intangible asset</h3>
+<p><b>Reported.</b> Warner Bros. Discovery amortized $15,813m of content in 2023: $5,165m for titles that earn on their own and $10,648m for titles that earn as a group. <a href="#src-k23" aria-label="Source 20">[20]</a></p>
+<p><b>The idea.</b> An intangible is identifiable, controlled, and without physical substance. Bought rights are recorded at cost. Research is expensed. Development is capitalized once the project is feasible, funded and likely to pay off. Brands built in-house are never capitalized.</p>
+<div class="cp-try"><p><b>Try it.</b> Classify: £2m exploring whether to adapt the books, £6m of scripts after the go-ahead, £30m for the rights, £5m building the brand.</p><details><summary>Show the answer</summary><p>Expense the £2m and the £5m. Capitalize the £6m and the £30m.</p></details></div><label class="pl-done"><input type="checkbox"> Done</label></article>
+<article class="cp-card" data-k="imp"><p class="pl-where">AFM 291, guidance M1 to M6, IAS 36</p><h3 id="when-content-is-written-down">When content is written down</h3>
+<p><b>Reported.</b> Warner Bros. Discovery recorded $2,807m of content impairments in 2022. Of that, $2,756m came from rethinking its content after the merger. <a href="#src-k22" aria-label="Source 21">[21]</a></p>
+<p><b>The idea.</b> The recoverable amount is the higher of fair value less costs of disposal and value in use. Test at the cash-generating unit when an asset has no cash flows of its own. A loss comes off goodwill first, then the other assets in proportion. Goodwill write-downs are never reversed.</p>
+<div class="cp-try"><p><b>Try it.</b> A franchise carries goodwill of £120m, content of £600m and studio assets of £280m. It can recover £850m. Split the loss.</p><div class="pl-mark"><label>Impairment loss, in millions of pounds <input type="text" inputmode="decimal" data-ans="150" data-tol="0.05" aria-label="Impairment loss, in millions of pounds"></label><button type="button">Check</button><span class="pl-mark-out" aria-live="polite"></span></div>
+<details><summary>Show the answer</summary><p>The loss is £150m. Goodwill takes £120m. The other £30m splits into £20.45m for content and £9.55m for the studio. A goodwill write-down is never reversed.</p></details></div><label class="pl-done"><input type="checkbox"> Done</label></article>
 </div>
 </div></div></section>
 <section class="cm-sec" aria-labelledby="sources"><div class="cm-grid"><div class="cm-rail"><b>06</b>Sources</div><div>
 <h2 id="sources">Sources</h2>
-<p>Opened and checked against the cards on 16 December 2026. HBO has not published a budget for the series.</p>
-<ol class="cp-src"><li id="src-cbm"><a href="https://comicbookmovie.com/fantasy/harry-potter/harry-potter-hbo-series-spent-nearly-200-million-halfway-through-filming-per-uk-filings-a230575">ComicBookMovie: £147.4m spent by the end of 2025, per UK filings</a></li><li id="src-yahoo"><a href="https://www.yahoo.com/entertainment/tv/articles/harry-potter-production-accounts-reveal-082836947.html">Deadline, on Yahoo: the production accounts and a clue about the budget</a></li><li id="src-leav"><a href="https://en.wikipedia.org/wiki/Warner_Bros._Studios_Leavesden">Wikipedia: Warner Bros. Studios Leavesden</a></li><li id="src-t24"><a href="https://www.cityam.com/?p=2367396">City AM: studio tour results for 2024</a></li><li id="src-t23"><a href="https://www.cityam.com/?p=2267314">City AM: studio tour results for 2023</a></li><li id="src-vgc"><a href="https://www.videogameschronicle.com/news/hogwarts-legacy-has-topped-15-million-sales-and-grossed-over-1-billion">VGC: Hogwarts Legacy passes 15 million sales and $1 billion</a></li><li id="src-gem"><a href="https://www.gematsu.com/2025/12/hogwarts-legacy-sales-top-40-million">Gematsu: Hogwarts Legacy passes 40 million sales</a></li><li id="src-fb"><a href="https://en.wikipedia.org/wiki/Fantastic_Beasts:_The_Secrets_of_Dumbledore">Wikipedia: The Secrets of Dumbledore, for the budget</a></li><li id="src-fbm"><a href="https://www.boxofficemojo.com/title/tt4123432/">Box Office Mojo: The Secrets of Dumbledore, worldwide gross</a></li><li id="src-hbp"><a href="https://en.wikipedia.org/wiki/Harry_Potter_and_the_Half-Blood_Prince_(film)">Wikipedia: Half-Blood Prince, for the budget estimate</a></li><li id="src-hbpm"><a href="https://www.boxofficemojo.com/title/tt0417741/">Box Office Mojo: Half-Blood Prince, worldwide gross</a></li><li id="src-gov"><a href="https://www.gov.uk/guidance/claim-audio-visual-expenditure-credits-for-corporation-tax">GOV.UK: claiming Audio-Visual Expenditure Credits</a></li><li id="src-bfi"><a href="https://www.bfi.org.uk/apply-british-certification-expenditure-credits/about-uk-creative-industry-expenditure-credits">BFI: UK creative industry expenditure credits</a></li><li id="src-cnbc"><a href="https://www.cnbc.com/2026/02/26/warner-bros-discovery-paramount-skydance-deal-superior-netflix.html">CNBC: Paramount&#x27;s offer for Warner Bros. Discovery</a></li><li id="src-k23"><a href="https://www.sec.gov/Archives/edgar/data/1437107/000143710724000017/wbd-20231231.htm">Warner Bros. Discovery, Form 10-K for 2023</a></li><li id="src-k22"><a href="https://www.sec.gov/Archives/edgar/data/1437107/000143710723000019/disca-20221231.htm">Warner Bros. Discovery, Form 10-K for 2022</a></li></ol>
+<p>Opened and checked against the cards on 21 December 2026. HBO has not published a budget for the series. Half-Blood Prince worldwide gross is the Box Office Mojo all-releases total of $941,072,854, printed here as $941.1m.</p>
+<ol class="cp-src"><li id="src-cbm"><a href="https://comicbookmovie.com/fantasy/harry-potter/harry-potter-hbo-series-spent-nearly-200-million-halfway-through-filming-per-uk-filings-a230575">ComicBookMovie: £147.4m spent by the end of 2025, per UK filings</a></li><li id="src-yahoo"><a href="https://www.yahoo.com/entertainment/tv/articles/harry-potter-production-accounts-reveal-082836947.html">Deadline, on Yahoo: the production accounts and a clue about the budget</a></li><li id="src-leav"><a href="https://en.wikipedia.org/wiki/Warner_Bros._Studios_Leavesden">Wikipedia: Warner Bros. Studios Leavesden</a></li><li id="src-t24"><a href="https://www.cityam.com/?p=2367396">City AM: studio tour results for 2024</a></li><li id="src-t23"><a href="https://www.cityam.com/?p=2267314">City AM: studio tour results for 2023</a></li><li id="src-t18"><a href="https://blooloop.com/theme-park/news/warner-bros-studios-leavesden-revenue-record-expansion-acquistion/">Blooloop: studio tour revenue £107m and profit £67.8m in 2018</a></li><li id="src-vgc"><a href="https://www.videogameschronicle.com/news/hogwarts-legacy-has-topped-15-million-sales-and-grossed-over-1-billion">VGC: Hogwarts Legacy passes 15 million sales and $1 billion</a></li><li id="src-gem"><a href="https://www.gematsu.com/2025/12/hogwarts-legacy-sales-top-40-million">Gematsu: Hogwarts Legacy passes 40 million sales</a></li><li id="src-fb"><a href="https://en.wikipedia.org/wiki/Fantastic_Beasts:_The_Secrets_of_Dumbledore">Wikipedia: The Secrets of Dumbledore, for the budget</a></li><li id="src-fbm"><a href="https://www.boxofficemojo.com/title/tt4123432/">Box Office Mojo: The Secrets of Dumbledore, worldwide gross</a></li><li id="src-hbp"><a href="https://en.wikipedia.org/wiki/Harry_Potter_and_the_Half-Blood_Prince_(film)">Wikipedia: Half-Blood Prince, for the budget estimate and the $941.1m infobox total</a></li><li id="src-hbpm"><a href="https://www.boxofficemojo.com/title/tt0417741/">Box Office Mojo: Half-Blood Prince, worldwide gross all releases, $941,072,854</a></li><li id="src-hbp09"><a href="https://www.boxofficemojo.com/release/rl1231783425/">Box Office Mojo: Half-Blood Prince original 2009 theatrical run, $933,959,197</a></li><li id="src-hbp19"><a href="https://web.archive.org/web/20190401194157/https://www.boxofficemojo.com/alltime/world/">Box Office Mojo all-time worldwide chart, archived 1 April 2019: Half-Blood Prince $934.5m</a></li><li id="src-gov"><a href="https://www.gov.uk/guidance/claim-audio-visual-expenditure-credits-for-corporation-tax">GOV.UK: claiming Audio-Visual Expenditure Credits</a></li><li id="src-bfi"><a href="https://www.bfi.org.uk/apply-british-certification-expenditure-credits/about-uk-creative-industry-expenditure-credits">BFI: UK creative industry expenditure credits</a></li><li id="src-cnbc"><a href="https://www.cnbc.com/2026/02/26/warner-bros-discovery-paramount-skydance-deal-superior-netflix.html">CNBC: Paramount&#x27;s offer for Warner Bros. Discovery</a></li><li id="src-hill"><a href="https://thehill.com/homenews/media/6131227-paramount-warner-brothers-discovery-merger-closed/">The Hill: Paramount closes the Warner Bros. Discovery acquisition on 6 October 2026</a></li><li id="src-forbes"><a href="https://www.forbes.com/sites/rickellis/2026/09/30/paramount-warner-bros-deal-cleared-despite-merger-opposition/">Forbes: settlement with 12 state attorneys general, $1.5bn production, theatrical minima, editorial board</a></li><li id="src-k23"><a href="https://www.sec.gov/Archives/edgar/data/1437107/000143710724000017/wbd-20231231.htm">Warner Bros. Discovery, Form 10-K for 2023</a></li><li id="src-k22"><a href="https://www.sec.gov/Archives/edgar/data/1437107/000143710723000019/disca-20221231.htm">Warner Bros. Discovery, Form 10-K for 2022</a></li></ol>
 </div></div></section>
 </main>
+<script>
+(function(){
+var KEY='potter-ledger-done';
+var done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+var cards=[].slice.call(document.querySelectorAll('.cp-card[data-k]'));
+var prog=document.getElementById('pl-prog');
+function paint(){
+  var c=0;
+  cards.forEach(function(card){
+    var box=card.querySelector('.pl-done input');
+    if(!box) return;
+    box.checked=!!done[card.getAttribute('data-k')];
+    if(box.checked) c++;
+  });
+  if(prog) prog.textContent=c+' of '+cards.length+' done';
+}
+cards.forEach(function(card){
+  var box=card.querySelector('.pl-done input');
+  if(box) box.addEventListener('change',function(){
+    done[card.getAttribute('data-k')]=box.checked;
+    try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}
+    paint();
+  });
+  var btn=card.querySelector('.pl-mark button');
+  if(!btn) return;
+  btn.addEventListener('click',function(){
+    var inp=card.querySelector('.pl-mark input');
+    var out=card.querySelector('.pl-mark-out');
+    var want=parseFloat(inp.getAttribute('data-ans'));
+    var tol=parseFloat(inp.getAttribute('data-tol')||'0.05');
+    var got=parseFloat(String(inp.value).replace(/[^0-9.\-]/g,''));
+    if(!isFinite(got)){out.className='pl-mark-out pl-no';out.textContent='Enter a number.';return;}
+    if(Math.abs(got-want)<=tol){out.className='pl-mark-out pl-ok';out.textContent='Matches the computed answer.';}
+    else{out.className='pl-mark-out pl-no';out.textContent='Not yet. Open the answer and check the trap.';}
+  });
+});
+paint();
+})();
+</script>
 <!--/__case-->
 <!--__hire-->
 <style>
 #__rb-hire{
   display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;
-  padding:1.25rem clamp(1rem,4vw,2rem);margin:1.5rem auto 0;
+  --u:max(16px,1rem);--g:clamp(20px,4vw,48px);
+  padding:1.6rem var(--g);margin:1.5rem auto 0;
   border-block:1px solid #ddd9cf;background:#faf9f6;color:#16150f;
   font:500 15px/1.5 InterVar,system-ui,sans-serif;letter-spacing:normal;
   text-align:left;text-transform:none;white-space:normal;overflow-wrap:anywhere
 }
-#__rb-hire > div{max-width:70ch;margin:auto}
+@media (min-width:100rem){#__rb-hire{--u:clamp(16px,min(8px + .5vw,1.76svh),20px)}}
+#__rb-hire > div{max-width:none;margin:0;padding-inline:max(0px,50% - var(--u)*41 + var(--g))}
+/* inside a piece's own column the column is the edge, so it adds none */
+:not(body) > #__rb-hire,:not(body) > #__rb-hire > div{padding-inline:0}
+#__rb-hire > div > *{max-width:70ch}
 #__rb-hire .hire-links{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-block:.65rem}
 #__rb-hire a{color:#14509b;font:inherit;text-decoration:underline;text-underline-offset:.2em}
 #__rb-hire a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
@@ -364,7 +535,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 </style>
 <nav id="__rb-hire" aria-label="Contact Alex Rajcoomar" data-hire-roles="{&quot;audit&quot;: &quot;Audit&quot;, &quot;tax&quot;: &quot;Tax&quot;, &quot;fpa&quot;: &quot;FP&amp;A&quot;, &quot;data&quot;: &quot;Data&quot;, &quot;consulting&quot;: &quot;Consulting&quot;}">
   <div>Alex Rajcoomar, Bachelor of Accounting and Financial Management (Honours, Co-op), Analytics stream. Available for co-op January to April 2027.
-    <div class="hire-links"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email</a><a class="hire-more" href="/?lens=fpa">More FP&amp;A work</a></div>
+    <div class="hire-links"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email</a><a class="hire-more" href="index.html?lens=fpa#fpa">More FP&amp;A work</a></div>
     <div class="hire-source"><b>Built from</b> Alex&#x27;s own research into the reported costs of the Harry Potter series, begun while studying AFM 382; the inputs are in content/potter-ledger.json and every answer is computed by build/potter_ledger.py, written with AI assistance.</div>
   </div>
 </nav><style>
@@ -384,15 +555,31 @@ document.addEventListener('DOMContentLoaded', function () {
     var entry = performance.getEntriesByType('navigation')[0];
     if (entry) search = new URL(entry.name).search;
   }
-  var role = new URLSearchParams(search).get('lens');
-  if (!role || !Object.prototype.hasOwnProperty.call(roles, role)) return;
+  var role = new URLSearchParams(search).get('lens'), at = '', has = Object.prototype.hasOwnProperty;
+  if (!role) { try { role = sessionStorage.getItem('lens'); } catch (e) {} }
+  if (role && has.call(roles, role)) { at = role; try { sessionStorage.setItem('lens', role); } catch (e) {} }
+  // opened from a scene on the home page: the way back is that scene, whether
+  // or not the reader has chosen a role (build/home/06-back.js leaves the note)
+  try {
+    var from = JSON.parse(sessionStorage.getItem('from') || 'null');
+    if (from && from.to === location.pathname.split('/').pop() && has.call(roles, from.role)) { role = from.role; at = from.at; }
+  } catch (e) {}
+  if (!at) return;
   var label = roles[role];
-  var target = '/?lens=' + encodeURIComponent(role);
+  var hrefFor = window.__hrefFor || function (dest, st) {
+    var h = dest.indexOf('#') >= 0 ? dest.slice(dest.indexOf('#')) : '';
+    var base = h ? dest.slice(0, dest.indexOf('#')) : dest;
+    var u = new URL(base, location.href);
+    if (st && st.lens && st.lens !== 'all') u.searchParams.set('lens', st.lens);
+    else u.searchParams.delete('lens');
+    var file = u.pathname.split('/').pop() || 'index.html';
+    return file + u.search + h;
+  };
+  var target = hrefFor('index.html#' + at, { lens: role });
   document.querySelectorAll('a[href*="resume.html"]').forEach(function (link) {
     var url = new URL(link.getAttribute('href'), location.href);
     if (url.origin === location.origin && /(^|\/)resume\.html$/.test(url.pathname)) {
-      url.searchParams.set('lens', role);
-      link.setAttribute('href', 'resume.html' + url.search + url.hash);
+      link.setAttribute('href', hrefFor('resume.html' + url.search + url.hash, { lens: role }));
     }
   });
   var more = nav.querySelector('.hire-more');
@@ -408,8 +595,8 @@ document.addEventListener('DOMContentLoaded', function () {
   back.className = 'hire-back';
   back.href = target;
   back.textContent = 'Back to ' + label;
-  var right = document.querySelector('#__rb .__rb-right');
-  if (right) right.insertBefore(back, right.firstChild);
+  var places = document.querySelector('#__rb .__rb-go');
+  if (places) places.insertBefore(back, places.firstChild);
   else {
     back.classList.add('hire-back-standalone');
     document.body.insertBefore(back, document.body.firstChild);
@@ -417,54 +604,38 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script><!--/__hire-->
 <!--__rbp-->
-<!-- The pill styles itself: this block used to live only with the top bar,
-     so the seven tool pages, which carry the pill alone, rendered it as an
-     unstyled link at the very end of the document. Whatever carries the
-     pill now carries its style. -->
+<!-- The way back that follows a reader down a long page, and what every
+     standalone piece shares at its foot. A tool's own two links stand in a
+     row at its top. -->
 <style id="__rbp-style">
 #__rb-pill{
-  position:fixed;left:14px;bottom:14px;z-index:2147483000;
-  display:inline-flex;align-items:center;gap:.45rem;padding:.58rem .9rem;
-  background:rgba(22,21,15,.93);color:#faf9f6;text-decoration:none;border-radius:99px;
-  font:600 12.5px/1 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  border:1px solid rgba(255,255,255,.16);box-shadow:0 6px 22px rgba(0,0,0,.28);
+  position:fixed;left:14px;bottom:14px;z-index:2147483000;box-sizing:border-box;
+  display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .9rem;
+  background:#faf9f6;color:#55524a;text-decoration:none;border:1px solid #bfb9aa;border-radius:0;
+  font:560 14.7px/1 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:0;
   opacity:0;transform:translateY(6px);pointer-events:none;
   transition:opacity .2s ease,transform .2s ease;
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
 }
-#__rb-pill.__on{opacity:1;transform:none;pointer-events:auto}
-#__rb-pill:hover{background:#16150f;color:#fff}
+#__rb-pill.__on,#__rb-pill:focus-visible{opacity:1;transform:none;pointer-events:auto}
+#__rb-pill:hover{background:#16150f;border-color:#16150f;color:#faf9f6}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
-  :root:not([data-theme="light"]) #__rb-pill:hover{background:#fff;color:#000}
+  :root:not([data-theme="light"]) #__rb-pill{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
+  :root:not([data-theme="light"]) #__rb-pill:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 }
-:root[data-theme="dark"] #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
-:root[data-theme="dark"] #__rb-pill:hover{background:#fff;color:#000}
+:root[data-theme="dark"] #__rb-pill{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
+:root[data-theme="dark"] #__rb-pill:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 @media (prefers-reduced-motion:reduce){#__rb-pill{transition:none}}
 @media print{#__rb-pill{display:none !important}}
-#__rb-pill.__rb-pair{
-  max-width:calc(100% - 28px);padding:0;border:0;background:none;
-  box-shadow:none;border-radius:0;backdrop-filter:none;gap:6px;
+/* It floats only where the margin holds it. Anywhere narrower it would lie on
+   the first words of every line, so it stands at the foot of the page. */
+@media (max-width:95.99rem){
+  #__rb-pill{position:static;display:flex;width:auto;margin:0;padding:.75rem calc(clamp(20px,4vw,48px) + max(0px,50% - 656px)) 1.25rem;opacity:1;transform:none;pointer-events:auto;transition:none;
+    background:none;border:0;color:#14509b;font-size:15px;font-weight:560}
+  :root[data-theme="dark"] #__rb-pill{background:none;color:#8fb6ee}
+  #__rb-pill:hover,:root[data-theme="dark"] #__rb-pill:hover{background:none;text-decoration:underline;text-underline-offset:.25em}
+  #__rb-pill:hover{color:#14509b}
+  :root[data-theme="dark"] #__rb-pill:hover{color:#8fb6ee}
 }
-/* The single pill's dark-face and hover fills outrank the rule above, and
-   showed as a light block in the gap between the two links. The pair is a
-   container, not a surface: only its links are painted. */
-:root #__rb-pill.__rb-pair,:root #__rb-pill.__rb-pair:hover{
-  background:none;border-color:transparent;box-shadow:none;
-  -webkit-backdrop-filter:none;backdrop-filter:none
-}
-#__rb-pill.__rb-pair a{
-  display:block;min-width:0;box-sizing:border-box;padding:10px 8px;
-  font:inherit;line-height:1.25;text-align:center;overflow-wrap:anywhere;
-  background:#16150f;color:#faf9f6;border:1px solid #8a847c;border-radius:0;text-decoration:none
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
-}
-:root[data-theme="dark"] #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
-#__rb-pill.__rb-pair a:hover{ text-decoration:underline }
-#__rb-pill.__rb-pair a:focus-visible,#__rb a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
-body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
 /* A tool keeps its original provenance line in the end card. */
 #__rb-from{margin:0;font:400 13px/1.45 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#66635a;max-width:70ch}
 #__rb-from b{font-weight:600;color:#55524a}
@@ -474,6 +645,38 @@ body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
 }
 :root[data-theme="dark"] #__rb-from{color:#8f929a}
 :root[data-theme="dark"] #__rb-from b{color:#b9bbc1}
+#passage-return{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem .85rem;padding:.55rem clamp(1rem,4vw,2rem);background:#faf9f6;border-bottom:1px solid #ddd9cf;border-left:3px solid #14509b;font:500 13px/1.4 system-ui,-apple-system,sans-serif;color:#16150f}
+#passage-return .passage-ret-info{color:#55524a}
+#passage-return .passage-ret-acts{display:inline-flex;align-items:center;gap:.5rem}
+#passage-return .passage-ret-link{display:inline-flex;align-items:center;min-height:44px;padding:0 .65rem;background:#faf9f6;border:1px solid #bfb9aa;color:#14509b;text-decoration:none}
+#passage-return .passage-ret-x{min-width:44px;min-height:44px;padding:0;background:transparent;border:1px solid #bfb9aa;color:#55524a;cursor:pointer;font:inherit}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #passage-return{background:#0d0e11;border-color:#26282d;border-left-color:#8fb6ee;color:#f3f3f0}
+  :root:not([data-theme="light"]) #passage-return .passage-ret-info{color:#b9bbc1}
+  :root:not([data-theme="light"]) #passage-return .passage-ret-link{background:#0d0e11;border-color:#3c3e45;color:#8fb6ee}
+  :root:not([data-theme="light"]) #passage-return .passage-ret-x{border-color:#3c3e45;color:#b9bbc1}
+}
+:root[data-theme="dark"] #passage-return{background:#0d0e11;border-color:#26282d;border-left-color:#8fb6ee;color:#f3f3f0}
+:root[data-theme="dark"] #passage-return .passage-ret-info{color:#b9bbc1}
+:root[data-theme="dark"] #passage-return .passage-ret-link{background:#0d0e11;border-color:#3c3e45;color:#8fb6ee}
+:root[data-theme="dark"] #passage-return .passage-ret-x{border-color:#3c3e45;color:#b9bbc1}
+@media print{#passage-return{display:none !important}}
+/* A drawing too wide to read on a phone keeps a readable size in a frame of
+   its own that scrolls: a line over it says so, its far edge fades while there
+   is more to see, and the arrow keys scroll it. The page never does. */
+.__fs-cue{display:none}
+@media screen and (max-width:44rem){
+  .__fs-cue{display:block;box-sizing:border-box;width:100%;max-width:none;margin:0 0 .35rem;text-align:right;color:#14509b;
+    font:500 13px/1.4 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:0;text-transform:none}
+  :root[data-theme="dark"] .__fs-cue{color:#8fb6ee}
+  .__fso{width:100%;min-width:0;max-width:100%}
+  .__fs{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding-bottom:.35rem;
+    -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 2.25rem),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 2.25rem),transparent)}
+  .__fs.__end{-webkit-mask-image:none;mask-image:none}
+  .__fs:focus-visible{outline:2px solid #14509b;outline-offset:2px}
+  :root[data-theme="dark"] .__fs:focus-visible{outline-color:#8fb6ee}
+  :is(svg,canvas).__fsd{display:block;width:var(--fsw) !important;min-width:var(--fsw) !important;max-width:none !important;height:auto !important}
+}
 </style>
 <!-- With scripts off nothing ever adds the __on class, and the only way
      back from a tool page vanished. The pill needs its script for the
@@ -483,19 +686,71 @@ body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
 <script>
 (function(){
   var p=document.getElementById('__rb-pill'); if(!p) return;
-  /* On a page with the top bar the pill waits until the bar has scrolled
-     out of reach. On a page without one (the tools carry no bar, because a
-     bar inside a full-screen application sits in the wrong place) the pill
-     is the only way back, so it is there from the first paint: a tool
-     screen shorter than the threshold used to strand the reader entirely. */
-  var TH=document.getElementById('__rb')?160:-1;
-  var t=false;
+  /* the pill waits until the bar at the top has scrolled out of reach */
+  var TH=160;
+  var t=false, last=0;
   function run(){ t=false;
-    p.classList.toggle('__on',(window.scrollY||document.documentElement.scrollTop)>TH); }
+    var y=window.scrollY||document.documentElement.scrollTop;
+    if(y<=TH||y>last+4) p.classList.remove('__on');
+    else if(y<last-4) p.classList.add('__on');
+    last=y; }
   function q(){ if(!t){ t=true; requestAnimationFrame(run); } }
   addEventListener('scroll',q,{passive:true}); run();
 })();
-/* the trail, for the pages that carry only the pill (the tools) */
+/* a drawing on a phone: where its smallest label would be drawn well under 9px
+   (under 8.5, so that no frame scrolls for a hair), the drawing is set wide
+   enough for 9 and scrolls in a frame of its own */
+(function(){
+  if(!window.matchMedia) return;
+  var phone=matchMedia('(max-width:44rem)'),FLOOR=9;
+  function smallest(s){
+    var m=0;
+    [].forEach.call(s.querySelectorAll('text'),function(t){
+      if(!t.textContent.trim()) return;
+      var c=t.getScreenCTM(); if(!c) return;
+      var v=parseFloat(getComputedStyle(t).fontSize)*Math.hypot(c.a,c.b);
+      if(v>0&&(!m||v<m)) m=v;
+    });
+    return m;
+  }
+  function frame(s){
+    var o=document.createElement('div'),f=document.createElement('div'),cue=document.createElement('p'),name=s.getAttribute('aria-label')||'';
+    if(!name){ var t=s.querySelector('title'); name=t?t.textContent.trim():''; }
+    f.className='__fs'; f.tabIndex=0; f.setAttribute('role','region');
+    f.setAttribute('aria-label',(name?(name.length>110?name.slice(0,110).replace(/[\s,;:]+\S*$/,''):name.replace(/\.$/,''))+', ':'')+'scrolls sideways');
+    cue.className='__fs-cue'; cue.setAttribute('aria-hidden','true'); cue.textContent='Scroll sideways →';
+    o.className='__fso'; s.parentNode.insertBefore(o,s); o.appendChild(cue); o.appendChild(f); f.appendChild(s);
+    s.classList.add('__fsd');
+    /* a grid or flex cell would otherwise grow to the drawing's width */
+    for(var a=o;a&&a!==document.body;a=a.parentElement)
+      if(/grid|flex/.test(getComputedStyle(a.parentElement).display)) a.style.minWidth='0';
+    f.addEventListener('scroll',function(){ f.classList.toggle('__end',f.scrollLeft+f.clientWidth>=f.scrollWidth-4); },{passive:true});
+    /* a drawing whose left edge is mostly ground opens at its middle */
+    if(s.getAttribute('data-open')==='middle') f.scrollLeft=(f.scrollWidth-f.clientWidth)/2;
+  }
+  function fit(){
+    if(!phone.matches) return;
+    [].forEach.call(document.querySelectorAll('svg[viewBox]'),function(s){
+      if(s.classList.contains('__fsd')||s.closest('.flow,#__rb,#__rb-pill,#__long-idx,button,a')||s.parentElement.closest('svg')) return;
+      var w=s.getBoundingClientRect().width; if(w<30) return;
+      var m=smallest(s); if(!m||m>=FLOOR-.5) return;
+      s.style.setProperty('--fsw',Math.ceil(w*FLOOR/m)+'px'); frame(s);
+    });
+    /* a canvas has no text to measure: it states the size it sets its words at,
+       and its own script redraws it at the new width */
+    [].forEach.call(document.querySelectorAll('canvas[data-words]:not(.__fsd)'),function(c){
+      var r=c.getBoundingClientRect(),d=c.__wide||(c.__wide=+c.getAttribute('data-wide')||1100),m=c.getAttribute('data-words')*r.width/d;
+      if(r.width<30||m>=FLOOR-.5) return;
+      c.style.setProperty('--fsw',Math.ceil(d*FLOOR/c.getAttribute('data-words'))+'px'); frame(c); dispatchEvent(new Event('resize'));
+    });
+  }
+  var due=null;
+  function soon(){ clearTimeout(due); due=setTimeout(fit,120); }
+  addEventListener('load',soon); addEventListener('resize',soon,{passive:true});
+  document.addEventListener('toggle',soon,true); document.addEventListener('click',soon);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(soon);
+})();
+/* the trail, for the pages without the bar (the tools) */
 (function(){
   if(window.__trailed) return; window.__trailed=1;
   if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){
@@ -514,6 +769,137 @@ body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
     }
     put(u+location.hash);
     addEventListener('hashchange',function(){ put(u+location.hash); });
+  }catch(e){}
+})();
+/* Passage return strip for standalone pieces. The address schema below is
+   site.js's own atlas-url block, copied in by the build; check 10b fails
+   when the two differ. */
+/* atlas-url:begin
+   The one place the Atlas address is spelled. The build copies this block,
+   byte for byte, into atlas.html ahead of atlas.js and into the return
+   script of every standalone piece, and fails when a copy drifts or when a
+   view token used anywhere else is not one of VIEWS. Selection is sel and
+   own; mark and owner are read as older spellings and never written. */
+(function (w) {
+  if (w.__atlasUrl) return;
+  var VIEWS = { globe: "Globe", plan: "Planisphere", equal: "Equal Earth", list: "List" };
+  var ALIAS = { eqearth: "equal", planisphere: "plan" };
+  var ROLES = { audit: "Audit", tax: "Tax", fpa: "FP&A", data: "Data", consulting: "Consulting" };
+  var KEYS = ["yaw", "pitch", "zoom", "view", "plan", "sel", "own", "mark", "owner", "doc", "sample", "compare"];
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  function view(v) {
+    v = String(v == null ? "" : v).toLowerCase();
+    if (has(ALIAS, v)) v = ALIAS[v];
+    return has(VIEWS, v) ? v : "globe";
+  }
+  function read(sp) {
+    var v = sp.has("view") ? view(sp.get("view")) : (sp.get("plan") === "1" ? "plan" : null);
+    return {
+      lens: sp.get("lens"), yaw: sp.get("yaw"), pitch: sp.get("pitch"), zoom: sp.get("zoom"), view: v,
+      sel: sp.get("sel") || sp.get("mark"), own: sp.get("own") || sp.get("owner"),
+      doc: sp.get("doc"), sample: sp.get("sample"), compare: sp.get("compare")
+    };
+  }
+  function put(sp, k, v) { if (v == null || v === "" || v === false) sp.delete(k); else sp.set(k, String(v)); }
+  function apply(sp, st) {
+    if ("lens" in st) put(sp, "lens", st.lens && st.lens !== "all" ? st.lens : null);
+    if ("yaw" in st || "pitch" in st) {
+      var ok = st.yaw != null && st.yaw !== "" && st.pitch != null && st.pitch !== "";
+      put(sp, "yaw", ok ? st.yaw : null); put(sp, "pitch", ok ? st.pitch : null);
+    }
+    if ("zoom" in st) put(sp, "zoom", st.zoom != null && +st.zoom !== 1 ? st.zoom : null);
+    if ("view" in st) { sp.delete("plan"); var v = view(st.view); put(sp, "view", v === "globe" ? null : v); }
+    if ("sel" in st) { sp.delete("mark"); put(sp, "sel", st.sel); }
+    if ("own" in st) { sp.delete("owner"); put(sp, "own", st.own); }
+    if ("doc" in st) put(sp, "doc", st.doc);
+    if ("sample" in st) put(sp, "sample", st.sample);
+    if ("compare" in st) put(sp, "compare", st.compare ? "1" : null);
+    return sp;
+  }
+  function strip(sp) { KEYS.forEach(function (k) { sp.delete(k); }); return sp; }
+  function write(st, push) {
+    try {
+      var u = new URL(location.href);
+      apply(u.searchParams, st);
+      var next = u.pathname + u.search + u.hash;
+      if (next === location.pathname + location.search + location.hash) return;
+      if (push) history.pushState(history.state, "", next);
+      else history.replaceState(history.state, "", next);
+    } catch (e) {}
+  }
+  function fromReturn(ret, lens) {
+    var r = lens === "all" ? null : (lens && lens !== "all" ? lens : (ret.lens && ret.lens !== "all" ? ret.lens : null));
+    return {
+      lens: r,
+      yaw: ret.yaw, pitch: ret.pitch, zoom: ret.zoom, view: ret.view,
+      sel: ret.frag || "", own: ret.owner || "", doc: ret.slug || ""
+    };
+  }
+  function label(ret, lens) {
+    var bits = ["Atlas"];
+    if (ret.markTitle) bits.push(ret.markTitle);
+    var v = view(ret.view);
+    if (v !== "globe") bits.push(VIEWS[v]);
+    var r = lens === "all" ? null : (lens && lens !== "all" ? lens : (ret.lens && ret.lens !== "all" ? ret.lens : null));
+    if (r) bits.push(has(ROLES, r) ? ROLES[r] : r);
+    return bits.join(" \u00b7 ");
+  }
+  function returnHref(ret, lens) {
+    var u = new URL("atlas.html", location.href);
+    apply(u.searchParams, fromReturn(ret, lens));
+    return "atlas.html" + u.search;
+  }
+  w.__atlasUrl = { VIEWS: VIEWS, ROLES: ROLES, view: view, read: read, apply: apply, strip: strip,
+                   write: write, fromReturn: fromReturn, label: label, returnHref: returnHref };
+})(window);
+/* atlas-url:end */
+(function(){
+  if(document.getElementById('passage-return')) return;
+  try{
+    if(location.hash && location.hash.length>1){
+      var fid=decodeURIComponent(location.hash.slice(1));
+      var tel=document.getElementById(fid);
+      if(tel){
+        var anc=tel.parentElement;
+        while(anc){ if(anc.tagName==='DETAILS'&&!anc.open) anc.open=true; anc=anc.parentElement; }
+      }
+    }
+  }catch(e){}
+  try{
+    var U=window.__atlasUrl;
+    var raw=sessionStorage.getItem('atlas.return');
+    if(!raw||!U) return;
+    var ret=JSON.parse(raw);
+    if(!ret||!ret.docUrl) return;
+    var pageFile=location.pathname.split('/').pop()||'index.html';
+    var destFile=String(ret.docUrl).split('#')[0].split('?')[0].split('/').pop();
+    if(destFile && destFile!==pageFile) return;
+    var role=new URLSearchParams(location.search).get('lens')||sessionStorage.getItem('lens')||ret.lens||'all';
+    if(role!=='all'&&!Object.prototype.hasOwnProperty.call(U.ROLES,role)) role='all';
+    var nav=document.createElement('nav');
+    nav.id='passage-return';
+    nav.className='passage-ret';
+    nav.setAttribute('aria-label','Return to Atlas mark');
+    var info=document.createElement('span');
+    info.className='passage-ret-info';
+    info.textContent=U.label(ret,role);
+    var acts=document.createElement('span');
+    acts.className='passage-ret-acts';
+    var a=document.createElement('a');
+    a.className='passage-ret-link';
+    a.href=U.returnHref(ret,role);
+    a.textContent='\u2190 Return to exact Atlas mark';
+    var x=document.createElement('button');
+    x.type='button';
+    x.className='passage-ret-x';
+    x.setAttribute('aria-label','Dismiss Atlas return bar');
+    x.textContent='\u00d7';
+    x.addEventListener('click',function(){ try{sessionStorage.removeItem('atlas.return');}catch(e){} nav.remove(); });
+    acts.appendChild(a); acts.appendChild(x);
+    nav.appendChild(info); nav.appendChild(acts);
+    var rb=document.getElementById('__rb');
+    if(rb&&rb.parentNode) rb.parentNode.insertBefore(nav,rb.nextSibling);
+    else document.body.insertBefore(nav,document.body.firstChild);
   }catch(e){}
 })();
 </script>

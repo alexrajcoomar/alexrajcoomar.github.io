@@ -1,0 +1,35 @@
+/* the word "audit" in the headline, and the four lines it opens: one figure,
+   followed back along one hairline to the check that holds it */
+.aw-word{display:inline;font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em;text-decoration-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.aw-word:hover,.aw-word[aria-expanded="true"]{text-decoration-color:var(--accent)}
+.aw-room[hidden],.aw[hidden]{display:none}
+.aw{max-width:36rem;display:flex;flex-direction:column}
+.aw ol{list-style:none;margin:0;padding:0}
+.aw li{position:relative;padding:0 0 .8rem 1.5rem;line-height:1.45;color:var(--ink-2)}
+.aw li::before{content:"";position:absolute;left:3px;top:.7em;bottom:-.7em;border-left:1px solid var(--rule-strong)}
+.aw li::after{content:"";position:absolute;left:0;top:calc(.7em - 3px);width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.aw li:last-child{padding-bottom:.2rem}
+.aw li:last-child::before{display:none}
+.aw li:first-child{color:var(--ink)}
+.aw li:first-child::before{top:1.15rem}
+.aw li:first-child::after{top:calc(1.15rem - 3px)}
+.aw-fig{font-family:var(--serif);font-weight:400;font-size:1.9rem;line-height:1.2;font-variant-numeric:lining-nums tabular-nums}
+/* pressed, the words come in where the others stood; nothing else moves */
+.aw-in{animation:aw-in .18s cubic-bezier(.22,1,.36,1)}
+.aw-in.aw-quick{animation-duration:.12s}
+@keyframes aw-in{from{opacity:0;transform:translateY(4px)}}
+.aw-word{transition:text-decoration-color .15s ease-out}
+.aw-fig,.aw-says{transition:color .16s ease-out}
+.aw li::before{transition:bottom .16s cubic-bezier(.22,1,.36,1)}
+.aw li::after{transition:background-color .16s ease-out}
+@media (prefers-reduced-motion:reduce){.aw-in{animation:none}.aw-word,.aw-fig,.aw-says,.aw li::before,.aw li::after{transition:none}}
+/* a digit changed: the line stops short of the check, and the check speaks */
+.aw.broken .aw-fig,.aw.broken .aw-says{color:var(--doubt)}
+.aw.broken li:nth-child(3)::before{bottom:.5em}
+.aw.broken .aw-end::after{background:var(--doubt)}
+.aw.broken .aw-ok{display:none}
+.aw-do{margin:auto 0 0 1.5rem;display:flex;gap:1.6rem}
+.aw-do button{font:inherit;font-weight:600;color:var(--accent);background:none;border:0;padding:0;min-height:44px;cursor:pointer}
+.aw-do button:hover{text-decoration:underline;text-underline-offset:.2em}
+@media print{.aw{display:none}.aw-room[hidden]{display:block}.aw-word{text-decoration:none}}

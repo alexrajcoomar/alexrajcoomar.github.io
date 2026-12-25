@@ -1,0 +1,73 @@
+/* ---------------------------------------------------- the sampling dial ----
+   Fifteen rings of payments, engraved. The still drawing and the sample are
+   one SVG: a class lights the payments a start picks, and the fine strokes
+   are hairs of paper laid over them, so both themes and paper follow. */
+.second{position:relative;padding:clamp(3.4rem,7vw,6.4rem) 0 clamp(3rem,6vw,5.4rem)}
+.second::before,.second+.exhibit::before{content:"";position:absolute;top:0;left:0;right:0;border-top:1px solid var(--rule)}
+.dl{display:grid;grid-template-columns:minmax(0,1fr);gap:1.4rem 0;
+  --dl-quiet:light-dark(color-mix(in srgb,var(--ink-3) 72%,var(--paper)),color-mix(in srgb,var(--ink-2) 52%,var(--paper)));--dl-gold:light-dark(#a87800,#e6c067)}
+.second h2{margin:0;font-family:var(--serif);font-size:clamp(2.2rem,4.3vw,3.9rem);line-height:1.04;font-weight:400;letter-spacing:-.028em;text-wrap:balance}
+.second h2 em{font-style:italic;color:var(--accent);letter-spacing:-.02em;white-space:nowrap}
+.dl-lead{margin:1.1rem 0 0;font-size:1.12rem;line-height:1.55;color:var(--ink);max-width:34rem}
+.dl-face{position:relative;width:min(100%,34rem);aspect-ratio:1;margin:0 auto;container-type:inline-size;-webkit-user-select:none;user-select:none}
+.dl-live-face{cursor:grab}
+.dl-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none}
+.dl-pm{stroke:var(--dl-quiet)}
+.dl-pm.on{stroke:var(--accent)}
+.dl-pm.x{stroke:color-mix(in srgb,var(--dl-gold) 48%,var(--paper))}
+.dl-pm.x.on{stroke:var(--dl-gold)}
+.dl-cuts{stroke:var(--paper);stroke-width:1.4px;vector-effect:non-scaling-stroke}
+.dl-g5,.dl-g3{stroke:var(--paper)}
+.dl-g3{display:none}
+.dl-hair{stroke:var(--rule);stroke-width:1px;vector-effect:non-scaling-stroke}
+.dl-gold{stroke:var(--dl-gold);stroke-width:3.6}
+.dl-caps{stroke:var(--dl-gold);stroke-width:1px;vector-effect:non-scaling-stroke}
+.dl-ticks{stroke:color-mix(in srgb,var(--ink-3) 70%,var(--paper));stroke-width:1px;vector-effect:non-scaling-stroke}
+.dl-needle line,.dl-needle circle{stroke:var(--ink);stroke-width:1.3px;vector-effect:non-scaling-stroke}
+.dl-needle circle{fill:var(--paper)}
+.dl-turn{position:absolute;inset:0;pointer-events:none}
+.dl-grip{position:absolute;left:50%;top:3%;margin:-17px 0 0 -17px;box-sizing:border-box;pointer-events:auto;touch-action:none}
+.dl-grip::before{content:"";position:absolute;inset:-7px;border-radius:50%}
+.dl-read{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:30%;text-align:center;line-height:1.2}
+.dl-read span{display:block;font-size:max(.75rem,2.4cqw);color:var(--ink-2)}
+.dl-read b{display:block;font-family:var(--serif);font-weight:400;font-size:6cqw;letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;color:var(--ink)}
+.dl-lab{position:absolute;transform:translate(-50%,-50%);font-size:.75rem;line-height:1;color:var(--ink-3);font-variant-numeric:tabular-nums;pointer-events:none}
+.dl-say{min-width:0}
+.dl-fig{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .85rem;margin:0}
+.dl-fig b{font-family:var(--serif);font-size:clamp(3rem,5vw,4.6rem);line-height:1;font-weight:400;letter-spacing:-.035em;color:var(--ink);font-variant-numeric:lining-nums;white-space:nowrap}
+.dl-fig span{font-size:1.08rem;color:var(--ink)}
+.dl-range{position:relative;height:44px;margin-top:.7rem;max-width:34rem}
+.dl-line{position:absolute;left:17px;top:17px;width:calc(100% - 34px);height:10px}
+.dl-base{fill:var(--rule-strong)}
+.dl-c{fill:var(--dl-gold)}
+.dl-range .hand{left:0;top:0;width:100%;touch-action:pan-y}
+.dl-ends{position:relative;display:flex;justify-content:space-between;margin:0;padding:0 17px;max-width:34rem;font-size:.8rem;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.dl-miss{position:absolute;transform:translateX(-50%)}
+.dl-state{margin:1rem 0 0;font-size:1.2rem;line-height:1.4;font-weight:600;color:var(--doubt);min-height:2.8em}
+.dl.miss .dl-state{color:var(--ink)}
+.dl-sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.dl-how{margin:.6rem 0 0;font-size:1.05rem;line-height:1.55;color:var(--ink-2);max-width:34rem}
+.dl .invite{margin-top:1rem;max-width:34rem}
+.dl-go{min-height:44px;margin:-.6rem 0;padding:0;border:0;background:none;font:inherit;font-weight:600;color:var(--accent);cursor:pointer}
+.dl-go:hover{text-decoration:underline;text-underline-offset:.25em}
+.dl .links{margin-top:.6rem}
+.dl .links a{font-size:1.05rem}
+@media (min-width:64rem){
+  /* words to the left, the dial beside them for the height of both */
+  .dl{grid-template-columns:minmax(15rem,.8fr) minmax(0,1.2fr);grid-template-rows:auto 1fr;column-gap:clamp(2.2rem,3.6vw,3.6rem);align-items:start}
+  .dl-head{grid-column:1;grid-row:1}
+  .dl-face{grid-column:2;grid-row:1/span 2;justify-self:end;margin:0;width:min(calc(100% - 1.2rem),40rem,calc(100svh - 7rem))}
+  .dl-say{grid-column:1;grid-row:2}
+}
+/* three strokes to a payment where five would blur: a small dial, or a screen
+   with one dot to a pixel */
+@media (max-width:47.49rem),(max-resolution:1.4dppx){
+  .dl-g5{display:none}
+  .dl-g3{display:inline}
+}
+@media (max-width:47.49rem){.dl-gold{stroke-width:5}}
+@media print{.dl{break-inside:avoid}.home #sample{padding-block:1rem 0;margin-block:0;min-height:0}.dl-state{min-height:0}.dl-turn,.dl-range .hand,.dl-go{display:none}}
+@media (min-width:100rem){
+  /* a large screen gets a large instrument */
+  .dl-face{width:min(calc(100% - 1.2rem),48rem,calc(100svh - 6rem))}
+}

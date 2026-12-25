@@ -31,10 +31,10 @@
 .ex-l{font-family:var(--f-ui);font-size:14px;fill:var(--ink)}
 .ex-t{font-family:var(--f-mono);font-size:11px;fill:var(--ink-3)}
 .ex-t2{font-family:var(--f-mono);font-size:11px;fill:var(--ink-2)}
-.ex-n{font-family:var(--f-mono);font-size:12px;font-weight:500;fill:var(--ink)}
+.ex-n{font-family:var(--f-mono);font-size:.8125rem;font-weight:500;fill:var(--ink)}
 .ex-big{font-family:var(--f-mono);font-size:13px;font-weight:500;fill:var(--ink)}
-.ex-in{font-family:var(--f-mono);font-size:12px;font-weight:500;fill:var(--paper)}
-.ex-legend{display:flex;flex-wrap:wrap;gap:var(--s4);font-family:var(--f-mono);font-size:12px;color:var(--ink-2);margin-bottom:var(--s3)}
+.ex-in{font-family:var(--f-mono);font-size:.8125rem;font-weight:500;fill:var(--paper)}
+.ex-legend{display:flex;flex-wrap:wrap;gap:var(--s4);font-family:var(--f-mono);font-size:.8125rem;color:var(--ink-2);margin-bottom:var(--s3)}
 .ex-legend>span{display:inline-flex;align-items:center;gap:6px}
 .ex-sw{width:12px;height:10px;display:inline-block}
 .ex-det summary{cursor:pointer;font-size:13px;color:var(--ink-2);padding:4px 0}
@@ -64,19 +64,65 @@
 <meta name="twitter:image" content="https://alexrajcoomar.net/cards/ifrs15-judgment-trainer.png">
 <script>
 (function(){
-  var d=document.documentElement;
-  try{var t=localStorage.getItem('theme'); if(t) d.setAttribute('data-theme',t);}catch(e){}
+  var d=document.documentElement,t='dark',paper=false;
+  function kept(){ try{ return localStorage.getItem('theme')==='light'?'light':'dark'; }catch(e){ return t; } }
+  function set(v){
+    if(v===d.getAttribute('data-theme')) return;
+    var own=document.getElementById('themeBtn')||document.getElementById('themebtn');
+    if(own) own.click();
+    if(d.getAttribute('data-theme')!==v) d.setAttribute('data-theme',v);
+  }
+  t=kept(); d.setAttribute('data-theme',t); window.__theme=set;
   new MutationObserver(function(){
-    try{
-      var v=d.getAttribute('data-theme');
-      if(v) localStorage.setItem('theme',v); else localStorage.removeItem('theme');
-    }catch(e){}
+    var v=d.getAttribute('data-theme');
+    if(v!=='light'&&v!=='dark'){ d.setAttribute('data-theme','dark'); return; }
+    if(paper||v===t) return;
+    t=v; try{ localStorage.setItem('theme',v); }catch(e){}
   }).observe(d,{attributes:true,attributeFilter:['data-theme']});
+  addEventListener('storage',function(e){ if(e.key==='theme') set(kept()); });
+  addEventListener('pageshow',function(e){ if(e.persisted) set(kept()); });
+  addEventListener('beforeprint',function(){ paper=true; set('light'); });
+  addEventListener('afterprint',function(){ set(t); setTimeout(function(){ paper=false; },0); });
 })();
 </script>
+<link rel="stylesheet" href="pieces.css?v=76c41817">
+<link rel="stylesheet" href="voice.css?v=2d22b88c">
+<style id="__title">@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}h1{view-transition-name:piece-title;width:fit-content}</style>
 <!--/__meta-->
 </head>
   <body>
+<!--__rbp-->
+<style id="__rbt-style">
+:root #__rb-pill.__rb-pair{
+  --u:max(16px,1rem);position:static;inset:auto;z-index:auto;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  width:auto;min-width:0;max-width:none;min-height:0;margin:0;padding:0 calc(clamp(16px,4vw,48px) + max(0px,50% - var(--u)*41));
+  background:#faf9f6;border:0;border-bottom:1px solid #ddd9cf;border-radius:0;box-shadow:none;opacity:1;transform:none;pointer-events:auto;
+  font:520 14px/1.25 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:0;text-align:left;text-transform:none
+}
+:root #__rb-pill.__rb-pair a{
+  display:inline-flex;align-items:center;min-width:0;min-height:44px;margin:0;padding:0;
+  background:none;border:0;border-radius:0;box-shadow:none;color:#55524a;font:inherit;letter-spacing:0;text-decoration:none
+}
+:root #__rb-pill.__rb-pair a:hover{color:#14509b}
+:root #__rb-pill.__rb-pair a:active{color:#16150f}
+:root #__rb-pill.__rb-pair a:focus-visible{outline:2px solid #14509b;outline-offset:-3px}
+:root[data-theme="dark"] #__rb-pill.__rb-pair{background:#0d0e11;border-bottom-color:#26282d}
+:root[data-theme="dark"] #__rb-pill.__rb-pair a{color:#b9bbc1}
+:root[data-theme="dark"] #__rb-pill.__rb-pair a:hover{color:#8fb6ee}
+:root[data-theme="dark"] #__rb-pill.__rb-pair a:active{color:#f3f3f0}
+:root[data-theme="dark"] #__rb-pill.__rb-pair a:focus-visible{outline-color:#8fb6ee}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme]) #__rb-pill.__rb-pair{background:#0d0e11;border-bottom-color:#26282d}
+  :root:not([data-theme]) #__rb-pill.__rb-pair a{color:#b9bbc1}
+  :root:not([data-theme]) #__rb-pill.__rb-pair a:hover{color:#8fb6ee}
+}
+@media print{:root #__rb-pill.__rb-pair{display:none !important}}
+</style>
+<nav id="__rb-pill" class="__rb-pair" aria-label="Portfolio">
+<a href="research.html">&#8592; Research</a><a href="resume.html">Alex Rajcoomar · Resume</a>
+</nav>
+<!--/__rbp-->
+
 
 <style>
 :root{
@@ -105,7 +151,7 @@
     --rule:#33363e;--rule-strong:#535761;--accent-soft:#15332c;--judgment:#ebbb72;
     --judgment-soft:#332914;--miss:#ff9e95;--miss-soft:#3c211f}
 html{scroll-behavior:auto}
-body{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+body{overflow-wrap:anywhere}
 body :focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 body :where(button,summary,select){cursor:pointer}
 body :where(button,summary):hover:not(:disabled){text-decoration:underline;text-underline-offset:.2em}
@@ -135,49 +181,46 @@ button{font:inherit;color:inherit}
 
 .label{
   font-family:var(--f-ui);
-  font-size:11px;
+  font-size:.875rem;
   font-weight:600;
-  letter-spacing:.1em;
-  text-transform:uppercase;
   color:var(--ink-3);
 }
 .cite{font-family:var(--f-mono);font-size:13px;font-variant-numeric:tabular-nums}
 .num{font-variant-numeric:tabular-nums}
 
 /* ---------- shell ---------- */
-.wrap{max-width:1180px;margin:0 auto;padding:0 var(--s5)}
-h1{font:600 clamp(1.45rem,4vw,2.65rem)/1.15 var(--f-display);letter-spacing:-.03em}
+.wrap{max-width:82rem;margin:0 auto;padding:0 clamp(1.25rem,4vw,3rem)}
+h1{font:400 clamp(2.1rem,5vw,4.2rem)/1.04 var(--f-display);letter-spacing:-.028em}
 .masthead{padding:2rem 0 1rem;display:flex;align-items:baseline;flex-wrap:wrap;gap:.5rem 2rem}
 .guide{flex:auto}
 .guide summary,.bank summary,.write summary{font-size:.85rem;font-weight:600;color:var(--ink-2)}
 .guide:not([open]) summary{text-align:right}
 .guide[open]{flex-basis:100%}
-.sub{font:1.05rem/1.5 var(--f-display);max-width:70ch;margin:.7rem 0}
+.sub{font:1.125rem/1.5 var(--f-ui);color:var(--ink-2);max-width:44rem;margin:.7rem 0}
 /* The standfirst stays in view at every width: it says what the bank covers, what it was verified against and that judgment is not scored. On a wide screen the guide sits beside the title and the standfirst runs under both. */
 .masthead .sub{flex-basis:100%;order:1;margin:0 0 .2rem}
 .mast-meta{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
-.tabs{display:flex;border-block:1px solid var(--rule-strong)}
-.tab{padding:.75rem 1.25rem;font-weight:600;font-size:.875rem;border:0;background:none;color:var(--ink-2)}
-.tab[aria-selected=true]{background:var(--ink);color:var(--paper)}
+.tabs{display:flex;gap:0 1.75rem;border-bottom:1px solid var(--rule)}
+.tab{padding:.75rem 0;min-height:2.75rem;font-weight:500;font-size:.95rem;border:0;border-bottom:1px solid transparent;margin-bottom:-1px;background:none;color:var(--ink-2)}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
 .bank{padding:.75rem 0}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 17rem;gap:2rem;align-items:start;padding-bottom:2rem}
-#stage{--mark:var(--tool);scroll-margin-top:1rem;border:1px solid var(--rule);
-  border-top:3px solid var(--mark);background:var(--surface);padding:clamp(1rem,3vw,2rem)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 17rem;gap:3.5rem;align-items:start;padding-bottom:2rem}
+#stage{--mark:var(--tool);scroll-margin-top:1rem;border-top:1px solid var(--rule-strong);padding:1.2rem 0 2rem}
 #stage:has(.record .judgment){--mark:var(--judgment)}
 .margin,.controls,.record{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
-.record{margin-bottom:1rem;padding-bottom:.8rem;border-bottom:1px solid var(--rule);
-  color:var(--mark);font:500 .8rem/1.4 var(--f-mono)}
+.record{margin-bottom:.9rem;
+  color:var(--mark);font:500 .875rem/1.4 var(--f-ui)}
 .record .position{margin-left:auto;color:var(--ink-2)}
-.receipt{border-left:3px solid currentColor;padding:.45rem .8rem;margin-bottom:.8rem;
-  color:var(--accent);background:var(--accent-soft);font-size:.875rem;font-weight:600}
-.receipt.miss{color:var(--miss);background:var(--miss-soft)}
-.receipt.reason{color:var(--judgment);background:var(--judgment-soft)}
+.receipt{padding:.45rem 0;margin-bottom:.8rem;
+  color:var(--accent);font-size:.95rem;font-weight:600}
+.receipt.miss{color:var(--miss)}
+.receipt.reason{color:var(--judgment)}
 .margin{margin-top:1.25rem;color:var(--ink-2);font-size:.85rem}
 .chip{display:inline-block;padding:.15rem .4rem;border:1px solid var(--rule-strong);
   font-size:.72rem;font-weight:600;color:var(--ink-2)}
 .chip.judgment{color:var(--judgment);border-color:currentColor}
 .chip.determinate{color:var(--accent);border-color:currentColor}
-.scenario{font:1.28rem/1.55 var(--f-display);max-width:var(--measure)}
+.scenario{font:1.4rem/1.45 var(--f-display);letter-spacing:-.008em;max-width:40rem}
 .prompt{font-weight:600;margin:1.15rem 0;color:var(--mark)}
 .write{border-block:1px solid var(--rule);padding:.7rem 0}
 .write p{font-size:.9rem;margin:.6rem 0;color:var(--ink-2)}
@@ -192,7 +235,7 @@ textarea::placeholder{color:var(--ink-3);opacity:1}
   .short-action span{font-size:.85rem;color:var(--mark);font-weight:600}
   .short-action[hidden]{display:none}
 }
-.btn{padding:.65rem 1.25rem;border:1px solid var(--tool);background:var(--tool);color:var(--paper);
+.btn{padding:.65rem 1.25rem;border:1px solid var(--ink);background:var(--ink);color:var(--paper);
   min-height:44px;font-size:.9rem;font-weight:600}
 .btn.ghost{background:transparent;color:var(--ink-2);border-color:var(--edge)}
 .btn.bad{background:transparent;color:var(--miss);border-color:currentColor}
@@ -202,27 +245,26 @@ textarea::placeholder{color:var(--ink-3);opacity:1}
 .reveal{margin-top:var(--s6);border-top:1px solid var(--rule-strong);padding-top:var(--s5)}
 .block{margin-bottom:var(--s6);max-width:var(--measure)}
 .block .label{display:block;margin-bottom:var(--s2)}
-.block p{font-family:var(--f-display);font-size:17px;line-height:1.6;color:var(--ink)}
+.block p{font-size:1.0625rem;line-height:1.6;color:var(--ink)}
 .block.trap p{color:var(--ink-2)}
 .trap-claim{
-  padding:var(--s3) var(--s4);background:var(--miss-soft);
-  border-left:2px solid var(--miss);margin-bottom:var(--s3);
+  padding-left:var(--s4);border-left:1px solid var(--miss);margin-bottom:var(--s3);
 }
 .trap-claim p{font-style:italic}
 .authority{
   display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;
-  padding:var(--s3) var(--s4);background:var(--surface-sunk);
+  padding:var(--s3) 0;border-top:1px solid var(--rule);
   max-width:var(--measure);
 }
 .authority .cite{color:var(--ink);line-height:1.5}
 .pendingnote{
   margin-top:var(--s3);max-width:var(--measure);
-  font-size:13px;color:var(--ink-3);border-left:2px solid var(--rule-strong);padding-left:var(--s3);
+  font-size:13px;color:var(--ink-3);
 }
 .grade{border-top:1px solid var(--rule);margin-top:var(--s5);padding-top:var(--s5);max-width:var(--measure)}
 .toggle{
   display:flex;align-items:flex-start;gap:var(--s3);padding:var(--s3) var(--s4);
-  border:1px solid var(--rule-strong);background:var(--surface);
+  border:1px solid var(--rule-strong);background:none;
   cursor:pointer;text-align:left;width:100%;margin-bottom:var(--s2);font-size:14px;color:var(--ink-2);
 }
 .toggle[aria-pressed="true"]{border-color:var(--judgment);background:var(--judgment-soft);color:var(--ink)}
@@ -253,18 +295,19 @@ textarea::placeholder{color:var(--ink-3);opacity:1}
 /* ---------- rail ---------- */
 .rail{display:flex;flex-direction:column;gap:1.25rem}
 @media (max-width:900px){
-  .wrap{padding-inline:.8rem}
+  
   .layout{grid-template-columns:minmax(0,1fr);gap:1.25rem}
   .rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
   .railsec:first-child,.keys{grid-column:1/-1}
   .masthead{padding:.65rem 0 .45rem;row-gap:.35rem}
   .guide:not([open]) summary{text-align:left}
   .masthead .sub{order:0;font-size:.94rem;line-height:1.4;margin:0}
-  .tab{padding:.68rem .35rem;flex:1;font-size:.82rem;min-height:42px}
+  .tabs{gap:0 .5rem}
+  .tab{padding:.68rem .1rem;flex:1;font-size:.82rem;min-height:42px}
   .bank{padding:.5rem 0}
-  #stage{padding:.85rem}
+  #stage{padding:.9rem 0 1.4rem}
   .record{gap:.4rem;font-size:.74rem;padding-bottom:.6rem;margin-bottom:.7rem}
-  .scenario{font-size:1.065rem;line-height:1.42}
+  .scenario{font-size:1.2rem;line-height:1.42}
   .prompt{font-size:.93rem;margin:.75rem 0}
   .metric .top{flex-wrap:wrap}
 }
@@ -274,9 +317,9 @@ textarea::placeholder{color:var(--ink-3);opacity:1}
 .toggle,.toggle .box{border-color:var(--edge)}
 .metric{display:flex;flex-direction:column;gap:6px}
 .metric .top{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2)}
-.metric .big{font-family:var(--f-mono);font-size:22px;font-weight:500;letter-spacing:-.02em}
-.metric .cap{font-size:12px;color:var(--ink-3)}
-.rail-note{font-size:12px;color:var(--ink-3);line-height:1.45}
+.metric .big{font-family:var(--f-display);font-size:2rem;line-height:1.05;font-weight:400;letter-spacing:-.024em}
+.metric .cap{font-size:.8125rem;color:var(--ink-3)}
+.rail-note{font-size:.8125rem;color:var(--ink-3);line-height:1.45}
 .bar{height:3px;background:var(--surface-sunk);overflow:hidden}
 .bar span{display:block;height:100%;background:var(--accent);width:0}
 .bar.j span{background:var(--judgment)}
@@ -298,28 +341,28 @@ select{
 table{border-collapse:collapse;width:100%;font-size:14px}
 th{
   text-align:left;padding:var(--s3) var(--s3) var(--s3) 0;
-  font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);
+  font-size:.875rem;font-weight:600;color:var(--ink-3);
   border-bottom:1px solid var(--rule);white-space:nowrap;
 }
 td{padding:var(--s4) var(--s3) var(--s4) 0;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink-2)}
-td.sc{color:var(--ink);font-family:var(--f-display);font-size:15px;line-height:1.5;min-width:320px}
+td.sc{color:var(--ink);font-size:15px;line-height:1.5;min-width:320px}
 td .cite{color:var(--ink-3);white-space:nowrap}
 tr:hover td{background:var(--surface)}
 
 /* ---------- provenance ---------- */
 .prov{max-width:74ch}
-.prov h2{font-family:var(--f-display);font-size:24px;margin-bottom:var(--s3)}
-.prov h3{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin:var(--s6) 0 var(--s3)}
-.prov p{font-family:var(--f-display);font-size:17px;line-height:1.6;color:var(--ink-2);margin-bottom:var(--s3);max-width:var(--measure)}
+.prov h2{font-family:var(--f-display);font-size:clamp(1.6rem,2.8vw,2.2rem);margin-bottom:var(--s3)}
+.prov h3{font-size:.875rem;color:var(--ink-3);margin:var(--s6) 0 var(--s3)}
+.prov p{font-size:1.0625rem;line-height:1.6;color:var(--ink-2);margin-bottom:var(--s3);max-width:var(--measure)}
 .prov strong{color:var(--ink);font-weight:600}
 .prov ul{margin:0 0 var(--s3);padding-left:1.1em;color:var(--ink-2);font-size:15px;line-height:1.6}
 .prov li{margin-bottom:6px}
 .prov a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--rule-strong)}
 .prov a:hover{border-bottom-color:var(--accent)}
-.caveat{border-left:2px solid var(--miss);background:var(--miss-soft);padding:var(--s4) var(--s5);margin-bottom:var(--s5)}
+.caveat{border-block:1px solid var(--rule-strong);padding:var(--s4) 0;margin-bottom:var(--s5)}
 .caveat p{color:var(--ink);margin-bottom:0}
 
-.foot{border-top:1px solid var(--rule-strong);padding:var(--s5) 0 var(--s7);font-size:12px;color:var(--ink-3);line-height:1.6}
+.foot{border-top:1px solid var(--rule-strong);padding:var(--s5) 0 var(--s7);font-size:.8125rem;color:var(--ink-3);line-height:1.6}
 .hidden{display:none!important}
 select,.pip{border-color:var(--edge)}
 @media print{.bank>*,.guide>*{display:block}details::details-content{content-visibility:visible}}
@@ -332,7 +375,48 @@ select,.pip{border-color:var(--edge)}
 <div class="wrap">
   <header class="masthead">
     <h1>IFRS 15 Judgment Trainer</h1>
-    <p class="sub">Sixty-two items on revenue from contracts with customers. Every answer is tied to a paragraph or a numbered illustrative example, verified against Part I of the CPA Canada Handbook. The judgment calls are deliberately not scored.</p>
+    <p class="sub">Sixty-two items on revenue from contracts with customers. Every answer is tied to a paragraph or a numbered illustrative example, verified against Part I of the CPA Canada Handbook. The judgment calls are deliberately not scored.</p><!--__plate--><style>
+.pl-head.pl{--ink:var(--pc-ink,#16150f);--ink-2:var(--pc-ink-2,#55524a);--ink-3:var(--pc-ink-3,#66635a);--accent:var(--pc-accent,#14509b);--paper:var(--pc-paper,#faf9f6);--doubt:#8a6200;--serif:"SourceSerif4","Iowan Old Style",Georgia,serif;
+box-sizing:border-box;width:100%;max-width:36rem;margin:1.3rem 0 .4rem;font:400 1rem/1.5 InterVar,system-ui,sans-serif;letter-spacing:0;text-align:left;color:var(--ink-2)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pl-head{--doubt:#e6c067}}
+:root[data-theme="dark"] .pl-head{--doubt:#e6c067}
+.pl-head.pl .pl-art{margin-top:.4rem}
+.pl-head.pl .pl-key{text-wrap:balance}
+.pl-head .pl-art :is(p,li,span){max-width:none;text-indent:0}
+.pl-head .pl-art li::before{display:none}
+.pl-head .pl-art .p1-none::before{display:block}
+.pl-head{--p:1;margin:0;min-width:0;container-type:inline-size;font-variant-numeric:lining-nums}
+.pl-head .pl-key{margin:.8rem 0 0;font-size:.875rem;line-height:1.45;color:var(--ink-3);text-wrap:pretty}
+.pl-head .pl-art{position:relative;margin-top:1.1rem;font-size:.9rem;line-height:1.3;color:var(--ink-2)}
+.pl-head .pl-art :is(p,ol,li){margin:0;padding:0;list-style:none}
+.pl-head .pl-art i{font-style:normal}
+.pl-head .pl-art b{font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1;letter-spacing:-.015em;color:var(--ink)}
+.pl-head .pl-art svg{display:block;width:100%;height:100%;overflow:visible}
+.pl-head .pl-art path{fill:none;stroke:var(--ink);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.pl-head .pl-art .pl-faint{opacity:.24;stroke-width:1}
+.pl-head{--t-ink:color-mix(in srgb,var(--ink) 45%,var(--paper));--t-accent:color-mix(in srgb,var(--accent) 55%,var(--paper));--t-doubt:color-mix(in srgb,var(--doubt) 55%,var(--paper))}
+.pl-head .p3-h{display:flex;flex-wrap:wrap;gap:.2rem 2.2rem;font-size:1rem}
+.pl-head .p3-h b{margin-right:.15rem;font-size:2rem}
+.pl-head .p3-o b{color:var(--accent)}
+.pl-head .pl-art .p3-comb{display:flex;flex-wrap:wrap;justify-content:space-between;margin-top:1rem}
+.pl-head .p3-comb li{display:flex;flex-direction:column;align-items:center}
+.pl-head .p3-g{display:flex;gap:.56cqw}
+.pl-head .p3-g i{--k:clamp(0,(var(--p)*78 - var(--i))/16,1);position:relative;box-sizing:border-box;width:.76cqw;height:6.6rem;border:1px solid var(--ink-3)}
+.pl-head .p3-g i::before{content:"";position:absolute;inset:-1px;background:color-mix(in srgb,var(--ink) calc(var(--k)*100%),var(--t-ink))}
+.pl-head .p3-g i.o{border-color:color-mix(in srgb,var(--accent) calc(var(--k)*100%),var(--t-accent))}
+.pl-head .p3-g i.o::before{content:none}
+.pl-head .p3-n{margin-top:.55rem}
+@container (max-width:36rem){.pl-head .pl-art{font-size:.8125rem}.pl-head .pl-key{font-size:.8125rem}.pl-head .p3-h{font-size:.875rem}.pl-head .p3-h b{font-size:1.6rem}.pl-head .p3-comb::after{content:"";order:1;flex-basis:100%;height:.9rem}.pl-head .p3-comb li:nth-child(n+4){order:2}.pl-head .p3-g{gap:1cqw}.pl-head .p3-g i{width:1.42cqw;height:4rem}.pl-head .p3-n{margin-top:.35rem}}
+@container (max-width:19rem){.pl-head .p3-g{gap:.85cqw}.pl-head .p3-g i{width:1.3cqw}.pl-head .p3-n{font-size:.75rem}}
+@media (prefers-reduced-motion:no-preference){.pl-head .pl-art{view-transition-name:piece-plate}}
+::view-transition-group(piece-plate){animation-duration:.28s;animation-timing-function:cubic-bezier(.3,0,.1,1)}
+::view-transition-old(piece-plate){display:none}
+::view-transition-new(piece-plate){animation:none}
+@container (max-width:36rem){.pl-head .p3 .p3-comb{margin-top:.7rem}.pl-head .p3 .p3-g i{height:3rem}.pl-head .p3 .p3-comb::after{height:.7rem}}
+.pl-head .pl-key{margin-top:.5rem}
+@media screen and (min-width:68.75em){.pl-head.pl{align-self:start;max-width:none;margin:0}header.masthead{display:grid;grid-template-columns:minmax(0,1.46fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:.5rem clamp(2rem,4.2vw,5rem)}header.masthead>*{grid-column:1;min-width:0}header.masthead>.guide{order:2}header.masthead>.guide:not([open])>summary{text-align:left}header.masthead>.pl-head{grid-column:2;grid-row:1/span 3}}
+@media print{.pl-head{display:none!important}}
+</style><div class="pl pl-head" data-plate="ifrs15-judgment-trainer"><div class="pl-art p3" role="img" aria-label="62 revenue cases as 62 teeth in seven groups, one group to a step. 29 have one right answer and are drawn full; 33 turn on judgment and are drawn open. Full teeth in each group: contract 5 of 10, obligations 4 of 12, price 6 of 10, allocation 1 of 4, recognition 9 of 19, costs 2 of 5, disclosure 2 of 2."><p class="p3-h"><span><b>29</b> one right answer</span> <span class="p3-o"><b>33</b> left to judgment</span></p><ol class="p3-comb" style="--n:62"><li><span class="p3-g"><i style="--i:0"></i><i class="o" style="--i:1"></i><i class="o" style="--i:2"></i><i style="--i:3"></i><i class="o" style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i class="o" style="--i:8"></i><i class="o" style="--i:9"></i></span><span class="p3-n">Contract</span></li><li><span class="p3-g"><i style="--i:10"></i><i class="o" style="--i:11"></i><i style="--i:12"></i><i class="o" style="--i:13"></i><i class="o" style="--i:14"></i><i class="o" style="--i:15"></i><i class="o" style="--i:16"></i><i class="o" style="--i:17"></i><i style="--i:18"></i><i class="o" style="--i:19"></i><i class="o" style="--i:20"></i><i style="--i:21"></i></span><span class="p3-n">Obligations</span></li><li><span class="p3-g"><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i><i class="o" style="--i:25"></i><i style="--i:26"></i><i class="o" style="--i:27"></i><i class="o" style="--i:28"></i><i class="o" style="--i:29"></i><i style="--i:30"></i><i style="--i:31"></i></span><span class="p3-n">Price</span></li><li><span class="p3-g"><i style="--i:32"></i><i class="o" style="--i:33"></i><i class="o" style="--i:34"></i><i class="o" style="--i:35"></i></span><span class="p3-n">Allocation</span></li><li><span class="p3-g"><i style="--i:36"></i><i class="o" style="--i:37"></i><i class="o" style="--i:38"></i><i style="--i:39"></i><i class="o" style="--i:40"></i><i class="o" style="--i:41"></i><i style="--i:42"></i><i class="o" style="--i:43"></i><i style="--i:44"></i><i class="o" style="--i:45"></i><i style="--i:46"></i><i class="o" style="--i:47"></i><i style="--i:48"></i><i class="o" style="--i:49"></i><i style="--i:50"></i><i style="--i:51"></i><i class="o" style="--i:52"></i><i class="o" style="--i:53"></i><i style="--i:54"></i></span><span class="p3-n">Recognition</span></li><li><span class="p3-g"><i style="--i:55"></i><i class="o" style="--i:56"></i><i class="o" style="--i:57"></i><i style="--i:58"></i><i class="o" style="--i:59"></i></span><span class="p3-n">Costs</span></li><li><span class="p3-g"><i style="--i:60"></i><i style="--i:61"></i></span><span class="p3-n">Disclosure</span></li></ol></div><p class="pl-key">Each tooth is one case. Full: the standard settles it. Open: it does not.</p></div><script>addEventListener('pageswap',function(e){if(!e.viewTransition)return;var a=document.querySelector('.pl-head .pl-art'),b=a&&a.getBoundingClientRect();if(b)a.style.viewTransitionName=b.bottom>0&&b.top<innerHeight?'':'none'})</script><!--/__plate-->
     <details class="guide">
       <summary>About the trainer</summary>
       <div class="mast-meta">
@@ -570,12 +654,17 @@ select,.pip{border-color:var(--edge)}
 <style>
 #__rb-hire{
   display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;
-  padding:1.25rem clamp(1rem,4vw,2rem);margin:1.5rem auto 0;
+  --u:max(16px,1rem);--g:clamp(20px,4vw,48px);
+  padding:1.6rem var(--g);margin:1.5rem auto 0;
   border-block:1px solid #ddd9cf;background:#faf9f6;color:#16150f;
   font:500 15px/1.5 InterVar,system-ui,sans-serif;letter-spacing:normal;
   text-align:left;text-transform:none;white-space:normal;overflow-wrap:anywhere
 }
-#__rb-hire > div{max-width:70ch;margin:auto}
+@media (min-width:100rem){#__rb-hire{--u:clamp(16px,min(8px + .5vw,1.76svh),20px)}}
+#__rb-hire > div{max-width:none;margin:0;padding-inline:max(0px,50% - var(--u)*41 + var(--g))}
+/* inside a piece's own column the column is the edge, so it adds none */
+:not(body) > #__rb-hire,:not(body) > #__rb-hire > div{padding-inline:0}
+#__rb-hire > div > *{max-width:70ch}
 #__rb-hire .hire-links{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-block:.65rem}
 #__rb-hire a{color:#14509b;font:inherit;text-decoration:underline;text-underline-offset:.2em}
 #__rb-hire a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
@@ -589,7 +678,7 @@ select,.pip{border-color:var(--edge)}
 </style>
 <nav id="__rb-hire" aria-label="Contact Alex Rajcoomar" data-hire-roles="{&quot;audit&quot;: &quot;Audit&quot;, &quot;tax&quot;: &quot;Tax&quot;, &quot;fpa&quot;: &quot;FP&amp;A&quot;, &quot;data&quot;: &quot;Data&quot;, &quot;consulting&quot;: &quot;Consulting&quot;}">
   <div>Alex Rajcoomar, Bachelor of Accounting and Financial Management (Honours, Co-op), Analytics stream. Available for co-op January to April 2027.
-    <div class="hire-links"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email</a><a class="hire-more" href="/?lens=audit">More Audit work</a></div>
+    <div class="hire-links"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email</a><a class="hire-more" href="index.html?lens=audit#audit">More Audit work</a></div>
     <div class="hire-source" id="__rb-from"><b>Built from</b> the full text of IFRS 15 and its illustrative examples in Part I of the CPA Canada Handbook, four IFRIC agenda decisions and two CSA staff notices; the verification memo records what was read.</div>
   </div>
 </nav><style>
@@ -609,15 +698,31 @@ document.addEventListener('DOMContentLoaded', function () {
     var entry = performance.getEntriesByType('navigation')[0];
     if (entry) search = new URL(entry.name).search;
   }
-  var role = new URLSearchParams(search).get('lens');
-  if (!role || !Object.prototype.hasOwnProperty.call(roles, role)) return;
+  var role = new URLSearchParams(search).get('lens'), at = '', has = Object.prototype.hasOwnProperty;
+  if (!role) { try { role = sessionStorage.getItem('lens'); } catch (e) {} }
+  if (role && has.call(roles, role)) { at = role; try { sessionStorage.setItem('lens', role); } catch (e) {} }
+  // opened from a scene on the home page: the way back is that scene, whether
+  // or not the reader has chosen a role (build/home/06-back.js leaves the note)
+  try {
+    var from = JSON.parse(sessionStorage.getItem('from') || 'null');
+    if (from && from.to === location.pathname.split('/').pop() && has.call(roles, from.role)) { role = from.role; at = from.at; }
+  } catch (e) {}
+  if (!at) return;
   var label = roles[role];
-  var target = '/?lens=' + encodeURIComponent(role);
+  var hrefFor = window.__hrefFor || function (dest, st) {
+    var h = dest.indexOf('#') >= 0 ? dest.slice(dest.indexOf('#')) : '';
+    var base = h ? dest.slice(0, dest.indexOf('#')) : dest;
+    var u = new URL(base, location.href);
+    if (st && st.lens && st.lens !== 'all') u.searchParams.set('lens', st.lens);
+    else u.searchParams.delete('lens');
+    var file = u.pathname.split('/').pop() || 'index.html';
+    return file + u.search + h;
+  };
+  var target = hrefFor('index.html#' + at, { lens: role });
   document.querySelectorAll('a[href*="resume.html"]').forEach(function (link) {
     var url = new URL(link.getAttribute('href'), location.href);
     if (url.origin === location.origin && /(^|\/)resume\.html$/.test(url.pathname)) {
-      url.searchParams.set('lens', role);
-      link.setAttribute('href', 'resume.html' + url.search + url.hash);
+      link.setAttribute('href', hrefFor('resume.html' + url.search + url.hash, { lens: role }));
     }
   });
   var more = nav.querySelector('.hire-more');
@@ -633,8 +738,8 @@ document.addEventListener('DOMContentLoaded', function () {
   back.className = 'hire-back';
   back.href = target;
   back.textContent = 'Back to ' + label;
-  var right = document.querySelector('#__rb .__rb-right');
-  if (right) right.insertBefore(back, right.firstChild);
+  var places = document.querySelector('#__rb .__rb-go');
+  if (places) places.insertBefore(back, places.firstChild);
   else {
     back.classList.add('hire-back-standalone');
     document.body.insertBefore(back, document.body.firstChild);
@@ -1052,54 +1157,38 @@ buildQueue('all');
 
   
 <!--__rbp-->
-<!-- The pill styles itself: this block used to live only with the top bar,
-     so the seven tool pages, which carry the pill alone, rendered it as an
-     unstyled link at the very end of the document. Whatever carries the
-     pill now carries its style. -->
+<!-- The way back that follows a reader down a long page, and what every
+     standalone piece shares at its foot. A tool's own two links stand in a
+     row at its top. -->
 <style id="__rbp-style">
 #__rb-pill{
-  position:fixed;left:14px;bottom:14px;z-index:2147483000;
-  display:inline-flex;align-items:center;gap:.45rem;padding:.58rem .9rem;
-  background:rgba(22,21,15,.93);color:#faf9f6;text-decoration:none;border-radius:99px;
-  font:600 12.5px/1 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  border:1px solid rgba(255,255,255,.16);box-shadow:0 6px 22px rgba(0,0,0,.28);
+  position:fixed;left:14px;bottom:14px;z-index:2147483000;box-sizing:border-box;
+  display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .9rem;
+  background:#faf9f6;color:#55524a;text-decoration:none;border:1px solid #bfb9aa;border-radius:0;
+  font:560 14.7px/1 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:0;
   opacity:0;transform:translateY(6px);pointer-events:none;
   transition:opacity .2s ease,transform .2s ease;
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
 }
-#__rb-pill.__on{opacity:1;transform:none;pointer-events:auto}
-#__rb-pill:hover{background:#16150f;color:#fff}
+#__rb-pill.__on,#__rb-pill:focus-visible{opacity:1;transform:none;pointer-events:auto}
+#__rb-pill:hover{background:#16150f;border-color:#16150f;color:#faf9f6}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
-  :root:not([data-theme="light"]) #__rb-pill:hover{background:#fff;color:#000}
+  :root:not([data-theme="light"]) #__rb-pill{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
+  :root:not([data-theme="light"]) #__rb-pill:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 }
-:root[data-theme="dark"] #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
-:root[data-theme="dark"] #__rb-pill:hover{background:#fff;color:#000}
+:root[data-theme="dark"] #__rb-pill{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
+:root[data-theme="dark"] #__rb-pill:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 @media (prefers-reduced-motion:reduce){#__rb-pill{transition:none}}
 @media print{#__rb-pill{display:none !important}}
-#__rb-pill.__rb-pair{
-  max-width:calc(100% - 28px);padding:0;border:0;background:none;
-  box-shadow:none;border-radius:0;backdrop-filter:none;gap:6px;
+/* It floats only where the margin holds it. Anywhere narrower it would lie on
+   the first words of every line, so it stands at the foot of the page. */
+@media (max-width:95.99rem){
+  #__rb-pill{position:static;display:flex;width:auto;margin:0;padding:.75rem calc(clamp(20px,4vw,48px) + max(0px,50% - 656px)) 1.25rem;opacity:1;transform:none;pointer-events:auto;transition:none;
+    background:none;border:0;color:#14509b;font-size:15px;font-weight:560}
+  :root[data-theme="dark"] #__rb-pill{background:none;color:#8fb6ee}
+  #__rb-pill:hover,:root[data-theme="dark"] #__rb-pill:hover{background:none;text-decoration:underline;text-underline-offset:.25em}
+  #__rb-pill:hover{color:#14509b}
+  :root[data-theme="dark"] #__rb-pill:hover{color:#8fb6ee}
 }
-/* The single pill's dark-face and hover fills outrank the rule above, and
-   showed as a light block in the gap between the two links. The pair is a
-   container, not a surface: only its links are painted. */
-:root #__rb-pill.__rb-pair,:root #__rb-pill.__rb-pair:hover{
-  background:none;border-color:transparent;box-shadow:none;
-  -webkit-backdrop-filter:none;backdrop-filter:none
-}
-#__rb-pill.__rb-pair a{
-  display:block;min-width:0;box-sizing:border-box;padding:10px 8px;
-  font:inherit;line-height:1.25;text-align:center;overflow-wrap:anywhere;
-  background:#16150f;color:#faf9f6;border:1px solid #8a847c;border-radius:0;text-decoration:none
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
-}
-:root[data-theme="dark"] #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
-#__rb-pill.__rb-pair a:hover{ text-decoration:underline }
-#__rb-pill.__rb-pair a:focus-visible,#__rb a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
-body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
 /* A tool keeps its original provenance line in the end card. */
 #__rb-from{margin:0;font:400 13px/1.45 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#66635a;max-width:70ch}
 #__rb-from b{font-weight:600;color:#55524a}
@@ -1109,30 +1198,112 @@ body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
 }
 :root[data-theme="dark"] #__rb-from{color:#8f929a}
 :root[data-theme="dark"] #__rb-from b{color:#b9bbc1}
+#passage-return{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem .85rem;padding:.55rem clamp(1rem,4vw,2rem);background:#faf9f6;border-bottom:1px solid #ddd9cf;border-left:3px solid #14509b;font:500 13px/1.4 system-ui,-apple-system,sans-serif;color:#16150f}
+#passage-return .passage-ret-info{color:#55524a}
+#passage-return .passage-ret-acts{display:inline-flex;align-items:center;gap:.5rem}
+#passage-return .passage-ret-link{display:inline-flex;align-items:center;min-height:44px;padding:0 .65rem;background:#faf9f6;border:1px solid #bfb9aa;color:#14509b;text-decoration:none}
+#passage-return .passage-ret-x{min-width:44px;min-height:44px;padding:0;background:transparent;border:1px solid #bfb9aa;color:#55524a;cursor:pointer;font:inherit}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #passage-return{background:#0d0e11;border-color:#26282d;border-left-color:#8fb6ee;color:#f3f3f0}
+  :root:not([data-theme="light"]) #passage-return .passage-ret-info{color:#b9bbc1}
+  :root:not([data-theme="light"]) #passage-return .passage-ret-link{background:#0d0e11;border-color:#3c3e45;color:#8fb6ee}
+  :root:not([data-theme="light"]) #passage-return .passage-ret-x{border-color:#3c3e45;color:#b9bbc1}
+}
+:root[data-theme="dark"] #passage-return{background:#0d0e11;border-color:#26282d;border-left-color:#8fb6ee;color:#f3f3f0}
+:root[data-theme="dark"] #passage-return .passage-ret-info{color:#b9bbc1}
+:root[data-theme="dark"] #passage-return .passage-ret-link{background:#0d0e11;border-color:#3c3e45;color:#8fb6ee}
+:root[data-theme="dark"] #passage-return .passage-ret-x{border-color:#3c3e45;color:#b9bbc1}
+@media print{#passage-return{display:none !important}}
+/* A drawing too wide to read on a phone keeps a readable size in a frame of
+   its own that scrolls: a line over it says so, its far edge fades while there
+   is more to see, and the arrow keys scroll it. The page never does. */
+.__fs-cue{display:none}
+@media screen and (max-width:44rem){
+  .__fs-cue{display:block;box-sizing:border-box;width:100%;max-width:none;margin:0 0 .35rem;text-align:right;color:#14509b;
+    font:500 13px/1.4 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:0;text-transform:none}
+  :root[data-theme="dark"] .__fs-cue{color:#8fb6ee}
+  .__fso{width:100%;min-width:0;max-width:100%}
+  .__fs{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding-bottom:.35rem;
+    -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 2.25rem),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 2.25rem),transparent)}
+  .__fs.__end{-webkit-mask-image:none;mask-image:none}
+  .__fs:focus-visible{outline:2px solid #14509b;outline-offset:2px}
+  :root[data-theme="dark"] .__fs:focus-visible{outline-color:#8fb6ee}
+  :is(svg,canvas).__fsd{display:block;width:var(--fsw) !important;min-width:var(--fsw) !important;max-width:none !important;height:auto !important}
+}
 </style>
 <!-- With scripts off nothing ever adds the __on class, and the only way
      back from a tool page vanished. The pill needs its script for the
      scroll threshold, not for existing. -->
 <noscript><style>#__rb-pill{opacity:1 !important;transform:none !important;pointer-events:auto !important}</style></noscript>
-<div id="__rb-pill" class="__rb-pair">
-<a href="research.html">&#8592; Research</a><a href="resume.html">Alex Rajcoomar · Resume</a>
-</div>
+
 <script>
 (function(){
   var p=document.getElementById('__rb-pill'); if(!p) return;
-  /* On a page with the top bar the pill waits until the bar has scrolled
-     out of reach. On a page without one (the tools carry no bar, because a
-     bar inside a full-screen application sits in the wrong place) the pill
-     is the only way back, so it is there from the first paint: a tool
-     screen shorter than the threshold used to strand the reader entirely. */
-  var TH=document.getElementById('__rb')?160:-1;
-  var t=false;
+  /* the pill waits until the bar at the top has scrolled out of reach */
+  var TH=160;
+  var t=false, last=0;
   function run(){ t=false;
-    p.classList.toggle('__on',(window.scrollY||document.documentElement.scrollTop)>TH); }
+    var y=window.scrollY||document.documentElement.scrollTop;
+    if(y<=TH||y>last+4) p.classList.remove('__on');
+    else if(y<last-4) p.classList.add('__on');
+    last=y; }
   function q(){ if(!t){ t=true; requestAnimationFrame(run); } }
   addEventListener('scroll',q,{passive:true}); run();
 })();
-/* the trail, for the pages that carry only the pill (the tools) */
+/* a drawing on a phone: where its smallest label would be drawn well under 9px
+   (under 8.5, so that no frame scrolls for a hair), the drawing is set wide
+   enough for 9 and scrolls in a frame of its own */
+(function(){
+  if(!window.matchMedia) return;
+  var phone=matchMedia('(max-width:44rem)'),FLOOR=9;
+  function smallest(s){
+    var m=0;
+    [].forEach.call(s.querySelectorAll('text'),function(t){
+      if(!t.textContent.trim()) return;
+      var c=t.getScreenCTM(); if(!c) return;
+      var v=parseFloat(getComputedStyle(t).fontSize)*Math.hypot(c.a,c.b);
+      if(v>0&&(!m||v<m)) m=v;
+    });
+    return m;
+  }
+  function frame(s){
+    var o=document.createElement('div'),f=document.createElement('div'),cue=document.createElement('p'),name=s.getAttribute('aria-label')||'';
+    if(!name){ var t=s.querySelector('title'); name=t?t.textContent.trim():''; }
+    f.className='__fs'; f.tabIndex=0; f.setAttribute('role','region');
+    f.setAttribute('aria-label',(name?(name.length>110?name.slice(0,110).replace(/[\s,;:]+\S*$/,''):name.replace(/\.$/,''))+', ':'')+'scrolls sideways');
+    cue.className='__fs-cue'; cue.setAttribute('aria-hidden','true'); cue.textContent='Scroll sideways →';
+    o.className='__fso'; s.parentNode.insertBefore(o,s); o.appendChild(cue); o.appendChild(f); f.appendChild(s);
+    s.classList.add('__fsd');
+    /* a grid or flex cell would otherwise grow to the drawing's width */
+    for(var a=o;a&&a!==document.body;a=a.parentElement)
+      if(/grid|flex/.test(getComputedStyle(a.parentElement).display)) a.style.minWidth='0';
+    f.addEventListener('scroll',function(){ f.classList.toggle('__end',f.scrollLeft+f.clientWidth>=f.scrollWidth-4); },{passive:true});
+    /* a drawing whose left edge is mostly ground opens at its middle */
+    if(s.getAttribute('data-open')==='middle') f.scrollLeft=(f.scrollWidth-f.clientWidth)/2;
+  }
+  function fit(){
+    if(!phone.matches) return;
+    [].forEach.call(document.querySelectorAll('svg[viewBox]'),function(s){
+      if(s.classList.contains('__fsd')||s.closest('.flow,#__rb,#__rb-pill,#__long-idx,button,a')||s.parentElement.closest('svg')) return;
+      var w=s.getBoundingClientRect().width; if(w<30) return;
+      var m=smallest(s); if(!m||m>=FLOOR-.5) return;
+      s.style.setProperty('--fsw',Math.ceil(w*FLOOR/m)+'px'); frame(s);
+    });
+    /* a canvas has no text to measure: it states the size it sets its words at,
+       and its own script redraws it at the new width */
+    [].forEach.call(document.querySelectorAll('canvas[data-words]:not(.__fsd)'),function(c){
+      var r=c.getBoundingClientRect(),d=c.__wide||(c.__wide=+c.getAttribute('data-wide')||1100),m=c.getAttribute('data-words')*r.width/d;
+      if(r.width<30||m>=FLOOR-.5) return;
+      c.style.setProperty('--fsw',Math.ceil(d*FLOOR/c.getAttribute('data-words'))+'px'); frame(c); dispatchEvent(new Event('resize'));
+    });
+  }
+  var due=null;
+  function soon(){ clearTimeout(due); due=setTimeout(fit,120); }
+  addEventListener('load',soon); addEventListener('resize',soon,{passive:true});
+  document.addEventListener('toggle',soon,true); document.addEventListener('click',soon);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(soon);
+})();
+/* the trail, for the pages without the bar (the tools) */
 (function(){
   if(window.__trailed) return; window.__trailed=1;
   if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){
@@ -1151,6 +1322,137 @@ body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
     }
     put(u+location.hash);
     addEventListener('hashchange',function(){ put(u+location.hash); });
+  }catch(e){}
+})();
+/* Passage return strip for standalone pieces. The address schema below is
+   site.js's own atlas-url block, copied in by the build; check 10b fails
+   when the two differ. */
+/* atlas-url:begin
+   The one place the Atlas address is spelled. The build copies this block,
+   byte for byte, into atlas.html ahead of atlas.js and into the return
+   script of every standalone piece, and fails when a copy drifts or when a
+   view token used anywhere else is not one of VIEWS. Selection is sel and
+   own; mark and owner are read as older spellings and never written. */
+(function (w) {
+  if (w.__atlasUrl) return;
+  var VIEWS = { globe: "Globe", plan: "Planisphere", equal: "Equal Earth", list: "List" };
+  var ALIAS = { eqearth: "equal", planisphere: "plan" };
+  var ROLES = { audit: "Audit", tax: "Tax", fpa: "FP&A", data: "Data", consulting: "Consulting" };
+  var KEYS = ["yaw", "pitch", "zoom", "view", "plan", "sel", "own", "mark", "owner", "doc", "sample", "compare"];
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  function view(v) {
+    v = String(v == null ? "" : v).toLowerCase();
+    if (has(ALIAS, v)) v = ALIAS[v];
+    return has(VIEWS, v) ? v : "globe";
+  }
+  function read(sp) {
+    var v = sp.has("view") ? view(sp.get("view")) : (sp.get("plan") === "1" ? "plan" : null);
+    return {
+      lens: sp.get("lens"), yaw: sp.get("yaw"), pitch: sp.get("pitch"), zoom: sp.get("zoom"), view: v,
+      sel: sp.get("sel") || sp.get("mark"), own: sp.get("own") || sp.get("owner"),
+      doc: sp.get("doc"), sample: sp.get("sample"), compare: sp.get("compare")
+    };
+  }
+  function put(sp, k, v) { if (v == null || v === "" || v === false) sp.delete(k); else sp.set(k, String(v)); }
+  function apply(sp, st) {
+    if ("lens" in st) put(sp, "lens", st.lens && st.lens !== "all" ? st.lens : null);
+    if ("yaw" in st || "pitch" in st) {
+      var ok = st.yaw != null && st.yaw !== "" && st.pitch != null && st.pitch !== "";
+      put(sp, "yaw", ok ? st.yaw : null); put(sp, "pitch", ok ? st.pitch : null);
+    }
+    if ("zoom" in st) put(sp, "zoom", st.zoom != null && +st.zoom !== 1 ? st.zoom : null);
+    if ("view" in st) { sp.delete("plan"); var v = view(st.view); put(sp, "view", v === "globe" ? null : v); }
+    if ("sel" in st) { sp.delete("mark"); put(sp, "sel", st.sel); }
+    if ("own" in st) { sp.delete("owner"); put(sp, "own", st.own); }
+    if ("doc" in st) put(sp, "doc", st.doc);
+    if ("sample" in st) put(sp, "sample", st.sample);
+    if ("compare" in st) put(sp, "compare", st.compare ? "1" : null);
+    return sp;
+  }
+  function strip(sp) { KEYS.forEach(function (k) { sp.delete(k); }); return sp; }
+  function write(st, push) {
+    try {
+      var u = new URL(location.href);
+      apply(u.searchParams, st);
+      var next = u.pathname + u.search + u.hash;
+      if (next === location.pathname + location.search + location.hash) return;
+      if (push) history.pushState(history.state, "", next);
+      else history.replaceState(history.state, "", next);
+    } catch (e) {}
+  }
+  function fromReturn(ret, lens) {
+    var r = lens === "all" ? null : (lens && lens !== "all" ? lens : (ret.lens && ret.lens !== "all" ? ret.lens : null));
+    return {
+      lens: r,
+      yaw: ret.yaw, pitch: ret.pitch, zoom: ret.zoom, view: ret.view,
+      sel: ret.frag || "", own: ret.owner || "", doc: ret.slug || ""
+    };
+  }
+  function label(ret, lens) {
+    var bits = ["Atlas"];
+    if (ret.markTitle) bits.push(ret.markTitle);
+    var v = view(ret.view);
+    if (v !== "globe") bits.push(VIEWS[v]);
+    var r = lens === "all" ? null : (lens && lens !== "all" ? lens : (ret.lens && ret.lens !== "all" ? ret.lens : null));
+    if (r) bits.push(has(ROLES, r) ? ROLES[r] : r);
+    return bits.join(" \u00b7 ");
+  }
+  function returnHref(ret, lens) {
+    var u = new URL("atlas.html", location.href);
+    apply(u.searchParams, fromReturn(ret, lens));
+    return "atlas.html" + u.search;
+  }
+  w.__atlasUrl = { VIEWS: VIEWS, ROLES: ROLES, view: view, read: read, apply: apply, strip: strip,
+                   write: write, fromReturn: fromReturn, label: label, returnHref: returnHref };
+})(window);
+/* atlas-url:end */
+(function(){
+  if(document.getElementById('passage-return')) return;
+  try{
+    if(location.hash && location.hash.length>1){
+      var fid=decodeURIComponent(location.hash.slice(1));
+      var tel=document.getElementById(fid);
+      if(tel){
+        var anc=tel.parentElement;
+        while(anc){ if(anc.tagName==='DETAILS'&&!anc.open) anc.open=true; anc=anc.parentElement; }
+      }
+    }
+  }catch(e){}
+  try{
+    var U=window.__atlasUrl;
+    var raw=sessionStorage.getItem('atlas.return');
+    if(!raw||!U) return;
+    var ret=JSON.parse(raw);
+    if(!ret||!ret.docUrl) return;
+    var pageFile=location.pathname.split('/').pop()||'index.html';
+    var destFile=String(ret.docUrl).split('#')[0].split('?')[0].split('/').pop();
+    if(destFile && destFile!==pageFile) return;
+    var role=new URLSearchParams(location.search).get('lens')||sessionStorage.getItem('lens')||ret.lens||'all';
+    if(role!=='all'&&!Object.prototype.hasOwnProperty.call(U.ROLES,role)) role='all';
+    var nav=document.createElement('nav');
+    nav.id='passage-return';
+    nav.className='passage-ret';
+    nav.setAttribute('aria-label','Return to Atlas mark');
+    var info=document.createElement('span');
+    info.className='passage-ret-info';
+    info.textContent=U.label(ret,role);
+    var acts=document.createElement('span');
+    acts.className='passage-ret-acts';
+    var a=document.createElement('a');
+    a.className='passage-ret-link';
+    a.href=U.returnHref(ret,role);
+    a.textContent='\u2190 Return to exact Atlas mark';
+    var x=document.createElement('button');
+    x.type='button';
+    x.className='passage-ret-x';
+    x.setAttribute('aria-label','Dismiss Atlas return bar');
+    x.textContent='\u00d7';
+    x.addEventListener('click',function(){ try{sessionStorage.removeItem('atlas.return');}catch(e){} nav.remove(); });
+    acts.appendChild(a); acts.appendChild(x);
+    nav.appendChild(info); nav.appendChild(acts);
+    var rb=document.getElementById('__rb');
+    if(rb&&rb.parentNode) rb.parentNode.insertBefore(nav,rb.nextSibling);
+    else document.body.insertBefore(nav,document.body.firstChild);
   }catch(e){}
 })();
 </script>

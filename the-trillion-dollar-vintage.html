@@ -98,6 +98,9 @@
 }
 
 /* ---------------------------- page ---------------------------- */
+/* the page says its reading face is a system serif, so the shared sheet for the
+   older pieces, which sets running text in Inter, does not reach it here */
+html body{font-family:ui-serif,Charter,"Bitstream Charter","Iowan Old Style","Source Serif 4",Georgia,"Times New Roman",serif}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{
@@ -112,22 +115,22 @@ body{
 }
 .ui{font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 
-.shell{max-width:96rem;margin:0 auto;padding:0 1.75rem 8rem;display:grid;
+.shell{max-width:82rem;margin:0 auto;padding:0 clamp(1.25rem,4vw,3rem) 8rem;display:grid;
        grid-template-columns:minmax(0,15rem) minmax(0,1fr);column-gap:3rem}
 .body-col{min-width:0;max-width:68rem}
 .measure{max-width:36rem}
 
-h1,h2,h3,h4{line-height:1.18;margin:0 0 .55rem;font-weight:600;letter-spacing:-.012em}
-h1{font-size:clamp(2.1rem,5.2vw,3.5rem);letter-spacing:-.026em;max-width:22ch;line-height:1.06}
+h1,h2,h3,h4{line-height:1.18;margin:0 0 .55rem;font-weight:400;font-family:SourceSerif4,"Source Serif 4",Georgia,serif;letter-spacing:-.012em}
+h1{font-size:clamp(2.5rem,5.8vw,4.9rem);letter-spacing:-.028em;max-width:16ch;line-height:1.02;text-wrap:balance}
 h2{font-size:clamp(1.5rem,3.1vw,2.05rem);letter-spacing:-.018em}
 h3{font-size:clamp(1.18rem,2.2vw,1.4rem)}
-h4{font-size:1.02rem;font-weight:640}
+h4{font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;font-size:1.02rem;font-weight:600}
 p{margin:0 0 1.05rem;max-width:36rem}
 ul,ol{max-width:36rem;padding-left:1.35rem;margin:0 0 1.15rem}
 li{margin-bottom:.6rem}
 a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
-strong,b{font-weight:680}
+strong,b{font-weight:600}
 em{font-style:italic}
 code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
 .num{font-variant-numeric:tabular-nums}
@@ -135,16 +138,16 @@ code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font
 hr.rule{border:0;border-top:1px solid var(--gridline);margin:3.5rem 0 3rem}
 
 .kicker{font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;
-        font-size:.72rem;letter-spacing:.11em;text-transform:uppercase;
-        color:var(--text-secondary);margin:0 0 .55rem;font-weight:640}
+        font-size:.78rem;
+        color:var(--text-secondary);margin:0 0 .55rem;font-weight:600}
 .small{font-size:.9rem;color:var(--text-secondary)}
 .lede{font-size:1.2rem;line-height:1.55;color:var(--text-secondary);max-width:40rem}
-.lede b{color:var(--text-primary);font-weight:640}
+.lede b{color:var(--text-primary);font-weight:600}
 
 /* ------------------------- progress + top bar ------------------------- */
 .topbar{position:sticky;top:0;z-index:40;background:var(--surface-1);
-        border-bottom:1px solid var(--gridline);margin:0;padding:.5rem 1.75rem .55rem}
-.topbar-in{display:flex;gap:1rem;align-items:center;justify-content:space-between;max-width:96rem;margin:0 auto}
+        border-bottom:1px solid var(--gridline);margin:0;padding:.5rem clamp(1.25rem,4vw,3rem) .55rem}
+.topbar-in{display:flex;gap:1rem;align-items:center;justify-content:space-between;max-width:76rem;margin:0 auto}
 .topbar .where{font-size:.8rem;color:var(--text-secondary);min-width:0;
                overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;letter-spacing:.01em}
 .topbar .where b{color:var(--text-primary)}
@@ -159,41 +162,36 @@ button.plain:focus-visible,a:focus-visible,summary:focus-visible,.rul:focus-visi
 /* ------------------------------ TOC rail ------------------------------ */
 nav.toc{grid-column:1;position:sticky;top:4.2rem;align-self:start;max-height:calc(100vh - 6rem);
         overflow-y:auto;padding:2.5rem 0 3rem;font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;
-        font-size:.8rem;line-height:1.35;scrollbar-width:thin}
-nav.toc h2{font-size:.7rem;letter-spacing:.11em;text-transform:uppercase;color:var(--text-secondary);
-           font-weight:640;margin:0 0 .8rem}
+        font-size:.8125rem;line-height:1.35;scrollbar-width:thin}
+nav.toc h2{font-family:inherit;letter-spacing:0;font-size:.8125rem;color:var(--text-secondary);
+           font-weight:600;margin:0 0 .8rem}
 nav.toc ol{list-style:none;margin:0;padding:0;max-width:none}
 nav.toc li{margin:0}
-nav.toc .part{margin:1.15rem 0 .35rem;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;
-              color:var(--text-muted);font-weight:640}
+nav.toc .part{margin:1.15rem 0 .35rem;font-size:.78rem;
+              color:var(--text-muted);font-weight:600}
 nav.toc .part:first-child{margin-top:0}
 nav.toc a{display:flex;gap:.55rem;text-decoration:none;color:var(--text-secondary);
-          padding:.24rem .5rem .24rem .55rem;border-left:2px solid transparent;margin-left:-.05rem}
-nav.toc a:hover{color:var(--text-primary);background:var(--plane-2)}
+          padding:.24rem .5rem .24rem 0}
+nav.toc a:hover{color:var(--text-primary);text-decoration:underline;text-underline-offset:.2em}
 nav.toc a .n{flex:none;font-variant-numeric:tabular-nums;color:var(--text-muted);min-width:1.1rem}
-nav.toc a[aria-current="true"]{color:var(--text-primary);border-left-color:var(--text-primary);font-weight:640}
+nav.toc a[aria-current="true"]{color:var(--text-primary);font-weight:600}
 nav.toc a[aria-current="true"] .n{color:var(--text-primary)}
 .toc-close{display:none}
 
 /* ------------------------------ masthead ------------------------------ */
-header.mast{padding:4.5rem 0 2rem;border-bottom:1px solid var(--gridline);margin-bottom:1rem}
-.verdict-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:1px;
-  background:var(--surface-1);border:1px solid var(--gridline);margin:2.25rem 0 0;max-width:56rem}
-/* outline, not a shared background plane: an auto-fit grid can leave an empty
-   cell at the end of the row, and a plane would print it as a grey block. */
-.vs-cell{background:var(--surface-1);outline:1px solid var(--gridline);padding:.85rem 1rem .95rem}
-.vs-k{font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;font-size:.68rem;
-      letter-spacing:.08em;text-transform:uppercase;color:var(--text-secondary);font-weight:640;margin:0 0 .3rem}
-.vs-v{font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;font-size:1.6rem;
-      font-weight:700;letter-spacing:-.025em;margin:0;line-height:1.05}
+header.mast{padding:clamp(1.8rem,4vw,3.2rem) 0 2rem;border-bottom:1px solid var(--gridline);margin-bottom:1rem}
+.verdict-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:1.4rem 1.6rem;border-top:1px solid var(--baseline);padding-top:1.1rem;margin:2.25rem 0 0;max-width:56rem}
+.vs-cell{padding:0}
+.vs-k{font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;font-size:.78rem;color:var(--text-secondary);font-weight:600;margin:0 0 .3rem}
+.vs-v{font-family:SourceSerif4,"Source Serif 4",Georgia,serif;font-size:2.1rem;font-weight:400;letter-spacing:-.024em;margin:0;line-height:1.05}
 .vs-n{font-size:.78rem;color:var(--text-secondary);margin:.3rem 0 0;line-height:1.35;
       font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;max-width:none}
 
 /* ------------------------------ parts ------------------------------ */
-.part-open{margin:5rem 0 2.75rem;padding-top:1.5rem;border-top:3px solid var(--text-primary)}
+.part-open{margin:5rem 0 2.75rem;padding-top:1.5rem;border-top:1px solid var(--baseline)}
 .part-open .pnum{font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;
-  font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin:0 0 .35rem}
-.part-open h2{font-size:clamp(1.9rem,4.4vw,2.9rem);letter-spacing:-.028em;margin:0 0 .7rem}
+  font-size:.78rem;font-weight:500;color:var(--text-muted);margin:0 0 .35rem}
+.part-open h2{font-size:clamp(1.9rem,4.4vw,3.2rem);letter-spacing:-.026em;margin:0 0 .7rem}
 .bearing{font-style:italic;color:var(--text-secondary);max-width:40rem;margin:0}
 
 section.sec{scroll-margin-top:5rem}
@@ -203,26 +201,24 @@ section.sec{scroll-margin-top:5rem}
 .sec-head h3{margin:0;max-width:26ch}
 
 /* --------------------------- inset planes --------------------------- */
-.mm{background:var(--plane-2);border-left:3px solid var(--text-primary);
-    padding:1.15rem 1.35rem 1.2rem;margin:2rem 0 2.25rem;max-width:40rem}
+.mm{border-top:1px solid var(--baseline);padding:1rem 0 .2rem;margin:2rem 0 2.25rem;max-width:40rem}
 .mm .mm-k{font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;
-  font-size:.68rem;letter-spacing:.11em;text-transform:uppercase;font-weight:700;margin:0 0 .45rem;
+  font-size:.78rem;font-weight:700;margin:0 0 .45rem;
   color:var(--text-primary)}
 .mm p{margin:0 0 .65rem;max-width:none;font-size:1rem}
 .mm p:last-child{margin:0}
 
-.pat{border:1px solid var(--hairline);border-left:3px solid var(--anchor-b);
-     background:var(--surface-1);padding:.95rem 1.2rem 1rem;margin:1.75rem 0 1.9rem;max-width:40rem;
+.pat{border-top:1px solid var(--baseline);padding:1rem 0 .2rem;margin:1.75rem 0 1.9rem;max-width:40rem;
      scroll-margin-top:5.5rem}
 .pat .pat-k{font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;
-  font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--anchor-b);margin:0 0 .3rem}
+  font-size:.78rem;font-weight:600;color:var(--text-primary);margin:0 0 .3rem}
 .pat p{margin:0;max-width:none;font-size:1rem}
 .pat p b:first-child{font-weight:700}
 
-.glance{background:var(--plane-2);border:1px solid var(--gridline);padding:1.35rem 1.5rem 1.4rem;
+.glance{border-block:1px solid var(--baseline);padding:1.2rem 0;
         margin:0 0 2.5rem;max-width:44rem}
 .glance .mm-k{font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;
-  font-size:.68rem;letter-spacing:.11em;text-transform:uppercase;font-weight:700;margin:0 0 .55rem}
+  font-size:.78rem;font-weight:700;margin:0 0 .55rem}
 .glance p{max-width:none;margin:0 0 .7rem;font-size:1rem}
 .glance p:last-child{margin:0}
 
@@ -234,15 +230,15 @@ section.sec{scroll-margin-top:5rem}
 figure.fig{margin:2.75rem 0 3rem;padding:0;scroll-margin-top:5rem}
 .fig-head{display:grid;grid-template-columns:3.4rem minmax(0,1fr);gap:0 1rem;margin-bottom:1.35rem}
 .folio{grid-column:1;font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;
-  font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  font-size:.78rem;font-weight:700;
   color:var(--text-secondary);margin:.42rem 0 0;line-height:1.2}
-.fig-title{grid-column:2;font-size:clamp(1.2rem,2.5vw,1.55rem);font-weight:640;letter-spacing:-.018em;
+.fig-title{grid-column:2;font-size:clamp(1.2rem,2.5vw,1.55rem);font-weight:400;font-family:SourceSerif4,"Source Serif 4",Georgia,serif;letter-spacing:-.018em;
   margin:0 0 .4rem;max-width:34ch;line-height:1.2}
 .fig-look{grid-column:2;font-size:.98rem;color:var(--text-secondary);margin:0;max-width:40rem;
   font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;line-height:1.5}
-.fig-look b{color:var(--text-primary);font-weight:640}
+.fig-look b{color:var(--text-primary);font-weight:600}
 
-.fig-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15.5rem);gap:1.5rem 2rem;align-items:start}
+.fig-body{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem 2rem;align-items:start}
 .fig-plot{min-width:0}
 .plotbox{overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:.35rem;
          background:var(--surface-1);scrollbar-width:thin}
@@ -251,19 +247,24 @@ figcaption{font-size:.9rem;color:var(--text-secondary);margin-top:1.1rem;max-wid
   font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;line-height:1.5}
 .takeaway{font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;
   font-size:.94rem;font-weight:600;color:var(--text-primary);margin:.9rem 0 0;max-width:40rem;
-  border-left:2px solid var(--text-primary);padding-left:.75rem;line-height:1.45}
+  line-height:1.45}
 
-/* apparatus rail — the doubt sits beside the drawing, never inside it */
+/* the apparatus: the doubt sits under the drawing, never inside it. In a
+   column beside it, it left the drawing 648px and every one of them was cut */
+@media (min-width:68.01rem){
+  .a-rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2.4rem;max-width:47.25rem}
+  .a-rail>:not(.a-row){grid-column:1/-1}
+}
 .a-rail{font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;
   font-size:.82rem;line-height:1.45;color:var(--text-secondary);min-width:0}
-.a-rail h4{font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--text-secondary);
+.a-rail h4{font-size:.78rem;color:var(--text-secondary);
   font-weight:700;margin:0 0 .55rem}
 .a-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem .55rem;
        padding:.36rem 0;border-top:1px solid var(--gridline);align-items:start}
 .a-row:first-of-type{border-top:1px solid var(--baseline)}
 .a-row .a-g{grid-column:1;padding-top:.16rem}
 .a-row .a-t{grid-column:2;min-width:0}
-.a-row b{color:var(--text-primary);font-weight:640;display:block}
+.a-row b{color:var(--text-primary);font-weight:600;display:block}
 .a-row .v{font-variant-numeric:tabular-nums;color:var(--text-primary);font-weight:600}
 .a-note{margin:.75rem 0 0;font-size:.8rem;color:var(--text-secondary)}
 .a-note p{max-width:none;margin:0 0 .5rem}
@@ -284,19 +285,18 @@ figcaption{font-size:.9rem;color:var(--text-secondary);margin-top:1.1rem;max-wid
 .gl-stroke{stroke:var(--text-primary);stroke-width:2;fill:none}
 .gl-knock{fill:var(--surface-1)}
 .tag{display:inline-flex;gap:.3rem;align-items:center;font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;
-  font-size:.7rem;font-weight:700;letter-spacing:.03em;border:1px solid var(--baseline);
-  padding:.02rem .3rem;color:var(--text-primary);white-space:nowrap;vertical-align:.05em}
+  font-size:.7rem;font-weight:700;letter-spacing:.03em;border:1px solid var(--baseline);padding:.02rem .3rem;color:var(--text-primary);white-space:nowrap;vertical-align:.05em}
 .tag.void{border-style:dashed;color:var(--text-secondary)}
 dl.prov{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.55rem 1rem;margin:0 0 1.5rem;max-width:44rem;
   font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;font-size:.9rem}
-dl.prov dt{display:flex;gap:.45rem;align-items:center;font-weight:660;white-space:nowrap}
+dl.prov dt{display:flex;gap:.45rem;align-items:center;font-weight:600;white-space:nowrap}
 dl.prov dd{margin:0;color:var(--text-secondary);line-height:1.45}
-dl.prov dd em{color:var(--text-primary);font-style:normal;font-weight:640}
+dl.prov dd em{color:var(--text-primary);font-style:normal;font-weight:600}
 
 /* --------------------------- tables --------------------------- */
 details.tv{margin-top:1.25rem;border-top:1px solid var(--gridline);padding-top:.6rem;max-width:62rem}
 details.tv summary{font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;
-  font-size:.84rem;font-weight:640;cursor:pointer;padding:.2rem 0;color:var(--text-secondary);list-style:none}
+  font-size:.84rem;font-weight:600;cursor:pointer;padding:.2rem 0;color:var(--text-secondary);list-style:none}
 details.tv summary::-webkit-details-marker{display:none}
 details.tv summary::before{content:"+ ";font-variant-numeric:tabular-nums}
 details.tv[open] summary::before{content:"\2212 "}
@@ -307,10 +307,9 @@ table{border-collapse:collapse;font-family:"InterVar","InterFallback",ui-sans-se
 caption{text-align:left;font-size:.84rem;color:var(--text-secondary);padding-bottom:.5rem;
   font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif}
 th,td{text-align:left;vertical-align:top;padding:.38rem .8rem .38rem 0;border-bottom:1px solid var(--gridline)}
-th{font-weight:660;white-space:nowrap;color:var(--text-primary)}
+th{font-weight:600;white-space:nowrap;color:var(--text-primary)}
 td.n,th.n{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;padding-right:.9rem}
 table.lined{margin:1.5rem 0 .5rem;max-width:52rem}
-table.lined tbody tr:hover{background:var(--plane-2)}
 .t-take{font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;font-size:.86rem;
   font-style:normal;color:var(--text-secondary);margin:.55rem 0 2rem;max-width:44rem}
 .t-take b{color:var(--text-primary)}
@@ -319,20 +318,19 @@ table.lined tbody tr:hover{background:var(--plane-2)}
 .ledger{margin:1rem 0 0}
 .led-filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.1rem;
   font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif}
-.led-filters button{font:inherit;font-size:.8rem;font-weight:600;padding:.3rem .7rem;cursor:pointer;
+.led-filters button{font:inherit;font-size:.875rem;font-weight:500;min-height:2.75rem;padding:0 .9rem;cursor:pointer;
   background:var(--surface-1);color:var(--text-secondary);border:1px solid var(--baseline)}
 .led-filters button[aria-pressed="true"]{background:var(--text-primary);color:var(--surface-1);border-color:var(--text-primary)}
-.led-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(16.5rem,1fr));gap:1px;
-  background:var(--surface-1);border:1px solid var(--gridline)}
-.rul{background:var(--surface-1);outline:1px solid var(--gridline);padding:.75rem .9rem .85rem;text-align:left;font:inherit;
-  font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;border:0;cursor:pointer;
+.led-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(16.5rem,1fr));gap:0 1.6rem}
+.rul{background:none;padding:.9rem 0 1rem;text-align:left;font:inherit;
+  font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;border:0;border-top:1px solid var(--gridline);cursor:pointer;
   display:block;width:100%;color:inherit}
-.rul:hover{background:var(--plane-2)}
+.rul:hover .rul-claim{text-decoration:underline;text-underline-offset:.2em}
 .rul[hidden]{display:none}
 .rul-top{display:flex;gap:.5rem;align-items:baseline;margin-bottom:.2rem}
 .rul-id{font-size:.72rem;font-weight:700;letter-spacing:.06em;color:var(--text-secondary);flex:none}
-.rul-claim{font-size:.9rem;font-weight:640;color:var(--text-primary);line-height:1.3}
-.rul-verdict{display:flex;gap:.4rem;align-items:center;font-size:.76rem;font-weight:660;margin:.4rem 0 0}
+.rul-claim{font-size:.9rem;font-weight:600;color:var(--text-primary);line-height:1.3}
+.rul-verdict{display:flex;gap:.4rem;align-items:center;font-size:.76rem;font-weight:600;margin:.4rem 0 0}
 .rul-axis{font-size:.76rem;color:var(--text-secondary);margin:.3rem 0 0;line-height:1.4}
 .rul-line{font-size:.83rem;color:var(--text-secondary);line-height:1.5;margin:.55rem 0 0;
   padding-top:.5rem;border-top:1px solid var(--gridline)}
@@ -354,7 +352,7 @@ ol.pidx{counter-reset:p;list-style:none;padding:0;max-width:46rem}
 ol.pidx li{counter-increment:p;display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:0 .8rem;
   padding:.7rem 0;border-top:1px solid var(--gridline);margin:0;align-items:baseline}
 ol.pidx li::before{content:"\2116" counter(p);font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;
-  font-variant-numeric:tabular-nums;font-size:.85rem;color:var(--text-secondary);font-weight:640}
+  font-variant-numeric:tabular-nums;font-size:.85rem;color:var(--text-secondary);font-weight:600}
 ol.pidx a{text-decoration:none;border-bottom:1px solid var(--gridline)}
 ol.pidx a:hover{border-bottom-color:var(--text-primary)}
 
@@ -368,7 +366,7 @@ ol.pidx a:hover{border-bottom-color:var(--text-primary)}
   font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif;font-size:.85rem;
   color:var(--text-secondary);max-width:44rem}
 .colophon p{max-width:none;margin:0 0 .8rem}
-.colophon h3{font-size:.72rem;letter-spacing:.11em;text-transform:uppercase;font-weight:700;
+.colophon h3{font-size:.78rem;font-weight:700;
   color:var(--text-primary);margin:0 0 .6rem}
 
 /* --------------------------- svg mark classes --------------------------- */
@@ -384,9 +382,9 @@ ol.pidx a:hover{border-bottom-color:var(--text-primary)}
     font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif}
 .lb-s{fill:var(--text-secondary);font-size:10.5px;
     font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif}
-.lb-p{fill:var(--text-primary);font-size:11.5px;font-weight:640;
+.lb-p{fill:var(--text-primary);font-size:11.5px;font-weight:600;
     font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif}
-.val{fill:var(--text-primary);font-size:12px;font-weight:680;font-variant-numeric:tabular-nums;
+.val{fill:var(--text-primary);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;
     font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,sans-serif}
 .val-a{fill:var(--anchor-a)}
 .val-b{fill:var(--anchor-b)}
@@ -422,7 +420,7 @@ ol.pidx a:hover{border-bottom-color:var(--text-primary)}
 .tip .op{margin-top:.4rem;font-variant-numeric:tabular-nums;color:var(--text-secondary)}
 
 /* reveal on view — static default is visible, so it reads with no JS */
-.js .rise{opacity:0;transform:translateY(9px);transition:opacity .5s ease,transform .5s ease}
+.js .rise{opacity:0;transform:translateY(6px);transition:opacity .2s ease,transform .2s ease}
 .js .rise.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -432,7 +430,6 @@ ol.pidx a:hover{border-bottom-color:var(--text-primary)}
 
 /* ------------------------------ responsive ------------------------------ */
 @media (max-width:82rem){
-  .fig-body{grid-template-columns:minmax(0,1fr)}
   .a-rail{max-width:40rem}
 }
 @media (max-width:68rem){
@@ -478,6 +475,7 @@ ol.pidx a:hover{border-bottom-color:var(--text-primary)}
   .rul .rul-line{display:block !important}
   a{text-decoration:none}
 }
+[data-theme="light"] .pat .pat-k{color:#1c5cab}
 </style>
 <!--__meta-->
 <meta name="color-scheme" content="light dark">
@@ -500,16 +498,30 @@ ol.pidx a:hover{border-bottom-color:var(--text-primary)}
 <meta name="twitter:image" content="https://alexrajcoomar.net/cards/the-trillion-dollar-vintage.png">
 <script>
 (function(){
-  var d=document.documentElement;
-  try{var t=localStorage.getItem('theme'); if(t) d.setAttribute('data-theme',t);}catch(e){}
+  var d=document.documentElement,t='dark',paper=false;
+  function kept(){ try{ return localStorage.getItem('theme')==='light'?'light':'dark'; }catch(e){ return t; } }
+  function set(v){
+    if(v===d.getAttribute('data-theme')) return;
+    var own=document.getElementById('themeBtn')||document.getElementById('themebtn');
+    if(own) own.click();
+    if(d.getAttribute('data-theme')!==v) d.setAttribute('data-theme',v);
+  }
+  t=kept(); d.setAttribute('data-theme',t); window.__theme=set;
   new MutationObserver(function(){
-    try{
-      var v=d.getAttribute('data-theme');
-      if(v) localStorage.setItem('theme',v); else localStorage.removeItem('theme');
-    }catch(e){}
+    var v=d.getAttribute('data-theme');
+    if(v!=='light'&&v!=='dark'){ d.setAttribute('data-theme','dark'); return; }
+    if(paper||v===t) return;
+    t=v; try{ localStorage.setItem('theme',v); }catch(e){}
   }).observe(d,{attributes:true,attributeFilter:['data-theme']});
+  addEventListener('storage',function(e){ if(e.key==='theme') set(kept()); });
+  addEventListener('pageshow',function(e){ if(e.persisted) set(kept()); });
+  addEventListener('beforeprint',function(){ paper=true; set('light'); });
+  addEventListener('afterprint',function(){ set(t); setTimeout(function(){ paper=false; },0); });
 })();
 </script>
+<link rel="stylesheet" href="pieces.css?v=76c41817">
+<link rel="stylesheet" href="voice.css?v=2d22b88c">
+<style id="__title">@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}h1{view-transition-name:piece-title;width:fit-content}</style>
 <!--/__meta-->
 </head>
 <body class="viz-root">
@@ -519,58 +531,115 @@ ol.pidx a:hover{border-bottom-color:var(--text-primary)}
      that appears once you have scrolled past it, so there is always a way out.
      Self-contained, because these pages do not load the site stylesheet. -->
 <style id="__rb-style">
+/* the piece's title in the shell's serif, so the page a reader lands on speaks
+   in the voice of the page they left; everything under the title is its own */
+@font-face{font-family:"SourceSerif4";font-style:normal;font-weight:400 640;font-display:swap;src:url("fonts/sourceserif4-chrome.woff2") format("woff2")}
+@font-face{font-family:"SourceSerif4";font-style:italic;font-weight:400;font-display:swap;src:url("fonts/sourceserif4-chrome-italic.woff2") format("woff2")}
+h1{font-family:"SourceSerif4","Iowan Old Style",Georgia,serif !important;font-weight:400 !important;letter-spacing:-.024em !important;line-height:1.04 !important;font-optical-sizing:auto}
+h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spacing:-.016em}
+/* The main header, line for line: the same column, the same height, the name
+   in the same serif at the same size, so the bar holds still when a reader
+   comes in from the site. --u is the site's rem, for a page that sets its own,
+   and it grows on a wide screen by the rule the site's own does. */
+@media (min-width:100rem){#__rb#__rb{--u:clamp(16px,min(8px + .5vw,1.76svh),20px)}}
 #__rb{
-  box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.25rem;
-  padding:.6rem clamp(1rem,4vw,2rem);border-bottom:1px solid #ddd9cf;background:#faf9f6;
-  font:500 13px/1.35 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  color:#55524a;
+  --u:max(16px,1rem);--g:clamp(20px,4vw,48px);
+  box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:0 calc(var(--u)*2);
+  width:auto;max-width:none;margin:0;padding:0 calc(var(--g) + max(0px,50% - var(--u)*41));border:0;border-bottom:1px solid #ddd9cf;border-radius:0;background:#faf9f6;
+  font:520 calc(var(--u)*.95)/1.6 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  letter-spacing:-.005em;color:#55524a;text-align:left;
 }
-#__rb a{color:#14509b;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem}
-#__rb a:hover{text-decoration:underline}
-#__rb .__rb-home{font-weight:640;color:#16150f}
-#__rb .__rb-home i{font-style:normal;font-weight:400;color:#66635a}
-#__rb .__rb-right{margin-left:auto;display:flex;gap:1.1rem;flex-wrap:wrap}
-/* the piece's own row of the statement: origin, words, figures, tables, the
-   same figures the home page prints for it, from the same measurement */
-#__rb .__rb-row{flex-basis:100%;order:3;color:#66635a;font-variant-numeric:tabular-nums;white-space:normal}
-#__rb .__rb-row b{font-weight:600;color:#55524a}
-@media (max-width:44rem){#__rb .__rb-row{flex-basis:100%;order:3;white-space:normal}}
-/* what the piece was built from, in the owner's words, from pieces.json */
-#__rb .__rb-from{flex-basis:100%;order:5;font-weight:400;color:#66635a;line-height:1.4;max-width:70ch}
-#__rb .__rb-from b{font-weight:600;color:#55524a}
-#__rb .__mark{
-  flex:none;align-self:center;color:inherit;
-  /* pinned: six pieces give every svg a width of 100 per cent, and this
-     mark's stroke factor was computed for the size named here. Check 34
-     holds the two to each other. */
-  width:19px;height:19px;
+#__rb a{color:#55524a;border:0;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;min-height:44px}
+#__rb a:hover{color:#14509b}
+#__rb .__rb-home{min-height:calc(var(--u)*4.25);margin-right:auto;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;font-optical-sizing:auto;font-weight:400;font-size:calc(var(--u)*1.5);line-height:1.6;letter-spacing:-.022em;white-space:nowrap;color:#16150f}
+#__rb .__rb-go{display:flex;align-items:center;gap:0 calc(var(--u)*1.9);margin-right:44px}
+#__rb .__rb-right{display:flex;align-items:center;gap:0 calc(var(--u)*.75)}
+#__rb .__rb-right .__rb-cv{padding:0 calc(var(--u)*1.15);min-height:44px;box-sizing:border-box;background:#16150f;color:#faf9f6;font-size:calc(var(--u)*.92);font-weight:600;letter-spacing:normal}
+#__rb .__rb-right .__rb-cv:hover{background:#14509b;color:#faf9f6}
+/* the other theme, as the main pages offer it; without scripts it is absent */
+#__rb #__rb-theme{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:#55524a;cursor:pointer}
+#__rb #__rb-theme[hidden]{display:none}
+#__rb #__rb-theme:hover{color:#14509b}
+#__rb #__rb-theme:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+#__rb #__rb-theme svg{display:block;width:18px;height:18px;min-width:0;max-width:none;margin:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#__rb #__rb-theme .__rb-sun{display:none}
+:root[data-theme="dark"] #__rb #__rb-theme .__rb-sun{display:block}
+:root[data-theme="dark"] #__rb #__rb-theme .__rb-moon{display:none}
+/* a piece's own theme button gives way to the bar's, which presses it */
+:root #themeBtn,:root #themebtn{display:none !important}
+/* the piece's own facts, from the measurement that counts every page, and
+   how it was made, in the owner's words from pieces.json. They stand under
+   the bar's one line, on the page's own ground. */
+#__rb:has(.__rb-row){border-bottom-width:0}
+#__rb:has(.__rb-row)::after{content:"";order:2;flex:0 0 100%;height:1px;background:#ddd9cf;box-shadow:-50vw 0 #ddd9cf,50vw 0 #ddd9cf}
+#__rb.__rb-under:has(.__rb-row)::after{display:none}
+#__rb#__rb .__rb-row,#__rb#__rb .__rb-from{font-size:calc(var(--u)*.875);line-height:1.5;letter-spacing:0;margin:0;padding:calc(var(--u)*.85) 0 0;border:0;background:none;box-shadow:none}
+#__rb .__rb-row{order:3;flex:1 1 auto;color:#55524a}
+#__rb .__rb-from{order:4;flex:0 1 auto;font-weight:400;color:#55524a}
+#__rb .__rb-from[open]{flex-basis:100%}
+#__rb .__rb-from summary{cursor:pointer;gap:0;min-height:0;padding:0;border:0;font:inherit;font-weight:500;list-style:none;background:none;color:inherit}
+#__rb .__rb-from summary::-webkit-details-marker{display:none}
+#__rb .__rb-from summary::before{content:"+";display:inline-block;width:.9em}
+#__rb .__rb-from[open] summary::before{content:"\2212"}
+#__rb .__rb-from summary:hover{color:#14509b}
+#__rb .__rb-from summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#__rb .__rb-from p{margin:.35rem 0 .3rem;max-width:72ch;font:inherit;color:inherit}
+#__rb .__rb-from b{font-weight:600}
+@media (max-width:60rem){#__rb{column-gap:calc(var(--u)*1.2)}#__rb .__rb-go{gap:0 calc(var(--u)*1.35)}}
+@media (max-width:44rem){
+  /* two rows, as on the main pages: the name and the controls, then the places */
+  #__rb{column-gap:0}
+  #__rb .__rb-home{min-height:calc(var(--u)*3.45);font-size:calc(var(--u)*1.32)}
+  #__rb .__rb-right{gap:0 calc(var(--u)*.3)}
+  #__rb .__rb-right .__rb-cv{padding:0 calc(var(--u)*.85);min-height:38px;font-size:calc(var(--u)*.88)}
+  #__rb .__rb-go{order:1;flex:1 0 100%;gap:0 calc(var(--u)*1.75);margin:0;border-top:1px solid #ddd9cf}
+  /* the facts take two short lines, the second shared with how it was made */
+  #__rb#__rb .__rb-row{display:contents}
+  #__rb#__rb .__rb-row,#__rb#__rb .__rb-from{font-size:calc(var(--u)*.8125)}
+  #__rb .__rb-row>*{order:3;padding-top:calc(var(--u)*.7);margin-right:calc(var(--u)*.45)}
+  #__rb .__rb-row>.dossier-counts{flex:1 1 60%;margin-right:0}
+  #__rb .__rb-row>.dossier-cites{padding-top:0}
+  #__rb#__rb .__rb-from{padding-top:0}
+  #__rb .__rb-from[open]{order:5}
+  #__rb .__rb-from summary{display:flex;align-items:center;min-height:44px}
+  #__rb-pill a,#__rb-hire .hire-links a{
+    min-height:44px;min-width:44px;align-items:center;padding-block:.35rem
+  }
 }
-/* Dark has to answer to two things: the reader's system setting, and the
-   theme button on the page, which sets data-theme on <html>. Keyed to the
+@media (max-width:22.5rem){#__rb .__rb-home{font-size:calc(var(--u)*1.2)}#__rb .__rb-right .__rb-cv{padding:0 calc(var(--u)*.65)}#__rb #__rb-theme{width:38px}}
+/* The script in the head puts the reader's choice on <html>, or dark where
+   there is none, before anything is painted. The media query is for a browser
+   that runs no scripts, which gets the theme its system asks for. Keyed to the
    media query alone, the bar stayed paper-white across the top of an essay
-   the reader had just switched to dark, and read as a rendering fault. The
-   media query is scoped so an explicit light choice wins, and the attribute
-   selector is repeated so an explicit dark choice wins on a light system. */
+   the reader had just switched to dark, and read as a rendering fault. */
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) #__rb{background:#0d0e11;border-bottom-color:#26282d;color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb a{color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb a:hover{color:#8fb6ee}
   :root:not([data-theme="light"]) #__rb .__rb-home{color:#f3f3f0}
-  :root:not([data-theme="light"]) #__rb .__rb-home i{color:#8f929a}
-  :root:not([data-theme="light"]) #__rb .__rb-row{color:#8f929a}
-  :root:not([data-theme="light"]) #__rb .__rb-row b{color:#b9bbc1}
-  :root:not([data-theme="light"]) #__rb .__rb-from{color:#8f929a}
-  :root:not([data-theme="light"]) #__rb .__rb-from b{color:#b9bbc1}
-  :root:not([data-theme="light"]) #__rb a{color:#8fb6ee}
-  :root:not([data-theme="light"]) #__rb .__mark{background:#f3f3f0;color:#0d0e11}
+  :root:not([data-theme="light"]) #__rb .__rb-right .__rb-cv{background:#f3f3f0;color:#0d0e11}
+  :root:not([data-theme="light"]) #__rb .__rb-right .__rb-cv:hover{background:#8fb6ee;color:#0d0e11}
+  :root:not([data-theme="light"]) #__rb .__rb-row{color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb .__rb-from{color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb .__rb-from summary:hover{color:#8fb6ee}
+  :root:not([data-theme="light"]) #__rb::after{background:#26282d;box-shadow:-50vw 0 #26282d,50vw 0 #26282d}
+  :root:not([data-theme="light"]) #__rb .__rb-go{border-color:#26282d}
+  :root:not([data-theme="light"]) #__rb #__rb-theme{color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb #__rb-theme:hover{color:#8fb6ee}
 }
 :root[data-theme="dark"] #__rb{background:#0d0e11;border-bottom-color:#26282d;color:#b9bbc1}
+:root[data-theme="dark"] #__rb a{color:#b9bbc1}
+:root[data-theme="dark"] #__rb a:hover{color:#8fb6ee}
 :root[data-theme="dark"] #__rb .__rb-home{color:#f3f3f0}
-:root[data-theme="dark"] #__rb .__rb-home i{color:#8f929a}
-:root[data-theme="dark"] #__rb .__rb-row{color:#8f929a}
-:root[data-theme="dark"] #__rb .__rb-row b{color:#b9bbc1}
-:root[data-theme="dark"] #__rb .__rb-from{color:#8f929a}
-:root[data-theme="dark"] #__rb .__rb-from b{color:#b9bbc1}
-:root[data-theme="dark"] #__rb a{color:#8fb6ee}
-:root[data-theme="dark"] #__rb .__mark{background:#f3f3f0;color:#0d0e11}
+:root[data-theme="dark"] #__rb .__rb-right .__rb-cv{background:#f3f3f0;color:#0d0e11}
+:root[data-theme="dark"] #__rb .__rb-right .__rb-cv:hover{background:#8fb6ee;color:#0d0e11}
+:root[data-theme="dark"] #__rb .__rb-row{color:#b9bbc1}
+:root[data-theme="dark"] #__rb .__rb-from{color:#b9bbc1}
+:root[data-theme="dark"] #__rb .__rb-from summary:hover{color:#8fb6ee}
+:root[data-theme="dark"] #__rb::after{background:#26282d;box-shadow:-50vw 0 #26282d,50vw 0 #26282d}
+:root[data-theme="dark"] #__rb .__rb-go{border-color:#26282d}
+:root[data-theme="dark"] #__rb #__rb-theme{color:#b9bbc1}
+:root[data-theme="dark"] #__rb #__rb-theme:hover{color:#8fb6ee}
 /* The browser's own scrollbars and form controls follow the face in force,
    not the operating system: the lines the site stylesheet carries, wrapped
    in :where() so they weigh nothing. This block sits after the piece's own
@@ -581,35 +650,39 @@ ol.pidx a:hover{border-bottom-color:var(--text-primary)}
 :where(:root[data-theme="dark"]){color-scheme:dark}
 :where(:root:has(meta[name="color-scheme"][content="light"])){color-scheme:light}
 /* dossier-chrome:start */
-#__rb{--meta-size:.72rem;--meta-track:.08em;--meta-weight:560;--thead-weight:670;--radius:0px;--ink-2:#55524a;--ink-3:#66635a;--rule:#ddd9cf;--rule-strong:#bfb9aa;}
-@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) #__rb{--meta-size:.72rem;--meta-track:.08em;--meta-weight:560;--thead-weight:670;--radius:0px;--ink-2:#b9bbc1;--ink-3:#8f929a;--rule:#26282d;--rule-strong:#3c3e45;}}
-:root[data-theme="dark"] #__rb{--meta-size:.72rem;--meta-track:.08em;--meta-weight:560;--thead-weight:670;--radius:0px;--ink-2:#b9bbc1;--ink-3:#8f929a;--rule:#26282d;--rule-strong:#3c3e45;}
+#__rb{--meta-size:.875rem;--meta-track:0em;--meta-weight:500;--thead-weight:670;--radius:0px;--ink-2:#55524a;--ink-3:#66635a;--rule:#ddd9cf;--rule-strong:#bfb9aa;}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) #__rb{--meta-size:.875rem;--meta-track:0em;--meta-weight:500;--thead-weight:670;--radius:0px;--ink-2:#b9bbc1;--ink-3:#8f929a;--rule:#26282d;--rule-strong:#3c3e45;}}
+:root[data-theme="dark"] #__rb{--meta-size:.875rem;--meta-track:0em;--meta-weight:500;--thead-weight:670;--radius:0px;--ink-2:#b9bbc1;--ink-3:#8f929a;--rule:#26282d;--rule-strong:#3c3e45;}
 #__rb .dossier{
   display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem .75rem;
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  font-size:max(var(--meta-size),11.52px);letter-spacing:var(--meta-track);
-  font-weight:var(--meta-weight);line-height:1.5;text-transform:uppercase;
-  font-variant-numeric:tabular-nums;color:var(--ink-3);
-  border-top:1px solid var(--rule);padding-top:.5rem;
+  font-family:inherit;font-size:.875rem;letter-spacing:0;font-weight:480;
+  line-height:1.5;text-transform:none;font-variant-numeric:tabular-nums;
+  color:var(--ink-2);border-top:1px solid var(--rule);padding-top:.5rem;
 }
 #__rb .dossier > *{min-width:0;white-space:normal;overflow-wrap:anywhere}
-#__rb .dossier .dossier-origin,#__rb .dossier .dossier-counts{color:var(--ink-2)}
-#__rb .dossier .kind,#__rb .dossier .surf{font-family:inherit;color:var(--ink-2)}
-#__rb .dossier .tag,#__rb .dossier .metadate{text-transform:none;letter-spacing:.01em}
-#__rb .dossier .dossier-status{
-  display:inline-block;border:1px solid var(--rule-strong);border-radius:var(--radius);
-  padding:.12rem .4rem;color:var(--ink-2);font-weight:var(--thead-weight);
-}
+#__rb .dossier .kind,#__rb .dossier .surf{font-family:inherit}
+#__rb .dossier .tag,#__rb .dossier .metadate{letter-spacing:0}
 /* dossier-chrome:end */
 @media print{#__rb{display:none !important}}
 </style>
 <nav id="__rb" aria-label="Portfolio">
-  <a class="__rb-home" href="index.html"><svg class="__mark mk-bar" viewBox="0 0 64 64" width="19" height="19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 56 L32 6 L52 56" stroke-width="3.6"/><path d="M20 38 H44" stroke-width="3.6"/><path d="M32 18 H42 C51 18 51 35 42 36 H32" stroke-width="3.6"/><path d="M32 36 L51 56" stroke-width="3.6"/></svg>Alex Rajcoomar <i>portfolio</i></a>
-  <span class="__rb-row dossier" data-dossier="the-trillion-dollar-vintage"><span class="dossier-origin">Origin / Independent</span><span class="dossier-counts">18,610 words / 16 figures / 15 tables</span><span class="dossier-cites">Citation chords / 0</span><span class="dossier-status">Metadata verified by build</span></span>
-  <span class="__rb-right"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email Alex</a><a href="research.html">Research</a><a href="atlas.html">Atlas</a><a href="library.html">All work</a></span>
-  <span class="__rb-from"><b>Built from</b> two documents in a strict chain of custody, the adjudication and the evidence pack it stands on, with every number, probability, ruling and conclusion transcribed unchanged and its evidence label kept.</span>
+  <a class="__rb-home" href="index.html">Alex Rajcoomar</a>
+  <span class="__rb-go"><a href="library.html">Work</a><a href="atlas.html">Atlas</a><a href="about.html">About</a></span>
+  <span class="__rb-right"><button type="button" id="__rb-theme" aria-label="Light theme" title="Light theme" hidden><svg class="__rb-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="__rb-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.2A8 8 0 0 1 9.8 4 8 8 0 1 0 20 14.2Z"/></svg></button><a class="__rb-cv" href="resume.html">Resume</a></span>
+  <span class="__rb-row dossier" data-dossier="the-trillion-dollar-vintage"><span class="dossier-origin">Independent</span><span class="dossier-counts">18,610 words, 16 figures, 15 tables</span></span>
+  <details class="__rb-from"><summary>How it was made</summary><p><b>Built from</b> two documents in a strict chain of custody, the adjudication and the evidence pack it stands on, with every number, probability, ruling and conclusion transcribed unchanged and its evidence label kept.</p></details>
 </nav>
 <script>
+/* the bar's theme button: one press, the other theme, kept for every page */
+(function(){
+  var b=document.getElementById('__rb-theme'),d=document.documentElement;
+  if(!b||!window.__theme) return;
+  function other(){ return d.getAttribute('data-theme')==='light'?'dark':'light'; }
+  function say(){ var t=other()==='light'?'Light theme':'Dark theme'; b.setAttribute('aria-label',t); b.title=t; }
+  b.addEventListener('click',function(){ window.__theme(other()); });
+  new MutationObserver(say).observe(d,{attributes:true,attributeFilter:['data-theme']});
+  say(); b.hidden=false;
+})();
 /* the trail: which passages this browser has opened. The atlas reads it and
    rings them; the record lives in localStorage and never leaves the machine. */
 (function(){
@@ -668,7 +741,47 @@ ol.pidx a:hover{border-bottom-color:var(--text-primary)}
   builders committed roughly <b>a trillion US dollars</b> of actual cash to the infrastructure of artificial
   intelligence. Not announced. Not planned. Incurred: chips bought, concrete poured, leases signed. This is
   the reasoning that adjudicates whether that capital earns its keep, laid out so you can watch the verdict
-  being earned rather than asserted.</p>
+  being earned rather than asserted.</p><!--__plate--><style>
+.pl-head.pl{--ink:var(--pc-ink,#16150f);--ink-2:var(--pc-ink-2,#55524a);--ink-3:var(--pc-ink-3,#66635a);--accent:var(--pc-accent,#14509b);--paper:var(--pc-paper,#faf9f6);--doubt:#8a6200;--serif:"SourceSerif4","Iowan Old Style",Georgia,serif;
+box-sizing:border-box;width:100%;max-width:36rem;margin:1.3rem 0 .4rem;font:400 1rem/1.5 InterVar,system-ui,sans-serif;letter-spacing:0;text-align:left;color:var(--ink-2)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pl-head{--doubt:#e6c067}}
+:root[data-theme="dark"] .pl-head{--doubt:#e6c067}
+.pl-head.pl .pl-art{margin-top:.4rem}
+.pl-head.pl .pl-key{text-wrap:balance}
+.pl-head .pl-art :is(p,li,span){max-width:none;text-indent:0}
+.pl-head .pl-art li::before{display:none}
+.pl-head .pl-art .p1-none::before{display:block}
+.pl-head{--p:1;margin:0;min-width:0;container-type:inline-size;font-variant-numeric:lining-nums}
+.pl-head .pl-key{margin:.8rem 0 0;font-size:.875rem;line-height:1.45;color:var(--ink-3);text-wrap:pretty}
+.pl-head .pl-art{position:relative;margin-top:1.1rem;font-size:.9rem;line-height:1.3;color:var(--ink-2)}
+.pl-head .pl-art :is(p,ol,li){margin:0;padding:0;list-style:none}
+.pl-head .pl-art i{font-style:normal}
+.pl-head .pl-art b{font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1;letter-spacing:-.015em;color:var(--ink)}
+.pl-head .pl-art svg{display:block;width:100%;height:100%;overflow:visible}
+.pl-head .pl-art path{fill:none;stroke:var(--ink);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.pl-head .pl-art .pl-faint{opacity:.24;stroke-width:1}
+.pl-head{--t-ink:color-mix(in srgb,var(--ink) 45%,var(--paper));--t-accent:color-mix(in srgb,var(--accent) 55%,var(--paper));--t-doubt:color-mix(in srgb,var(--doubt) 55%,var(--paper))}
+.pl-head .p7{padding:0 0 1.5rem}
+.pl-head .p7-field{position:relative;height:10.6rem}
+.pl-head .p7-field svg{position:absolute;left:0;bottom:0;height:3.4rem}
+.pl-head .pl-art .p7-t{stroke:color-mix(in srgb,var(--ink-2) calc(var(--p)*100%),var(--t-ink))}
+.pl-head .p7-mast{position:absolute;top:0;bottom:0;left:calc(var(--x)*1%);width:2px;margin-left:-1px;background:color-mix(in srgb,var(--ink) calc(var(--p)*100%),var(--t-ink))}
+.pl-head .pl-art .p7-v{position:absolute;top:0;z-index:1}
+.pl-head .p7-v b{display:block;font-size:2rem}
+.pl-head .p7-v span{display:block;margin-top:.3rem}
+.pl-head .pl-art .p7-a{right:calc(100% - var(--x)*1% + .8rem);text-align:right}
+.pl-head .pl-art .p7-b{left:calc(var(--x)*1% + .8rem)}
+.pl-head .pl-art .p7-mid{position:absolute;top:3.4rem;left:calc(var(--x)*1%);transform:translateX(-50%);text-align:center;z-index:1;color:var(--accent)}
+.pl-head .p7-mid b{display:block;margin-bottom:.25rem;font-size:2rem;color:var(--accent)}
+.pl-head .pl-art .p7-x{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;color:var(--ink-3)}
+@container (max-width:36rem){.pl-head .pl-art{font-size:.8125rem}.pl-head .pl-key{font-size:.8125rem}.pl-head .p7-v b,.pl-head .p7-mid b{font-size:1.55rem}.pl-head .p7-field{height:9.4rem}.pl-head .pl-art .p7-mid{top:3.6rem;width:7.6rem}.pl-head .p7-v span{max-width:6rem}}
+@media (prefers-reduced-motion:no-preference){.pl-head .pl-art{view-transition-name:piece-plate}}
+::view-transition-group(piece-plate){animation-duration:.28s;animation-timing-function:cubic-bezier(.3,0,.1,1)}
+::view-transition-old(piece-plate){display:none}
+::view-transition-new(piece-plate){animation:none}
+@media screen and (min-width:82em){.pl-head.pl{align-self:start;max-width:none;margin:0}header.mast{display:grid;grid-template-columns:minmax(0,36rem) minmax(0,1fr);grid-template-rows:auto auto auto 1fr auto;column-gap:clamp(1.5rem,3vw,4rem)}header.mast>*{grid-column:1;min-width:0}header.mast>:is(.kicker,.verdict-strip){grid-column:1/-1}header.mast>.verdict-strip{grid-row:5}header.mast>.pl-head{grid-column:2;grid-row:2/span 3}}
+@media print{.pl-head{display:none!important}}
+</style><div class="pl pl-head" data-plate="the-trillion-dollar-vintage"><div class="pl-art p7" role="img" aria-label="Yearly revenue for each dollar of AI equipment, measured two ways on one scale: 18.0 per cent from filed revenue and 41.9 per cent from market prices, 2.3 times apart. The scale is left blank between them, because the piece declines to average them."><p class="p7-v p7-a" style="--x:30"><b>18.0%</b> <span>from filed revenue</span></p><p class="p7-v p7-b" style="--x:69.833"><b>41.9%</b> <span>from market prices</span></p><p class="p7-mid" style="--x:49.917"><b>2.3×</b> <span>apart, and no average</span></p><div class="p7-field"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="p7-t" d="M0 100V0M16.667 100V56M33.333 100V56M50 100V56M66.667 100V56M83.333 100V38M100 100V56M116.667 100V56M133.333 100V56M150 100V56M166.667 100V0M183.333 100V56M200 100V56M216.667 100V56M233.333 100V56M250 100V38M266.667 100V56M283.333 100V56M700 100V56M716.667 100V56M733.333 100V56M750 100V38M766.667 100V56M783.333 100V56M800 100V56M816.667 100V56M833.333 100V0M850 100V56M866.667 100V56M883.333 100V56M900 100V56M916.667 100V38M933.333 100V56M950 100V56M966.667 100V56M983.333 100V56M1000 100V0"/></svg><i class="p7-mast" style="--x:30"></i><i class="p7-mast" style="--x:69.833"></i></div><p class="p7-x"><span>0%</span><span>60% a year</span></p></div><p class="pl-key">Yearly revenue as a share of what the equipment cost. The scale stops where nothing was measured.</p></div><script>addEventListener('pageswap',function(e){if(!e.viewTransition)return;var a=document.querySelector('.pl-head .pl-art'),b=a&&a.getBoundingClientRect();if(b)a.style.viewTransitionName=b.bottom>0&&b.top<innerHeight?'':'none'})</script><!--/__plate-->
 
   <div class="verdict-strip">
     <div class="vs-cell"><p class="vs-k">The verdict</p><p class="vs-v">H2</p>
@@ -1613,7 +1726,7 @@ ol.pidx a:hover{border-bottom-color:var(--text-primary)}
   </div>
   
   <div class="fig-body">
-    <div class="fig-plot"><div class="plotbox"><svg class="" width="756" height="620" viewBox="0 0 756 620" role="img" aria-label="Three panels. Expected equity IRR by owner class, from plus 0.95 per cent for hyperscalers to minus 4.66 for neoclouds, with ranges from 39.5 to 63.8 points wide. AI capex at cost as a share of enterprise value, from 4.9 per cent at Alphabet to 37.6 at CoreWeave. Implied perpetual growth premiums of 282 to 558 basis points, with three firms having no valid solution at all." xmlns="http://www.w3.org/2000/svg"><desc>Structure and embedded expectations are scored on separate axes.</desc><text x="24" y="22" class="lb-p">A &#183; What each owner&#8217;s equity earns, and how wide the range is</text><line x1="208.11" y1="40" x2="208.11" y2="226" class="gridl"/><line x1="268.69" y1="40" x2="268.69" y2="226" class="gridl"/><line x1="329.26" y1="40" x2="329.26" y2="226" class="gridl"/><line x1="389.83" y1="40" x2="389.83" y2="226" class="gridl"/><line x1="450.4" y1="40" x2="450.4" y2="226" class="gridl"/><line x1="510.97" y1="40" x2="510.97" y2="226" class="gridl"/><line x1="571.54" y1="40" x2="571.54" y2="226" class="gridl"/><line x1="450.4" y1="40" x2="450.4" y2="226" class="zero"/><g class="hit" tabindex="0" role="img" aria-label="Hyperscaler. Expected equity IRR +0.95%. Full-grid range -20.3% to 19.2%, a width of 39.5 points. Equity is impaired below an unlevered 0.37%." data-tip="1" data-t="Hyperscaler" data-b="Expected equity IRR +0.95%. Full-grid range -20.3% to 19.2%, a width of 39.5 points. Equity is impaired below an unlevered 0.37%."><line x1="327.44" y1="62" x2="566.7" y2="62" stroke="var(--own-3)" stroke-width="7"/><circle cx="456.15" cy="62" r="7" fill="var(--text-primary)" class="ringed"/></g><text x="182" y="60" class="lb-p" text-anchor="end">Hyperscaler</text><text x="182" y="74" class="lb-s" text-anchor="end">range 39.5 pp wide</text><text x="636" y="66" class="val">+0.95%</text><g class="hit" tabindex="0" role="img" aria-label="DC REIT. Expected equity IRR +0.36%. Full-grid range -25.2% to 22.3%, a width of 47.6 points. Equity is impaired below an unlevered 0.99%." data-tip="1" data-t="DC REIT" data-b="Expected equity IRR +0.36%. Full-grid range -25.2% to 22.3%, a width of 47.6 points. Equity is impaired below an unlevered 0.99%."><line x1="297.76" y1="96" x2="585.47" y2="96" stroke="var(--own-1)" stroke-width="7"/><circle cx="452.58" cy="96" r="7" fill="var(--text-primary)" class="ringed"/></g><text x="182" y="94" class="lb-p" text-anchor="end">DC REIT</text><text x="182" y="108" class="lb-s" text-anchor="end">range 47.6 pp wide</text><text x="636" y="100" class="val">+0.36%</text><g class="hit" tabindex="0" role="img" aria-label="Merchant power. Expected equity IRR -0.44%. Full-grid range -29.2% to 24.3%, a width of 53.5 points. Equity is impaired below an unlevered 1.58%." data-tip="1" data-t="Merchant power" data-b="Expected equity IRR -0.44%. Full-grid range -29.2% to 24.3%, a width of 53.5 points. Equity is impaired below an unlevered 1.58%."><line x1="273.53" y1="130" x2="597.59" y2="130" stroke="var(--own-2)" stroke-width="7"/><circle cx="447.73" cy="130" r="7" fill="var(--text-primary)" class="ringed"/></g><text x="182" y="128" class="lb-p" text-anchor="end">Merchant power</text><text x="182" y="142" class="lb-s" text-anchor="end">range 53.5 pp wide</text><text x="636" y="134" class="val">-0.44%</text><g class="hit" tabindex="0" role="img" aria-label="Oracle. Expected equity IRR -0.66%. Full-grid range -28.4% to 23.2%, a width of 51.6 points. Equity is impaired below an unlevered 1.75%." data-tip="1" data-t="Oracle" data-b="Expected equity IRR -0.66%. Full-grid range -28.4% to 23.2%, a width of 51.6 points. Equity is impaired below an unlevered 1.75%."><line x1="278.38" y1="164" x2="590.93" y2="164" stroke="var(--own-4)" stroke-width="7"/><circle cx="446.4" cy="164" r="7" fill="var(--text-primary)" class="ringed"/></g><text x="182" y="162" class="lb-p" text-anchor="end">Oracle</text><text x="182" y="176" class="lb-s" text-anchor="end">range 51.6 pp wide</text><text x="636" y="168" class="val">-0.66%</text><g class="hit" tabindex="0" role="img" aria-label="Neocloud. Expected equity IRR -4.66%. Full-grid range -39.0% to 24.8%, a width of 63.8 points. Equity is impaired below an unlevered 4.00%." data-tip="1" data-t="Neocloud" data-b="Expected equity IRR -4.66%. Full-grid range -39.0% to 24.8%, a width of 63.8 points. Equity is impaired below an unlevered 4.00%."><line x1="214.17" y1="198" x2="600.62" y2="198" stroke="var(--own-5)" stroke-width="7"/><circle cx="422.17" cy="198" r="7" fill="var(--text-primary)" class="ringed"/></g><text x="182" y="196" class="lb-p" text-anchor="end">Neocloud</text><text x="182" y="210" class="lb-s" text-anchor="end">range 63.8 pp wide</text><text x="636" y="202" class="val">-4.66%</text><text x="636" y="46" class="lb-s">expected</text><line x1="196" y1="226" x2="620" y2="226" class="axis"/><line x1="208.11" y1="226" x2="208.11" y2="230" class="axis"/><text x="208.11" y="242" class="tk" text-anchor="middle">-40%</text><line x1="268.69" y1="226" x2="268.69" y2="230" class="axis"/><text x="268.69" y="242" class="tk" text-anchor="middle">-30%</text><line x1="329.26" y1="226" x2="329.26" y2="230" class="axis"/><text x="329.26" y="242" class="tk" text-anchor="middle">-20%</text><line x1="389.83" y1="226" x2="389.83" y2="230" class="axis"/><text x="389.83" y="242" class="tk" text-anchor="middle">-10%</text><line x1="450.4" y1="226" x2="450.4" y2="230" class="axis"/><text x="450.4" y="242" class="tk" text-anchor="middle">0</text><line x1="510.97" y1="226" x2="510.97" y2="230" class="axis"/><text x="510.97" y="242" class="tk" text-anchor="middle">+10%</text><line x1="571.54" y1="226" x2="571.54" y2="230" class="axis"/><text x="571.54" y="242" class="tk" text-anchor="middle">+20%</text><text x="196" y="258" class="lb-s">expected equity IRR (dot) inside the full grid range (bar)</text><line x1="24" y1="296" x2="732" y2="296" class="gridl"/><text x="24" y="320" class="lb-p">B &#183; How much of the equity price is the vintage, at cost</text><line x1="150" y1="336" x2="150" y2="480" class="gridl"/><line x1="207.5" y1="336" x2="207.5" y2="480" class="gridl"/><line x1="265" y1="336" x2="265" y2="480" class="gridl"/><line x1="322.5" y1="336" x2="322.5" y2="480" class="gridl"/><line x1="380" y1="336" x2="380" y2="480" class="gridl"/><g class="hit" tabindex="0" role="img" aria-label="Alphabet. AI capex at cost is 4.9% of enterprise value." data-tip="1" data-t="Alphabet" data-b="AI capex at cost is 4.9% of enterprise value."><rect x="151" y="343" width="26.18" height="18" fill="var(--own-3)" rx="2"/></g><text x="146" y="356" class="lb-s" text-anchor="end">Alphabet</text><text x="186.18" y="356" class="lb-s">4.9%</text><g class="hit" tabindex="0" role="img" aria-label="Microsoft. AI capex at cost is 6.5% of enterprise value." data-tip="1" data-t="Microsoft" data-b="AI capex at cost is 6.5% of enterprise value."><rect x="151" y="367" width="35.38" height="18" fill="var(--own-3)" rx="2"/></g><text x="146" y="380" class="lb-s" text-anchor="end">Microsoft</text><text x="195.38" y="380" class="lb-s">6.5%</text><g class="hit" tabindex="0" role="img" aria-label="Amazon. AI capex at cost is 6.6% of enterprise value." data-tip="1" data-t="Amazon" data-b="AI capex at cost is 6.6% of enterprise value."><rect x="151" y="391" width="35.95" height="18" fill="var(--own-3)" rx="2"/></g><text x="146" y="404" class="lb-s" text-anchor="end">Amazon</text><text x="195.95" y="404" class="lb-s">6.6%</text><g class="hit" tabindex="0" role="img" aria-label="Meta. AI capex at cost is 9.6% of enterprise value." data-tip="1" data-t="Meta" data-b="AI capex at cost is 9.6% of enterprise value."><rect x="151" y="415" width="53.2" height="18" fill="var(--own-3)" rx="2"/></g><text x="146" y="428" class="lb-s" text-anchor="end">Meta</text><text x="213.2" y="428" class="lb-s">9.6%</text><g class="hit" tabindex="0" role="img" aria-label="Oracle. AI capex at cost is 14.0% of enterprise value." data-tip="1" data-t="Oracle" data-b="AI capex at cost is 14.0% of enterprise value."><rect x="151" y="439" width="78.5" height="18" fill="var(--own-4)" rx="2"/></g><text x="146" y="452" class="lb-s" text-anchor="end">Oracle</text><text x="238.5" y="452" class="lb-s">14.0%</text><g class="hit" tabindex="0" role="img" aria-label="CoreWeave. AI capex at cost is 37.6% of enterprise value." data-tip="1" data-t="CoreWeave" data-b="AI capex at cost is 37.6% of enterprise value."><rect x="151" y="463" width="214.2" height="18" fill="var(--own-5)" rx="2"/></g><text x="146" y="476" class="lb-s" text-anchor="end">CoreWeave</text><text x="374.2" y="476" class="lb-p">37.6%</text><line x1="150" y1="480" x2="380" y2="480" class="axis"/><line x1="150" y1="480" x2="150" y2="484" class="axis"/><text x="150" y="496" class="tk" text-anchor="middle">0%</text><line x1="207.5" y1="480" x2="207.5" y2="484" class="axis"/><text x="207.5" y="496" class="tk" text-anchor="middle">10%</text><line x1="265" y1="480" x2="265" y2="484" class="axis"/><text x="265" y="496" class="tk" text-anchor="middle">20%</text><line x1="322.5" y1="480" x2="322.5" y2="484" class="axis"/><text x="322.5" y="496" class="tk" text-anchor="middle">30%</text><line x1="380" y1="480" x2="380" y2="484" class="axis"/><text x="380" y="496" class="tk" text-anchor="middle">40%</text><text x="150" y="512" class="lb-s">AI capex at cost, share of enterprise value</text><line x1="410" y1="312" x2="410" y2="528" class="gridl"/><text x="436" y="320" class="lb-p">C &#183; What the price requires</text><g class="hit" tabindex="0" role="img" aria-label="Microsoft. Reverse-DCF implied perpetual growth of 282 basis points over the long bond." data-tip="1" data-t="Microsoft" data-b="Reverse-DCF implied perpetual growth of 282 basis points over the long bond."><rect x="561" y="343" width="61.68" height="18" fill="var(--own-3)" rx="2"/></g><text x="556" y="356" class="lb-s" text-anchor="end">Microsoft</text><text x="630.68" y="356" class="lb-s">+282bp</text><g class="hit" tabindex="0" role="img" aria-label="NVIDIA. Reverse-DCF implied perpetual growth of 385 basis points over the long bond." data-tip="1" data-t="NVIDIA" data-b="Reverse-DCF implied perpetual growth of 385 basis points over the long bond."><rect x="561" y="367" width="84.94" height="18" fill="var(--own-3)" rx="2"/></g><text x="556" y="380" class="lb-s" text-anchor="end">NVIDIA</text><text x="653.94" y="380" class="lb-s">+385bp</text><g class="hit" tabindex="0" role="img" aria-label="Arista. Reverse-DCF implied perpetual growth of 558 basis points over the long bond." data-tip="1" data-t="Arista" data-b="Reverse-DCF implied perpetual growth of 558 basis points over the long bond."><rect x="561" y="391" width="124" height="18" fill="var(--own-3)" rx="2"/></g><text x="556" y="404" class="lb-s" text-anchor="end">Arista</text><text x="693" y="404" class="lb-s">+558bp</text><text x="436" y="442" class="lb-s">No valid reverse-DCF solution at any constant</text><text x="436" y="456" class="lb-s">growth rate:</text><g class="hit" tabindex="0" role="img" aria-label="CoreWeave. At a 2.1% ROIC, no constant growth rate justifies the price. The price requires the business to become something else." data-tip="1" data-t="CoreWeave" data-b="At a 2.1% ROIC, no constant growth rate justifies the price. The price requires the business to become something else."><rect x="560" y="471" width="46" height="18" class="opened"/></g><text x="556" y="484" class="lb-s" text-anchor="end">CoreWeave</text><text x="614" y="484" class="lb-s">2.1% ROIC</text><g class="hit" tabindex="0" role="img" aria-label="Equinix. At a 6.5% ROIC, no constant growth rate justifies the price. The price requires the business to become something else." data-tip="1" data-t="Equinix" data-b="At a 6.5% ROIC, no constant growth rate justifies the price. The price requires the business to become something else."><rect x="560" y="495" width="46" height="18" class="opened"/></g><text x="556" y="508" class="lb-s" text-anchor="end">Equinix</text><text x="614" y="508" class="lb-s">6.5% ROIC</text><g class="hit" tabindex="0" role="img" aria-label="Constellation. At a 8.3% ROIC, no constant growth rate justifies the price. The price requires the business to become something else." data-tip="1" data-t="Constellation" data-b="At a 8.3% ROIC, no constant growth rate justifies the price. The price requires the business to become something else."><rect x="560" y="519" width="46" height="18" class="opened"/></g><text x="556" y="532" class="lb-s" text-anchor="end">Constellation</text><text x="614" y="532" class="lb-s">8.3% ROIC</text><text x="436" y="552" class="lb-p">The price requires the business to become something else.</text><line x1="24" y1="572" x2="732" y2="572" class="gridl"/><text x="24" y="596" class="lb-s">The ruinous quadrant is where all three panels line up: the fastest-melting asset, at the highest funding cost,</text><text x="24" y="610" class="lb-p">with the vintage at 37.6% of enterprise value, at a price no constant growth rate can justify.</text></svg></div></div>
+    <div class="fig-plot"><div class="plotbox"><svg class="" width="770" height="620" viewBox="0 0 770 620" role="img" aria-label="Three panels. Expected equity IRR by owner class, from plus 0.95 per cent for hyperscalers to minus 4.66 for neoclouds, with ranges from 39.5 to 63.8 points wide. AI capex at cost as a share of enterprise value, from 4.9 per cent at Alphabet to 37.6 at CoreWeave. Implied perpetual growth premiums of 282 to 558 basis points, with three firms having no valid solution at all." xmlns="http://www.w3.org/2000/svg"><desc>Structure and embedded expectations are scored on separate axes.</desc><text x="24" y="22" class="lb-p">A &#183; What each owner&#8217;s equity earns, and how wide the range is</text><line x1="208.11" y1="40" x2="208.11" y2="226" class="gridl"/><line x1="268.69" y1="40" x2="268.69" y2="226" class="gridl"/><line x1="329.26" y1="40" x2="329.26" y2="226" class="gridl"/><line x1="389.83" y1="40" x2="389.83" y2="226" class="gridl"/><line x1="450.4" y1="40" x2="450.4" y2="226" class="gridl"/><line x1="510.97" y1="40" x2="510.97" y2="226" class="gridl"/><line x1="571.54" y1="40" x2="571.54" y2="226" class="gridl"/><line x1="450.4" y1="40" x2="450.4" y2="226" class="zero"/><g class="hit" tabindex="0" role="img" aria-label="Hyperscaler. Expected equity IRR +0.95%. Full-grid range -20.3% to 19.2%, a width of 39.5 points. Equity is impaired below an unlevered 0.37%." data-tip="1" data-t="Hyperscaler" data-b="Expected equity IRR +0.95%. Full-grid range -20.3% to 19.2%, a width of 39.5 points. Equity is impaired below an unlevered 0.37%."><line x1="327.44" y1="62" x2="566.7" y2="62" stroke="var(--own-3)" stroke-width="7"/><circle cx="456.15" cy="62" r="7" fill="var(--text-primary)" class="ringed"/></g><text x="182" y="60" class="lb-p" text-anchor="end">Hyperscaler</text><text x="182" y="74" class="lb-s" text-anchor="end">range 39.5 pp wide</text><text x="636" y="66" class="val">+0.95%</text><g class="hit" tabindex="0" role="img" aria-label="DC REIT. Expected equity IRR +0.36%. Full-grid range -25.2% to 22.3%, a width of 47.6 points. Equity is impaired below an unlevered 0.99%." data-tip="1" data-t="DC REIT" data-b="Expected equity IRR +0.36%. Full-grid range -25.2% to 22.3%, a width of 47.6 points. Equity is impaired below an unlevered 0.99%."><line x1="297.76" y1="96" x2="585.47" y2="96" stroke="var(--own-1)" stroke-width="7"/><circle cx="452.58" cy="96" r="7" fill="var(--text-primary)" class="ringed"/></g><text x="182" y="94" class="lb-p" text-anchor="end">DC REIT</text><text x="182" y="108" class="lb-s" text-anchor="end">range 47.6 pp wide</text><text x="636" y="100" class="val">+0.36%</text><g class="hit" tabindex="0" role="img" aria-label="Merchant power. Expected equity IRR -0.44%. Full-grid range -29.2% to 24.3%, a width of 53.5 points. Equity is impaired below an unlevered 1.58%." data-tip="1" data-t="Merchant power" data-b="Expected equity IRR -0.44%. Full-grid range -29.2% to 24.3%, a width of 53.5 points. Equity is impaired below an unlevered 1.58%."><line x1="273.53" y1="130" x2="597.59" y2="130" stroke="var(--own-2)" stroke-width="7"/><circle cx="447.73" cy="130" r="7" fill="var(--text-primary)" class="ringed"/></g><text x="182" y="128" class="lb-p" text-anchor="end">Merchant power</text><text x="182" y="142" class="lb-s" text-anchor="end">range 53.5 pp wide</text><text x="636" y="134" class="val">-0.44%</text><g class="hit" tabindex="0" role="img" aria-label="Oracle. Expected equity IRR -0.66%. Full-grid range -28.4% to 23.2%, a width of 51.6 points. Equity is impaired below an unlevered 1.75%." data-tip="1" data-t="Oracle" data-b="Expected equity IRR -0.66%. Full-grid range -28.4% to 23.2%, a width of 51.6 points. Equity is impaired below an unlevered 1.75%."><line x1="278.38" y1="164" x2="590.93" y2="164" stroke="var(--own-4)" stroke-width="7"/><circle cx="446.4" cy="164" r="7" fill="var(--text-primary)" class="ringed"/></g><text x="182" y="162" class="lb-p" text-anchor="end">Oracle</text><text x="182" y="176" class="lb-s" text-anchor="end">range 51.6 pp wide</text><text x="636" y="168" class="val">-0.66%</text><g class="hit" tabindex="0" role="img" aria-label="Neocloud. Expected equity IRR -4.66%. Full-grid range -39.0% to 24.8%, a width of 63.8 points. Equity is impaired below an unlevered 4.00%." data-tip="1" data-t="Neocloud" data-b="Expected equity IRR -4.66%. Full-grid range -39.0% to 24.8%, a width of 63.8 points. Equity is impaired below an unlevered 4.00%."><line x1="214.17" y1="198" x2="600.62" y2="198" stroke="var(--own-5)" stroke-width="7"/><circle cx="422.17" cy="198" r="7" fill="var(--text-primary)" class="ringed"/></g><text x="182" y="196" class="lb-p" text-anchor="end">Neocloud</text><text x="182" y="210" class="lb-s" text-anchor="end">range 63.8 pp wide</text><text x="636" y="202" class="val">-4.66%</text><text x="636" y="46" class="lb-s">expected</text><line x1="196" y1="226" x2="620" y2="226" class="axis"/><line x1="208.11" y1="226" x2="208.11" y2="230" class="axis"/><text x="208.11" y="242" class="tk" text-anchor="middle">-40%</text><line x1="268.69" y1="226" x2="268.69" y2="230" class="axis"/><text x="268.69" y="242" class="tk" text-anchor="middle">-30%</text><line x1="329.26" y1="226" x2="329.26" y2="230" class="axis"/><text x="329.26" y="242" class="tk" text-anchor="middle">-20%</text><line x1="389.83" y1="226" x2="389.83" y2="230" class="axis"/><text x="389.83" y="242" class="tk" text-anchor="middle">-10%</text><line x1="450.4" y1="226" x2="450.4" y2="230" class="axis"/><text x="450.4" y="242" class="tk" text-anchor="middle">0</text><line x1="510.97" y1="226" x2="510.97" y2="230" class="axis"/><text x="510.97" y="242" class="tk" text-anchor="middle">+10%</text><line x1="571.54" y1="226" x2="571.54" y2="230" class="axis"/><text x="571.54" y="242" class="tk" text-anchor="middle">+20%</text><text x="196" y="258" class="lb-s">expected equity IRR (dot) inside the full grid range (bar)</text><line x1="24" y1="296" x2="732" y2="296" class="gridl"/><text x="24" y="320" class="lb-p">B &#183; How much of the equity price is the vintage, at cost</text><line x1="150" y1="336" x2="150" y2="480" class="gridl"/><line x1="207.5" y1="336" x2="207.5" y2="480" class="gridl"/><line x1="265" y1="336" x2="265" y2="480" class="gridl"/><line x1="322.5" y1="336" x2="322.5" y2="480" class="gridl"/><line x1="380" y1="336" x2="380" y2="480" class="gridl"/><g class="hit" tabindex="0" role="img" aria-label="Alphabet. AI capex at cost is 4.9% of enterprise value." data-tip="1" data-t="Alphabet" data-b="AI capex at cost is 4.9% of enterprise value."><rect x="151" y="343" width="26.18" height="18" fill="var(--own-3)" rx="2"/></g><text x="146" y="356" class="lb-s" text-anchor="end">Alphabet</text><text x="186.18" y="356" class="lb-s">4.9%</text><g class="hit" tabindex="0" role="img" aria-label="Microsoft. AI capex at cost is 6.5% of enterprise value." data-tip="1" data-t="Microsoft" data-b="AI capex at cost is 6.5% of enterprise value."><rect x="151" y="367" width="35.38" height="18" fill="var(--own-3)" rx="2"/></g><text x="146" y="380" class="lb-s" text-anchor="end">Microsoft</text><text x="195.38" y="380" class="lb-s">6.5%</text><g class="hit" tabindex="0" role="img" aria-label="Amazon. AI capex at cost is 6.6% of enterprise value." data-tip="1" data-t="Amazon" data-b="AI capex at cost is 6.6% of enterprise value."><rect x="151" y="391" width="35.95" height="18" fill="var(--own-3)" rx="2"/></g><text x="146" y="404" class="lb-s" text-anchor="end">Amazon</text><text x="195.95" y="404" class="lb-s">6.6%</text><g class="hit" tabindex="0" role="img" aria-label="Meta. AI capex at cost is 9.6% of enterprise value." data-tip="1" data-t="Meta" data-b="AI capex at cost is 9.6% of enterprise value."><rect x="151" y="415" width="53.2" height="18" fill="var(--own-3)" rx="2"/></g><text x="146" y="428" class="lb-s" text-anchor="end">Meta</text><text x="213.2" y="428" class="lb-s">9.6%</text><g class="hit" tabindex="0" role="img" aria-label="Oracle. AI capex at cost is 14.0% of enterprise value." data-tip="1" data-t="Oracle" data-b="AI capex at cost is 14.0% of enterprise value."><rect x="151" y="439" width="78.5" height="18" fill="var(--own-4)" rx="2"/></g><text x="146" y="452" class="lb-s" text-anchor="end">Oracle</text><text x="238.5" y="452" class="lb-s">14.0%</text><g class="hit" tabindex="0" role="img" aria-label="CoreWeave. AI capex at cost is 37.6% of enterprise value." data-tip="1" data-t="CoreWeave" data-b="AI capex at cost is 37.6% of enterprise value."><rect x="151" y="463" width="214.2" height="18" fill="var(--own-5)" rx="2"/></g><text x="146" y="476" class="lb-s" text-anchor="end">CoreWeave</text><text x="374.2" y="476" class="lb-p">37.6%</text><line x1="150" y1="480" x2="380" y2="480" class="axis"/><line x1="150" y1="480" x2="150" y2="484" class="axis"/><text x="150" y="496" class="tk" text-anchor="middle">0%</text><line x1="207.5" y1="480" x2="207.5" y2="484" class="axis"/><text x="207.5" y="496" class="tk" text-anchor="middle">10%</text><line x1="265" y1="480" x2="265" y2="484" class="axis"/><text x="265" y="496" class="tk" text-anchor="middle">20%</text><line x1="322.5" y1="480" x2="322.5" y2="484" class="axis"/><text x="322.5" y="496" class="tk" text-anchor="middle">30%</text><line x1="380" y1="480" x2="380" y2="484" class="axis"/><text x="380" y="496" class="tk" text-anchor="middle">40%</text><text x="150" y="512" class="lb-s">AI capex at cost, share of enterprise value</text><line x1="410" y1="312" x2="410" y2="528" class="gridl"/><text x="436" y="320" class="lb-p">C &#183; What the price requires</text><g class="hit" tabindex="0" role="img" aria-label="Microsoft. Reverse-DCF implied perpetual growth of 282 basis points over the long bond." data-tip="1" data-t="Microsoft" data-b="Reverse-DCF implied perpetual growth of 282 basis points over the long bond."><rect x="561" y="343" width="61.68" height="18" fill="var(--own-3)" rx="2"/></g><text x="556" y="356" class="lb-s" text-anchor="end">Microsoft</text><text x="630.68" y="356" class="lb-s">+282bp</text><g class="hit" tabindex="0" role="img" aria-label="NVIDIA. Reverse-DCF implied perpetual growth of 385 basis points over the long bond." data-tip="1" data-t="NVIDIA" data-b="Reverse-DCF implied perpetual growth of 385 basis points over the long bond."><rect x="561" y="367" width="84.94" height="18" fill="var(--own-3)" rx="2"/></g><text x="556" y="380" class="lb-s" text-anchor="end">NVIDIA</text><text x="653.94" y="380" class="lb-s">+385bp</text><g class="hit" tabindex="0" role="img" aria-label="Arista. Reverse-DCF implied perpetual growth of 558 basis points over the long bond." data-tip="1" data-t="Arista" data-b="Reverse-DCF implied perpetual growth of 558 basis points over the long bond."><rect x="561" y="391" width="124" height="18" fill="var(--own-3)" rx="2"/></g><text x="556" y="404" class="lb-s" text-anchor="end">Arista</text><text x="693" y="404" class="lb-s">+558bp</text><text x="436" y="442" class="lb-s">No valid reverse-DCF solution at any constant</text><text x="436" y="456" class="lb-s">growth rate:</text><g class="hit" tabindex="0" role="img" aria-label="CoreWeave. At a 2.1% ROIC, no constant growth rate justifies the price. The price requires the business to become something else." data-tip="1" data-t="CoreWeave" data-b="At a 2.1% ROIC, no constant growth rate justifies the price. The price requires the business to become something else."><rect x="560" y="471" width="46" height="18" class="opened"/></g><text x="556" y="484" class="lb-s" text-anchor="end">CoreWeave</text><text x="614" y="484" class="lb-s">2.1% ROIC</text><g class="hit" tabindex="0" role="img" aria-label="Equinix. At a 6.5% ROIC, no constant growth rate justifies the price. The price requires the business to become something else." data-tip="1" data-t="Equinix" data-b="At a 6.5% ROIC, no constant growth rate justifies the price. The price requires the business to become something else."><rect x="560" y="495" width="46" height="18" class="opened"/></g><text x="556" y="508" class="lb-s" text-anchor="end">Equinix</text><text x="614" y="508" class="lb-s">6.5% ROIC</text><g class="hit" tabindex="0" role="img" aria-label="Constellation. At a 8.3% ROIC, no constant growth rate justifies the price. The price requires the business to become something else." data-tip="1" data-t="Constellation" data-b="At a 8.3% ROIC, no constant growth rate justifies the price. The price requires the business to become something else."><rect x="560" y="519" width="46" height="18" class="opened"/></g><text x="556" y="532" class="lb-s" text-anchor="end">Constellation</text><text x="614" y="532" class="lb-s">8.3% ROIC</text><text x="436" y="552" class="lb-p">The price requires the business to become something else.</text><line x1="24" y1="572" x2="732" y2="572" class="gridl"/><text x="24" y="596" class="lb-s">The ruinous quadrant is where all three panels line up: the fastest-melting asset, at the highest funding cost,</text><text x="24" y="610" class="lb-p">with the vintage at 37.6% of enterprise value, at a price no constant growth rate can justify.</text></svg></div></div>
     <div class="a-rail"><h4>Apparatus</h4><div class="a-row"><div class="a-g"><svg class="gl" aria-hidden="true"><use href="#g-I"/></svg></div><div class="a-t"><b>Hyperscaler expected equity IRR</b><span class="v">+0.95%</span> Range &minus;20.3% to +19.2%, width 39.5pp.</div></div><div class="a-row"><div class="a-g"><svg class="gl" aria-hidden="true"><use href="#g-I"/></svg></div><div class="a-t"><b>DC REIT</b><span class="v">+0.36%</span> Width 47.6pp.</div></div><div class="a-row"><div class="a-g"><svg class="gl" aria-hidden="true"><use href="#g-I"/></svg></div><div class="a-t"><b>Merchant power</b><span class="v">&minus;0.44%</span> Width 53.5pp.</div></div><div class="a-row"><div class="a-g"><svg class="gl" aria-hidden="true"><use href="#g-I"/></svg></div><div class="a-t"><b>Oracle</b><span class="v">&minus;0.66%</span> Width 51.6pp.</div></div><div class="a-row"><div class="a-g"><svg class="gl" aria-hidden="true"><use href="#g-I"/></svg></div><div class="a-t"><b>Neocloud</b><span class="v">&minus;4.66%</span> Range &minus;39.0% to +24.8%, width 63.8pp.</div></div><div class="a-row"><div class="a-g"><svg class="gl" aria-hidden="true"><use href="#g-F"/></svg></div><div class="a-t"><b>Microsoft implied perpetual growth</b><span class="v">+282bp</span> Over the long bond.</div></div><div class="a-row"><div class="a-g"><svg class="gl" aria-hidden="true"><use href="#g-F"/></svg></div><div class="a-t"><b>NVIDIA</b><span class="v">+385bp</span> ROIC 76.8%, reinvestment 11.8%.</div></div><div class="a-row"><div class="a-g"><svg class="gl" aria-hidden="true"><use href="#g-F"/></svg></div><div class="a-t"><b>Arista</b><span class="v">+558bp</span> Valuation above its own historical range.</div></div><div class="a-row"><div class="a-g"><svg class="gl" aria-hidden="true"><use href="#g-N"/></svg></div><div class="a-t"><b>CoreWeave, Equinix, Constellation</b><span class="v">no valid solution</span> At 2.1%, 6.5% and 8.3% ROIC, no constant growth rate justifies the price.</div></div><div class="a-row"><div class="a-g"><svg class="gl" aria-hidden="true"><use href="#g-F"/></svg></div><div class="a-t"><b>US consumer surplus from AI</b><span class="v">$172.3 bn</span> Against a revenue comparator of ~$14.2 bn. Flagged unverified on re-check.</div></div><div class="a-note"><p>The surplus ratio is the mechanism behind the historical refrain. The technology can be everything its believers claim while its capital earns purgatory returns, because the surplus escapes to the demand side, which cannot service debt or depreciate GPUs.</p></div></div>
   </div>
   
@@ -2067,17 +2180,22 @@ if (grid){
 })();
 </script>
 
-<!--__long--><link rel="stylesheet" href="long.css?v=3a121535"><script src="long.js?v=47f64e4b" defer></script><!--/__long-->
+<!--__long--><link rel="stylesheet" href="long.css?v=e2bde953"><script src="long.js?v=f3785611" defer></script><!--/__long-->
 <!--__hire-->
 <style>
 #__rb-hire{
   display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;
-  padding:1.25rem clamp(1rem,4vw,2rem);margin:1.5rem auto 0;
+  --u:max(16px,1rem);--g:clamp(20px,4vw,48px);
+  padding:1.6rem var(--g);margin:1.5rem auto 0;
   border-block:1px solid #ddd9cf;background:#faf9f6;color:#16150f;
   font:500 15px/1.5 InterVar,system-ui,sans-serif;letter-spacing:normal;
   text-align:left;text-transform:none;white-space:normal;overflow-wrap:anywhere
 }
-#__rb-hire > div{max-width:70ch;margin:auto}
+@media (min-width:100rem){#__rb-hire{--u:clamp(16px,min(8px + .5vw,1.76svh),20px)}}
+#__rb-hire > div{max-width:none;margin:0;padding-inline:max(0px,50% - var(--u)*41 + var(--g))}
+/* inside a piece's own column the column is the edge, so it adds none */
+:not(body) > #__rb-hire,:not(body) > #__rb-hire > div{padding-inline:0}
+#__rb-hire > div > *{max-width:70ch}
 #__rb-hire .hire-links{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-block:.65rem}
 #__rb-hire a{color:#14509b;font:inherit;text-decoration:underline;text-underline-offset:.2em}
 #__rb-hire a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
@@ -2091,7 +2209,7 @@ if (grid){
 </style>
 <nav id="__rb-hire" aria-label="Contact Alex Rajcoomar" data-hire-roles="{&quot;audit&quot;: &quot;Audit&quot;, &quot;tax&quot;: &quot;Tax&quot;, &quot;fpa&quot;: &quot;FP&amp;A&quot;, &quot;data&quot;: &quot;Data&quot;, &quot;consulting&quot;: &quot;Consulting&quot;}">
   <div>Alex Rajcoomar, Bachelor of Accounting and Financial Management (Honours, Co-op), Analytics stream. Available for co-op January to April 2027.
-    <div class="hire-links"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email</a><a class="hire-more" href="/?lens=fpa">More FP&amp;A work</a></div>
+    <div class="hire-links"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email</a><a class="hire-more" href="index.html?lens=fpa#fpa">More FP&amp;A work</a></div>
     <div class="hire-source"><b>Built from</b> two documents in a strict chain of custody, the adjudication and the evidence pack it stands on, with every number, probability, ruling and conclusion transcribed unchanged and its evidence label kept.</div>
   </div>
 </nav><style>
@@ -2111,15 +2229,31 @@ document.addEventListener('DOMContentLoaded', function () {
     var entry = performance.getEntriesByType('navigation')[0];
     if (entry) search = new URL(entry.name).search;
   }
-  var role = new URLSearchParams(search).get('lens');
-  if (!role || !Object.prototype.hasOwnProperty.call(roles, role)) return;
+  var role = new URLSearchParams(search).get('lens'), at = '', has = Object.prototype.hasOwnProperty;
+  if (!role) { try { role = sessionStorage.getItem('lens'); } catch (e) {} }
+  if (role && has.call(roles, role)) { at = role; try { sessionStorage.setItem('lens', role); } catch (e) {} }
+  // opened from a scene on the home page: the way back is that scene, whether
+  // or not the reader has chosen a role (build/home/06-back.js leaves the note)
+  try {
+    var from = JSON.parse(sessionStorage.getItem('from') || 'null');
+    if (from && from.to === location.pathname.split('/').pop() && has.call(roles, from.role)) { role = from.role; at = from.at; }
+  } catch (e) {}
+  if (!at) return;
   var label = roles[role];
-  var target = '/?lens=' + encodeURIComponent(role);
+  var hrefFor = window.__hrefFor || function (dest, st) {
+    var h = dest.indexOf('#') >= 0 ? dest.slice(dest.indexOf('#')) : '';
+    var base = h ? dest.slice(0, dest.indexOf('#')) : dest;
+    var u = new URL(base, location.href);
+    if (st && st.lens && st.lens !== 'all') u.searchParams.set('lens', st.lens);
+    else u.searchParams.delete('lens');
+    var file = u.pathname.split('/').pop() || 'index.html';
+    return file + u.search + h;
+  };
+  var target = hrefFor('index.html#' + at, { lens: role });
   document.querySelectorAll('a[href*="resume.html"]').forEach(function (link) {
     var url = new URL(link.getAttribute('href'), location.href);
     if (url.origin === location.origin && /(^|\/)resume\.html$/.test(url.pathname)) {
-      url.searchParams.set('lens', role);
-      link.setAttribute('href', 'resume.html' + url.search + url.hash);
+      link.setAttribute('href', hrefFor('resume.html' + url.search + url.hash, { lens: role }));
     }
   });
   var more = nav.querySelector('.hire-more');
@@ -2135,8 +2269,8 @@ document.addEventListener('DOMContentLoaded', function () {
   back.className = 'hire-back';
   back.href = target;
   back.textContent = 'Back to ' + label;
-  var right = document.querySelector('#__rb .__rb-right');
-  if (right) right.insertBefore(back, right.firstChild);
+  var places = document.querySelector('#__rb .__rb-go');
+  if (places) places.insertBefore(back, places.firstChild);
   else {
     back.classList.add('hire-back-standalone');
     document.body.insertBefore(back, document.body.firstChild);
@@ -2144,54 +2278,38 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script><!--/__hire-->
 <!--__rbp-->
-<!-- The pill styles itself: this block used to live only with the top bar,
-     so the seven tool pages, which carry the pill alone, rendered it as an
-     unstyled link at the very end of the document. Whatever carries the
-     pill now carries its style. -->
+<!-- The way back that follows a reader down a long page, and what every
+     standalone piece shares at its foot. A tool's own two links stand in a
+     row at its top. -->
 <style id="__rbp-style">
 #__rb-pill{
-  position:fixed;left:14px;bottom:14px;z-index:2147483000;
-  display:inline-flex;align-items:center;gap:.45rem;padding:.58rem .9rem;
-  background:rgba(22,21,15,.93);color:#faf9f6;text-decoration:none;border-radius:99px;
-  font:600 12.5px/1 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  border:1px solid rgba(255,255,255,.16);box-shadow:0 6px 22px rgba(0,0,0,.28);
+  position:fixed;left:14px;bottom:14px;z-index:2147483000;box-sizing:border-box;
+  display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .9rem;
+  background:#faf9f6;color:#55524a;text-decoration:none;border:1px solid #bfb9aa;border-radius:0;
+  font:560 14.7px/1 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:0;
   opacity:0;transform:translateY(6px);pointer-events:none;
   transition:opacity .2s ease,transform .2s ease;
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
 }
-#__rb-pill.__on{opacity:1;transform:none;pointer-events:auto}
-#__rb-pill:hover{background:#16150f;color:#fff}
+#__rb-pill.__on,#__rb-pill:focus-visible{opacity:1;transform:none;pointer-events:auto}
+#__rb-pill:hover{background:#16150f;border-color:#16150f;color:#faf9f6}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
-  :root:not([data-theme="light"]) #__rb-pill:hover{background:#fff;color:#000}
+  :root:not([data-theme="light"]) #__rb-pill{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
+  :root:not([data-theme="light"]) #__rb-pill:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 }
-:root[data-theme="dark"] #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
-:root[data-theme="dark"] #__rb-pill:hover{background:#fff;color:#000}
+:root[data-theme="dark"] #__rb-pill{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
+:root[data-theme="dark"] #__rb-pill:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 @media (prefers-reduced-motion:reduce){#__rb-pill{transition:none}}
 @media print{#__rb-pill{display:none !important}}
-#__rb-pill.__rb-pair{
-  max-width:calc(100% - 28px);padding:0;border:0;background:none;
-  box-shadow:none;border-radius:0;backdrop-filter:none;gap:6px;
+/* It floats only where the margin holds it. Anywhere narrower it would lie on
+   the first words of every line, so it stands at the foot of the page. */
+@media (max-width:95.99rem){
+  #__rb-pill{position:static;display:flex;width:auto;margin:0;padding:.75rem calc(clamp(20px,4vw,48px) + max(0px,50% - 656px)) 1.25rem;opacity:1;transform:none;pointer-events:auto;transition:none;
+    background:none;border:0;color:#14509b;font-size:15px;font-weight:560}
+  :root[data-theme="dark"] #__rb-pill{background:none;color:#8fb6ee}
+  #__rb-pill:hover,:root[data-theme="dark"] #__rb-pill:hover{background:none;text-decoration:underline;text-underline-offset:.25em}
+  #__rb-pill:hover{color:#14509b}
+  :root[data-theme="dark"] #__rb-pill:hover{color:#8fb6ee}
 }
-/* The single pill's dark-face and hover fills outrank the rule above, and
-   showed as a light block in the gap between the two links. The pair is a
-   container, not a surface: only its links are painted. */
-:root #__rb-pill.__rb-pair,:root #__rb-pill.__rb-pair:hover{
-  background:none;border-color:transparent;box-shadow:none;
-  -webkit-backdrop-filter:none;backdrop-filter:none
-}
-#__rb-pill.__rb-pair a{
-  display:block;min-width:0;box-sizing:border-box;padding:10px 8px;
-  font:inherit;line-height:1.25;text-align:center;overflow-wrap:anywhere;
-  background:#16150f;color:#faf9f6;border:1px solid #8a847c;border-radius:0;text-decoration:none
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
-}
-:root[data-theme="dark"] #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
-#__rb-pill.__rb-pair a:hover{ text-decoration:underline }
-#__rb-pill.__rb-pair a:focus-visible,#__rb a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
-body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
 /* A tool keeps its original provenance line in the end card. */
 #__rb-from{margin:0;font:400 13px/1.45 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#66635a;max-width:70ch}
 #__rb-from b{font-weight:600;color:#55524a}
@@ -2201,6 +2319,38 @@ body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
 }
 :root[data-theme="dark"] #__rb-from{color:#8f929a}
 :root[data-theme="dark"] #__rb-from b{color:#b9bbc1}
+#passage-return{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem .85rem;padding:.55rem clamp(1rem,4vw,2rem);background:#faf9f6;border-bottom:1px solid #ddd9cf;border-left:3px solid #14509b;font:500 13px/1.4 system-ui,-apple-system,sans-serif;color:#16150f}
+#passage-return .passage-ret-info{color:#55524a}
+#passage-return .passage-ret-acts{display:inline-flex;align-items:center;gap:.5rem}
+#passage-return .passage-ret-link{display:inline-flex;align-items:center;min-height:44px;padding:0 .65rem;background:#faf9f6;border:1px solid #bfb9aa;color:#14509b;text-decoration:none}
+#passage-return .passage-ret-x{min-width:44px;min-height:44px;padding:0;background:transparent;border:1px solid #bfb9aa;color:#55524a;cursor:pointer;font:inherit}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #passage-return{background:#0d0e11;border-color:#26282d;border-left-color:#8fb6ee;color:#f3f3f0}
+  :root:not([data-theme="light"]) #passage-return .passage-ret-info{color:#b9bbc1}
+  :root:not([data-theme="light"]) #passage-return .passage-ret-link{background:#0d0e11;border-color:#3c3e45;color:#8fb6ee}
+  :root:not([data-theme="light"]) #passage-return .passage-ret-x{border-color:#3c3e45;color:#b9bbc1}
+}
+:root[data-theme="dark"] #passage-return{background:#0d0e11;border-color:#26282d;border-left-color:#8fb6ee;color:#f3f3f0}
+:root[data-theme="dark"] #passage-return .passage-ret-info{color:#b9bbc1}
+:root[data-theme="dark"] #passage-return .passage-ret-link{background:#0d0e11;border-color:#3c3e45;color:#8fb6ee}
+:root[data-theme="dark"] #passage-return .passage-ret-x{border-color:#3c3e45;color:#b9bbc1}
+@media print{#passage-return{display:none !important}}
+/* A drawing too wide to read on a phone keeps a readable size in a frame of
+   its own that scrolls: a line over it says so, its far edge fades while there
+   is more to see, and the arrow keys scroll it. The page never does. */
+.__fs-cue{display:none}
+@media screen and (max-width:44rem){
+  .__fs-cue{display:block;box-sizing:border-box;width:100%;max-width:none;margin:0 0 .35rem;text-align:right;color:#14509b;
+    font:500 13px/1.4 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:0;text-transform:none}
+  :root[data-theme="dark"] .__fs-cue{color:#8fb6ee}
+  .__fso{width:100%;min-width:0;max-width:100%}
+  .__fs{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding-bottom:.35rem;
+    -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 2.25rem),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 2.25rem),transparent)}
+  .__fs.__end{-webkit-mask-image:none;mask-image:none}
+  .__fs:focus-visible{outline:2px solid #14509b;outline-offset:2px}
+  :root[data-theme="dark"] .__fs:focus-visible{outline-color:#8fb6ee}
+  :is(svg,canvas).__fsd{display:block;width:var(--fsw) !important;min-width:var(--fsw) !important;max-width:none !important;height:auto !important}
+}
 </style>
 <!-- With scripts off nothing ever adds the __on class, and the only way
      back from a tool page vanished. The pill needs its script for the
@@ -2210,19 +2360,71 @@ body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
 <script>
 (function(){
   var p=document.getElementById('__rb-pill'); if(!p) return;
-  /* On a page with the top bar the pill waits until the bar has scrolled
-     out of reach. On a page without one (the tools carry no bar, because a
-     bar inside a full-screen application sits in the wrong place) the pill
-     is the only way back, so it is there from the first paint: a tool
-     screen shorter than the threshold used to strand the reader entirely. */
-  var TH=document.getElementById('__rb')?160:-1;
-  var t=false;
+  /* the pill waits until the bar at the top has scrolled out of reach */
+  var TH=160;
+  var t=false, last=0;
   function run(){ t=false;
-    p.classList.toggle('__on',(window.scrollY||document.documentElement.scrollTop)>TH); }
+    var y=window.scrollY||document.documentElement.scrollTop;
+    if(y<=TH||y>last+4) p.classList.remove('__on');
+    else if(y<last-4) p.classList.add('__on');
+    last=y; }
   function q(){ if(!t){ t=true; requestAnimationFrame(run); } }
   addEventListener('scroll',q,{passive:true}); run();
 })();
-/* the trail, for the pages that carry only the pill (the tools) */
+/* a drawing on a phone: where its smallest label would be drawn well under 9px
+   (under 8.5, so that no frame scrolls for a hair), the drawing is set wide
+   enough for 9 and scrolls in a frame of its own */
+(function(){
+  if(!window.matchMedia) return;
+  var phone=matchMedia('(max-width:44rem)'),FLOOR=9;
+  function smallest(s){
+    var m=0;
+    [].forEach.call(s.querySelectorAll('text'),function(t){
+      if(!t.textContent.trim()) return;
+      var c=t.getScreenCTM(); if(!c) return;
+      var v=parseFloat(getComputedStyle(t).fontSize)*Math.hypot(c.a,c.b);
+      if(v>0&&(!m||v<m)) m=v;
+    });
+    return m;
+  }
+  function frame(s){
+    var o=document.createElement('div'),f=document.createElement('div'),cue=document.createElement('p'),name=s.getAttribute('aria-label')||'';
+    if(!name){ var t=s.querySelector('title'); name=t?t.textContent.trim():''; }
+    f.className='__fs'; f.tabIndex=0; f.setAttribute('role','region');
+    f.setAttribute('aria-label',(name?(name.length>110?name.slice(0,110).replace(/[\s,;:]+\S*$/,''):name.replace(/\.$/,''))+', ':'')+'scrolls sideways');
+    cue.className='__fs-cue'; cue.setAttribute('aria-hidden','true'); cue.textContent='Scroll sideways →';
+    o.className='__fso'; s.parentNode.insertBefore(o,s); o.appendChild(cue); o.appendChild(f); f.appendChild(s);
+    s.classList.add('__fsd');
+    /* a grid or flex cell would otherwise grow to the drawing's width */
+    for(var a=o;a&&a!==document.body;a=a.parentElement)
+      if(/grid|flex/.test(getComputedStyle(a.parentElement).display)) a.style.minWidth='0';
+    f.addEventListener('scroll',function(){ f.classList.toggle('__end',f.scrollLeft+f.clientWidth>=f.scrollWidth-4); },{passive:true});
+    /* a drawing whose left edge is mostly ground opens at its middle */
+    if(s.getAttribute('data-open')==='middle') f.scrollLeft=(f.scrollWidth-f.clientWidth)/2;
+  }
+  function fit(){
+    if(!phone.matches) return;
+    [].forEach.call(document.querySelectorAll('svg[viewBox]'),function(s){
+      if(s.classList.contains('__fsd')||s.closest('.flow,#__rb,#__rb-pill,#__long-idx,button,a')||s.parentElement.closest('svg')) return;
+      var w=s.getBoundingClientRect().width; if(w<30) return;
+      var m=smallest(s); if(!m||m>=FLOOR-.5) return;
+      s.style.setProperty('--fsw',Math.ceil(w*FLOOR/m)+'px'); frame(s);
+    });
+    /* a canvas has no text to measure: it states the size it sets its words at,
+       and its own script redraws it at the new width */
+    [].forEach.call(document.querySelectorAll('canvas[data-words]:not(.__fsd)'),function(c){
+      var r=c.getBoundingClientRect(),d=c.__wide||(c.__wide=+c.getAttribute('data-wide')||1100),m=c.getAttribute('data-words')*r.width/d;
+      if(r.width<30||m>=FLOOR-.5) return;
+      c.style.setProperty('--fsw',Math.ceil(d*FLOOR/c.getAttribute('data-words'))+'px'); frame(c); dispatchEvent(new Event('resize'));
+    });
+  }
+  var due=null;
+  function soon(){ clearTimeout(due); due=setTimeout(fit,120); }
+  addEventListener('load',soon); addEventListener('resize',soon,{passive:true});
+  document.addEventListener('toggle',soon,true); document.addEventListener('click',soon);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(soon);
+})();
+/* the trail, for the pages without the bar (the tools) */
 (function(){
   if(window.__trailed) return; window.__trailed=1;
   if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){
@@ -2241,6 +2443,137 @@ body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
     }
     put(u+location.hash);
     addEventListener('hashchange',function(){ put(u+location.hash); });
+  }catch(e){}
+})();
+/* Passage return strip for standalone pieces. The address schema below is
+   site.js's own atlas-url block, copied in by the build; check 10b fails
+   when the two differ. */
+/* atlas-url:begin
+   The one place the Atlas address is spelled. The build copies this block,
+   byte for byte, into atlas.html ahead of atlas.js and into the return
+   script of every standalone piece, and fails when a copy drifts or when a
+   view token used anywhere else is not one of VIEWS. Selection is sel and
+   own; mark and owner are read as older spellings and never written. */
+(function (w) {
+  if (w.__atlasUrl) return;
+  var VIEWS = { globe: "Globe", plan: "Planisphere", equal: "Equal Earth", list: "List" };
+  var ALIAS = { eqearth: "equal", planisphere: "plan" };
+  var ROLES = { audit: "Audit", tax: "Tax", fpa: "FP&A", data: "Data", consulting: "Consulting" };
+  var KEYS = ["yaw", "pitch", "zoom", "view", "plan", "sel", "own", "mark", "owner", "doc", "sample", "compare"];
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  function view(v) {
+    v = String(v == null ? "" : v).toLowerCase();
+    if (has(ALIAS, v)) v = ALIAS[v];
+    return has(VIEWS, v) ? v : "globe";
+  }
+  function read(sp) {
+    var v = sp.has("view") ? view(sp.get("view")) : (sp.get("plan") === "1" ? "plan" : null);
+    return {
+      lens: sp.get("lens"), yaw: sp.get("yaw"), pitch: sp.get("pitch"), zoom: sp.get("zoom"), view: v,
+      sel: sp.get("sel") || sp.get("mark"), own: sp.get("own") || sp.get("owner"),
+      doc: sp.get("doc"), sample: sp.get("sample"), compare: sp.get("compare")
+    };
+  }
+  function put(sp, k, v) { if (v == null || v === "" || v === false) sp.delete(k); else sp.set(k, String(v)); }
+  function apply(sp, st) {
+    if ("lens" in st) put(sp, "lens", st.lens && st.lens !== "all" ? st.lens : null);
+    if ("yaw" in st || "pitch" in st) {
+      var ok = st.yaw != null && st.yaw !== "" && st.pitch != null && st.pitch !== "";
+      put(sp, "yaw", ok ? st.yaw : null); put(sp, "pitch", ok ? st.pitch : null);
+    }
+    if ("zoom" in st) put(sp, "zoom", st.zoom != null && +st.zoom !== 1 ? st.zoom : null);
+    if ("view" in st) { sp.delete("plan"); var v = view(st.view); put(sp, "view", v === "globe" ? null : v); }
+    if ("sel" in st) { sp.delete("mark"); put(sp, "sel", st.sel); }
+    if ("own" in st) { sp.delete("owner"); put(sp, "own", st.own); }
+    if ("doc" in st) put(sp, "doc", st.doc);
+    if ("sample" in st) put(sp, "sample", st.sample);
+    if ("compare" in st) put(sp, "compare", st.compare ? "1" : null);
+    return sp;
+  }
+  function strip(sp) { KEYS.forEach(function (k) { sp.delete(k); }); return sp; }
+  function write(st, push) {
+    try {
+      var u = new URL(location.href);
+      apply(u.searchParams, st);
+      var next = u.pathname + u.search + u.hash;
+      if (next === location.pathname + location.search + location.hash) return;
+      if (push) history.pushState(history.state, "", next);
+      else history.replaceState(history.state, "", next);
+    } catch (e) {}
+  }
+  function fromReturn(ret, lens) {
+    var r = lens === "all" ? null : (lens && lens !== "all" ? lens : (ret.lens && ret.lens !== "all" ? ret.lens : null));
+    return {
+      lens: r,
+      yaw: ret.yaw, pitch: ret.pitch, zoom: ret.zoom, view: ret.view,
+      sel: ret.frag || "", own: ret.owner || "", doc: ret.slug || ""
+    };
+  }
+  function label(ret, lens) {
+    var bits = ["Atlas"];
+    if (ret.markTitle) bits.push(ret.markTitle);
+    var v = view(ret.view);
+    if (v !== "globe") bits.push(VIEWS[v]);
+    var r = lens === "all" ? null : (lens && lens !== "all" ? lens : (ret.lens && ret.lens !== "all" ? ret.lens : null));
+    if (r) bits.push(has(ROLES, r) ? ROLES[r] : r);
+    return bits.join(" \u00b7 ");
+  }
+  function returnHref(ret, lens) {
+    var u = new URL("atlas.html", location.href);
+    apply(u.searchParams, fromReturn(ret, lens));
+    return "atlas.html" + u.search;
+  }
+  w.__atlasUrl = { VIEWS: VIEWS, ROLES: ROLES, view: view, read: read, apply: apply, strip: strip,
+                   write: write, fromReturn: fromReturn, label: label, returnHref: returnHref };
+})(window);
+/* atlas-url:end */
+(function(){
+  if(document.getElementById('passage-return')) return;
+  try{
+    if(location.hash && location.hash.length>1){
+      var fid=decodeURIComponent(location.hash.slice(1));
+      var tel=document.getElementById(fid);
+      if(tel){
+        var anc=tel.parentElement;
+        while(anc){ if(anc.tagName==='DETAILS'&&!anc.open) anc.open=true; anc=anc.parentElement; }
+      }
+    }
+  }catch(e){}
+  try{
+    var U=window.__atlasUrl;
+    var raw=sessionStorage.getItem('atlas.return');
+    if(!raw||!U) return;
+    var ret=JSON.parse(raw);
+    if(!ret||!ret.docUrl) return;
+    var pageFile=location.pathname.split('/').pop()||'index.html';
+    var destFile=String(ret.docUrl).split('#')[0].split('?')[0].split('/').pop();
+    if(destFile && destFile!==pageFile) return;
+    var role=new URLSearchParams(location.search).get('lens')||sessionStorage.getItem('lens')||ret.lens||'all';
+    if(role!=='all'&&!Object.prototype.hasOwnProperty.call(U.ROLES,role)) role='all';
+    var nav=document.createElement('nav');
+    nav.id='passage-return';
+    nav.className='passage-ret';
+    nav.setAttribute('aria-label','Return to Atlas mark');
+    var info=document.createElement('span');
+    info.className='passage-ret-info';
+    info.textContent=U.label(ret,role);
+    var acts=document.createElement('span');
+    acts.className='passage-ret-acts';
+    var a=document.createElement('a');
+    a.className='passage-ret-link';
+    a.href=U.returnHref(ret,role);
+    a.textContent='\u2190 Return to exact Atlas mark';
+    var x=document.createElement('button');
+    x.type='button';
+    x.className='passage-ret-x';
+    x.setAttribute('aria-label','Dismiss Atlas return bar');
+    x.textContent='\u00d7';
+    x.addEventListener('click',function(){ try{sessionStorage.removeItem('atlas.return');}catch(e){} nav.remove(); });
+    acts.appendChild(a); acts.appendChild(x);
+    nav.appendChild(info); nav.appendChild(acts);
+    var rb=document.getElementById('__rb');
+    if(rb&&rb.parentNode) rb.parentNode.insertBefore(nav,rb.nextSibling);
+    else document.body.insertBefore(nav,document.body.firstChild);
   }catch(e){}
 })();
 </script>

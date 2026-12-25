@@ -1,4 +1,6 @@
 /* Review ledger: structural rules use the existing page tokens in both faces. */
+/* the title and the section heads are in the site's serif, as on every piece */
+#t1-review :is(h1, h2) { font-family: SourceSerif4, "Source Serif 4", Georgia, serif; font-weight: 400; letter-spacing: -.022em; line-height: 1.12; }
 #t1-review [hidden] { display: none !important; }
 #t1-review .t1-casebar { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule-strong); padding: 1.25rem 0; }
 #t1-review .t1-case-options, #t1-case { display: flex; flex-wrap: wrap; gap: .5rem; }
@@ -14,7 +16,7 @@
 #t1-questions article { padding: 1.25rem 0 1.5rem; border-bottom: 1px solid var(--rule-strong); }
 #t1-questions article h3 { margin: .45rem 0 .65rem; font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.25; letter-spacing: -.02em; }
 #t1-questions article p { margin: .55rem 0; }
-#t1-review .t1-question-meta, #t1-review [data-editor-state] { font-size: var(--meta-size); font-weight: var(--meta-weight); letter-spacing: var(--meta-track); text-transform: uppercase; }
+#t1-review .t1-question-meta, #t1-review [data-editor-state] { font-size: var(--meta-size); font-weight: var(--meta-weight); letter-spacing: var(--meta-track); }
 #t1-review [data-editor-state] { color: var(--tool); }
 #t1-review .t1-sources { color: var(--ink-2); font-size: .9rem; }
 #t1-review a { overflow-wrap: anywhere; }
@@ -22,7 +24,7 @@
 #t1-editors details { border-bottom: 1px solid var(--rule-strong); }
 #t1-editors summary { cursor: pointer; padding: 1rem .25rem; font-weight: 600; line-height: 1.35; }
 #t1-editors summary [data-editor-state] { float: right; margin-left: .35rem; }
-#t1-editors details.is-flagged { border-left: 3px solid var(--tool); padding-left: .75rem; }
+#t1-editors details.is-flagged { border-left: 1px solid var(--accent); padding-left: .75rem; }
 #t1-review .t1-editor-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding: .25rem 0 1rem; }
 #t1-review .t1-editor-fields label { display: block; font-size: .9rem; line-height: 1.4; }
 #t1-review input[type="number"] { display: block; width: 100%; min-width: 0; margin-top: .35rem; padding: .55rem; border: 1px solid var(--edge); background: var(--paper); }
@@ -37,7 +39,7 @@
   #t1-editors summary [data-editor-state] {float: none; margin: 0; display: block;}
 }
 #t1-review { margin: 0 auto 4rem; padding-top: clamp(1.35rem, 4vw, 3rem); }
-#t1-review .t1-kicker { color: var(--tool); font-size: var(--meta-size); font-weight: 660; text-transform: uppercase; letter-spacing: var(--meta-track); margin-bottom: .65rem; }
+#t1-review .t1-kicker { color: var(--ink-3); font-size: var(--meta-size); font-weight: 500; letter-spacing: var(--meta-track); margin-bottom: .65rem; }
 #t1-review h1 { font-size: clamp(2.1rem, 6.3vw, 4.6rem); line-height: 1; letter-spacing: -.05em; }
 #t1-review .t1-lead { margin: .85rem 0 1.5rem; color: var(--ink-2); }
 #t1-review a { color: var(--accent); }
@@ -65,4 +67,15 @@
   #t1-case-description { margin-top: 0; }
   #t1-review .t1-sources .t1-edit { margin-left: 0; flex-basis: 100%; }
 }
+#t1-review .t1-tieout { margin: 2rem 0 0; display: grid; gap: 1rem; min-width: 0; }
+#t1-review .t1-tieout h2, #t1-review .t1-tieout h3 { margin: 0; }
+#t1-review .t1-tieout p, #t1-review .t1-examples { overflow-wrap: anywhere; max-width: 48rem; }
+#t1-review .t1-scroll { overflow-x: auto; max-width: 100%; }
+#t1-review .t1-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+#t1-review .t1-table caption { text-align: left; padding: 0 0 .4rem; color: var(--ink-2); }
+#t1-review .t1-table th, #t1-review .t1-table td { padding: .4rem .5rem .4rem 0; border-top: 1px solid var(--rule-strong); text-align: left; vertical-align: baseline; }
+#t1-review .t1-table .num { text-align: right; white-space: nowrap; }
+#t1-review .t1-table tfoot th, #t1-review .t1-table tfoot td { border-top: 1px solid var(--ink); font-weight: 640; }
+#t1-review .t1-table tr.is-open th, #t1-review .t1-table tr.is-open td { color: var(--tool); }
+#t1-review .t1-examples { margin: 0; padding-left: 1.3rem; display: grid; gap: .4rem; }
 @media print { #t1-review .t1-case-options, #t1-review .t1-edit, .t1-editor-return {display: none} #t1-questions article {break-inside: avoid} }

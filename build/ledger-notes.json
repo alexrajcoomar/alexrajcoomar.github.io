@@ -7,6 +7,19 @@
   "baseline_note": "redesign/statement at 0f31bdb, the tree delivered as portfolio-redesign-statement.zip, not yet on live main."
  },
  "pieces": {
+  "chip-ledger": {
+   "changes": [
+    "restore twenty exam dies",
+    "invariance accept",
+    "dies fit a 320px screen",
+    "no course examination described"
+   ],
+   "notes": [
+    "Accepted as a content change with build/invariance.py --accept chip-ledger. The published essay kept its claim audit, supplier recomputation, margin chart, controls finding and who-did-what note. Restored from the 4 December 2026 Chip Ledger: twenty exam dies with self-grading drills, the wafer map, the Study Sheet v4 block map, the careers section, the R&D and SG&A split of the quarter, and the block R drill on the late filing. Practice numbers are computed by build/chip_ledger.py from content/chip-ledger.json and labelled as made up. Alphabet's 2023 Form 10-K was re-read on 21 December 2026 for the four-to-six-year server life, the $3.9 billion depreciation cut and the $3.0 billion net-income lift. NVIDIA's third-quarter release was re-read the same day for research of $7,454 million and selling, general and administration of $1,702 million. The late-filing notice was re-read the same day. Exam-date wording was rewritten as course references.",
+    "The die grid holds its column to the screen, so the page is no wider than a 320px viewport. No text changed.",
+    "24 December 2026: nine lines that described a course's own midterm questions were taken out before the page was published; the advice in them stays. The standfirst names Alex instead of a pronoun. Accepted with build/invariance.py --accept chip-ledger."
+   ]
+  },
   "flagged-in-hindsight": {
    "changes": [
     "key",
@@ -1395,10 +1408,44 @@
   "us-canada-legal-architecture": {
    "changes": [
     "em dashes",
-    "built_from"
+    "built_from",
+    "GB-23 tax-core upgrade",
+    "treaty rate corrected, Oakes sequence set as a list"
    ],
    "notes": [
-    "Em dashes: 32 replaced by rule (parentheses 2, colon 3, colon in a heading 7, comma 20); 2 kept (a nil placeholder standing alone 2)."
+    "Em dashes: 32 replaced by rule (parentheses 2, colon 3, colon in a heading 7, comma 20); 2 kept (a nil placeholder standing alone 2).",
+    "GB-23: leftover highlight markup and filler phrasing removed; comparative statutory, treaty and structural analysis tightened. Bill 21 status updated to 2026 SCC 41. Headings kept. Accepted with build/invariance.py --accept us-canada-legal-architecture.",
+    "Article X now states the 5 percent rate in force since the 1995 Protocol for a company holding at least 10 percent of the voting stock; it had stated the 1980 rate of 10 percent. The Charter flowchart, which showed readers its diagram source, is set as a numbered list with the same steps. Accepted with build/invariance.py --accept us-canada-legal-architecture."
+   ]
+  },
+  "would-you-sign": {
+   "changes": [
+    "GB-23 tax-core upgrade",
+    "plain words"
+   ],
+   "notes": [
+    "GB-23: signature pack kept; three further illustrative T1 files, income bridges through lines 23600 and 26000, ITA and CRA mechanics, and sign-off criteria added. Every amount computed by build/sign_case.py. Accepted with build/invariance.py --accept would-you-sign.",
+    "The closing line no longer names two build files; what is wrong is gold and what holds is plain ink, as on the journal case; the line before the choice leaves once the choice is made."
+   ],
+   "additions": [
+    {
+     "for": "plain words",
+     "text": "\nEvery amount on this page is computed, never typed.\n",
+     "ids": [
+      "ask"
+     ],
+     "urls": []
+    }
+   ]
+  },
+  "t1-review-diagnostic": {
+   "changes": [
+    "GB-23 tax-core upgrade",
+    "retirement case reports its pension"
+   ],
+   "notes": [
+    "GB-23: script-computed slip-to-return tie-out, materiality threshold, worked discrepancies, and line 15000 / 23600 / 26000 bridges added. No tax payable is computed. Accepted with build/invariance.py --accept t1-review-diagnostic.",
+    "The Retirement return now reports the 18,400 pension on line 11500. The case is about pension splitting and medical receipts, and the omission had no input a reader could correct. Accepted with build/invariance.py --accept t1-review-diagnostic."
    ]
   },
   "law-arena": {
@@ -2806,59 +2853,119 @@
    "changes": [
     "em dashes",
     "built_from",
-    "heading order"
+    "heading order",
+    "title as a heading"
    ],
    "notes": [
     "Em dashes: 114 replaced by rule (commas 1, parentheses 1, colon 11, colon in a heading 38, comma 63); 5 kept (a nil placeholder standing alone 3, inside a quotation 2).",
     "Heading order: 1 headings that skipped a level keep their tag and text and carry aria-level for the level the outline needs (h4 read as level 3).",
     "Em dashes, this phase: 1 replaced by rule (commas 1); 3 kept (a nil placeholder standing alone 3). The rule is build/emdash.py; a dash inside quotation marks was converted like any other, and no word moved."
+   ],
+   "additions": [
+    {
+     "text": "",
+     "headings": [
+      "AFM 291 Financial Assets I"
+     ],
+     "why": "The title at the head of the page is now its level one heading. It was a paragraph, so a screen reader found no title. No word changed."
+    }
    ]
   },
   "afm291-w7-cases": {
    "changes": [
     "em dashes",
-    "built_from"
+    "built_from",
+    "title as a heading"
    ],
    "notes": [
     "Em dashes: 81 replaced by rule (commas 1, colon 10, colon in a heading 40, comma 30); 11 kept (a nil placeholder standing alone 8, inside a quotation 3).",
     "Em dashes, this phase: 3 replaced by rule (colon 2, comma 1); 8 kept (a nil placeholder standing alone 8). The rule is build/emdash.py; a dash inside quotation marks was converted like any other, and no word moved."
+   ],
+   "additions": [
+    {
+     "text": "",
+     "headings": [
+      "AFM 291 Case Guide Equity Investments"
+     ],
+     "why": "The title at the head of the page is now its level one heading. It was a paragraph, so a screen reader found no title. No word changed."
+    }
    ]
   },
   "afm291-w8-financial-assets": {
    "changes": [
     "em dashes",
-    "built_from"
+    "built_from",
+    "title as a heading"
    ],
    "notes": [
     "Em dashes: 130 replaced by rule (commas 4, parentheses 1, colon 8, colon in a heading 68, comma 49); 6 kept (a nil placeholder standing alone 6)."
+   ],
+   "additions": [
+    {
+     "text": "",
+     "headings": [
+      "AFM 291 Financial Assets II"
+     ],
+     "why": "The title at the head of the page is now its level one heading. It was a paragraph, so a screen reader found no title. No word changed."
+    }
    ]
   },
   "afm291-w8-cases": {
    "changes": [
     "em dashes",
-    "built_from"
+    "built_from",
+    "title as a heading"
    ],
    "notes": [
     "Em dashes: 94 replaced by rule (commas 1, parentheses 2, colon 8, colon in a heading 41, comma 42); 5 kept (a nil placeholder standing alone 5)."
+   ],
+   "additions": [
+    {
+     "text": "",
+     "headings": [
+      "AFM 291 Case Guide Debt Investments"
+     ],
+     "why": "The title at the head of the page is now its level one heading. It was a paragraph, so a screen reader found no title. No word changed."
+    }
    ]
   },
   "afm291-w9-ppe": {
    "changes": [
     "em dashes",
-    "built_from"
+    "built_from",
+    "title as a heading"
    ],
    "notes": [
     "Em dashes: 130 replaced by rule (commas 4, parentheses 1, colon 15, colon in a heading 51, comma 59); 2 kept (a nil placeholder standing alone 2)."
+   ],
+   "additions": [
+    {
+     "text": "",
+     "headings": [
+      "AFM 291 Property Plant and Equipment"
+     ],
+     "why": "The title at the head of the page is now its level one heading. It was a paragraph, so a screen reader found no title. No word changed."
+    }
    ]
   },
   "afm291-w9-cases": {
    "changes": [
     "em dashes",
-    "built_from"
+    "built_from",
+    "title as a heading"
    ],
    "notes": [
     "Em dashes: 153 replaced by rule (colon 27, colon in a heading 73, comma 53); 1 kept (inside a quotation 1).",
     "Em dashes, this phase: 1 replaced by rule (comma 1). The rule is build/emdash.py; a dash inside quotation marks was converted like any other, and no word moved."
+   ],
+   "additions": [
+    {
+     "text": "",
+     "headings": [
+      "AFM 291 Case Guide AceSpin Inc."
+     ],
+     "why": "The title at the head of the page is now its level one heading. It was a paragraph, so a screen reader found no title. No word changed."
+    }
    ]
   },
   "kennedy-dossier": {
@@ -3535,6 +3642,120 @@
    ],
    "notes": [
     "Neutral address (freeze polish): 11 phrases that spoke to the owner as you or your reworded without a change of fact, each declared below as a pair with its context."
+   ]
+  },
+  "potter-ledger": {
+   "changes": [
+    "restored cards, method notes, stat tiles and marking"
+   ],
+   "notes": [
+    "Accepted as a content change with build/invariance.py --accept potter-ledger. Restored the cash-budget card, the Paramount takeover ESG card and the IAS 40 rented-stage card, and kept the site credit-rate card, so the page now carries 22 worked cards. Each card names its AFM 382 session and v4 sheet block, or its AFM 291 guidance heading. Four stat tiles print the 2024 tour profit, Hogwarts Legacy sales, the $31 offer and 2023 content amortization, all computed from content/potter-ledger.json. Practice cards take a numeric answer checked against the generator. Half-Blood Prince worldwide gross stays $941.1m, the Box Office Mojo all-releases total of $941,072,854. The 8 December study checks used $934.5m, the figure on the Box Office Mojo all-time chart archived on 1 April 2019. The original 2009 theatrical run closed at $933,959,197."
+   ]
+  },
+  "dollarama-desk": {
+   "changes": [
+    "FP&A actuals, store economics, modeled plan and discount-rate bounds",
+    "provenance line corrected"
+   ],
+   "notes": [
+    "Accepted as a content change with build/invariance.py --accept dollarama-desk. The desk now reads the two filed years from content/valuation-inputs.json, computes year-on-year actuals, week-adjusted run-rates, segment mix and store economics from the store counts recorded in the filing harvest, lays out the valuation forecast as a modeled plan labeled as modeled, and re-runs build/valuation.py at the beta interval's discount rates. The stored lattice, the bridge and the published readings are unchanged. Dollarama publishes no budget in the audited statements, so the plan is the model's, not the company's.",
+    "The provenance line said the page recomputes no cash flow; it re-runs the valuation engine for the modeled plan and the discount-rate table, and now says so."
+   ]
+  },
+  "disappearing-exception": {
+   "changes": [
+    "audit workpaper, multi-stage reconciliation, materiality and modeled NRV",
+    "materiality set in planning"
+   ],
+   "notes": [
+    "Accepted as a content change with build/invariance.py --accept disappearing-exception. The four-method test, the seed, the downloadable price lines and the seed-382 falsification are unchanged. The page now carries a working paper: objective, population, procedure, a multi-stage reconciliation that foots, a modeled materiality threshold, rounding-cutoff bands, a modeled net-realizable-value screen, and the auditor judgment. Materiality and the cost-to-sell rate are declared modeled assumptions in content/exception-case.json.",
+    "The three sentences that placed the materiality threshold after the test now set it in planning, before the result is known, and apply it after. No figure changed. Accepted with build/invariance.py --accept disappearing-exception."
+   ]
+  },
+  "would-you-pass": {
+   "changes": [
+    "drawing",
+    "plain words",
+    "sampling dial"
+   ],
+   "additions": [
+    {
+     "for": "drawing",
+     "text": "\nDebit\nCredit: Bank\n‹ ›\n180 fictional entries. Left, what was debited; right, the same entries credited to Bank. A vein is a week, a band is an account, and area is dollars. Between veins, lines only join one week to the next. The two sides match because every entry balances.\n",
+     "ids": [
+      "wg",
+      "wg-half"
+     ],
+     "urls": [
+      "#wg-half",
+      "#wg-half"
+     ]
+    },
+    {
+     "for": "plain words",
+     "text": "\nEvery amount on this page is computed from one fixed seed, never typed.\n",
+     "ids": [
+      "ask"
+     ],
+     "urls": []
+    },
+    {
+     "for": "sampling dial",
+     "text": "\nInspect the 180 entries\n$0 $500 $1,000 $1,500 $2,000\nSample start $599.27\nThe payment in gold is J0140, invoice QS-21868 for a laptop, 14-inch, with a three-year warranty, $1,826.49, booked to 6100 Office supplies.\n$0 misses $2,319.94\nThis sample catches it.\nStart $599.27. This sample catches it.\nThe payments this start picks\nJ0002, Brightwell Cleaning, $300.49\nJ0015, Harrow Paper Co., $286.54\nJ0031, Brightwell Cleaning, $365.66\nJ0043, Larchmont Courier, $40.85\nJ0059, Brightwell Cleaning, $300.04\nJ0066, Tessel Software, $414.61\nJ0076, Harrow Paper Co., $312.14\nJ0091, Brightwell Cleaning, $368.84\nJ0099, Harrow Paper Co., $674.43\nJ0110, Larchmont Courier, $93.45\nJ0126, Fennick Repairs, $339.99\nJ0136, Brightwell Cleaning, $303.43\nJ0140, Quillfield Stationers, $1,826.49\nJ0156, Quillfield Stationers, $19.54\nJ0170, Fennick Repairs, $405.18\nThe same 180 entries, laid end to end and wrapped round a dial whose full turn is $2,319.94. Each ring is one interval, and the needle takes the entry it crosses in every ring: the entries in blue. The needle stands at $599.27, the start the case drew. Turn it by its handle or the slider, or with the arrow keys, and you draw another sample.\n",
+     "ids": [
+      "inspect"
+     ],
+     "urls": [
+      "#papers"
+     ]
+    }
+   ],
+   "notes": [
+    "The quarter's journal is drawn beside the trial balance in two matching halves, from the same rows as the table: a vein is a week, a band is an account, and area is dollars. It names no entry until the reader marks.",
+    "The closing line no longer names two build files; the errors are gold, as in the drawing, and what holds is plain ink; the line before the choice leaves once the choice is made.",
+    "The strip under the sample test is replaced by the sampling dial from Home, which here names the entry in gold, its invoice and amount, and lists the payments the start picks. A plain link, Inspect the 180 entries, stands above the decision buttons and opens the journal."
+   ],
+   "strikes": [
+    {
+     "text": "\nJ0001  Tessel Software  $401.69 J0002  Brightwell Cleaning  $300.49 J0003  Harrow Paper Co.  $116.20 J0004  Quillfield Stationers  $93.46 J0005  Tessel Software  $396.31 J0006  Brightwell Cleaning  $336.72 J0007  Fennick Repairs  $236.30 J0008  Tessel Software  $316.42 J0009  Fennick Repairs  $186.57 J0009  Fennick Repairs  $186.57 J0010  Larchmont Courier  $50.80 J0011  Quillfield Stationers  $119.09 J0012  Quillfield Stationers  $29.79 J0013  Larchmont Courier  $10.92 J0014  Harrow Paper Co.  $99.21 J0015  Harrow Paper Co.  $286.54 J0016  Quillfield Stationers  $45.70 J0017  Larchmont Courier  $37.42 J0018  Harrow Paper Co.  $163.59 J0019  Fennick Repairs  $433.45 J0020  Quillfield Stationers  $22.08 J0021  Quillfield Stationers  $77.80 J0022  Larchmont Courier  $121.02 J0023  Larchmont Courier  $8.36 J0024  Larchmont Courier  $47.84 J0025  Tessel Software  $415.74 J0026  Quillfield Stationers  $20.96 J0027  Larchmont Courier  $20.51 J0028  Tessel Software  $409.37 J0028  Tessel Software  $409.37 J0029  Larchmont Courier  $34.29 J0030  Quillfield Stationers  $123.49 J0031  Brightwell Cleaning  $365.66 J0032  Larchmont Courier  $38.16 J0033  Tessel Software  $291.37 J0034  Brightwell Cleaning  $309.82 J0035  Larchmont Courier  $41.89 J0036  Harrow Paper Co.  $129.05 J0037  Brightwell Cleaning  $302.48 J0038  Brightwell Cleaning  $271.14 J0039  Harrow Paper Co.  $173.82 J0040  Quillfield Stationers  $70.31 J0041  Harrow Paper Co.  $308.47 J0041  Harrow Paper Co.  $308.47 J0042  Brightwell Cleaning  $284.11 J0043  Larchmont Courier  $40.85 J0044  Harrow Paper Co.  $378.51 J0045  Harrow Paper Co.  $190.11 J0046  Larchmont Courier  $105.23 J0047  Larchmont Courier  $84.82 J0048  Larchmont Courier  $73.80 J0049  Larchmont Courier  $109.96 J0050  Larchmont Courier  $18.22 J0051  Harrow Paper Co.  $113.66 J0052  Fennick Repairs  $214.44 J0053  Harrow Paper Co.  $92.66 J0054  Fennick Repairs  $300.25 J0055  Quillfield Stationers  $117.99 J0055  Quillfield Stationers  $117.99 J0056  Quillfield Stationers  $57.44 J0057  Tessel Software  $332.46 J0058  Quillfield Stationers  $52.47 J0059  Brightwell Cleaning  $300.04 J0060  Brightwell Cleaning  $319.30 J0061  Fennick Repairs  $677.55 J0062  Fennick Repairs  $354.50 J0063  Harrow Paper Co.  $246.39 J0063  Harrow Paper Co.  $246.39 J0064  Larchmont Courier  $20.46 J0065  Quillfield Stationers  $91.14 J0066  Tessel Software  $414.61 J0067  Brightwell Cleaning  $263.20 J0068  Harrow Paper Co.  $153.50 J0069  Harrow Paper Co.  $605.13 J0070  Fennick Repairs  $469.66 J0071  Harrow Paper Co.  $105.28 J0072  Larchmont Courier  $29.03 J0073  Quillfield Stationers  $69.32 J0073  Quillfield Stationers  $69.32 J0074  Quillfield Stationers  $68.33 J0075  Brightwell Cleaning  $316.66 J0076  Harrow Paper Co.  $312.14 J0077  Quillfield Stationers  $72.45 J0078  Tessel Software  $451.48 J0079  Larchmont Courier  $198.11 J0080  Larchmont Courier  $127.63 J0081  Larchmont Courier  $36.10 J0082  Brightwell Cleaning  $254.96 J0083  Larchmont Courier  $51.54 J0084  Larchmont Courier  $185.53 J0085  Quillfield Stationers  $53.45 J0086  Larchmont Courier  $72.15 J0087  Harrow Paper Co.  $177.82 J0087  Harrow Paper Co.  $177.82 J0088  Fennick Repairs  $123.33 J0089  Quillfield Stationers  $53.79 J0090  Quillfield Stationers  $67.96 J0091  Brightwell Cleaning  $368.84 J0092  Brightwell Cleaning  $409.30 J0093  Brightwell Cleaning  $359.61 J0094  Larchmont Courier  $55.04 J0095  Tessel Software  $586.97 J0096  Harrow Paper Co.  $338.43 J0096  Harrow Paper Co.  $338.43 J0097  Quillfield Stationers  $46.96 J0098  Larchmont Courier  $48.94 J0099  Harrow Paper Co.  $674.43 J0100  Fennick Repairs  $505.32 J0101  Brightwell Cleaning  $306.48 J0102  Harrow Paper Co.  $126.48 J0103  Fennick Repairs  $135.51 J0104  Tessel Software  $315.43 J0105  Harrow Paper Co.  $119.40 J0105  Harrow Paper Co.  $119.40 J0106  Brightwell Cleaning  $247.62 J0107  Quillfield Stationers  $168.74 J0108  Larchmont Courier  $28.22 J0109  Quillfield Stationers  $41.27 J0110  Larchmont Courier  $93.45 J0111  Larchmont Courier  $55.91 J0112  Tessel Software  $303.06 J0113  Larchmont Courier  $152.80 J0114  Quillfield Stationers  $78.10 J0115  Larchmont Courier  $32.67 J0116  Harrow Paper Co.  $123.14 J0117  Fennick Repairs  $280.53 J0118  Larchmont Courier  $59.83 J0119  Harrow Paper Co.  $283.16 J0120  Quillfield Stationers  $49.99 J0121  Larchmont Courier  $55.44 J0122  Larchmont Courier  $36.65 J0123  Brightwell Cleaning  $314.84 J0123  Brightwell Cleaning  $314.84 J0124  Tessel Software  $254.01 J0125  Quillfield Stationers  $48.09 J0126  Fennick Repairs  $339.99 J0127  Quillfield Stationers  $149.33 J0128  Harrow Paper Co.  $81.67 J0129  Harrow Paper Co.  $69.67 J0130  Brightwell Cleaning  $252.52 J0131  Brightwell Cleaning  $401.81 J0132  Harrow Paper Co.  $216.95 J0133  Tessel Software  $397.78 J0133  Tessel Software  $397.78 J0134  Tessel Software  $374.95 J0135  Quillfield Stationers  $82.62 J0136  Brightwell Cleaning  $303.43 J0137  Larchmont Courier  $77.49 J0138  Fennick Repairs  $145.69 J0139  Quillfield Stationers  $51.45 J0140  Quillfield Stationers  $1 826.49 J0140  Quillfield Stationers  $1 826.49 J0141  Tessel Software  $478.60 J0142  Harrow Paper Co.  $191.08 J0143  Quillfield Stationers  $57.27 J0144  Harrow Paper Co.  $211.82 J0145  Fennick Repairs  $159.93 J0146  Harrow Paper Co.  $109.48 J0147  Quillfield Stationers  $251.23 J0148  Harrow Paper Co.  $167.92 J0149  Harrow Paper Co.  $93.26 J0149  Harrow Paper Co.  $93.26 J0150  Larchmont Courier  $60.81 J0151  Quillfield Stationers  $54.79 J0152  Larchmont Courier  $185.35 J0153  Larchmont Courier  $67.06 J0154  Quillfield Stationers  $209.10 J0155  Larchmont Courier  $9.42 J0156  Quillfield Stationers  $19.54 J0157  Harrow Paper Co.  $176.38 J0158  Larchmont Courier  $79.65 J0159  Quillfield Stationers  $74.75 J0160  Larchmont Courier  $20.45 J0161  Fennick Repairs  $244.77 J0162  Quillfield Stationers  $50.62 J0163  Fennick Repairs  $97.21 J0164  Brightwell Cleaning  $283.29 J0165  Harrow Paper Co.  $262.33 J0166  Harrow Paper Co.  $79.30 J0167  Harrow Paper Co.  $300.11 J0168  Fennick Repairs  $186.11 J0168  Fennick Repairs  $186.11 J0169  Larchmont Courier  $73.14 J0170  Fennick Repairs  $405.18 J0171  Brightwell Cleaning  $330.42 J0172  Harrow Paper Co.  $198.30 J0173  Brightwell Cleaning  $295.90 J0174  Harrow Paper Co.  $193.55 J0175  Harrow Paper Co.  $174.31 J0176  Quillfield Stationers  $47.00 J0177  Larchmont Courier  $26.78 J0178  Fennick Repairs  $112.37 J0179  Harrow Paper Co.  $196.89 J0180  Fennick Repairs  $113.29\nThe 180 entries laid end to end and cut into 15 rows of $2 319.94 each  so the start falls at $599.27 in every row and picks the entry it crosses there. an entry picked picked  and in the wrong account\n",
+     "residue": ""
+    }
+   ]
+  },
+  "afm321-baby-us-investing": {
+   "changes": [
+    "drawing",
+    "note on the fund"
+   ],
+   "additions": [
+    {
+     "for": "drawing",
+     "text": "\nMarch 2009 $7,637.42\nShow S&P 500 index fund Goldman Sachs Mylan / Viatris Harley-Davidson APC, then Emerson Lexmark, then HP Inc. Microsoft Costco Seven-stock portfolio All nine, at one scale ‹ ›\n$174,300 of deposits, worth $668,633.06.\nOne ring is a year of $700 deposits in the index fund , oldest at the centre, January at the top. Area is what each month’s $700 was worth on 30 September 2026, dividends left out. A fine line for each $500 ; the outer ring, 2026, stops after September. Drawn from the monthly tabs of the workbook.\n",
+     "ids": [
+      "rg-option"
+     ],
+     "urls": []
+    },
+    {
+     "for": "note on the fund",
+     "text": "A note on the fund. Added in December 2026, after submission. The assignment treats every asset as Canadian, but the Schwab fund is a US mutual fund. An RESP or a TFSA can hold a mutual fund trust resident in Canada, or a fund listed on a designated stock exchange. This one appears to be neither, so a Canadian family would need a fund that qualifies, such as a Canadian-listed fund that tracks the same index. The team’s figures are unchanged. Source: Canada Revenue Agency, Income Tax Folio S3-F10-C1, Qualified Investments .",
+     "ids": [],
+     "urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/technical-information/income-tax/income-tax-folios-index/series-3-property-investments-savings-plans/series-3-property-investments-savings-plan-folio-10-registered-plans-individuals/income-tax-folio-s3-f10-c1-qualified-investments-rrsps-resps-rrifs-rdsps-tfsas.html"
+     ]
+    }
+   ],
+   "notes": [
+    "The index fund's 249 deposits are drawn beside the answer as rings, from the monthly tabs of the workbook the page offers. No figure or sentence the team wrote was changed.",
+    "A dated note under the tax section says the Schwab fund is a US mutual fund and appears not to qualify for an RESP or a TFSA. Alex asked for the submission to stay as it is, with a note."
+   ]
+  },
+  "afm321-retirement-plan": {
+   "changes": [
+    "authorship line"
+   ],
+   "notes": [
+    "24 December 2026: \"written alone\" taken out of the standfirst and the blurb, because the page's own note on AI use says Codex assisted with drafting and checking. Accepted with build/invariance.py --accept afm321-retirement-plan."
    ]
   }
  },
