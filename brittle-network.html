@@ -55,11 +55,11 @@
     --accent:#18A48D;
     --accent-ink:#3FC3AB;
     --accent-soft:#0F2E29;
-    --ferrous:#CE6A3A;
+    --ferrous:#DC7D4E;
     --ferrous-soft:#33200F;
-    --lapis:#5C7EDA;
+    --lapis:#7092E8;
     --lapis-soft:#171F3A;
-    --gold:#9A7F1E;
+    --gold:#B3942A;
     --gold-soft:#2A2410;
     --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -20px rgba(0,0,0,.8);
     --chart-surface:#1b1a16;
@@ -78,80 +78,79 @@
   --accent:#18A48D;
   --accent-ink:#3FC3AB;
   --accent-soft:#0F2E29;
-  --ferrous:#CE6A3A;
+  --ferrous:#DC7D4E;
   --ferrous-soft:#33200F;
-  --lapis:#5C7EDA;
+  --lapis:#7092E8;
   --lapis-soft:#171F3A;
-  --gold:#9A7F1E;
+  --gold:#B3942A;
   --gold-soft:#2A2410;
   --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -20px rgba(0,0,0,.8);
   --chart-surface:#1b1a16;
   --grid:#2c2b24;
 }
 
+/* the teal, blue, gold and rust are the four registers the key below names, in
+   the drawings and beside the headings. Links and controls take the site's blue. */
+html:root{--accent:#00705E !important;--link:#14509b}
+@media (prefers-color-scheme:dark){html:root:not([data-theme="light"]){--accent:#18A48D !important;--link:#8fb6ee}}
+html:root[data-theme="dark"]{--accent:#18A48D !important;--link:#8fb6ee}
+@media print{html:root:root{--accent:#00614F !important;--link:#14509b}}
 *{box-sizing:border-box}
 body{
   margin:0;
   background:var(--paper);
   color:var(--ink);
   font-family:var(--f-body);
-  font-size:17px;
+  font-size:1.0625rem;
   line-height:1.62;
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
 }
 ::selection{background:var(--accent-soft);color:var(--ink)}
-a{color:var(--accent-ink);text-decoration:none;border-bottom:1px solid color-mix(in oklab,var(--accent) 40%,transparent)}
-a:hover{border-bottom-color:var(--accent)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+a{color:var(--link);text-decoration:none;border-bottom:1px solid color-mix(in oklab,var(--link) 40%,transparent)}
+a:hover{border-bottom-color:var(--link)}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px}
 
 /* ============================================================ SHELL */
-.shell{display:grid;grid-template-columns:var(--rail-w) minmax(0,1fr);min-height:100vh}
+.shell{display:grid;grid-template-columns:15.5rem minmax(0,1fr);column-gap:3.5rem;max-width:82rem;margin:0 auto;padding:0 clamp(1.25rem,4vw,3rem)}
 
 /* ============================================================ RAIL — a stratigraphic column:
    the argument has strata, and scroll depth is excavation depth */
 .rail{
   position:sticky;top:0;height:100vh;overflow-y:auto;overscroll-behavior:contain;
-  border-right:1px solid var(--rule);background:var(--surface);
-  padding:26px 0 40px;
+  padding:2.6rem 0 2.5rem;scrollbar-width:thin;
 }
-.rail-head{padding:0 22px 18px;border-bottom:1px solid var(--rule-soft)}
-.rail-mark{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.17em;text-transform:uppercase;color:var(--ink-3)}
-.rail-title{font-family:var(--f-display);font-size:1.18rem;font-weight:600;line-height:1.22;margin:.42rem 0 .3rem;letter-spacing:-.01em}
+.rail-head{padding:0 0 1.1rem;border-bottom:1px solid var(--rule)}
+.rail-mark{font-family:InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:.78rem;color:var(--ink-3)}
+.rail-title{font-family:var(--f-display);font-size:1.25rem;font-weight:400;line-height:1.2;margin:.42rem 0 .3rem;letter-spacing:-.014em}
 .rail-sub{font-size:.74rem;color:var(--ink-3);line-height:1.45}
-.strata{list-style:none;margin:0;padding:14px 0 0}
+.strata{list-style:none;margin:0;padding:.8rem 0 0}
 .stratum{position:relative}
 .stratum > a{
   display:grid;grid-template-columns:34px 1fr;align-items:baseline;gap:6px;
-  padding:8px 20px 8px 12px;border:0;color:var(--ink-2);font-size:.82rem;line-height:1.32;
-  border-left:3px solid transparent;transition:background .15s,color .15s,border-color .15s;
+  padding:.4rem 0;border:0;color:var(--ink-2);font-size:.82rem;line-height:1.32;
 }
-.stratum > a:hover{background:var(--surface-2);color:var(--ink)}
+.stratum > a:hover{color:var(--link)}
 .stratum > a .sn{font-family:var(--f-mono);font-size:.68rem;color:var(--ink-3);letter-spacing:.04em}
-.stratum.on > a{background:var(--accent-soft);color:var(--ink);border-left-color:var(--accent);font-weight:600}
-.stratum.on > a .sn{color:var(--accent-ink)}
-.stratum.sub > a{padding-left:24px;font-size:.775rem;color:var(--ink-3)}
+.stratum.on > a{color:var(--ink);font-weight:600}
+.stratum.on > a .sn{color:var(--ink)}
+.stratum.sub > a{font-size:.775rem;color:var(--ink-3)}
 .stratum.sub.on > a{color:var(--ink)}
 .rail-band{
-  margin:16px 20px 4px;padding-top:12px;border-top:1px solid var(--rule-soft);
-  font-family:var(--f-mono);font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);
+  margin:1rem 0 .25rem;padding-top:.75rem;border-top:1px solid var(--rule-soft);
+  font-family:InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:.78rem;color:var(--ink-3);
   display:flex;align-items:center;gap:8px;
 }
-.rail-band::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--bandc,var(--ink-3))}
-.rail-foot{margin:22px 20px 0;padding-top:14px;border-top:1px solid var(--rule-soft);font-size:.72rem;color:var(--ink-3);line-height:1.5}
-.progress{position:fixed;left:0;top:0;width:3px;height:0;background:var(--accent);z-index:60;transition:height .08s linear}
+.rail-band::before{content:"";width:9px;height:9px;background:var(--bandc,var(--ink-3))}
+.rail-foot{margin:1.4rem 0 0;padding-top:.9rem;border-top:1px solid var(--rule-soft);font-size:.72rem;color:var(--ink-3);line-height:1.5}
+.progress{position:fixed;left:0;top:0;width:2px;height:0;background:var(--ink-3);z-index:60;transition:height .08s linear}
 
 /* ============================================================ PROSE GRID */
 main{min-width:0}
 .prose{
   display:grid;row-gap:1.05rem;padding:0 0 120px;
   grid-template-columns:
-    [full-start] minmax(20px,1fr)
-    [wide-start] minmax(0,120px)
-    [text-start] minmax(0,var(--measure))
-    [text-end] minmax(0,120px)
-    [wide-end] minmax(20px,1fr)
-    [full-end];
+    [full-start] 0 [wide-start] 0 [text-start] minmax(0,var(--measure)) [text-end] minmax(0,1fr) [wide-end] 0 [full-end];
 }
 .prose > *{grid-column:text}
 .prose > .wide{grid-column:wide}
@@ -160,51 +159,40 @@ main{min-width:0}
 
 /* ============================================================ HERO */
 .hero{
-  grid-column:full;padding:74px 0 46px;margin-bottom:26px;
+  grid-column:full;padding:clamp(2rem,4.4vw,3.4rem) 0 2.4rem;margin-bottom:1.6rem;
   border-bottom:1px solid var(--rule);
   display:grid;
   grid-template-columns:
-    [full-start] minmax(20px,1fr)
-    [wide-start] minmax(0,120px)
-    [text-start] minmax(0,var(--measure))
-    [text-end] minmax(0,120px)
-    [wide-end] minmax(20px,1fr)
-    [full-end];
-  background:
-    linear-gradient(to bottom,color-mix(in oklab,var(--accent) 5%,transparent),transparent 62%),
-    var(--paper);
+    [full-start] 0 [wide-start] 0 [text-start] minmax(0,var(--measure)) [text-end] minmax(0,1fr) [wide-end] 0 [full-end];
 }
 .hero-in{grid-column:text}
 .eyebrow{
-  font-family:var(--f-mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--accent-ink);display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  font-family:InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:.95rem;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:10px;align-items:center;
 }
-.eyebrow .dot{width:5px;height:5px;border-radius:50%;background:var(--accent);display:inline-block}
+.eyebrow .dot{display:none}
 h1{
-  font-family:var(--f-display);font-weight:600;letter-spacing:-.028em;line-height:1.02;
-  font-size:clamp(2.7rem,6.4vw,4.6rem);margin:.28em 0 .16em;text-wrap:balance;
+  font-family:var(--f-display);font-weight:400;letter-spacing:-.028em;line-height:1.02;font-size:clamp(2.6rem,5.8vw,4.9rem);margin:.24em 0 .22em;text-wrap:balance;
 }
-h1 em{font-style:italic;font-weight:400;color:var(--accent-ink)}
-.dek{
-  font-family:var(--f-display);font-size:clamp(1.15rem,2.1vw,1.42rem);line-height:1.46;
+h1 em{font-style:italic;font-weight:400;color:var(--link)}
+.dek{font-size:1.16rem;line-height:1.5;
   color:var(--ink-2);max-width:52ch;margin:0 0 1.6rem;text-wrap:pretty;
 }
 .hero-meta{
   display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0;
-  border-top:1px solid var(--rule);margin-top:30px;
+  border-top:1px solid var(--rule);margin-top:1.9rem;
 }
-.hero-meta div{padding:14px 20px 12px 0;border-right:1px solid var(--rule-soft)}
+.hero-meta div{padding:.9rem 1.25rem .75rem 0}
 .hero-meta div:last-child{border-right:0}
-.hero-meta dt{font-family:var(--f-mono);font-size:.63rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:3px}
+.hero-meta dt{font-family:InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:.78rem;color:var(--ink-3);margin-bottom:3px}
 .hero-meta dd{margin:0;font-size:.88rem;font-weight:500}
 
 /* ============================================================ TYPE */
 h2{
-  font-family:var(--f-display);font-weight:600;letter-spacing:-.02em;line-height:1.1;
+  font-family:var(--f-display);font-weight:400;letter-spacing:-.02em;line-height:1.1;
   font-size:clamp(1.95rem,3.4vw,2.7rem);margin:2.9rem 0 .1rem;text-wrap:balance;
 }
 h3{
-  font-family:var(--f-display);font-weight:600;letter-spacing:-.012em;line-height:1.22;
+  font-family:var(--f-display);font-weight:400;letter-spacing:-.012em;line-height:1.22;
   font-size:1.42rem;margin:2.1rem 0 .1rem;text-wrap:balance;
 }
 h4{
@@ -212,13 +200,13 @@ h4{
   margin:1.5rem 0 -.35rem;
 }
 .kicker{
-  font-family:var(--f-mono);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
+  font-family:InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:.78rem;
   color:var(--ink-3);margin:0 0 -.6rem;display:flex;align-items:center;gap:9px;
 }
 .kicker::before{content:"";width:16px;height:1px;background:var(--rule);flex:none}
-.phase-head{grid-column:wide;margin-top:4.6rem;padding-top:2.2rem;border-top:2px solid var(--ink)}
+.phase-head{grid-column:wide;margin-top:4.6rem;padding-top:2.2rem;border-top:1px solid var(--rule-strong,var(--rule))}
 .phase-head .pn{
-  font-family:var(--f-mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-ink);
+  font-family:InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:.78rem;color:var(--ink-3);
 }
 .phase-head h2{margin-top:.4rem;font-size:clamp(2.1rem,4vw,3rem)}
 .phase-head .obj{color:var(--ink-2);max-width:62ch;margin:.85rem 0 0;font-size:1.02rem}
@@ -236,120 +224,110 @@ li{margin:.34rem 0}
 li::marker{color:var(--ink-3)}
 ul.tight li{margin:.2rem 0}
 blockquote{
-  margin:.6rem 0;padding:1rem 1.3rem;border-left:3px solid var(--accent);
-  background:var(--accent-soft);border-radius:0 6px 6px 0;
-  font-family:var(--f-display);font-size:1.06rem;line-height:1.5;color:var(--ink);
+  margin:.6rem 0;padding:1rem 0;border-block:1px solid var(--rule);font-family:var(--f-display);font-size:1.3rem;line-height:1.36;letter-spacing:-.01em;color:var(--ink);
 }
 hr{border:0;border-top:1px solid var(--rule);margin:2.2rem 0}
 
 /* ============================================================ NOTATION BLOCK */
 .note-block{
   font-family:var(--f-mono);font-size:.855rem;line-height:1.7;
-  background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--accent);
-  border-radius:0 6px 6px 0;padding:.95rem 1.1rem;overflow-x:auto;white-space:pre;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;border-block:1px solid var(--rule);padding:.95rem 0;overflow-x:auto;white-space:pre;
   color:var(--ink);
 }
 
 /* ============================================================ CALLOUTS */
 .call{
-  border:1px solid var(--rule);border-left:3px solid var(--c,var(--accent));
-  background:var(--cbg,var(--surface));border-radius:0 7px 7px 0;padding:1rem 1.2rem;
+  border-top:1px solid var(--rule-strong,var(--rule));padding:1rem 0 .4rem;
   display:grid;gap:.5rem;
 }
 .call .ct{
-  font-family:var(--f-mono);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--c,var(--accent-ink));font-weight:600;
+  font-family:InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:.78rem;
+  color:var(--ink);font-weight:600;
 }
-.call p{font-size:.95rem}
+.call p{font-size:1rem}
 .call.correction{--c:var(--ferrous);--cbg:var(--ferrous-soft)}
 .call.falsify{--c:var(--accent);--cbg:var(--accent-soft)}
 .call.textual{--c:var(--gold);--cbg:var(--gold-soft)}
 .call.network{--c:var(--lapis);--cbg:var(--lapis-soft)}
 
 /* ============================================================ TABLES */
-.tablewrap{overflow-x:auto;border:1px solid var(--rule);border-radius:8px;background:var(--surface);box-shadow:var(--shadow)}
+.tablewrap{overflow-x:auto;border-top:1px solid var(--rule-strong,var(--rule))}
 table{border-collapse:collapse;width:100%;font-size:.855rem;line-height:1.48;font-variant-numeric:tabular-nums}
 thead th{
-  text-align:left;font-family:var(--f-mono);font-size:.63rem;letter-spacing:.13em;text-transform:uppercase;
-  color:var(--ink-3);font-weight:500;padding:11px 14px;border-bottom:1px solid var(--rule);
-  background:var(--surface-2);white-space:nowrap;position:sticky;top:0;
+  text-align:left;font-family:InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:.78rem;
+  color:var(--ink-3);font-weight:500;padding:.7rem 1rem .7rem 0;border-bottom:1px solid var(--rule);white-space:nowrap;
 }
-tbody td{padding:11px 14px;border-bottom:1px solid var(--rule-soft);vertical-align:top}
+tbody td{padding:.7rem 1rem .7rem 0;border-bottom:1px solid var(--rule-soft);vertical-align:top}
 tbody tr:last-child td{border-bottom:0}
-tbody tr:hover{background:color-mix(in oklab,var(--accent) 5%,transparent)}
 tbody td:first-child{font-weight:600;color:var(--ink)}
 table code,table .m{font-size:.8em}
 .tcap{font-size:.76rem;color:var(--ink-3);margin-top:-.5rem;font-family:var(--f-body)}
 
 /* ============================================================ FIGURES */
 figure{margin:0;display:grid;gap:.7rem}
-.fig{
-  background:var(--surface);border:1px solid var(--rule);border-radius:9px;
-  padding:20px 20px 16px;box-shadow:var(--shadow);
-}
+.fig{border-top:1px solid var(--rule-strong,var(--rule));padding:1.1rem 0 0}
 .fig svg{display:block;max-width:100%;height:auto;color:var(--ink-2)}
 figcaption{font-size:.79rem;color:var(--ink-3);line-height:1.5;max-width:62ch}
 figcaption b{color:var(--ink-2);font-weight:600}
 .fignum{
-  font-family:var(--f-mono);font-size:.63rem;letter-spacing:.15em;text-transform:uppercase;
-  color:var(--accent-ink);font-weight:600;
+  font-family:InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:.78rem;
+  color:var(--ink);font-weight:600;
 }
 
 /* ============================================================ REGISTER KEY */
-.registers{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
-.reg{background:var(--surface);padding:13px 15px}
+.registers{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1.1rem 1.6rem}
+.reg{padding:0}
 .reg .sw{width:22px;height:4px;border-radius:2px;display:block;margin-bottom:8px;background:var(--rc)}
-.reg .rt{font-family:var(--f-mono);font-size:.63rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-2);font-weight:600}
+.reg .rt{font-family:InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:.78rem;color:var(--ink-2);font-weight:600}
 .reg .rd{font-size:.76rem;color:var(--ink-3);line-height:1.4;margin-top:3px}
 
 /* ============================================================ INTERACTIVE PANELS */
-.lab{
-  background:var(--surface);border:1px solid var(--rule);border-radius:10px;
-  box-shadow:var(--shadow);overflow:hidden;
-}
+.lab{border-top:1px solid var(--rule-strong,var(--rule))}
 .lab-head{
-  padding:15px 18px 13px;border-bottom:1px solid var(--rule);display:flex;flex-wrap:wrap;
-  gap:10px;align-items:baseline;justify-content:space-between;background:var(--surface-2);
+  padding:.9rem 0 .3rem;display:flex;flex-wrap:wrap;
+  gap:10px;align-items:baseline;justify-content:space-between;
 }
-.lab-head .lt{font-family:var(--f-display);font-size:1.08rem;font-weight:600;letter-spacing:-.01em}
-.lab-head .lk{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink)}
-.lab-body{padding:18px}
+.lab-head .lt{font-family:var(--f-display);font-size:1.4rem;font-weight:400;letter-spacing:-.014em}
+.lab-head .lk{font-family:InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:.78rem;color:var(--ink-3)}
+.lab-body{padding:1rem 0}
 .ctrls{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-bottom:16px}
-.ctrl label{display:block;font-family:var(--f-mono);font-size:.63rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
-.ctrl .val{color:var(--accent-ink);font-weight:600}
-input[type=range]{width:100%;accent-color:var(--accent);height:20px;cursor:pointer;background:transparent}
-.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--surface-2);padding:3px;border-radius:7px;border:1px solid var(--rule-soft)}
+.ctrl label{display:block;font-family:InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:.78rem;color:var(--ink-3);margin-bottom:6px}
+.ctrl .val{color:var(--ink);font-weight:600}
+input[type=range]{width:100%;accent-color:var(--link);height:20px;cursor:pointer;background:transparent}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--ink-3)}
 .seg button{
-  flex:1 1 auto;font-family:var(--f-body);font-size:.76rem;font-weight:500;padding:6px 9px;
-  border:0;border-radius:5px;background:transparent;color:var(--ink-2);cursor:pointer;white-space:nowrap;
+  flex:1 1 auto;font-family:var(--f-body);font-size:.875rem;font-weight:500;padding:.6rem .8rem;border:0;background:transparent;color:var(--ink-2);cursor:pointer;white-space:nowrap;
   transition:background .14s,color .14s;
 }
-.seg button:hover{background:color-mix(in oklab,var(--accent) 10%,transparent);color:var(--ink)}
-.seg button[aria-pressed=true]{background:var(--accent);color:#fff;font-weight:600}
-:root[data-theme="dark"] .seg button[aria-pressed=true]{color:#08110F}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg button[aria-pressed=true]{color:#08110F}}
-.readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:8px;overflow:hidden;margin-top:16px}
-.ro{background:var(--surface);padding:11px 14px}
-.ro .rol{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3)}
-.ro .rov{font-family:var(--f-mono);font-size:1.24rem;font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.seg button:hover{color:var(--link)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper);font-weight:600}
+.readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1rem 1.6rem;border-top:1px solid var(--rule);padding-top:.8rem;margin-top:1rem}
+.ro{padding:0}
+.ro .rol{font-family:InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:.78rem;color:var(--ink-3)}
+.ro .rov{font-family:var(--f-display);font-size:1.7rem;line-height:1.15;font-weight:400;margin-top:2px;letter-spacing:-.02em}
 .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:.76rem;color:var(--ink-2)}
 .legend span{display:flex;align-items:center;gap:6px}
 .legend i{width:14px;height:3px;border-radius:2px;background:var(--lc);display:block}
 .canvwrap{position:relative;width:100%}
-canvas{display:block;width:100%;height:auto;border-radius:6px}
+canvas{display:block;width:100%;height:auto}
 .verdict{
-  display:inline-flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:.72rem;
-  letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:7px 13px;border-radius:99px;
-  border:1px solid currentColor;
+  display:inline-flex;align-items:center;gap:8px;font-family:InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:.78rem;font-weight:600;
 }
 .verdict::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 .verdict.ok{color:var(--accent-ink)}
 .verdict.no{color:var(--ferrous)}
 
+/* the flow drawing names its colours in the markup; its words take the
+   register's value for the theme, which is easier to read */
+svg text[fill="#008570"]{fill:var(--accent)}
+svg text[fill="#C05423"]{fill:var(--ferrous)}
+svg text[fill="#8A6E10"]{fill:var(--gold)}
+svg text[fill="#3B5FC0"]{fill:var(--lapis)}
+svg text[opacity]{opacity:.9}
 /* discriminator */
-.disc-grid{display:grid;grid-template-columns:1fr auto auto;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:8px;overflow:hidden;font-size:.84rem}
-.disc-grid > div{background:var(--surface);padding:10px 13px;display:flex;align-items:center}
-.disc-grid > .hd{background:var(--surface-2);font-family:var(--f-mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);justify-content:center}
+.disc-grid{display:grid;grid-template-columns:1fr auto auto;column-gap:1.4rem;border-top:1px solid var(--rule-strong,var(--rule));font-size:.9rem}
+.disc-grid > div,.disc-grid .r > div{padding:.65rem 0;border-bottom:1px solid var(--rule);display:flex;align-items:center}
+.disc-grid > .hd{font-family:InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:.78rem;color:var(--ink-3);justify-content:center}
 .disc-grid > .hd:first-child{justify-content:flex-start}
 .disc-grid .cell{justify-content:center;font-family:var(--f-mono);font-weight:600;font-size:.95rem}
 .disc-grid .r.diff > div{background:var(--accent-soft)}
@@ -363,42 +341,37 @@ canvas{display:block;width:100%;height:auto;border-radius:6px}
 .gantt{display:grid;grid-template-columns:120px repeat(6,1fr);gap:6px 0;align-items:center;font-size:.8rem}
 .gantt .gl{font-weight:600;padding-right:12px}
 .gantt .gh{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.1em;color:var(--ink-3);text-align:center;padding-bottom:4px}
-.gantt .bar{height:22px;border-radius:4px;background:var(--gc,var(--accent));display:flex;align-items:center;padding-left:8px;color:#fff;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.06em}
+.gantt .bar{height:22px;background:var(--gc,var(--accent));display:flex;align-items:center;padding-left:8px;color:#fff;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.06em}
 :root[data-theme="dark"] .gantt .bar{color:#08110F}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gantt .bar{color:#08110F}}
 
 /* pill list */
-.pills{display:flex;flex-wrap:wrap;gap:7px}
+.pills{display:flex;flex-wrap:wrap;gap:.3rem 1.25rem}
 .pill{
-  font-family:var(--f-mono);font-size:.68rem;letter-spacing:.06em;padding:4px 10px;border-radius:99px;
-  border:1px solid var(--rule);background:var(--surface);color:var(--ink-2);
+  font-family:var(--f-mono);font-size:.68rem;color:var(--ink-2);
 }
-.pill.acc{border-color:color-mix(in oklab,var(--accent) 45%,transparent);color:var(--accent-ink);background:var(--accent-soft)}
+.pill.acc{color:var(--ink);font-weight:600}
 
 /* refs */
 .refs{font-size:.83rem}
-.refs .rgrp{font-family:var(--f-mono);font-size:.63rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);margin:1.6rem 0 .4rem}
+.refs .rgrp{font-family:InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:.78rem;color:var(--ink-3);margin:1.6rem 0 .4rem}
 .refs ul{list-style:none;padding:0;margin:0;display:grid;gap:.55rem}
-.refs li{padding-left:1.1rem;position:relative;line-height:1.5;color:var(--ink-2)}
-.refs li::before{content:"";position:absolute;left:0;top:.55em;width:5px;height:5px;border-radius:1px;background:var(--accent);opacity:.6}
+.refs li{line-height:1.5;color:var(--ink-2)}
 .refs .id{font-family:var(--f-mono);font-size:.76em;color:var(--ink-3)}
 
 footer.doc-foot{
-  grid-column:full;margin-top:5rem;padding:36px 20px 60px;border-top:1px solid var(--rule);
-  background:var(--surface);
+  grid-column:full;margin-top:5rem;padding:2.2rem 0 3.75rem;border-top:1px solid var(--rule);
 }
-.doc-foot .in{max-width:calc(var(--measure) + 240px);margin:0 auto;font-size:.82rem;color:var(--ink-3);line-height:1.6}
+.doc-foot .in{max-width:var(--measure);font-size:.82rem;color:var(--ink-3);line-height:1.6}
 
 /* ============================================================ ACTIONS */
 .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 4px}
 .act{
   font-family:var(--f-body);font-size:.82rem;font-weight:600;color:var(--ink);
-  background:var(--surface);border:1px solid var(--rule);border-radius:7px;padding:9px 15px;
+  background:none;border:1px solid var(--ink-3);min-height:2.75rem;padding:0 1rem;
   cursor:pointer;display:inline-flex;align-items:center;gap:9px;
-  transition:border-color .15s,background .15s,transform .06s;
 }
-.act:hover{border-color:color-mix(in oklab,var(--accent) 60%,transparent);background:var(--accent-soft)}
-.act:active{transform:translateY(1px)}
+.act:hover{border-color:var(--ink);color:var(--ink)}
 .act[disabled]{opacity:.5;cursor:default;transform:none}
 .act svg{width:15px;height:15px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .act .ext{font-family:var(--f-mono);font-size:.74em;color:var(--ink-3);letter-spacing:.05em}
@@ -407,28 +380,23 @@ footer.doc-foot{
 /* ============================================================ RESPONSIVE */
 @media (max-width:1080px){
   :root{--rail-w:0px}
-  .shell{grid-template-columns:1fr}
+  .shell{grid-template-columns:minmax(0,1fr)}
   .rail{
-    position:sticky;top:0;height:auto;max-height:none;border-right:0;border-bottom:1px solid var(--rule);
-    padding:6px 10px;z-index:50;display:flex;align-items:stretch;gap:2px;
+    position:sticky;top:0;height:auto;max-height:none;border-bottom:1px solid var(--rule);background:var(--paper);margin-inline:calc(-1*clamp(1.25rem,4vw,3rem));padding:0 clamp(1.25rem,4vw,3rem);z-index:50;display:flex;align-items:stretch;gap:2px;
     overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;-webkit-overflow-scrolling:touch;
   }
   .rail-head,.rail-foot,.rail-band{display:none}
   .strata{display:contents}
   .stratum{flex:0 0 auto}
   .stratum > a{
-    border-left:0;border-bottom:2px solid transparent;white-space:nowrap;padding:8px 11px;
-    border-radius:6px 6px 0 0;grid-template-columns:auto auto;gap:7px;font-size:.8rem;
+    border-bottom:2px solid transparent;white-space:nowrap;padding:.8rem .7rem .7rem 0;grid-template-columns:auto auto;gap:7px;font-size:.8rem;
   }
-  .stratum.on > a{border-left:0;border-bottom-color:var(--accent)}
-  .prose,.hero{grid-template-columns:[full-start] minmax(16px,1fr) [wide-start] minmax(0,0px) [text-start] minmax(0,var(--measure)) [text-end] minmax(0,0px) [wide-end] minmax(16px,1fr) [full-end]}
-  .hero{padding:44px 0 34px}
-  body{font-size:16.5px}
+  .stratum.on > a{border-bottom-color:var(--ink)}
 }
 @media (max-width:620px){
   .hero-meta div{border-right:0;padding-right:0;margin-right:20px}
   .disc-grid{font-size:.78rem}
-  h1{font-size:clamp(2.1rem,9vw,2.9rem)}
+  .hero-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.01ms !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
@@ -463,7 +431,7 @@ html{scroll-behavior:smooth}
   .hero{padding:0 0 18px;margin-bottom:16px;background:none;border-bottom:1.5pt solid var(--ink)}
   h1{font-size:30pt;margin:.2em 0 .3em}
   .dek{font-size:12pt;max-width:none}
-  h2{font-size:17pt;margin-top:1.2rem}
+  h2{font-size:17pt;margin-top:1.2rem;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;font-weight:400}
   h3{font-size:13pt}
   h4{font-size:11pt}
   .phase-head{margin-top:1.4rem;padding-top:.9rem;break-before:page}
@@ -508,16 +476,30 @@ a.act{text-decoration:none;color:inherit}
 <meta name="twitter:image" content="https://alexrajcoomar.net/cards/brittle-network.png">
 <script>
 (function(){
-  var d=document.documentElement;
-  try{var t=localStorage.getItem('theme'); if(t) d.setAttribute('data-theme',t);}catch(e){}
+  var d=document.documentElement,t='dark',paper=false;
+  function kept(){ try{ return localStorage.getItem('theme')==='light'?'light':'dark'; }catch(e){ return t; } }
+  function set(v){
+    if(v===d.getAttribute('data-theme')) return;
+    var own=document.getElementById('themeBtn')||document.getElementById('themebtn');
+    if(own) own.click();
+    if(d.getAttribute('data-theme')!==v) d.setAttribute('data-theme',v);
+  }
+  t=kept(); d.setAttribute('data-theme',t); window.__theme=set;
   new MutationObserver(function(){
-    try{
-      var v=d.getAttribute('data-theme');
-      if(v) localStorage.setItem('theme',v); else localStorage.removeItem('theme');
-    }catch(e){}
+    var v=d.getAttribute('data-theme');
+    if(v!=='light'&&v!=='dark'){ d.setAttribute('data-theme','dark'); return; }
+    if(paper||v===t) return;
+    t=v; try{ localStorage.setItem('theme',v); }catch(e){}
   }).observe(d,{attributes:true,attributeFilter:['data-theme']});
+  addEventListener('storage',function(e){ if(e.key==='theme') set(kept()); });
+  addEventListener('pageshow',function(e){ if(e.persisted) set(kept()); });
+  addEventListener('beforeprint',function(){ paper=true; set('light'); });
+  addEventListener('afterprint',function(){ set(t); setTimeout(function(){ paper=false; },0); });
 })();
 </script>
+<link rel="stylesheet" href="pieces.css?v=76c41817">
+<link rel="stylesheet" href="voice.css?v=2d22b88c">
+<style id="__title">@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}h1{view-transition-name:piece-title;width:fit-content}</style>
 <!--/__meta-->
 </head>
 <body>
@@ -527,58 +509,115 @@ a.act{text-decoration:none;color:inherit}
      that appears once you have scrolled past it, so there is always a way out.
      Self-contained, because these pages do not load the site stylesheet. -->
 <style id="__rb-style">
+/* the piece's title in the shell's serif, so the page a reader lands on speaks
+   in the voice of the page they left; everything under the title is its own */
+@font-face{font-family:"SourceSerif4";font-style:normal;font-weight:400 640;font-display:swap;src:url("fonts/sourceserif4-chrome.woff2") format("woff2")}
+@font-face{font-family:"SourceSerif4";font-style:italic;font-weight:400;font-display:swap;src:url("fonts/sourceserif4-chrome-italic.woff2") format("woff2")}
+h1{font-family:"SourceSerif4","Iowan Old Style",Georgia,serif !important;font-weight:400 !important;letter-spacing:-.024em !important;line-height:1.04 !important;font-optical-sizing:auto}
+h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spacing:-.016em}
+/* The main header, line for line: the same column, the same height, the name
+   in the same serif at the same size, so the bar holds still when a reader
+   comes in from the site. --u is the site's rem, for a page that sets its own,
+   and it grows on a wide screen by the rule the site's own does. */
+@media (min-width:100rem){#__rb#__rb{--u:clamp(16px,min(8px + .5vw,1.76svh),20px)}}
 #__rb{
-  box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.25rem;
-  padding:.6rem clamp(1rem,4vw,2rem);border-bottom:1px solid #ddd9cf;background:#faf9f6;
-  font:500 13px/1.35 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  color:#55524a;
+  --u:max(16px,1rem);--g:clamp(20px,4vw,48px);
+  box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:0 calc(var(--u)*2);
+  width:auto;max-width:none;margin:0;padding:0 calc(var(--g) + max(0px,50% - var(--u)*41));border:0;border-bottom:1px solid #ddd9cf;border-radius:0;background:#faf9f6;
+  font:520 calc(var(--u)*.95)/1.6 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  letter-spacing:-.005em;color:#55524a;text-align:left;
 }
-#__rb a{color:#14509b;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem}
-#__rb a:hover{text-decoration:underline}
-#__rb .__rb-home{font-weight:640;color:#16150f}
-#__rb .__rb-home i{font-style:normal;font-weight:400;color:#66635a}
-#__rb .__rb-right{margin-left:auto;display:flex;gap:1.1rem;flex-wrap:wrap}
-/* the piece's own row of the statement: origin, words, figures, tables, the
-   same figures the home page prints for it, from the same measurement */
-#__rb .__rb-row{flex-basis:100%;order:3;color:#66635a;font-variant-numeric:tabular-nums;white-space:normal}
-#__rb .__rb-row b{font-weight:600;color:#55524a}
-@media (max-width:44rem){#__rb .__rb-row{flex-basis:100%;order:3;white-space:normal}}
-/* what the piece was built from, in the owner's words, from pieces.json */
-#__rb .__rb-from{flex-basis:100%;order:5;font-weight:400;color:#66635a;line-height:1.4;max-width:70ch}
-#__rb .__rb-from b{font-weight:600;color:#55524a}
-#__rb .__mark{
-  flex:none;align-self:center;color:inherit;
-  /* pinned: six pieces give every svg a width of 100 per cent, and this
-     mark's stroke factor was computed for the size named here. Check 34
-     holds the two to each other. */
-  width:19px;height:19px;
+#__rb a{color:#55524a;border:0;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;min-height:44px}
+#__rb a:hover{color:#14509b}
+#__rb .__rb-home{min-height:calc(var(--u)*4.25);margin-right:auto;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;font-optical-sizing:auto;font-weight:400;font-size:calc(var(--u)*1.5);line-height:1.6;letter-spacing:-.022em;white-space:nowrap;color:#16150f}
+#__rb .__rb-go{display:flex;align-items:center;gap:0 calc(var(--u)*1.9);margin-right:44px}
+#__rb .__rb-right{display:flex;align-items:center;gap:0 calc(var(--u)*.75)}
+#__rb .__rb-right .__rb-cv{padding:0 calc(var(--u)*1.15);min-height:44px;box-sizing:border-box;background:#16150f;color:#faf9f6;font-size:calc(var(--u)*.92);font-weight:600;letter-spacing:normal}
+#__rb .__rb-right .__rb-cv:hover{background:#14509b;color:#faf9f6}
+/* the other theme, as the main pages offer it; without scripts it is absent */
+#__rb #__rb-theme{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:#55524a;cursor:pointer}
+#__rb #__rb-theme[hidden]{display:none}
+#__rb #__rb-theme:hover{color:#14509b}
+#__rb #__rb-theme:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+#__rb #__rb-theme svg{display:block;width:18px;height:18px;min-width:0;max-width:none;margin:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#__rb #__rb-theme .__rb-sun{display:none}
+:root[data-theme="dark"] #__rb #__rb-theme .__rb-sun{display:block}
+:root[data-theme="dark"] #__rb #__rb-theme .__rb-moon{display:none}
+/* a piece's own theme button gives way to the bar's, which presses it */
+:root #themeBtn,:root #themebtn{display:none !important}
+/* the piece's own facts, from the measurement that counts every page, and
+   how it was made, in the owner's words from pieces.json. They stand under
+   the bar's one line, on the page's own ground. */
+#__rb:has(.__rb-row){border-bottom-width:0}
+#__rb:has(.__rb-row)::after{content:"";order:2;flex:0 0 100%;height:1px;background:#ddd9cf;box-shadow:-50vw 0 #ddd9cf,50vw 0 #ddd9cf}
+#__rb.__rb-under:has(.__rb-row)::after{display:none}
+#__rb#__rb .__rb-row,#__rb#__rb .__rb-from{font-size:calc(var(--u)*.875);line-height:1.5;letter-spacing:0;margin:0;padding:calc(var(--u)*.85) 0 0;border:0;background:none;box-shadow:none}
+#__rb .__rb-row{order:3;flex:1 1 auto;color:#55524a}
+#__rb .__rb-from{order:4;flex:0 1 auto;font-weight:400;color:#55524a}
+#__rb .__rb-from[open]{flex-basis:100%}
+#__rb .__rb-from summary{cursor:pointer;gap:0;min-height:0;padding:0;border:0;font:inherit;font-weight:500;list-style:none;background:none;color:inherit}
+#__rb .__rb-from summary::-webkit-details-marker{display:none}
+#__rb .__rb-from summary::before{content:"+";display:inline-block;width:.9em}
+#__rb .__rb-from[open] summary::before{content:"\2212"}
+#__rb .__rb-from summary:hover{color:#14509b}
+#__rb .__rb-from summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#__rb .__rb-from p{margin:.35rem 0 .3rem;max-width:72ch;font:inherit;color:inherit}
+#__rb .__rb-from b{font-weight:600}
+@media (max-width:60rem){#__rb{column-gap:calc(var(--u)*1.2)}#__rb .__rb-go{gap:0 calc(var(--u)*1.35)}}
+@media (max-width:44rem){
+  /* two rows, as on the main pages: the name and the controls, then the places */
+  #__rb{column-gap:0}
+  #__rb .__rb-home{min-height:calc(var(--u)*3.45);font-size:calc(var(--u)*1.32)}
+  #__rb .__rb-right{gap:0 calc(var(--u)*.3)}
+  #__rb .__rb-right .__rb-cv{padding:0 calc(var(--u)*.85);min-height:38px;font-size:calc(var(--u)*.88)}
+  #__rb .__rb-go{order:1;flex:1 0 100%;gap:0 calc(var(--u)*1.75);margin:0;border-top:1px solid #ddd9cf}
+  /* the facts take two short lines, the second shared with how it was made */
+  #__rb#__rb .__rb-row{display:contents}
+  #__rb#__rb .__rb-row,#__rb#__rb .__rb-from{font-size:calc(var(--u)*.8125)}
+  #__rb .__rb-row>*{order:3;padding-top:calc(var(--u)*.7);margin-right:calc(var(--u)*.45)}
+  #__rb .__rb-row>.dossier-counts{flex:1 1 60%;margin-right:0}
+  #__rb .__rb-row>.dossier-cites{padding-top:0}
+  #__rb#__rb .__rb-from{padding-top:0}
+  #__rb .__rb-from[open]{order:5}
+  #__rb .__rb-from summary{display:flex;align-items:center;min-height:44px}
+  #__rb-pill a,#__rb-hire .hire-links a{
+    min-height:44px;min-width:44px;align-items:center;padding-block:.35rem
+  }
 }
-/* Dark has to answer to two things: the reader's system setting, and the
-   theme button on the page, which sets data-theme on <html>. Keyed to the
+@media (max-width:22.5rem){#__rb .__rb-home{font-size:calc(var(--u)*1.2)}#__rb .__rb-right .__rb-cv{padding:0 calc(var(--u)*.65)}#__rb #__rb-theme{width:38px}}
+/* The script in the head puts the reader's choice on <html>, or dark where
+   there is none, before anything is painted. The media query is for a browser
+   that runs no scripts, which gets the theme its system asks for. Keyed to the
    media query alone, the bar stayed paper-white across the top of an essay
-   the reader had just switched to dark, and read as a rendering fault. The
-   media query is scoped so an explicit light choice wins, and the attribute
-   selector is repeated so an explicit dark choice wins on a light system. */
+   the reader had just switched to dark, and read as a rendering fault. */
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) #__rb{background:#0d0e11;border-bottom-color:#26282d;color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb a{color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb a:hover{color:#8fb6ee}
   :root:not([data-theme="light"]) #__rb .__rb-home{color:#f3f3f0}
-  :root:not([data-theme="light"]) #__rb .__rb-home i{color:#8f929a}
-  :root:not([data-theme="light"]) #__rb .__rb-row{color:#8f929a}
-  :root:not([data-theme="light"]) #__rb .__rb-row b{color:#b9bbc1}
-  :root:not([data-theme="light"]) #__rb .__rb-from{color:#8f929a}
-  :root:not([data-theme="light"]) #__rb .__rb-from b{color:#b9bbc1}
-  :root:not([data-theme="light"]) #__rb a{color:#8fb6ee}
-  :root:not([data-theme="light"]) #__rb .__mark{background:#f3f3f0;color:#0d0e11}
+  :root:not([data-theme="light"]) #__rb .__rb-right .__rb-cv{background:#f3f3f0;color:#0d0e11}
+  :root:not([data-theme="light"]) #__rb .__rb-right .__rb-cv:hover{background:#8fb6ee;color:#0d0e11}
+  :root:not([data-theme="light"]) #__rb .__rb-row{color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb .__rb-from{color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb .__rb-from summary:hover{color:#8fb6ee}
+  :root:not([data-theme="light"]) #__rb::after{background:#26282d;box-shadow:-50vw 0 #26282d,50vw 0 #26282d}
+  :root:not([data-theme="light"]) #__rb .__rb-go{border-color:#26282d}
+  :root:not([data-theme="light"]) #__rb #__rb-theme{color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb #__rb-theme:hover{color:#8fb6ee}
 }
 :root[data-theme="dark"] #__rb{background:#0d0e11;border-bottom-color:#26282d;color:#b9bbc1}
+:root[data-theme="dark"] #__rb a{color:#b9bbc1}
+:root[data-theme="dark"] #__rb a:hover{color:#8fb6ee}
 :root[data-theme="dark"] #__rb .__rb-home{color:#f3f3f0}
-:root[data-theme="dark"] #__rb .__rb-home i{color:#8f929a}
-:root[data-theme="dark"] #__rb .__rb-row{color:#8f929a}
-:root[data-theme="dark"] #__rb .__rb-row b{color:#b9bbc1}
-:root[data-theme="dark"] #__rb .__rb-from{color:#8f929a}
-:root[data-theme="dark"] #__rb .__rb-from b{color:#b9bbc1}
-:root[data-theme="dark"] #__rb a{color:#8fb6ee}
-:root[data-theme="dark"] #__rb .__mark{background:#f3f3f0;color:#0d0e11}
+:root[data-theme="dark"] #__rb .__rb-right .__rb-cv{background:#f3f3f0;color:#0d0e11}
+:root[data-theme="dark"] #__rb .__rb-right .__rb-cv:hover{background:#8fb6ee;color:#0d0e11}
+:root[data-theme="dark"] #__rb .__rb-row{color:#b9bbc1}
+:root[data-theme="dark"] #__rb .__rb-from{color:#b9bbc1}
+:root[data-theme="dark"] #__rb .__rb-from summary:hover{color:#8fb6ee}
+:root[data-theme="dark"] #__rb::after{background:#26282d;box-shadow:-50vw 0 #26282d,50vw 0 #26282d}
+:root[data-theme="dark"] #__rb .__rb-go{border-color:#26282d}
+:root[data-theme="dark"] #__rb #__rb-theme{color:#b9bbc1}
+:root[data-theme="dark"] #__rb #__rb-theme:hover{color:#8fb6ee}
 /* The browser's own scrollbars and form controls follow the face in force,
    not the operating system: the lines the site stylesheet carries, wrapped
    in :where() so they weigh nothing. This block sits after the piece's own
@@ -589,35 +628,39 @@ a.act{text-decoration:none;color:inherit}
 :where(:root[data-theme="dark"]){color-scheme:dark}
 :where(:root:has(meta[name="color-scheme"][content="light"])){color-scheme:light}
 /* dossier-chrome:start */
-#__rb{--meta-size:.72rem;--meta-track:.08em;--meta-weight:560;--thead-weight:670;--radius:0px;--ink-2:#55524a;--ink-3:#66635a;--rule:#ddd9cf;--rule-strong:#bfb9aa;}
-@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) #__rb{--meta-size:.72rem;--meta-track:.08em;--meta-weight:560;--thead-weight:670;--radius:0px;--ink-2:#b9bbc1;--ink-3:#8f929a;--rule:#26282d;--rule-strong:#3c3e45;}}
-:root[data-theme="dark"] #__rb{--meta-size:.72rem;--meta-track:.08em;--meta-weight:560;--thead-weight:670;--radius:0px;--ink-2:#b9bbc1;--ink-3:#8f929a;--rule:#26282d;--rule-strong:#3c3e45;}
+#__rb{--meta-size:.875rem;--meta-track:0em;--meta-weight:500;--thead-weight:670;--radius:0px;--ink-2:#55524a;--ink-3:#66635a;--rule:#ddd9cf;--rule-strong:#bfb9aa;}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) #__rb{--meta-size:.875rem;--meta-track:0em;--meta-weight:500;--thead-weight:670;--radius:0px;--ink-2:#b9bbc1;--ink-3:#8f929a;--rule:#26282d;--rule-strong:#3c3e45;}}
+:root[data-theme="dark"] #__rb{--meta-size:.875rem;--meta-track:0em;--meta-weight:500;--thead-weight:670;--radius:0px;--ink-2:#b9bbc1;--ink-3:#8f929a;--rule:#26282d;--rule-strong:#3c3e45;}
 #__rb .dossier{
   display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem .75rem;
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  font-size:max(var(--meta-size),11.52px);letter-spacing:var(--meta-track);
-  font-weight:var(--meta-weight);line-height:1.5;text-transform:uppercase;
-  font-variant-numeric:tabular-nums;color:var(--ink-3);
-  border-top:1px solid var(--rule);padding-top:.5rem;
+  font-family:inherit;font-size:.875rem;letter-spacing:0;font-weight:480;
+  line-height:1.5;text-transform:none;font-variant-numeric:tabular-nums;
+  color:var(--ink-2);border-top:1px solid var(--rule);padding-top:.5rem;
 }
 #__rb .dossier > *{min-width:0;white-space:normal;overflow-wrap:anywhere}
-#__rb .dossier .dossier-origin,#__rb .dossier .dossier-counts{color:var(--ink-2)}
-#__rb .dossier .kind,#__rb .dossier .surf{font-family:inherit;color:var(--ink-2)}
-#__rb .dossier .tag,#__rb .dossier .metadate{text-transform:none;letter-spacing:.01em}
-#__rb .dossier .dossier-status{
-  display:inline-block;border:1px solid var(--rule-strong);border-radius:var(--radius);
-  padding:.12rem .4rem;color:var(--ink-2);font-weight:var(--thead-weight);
-}
+#__rb .dossier .kind,#__rb .dossier .surf{font-family:inherit}
+#__rb .dossier .tag,#__rb .dossier .metadate{letter-spacing:0}
 /* dossier-chrome:end */
 @media print{#__rb{display:none !important}}
 </style>
 <nav id="__rb" aria-label="Portfolio">
-  <a class="__rb-home" href="index.html"><svg class="__mark mk-bar" viewBox="0 0 64 64" width="19" height="19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 56 L32 6 L52 56" stroke-width="3.6"/><path d="M20 38 H44" stroke-width="3.6"/><path d="M32 18 H42 C51 18 51 35 42 36 H32" stroke-width="3.6"/><path d="M32 36 L51 56" stroke-width="3.6"/></svg>Alex Rajcoomar <i>portfolio</i></a>
-  <span class="__rb-row dossier" data-dossier="brittle-network"><span class="dossier-origin">Origin / Independent</span><span class="dossier-counts">9,237 words / 4 figures / 16 tables</span><span class="dossier-cites">Citation chords / 1</span><span class="dossier-status">Metadata verified by build</span></span>
-  <span class="__rb-right"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email Alex</a><a href="research.html">Research</a><a href="atlas.html">Atlas</a><a href="library.html">All work</a></span>
-  <span class="__rb-from"><b>Built from</b> A pre-registered protocol, methodology only, built from the verified sources in its Appendix B, each checked against a publisher, journal or institutional record.</span>
+  <a class="__rb-home" href="index.html">Alex Rajcoomar</a>
+  <span class="__rb-go"><a href="library.html">Work</a><a href="atlas.html">Atlas</a><a href="about.html">About</a></span>
+  <span class="__rb-right"><button type="button" id="__rb-theme" aria-label="Light theme" title="Light theme" hidden><svg class="__rb-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="__rb-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.2A8 8 0 0 1 9.8 4 8 8 0 1 0 20 14.2Z"/></svg></button><a class="__rb-cv" href="resume.html">Resume</a></span>
+  <span class="__rb-row dossier" data-dossier="brittle-network"><span class="dossier-origin">Independent</span><span class="dossier-counts">9,237 words, 4 figures, 16 tables</span><span class="dossier-cites">Linked pieces: 1</span></span>
+  <details class="__rb-from"><summary>How it was made</summary><p><b>Built from</b> A pre-registered protocol, methodology only, built from the verified sources in its Appendix B, each checked against a publisher, journal or institutional record.</p></details>
 </nav>
 <script>
+/* the bar's theme button: one press, the other theme, kept for every page */
+(function(){
+  var b=document.getElementById('__rb-theme'),d=document.documentElement;
+  if(!b||!window.__theme) return;
+  function other(){ return d.getAttribute('data-theme')==='light'?'dark':'light'; }
+  function say(){ var t=other()==='light'?'Light theme':'Dark theme'; b.setAttribute('aria-label',t); b.title=t; }
+  b.addEventListener('click',function(){ window.__theme(other()); });
+  new MutationObserver(say).observe(d,{attributes:true,attributeFilter:['data-theme']});
+  say(); b.hidden=false;
+})();
 /* the trail: which passages this browser has opened. The atlas reads it and
    rings them; the record lives in localStorage and never leaves the machine. */
 (function(){
@@ -1005,7 +1048,7 @@ a.act{text-decoration:none;color:inherit}
     <div class="lk">Admissibility threshold P ≥ 0.90</div>
   </div>
   <div class="lab-body">
-    <div class="canvwrap"><canvas id="chronoCanvas" width="1100" height="330" aria-label="Two calibrated date posteriors on a BCE axis, with the probability that event A precedes event B"></canvas></div>
+    <div class="canvwrap"><canvas id="chronoCanvas" width="1100" data-words="11" height="330" aria-label="Two calibrated date posteriors on a BCE axis, with the probability that event A precedes event B"></canvas></div>
     <div class="legend">
       <span><i style="--lc:var(--accent)"></i>Event A, destruction at an Aegean centre</span>
       <span><i style="--lc:var(--ferrous)"></i>Event B, destruction at a Levantine centre</span>
@@ -1062,7 +1105,7 @@ a.act{text-decoration:none;color:inherit}
 
 <figure class="wide fig" style="margin-top:.4rem">
   <div class="fignum">Figure 1 · The causal firewall</div>
-  <svg viewBox="0 0 1000 250" role="img" aria-label="A proposed causal claim passes through five sequential gates — temporal, dose-response, spatial coherence, mechanism specificity, and negative control — and is rejected at any gate it fails">
+  <svg viewBox="0 0 1000 250" role="img" aria-label="A proposed causal claim passes through five sequential gates: temporal, dose-response, spatial coherence, mechanism specificity, and negative control, and is rejected at any gate it fails">
     <defs>
       <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
         <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
@@ -1091,8 +1134,8 @@ a.act{text-decoration:none;color:inherit}
       <path d="M882 108 L882 168" marker-end="url(#arRed)"/>
     </g>
     <line x1="160" y1="182" x2="964" y2="182" stroke="#C05423" stroke-width="1.5"/>
-    <text x="160" y="205" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="#C05423">Claim not admitted — reported as unsupported, not quietly dropped</text>
-    <text x="160" y="228" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor" opacity=".7">Egypt, several Cypriot centres, and the northern Levantine coast experienced comparable conditions with different outcomes. The last gate is the one this literature most often fails.</text>
+    <text x="160" y="205" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="#C05423">Claim not admitted: reported as unsupported, not quietly dropped</text>
+    <text x="160" y="228" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor" opacity=".7">Egypt, several Cypriot centres, and the northern Levantine coast experienced comparable conditions with different outcomes. <tspan x="160" dy="17">The last gate is the one this literature most often fails.</tspan></text>
   </svg>
   <figcaption><b>All five gates, in order.</b> No causal claim is admitted unless it clears every one. A model that reproduces the failures but cannot reproduce the survivals is rejected at the final gate regardless of how well it fits everything upstream.</figcaption>
 </figure>
@@ -1125,7 +1168,7 @@ a.act{text-decoration:none;color:inherit}
 
 <figure class="wide fig">
   <div class="fignum">Figure 2 · Why the model is a multiplex</div>
-  <svg viewBox="0 0 1000 380" role="img" aria-label="Three network layers — tin, copper and grain, and political dependency — drawn one above another, with dashed inter-layer dependency links connecting the same node across layers; the tin layer is sparse with a single long chain, the copper layer is dense and regional">
+  <svg viewBox="0 0 1000 380" role="img" aria-label="Three network layers (tin, copper and grain, and political dependency) drawn one above another, with dashed inter-layer dependency links connecting the same node across layers; the tin layer is sparse with a single long chain, the copper layer is dense and regional">
     <defs>
       <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
     </defs>
@@ -1156,7 +1199,7 @@ a.act{text-decoration:none;color:inherit}
     <g font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="currentColor" text-anchor="middle" opacity=".85">
       <text x="230" y="95">source</text><text x="385" y="95">relay</text><text x="540" y="95">relay</text><text x="695" y="95">port</text><text x="850" y="95">palace</text>
     </g>
-    <text x="540" y="42" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#008570" font-weight="600">four hops, no alternative path — per-hop survival compounds</text>
+    <text x="540" y="42" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#008570" font-weight="600">four hops, no alternative path: per-hop survival compounds</text>
     <!-- COPPER layer: dense mesh -->
     <g stroke="#008570" stroke-width="1.6" opacity=".7" fill="none">
       <path d="M300 195 L420 175 L540 200 L660 178 L790 195"/>
@@ -1164,7 +1207,7 @@ a.act{text-decoration:none;color:inherit}
       <path d="M420 175 L420 218 M660 178 L660 220 M300 195 L540 200 M540 200 L790 195"/>
     </g>
     <g fill="#008570"><circle cx="300" cy="195" r="8"/><circle cx="420" cy="175" r="6"/><circle cx="420" cy="218" r="6"/><circle cx="540" cy="200" r="8"/><circle cx="660" cy="178" r="6"/><circle cx="660" cy="220" r="6"/><circle cx="790" cy="195" r="8"/></g>
-    <text x="740" y="234" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#008570" font-weight="600">multiple disjoint paths — a cut edge is absorbed</text>
+    <text x="740" y="234" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#008570" font-weight="600">multiple disjoint paths: a cut edge is absorbed</text>
     <!-- POLITICAL layer: hub and spoke -->
     <g stroke="#8A6E10" stroke-width="1.6" fill="none" opacity=".8">
       <path d="M540 325 L330 305 M540 325 L330 348 M540 325 L760 305 M540 325 L760 348 M540 325 L440 348 M540 325 L650 305"/>
@@ -1236,7 +1279,7 @@ Cascade (Motter–Lai 2002)
   </div>
   <div class="lab-body">
     <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:18px">
-      <div class="canvwrap"><canvas id="netCanvas" width="1100" height="420" aria-label="A simulated exchange network of 150 nodes; nodes still supplied with tin are teal, nodes cut off are orange, and nodes removed by the shock or the cascade are greyed"></canvas></div>
+      <div class="canvwrap"><canvas id="netCanvas" width="1100" data-words="11" height="420" aria-label="A simulated exchange network of 150 nodes; nodes still supplied with tin are teal, nodes cut off are orange, and nodes removed by the shock or the cascade are greyed"></canvas></div>
       <div class="legend">
         <span><i style="--lc:var(--accent)"></i>Supplied, within five hops of a tin source</span>
         <span><i style="--lc:var(--ferrous)"></i>Cut off, still standing, but the tin no longer arrives</span>
@@ -1255,7 +1298,7 @@ Cascade (Motter–Lai 2002)
       <div class="ro"><div class="rol">Bimodal zone width</div><div class="rov" id="jumpOut">—</div></div>
       <div class="ro"><div class="rol">Transition order</div><div style="margin-top:6px"><span class="verdict ok" id="orderOut">—</span></div></div>
     </div>
-    <div style="margin-top:20px" class="canvwrap"><canvas id="curveCanvas" width="1100" height="430" aria-label="Two stacked charts sharing an x-axis of removal fraction: the supply-satisfaction order parameter above, and its rate of collapse below, with the peak of the rate curve marking the tipping point"></canvas></div>
+    <div style="margin-top:20px" class="canvwrap"><canvas id="curveCanvas" width="1100" data-words="11" height="430" aria-label="Two stacked charts sharing an x-axis of removal fraction: the supply-satisfaction order parameter above, and its rate of collapse below, with the peak of the rate curve marking the tipping point"></canvas></div>
     <div class="legend">
       <span><i style="--lc:var(--accent)"></i>Independent layers (q = 0)</span>
       <span><i style="--lc:var(--ferrous)"></i>Coupled at the current q, shaded band is the 10th–90th percentile across 16 runs</span>
@@ -1278,12 +1321,12 @@ Cascade (Motter–Lai 2002)
     <rect x="60" y="40" width="470" height="52" rx="6" fill="#008570" opacity=".22"/>
     <rect x="60" y="40" width="470" height="52" rx="6" fill="none" stroke="#008570" stroke-width="1.5"/>
     <text x="76" y="63" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="currentColor">Copper · 90% of the alloy</text>
-    <text x="76" y="81" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor" opacity=".75">Cyprus, the Levant, Sinai — regional, redundant, one or two hops</text>
+    <text x="76" y="81" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor" opacity=".75">Cyprus, the Levant, Sinai: regional, redundant, one or two hops</text>
     <!-- tin pipe -->
     <rect x="60" y="150" width="470" height="16" rx="5" fill="#C05423" opacity=".28"/>
     <rect x="60" y="150" width="470" height="16" rx="5" fill="none" stroke="#C05423" stroke-width="1.5"/>
     <text x="76" y="141" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="currentColor">Tin · 10% of the alloy</text>
-    <text x="76" y="186" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor" opacity=".75">Central Asia, Anatolia, possibly Europe — remote, four or more hops, no substitute</text>
+    <text x="76" y="186" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor" opacity=".75">Central Asia, Anatolia, possibly Europe: remote, four or more hops, no substitute</text>
     <!-- arrows into gate -->
     <line x1="530" y1="66" x2="588" y2="112" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar3)"/>
     <line x1="530" y1="158" x2="588" y2="130" stroke="#C05423" stroke-width="1.5" marker-end="url(#ar3)" style="color:#C05423"/>
@@ -1299,7 +1342,7 @@ Cascade (Motter–Lai 2002)
     <text x="860" y="137" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="currentColor" opacity=".75">set entirely by the tin pipe</text>
     <!-- annotation -->
     <text x="60" y="228" font-family="IBM Plex Sans, sans-serif" font-size="11.5" fill="#C05423" font-weight="600">Widening the copper pipe changes nothing. Elasticity of output w.r.t. tin ≈ 1; w.r.t. copper ≈ 0.</text>
-    <text x="60" y="248" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor" opacity=".7">Criticality is a function of substitution elasticity and chain length — not of cost share, which is what procurement accounting measures.</text>
+    <text x="60" y="248" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="currentColor" opacity=".7">Criticality is a function of substitution elasticity and chain length, not of cost share, which is what procurement accounting measures.</text>
   </svg>
   <figcaption><b>The binding constraint is the small input, not the large one.</b> Tin was a tenth of the alloy and a tenth of the cargo mass, and an absolute limit on bronze production. This asymmetry generates a specific archaeological prediction, testable before any network modelling: declining Sn content in bronzes, rising recycling signatures, and increasing use of low-tin or unalloyed copper should appear <em>before</em> settlement failure at affected nodes.</figcaption>
 </figure>
@@ -1422,7 +1465,7 @@ Finite-size scaling:   f_c(N) = f_c(∞) + a · N^(−1/ν)</div>
     <g>
       <circle cx="860" cy="318" r="10" fill="#C05423"/>
       <text x="840" y="308" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600" fill="#C05423">Empirical reconstruction</text>
-      <text x="840" y="325" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="currentColor" opacity=".75">high efficiency, low robustness — collapses under the historical schedule</text>
+      <text x="840" y="325" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="currentColor" opacity=".75">high efficiency, low robustness: collapses under the historical schedule</text>
     </g>
     <g>
       <circle cx="560" cy="222" r="8" fill="#3B5FC0"/>
@@ -1437,7 +1480,7 @@ Finite-size scaling:   f_c(N) = f_c(∞) + a · N^(−1/ν)</div>
     <g>
       <circle cx="742" cy="132" r="10" fill="#008570"/>
       <text x="722" y="122" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600" fill="#008570">Redundancy-augmented counterfactual</text>
-      <text x="722" y="139" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="currentColor" opacity=".75">same nodes, same volume — survives the same shock</text>
+      <text x="722" y="139" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="currentColor" opacity=".75">same nodes, same volume: survives the same shock</text>
     </g>
     <!-- the decisive gap -->
     <line x1="800" y1="140" x2="836" y2="303" stroke="#008570" stroke-width="1.6" stroke-dasharray="4 4"/>
@@ -1713,12 +1756,17 @@ Finite-size scaling:   f_c(N) = f_c(∞) + a · N^(−1/ν)</div>
 <style>
 #__rb-hire{
   display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;
-  padding:1.25rem clamp(1rem,4vw,2rem);margin:1.5rem auto 0;
+  --u:max(16px,1rem);--g:clamp(20px,4vw,48px);
+  padding:1.6rem var(--g);margin:1.5rem auto 0;
   border-block:1px solid #ddd9cf;background:#faf9f6;color:#16150f;
   font:500 15px/1.5 InterVar,system-ui,sans-serif;letter-spacing:normal;
   text-align:left;text-transform:none;white-space:normal;overflow-wrap:anywhere
 }
-#__rb-hire > div{max-width:70ch;margin:auto}
+@media (min-width:100rem){#__rb-hire{--u:clamp(16px,min(8px + .5vw,1.76svh),20px)}}
+#__rb-hire > div{max-width:none;margin:0;padding-inline:max(0px,50% - var(--u)*41 + var(--g))}
+/* inside a piece's own column the column is the edge, so it adds none */
+:not(body) > #__rb-hire,:not(body) > #__rb-hire > div{padding-inline:0}
+#__rb-hire > div > *{max-width:70ch}
 #__rb-hire .hire-links{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-block:.65rem}
 #__rb-hire a{color:#14509b;font:inherit;text-decoration:underline;text-underline-offset:.2em}
 #__rb-hire a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
@@ -1732,7 +1780,7 @@ Finite-size scaling:   f_c(N) = f_c(∞) + a · N^(−1/ν)</div>
 </style>
 <nav id="__rb-hire" aria-label="Contact Alex Rajcoomar" data-hire-roles="{&quot;audit&quot;: &quot;Audit&quot;, &quot;tax&quot;: &quot;Tax&quot;, &quot;fpa&quot;: &quot;FP&amp;A&quot;, &quot;data&quot;: &quot;Data&quot;, &quot;consulting&quot;: &quot;Consulting&quot;}">
   <div>Alex Rajcoomar, Bachelor of Accounting and Financial Management (Honours, Co-op), Analytics stream. Available for co-op January to April 2027.
-    <div class="hire-links"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email</a><a class="hire-more" href="/?lens=data">More Data work</a></div>
+    <div class="hire-links"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email</a><a class="hire-more" href="index.html?lens=data#data">More Data work</a></div>
     <div class="hire-source"><b>Built from</b> A pre-registered protocol, methodology only, built from the verified sources in its Appendix B, each checked against a publisher, journal or institutional record.</div>
   </div>
 </nav><style>
@@ -1752,15 +1800,31 @@ document.addEventListener('DOMContentLoaded', function () {
     var entry = performance.getEntriesByType('navigation')[0];
     if (entry) search = new URL(entry.name).search;
   }
-  var role = new URLSearchParams(search).get('lens');
-  if (!role || !Object.prototype.hasOwnProperty.call(roles, role)) return;
+  var role = new URLSearchParams(search).get('lens'), at = '', has = Object.prototype.hasOwnProperty;
+  if (!role) { try { role = sessionStorage.getItem('lens'); } catch (e) {} }
+  if (role && has.call(roles, role)) { at = role; try { sessionStorage.setItem('lens', role); } catch (e) {} }
+  // opened from a scene on the home page: the way back is that scene, whether
+  // or not the reader has chosen a role (build/home/06-back.js leaves the note)
+  try {
+    var from = JSON.parse(sessionStorage.getItem('from') || 'null');
+    if (from && from.to === location.pathname.split('/').pop() && has.call(roles, from.role)) { role = from.role; at = from.at; }
+  } catch (e) {}
+  if (!at) return;
   var label = roles[role];
-  var target = '/?lens=' + encodeURIComponent(role);
+  var hrefFor = window.__hrefFor || function (dest, st) {
+    var h = dest.indexOf('#') >= 0 ? dest.slice(dest.indexOf('#')) : '';
+    var base = h ? dest.slice(0, dest.indexOf('#')) : dest;
+    var u = new URL(base, location.href);
+    if (st && st.lens && st.lens !== 'all') u.searchParams.set('lens', st.lens);
+    else u.searchParams.delete('lens');
+    var file = u.pathname.split('/').pop() || 'index.html';
+    return file + u.search + h;
+  };
+  var target = hrefFor('index.html#' + at, { lens: role });
   document.querySelectorAll('a[href*="resume.html"]').forEach(function (link) {
     var url = new URL(link.getAttribute('href'), location.href);
     if (url.origin === location.origin && /(^|\/)resume\.html$/.test(url.pathname)) {
-      url.searchParams.set('lens', role);
-      link.setAttribute('href', 'resume.html' + url.search + url.hash);
+      link.setAttribute('href', hrefFor('resume.html' + url.search + url.hash, { lens: role }));
     }
   });
   var more = nav.querySelector('.hire-more');
@@ -1776,8 +1840,8 @@ document.addEventListener('DOMContentLoaded', function () {
   back.className = 'hire-back';
   back.href = target;
   back.textContent = 'Back to ' + label;
-  var right = document.querySelector('#__rb .__rb-right');
-  if (right) right.insertBefore(back, right.firstChild);
+  var places = document.querySelector('#__rb .__rb-go');
+  if (places) places.insertBefore(back, places.firstChild);
   else {
     back.classList.add('hire-back-standalone');
     document.body.insertBefore(back, document.body.firstChild);
@@ -2355,57 +2419,41 @@ function mulberry(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t =
 })();
 </script>
 
-<!--__long--><link rel="stylesheet" href="long.css?v=3a121535"><script src="long.js?v=47f64e4b" defer></script><!--/__long-->
+<!--__long--><link rel="stylesheet" href="long.css?v=e2bde953"><script src="long.js?v=f3785611" defer></script><!--/__long-->
 
 <!--__rbp-->
-<!-- The pill styles itself: this block used to live only with the top bar,
-     so the seven tool pages, which carry the pill alone, rendered it as an
-     unstyled link at the very end of the document. Whatever carries the
-     pill now carries its style. -->
+<!-- The way back that follows a reader down a long page, and what every
+     standalone piece shares at its foot. A tool's own two links stand in a
+     row at its top. -->
 <style id="__rbp-style">
 #__rb-pill{
-  position:fixed;left:14px;bottom:14px;z-index:2147483000;
-  display:inline-flex;align-items:center;gap:.45rem;padding:.58rem .9rem;
-  background:rgba(22,21,15,.93);color:#faf9f6;text-decoration:none;border-radius:99px;
-  font:600 12.5px/1 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  border:1px solid rgba(255,255,255,.16);box-shadow:0 6px 22px rgba(0,0,0,.28);
+  position:fixed;left:14px;bottom:14px;z-index:2147483000;box-sizing:border-box;
+  display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .9rem;
+  background:#faf9f6;color:#55524a;text-decoration:none;border:1px solid #bfb9aa;border-radius:0;
+  font:560 14.7px/1 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:0;
   opacity:0;transform:translateY(6px);pointer-events:none;
   transition:opacity .2s ease,transform .2s ease;
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
 }
-#__rb-pill.__on{opacity:1;transform:none;pointer-events:auto}
-#__rb-pill:hover{background:#16150f;color:#fff}
+#__rb-pill.__on,#__rb-pill:focus-visible{opacity:1;transform:none;pointer-events:auto}
+#__rb-pill:hover{background:#16150f;border-color:#16150f;color:#faf9f6}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
-  :root:not([data-theme="light"]) #__rb-pill:hover{background:#fff;color:#000}
+  :root:not([data-theme="light"]) #__rb-pill{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
+  :root:not([data-theme="light"]) #__rb-pill:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 }
-:root[data-theme="dark"] #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
-:root[data-theme="dark"] #__rb-pill:hover{background:#fff;color:#000}
+:root[data-theme="dark"] #__rb-pill{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
+:root[data-theme="dark"] #__rb-pill:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 @media (prefers-reduced-motion:reduce){#__rb-pill{transition:none}}
 @media print{#__rb-pill{display:none !important}}
-#__rb-pill.__rb-pair{
-  max-width:calc(100% - 28px);padding:0;border:0;background:none;
-  box-shadow:none;border-radius:0;backdrop-filter:none;gap:6px;
+/* It floats only where the margin holds it. Anywhere narrower it would lie on
+   the first words of every line, so it stands at the foot of the page. */
+@media (max-width:95.99rem){
+  #__rb-pill{position:static;display:flex;width:auto;margin:0;padding:.75rem calc(clamp(20px,4vw,48px) + max(0px,50% - 656px)) 1.25rem;opacity:1;transform:none;pointer-events:auto;transition:none;
+    background:none;border:0;color:#14509b;font-size:15px;font-weight:560}
+  :root[data-theme="dark"] #__rb-pill{background:none;color:#8fb6ee}
+  #__rb-pill:hover,:root[data-theme="dark"] #__rb-pill:hover{background:none;text-decoration:underline;text-underline-offset:.25em}
+  #__rb-pill:hover{color:#14509b}
+  :root[data-theme="dark"] #__rb-pill:hover{color:#8fb6ee}
 }
-/* The single pill's dark-face and hover fills outrank the rule above, and
-   showed as a light block in the gap between the two links. The pair is a
-   container, not a surface: only its links are painted. */
-:root #__rb-pill.__rb-pair,:root #__rb-pill.__rb-pair:hover{
-  background:none;border-color:transparent;box-shadow:none;
-  -webkit-backdrop-filter:none;backdrop-filter:none
-}
-#__rb-pill.__rb-pair a{
-  display:block;min-width:0;box-sizing:border-box;padding:10px 8px;
-  font:inherit;line-height:1.25;text-align:center;overflow-wrap:anywhere;
-  background:#16150f;color:#faf9f6;border:1px solid #8a847c;border-radius:0;text-decoration:none
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
-}
-:root[data-theme="dark"] #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
-#__rb-pill.__rb-pair a:hover{ text-decoration:underline }
-#__rb-pill.__rb-pair a:focus-visible,#__rb a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
-body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
 /* A tool keeps its original provenance line in the end card. */
 #__rb-from{margin:0;font:400 13px/1.45 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#66635a;max-width:70ch}
 #__rb-from b{font-weight:600;color:#55524a}
@@ -2415,6 +2463,38 @@ body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
 }
 :root[data-theme="dark"] #__rb-from{color:#8f929a}
 :root[data-theme="dark"] #__rb-from b{color:#b9bbc1}
+#passage-return{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem .85rem;padding:.55rem clamp(1rem,4vw,2rem);background:#faf9f6;border-bottom:1px solid #ddd9cf;border-left:3px solid #14509b;font:500 13px/1.4 system-ui,-apple-system,sans-serif;color:#16150f}
+#passage-return .passage-ret-info{color:#55524a}
+#passage-return .passage-ret-acts{display:inline-flex;align-items:center;gap:.5rem}
+#passage-return .passage-ret-link{display:inline-flex;align-items:center;min-height:44px;padding:0 .65rem;background:#faf9f6;border:1px solid #bfb9aa;color:#14509b;text-decoration:none}
+#passage-return .passage-ret-x{min-width:44px;min-height:44px;padding:0;background:transparent;border:1px solid #bfb9aa;color:#55524a;cursor:pointer;font:inherit}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #passage-return{background:#0d0e11;border-color:#26282d;border-left-color:#8fb6ee;color:#f3f3f0}
+  :root:not([data-theme="light"]) #passage-return .passage-ret-info{color:#b9bbc1}
+  :root:not([data-theme="light"]) #passage-return .passage-ret-link{background:#0d0e11;border-color:#3c3e45;color:#8fb6ee}
+  :root:not([data-theme="light"]) #passage-return .passage-ret-x{border-color:#3c3e45;color:#b9bbc1}
+}
+:root[data-theme="dark"] #passage-return{background:#0d0e11;border-color:#26282d;border-left-color:#8fb6ee;color:#f3f3f0}
+:root[data-theme="dark"] #passage-return .passage-ret-info{color:#b9bbc1}
+:root[data-theme="dark"] #passage-return .passage-ret-link{background:#0d0e11;border-color:#3c3e45;color:#8fb6ee}
+:root[data-theme="dark"] #passage-return .passage-ret-x{border-color:#3c3e45;color:#b9bbc1}
+@media print{#passage-return{display:none !important}}
+/* A drawing too wide to read on a phone keeps a readable size in a frame of
+   its own that scrolls: a line over it says so, its far edge fades while there
+   is more to see, and the arrow keys scroll it. The page never does. */
+.__fs-cue{display:none}
+@media screen and (max-width:44rem){
+  .__fs-cue{display:block;box-sizing:border-box;width:100%;max-width:none;margin:0 0 .35rem;text-align:right;color:#14509b;
+    font:500 13px/1.4 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:0;text-transform:none}
+  :root[data-theme="dark"] .__fs-cue{color:#8fb6ee}
+  .__fso{width:100%;min-width:0;max-width:100%}
+  .__fs{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding-bottom:.35rem;
+    -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 2.25rem),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 2.25rem),transparent)}
+  .__fs.__end{-webkit-mask-image:none;mask-image:none}
+  .__fs:focus-visible{outline:2px solid #14509b;outline-offset:2px}
+  :root[data-theme="dark"] .__fs:focus-visible{outline-color:#8fb6ee}
+  :is(svg,canvas).__fsd{display:block;width:var(--fsw) !important;min-width:var(--fsw) !important;max-width:none !important;height:auto !important}
+}
 </style>
 <!-- With scripts off nothing ever adds the __on class, and the only way
      back from a tool page vanished. The pill needs its script for the
@@ -2424,19 +2504,71 @@ body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
 <script>
 (function(){
   var p=document.getElementById('__rb-pill'); if(!p) return;
-  /* On a page with the top bar the pill waits until the bar has scrolled
-     out of reach. On a page without one (the tools carry no bar, because a
-     bar inside a full-screen application sits in the wrong place) the pill
-     is the only way back, so it is there from the first paint: a tool
-     screen shorter than the threshold used to strand the reader entirely. */
-  var TH=document.getElementById('__rb')?160:-1;
-  var t=false;
+  /* the pill waits until the bar at the top has scrolled out of reach */
+  var TH=160;
+  var t=false, last=0;
   function run(){ t=false;
-    p.classList.toggle('__on',(window.scrollY||document.documentElement.scrollTop)>TH); }
+    var y=window.scrollY||document.documentElement.scrollTop;
+    if(y<=TH||y>last+4) p.classList.remove('__on');
+    else if(y<last-4) p.classList.add('__on');
+    last=y; }
   function q(){ if(!t){ t=true; requestAnimationFrame(run); } }
   addEventListener('scroll',q,{passive:true}); run();
 })();
-/* the trail, for the pages that carry only the pill (the tools) */
+/* a drawing on a phone: where its smallest label would be drawn well under 9px
+   (under 8.5, so that no frame scrolls for a hair), the drawing is set wide
+   enough for 9 and scrolls in a frame of its own */
+(function(){
+  if(!window.matchMedia) return;
+  var phone=matchMedia('(max-width:44rem)'),FLOOR=9;
+  function smallest(s){
+    var m=0;
+    [].forEach.call(s.querySelectorAll('text'),function(t){
+      if(!t.textContent.trim()) return;
+      var c=t.getScreenCTM(); if(!c) return;
+      var v=parseFloat(getComputedStyle(t).fontSize)*Math.hypot(c.a,c.b);
+      if(v>0&&(!m||v<m)) m=v;
+    });
+    return m;
+  }
+  function frame(s){
+    var o=document.createElement('div'),f=document.createElement('div'),cue=document.createElement('p'),name=s.getAttribute('aria-label')||'';
+    if(!name){ var t=s.querySelector('title'); name=t?t.textContent.trim():''; }
+    f.className='__fs'; f.tabIndex=0; f.setAttribute('role','region');
+    f.setAttribute('aria-label',(name?(name.length>110?name.slice(0,110).replace(/[\s,;:]+\S*$/,''):name.replace(/\.$/,''))+', ':'')+'scrolls sideways');
+    cue.className='__fs-cue'; cue.setAttribute('aria-hidden','true'); cue.textContent='Scroll sideways →';
+    o.className='__fso'; s.parentNode.insertBefore(o,s); o.appendChild(cue); o.appendChild(f); f.appendChild(s);
+    s.classList.add('__fsd');
+    /* a grid or flex cell would otherwise grow to the drawing's width */
+    for(var a=o;a&&a!==document.body;a=a.parentElement)
+      if(/grid|flex/.test(getComputedStyle(a.parentElement).display)) a.style.minWidth='0';
+    f.addEventListener('scroll',function(){ f.classList.toggle('__end',f.scrollLeft+f.clientWidth>=f.scrollWidth-4); },{passive:true});
+    /* a drawing whose left edge is mostly ground opens at its middle */
+    if(s.getAttribute('data-open')==='middle') f.scrollLeft=(f.scrollWidth-f.clientWidth)/2;
+  }
+  function fit(){
+    if(!phone.matches) return;
+    [].forEach.call(document.querySelectorAll('svg[viewBox]'),function(s){
+      if(s.classList.contains('__fsd')||s.closest('.flow,#__rb,#__rb-pill,#__long-idx,button,a')||s.parentElement.closest('svg')) return;
+      var w=s.getBoundingClientRect().width; if(w<30) return;
+      var m=smallest(s); if(!m||m>=FLOOR-.5) return;
+      s.style.setProperty('--fsw',Math.ceil(w*FLOOR/m)+'px'); frame(s);
+    });
+    /* a canvas has no text to measure: it states the size it sets its words at,
+       and its own script redraws it at the new width */
+    [].forEach.call(document.querySelectorAll('canvas[data-words]:not(.__fsd)'),function(c){
+      var r=c.getBoundingClientRect(),d=c.__wide||(c.__wide=+c.getAttribute('data-wide')||1100),m=c.getAttribute('data-words')*r.width/d;
+      if(r.width<30||m>=FLOOR-.5) return;
+      c.style.setProperty('--fsw',Math.ceil(d*FLOOR/c.getAttribute('data-words'))+'px'); frame(c); dispatchEvent(new Event('resize'));
+    });
+  }
+  var due=null;
+  function soon(){ clearTimeout(due); due=setTimeout(fit,120); }
+  addEventListener('load',soon); addEventListener('resize',soon,{passive:true});
+  document.addEventListener('toggle',soon,true); document.addEventListener('click',soon);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(soon);
+})();
+/* the trail, for the pages without the bar (the tools) */
 (function(){
   if(window.__trailed) return; window.__trailed=1;
   if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){
@@ -2455,6 +2587,137 @@ body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
     }
     put(u+location.hash);
     addEventListener('hashchange',function(){ put(u+location.hash); });
+  }catch(e){}
+})();
+/* Passage return strip for standalone pieces. The address schema below is
+   site.js's own atlas-url block, copied in by the build; check 10b fails
+   when the two differ. */
+/* atlas-url:begin
+   The one place the Atlas address is spelled. The build copies this block,
+   byte for byte, into atlas.html ahead of atlas.js and into the return
+   script of every standalone piece, and fails when a copy drifts or when a
+   view token used anywhere else is not one of VIEWS. Selection is sel and
+   own; mark and owner are read as older spellings and never written. */
+(function (w) {
+  if (w.__atlasUrl) return;
+  var VIEWS = { globe: "Globe", plan: "Planisphere", equal: "Equal Earth", list: "List" };
+  var ALIAS = { eqearth: "equal", planisphere: "plan" };
+  var ROLES = { audit: "Audit", tax: "Tax", fpa: "FP&A", data: "Data", consulting: "Consulting" };
+  var KEYS = ["yaw", "pitch", "zoom", "view", "plan", "sel", "own", "mark", "owner", "doc", "sample", "compare"];
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  function view(v) {
+    v = String(v == null ? "" : v).toLowerCase();
+    if (has(ALIAS, v)) v = ALIAS[v];
+    return has(VIEWS, v) ? v : "globe";
+  }
+  function read(sp) {
+    var v = sp.has("view") ? view(sp.get("view")) : (sp.get("plan") === "1" ? "plan" : null);
+    return {
+      lens: sp.get("lens"), yaw: sp.get("yaw"), pitch: sp.get("pitch"), zoom: sp.get("zoom"), view: v,
+      sel: sp.get("sel") || sp.get("mark"), own: sp.get("own") || sp.get("owner"),
+      doc: sp.get("doc"), sample: sp.get("sample"), compare: sp.get("compare")
+    };
+  }
+  function put(sp, k, v) { if (v == null || v === "" || v === false) sp.delete(k); else sp.set(k, String(v)); }
+  function apply(sp, st) {
+    if ("lens" in st) put(sp, "lens", st.lens && st.lens !== "all" ? st.lens : null);
+    if ("yaw" in st || "pitch" in st) {
+      var ok = st.yaw != null && st.yaw !== "" && st.pitch != null && st.pitch !== "";
+      put(sp, "yaw", ok ? st.yaw : null); put(sp, "pitch", ok ? st.pitch : null);
+    }
+    if ("zoom" in st) put(sp, "zoom", st.zoom != null && +st.zoom !== 1 ? st.zoom : null);
+    if ("view" in st) { sp.delete("plan"); var v = view(st.view); put(sp, "view", v === "globe" ? null : v); }
+    if ("sel" in st) { sp.delete("mark"); put(sp, "sel", st.sel); }
+    if ("own" in st) { sp.delete("owner"); put(sp, "own", st.own); }
+    if ("doc" in st) put(sp, "doc", st.doc);
+    if ("sample" in st) put(sp, "sample", st.sample);
+    if ("compare" in st) put(sp, "compare", st.compare ? "1" : null);
+    return sp;
+  }
+  function strip(sp) { KEYS.forEach(function (k) { sp.delete(k); }); return sp; }
+  function write(st, push) {
+    try {
+      var u = new URL(location.href);
+      apply(u.searchParams, st);
+      var next = u.pathname + u.search + u.hash;
+      if (next === location.pathname + location.search + location.hash) return;
+      if (push) history.pushState(history.state, "", next);
+      else history.replaceState(history.state, "", next);
+    } catch (e) {}
+  }
+  function fromReturn(ret, lens) {
+    var r = lens === "all" ? null : (lens && lens !== "all" ? lens : (ret.lens && ret.lens !== "all" ? ret.lens : null));
+    return {
+      lens: r,
+      yaw: ret.yaw, pitch: ret.pitch, zoom: ret.zoom, view: ret.view,
+      sel: ret.frag || "", own: ret.owner || "", doc: ret.slug || ""
+    };
+  }
+  function label(ret, lens) {
+    var bits = ["Atlas"];
+    if (ret.markTitle) bits.push(ret.markTitle);
+    var v = view(ret.view);
+    if (v !== "globe") bits.push(VIEWS[v]);
+    var r = lens === "all" ? null : (lens && lens !== "all" ? lens : (ret.lens && ret.lens !== "all" ? ret.lens : null));
+    if (r) bits.push(has(ROLES, r) ? ROLES[r] : r);
+    return bits.join(" \u00b7 ");
+  }
+  function returnHref(ret, lens) {
+    var u = new URL("atlas.html", location.href);
+    apply(u.searchParams, fromReturn(ret, lens));
+    return "atlas.html" + u.search;
+  }
+  w.__atlasUrl = { VIEWS: VIEWS, ROLES: ROLES, view: view, read: read, apply: apply, strip: strip,
+                   write: write, fromReturn: fromReturn, label: label, returnHref: returnHref };
+})(window);
+/* atlas-url:end */
+(function(){
+  if(document.getElementById('passage-return')) return;
+  try{
+    if(location.hash && location.hash.length>1){
+      var fid=decodeURIComponent(location.hash.slice(1));
+      var tel=document.getElementById(fid);
+      if(tel){
+        var anc=tel.parentElement;
+        while(anc){ if(anc.tagName==='DETAILS'&&!anc.open) anc.open=true; anc=anc.parentElement; }
+      }
+    }
+  }catch(e){}
+  try{
+    var U=window.__atlasUrl;
+    var raw=sessionStorage.getItem('atlas.return');
+    if(!raw||!U) return;
+    var ret=JSON.parse(raw);
+    if(!ret||!ret.docUrl) return;
+    var pageFile=location.pathname.split('/').pop()||'index.html';
+    var destFile=String(ret.docUrl).split('#')[0].split('?')[0].split('/').pop();
+    if(destFile && destFile!==pageFile) return;
+    var role=new URLSearchParams(location.search).get('lens')||sessionStorage.getItem('lens')||ret.lens||'all';
+    if(role!=='all'&&!Object.prototype.hasOwnProperty.call(U.ROLES,role)) role='all';
+    var nav=document.createElement('nav');
+    nav.id='passage-return';
+    nav.className='passage-ret';
+    nav.setAttribute('aria-label','Return to Atlas mark');
+    var info=document.createElement('span');
+    info.className='passage-ret-info';
+    info.textContent=U.label(ret,role);
+    var acts=document.createElement('span');
+    acts.className='passage-ret-acts';
+    var a=document.createElement('a');
+    a.className='passage-ret-link';
+    a.href=U.returnHref(ret,role);
+    a.textContent='\u2190 Return to exact Atlas mark';
+    var x=document.createElement('button');
+    x.type='button';
+    x.className='passage-ret-x';
+    x.setAttribute('aria-label','Dismiss Atlas return bar');
+    x.textContent='\u00d7';
+    x.addEventListener('click',function(){ try{sessionStorage.removeItem('atlas.return');}catch(e){} nav.remove(); });
+    acts.appendChild(a); acts.appendChild(x);
+    nav.appendChild(info); nav.appendChild(acts);
+    var rb=document.getElementById('__rb');
+    if(rb&&rb.parentNode) rb.parentNode.insertBefore(nav,rb.nextSibling);
+    else document.body.insertBefore(nav,document.body.firstChild);
   }catch(e){}
 })();
 </script>

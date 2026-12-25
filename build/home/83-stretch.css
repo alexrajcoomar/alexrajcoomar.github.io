@@ -1,0 +1,6 @@
+/* ------------------------------------------- after the scenes, on a phone ----
+   Spacing only: no word is moved or dropped. */
+@media (max-width:47.49rem){
+  .close h2{line-height:1.05}
+  .close.band{padding-block:2.5rem}
+}

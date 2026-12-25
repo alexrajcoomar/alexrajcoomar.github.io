@@ -11,9 +11,8 @@
   --paper:#faf9f6;--panel:#f2f0e9;--panel-2:#ebe8df;
   --ink:#16150f;--ink-2:#55524a;--ink-3:#66635a;
   --rule:#ddd9cf;--rule-strong:#bfb9aa;--edge:#8a847c;
-  --accent:#14509b;--tuned:#b3362a;--pass:#1f6b3a;
-  --seg:#d3cec2;--seg-pick:#55524a;
-  --meta-size:.72rem;--meta-track:.08em;--meta-weight:560;
+  --accent:#14509b;--doubt:#8a6200;
+  --meta-size:1rem;--meta-track:0em;--meta-weight:500;
 }
 @media (prefers-color-scheme:dark){
   :root:where(:not([data-theme="light"])){
@@ -21,8 +20,7 @@
     --paper:#0d0e11;--panel:#15161a;--panel-2:#1c1d22;
     --ink:#f3f3f0;--ink-2:#b9bbc1;--ink-3:#8f929a;
     --rule:#26282d;--rule-strong:#3c3e45;--edge:#6f727b;
-    --accent:#8fb6ee;--tuned:#e66767;--pass:#5fb37f;
-    --seg:#34363d;--seg-pick:#b9bbc1;
+    --accent:#8fb6ee;--doubt:#e6c067;
   }
 }
 :root[data-theme="dark"]{
@@ -30,41 +28,42 @@
   --paper:#0d0e11;--panel:#15161a;--panel-2:#1c1d22;
   --ink:#f3f3f0;--ink-2:#b9bbc1;--ink-3:#8f929a;
   --rule:#26282d;--rule-strong:#3c3e45;--edge:#6f727b;
-  --accent:#8fb6ee;--tuned:#e66767;--pass:#5fb37f;
-  --seg:#34363d;--seg-pick:#b9bbc1;
+  --accent:#8fb6ee;--doubt:#e6c067;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
+/* the page grows with the site on a wide screen, by the site's own rule */
+@media (min-width:100rem){html{font-size:clamp(100%,min(.5rem + .5vw,1.76svh),125%)}}
 body{margin:0;background:var(--paper);color:var(--ink);
   font:400 1rem/1.55 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
   font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 a{color:var(--accent)}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;overflow-wrap:anywhere}
-.case{max-width:76rem;margin:0 auto;padding:clamp(1.25rem,4vw,3rem) clamp(1rem,4vw,3rem) 4rem}
+.case{max-width:82rem;margin:0 auto;padding:clamp(1.9rem,4.4vw,3.4rem) clamp(1.25rem,4vw,3rem) 4rem}
 .first{display:grid;gap:1.4rem 0;min-width:0}
 .kicker,.tl,.tn,.ask,caption,.verdict,.papers summary,.line legend{font-size:var(--meta-size);letter-spacing:var(--meta-track);
-  text-transform:uppercase;font-weight:var(--meta-weight);color:var(--ink-3)}
-.kicker{margin:0}
-h1{margin:.35rem 0 0;font-size:clamp(2.1rem,6.2vw,4.4rem);line-height:.98;letter-spacing:-.045em;font-weight:680}
-.tie{margin:.9rem 0 0;max-width:36rem;font-size:1rem;line-height:1.5;color:var(--ink-2)}
+  text-transform:none;font-weight:var(--meta-weight);color:var(--ink-3)}
+.kicker{margin:0;font-size:.95rem;font-weight:480}
+h1{margin:.7rem 0 0;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;font-size:clamp(2.5rem,5.4vw,4.9rem);line-height:1.02;letter-spacing:-.028em;font-weight:400}
+.tie{margin:1.2rem 0 0;max-width:38rem;font-size:1.06rem;line-height:1.5;color:var(--ink-2)}
 .totals{display:grid;grid-template-columns:minmax(0,1fr);gap:.8rem;min-width:0;margin:0}
 .totals p{margin:0;display:grid;gap:.15rem;padding-top:.6rem;border-top:1px solid var(--rule)}
-.totals strong{font-size:clamp(2.3rem,7.2vw,4.4rem);line-height:.95;letter-spacing:-.045em;font-weight:640;
-  font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.totals strong{font-size:clamp(2.3rem,7.2vw,4.4rem);line-height:.95;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;font-weight:400;letter-spacing:-.032em;
+  font-variant-numeric:lining-nums;color:var(--ink);white-space:nowrap}
 .totals .tn{text-transform:none;letter-spacing:0;font-size:.86rem;font-variant-numeric:tabular-nums}
 .totals .prep{border-top:0;padding-top:0;font-size:1.06rem;font-weight:560;color:var(--ink)}
-.marking h2{margin:0;font-size:1.12rem;font-weight:640;letter-spacing:-.01em}
+.marking h2{margin:0;font-size:1.2rem;font-weight:600;letter-spacing:-.01em}
 .ask{margin:.3rem 0 0}
 .marks{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;margin-top:.8rem;max-width:36rem}
 .marks button{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:.1rem;
   min-height:48px;padding:.55rem .9rem;text-align:left;cursor:pointer;
   font:inherit;color:var(--ink);background:transparent;border:1px solid var(--edge);border-radius:0}
-.marks button b{font-size:1.02rem;font-weight:660}
+.marks button b{font-size:1.02rem;font-weight:600}
 .marks button span{color:var(--ink-2);font-size:.9rem}
 .marks button:hover{background:var(--panel)}
 .marks[hidden],.kept[hidden],.kept-do[hidden]{display:none}
-.kept{margin:.9rem 0 0;max-width:36rem;padding:.7rem .9rem;border-left:3px solid var(--ink);background:var(--panel);font-size:1rem}
+.kept{margin:.9rem 0 0;max-width:36rem;padding:.8rem 0 0;border-top:1px solid var(--ink);font-size:1rem}
 .kept-do{margin:.55rem 0 0}
 .kept-do button{min-height:44px;padding:0 .85rem;font:inherit;font-size:.88rem;color:var(--ink);
   background:transparent;border:1px solid var(--edge);border-radius:0;cursor:pointer}
@@ -83,45 +82,39 @@ h1{margin:.35rem 0 0;font-size:clamp(2.1rem,6.2vw,4.4rem);line-height:.98;letter
 .t thead th{font-size:.8rem;font-weight:620;color:var(--ink-2);border-top:0;border-bottom:1px solid var(--ink)}
 .t tbody th{font-weight:560}
 .t-sample tbody th{white-space:nowrap}
-.t tfoot th,.t tfoot td{border-top:1px solid var(--ink);font-weight:640}
+.t tfoot th,.t tfoot td{border-top:1px solid var(--ink);font-weight:600}
 .t .num{text-align:right;white-space:nowrap}
 .why{display:block;font-size:.8rem;font-weight:500;color:var(--ink-3)}
-.t tr.open th,.t tr.open td{color:var(--tuned)}
-.t tr.open .why{color:var(--tuned)}
+.t tr.open th,.t tr.open td{color:var(--doubt)}
+.t tr.open .why{color:var(--doubt)}
 .after:empty{display:none}
-.after{margin-top:2rem;border-top:2px solid var(--ink);padding-top:1.1rem;display:grid;gap:1rem;max-width:56rem;min-width:0}
+.after{margin-top:2rem;border-top:1px solid var(--ink);padding-top:1.1rem;display:grid;gap:1rem;max-width:56rem;min-width:0}
 .own{display:grid;gap:.6rem}
-.out-h{margin:0;font-size:clamp(1.4rem,3vw,1.9rem);letter-spacing:-.02em;font-weight:660}
+.out-h{margin:0;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.1;letter-spacing:-.022em;font-weight:400}
+/* after a mark the page moves only as far as it must to show this heading, so
+   the drawing, where the mark is seen to act, stays on the screen */
+.out-h{scroll-margin-bottom:5rem}
 .out-p{margin:0;max-width:40rem;font-size:1.04rem;line-height:1.55}
-[data-mark="pass"] .out-h{color:var(--tuned)}
 .line{margin:0;padding:.7rem .9rem .8rem;border:1px solid var(--edge);border-radius:0;max-width:40rem;min-width:0}
 .line legend{padding:0 .3rem}
 .lopts{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:.2rem}
 .lopt{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;font-variant-numeric:tabular-nums;cursor:pointer}
 .lopt input{width:1.1rem;height:1.1rem;margin:0;accent-color:var(--ink)}
 .lnote{margin:.2rem 0 0;font-size:.9rem;color:var(--ink-2)}
-.tests-h{margin:1.2rem 0 0;font-size:1.12rem;font-weight:640}
+.tests-h{margin:1.2rem 0 0;font-size:1.12rem;font-weight:600}
 .tests{list-style:none;margin:0;padding:0;display:grid;gap:1.1rem;min-width:0}
 .tests li{border-top:1px solid var(--rule);padding-top:.55rem;min-width:0}
 .tests li p{margin:0 0 .5rem;max-width:40rem}
 .tests li p:first-child{display:flex;flex-wrap:wrap;gap:.2rem .7rem;align-items:baseline}
-.tests b{font-weight:660}
-.pass .verdict{color:var(--pass)}
-.fail .verdict{color:var(--tuned)}
+.tests b{font-weight:600}
+/* what is wrong is gold here and in the drawing; what holds is plain ink */
+.fail .verdict{color:var(--doubt)}
 .fig{margin:.8rem 0 1rem;max-width:40rem}
-.strip{display:block;width:100%;height:auto}
-.strip .seg{fill:var(--seg)}
-.strip .picked{fill:var(--seg-pick)}
-.strip .ex{fill:var(--tuned)}
-.strip .start{stroke:var(--ink);stroke-width:1.2}
 .fig figcaption{margin-top:.5rem;font-size:.86rem;color:var(--ink-2)}
-.key{display:inline-flex;align-items:center;gap:.35rem;margin-right:.9rem;white-space:nowrap}
-.key i{display:inline-block;width:.9rem;height:.55rem}
-.k-seg{background:var(--seg)}.k-pick{background:var(--seg-pick)}.k-ex{background:var(--tuned)}
 .t-je,.t-eff{max-width:40rem}
 .alts{list-style:none;margin:0;padding:0;display:grid;gap:.9rem;max-width:40rem}
 .alts li{border-top:1px solid var(--rule);padding-top:.55rem}
-.alts h3{margin:0 0 .2rem;font-size:1rem;font-weight:640}
+.alts h3{margin:0 0 .2rem;font-size:1rem;font-weight:600}
 .alts p{margin:0;color:var(--ink-2)}
 .src{margin:2.4rem 0 0;max-width:40rem;font-size:.88rem;color:var(--ink-2)}
 @media (min-width:48rem){
@@ -150,7 +143,7 @@ h1{margin:.35rem 0 0;font-size:clamp(2.1rem,6.2vw,4.4rem);line-height:.98;letter
   .t-sample th,.t-sample td,.t-eff th,.t-eff td,.t-j td,.t-j th{border:0;padding:.1rem 0;min-width:0}
   .t-sample td[data-h="Document"],.t-eff tbody th,.t-eff tfoot th,.t-j tfoot th{grid-column:1 / -1}
   .t-sample td[data-h="Booked to"]::before,.t-sample td[data-h="Belongs in"]::before,.t-eff td::before,.t-j td::before{content:attr(data-h);display:block;font-size:.7rem;
-    letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:560;white-space:normal}
+    letter-spacing:.06em;text-transform:none;color:var(--ink-3);font-weight:560;white-space:normal}
   .t-eff tfoot tr,.t-j tfoot tr{border-top:1px solid var(--ink)}
   .t-sample td[data-h="Agrees"]::before{content:"Agrees ";color:var(--ink-3);font-size:.8rem}
   .t-sample td[data-h="Document"]{font-size:.88rem}
@@ -159,6 +152,198 @@ h1{margin:.35rem 0 0;font-size:clamp(2.1rem,6.2vw,4.4rem);line-height:.98;letter
   .t-j td[data-h="Vendor"]{grid-column:span 2}
 }
 @media print{.marks,.kept-do,.papers summary{display:none}.papers{display:block}.jscroll{max-height:none;overflow:visible}}
+
+/* ---- the sampling dial, from build/home/ ---- */
+/* One handle for everything a reader can take hold of: a ring with two
+   arrows along the way it moves. Used as the thumb of a slider, or alone. */
+:root{--doubt:#8a6200}                      /* gold: a doubt, or the one thing that is wrong */
+:root[data-theme="dark"]{--doubt:#e6c067}
+:root{
+  --grip-x:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none' stroke='%2314509b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 10.5 7.5 15l4.5 4.5M18 10.5l4.5 4.5-4.5 4.5M8 15h14'/%3E%3C/svg%3E");
+  --grip-y:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none' stroke='%2314509b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.5 12 15 7.5l4.5 4.5M10.5 18l4.5 4.5 4.5-4.5M15 8v14'/%3E%3C/svg%3E")}
+:root[data-theme="dark"]{
+  --grip-x:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none' stroke='%238fb6ee' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 10.5 7.5 15l4.5 4.5M18 10.5l4.5 4.5-4.5 4.5M8 15h14'/%3E%3C/svg%3E");
+  --grip-y:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none' stroke='%238fb6ee' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.5 12 15 7.5l4.5 4.5M10.5 18l4.5 4.5 4.5-4.5M15 8v14'/%3E%3C/svg%3E")}
+.grip{width:34px;height:34px;border:1.5px solid var(--accent);border-radius:50%;background:var(--paper) var(--grip-x) center/28px no-repeat;cursor:ew-resize}
+.grip.y{background-image:var(--grip-y);cursor:ns-resize}
+/* a slider along a drawing: the line under the thumb is the drawing's own */
+.hand{position:absolute;margin:0;height:44px;background:none;-webkit-appearance:none;appearance:none;cursor:ew-resize}
+.hand::-webkit-slider-runnable-track{height:44px;background:none}
+.hand::-moz-range-track{height:44px;background:none}
+.hand::-webkit-slider-thumb{-webkit-appearance:none;box-sizing:border-box;width:34px;height:34px;margin-top:5px;border:1.5px solid var(--accent);border-radius:50%;background:var(--paper) var(--grip-x) center/28px no-repeat}
+.hand::-moz-range-thumb{box-sizing:border-box;width:34px;height:34px;border:1.5px solid var(--accent);border-radius:50%;background:var(--paper) var(--grip-x) center/28px no-repeat}
+.hand:focus-visible{outline:0}
+.hand:focus-visible::-webkit-slider-thumb{outline:2px solid var(--accent);outline-offset:4px}
+.hand:focus-visible::-moz-range-thumb{outline:2px solid var(--accent);outline-offset:4px}
+/* a word that comes or goes as a drawing is worked is there or it is not:
+   where the drawing stands decides which, and the change is made in time, the
+   old one leaving as the new one comes, so none is left pale when the scroll
+   rests. .word is such a word, .off one that is not there */
+.word{transition:opacity .16s ease-out}
+.word.off{opacity:0!important;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.word{transition:none}}
+@media print{.word{transition:none!important}}
+/* the line that says what the hand can do, in one voice in every scene */
+.invite{margin:0;font-size:1rem;line-height:1.5;color:var(--ink-2)}
+.invite b{font-weight:600;color:var(--accent)}
+@media print{.hand,.grip,.invite{display:none!important}}
+/* ---------------------------------------------------- the sampling dial ----
+   Fifteen rings of payments, engraved. The still drawing and the sample are
+   one SVG: a class lights the payments a start picks, and the fine strokes
+   are hairs of paper laid over them, so both themes and paper follow. */
+.dl{display:grid;grid-template-columns:minmax(0,1fr);gap:1.4rem 0;
+  --dl-quiet:light-dark(color-mix(in srgb,var(--ink-3) 72%,var(--paper)),color-mix(in srgb,var(--ink-2) 52%,var(--paper)));--dl-gold:light-dark(#a87800,#e6c067)}
+.dl-lead{margin:1.1rem 0 0;font-size:1.12rem;line-height:1.55;color:var(--ink);max-width:34rem}
+.dl-face{position:relative;width:min(100%,34rem);aspect-ratio:1;margin:0 auto;container-type:inline-size;-webkit-user-select:none;user-select:none}
+.dl-live-face{cursor:grab}
+.dl-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none}
+.dl-pm{stroke:var(--dl-quiet)}
+.dl-pm.on{stroke:var(--accent)}
+.dl-pm.x{stroke:color-mix(in srgb,var(--dl-gold) 48%,var(--paper))}
+.dl-pm.x.on{stroke:var(--dl-gold)}
+.dl-cuts{stroke:var(--paper);stroke-width:1.4px;vector-effect:non-scaling-stroke}
+.dl-g5,.dl-g3{stroke:var(--paper)}
+.dl-g3{display:none}
+.dl-hair{stroke:var(--rule);stroke-width:1px;vector-effect:non-scaling-stroke}
+.dl-gold{stroke:var(--dl-gold);stroke-width:3.6}
+.dl-caps{stroke:var(--dl-gold);stroke-width:1px;vector-effect:non-scaling-stroke}
+.dl-ticks{stroke:color-mix(in srgb,var(--ink-3) 70%,var(--paper));stroke-width:1px;vector-effect:non-scaling-stroke}
+.dl-needle line,.dl-needle circle{stroke:var(--ink);stroke-width:1.3px;vector-effect:non-scaling-stroke}
+.dl-needle circle{fill:var(--paper)}
+.dl-turn{position:absolute;inset:0;pointer-events:none}
+.dl-grip{position:absolute;left:50%;top:3%;margin:-17px 0 0 -17px;box-sizing:border-box;pointer-events:auto;touch-action:none}
+.dl-grip::before{content:"";position:absolute;inset:-7px;border-radius:50%}
+.dl-read{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:30%;text-align:center;line-height:1.2}
+.dl-read span{display:block;font-size:max(.75rem,2.4cqw);color:var(--ink-2)}
+.dl-read b{display:block;font-family:var(--serif);font-weight:400;font-size:6cqw;letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;color:var(--ink)}
+.dl-lab{position:absolute;transform:translate(-50%,-50%);font-size:.75rem;line-height:1;color:var(--ink-3);font-variant-numeric:tabular-nums;pointer-events:none}
+.dl-say{min-width:0}
+.dl-fig{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .85rem;margin:0}
+.dl-fig b{font-family:var(--serif);font-size:clamp(3rem,5vw,4.6rem);line-height:1;font-weight:400;letter-spacing:-.035em;color:var(--ink);font-variant-numeric:lining-nums;white-space:nowrap}
+.dl-fig span{font-size:1.08rem;color:var(--ink)}
+.dl-range{position:relative;height:44px;margin-top:.7rem;max-width:34rem}
+.dl-line{position:absolute;left:17px;top:17px;width:calc(100% - 34px);height:10px}
+.dl-base{fill:var(--rule-strong)}
+.dl-c{fill:var(--dl-gold)}
+.dl-range .hand{left:0;top:0;width:100%;touch-action:pan-y}
+.dl-ends{position:relative;display:flex;justify-content:space-between;margin:0;padding:0 17px;max-width:34rem;font-size:.8rem;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.dl-miss{position:absolute;transform:translateX(-50%)}
+.dl-state{margin:1rem 0 0;font-size:1.2rem;line-height:1.4;font-weight:600;color:var(--doubt);min-height:2.8em}
+.dl.miss .dl-state{color:var(--ink)}
+.dl-sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.dl-how{margin:.6rem 0 0;font-size:1.05rem;line-height:1.55;color:var(--ink-2);max-width:34rem}
+.dl .invite{margin-top:1rem;max-width:34rem}
+.dl-go{min-height:44px;margin:-.6rem 0;padding:0;border:0;background:none;font:inherit;font-weight:600;color:var(--accent);cursor:pointer}
+.dl-go:hover{text-decoration:underline;text-underline-offset:.25em}
+.dl .links{margin-top:.6rem}
+.dl .links a{font-size:1.05rem}
+@media (min-width:64rem){
+  /* words to the left, the dial beside them for the height of both */
+  .dl{grid-template-columns:minmax(15rem,.8fr) minmax(0,1.2fr);grid-template-rows:auto 1fr;column-gap:clamp(2.2rem,3.6vw,3.6rem);align-items:start}
+  .dl-head{grid-column:1;grid-row:1}
+  .dl-face{grid-column:2;grid-row:1/span 2;justify-self:end;margin:0;width:min(calc(100% - 1.2rem),40rem,calc(100svh - 7rem))}
+  .dl-say{grid-column:1;grid-row:2}
+}
+/* three strokes to a payment where five would blur: a small dial, or a screen
+   with one dot to a pixel */
+@media (max-width:47.49rem),(max-resolution:1.4dppx){
+  .dl-g5{display:none}
+  .dl-g3{display:inline}
+}
+@media (max-width:47.49rem){.dl-gold{stroke-width:5}}
+@media print{.dl{break-inside:avoid}.home #sample{padding-block:1rem 0;margin-block:0;min-height:0}.dl-state{min-height:0}.dl-turn,.dl-range .hand,.dl-go{display:none}}
+@media (min-width:100rem){
+  /* a large screen gets a large instrument */
+  .dl-face{width:min(calc(100% - 1.2rem),48rem,calc(100svh - 6rem))}
+}
+/* in the case it names the payments, listed under the dial in columns */
+.dl-case{margin:1.2rem 0 .4rem;--serif:"SourceSerif4","Iowan Old Style",Georgia,serif}
+.dl-case .dl-face{width:min(100% - 1rem,32rem)}
+.dl-case-odd{margin:0 0 1rem;font-size:1.02rem;line-height:1.5;color:var(--ink)}
+.dl-case-h{margin:0 0 .35rem;font-weight:600;font-size:.95rem;color:var(--ink)}
+.dl-picks{margin:0;padding:0;list-style:none;font-size:.9rem;line-height:1.75;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.dl-picks li{margin:0;padding:0;border:0;break-inside:avoid}
+.dl-picks li.odd{color:var(--doubt);font-weight:600}
+.dl-case-odd .nb{white-space:nowrap}
+.fig-dial figcaption{margin-top:1rem}
+.inspect{margin:.2rem 0 .9rem}
+@media (min-width:40rem){.dl-picks{columns:2;column-gap:2rem}}
+@media (min-width:64rem){
+  .dl-case{grid-template-columns:minmax(0,1.25fr) minmax(13rem,.75fr);grid-template-rows:auto auto;column-gap:2.4rem}
+  .dl-case .dl-face{grid-column:1;grid-row:1;justify-self:start;margin:0;width:calc(100% - 1rem)}
+  .dl-case .dl-say{grid-column:2;grid-row:1;align-self:center}
+  .dl-case .dl-list{grid-column:1/-1}
+}
+/* the wings. --wg-dr and --wg-cr are the site's --accent and its --debit;
+   --wg-doubt is the gold, which appears only after a mark, with its words */
+:root{--wg-dr:#14509b;--wg-cr:#a8371f;--wg-doubt:#8a6200;--wg-faint:.66}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){--wg-dr:#8fb6ee;--wg-cr:#d98d76;--wg-doubt:#e6c067;--wg-faint:.58}}
+:root[data-theme="dark"]{--wg-dr:#8fb6ee;--wg-cr:#d98d76;--wg-doubt:#e6c067;--wg-faint:.58}
+
+.wg{margin:1.1rem 0 0;min-width:0}
+.wg-box{position:relative}
+.wg-svg{display:block;width:100%;height:auto;overflow:visible;fill:none}
+/* units are half pixels. Plain class selectors reach inside the <use> copy.
+   Fine lines .9 px and .65 px, account edges 1.3, outline 1.6, veins 1.8 */
+.wf,.wb,.wo,.wv,.wg-patch,.wg-rim{stroke:currentColor;stroke-linejoin:round}
+.wf{stroke-width:1.7;stroke-opacity:.85}
+.wf1,.wf3{stroke-width:1.3;stroke-opacity:.75}
+/* the inner band is the largest and its lines cross every vein: kept quiet */
+.wf0{stroke-width:1.4;stroke-opacity:var(--wg-faint)}
+.wb{stroke-width:2.6}
+.wo{stroke-width:3.2}
+.wv{stroke-width:3.6}
+.wg.tall .wf{stroke-width:2.2}.wg.tall .wf1,.wg.tall .wf3{stroke-width:1.7}
+.wg.tall .wb{stroke-width:2.8}.wg.tall .wo{stroke-width:3}.wg.tall .wv{stroke-width:3.2}
+.wg-dr{color:var(--wg-dr)}.wg-cr{color:var(--wg-cr)}
+.wg-rule{stroke:var(--ink-3);stroke-width:1.6}
+.wg-halo{stroke:var(--paper);stroke-width:12}
+.wg-on{stroke:var(--ink);stroke-width:6}
+.wg-doubt{stroke:var(--wg-doubt);stroke-width:6}
+.wg-patch{stroke:var(--wg-doubt);stroke-width:1.9}
+.wg-rim{stroke:var(--wg-doubt);stroke-width:3}
+.wg-gold-words{color:var(--wg-doubt);font-weight:600}
+.wg-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* the words set over the drawing: HTML, so they keep the page's sizes */
+.wg{display:grid;grid-template-columns:minmax(0,1fr)}
+.wg-box{grid-row:1;grid-column:1}
+.wg-side{position:absolute;top:0;pointer-events:none;margin:0;font-size:.82rem;line-height:1.35;color:var(--ink-3)}
+.wg-side.l{right:calc(50% + .55rem)}.wg-side.r{left:calc(50% + .55rem)}
+
+/* arrows in the notch between the lower veins */
+.wg-keys{position:absolute;left:50%;bottom:1.05rem;transform:translateX(-50%);display:flex}
+.wg-keys[hidden]{display:none}
+.wg-keys button{width:44px;height:44px;padding:0;background:transparent;border:0;color:var(--ink-3);font:inherit;font-size:1.25rem;cursor:pointer}
+.wg-keys button:hover{color:var(--ink)}
+.wg-box:focus-visible,.wg-keys button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* the caption, and in its place the entry being read */
+.wg-cap,.wg-read{grid-row:2;grid-column:1;margin:.45rem 0 0;font-size:.86rem;line-height:1.45;color:var(--ink-2)}
+.wg-read{visibility:hidden}
+.wg.picked .wg-cap{visibility:hidden}
+.wg.picked .wg-read{visibility:visible}
+.wg-read b{font:400 1.5rem/1.2 "SourceSerif4","Iowan Old Style",Georgia,serif;color:var(--ink);font-variant-numeric:lining-nums;margin-right:.6rem}
+.wg-read span{display:inline}
+.wg-read .wg-more{display:block;color:var(--ink-3)}
+
+/* a phone: the arrows go under the drawing */
+.wg.tall .wg-keys{position:static;transform:none;justify-content:center;margin-top:.2rem}
+.wg.tall .wg-box{padding-top:1.35rem}
+@media (min-width:64rem){
+  /* the drawing adds height to the right column only: the left keeps its own */
+  .first{grid-template-rows:auto 1fr}
+  .first>.wg{grid-column:2;grid-row:2;align-self:start}
+}
+@media print{
+  .wg-keys,.wg-read{display:none}
+  .wg.picked .wg-cap{visibility:visible}
+  .wg-dr,.wg-cr{color:#000}
+  .wg-halo{stroke:#fff}
+  .wg .wf{stroke-width:1.1}.wg .wf0{stroke-width:.9}.wg .wb{stroke-width:1.6}.wg .wo{stroke-width:2.2}.wg .wv{stroke-width:2.2}
+  /* narrower on paper, so the drawing and its caption stay on the first page */
+  .wg{break-inside:avoid;max-width:4.3in;width:100%;justify-self:center;margin-inline:auto}
+}
 </style>
 <!--__meta-->
 <meta name="color-scheme" content="light dark">
@@ -181,19 +366,214 @@ h1{margin:.35rem 0 0;font-size:clamp(2.1rem,6.2vw,4.4rem);line-height:.98;letter
 <meta name="twitter:image" content="https://alexrajcoomar.net/cards/would-you-pass.png">
 <script>
 (function(){
-  var d=document.documentElement;
-  try{var t=localStorage.getItem('theme'); if(t) d.setAttribute('data-theme',t);}catch(e){}
+  var d=document.documentElement,t='dark',paper=false;
+  function kept(){ try{ return localStorage.getItem('theme')==='light'?'light':'dark'; }catch(e){ return t; } }
+  function set(v){
+    if(v===d.getAttribute('data-theme')) return;
+    var own=document.getElementById('themeBtn')||document.getElementById('themebtn');
+    if(own) own.click();
+    if(d.getAttribute('data-theme')!==v) d.setAttribute('data-theme',v);
+  }
+  t=kept(); d.setAttribute('data-theme',t); window.__theme=set;
   new MutationObserver(function(){
-    try{
-      var v=d.getAttribute('data-theme');
-      if(v) localStorage.setItem('theme',v); else localStorage.removeItem('theme');
-    }catch(e){}
+    var v=d.getAttribute('data-theme');
+    if(v!=='light'&&v!=='dark'){ d.setAttribute('data-theme','dark'); return; }
+    if(paper||v===t) return;
+    t=v; try{ localStorage.setItem('theme',v); }catch(e){}
   }).observe(d,{attributes:true,attributeFilter:['data-theme']});
+  addEventListener('storage',function(e){ if(e.key==='theme') set(kept()); });
+  addEventListener('pageshow',function(e){ if(e.persisted) set(kept()); });
+  addEventListener('beforeprint',function(){ paper=true; set('light'); });
+  addEventListener('afterprint',function(){ set(t); setTimeout(function(){ paper=false; },0); });
 })();
 </script>
+<link rel="stylesheet" href="pieces.css?v=76c41817">
+
+<style id="__title">@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}h1{view-transition-name:piece-title;width:fit-content}</style>
 <!--/__meta-->
 </head>
 <body>
+<!--__rb-->
+<!-- injected by the site build: a way back into the site from a standalone
+     piece. A static bar at the top, so it is visible on arrival, and a pill
+     that appears once you have scrolled past it, so there is always a way out.
+     Self-contained, because these pages do not load the site stylesheet. -->
+<style id="__rb-style">
+/* the piece's title in the shell's serif, so the page a reader lands on speaks
+   in the voice of the page they left; everything under the title is its own */
+@font-face{font-family:"SourceSerif4";font-style:normal;font-weight:400 640;font-display:swap;src:url("fonts/sourceserif4-chrome.woff2") format("woff2")}
+@font-face{font-family:"SourceSerif4";font-style:italic;font-weight:400;font-display:swap;src:url("fonts/sourceserif4-chrome-italic.woff2") format("woff2")}
+h1{font-family:"SourceSerif4","Iowan Old Style",Georgia,serif !important;font-weight:400 !important;letter-spacing:-.024em !important;line-height:1.04 !important;font-optical-sizing:auto}
+h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spacing:-.016em}
+/* The main header, line for line: the same column, the same height, the name
+   in the same serif at the same size, so the bar holds still when a reader
+   comes in from the site. --u is the site's rem, for a page that sets its own,
+   and it grows on a wide screen by the rule the site's own does. */
+@media (min-width:100rem){#__rb#__rb{--u:clamp(16px,min(8px + .5vw,1.76svh),20px)}}
+#__rb{
+  --u:max(16px,1rem);--g:clamp(20px,4vw,48px);
+  box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:0 calc(var(--u)*2);
+  width:auto;max-width:none;margin:0;padding:0 calc(var(--g) + max(0px,50% - var(--u)*41));border:0;border-bottom:1px solid #ddd9cf;border-radius:0;background:#faf9f6;
+  font:520 calc(var(--u)*.95)/1.6 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  letter-spacing:-.005em;color:#55524a;text-align:left;
+}
+#__rb a{color:#55524a;border:0;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;min-height:44px}
+#__rb a:hover{color:#14509b}
+#__rb .__rb-home{min-height:calc(var(--u)*4.25);margin-right:auto;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;font-optical-sizing:auto;font-weight:400;font-size:calc(var(--u)*1.5);line-height:1.6;letter-spacing:-.022em;white-space:nowrap;color:#16150f}
+#__rb .__rb-go{display:flex;align-items:center;gap:0 calc(var(--u)*1.9);margin-right:44px}
+#__rb .__rb-right{display:flex;align-items:center;gap:0 calc(var(--u)*.75)}
+#__rb .__rb-right .__rb-cv{padding:0 calc(var(--u)*1.15);min-height:44px;box-sizing:border-box;background:#16150f;color:#faf9f6;font-size:calc(var(--u)*.92);font-weight:600;letter-spacing:normal}
+#__rb .__rb-right .__rb-cv:hover{background:#14509b;color:#faf9f6}
+/* the other theme, as the main pages offer it; without scripts it is absent */
+#__rb #__rb-theme{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:#55524a;cursor:pointer}
+#__rb #__rb-theme[hidden]{display:none}
+#__rb #__rb-theme:hover{color:#14509b}
+#__rb #__rb-theme:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+#__rb #__rb-theme svg{display:block;width:18px;height:18px;min-width:0;max-width:none;margin:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#__rb #__rb-theme .__rb-sun{display:none}
+:root[data-theme="dark"] #__rb #__rb-theme .__rb-sun{display:block}
+:root[data-theme="dark"] #__rb #__rb-theme .__rb-moon{display:none}
+/* a piece's own theme button gives way to the bar's, which presses it */
+:root #themeBtn,:root #themebtn{display:none !important}
+/* the piece's own facts, from the measurement that counts every page, and
+   how it was made, in the owner's words from pieces.json. They stand under
+   the bar's one line, on the page's own ground. */
+#__rb:has(.__rb-row){border-bottom-width:0}
+#__rb:has(.__rb-row)::after{content:"";order:2;flex:0 0 100%;height:1px;background:#ddd9cf;box-shadow:-50vw 0 #ddd9cf,50vw 0 #ddd9cf}
+#__rb.__rb-under:has(.__rb-row)::after{display:none}
+#__rb#__rb .__rb-row,#__rb#__rb .__rb-from{font-size:calc(var(--u)*.875);line-height:1.5;letter-spacing:0;margin:0;padding:calc(var(--u)*.85) 0 0;border:0;background:none;box-shadow:none}
+#__rb .__rb-row{order:3;flex:1 1 auto;color:#55524a}
+#__rb .__rb-from{order:4;flex:0 1 auto;font-weight:400;color:#55524a}
+#__rb .__rb-from[open]{flex-basis:100%}
+#__rb .__rb-from summary{cursor:pointer;gap:0;min-height:0;padding:0;border:0;font:inherit;font-weight:500;list-style:none;background:none;color:inherit}
+#__rb .__rb-from summary::-webkit-details-marker{display:none}
+#__rb .__rb-from summary::before{content:"+";display:inline-block;width:.9em}
+#__rb .__rb-from[open] summary::before{content:"\2212"}
+#__rb .__rb-from summary:hover{color:#14509b}
+#__rb .__rb-from summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#__rb .__rb-from p{margin:.35rem 0 .3rem;max-width:72ch;font:inherit;color:inherit}
+#__rb .__rb-from b{font-weight:600}
+@media (max-width:60rem){#__rb{column-gap:calc(var(--u)*1.2)}#__rb .__rb-go{gap:0 calc(var(--u)*1.35)}}
+@media (max-width:44rem){
+  /* two rows, as on the main pages: the name and the controls, then the places */
+  #__rb{column-gap:0}
+  #__rb .__rb-home{min-height:calc(var(--u)*3.45);font-size:calc(var(--u)*1.32)}
+  #__rb .__rb-right{gap:0 calc(var(--u)*.3)}
+  #__rb .__rb-right .__rb-cv{padding:0 calc(var(--u)*.85);min-height:38px;font-size:calc(var(--u)*.88)}
+  #__rb .__rb-go{order:1;flex:1 0 100%;gap:0 calc(var(--u)*1.75);margin:0;border-top:1px solid #ddd9cf}
+  /* the facts take two short lines, the second shared with how it was made */
+  #__rb#__rb .__rb-row{display:contents}
+  #__rb#__rb .__rb-row,#__rb#__rb .__rb-from{font-size:calc(var(--u)*.8125)}
+  #__rb .__rb-row>*{order:3;padding-top:calc(var(--u)*.7);margin-right:calc(var(--u)*.45)}
+  #__rb .__rb-row>.dossier-counts{flex:1 1 60%;margin-right:0}
+  #__rb .__rb-row>.dossier-cites{padding-top:0}
+  #__rb#__rb .__rb-from{padding-top:0}
+  #__rb .__rb-from[open]{order:5}
+  #__rb .__rb-from summary{display:flex;align-items:center;min-height:44px}
+  #__rb-pill a,#__rb-hire .hire-links a{
+    min-height:44px;min-width:44px;align-items:center;padding-block:.35rem
+  }
+}
+@media (max-width:22.5rem){#__rb .__rb-home{font-size:calc(var(--u)*1.2)}#__rb .__rb-right .__rb-cv{padding:0 calc(var(--u)*.65)}#__rb #__rb-theme{width:38px}}
+/* The script in the head puts the reader's choice on <html>, or dark where
+   there is none, before anything is painted. The media query is for a browser
+   that runs no scripts, which gets the theme its system asks for. Keyed to the
+   media query alone, the bar stayed paper-white across the top of an essay
+   the reader had just switched to dark, and read as a rendering fault. */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #__rb{background:#0d0e11;border-bottom-color:#26282d;color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb a{color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb a:hover{color:#8fb6ee}
+  :root:not([data-theme="light"]) #__rb .__rb-home{color:#f3f3f0}
+  :root:not([data-theme="light"]) #__rb .__rb-right .__rb-cv{background:#f3f3f0;color:#0d0e11}
+  :root:not([data-theme="light"]) #__rb .__rb-right .__rb-cv:hover{background:#8fb6ee;color:#0d0e11}
+  :root:not([data-theme="light"]) #__rb .__rb-row{color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb .__rb-from{color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb .__rb-from summary:hover{color:#8fb6ee}
+  :root:not([data-theme="light"]) #__rb::after{background:#26282d;box-shadow:-50vw 0 #26282d,50vw 0 #26282d}
+  :root:not([data-theme="light"]) #__rb .__rb-go{border-color:#26282d}
+  :root:not([data-theme="light"]) #__rb #__rb-theme{color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb #__rb-theme:hover{color:#8fb6ee}
+}
+:root[data-theme="dark"] #__rb{background:#0d0e11;border-bottom-color:#26282d;color:#b9bbc1}
+:root[data-theme="dark"] #__rb a{color:#b9bbc1}
+:root[data-theme="dark"] #__rb a:hover{color:#8fb6ee}
+:root[data-theme="dark"] #__rb .__rb-home{color:#f3f3f0}
+:root[data-theme="dark"] #__rb .__rb-right .__rb-cv{background:#f3f3f0;color:#0d0e11}
+:root[data-theme="dark"] #__rb .__rb-right .__rb-cv:hover{background:#8fb6ee;color:#0d0e11}
+:root[data-theme="dark"] #__rb .__rb-row{color:#b9bbc1}
+:root[data-theme="dark"] #__rb .__rb-from{color:#b9bbc1}
+:root[data-theme="dark"] #__rb .__rb-from summary:hover{color:#8fb6ee}
+:root[data-theme="dark"] #__rb::after{background:#26282d;box-shadow:-50vw 0 #26282d,50vw 0 #26282d}
+:root[data-theme="dark"] #__rb .__rb-go{border-color:#26282d}
+:root[data-theme="dark"] #__rb #__rb-theme{color:#b9bbc1}
+:root[data-theme="dark"] #__rb #__rb-theme:hover{color:#8fb6ee}
+/* The browser's own scrollbars and form controls follow the face in force,
+   not the operating system: the lines the site stylesheet carries, wrapped
+   in :where() so they weigh nothing. This block sits after the piece's own
+   styles, and a piece that declares its own color-scheme keeps it; a page
+   whose head declares itself light only stays light. */
+:where(:root){color-scheme:light}
+@media (prefers-color-scheme:dark){:where(:root:where(:not([data-theme="light"]))){color-scheme:dark}}
+:where(:root[data-theme="dark"]){color-scheme:dark}
+:where(:root:has(meta[name="color-scheme"][content="light"])){color-scheme:light}
+/* dossier-chrome:start */
+#__rb{--meta-size:.875rem;--meta-track:0em;--meta-weight:500;--thead-weight:670;--radius:0px;--ink-2:#55524a;--ink-3:#66635a;--rule:#ddd9cf;--rule-strong:#bfb9aa;}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) #__rb{--meta-size:.875rem;--meta-track:0em;--meta-weight:500;--thead-weight:670;--radius:0px;--ink-2:#b9bbc1;--ink-3:#8f929a;--rule:#26282d;--rule-strong:#3c3e45;}}
+:root[data-theme="dark"] #__rb{--meta-size:.875rem;--meta-track:0em;--meta-weight:500;--thead-weight:670;--radius:0px;--ink-2:#b9bbc1;--ink-3:#8f929a;--rule:#26282d;--rule-strong:#3c3e45;}
+#__rb .dossier{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem .75rem;
+  font-family:inherit;font-size:.875rem;letter-spacing:0;font-weight:480;
+  line-height:1.5;text-transform:none;font-variant-numeric:tabular-nums;
+  color:var(--ink-2);border-top:1px solid var(--rule);padding-top:.5rem;
+}
+#__rb .dossier > *{min-width:0;white-space:normal;overflow-wrap:anywhere}
+#__rb .dossier .kind,#__rb .dossier .surf{font-family:inherit}
+#__rb .dossier .tag,#__rb .dossier .metadate{letter-spacing:0}
+/* dossier-chrome:end */
+@media print{#__rb{display:none !important}}
+</style>
+<nav id="__rb" aria-label="Portfolio">
+  <a class="__rb-home" href="index.html">Alex Rajcoomar</a>
+  <span class="__rb-go"><a href="library.html">Work</a><a href="atlas.html">Atlas</a><a href="about.html">About</a></span>
+  <span class="__rb-right"><button type="button" id="__rb-theme" aria-label="Light theme" title="Light theme" hidden><svg class="__rb-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="__rb-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.2A8 8 0 0 1 9.8 4 8 8 0 1 0 20 14.2Z"/></svg></button><a class="__rb-cv" href="resume.html">Resume</a></span>
+</nav>
+<script>
+/* the bar's theme button: one press, the other theme, kept for every page */
+(function(){
+  var b=document.getElementById('__rb-theme'),d=document.documentElement;
+  if(!b||!window.__theme) return;
+  function other(){ return d.getAttribute('data-theme')==='light'?'dark':'light'; }
+  function say(){ var t=other()==='light'?'Light theme':'Dark theme'; b.setAttribute('aria-label',t); b.title=t; }
+  b.addEventListener('click',function(){ window.__theme(other()); });
+  new MutationObserver(say).observe(d,{attributes:true,attributeFilter:['data-theme']});
+  say(); b.hidden=false;
+})();
+/* the trail: which passages this browser has opened. The atlas reads it and
+   rings them; the record lives in localStorage and never leaves the machine. */
+(function(){
+  if(window.__trailed) return; window.__trailed=1;
+  if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){
+    addEventListener('load',function(){setTimeout(function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});},6000);});
+  }
+  try{
+    var k='atlas.trail';
+    var u=location.pathname.split('/').pop()||'index.html';
+    var t2=JSON.parse(localStorage.getItem(k)||'{}');
+    function put(key){
+      if(t2[key]||Object.keys(t2).length<500){
+        t2[key]=(t2[key]||0)+1;
+        try{localStorage.setItem(k,JSON.stringify(t2));}catch(e){}
+      }
+    }
+    put(u+location.hash);
+    addEventListener('hashchange',function(){ put(u+location.hash); });
+  }catch(e){}
+})();
+</script>
+<!--/__rb-->
+
 <!--__case-->
 <main id="main" class="case">
   <div class="first">
@@ -205,10 +585,21 @@ h1{margin:.35rem 0 0;font-size:clamp(2.1rem,6.2vw,4.4rem);line-height:.98;letter
     <section class="totals" aria-label="The trial balance">
       <p><span class="tl">Trial balance</span><strong>$0.00</strong><span class="tn">Debits $34,799.08 &#183; credits $34,799.08</span></p>
       <p class="prep">Every entry balances. The preparer recommends a pass.</p>
+<figure class="wg" id="wg" data-year="2026" data-accounts="6100 Office supplies|6400 Cleaning|6150 Software subscriptions|6300 Repairs and maintenance|6200 Courier and postage">
+<div class="wg-box">
+<svg class="wg-svg" viewBox="0 0 1150 920" role="img" aria-label="The journal drawn in two matching halves. Fourteen veins are the quarter’s weeks; five bands are the accounts, from the middle out office supplies, cleaning, software subscriptions, repairs and maintenance and courier and postage; area is dollars. Left, debits; right, the same entries credited to Bank. 180 entries, $34,799.08 on each side."><defs><g id="wg-half"><path class="wf wf0" d="M543 312l-12 4-12 6-10 6-9 8-8 9-6 10-5 10-3 12M527 281l-16 6-13 7-14 9-11 10-10 11-9 13-7 15-5 14M511 259l-18 7-15 8-15 11-13 13-12 13-9 15-7 14-6 17M492 242l-18 9-17 10-15 12-13 13-12 14-10 17-8 16-6 17M473 229l-19 10-16 11-15 13-14 14-11 15-11 17-8 19-6 17M452 220l-17 10-15 12-15 13-14 15-11 16-10 16-9 18-7 19M432 212l-17 12-15 13-14 13-12 15M364 278l-7 12-8 14-6 15-5 16M413 206l-12 9-14 12-12 12-11 13M347 275l-7 13-7 14-6 13-5 15M396 201l-22 19-19 20M331 272l-13 26-6 14-4 13M379 197l-17 14-16 17M316 270l-13 26-9 25M361 194l-22 22M302 268l-12 24-9 25M288 267l-11 22-8 23M274 266l-9 20-8 22M261 266l-8 18-7 19M248 267l-7 16-5 15M235 269l-9 23M221 274l-4 9M478 428l3 14 6 13 8 13 10 10 12 9 14 7 15 4 15 2M442 434l5 19 7 17 11 17 14 14 15 12 10 6 9 4 19 7 21 3M415 439l2 12 3 9 4 10 5 11 6 10 6 10 8 9 9 8 9 8 9 7 10 6 12 6 11 5 11 3 13 3 12 2M392 444l2 12 4 13 5 12 6 11 6 10 7 11 10 11 9 10 10 9 12 8 11 7 11 5 13 6 13 4 14 4 13 2M372 449l3 14 4 12 5 14 7 13 8 13 8 12 9 10 11 10 11 10 13 9 13 8 12 7 14 6 14 4 13 4 15 3M354 454l6 24 6 14 5 12M382 523l12 16 14 16 17 15 18 13 19 10 21 10 21 7 22 5M337 459l7 24 9 23M374 540l13 17 15 14 16 14 19 13 19 10 21 10 20 6 24 6M322 464l6 22 9 22M366 556l13 15 17 16 16 13 20 12 18 10 21 9 22 8 22 5M308 470l6 20 7 20M360 571l14 15 17 16 18 13 18 11 19 10 20 8 21 7 21 6M295 475l5 19 7 17M353 584l14 14 17 15 17 13 19 12 20 10 20 9 21 7 21 5M282 482l5 14 5 15M345 595l16 15 20 17 20 14 21 12M434 659l30 12 31 9M271 489l7 21M338 605l18 17 16 14 18 12 20 13M445 677l22 8 20 6M261 499l2 6M331 615l16 16 16 13 20 14 17 10M457 694l20 6M324 625l15 14 16 13 17 12 19 12M318 635l13 12 17 14 17 12 16 10M313 644l15 14 13 11 18 12 14 9M307 653l14 12 14 11 29 21M302 662l26 22 27 19M298 672l23 19 26 18M294 681l21 17 23 17M290 690l19 15 20 15M288 700l15 12 17 12M286 710l23 18M287 722l10 7"/><path class="wf wf1" d="M541 297l-9-16-12-19-12-15-9-10-11-9-15-9-17-8-19-6M404 196l-26-6-18-3-8 0-7 0-10 2-5 3-2 3-1 5 0 4 2 5 3 7 10 16 20 29 3 7 0 2-2 1-7 1-57-7-20-2-18-1-17 1-14 2-10 2-7 3-6 4-1 3 0 4 3 4 5 4 9 6 14 7 18 8 46 16 97 28 32 14 20 7M526 259l-9-11-12-14-11-11-8-6-9-6-13-6-12-5-15-4M387 185l-28-5-17-1-7 1-10 3-6 3-2 4 0 7 1 6 3 7 9 16 19 28 2 7-1 2-1 2-8 1-8-1-46-5-19-1-19 0-16 1-13 2-10 3-7 3-6 5-2 4 1 2 2 4 5 5 9 6 14 7 17 7 44 16 89 27 8 3 14 8M511 230l-20-19-14-10-17-8-25-7M372 175l-23-3-9 0-14 1-6 1-7 4-4 3-2 3-1 7 2 6 2 7 9 16 17 27 2 7-1 3-1 1-8 2-8 0-45-4-19 0-18 0-16 2-13 2-10 3-6 3-4 3-4 4 1 5 2 3 5 5 9 6 13 7 16 8 21 7 22 8 70 22M495 205l-12-9-14-9-18-6-17-5M357 166l-26-1-15 2-5 1-8 4-4 3-2 3 0 8 0 5 3 7 3 8 20 35 2 7-1 3-1 2-8 1-8 0-43-1-19 0-17 1-16 1-13 3-9 3-7 3-6 5-2 5 1 2 2 4 5 5 8 6 13 7 16 7 46 17M479 184l-9-5-11-6-11-3-13-3M343 158l-21 0-15 2-6 2-7 4-4 3-2 4-1 7 1 6 2 7 3 7 16 30 2 6 2 7-1 3-2 1-7 2-8 1-43-1-34 2-16 2-13 3-9 3-7 3-4 3-2 4-1 3 0 3 2 4 5 5 8 6 17 9M460 165l-9-4-13-3M329 151l-16 1-15 2-6 2-7 4-4 4-2 3-1 8 0 6 2 6 3 8 12 23 5 12 1 7-2 4-3 2-12 2-51 1M316 145l-20 2-12 4-10 6-4 5-2 8 1 6 1 6 7 16 10 22 2 6M303 139l-15 2-13 4-10 7-4 5-2 8 1 6 1 7 6 15 9 20M291 134l-11 2-13 4-10 7-4 5-2 8 0 6 1 7 2 8 9 20M278 129l-14 4-5 2-10 7-5 6-2 8 0 6 3 14 5 14M265 125l-9 3-10 5-7 6-3 4-2 9 0 5 0 7 5 15M253 121l-10 5-5 3-7 5-3 5-3 8 0 6 3 15M240 118l-5 3-8 6-5 4-2 4-3 8 0 6 1 8M227 117l-8 6-6 5-3 7-1 10M213 118l-7 6-3 7M445 431l-32 6-28 7-29 7-27 9-25 8-19 9-15 8-11 6-6 6-3 4 0 2 1 4 4 4 5 2 8 2 11 1 26-1 51-4 11 0 3 2 1 2 0 5-2 8-21 54-6 11-24 37-20 33-8 17-5 15-4 12-1 10 1 7 1 5 2 3 4 3 3 1 5 0 7-1 10-3 12-6 14-8 15-10M430 672l15 22 3 5 8 8 6 4 5 1 4 0 3-2 6-3 6-7 7-10 8-12 8-16 8-17 17-44M395 439l-30 7-26 8-26 8-22 9-19 9-14 8-10 6-6 6-3 4 0 2 1 4 4 4 5 2 8 2 10 2 26 0 40-2 15-1 6 2 2 3 0 9-2 10-16 49-6 11-32 52-9 17-7 16-5 15-4 12-1 10 1 7 2 5 3 5 6 2 5 0 7-1 9-2M428 687l13 17 3 5 8 8 7 4 4 1 5 0 4-1 5-4 6-6 8-9 8-13 8-14 8-16 9-22M358 446l-35 11-24 8-21 9-18 8-14 8-9 7-6 6-2 4-1 2 0 3 3 3 3 2 5 3 7 2 10 2 25 1 38-2 15 1M343 534l0 5-2 10-13 49-5 10-30 52-9 17-6 16-5 14-3 13-1 9 1 8 1 4 5 5M427 702l14 17 8 7 7 4 4 2 5 0 4-1 5-4 6-6 8-9 8-11 8-14 11-21M326 453l-40 15-21 8-17 9-13 8-9 7-5 6-3 4 0 2 1 4 4 5 5 2 8 3 9 2 25 1 40 0M330 548l-2 14-10 43-4 11-20 35-16 32-7 16-4 14-3 13 0 11M426 716l11 13 8 7 10 5 4 1 3 0 4-2 5-3 7-6 7-8 9-11 12-20M298 460l-25 10-20 9-16 9-13 8-8 7-5 5-3 4 0 3 1 4 4 5 5 3 8 2 9 2 11 2 43 1M318 562l-8 48-2 6-7 16-22 41-8 16-6 16-5 21M426 730l7 8 9 7 10 5 4 1 3 0 4-1 6-3 6-6 8-8 13-18M273 467l-31 14-16 9-12 8-8 7-5 6-2 4-1 3 1 4 5 5 5 3 7 3 9 2 11 2 33 2M307 575l-6 42-2 6-6 15-21 41-7 16-6 18M426 743l9 8 8 5 8 4 5 0 5-1 5-3 7-5 8-8 6-8M251 474l-21 10-15 9-11 8-8 7-5 6-2 4 0 3 1 4 4 5 5 3 7 3 9 3 11 1 24 3M296 588l-3 36-2 6-6 15-20 40-5 14M428 756l12 9 9 4 5 0 4-1 6-3 7-5 6-6M230 481l-25 14-11 8-8 7-4 6-2 5-1 3 2 4 4 5 5 3 7 3 9 3 11 2 15 2M286 603l-2 27-1 6-6 15-14 32M431 770l10 5 7 3 8-2 9-5M210 488l-15 9-11 9-7 7-4 6-2 4-1 3 1 3 2 4 3 3 5 3 7 3 9 3 18 4M277 619l-1 17-1 7-8 21M439 784l5 2 4 0M192 495l-17 13-7 7-4 6-2 5 0 3 0 3 3 4 2 3 5 3 7 4 9 3 10 2M174 503l-8 7-7 8-4 6-2 4 0 5 3 5 3 4 5 3 6 4 12 4M158 511l-8 9-4 6-1 5 0 5 3 5 3 3 4 4 11 5M143 521l-5 7-1 5 0 5 2 6 3 3 8 6M129 532l-1 4 1 5 2 5 3 4"/><path class="wf wf2" d="M560 310l-10 1-1-1-17-42-9-20-11-20-12-20-12-18-12-14-10-12-9-8-12-8-8-3-5 1-3 3-2 4-1 5 0 7 2 28-1 4-2 3-3 0-4 0-8-3-61-37-24-14-26-11-25-10-22-7-18-4-15-2-10 1-6 1-4 2-2 2-2 4 0 5 2 7 4 8 8 10 10 12 12 12 47 44 5 7 3 4 0 4-1 2-2 1-4 2-8 1-57 3-16 2-15 3-12 3-9 4-6 4-6 5-1 5 1 3 3 4 6 5 9 6 14 8 19 7 46 16 60 17M552 276l-10 2-1-1-25-49-11-18-12-18-12-16-12-13-10-11-9-7-12-8-6-2-5 0-3 1-2 3-2 4-2 5 0 7 0 22 0 5-1 4-2 3-3 1-4 0-8-4-60-34-24-12-25-11-24-9-23-7-18-3-14-2-10 1-7 1-3 2-3 2-2 5 0 4 2 7 4 8 7 10 10 12 12 12 45 44 5 6 3 4 0 4-1 2-2 2-4 1-8 2-56 4-16 3-14 3-12 3-9 4-6 4-4 4-3 5 1 5 3 4 5 5 10 6 14 8 17 7 22 8 53 16M541 251l-7 1-2-2-23-40-11-16-12-16-12-15-12-12-10-10-9-7-12-7-6-2-5 1-3 1-3 2-2 4-1 5-1 7 0 22-1 5-1 4-3 2-2 1-4 1-8-3-59-32-24-11-25-11-24-8-22-6-18-4-15-1-10 1-5 1M206 160l51 51 5 7 2 4 1 3-1 2-3 3-4 1-7 2-55 6-16 3-14 3-12 4-9 4-6 4-5 6-1 5 0 3 3 4 5 5 9 7 14 7 17 7 21 8 28 9M529 231l-4-2-3-4-31-45-11-15-12-14-12-12-11-9-9-6-12-7-6-1-5 0-3 1-3 3-2 4-2 5-3 33-1 4-3 3-2 1-5 0-8-2-8-4-50-26-23-10-25-10-24-8-22-6-9-1M236 230l-51 7-15 3-14 3-12 4-9 5-6 4-5 6-1 5 0 3 3 4 5 5 9 7 13 7 17 7 27 10M502 188l-17-22-12-14-12-12-11-11-11-9-9-6-12-6-7-1-4 0-3 2-4 2-2 4-2 5-4 33-2 4-3 3-2 1-4 0-9-2-8-3-49-24-23-10-25-9-20-7M202 230l-26 4-15 4-14 4-12 4-9 4-5 4-6 7-1 5 1 3 2 4 5 6 9 6 13 7 24 11M459 132l-16-14-10-8-9-5-13-6-6-1-5 1-3 1-3 3-3 3-2 6-2 6-2 21-2 5-2 4-2 3-3 1-5 1-7-2-8-3-49-22-33-13M169 232l-17 4-14 4-11 4-9 5-6 4-5 7-1 5 0 3 3 4 5 6 8 6 20 11M405 91l-6-1-5 0-4 2-3 2-3 4-2 6-2 6-3 21-2 5-2 4-3 3-2 1-6 1-7-1-20-8-32-15M138 236l-20 7-8 5-6 4-4 4-2 5-1 3 1 3 2 5 5 5 13 9M371 116l-4 12-2 4-3 3-3 1-4 1-4 0-14-4M107 244l-6 3-5 4-4 4-2 5-1 3 1 4 2 4 4 5M355 445l-35 8-44 12-42 12-36 14-29 13-22 11-15 10-9 8-5 5-1 4 0 2 2 3 2 3 5 2 9 3 14 1 18 0 22-1 26-4 27-4 80-18 8 0 3 0 2 1 0 3-6 9-33 40-17 25-7 10-7 17-1 9-1 15-8 37-2 22 0 10 2 9 3 6 3 5 6 4 6 2 10-1 9-2 11-5 14-7 15-10 16-12 56-45M270 465l-46 15-35 13-29 13-22 11-15 10-8 8-4 6-2 3 1 4 4 4 5 3 9 2 13 2 18 0 22-1 25-3 26-4 78-16 7 0 4 0 1 1 0 4-5 9-31 39-16 25-6 10-6 17-2 9-1 15-6 37-2 22 1 10 2 8 2 7 4 4 6 5 6 2 10-1 9-2 11-5 14-7 15-9 16-11 44-35M206 484l-27 11-28 13-21 11-15 10-8 8-4 6-1 4 0 3 1 2 3 3 5 2 9 3 13 2 18 0 21-1 25-2 25-4 64-12 12-2 7-1 4 1 1 1 0 4-4 9-37 52-7 11-8 15M248 671l-5 36-1 11-1 11 1 10 2 8 3 7 4 4 3 3 6 3 7 1 6-1 9-2 11-4 14-7 15-9 16-11 33-25M154 504l-12 6-20 12-14 10-9 8-4 5-1 4 1 2 1 3 2 3 6 3 8 3 13 2 18 0 21 0 24-3 25-3 62-11 12-2 7 0 3 1 2 1 0 4-4 9-33 48M240 690l-4 34 0 11 1 9 2 9 3 6 4 5 3 3 7 3 6 1 6-1 9-2 11-4 14-6 15-9 16-11 22-16M109 527l-9 7-8 8-4 6-1 3 0 2 2 4 2 2 5 3 9 3 13 2 17 1 21 0 23-2 25-4 61-9 11-2 7 0 3 1 1 1 1 2-1 6-7 13-10 16M232 706l-2 23 0 11 2 10 2 8 3 7 4 4 3 4 7 3 6 1 7-1 8-2 12-4 13-6 15-8 28-19M109 570l18 1 21 0 23-2 24-3 60-9 11-1 6 0 5 2 1 5-2 5M225 721l0 14 0 10 2 10 2 9 3 6 4 5 4 3 6 3 7 1 6 0 9-2 11-3 13-7 15-8 19-11M219 735l1 16 2 10 2 8 3 7 4 4 4 4 7 3 6 1 7 0 8-2 12-3 13-6 23-13M214 749l3 17 2 8 4 7 4 5 3 3 7 3 7 2 6-1 9-1 11-4 13-5 14-7M210 763l2 8 3 8 3 7 4 5 4 3 7 4 6 1 7 0 9-1 11-4 16-7M207 776l3 9 4 6 4 5 3 4 7 3 7 1 6 0 9-1 18-5M205 790l4 6 4 5 4 4 7 3 7 2 6 0 15-3M207 805l6 5 6 3 7 2 8 0"/><path class="wf wf3" d="M490 165l-14-18-14-16-14-14-13-12-12-9-10-7-8-4-10-4-6-1-7 1-4 2-4 3-3 5-3 5-7 18-2 5-3 4-3 2-4 2-5 1-7 0-6-2-57-17-19-4-18-4-20-2M174 123l4 9 7 10 9 11 44 45 7 9 4 6 2 4 0 2 0 2-5 3-6 1-9 1-52 3-22 1-21 3-18 4-15 4-12 5-7 4-5 4-3 5 0 3 1 4 4 4 8 6 13 7 20 7 25 9 63 16 117 28 23 6 18 7M459 123l-16-16-14-11-12-9-10-6-8-5-6-2-7-1-7 0-3 1-5 2-3 3-4 4-3 6-7 18-3 5-3 3-3 3-8 3-8 0-6-1-56-16-25-5M171 129l6 9 9 12 43 45 7 8 4 6 1 4 0 3-1 2-4 3-6 1-9 1-51 3-21 2-21 3-18 4-15 5-12 5-7 4-4 4-3 5-1 4 1 3 4 5 8 6 13 6 19 8 25 8 62 16 88 21M427 89l-16-11-10-6-14-6-10-1-8 1-4 2-4 4-4 4-3 6-8 18-2 5-3 3-7 5-8 1-11-1-46-12M169 135l9 11 11 12 31 33 6 8 4 6 2 4 0 3-1 2-5 3-5 2-10 1-50 4-21 2-20 4-18 4-15 5-11 5-8 5-4 4-2 3-1 5 1 4 3 4 8 6 13 7 18 7 25 8 28 9 63 15M389 62l-8-3-8-1-6 0-8 3-4 3-4 5-3 6-9 18-3 5-3 4-3 2-6 3-6 1-11-1-8-2M168 140l13 15 30 32 6 8 4 6 1 5 0 2-1 3-4 3-6 2-9 1-70 8-21 3-17 5-15 5-11 5-8 5-4 4-2 3-1 4 1 5 4 5 7 6 13 7 18 7 24 8 44 12M166 144l36 40 6 8 3 6 2 4-1 5-2 2-3 2-5 2-9 1-70 9-20 4-17 5-15 5-11 5-7 5-4 4-3 6-1 3 1 4 4 5 7 5 13 7 18 8 29 9M165 149l28 32 6 8 3 6 2 4-1 5-5 4-5 2-9 2-49 6-20 4-20 4-17 5-15 5-10 5-8 6-4 4-2 3-1 6 1 3 3 5 8 6 12 7 15 6M164 154l21 24 5 8 4 6 1 4-1 4-2 3-3 2-5 2-9 2-48 7-20 4-19 4-18 6-14 5-11 6-7 5-4 4-3 6-1 4 1 3 4 5 10 7M163 158l13 17 6 8 3 6 1 4 0 3-3 4-3 2-5 2-9 3-67 12-19 4-17 6-15 5-10 6-7 5-5 5-2 3-1 4 1 4M161 163l13 17 2 6 1 4 0 3-1 3-4 3-6 3-8 2-47 9-20 4-19 5-17 6-14 6-13 8M160 169l5 8 3 6 1 4-1 6-5 4-5 2-9 3-66 14-18 5-13 4M158 175l2 5 1 5-1 3-1 3-4 3-6 3-8 3-48 11M326 450l-27 6-49 13-46 14-40 15-33 14-24 13-17 11-10 9-5 6-1 4 0 3 1 3 2 3 5 3 9 3 12 3 16 1 20 0 23-1 81-10 11-1 6 0 4 1 1 2 2 7-2 11-12 34-6 18-2 14 0 15-1 4-6 16-20 46-7 18-5 17-4 16-1 14 1 10 2 7 3 5 3 2 6 3 5 0 8-1 11-4 15-8 18-12 21-16 23-20 28-26M424 682l-2 51 1 15 1 14 2 12 3 8 4 6 3 4 4 2 3 1 4-1 5-3 7-6 8-10 10-15 10-20 11-25 11-27 10-28 8-27 18-61 8-19 7-18M229 474l-35 11-39 15-32 14-24 13-16 12-10 8-5 7-1 4 0 2 1 3 2 3 5 4 8 3 13 2 16 2 20 0 22-1 80-9 10 0 7 0 4 2 2 5 0 8-3 14-9 27-5 18-2 14 0 14-1 4-5 17-19 45-7 18-5 17-4 16-1 13 1 11 3 7 3 5 3 2 6 3 5 0 8-1 11-4 15-8 18-11 11-9M419 706l-1 36 1 15 2 13 2 12 4 8 3 6 3 4 6 3 5-1 5-3 7-6 9-10 10-14 10-20 11-23 11-26 10-27 23-75 3-9 4-6M156 498l-41 18-24 13-16 12-9 8-5 7-1 4 0 2 1 3 3 3 4 4 8 3 13 3 16 2 19 0 22-1 79-8 10 0 6 1 3 1 2 2 1 4 1 8-3 14-8 27-5 18-1 14 0 15 0 4-5 16-19 45-6 18-5 17-3 16-1 13 1 11 2 7 4 5 3 2 3 2 6 1M414 729l1 21 1 15 2 14 3 11 3 8 4 6 3 3 6 3 5 0 5-3 7-5 9-10 10-14 10-19 11-23 11-25 10-26 18-54M96 524l-12 7-16 12-9 8-5 7-1 4 0 4 4 5 5 3 8 4 12 3 16 1 19 1 22-1 62-5 25-1 6 0 4 3 2 5 1 9M411 750l2 23 2 14 3 11 3 8 4 6 3 3 5 3 3 0 4 0 5-3 7-5 9-10 10-14 10-18 11-22 11-24 16-43M47 561l-1 3 0 3 4 6 5 3 8 4M408 771l4 23 3 11 4 9 4 5 3 4 5 2 3 1 4-1 5-2 7-6 9-9 10-13 10-18 11-21 16-34M407 791l2 11 3 11 4 8 4 6 7 5 5 1 4 0 5-3 7-5 9-9 10-13 11-17 13-27M406 810l4 10 4 8 4 6 4 3 5 3 3 0 4 0 5-2 7-5 9-9 10-13 12-18M408 829l3 7 5 5 6 5 6 2 4-1 5-2 7-5 9-9 7-8M414 848l6 5 6 2 4-1 5-2 3-2"/><path class="wf wf4" d="M349 54l-6 6-4 6-12 23-7 7-6 3-6 1-9 0-45-5-29-1-13 0-11 2-9 2-12 5-4 3-4 6-8 14-5 13-9 33-4 8-4 8-8 5-7 3-56 18-16 6-14 6-11 7-8 6-4 6-3 4-1 4 1 4 3 6 5 5 11 6 16 7 22 7 29 8 34 8 143 31 40 9 13 4 28 10 25 7 30 8 34 7M327 71l-7 11-3 4-7 5-7 2-6 1-14 0-47-4M154 131l-12 38-6 14-5 5-5 3-7 3-56 19-15 6-14 6-11 7-8 6-4 6-3 5-1 4 1 3 3 6 5 5 10 7 16 6 22 8 29 8 33 8 139 30 38 8 12 4 37 14 46 13M140 149l-8 23-5 9-4 5-4 3-8 4-55 19-17 6M52 286l32 10 33 8 135 29 36 8 12 4 34 14 22 7M157 314l83 18 35 8 11 4 31 14M39 567l0 2 2 3 2 3 5 4 8 3 12 4 16 2 20 0 22 0 78-7 11 0 6 1 4 1 1 2 4 7 0 11-9 51 0 14 1 14 0 4-4 16-17 45-7 20M231 830l14-7 19-13 23-18 24-21 25-24 71-75 8-6 3-2 2 0 2 1 0 3 0 7-13 73-4 24-1 24-1 21 2 17 3 12 3 9 4 5 3 2 5 2 4-1 6-3 8-7 10-11 11-17 14-26M83 591l14 0 22 0 77-6 10 0 7 1 3 2 3 3 2 6 1 11-8 51M306 777l25-23 71-72 7-6 4-2 2 0 2 4 0 7-12 71-3 24-1 23 0 21 1 17 4 15M148 592l40-3 10 0 6 1 3 2 3 2 2 4 2 8 0 6-2 14M383 704l13-13 7-5 4-2 2 0 1 1 1 3 1 7-2 10-4 28"/><path class="wb" d="M565 392l-2-14-6-23-8-27-12-28-6-12-13-19-13-17-7-6-10-7-10-7-12-6-12-6-16-6-41-13-18-4-9-2-8-1-12 1-7 3-4 2-1 3-1 3 1 5 2 5 3 7 11 16 23 30 3 6 0 3-1 1-8 0-59-10-20-2-20-1-17 0-14 1-10 3-7 2-5 2-3 4 0 2 1 3 2 3 6 5 10 6 14 7 19 8 22 8 53 16 79 23 32 11 29 8 34 8 21 3 27 3M565 392l-5-27-4-20-6-22-9-25-9-26-12-24-12-23-13-20-12-16-10-12-9-9-7-6-9-5-4-1-5 1-2 2-2 4-1 6 0 7 3 29 0 4-2 2-4 1-6-2-4-3-40-26-23-14-25-14-25-12-26-11-22-7-19-4-14-2-10 0-7 1-3 2-3 2-2 4 1 5 2 6 4 9 8 10 10 12 13 12 48 45 6 6 3 5 1 4-2 1-2 2-4 1-7 1-58 2-17 1-15 3-12 3-10 4-6 3-4 3-2 4 0 3 0 3 3 4 6 5 10 7 15 7 19 7 22 8 52 16 76 21 27 10 21 6 28 8 34 7 51 7 42 5M565 392l1-16-1-25-3-31-3-16-8-28-4-12-9-18-6-11-8-11-19-31-11-16-12-17-14-17-13-15-14-13-12-10-10-7-8-5-6-3-6-1-7-1-4 1-4 2-3 3-4 4-2 6-6 18-3 5-2 3-4 3-3 1-5 1-7 0-6-2-57-18-19-5-19-4-17-3-14-1-11 1-9 2-5 2-5 3-3 6 0 4 2 7 4 8 7 10 9 11 53 55 4 6 2 4 1 2-1 2-4 3-6 1-10 1-53 1-22 1-21 3-19 3-15 4-11 5-8 4-5 4-2 3-1 3 1 5 4 5 8 6 14 6 20 8 25 8 31 9 157 37 29 8M528 231l-27-48-13-21-16-21-16-21-17-19-16-15-15-12-12-8-9-6-7-2-5-2-6 0-7 1-5 2-4 4-4 4-3 6-12 22-3 4-4 3-6 3-5 1-10 0-45-6-28-2-14 0-11 2-9 2-7 2-4 2-5 4-4 5-7 14-5 13-9 32-4 9-4 7-7 5-8 3-57 17-16 6-13 6-12 6-7 6-5 6-3 5 0 3 0 4 3 6 6 5 10 6 17 7 22 8 30 8 72 16 135 29 27 6 25 9 23 6 32 8 58 11 36 5 45 5M565 419l-36 3-55 7-33 5-34 6-32 8-30 9-26 8-21 9-16 8-11 6-6 6-3 3-1 3 1 3 5 4 5 2 8 2 11 0 13 0 14-1 61-7 6 1 1 3 0 5-2 8-17 36-8 18-44 65-9 17-9 17-6 15-4 13-1 10 0 7 1 4 3 5 6 2 5 0 8-1 10-3 12-6 14-9 14-10 51-40 7-5 5-2 3 0 5 2 4 5 19 29 7 7 6 4 5 2 7-2 5-4 6-7 7-10 8-14 8-16 8-19 14-37 14-45 7-22 7-27 3-22 1-32-1-26M565 419l-52 4-37 4-44 6-47 8-49 10-47 11-43 13-38 13-30 13-23 12-15 10-9 8-5 5-1 4 0 2 1 3 3 2 5 3 9 2 14 1 18 0 23-2 26-3 55-11 56-14 8-1 5 1 0 1 0 2-6 9-25 29-21 25-8 12-7 10-5 10-4 12-2 19-9 37-1 12-1 11 0 9 1 9 3 6 3 5 3 2 6 3 7 1 6-1 9-3 11-5 14-7 15-11 33-25 39-33 8-6 5-3 4 0 2 1 1 2 1 5 0 7-4 56 0 15 1 15 2 11 3 9 3 6 3 3 3 2 5 1 3 0 5-3 7-6 8-11 10-16 11-20 11-25 10-29 10-30 9-29 19-72M565 419l-57 5-41 4-48 7-52 8-53 11-52 13-48 14-41 15-33 14-25 13-17 11-11 9-4 6-2 4 0 4 4 4 4 4 9 3 12 2 17 1 20 0 23-2 24-2 59-9 11-1 6 0 4 1 1 2 2 7-3 10-13 35-6 18-3 14 0 14-1 4-6 17-21 46-7 18-6 17-4 16-2 13 1 11 2 7 3 5 3 2 4 2 7 1 8-2 11-4 15-8 19-12 21-17 23-20 24-22 68-71 7-6 3-2 2 0M565 419l-61 5-44 5-51 7-56 9-58 12-55 14-51 16-44 15-36 16-27 14-18 12-11 9-5 7-2 4 0 3 1 3 3 3 5 4 8 3 12 3 16 2 20 0 22 0 80-8 11 0 6 0 3 2 3 3 2 6 1 10-11 51-1 14 2 14-1 4-4 16-18 45-6 17-5 17-3 16-1 13 1 10 3 8 3 4 5 4 5 1 5 0 8-1 12-5 16-9 19-13 23-18 24-22 25-24 24-25 49-53 8-7 3-2 2 0 2 1 0 4 0 6-15 75-4 25-2 24-1 21 1 18 3 12 3 9 4 5 3 2 3 2 6-1 6-3 8-7 9-12 12-17 12-23 12-27 12-31 12-33 9-31 20-73 11-31 6-23 2-14 4-31 2-15 0-29-1-37"/><path class="wo" d="M565 392l1-16-1-25-3-31-3-16-8-28-4-12-9-18-6-11-6-7-26-46-13-21-15-22-17-21-18-19-16-16-15-12-12-9-10-5-12-5-7-1-8 1-11 3-10 7-14 14-9 7-8 4-6 2-12 2-41-1-26 1-12 1-10 2-9 2-6 3-4 3-4 4-25 29-14 19-16 26-4 4-11 7-51 20-14 7-12 7-10 7-7 6-4 6-2 5-1 6 1 4 2 3 5 5 9 6 15 7 20 8 26 8 30 8 141 32 19 6 21 8 25 8 39 8 52 9 56 7 100 10M565 419l-62 5-44 5-51 7-57 9-58 12-56 15-51 15-45 16-36 16-28 14-19 12-11 10-6 7-2 4 0 3 1 3 2 4 4 3 7 5 11 3 14 3 17 2 20 0 56-1 22 1 6 1 3 2 5 6 3 8 1 5 1 14 2 31 2 12 3 13 0 5-3 15-16 43-5 17-5 17-2 15-1 13 2 10 3 7 3 5 5 4 5 1 5 0 8-1 11-4 15-8 18-11 22-16 22-19 23-21 66-64 7-5 4-1 1 0 2 1 1 3 1 6-1 11-8 56-2 22-1 22 1 19 2 16 3 12 4 7 4 5 3 2 4 1 6-2 6-3 8-8 10-12 12-18 12-23 13-28 12-32 11-33 10-32 21-74 10-32 7-24 2-14 4-32 2-16 1-29-2-38"/><path class="wv" d="M565 392l-7-41-8-40-10-40-12-40M565 392l-20-52-18-38-25-50-20-37-29-48-24-36-34-46-26-33M565 392l-31-48-25-35-35-45-28-33-39-43-31-31-43-39-34-29M565 392l-30-31-21-20-43-40-45-37-46-36-49-34-51-31-52-30-54-27M565 392l-35-25-24-16-49-30-50-29-52-26-40-18-27-12-54-21-56-19-58-17M565 392l-40-18-27-12-41-16-27-11-42-14-29-9-43-12-29-7-43-9-30-6-44-8-30-4-45-5-30-2-61-3M565 392l-42-11-29-7-43-8-28-6-44-6-29-4-44-4-29-2M565 419l-143 38-128 35-128 38-127 39M565 419l-91 43-91 44-90 44-89 46M565 419l-94 68-81 61-92 71-79 63M565 419l-96 105-94 106-93 107-81 98M565 419l-80 133-77 134M565 419l-42 118-35 106-37 119-32 106M565 419l-13 97-9 83"/></g></defs><g class="wg-art"><use class="wg-dr" href="#wg-half"/><use class="wg-cr" href="#wg-half" transform="matrix(-1 0 0 1 1150 0)"/></g><path class="wg-rule" d="M572 306V537M578 306V537"/><g class="wg-gold"></g><g class="wg-over"></g></svg>
+<div class="wg-side l" aria-hidden="true">Debit</div><div class="wg-side r" aria-hidden="true">Credit: Bank</div>
+<div class="wg-keys" hidden><button type="button" class="wg-prev" aria-label="Previous">&#8249;</button><button type="button" class="wg-next" aria-label="Next">&#8250;</button></div>
+</div>
+<div class="wg-read" aria-hidden="true"></div>
+<figcaption class="wg-cap">180 fictional entries. Left, what was debited; right, the same entries credited to Bank. A vein is a week, a band is an account, and area is dollars. Between veins, lines only join one week to the next. <span class="wg-end">The two sides match because every entry balances.</span></figcaption>
+<div class="wg-live" aria-live="polite"></div>
+</figure>
     </section>
     <section class="marking" id="mark" aria-labelledby="mark-h">
       <h2 id="mark-h">Mark the journal</h2>
-      <p class="ask">No test is shown until you choose.</p>
+      <p class="ask" id="ask">No test is shown until you choose.</p>
+      <p class="inspect"><a href="#papers" id="inspect">Inspect the 180 entries</a></p>
       <div class="marks" id="marks" role="group" aria-labelledby="mark-h" hidden>
         <button type="button" data-mark="pass"><b>Pass</b><span>The trial balance is zero.</span></button>
         <button type="button" data-mark="hold"><b>Hold</b><span>Keep the file open.</span></button>
@@ -230,7 +621,7 @@ h1{margin:.35rem 0 0;font-size:clamp(2.1rem,6.2vw,4.4rem);line-height:.98;letter
   </table></div>
 </details>
   <section class="after" id="after" aria-live="polite"></section>
-  <p class="src">Every amount on this page is generated or computed by <code>build/journal_case.py</code> from the seed and the rows in <code>content/journal-case.json</code>. Your mark and your line are kept in this browser only.</p>
+  <p class="src">Every amount on this page is computed from one fixed seed, never typed. Your mark and your line are kept in this browser only.</p>
 </main>
 <template id="out-hold-0"><h2 class="out-h" id="outcome" tabindex="-1">You held the journal</h2><p class="out-p">Nothing wrong went out, and nothing was fixed. A hold with no reason attached leaves J0140 in Office supplies and leaves the preparer to guess what to look at. The sample has already found the reason: name the entry and propose the entry that corrects it.</p></template>
 <template id="alt-hold-0"><li data-m="hold"><h3>You held the journal</h3><p>Nothing wrong went out, and nothing was fixed. A hold with no reason attached leaves J0140 in Office supplies and leaves the preparer to guess what to look at. The sample has already found the reason: name the entry and propose the entry that corrects it.</p></li></template>
@@ -265,9 +656,9 @@ h1{margin:.35rem 0 0;font-size:clamp(2.1rem,6.2vw,4.4rem);line-height:.98;letter
       </li>
       <li class="fail"><p><b>Does a sample agree with its documents?</b> <span class="verdict">no</span></p>
         <p>The quarter&#8217;s payments total $34,799.08. The sample takes 15 picks, one every $2,319.94, from a start at $599.27 drawn from the seed. Every dollar has the same chance of being picked, so an entry&#8217;s chance is its amount over $2,319.94: large entries are likely to be picked and small ones are not. The picks landed in 15 entries, and each was read against its document.</p>
-        <figure class="fig">
-          <svg class="strip" viewBox="0 -4 300 228" role="img" aria-labelledby="strip-cap"><rect class="seg" x="0.30" y="0" width="51.34" height="10"><title>J0001, Tessel Software, $401.69</title></rect><rect class="seg picked" x="52.24" y="0" width="38.26" height="10"><title>J0002, Brightwell Cleaning, $300.49</title></rect><rect class="seg" x="91.10" y="0" width="14.43" height="10"><title>J0003, Harrow Paper Co., $116.20</title></rect><rect class="seg" x="106.13" y="0" width="11.49" height="10"><title>J0004, Quillfield Stationers, $93.46</title></rect><rect class="seg" x="118.21" y="0" width="50.65" height="10"><title>J0005, Tessel Software, $396.31</title></rect><rect class="seg" x="169.46" y="0" width="42.94" height="10"><title>J0006, Brightwell Cleaning, $336.72</title></rect><rect class="seg" x="213.00" y="0" width="29.96" height="10"><title>J0007, Fennick Repairs, $236.30</title></rect><rect class="seg" x="243.56" y="0" width="40.32" height="10"><title>J0008, Tessel Software, $316.42</title></rect><rect class="seg" x="284.48" y="0" width="15.22" height="10"><title>J0009, Fennick Repairs, $186.57</title></rect><rect class="seg" x="0.30" y="15" width="7.70" height="10"><title>J0009, Fennick Repairs, $186.57</title></rect><rect class="seg" x="8.60" y="15" width="5.97" height="10"><title>J0010, Larchmont Courier, $50.80</title></rect><rect class="seg" x="15.17" y="15" width="14.80" height="10"><title>J0011, Quillfield Stationers, $119.09</title></rect><rect class="seg" x="30.57" y="15" width="3.25" height="10"><title>J0012, Quillfield Stationers, $29.79</title></rect><rect class="seg" x="34.43" y="15" width="0.81" height="10"><title>J0013, Larchmont Courier, $10.92</title></rect><rect class="seg" x="35.84" y="15" width="12.23" height="10"><title>J0014, Harrow Paper Co., $99.21</title></rect><rect class="seg picked" x="48.67" y="15" width="36.45" height="10"><title>J0015, Harrow Paper Co., $286.54</title></rect><rect class="seg" x="85.72" y="15" width="5.31" height="10"><title>J0016, Quillfield Stationers, $45.70</title></rect><rect class="seg" x="91.63" y="15" width="4.24" height="10"><title>J0017, Larchmont Courier, $37.42</title></rect><rect class="seg" x="96.47" y="15" width="20.55" height="10"><title>J0018, Harrow Paper Co., $163.59</title></rect><rect class="seg" x="117.62" y="15" width="55.45" height="10"><title>J0019, Fennick Repairs, $433.45</title></rect><rect class="seg" x="173.67" y="15" width="2.26" height="10"><title>J0020, Quillfield Stationers, $22.08</title></rect><rect class="seg" x="176.53" y="15" width="9.46" height="10"><title>J0021, Quillfield Stationers, $77.80</title></rect><rect class="seg" x="186.59" y="15" width="15.05" height="10"><title>J0022, Larchmont Courier, $121.02</title></rect><rect class="seg" x="202.24" y="15" width="0.48" height="10"><title>J0023, Larchmont Courier, $8.36</title></rect><rect class="seg" x="203.32" y="15" width="5.59" height="10"><title>J0024, Larchmont Courier, $47.84</title></rect><rect class="seg" x="209.51" y="15" width="53.16" height="10"><title>J0025, Tessel Software, $415.74</title></rect><rect class="seg" x="263.27" y="15" width="2.11" height="10"><title>J0026, Quillfield Stationers, $20.96</title></rect><rect class="seg" x="265.98" y="15" width="2.05" height="10"><title>J0027, Larchmont Courier, $20.51</title></rect><rect class="seg" x="268.63" y="15" width="31.07" height="10"><title>J0028, Tessel Software, $409.37</title></rect><rect class="seg" x="0.30" y="30" width="20.67" height="10"><title>J0028, Tessel Software, $409.37</title></rect><rect class="seg" x="21.57" y="30" width="3.83" height="10"><title>J0029, Larchmont Courier, $34.29</title></rect><rect class="seg" x="26.00" y="30" width="15.37" height="10"><title>J0030, Quillfield Stationers, $123.49</title></rect><rect class="seg picked" x="41.97" y="30" width="46.68" height="10"><title>J0031, Brightwell Cleaning, $365.66</title></rect><rect class="seg" x="89.26" y="30" width="4.33" height="10"><title>J0032, Larchmont Courier, $38.16</title></rect><rect class="seg" x="94.19" y="30" width="37.08" height="10"><title>J0033, Tessel Software, $291.37</title></rect><rect class="seg" x="131.87" y="30" width="39.46" height="10"><title>J0034, Brightwell Cleaning, $309.82</title></rect><rect class="seg" x="171.93" y="30" width="4.82" height="10"><title>J0035, Larchmont Courier, $41.89</title></rect><rect class="seg" x="177.35" y="30" width="16.09" height="10"><title>J0036, Harrow Paper Co., $129.05</title></rect><rect class="seg" x="194.04" y="30" width="38.51" height="10"><title>J0037, Brightwell Cleaning, $302.48</title></rect><rect class="seg" x="233.15" y="30" width="34.46" height="10"><title>J0038, Brightwell Cleaning, $271.14</title></rect><rect class="seg" x="268.21" y="30" width="21.88" height="10"><title>J0039, Harrow Paper Co., $173.82</title></rect><rect class="seg" x="290.69" y="30" width="8.49" height="10"><title>J0040, Quillfield Stationers, $70.31</title></rect><rect class="seg" x="299.78" y="30" width="0.40" height="10"><title>J0041, Harrow Paper Co., $308.47</title></rect><rect class="seg" x="0.30" y="45" width="38.77" height="10"><title>J0041, Harrow Paper Co., $308.47</title></rect><rect class="seg" x="39.67" y="45" width="36.14" height="10"><title>J0042, Brightwell Cleaning, $284.11</title></rect><rect class="seg picked" x="76.41" y="45" width="4.68" height="10"><title>J0043, Larchmont Courier, $40.85</title></rect><rect class="seg" x="81.70" y="45" width="48.35" height="10"><title>J0044, Harrow Paper Co., $378.51</title></rect><rect class="seg" x="130.64" y="45" width="23.98" height="10"><title>J0045, Harrow Paper Co., $190.11</title></rect><rect class="seg" x="155.23" y="45" width="13.01" height="10"><title>J0046, Larchmont Courier, $105.23</title></rect><rect class="seg" x="168.83" y="45" width="10.37" height="10"><title>J0047, Larchmont Courier, $84.82</title></rect><rect class="seg" x="179.80" y="45" width="8.94" height="10"><title>J0048, Larchmont Courier, $73.80</title></rect><rect class="seg" x="189.34" y="45" width="13.62" height="10"><title>J0049, Larchmont Courier, $109.96</title></rect><rect class="seg" x="203.56" y="45" width="1.76" height="10"><title>J0050, Larchmont Courier, $18.22</title></rect><rect class="seg" x="205.92" y="45" width="14.10" height="10"><title>J0051, Harrow Paper Co., $113.66</title></rect><rect class="seg" x="220.62" y="45" width="27.13" height="10"><title>J0052, Fennick Repairs, $214.44</title></rect><rect class="seg" x="248.35" y="45" width="11.38" height="10"><title>J0053, Harrow Paper Co., $92.66</title></rect><rect class="seg" x="260.33" y="45" width="38.23" height="10"><title>J0054, Fennick Repairs, $300.25</title></rect><rect class="seg" x="299.16" y="45" width="0.54" height="10"><title>J0055, Quillfield Stationers, $117.99</title></rect><rect class="seg" x="0.30" y="60" width="13.51" height="10"><title>J0055, Quillfield Stationers, $117.99</title></rect><rect class="seg" x="14.41" y="60" width="6.83" height="10"><title>J0056, Quillfield Stationers, $57.44</title></rect><rect class="seg" x="21.84" y="60" width="42.39" height="10"><title>J0057, Tessel Software, $332.46</title></rect><rect class="seg" x="64.83" y="60" width="6.19" height="10"><title>J0058, Quillfield Stationers, $52.47</title></rect><rect class="seg picked" x="71.62" y="60" width="38.20" height="10"><title>J0059, Brightwell Cleaning, $300.04</title></rect><rect class="seg" x="110.42" y="60" width="40.69" height="10"><title>J0060, Brightwell Cleaning, $319.30</title></rect><rect class="seg" x="151.71" y="60" width="87.02" height="10"><title>J0061, Fennick Repairs, $677.55</title></rect><rect class="seg" x="239.32" y="60" width="45.24" height="10"><title>J0062, Fennick Repairs, $354.50</title></rect><rect class="seg" x="285.17" y="60" width="14.53" height="10"><title>J0063, Harrow Paper Co., $246.39</title></rect><rect class="seg" x="0.30" y="75" width="16.13" height="10"><title>J0063, Harrow Paper Co., $246.39</title></rect><rect class="seg" x="17.03" y="75" width="2.05" height="10"><title>J0064, Larchmont Courier, $20.46</title></rect><rect class="seg" x="19.67" y="75" width="11.19" height="10"><title>J0065, Quillfield Stationers, $91.14</title></rect><rect class="seg picked" x="31.46" y="75" width="53.01" height="10"><title>J0066, Tessel Software, $414.61</title></rect><rect class="seg" x="85.07" y="75" width="33.44" height="10"><title>J0067, Brightwell Cleaning, $263.20</title></rect><rect class="seg" x="119.11" y="75" width="19.25" height="10"><title>J0068, Harrow Paper Co., $153.50</title></rect><rect class="seg" x="138.96" y="75" width="77.65" height="10"><title>J0069, Harrow Paper Co., $605.13</title></rect><rect class="seg" x="217.21" y="75" width="60.13" height="10"><title>J0070, Fennick Repairs, $469.66</title></rect><rect class="seg" x="277.94" y="75" width="13.01" height="10"><title>J0071, Harrow Paper Co., $105.28</title></rect><rect class="seg" x="291.56" y="75" width="3.15" height="10"><title>J0072, Larchmont Courier, $29.03</title></rect><rect class="seg" x="295.31" y="75" width="4.39" height="10"><title>J0073, Quillfield Stationers, $69.32</title></rect><rect class="seg" x="0.30" y="90" width="3.38" height="10"><title>J0073, Quillfield Stationers, $69.32</title></rect><rect class="seg" x="4.28" y="90" width="8.24" height="10"><title>J0074, Quillfield Stationers, $68.33</title></rect><rect class="seg" x="13.11" y="90" width="40.35" height="10"><title>J0075, Brightwell Cleaning, $316.66</title></rect><rect class="seg picked" x="54.06" y="90" width="39.76" height="10"><title>J0076, Harrow Paper Co., $312.14</title></rect><rect class="seg" x="94.42" y="90" width="8.77" height="10"><title>J0077, Quillfield Stationers, $72.45</title></rect><rect class="seg" x="103.79" y="90" width="57.78" height="10"><title>J0078, Tessel Software, $451.48</title></rect><rect class="seg" x="162.18" y="90" width="25.02" height="10"><title>J0079, Larchmont Courier, $198.11</title></rect><rect class="seg" x="187.79" y="90" width="15.90" height="10"><title>J0080, Larchmont Courier, $127.63</title></rect><rect class="seg" x="204.30" y="90" width="4.07" height="10"><title>J0081, Larchmont Courier, $36.10</title></rect><rect class="seg" x="208.97" y="90" width="32.37" height="10"><title>J0082, Brightwell Cleaning, $254.96</title></rect><rect class="seg" x="241.94" y="90" width="6.06" height="10"><title>J0083, Larchmont Courier, $51.54</title></rect><rect class="seg" x="248.60" y="90" width="23.39" height="10"><title>J0084, Larchmont Courier, $185.53</title></rect><rect class="seg" x="272.59" y="90" width="6.31" height="10"><title>J0085, Quillfield Stationers, $53.45</title></rect><rect class="seg" x="279.51" y="90" width="8.73" height="10"><title>J0086, Larchmont Courier, $72.15</title></rect><rect class="seg" x="288.84" y="90" width="10.86" height="10"><title>J0087, Harrow Paper Co., $177.82</title></rect><rect class="seg" x="0.30" y="105" width="10.93" height="10"><title>J0087, Harrow Paper Co., $177.82</title></rect><rect class="seg" x="11.83" y="105" width="15.35" height="10"><title>J0088, Fennick Repairs, $123.33</title></rect><rect class="seg" x="27.78" y="105" width="6.36" height="10"><title>J0089, Quillfield Stationers, $53.79</title></rect><rect class="seg" x="34.73" y="105" width="8.19" height="10"><title>J0090, Quillfield Stationers, $67.96</title></rect><rect class="seg picked" x="43.52" y="105" width="47.10" height="10"><title>J0091, Brightwell Cleaning, $368.84</title></rect><rect class="seg" x="91.22" y="105" width="52.33" height="10"><title>J0092, Brightwell Cleaning, $409.30</title></rect><rect class="seg" x="144.15" y="105" width="45.90" height="10"><title>J0093, Brightwell Cleaning, $359.61</title></rect><rect class="seg" x="190.65" y="105" width="6.52" height="10"><title>J0094, Larchmont Courier, $55.04</title></rect><rect class="seg" x="197.77" y="105" width="75.30" height="10"><title>J0095, Tessel Software, $586.97</title></rect><rect class="seg" x="273.67" y="105" width="26.03" height="10"><title>J0096, Harrow Paper Co., $338.43</title></rect><rect class="seg" x="0.30" y="120" width="16.53" height="10"><title>J0096, Harrow Paper Co., $338.43</title></rect><rect class="seg" x="17.43" y="120" width="5.47" height="10"><title>J0097, Quillfield Stationers, $46.96</title></rect><rect class="seg" x="23.51" y="120" width="5.73" height="10"><title>J0098, Larchmont Courier, $48.94</title></rect><rect class="seg picked" x="29.83" y="120" width="86.61" height="10"><title>J0099, Harrow Paper Co., $674.43</title></rect><rect class="seg" x="117.05" y="120" width="64.74" height="10"><title>J0100, Fennick Repairs, $505.32</title></rect><rect class="seg" x="182.39" y="120" width="39.03" height="10"><title>J0101, Brightwell Cleaning, $306.48</title></rect><rect class="seg" x="222.02" y="120" width="15.76" height="10"><title>J0102, Harrow Paper Co., $126.48</title></rect><rect class="seg" x="238.38" y="120" width="16.92" height="10"><title>J0103, Fennick Repairs, $135.51</title></rect><rect class="seg" x="255.90" y="120" width="40.19" height="10"><title>J0104, Tessel Software, $315.43</title></rect><rect class="seg" x="296.69" y="120" width="3.01" height="10"><title>J0105, Harrow Paper Co., $119.40</title></rect><rect class="seg" x="0.30" y="135" width="11.23" height="10"><title>J0105, Harrow Paper Co., $119.40</title></rect><rect class="seg" x="12.13" y="135" width="31.42" height="10"><title>J0106, Brightwell Cleaning, $247.62</title></rect><rect class="seg" x="44.15" y="135" width="21.22" height="10"><title>J0107, Quillfield Stationers, $168.74</title></rect><rect class="seg" x="65.97" y="135" width="3.05" height="10"><title>J0108, Larchmont Courier, $28.22</title></rect><rect class="seg" x="69.62" y="135" width="4.74" height="10"><title>J0109, Quillfield Stationers, $41.27</title></rect><rect class="seg picked" x="74.96" y="135" width="11.48" height="10"><title>J0110, Larchmont Courier, $93.45</title></rect><rect class="seg" x="87.04" y="135" width="6.63" height="10"><title>J0111, Larchmont Courier, $55.91</title></rect><rect class="seg" x="94.27" y="135" width="38.59" height="10"><title>J0112, Tessel Software, $303.06</title></rect><rect class="seg" x="133.46" y="135" width="19.16" height="10"><title>J0113, Larchmont Courier, $152.80</title></rect><rect class="seg" x="153.22" y="135" width="9.50" height="10"><title>J0114, Quillfield Stationers, $78.10</title></rect><rect class="seg" x="163.32" y="135" width="3.62" height="10"><title>J0115, Larchmont Courier, $32.67</title></rect><rect class="seg" x="167.55" y="135" width="15.32" height="10"><title>J0116, Harrow Paper Co., $123.14</title></rect><rect class="seg" x="183.47" y="135" width="35.68" height="10"><title>J0117, Fennick Repairs, $280.53</title></rect><rect class="seg" x="219.75" y="135" width="7.14" height="10"><title>J0118, Larchmont Courier, $59.83</title></rect><rect class="seg" x="227.48" y="135" width="36.02" height="10"><title>J0119, Harrow Paper Co., $283.16</title></rect><rect class="seg" x="264.10" y="135" width="5.86" height="10"><title>J0120, Quillfield Stationers, $49.99</title></rect><rect class="seg" x="270.56" y="135" width="6.57" height="10"><title>J0121, Larchmont Courier, $55.44</title></rect><rect class="seg" x="277.73" y="135" width="4.14" height="10"><title>J0122, Larchmont Courier, $36.65</title></rect><rect class="seg" x="282.47" y="135" width="17.23" height="10"><title>J0123, Brightwell Cleaning, $314.84</title></rect><rect class="seg" x="0.30" y="150" width="22.29" height="10"><title>J0123, Brightwell Cleaning, $314.84</title></rect><rect class="seg" x="23.19" y="150" width="32.25" height="10"><title>J0124, Tessel Software, $254.01</title></rect><rect class="seg" x="56.03" y="150" width="5.62" height="10"><title>J0125, Quillfield Stationers, $48.09</title></rect><rect class="seg picked" x="62.25" y="150" width="43.37" height="10"><title>J0126, Fennick Repairs, $339.99</title></rect><rect class="seg" x="106.22" y="150" width="18.71" height="10"><title>J0127, Quillfield Stationers, $149.33</title></rect><rect class="seg" x="125.53" y="150" width="9.96" height="10"><title>J0128, Harrow Paper Co., $81.67</title></rect><rect class="seg" x="136.09" y="150" width="8.41" height="10"><title>J0129, Harrow Paper Co., $69.67</title></rect><rect class="seg" x="145.10" y="150" width="32.05" height="10"><title>J0130, Brightwell Cleaning, $252.52</title></rect><rect class="seg" x="177.75" y="150" width="51.36" height="10"><title>J0131, Brightwell Cleaning, $401.81</title></rect><rect class="seg" x="229.71" y="150" width="27.45" height="10"><title>J0132, Harrow Paper Co., $216.95</title></rect><rect class="seg" x="257.77" y="150" width="41.93" height="10"><title>J0133, Tessel Software, $397.78</title></rect><rect class="seg" x="0.30" y="165" width="8.30" height="10"><title>J0133, Tessel Software, $397.78</title></rect><rect class="seg" x="9.20" y="165" width="47.89" height="10"><title>J0134, Tessel Software, $374.95</title></rect><rect class="seg" x="57.69" y="165" width="10.08" height="10"><title>J0135, Quillfield Stationers, $82.62</title></rect><rect class="seg picked" x="68.37" y="165" width="38.64" height="10"><title>J0136, Brightwell Cleaning, $303.43</title></rect><rect class="seg" x="107.61" y="165" width="9.42" height="10"><title>J0137, Larchmont Courier, $77.49</title></rect><rect class="seg" x="117.63" y="165" width="18.24" height="10"><title>J0138, Fennick Repairs, $145.69</title></rect><rect class="seg" x="136.47" y="165" width="6.05" height="10"><title>J0139, Quillfield Stationers, $51.45</title></rect><rect class="seg picked ex" x="143.13" y="165" width="156.57" height="10"><title>J0140, Quillfield Stationers, $1,826.49</title></rect><rect class="seg picked ex" x="0.30" y="180" width="78.42" height="10"><title>J0140, Quillfield Stationers, $1,826.49</title></rect><rect class="seg" x="79.32" y="180" width="61.29" height="10"><title>J0141, Tessel Software, $478.60</title></rect><rect class="seg" x="141.21" y="180" width="24.11" height="10"><title>J0142, Harrow Paper Co., $191.08</title></rect><rect class="seg" x="165.91" y="180" width="6.81" height="10"><title>J0143, Quillfield Stationers, $57.27</title></rect><rect class="seg" x="173.32" y="180" width="26.79" height="10"><title>J0144, Harrow Paper Co., $211.82</title></rect><rect class="seg" x="200.71" y="180" width="20.08" height="10"><title>J0145, Fennick Repairs, $159.93</title></rect><rect class="seg" x="221.39" y="180" width="13.56" height="10"><title>J0146, Harrow Paper Co., $109.48</title></rect><rect class="seg" x="235.55" y="180" width="31.89" height="10"><title>J0147, Quillfield Stationers, $251.23</title></rect><rect class="seg" x="268.04" y="180" width="21.11" height="10"><title>J0148, Harrow Paper Co., $167.92</title></rect><rect class="seg" x="289.75" y="180" width="9.95" height="10"><title>J0149, Harrow Paper Co., $93.26</title></rect><rect class="seg" x="0.30" y="195" width="0.91" height="10"><title>J0149, Harrow Paper Co., $93.26</title></rect><rect class="seg" x="1.81" y="195" width="7.26" height="10"><title>J0150, Larchmont Courier, $60.81</title></rect><rect class="seg" x="9.68" y="195" width="6.49" height="10"><title>J0151, Quillfield Stationers, $54.79</title></rect><rect class="seg" x="16.76" y="195" width="23.37" height="10"><title>J0152, Larchmont Courier, $185.35</title></rect><rect class="seg" x="40.73" y="195" width="8.07" height="10"><title>J0153, Larchmont Courier, $67.06</title></rect><rect class="seg" x="49.40" y="195" width="26.44" height="10"><title>J0154, Quillfield Stationers, $209.10</title></rect><rect class="seg" x="76.44" y="195" width="0.62" height="10"><title>J0155, Larchmont Courier, $9.42</title></rect><rect class="seg picked" x="77.66" y="195" width="1.93" height="10"><title>J0156, Quillfield Stationers, $19.54</title></rect><rect class="seg" x="80.18" y="195" width="22.21" height="10"><title>J0157, Harrow Paper Co., $176.38</title></rect><rect class="seg" x="102.99" y="195" width="9.70" height="10"><title>J0158, Larchmont Courier, $79.65</title></rect><rect class="seg" x="113.29" y="195" width="9.07" height="10"><title>J0159, Quillfield Stationers, $74.75</title></rect><rect class="seg" x="122.96" y="195" width="2.04" height="10"><title>J0160, Larchmont Courier, $20.45</title></rect><rect class="seg" x="125.60" y="195" width="31.05" height="10"><title>J0161, Fennick Repairs, $244.77</title></rect><rect class="seg" x="157.26" y="195" width="5.95" height="10"><title>J0162, Quillfield Stationers, $50.62</title></rect><rect class="seg" x="163.80" y="195" width="11.97" height="10"><title>J0163, Fennick Repairs, $97.21</title></rect><rect class="seg" x="176.37" y="195" width="36.03" height="10"><title>J0164, Brightwell Cleaning, $283.29</title></rect><rect class="seg" x="213.01" y="195" width="33.32" height="10"><title>J0165, Harrow Paper Co., $262.33</title></rect><rect class="seg" x="246.93" y="195" width="9.65" height="10"><title>J0166, Harrow Paper Co., $79.30</title></rect><rect class="seg" x="257.18" y="195" width="38.21" height="10"><title>J0167, Harrow Paper Co., $300.11</title></rect><rect class="seg" x="295.99" y="195" width="3.71" height="10"><title>J0168, Fennick Repairs, $186.11</title></rect><rect class="seg" x="0.30" y="210" width="19.16" height="10"><title>J0168, Fennick Repairs, $186.11</title></rect><rect class="seg" x="20.06" y="210" width="8.86" height="10"><title>J0169, Larchmont Courier, $73.14</title></rect><rect class="seg picked" x="29.52" y="210" width="51.80" height="10"><title>J0170, Fennick Repairs, $405.18</title></rect><rect class="seg" x="81.91" y="210" width="42.13" height="10"><title>J0171, Brightwell Cleaning, $330.42</title></rect><rect class="seg" x="124.64" y="210" width="25.04" height="10"><title>J0172, Harrow Paper Co., $198.30</title></rect><rect class="seg" x="150.28" y="210" width="37.66" height="10"><title>J0173, Brightwell Cleaning, $295.90</title></rect><rect class="seg" x="188.55" y="210" width="24.43" height="10"><title>J0174, Harrow Paper Co., $193.55</title></rect><rect class="seg" x="213.57" y="210" width="21.94" height="10"><title>J0175, Harrow Paper Co., $174.31</title></rect><rect class="seg" x="236.12" y="210" width="5.48" height="10"><title>J0176, Quillfield Stationers, $47.00</title></rect><rect class="seg" x="242.19" y="210" width="2.86" height="10"><title>J0177, Larchmont Courier, $26.78</title></rect><rect class="seg" x="245.66" y="210" width="13.93" height="10"><title>J0178, Fennick Repairs, $112.37</title></rect><rect class="seg" x="260.19" y="210" width="24.86" height="10"><title>J0179, Harrow Paper Co., $196.89</title></rect><rect class="seg" x="285.65" y="210" width="14.05" height="10"><title>J0180, Fennick Repairs, $113.29</title></rect><line class="start" x1="77.49" y1="-3" x2="77.49" y2="223"/></svg>
-          <figcaption id="strip-cap">The 180 entries laid end to end and cut into 15 rows of $2,319.94 each, so the start falls at $599.27 in every row and picks the entry it crosses there. <span class="key"><i class="k-seg"></i>an entry</span> <span class="key"><i class="k-pick"></i>picked</span> <span class="key"><i class="k-ex"></i>picked, and in the wrong account</span></figcaption>
+        <figure class="fig fig-dial">
+          <div class="dl dl-case"><div class="dl-face"><svg class="dl-svg" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false"><g class="dl-arcs" stroke-width="13.39"><path class="dl-pm" d="M500.00 333.00A167.00 167.00 0 0 1 647.91 422.46"/><path class="dl-pm on" d="M647.91 422.46A167.00 167.00 0 0 1 657.94 554.26"/><path class="dl-pm" d="M657.94 554.26A167.00 167.00 0 0 1 633.38 600.49"/><path class="dl-pm" d="M633.38 600.49A167.00 167.00 0 0 1 603.97 630.69"/><path class="dl-pm" d="M603.97 630.69A167.00 167.00 0 0 1 434.76 653.73"/><path class="dl-pm" d="M434.76 653.73A167.00 167.00 0 0 1 338.51 542.53"/><path class="dl-pm" d="M338.51 542.53A167.00 167.00 0 0 1 345.07 437.68"/><path class="dl-pm" d="M345.07 437.68A167.00 167.00 0 0 1 445.67 342.08"/><path class="dl-pm" d="M445.67 342.08A167.00 167.00 0 0 1 500.00 333.00M500.00 315.00A185.00 185.00 0 0 1 532.01 317.79"/><path class="dl-pm" d="M532.01 317.79A185.00 185.00 0 0 1 556.70 323.90"/><path class="dl-pm" d="M556.70 323.90A185.00 185.00 0 0 1 609.60 350.96"/><path class="dl-pm" d="M609.60 350.96A185.00 185.00 0 0 1 621.25 360.28"/><path class="dl-pm" d="M621.25 360.28A185.00 185.00 0 0 1 625.33 363.92"/><path class="dl-pm" d="M625.33 363.92A185.00 185.00 0 0 1 656.96 402.08"/><path class="dl-pm on" d="M656.96 402.08A185.00 185.00 0 0 1 680.61 540.06"/><path class="dl-pm" d="M680.61 540.06A185.00 185.00 0 0 1 674.28 562.05"/><path class="dl-pm" d="M674.28 562.05A185.00 185.00 0 0 1 667.11 579.36"/><path class="dl-pm" d="M667.11 579.36A185.00 185.00 0 0 1 616.95 643.34"/><path class="dl-pm" d="M616.95 643.34A185.00 185.00 0 0 1 413.01 663.27"/><path class="dl-pm" d="M413.01 663.27A185.00 185.00 0 0 1 403.40 657.78"/><path class="dl-pm" d="M403.40 657.78A185.00 185.00 0 0 1 372.54 634.09"/><path class="dl-pm" d="M372.54 634.09A185.00 185.00 0 0 1 336.16 585.92"/><path class="dl-pm" d="M336.16 585.92A185.00 185.00 0 0 1 334.26 582.18"/><path class="dl-pm" d="M334.26 582.18A185.00 185.00 0 0 1 325.03 560.08"/><path class="dl-pm" d="M325.03 560.08A185.00 185.00 0 0 1 370.47 367.91"/><path class="dl-pm" d="M370.47 367.91A185.00 185.00 0 0 1 378.18 360.77"/><path class="dl-pm" d="M378.18 360.77A185.00 185.00 0 0 1 386.10 354.22"/><path class="dl-pm" d="M386.10 354.22A185.00 185.00 0 0 1 500.00 315.00M500.00 297.00A203.00 203.00 0 0 1 587.46 316.81"/><path class="dl-pm" d="M587.46 316.81A203.00 203.00 0 0 1 604.08 325.71"/><path class="dl-pm" d="M604.08 325.71A203.00 203.00 0 0 1 655.52 369.53"/><path class="dl-pm on" d="M655.52 369.53A203.00 203.00 0 0 1 694.39 558.50"/><path class="dl-pm" d="M694.39 558.50A203.00 203.00 0 0 1 687.32 578.24"/><path class="dl-pm" d="M687.32 578.24A203.00 203.00 0 0 1 576.43 688.06"/><path class="dl-pm" d="M576.43 688.06A203.00 203.00 0 0 1 411.14 682.52"/><path class="dl-pm" d="M411.14 682.52A203.00 203.00 0 0 1 391.05 671.28"/><path class="dl-pm" d="M391.05 671.28A203.00 203.00 0 0 1 338.98 623.62"/><path class="dl-pm" d="M338.98 623.62A203.00 203.00 0 0 1 299.74 466.76"/><path class="dl-pm" d="M299.74 466.76A203.00 203.00 0 0 1 373.62 341.14"/><path class="dl-pm" d="M373.62 341.14A203.00 203.00 0 0 1 459.43 301.10"/><path class="dl-pm" d="M459.43 301.10A203.00 203.00 0 0 1 497.81 297.01"/><path class="dl-pm" d="M497.81 297.01A203.00 203.00 0 0 1 500.00 297.00M500.00 279.00A221.00 221.00 0 0 1 662.28 349.98"/><path class="dl-pm" d="M662.28 349.98A221.00 221.00 0 0 1 720.94 505.15"/><path class="dl-pm on" d="M720.94 505.15A221.00 221.00 0 0 1 719.02 529.51"/><path class="dl-pm" d="M719.02 529.51A221.00 221.00 0 0 1 588.44 702.53"/><path class="dl-pm" d="M588.44 702.53A221.00 221.00 0 0 1 477.24 719.83"/><path class="dl-pm" d="M477.24 719.83A221.00 221.00 0 0 1 416.35 704.56"/><path class="dl-pm" d="M416.35 704.56A221.00 221.00 0 0 1 371.97 680.14"/><path class="dl-pm" d="M371.97 680.14A221.00 221.00 0 0 1 338.76 651.13"/><path class="dl-pm" d="M338.76 651.13A221.00 221.00 0 0 1 301.51 597.17"/><path class="dl-pm" d="M301.51 597.17A221.00 221.00 0 0 1 296.96 587.26"/><path class="dl-pm" d="M296.96 587.26A221.00 221.00 0 0 1 280.06 521.64"/><path class="dl-pm" d="M280.06 521.64A221.00 221.00 0 0 1 304.25 397.41"/><path class="dl-pm" d="M304.25 397.41A221.00 221.00 0 0 1 335.86 352.02"/><path class="dl-pm" d="M335.86 352.02A221.00 221.00 0 0 1 494.71 279.06"/><path class="dl-pm" d="M494.71 279.06A221.00 221.00 0 0 1 500.00 279.00M500.00 261.00A239.00 239.00 0 0 1 569.63 271.37"/><path class="dl-pm" d="M569.63 271.37A239.00 239.00 0 0 1 604.21 284.92"/><path class="dl-pm" d="M604.21 284.92A239.00 239.00 0 0 1 733.28 448.03"/><path class="dl-pm" d="M733.28 448.03A239.00 239.00 0 0 1 738.29 481.59"/><path class="dl-pm on" d="M738.29 481.59A239.00 239.00 0 0 1 677.21 660.36"/><path class="dl-pm" d="M677.21 660.36A239.00 239.00 0 0 1 492.95 738.90"/><path class="dl-pm" d="M492.95 738.90A239.00 239.00 0 0 1 271.24 430.80"/><path class="dl-pm" d="M271.24 430.80A239.00 239.00 0 0 1 425.51 272.91"/><path class="dl-pm" d="M425.51 272.91A239.00 239.00 0 0 1 500.00 261.00M500.00 243.00A257.00 257.00 0 0 1 588.21 258.61"/><path class="dl-pm" d="M588.21 258.61A257.00 257.00 0 0 1 601.44 263.87"/><path class="dl-pm" d="M601.44 263.87A257.00 257.00 0 0 1 656.06 295.81"/><path class="dl-pm on" d="M656.06 295.81A257.00 257.00 0 0 1 751.63 552.24"/><path class="dl-pm" d="M751.63 552.24A257.00 257.00 0 0 1 656.20 704.09"/><path class="dl-pm" d="M656.20 704.09A257.00 257.00 0 0 1 560.47 749.78"/><path class="dl-pm" d="M560.47 749.78A257.00 257.00 0 0 1 246.68 543.33"/><path class="dl-pm" d="M246.68 543.33A257.00 257.00 0 0 1 384.02 270.66"/><path class="dl-pm" d="M384.02 270.66A257.00 257.00 0 0 1 453.21 247.30"/><path class="dl-pm" d="M453.21 247.30A257.00 257.00 0 0 1 473.20 244.40"/><path class="dl-pm" d="M473.20 244.40A257.00 257.00 0 0 1 500.00 243.00M500.00 225.00A275.00 275.00 0 0 1 522.88 225.95"/><path class="dl-pm" d="M522.88 225.95A275.00 275.00 0 0 1 572.91 234.84"/><path class="dl-pm" d="M572.91 234.84A275.00 275.00 0 0 1 748.24 381.67"/><path class="dl-pm on" d="M748.24 381.67A275.00 275.00 0 0 1 753.23 607.23"/><path class="dl-pm" d="M753.23 607.23A275.00 275.00 0 0 1 727.47 654.54"/><path class="dl-pm" d="M727.47 654.54A275.00 275.00 0 0 1 432.30 766.54"/><path class="dl-pm" d="M432.30 766.54A275.00 275.00 0 0 1 305.57 694.48"/><path class="dl-pm" d="M305.57 694.48A275.00 275.00 0 0 1 251.18 617.10"/><path class="dl-pm" d="M251.18 617.10A275.00 275.00 0 0 1 240.93 592.25"/><path class="dl-pm" d="M240.93 592.25A275.00 275.00 0 0 1 241.53 406.11"/><path class="dl-pm" d="M241.53 406.11A275.00 275.00 0 0 1 257.10 371.06"/><path class="dl-pm" d="M257.10 371.06A275.00 275.00 0 0 1 349.23 270.02"/><path class="dl-pm" d="M349.23 270.02A275.00 275.00 0 0 1 383.98 250.67"/><path class="dl-pm" d="M383.98 250.67A275.00 275.00 0 0 1 434.60 232.89"/><path class="dl-pm" d="M434.60 232.89A275.00 275.00 0 0 1 500.00 225.00M500.00 207.00A293.00 293.00 0 0 1 570.07 215.50"/><path class="dl-pm" d="M570.07 215.50A293.00 293.00 0 0 1 659.47 254.20"/><path class="dl-pm" d="M659.47 254.20A293.00 293.00 0 0 1 693.46 279.95"/><path class="dl-pm" d="M693.46 279.95A293.00 293.00 0 0 1 730.47 319.07"/><path class="dl-pm on" d="M730.47 319.07A293.00 293.00 0 0 1 776.87 595.88"/><path class="dl-pm" d="M776.87 595.88A293.00 293.00 0 0 1 537.66 790.57"/><path class="dl-pm" d="M537.66 790.57A293.00 293.00 0 0 1 280.83 694.46"/><path class="dl-pm" d="M280.83 694.46A293.00 293.00 0 0 1 254.38 659.75"/><path class="dl-pm" d="M254.38 659.75A293.00 293.00 0 0 1 344.92 251.41"/><path class="dl-pm" d="M344.92 251.41A293.00 293.00 0 0 1 500.00 207.00M500.00 189.00A311.00 311.00 0 0 1 609.22 208.81"/><path class="dl-pm" d="M609.22 208.81A311.00 311.00 0 0 1 645.27 225.01"/><path class="dl-pm" d="M645.27 225.01A311.00 311.00 0 0 1 680.34 246.62"/><path class="dl-pm on" d="M680.34 246.62A311.00 311.00 0 0 1 699.51 738.58"/><path class="dl-pm" d="M699.51 738.58A311.00 311.00 0 0 1 306.35 743.36"/><path class="dl-pm" d="M306.35 743.36A311.00 311.00 0 0 1 189.73 521.32"/><path class="dl-pm" d="M189.73 521.32A311.00 311.00 0 0 1 200.60 415.87"/><path class="dl-pm" d="M200.60 415.87A311.00 311.00 0 0 1 250.72 314.04"/><path class="dl-pm" d="M250.72 314.04A311.00 311.00 0 0 1 476.52 189.89"/><path class="dl-pm" d="M476.52 189.89A311.00 311.00 0 0 1 500.00 189.00M500.00 171.00A329.00 329.00 0 0 1 580.70 181.05"/><path class="dl-pm" d="M580.70 181.05A329.00 329.00 0 0 1 761.44 300.28"/><path class="dl-pm" d="M761.44 300.28A329.00 329.00 0 0 1 822.74 436.14"/><path class="dl-pm" d="M822.74 436.14A329.00 329.00 0 0 1 826.68 460.97"/><path class="dl-pm" d="M826.68 460.97A329.00 329.00 0 0 1 828.99 497.65"/><path class="dl-pm on" d="M828.99 497.65A329.00 329.00 0 0 1 819.10 580.11"/><path class="dl-pm" d="M819.10 580.11A329.00 329.00 0 0 1 803.36 627.32"/><path class="dl-pm" d="M803.36 627.32A329.00 329.00 0 0 1 613.62 808.76"/><path class="dl-pm" d="M613.62 808.76A329.00 329.00 0 0 1 479.87 828.38"/><path class="dl-pm" d="M479.87 828.38A329.00 329.00 0 0 1 411.38 816.84"/><path class="dl-pm" d="M411.38 816.84A329.00 329.00 0 0 1 383.73 807.77"/><path class="dl-pm" d="M383.73 807.77A329.00 329.00 0 0 1 289.38 752.75"/><path class="dl-pm" d="M289.38 752.75A329.00 329.00 0 0 1 173.22 538.18"/><path class="dl-pm" d="M173.22 538.18A329.00 329.00 0 0 1 171.34 484.96"/><path class="dl-pm" d="M171.34 484.96A329.00 329.00 0 0 1 273.78 261.12"/><path class="dl-pm" d="M273.78 261.12A329.00 329.00 0 0 1 308.10 232.77"/><path class="dl-pm" d="M308.10 232.77A329.00 329.00 0 0 1 350.23 207.07"/><path class="dl-pm" d="M350.23 207.07A329.00 329.00 0 0 1 379.99 193.67"/><path class="dl-pm" d="M379.99 193.67A329.00 329.00 0 0 1 500.00 171.00M500.00 153.00A347.00 347.00 0 0 1 660.03 192.10"/><path class="dl-pm" d="M660.03 192.10A347.00 347.00 0 0 1 819.13 363.74"/><path class="dl-pm" d="M819.13 363.74A347.00 347.00 0 0 1 834.12 406.35"/><path class="dl-pm on" d="M834.12 406.35A347.00 347.00 0 0 1 776.76 709.31"/><path class="dl-pm" d="M776.76 709.31A347.00 347.00 0 0 1 672.07 801.33"/><path class="dl-pm" d="M672.07 801.33A347.00 347.00 0 0 1 601.77 831.74"/><path class="dl-pm" d="M601.77 831.74A347.00 347.00 0 0 1 537.73 844.94"/><path class="dl-pm" d="M537.73 844.94A347.00 347.00 0 0 1 311.30 791.21"/><path class="dl-pm" d="M311.30 791.21A347.00 347.00 0 0 1 154.48 467.98"/><path class="dl-pm" d="M154.48 467.98A347.00 347.00 0 0 1 230.18 281.82"/><path class="dl-pm" d="M230.18 281.82A347.00 347.00 0 0 1 500.00 153.00M500.00 135.00A365.00 365.00 0 0 1 567.68 141.33"/><path class="dl-pm" d="M567.68 141.33A365.00 365.00 0 0 1 840.46 368.42"/><path class="dl-pm" d="M840.46 368.42A365.00 365.00 0 0 1 861.17 447.24"/><path class="dl-pm on" d="M861.17 447.24A365.00 365.00 0 0 1 784.56 728.58"/><path class="dl-pm" d="M784.56 728.58A365.00 365.00 0 0 1 730.69 782.85"/><path class="dl-pm" d="M730.69 782.85A365.00 365.00 0 0 1 604.23 849.80"/><path class="dl-pm" d="M604.23 849.80A365.00 365.00 0 0 1 554.64 860.89"/><path class="dl-pm x on" d="M554.64 860.89A365.00 365.00 0 1 1 500.00 135.00M500.00 117.00A383.00 383.00 0 0 1 881.65 532.18"/><path class="dl-pm" d="M881.65 532.18A383.00 383.00 0 0 1 572.51 876.07"/><path class="dl-pm" d="M572.51 876.07A383.00 383.00 0 0 1 376.97 862.70"/><path class="dl-pm" d="M376.97 862.70A383.00 383.00 0 0 1 322.41 839.34"/><path class="dl-pm" d="M322.41 839.34A383.00 383.00 0 0 1 166.67 688.63"/><path class="dl-pm" d="M166.67 688.63A383.00 383.00 0 0 1 118.28 531.31"/><path class="dl-pm" d="M118.28 531.31A383.00 383.00 0 0 1 125.79 418.41"/><path class="dl-pm" d="M125.79 418.41A383.00 383.00 0 0 1 260.45 201.16"/><path class="dl-pm" d="M260.45 201.16A383.00 383.00 0 0 1 416.07 126.31"/><path class="dl-pm" d="M416.07 126.31A383.00 383.00 0 0 1 500.00 117.00M500.00 99.00A401.00 401.00 0 0 1 512.69 99.20"/><path class="dl-pm" d="M512.69 99.20A401.00 401.00 0 0 1 578.23 106.71"/><path class="dl-pm" d="M578.23 106.71A401.00 401.00 0 0 1 635.52 122.59"/><path class="dl-pm" d="M635.52 122.59A401.00 401.00 0 0 1 800.40 234.36"/><path class="dl-pm" d="M800.40 234.36A401.00 401.00 0 0 1 843.44 292.99"/><path class="dl-pm" d="M843.44 292.99A401.00 401.00 0 0 1 900.89 509.57"/><path class="dl-pm" d="M900.89 509.57A401.00 401.00 0 0 1 900.51 519.80"/><path class="dl-pm on" d="M900.51 519.80A401.00 401.00 0 0 1 898.90 540.95"/><path class="dl-pm" d="M898.90 540.95A401.00 401.00 0 0 1 835.42 719.76"/><path class="dl-pm" d="M835.42 719.76A401.00 401.00 0 0 1 780.61 786.46"/><path class="dl-pm" d="M780.61 786.46A401.00 401.00 0 0 1 717.28 837.03"/><path class="dl-pm" d="M717.28 837.03A401.00 401.00 0 0 1 698.29 848.54"/><path class="dl-pm" d="M698.29 848.54A401.00 401.00 0 0 1 441.79 896.75"/><path class="dl-pm" d="M441.79 896.75A401.00 401.00 0 0 1 388.11 885.07"/><path class="dl-pm" d="M388.11 885.07A401.00 401.00 0 0 1 291.75 842.69"/><path class="dl-pm" d="M291.75 842.69A401.00 401.00 0 0 1 112.22 602.12"/><path class="dl-pm" d="M112.22 602.12A401.00 401.00 0 0 1 139.44 324.50"/><path class="dl-pm" d="M139.44 324.50A401.00 401.00 0 0 1 185.13 251.69"/><path class="dl-pm" d="M185.13 251.69A401.00 401.00 0 0 1 463.86 100.63"/><path class="dl-pm" d="M463.86 100.63A401.00 401.00 0 0 1 500.00 99.00M500.00 81.00A419.00 419.00 0 0 1 668.48 116.37"/><path class="dl-pm" d="M668.48 116.37A419.00 419.00 0 0 1 740.68 157.02"/><path class="dl-pm on" d="M740.68 157.02A419.00 419.00 0 0 1 914.99 557.83"/><path class="dl-pm" d="M914.99 557.83A419.00 419.00 0 0 1 714.50 859.93"/><path class="dl-pm" d="M714.50 859.93A419.00 419.00 0 0 1 500.16 919.00"/><path class="dl-pm" d="M500.16 919.00A419.00 419.00 0 0 1 199.13 791.61"/><path class="dl-pm" d="M199.13 791.61A419.00 419.00 0 0 1 93.57 601.87"/><path class="dl-pm" d="M93.57 601.87A419.00 419.00 0 0 1 91.70 405.90"/><path class="dl-pm" d="M91.70 405.90A419.00 419.00 0 0 1 106.95 354.83"/><path class="dl-pm" d="M106.95 354.83A419.00 419.00 0 0 1 118.51 326.73"/><path class="dl-pm" d="M118.51 326.73A419.00 419.00 0 0 1 187.96 220.37"/><path class="dl-pm" d="M187.96 220.37A419.00 419.00 0 0 1 373.43 100.58"/><path class="dl-pm" d="M373.43 100.58A419.00 419.00 0 0 1 499.98 81.00"/></g><path class="dl-cuts" d="M641.09 426.03L654.72 418.88M650.66 551.76L665.22 556.77M627.24 595.86L639.53 605.12M599.18 624.67L608.76 636.71M437.77 646.65L431.76 660.82M345.95 540.57L331.06 544.49M352.21 440.55L337.93 434.80M448.17 349.36L443.17 334.81M530.68 325.37L533.35 310.21M554.34 331.23L559.06 316.58M605.04 357.16L614.16 344.76M616.21 366.09L626.30 354.46M620.12 369.58L630.54 358.26M650.43 406.15L663.49 398.00M673.10 538.39L688.12 541.72M667.03 559.47L681.53 564.63M660.16 576.06L674.06 582.66M612.09 637.38L621.82 649.30M416.63 656.48L409.39 670.06M407.42 651.22L399.39 664.34M377.84 628.51L367.24 639.66M342.98 582.34L329.34 589.49M341.15 578.77L327.36 585.60M332.31 557.58L317.75 562.58M375.86 373.40L365.09 362.41M383.25 366.56L373.11 354.98M390.83 360.29L381.36 348.16M584.15 323.75L590.78 309.86M600.13 332.32L608.02 319.10M649.62 374.48L661.42 364.58M687.02 556.28L701.76 560.71M680.22 575.27L694.42 581.20M573.53 680.93L579.33 695.19M414.51 675.60L407.77 689.44M395.18 664.79L386.92 677.78M345.09 618.93L332.88 628.31M307.33 468.02L292.15 465.50M378.41 347.16L368.83 335.11M460.96 308.64L457.89 293.56M497.89 304.71L497.72 289.32M656.63 355.20L667.93 344.76M713.25 504.97L728.63 505.33M711.39 528.48L726.65 530.54M585.36 695.48L591.52 709.58M478.03 712.17L476.45 727.48M419.27 697.44L413.44 711.68M376.43 673.87L367.51 686.41M344.37 645.87L333.14 656.40M308.42 593.78L294.59 600.55M304.03 584.22L289.88 590.30M287.72 520.88L272.40 522.39M311.07 400.99L297.44 393.84M341.58 357.17L330.14 346.86M494.89 286.76L494.53 271.37M567.39 278.73L571.87 264.00M600.86 291.84L607.57 277.99M725.77 449.70L740.79 446.36M730.62 482.19L745.96 481.00M671.51 655.20L682.92 665.53M493.18 731.20L492.73 746.59M278.60 433.03L263.87 428.57M427.91 280.22L423.11 265.59M585.57 265.84L590.85 251.38M598.41 270.94L604.48 256.80M651.39 301.93L660.74 289.70M744.10 550.68L759.17 553.81M651.52 697.98L660.87 710.20M558.66 742.30L562.28 757.26M254.27 542.04L239.09 544.63M387.49 277.53L380.54 263.79M454.61 254.86L451.81 239.73M474.00 252.05L472.40 236.75M522.24 233.62L523.52 218.28M570.87 242.26L574.95 227.42M741.29 384.98L755.18 378.35M746.15 604.23L760.32 610.23M721.10 650.22L733.83 658.87M434.20 759.08L430.41 774.00M311.01 689.03L300.13 699.92M258.14 613.82L244.21 620.37M248.18 589.67L233.68 594.83M248.76 408.73L234.29 403.48M263.90 374.66L250.31 367.45M353.45 276.45L345.01 263.58M387.23 257.65L380.73 243.69M436.43 240.37L432.77 225.41M568.23 222.97L571.91 208.03M655.28 260.65L663.65 247.74M688.38 285.73L698.54 274.17M724.41 323.82L736.52 314.32M769.60 593.36L784.14 598.40M536.67 782.94L538.65 798.20M286.59 689.35L275.08 699.57M260.84 655.56L247.93 663.95M348.99 257.94L340.85 244.88M606.51 216.01L611.92 201.60M641.67 231.82L648.86 218.21M675.87 252.89L684.80 240.35M694.57 732.67L704.44 744.48M311.15 737.33L301.56 749.38M197.41 520.80L182.05 521.85M208.01 417.95L193.19 413.79M256.89 318.64L244.55 309.44M477.10 197.56L475.94 182.21M578.81 188.51L582.59 173.59M755.33 304.95L767.56 295.61M815.19 437.64L830.29 434.65M819.04 461.88L834.32 460.06M821.30 497.71L836.69 497.60M811.63 578.23L826.56 581.98M796.27 624.35L810.46 630.30M610.97 801.53L616.28 815.98M480.35 820.70L479.40 836.07M413.45 809.43L409.31 824.25M386.45 800.57L381.01 814.97M294.31 746.84L284.46 758.66M180.87 537.29L165.58 539.07M179.03 485.31L163.66 484.61M279.07 266.70L268.49 255.53M312.58 239.02L303.61 226.52M353.73 213.92L346.73 200.21M382.80 200.83L377.19 186.50M656.48 198.93L663.58 185.28M812.05 366.77L826.21 360.72M826.71 408.42L841.53 404.27M770.62 704.67L782.90 713.96M668.25 794.65L675.88 808.02M599.51 824.38L604.02 839.10M536.90 837.29L538.57 852.59M315.49 784.75L307.12 797.67M162.14 468.69L146.82 467.27M236.16 286.66L224.19 276.98M566.25 148.89L569.10 133.77M833.28 371.19L847.64 365.64M853.55 448.36L868.78 446.13M778.56 723.77L790.56 733.40M725.83 776.89L735.56 788.82M602.04 842.42L606.43 857.18M553.49 853.28L555.79 868.50M873.98 531.53L889.31 532.82M571.06 868.52L573.97 883.63M379.44 855.41L374.50 869.99M325.98 832.52L318.84 846.16M173.37 684.84L159.98 692.42M125.95 530.68L110.61 531.94M133.31 420.05L118.27 416.77M265.27 207.16L255.64 195.15M417.76 133.82L414.39 118.80M512.45 106.89L512.94 91.51M576.73 114.25L579.73 99.16M632.92 129.84L638.12 115.35M794.63 239.46L806.16 229.27M836.85 296.97L850.03 289.02M893.19 509.39L908.58 509.76M892.82 519.42L908.20 520.18M891.25 540.17L906.56 541.74M828.98 715.54L841.86 723.98M775.22 780.96L785.99 791.96M713.11 830.56L721.45 843.50M694.48 841.86L702.09 855.23M442.91 889.14L440.67 904.37M390.26 877.68L385.96 892.46M295.75 836.11L287.76 849.26M119.66 600.16L104.78 604.08M146.36 327.87L132.52 321.13M191.17 256.46L179.09 246.93M464.56 108.30L463.17 92.97M665.38 123.41L671.57 109.32M736.26 163.32L745.10 150.72M907.37 556.77L922.61 558.89M710.56 853.32L718.44 866.54M500.16 911.30L500.16 926.70M204.66 786.26L193.60 796.97M101.04 600.00L86.11 603.74M99.20 407.63L84.20 404.17M114.17 357.50L99.73 352.16M125.51 329.91L111.50 323.55M193.69 225.51L182.23 215.24M375.75 107.91L371.10 93.24"/><g class="dl-g5" stroke-width="2.00"><circle cx="500" cy="500" r="162.38"/><circle cx="500" cy="500" r="165.46"/><circle cx="500" cy="500" r="168.54"/><circle cx="500" cy="500" r="171.62"/><circle cx="500" cy="500" r="180.38"/><circle cx="500" cy="500" r="183.46"/><circle cx="500" cy="500" r="186.54"/><circle cx="500" cy="500" r="189.62"/><circle cx="500" cy="500" r="198.38"/><circle cx="500" cy="500" r="201.46"/><circle cx="500" cy="500" r="204.54"/><circle cx="500" cy="500" r="207.62"/><circle cx="500" cy="500" r="216.38"/><circle cx="500" cy="500" r="219.46"/><circle cx="500" cy="500" r="222.54"/><circle cx="500" cy="500" r="225.62"/><circle cx="500" cy="500" r="234.38"/><circle cx="500" cy="500" r="237.46"/><circle cx="500" cy="500" r="240.54"/><circle cx="500" cy="500" r="243.62"/><circle cx="500" cy="500" r="252.38"/><circle cx="500" cy="500" r="255.46"/><circle cx="500" cy="500" r="258.54"/><circle cx="500" cy="500" r="261.62"/><circle cx="500" cy="500" r="270.38"/><circle cx="500" cy="500" r="273.46"/><circle cx="500" cy="500" r="276.54"/><circle cx="500" cy="500" r="279.62"/><circle cx="500" cy="500" r="288.38"/><circle cx="500" cy="500" r="291.46"/><circle cx="500" cy="500" r="294.54"/><circle cx="500" cy="500" r="297.62"/><circle cx="500" cy="500" r="306.38"/><circle cx="500" cy="500" r="309.46"/><circle cx="500" cy="500" r="312.54"/><circle cx="500" cy="500" r="315.62"/><circle cx="500" cy="500" r="324.38"/><circle cx="500" cy="500" r="327.46"/><circle cx="500" cy="500" r="330.54"/><circle cx="500" cy="500" r="333.62"/><circle cx="500" cy="500" r="342.38"/><circle cx="500" cy="500" r="345.46"/><circle cx="500" cy="500" r="348.54"/><circle cx="500" cy="500" r="351.62"/><circle cx="500" cy="500" r="360.38"/><circle cx="500" cy="500" r="363.46"/><circle cx="500" cy="500" r="366.54"/><circle cx="500" cy="500" r="369.62"/><circle cx="500" cy="500" r="378.38"/><circle cx="500" cy="500" r="381.46"/><circle cx="500" cy="500" r="384.54"/><circle cx="500" cy="500" r="387.62"/><circle cx="500" cy="500" r="396.38"/><circle cx="500" cy="500" r="399.46"/><circle cx="500" cy="500" r="402.54"/><circle cx="500" cy="500" r="405.62"/><circle cx="500" cy="500" r="414.38"/><circle cx="500" cy="500" r="417.46"/><circle cx="500" cy="500" r="420.54"/><circle cx="500" cy="500" r="423.62"/></g><g class="dl-g3" stroke-width="2.40"><circle cx="500" cy="500" r="164.37"/><circle cx="500" cy="500" r="169.63"/><circle cx="500" cy="500" r="182.37"/><circle cx="500" cy="500" r="187.63"/><circle cx="500" cy="500" r="200.37"/><circle cx="500" cy="500" r="205.63"/><circle cx="500" cy="500" r="218.37"/><circle cx="500" cy="500" r="223.63"/><circle cx="500" cy="500" r="236.37"/><circle cx="500" cy="500" r="241.63"/><circle cx="500" cy="500" r="254.37"/><circle cx="500" cy="500" r="259.63"/><circle cx="500" cy="500" r="272.37"/><circle cx="500" cy="500" r="277.63"/><circle cx="500" cy="500" r="290.37"/><circle cx="500" cy="500" r="295.63"/><circle cx="500" cy="500" r="308.37"/><circle cx="500" cy="500" r="313.63"/><circle cx="500" cy="500" r="326.37"/><circle cx="500" cy="500" r="331.63"/><circle cx="500" cy="500" r="344.37"/><circle cx="500" cy="500" r="349.63"/><circle cx="500" cy="500" r="362.37"/><circle cx="500" cy="500" r="367.63"/><circle cx="500" cy="500" r="380.37"/><circle cx="500" cy="500" r="385.63"/><circle cx="500" cy="500" r="398.37"/><circle cx="500" cy="500" r="403.63"/><circle cx="500" cy="500" r="416.37"/><circle cx="500" cy="500" r="421.63"/></g><circle class="dl-hair" cx="500" cy="500" r="150.00"/><circle class="dl-hair" cx="500" cy="500" r="431.5"/><path class="dl-gold" d="M565.27 931.09A436.00 436.00 0 1 1 934.46 536.63"/><path class="dl-caps" d="M564.37 925.15L566.16 937.02M928.48 536.12L940.44 537.13"/><path class="dl-ticks" d="M500.00 55.00L500.00 29.00M512.05 55.16L512.29 46.17M524.09 55.65L524.58 46.67M536.12 56.47L536.85 47.50M548.11 57.61L549.09 48.66M560.08 59.07L561.29 50.16M571.99 60.86L573.45 51.98M583.86 62.97L585.56 54.13M595.66 65.40L597.60 56.61M607.40 68.15L609.57 59.42M619.05 71.22L623.60 54.84M630.62 74.60L633.26 66.00M642.09 78.30L644.97 69.77M653.46 82.30L656.56 73.85M664.72 86.61L668.05 78.25M675.85 91.22L679.41 82.95M686.86 96.13L690.63 87.96M697.72 101.34L701.72 93.28M708.45 106.84L712.66 98.89M719.02 112.63L723.45 104.79M729.43 118.70L738.19 104.14M739.67 125.05L744.52 117.47M749.73 131.68L754.78 124.23M759.62 138.58L764.87 131.27M769.31 145.74L774.76 138.58M778.80 153.17L784.44 146.15M788.09 160.84L793.92 153.98M797.17 168.77L803.18 162.07M806.03 176.94L812.22 170.40M814.67 185.34L821.03 178.98M823.07 193.98L835.42 182.29M831.24 202.84L837.94 196.83M839.17 211.92L846.03 206.09M846.85 221.21L853.86 215.57M854.27 230.71L861.43 225.26M861.43 240.40L868.74 235.15M868.33 250.28L875.78 245.23M874.96 260.35L882.54 255.50M881.31 270.59L889.02 265.95M887.38 281.00L895.21 276.57M893.17 291.57L908.19 283.61M898.67 302.29L906.73 298.29M903.88 313.16L912.04 309.38M908.79 324.17L917.06 320.61M913.40 335.30L921.76 331.97M917.71 346.56L926.16 343.45M921.71 357.92L930.24 355.05M925.40 369.40L934.01 366.76M928.78 380.96L937.46 378.56M931.85 392.62L940.58 390.45M934.60 404.35L959.99 398.77M937.03 416.16L945.87 414.46M939.14 428.02L948.02 426.57M940.93 439.94L949.85 438.73M942.39 451.90L951.34 450.93M943.53 463.90L952.50 463.17M944.35 475.93L953.34 475.44M944.84 487.97L953.83 487.72M945.00 500.02L954.00 500.02M944.84 512.07L953.83 512.31M944.35 524.11L961.32 525.03M943.53 536.13L952.50 536.87M942.39 548.13L951.34 549.11M940.92 560.09L949.84 561.31M939.13 572.01L948.02 573.47M937.02 583.88L945.86 585.57M934.59 595.68L943.38 597.62M931.84 607.42L940.58 609.59M928.77 619.07L937.45 621.48M925.39 630.64L934.00 633.28M921.70 642.11L937.81 647.54M917.70 653.48L926.14 656.58M913.39 664.73L921.75 668.06M908.77 675.87L917.04 679.42M903.86 686.87L912.03 690.65M898.65 697.74L906.72 701.74M893.15 708.46L901.10 712.68M887.36 719.03L895.20 723.46M881.29 729.44L889.00 734.08M874.94 739.68L882.52 744.53M868.31 749.75L882.38 759.29M861.41 759.63L868.72 764.88M854.25 769.32L861.41 774.77M846.82 778.82L853.84 784.46M839.15 788.11L846.00 793.93M831.22 797.19L837.92 803.20M823.05 806.05L829.58 812.24M814.64 814.68L821.01 821.05M806.01 823.09L812.20 829.62M797.14 831.26L803.15 837.95M788.07 839.18L799.07 852.14M778.77 846.86L784.41 853.87M769.28 854.28L774.73 861.44M759.59 861.44L764.84 868.75M749.70 868.34L754.75 875.79M739.64 874.96L744.48 882.55M729.40 881.32L734.04 889.03M718.99 887.39L723.41 895.22M708.41 893.18L712.63 901.13M697.69 898.68L701.69 906.74M686.82 903.88L697.74 927.48M675.82 908.80L679.37 917.06M664.68 913.41L668.01 921.77M653.43 917.71L656.53 926.16M642.06 921.72L644.93 930.25M630.59 925.41L633.23 934.01M619.02 928.79L621.43 937.46M607.36 931.85L609.53 940.59M595.63 934.60L597.56 943.39M583.82 937.03L585.52 945.87M571.96 939.14L574.71 955.92M560.04 940.93L561.26 949.85M548.08 942.40L549.05 951.34M536.08 943.53L536.81 952.51M524.06 944.35L524.54 953.34M512.01 944.84L512.26 953.83M499.96 945.00L499.96 954.00M487.91 944.84L487.67 953.83M475.87 944.35L475.38 953.33M463.85 943.53L463.12 952.50M451.85 942.39L450.01 959.29M439.89 940.92L438.67 949.84M427.97 939.13L426.51 948.01M416.10 937.02L414.41 945.86M404.30 934.59L402.36 943.38M392.57 931.84L390.39 940.57M380.91 928.77L378.50 937.44M369.34 925.39L366.70 933.99M357.87 921.69L355.00 930.22M346.51 917.69L343.40 926.14M335.25 913.38L328.96 929.17M324.12 908.77L320.56 917.03M313.11 903.85L309.33 912.02M302.24 898.64L298.24 906.71M291.52 893.14L287.30 901.09M280.95 887.35L276.52 895.19M270.54 881.28L265.90 888.99M260.30 874.93L255.45 882.51M250.24 868.30L245.18 875.75M240.35 861.40L235.10 868.71M230.66 854.24L220.37 867.77M221.17 846.81L215.53 853.83M211.88 839.13L206.05 845.99M202.80 831.21L196.79 837.91M193.94 823.04L187.75 829.57M185.31 814.63L178.94 820.99M176.90 805.99L170.37 812.18M168.73 797.13L162.03 803.14M160.81 788.05L153.95 793.88M153.13 778.76L146.12 784.40M145.71 769.27L125.01 785.00M138.55 759.57L131.24 764.82M131.65 749.69L124.20 754.74M125.03 739.62L117.44 744.47M118.67 729.38L110.96 734.02M112.60 718.97L104.77 723.40M106.81 708.40L98.86 712.61M101.32 697.67L93.25 701.67M96.11 686.81L87.94 690.58M91.20 675.80L82.93 679.36M86.59 664.67L70.79 670.96M82.28 653.41L73.83 656.51M78.28 642.04L69.75 644.91M74.59 630.57L65.98 633.21M71.21 619.00L62.53 621.41M68.14 607.35L59.41 609.52M65.39 595.61L56.60 597.55M62.96 583.81L54.12 585.50M60.85 571.94L51.97 573.40M59.07 560.02L50.15 561.24M57.60 548.06L40.70 549.90M56.46 536.06L47.49 536.79M55.65 524.04L46.66 524.52M55.16 512.00L46.17 512.24M55.00 499.95L46.00 499.94M55.16 487.90L46.17 487.65M55.66 475.85L46.67 475.37M56.47 463.83L47.50 463.10M57.61 451.83L48.67 450.86M59.08 439.87L50.16 438.65M60.87 427.95L44.10 425.20M62.98 416.09L54.14 414.39M65.42 404.28L56.63 402.35M68.17 392.55L59.43 390.38M71.24 380.89L62.56 378.49M74.62 369.33L66.01 366.68M78.31 357.86L69.78 354.98M82.32 346.49L73.87 343.38M86.63 335.23L78.27 331.90M91.24 324.10L82.97 320.54M96.15 313.10L80.73 305.96M101.36 302.23L93.30 298.23M106.87 291.51L98.91 287.29M112.66 280.94L104.82 276.51M118.73 270.53L111.02 265.89M125.08 260.29L117.50 255.44M131.71 250.22L124.26 245.17M138.61 240.34L131.30 235.09M145.78 230.65L138.61 225.20M153.20 221.15L146.19 215.52M160.88 211.87L141.06 195.03M168.81 202.79L162.11 196.78M176.98 193.93L170.44 187.74M185.38 185.29L179.02 178.93M194.02 176.89L187.83 170.35M202.88 168.72L196.87 162.02M211.96 160.80L206.14 153.94M221.25 153.12L215.62 146.11M230.75 145.70L225.30 138.53M240.44 138.54L235.19 131.23M250.33 131.64L240.79 117.57M260.39 125.02L255.55 117.43M270.64 118.66L266.00 110.95M281.05 112.59L276.62 104.76M291.62 106.81L287.40 98.85M302.34 101.31L298.34 93.24M313.21 96.10L309.43 87.93M324.22 91.19L320.66 82.92M335.35 86.58L332.02 78.22M346.61 82.27L343.51 73.82M357.98 78.27L352.55 62.16M369.45 74.58L366.81 65.98M381.02 71.20L378.61 62.53M392.67 68.14L390.50 59.40M404.41 65.39L402.47 56.60M416.21 62.96L414.52 54.12M428.08 60.85L426.62 51.97M440.00 59.06L438.78 50.15M451.96 57.60L450.99 48.65M463.96 56.46L463.23 47.49M475.98 55.65L475.06 38.67M488.02 55.16L487.78 46.16"/><g class="dl-needle" transform="rotate(92.993 500 500)"><line x1="500" y1="354.00" x2="500" y2="58"/><circle cx="500" cy="333.00" r="5.58"/><circle cx="500" cy="315.00" r="5.58"/><circle cx="500" cy="297.00" r="5.58"/><circle cx="500" cy="279.00" r="5.58"/><circle cx="500" cy="261.00" r="5.58"/><circle cx="500" cy="243.00" r="5.58"/><circle cx="500" cy="225.00" r="5.58"/><circle cx="500" cy="207.00" r="5.58"/><circle cx="500" cy="189.00" r="5.58"/><circle cx="500" cy="171.00" r="5.58"/><circle cx="500" cy="153.00" r="5.58"/><circle cx="500" cy="135.00" r="5.58"/><circle cx="500" cy="117.00" r="5.58"/><circle cx="500" cy="99.00" r="5.58"/><circle cx="500" cy="81.00" r="5.58"/></g></svg><span class="dl-lab" style="left:50.00%;top:0.60%">$0</span><span class="dl-lab" style="left:98.25%;top:39.38%">$500</span><span class="dl-lab" style="left:70.74%;top:94.84%">$1,000</span><span class="dl-lab" style="left:10.67%;top:79.89%">$1,500</span><span class="dl-lab" style="left:12.35%;top:18.01%">$2,000</span><div class="dl-read"><span>Sample start</span><b>$599.27</b></div><div class="dl-turn" style="transform:rotate(92.993deg)"><span class="grip dl-grip"></span></div></div><div class="dl-say"><p class="dl-case-odd">The payment in gold is J0140, invoice <span class="nb">QS-21868</span> for a laptop, 14-inch, with a three-year warranty, $1,826.49, booked to 6100 Office supplies.</p><div class="dl-range"><svg class="dl-line" viewBox="0 0 231994 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="dl-base" x="0" y="4.5" width="231994" height="1"/><rect class="dl-c" x="0" y="3" width="61104" height="4"/><rect class="dl-c" x="110449" y="3" width="121545" height="4"/></svg><input class="hand dl-in jsonly" type="range" min="1" max="231994" step="1" value="59927" aria-label="Where the sample starts" aria-valuetext="Start $599.27. This sample catches it."></div><p class="dl-ends" aria-hidden="true"><span>$0</span><span class="dl-miss" style="left:36.97%">misses</span><span>$2,319.94</span></p><p class="dl-state" aria-hidden="true" data-hit="This sample catches it." data-miss="This sample misses it, and the journal still balances." data-short="The needle finds nothing in the last ring, so it takes 14.">This sample catches it.</p><p class="dl-sr">Start $599.27. This sample catches it.</p><p class="dl-live dl-sr" aria-live="polite"></p></div><div class="dl-list"><p class="dl-case-h">The payments this start picks</p><ol class="dl-picks"><li data-i="1">J0002, Brightwell Cleaning, $300.49</li><li data-i="14">J0015, Harrow Paper Co., $286.54</li><li data-i="30">J0031, Brightwell Cleaning, $365.66</li><li data-i="42">J0043, Larchmont Courier, $40.85</li><li data-i="58">J0059, Brightwell Cleaning, $300.04</li><li data-i="65">J0066, Tessel Software, $414.61</li><li data-i="75">J0076, Harrow Paper Co., $312.14</li><li data-i="90">J0091, Brightwell Cleaning, $368.84</li><li data-i="98">J0099, Harrow Paper Co., $674.43</li><li data-i="109">J0110, Larchmont Courier, $93.45</li><li data-i="125">J0126, Fennick Repairs, $339.99</li><li data-i="135">J0136, Brightwell Cleaning, $303.43</li><li data-i="139" class="odd">J0140, Quillfield Stationers, $1,826.49</li><li data-i="155">J0156, Quillfield Stationers, $19.54</li><li data-i="169">J0170, Fennick Repairs, $405.18</li></ol></div><script type="application/json" class="dl-data">{"j":231994,"s":59927,"e":[40169,70218,81838,91184,130815,164487,188117,219759,238416,243496,255405,258384,259476,269397,298051,302621,306363,322722,366067,368275,376055,388157,388993,393777,435351,437447,439498,480435,483864,496213,532779,536595,565732,596714,600903,613808,644056,671170,688552,695583,726430,754841,758926,796777,815788,826311,834793,842173,853169,854991,866357,887801,897067,927092,938891,944635,977881,983128,1013132,1045062,1112817,1148267,1172906,1174952,1184066,1225527,1251847,1267197,1327710,1374676,1385204,1388107,1395039,1401872,1433538,1464752,1471997,1517145,1536956,1549719,1553329,1578825,1583979,1602532,1607877,1615092,1632874,1645207,1650586,1657382,1694266,1735196,1771157,1776661,1835358,1869201,1873897,1878791,1946234,1996766,2027414,2040062,2053613,2085156,2097096,2121858,2138732,2141554,2145681,2155026,2160617,2190923,2206203,2214013,2217280,2229594,2257647,2263630,2291946,2296945,2302489,2306154,2337638,2363039,2367848,2401847,2416780,2424947,2431914,2457166,2497347,2519042,2558820,2596315,2604577,2634920,2642669,2657238,2662383,2845032,2892892,2912000,2917727,2938909,2954902,2965850,2990973,3007765,3017091,3023172,3028651,3047186,3053892,3074802,3075744,3077698,3095336,3103301,3110776,3112821,3137298,3142360,3152081,3180410,3206643,3214573,3244584,3263195,3270509,3311027,3344069,3363899,3393489,3412844,3430275,3434975,3437653,3448890,3468579,3479908]}</script><script type="application/json" class="dl-names">[["J0001","Tessel Software",40169],["J0002","Brightwell Cleaning",30049],["J0003","Harrow Paper Co.",11620],["J0004","Quillfield Stationers",9346],["J0005","Tessel Software",39631],["J0006","Brightwell Cleaning",33672],["J0007","Fennick Repairs",23630],["J0008","Tessel Software",31642],["J0009","Fennick Repairs",18657],["J0010","Larchmont Courier",5080],["J0011","Quillfield Stationers",11909],["J0012","Quillfield Stationers",2979],["J0013","Larchmont Courier",1092],["J0014","Harrow Paper Co.",9921],["J0015","Harrow Paper Co.",28654],["J0016","Quillfield Stationers",4570],["J0017","Larchmont Courier",3742],["J0018","Harrow Paper Co.",16359],["J0019","Fennick Repairs",43345],["J0020","Quillfield Stationers",2208],["J0021","Quillfield Stationers",7780],["J0022","Larchmont Courier",12102],["J0023","Larchmont Courier",836],["J0024","Larchmont Courier",4784],["J0025","Tessel Software",41574],["J0026","Quillfield Stationers",2096],["J0027","Larchmont Courier",2051],["J0028","Tessel Software",40937],["J0029","Larchmont Courier",3429],["J0030","Quillfield Stationers",12349],["J0031","Brightwell Cleaning",36566],["J0032","Larchmont Courier",3816],["J0033","Tessel Software",29137],["J0034","Brightwell Cleaning",30982],["J0035","Larchmont Courier",4189],["J0036","Harrow Paper Co.",12905],["J0037","Brightwell Cleaning",30248],["J0038","Brightwell Cleaning",27114],["J0039","Harrow Paper Co.",17382],["J0040","Quillfield Stationers",7031],["J0041","Harrow Paper Co.",30847],["J0042","Brightwell Cleaning",28411],["J0043","Larchmont Courier",4085],["J0044","Harrow Paper Co.",37851],["J0045","Harrow Paper Co.",19011],["J0046","Larchmont Courier",10523],["J0047","Larchmont Courier",8482],["J0048","Larchmont Courier",7380],["J0049","Larchmont Courier",10996],["J0050","Larchmont Courier",1822],["J0051","Harrow Paper Co.",11366],["J0052","Fennick Repairs",21444],["J0053","Harrow Paper Co.",9266],["J0054","Fennick Repairs",30025],["J0055","Quillfield Stationers",11799],["J0056","Quillfield Stationers",5744],["J0057","Tessel Software",33246],["J0058","Quillfield Stationers",5247],["J0059","Brightwell Cleaning",30004],["J0060","Brightwell Cleaning",31930],["J0061","Fennick Repairs",67755],["J0062","Fennick Repairs",35450],["J0063","Harrow Paper Co.",24639],["J0064","Larchmont Courier",2046],["J0065","Quillfield Stationers",9114],["J0066","Tessel Software",41461],["J0067","Brightwell Cleaning",26320],["J0068","Harrow Paper Co.",15350],["J0069","Harrow Paper Co.",60513],["J0070","Fennick Repairs",46966],["J0071","Harrow Paper Co.",10528],["J0072","Larchmont Courier",2903],["J0073","Quillfield Stationers",6932],["J0074","Quillfield Stationers",6833],["J0075","Brightwell Cleaning",31666],["J0076","Harrow Paper Co.",31214],["J0077","Quillfield Stationers",7245],["J0078","Tessel Software",45148],["J0079","Larchmont Courier",19811],["J0080","Larchmont Courier",12763],["J0081","Larchmont Courier",3610],["J0082","Brightwell Cleaning",25496],["J0083","Larchmont Courier",5154],["J0084","Larchmont Courier",18553],["J0085","Quillfield Stationers",5345],["J0086","Larchmont Courier",7215],["J0087","Harrow Paper Co.",17782],["J0088","Fennick Repairs",12333],["J0089","Quillfield Stationers",5379],["J0090","Quillfield Stationers",6796],["J0091","Brightwell Cleaning",36884],["J0092","Brightwell Cleaning",40930],["J0093","Brightwell Cleaning",35961],["J0094","Larchmont Courier",5504],["J0095","Tessel Software",58697],["J0096","Harrow Paper Co.",33843],["J0097","Quillfield Stationers",4696],["J0098","Larchmont Courier",4894],["J0099","Harrow Paper Co.",67443],["J0100","Fennick Repairs",50532],["J0101","Brightwell Cleaning",30648],["J0102","Harrow Paper Co.",12648],["J0103","Fennick Repairs",13551],["J0104","Tessel Software",31543],["J0105","Harrow Paper Co.",11940],["J0106","Brightwell Cleaning",24762],["J0107","Quillfield Stationers",16874],["J0108","Larchmont Courier",2822],["J0109","Quillfield Stationers",4127],["J0110","Larchmont Courier",9345],["J0111","Larchmont Courier",5591],["J0112","Tessel Software",30306],["J0113","Larchmont Courier",15280],["J0114","Quillfield Stationers",7810],["J0115","Larchmont Courier",3267],["J0116","Harrow Paper Co.",12314],["J0117","Fennick Repairs",28053],["J0118","Larchmont Courier",5983],["J0119","Harrow Paper Co.",28316],["J0120","Quillfield Stationers",4999],["J0121","Larchmont Courier",5544],["J0122","Larchmont Courier",3665],["J0123","Brightwell Cleaning",31484],["J0124","Tessel Software",25401],["J0125","Quillfield Stationers",4809],["J0126","Fennick Repairs",33999],["J0127","Quillfield Stationers",14933],["J0128","Harrow Paper Co.",8167],["J0129","Harrow Paper Co.",6967],["J0130","Brightwell Cleaning",25252],["J0131","Brightwell Cleaning",40181],["J0132","Harrow Paper Co.",21695],["J0133","Tessel Software",39778],["J0134","Tessel Software",37495],["J0135","Quillfield Stationers",8262],["J0136","Brightwell Cleaning",30343],["J0137","Larchmont Courier",7749],["J0138","Fennick Repairs",14569],["J0139","Quillfield Stationers",5145],["J0140","Quillfield Stationers",182649],["J0141","Tessel Software",47860],["J0142","Harrow Paper Co.",19108],["J0143","Quillfield Stationers",5727],["J0144","Harrow Paper Co.",21182],["J0145","Fennick Repairs",15993],["J0146","Harrow Paper Co.",10948],["J0147","Quillfield Stationers",25123],["J0148","Harrow Paper Co.",16792],["J0149","Harrow Paper Co.",9326],["J0150","Larchmont Courier",6081],["J0151","Quillfield Stationers",5479],["J0152","Larchmont Courier",18535],["J0153","Larchmont Courier",6706],["J0154","Quillfield Stationers",20910],["J0155","Larchmont Courier",942],["J0156","Quillfield Stationers",1954],["J0157","Harrow Paper Co.",17638],["J0158","Larchmont Courier",7965],["J0159","Quillfield Stationers",7475],["J0160","Larchmont Courier",2045],["J0161","Fennick Repairs",24477],["J0162","Quillfield Stationers",5062],["J0163","Fennick Repairs",9721],["J0164","Brightwell Cleaning",28329],["J0165","Harrow Paper Co.",26233],["J0166","Harrow Paper Co.",7930],["J0167","Harrow Paper Co.",30011],["J0168","Fennick Repairs",18611],["J0169","Larchmont Courier",7314],["J0170","Fennick Repairs",40518],["J0171","Brightwell Cleaning",33042],["J0172","Harrow Paper Co.",19830],["J0173","Brightwell Cleaning",29590],["J0174","Harrow Paper Co.",19355],["J0175","Harrow Paper Co.",17431],["J0176","Quillfield Stationers",4700],["J0177","Larchmont Courier",2678],["J0178","Fennick Repairs",11237],["J0179","Harrow Paper Co.",19689],["J0180","Fennick Repairs",11329]]</script></div>
+          <figcaption id="strip-cap">The same 180 entries, laid end to end and wrapped round a dial whose full turn is $2,319.94. Each ring is one interval, and the needle takes the entry it crosses in every ring: the entries in blue. The needle stands at $599.27, the start the case drew. Turn it by its handle or the slider, or with the arrow keys, and you draw another sample.</figcaption>
         </figure>
         <table class="t t-sample"><caption>The 15 picked entries against their documents</caption>
           <thead><tr><th scope="col">Entry</th><th scope="col">Document</th><th scope="col">Booked to</th><th scope="col">Belongs in</th><th scope="col" class="num">Amount</th><th scope="col">Agrees</th></tr></thead>
@@ -296,7 +687,7 @@ h1{margin:.35rem 0 0;font-size:clamp(2.1rem,6.2vw,4.4rem);line-height:.98;letter
 (function(){
   var K="journal-case.mark", names={"pass":"Pass","hold":"Hold","propose":"Propose an adjustment"}, L=3, DEF=1;
   var marks=document.getElementById("marks"), kept=document.getElementById("kept"),
-      keptDo=document.getElementById("kept-do"), after=document.getElementById("after");
+      keptDo=document.getElementById("kept-do"), ask=document.getElementById("ask"), after=document.getElementById("after");
   function read(){ try{ var v=JSON.parse(localStorage.getItem(K)||"null"); if(!v||!names[v.m]) return null;
     if(!(v.l>=0&&v.l<L)) v.l=DEF; return v; }catch(e){ return null; } }
   function save(v){ try{ localStorage.setItem(K,JSON.stringify(v)); }catch(e){} }
@@ -310,9 +701,9 @@ h1{margin:.35rem 0 0;font-size:clamp(2.1rem,6.2vw,4.4rem);line-height:.98;letter
   }
   function show(v, fresh){
     after.innerHTML="";
-    if(!v){ marks.hidden=false; kept.hidden=true; keptDo.hidden=true; document.documentElement.removeAttribute("data-mark"); return; }
+    if(!v){ marks.hidden=ask.hidden=false; kept.hidden=true; keptDo.hidden=true; document.documentElement.removeAttribute("data-mark"); return; }
     document.documentElement.setAttribute("data-mark", v.m);
-    marks.hidden=true; kept.hidden=false; keptDo.hidden=false;
+    marks.hidden=ask.hidden=true; kept.hidden=false; keptDo.hidden=false;
     var w=when(v.t);
     kept.innerHTML=(fresh?"You marked this journal ":"Welcome back. You marked this journal ")+"<b>"+names[v.m]+"</b>"+(w?" on "+w:"")+".";
     var own=document.createElement("div"); own.id="own"; own.className="own"; after.appendChild(own);
@@ -324,7 +715,9 @@ h1{margin:.35rem 0 0;font-size:clamp(2.1rem,6.2vw,4.4rem);line-height:.98;letter
       if(e.target.name!=="line") return; v.l=+e.target.value; save(v); fill(v);
     });
     fill(v);
-    if(fresh){ var h=document.getElementById("outcome"); if(h) h.focus(); }
+    var cased=after.querySelector(".dl-case");
+    if(cased&&window.dial) window.dial.mount(cased,false);
+    if(fresh){ var h=document.getElementById("outcome"); if(h){ h.focus({preventScroll:true}); h.scrollIntoView({block:"nearest"}); } }
   }
   marks.addEventListener("click",function(e){
     var b=e.target.closest("button[data-mark]"); if(!b) return;
@@ -336,20 +729,647 @@ h1{margin:.35rem 0 0;font-size:clamp(2.1rem,6.2vw,4.4rem);line-height:.98;letter
     show(null,false);
     var first=marks.querySelector("button"); if(first) first.focus();
   });
+  var inspect=document.getElementById("inspect");
+  if(inspect) inspect.addEventListener("click",function(e){
+    var d=document.getElementById("papers"); if(!d) return;
+    e.preventDefault(); d.open=true; d.scrollIntoView({block:"start"});
+    var sm=d.querySelector("summary"); if(sm) sm.focus({preventScroll:true});
+  });
   show(read(),false);
 })();
+</script>
+<script>
+/* The hand that scrolling gives each drawing, window.hand, is in site.js: every
+   page may use it. */
+/* ---- the sampling dial. The page already holds the drawing at the answer,
+   the sample from the start the case drew. This turns the needle: scrolling
+   turns it back from the last start there is, through the starts that miss the
+   wrong payment, to that one, and any touch of the reader's takes it for good. A start picks, in every ring, the payment it
+   crosses, so only the arcs that change and the needle are touched. No frame
+   is asked for except while a press carries the needle to its place. ---- */
+window.dial = (function () {
+  "use strict";
+  function money(c) { return "$" + (c / 100).toLocaleString("en-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function mount(box, follow) {
+    var D = JSON.parse(box.querySelector(".dl-data").textContent), J = D.j, E = D.e, T = E[E.length - 1], S = D.s;
+    var q = function (c) { return box.querySelector(c); };
+    var arcs = box.querySelectorAll(".dl-pm"), face = q(".dl-face"), needle = q(".dl-needle"), rings = needle.querySelectorAll("circle");
+    var turn = q(".dl-turn"), read = q(".dl-read b"), input = q(".dl-in"), state = q(".dl-state"), sr = q(".dl-sr"), live = q(".dl-live"), go = q(".dl-go"), next = q(".dl-next");
+    var names = box.querySelector(".dl-names"), list = box.querySelector(".dl-picks");
+    names = names ? JSON.parse(names.textContent) : null;
+    var on = {}, odd = -1, now = S, said = "", raf = 0, drag = false, f = null, held = false, first = next ? next.textContent : "";
+    [].forEach.call(arcs, function (a, i) { if (a.classList.contains("on")) on[i] = 1; if (a.classList.contains("x")) odd = i; });
+    /* the payments a start picks: the one each start + k intervals falls in */
+    function picks(s) {
+      var out = {}, n = 0, p, lo, hi, m;
+      for (p = s; p <= T; p += J) {
+        lo = 0; hi = E.length - 1;
+        while (lo < hi) { m = (lo + hi) >> 1; if (E[m] < p) lo = m + 1; else hi = m; }
+        out[lo] = 1; n++;
+      }
+      return { set: out, n: n };
+    }
+    function set(s) {
+      s = Math.max(1, Math.min(J, Math.round(s)));
+      var p = picks(s), k, deg = (s / J * 360).toFixed(3), caught = !!p.set[odd];
+      for (k in on) if (!p.set[k]) arcs[k].classList.remove("on");
+      for (k in p.set) if (!on[k]) arcs[k].classList.add("on");
+      on = p.set; now = s;
+      /* in the case, the list of the payments this start picks follows the needle */
+      if (names && list) {
+        list.innerHTML = Object.keys(p.set).map(Number).sort(function (a, b) { return a - b; }).map(function (i) {
+          return '<li data-i="' + i + '"' + (i === odd ? ' class="odd"' : "") + ">" + names[i][0] + ", " + names[i][1] + ", " + money(names[i][2]) + "</li>";
+        }).join("");
+      }
+      needle.setAttribute("transform", "rotate(" + deg + " 500 500)");
+      turn.style.transform = "rotate(" + deg + "deg)";
+      read.textContent = money(s);
+      input.value = s;
+      /* two starts in a whole turn leave the last ring, two cents short, empty */
+      rings[rings.length - 1].style.display = p.n < rings.length ? "none" : "";
+      var words = (caught ? state.dataset.hit : state.dataset.miss) + (p.n < rings.length ? " " + state.dataset.short : "");
+      if (words !== said) { said = words; state.textContent = words; box.classList.toggle("miss", !caught); }
+      /* a screen reader keeps the answer until the reader turns it by hand */
+      if (held) { var t = "Start " + money(s) + ". " + words; input.setAttribute("aria-valuetext", t); sr.textContent = t; }
+    }
+    function hold() { cancelAnimationFrame(raf); held = true; if (f) f.hold(); }
+    /* a press carries the needle the short way round, through true starts */
+    function travel(to) {
+      var from = now, d = ((to - from) % J + J) % J, t0 = 0;
+      if (d > J / 2) d -= J;
+      function done() { set(to); live.textContent = input.getAttribute("aria-valuetext"); }
+      if (matchMedia("(prefers-reduced-motion:reduce)").matches) { done(); return; }
+      raf = requestAnimationFrame(function step(t) {
+        t0 = t0 || t;
+        var u = Math.min(1, (t - t0) / 320), v = Math.round(from + d * (1 - Math.pow(1 - u, 3)));
+        if (u < 1) { set(((v - 1) % J + J) % J + 1); raf = requestAnimationFrame(step); } else done();
+      });
+    }
+    function aim(e) {
+      var r = face.getBoundingClientRect(), a = Math.atan2(e.clientX - r.left - r.width / 2, r.top + r.height / 2 - e.clientY);
+      set(Math.round((a < 0 ? a + 2 * Math.PI : a) / (2 * Math.PI) * J) || J);
+    }
+    /* a finger takes only the ring with the arrows, so the page still scrolls */
+    face.addEventListener("pointerdown", function (e) {
+      var grip = e.target.classList.contains("dl-grip"), r = face.getBoundingClientRect();
+      if (e.button || (e.pointerType === "touch" && !grip)) return;
+      if (!grip && Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2) < r.width * 0.14) return;
+      e.preventDefault(); hold(); drag = true;
+      try { face.setPointerCapture(e.pointerId); } catch (x) {}
+      if (!grip) aim(e);
+    });
+    face.addEventListener("pointermove", function (e) { if (drag) aim(e); });
+    ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (n) { face.addEventListener(n, function () { drag = false; }); });
+    input.addEventListener("input", function () { hold(); set(+input.value); });
+    input.addEventListener("keydown", function (e) {
+      var by = { ArrowRight: 1000, ArrowUp: 1000, ArrowLeft: -1000, ArrowDown: -1000, PageUp: 10000, PageDown: -10000, Home: -J, End: J }[e.key];
+      if (by === undefined) return;
+      e.preventDefault(); hold(); set(now + by);
+    });
+    if (go) go.addEventListener("click", function () {
+      hold();
+      /* to the middle of the starts that miss, or back to the drawn one */
+      var i, caught = !!on[odd], a = (E[odd - 1] || 0) % J, b = E[odd] % J, miss = (b + 1 + (a > b ? a : a + J)) >> 1;
+      travel(caught ? (miss - 1) % J + 1 : S);
+      next.textContent = caught ? next.dataset.back : first;
+    });
+    face.classList.add("dl-live-face");
+    /* scrolling: from the last start, at the top, which catches the payment;
+       back through the starts that miss it, slower, once the whole dial is on
+       screen; and to rest on the start the case drew, just past where the
+       payment is caught again. Less than one turn, so nothing is passed twice
+       and the ring on the line below crosses it once. The two starts after the
+       first leave a ring empty and need more words, so they are not used */
+    if (follow && window.hand) {
+      var way = window.hand.pace([[0.02, 0, 0], [0.62, 0.7, 1], [0.94, 1, 0]]);
+      f = window.hand.follow(face, { whole: true, set: function (p) { set(J - 2 - way(p) * (J - 2 - S)); } });
+    }
+  }
+  var home = document.querySelector("#sample .dl");
+  if (home) mount(home, true);
+  return { mount: mount };
+})();
+</script>
+<script>
+// The quarter's journal, drawn in two matching halves.
+//
+//   across a half   fourteen veins, one a week: 1 to 7 above, 8 to 14 below
+//   out from the    five bands, one an account, most debited first
+//   middle
+//   AREA            is dollars. On every vein r^2 = K x (dollars so far), so
+//                   between two levels the drawn area is the money
+//   fine lines      one for every $100 charged to an account in a week
+//   a vein          its week's entries end to end, account by account
+//   right half      the credit of the entry opposite, to Bank
+//
+// Between two veins nothing is recorded. There each band passes from one week
+// to the next by a monotone cubic with level ends, which keeps every band's
+// total exact. Turning by an amount that depends only on r, and one stretch for
+// the whole drawing, leave every ratio of areas as it was: they carry nothing.
+//
+// build/journal_wings.py writes the still in Python; this is the same geometry,
+// for a phone and for what comes after a mark. It reads entries from the page's own journal
+// table. Nothing here says which entry is wrong: that is read from the page's
+// own answer, after a mark.
+(function(root){
+"use strict";
+var DEG = Math.PI / 180, S = 18, FINE = 10000, ACCOUNTS = 5, JOIN = 1.7;
+// units are half pixels: 1150 across a 575 px column
+var WIDE = {W:1150, H:920, pad:4, gap:10, sx:1.08, wings:[
+  {from:0, a0:-3, a1:84, root:0, swirl:13},
+  {from:7, a0:94, a1:184, root:0.05, swirl:2}]};
+// a phone: the same areas, raised and drawn taller
+var TALL = {W:700, H:720, snug:true, pad:3, gap:8, sx:0.92, wings:[
+  {from:0, a0:-4, a1:78, root:0, swirl:12},
+  {from:7, a0:92, a1:186, root:0.05, swirl:0}]};
+
+// monotone cubic through values one apart, level at both ends
+function smooth(v){
+  var n = v.length, d = [], m = [0], i;
+  for(i = 0; i < n - 1; i++) d.push(v[i + 1] - v[i]);
+  for(i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : 2 * d[i - 1] * d[i] / (d[i - 1] + d[i]);
+  m[n - 1] = 0;
+  return function(t){
+    var k = Math.max(0, Math.min(n - 2, Math.floor(t))), u = t - k, u2 = u * u, u3 = u2 * u;
+    return (2*u3 - 3*u2 + 1) * v[k] + (u3 - 2*u2 + u) * m[k] + (3*u2 - 2*u3) * v[k + 1] + (u3 - u2) * m[k + 1];
+  };
+}
+// samples, closer together near the veins, where the edges turn
+function at(i){ var k = Math.floor(i / S); return k + (1 - Math.cos(Math.PI * (i - k * S) / S)) / 2; }
+
+function r(v){ return Math.floor(v + 0.5); }
+// fewer points, same line (Ramer, Douglas, Peucker)
+function thin(pts, tol){
+  if(pts.length < 3) return pts;
+  var a = pts[0], b = pts[pts.length - 1], dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy), far = 0, k = 0;
+  for(var i = 1; i < pts.length - 1; i++){
+    var p = pts[i], d = len ? Math.abs(dy * (p[0] - a[0]) - dx * (p[1] - a[1])) / len : Math.hypot(p[0] - a[0], p[1] - a[1]);
+    if(d > far){ far = d; k = i; }
+  }
+  if(far <= tol) return [a, b];
+  return thin(pts.slice(0, k + 1), tol).slice(0, -1).concat(thin(pts.slice(k), tol));
+}
+// relative whole numbers, so a still carries few bytes
+function pathOf(pts){
+  pts = thin(pts, 0.45);
+  var x = r(pts[0][0]), y = r(pts[0][1]), head = "M" + x + " " + y + "l", steps = [], i, qx, qy;
+  for(i = 1; i < pts.length; i++){
+    qx = r(pts[i][0]); qy = r(pts[i][1]);
+    if(qx !== x || qy !== y){ steps.push((qx - x) + " " + (qy - y)); x = qx; y = qy; }
+  }
+  return head + (steps.length ? steps.join(" ").replace(/ -/g, "-") : "0 0");
+}
+
+// ------------------------------------------------------------------ layout
+function Layout(rows, spec){
+  var self = this, byWeek = {}, weeks, U = 0, x1 = 0, y0 = 1e9, y1 = -1e9;
+  rows.forEach(function(row, i){ (byWeek[row[3]] = byWeek[row[3]] || []).push(i); });
+  weeks = Object.keys(byWeek).map(Number).sort(function(a, b){ return a - b; });
+  weeks.forEach(function(w){ byWeek[w].sort(function(a, b){ return rows[a][4] - rows[b][4] || a - b; }); });
+  this.rows = rows; this.spec = spec; this.weeks = weeks; this.byWeek = byWeek; this.W = spec.W; this.H = spec.H;
+  this.wings = spec.wings.map(function(w, wi){
+    var wk = weeks.slice(w.from, wi + 1 < spec.wings.length ? spec.wings[wi + 1].from : weeks.length);
+    var band = [], total, a;
+    var sum = function(k, a){ return byWeek[k].reduce(function(s, i){ return s + (a === null || rows[i][4] === a ? rows[i][5] : 0); }, 0); };
+    for(a = 0; a < ACCOUNTS; a++) band.push(smooth([0].concat(wk.map(function(k){ return sum(k, a); }), [0])));
+    total = wk.map(function(k){ return sum(k, null); });
+    return {spec:w, weeks:wk, n:wk.length, band:band, total:total, da:(w.a1 - w.a0) * DEG / (wk.length + 1)};
+  });
+  // dollars per radian are the same in both halves
+  this.wings.forEach(function(W){ W.total.forEach(function(c){ U = Math.max(U, Math.sqrt(c / (W.da / DEG))); }); });
+  this.U = U;
+  this.wings.forEach(function(W, wi){
+    var e = self.edges(wi);
+    e.t.forEach(function(t, i){
+      var p = self.polar(wi, t, e.outer[i]);
+      x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]);
+    });
+  });
+  this.k = Math.min((spec.W / 2 - spec.gap - spec.pad) / x1, (spec.H - 2 * spec.pad) / (y1 - y0));
+  if(spec.snug) this.H = Math.ceil((y1 - y0) * this.k + 2 * spec.pad);
+  this.oy = spec.pad + ((this.H - 2 * spec.pad) - (y1 - y0) * this.k) / 2 - y0 * this.k;
+}
+Layout.prototype.polar = function(wi, t, cents){
+  var W = this.wings[wi], w = W.spec, rad = Math.sqrt(Math.max(0, cents) / (W.da / DEG));
+  var th = w.a0 * DEG + W.da * t + w.swirl * DEG * rad / this.U;
+  return [rad * Math.sin(th) * this.spec.sx, -rad * Math.cos(th) + w.root * this.U];
+};
+// the left half's point for so many dollars out on vein position t
+Layout.prototype.xy = function(wi, t, cents){
+  var p = this.polar(wi, t, cents);
+  return [this.W / 2 - this.spec.gap - p[0] * this.k, this.oy + p[1] * this.k];
+};
+// band edges. move = {wi, at (vein), cents, share 0..1}: that much leaves the
+// first account's band and stands outside the last one. The outline is the same
+// function of t whatever the share.
+Layout.prototype.edges = function(wi, move){
+  var W = this.wings[wi], N = (W.n + 1) * S, t = [], cum = [], outer = [], taken = [], gone = null, i, a;
+  if(move && move.wi === wi && move.share){
+    var v = []; for(i = 0; i <= W.n + 1; i++) v.push(i === move.at ? move.cents : 0);
+    gone = smooth(v);
+  }
+  for(a = 0; a < ACCOUNTS; a++) cum.push([]);
+  for(i = 0; i <= N; i++){
+    var x = at(i), s = 0, g = 0;
+    t.push(x);
+    for(a = 0; a < ACCOUNTS; a++){
+      var h = W.band[a](x);
+      if(a === 0 && gone){ g = Math.min(h, move.share * gone(x)); h -= g; }
+      s += h; cum[a].push(s);
+    }
+    taken.push(g); outer.push(s + g);
+  }
+  return {t:t, cum:cum, outer:outer, taken:taken};
+};
+// one fine line every $100 inside a band; a line ends where the band thins
+Layout.prototype.lines = function(wi, t, base, top){
+  var self = this, d = "", q, i, run = [], mx = 0;
+  var v = top.map(function(c, i){ var h = c - base[i]; mx = Math.max(mx, h); return h; });
+  var pt = function(i, f, h){
+    return self.xy(wi, f ? t[i] + (t[i + 1] - t[i]) * f : t[i], (f ? base[i] + (base[i + 1] - base[i]) * f : base[i]) + h);
+  };
+  for(q = FINE; q < mx; q += FINE){
+    for(i = 0; i < t.length; i++){
+      var on = v[i] >= q;
+      if(on){
+        if(!run.length && i > 0) run.push(pt(i - 1, (q - v[i - 1]) / (v[i] - v[i - 1]), q));
+        run.push(pt(i, 0, q));
+      }
+      if((!on || i === t.length - 1) && run.length){
+        if(!on) run.push(pt(i - 1, (v[i - 1] - q) / (v[i - 1] - v[i]), q));
+        d += pathOf(run); run = [];
+      }
+    }
+  }
+  return d;
+};
+// a band's outer edge, drawn only where the band has some depth
+Layout.prototype.edge = function(wi, t, c, from){
+  var pts = [], i, d = "";
+  for(i = 0; i < t.length; i++){
+    var deep = !from || c[i] - from[i] > 1 || (i > 0 && c[i - 1] - from[i - 1] > 1) || (i + 1 < t.length && c[i + 1] - from[i + 1] > 1);
+    if(deep) pts.push(this.xy(wi, t[i], c[i]));
+    if((!deep || i === t.length - 1) && pts.length){ if(pts.length > 1) d += pathOf(pts); pts = []; }
+  }
+  return d;
+};
+// where each entry stands on week n's vein, in cents from the middle; a moved
+// entry goes to the rim and the ones after it close up
+Layout.prototype.stretch = function(wi, n, move){
+  var idx = this.byWeek[this.wings[wi].weeks[n]], rows = this.rows, s = 0, out = [], total = 0;
+  var mine = move && move.wi === wi && move.at === n + 1;
+  idx.forEach(function(i){
+    total += rows[i][5];
+    if(mine && move.i === i) return;
+    out.push({i:i, a:s, b:s + rows[i][5]}); s += rows[i][5];
+  });
+  if(mine){
+    // the moved entry travels out; those after it close up behind it
+    out.forEach(function(e){ if(e.a >= move.was){ e.a += move.cents * (1 - move.share); e.b += move.cents * (1 - move.share); } });
+    var a = move.was + (total - move.cents - move.was) * move.share;
+    out.push({i:move.i, a:a, b:a + move.cents});
+  }
+  return out;
+};
+// the line along week n's vein from a to b cents, less gap units at each end
+Layout.prototype.seg = function(wi, n, a, b, gap, exact){
+  var per = this.wings[wi].da / DEG, k = this.k;
+  var rad = function(c){ return Math.sqrt(c / per) * k; };
+  var ra = rad(a), rb = rad(b);
+  if(gap){
+    if(a > 0) ra += gap;
+    rb -= gap;
+    if(rb - ra < 1){ var m = (rad(a) + rad(b)) / 2; ra = m - 0.5; rb = m + 0.5; }
+  }
+  var steps = Math.max(2, Math.ceil((rb - ra) / 14) + 1), pts = [], j;
+  for(j = 0; j < steps; j++){ var rr = (ra + (rb - ra) * j / (steps - 1)) / k; pts.push(this.xy(wi, n + 1, rr * rr * per)); }
+  if(!exact) return pathOf(pts);
+  // a vein's joins keep one decimal, so two small entries at the rim stay two
+  return "M" + pts.map(function(p){ return p[0].toFixed(1) + " " + p[1].toFixed(1); }).join("L");
+};
+// the left half as markup. Before a mark each vein is one unbroken line: with a
+// gap at every join, the longest entry would be the longest piece in the
+// picture and would give the answer away.
+Layout.prototype.half = function(move, joins){
+  var self = this, fine = ["", "", "", "", ""], edge = "", outline = "", vein = "";
+  this.wings.forEach(function(W, wi){
+    var e = self.edges(wi, move), base = e.t.map(function(){ return 0; }), a;
+    for(a = 0; a < ACCOUNTS; a++){
+      fine[a] += self.lines(wi, e.t, base, e.cum[a]);
+      // the last band's edge is the outline, unless gold now lies outside it
+      if(a < ACCOUNTS - 1 || (move && move.wi === wi)) edge += self.edge(wi, e.t, e.cum[a], base);
+      base = e.cum[a];
+    }
+    outline += self.edge(wi, e.t, e.outer);
+    W.weeks.forEach(function(wk, n){
+      var st = self.stretch(wi, n, move), end = 0;
+      st.forEach(function(s){
+        end = Math.max(end, s.b);
+        if(joins) vein += self.seg(wi, n, s.a, s.b, JOIN, true);
+      });
+      if(!joins) vein += self.seg(wi, n, 0, end, 0);
+    });
+  });
+  return fine.map(function(d, a){ return '<path class="wf wf' + a + '" d="' + d + '"/>'; }).join("") +
+    '<path class="wb" d="' + edge + '"/><path class="wo" d="' + outline + '"/><path class="wv" d="' + vein + '"/>';
+};
+Layout.prototype.body = function(){
+  var x = this.W / 2, u = this.U * this.k, y = r(this.oy - u * 0.16), z = r(this.oy + u * 0.27);
+  return "M" + (x - 3) + " " + y + "V" + z + "M" + (x + 3) + " " + y + "V" + z;
+};
+Layout.prototype.mirror = function(){ return "matrix(-1 0 0 1 " + this.W + " 0)"; };
+var API = {Layout:Layout, WIDE:WIDE, TALL:TALL, pathOf:pathOf};
+if(typeof module !== "undefined" && module.exports){ module.exports = API; return; }
+
+// ------------------------------------------------------------------ the page
+var fig = document.getElementById("wg");
+if(!fig) return;
+var NS = "http://www.w3.org/2000/svg";
+// The still is written under the trial balance. It moves to just after the
+// marking buttons, so a phone shows them first and a keyboard meets them first;
+// on a wide screen it is drawn back under the balance.
+var first = fig.closest(".first"), marking = first && first.querySelector(".marking");
+if(marking) first.insertBefore(fig, marking.nextSibling);
+var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+var box = fig.querySelector(".wg-box"), svg = box.querySelector("svg");
+var read = fig.querySelector(".wg-read"), end = fig.querySelector(".wg-end"), live = fig.querySelector(".wg-live");
+var endAtRest = end.textContent;
+var accounts = fig.getAttribute("data-accounts").split("|"), year = +fig.getAttribute("data-year");
+var codes = accounts.map(function(a){ return a.split(" ")[0]; });
+
+// the entries, from the page's own journal
+var table = [].map.call(document.querySelectorAll("#papers tbody tr"), function(tr){
+  var c = {}; [].forEach.call(tr.children, function(td){ c[td.getAttribute("data-h")] = td.textContent; });
+  var dm = c.Date.split(" ");
+  return {ref:c.Entry, day:+dm[0], month:MONTHS.indexOf(dm[1]), date:c.Date, vendor:c.Vendor, code:c.Debit, cents:+c.Amount.replace(/\D/g, ""), money:c.Amount};
+});
+function isoWeek(y, m, d){
+  var t = new Date(Date.UTC(y, m, d)), wd = t.getUTCDay() || 7;
+  t.setUTCDate(t.getUTCDate() + 4 - wd);
+  return Math.ceil(((t - Date.UTC(t.getUTCFullYear(), 0, 1)) / 864e5 + 1) / 7);
+}
+var rows = table.map(function(e){ return [e.ref, e.day, e.month + 1, isoWeek(year, e.month, e.day), codes.indexOf(e.code), e.cents]; });
+function named(i){ return accounts[rows[i][4]].replace(/^\d+\s+/, ""); }
+
+var L, seq, hits, where, pick = null, exc = null, move = null, joins = false, raf = 0, held = false;
+var still = matchMedia("(prefers-reduced-motion: reduce)");
+var narrow = matchMedia("(max-width: 40rem)"), wide = matchMedia("(min-width: 64rem)");
+var gold = svg.querySelector(".wg-gold"), over = svg.querySelector(".wg-over");
+
+function el(tag, attrs, parent){
+  var e = document.createElementNS(NS, tag);
+  for(var k in attrs) e.setAttribute(k, attrs[k]);
+  if(parent) parent.appendChild(e);
+  return e;
+}
+// the same line on both halves: a debit and its credit
+function pair(parent, d, cls){
+  el("path", {"class":cls, d:d}, parent);
+  el("path", {"class":cls, d:d, transform:L.mirror()}, parent);
+}
+function redraw(){ svg.querySelector("#wg-half").innerHTML = L.half(move, joins); }
+
+function index(){
+  seq = []; hits = []; where = {};
+  L.wings.forEach(function(W, wi){
+    W.weeks.forEach(function(wk, n){
+      var per = W.da / DEG;
+      L.stretch(wi, n, move).sort(function(p, q){ return p.a - q.a; }).forEach(function(s){
+        seq.push(s.i); where[s.i] = {wi:wi, n:n, a:s.a, b:s.b, week:wk};
+        var ra = Math.sqrt(s.a / per), rb = Math.sqrt(s.b / per), m = Math.max(2, Math.ceil((rb - ra) * L.k / 7) + 1), j;
+        for(j = 0; j < m; j++){
+          var rr = ra + (rb - ra) * (j + 0.5) / m, p = L.xy(wi, n + 1, rr * rr * per);
+          hits.push([p[0], p[1], s.i]);
+        }
+      });
+    });
+  });
+}
+
+// Before a mark, pointing and arrows read one account's week, lit whole:
+// entry by entry, the longest stretch would read out the answer. After any
+// mark they read each entry.
+function group(i){
+  var w = where[i], g = seq.filter(function(j){ return where[j].week === w.week && rows[j][4] === rows[i][4]; });
+  return {first:g[0], n:g.length, a:where[g[0]].a, b:where[g[g.length - 1]].b,
+          cents:g.reduce(function(s, j){ return s + rows[j][5]; }, 0)};
+}
+function steps(){ return joins ? seq : seq.filter(function(i){ return group(i).first === i; }); }
+function cash(c){ return "$" + Math.floor(c / 100).toLocaleString("en-CA") + "." + ("0" + c % 100).slice(-2); }
+function monday(i){
+  var e = table[i], d = new Date(Date.UTC(year, e.month, e.day));
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() || 7) - 1));
+  return d.getUTCDate() + " " + MONTHS[d.getUTCMonth()];
+}
+function put(tag, text, cls){ var n = document.createElement(tag); n.textContent = text; if(cls) n.className = cls; read.appendChild(n); }
+function show(i, say){
+  if(i !== null && !joins) i = group(i).first;
+  pick = i; over.textContent = ""; read.textContent = "";
+  fig.classList.toggle("picked", i !== null);
+  if(i === null){ if(say) live.textContent = ""; return; }
+  var w = where[i];
+  if(!joins){
+    var g = group(i), gd = L.seg(w.wi, w.n, g.a, g.b, 0), all = steps();
+    var name = accounts[rows[i][4]], when = "week of " + monday(i), many = g.n + (g.n === 1 ? " entry" : " entries");
+    pair(over, gd, "wg-halo"); pair(over, gd, "wg-on");
+    put("b", cash(g.cents)); put("span", name + ", " + when);
+    put("span", many + " \u00b7 " + (all.indexOf(i) + 1) + " of " + all.length, "wg-more");
+    if(say) live.textContent = name + ", " + when + ", " + many + ", " + cash(g.cents) + ". Credit to Bank, the same amount.";
+    return;
+  }
+  var e = table[i], d = L.seg(w.wi, w.n, w.a, w.b, JOIN);
+  pair(over, d, "wg-halo");
+  pair(over, d, "wg-on");
+  var acct = accounts[rows[i][4]];
+  if(exc && exc.i === i) acct = exc.moved ? "proposed: " + exc.name : "booked to " + acct + ", belongs in " + exc.name;
+  put("b", e.money); put("span", e.vendor + ", " + e.date);
+  put("span", acct + " \u00b7 " + e.ref + ", week " + w.week + ", " + (seq.indexOf(i) + 1) + " of " + seq.length, "wg-more");
+  if(say) live.textContent = e.ref + ", " + e.date + ", week " + w.week + ", " + e.vendor + ", " + acct + ", " + e.money + ". Credit to Bank, the same amount.";
+}
+
+// ------------------------------------------------------------ after a mark
+// Every mark brings the page's answer, so the entry turns gold where it was
+// booked. Only a proposed adjustment books anything, so only then does it move:
+// out of its band to the rim of the same week, on both halves. The week's total
+// does not change, so neither does the outline.
+function paint(){
+  gold.textContent = "";
+  var s = null;
+  L.stretch(exc.wi, exc.at - 1, move).forEach(function(q){ if(q.i === exc.i) s = q; });
+  if(move){
+    var e = L.edges(exc.wi, move);
+    var from = (exc.at - 1) * S, to = (exc.at + 1) * S + 1;
+    var t = e.t.slice(from, to), top = e.outer.slice(from, to);
+    var base = top.map(function(o, k){ return o - e.taken[from + k]; });
+    var fine = L.lines(exc.wi, t, base, top);
+    if(fine) pair(gold, fine, "wg-patch");
+    pair(gold, L.edge(exc.wi, t, top, base) + L.edge(exc.wi, t, base, top.map(function(o, k){ return base[k] - (o - base[k]); })), "wg-rim");
+  }
+  var d = L.seg(exc.wi, exc.at - 1, s.a, s.b, JOIN);
+  pair(gold, d, "wg-halo");
+  pair(gold, d, "wg-doubt");
+}
+function clear(){
+  cancelAnimationFrame(raf);
+  if(move || joins){ move = null; joins = false; redraw(); index(); }
+  exc = null; gold.textContent = "";
+  end.textContent = endAtRest;
+}
+// the caption's last sentence becomes the answer
+function answer(moved, money, from, to){
+  end.textContent = "";
+  var b = document.createElement("b"); b.className = "wg-gold-words"; b.textContent = money + " of " + to.toLowerCase();
+  end.appendChild(b);
+  end.appendChild(document.createTextNode(" was booked to " + from + ". " + (moved
+    ? "Moving it changes the pattern, not the outline. Its credit is still to Bank, and the two sides still match."
+    : "It belongs in " + to + ", and the two sides match either way.")));
+}
+function reveal(animate){
+  clear();
+  var mark = document.documentElement.getAttribute("data-mark");
+  var cap = document.querySelector("#after .t-je caption"), row = document.querySelector("#after .t-je tbody th");
+  if(!mark || !cap){ if(pick !== null) show(pick, false); return; }
+  // the page's own answer names the entry and the account it belongs in
+  var ref = cap.textContent.replace(/^\s*Reclassify\s+/, "").trim(), name = row.textContent.trim();
+  var i = -1; table.forEach(function(e, n){ if(e.ref === ref) i = n; });
+  if(i < 0) return;
+  var w = where[i], moved = mark === "propose", short = name.replace(/^\d+\s+/, "");
+  exc = {i:i, wi:w.wi, at:w.n + 1, name:name, moved:moved};
+  var spec = {i:i, wi:w.wi, at:w.n + 1, cents:table[i].cents, was:w.a, share:0};
+  var done = function(){
+    joins = true;
+    if(moved){ spec.share = 1; move = spec; }
+    redraw(); index(); paint();
+    answer(moved, table[i].money, named(i), short);
+    if(pick !== null) show(pick, false);
+  };
+  if(animate) live.textContent = moved
+    ? ref + " moves from " + named(i) + " to " + name + " in the same week. The outline does not change, and its credit is still to Bank."
+    : ref + ", shown in gold, belongs in " + name + ". As marked, it stays where it was booked.";
+  if(!moved || !animate || still.matches){ done(); return; }
+  var t0 = 0;
+  raf = requestAnimationFrame(function step(now){
+    if(!t0) t0 = now;
+    var f = Math.min(1, (now - t0) / 200);
+    if(f >= 1){ done(); return; }
+    spec.share = f * f * (3 - 2 * f); move = spec;
+    redraw(); paint();
+    raf = requestAnimationFrame(step);
+  });
+}
+// only a choice just made moves anything: a mark restored on return is drawn
+// where it stands, whichever script runs first
+var chose = false;
+document.addEventListener("click", function(ev){ if(ev.target.closest && ev.target.closest("#marks button[data-mark]")) chose = true; }, true);
+new MutationObserver(function(){
+  var now = chose; chose = false;
+  // the page sets data-mark, then writes its answer; wait for both
+  setTimeout(function(){ reveal(now); }, 0);
+}).observe(document.documentElement, {attributes:true, attributeFilter:["data-mark"]});
+
+// --------------------------------------------------------------- pointer
+function nearest(ev){
+  var m = svg.getScreenCTM(); if(!m) return null;
+  var p = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(m.inverse());
+  var x = p.x > L.W / 2 ? L.W - p.x : p.x;                       // the halves mirror
+  var reach = (ev.pointerType === "touch" ? 30 : 18), best = reach * reach, found = null;
+  hits.forEach(function(h){
+    var d = (h[0] - x) * (h[0] - x) + (h[1] - p.y) * (h[1] - p.y);
+    if(d < best){ best = d; found = h[2]; }
+  });
+  return found;
+}
+svg.addEventListener("pointermove", function(ev){
+  if(held || ev.pointerType === "touch") return;
+  var i = nearest(ev);
+  if(i !== null && !joins) i = group(i).first;
+  if(i !== null && i !== pick) show(i, false);
+});
+svg.addEventListener("pointerleave", function(ev){ if(!held && ev.pointerType !== "touch") show(null, false); });
+svg.addEventListener("click", function(ev){
+  var i = nearest(ev);
+  held = i !== null;
+  show(i, true);
+});
+
+// ------------------------------------------------------------------ keys
+box.tabIndex = 0;
+box.setAttribute("role", "group");       // the two buttons serve a screen reader, the arrows a keyboard
+box.setAttribute("aria-label", "The journal drawn in two matching halves. Left and right arrows change the week, up and down arrows step through it, Escape clears.");
+function step(by){ var s = steps(), n = pick === null ? (by > 0 ? -1 : 0) : s.indexOf(pick); held = true; show(s[(n + by + s.length) % s.length], true); }
+function week(by){
+  if(pick === null){ held = true; show(seq[0], true); return; }
+  var order = []; seq.forEach(function(i){ var w = where[i].week; if(order.indexOf(w) < 0) order.push(w); });
+  var to = order[(order.indexOf(where[pick].week) + by + order.length) % order.length];
+  for(var j = 0; j < seq.length; j++) if(where[seq[j]].week === to){ held = true; show(seq[j], true); return; }
+}
+box.addEventListener("keydown", function(ev){
+  var k = ev.key;
+  if(k === "ArrowRight") week(1);
+  else if(k === "ArrowLeft") week(-1);
+  else if(k === "ArrowDown") step(1);
+  else if(k === "ArrowUp") step(-1);
+  else if(k === "Home"){ held = true; show(seq[0], true); }
+  else if(k === "End"){ held = true; show(seq[seq.length - 1], true); }
+  else if(k === "Escape"){ held = false; show(null, true); }
+  else return;
+  ev.preventDefault();
+});
+var keys = fig.querySelector(".wg-keys");
+keys.hidden = false;
+keys.querySelector(".wg-prev").addEventListener("click", function(){ step(-1); });
+keys.querySelector(".wg-next").addEventListener("click", function(){ step(1); });
+
+// ------------------------------------------------------------------ place
+// The figure stays after the marking buttons in the document, so a keyboard
+// meets the three marks first. On a wide screen it is drawn beside them, just
+// under the trial balance, whose height is measured.
+var totals = document.querySelector(".case .totals");
+function place(){
+  if(!wide.matches){ fig.style.gridRow = ""; fig.style.marginTop = ""; return; }
+  fig.style.gridRow = "1 / span 2";
+  var below = totals.offsetTop + totals.offsetHeight - totals.parentNode.offsetTop;
+  fig.style.marginTop = (below + 18) + "px";
+}
+place(); wide.addEventListener("change", place);
+new ResizeObserver(place).observe(totals);
+
+// ------------------------------------------------------------------ start
+function setUp(){
+  var tall = narrow.matches;
+  fig.classList.toggle("tall", tall);
+  L = new Layout(rows, tall ? TALL : WIDE);
+  move = null; joins = false;
+  // the still in the page is the wide drawing; a phone draws its own
+  if(tall || svg.getAttribute("data-tall")){
+    svg.setAttribute("viewBox", "0 0 " + L.W + " " + L.H);
+    svg.setAttribute("data-tall", tall ? "1" : "");
+    svg.querySelector(".wg-rule").setAttribute("d", L.body());
+    svg.querySelector(".wg-art").children[1].setAttribute("transform", L.mirror());
+    redraw();
+  }
+  index(); reveal(false); show(pick, false);
+}
+setUp();
+narrow.addEventListener("change", setUp);
+})(this);
 </script>
 <!--/__case-->
 <!--__hire-->
 <style>
 #__rb-hire{
   display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;
-  padding:1.25rem clamp(1rem,4vw,2rem);margin:1.5rem auto 0;
+  --u:max(16px,1rem);--g:clamp(20px,4vw,48px);
+  padding:1.6rem var(--g);margin:1.5rem auto 0;
   border-block:1px solid #ddd9cf;background:#faf9f6;color:#16150f;
   font:500 15px/1.5 InterVar,system-ui,sans-serif;letter-spacing:normal;
   text-align:left;text-transform:none;white-space:normal;overflow-wrap:anywhere
 }
-#__rb-hire > div{max-width:70ch;margin:auto}
+@media (min-width:100rem){#__rb-hire{--u:clamp(16px,min(8px + .5vw,1.76svh),20px)}}
+#__rb-hire > div{max-width:none;margin:0;padding-inline:max(0px,50% - var(--u)*41 + var(--g))}
+/* inside a piece's own column the column is the edge, so it adds none */
+:not(body) > #__rb-hire,:not(body) > #__rb-hire > div{padding-inline:0}
+#__rb-hire > div > *{max-width:70ch}
 #__rb-hire .hire-links{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-block:.65rem}
 #__rb-hire a{color:#14509b;font:inherit;text-decoration:underline;text-underline-offset:.2em}
 #__rb-hire a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
@@ -363,7 +1383,7 @@ h1{margin:.35rem 0 0;font-size:clamp(2.1rem,6.2vw,4.4rem);line-height:.98;letter
 </style>
 <nav id="__rb-hire" aria-label="Contact Alex Rajcoomar" data-hire-roles="{&quot;audit&quot;: &quot;Audit&quot;, &quot;tax&quot;: &quot;Tax&quot;, &quot;fpa&quot;: &quot;FP&amp;A&quot;, &quot;data&quot;: &quot;Data&quot;, &quot;consulting&quot;: &quot;Consulting&quot;}">
   <div>Alex Rajcoomar, Bachelor of Accounting and Financial Management (Honours, Co-op), Analytics stream. Available for co-op January to April 2027.
-    <div class="hire-links"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email</a><a class="hire-more" href="/?lens=audit">More Audit work</a></div>
+    <div class="hire-links"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email</a><a class="hire-more" href="index.html?lens=audit#audit">More Audit work</a></div>
     <div class="hire-source" id="__rb-from"><b>Built from</b> a fictional journal generated from a seed in content/journal-case.json; every entry, the sample, every total, test and effect is computed by build/journal_case.py, and no client&#x27;s data is used.</div>
   </div>
 </nav><style>
@@ -383,15 +1403,31 @@ document.addEventListener('DOMContentLoaded', function () {
     var entry = performance.getEntriesByType('navigation')[0];
     if (entry) search = new URL(entry.name).search;
   }
-  var role = new URLSearchParams(search).get('lens');
-  if (!role || !Object.prototype.hasOwnProperty.call(roles, role)) return;
+  var role = new URLSearchParams(search).get('lens'), at = '', has = Object.prototype.hasOwnProperty;
+  if (!role) { try { role = sessionStorage.getItem('lens'); } catch (e) {} }
+  if (role && has.call(roles, role)) { at = role; try { sessionStorage.setItem('lens', role); } catch (e) {} }
+  // opened from a scene on the home page: the way back is that scene, whether
+  // or not the reader has chosen a role (build/home/06-back.js leaves the note)
+  try {
+    var from = JSON.parse(sessionStorage.getItem('from') || 'null');
+    if (from && from.to === location.pathname.split('/').pop() && has.call(roles, from.role)) { role = from.role; at = from.at; }
+  } catch (e) {}
+  if (!at) return;
   var label = roles[role];
-  var target = '/?lens=' + encodeURIComponent(role);
+  var hrefFor = window.__hrefFor || function (dest, st) {
+    var h = dest.indexOf('#') >= 0 ? dest.slice(dest.indexOf('#')) : '';
+    var base = h ? dest.slice(0, dest.indexOf('#')) : dest;
+    var u = new URL(base, location.href);
+    if (st && st.lens && st.lens !== 'all') u.searchParams.set('lens', st.lens);
+    else u.searchParams.delete('lens');
+    var file = u.pathname.split('/').pop() || 'index.html';
+    return file + u.search + h;
+  };
+  var target = hrefFor('index.html#' + at, { lens: role });
   document.querySelectorAll('a[href*="resume.html"]').forEach(function (link) {
     var url = new URL(link.getAttribute('href'), location.href);
     if (url.origin === location.origin && /(^|\/)resume\.html$/.test(url.pathname)) {
-      url.searchParams.set('lens', role);
-      link.setAttribute('href', 'resume.html' + url.search + url.hash);
+      link.setAttribute('href', hrefFor('resume.html' + url.search + url.hash, { lens: role }));
     }
   });
   var more = nav.querySelector('.hire-more');
@@ -407,8 +1443,8 @@ document.addEventListener('DOMContentLoaded', function () {
   back.className = 'hire-back';
   back.href = target;
   back.textContent = 'Back to ' + label;
-  var right = document.querySelector('#__rb .__rb-right');
-  if (right) right.insertBefore(back, right.firstChild);
+  var places = document.querySelector('#__rb .__rb-go');
+  if (places) places.insertBefore(back, places.firstChild);
   else {
     back.classList.add('hire-back-standalone');
     document.body.insertBefore(back, document.body.firstChild);
@@ -416,54 +1452,38 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script><!--/__hire-->
 <!--__rbp-->
-<!-- The pill styles itself: this block used to live only with the top bar,
-     so the seven tool pages, which carry the pill alone, rendered it as an
-     unstyled link at the very end of the document. Whatever carries the
-     pill now carries its style. -->
+<!-- The way back that follows a reader down a long page, and what every
+     standalone piece shares at its foot. A tool's own two links stand in a
+     row at its top. -->
 <style id="__rbp-style">
 #__rb-pill{
-  position:fixed;left:14px;bottom:14px;z-index:2147483000;
-  display:inline-flex;align-items:center;gap:.45rem;padding:.58rem .9rem;
-  background:rgba(22,21,15,.93);color:#faf9f6;text-decoration:none;border-radius:99px;
-  font:600 12.5px/1 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  border:1px solid rgba(255,255,255,.16);box-shadow:0 6px 22px rgba(0,0,0,.28);
+  position:fixed;left:14px;bottom:14px;z-index:2147483000;box-sizing:border-box;
+  display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .9rem;
+  background:#faf9f6;color:#55524a;text-decoration:none;border:1px solid #bfb9aa;border-radius:0;
+  font:560 14.7px/1 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:0;
   opacity:0;transform:translateY(6px);pointer-events:none;
   transition:opacity .2s ease,transform .2s ease;
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
 }
-#__rb-pill.__on{opacity:1;transform:none;pointer-events:auto}
-#__rb-pill:hover{background:#16150f;color:#fff}
+#__rb-pill.__on,#__rb-pill:focus-visible{opacity:1;transform:none;pointer-events:auto}
+#__rb-pill:hover{background:#16150f;border-color:#16150f;color:#faf9f6}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
-  :root:not([data-theme="light"]) #__rb-pill:hover{background:#fff;color:#000}
+  :root:not([data-theme="light"]) #__rb-pill{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
+  :root:not([data-theme="light"]) #__rb-pill:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 }
-:root[data-theme="dark"] #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
-:root[data-theme="dark"] #__rb-pill:hover{background:#fff;color:#000}
+:root[data-theme="dark"] #__rb-pill{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
+:root[data-theme="dark"] #__rb-pill:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 @media (prefers-reduced-motion:reduce){#__rb-pill{transition:none}}
 @media print{#__rb-pill{display:none !important}}
-#__rb-pill.__rb-pair{
-  max-width:calc(100% - 28px);padding:0;border:0;background:none;
-  box-shadow:none;border-radius:0;backdrop-filter:none;gap:6px;
+/* It floats only where the margin holds it. Anywhere narrower it would lie on
+   the first words of every line, so it stands at the foot of the page. */
+@media (max-width:95.99rem){
+  #__rb-pill{position:static;display:flex;width:auto;margin:0;padding:.75rem calc(clamp(20px,4vw,48px) + max(0px,50% - 656px)) 1.25rem;opacity:1;transform:none;pointer-events:auto;transition:none;
+    background:none;border:0;color:#14509b;font-size:15px;font-weight:560}
+  :root[data-theme="dark"] #__rb-pill{background:none;color:#8fb6ee}
+  #__rb-pill:hover,:root[data-theme="dark"] #__rb-pill:hover{background:none;text-decoration:underline;text-underline-offset:.25em}
+  #__rb-pill:hover{color:#14509b}
+  :root[data-theme="dark"] #__rb-pill:hover{color:#8fb6ee}
 }
-/* The single pill's dark-face and hover fills outrank the rule above, and
-   showed as a light block in the gap between the two links. The pair is a
-   container, not a surface: only its links are painted. */
-:root #__rb-pill.__rb-pair,:root #__rb-pill.__rb-pair:hover{
-  background:none;border-color:transparent;box-shadow:none;
-  -webkit-backdrop-filter:none;backdrop-filter:none
-}
-#__rb-pill.__rb-pair a{
-  display:block;min-width:0;box-sizing:border-box;padding:10px 8px;
-  font:inherit;line-height:1.25;text-align:center;overflow-wrap:anywhere;
-  background:#16150f;color:#faf9f6;border:1px solid #8a847c;border-radius:0;text-decoration:none
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
-}
-:root[data-theme="dark"] #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
-#__rb-pill.__rb-pair a:hover{ text-decoration:underline }
-#__rb-pill.__rb-pair a:focus-visible,#__rb a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
-body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
 /* A tool keeps its original provenance line in the end card. */
 #__rb-from{margin:0;font:400 13px/1.45 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#66635a;max-width:70ch}
 #__rb-from b{font-weight:600;color:#55524a}
@@ -473,30 +1493,112 @@ body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
 }
 :root[data-theme="dark"] #__rb-from{color:#8f929a}
 :root[data-theme="dark"] #__rb-from b{color:#b9bbc1}
+#passage-return{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem .85rem;padding:.55rem clamp(1rem,4vw,2rem);background:#faf9f6;border-bottom:1px solid #ddd9cf;border-left:3px solid #14509b;font:500 13px/1.4 system-ui,-apple-system,sans-serif;color:#16150f}
+#passage-return .passage-ret-info{color:#55524a}
+#passage-return .passage-ret-acts{display:inline-flex;align-items:center;gap:.5rem}
+#passage-return .passage-ret-link{display:inline-flex;align-items:center;min-height:44px;padding:0 .65rem;background:#faf9f6;border:1px solid #bfb9aa;color:#14509b;text-decoration:none}
+#passage-return .passage-ret-x{min-width:44px;min-height:44px;padding:0;background:transparent;border:1px solid #bfb9aa;color:#55524a;cursor:pointer;font:inherit}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #passage-return{background:#0d0e11;border-color:#26282d;border-left-color:#8fb6ee;color:#f3f3f0}
+  :root:not([data-theme="light"]) #passage-return .passage-ret-info{color:#b9bbc1}
+  :root:not([data-theme="light"]) #passage-return .passage-ret-link{background:#0d0e11;border-color:#3c3e45;color:#8fb6ee}
+  :root:not([data-theme="light"]) #passage-return .passage-ret-x{border-color:#3c3e45;color:#b9bbc1}
+}
+:root[data-theme="dark"] #passage-return{background:#0d0e11;border-color:#26282d;border-left-color:#8fb6ee;color:#f3f3f0}
+:root[data-theme="dark"] #passage-return .passage-ret-info{color:#b9bbc1}
+:root[data-theme="dark"] #passage-return .passage-ret-link{background:#0d0e11;border-color:#3c3e45;color:#8fb6ee}
+:root[data-theme="dark"] #passage-return .passage-ret-x{border-color:#3c3e45;color:#b9bbc1}
+@media print{#passage-return{display:none !important}}
+/* A drawing too wide to read on a phone keeps a readable size in a frame of
+   its own that scrolls: a line over it says so, its far edge fades while there
+   is more to see, and the arrow keys scroll it. The page never does. */
+.__fs-cue{display:none}
+@media screen and (max-width:44rem){
+  .__fs-cue{display:block;box-sizing:border-box;width:100%;max-width:none;margin:0 0 .35rem;text-align:right;color:#14509b;
+    font:500 13px/1.4 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:0;text-transform:none}
+  :root[data-theme="dark"] .__fs-cue{color:#8fb6ee}
+  .__fso{width:100%;min-width:0;max-width:100%}
+  .__fs{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding-bottom:.35rem;
+    -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 2.25rem),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 2.25rem),transparent)}
+  .__fs.__end{-webkit-mask-image:none;mask-image:none}
+  .__fs:focus-visible{outline:2px solid #14509b;outline-offset:2px}
+  :root[data-theme="dark"] .__fs:focus-visible{outline-color:#8fb6ee}
+  :is(svg,canvas).__fsd{display:block;width:var(--fsw) !important;min-width:var(--fsw) !important;max-width:none !important;height:auto !important}
+}
 </style>
 <!-- With scripts off nothing ever adds the __on class, and the only way
      back from a tool page vanished. The pill needs its script for the
      scroll threshold, not for existing. -->
 <noscript><style>#__rb-pill{opacity:1 !important;transform:none !important;pointer-events:auto !important}</style></noscript>
-<div id="__rb-pill" class="__rb-pair">
-<a href="research.html">&#8592; Research</a><a href="resume.html">Alex Rajcoomar · Resume</a>
-</div>
+<a id="__rb-pill" href="research.html">&#8592; Research</a>
 <script>
 (function(){
   var p=document.getElementById('__rb-pill'); if(!p) return;
-  /* On a page with the top bar the pill waits until the bar has scrolled
-     out of reach. On a page without one (the tools carry no bar, because a
-     bar inside a full-screen application sits in the wrong place) the pill
-     is the only way back, so it is there from the first paint: a tool
-     screen shorter than the threshold used to strand the reader entirely. */
-  var TH=document.getElementById('__rb')?160:-1;
-  var t=false;
+  /* the pill waits until the bar at the top has scrolled out of reach */
+  var TH=160;
+  var t=false, last=0;
   function run(){ t=false;
-    p.classList.toggle('__on',(window.scrollY||document.documentElement.scrollTop)>TH); }
+    var y=window.scrollY||document.documentElement.scrollTop;
+    if(y<=TH||y>last+4) p.classList.remove('__on');
+    else if(y<last-4) p.classList.add('__on');
+    last=y; }
   function q(){ if(!t){ t=true; requestAnimationFrame(run); } }
   addEventListener('scroll',q,{passive:true}); run();
 })();
-/* the trail, for the pages that carry only the pill (the tools) */
+/* a drawing on a phone: where its smallest label would be drawn well under 9px
+   (under 8.5, so that no frame scrolls for a hair), the drawing is set wide
+   enough for 9 and scrolls in a frame of its own */
+(function(){
+  if(!window.matchMedia) return;
+  var phone=matchMedia('(max-width:44rem)'),FLOOR=9;
+  function smallest(s){
+    var m=0;
+    [].forEach.call(s.querySelectorAll('text'),function(t){
+      if(!t.textContent.trim()) return;
+      var c=t.getScreenCTM(); if(!c) return;
+      var v=parseFloat(getComputedStyle(t).fontSize)*Math.hypot(c.a,c.b);
+      if(v>0&&(!m||v<m)) m=v;
+    });
+    return m;
+  }
+  function frame(s){
+    var o=document.createElement('div'),f=document.createElement('div'),cue=document.createElement('p'),name=s.getAttribute('aria-label')||'';
+    if(!name){ var t=s.querySelector('title'); name=t?t.textContent.trim():''; }
+    f.className='__fs'; f.tabIndex=0; f.setAttribute('role','region');
+    f.setAttribute('aria-label',(name?(name.length>110?name.slice(0,110).replace(/[\s,;:]+\S*$/,''):name.replace(/\.$/,''))+', ':'')+'scrolls sideways');
+    cue.className='__fs-cue'; cue.setAttribute('aria-hidden','true'); cue.textContent='Scroll sideways →';
+    o.className='__fso'; s.parentNode.insertBefore(o,s); o.appendChild(cue); o.appendChild(f); f.appendChild(s);
+    s.classList.add('__fsd');
+    /* a grid or flex cell would otherwise grow to the drawing's width */
+    for(var a=o;a&&a!==document.body;a=a.parentElement)
+      if(/grid|flex/.test(getComputedStyle(a.parentElement).display)) a.style.minWidth='0';
+    f.addEventListener('scroll',function(){ f.classList.toggle('__end',f.scrollLeft+f.clientWidth>=f.scrollWidth-4); },{passive:true});
+    /* a drawing whose left edge is mostly ground opens at its middle */
+    if(s.getAttribute('data-open')==='middle') f.scrollLeft=(f.scrollWidth-f.clientWidth)/2;
+  }
+  function fit(){
+    if(!phone.matches) return;
+    [].forEach.call(document.querySelectorAll('svg[viewBox]'),function(s){
+      if(s.classList.contains('__fsd')||s.closest('.flow,#__rb,#__rb-pill,#__long-idx,button,a')||s.parentElement.closest('svg')) return;
+      var w=s.getBoundingClientRect().width; if(w<30) return;
+      var m=smallest(s); if(!m||m>=FLOOR-.5) return;
+      s.style.setProperty('--fsw',Math.ceil(w*FLOOR/m)+'px'); frame(s);
+    });
+    /* a canvas has no text to measure: it states the size it sets its words at,
+       and its own script redraws it at the new width */
+    [].forEach.call(document.querySelectorAll('canvas[data-words]:not(.__fsd)'),function(c){
+      var r=c.getBoundingClientRect(),d=c.__wide||(c.__wide=+c.getAttribute('data-wide')||1100),m=c.getAttribute('data-words')*r.width/d;
+      if(r.width<30||m>=FLOOR-.5) return;
+      c.style.setProperty('--fsw',Math.ceil(d*FLOOR/c.getAttribute('data-words'))+'px'); frame(c); dispatchEvent(new Event('resize'));
+    });
+  }
+  var due=null;
+  function soon(){ clearTimeout(due); due=setTimeout(fit,120); }
+  addEventListener('load',soon); addEventListener('resize',soon,{passive:true});
+  document.addEventListener('toggle',soon,true); document.addEventListener('click',soon);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(soon);
+})();
+/* the trail, for the pages without the bar (the tools) */
 (function(){
   if(window.__trailed) return; window.__trailed=1;
   if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){
@@ -515,6 +1617,137 @@ body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
     }
     put(u+location.hash);
     addEventListener('hashchange',function(){ put(u+location.hash); });
+  }catch(e){}
+})();
+/* Passage return strip for standalone pieces. The address schema below is
+   site.js's own atlas-url block, copied in by the build; check 10b fails
+   when the two differ. */
+/* atlas-url:begin
+   The one place the Atlas address is spelled. The build copies this block,
+   byte for byte, into atlas.html ahead of atlas.js and into the return
+   script of every standalone piece, and fails when a copy drifts or when a
+   view token used anywhere else is not one of VIEWS. Selection is sel and
+   own; mark and owner are read as older spellings and never written. */
+(function (w) {
+  if (w.__atlasUrl) return;
+  var VIEWS = { globe: "Globe", plan: "Planisphere", equal: "Equal Earth", list: "List" };
+  var ALIAS = { eqearth: "equal", planisphere: "plan" };
+  var ROLES = { audit: "Audit", tax: "Tax", fpa: "FP&A", data: "Data", consulting: "Consulting" };
+  var KEYS = ["yaw", "pitch", "zoom", "view", "plan", "sel", "own", "mark", "owner", "doc", "sample", "compare"];
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  function view(v) {
+    v = String(v == null ? "" : v).toLowerCase();
+    if (has(ALIAS, v)) v = ALIAS[v];
+    return has(VIEWS, v) ? v : "globe";
+  }
+  function read(sp) {
+    var v = sp.has("view") ? view(sp.get("view")) : (sp.get("plan") === "1" ? "plan" : null);
+    return {
+      lens: sp.get("lens"), yaw: sp.get("yaw"), pitch: sp.get("pitch"), zoom: sp.get("zoom"), view: v,
+      sel: sp.get("sel") || sp.get("mark"), own: sp.get("own") || sp.get("owner"),
+      doc: sp.get("doc"), sample: sp.get("sample"), compare: sp.get("compare")
+    };
+  }
+  function put(sp, k, v) { if (v == null || v === "" || v === false) sp.delete(k); else sp.set(k, String(v)); }
+  function apply(sp, st) {
+    if ("lens" in st) put(sp, "lens", st.lens && st.lens !== "all" ? st.lens : null);
+    if ("yaw" in st || "pitch" in st) {
+      var ok = st.yaw != null && st.yaw !== "" && st.pitch != null && st.pitch !== "";
+      put(sp, "yaw", ok ? st.yaw : null); put(sp, "pitch", ok ? st.pitch : null);
+    }
+    if ("zoom" in st) put(sp, "zoom", st.zoom != null && +st.zoom !== 1 ? st.zoom : null);
+    if ("view" in st) { sp.delete("plan"); var v = view(st.view); put(sp, "view", v === "globe" ? null : v); }
+    if ("sel" in st) { sp.delete("mark"); put(sp, "sel", st.sel); }
+    if ("own" in st) { sp.delete("owner"); put(sp, "own", st.own); }
+    if ("doc" in st) put(sp, "doc", st.doc);
+    if ("sample" in st) put(sp, "sample", st.sample);
+    if ("compare" in st) put(sp, "compare", st.compare ? "1" : null);
+    return sp;
+  }
+  function strip(sp) { KEYS.forEach(function (k) { sp.delete(k); }); return sp; }
+  function write(st, push) {
+    try {
+      var u = new URL(location.href);
+      apply(u.searchParams, st);
+      var next = u.pathname + u.search + u.hash;
+      if (next === location.pathname + location.search + location.hash) return;
+      if (push) history.pushState(history.state, "", next);
+      else history.replaceState(history.state, "", next);
+    } catch (e) {}
+  }
+  function fromReturn(ret, lens) {
+    var r = lens === "all" ? null : (lens && lens !== "all" ? lens : (ret.lens && ret.lens !== "all" ? ret.lens : null));
+    return {
+      lens: r,
+      yaw: ret.yaw, pitch: ret.pitch, zoom: ret.zoom, view: ret.view,
+      sel: ret.frag || "", own: ret.owner || "", doc: ret.slug || ""
+    };
+  }
+  function label(ret, lens) {
+    var bits = ["Atlas"];
+    if (ret.markTitle) bits.push(ret.markTitle);
+    var v = view(ret.view);
+    if (v !== "globe") bits.push(VIEWS[v]);
+    var r = lens === "all" ? null : (lens && lens !== "all" ? lens : (ret.lens && ret.lens !== "all" ? ret.lens : null));
+    if (r) bits.push(has(ROLES, r) ? ROLES[r] : r);
+    return bits.join(" \u00b7 ");
+  }
+  function returnHref(ret, lens) {
+    var u = new URL("atlas.html", location.href);
+    apply(u.searchParams, fromReturn(ret, lens));
+    return "atlas.html" + u.search;
+  }
+  w.__atlasUrl = { VIEWS: VIEWS, ROLES: ROLES, view: view, read: read, apply: apply, strip: strip,
+                   write: write, fromReturn: fromReturn, label: label, returnHref: returnHref };
+})(window);
+/* atlas-url:end */
+(function(){
+  if(document.getElementById('passage-return')) return;
+  try{
+    if(location.hash && location.hash.length>1){
+      var fid=decodeURIComponent(location.hash.slice(1));
+      var tel=document.getElementById(fid);
+      if(tel){
+        var anc=tel.parentElement;
+        while(anc){ if(anc.tagName==='DETAILS'&&!anc.open) anc.open=true; anc=anc.parentElement; }
+      }
+    }
+  }catch(e){}
+  try{
+    var U=window.__atlasUrl;
+    var raw=sessionStorage.getItem('atlas.return');
+    if(!raw||!U) return;
+    var ret=JSON.parse(raw);
+    if(!ret||!ret.docUrl) return;
+    var pageFile=location.pathname.split('/').pop()||'index.html';
+    var destFile=String(ret.docUrl).split('#')[0].split('?')[0].split('/').pop();
+    if(destFile && destFile!==pageFile) return;
+    var role=new URLSearchParams(location.search).get('lens')||sessionStorage.getItem('lens')||ret.lens||'all';
+    if(role!=='all'&&!Object.prototype.hasOwnProperty.call(U.ROLES,role)) role='all';
+    var nav=document.createElement('nav');
+    nav.id='passage-return';
+    nav.className='passage-ret';
+    nav.setAttribute('aria-label','Return to Atlas mark');
+    var info=document.createElement('span');
+    info.className='passage-ret-info';
+    info.textContent=U.label(ret,role);
+    var acts=document.createElement('span');
+    acts.className='passage-ret-acts';
+    var a=document.createElement('a');
+    a.className='passage-ret-link';
+    a.href=U.returnHref(ret,role);
+    a.textContent='\u2190 Return to exact Atlas mark';
+    var x=document.createElement('button');
+    x.type='button';
+    x.className='passage-ret-x';
+    x.setAttribute('aria-label','Dismiss Atlas return bar');
+    x.textContent='\u00d7';
+    x.addEventListener('click',function(){ try{sessionStorage.removeItem('atlas.return');}catch(e){} nav.remove(); });
+    acts.appendChild(a); acts.appendChild(x);
+    nav.appendChild(info); nav.appendChild(acts);
+    var rb=document.getElementById('__rb');
+    if(rb&&rb.parentNode) rb.parentNode.insertBefore(nav,rb.nextSibling);
+    else document.body.insertBefore(nav,document.body.firstChild);
   }catch(e){}
 })();
 </script>

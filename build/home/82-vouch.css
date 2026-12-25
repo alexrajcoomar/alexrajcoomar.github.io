@@ -1,0 +1,131 @@
+/* ----------------------------------------- the skills and what shows them ----
+   One ledger, skill by skill. A skill something on record shows has a line to
+   that finding's figure; one with nothing has no line and stands back. Beside
+   the ledger is the finding itself, over a drawing of its own count. */
+.vouch{border-top:1px solid var(--rule)}
+.vouch.band{padding-block:clamp(2.6rem,5vw,4.4rem) clamp(2.4rem,4.6vw,4rem)}
+.vouch h2{margin:0;font-family:var(--serif);font-optical-sizing:auto;font-size:clamp(2rem,3.6vw,3.1rem);line-height:1.08;font-weight:400;letter-spacing:-.024em;color:var(--ink);text-wrap:balance}
+.vouch h2 em{font-style:italic;color:var(--accent)}
+.vouch .invite{margin-top:.7rem}
+.sk-go{min-height:44px;margin:-.7rem 0;padding:0;border:0;background:none;font:inherit;font-weight:600;color:var(--accent);cursor:pointer}
+.sk-go:hover{text-decoration:underline;text-underline-offset:.25em}
+.sk-go:focus-visible,.sk-a:focus-visible,.results th a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.vc{position:relative;display:grid;gap:1.7rem clamp(3.2rem,6.2vw,5.8rem);margin-top:1.3rem}
+
+.sk-by{margin:0;border-top:1px solid var(--ink)}
+.sk-by>div{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:0 .9rem;padding:.42rem 0 .5rem;border-bottom:1px solid var(--rule)}
+.sk-by dt{padding-top:.32rem;font-weight:600;line-height:1.4;color:var(--ink)}
+.sk-by dd{margin:0}
+.vl{display:flex;align-items:baseline;align-items:last baseline;gap:.9rem;margin:0;min-height:1.95rem;padding-top:.12rem;box-sizing:border-box;line-height:1.4;color:var(--ink-2)}
+.vl:not(.has){padding-top:.26rem}
+.sk-a{display:flex;align-items:baseline;align-items:last baseline;gap:.7rem;margin:0;padding:0;border:0;background:none;font:inherit;text-align:left;color:var(--ink);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sk-a:has(.sk-n){flex:1;min-width:0}
+/* the line from a skill to its figure */
+.has .sk-n{flex:1;min-width:0;display:flex;align-items:flex-end;gap:.7rem;text-wrap:balance}
+.has .sk-n::after{content:"";flex:1;min-width:.8rem;margin-bottom:.34em;border-bottom:1px solid var(--rule-strong)}
+.sk-a b{font-family:var(--serif);font-weight:400;font-size:1.28rem;line-height:1.3;letter-spacing:-.015em;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.sk-a b.w{font:inherit;font-size:.97rem;letter-spacing:0}
+.also>.sk-n{color:var(--ink-2)}
+.sk-a,.sk-n::after{transition:color .12s ease-out,border-color .12s ease-out}
+.sk-a.on,.sk-a.kin b{color:var(--accent)}
+.sk-a.on .sk-n::after{border-color:var(--accent)}
+@media (hover:hover){.sk-a:hover{color:var(--accent)}.sk-a:hover .sk-n::after{border-color:var(--accent)}}
+
+.results{width:100%;border-collapse:collapse}
+.results,.results tbody{display:block}
+.results tbody tr{position:relative;display:grid;grid-template-columns:8.2rem minmax(0,1fr);padding:1.15rem 0 1rem}
+.results :is(th,td){display:block;padding:0;text-align:left;font-weight:400}
+.res b{font-family:var(--serif);font-optical-sizing:auto;font-size:clamp(1.7rem,2.5vw,2.2rem);line-height:1;font-weight:400;letter-spacing:-.025em;color:var(--ink);font-variant-numeric:lining-nums;white-space:nowrap}
+.results th span{display:block;font-size:1.08rem;line-height:1.46;color:var(--ink);text-wrap:pretty}
+.results th a{display:inline-block;margin-top:.15rem;color:var(--accent);font-size:1rem;font-weight:560;text-decoration:none}
+.results th a:hover{text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
+.results small{display:block;margin-top:.15rem;font-size:.92rem;line-height:1.45;color:var(--ink-2)}
+
+/* a finding's own count, drawn: printed faintly for the whole, inked for what was counted */
+.tly{position:absolute;left:0;right:0;top:0;pointer-events:none}
+.tly svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.tly path{fill:none;stroke-width:1px;vector-effect:non-scaling-stroke}
+.tly-f path{stroke:var(--edge);opacity:.62}
+.tly-i path{stroke:var(--accent)}
+.tly-i path.nib{fill:var(--accent)}
+.tly-i{clip-path:inset(-4px calc((1 - var(--p,1)) * (100% + 8px) - 4px) -4px -4px)}
+
+.vc-team h3{margin:0;padding-bottom:.55rem;border-bottom:1px solid var(--ink);font-size:1rem;font-weight:600;line-height:1.4;color:var(--ink)}
+.tm{list-style:none;margin:0;padding:0}
+.tm li{scroll-margin-top:5.5rem;padding:.8rem 0 .85rem;border-bottom:1px solid var(--rule)}
+.tm h4{margin:0;display:flex;flex-wrap:wrap;gap:0 .6rem;font-size:1rem;font-weight:600;line-height:1.4;color:var(--ink);transition:color .12s ease-out}
+.tm h4 span{font-weight:480;color:var(--ink-2)}
+.tm li.lit h4,.tm li.lit .tm-fig b{color:var(--accent)}
+.tm p{margin:.35rem 0 0;font-size:.95rem;line-height:1.47;color:var(--ink-2)}
+.tm-fig b{font-family:var(--serif);font-size:2rem;line-height:1.1;font-weight:400;letter-spacing:-.025em;color:var(--ink);font-variant-numeric:lining-nums;transition:color .12s ease-out}
+
+/* the line that runs from the skill in hand to what shows it */
+.sk-thread{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.sk-thread path{fill:none;stroke:var(--accent);stroke-width:1;stroke-dasharray:1 1}
+.sk-thread circle{fill:var(--accent)}
+
+/* with a script one finding stands at a time, large, at the skill in hand */
+.vc.live .results tbody{display:grid}
+.vc.live .results tbody tr{grid-area:1/1;display:none;grid-template-columns:minmax(0,1fr);align-content:start;padding:0}
+.vc.live .results tr.on{display:grid}
+.vc.live .results tbody :is(th,td){display:contents}
+.vc.live .res b{order:1;font-size:clamp(3rem,5vw,4.6rem);letter-spacing:-.035em}
+.vc.live .results th span{order:2;margin-top:.35rem;min-height:2.92em}
+.vc.live .tly{order:3;position:relative;height:4rem!important;margin-top:.8rem}
+.vc.live .tly.q{height:2.6rem!important}
+.vc.live .tly.t:not(.dense) path{stroke-width:1.6px}
+.vc.live .tly.q path{stroke-width:1.6px}
+.vc.live .results small{order:4;margin-top:.7rem}
+.vc.live .results th a{order:5;justify-self:start;display:inline-flex;align-items:center;min-height:44px;margin:0}
+.vc-found{transition:opacity .15s ease-out}
+.vc-found.away{opacity:.34}
+@media (min-width:64rem){
+  .vc{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:auto 1fr}
+  .sk-by{grid-column:1;grid-row:1/3}
+  .vc-found{grid-column:2;grid-row:1}
+  .vc-team{grid-column:2;grid-row:2}
+  /* without a script every finding stands at once, so the projects go under the ledger */
+  .vc:not(.live) .sk-by{grid-row:1}
+  .vc:not(.live) .vc-found{grid-row:1/3}
+  .vc:not(.live) .vc-team{grid-column:1}
+  /* the place is as deep as the deepest finding, so nothing under it moves */
+  .vc.live .results tbody tr{display:grid;visibility:hidden}
+  .vc.live .results tr.on{visibility:visible}
+}
+@media (max-width:63.99rem){
+  .sk-thread{display:none}
+  .vl{min-height:2.4rem}
+  .vl.has{min-height:44px;align-items:center}
+  .vl.has .sk-a{min-height:44px;box-sizing:border-box;align-items:center;padding:.22rem 0}
+  .vl.has{padding-top:0}
+  .has .sk-n{align-items:center}
+  .has .sk-n::after{margin:0}
+  /* the finding stands under the skill in hand */
+  .sk-by .vc-found{margin:.5rem 0 1rem;padding:.9rem 0 .3rem;border-top:1px solid var(--accent)}
+  .vc.live .results th span{min-height:0}
+  .vc.live .res b{font-size:3rem}
+}
+@media (max-width:47.49rem){
+  .vouch.band{padding-block:2.25rem}
+  .sk-by>div{grid-template-columns:minmax(0,1fr);padding:.8rem 0 .5rem}
+  .sk-by dt{padding:0}
+  .vl{gap:.7rem}
+  .results tbody tr{grid-template-columns:minmax(0,1fr);gap:.3rem}
+  .tm p{line-height:1.47}
+}
+@media (prefers-reduced-motion:reduce){.sk-a,.sk-n::after,.vc-found,.tm h4,.tm-fig b{transition:none}}
+@media print{
+  .sk-thread{display:none}
+  .tly-f path{stroke:#bbb;opacity:1}
+  .tly-i{clip-path:none}
+  .vc.live .results tr.above{display:none!important}
+  .vc.live .results tbody tr{visibility:visible!important}
+  .vc.live .results tbody tr:not(.above){position:relative;grid-area:auto;display:grid!important;visibility:visible;grid-template-columns:7rem minmax(0,1fr);padding:1rem 0;break-inside:avoid}
+  .vc.live .results tbody :is(th,td){display:block}
+  .vc.live .res b{font-size:1.7rem}
+  .vc.live .tly,.vc.live .tly.q{position:absolute;height:6px!important;margin:0}
+  .vc.live .results th span{min-height:0;margin:0}
+  .vc.live .tly:not(.dense) path{stroke-width:1px!important}
+  .vc.live .results th a{display:inline-block;min-height:0}
+  .vc-found.away{opacity:1}
+}

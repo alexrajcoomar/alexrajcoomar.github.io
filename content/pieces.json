@@ -5,7 +5,6 @@
   "short": "Alex Rajcoomar",
   "email": "leesharamrajcoomar@gmail.com",
   "url": "https://alexrajcoomar.net",
-  "born": "2006-10-09",
   "headline": "I make arguments you can <em>audit</em>.",
   "eyebrow": "Portfolio · Waterloo AFM Analytics",
   "affiliation": [
@@ -13,7 +12,8 @@
    "School of Accounting and Finance"
   ],
   "resume": "",
-  "linkedin": "",
+  "linkedin": "https://www.linkedin.com/in/leesharam-rajcoomar",
+  "phone": "647-471-3023",
   "github": "",
   "coop_term": "January to April 2027",
   "grad_year": "",
@@ -124,7 +124,7 @@
     "practice": [
      {"from": "projects", "title": "UW CISA Interactive Business Dashboard Competition"}
     ],
-    "line": "Compare portfolios using Capital IQ prices, test which assumptions drive a valuation, and trace spending patterns back to the source data.",
+    "line": "Test inventory cost against price, compare portfolios using Capital IQ prices, and see which assumptions drive a valuation.",
     "skills": [
      "Tableau and Excel dashboards",
      "Data analysis in R and Python",
@@ -132,13 +132,13 @@
      "Pre-registered empirical design"
     ],
     "pieces": [
+     "disappearing-exception",
      "afm321-baby-us-investing",
      "dollarama-desk",
      "global-spending-and-wealth",
      "price-of-divergence",
      "crucible-run-0",
      "morphogenesis",
-     "disappearing-exception",
      "brittle-network",
      "daily-learning-cockpit",
      "transformers-study-guide"
@@ -150,7 +150,7 @@
     "label": "Consulting",
     "kicker": "",
     "practice": [
-     {"from": "projects", "title": "Pet Valu Strategic Growth Case"}
+     {"from": "projects", "title": "Pet Valu Strategic Growth Case", "line": 1}
     ],
     "line": "A hard question broken down, argued from evidence, and written so the person deciding can act on it.",
     "skills": [
@@ -305,7 +305,7 @@
    "c": "",
    "d": "August 2026",
    "url": "brittle-network.html",
-   "featured": true,
+   "featured": false,
    "pwa": false,
    "tags": [
     "Pre-registration",
@@ -453,7 +453,7 @@
    ],
    "blurb": "Fifteen systems and 148 couplings, annotated by an audit instrument that was run against its own falsification test and failed it. Every one of eighty claims carries the verdict three independent raters gave it, blind to the author, and a mark for whether its evidence can be retrieved at all.",
    "demo": "The instrument reports the result that undermines its own headline: panel-to-author agreement is 78 per cent, which is 22 per cent divergence against a 20 per cent withdrawal threshold the project set for itself before it knew the answer. The finding is published in its narrow form rather than its strong one, and 4 of 9 adversarial mutations are documented as still uncaught.",
-   "featured": true,
+   "featured": false,
    "pwa": false,
    "url": "predictive-history.html",
    "built_from": "the source document's claims, each carrying a verdict graded by three independent raters, with the audit instrument run against its own falsification test."
@@ -673,7 +673,7 @@
    "featured": false,
    "pwa": false,
    "url": "afm321-baby-us-investing.html",
-   "built_from": "The team's submitted comparison document and Excel workbook (AFM 321, December 2026), with daily closing prices from S&P Capital IQ; every figure on the page is read from the workbook."
+   "built_from": "The team's submitted comparison document and Excel workbook (AFM 321, December 2026), with daily closing prices from S&P Capital IQ; every figure on the page is read from the workbook. The rings were drawn for this page and were not part of the submission."
   },
   {
    "slug": "afm321-retirement-plan",
@@ -688,7 +688,7 @@
     "Retirement planning",
     "Canadian tax"
    ],
-   "blurb": "Written alone. Can a couple aged 67 and 65 retire on CPP, OAS and an $875,000 RRSP? Budget, pension splitting, RRIF minimums, a thirty-year forecast, a market stress test and a check of a ChatGPT answer on OAS recovery tax.",
+   "blurb": "Can a couple aged 67 and 65 retire on CPP, OAS and an $875,000 RRSP? Budget, pension splitting, RRIF minimums, a thirty-year forecast, a market stress test and a check of a ChatGPT answer on OAS recovery tax.",
    "demo": "",
    "featured": false,
    "pwa": false,
@@ -1577,7 +1577,7 @@
    "featured": false,
    "pwa": false,
    "url": "dollarama-desk.html",
-   "built_from": "the recorded output of build/valuation.py for the Dollarama valuation, content/valuation-output.json, read as integer cents; the page is written by build/desk.py, recomputes no cash flow, and was built with AI assistance."
+   "built_from": "the recorded output of build/valuation.py for the Dollarama valuation, content/valuation-output.json, read as integer cents; the page is written by build/desk.py, takes its valuation figures from that record, re-runs the same engine for the modeled plan and the discount-rate table, and was built with AI assistance."
   },
   {
    "slug": "would-you-sign",
@@ -1595,7 +1595,7 @@
    ],
    "blurb": "A fictional client's slip envelope and the rows keyed into the return. The two totals agree and the preparer recommends a signature. The reader marks the file Sign, Withhold or Request before any test runs, and only then sees what that mark did: the sum and the sorted amounts both pass, and the slip-by-slip test does not, because one slip was keyed twice and another of the same size was never keyed, so two lines are wrong and total income is right by coincidence.",
    "demo": "The mark is kept in the reader's browser and shown back on return. Only the outcome of the mark the reader chose is put on the page, and every form, box and line it names is cited to the Canada Revenue Agency page that says so.",
-   "featured": false,
+   "featured": true,
    "pwa": false,
    "url": "would-you-sign.html",
    "built_from": "a fictional slip file in content/sign-case.json; every total, test and line effect is computed from those rows by build/sign_case.py, and no client's data is used. The forms, boxes and lines are those of the 2025 T1 return, cited on the page to the Canada Revenue Agency."
@@ -1655,7 +1655,7 @@
     "Operating leverage",
     "Internal control"
    ],
-   "blurb": "Alex asked an AI chatbot why NVIDIA's margins are so high, then checked what it said against company releases. Some statements hold, some hold in part, and one that does not was his own forecast. The page recomputes the chatbot's supplier arithmetic, draws the quarterly gross margins of NVIDIA and Micron on one scale, and ends on the control weaknesses NVIDIA disclosed behind numbers that agree.",
+   "blurb": "Alex asked an AI chatbot why NVIDIA's margins are so high, then checked what it said against company releases. Some statements hold, some hold in part, and one that does not was Alex's own forecast. The page recomputes the chatbot's supplier arithmetic, draws the quarterly gross margins of NVIDIA and Micron on one scale, and ends on the control weaknesses NVIDIA disclosed behind numbers that agree.",
    "demo": "Each statement is marked confirmed, partly or does not hold, with the source beside it. Six worked questions on invented numbers sit underneath.",
    "featured": false,
    "pwa": false,
@@ -1678,7 +1678,7 @@
    ],
    "blurb": "Which products sit in stock at more than they sell for? The same test on the same synthetic price lines gives four different totals, depending on how the averages are weighted and when they are rounded. Rounding early can only shorten the list, and weighting by units changes who is on it. The page shows which products move, which answer to report, and what to ask before calling any of it a write-down.",
    "demo": "Switch the averaging and the rounding and watch the list change, or download the price lines and run the test yourself.",
-   "featured": false,
+   "featured": true,
    "pwa": false,
    "url": "disappearing-exception.html",
    "built_from": "a synthetic file generated from the seed in content/exception-case.json by build/exception_case.py, written with AI assistance; the question comes from an inventory test Alex ran in AFM 244, and none of that course's data is used."

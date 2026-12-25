@@ -41,7 +41,9 @@ AUX = ["admin.html"]
 # the code a runtime falsification exercises: the audit, this module's
 # aggregators, what the pages run, and the editor's page (its falsifications
 # edit it); the worker is read with its per-build constants removed
-RUNTIME_CODE = ["build/audit.js", "build/claims.py", "site.js", "site.css", "atlas.js", "admin.html"]
+# the pages that carry the undersky, as build_site.UNDERSKY_INK lists them; check 77 holds the two together
+UNDERSKIED = ("index.html", "selected.html", "library.html", "about.html")
+RUNTIME_CODE = ["build/audit.js", "build/claims.py", "site.js", "site.css", "home.js", "home.css", "undersky.js", "atlas.js", "admin.html"]
 
 
 def esc(s):
@@ -85,8 +87,9 @@ def git_short():
 # measured. A page whose inputs moved since is unmeasured for this build.
 
 def page_input_digest(out_dir, name, shell):
-    """The inputs a runtime measurement of a page depends on. A piece is
-    self-contained, so its own file as rendered, the build's blocks included.
+    """The inputs a runtime measurement of a page depends on. For a piece, its
+    own file as rendered, the build's blocks included, and every style sheet
+    and script of the site's that it loads.
     A generated page is a function of its sources, so the text of the page
     with what prints the records removed (the register, the instrument and
     the lines under them print the audit, and a measurement must not go
@@ -98,6 +101,7 @@ def page_input_digest(out_dir, name, shell):
     raw = open(path, encoding="utf-8", errors="ignore").read()
     h = hashlib.sha1()
     if shell:
+        raw = re.sub(r'<aside class="register-top".*?</aside>', "", raw, flags=re.S)
         raw = re.sub(r'<section[^>]*id="claims".*?</section>', "", raw, flags=re.S)
         raw = re.sub(r'<section[^>]*id="register".*?</section>', "", raw, flags=re.S)
         raw = re.sub(r'<section[^>]*id="instrument".*?</section>', "", raw, flags=re.S)
@@ -108,7 +112,7 @@ def page_input_digest(out_dir, name, shell):
         raw = re.sub(r'<p class="[^"]*\b(?:audit-line|register-line)\b[^"]*">.*?</p>', "", raw, flags=re.S)
         raw = re.sub(r'\?v=[0-9a-f]{8}', "", raw)
         h.update(raw.encode("utf-8"))
-        for dep in ("site.css", "site.js", "atlas.js", "figures.css"):
+        for dep in ("site.css", "site.js", "atlas.js", "figures.css") + (("home.css", "home.js") if name == "index.html" else ()) + (("undersky.js",) if name in UNDERSKIED else ()):
             dp = os.path.join(out_dir, dep)
             if os.path.exists(dp):
                 h.update(open(dp, "rb").read())
@@ -121,6 +125,10 @@ def page_input_digest(out_dir, name, shell):
     else:
         raw = re.sub(r"\?v=[0-9a-f]{8}", "", raw)
         h.update(raw.encode("utf-8"))
+        for dep in re.findall(r'<(?:link\b[^>]*\brel="stylesheet"[^>]*\bhref|script\b[^>]*\bsrc)="([\w./-]+\.(?:css|js))"', raw):
+            dp = os.path.join(out_dir, dep)
+            if os.path.exists(dp):
+                h.update(open(dp, "rb").read())
     return h.hexdigest()[:12]
 
 
@@ -167,6 +175,13 @@ def audit_state(out_dir, shell_pages, all_pages):
 # One place for the rule each runtime row applies to a page's record, so the
 # row, the instrument's glyph and the falsification are graded the same way.
 
+# the states build/audit.js photographs the home page's drawings in, and the
+# least detail a drawing may show there (its MIN_DETAIL)
+SCENE_DRAWINGS = ("globe", "forest", "dial", "zero", "map", "strokes", "claims", "flat")
+SCENE_STATES = ("wide.dark", "wide.light", "phone.light", "phone.dark")
+SCENE_MIN_DETAIL = 0.004
+
+
 def page_ok(key, rec, declared_overflow=()):
     """Whether one page's record holds the claim for this key, or None when
     the record has no measurement for it."""
@@ -176,8 +191,12 @@ def page_ok(key, rec, declared_overflow=()):
     if key == "ext":
         return r.get("external", 0) == 0
     if key == "idle":
-        # on the home page, the second after each role is chosen counts too
-        return r.get("frames", 0) == 0 and all(v == 0 for v in (r.get("lenses") or {}).values())
+        # frames and canvas calls; on the home page, the second after each
+        # role link has landed counts too
+        return (r.get("frames", 0) == 0 and r.get("canvas", 0) == 0 and r.get("animations", 0) == 0
+                and all(v == 0 for o in ("lenses", "lensesCanvas", "lensesAnimations") for v in (r.get(o) or {}).values()))
+    if key == "errors":
+        return r == 0
     if key == "keyboard":
         return r.get("noRing", 0) == 0
     if key == "print":
@@ -190,11 +209,30 @@ def page_ok(key, rec, declared_overflow=()):
         return r.get("a") == r.get("b")
     if key == "descent":
         shapes = [r.get("wide") or {}, r.get("phone") or {}]
-        return all(sh.get("rows", 0) > 0 and sh.get("faced", -1) == sh.get("rows") and sh.get("framesAfter", 1) == 0
-                   and sh.get("framesAtTop", 1) == 0 for sh in shapes)
-    if key == "corona":
+        return all(sh.get("rows", 0) > 0 and sh.get("links", -1) == sh.get("rows") and sh.get("aimed", -1) == sh.get("rows")
+                   and sh.get("faced", -1) == sh.get("rows") and sh.get("answered", -1) == sh.get("rows")
+                   and len(sh.get("sphere") or []) == 2 and sh["sphere"][0] != "none" and sh["sphere"][0] == sh["sphere"][1] and sh.get("framesAfter", 1) == 0 and sh.get("canvasAfter", 0) == 0
+                   and sh.get("framesAtTop", 1) == 0 and sh.get("canvasAtTop", 0) == 0 for sh in shapes)
+    if key == "scenes":
+        # each drawing photographed alone in both themes at both widths shows
+        # detail; the forest's four marked trees each stand, and of all its
+        # trees the ones over each cut-off line are the ones whose score is
+        names = SCENE_DRAWINGS
+        return all(isinstance(r.get(at), dict) and r[at].get("theme") == at.split(".")[1]
+                   and all((r[at].get(d) or {}).get("present") and (r[at].get(d) or {}).get("edges", 0) >= SCENE_MIN_DETAIL for d in names)
+                   and (r[at].get("forest") or {}).get("marked", 0) > 0
+                   and r[at]["forest"].get("trees") == r[at]["forest"].get("marked")
+                   and r[at]["forest"].get("tips", 0) == r[at]["forest"].get("tipsWanted", -1) > 0
+                   and r[at]["forest"].get("over", 0) == r[at]["forest"].get("overWanted", -1) > 0
+                   and r[at]["forest"].get("overLow", 0) == r[at]["forest"].get("overLowWanted", -1) > r[at]["forest"].get("over", 0)
+                   for at in SCENE_STATES)
+    if key == "contrast":
+        return all(isinstance(r.get(at), dict) and r[at].get("lines", 0) > 0 and r[at].get("below", 1) == 0 for at in SCENE_STATES)
+    if key == "jump":
         shapes = [r.get("wide") or {}, r.get("phone") or {}]
-        return all(sh.get("rows", 0) > 0 and sh.get("matched", -1) == sh.get("rows") and sh.get("atTop") == "none" for sh in shapes)
+        return all(sh.get("stops", 0) > 0 and sh.get("jumped", -1) == sh.get("stops") and sh.get("landed", -1) == sh.get("stops")
+                   and sh.get("between", 1) == 0 and sh.get("animations", 1) == 0 and sh.get("framesAfter", 1) == 0
+                   and sh.get("canvasAfter", 1) == 0 for sh in shapes)
     if key == "figband":
         vps = r.get("viewports") or []
         return bool(vps) and all(v.get("frames", 0) > 0 and v.get("whole", -1) == v.get("frames") for v in vps)
@@ -204,31 +242,54 @@ def page_ok(key, rec, declared_overflow=()):
         # viewport, and no frame in the second after the turn settled
         return (r.get("roles", 0) > 0 and len(r.get("widths") or []) > 0
                 and r.get("placed", -1) == r.get("expected", -2) and r.get("overlap", 1) == 0
-                and r.get("outside", 1) == 0 and r.get("wider", 1) == 0 and r.get("framesAfter", 1) == 0)
+                and r.get("outside", 1) == 0 and r.get("wider", 1) == 0 and r.get("framesAfter", 1) == 0
+                and r.get("canvasAfter", 0) == 0)
     if key == "theme":
-        return (r.get("options") == 2 and r.get("pressed") == 1 and bool(r.get("pulsed")) and bool(r.get("pulseEnded"))
-                and not r.get("repeated", True) and bool(r.get("switched")) and r.get("framesAfterSwitch", 1) == 0 and bool(r.get("focusRing")))
-    if key == "inspect":
-        # two layers; nothing showing at rest; full under a pointer and under a
-        # keyboard focus; a transition inside the 260 ms cap and none at all for
-        # a reader who asked for no motion; the box unmoved; nothing scheduled
-        # after it settles
-        return (r.get("layers") == 2 and r.get("rest") == 0 and r.get("hover") == 1
-                and r.get("focus") == 1 and 0 < r.get("ms", 0) <= 260
-                and r.get("reducedMs", -1) == 0 and r.get("moved", 1) == 0
-                and r.get("framesAfter", 1) == 0)
-    if key == "thumbs":
-        # every tab pressed in both shapes; the pulled tab the rule's at every
-        # position, the top included; each pressed heading in view; no text
-        # under the index at rest; no frame after a stop; and under reduced
-        # motion no transition in the index and the right tab still pulled
+        return (r.get("options") == 2 and r.get("pressed") == 1 and r.get("moved", 1) == 0
+                and bool(r.get("switched")) and r.get("framesAfterSwitch", 1) == 0 and bool(r.get("focusRing")))
+    if key == "hands":
+        # the four things a reader can work on the home page, by hand at both
+        # widths and once with reduced motion: each reaches its end state,
+        # and nothing asks for a frame once it has
         shapes = [r.get("wide") or {}, r.get("phone") or {}]
         red = r.get("reduced") or {}
-        return (r.get("tabs", 0) > 0
-                and all(sh.get("stops", -1) == r.get("tabs") and sh.get("positions", 0) == sh.get("stops", 0) + 1
-                        and sh.get("matched", -1) == sh.get("positions") and sh.get("landed", -1) == sh.get("stops")
-                        and sh.get("covered", 1) == 0 and sh.get("framesAfter", 1) == 0 for sh in shapes)
-                and red.get("animations", 1) == 0 and red.get("matched") is True)
+        return (all(sh.get("done", 0) == sh.get("controls", -1) and sh.get("framesAfter", 1) == 0 for sh in shapes + [red])
+                and red.get("frames", 1) == 0)
+    if key == "state":
+        # a control on a piece: changed within a quarter of a second, in the
+        # same end state at once with reduced motion, the mark beside a re-run
+        # figure lit and let go, and nothing running after
+        return (r.get("controls", 0) > 0 and r.get("inTime", -1) == r.get("controls") and r.get("instant", -1) == r.get("controls")
+                and r.get("same", -1) == r.get("controls") and r.get("marks", 0) > 0 and r.get("lit", -1) == r.get("marks")
+                and r.get("letGo", -1) == r.get("marks") and r.get("litReduced", 1) == 0
+                and all(r.get(k, 1) == 0 for k in ("frames", "canvas", "animations")))
+    if key == "worked":
+        # each drawing the scroll works: its question, a change, the answer
+        # the page was written with, the way back and the jump, at both
+        # widths; where it begins, where it lands and how it settles; and the
+        # answer at every step under reduced motion
+        shapes = [r.get(k) or {} for k in ("wide", "phone", "reduced")]
+        return (all(sh.get("drawings", 0) > 0 and sh.get("framesAfter", 1) == 0
+                    and all(sh.get(q, -1) == sh.get("drawings") for q in ("asked", "changed", "answered", "back", "jumped")) for sh in shapes)
+                and all(sh.get("large", 0) > 0 and sh.get(q, -1) == sh.get("large") for q in ("begun", "whole", "settled", "clear") for sh in shapes[:2]))
+    if key == "undersky":
+        # the ground behind the pages, the one thing that moves at rest: what it
+        # is, what it costs, what it answers and when it stops
+        n = lambda k, d=0: r.get(k, d) if isinstance(r.get(k), (int, float)) else d
+        return (not r.get("err") and r.get("many") == 1 and r.get("parts") == "canvas" and r.get("words", 1) == 0
+                and bool(r.get("quietly")) and bool(r.get("behind")) and 0 < n("quiet") <= 0.05 and n("quiet") <= n("wide", 1) <= 0.16
+                and 0 < n("ink", 1) <= n("wide") + 0.004 and n("places") > 100 and n("read", 1) <= n("quiet") + 0.004 and n("tone", 1) <= 0.05
+                and r.get("frames", 1) == 0 and r.get("canvas", 1) == 0 and r.get("others", 1) == 0
+                and 38 < n("tide") < 42 and 8 < n("pace") < 17 and n("moved") > 0.004
+                and bool(r.get("answers")) and all(r["answers"].get(k) is True for k in ("scroll", "pointer", "press", "role"))
+                and bool(r.get("settles")) and all(r["settles"].get(k) is True for k in ("scroll", "pointer", "press", "role"))
+                and n("cost", 99) < 2 and n("draw", 99) < 2 and r.get("printed", True) is False and r.get("hidden", 1) == 0
+                and (r.get("look") == "weave" or (r.get("stars") or {}).get("good") is True)
+                and r.get("still") is True and n("true") >= 0.97 and n("fourth") >= 0.97 and n("follows") >= 0.97
+                and (n("turned", 99) < 0.1 if r.get("look") == "print" else n("turned") > 8 and n("left", 1) < 0.75))
+    if key in ("inked", "woven"):
+        shapes = [r.get(k) or {} for k in ("wide", "phone", "reduced")]
+        return all(sh.get("asked", 0) > 0 and sh.get("held", -1) == sh.get("asked") and sh.get("framesAfter", 1) == 0 for sh in shapes)
     if key == "admin":
         return (r.get("errors", 1) == 0 and r.get("failed", 1) == 0 and r.get("external", 1) == 0 and r.get("idleFrames", 1) == 0
                 and r.get("tabs", 0) > 0 and r.get("switched", -1) == r.get("tabs") and r.get("threwUnconnected", 1) == 0
@@ -246,41 +307,25 @@ def runtime_pages(key, shell, allp, aux=()):
     """The pages one runtime claim is made about: said once, here, and read
     by the register's rows, the wall and check 29."""
     shell = list(shell)
-    if key in ("keyboard", "print", "motion", "theme", "inspect"):
+    if key in ("keyboard", "print", "motion", "theme"):
         return shell
     if key == "chrome":
         return [p for p in allp if p not in shell]
-    if key in ("descent", "corona", "lens"):
+    if key in ("descent", "lens", "scenes", "contrast", "jump", "hands", "worked"):
         return ["index.html"]
+    if key == "undersky":
+        return list(UNDERSKIED)
+    if key == "state":
+        return ["disappearing-exception.html", "dollarama-desk.html"]
     if key == "figband":
         return ["index.html", "research.html"]
+    if key == "inked":
+        return ["about.html", "resume.html", "selected.html", "library.html", "research.html", "coursework.html", "tools.html"]
+    if key == "woven":
+        return ["library.html"]
     if key == "admin":
         return list(aux)
-    if key == "thumbs":
-        return thumb_pages(shell)
     return list(allp)
-
-
-_THUMB_SEEN = {}
-
-
-def thumb_pages(shell, out_dir=ROOT):
-    """The generated pages that carry a thumb index, read off the pages as
-    written, so the rows, the wall and check 29 name the same pages the
-    build indexed. Remembered per file state: the wall asks once per page."""
-    out = []
-    for name in shell:
-        path = os.path.join(out_dir, name)
-        try:
-            st = os.stat(path)
-        except OSError:
-            continue
-        key = (path, st.st_mtime_ns, st.st_size)
-        if key not in _THUMB_SEEN:
-            _THUMB_SEEN[key] = '<nav class="thumbs"' in open(path, encoding="utf-8", errors="ignore").read()
-        if _THUMB_SEEN[key]:
-            out.append(name)
-    return out
 
 
 def _runtime(state, key, pages):
@@ -291,16 +336,19 @@ def _runtime(state, key, pages):
 
 def agg(key, recs, names, declared_overflow=()):
     """(text, ok) for a set of page records under one runtime claim."""
-    rs = [r.get(key) or {} for r in recs]
+    rs = [(r.get(key) or {}) if key != "errors" else {} for r in recs]
     if key == "ext":
         req = sum(r.get("requests", 0) for r in rs); ext = sum(r.get("external", 0) for r in rs)
         return (f"{n(req)} requests on {len(rs)} pages, {ext} to another origin", ext == 0)
     if key == "idle":
-        fr = sum(r.get("frames", 0) for r in rs)
-        return (f"{fr} frames requested in the second after load, over {len(rs)} pages", fr == 0)
+        fr = sum(r.get("frames", 0) for r in rs) + sum(sum((r.get("lenses") or {}).values()) for r in rs)
+        cv = sum(r.get("canvas", 0) for r in rs) + sum(sum((r.get("lensesCanvas") or {}).values()) for r in rs)
+        an = sum(r.get("animations", 0) for r in rs) + sum(sum((r.get("lensesAnimations") or {}).values()) for r in rs)
+        return (f"{fr} frames requested, {cv} canvas calls made and {an} animations running in three seconds left alone, over {len(rs)} pages",
+                fr == 0 and cv == 0 and an == 0)
     if key == "keyboard":
         st = sum(r.get("stops", 0) for r in rs); bad = sum(r.get("noRing", 0) for r in rs)
-        return (f"{n(st)} Tab stops on {len(rs)} pages, {bad} without a visible ring", bad == 0)
+        return (f"{n(st)} Tab stops on {len(rs)} pages, {bad} where focus changed no outline, shadow or underline border", bad == 0)
     if key == "print":
         sticky = sum(r.get("stickyLeft", 0) for r in rs); hidden = sum(r.get("hidden", 0) for r in rs)
         figs = sum(r.get("figures", 0) for r in rs); nobreak = sum(r.get("figuresBreakable", 0) for r in rs)
@@ -327,7 +375,9 @@ def agg(key, recs, names, declared_overflow=()):
         r = rs[0] if rs else {}
         w, ph = r.get("wide") or {}, r.get("phone") or {}
         ok = page_ok("descent", {"descent": r})
-        return (f"{w.get('faced', 0)} of {w.get('rows', 0)} featured rows faced at 1440 and {ph.get('faced', 0)} of {ph.get('rows', 0)} at 390; "
+        return (f"{w.get('faced', 0)} of {w.get('rows', 0)} role links landed on their scene at 1440, the locator and the sphere naming it, and {ph.get('faced', 0)} of {ph.get('rows', 0)} at 390; "
+                f"{w.get('answered', 0) + ph.get('answered', 0)} of {w.get('rows', 0) + ph.get('rows', 0)} found the drawing at its answer; "
+                f"back at the top the sphere was as large as it began at {sum(1 for sh in (w, ph) if len(sh.get('sphere') or []) == 2 and sh['sphere'][0] == sh['sphere'][1])} of 2 widths; "
                 f"{w.get('framesSettle', 0) + ph.get('framesSettle', 0)} frames while the spring settled (within 700ms of each stop), "
                 f"{w.get('framesAfter', 0) + ph.get('framesAfter', 0)} in the second after that, "
                 f"{w.get('framesAtTop', 0) + ph.get('framesAtTop', 0)} at the top", bool(ok))
@@ -338,12 +388,36 @@ def agg(key, recs, names, declared_overflow=()):
                 f"{r.get('placed', 0)} of {r.get('expected', 0)} beacons placed, {r.get('overlap', 0)} overlapping another, "
                 f"{r.get('outside', 0)} outside the sphere's box, {r.get('wider', 0)} widths scrolled sideways; "
                 f"{r.get('framesAfter', 0)} frames in the second after each turn settled", bool(page_ok("lens", {"lens": r})))
-    if key == "corona":
+    if key == "errors":
+        bad = [nm for nm, r in zip(names, recs) if (r.get("errors") or 0) != 0]
+        tot = sum((r.get("errors") or 0) for r in recs)
+        return (f"{tot} console errors or uncaught exceptions over {len(recs)} pages, counted in every browser each page was opened in"
+                + ("; on " + ", ".join(bad) if bad else ""), not bad)
+    if key == "scenes":
+        r = rs[0] if rs else {}
+        names_ = SCENE_DRAWINGS
+        shown = sum(1 for at in SCENE_STATES for d in names_ if (((r.get(at) or {}).get(d) or {}).get("edges", 0) >= SCENE_MIN_DETAIL))
+        trees = sum(((r.get(at) or {}).get("forest") or {}).get("trees", 0) for at in SCENE_STATES)
+        marked = sum(((r.get(at) or {}).get("forest") or {}).get("marked", 0) for at in SCENE_STATES)
+        return (f"{shown} of {len(names_) * len(SCENE_STATES)} drawings show detail, the globe, the forest, the dial, the zero, the map, the price steps, the claim lines and the flat map, "
+                f"each photographed alone in both themes at 1440 and 390; {trees} of {marked} marked trees stand; "
+                f"{(((r.get('wide.dark') or {}).get('forest') or {}).get('tips') or 0)} trees drawn each time, "
+                f"{(((r.get('wide.dark') or {}).get('forest') or {}).get('over') or 0)} of them over the standard cut-off line and "
+                f"{(((r.get('wide.dark') or {}).get('forest') or {}).get('overLow') or 0)} over the lower one", bool(page_ok("scenes", {"scenes": r})))
+    if key == "contrast":
+        r = rs[0] if rs else {}
+        lines = sum((r.get(at) or {}).get("lines", 0) for at in SCENE_STATES)
+        below = sum((r.get(at) or {}).get("below", 0) for at in SCENE_STATES)
+        worst = min([(r.get(at) or {}).get("worst") or 99 for at in SCENE_STATES] or [0])
+        return (f"{lines} lines of text over the audit forest read in both themes at 1440 and 390 against the pixels drawn under them, "
+                f"{below} below 4.5:1; the lowest reads {worst:.2f}:1", bool(page_ok("contrast", {"contrast": r})))
+    if key == "jump":
         r = rs[0] if rs else {}
         w, ph = r.get("wide") or {}, r.get("phone") or {}
-        ok = page_ok("corona", {"corona": r})
-        return (f"{w.get('matched', 0)} of {w.get('rows', 0)} stops at 1440 and {ph.get('matched', 0)} of {ph.get('rows', 0)} at 390 show the faced row's recorded origin; "
-                f"at the top the corona names {w.get('atTop')!s} and {ph.get('atTop')!s}", bool(ok))
+        return (f"with reduced motion, {w.get('jumped', 0)} of {w.get('stops', 0)} role links at 1440 and {ph.get('jumped', 0)} of {ph.get('stops', 0)} at 390 "
+                f"moved the page in one jump, {w.get('landed', 0) + ph.get('landed', 0)} landing on their scene; "
+                f"{w.get('animations', 0) + ph.get('animations', 0)} animations running a tenth of a second later, "
+                f"{w.get('framesAfter', 0) + ph.get('framesAfter', 0)} frames and {w.get('canvasAfter', 0) + ph.get('canvasAfter', 0)} canvas calls after", bool(page_ok("jump", {"jump": r})))
     if key == "figband":
         vps = [v for r in rs for v in (r.get("viewports") or [])]
         frames = sum(v.get("frames", 0) for v in vps); whole = sum(v.get("whole", 0) for v in vps)
@@ -354,45 +428,59 @@ def agg(key, recs, names, declared_overflow=()):
                 + (f"; the widest overflow is {widest}px" if widest else ""), ok)
     if key == "theme":
         two = sum(1 for r in rs if r.get("options") == 2 and r.get("pressed") == 1)
-        pulsed = sum(1 for r in rs if r.get("pulsed") and r.get("pulseEnded"))
-        rep = sum(1 for r in rs if r.get("repeated"))
+        still = sum(1 for r in rs if r.get("moved", 1) == 0)
         sw = sum(1 for r in rs if r.get("switched"))
         fr = sum(max(0, r.get("framesAfterSwitch", 0)) for r in rs)
         ring = sum(1 for r in rs if r.get("focusRing"))
-        return (f"{two} of {len(rs)} pages show two named states with one pressed; the first visit pulsed once and the pulse ended on {pulsed}, "
-                f"and repeated on a second visit on {rep}; the switch changed the theme on {sw}, with {fr} frames requested in the second after settling; "
+        return (f"{two} of {len(rs)} pages show two named states with one pressed; nothing moved by itself on a first visit on {still}; "
+                f"the switch changed the theme on {sw}, with {fr} frames requested in the second after settling; "
                 f"a focus ring on the offer from the keyboard on {ring}",
-                two == len(rs) and pulsed == len(rs) and rep == 0 and sw == len(rs) and fr == 0 and ring == len(rs))
-    if key == "inspect":
-        two = sum(1 for r in rs if r.get("layers") == 2)
-        rest = sum(1 for r in rs if r.get("rest") == 0)
-        hov = sum(1 for r in rs if r.get("hover") == 1)
-        foc = sum(1 for r in rs if r.get("focus") == 1)
-        cap = sum(1 for r in rs if 0 < r.get("ms", 0) <= 260)
-        red = sum(1 for r in rs if r.get("reducedMs", -1) == 0)
-        mv = sum(1 for r in rs if r.get("moved", 1) != 0)
-        fr = sum(max(0, r.get("framesAfter", 0)) for r in rs)
-        ms = sorted({r.get("ms", -1) for r in rs})
-        return (f"on {len(rs)} pages the header mark carries two layers on {two}, draws nothing of the construction at rest on {rest}, "
-                f"draws all of it under a pointer on {hov} and under a keyboard focus on {foc}; the transition measures "
-                + ", ".join("%d ms" % m for m in ms) + f" and is inside the 260 ms cap on {cap}, and is removed entirely under reduced motion on {red}; "
-                f"the brand's box moved on {mv}, and {fr} frames were requested in the second after it settled",
-                two == len(rs) and rest == len(rs) and hov == len(rs) and foc == len(rs)
-                and cap == len(rs) and red == len(rs) and mv == 0 and fr == 0)
-    if key == "thumbs":
-        w = [r.get("wide") or {} for r in rs]; ph = [r.get("phone") or {} for r in rs]
-        tabs = sum(r.get("tabs", 0) for r in rs)
-        pos = sum(sh.get("positions", 0) for sh in w + ph); mat = sum(sh.get("matched", 0) for sh in w + ph)
-        stops = sum(sh.get("stops", 0) for sh in w + ph); land = sum(sh.get("landed", 0) for sh in w + ph)
-        cov = sum(sh.get("covered", 0) for sh in w + ph); fr = sum(max(0, sh.get("framesAfter", 0)) for sh in w + ph)
-        red = [r.get("reduced") or {} for r in rs]
-        ran = sum(max(0, x.get("animations", 0)) for x in red); rm = sum(1 for x in red if x.get("matched") is True)
-        ok = all(page_ok("thumbs", {"thumbs": r}) for r in rs)
-        return (f"on {len(rs)} pages, {tabs} tabs each pressed at 1440 and at 390: the pulled tab was the part at the reading line "
-                f"at {mat} of {pos} positions, the top of each page included; the pressed tab's heading landed in view and clear "
-                f"of the header at {land} of {stops} presses; the index at rest lay over {cov} lines of text; {fr} frames were "
-                f"requested in the second after a stop; under reduced motion {ran} transitions ran and the right tab was pulled "
-                f"on {rm} of {len(rs)} pages", bool(ok) and len(rs) > 0)
+                two == len(rs) and still == len(rs) and sw == len(rs) and fr == 0 and ring == len(rs))
+    if key == "hands":
+        r = rs[0] if rs else {}
+        w, ph, red = r.get("wide") or {}, r.get("phone") or {}, r.get("reduced") or {}
+        return (f"{w.get('done', 0)} of {w.get('controls', 0)} controls reached their end state at 1440 and {ph.get('done', 0)} of {ph.get('controls', 0)} at 390, "
+                f"with {w.get('framesAfter', 0) + ph.get('framesAfter', 0)} frames in the second after each; under reduced motion {red.get('done', 0)} of "
+                f"{red.get('controls', 0)} did, with {red.get('frames', 0)} frames in all", bool(page_ok("hands", {"hands": r})))
+    if key == "state":
+        tot = lambda k: sum(r.get(k, 0) for r in rs)
+        ok = bool(rs) and all(page_ok("state", {"state": r}) for r in rs)
+        return (f"{tot('inTime')} of {tot('controls')} controls on {len(rs)} pieces had changed a quarter of a second after the hand, "
+                f"{tot('instant')} at once with reduced motion; the rule beside a re-run figure lit and let go {tot('letGo')} of {tot('marks')} times; "
+                f"{tot('frames')} frames, {tot('canvas')} canvas calls and {tot('animations')} animations once they had", ok)
+    if key == "worked":
+        r = rs[0] if rs else {}
+        w, ph, red = r.get("wide") or {}, r.get("phone") or {}, r.get("reduced") or {}
+        return (f"{w.get('answered', 0)} of {w.get('drawings', 0)} drawings ended on the page's own answer at 1440 and {ph.get('answered', 0)} of {ph.get('drawings', 0)} at 390, "
+                f"{w.get('back', 0) + ph.get('back', 0)} of {w.get('drawings', 0) + ph.get('drawings', 0)} went back to their question; under reduced motion "
+                f"{red.get('changed', 0)} of {red.get('drawings', 0)} gave the answer at every step; "
+                f"{w.get('framesAfter', 0) + ph.get('framesAfter', 0) + red.get('framesAfter', 0)} frames once the scroll had stopped",
+                bool(page_ok("worked", {"worked": r})))
+    if key == "undersky":
+        good = sum(1 for r in rs if page_ok("undersky", {"undersky": r}))
+        top = lambda k: max([r.get(k) or 0 for r in rs] or [0])
+        return (f"{good} of {len(rs)} pages: at most {top('ink') * 100:.1f}% of ink in the picture itself; left alone, "
+                f"one step of its lines in {top('tide'):g} seconds, with {sum(r.get('frames') or 0 for r in rs)} frames and {sum(r.get('canvas') or 0 for r in rs)} canvas calls on the page's side and {top('pace'):g} pictures a second on its own; "
+                f"it answered a scroll, the pointer, a press and a role on {sum(1 for r in rs if all((r.get('answers') or {}).get(k) for k in ('scroll', 'pointer', 'press', 'role')))} and was back in its slow drift "
+                f"two seconds after each on {sum(1 for r in rs if all((r.get('settles') or {}).get(k) for k in ('scroll', 'pointer', 'press', 'role')))}; at most {top('cost'):g} ms of script for one event and {top('draw'):g} for one picture; "
+                f"still in a hidden tab on {sum(1 for r in rs if r.get('hidden') == 0)} and for a reader who asked for less motion on {sum(1 for r in rs if r.get('still') is True)}; "
+                f"at least {min([r.get('true') or 0 for r in rs] or [0]) * 100:.1f}% of its strong dots lie on a whole level of the marks' density, laid back on the globe, and {min([r.get('follows') or 0 for r in rs] or [0]) * 100:.1f}% "
+                f"still do after the globe has been turned by hand, or a role chosen where there is none"
+                + "".join(f"; {t.get('shot')} shooting stars on the home page in a quarter of an hour or more, the closest two {t.get('gap'):g} seconds apart and {t.get('mean'):g} on average, {t.get('unreal')} of them not a link and {t.get('read')} dots of five photographed behind anything that is read; "
+                          f"a star named its piece and a press turned the globe to it, and each of {t.get('roles')} roles under the globe on a phone sent one to its piece"
+                          for t in [r.get("stars") or {} for r in rs] if "shot" in t),
+                bool(rs) and good == len(rs))
+    if key == "inked":
+        shapes = [r.get(k) or {} for r in rs for k in ("wide", "phone", "reduced")]
+        return (f"{sum(sh.get('held', 0) for sh in shapes)} of {sum(sh.get('asked', 0) for sh in shapes)} readings held on {len(rs)} pages at 1440, "
+                f"at 390 and under reduced motion, with {sum(sh.get('framesAfter', 0) for sh in shapes)} frames once the scroll had stopped",
+                all(page_ok("inked", {"inked": r}) for r in rs))
+    if key == "woven":
+        r = rs[0] if rs else {}
+        shapes = [r.get(k) or {} for k in ("wide", "phone", "reduced")]
+        return (f"{sum(sh.get('held', 0) for sh in shapes)} of {sum(sh.get('asked', 0) for sh in shapes)} readings held at 1440, at 390 and under reduced motion; "
+                f"{max(sh.get('drawn', 0) for sh in shapes)} curves drawn, every end within {max(sh.get('worst', 0) for sh in shapes):g} px of its row, "
+                f"and {sum(sh.get('framesAfter', 0) for sh in shapes)} frames at rest", bool(page_ok("woven", {"woven": r})))
     if key == "admin":
         r = rs[0] if rs else {}
         ok = page_ok("admin", {"admin": r})
@@ -488,6 +576,7 @@ def build(ctx):
     state = ctx["audit"]
     neg = ctx["negatives"]
     fired = set(ctx.get("fired") or ())
+    ran = ctx["ran"]
     shell = ctx["shell_pages"]
     allp = ctx["all_pages"]
     aux = ctx.get("aux_pages") or []
@@ -498,7 +587,7 @@ def build(ctx):
         by = ("check " if len(checks) == 1 else "checks ") + ", ".join(checks)
         cases = [c for cid in checks for c in neg["build"].get(cid, [])]
         when, gate = _when_false(cases)
-        if any(c in fired for c in checks):
+        if any(c in fired or c not in ran for c in checks):
             status = "failed"
         elif gate:
             status, note = "untested", (note + " " if note else "") + gate.capitalize() + "."
@@ -516,17 +605,19 @@ def build(ctx):
             ["13"], f"{n(t.get('n', 0))} numerals on {t.get('pages', 0)} pages, 0 typed. Not scanned: the Atlas index and the last pass's notes, which are quoted records",
             ["controls.html", "index.html"])
     t1, t3, t4, t9 = T.get("canonicals", {}), T.get("links", {}), T.get("icons", {}), T.get("listed", {})
-    checked("Every link, canonical address, manifest icon and listed file resolves to a file that exists.",
+    checked("Every link from a page to a file of this site, every canonical address, manifest icon and listed file resolves to a file that exists.",
             ["1", "3", "4", "9"],
             f"{n(t3.get('n', 0))} links on {t3.get('pages', 0)} pages, {n(t1.get('n', 0))} canonicals, {t4.get('n', 0)} icons, {t9.get('n', 0)} listed files, 0 unresolved",
-            ["colophon.html"])
+            ["colophon.html"],
+            note="Links to other sites are not opened. The check reads href and src in the markup, not the links a script builds, and not the place within a page a link names.")
     t = T.get("hosts", {})
-    checked("No page names an address other than this site's, except a work it cites by name.", ["2"], f"{t.get('pages', 0)} pages, 0 other hosts", ["colophon.html"],
+    checked("No page names another GitHub Pages address, except a work it cites by name.", ["2"], f"{t.get('pages', 0)} pages, 0 other github.io hosts", ["colophon.html"],
             note="A piece that names the site's former address is corrected by the build before this check runs, so the check can fail only on a generated page. Another person's site is never rewritten: the build names each one it cites, with the work it hosts.")
     t = T.get("external", {})
-    checked("Nothing on any page is loaded from another origin, except the typefaces the exceptions name.", ["22"],
+    checked("No tag or style sheet of this site names a file on another origin to load, except the typefaces the exceptions name.", ["22"],
             f"{n(t.get('refs', 0))} references on {t.get('pages', 0)} pages, {t.get('allowed', 0)} to the named typefaces, 0 others; {t.get('cookie', 0)} uses of the cookie API",
-            ["colophon.html", "index.html"])
+            ["colophon.html", "index.html"],
+            note="It reads src, href and srcset on the tags that load, and url() and @import in pages and style sheets, with or without a scheme. What a script asks for is measured by the audit, in the row on runtime requests.")
     t = T.get("invariance", {})
     checked("Nothing a piece claims has moved since its record was written: not a numeral, a reference, a label, an anchor or a result sentence.",
             ["15"], f"{t.get('held', 0)} of {t.get('checked', 0)} records hold ({t.get('listed', 0)} listed pieces and {t.get('transcripts', 0)} transcripts); {t.get('declared', 0)} carry declared changes",
@@ -544,7 +635,7 @@ def build(ctx):
             f"{t.get('documents', 0)} documents in {t.get('zones', 0)} zones; {t.get('read_back', 0)} centres and radii read back from {t.get('pages', 0)} pages against the rule, 0 out of place; {t.get('overlap', 0)} of {n(t.get('pairs', 0))} disc pairs overlap; {n(t.get('marks', 0))} marks held at their spiral positions and inside their discs, {t.get('off', 0)} off, {t.get('outside', 0)} outside; {t.get('shared', 0)} shared marks placed between their owners",
             ["atlas.html", "index.html"])
     t = T.get("author", {})
-    checked("The author is an entry in the section register, placed by the rule every document follows: one mark in an origin of its own, in a zone of latitude with the area of its share, linking to the passage that names Alex; Alex's card is the recorded standing, the recorded co-op term and the featured pieces' subtotal. The Now block on the about page gives that term and the date of measurement.", ["32"],
+    checked("The author is an entry in the section register, placed by the rule every document follows: one mark in an origin of its own, in a zone of latitude with the area of its share, linking to the passage that names Alex; Alex's card is the recorded standing, the recorded co-op term and the featured pieces' subtotal. The facts on the about page give that term and the month of this build.", ["32"],
             f"{t.get('marks', 0)} mark of {n(t.get('total', 0))}, zone {t.get('zone') or 'none'} of {t.get('share', 0.0):.3%} of the sphere, linked to {t.get('link') or 'nothing'}; the card read back from {t.get('cards', 0)} pages, {t.get('off', 0)} off: {t.get('card') or ''}",
             ["atlas.html", "index.html", "about.html"])
     t = T.get("channels", {})
@@ -571,7 +662,7 @@ def build(ctx):
     t = T.get("fignames", {})
     checked("Every figure on the generated pages carries an accessible name.", ["21"], f"{t.get('figures', 0)} figures on {t.get('pages', 0)} pages, 0 unnamed", ["colophon.html"])
     t = T.get("emdash", {})
-    checked("Page prose contains no em dashes, including HTML entities and text written by inline scripts. The editor and the six declared records are excluded.", ["23"],
+    checked("Page prose contains no em dashes, including the words in a drawing, labels and tips, HTML entities and text written by inline scripts. The editor and the six declared records are excluded.", ["23"],
             f"{t.get('pages', 0)} pages, 0 in prose; {n(t.get('alone', 0))} standing alone as a cell or a chip and {n(t.get('code', 0))} inside code and data, counted and not held; "
             f"the {t.get('records', 0)} declared records carry {n(t.get('in_records', 0))}",
             ["colophon.html"])
@@ -613,36 +704,70 @@ def build(ctx):
         rows.append(_row(claim, "build/audit.js", [], text, status, where, note, when, key))
 
     rt("At runtime the pages request nothing from another origin.", "ext", runtime_pages("ext", shell, allp, aux), ["index.html", "colophon.html"])
-    rt("Nothing on a page moves while the reader is idle: no frame is requested once a page has loaded.", "idle", runtime_pages("idle", shell, allp, aux), ["atlas.html", "index.html"])
-    rt("Focus is visible at every keyboard stop on the generated pages.", "keyboard", runtime_pages("keyboard", shell, allp, aux), ["colophon.html"])
+    rt("Left alone for three seconds after it has loaded, no page requests a frame, makes a canvas call or has a CSS or web animation running, "
+       "with one exception: the faint ground behind four of the pages, which a worker draws away from the page, and which the next row holds.",
+       "idle", runtime_pages("idle", shell, allp, aux), ["atlas.html", "index.html", "colophon.html"],
+       note="On the home page the three seconds after each role link has settled are read too. A script that changes a page on a timer by none of these is not seen.")
+    rt("The ground behind the pages is the one thing on the site that moves with nobody touching it. There is one to a page, with no words, behind everything and never "
+       "over five parts of ink in a hundred behind anything that is read, or sixteen anywhere, and over a whole window its ink averages no more than five. It is the far side of the globe: "
+       "laid back on the globe, its lines lie where the density of the Atlas's marks has a whole level, and when the globe is turned by hand they turn with it. Left alone its lines widen by one step in 40 seconds, "
+       "while the page asks for no frame and draws nothing. A scroll, the pointer, a press and a role each move it, and within two seconds it is back in its slow drift. "
+       "Its stars are the pieces: one under the pointer says its name, and a press turns the globe to it or opens the piece. A shooting star is a real link between two pieces, drawn along the great circle between them and only in open ground, never within fifteen seconds of the last; "
+       "a press on a role or a star sends one, which ends at the piece in the middle of the globe. "
+       "It stops in a hidden tab, stands still for a reader who asked for less motion, and is not printed.",
+       "undersky", runtime_pages("undersky", shell, allp, aux), ["colophon.html", "controls.html"],
+       note="Measured at 2000 by 1200 with two dots to a pixel. The time is that of its script for one event, 95 events in 100 taking no longer; what the graphics chip spends drawing it is not in it. On the pages with no globe the ground is held to the turn the build gave the set the page shows, and to the role's after one is chosen.")
+    rt("At every keyboard stop on the generated pages, focus gives the control an outline, a shadow or an underline border it does not have without focus.",
+       "keyboard", runtime_pages("keyboard", shell, allp, aux), ["colophon.html"],
+       note="Each stop is compared with the same element at rest; a drawn marker's filled hit area counts too. The mark's contrast and size are not measured.")
     rt("The generated pages print: sticky elements release, nothing stays hidden, figures do not break across pages.", "print", runtime_pages("print", shell, allp, aux), ["colophon.html"])
     rt("Reduced motion is respected: nothing animates for a reader who asked for none.", "motion", runtime_pages("motion", shell, allp, aux), ["colophon.html"])
     rt("Every page fits a 320px viewport, except the pages declared in content/declared.json, each of which must still need the exception.", "fit", runtime_pages("fit", shell, allp, aux), ["colophon.html"])
     rt("The word count leaves out the site's own chrome around a piece.", "chrome", runtime_pages("chrome", shell, allp, aux), ["colophon.html"])
-    rt("The home sphere turns to face the document whose featured row is at the reading line, at desktop and phone widths, carried by a critically damped spring that settles within 700ms of the last scroll, after which no frame is requested.",
+    rt("Each of the five role links on the home page lands on its role's scene with the heading in view, at desktop and phone widths; where the side locator is shown it names that role and the sphere faces the scene's document; back at the top the sphere is as large as it began; once the scroll has stopped no frame is requested and no canvas is drawn.",
        "descent", runtime_pages("descent", shell, allp, aux), ["index.html"])
-    rt("The light behind the home sphere takes the hue of the faced document's recorded origin, the field the statement sorts by, and names no origin when nothing is faced.",
-       "corona", runtime_pages("corona", shell, allp, aux), ["index.html"])
-    rt("At desktop widths the figures lifted onto the home page and the research shelf show whole: no figure frame on either page "
-       "scrolls sideways, and on the home page a figure too wide to sit two-up takes the band's full width with its caption beside it.",
+    rt("No page logs a console error or throws an uncaught exception while it is measured.", "errors", runtime_pages("errors", shell, allp, aux), ["colophon.html"])
+    rt("Every drawing the home page is made of is drawn: the globe, the audit forest with its four marked trees, the sampling dial, the tax zero, the FP&A map, the price steps, the claim lines and the flat map that ends the page, in both themes at desktop and phone widths. Of the trees in the forest, those that stand over each cut-off line are as many as score over it.",
+       "scenes", runtime_pages("scenes", shell, allp, aux), ["index.html"])
+    rt("Text over the audit forest reaches 4.5:1 against the pixels the forest draws behind it, in both themes.",
+       "contrast", runtime_pages("contrast", shell, allp, aux), ["index.html"],
+       note="Words cut to a 1 px box, kept for a screen reader and not drawn, are not measured.")
+    rt("For a reader who asked for reduced motion, a role link moves the page in one jump, and nothing animates after it.",
+       "jump", runtime_pages("jump", shell, allp, aux), ["index.html"])
+    rt("At desktop widths the figures of the home page's five scenes and of the research shelf show whole: no figure frame on either page "
+       "scrolls sideways or runs past what clips it.",
        "figband", runtime_pages("figband", shell, allp, aux), ["index.html", "research.html"])
 
-    rt("With a role chosen, the home sphere numbers that role's pieces to open first with labels joined to their discs where the "
+    rt("With a role chosen in the address, the home sphere numbers that role's pieces to open first with labels joined to their discs where the "
        "sphere stands beside the text: at every width from 64rem up every label is placed, none covers another or leaves the sphere's "
        "box, and below 64rem none is shown; at no width does the page scroll sideways, and once the sphere has turned to the role no "
        "frame is requested.",
        "lens", runtime_pages("lens", shell, allp, aux), ["index.html"])
-    rt("The theme selector is an offer, not an icon: two named states, Obsidian and Archival light, one pressed; a single soft pulse on the first visit from a browser and none after; a switch that settles with no frame requested; a focus ring on the offer from the keyboard.",
+    rt("The theme selector is an offer, not an icon: two named states, Obsidian and Archival light, one pressed; nothing that moves by itself on a first visit; a switch that settles with no frame requested; a focus ring on the offer from the keyboard.",
        "theme", runtime_pages("theme", shell, allp, aux), ["index.html"])
-    rt("The header mark holds two states: the letters at rest, and the construction they were measured from under a pointer or a keyboard focus. "
-       "The change is opacity alone, inside a 260ms cap, removed entirely for a reader who asked for no motion, and it moves the brand's box by no pixel "
-       "and requests no frame once it has settled.",
-       "inspect", runtime_pages("inspect", shell, allp, aux), ["colophon.html"])
-    rt("On every page that carries a thumb index, a pressed tab lands its heading in view and clear of the header; the tab "
-       "that is pulled is the part at the reading line, at every stop and at the top of the page, at desktop and phone widths; "
-       "the index at rest covers no text the page shows; no frame is requested once a stop has settled; and under reduced "
-       "motion the right tab is pulled with no transition.",
-       "thumbs", runtime_pages("thumbs", shell, allp, aux), ["index.html", "resume.html", "colophon.html", "about.html"])
+    rt("What a reader can work on the home page answers the hand and then rests: following the headline's word back to its check and changing a digit there, choosing a reading, pulling the zero apart, weighting either side "
+       "of the price test, taking one run of claims in hand, pressing a skill, which brings the finding that shows it, and pointing at one tree of the forest, which then says its score and where that stands, each reach their end state at desktop and phone widths, no frame is requested once they have, and for a reader who asked for "
+       "reduced motion they arrive at once.",
+       "hands", runtime_pages("hands", shell, allp, aux), ["index.html"])
+    rt("Scrolling works the home page's drawings and never decides what they say: each stands on its question until a third of it is on screen (a quarter, for one that nearly fills the window), ends on the "
+       "answer the page was written with, in the same words and figures a reader without a script is given, while it can be seen as whole as the window allows, goes back the way it came, and gives "
+       "the same answer at once to a reader who jumps to it. A turn of a wheel is followed in several steps, the last within a third of a second, and wherever the scroll rests no word of the drawing is left part faded. The count drawn beside the skills and the two returns below the scenes answer the scroll too, and every skill with a figure, pressed in turn, brings the one finding it names and marks itself alone. For a reader who asked for reduced motion the answer stands from the start. No frame is requested "
+       "once the scroll has stopped.",
+       "worked", runtime_pages("worked", shell, allp, aux), ["index.html"])
+    rt("A control on the desk and the disappearing exception answers within a quarter of a second, stands in the same state at once for a reader "
+       "who asked for reduced motion, and once a figure has been re-run the rule beside it takes the accent, gives it back, and nothing runs after.",
+       "state", runtime_pages("state", shell, allp, aux), ["disappearing-exception.html"])
+    rt("On the other main pages, scrolling inks what is already printed there: a section's own line, and under each row of a shelf a line as long as "
+       "that piece's measured words. What is in the first window is whole as the page opens, a line below it is inked as it is reached and gives the "
+       "ink back on the way up, all are whole at once for a reader who asked for reduced motion, and no frame is requested once the scroll has "
+       "stopped. On About the print beside the short version lights exactly the pieces the records put behind each row. On Selected each of the seven "
+       "drawings stands on its question as it comes in, on its answer once it is above the middle of the window, and goes back by the same way.",
+       "inked", runtime_pages("inked", shell, allp, aux), ["about.html", "library.html", "selected.html"])
+    rt("On Work every link the Atlas records between two pieces is one curve in the margins, from the one row to the other within half a pixel, and stays so when the list "
+       "is filtered, searched, sorted or pushed down by opened names. Pointing at a row, or reaching it by keyboard, lights its own curves and no other, marks the rows they "
+       "reach, and says in the group's heading how many links there are and with which pieces, without moving anything on the page; the hand gone, all of it goes back. A press on a row's "
+       "count of linked pieces opens their names as links, on a phone too. No frame is requested at rest.",
+       "woven", runtime_pages("woven", shell, allp, aux), ["library.html"])
     rt("The editor, admin.html, loads with no console error, no uncaught exception and no failed request, asks nothing of another origin until it is connected, "
        "requests no frame while idle, and its controls respond: the tabs and the search before a connection exists, the theme button, the connection form "
        "keeping the repository in this browser and the token in this tab only, and, connected through a stub of GitHub that refuses every write, "
@@ -713,8 +838,7 @@ def build(ctx):
 
     t = T.get("contrast", {})
     checked("Every colour the site sets text in clears the 4.5:1 a reader needs, on every surface a page stands it "
-            "on, in both themes, and the two lights behind the hero do not take it under: each light is composited "
-            "over the paper at full strength and the whole palette is measured again. The dark ground is declared "
+            "on, in both themes, and no light or gradient is painted behind it. The dark ground is declared "
             "twice, once for a browser that asks for it and once for the button, and the two say the same thing. "
             "The border of a control clears 3:1.",
             ["36"],
@@ -763,12 +887,12 @@ def build(ctx):
 
     t = T.get("dossier", {})
     checked("The dossier register reads origin, citation degree and header counts from the recorded work. "
-            "Each metadata verification stamp belongs to one bounded register, with the shared measured typography.",
+            "No register stamps its own facts as verified, and all of them share one measured typography.",
             ["40"],
             f"{t.get('rows', 0)} shelf rows, {t.get('headers', 0)} piece headers and {t.get('keys', 0)} Atlas definitions; "
             f"{t.get('wrong', 0)} readback disagreements",
             ["library.html", "atlas.html", "controls.html"],
-            note="The stamp verifies metadata. Converted-header registers are excluded from document prose counts.")
+            note="The register states what was measured. Converted-header registers are excluded from document prose counts.")
 
     t = T.get("lineage", {})
     checked("The tax-base roots name recorded valuation inputs and outputs. Every drawn value, ancestor and "
@@ -778,18 +902,6 @@ def build(ctx):
             f"{t.get('identities', 0)} reconciliation identities; {t.get('wrong', 0)} readback disagreements",
             ["canadian-dcf-cca.html", "controls.html"],
             note="This figure traces the tax-base reconstruction. It does not claim to map every dependency of the valuation model.")
-
-    t = T.get("thumbs", {})
-    checked("Every generated page with three or more section heads carries a thumb index on its right edge, and no other "
-            "page does, the Atlas and the controls page carrying none: one tab per head in the order the page sets them, "
-            "each numbered by its position, carrying its head's own words and landing on that head.",
-            ["42"],
-            f"{t.get('indexed', 0)} of {t.get('pages', 0)} generated pages carry an index, {t.get('short', 0)} have too few "
-            f"heads for one and {t.get('skipped', 0)} are excepted; {t.get('tabs', 0)} tabs against {t.get('heads', 0)} heads, "
-            f"{t.get('wrong', 0)} that disagree",
-            ["index.html", "resume.html", "colophon.html", "about.html"],
-            note="The tabs are read off the finished page, so they say what the headings say and nothing more; which "
-                 "heading reads as a part of the page is the page's own section-head markup, not a judgment made here.")
 
     t = T.get("hire", {})
     checked("Every generated page and every piece with site navigation links to the resume.", ["43"],
@@ -816,12 +928,14 @@ def build(ctx):
             note="The build checks the print inputs against their digest in the file and reads the text back from the PDF.")
 
     t = T.get("cards", {})
-    checked("Every link-preview card was drawn for this site's own address and in the self-hosted face: the tool that "
-            "draws the cards records the host each one prints and the digest of the font it was set in, and the build "
-            "holds every record to the host of the site's URL and to the digest of the font file this site ships.",
+    checked("Every link-preview card was drawn in the self-hosted faces, and every piece's card for this site's own "
+            "address: the tool that draws the cards records the digest of each font it set and the host a piece's card "
+            "prints, and the build holds every record to the font files this site ships and to the host of its URL. A card "
+            "that shows its piece's own drawing shows the one the page carries.",
             ["45"],
             f"{t.get('cards', 0)} cards, {t.get('recorded', 0)} recorded; {t.get('host', 0)} drawn for another host, "
-            f"{t.get('font', 0)} in another face, {t.get('unrecorded', 0)} with no record",
+            f"{t.get('font', 0)} in another face, {t.get('unrecorded', 0)} with no record; "
+            f"{t.get('art', 0)} with a drawing, {t.get('art_wrong', 0)} of them no longer the page's",
             ["colophon.html"],
             note="A card is a picture, so its text cannot be read back here; the record written by build/cards.js "
                  "when it drew the card is the witness, and that tool refuses to record a card whose face did not load "
@@ -832,8 +946,8 @@ def build(ctx):
             "the valuation wrote; the page's own script, run outside the browser on every build, returns every figure "
             "the build computes from that record; the bridge the desk derives from the lattice equals the one the "
             "valuation recorded by its own route; every dollar figure it shares with the valuation page is printed "
-            "there too; the workbook it links still labels the cells it names; and every numeral the reader sees is "
-            "one a fresh render prints.",
+            "there too; the workbook it links still labels the cells it names; every numeral the reader sees is "
+            "one a fresh render prints; and the page's style and main part are, to the letter, what its own module writes today.",
             ["46"],
             f"{t.get('compared', 0)} figures compared between the page's engine and the build, {t.get('bridge', 0)} "
             f"bridge figures against the record, {t.get('shared', 0)} shared with the valuation page, "
@@ -883,9 +997,9 @@ def build(ctx):
 
     t = T.get("preview", {})
     checked("A link to the site says what the site records before anyone clicks it: the site card was drawn saying the "
-            "eyebrow and co-op term content/pieces.json records and the first paid-work proof content/resume.json "
-            "declares, in the resume's own words, and the home, about and selected-work pages each give search and "
-            "link previews one description that carries the same availability and proof.",
+            "name, the co-op term and the headline content/pieces.json records, and the home, about and selected-work pages each give "
+            "search and link previews one description that carries the recorded co-op term and the first paid-work "
+            "proof content/resume.json declares, in the resume's own words.",
             ["48"],
             f"{t.get('cards', 0)} site card of {t.get('lines', 0)} lines and {t.get('pages', 0)} page descriptions, "
             f"{t.get('held', 0)} holding; {t.get('wrong', 0)} that disagree",
@@ -933,11 +1047,12 @@ def build(ctx):
     t = T.get("exceptioncase", {})
     checked("The disappearing exception is what its synthetic file produces. The products and price lines are generated again "
             "from the seed in content/exception-case.json, the test is run four ways in exact fractions, and the page and the "
-            "file it offers for download must both match; the module refuses a file in which rounding early hides nothing.",
+            "file it offers for download must both match; the module refuses a file in which rounding early hides nothing. "
+            "The version of the test on the home page is worked out again from the downloadable file.",
             ["65"],
             f"{t.get('products', 0)} synthetic products, {t.get('lines', 0)} price lines, {t.get('methods', 0)} methods; "
             f"{t.get('hidden', 0)} products hidden by rounding first; {t.get('wrong', 0)} pages or files that differ",
-            ["disappearing-exception.html", "controls.html"],
+            ["disappearing-exception.html", "index.html", "controls.html"],
             note="The file is synthetic, its seed was chosen to show every effect, and the page says both. The check holds "
                  "the computation, not that a real file would behave this way.")
 
@@ -997,6 +1112,7 @@ def build(ctx):
                  "a chord can come from, not that every chord drawn is seen.")
 
     from flagged_figures import check_cutoff
+    ran.add("66")
     for problem in check_cutoff():
         fired.add("66")
         ctx["problems"].append("check 66: flagged-in-hindsight.html: " + problem)
@@ -1022,28 +1138,27 @@ def build(ctx):
     t = T.get("core", {})
     checked("The first screens of the five core pages draw what the records hold. On Work, the profile carries one mark "
             "per piece, origin by origin in shelf order, each bar its measured words on one scale and each row counting "
-            "its own pieces; on the Atlas, every label's strokes stand at its place in the sequence; on About, the view "
-            "from above the pole draws every section north of the equator at the published precision, Alex's anchor at "
-            "the pole, and links the label that looks north; on Notes, the opening register prints each result over its "
+            "its own pieces; on the Atlas, every label's strokes stand at its place in the sequence; on About, the print "
+            "sets the title of every piece once and once only, each on a link to its own piece; on Notes, the opening register prints each result over its "
             "denominator, the claims as the register counts them and the falsifications as the record holds them, one "
-            "stroke each. Over the home sphere, each role's numbered beacons link that role's pieces to open first, in "
-            "the role's order, each named for the piece it opens, outside the box hidden from assistive technology; the "
-            "caption above the sphere's key counts the role's pieces, and nothing stands for a role not declared.",
+            "stroke each. Over the home sphere, each role's names link the pieces its exhibit goes on to, in the role's "
+            "order, each named for the piece it opens, outside the box hidden from assistive technology, and nothing "
+            "stands for a role not declared.",
             ["52"],
             f"{t.get('marks', 0)} profile marks in {t.get('origins', 0)} origins, {t.get('plates', 0)} label progress rows, "
-            f"{t.get('north', 0)} northern positions, {t.get('registers', 0)} register rows; {t.get('roles', 0)} roles, "
-            f"{t.get('links', 0)} beacon links, {t.get('captions', 0)} captions; {t.get('wrong', 0)} that disagree",
+            f"{t.get('titles', 0)} titles in the print, {t.get('registers', 0)} register rows; {t.get('roles', 0)} roles, "
+            f"{t.get('links', 0)} names over the sphere; {t.get('wrong', 0)} that disagree",
             ["library.html", "atlas.html", "about.html", "colophon.html", "index.html"],
             note="Read from the pages as written. Which pieces a role opens with is declared in content/pieces.json "
                  "under lenses, and the check holds the links to that declaration, not the choice. Where the beacons "
                  "land on the sphere is measured in a browser, under L.")
 
-    t = T.get("lens_statement", {})
-    checked("For each role, the Statement of work begins with that role's listed pieces in order, followed by the other featured rows in their original order; the default view keeps the original featured rows.",
+    t = T.get("exhibits", {})
+    checked("On the home page every declared role has a link and an exhibit, in the declared order; each exhibit prints the figure its record gives and goes on to the role's next pieces; each drawing is read back against its record, the trees against the scores, the nought's strokes against the two errors, the map's corners against the bridge, whose parts must add to its gap, and the price strokes against the lines; choosing a role marks that role and no other; every further result is the one content/results.json records, with its proof still printed by the piece it links; and every skill leads to the findings its records join it to, with their own figures, or to nothing.",
             ["59"],
-            f"{t.get('roles', 0)} roles checked, {t.get('rows', 0)} listed rows checked; {t.get('wrong', 0)} disagreements",
+            f"{t.get('roles', 0)} roles, {t.get('also', 0)} further pieces, {t.get('drawn', 0)} drawn marks read, {t.get('chosen', 0)} choices run, {t.get('results', 0)} results checked and {t.get('skills', 0)} lines of skills followed to {t.get('led', 0)} figures; {t.get('wrong', 0)} disagreements",
             ["index.html"],
-            note="The check exercises the lens handler against the generated rows and the role declarations. It tests ordering, not the choice of evidence.")
+            note="The choices are run through the page's own handler. The check holds the figures and the links to their records. Which figure or result is worth showing is an editor's choice. A skill and a finding are joined when the role names the piece and the words of the piece's record meet the skill's, which the check works out in a way of its own; that the piece shows the skill well is for a reader to judge.")
 
     t = T.get("carried_roles", {})
     checked("Hiring links and role selectors use declared roles. The first piece under Canadian tax and law on the resume belongs to the Tax list.",
@@ -1051,6 +1166,87 @@ def build(ctx):
             f"{t.get('pages', 0)} pages, {t.get('links', 0)} role links and {t.get('sources', 0)} role sources checked, {t.get('wrong', 0)} disagreements",
             ["index.html", "resume.html"],
             note="The build reads the links and role data from the finished pages and compares them with content/pieces.json.")
+
+    t = T.get("reperform", {})
+    checked("The home page's origin piece counts are counted numbers that add to the printed total, the provenance dialog can re-perform that footing, and the corpus figure on the method page names the roles each document belongs to.",
+            ["67"],
+            f"{t.get('counts', 0)} origin counts, {t.get('roles', 0)} corpus rows with roles, {t.get('dialog', 0)} Re-perform control; {t.get('wrong', 0)} disagreements",
+            ["index.html", "colophon.html"],
+            note="The check reads the rendered totals, the provenance dialog and the corpus figure. It holds the counted addends and the role attributes, not the wording of the footing sentence.")
+
+    t = T.get("flowcharts", {})
+    checked("Every flowchart a piece carries as source is drawn from that source, once for a wide screen and once for a phone: every step, every arrow and every word on one is in both drawings, no more and no fewer, and the source itself is hidden.",
+            ["68"],
+            f"{t.get('charts', 0)} flowcharts on {t.get('pages', 0)} pages: {t.get('steps', 0)} steps, {t.get('arrows', 0)} arrows, {t.get('labels', 0)} of them with words, {t.get('groups', 0)} groups; {t.get('wrong', 0)} disagreements",
+            ["controls.html"],
+            note="The check reads the source with its own patterns and the drawings off the finished page. It holds the drawings to the source, not the source to the textbook it restates.")
+
+    t = T.get("title_carried", {})
+    checked("Every piece names exactly one element to receive the title pressed on this site's own pages, under the name site.js gives that title, and turns the move between pages off for a reader who asks for less motion.",
+            ["69"],
+            f"{t.get('pages', 0)} pieces, {t.get('named', 0)} titles named, {t.get('wrong', 0)} disagreements",
+            ["controls.html"],
+            note="The check counts the named element in the finished markup and reads the two style rules. It does not read which element carries the name, or watch the browser move it. A browser without the feature changes the page plainly.")
+
+    t = T.get("one_ground", {})
+    checked("The name in each piece's return bar is set with the face, weight and size of the header on the site's own pages, and the sheet the pieces share holds the same nine colours as the site's: paper, panels, inks, rules and the accent, in light and in dark.",
+            ["70"],
+            f"{t.get('bars', 0)} bars, {t.get('tokens', 0)} values compared, {t.get('old', 0)} older pieces given the shared voice, {t.get('wrong', 0)} disagreements",
+            ["controls.html"],
+            note="It compares written values, not how a page looks. The dark values it reads are the ones the theme switch sets, not the copy that follows the system setting. A piece without the bar is not read for the name.")
+
+    t = T.get("figures_line_up", {})
+    checked("The sheet the pieces share gives every table cell figures of one width, so columns line up, and no piece's style puts them on the page body, a paragraph, a list item, a heading or a label element.",
+            ["71"],
+            f"{t.get('sheets', 0)} styles read, {t.get('rules', 0)} rules that set tabular figures, {t.get('wrong', 0)} on running text",
+            ["controls.html"],
+            note="It reads selectors that end in those element names. A class that sets them on a sentence is not caught, nor is a piece's own style that switches them off in a table.")
+
+    t = T.get("areas_are_dollars", {})
+    checked("Where a drawing says area is dollars, its area is. The journal drawn on the audit case and the deposits drawn on the AFM 321 assignment are read back from their published curves alone, and every week and every month is within one part in a hundred of the amount in the record.",
+            ["72"],
+            f"{t.get('weeks', 0)} weeks and {t.get('months', 0)} months measured, the furthest {100 * t.get('worst', 0):.2f}% from its amount; {t.get('wrong', 0)} disagreements",
+            ["would-you-pass.html", "afm321-baby-us-investing.html", "controls.html"],
+            note="It measures the drawing sent with the page: the weeks, the two halves and the index fund's months. The other eight options, and what the drawings do when a reader chooses, are drawn in the browser by the same geometry and are not measured here.")
+
+    t = T.get("the_wood", {})
+    checked("The wood behind the four audit readings on the home page is one filing 256 ways: the ratios and weights it is drawn from are the recorded ones, and the page's count of the versions over the standard cut-off, what they share, and that none would cross at the year before's accruals, are worked out again and hold.",
+            ["73"],
+            f"{t.get('versions', 0)} versions scored again from mscore-results.csv and the formula in mscore.py, {t.get('over', 0)} over the cut-off; {t.get('wrong', 0)} disagreements",
+            ["index.html", "controls.html"],
+            note="The versions are a calculation made for the drawing: they ask which ratios decide the screen, not how likely a flag is. That a tree stands where its score puts it is measured in a browser, in the row on the home page's drawings.")
+
+    t = T.get("undersky", {})
+    checked("The ground behind the pages is given the Atlas's own marks and nothing else: each stands where the Atlas has it, is open where the globe draws it open, and is put down for the roles, the featured pieces and the group that list "
+            "its pieces; by the kernel its script is given they make the density the globe carries; no other turn tried brings a tenth more of a set's marks into the margins than the one the build chose; it keeps the times and the ink the colophon "
+            "states, no more than five parts in a hundred behind what is read and sixteen in the open; and the pages that carry it are the ones listed. Its stars are the pieces, each once, where the Atlas has them, as long as their words make them and under the names the globe gives them, and the links a shooting star can follow are the ones the pieces make.", ["77"],
+            f"{n(t.get('marks', 0))} marks and {t.get('sets', 0)} sets worked out again; {t.get('off', 0)} of {n(t.get('cells', 0))} cells of the globe's field off by more than a step and a half; {t.get('turns', 0)} turns, each against {t.get('tried', 0) // max(1, t.get('turns', 0))} others, "
+            f"with at least {t.get('least', 0)} in a hundred of the set's marks in the margins; {t.get('stars', 0)} stars and {t.get('links', 0)} links; {t.get('pages', 0)} pages; {t.get('wrong', 0)} disagreements",
+            ["colophon.html", "controls.html"],
+            note="The globe's field is read back from the page the globe is on, and the density is worked out from the script's marks with this check's own arithmetic. That the ground is drawn where the projection puts it is measured in a browser.")
+
+    t = T.get("plates", {})
+    checked("Each of the seven drawings on the selected-work page shows what its piece says and nothing else: every score, dollar, case, slip, product, claim and "
+            "measure it draws is counted again from the piece's own page, every place on a scale is worked out again from the number beside it, and every joined "
+            "line leads to the slip its entry came from.", ["78"],
+            f"{t.get('plates', 0)} drawings, {n(t.get('counts', 0))} things counted again and {t.get('places', 0)} places worked out again; {t.get('wrong', 0)} disagreements",
+            ["selected.html", "controls.html"],
+            note="It reads the drawings sent with the page and the seven pieces behind them, with patterns of its own. That the scroll takes each drawing from its question to its answer is measured in a browser, in the row on lines that take their ink.")
+
+    t = T.get("counting_rules", {})
+    checked("The drawing of each finding beside the skills on the home page is ruled with that finding's own count, read from the piece, or for the five scenes from what the scene prints: its ticks, the ones inked and its lengths are worked out again and hold, the figure beside it is the one it draws, and the words under it say what a stroke is. The two returns drawn under the team work stand at the heights of the figures the resume states.",
+            ["75"],
+            f"{t.get('rules', 0)} drawings, {t.get('ticks', 0)} ticks counted again; {t.get('wrong', 0)} disagreements",
+            ["index.html", "controls.html"],
+            note="It reads the drawings sent with the page and the pieces behind them. That the ink follows the scroll is measured in a browser, in the row on the home page's drawings.")
+
+    t = T.get("weave", {})
+    groups79 = t.get("groups") or []
+    checked("Every link drawn on Work is one a piece's own text makes, and every one it makes is there: each row carries exactly the pieces its text links to, each group and the "
+            "line over the list print how many links they hold, and a row's count of linked pieces is how many different pieces it is joined to.", ["79"],
+            f"{t.get('links', 0)} links read again from {t.get('rows', 0)} pieces, {' + '.join(str(g) for g in groups79) or 0} by group; {t.get('joined', 0)} pieces joined to another; {t.get('wrong', 0)} disagreements",
+            ["library.html", "controls.html"],
+            note="The pieces are read with a parser of this check's own, not with the harvest the rows and the Atlas are written from. That each link is drawn, and where its curve ends, is measured in a browser, in the row on Work.")
 
     t = T.get("editor", {})
     checked("The editor, admin.html, exists and the build never writes it: every stylesheet, script and local asset it references resolves to a file, "
@@ -1065,6 +1261,28 @@ def build(ctx):
 
     # --- asserted: no check exists ---
     # (none this build: the two claims that stood here are checks 30 and 31)
+
+    # Unrelated controls must not share a check id. Several falsification
+    # fixtures for one control stay allowed: negatives.py keys those cases
+    # by the same id on purpose.
+    owners = {}
+    for row in rows:
+        claim = row.get("claim") or ""
+        for cid in row.get("checks") or []:
+            if not re.fullmatch(r"\d+[a-z0-9]*", str(cid)):
+                continue
+            prev = owners.get(cid)
+            if prev is None:
+                owners[cid] = claim
+            elif prev != claim:
+                msg = "check %s: unrelated controls share this id" % cid
+                if msg not in ctx["problems"]:
+                    ctx["problems"].append(msg)
+
+    # and none may rest on a check the build no longer calls: with nothing to
+    # report it, that reads as a check that found nothing wrong
+    for cid in sorted(set(owners) - ran):
+        ctx["problems"].append("check 29: controls.html: a claim cites check %s, and no such check ran in this build" % cid)
 
     summary = {"rows": len(rows)}
     for st in ("held", "untested", "open", "asserted", "failed"):
@@ -1101,8 +1319,12 @@ def render(rows, summary, audit_meta, neg_state=None):
         for r in rs:
             note = f'<span class="rg-note">{esc(r["note"])}</span>' if r.get("note") else ""
             when = esc(r["when"]) if r.get("when") else ("" if r["status"] == "asserted" else "")
+            # a browser claim names no check number, so its row carries the letter
+            # of the instrument's column for the script that links the two
+            col = dict(RUNTIME_COLS).get(r.get("key"))
+            letter = f' data-k="{col}"' if col else ""
             out.append(
-                f'<tr class="rg-{r["status"]}"><td class="rg-claim">{esc(r["claim"])}{note}</td>'
+                f'<tr class="rg-{r["status"]}"{letter}><td class="rg-claim">{esc(r["claim"])}{note}</td>'
                 f'<td class="rg-by">{esc(r["by"])}</td>'
                 f'<td class="rg-res"><span class="rg-st">{esc(STATUS_WORD[r["status"]])}</span> '
                 f'{esc(r["result"]) if r["status"] != "asserted" else ""}</td>'
@@ -1136,13 +1358,21 @@ def render(rows, summary, audit_meta, neg_state=None):
              'stands behind every check it cites; a failed claim is never deployed, because the build refuses it.</caption>'
              '<thead><tr><th scope="col">The claim</th><th scope="col">Checked by</th><th scope="col">Last result</th><th scope="col">When made false</th></tr></thead>'
              '<tbody>' + "".join(out) + '</tbody></table></div>')
-    return "".join(lines) + table
+    return "".join(lines) + fold(f'All {n(len(rows))} claims, {n(summary["held"])} held', table)
+
+
+def fold(words, table):
+    """A long table, open in the page as written, so that a laptop, paper, a
+    reader without a script and a search inside the page have all of it. On a
+    narrow window site.js shuts it once, and its summary, which only a narrow
+    window shows, opens it."""
+    return f'<details class="cfold" open><summary>{esc(words)}</summary>{table}</details>'
 
 
 # --------------------------------------------------------- the instrument --
 GLYPH = {"held": "#", "failed": "x", "stale": "?", "declared": "~", "none": ""}
 GLYPH_CLASS = {"held": "g-h", "failed": "g-x", "stale": "g-q", "declared": "g-d", "none": "g-n"}
-RUNTIME_COLS = [("ext", "E"), ("idle", "I"), ("keyboard", "K"), ("print", "P"), ("motion", "M"), ("fit", "F"), ("chrome", "C"), ("descent", "D"), ("theme", "T"), ("corona", "H"), ("figband", "B"), ("inspect", "V"), ("thumbs", "X"), ("lens", "L"), ("admin", "A")]
+RUNTIME_COLS = [("ext", "E"), ("idle", "I"), ("keyboard", "K"), ("print", "P"), ("motion", "M"), ("fit", "F"), ("chrome", "C"), ("descent", "D"), ("theme", "T"), ("figband", "B"), ("lens", "L"), ("admin", "A"), ("errors", "R"), ("scenes", "S"), ("contrast", "N"), ("jump", "J"), ("hands", "W"), ("worked", "Y"), ("undersky", "U"), ("state", "V"), ("inked", "H"), ("woven", "Z")]
 
 
 def _sort_key(cid):
@@ -1248,7 +1478,9 @@ def render_instrument(ctx, page_titles=None):
     key = ('<p class="inst-key"><code>#</code> held on that page for this build &middot; <code>x</code> failed &middot; '
            '<code>?</code> not measured for this build &middot; <code>~</code> held by a declared exception &middot; '
            'blank: the check does not look at that page. Columns: the build\'s checks by number; E requests from another origin, '
-           'I idle frames, K keyboard focus, P print media, M reduced motion, F fit at 320px, C the chrome exclusion, D the descent on the home page, T the theme selector, H the corona\'s hue, B the lifted figures whole at desktop widths, X the thumb index, L the lens and its beacons, A the editor, O the offline copy.</p>')
+           'I idle frames, K keyboard focus, P print media, M reduced motion, F fit at 320px, C the chrome exclusion, D the role links on the home page, T the theme selector, B the figures whole at desktop widths, L the lens and its beacons, A the editor, R script errors, S the home page\'s drawings, N contrast over the forest, J one jump under reduced motion, W the controls a reader works, Y the drawings the scroll works, U the ground behind the pages, V a piece\'s controls answering, H the lines that take ink on the other main pages, Z the links between the pieces on Work, O the offline copy.</p>')
+    wall = fold(f'The instrument: {n(len(rows))} pages by {n(len(cols))} checks', wall)
+    ledg = fold(f'{n(nc)} falsifications, {n(ncaught)} caught', ledg)
     return key + wall + ledg, {"pages": len(rows), "columns": len(cols), "glyphs": total_cells, "held": total_held,
                               "failed": total_failed, "stale": total_stale, "falsifications": nc, "caught": ncaught}
 

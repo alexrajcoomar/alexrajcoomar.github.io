@@ -13,7 +13,7 @@ import hashlib, json, os, re, sys
 ROOT  = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHELL = {"index.html", "library.html", "about.html", "404.html", "research.html",
          "coursework.html", "tools.html", "colophon.html", "admin.html",
-         "atlas.html",
+         "atlas.html", "controls.html", "resume.html", "selected.html",
          # the Search Console token, not a piece
          "googlec5e9495193e427b6.html"}
 
@@ -34,6 +34,8 @@ _INJECTED = re.compile(
     r"|<!--__rbp-->.*?<!--/__rbp-->"
     r"|<!--__hire-->.*?<!--/__hire-->"
     r"|<!--__meta-->.*?<!--/__meta-->"
+    r"|<!--__docend[^>]*-->.*?<!--/__docend-->"
+    r"|<!--__(foot|tail|from|long|flow|key|plate)-->.*?<!--/__\1-->"
     r"|<!-- injected by the site build.*?-->"
     r'|<style id="__rb-style">.*?</style>'
     r'|<div id="__rb">.*?</div>'

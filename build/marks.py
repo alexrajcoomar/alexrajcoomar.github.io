@@ -75,10 +75,6 @@ VARIANTS = {
     # the letters' factor would be 0.62 of a device pixel and hold no edge.
     "brand":    {"mark": "monogram", "keep": MONO_PRIMARY, "scale": 2.2, "px": 24,
                  "inspect": {"keep": MONO_CONSTRUCTION, "scale": 3.6}},
-    # the bar injected at the top of a standalone piece is narrower than the
-    # header's: it replaced a 1.2rem tile, and four pieces sat at exactly the
-    # 320px a phone gives them, so a wider mark took them over it
-    "bar":      {"mark": "monogram", "keep": MONO_PRIMARY, "scale": 2.4, "px": 19},
     "favicon":  {"mark": "monogram", "keep": ("A#1", "A#2", "R leg#1"), "scale": 3.3, "px": 16},
     "controls": {"mark": "delta", "keep": None, "scale": 1.5, "px": 44},
     "atlas":    {"mark": "datum", "keep": None, "scale": 1.8, "px": 48},

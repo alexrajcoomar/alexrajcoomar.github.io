@@ -6,15 +6,15 @@
 <title>The disappearing exception</title>
 <link rel="stylesheet" href="case-method.css">
 <style id="case-page">
-.cp-note{margin:26px 0 0;padding:16px 20px;border:1px solid var(--rule-strong);border-left:4px solid var(--ref);background:var(--panel);font-size:.98rem;color:var(--ink-2);max-width:76ch}
-.cp-note b{color:var(--ink)}
-.cm-mast + .cm-sec{border-top:0;padding-top:8px}
+.cp-note{margin:1.6rem 0 0;padding:1rem 0 0;border-top:1px solid var(--rule-strong);font-size:1rem;line-height:1.6;color:var(--ink-2);max-width:44rem}
+.cp-note b{color:var(--ink);font-weight:600}
+.cm-mast + .cm-sec{border-top:0;padding-top:.5rem}
 .cp-skip{position:absolute;left:-9999px}
 .cp-skip:focus{left:12px;top:12px;background:var(--paper);color:var(--ink);padding:8px 14px;border:2px solid var(--accent);z-index:9}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.cp-fig{margin:24px 0;max-width:460px}
+.cp-fig{margin:1.5rem 0;max-width:29rem}
 .cp-fig svg{display:block;width:100%;height:auto}
-.cp-fig figcaption{font-size:.88rem;color:var(--ink-2);margin-top:8px;line-height:1.5}
+.cp-fig figcaption{font-size:.88rem;color:var(--ink-2);margin-top:.5rem;line-height:1.5}
 .cp-fig .t{fill:var(--ink);font-size:13px;font-variant-numeric:tabular-nums}
 .cp-fig .l{fill:var(--ink-2);font-size:12px}
 .cp-fig .ax{stroke:var(--rule-strong);stroke-width:1}
@@ -22,48 +22,51 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .cp-fig .bar{fill:var(--ink-3)}
 .cp-fig .hot{fill:var(--accent)}
 .cp-fig .ln{fill:none;stroke:var(--accent);stroke-width:2}
-.cp-cards{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);margin-top:20px}
-@media (min-width:1100px){.cp-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.cp-card{border:1px solid var(--rule);background:var(--panel);padding:18px 20px;min-width:0}
-.cp-card h3{margin:0 0 10px}
-.cp-card p{margin:0 0 12px;font-size:.97rem;line-height:1.55}
-.cp-try{border-top:1px solid var(--rule-strong);padding-top:12px}
+.cp-cards{display:grid;gap:0 clamp(1.5rem,3.4vw,3rem);grid-template-columns:minmax(0,1fr);margin-top:1.25rem}
+@media (min-width:68.75rem){.cp-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cp-card{border-top:1px solid var(--rule-strong);padding:1.1rem 0 2rem;min-width:0}
+.cp-card h3{margin:0 0 .6rem}
+.cp-card p{margin:0 0 .75rem;font-size:.97rem;line-height:1.55}
+.cp-try{border-top:1px solid var(--rule);padding-top:.75rem}
 .cp-try summary{cursor:pointer;color:var(--accent);min-height:44px;display:flex;align-items:center;font-size:.95rem}
 .cp-card .why{color:var(--ink-2)}
-.cp-v{display:inline-block;font-weight:640;font-size:.9rem;margin:0 0 6px}
-.cp-v.ok{color:var(--tool)}
+.cp-v{display:inline-block;font-weight:600;font-size:.9rem;margin:0 0 .4rem}
+.cp-v.ok{color:var(--ink)}
 .cp-v.part{color:var(--ref)}
 .cp-v.no{color:var(--accent)}
 .cp-src{padding-left:1.4rem}
-.cp-src li{margin:0 0 8px;overflow-wrap:anywhere;max-width:var(--measure)}
-.cm-tblwrap table{font-variant-numeric:tabular-nums}
-.cm-tblwrap td.num,.cm-tblwrap th.num{text-align:right;padding-right:14px;white-space:nowrap}
-.cm-tblwrap tbody th,.cm-tblwrap tfoot th{font-family:inherit;font-size:.92rem;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:560;border-bottom:1px solid var(--rule);padding:8px 14px 8px 0;vertical-align:top}
-.cm-tblwrap tfoot td,.cm-tblwrap tfoot th{font-weight:640;color:var(--ink)}
-.cm-tblwrap caption{color:var(--ink-2)}
+.cp-src li{margin:0 0 .5rem;overflow-wrap:anywhere;max-width:var(--measure)}
+.cm-tblwrap td.num,.cm-tblwrap th.num{text-align:right;padding-right:.9rem;white-space:nowrap}
+.cm-tblwrap tbody th,.cm-tblwrap tfoot th{font-size:.92rem;color:var(--ink);font-weight:560;border-bottom:1px solid var(--rule);padding:.5rem .9rem .5rem 0;vertical-align:top}
+.cm-tblwrap tfoot td,.cm-tblwrap tfoot th{font-weight:600;color:var(--ink)}
 .cm-sec ul{max-width:var(--measure);padding-left:1.2rem}
-.cm-sec li{margin:0 0 8px}
-.cp-more{margin:18px 0}
+.cm-sec li{margin:0 0 .5rem}
+.cp-more{margin:1.1rem 0}
 .cp-more summary{cursor:pointer;color:var(--accent);min-height:44px;display:flex;align-items:center}
-.cp-set{display:flex;flex-wrap:wrap;gap:14px 28px;margin:0 0 18px}
+.cp-set{display:flex;flex-wrap:wrap;gap:.9rem 1.75rem;margin:0 0 1.1rem}
 .cp-set[hidden]{display:none}
 .cp-set fieldset{border:0;padding:0;margin:0;min-width:0}
-.cp-set legend{font-size:.9rem;color:var(--ink-2);padding:0 0 6px}
-.cp-set button{font:inherit;font-size:.92rem;min-height:44px;padding:8px 16px;margin:0 8px 6px 0;border:1px solid var(--edge);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:2px}
+.cp-set legend{font-size:.9rem;color:var(--ink-2);padding:0 0 .4rem}
+.cp-set button{font:inherit;font-size:.92rem;min-height:44px;padding:.5rem 1rem;margin:0 .5rem .4rem 0;border:1px solid var(--edge);border-radius:0;background:var(--paper);color:var(--ink);cursor:pointer}
 .cp-set button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .cp-res[hidden]{display:none}
 .cp-res h3{margin-top:0}
-.cp-big{font-size:clamp(2rem,6vw,3rem);line-height:1.05;letter-spacing:-.03em;font-weight:640;margin:0 0 6px;font-variant-numeric:tabular-nums}
+.cp-big{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,7vw,4.6rem);line-height:1;letter-spacing:-.03em;margin:.25rem 0 .6rem}
 @media (max-width:40rem){
-.cm-tblwrap th,.cm-tblwrap tbody th,.cm-tblwrap tfoot th,.cm-tblwrap td,.cm-tblwrap td.num,.cm-tblwrap th.num{padding-right:8px;letter-spacing:0}
-.cm-tblwrap td.num,.cm-tblwrap tbody th,.cm-tblwrap tfoot th{font-family:inherit;font-size:.78rem}
-.cm-tblwrap thead th{font-size:.62rem}
+.cm-tblwrap th,.cm-tblwrap tbody th,.cm-tblwrap tfoot th,.cm-tblwrap td,.cm-tblwrap td.num,.cm-tblwrap th.num{padding-right:.5rem;font-size:.8125rem}
+.cm-tblwrap thead th{font-size:.75rem}
 .cm-tblwrap table tr > :last-child{padding-right:0}
 }
 @media print{.cp-set{display:none}.cp-card{break-inside:avoid}}
 </style>
+<style id="exception-case">
+/* The grounds, inks, serif and lines come from case-method.css. What is this
+   page's own: the result a setting gives stands alone, close under its name. */
+.cp-res{border-top:1px solid var(--rule);padding-top:1rem;scroll-margin-top:14rem}
+.cp-res h3{margin-bottom:0}
+</style>
 <!--__meta-->
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <meta name="description" content="Which products sit in stock at more than they sell for? The same test on the same synthetic price lines gives four different totals, depending on how the…">
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%2316150f'/><g fill='none' stroke='%23faf9f6' stroke-linecap='round' stroke-linejoin='round'><path d='M12 56 L32 6 L52 56' stroke-width='4.95'/><path d='M20 38 H44' stroke-width='4.95'/><path d='M32 36 L51 56' stroke-width='4.95'/></g></svg>">
@@ -83,36 +86,275 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <meta name="twitter:image" content="https://alexrajcoomar.net/cards/disappearing-exception.png">
 <script>
 (function(){
-  var d=document.documentElement;
-  try{var t=localStorage.getItem('theme'); if(t) d.setAttribute('data-theme',t);}catch(e){}
+  var d=document.documentElement,t='dark',paper=false;
+  function kept(){ try{ return localStorage.getItem('theme')==='light'?'light':'dark'; }catch(e){ return t; } }
+  function set(v){
+    if(v===d.getAttribute('data-theme')) return;
+    var own=document.getElementById('themeBtn')||document.getElementById('themebtn');
+    if(own) own.click();
+    if(d.getAttribute('data-theme')!==v) d.setAttribute('data-theme',v);
+  }
+  t=kept(); d.setAttribute('data-theme',t); window.__theme=set;
   new MutationObserver(function(){
-    try{
-      var v=d.getAttribute('data-theme');
-      if(v) localStorage.setItem('theme',v); else localStorage.removeItem('theme');
-    }catch(e){}
+    var v=d.getAttribute('data-theme');
+    if(v!=='light'&&v!=='dark'){ d.setAttribute('data-theme','dark'); return; }
+    if(paper||v===t) return;
+    t=v; try{ localStorage.setItem('theme',v); }catch(e){}
   }).observe(d,{attributes:true,attributeFilter:['data-theme']});
+  addEventListener('storage',function(e){ if(e.key==='theme') set(kept()); });
+  addEventListener('pageshow',function(e){ if(e.persisted) set(kept()); });
+  addEventListener('beforeprint',function(){ paper=true; set('light'); });
+  addEventListener('afterprint',function(){ set(t); setTimeout(function(){ paper=false; },0); });
 })();
 </script>
+<link rel="stylesheet" href="pieces.css?v=76c41817">
+
+<style id="__title">@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}h1{view-transition-name:piece-title;width:fit-content}</style>
 <!--/__meta-->
 </head>
 <body>
+<!--__rb-->
+<!-- injected by the site build: a way back into the site from a standalone
+     piece. A static bar at the top, so it is visible on arrival, and a pill
+     that appears once you have scrolled past it, so there is always a way out.
+     Self-contained, because these pages do not load the site stylesheet. -->
+<style id="__rb-style">
+/* the piece's title in the shell's serif, so the page a reader lands on speaks
+   in the voice of the page they left; everything under the title is its own */
+@font-face{font-family:"SourceSerif4";font-style:normal;font-weight:400 640;font-display:swap;src:url("fonts/sourceserif4-chrome.woff2") format("woff2")}
+@font-face{font-family:"SourceSerif4";font-style:italic;font-weight:400;font-display:swap;src:url("fonts/sourceserif4-chrome-italic.woff2") format("woff2")}
+h1{font-family:"SourceSerif4","Iowan Old Style",Georgia,serif !important;font-weight:400 !important;letter-spacing:-.024em !important;line-height:1.04 !important;font-optical-sizing:auto}
+h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spacing:-.016em}
+/* The main header, line for line: the same column, the same height, the name
+   in the same serif at the same size, so the bar holds still when a reader
+   comes in from the site. --u is the site's rem, for a page that sets its own,
+   and it grows on a wide screen by the rule the site's own does. */
+@media (min-width:100rem){#__rb#__rb{--u:clamp(16px,min(8px + .5vw,1.76svh),20px)}}
+#__rb{
+  --u:max(16px,1rem);--g:clamp(20px,4vw,48px);
+  box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:0 calc(var(--u)*2);
+  width:auto;max-width:none;margin:0;padding:0 calc(var(--g) + max(0px,50% - var(--u)*41));border:0;border-bottom:1px solid #ddd9cf;border-radius:0;background:#faf9f6;
+  font:520 calc(var(--u)*.95)/1.6 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  letter-spacing:-.005em;color:#55524a;text-align:left;
+}
+#__rb a{color:#55524a;border:0;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;min-height:44px}
+#__rb a:hover{color:#14509b}
+#__rb .__rb-home{min-height:calc(var(--u)*4.25);margin-right:auto;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;font-optical-sizing:auto;font-weight:400;font-size:calc(var(--u)*1.5);line-height:1.6;letter-spacing:-.022em;white-space:nowrap;color:#16150f}
+#__rb .__rb-go{display:flex;align-items:center;gap:0 calc(var(--u)*1.9);margin-right:44px}
+#__rb .__rb-right{display:flex;align-items:center;gap:0 calc(var(--u)*.75)}
+#__rb .__rb-right .__rb-cv{padding:0 calc(var(--u)*1.15);min-height:44px;box-sizing:border-box;background:#16150f;color:#faf9f6;font-size:calc(var(--u)*.92);font-weight:600;letter-spacing:normal}
+#__rb .__rb-right .__rb-cv:hover{background:#14509b;color:#faf9f6}
+/* the other theme, as the main pages offer it; without scripts it is absent */
+#__rb #__rb-theme{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:#55524a;cursor:pointer}
+#__rb #__rb-theme[hidden]{display:none}
+#__rb #__rb-theme:hover{color:#14509b}
+#__rb #__rb-theme:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+#__rb #__rb-theme svg{display:block;width:18px;height:18px;min-width:0;max-width:none;margin:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#__rb #__rb-theme .__rb-sun{display:none}
+:root[data-theme="dark"] #__rb #__rb-theme .__rb-sun{display:block}
+:root[data-theme="dark"] #__rb #__rb-theme .__rb-moon{display:none}
+/* a piece's own theme button gives way to the bar's, which presses it */
+:root #themeBtn,:root #themebtn{display:none !important}
+/* the piece's own facts, from the measurement that counts every page, and
+   how it was made, in the owner's words from pieces.json. They stand under
+   the bar's one line, on the page's own ground. */
+#__rb:has(.__rb-row){border-bottom-width:0}
+#__rb:has(.__rb-row)::after{content:"";order:2;flex:0 0 100%;height:1px;background:#ddd9cf;box-shadow:-50vw 0 #ddd9cf,50vw 0 #ddd9cf}
+#__rb.__rb-under:has(.__rb-row)::after{display:none}
+#__rb#__rb .__rb-row,#__rb#__rb .__rb-from{font-size:calc(var(--u)*.875);line-height:1.5;letter-spacing:0;margin:0;padding:calc(var(--u)*.85) 0 0;border:0;background:none;box-shadow:none}
+#__rb .__rb-row{order:3;flex:1 1 auto;color:#55524a}
+#__rb .__rb-from{order:4;flex:0 1 auto;font-weight:400;color:#55524a}
+#__rb .__rb-from[open]{flex-basis:100%}
+#__rb .__rb-from summary{cursor:pointer;gap:0;min-height:0;padding:0;border:0;font:inherit;font-weight:500;list-style:none;background:none;color:inherit}
+#__rb .__rb-from summary::-webkit-details-marker{display:none}
+#__rb .__rb-from summary::before{content:"+";display:inline-block;width:.9em}
+#__rb .__rb-from[open] summary::before{content:"\2212"}
+#__rb .__rb-from summary:hover{color:#14509b}
+#__rb .__rb-from summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#__rb .__rb-from p{margin:.35rem 0 .3rem;max-width:72ch;font:inherit;color:inherit}
+#__rb .__rb-from b{font-weight:600}
+@media (max-width:60rem){#__rb{column-gap:calc(var(--u)*1.2)}#__rb .__rb-go{gap:0 calc(var(--u)*1.35)}}
+@media (max-width:44rem){
+  /* two rows, as on the main pages: the name and the controls, then the places */
+  #__rb{column-gap:0}
+  #__rb .__rb-home{min-height:calc(var(--u)*3.45);font-size:calc(var(--u)*1.32)}
+  #__rb .__rb-right{gap:0 calc(var(--u)*.3)}
+  #__rb .__rb-right .__rb-cv{padding:0 calc(var(--u)*.85);min-height:38px;font-size:calc(var(--u)*.88)}
+  #__rb .__rb-go{order:1;flex:1 0 100%;gap:0 calc(var(--u)*1.75);margin:0;border-top:1px solid #ddd9cf}
+  /* the facts take two short lines, the second shared with how it was made */
+  #__rb#__rb .__rb-row{display:contents}
+  #__rb#__rb .__rb-row,#__rb#__rb .__rb-from{font-size:calc(var(--u)*.8125)}
+  #__rb .__rb-row>*{order:3;padding-top:calc(var(--u)*.7);margin-right:calc(var(--u)*.45)}
+  #__rb .__rb-row>.dossier-counts{flex:1 1 60%;margin-right:0}
+  #__rb .__rb-row>.dossier-cites{padding-top:0}
+  #__rb#__rb .__rb-from{padding-top:0}
+  #__rb .__rb-from[open]{order:5}
+  #__rb .__rb-from summary{display:flex;align-items:center;min-height:44px}
+  #__rb-pill a,#__rb-hire .hire-links a{
+    min-height:44px;min-width:44px;align-items:center;padding-block:.35rem
+  }
+}
+@media (max-width:22.5rem){#__rb .__rb-home{font-size:calc(var(--u)*1.2)}#__rb .__rb-right .__rb-cv{padding:0 calc(var(--u)*.65)}#__rb #__rb-theme{width:38px}}
+/* The script in the head puts the reader's choice on <html>, or dark where
+   there is none, before anything is painted. The media query is for a browser
+   that runs no scripts, which gets the theme its system asks for. Keyed to the
+   media query alone, the bar stayed paper-white across the top of an essay
+   the reader had just switched to dark, and read as a rendering fault. */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #__rb{background:#0d0e11;border-bottom-color:#26282d;color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb a{color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb a:hover{color:#8fb6ee}
+  :root:not([data-theme="light"]) #__rb .__rb-home{color:#f3f3f0}
+  :root:not([data-theme="light"]) #__rb .__rb-right .__rb-cv{background:#f3f3f0;color:#0d0e11}
+  :root:not([data-theme="light"]) #__rb .__rb-right .__rb-cv:hover{background:#8fb6ee;color:#0d0e11}
+  :root:not([data-theme="light"]) #__rb .__rb-row{color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb .__rb-from{color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb .__rb-from summary:hover{color:#8fb6ee}
+  :root:not([data-theme="light"]) #__rb::after{background:#26282d;box-shadow:-50vw 0 #26282d,50vw 0 #26282d}
+  :root:not([data-theme="light"]) #__rb .__rb-go{border-color:#26282d}
+  :root:not([data-theme="light"]) #__rb #__rb-theme{color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb #__rb-theme:hover{color:#8fb6ee}
+}
+:root[data-theme="dark"] #__rb{background:#0d0e11;border-bottom-color:#26282d;color:#b9bbc1}
+:root[data-theme="dark"] #__rb a{color:#b9bbc1}
+:root[data-theme="dark"] #__rb a:hover{color:#8fb6ee}
+:root[data-theme="dark"] #__rb .__rb-home{color:#f3f3f0}
+:root[data-theme="dark"] #__rb .__rb-right .__rb-cv{background:#f3f3f0;color:#0d0e11}
+:root[data-theme="dark"] #__rb .__rb-right .__rb-cv:hover{background:#8fb6ee;color:#0d0e11}
+:root[data-theme="dark"] #__rb .__rb-row{color:#b9bbc1}
+:root[data-theme="dark"] #__rb .__rb-from{color:#b9bbc1}
+:root[data-theme="dark"] #__rb .__rb-from summary:hover{color:#8fb6ee}
+:root[data-theme="dark"] #__rb::after{background:#26282d;box-shadow:-50vw 0 #26282d,50vw 0 #26282d}
+:root[data-theme="dark"] #__rb .__rb-go{border-color:#26282d}
+:root[data-theme="dark"] #__rb #__rb-theme{color:#b9bbc1}
+:root[data-theme="dark"] #__rb #__rb-theme:hover{color:#8fb6ee}
+/* The browser's own scrollbars and form controls follow the face in force,
+   not the operating system: the lines the site stylesheet carries, wrapped
+   in :where() so they weigh nothing. This block sits after the piece's own
+   styles, and a piece that declares its own color-scheme keeps it; a page
+   whose head declares itself light only stays light. */
+:where(:root){color-scheme:light}
+@media (prefers-color-scheme:dark){:where(:root:where(:not([data-theme="light"]))){color-scheme:dark}}
+:where(:root[data-theme="dark"]){color-scheme:dark}
+:where(:root:has(meta[name="color-scheme"][content="light"])){color-scheme:light}
+/* dossier-chrome:start */
+#__rb{--meta-size:.875rem;--meta-track:0em;--meta-weight:500;--thead-weight:670;--radius:0px;--ink-2:#55524a;--ink-3:#66635a;--rule:#ddd9cf;--rule-strong:#bfb9aa;}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) #__rb{--meta-size:.875rem;--meta-track:0em;--meta-weight:500;--thead-weight:670;--radius:0px;--ink-2:#b9bbc1;--ink-3:#8f929a;--rule:#26282d;--rule-strong:#3c3e45;}}
+:root[data-theme="dark"] #__rb{--meta-size:.875rem;--meta-track:0em;--meta-weight:500;--thead-weight:670;--radius:0px;--ink-2:#b9bbc1;--ink-3:#8f929a;--rule:#26282d;--rule-strong:#3c3e45;}
+#__rb .dossier{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem .75rem;
+  font-family:inherit;font-size:.875rem;letter-spacing:0;font-weight:480;
+  line-height:1.5;text-transform:none;font-variant-numeric:tabular-nums;
+  color:var(--ink-2);border-top:1px solid var(--rule);padding-top:.5rem;
+}
+#__rb .dossier > *{min-width:0;white-space:normal;overflow-wrap:anywhere}
+#__rb .dossier .kind,#__rb .dossier .surf{font-family:inherit}
+#__rb .dossier .tag,#__rb .dossier .metadate{letter-spacing:0}
+/* dossier-chrome:end */
+@media print{#__rb{display:none !important}}
+</style>
+<nav id="__rb" aria-label="Portfolio">
+  <a class="__rb-home" href="index.html">Alex Rajcoomar</a>
+  <span class="__rb-go"><a href="library.html">Work</a><a href="atlas.html">Atlas</a><a href="about.html">About</a></span>
+  <span class="__rb-right"><button type="button" id="__rb-theme" aria-label="Light theme" title="Light theme" hidden><svg class="__rb-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="__rb-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.2A8 8 0 0 1 9.8 4 8 8 0 1 0 20 14.2Z"/></svg></button><a class="__rb-cv" href="resume.html">Resume</a></span>
+</nav>
+<script>
+/* the bar's theme button: one press, the other theme, kept for every page */
+(function(){
+  var b=document.getElementById('__rb-theme'),d=document.documentElement;
+  if(!b||!window.__theme) return;
+  function other(){ return d.getAttribute('data-theme')==='light'?'dark':'light'; }
+  function say(){ var t=other()==='light'?'Light theme':'Dark theme'; b.setAttribute('aria-label',t); b.title=t; }
+  b.addEventListener('click',function(){ window.__theme(other()); });
+  new MutationObserver(say).observe(d,{attributes:true,attributeFilter:['data-theme']});
+  say(); b.hidden=false;
+})();
+/* the trail: which passages this browser has opened. The atlas reads it and
+   rings them; the record lives in localStorage and never leaves the machine. */
+(function(){
+  if(window.__trailed) return; window.__trailed=1;
+  if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){
+    addEventListener('load',function(){setTimeout(function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});},6000);});
+  }
+  try{
+    var k='atlas.trail';
+    var u=location.pathname.split('/').pop()||'index.html';
+    var t2=JSON.parse(localStorage.getItem(k)||'{}');
+    function put(key){
+      if(t2[key]||Object.keys(t2).length<500){
+        t2[key]=(t2[key]||0)+1;
+        try{localStorage.setItem(k,JSON.stringify(t2));}catch(e){}
+      }
+    }
+    put(u+location.hash);
+    addEventListener('hashchange',function(){ put(u+location.hash); });
+  }catch(e){}
+})();
+</script>
+<!--/__rb-->
+
 <!--__case-->
 <a class="cp-skip" href="#main">Skip to content</a>
 <main class="cm-wrap" id="main">
 <header class="cm-mast">
 <p class="cm-kicker"><span>Inventory test</span><span>Synthetic data</span></p>
 <h1>The disappearing exception</h1>
-<p class="cm-standfirst">One test asks which products sit in stock at more than they sell for. Run it on the same 391 price lines and the answer is anywhere from $89.49 to $2,512.20. Nothing in the data changes, only how the averages are taken.</p>
+<p class="cm-standfirst">One test asks which products sit in stock at more than they sell for. Run it on the same 391 price lines and the answer is anywhere from $89.49 to $2,512.20. Nothing in the data changes, only how the averages are taken.</p><!--__plate--><style>
+.pl-head.pl{--ink:var(--pc-ink,#16150f);--ink-2:var(--pc-ink-2,#55524a);--ink-3:var(--pc-ink-3,#66635a);--accent:var(--pc-accent,#14509b);--paper:var(--pc-paper,#faf9f6);--doubt:#8a6200;--serif:"SourceSerif4","Iowan Old Style",Georgia,serif;
+box-sizing:border-box;width:100%;max-width:36rem;margin:1.3rem 0 .4rem;font:400 1rem/1.5 InterVar,system-ui,sans-serif;letter-spacing:0;text-align:left;color:var(--ink-2)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pl-head{--doubt:#e6c067}}
+:root[data-theme="dark"] .pl-head{--doubt:#e6c067}
+.pl-head.pl .pl-art{margin-top:.4rem}
+.pl-head.pl .pl-key{text-wrap:balance}
+.pl-head .pl-art :is(p,li,span){max-width:none;text-indent:0}
+.pl-head .pl-art li::before{display:none}
+.pl-head .pl-art .p1-none::before{display:block}
+.pl-head{--p:1;margin:0;min-width:0;container-type:inline-size;font-variant-numeric:lining-nums}
+.pl-head .pl-key{margin:.8rem 0 0;font-size:.875rem;line-height:1.45;color:var(--ink-3);text-wrap:pretty}
+.pl-head .pl-art{position:relative;margin-top:1.1rem;font-size:.9rem;line-height:1.3;color:var(--ink-2)}
+.pl-head .pl-art :is(p,ol,li){margin:0;padding:0;list-style:none}
+.pl-head .pl-art i{font-style:normal}
+.pl-head .pl-art b{font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1;letter-spacing:-.015em;color:var(--ink)}
+.pl-head .pl-art svg{display:block;width:100%;height:100%;overflow:visible}
+.pl-head .pl-art path{fill:none;stroke:var(--ink);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.pl-head .pl-art .pl-faint{opacity:.24;stroke-width:1}
+.pl-head{--t-ink:color-mix(in srgb,var(--ink) 45%,var(--paper));--t-accent:color-mix(in srgb,var(--accent) 55%,var(--paper));--t-doubt:color-mix(in srgb,var(--doubt) 55%,var(--paper))}
+.pl-head .p5{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:1.5rem}
+.pl-head .pl-art .p5-rows,.pl-head .pl-art .p5-rows li{display:contents}
+.pl-head .p5-m,.pl-head .p5-a{display:grid;align-content:center;height:3.1rem;white-space:nowrap}
+.pl-head .p5-m{grid-column:1;color:var(--ink)}
+.pl-head .p5-m span{color:var(--ink-2)}
+.pl-head .p5-a{grid-column:3;grid-template-columns:auto 5rem;align-items:baseline;column-gap:.7rem;justify-content:end}
+.pl-head .p5-a b{text-align:right}
+.pl-head .p5-a>span{font-variant-numeric:lining-nums tabular-nums}
+.pl-head .p5-on :is(b,.p5-m){color:var(--accent)}
+.pl-head .p5-field{grid-column:2;grid-row:1 / span 4;height:12.4rem}
+.pl-head .pl-art .p5-x{grid-column:2;position:relative;height:1.3rem}
+.pl-head .p5-x span{position:absolute;left:calc(var(--x)*1%);transform:translateX(-50%);color:var(--ink-3)}
+.pl-head .pl-art .p5-warp{opacity:.2;stroke-width:1}
+.pl-head .pl-art .p5-ink{stroke:color-mix(in srgb,var(--ink) calc(clamp(0,var(--p)/.7,1)*100%),var(--t-ink));stroke-width:3.4}
+.pl-head .pl-art .p5-b{stroke:color-mix(in srgb,var(--accent) calc(clamp(0,(var(--p) - .3)/.7,1)*100%),var(--t-accent))}
+@container (max-width:36rem){.pl-head .pl-art{font-size:.8125rem}.pl-head .pl-key{font-size:.8125rem}.pl-head .p5{display:block}.pl-head .pl-art .p5-rows{display:block;position:relative;z-index:1}.pl-head .pl-art .p5-rows li{display:flex;justify-content:space-between;align-items:baseline;height:3rem;background:linear-gradient(var(--paper),var(--paper)) 0 0/100% 1.5rem no-repeat}.pl-head .p5-m,.pl-head .p5-a{display:block;height:auto}.pl-head .p5-a b{font-size:1.15rem;margin-right:.3rem}.pl-head .p5-a i{display:none}.pl-head .p5-a>span{display:inline-block;min-width:1.2rem;text-align:right}.pl-head .p5-field{position:absolute;inset:0 0 auto;height:12rem}}
+@container (max-width:19rem){.pl-head .p5-m,.pl-head .p5-a{font-size:.75rem}.pl-head .p5-a b{font-size:1.05rem}}
+@media (prefers-reduced-motion:no-preference){.pl-head .pl-art{view-transition-name:piece-plate}}
+::view-transition-group(piece-plate){animation-duration:.28s;animation-timing-function:cubic-bezier(.3,0,.1,1)}
+::view-transition-old(piece-plate){display:none}
+::view-transition-new(piece-plate){animation:none}
+@container (max-width:36rem){.pl-head .p5 .p5-rows li{height:3.6rem}.pl-head .p5 .p5-field{height:14.4rem}}
+@media screen and (min-width:68.75em){.pl-head.pl{align-self:start;max-width:none;margin:0}header.cm-mast{display:grid;grid-template-columns:minmax(0,44rem) minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr;column-gap:clamp(2rem,4.5vw,5rem)}header.cm-mast>*{grid-column:1;min-width:0}header.cm-mast>:is(.cm-kicker,h1){grid-column:1/-1}header.cm-mast>.pl-head{grid-column:2;grid-row:3/span 3}}
+@media print{.pl-head{display:none!important}}
+</style><div class="pl pl-head" data-plate="disappearing-exception"><div class="pl-art p5" role="img" aria-label="The products one test lists, out of 40, under four ways of averaging the same price lines. Every line equal, rounded last: 8 products, $100.28. Every line equal, rounded first: 5 products, $89.49. Weighted by units, rounded last: 12 products, $2,512.20. Weighted by units, rounded first: 11 products, $2,492.74."><ol class="p5-rows"><li data-n="8"><span class="p5-m">Every line equal, <span>rounded last</span></span> <span class="p5-a"><b>$100.28</b> <span>8<i> products</i></span></span></li><li data-n="5"><span class="p5-m">Every line equal, <span>rounded first</span></span> <span class="p5-a"><b>$89.49</b> <span>5<i> products</i></span></span></li><li class="p5-on" data-n="12"><span class="p5-m">Weighted by units, <span>rounded last</span></span> <span class="p5-a"><b>$2,512.20</b> <span>12<i> products</i></span></span></li><li data-n="11"><span class="p5-m">Weighted by units, <span>rounded first</span></span> <span class="p5-a"><b>$2,492.74</b> <span>11<i> products</i></span></span></li></ol><div class="p5-field"><svg viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="p5-warp" d="M5 0V400M15 0V400M25 0V400M35 0V400M45 0V400M55 0V400M65 0V400M75 0V400M85 0V400M95 0V400M105 0V400M115 0V400M125 0V400M135 0V400M145 0V400M155 0V400M165 0V400M175 0V400M185 0V400M195 0V400M205 0V400M215 0V400M225 0V400M235 0V400M245 0V400M255 0V400M265 0V400M275 0V400M285 0V400M295 0V400M305 0V400M315 0V400M325 0V400M335 0V400M345 0V400M355 0V400M365 0V400M375 0V400M385 0V400M395 0V400"/><path class="p5-ink" d="M25 214V386M85 14V386M95 14V386M115 14V386M125 214V386M165 14V386M185 214V386M195 14V86M225 214V386M255 14V386M265 214V386M295 14V86M325 214V286M345 14V86M365 214V386"/><path class="p5-ink p5-b" d="M25 214V300M85 200V300M95 200V300M115 200V300M125 214V300M165 200V300M185 214V300M225 214V300M255 200V300M265 214V300M325 214V286M365 214V300"/></svg></div><p class="p5-x"><span style="--x:1.25">P01</span><span style="--x:23.75">P10</span><span style="--x:48.75">P20</span><span style="--x:73.75">P30</span><span style="--x:98.75">P40</span></p></div><p class="pl-key">Each upright is one product, inked where that method lists it. Blue is the answer to report.</p></div><script>addEventListener('pageswap',function(e){if(!e.viewTransition)return;var a=document.querySelector('.pl-head .pl-art'),b=a&&a.getBoundingClientRect();if(b)a.style.viewTransitionName=b.bottom>0&&b.top<innerHeight?'':'none'})</script><!--/__plate-->
 <p class="cp-note"><b>This data is synthetic.</b> There is no real company behind it. Alex ran a test like this on a course file in AFM 244, where two totals for the same data differed because one had been rounded first. That file belongs to the course, so none of it is here. An AI agent helped design the synthetic file, write the code and build this page.</p>
 </header>
 <section class="cm-sec" aria-labelledby="test"><div class="cm-grid"><div class="cm-rail"><b>01</b>The test</div><div>
 <h2 id="test">Run the test</h2>
 <p class="cm-lede">Take each product&#8217;s cost lines and selling price lines, average each set, and list the product if cost is higher. Multiply the gap by the units in stock. Two choices are left open, and both look harmless.</p>
 <div class="cp-set" id="set" hidden><fieldset><legend>How to average</legend><button type="button" data-how="plain" aria-pressed="true">Every line equally</button><button type="button" data-how="units" aria-pressed="false">Weighted by units</button></fieldset><fieldset><legend>When to round to the cent</legend><button type="button" data-early="0" aria-pressed="true">At the end</button><button type="button" data-early="1" aria-pressed="false">Each average first</button></fieldset></div>
-<div id="results" aria-live="polite"><div class="cp-res" id="r-plain-0"><h3 id="every-line-equally-rounded-only-at-the-end">Every line equally, rounded only at the end</h3><p class="cp-big">$100.28</p><p>8 of 40 products listed.</p><div class="cm-tblwrap"><table><caption>Products with an average cost above their average selling price</caption><thead><tr><th scope="col">Product</th><th scope="col" class="num">Cost</th><th scope="col" class="num">Price</th><th scope="col" class="num">Stock</th><th scope="col" class="num">Amount</th></tr></thead><tbody><tr><th scope="row">P10</th><td class="num">$5.2375</td><td class="num">$5.2040</td><td class="num">743</td><td class="num">$24.89</td></tr><tr><th scope="row">P12</th><td class="num">$12.3367</td><td class="num">$12.3057</td><td class="num">702</td><td class="num">$21.73</td></tr><tr><th scope="row">P09</th><td class="num">$3.4433</td><td class="num">$3.4160</td><td class="num">711</td><td class="num">$19.43</td></tr><tr><th scope="row">P26</th><td class="num">$21.4950</td><td class="num">$21.4571</td><td class="num">513</td><td class="num">$19.42</td></tr><tr><th scope="row">P17</th><td class="num">$4.8340</td><td class="num">$4.8150</td><td class="num">397</td><td class="num">$7.54</td></tr><tr><th scope="row">P35</th><td class="num">$18.7220</td><td class="num">$18.7180</td><td class="num">897</td><td class="num">$3.59</td></tr><tr><th scope="row">P30</th><td class="num">$3.0800</td><td class="num">$3.0757</td><td class="num">816</td><td class="num">$3.50</td></tr><tr><th scope="row">P20</th><td class="num">$2.9083</td><td class="num">$2.9060</td><td class="num">77</td><td class="num">$0.18</td></tr></tbody></table></div></div>
-<div class="cp-res" id="r-plain-1"><h3 id="every-line-equally-rounded-before-comparing">Every line equally, rounded before comparing</h3><p class="cp-big">$89.49</p><p>5 of 40 products listed.</p><div class="cm-tblwrap"><table><caption>Products with an average cost above their average selling price</caption><thead><tr><th scope="col">Product</th><th scope="col" class="num">Cost</th><th scope="col" class="num">Price</th><th scope="col" class="num">Stock</th><th scope="col" class="num">Amount</th></tr></thead><tbody><tr><th scope="row">P10</th><td class="num">$5.24</td><td class="num">$5.20</td><td class="num">743</td><td class="num">$29.72</td></tr><tr><th scope="row">P12</th><td class="num">$12.34</td><td class="num">$12.31</td><td class="num">702</td><td class="num">$21.06</td></tr><tr><th scope="row">P26</th><td class="num">$21.50</td><td class="num">$21.46</td><td class="num">513</td><td class="num">$20.52</td></tr><tr><th scope="row">P09</th><td class="num">$3.44</td><td class="num">$3.42</td><td class="num">711</td><td class="num">$14.22</td></tr><tr><th scope="row">P17</th><td class="num">$4.83</td><td class="num">$4.82</td><td class="num">397</td><td class="num">$3.97</td></tr></tbody></table></div></div>
-<div class="cp-res" id="r-units-0"><h3 id="weighted-by-units-rounded-only-at-the-end">Weighted by units, rounded only at the end</h3><p class="cp-big">$2,512.20</p><p>12 of 40 products listed.</p><div class="cm-tblwrap"><table><caption>Products with an average cost above their average selling price</caption><thead><tr><th scope="col">Product</th><th scope="col" class="num">Cost</th><th scope="col" class="num">Price</th><th scope="col" class="num">Stock</th><th scope="col" class="num">Amount</th></tr></thead><tbody><tr><th scope="row">P13</th><td class="num">$19.2338</td><td class="num">$18.1838</td><td class="num">873</td><td class="num">$916.62</td></tr><tr><th scope="row">P19</th><td class="num">$15.1195</td><td class="num">$14.2269</td><td class="num">583</td><td class="num">$520.41</td></tr><tr><th scope="row">P03</th><td class="num">$2.5432</td><td class="num">$2.1250</td><td class="num">875</td><td class="num">$365.90</td></tr><tr><th scope="row">P37</th><td class="num">$12.0023</td><td class="num">$11.0191</td><td class="num">349</td><td class="num">$343.16</td></tr><tr><th scope="row">P23</th><td class="num">$3.5764</td><td class="num">$3.2582</td><td class="num">544</td><td class="num">$173.09</td></tr><tr><th scope="row">P27</th><td class="num">$2.0654</td><td class="num">$1.8958</td><td class="num">571</td><td class="num">$96.87</td></tr><tr><th scope="row">P26</th><td class="num">$21.4935</td><td class="num">$21.4255</td><td class="num">513</td><td class="num">$34.89</td></tr><tr><th scope="row">P10</th><td class="num">$5.2348</td><td class="num">$5.2049</td><td class="num">743</td><td class="num">$22.18</td></tr><tr><th scope="row">P09</th><td class="num">$3.4444</td><td class="num">$3.4150</td><td class="num">711</td><td class="num">$20.89</td></tr><tr><th scope="row">P12</th><td class="num">$12.3305</td><td class="num">$12.3114</td><td class="num">702</td><td class="num">$13.38</td></tr><tr><th scope="row">P17</th><td class="num">$4.8298</td><td class="num">$4.8181</td><td class="num">397</td><td class="num">$4.66</td></tr><tr><th scope="row">P33</th><td class="num">$3.4031</td><td class="num">$3.4025</td><td class="num">264</td><td class="num">$0.15</td></tr></tbody></table></div></div>
-<div class="cp-res" id="r-units-1"><h3 id="weighted-by-units-rounded-before-comparing">Weighted by units, rounded before comparing</h3><p class="cp-big">$2,492.74</p><p>11 of 40 products listed.</p><div class="cm-tblwrap"><table><caption>Products with an average cost above their average selling price</caption><thead><tr><th scope="col">Product</th><th scope="col" class="num">Cost</th><th scope="col" class="num">Price</th><th scope="col" class="num">Stock</th><th scope="col" class="num">Amount</th></tr></thead><tbody><tr><th scope="row">P13</th><td class="num">$19.23</td><td class="num">$18.18</td><td class="num">873</td><td class="num">$916.65</td></tr><tr><th scope="row">P19</th><td class="num">$15.12</td><td class="num">$14.23</td><td class="num">583</td><td class="num">$518.87</td></tr><tr><th scope="row">P03</th><td class="num">$2.54</td><td class="num">$2.13</td><td class="num">875</td><td class="num">$358.75</td></tr><tr><th scope="row">P37</th><td class="num">$12.00</td><td class="num">$11.02</td><td class="num">349</td><td class="num">$342.02</td></tr><tr><th scope="row">P23</th><td class="num">$3.58</td><td class="num">$3.26</td><td class="num">544</td><td class="num">$174.08</td></tr><tr><th scope="row">P27</th><td class="num">$2.07</td><td class="num">$1.90</td><td class="num">571</td><td class="num">$97.07</td></tr><tr><th scope="row">P26</th><td class="num">$21.49</td><td class="num">$21.43</td><td class="num">513</td><td class="num">$30.78</td></tr><tr><th scope="row">P10</th><td class="num">$5.23</td><td class="num">$5.20</td><td class="num">743</td><td class="num">$22.29</td></tr><tr><th scope="row">P09</th><td class="num">$3.44</td><td class="num">$3.42</td><td class="num">711</td><td class="num">$14.22</td></tr><tr><th scope="row">P12</th><td class="num">$12.33</td><td class="num">$12.31</td><td class="num">702</td><td class="num">$14.04</td></tr><tr><th scope="row">P17</th><td class="num">$4.83</td><td class="num">$4.82</td><td class="num">397</td><td class="num">$3.97</td></tr></tbody></table></div></div></div>
+<div id="results" aria-live="polite"><div class="cp-res" id="r-plain-0"><h3 id="every-line-equally-rounded-only-at-the-end">Every line equally, rounded only at the end</h3><p class="cp-big recalc">$100.28</p><p>8 of 40 products listed.</p><div class="cm-tblwrap"><table><caption>Products with an average cost above their average selling price</caption><thead><tr><th scope="col">Product</th><th scope="col" class="num">Cost</th><th scope="col" class="num">Price</th><th scope="col" class="num">Stock</th><th scope="col" class="num">Amount</th></tr></thead><tbody><tr><th scope="row">P10</th><td class="num">$5.2375</td><td class="num">$5.2040</td><td class="num">743</td><td class="num">$24.89</td></tr><tr><th scope="row">P12</th><td class="num">$12.3367</td><td class="num">$12.3057</td><td class="num">702</td><td class="num">$21.73</td></tr><tr><th scope="row">P09</th><td class="num">$3.4433</td><td class="num">$3.4160</td><td class="num">711</td><td class="num">$19.43</td></tr><tr><th scope="row">P26</th><td class="num">$21.4950</td><td class="num">$21.4571</td><td class="num">513</td><td class="num">$19.42</td></tr><tr><th scope="row">P17</th><td class="num">$4.8340</td><td class="num">$4.8150</td><td class="num">397</td><td class="num">$7.54</td></tr><tr><th scope="row">P35</th><td class="num">$18.7220</td><td class="num">$18.7180</td><td class="num">897</td><td class="num">$3.59</td></tr><tr><th scope="row">P30</th><td class="num">$3.0800</td><td class="num">$3.0757</td><td class="num">816</td><td class="num">$3.50</td></tr><tr><th scope="row">P20</th><td class="num">$2.9083</td><td class="num">$2.9060</td><td class="num">77</td><td class="num">$0.18</td></tr></tbody></table></div></div>
+<div class="cp-res" id="r-plain-1"><h3 id="every-line-equally-rounded-before-comparing">Every line equally, rounded before comparing</h3><p class="cp-big recalc">$89.49</p><p>5 of 40 products listed.</p><div class="cm-tblwrap"><table><caption>Products with an average cost above their average selling price</caption><thead><tr><th scope="col">Product</th><th scope="col" class="num">Cost</th><th scope="col" class="num">Price</th><th scope="col" class="num">Stock</th><th scope="col" class="num">Amount</th></tr></thead><tbody><tr><th scope="row">P10</th><td class="num">$5.24</td><td class="num">$5.20</td><td class="num">743</td><td class="num">$29.72</td></tr><tr><th scope="row">P12</th><td class="num">$12.34</td><td class="num">$12.31</td><td class="num">702</td><td class="num">$21.06</td></tr><tr><th scope="row">P26</th><td class="num">$21.50</td><td class="num">$21.46</td><td class="num">513</td><td class="num">$20.52</td></tr><tr><th scope="row">P09</th><td class="num">$3.44</td><td class="num">$3.42</td><td class="num">711</td><td class="num">$14.22</td></tr><tr><th scope="row">P17</th><td class="num">$4.83</td><td class="num">$4.82</td><td class="num">397</td><td class="num">$3.97</td></tr></tbody></table></div></div>
+<div class="cp-res" id="r-units-0"><h3 id="weighted-by-units-rounded-only-at-the-end">Weighted by units, rounded only at the end</h3><p class="cp-big recalc">$2,512.20</p><p>12 of 40 products listed.</p><div class="cm-tblwrap"><table><caption>Products with an average cost above their average selling price</caption><thead><tr><th scope="col">Product</th><th scope="col" class="num">Cost</th><th scope="col" class="num">Price</th><th scope="col" class="num">Stock</th><th scope="col" class="num">Amount</th></tr></thead><tbody><tr><th scope="row">P13</th><td class="num">$19.2338</td><td class="num">$18.1838</td><td class="num">873</td><td class="num">$916.62</td></tr><tr><th scope="row">P19</th><td class="num">$15.1195</td><td class="num">$14.2269</td><td class="num">583</td><td class="num">$520.41</td></tr><tr><th scope="row">P03</th><td class="num">$2.5432</td><td class="num">$2.1250</td><td class="num">875</td><td class="num">$365.90</td></tr><tr><th scope="row">P37</th><td class="num">$12.0023</td><td class="num">$11.0191</td><td class="num">349</td><td class="num">$343.16</td></tr><tr><th scope="row">P23</th><td class="num">$3.5764</td><td class="num">$3.2582</td><td class="num">544</td><td class="num">$173.09</td></tr><tr><th scope="row">P27</th><td class="num">$2.0654</td><td class="num">$1.8958</td><td class="num">571</td><td class="num">$96.87</td></tr><tr><th scope="row">P26</th><td class="num">$21.4935</td><td class="num">$21.4255</td><td class="num">513</td><td class="num">$34.89</td></tr><tr><th scope="row">P10</th><td class="num">$5.2348</td><td class="num">$5.2049</td><td class="num">743</td><td class="num">$22.18</td></tr><tr><th scope="row">P09</th><td class="num">$3.4444</td><td class="num">$3.4150</td><td class="num">711</td><td class="num">$20.89</td></tr><tr><th scope="row">P12</th><td class="num">$12.3305</td><td class="num">$12.3114</td><td class="num">702</td><td class="num">$13.38</td></tr><tr><th scope="row">P17</th><td class="num">$4.8298</td><td class="num">$4.8181</td><td class="num">397</td><td class="num">$4.66</td></tr><tr><th scope="row">P33</th><td class="num">$3.4031</td><td class="num">$3.4025</td><td class="num">264</td><td class="num">$0.15</td></tr></tbody></table></div></div>
+<div class="cp-res" id="r-units-1"><h3 id="weighted-by-units-rounded-before-comparing">Weighted by units, rounded before comparing</h3><p class="cp-big recalc">$2,492.74</p><p>11 of 40 products listed.</p><div class="cm-tblwrap"><table><caption>Products with an average cost above their average selling price</caption><thead><tr><th scope="col">Product</th><th scope="col" class="num">Cost</th><th scope="col" class="num">Price</th><th scope="col" class="num">Stock</th><th scope="col" class="num">Amount</th></tr></thead><tbody><tr><th scope="row">P13</th><td class="num">$19.23</td><td class="num">$18.18</td><td class="num">873</td><td class="num">$916.65</td></tr><tr><th scope="row">P19</th><td class="num">$15.12</td><td class="num">$14.23</td><td class="num">583</td><td class="num">$518.87</td></tr><tr><th scope="row">P03</th><td class="num">$2.54</td><td class="num">$2.13</td><td class="num">875</td><td class="num">$358.75</td></tr><tr><th scope="row">P37</th><td class="num">$12.00</td><td class="num">$11.02</td><td class="num">349</td><td class="num">$342.02</td></tr><tr><th scope="row">P23</th><td class="num">$3.58</td><td class="num">$3.26</td><td class="num">544</td><td class="num">$174.08</td></tr><tr><th scope="row">P27</th><td class="num">$2.07</td><td class="num">$1.90</td><td class="num">571</td><td class="num">$97.07</td></tr><tr><th scope="row">P26</th><td class="num">$21.49</td><td class="num">$21.43</td><td class="num">513</td><td class="num">$30.78</td></tr><tr><th scope="row">P10</th><td class="num">$5.23</td><td class="num">$5.20</td><td class="num">743</td><td class="num">$22.29</td></tr><tr><th scope="row">P09</th><td class="num">$3.44</td><td class="num">$3.42</td><td class="num">711</td><td class="num">$14.22</td></tr><tr><th scope="row">P12</th><td class="num">$12.33</td><td class="num">$12.31</td><td class="num">702</td><td class="num">$14.04</td></tr><tr><th scope="row">P17</th><td class="num">$4.83</td><td class="num">$4.82</td><td class="num">397</td><td class="num">$3.97</td></tr></tbody></table></div></div></div>
 </div></div></section>
 <section class="cm-sec" aria-labelledby="compare"><div class="cm-grid"><div class="cm-rail"><b>02</b>Compare</div><div>
 <h2 id="compare">Why the answers differ</h2>
@@ -128,13 +370,54 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <h2 id="judgment">Which answer to report</h2>
 <p>Carry forward the weighted result with no early rounding: 12 products and $2,512.20. Weighted average cost under IAS 2 uses the units behind each price, so a line for 364 units should not count the same as a line for five. Rounding belongs in the last step. Write the method beside the number, because a reader who reruns the test another way will get a different total.</p>
 <p>It is a list of leads, not a write-down. Three questions come first:</p>
-<ul><li>Is the cost field really cost? Match a sample to supplier invoices. If cost and price nearly agree across many products, the field may hold a list price.</li><li>What will the stock sell for now? Inventory is carried at the lower of cost and net realizable value, which looks ahead to the expected selling price less the costs to finish and sell. An average of past prices only hints at it.</li><li>Which gaps are too small to matter? Decide that with a stated threshold after the test, not by rounding before it.</li></ul>
+<ul><li>Is the cost field really cost? Match a sample to supplier invoices. If cost and price nearly agree across many products, the field may hold a list price.</li><li>What will the stock sell for now? Inventory is carried at the lower of cost and net realizable value, which looks ahead to the expected selling price less the costs to finish and sell. An average of past prices only hints at it.</li><li>Which gaps are too small to matter? Decide that with a threshold set in planning, before the result is known, not by rounding.</li></ul>
 </div></div></section>
 <section class="cm-sec" aria-labelledby="data"><div class="cm-grid"><div class="cm-rail"><b>04</b>Data</div><div>
 <h2 id="data">The synthetic file</h2>
 <p>40 products, 391 price lines and every stock count were generated by a short program from a fixed seed, so anyone can make the same file again. Some products were given costs and prices that nearly meet, and some were given one large purchase and one large clearance sale. That is why the test finds so much here. The seed was also chosen because its file shows every effect at once, and most seeds do not. The size of the differences says nothing about a real company.</p>
 <p><a href="disappearing-exception.csv">Download the price lines (CSV)</a></p>
 <details class="cp-more"><summary>Every product&#8217;s averages, to a hundredth of a cent</summary><div class="cm-tblwrap"><table><caption>Average cost and selling price, both ways</caption><thead><tr><th scope="col">Product</th><th scope="col" class="num">Stock</th><th scope="col" class="num">Cost, equal</th><th scope="col" class="num">Price, equal</th><th scope="col" class="num">Cost, weighted</th><th scope="col" class="num">Price, weighted</th></tr></thead><tbody><tr><th scope="row">P01</th><td class="num">676</td><td class="num">$3.0700</td><td class="num">$4.1433</td><td class="num">$3.0770</td><td class="num">$4.1784</td></tr><tr><th scope="row">P02</th><td class="num">368</td><td class="num">$20.9617</td><td class="num">$24.2640</td><td class="num">$21.0411</td><td class="num">$24.2609</td></tr><tr><th scope="row">P03</th><td class="num">875</td><td class="num">$2.2625</td><td class="num">$2.4371</td><td class="num">$2.5432</td><td class="num">$2.1250</td></tr><tr><th scope="row">P04</th><td class="num">101</td><td class="num">$7.8980</td><td class="num">$9.1667</td><td class="num">$7.9082</td><td class="num">$9.1779</td></tr><tr><th scope="row">P05</th><td class="num">622</td><td class="num">$1.4825</td><td class="num">$1.6820</td><td class="num">$1.4860</td><td class="num">$1.6837</td></tr><tr><th scope="row">P06</th><td class="num">118</td><td class="num">$15.7425</td><td class="num">$15.7900</td><td class="num">$15.7393</td><td class="num">$15.7823</td></tr><tr><th scope="row">P07</th><td class="num">238</td><td class="num">$14.6850</td><td class="num">$14.7067</td><td class="num">$14.7085</td><td class="num">$14.7397</td></tr><tr><th scope="row">P08</th><td class="num">867</td><td class="num">$16.6375</td><td class="num">$16.6660</td><td class="num">$16.6403</td><td class="num">$16.6823</td></tr><tr><th scope="row">P09</th><td class="num">711</td><td class="num">$3.4433</td><td class="num">$3.4160</td><td class="num">$3.4444</td><td class="num">$3.4150</td></tr><tr><th scope="row">P10</th><td class="num">743</td><td class="num">$5.2375</td><td class="num">$5.2040</td><td class="num">$5.2348</td><td class="num">$5.2049</td></tr><tr><th scope="row">P11</th><td class="num">415</td><td class="num">$2.4600</td><td class="num">$2.4629</td><td class="num">$2.4591</td><td class="num">$2.4610</td></tr><tr><th scope="row">P12</th><td class="num">702</td><td class="num">$12.3367</td><td class="num">$12.3057</td><td class="num">$12.3305</td><td class="num">$12.3114</td></tr><tr><th scope="row">P13</th><td class="num">873</td><td class="num">$17.8460</td><td class="num">$22.6943</td><td class="num">$19.2338</td><td class="num">$18.1838</td></tr><tr><th scope="row">P14</th><td class="num">644</td><td class="num">$2.6533</td><td class="num">$3.1425</td><td class="num">$2.6313</td><td class="num">$3.1594</td></tr><tr><th scope="row">P15</th><td class="num">775</td><td class="num">$10.4300</td><td class="num">$14.7333</td><td class="num">$10.3674</td><td class="num">$14.7071</td></tr><tr><th scope="row">P16</th><td class="num">414</td><td class="num">$21.7867</td><td class="num">$21.8680</td><td class="num">$21.8072</td><td class="num">$21.8693</td></tr><tr><th scope="row">P17</th><td class="num">397</td><td class="num">$4.8340</td><td class="num">$4.8150</td><td class="num">$4.8298</td><td class="num">$4.8181</td></tr><tr><th scope="row">P18</th><td class="num">160</td><td class="num">$3.3667</td><td class="num">$4.0725</td><td class="num">$3.3673</td><td class="num">$4.0456</td></tr><tr><th scope="row">P19</th><td class="num">583</td><td class="num">$13.4525</td><td class="num">$16.0686</td><td class="num">$15.1195</td><td class="num">$14.2269</td></tr><tr><th scope="row">P20</th><td class="num">77</td><td class="num">$2.9083</td><td class="num">$2.9060</td><td class="num">$2.9054</td><td class="num">$2.9062</td></tr><tr><th scope="row">P21</th><td class="num">713</td><td class="num">$6.4667</td><td class="num">$6.4700</td><td class="num">$6.4698</td><td class="num">$6.4747</td></tr><tr><th scope="row">P22</th><td class="num">392</td><td class="num">$10.7880</td><td class="num">$11.8300</td><td class="num">$10.7573</td><td class="num">$11.8392</td></tr><tr><th scope="row">P23</th><td class="num">544</td><td class="num">$3.0820</td><td class="num">$3.8243</td><td class="num">$3.5764</td><td class="num">$3.2582</td></tr><tr><th scope="row">P24</th><td class="num">621</td><td class="num">$20.9067</td><td class="num">$20.9667</td><td class="num">$20.9066</td><td class="num">$20.9792</td></tr><tr><th scope="row">P25</th><td class="num">137</td><td class="num">$4.8933</td><td class="num">$4.9000</td><td class="num">$4.8778</td><td class="num">$4.8998</td></tr><tr><th scope="row">P26</th><td class="num">513</td><td class="num">$21.4950</td><td class="num">$21.4571</td><td class="num">$21.4935</td><td class="num">$21.4255</td></tr><tr><th scope="row">P27</th><td class="num">571</td><td class="num">$1.8200</td><td class="num">$2.2729</td><td class="num">$2.0654</td><td class="num">$1.8958</td></tr><tr><th scope="row">P28</th><td class="num">273</td><td class="num">$4.0760</td><td class="num">$4.9300</td><td class="num">$4.0478</td><td class="num">$4.9238</td></tr><tr><th scope="row">P29</th><td class="num">37</td><td class="num">$3.7900</td><td class="num">$4.3975</td><td class="num">$3.8199</td><td class="num">$4.4147</td></tr><tr><th scope="row">P30</th><td class="num">816</td><td class="num">$3.0800</td><td class="num">$3.0757</td><td class="num">$3.0736</td><td class="num">$3.0743</td></tr><tr><th scope="row">P31</th><td class="num">466</td><td class="num">$5.6967</td><td class="num">$7.0514</td><td class="num">$5.7071</td><td class="num">$7.0547</td></tr><tr><th scope="row">P32</th><td class="num">465</td><td class="num">$18.6000</td><td class="num">$25.3775</td><td class="num">$18.6555</td><td class="num">$25.6113</td></tr><tr><th scope="row">P33</th><td class="num">264</td><td class="num">$3.4020</td><td class="num">$3.4033</td><td class="num">$3.4031</td><td class="num">$3.4025</td></tr><tr><th scope="row">P34</th><td class="num">618</td><td class="num">$8.5667</td><td class="num">$10.5925</td><td class="num">$8.5405</td><td class="num">$10.6529</td></tr><tr><th scope="row">P35</th><td class="num">897</td><td class="num">$18.7220</td><td class="num">$18.7180</td><td class="num">$18.7130</td><td class="num">$18.7335</td></tr><tr><th scope="row">P36</th><td class="num">752</td><td class="num">$3.8400</td><td class="num">$3.8500</td><td class="num">$3.8398</td><td class="num">$3.8536</td></tr><tr><th scope="row">P37</th><td class="num">349</td><td class="num">$10.4857</td><td class="num">$13.4213</td><td class="num">$12.0023</td><td class="num">$11.0191</td></tr><tr><th scope="row">P38</th><td class="num">177</td><td class="num">$10.4960</td><td class="num">$13.5129</td><td class="num">$10.5280</td><td class="num">$13.5672</td></tr><tr><th scope="row">P39</th><td class="num">729</td><td class="num">$2.1083</td><td class="num">$2.7833</td><td class="num">$2.1162</td><td class="num">$2.7824</td></tr><tr><th scope="row">P40</th><td class="num">857</td><td class="num">$6.3833</td><td class="num">$9.4014</td><td class="num">$6.3849</td><td class="num">$9.4151</td></tr></tbody></table></div></details>
+</div></div></section>
+<section class="cm-sec" aria-labelledby="workpaper"><div class="cm-grid"><div class="cm-rail"><b>05</b>Workpaper</div><div>
+<h2 id="workpaper">Objective, population, procedure</h2>
+<p class="cm-lede">This is the working paper for the test above. The data are synthetic. The procedures, the tie-outs and the judgment are the ones an inventory file would carry.</p>
+<h3 id="objective">Objective</h3>
+<p>Identify products whose carrying cost sits above the price the stock has been selling for, quantify the gap on units in stock, and decide which of those gaps survive a stated materiality threshold and a modeled lower-of-cost-and-net-realizable-value screen. The paper does not propose a write-down. It records what the test found and what a reviewer still has to ask.</p>
+<h3 id="population">Population</h3>
+<p>40 products, 178 cost lines, 213 selling-price lines, 20,550 units in stock. Stock at weighted average cost foots to $187,251.88. Every line is in <a href="disappearing-exception.csv">the downloadable file</a>. The seed is 13.</p>
+<h3 id="procedure">Procedure</h3>
+<ol><li>Generate the file from the seed and refuse a file that no longer shows the four-method effects.</li><li>Run the cost-above-price test four ways: equal or unit-weighted averages, rounded at the end or rounded before the comparison.</li><li>Carry forward the unit-weighted, unrounded list: 12 products and $2,512.20.</li><li>Reconcile that list through rounding, materiality and a modeled NRV screen, footing each stage.</li><li>Record the judgment: method, threshold, and the questions that come before any write-down.</li></ol>
+</div></div></section>
+<section class="cm-sec" aria-labelledby="reconcile"><div class="cm-grid"><div class="cm-rail"><b>06</b>Reconcile</div><div>
+<h2 id="reconcile">Multi-stage reconciliation</h2>
+<p>Each stage starts from the same 391 price lines. The carried-forward total is the weighted, unrounded list. Stages 6 and 7 split that list at the modeled threshold and must add back to it. Stage 8 is a different test: it asks whether cost exceeds a modeled net realizable value, not whether cost exceeds the average of past prices.</p>
+<div class="cm-tblwrap"><table><caption>Multi-stage reconciliation of the inventory exception</caption><thead><tr><th scope="col">Stage</th><th scope="col" class="num">Products</th><th scope="col" class="num">Stock units</th><th scope="col" class="num">Amount</th><th scope="col">Note</th></tr></thead><tbody><tr><th scope="row">1. Population</th><td class="num">40</td><td class="num">20,550</td><td class="num">$187,251.88</td><td>Stock at weighted average cost</td></tr><tr><th scope="row">2. Equal averages, round at the end</th><td class="num">8</td><td class="num"></td><td class="num">$100.28</td><td>Leads only; lines count equally</td></tr><tr><th scope="row">3. Equal averages, round first</th><td class="num">5</td><td class="num"></td><td class="num">$89.49</td><td>Rounding dropped 3 products</td></tr><tr><th scope="row">4. Weighted, round at the end</th><td class="num">12</td><td class="num"></td><td class="num">$2,512.20</td><td>Carried-forward list</td></tr><tr><th scope="row">5. Weighted, round first</th><td class="num">11</td><td class="num"></td><td class="num">$2,492.74</td><td>Rounding dropped P33</td></tr><tr><th scope="row">6. Weighted list at or above $50.00</th><td class="num">6</td><td class="num"></td><td class="num">$2,416.05</td><td>Modeled materiality</td></tr><tr><th scope="row">7. Weighted list below $50.00</th><td class="num">6</td><td class="num"></td><td class="num">$96.15</td><td>Below the modeled threshold</td></tr><tr><th scope="row">8. Modeled NRV screen</th><td class="num">24</td><td class="num"></td><td class="num">$8,962.18</td><td>Cost above modeled NRV</td></tr></tbody></table></div>
+<p>Tie-out: the 12 products on the carried-forward list add to $2,512.20. The materiality split adds $2,416.05 and $96.15 to the same total.</p>
+</div></div></section>
+<section class="cm-sec" aria-labelledby="cutoff"><div class="cm-grid"><div class="cm-rail"><b>07</b>Cutoff</div><div>
+<h2 id="cutoff">Materiality and rounding cutoff</h2>
+<p class="cp-note"><b>MODELED threshold.</b> Materiality here is $50.00, declared in the content file. It is not a figure from a real engagement. It is set in planning, before the result is known, and applied once the list is drawn. A threshold chosen after seeing the list could be chosen to clear it, and rounding the averages first is a threshold nobody stated.</p>
+<p>Of the 12 products on the carried-forward list, 6 sit at or above $50.00 and 6 sit below it. The amounts below the threshold add to $96.15.</p>
+<div class="cm-tblwrap"><table><caption>Carried-forward products at or above the modeled threshold of $50.00</caption><thead><tr><th scope="col">Product</th><th scope="col" class="num">Cost</th><th scope="col" class="num">Price</th><th scope="col" class="num">Amount</th></tr></thead><tbody><tr><th scope="row">P13</th><td class="num">$19.2338</td><td class="num">$18.1838</td><td class="num">$916.62</td></tr><tr><th scope="row">P19</th><td class="num">$15.1195</td><td class="num">$14.2269</td><td class="num">$520.41</td></tr><tr><th scope="row">P03</th><td class="num">$2.5432</td><td class="num">$2.1250</td><td class="num">$365.90</td></tr><tr><th scope="row">P37</th><td class="num">$12.0023</td><td class="num">$11.0191</td><td class="num">$343.16</td></tr><tr><th scope="row">P23</th><td class="num">$3.5764</td><td class="num">$3.2582</td><td class="num">$173.09</td></tr><tr><th scope="row">P27</th><td class="num">$2.0654</td><td class="num">$1.8958</td><td class="num">$96.87</td></tr></tbody></table></div>
+<div class="cm-tblwrap"><table><caption>Carried-forward products below the modeled threshold of $50.00</caption><thead><tr><th scope="col">Product</th><th scope="col" class="num">Cost</th><th scope="col" class="num">Price</th><th scope="col" class="num">Amount</th></tr></thead><tbody><tr><th scope="row">P26</th><td class="num">$21.4935</td><td class="num">$21.4255</td><td class="num">$34.89</td></tr><tr><th scope="row">P10</th><td class="num">$5.2348</td><td class="num">$5.2049</td><td class="num">$22.18</td></tr><tr><th scope="row">P09</th><td class="num">$3.4444</td><td class="num">$3.4150</td><td class="num">$20.89</td></tr><tr><th scope="row">P12</th><td class="num">$12.3305</td><td class="num">$12.3114</td><td class="num">$13.38</td></tr><tr><th scope="row">P17</th><td class="num">$4.8298</td><td class="num">$4.8181</td><td class="num">$4.66</td></tr><tr><th scope="row">P33</th><td class="num">$3.4031</td><td class="num">$3.4025</td><td class="num">$0.15</td></tr></tbody></table></div>
+<h3 id="rounding-cutoff-sensitivity">Rounding-cutoff sensitivity</h3>
+<p>A product whose weighted cost and weighted price differ by less than half a cent can leave the list if both averages are rounded to the cent before they are compared. The bands below count products whose unrounded weighted gap is smaller than the stated cutoff, whether or not cost is currently above price.</p>
+<div class="cm-tblwrap"><table><caption>Products whose weighted cost and price sit inside each rounding band</caption><thead><tr><th scope="col">Band</th><th scope="col" class="num">Products</th><th scope="col">Which</th></tr></thead><tbody><tr><th scope="row">under 0.5 cents</th><td class="num">5</td><td>P11, P20, P21, P30 and P33</td></tr><tr><th scope="row">under 1 cent</th><td class="num">5</td><td>P11, P20, P21, P30 and P33</td></tr><tr><th scope="row">under 5 cents</th><td class="num">15</td><td>P06, P07, P08, P09, P10, P11, P12, P17, P20, P21, P25, P30, P33, P35 and P36</td></tr><tr><th scope="row">under 10 cents</th><td class="num">18</td><td>P06, P07, P08, P09, P10, P11, P12, P16, P17, P20, P21, P24, P25, P26, P30, P33, P35 and P36</td></tr></tbody></table></div>
+<p>Rounding first drops P33 from the weighted list. Those products are the ones whose unrounded gap was real and whose rounded averages met.</p>
+</div></div></section>
+<section class="cm-sec" aria-labelledby="nrv"><div class="cm-grid"><div class="cm-rail"><b>08</b>NRV</div><div>
+<h2 id="nrv">Modeled net realizable value</h2>
+<p class="cp-note"><b>MODELED NRV.</b> IAS 2 carries inventory at the lower of cost and net realizable value. This file has no current selling prices and no costs to finish or sell. The screen below takes the weighted average of past selling prices, deducts a modeled 5% cost to sell, and lists a product when weighted cost exceeds that modeled NRV. It is a sensitivity, not a measurement of a real inventory.</p>
+<p>The modeled screen lists 24 products and $8,962.18. The cost-above-past-price test listed 12 products and $2,512.20.</p>
+<p>On the NRV screen and not on the price screen: P06, P07, P08, P11, P16, P20, P21, P24, P25, P30, P35 and P36. On the price screen and not on the NRV screen: none.</p>
+<div class="cm-tblwrap"><table><caption>Modeled NRV screen: weighted cost above weighted past price less 5% cost to sell</caption><thead><tr><th scope="col">Product</th><th scope="col" class="num">Cost</th><th scope="col" class="num">Past price</th><th scope="col" class="num">Modeled NRV</th><th scope="col" class="num">Stock</th><th scope="col" class="num">Amount</th></tr></thead><tbody><tr><th scope="row">P13</th><td class="num">$19.2338</td><td class="num">$18.1838</td><td class="num">$17.2746</td><td class="num">873</td><td class="num">$1,710.35</td></tr><tr><th scope="row">P19</th><td class="num">$15.1195</td><td class="num">$14.2269</td><td class="num">$13.5156</td><td class="num">583</td><td class="num">$935.12</td></tr><tr><th scope="row">P35</th><td class="num">$18.7130</td><td class="num">$18.7335</td><td class="num">$17.7969</td><td class="num">897</td><td class="num">$821.80</td></tr><tr><th scope="row">P08</th><td class="num">$16.6403</td><td class="num">$16.6823</td><td class="num">$15.8482</td><td class="num">867</td><td class="num">$686.74</td></tr><tr><th scope="row">P24</th><td class="num">$20.9066</td><td class="num">$20.9792</td><td class="num">$19.9302</td><td class="num">621</td><td class="num">$606.34</td></tr><tr><th scope="row">P26</th><td class="num">$21.4935</td><td class="num">$21.4255</td><td class="num">$20.3542</td><td class="num">513</td><td class="num">$584.45</td></tr><tr><th scope="row">P37</th><td class="num">$12.0023</td><td class="num">$11.0191</td><td class="num">$10.4681</td><td class="num">349</td><td class="num">$535.44</td></tr><tr><th scope="row">P03</th><td class="num">$2.5432</td><td class="num">$2.1250</td><td class="num">$2.0188</td><td class="num">875</td><td class="num">$458.87</td></tr><tr><th scope="row">P12</th><td class="num">$12.3305</td><td class="num">$12.3114</td><td class="num">$11.6958</td><td class="num">702</td><td class="num">$445.51</td></tr><tr><th scope="row">P16</th><td class="num">$21.8072</td><td class="num">$21.8693</td><td class="num">$20.7758</td><td class="num">414</td><td class="num">$426.98</td></tr><tr><th scope="row">P23</th><td class="num">$3.5764</td><td class="num">$3.2582</td><td class="num">$3.0953</td><td class="num">544</td><td class="num">$261.72</td></tr><tr><th scope="row">P21</th><td class="num">$6.4698</td><td class="num">$6.4747</td><td class="num">$6.1510</td><td class="num">713</td><td class="num">$227.32</td></tr><tr><th scope="row">P10</th><td class="num">$5.2348</td><td class="num">$5.2049</td><td class="num">$4.9447</td><td class="num">743</td><td class="num">$215.55</td></tr><tr><th scope="row">P07</th><td class="num">$14.7085</td><td class="num">$14.7397</td><td class="num">$14.0027</td><td class="num">238</td><td class="num">$167.98</td></tr><tr><th scope="row">P27</th><td class="num">$2.0654</td><td class="num">$1.8958</td><td class="num">$1.8010</td><td class="num">571</td><td class="num">$150.99</td></tr><tr><th scope="row">P09</th><td class="num">$3.4444</td><td class="num">$3.4150</td><td class="num">$3.2443</td><td class="num">711</td><td class="num">$142.30</td></tr><tr><th scope="row">P36</th><td class="num">$3.8398</td><td class="num">$3.8536</td><td class="num">$3.6610</td><td class="num">752</td><td class="num">$134.47</td></tr><tr><th scope="row">P30</th><td class="num">$3.0736</td><td class="num">$3.0743</td><td class="num">$2.9206</td><td class="num">816</td><td class="num">$124.88</td></tr><tr><th scope="row">P17</th><td class="num">$4.8298</td><td class="num">$4.8181</td><td class="num">$4.5772</td><td class="num">397</td><td class="num">$100.29</td></tr><tr><th scope="row">P06</th><td class="num">$15.7393</td><td class="num">$15.7823</td><td class="num">$14.9932</td><td class="num">118</td><td class="num">$88.05</td></tr><tr><th scope="row">P11</th><td class="num">$2.4591</td><td class="num">$2.4610</td><td class="num">$2.3379</td><td class="num">415</td><td class="num">$50.28</td></tr><tr><th scope="row">P33</th><td class="num">$3.4031</td><td class="num">$3.4025</td><td class="num">$3.2324</td><td class="num">264</td><td class="num">$45.06</td></tr><tr><th scope="row">P25</th><td class="num">$4.8778</td><td class="num">$4.8998</td><td class="num">$4.6548</td><td class="num">137</td><td class="num">$30.55</td></tr><tr><th scope="row">P20</th><td class="num">$2.9054</td><td class="num">$2.9062</td><td class="num">$2.7609</td><td class="num">77</td><td class="num">$11.13</td></tr></tbody></table></div>
+</div></div></section>
+<section class="cm-sec" aria-labelledby="conclusion"><div class="cm-grid"><div class="cm-rail"><b>09</b>Conclusion</div><div>
+<h2 id="conclusion">Auditor judgment on the file</h2>
+<p>Carry forward the weighted, unrounded list, then apply the stated threshold. On this file that is 6 products and $2,416.05 at or above $50.00, with $96.15 left below it. Write the method, the rounding point and the threshold beside the number.</p>
+<p>Judgment recorded on this paper:</p>
+<ul><li>Weight by units. IAS 2 weighted average cost uses the units behind each price. A line for hundreds of units does not count the same as a line for five.</li><li>Round at the end. Early rounding can only shorten the list, and on this file it hides P20, P30 and P35 when lines count equally.</li><li>Set materiality in planning and apply it after the test. Rounding is not a substitute for a threshold.</li><li>Treat the modeled NRV screen as a follow-up question, not as the reported exception. Past prices only hint at net realizable value.</li><li>Do not call the list a write-down until cost is vouched to invoices and a current selling price, less costs to finish and sell, is on the file.</li></ul>
+<p>The seed was chosen because its file shows every four-method effect at once. A seed that loses no product to early rounding is refused by the generator, which is the falsification the build holds.</p>
 </div></div></section>
 </main>
 <script>
@@ -146,12 +429,27 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
     var b=set.querySelectorAll("button");
     for(i=0;i<b.length;i++) b[i].setAttribute("aria-pressed", String(b[i].dataset.how ? b[i].dataset.how===how : b[i].dataset.early===early));
   }
+  // the rule beside a figure the reader has just run takes the accent, then lets go
+  var ran;
+  function mark(){
+    var el=document.querySelector("#r-"+how+"-"+early+" .recalc"); if(!el) return;
+    clearTimeout(ran);
+    [].forEach.call(document.querySelectorAll(".recalc.now"),function(x){ x.classList.remove("now"); });
+    el.classList.add("now");
+    ran=setTimeout(function(){ el.classList.remove("now"); },350);
+  }
   set.addEventListener("click",function(e){
     var b=e.target.closest("button"); if(!b) return;
+    var was=how+"-"+early;
     if(b.dataset.how) how=b.dataset.how; else early=b.dataset.early;
     show();
+    if(how+"-"+early!==was) mark();
   });
+  // an address that names a result opens on it: the home page links the weighted one
+  var at=/^#r-(plain|units)-([01])$/.exec(location.hash);
+  if(at){ how=at[1]; early=at[2]; }
   set.hidden=false; show();
+  if(at) document.getElementById(at[0].slice(1)).scrollIntoView();
 })();
 </script>
 <!--/__case-->
@@ -159,12 +457,17 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <style>
 #__rb-hire{
   display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;
-  padding:1.25rem clamp(1rem,4vw,2rem);margin:1.5rem auto 0;
+  --u:max(16px,1rem);--g:clamp(20px,4vw,48px);
+  padding:1.6rem var(--g);margin:1.5rem auto 0;
   border-block:1px solid #ddd9cf;background:#faf9f6;color:#16150f;
   font:500 15px/1.5 InterVar,system-ui,sans-serif;letter-spacing:normal;
   text-align:left;text-transform:none;white-space:normal;overflow-wrap:anywhere
 }
-#__rb-hire > div{max-width:70ch;margin:auto}
+@media (min-width:100rem){#__rb-hire{--u:clamp(16px,min(8px + .5vw,1.76svh),20px)}}
+#__rb-hire > div{max-width:none;margin:0;padding-inline:max(0px,50% - var(--u)*41 + var(--g))}
+/* inside a piece's own column the column is the edge, so it adds none */
+:not(body) > #__rb-hire,:not(body) > #__rb-hire > div{padding-inline:0}
+#__rb-hire > div > *{max-width:70ch}
 #__rb-hire .hire-links{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-block:.65rem}
 #__rb-hire a{color:#14509b;font:inherit;text-decoration:underline;text-underline-offset:.2em}
 #__rb-hire a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
@@ -178,7 +481,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 </style>
 <nav id="__rb-hire" aria-label="Contact Alex Rajcoomar" data-hire-roles="{&quot;audit&quot;: &quot;Audit&quot;, &quot;tax&quot;: &quot;Tax&quot;, &quot;fpa&quot;: &quot;FP&amp;A&quot;, &quot;data&quot;: &quot;Data&quot;, &quot;consulting&quot;: &quot;Consulting&quot;}">
   <div>Alex Rajcoomar, Bachelor of Accounting and Financial Management (Honours, Co-op), Analytics stream. Available for co-op January to April 2027.
-    <div class="hire-links"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email</a><a class="hire-more" href="/?lens=audit">More Audit work</a></div>
+    <div class="hire-links"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email</a><a class="hire-more" href="index.html?lens=audit#audit">More Audit work</a></div>
     <div class="hire-source" id="__rb-from"><b>Built from</b> a synthetic file generated from the seed in content/exception-case.json by build/exception_case.py, written with AI assistance; the question comes from an inventory test Alex ran in AFM 244, and none of that course&#x27;s data is used.</div>
   </div>
 </nav><style>
@@ -198,15 +501,31 @@ document.addEventListener('DOMContentLoaded', function () {
     var entry = performance.getEntriesByType('navigation')[0];
     if (entry) search = new URL(entry.name).search;
   }
-  var role = new URLSearchParams(search).get('lens');
-  if (!role || !Object.prototype.hasOwnProperty.call(roles, role)) return;
+  var role = new URLSearchParams(search).get('lens'), at = '', has = Object.prototype.hasOwnProperty;
+  if (!role) { try { role = sessionStorage.getItem('lens'); } catch (e) {} }
+  if (role && has.call(roles, role)) { at = role; try { sessionStorage.setItem('lens', role); } catch (e) {} }
+  // opened from a scene on the home page: the way back is that scene, whether
+  // or not the reader has chosen a role (build/home/06-back.js leaves the note)
+  try {
+    var from = JSON.parse(sessionStorage.getItem('from') || 'null');
+    if (from && from.to === location.pathname.split('/').pop() && has.call(roles, from.role)) { role = from.role; at = from.at; }
+  } catch (e) {}
+  if (!at) return;
   var label = roles[role];
-  var target = '/?lens=' + encodeURIComponent(role);
+  var hrefFor = window.__hrefFor || function (dest, st) {
+    var h = dest.indexOf('#') >= 0 ? dest.slice(dest.indexOf('#')) : '';
+    var base = h ? dest.slice(0, dest.indexOf('#')) : dest;
+    var u = new URL(base, location.href);
+    if (st && st.lens && st.lens !== 'all') u.searchParams.set('lens', st.lens);
+    else u.searchParams.delete('lens');
+    var file = u.pathname.split('/').pop() || 'index.html';
+    return file + u.search + h;
+  };
+  var target = hrefFor('index.html#' + at, { lens: role });
   document.querySelectorAll('a[href*="resume.html"]').forEach(function (link) {
     var url = new URL(link.getAttribute('href'), location.href);
     if (url.origin === location.origin && /(^|\/)resume\.html$/.test(url.pathname)) {
-      url.searchParams.set('lens', role);
-      link.setAttribute('href', 'resume.html' + url.search + url.hash);
+      link.setAttribute('href', hrefFor('resume.html' + url.search + url.hash, { lens: role }));
     }
   });
   var more = nav.querySelector('.hire-more');
@@ -222,8 +541,8 @@ document.addEventListener('DOMContentLoaded', function () {
   back.className = 'hire-back';
   back.href = target;
   back.textContent = 'Back to ' + label;
-  var right = document.querySelector('#__rb .__rb-right');
-  if (right) right.insertBefore(back, right.firstChild);
+  var places = document.querySelector('#__rb .__rb-go');
+  if (places) places.insertBefore(back, places.firstChild);
   else {
     back.classList.add('hire-back-standalone');
     document.body.insertBefore(back, document.body.firstChild);
@@ -231,54 +550,38 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script><!--/__hire-->
 <!--__rbp-->
-<!-- The pill styles itself: this block used to live only with the top bar,
-     so the seven tool pages, which carry the pill alone, rendered it as an
-     unstyled link at the very end of the document. Whatever carries the
-     pill now carries its style. -->
+<!-- The way back that follows a reader down a long page, and what every
+     standalone piece shares at its foot. A tool's own two links stand in a
+     row at its top. -->
 <style id="__rbp-style">
 #__rb-pill{
-  position:fixed;left:14px;bottom:14px;z-index:2147483000;
-  display:inline-flex;align-items:center;gap:.45rem;padding:.58rem .9rem;
-  background:rgba(22,21,15,.93);color:#faf9f6;text-decoration:none;border-radius:99px;
-  font:600 12.5px/1 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  border:1px solid rgba(255,255,255,.16);box-shadow:0 6px 22px rgba(0,0,0,.28);
+  position:fixed;left:14px;bottom:14px;z-index:2147483000;box-sizing:border-box;
+  display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .9rem;
+  background:#faf9f6;color:#55524a;text-decoration:none;border:1px solid #bfb9aa;border-radius:0;
+  font:560 14.7px/1 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:0;
   opacity:0;transform:translateY(6px);pointer-events:none;
   transition:opacity .2s ease,transform .2s ease;
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
 }
-#__rb-pill.__on{opacity:1;transform:none;pointer-events:auto}
-#__rb-pill:hover{background:#16150f;color:#fff}
+#__rb-pill.__on,#__rb-pill:focus-visible{opacity:1;transform:none;pointer-events:auto}
+#__rb-pill:hover{background:#16150f;border-color:#16150f;color:#faf9f6}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
-  :root:not([data-theme="light"]) #__rb-pill:hover{background:#fff;color:#000}
+  :root:not([data-theme="light"]) #__rb-pill{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
+  :root:not([data-theme="light"]) #__rb-pill:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 }
-:root[data-theme="dark"] #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
-:root[data-theme="dark"] #__rb-pill:hover{background:#fff;color:#000}
+:root[data-theme="dark"] #__rb-pill{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
+:root[data-theme="dark"] #__rb-pill:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 @media (prefers-reduced-motion:reduce){#__rb-pill{transition:none}}
 @media print{#__rb-pill{display:none !important}}
-#__rb-pill.__rb-pair{
-  max-width:calc(100% - 28px);padding:0;border:0;background:none;
-  box-shadow:none;border-radius:0;backdrop-filter:none;gap:6px;
+/* It floats only where the margin holds it. Anywhere narrower it would lie on
+   the first words of every line, so it stands at the foot of the page. */
+@media (max-width:95.99rem){
+  #__rb-pill{position:static;display:flex;width:auto;margin:0;padding:.75rem calc(clamp(20px,4vw,48px) + max(0px,50% - 656px)) 1.25rem;opacity:1;transform:none;pointer-events:auto;transition:none;
+    background:none;border:0;color:#14509b;font-size:15px;font-weight:560}
+  :root[data-theme="dark"] #__rb-pill{background:none;color:#8fb6ee}
+  #__rb-pill:hover,:root[data-theme="dark"] #__rb-pill:hover{background:none;text-decoration:underline;text-underline-offset:.25em}
+  #__rb-pill:hover{color:#14509b}
+  :root[data-theme="dark"] #__rb-pill:hover{color:#8fb6ee}
 }
-/* The single pill's dark-face and hover fills outrank the rule above, and
-   showed as a light block in the gap between the two links. The pair is a
-   container, not a surface: only its links are painted. */
-:root #__rb-pill.__rb-pair,:root #__rb-pill.__rb-pair:hover{
-  background:none;border-color:transparent;box-shadow:none;
-  -webkit-backdrop-filter:none;backdrop-filter:none
-}
-#__rb-pill.__rb-pair a{
-  display:block;min-width:0;box-sizing:border-box;padding:10px 8px;
-  font:inherit;line-height:1.25;text-align:center;overflow-wrap:anywhere;
-  background:#16150f;color:#faf9f6;border:1px solid #8a847c;border-radius:0;text-decoration:none
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
-}
-:root[data-theme="dark"] #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
-#__rb-pill.__rb-pair a:hover{ text-decoration:underline }
-#__rb-pill.__rb-pair a:focus-visible,#__rb a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
-body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
 /* A tool keeps its original provenance line in the end card. */
 #__rb-from{margin:0;font:400 13px/1.45 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#66635a;max-width:70ch}
 #__rb-from b{font-weight:600;color:#55524a}
@@ -288,30 +591,112 @@ body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
 }
 :root[data-theme="dark"] #__rb-from{color:#8f929a}
 :root[data-theme="dark"] #__rb-from b{color:#b9bbc1}
+#passage-return{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem .85rem;padding:.55rem clamp(1rem,4vw,2rem);background:#faf9f6;border-bottom:1px solid #ddd9cf;border-left:3px solid #14509b;font:500 13px/1.4 system-ui,-apple-system,sans-serif;color:#16150f}
+#passage-return .passage-ret-info{color:#55524a}
+#passage-return .passage-ret-acts{display:inline-flex;align-items:center;gap:.5rem}
+#passage-return .passage-ret-link{display:inline-flex;align-items:center;min-height:44px;padding:0 .65rem;background:#faf9f6;border:1px solid #bfb9aa;color:#14509b;text-decoration:none}
+#passage-return .passage-ret-x{min-width:44px;min-height:44px;padding:0;background:transparent;border:1px solid #bfb9aa;color:#55524a;cursor:pointer;font:inherit}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #passage-return{background:#0d0e11;border-color:#26282d;border-left-color:#8fb6ee;color:#f3f3f0}
+  :root:not([data-theme="light"]) #passage-return .passage-ret-info{color:#b9bbc1}
+  :root:not([data-theme="light"]) #passage-return .passage-ret-link{background:#0d0e11;border-color:#3c3e45;color:#8fb6ee}
+  :root:not([data-theme="light"]) #passage-return .passage-ret-x{border-color:#3c3e45;color:#b9bbc1}
+}
+:root[data-theme="dark"] #passage-return{background:#0d0e11;border-color:#26282d;border-left-color:#8fb6ee;color:#f3f3f0}
+:root[data-theme="dark"] #passage-return .passage-ret-info{color:#b9bbc1}
+:root[data-theme="dark"] #passage-return .passage-ret-link{background:#0d0e11;border-color:#3c3e45;color:#8fb6ee}
+:root[data-theme="dark"] #passage-return .passage-ret-x{border-color:#3c3e45;color:#b9bbc1}
+@media print{#passage-return{display:none !important}}
+/* A drawing too wide to read on a phone keeps a readable size in a frame of
+   its own that scrolls: a line over it says so, its far edge fades while there
+   is more to see, and the arrow keys scroll it. The page never does. */
+.__fs-cue{display:none}
+@media screen and (max-width:44rem){
+  .__fs-cue{display:block;box-sizing:border-box;width:100%;max-width:none;margin:0 0 .35rem;text-align:right;color:#14509b;
+    font:500 13px/1.4 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:0;text-transform:none}
+  :root[data-theme="dark"] .__fs-cue{color:#8fb6ee}
+  .__fso{width:100%;min-width:0;max-width:100%}
+  .__fs{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding-bottom:.35rem;
+    -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 2.25rem),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 2.25rem),transparent)}
+  .__fs.__end{-webkit-mask-image:none;mask-image:none}
+  .__fs:focus-visible{outline:2px solid #14509b;outline-offset:2px}
+  :root[data-theme="dark"] .__fs:focus-visible{outline-color:#8fb6ee}
+  :is(svg,canvas).__fsd{display:block;width:var(--fsw) !important;min-width:var(--fsw) !important;max-width:none !important;height:auto !important}
+}
 </style>
 <!-- With scripts off nothing ever adds the __on class, and the only way
      back from a tool page vanished. The pill needs its script for the
      scroll threshold, not for existing. -->
 <noscript><style>#__rb-pill{opacity:1 !important;transform:none !important;pointer-events:auto !important}</style></noscript>
-<div id="__rb-pill" class="__rb-pair">
-<a href="research.html">&#8592; Research</a><a href="resume.html">Alex Rajcoomar · Resume</a>
-</div>
+<a id="__rb-pill" href="research.html">&#8592; Research</a>
 <script>
 (function(){
   var p=document.getElementById('__rb-pill'); if(!p) return;
-  /* On a page with the top bar the pill waits until the bar has scrolled
-     out of reach. On a page without one (the tools carry no bar, because a
-     bar inside a full-screen application sits in the wrong place) the pill
-     is the only way back, so it is there from the first paint: a tool
-     screen shorter than the threshold used to strand the reader entirely. */
-  var TH=document.getElementById('__rb')?160:-1;
-  var t=false;
+  /* the pill waits until the bar at the top has scrolled out of reach */
+  var TH=160;
+  var t=false, last=0;
   function run(){ t=false;
-    p.classList.toggle('__on',(window.scrollY||document.documentElement.scrollTop)>TH); }
+    var y=window.scrollY||document.documentElement.scrollTop;
+    if(y<=TH||y>last+4) p.classList.remove('__on');
+    else if(y<last-4) p.classList.add('__on');
+    last=y; }
   function q(){ if(!t){ t=true; requestAnimationFrame(run); } }
   addEventListener('scroll',q,{passive:true}); run();
 })();
-/* the trail, for the pages that carry only the pill (the tools) */
+/* a drawing on a phone: where its smallest label would be drawn well under 9px
+   (under 8.5, so that no frame scrolls for a hair), the drawing is set wide
+   enough for 9 and scrolls in a frame of its own */
+(function(){
+  if(!window.matchMedia) return;
+  var phone=matchMedia('(max-width:44rem)'),FLOOR=9;
+  function smallest(s){
+    var m=0;
+    [].forEach.call(s.querySelectorAll('text'),function(t){
+      if(!t.textContent.trim()) return;
+      var c=t.getScreenCTM(); if(!c) return;
+      var v=parseFloat(getComputedStyle(t).fontSize)*Math.hypot(c.a,c.b);
+      if(v>0&&(!m||v<m)) m=v;
+    });
+    return m;
+  }
+  function frame(s){
+    var o=document.createElement('div'),f=document.createElement('div'),cue=document.createElement('p'),name=s.getAttribute('aria-label')||'';
+    if(!name){ var t=s.querySelector('title'); name=t?t.textContent.trim():''; }
+    f.className='__fs'; f.tabIndex=0; f.setAttribute('role','region');
+    f.setAttribute('aria-label',(name?(name.length>110?name.slice(0,110).replace(/[\s,;:]+\S*$/,''):name.replace(/\.$/,''))+', ':'')+'scrolls sideways');
+    cue.className='__fs-cue'; cue.setAttribute('aria-hidden','true'); cue.textContent='Scroll sideways →';
+    o.className='__fso'; s.parentNode.insertBefore(o,s); o.appendChild(cue); o.appendChild(f); f.appendChild(s);
+    s.classList.add('__fsd');
+    /* a grid or flex cell would otherwise grow to the drawing's width */
+    for(var a=o;a&&a!==document.body;a=a.parentElement)
+      if(/grid|flex/.test(getComputedStyle(a.parentElement).display)) a.style.minWidth='0';
+    f.addEventListener('scroll',function(){ f.classList.toggle('__end',f.scrollLeft+f.clientWidth>=f.scrollWidth-4); },{passive:true});
+    /* a drawing whose left edge is mostly ground opens at its middle */
+    if(s.getAttribute('data-open')==='middle') f.scrollLeft=(f.scrollWidth-f.clientWidth)/2;
+  }
+  function fit(){
+    if(!phone.matches) return;
+    [].forEach.call(document.querySelectorAll('svg[viewBox]'),function(s){
+      if(s.classList.contains('__fsd')||s.closest('.flow,#__rb,#__rb-pill,#__long-idx,button,a')||s.parentElement.closest('svg')) return;
+      var w=s.getBoundingClientRect().width; if(w<30) return;
+      var m=smallest(s); if(!m||m>=FLOOR-.5) return;
+      s.style.setProperty('--fsw',Math.ceil(w*FLOOR/m)+'px'); frame(s);
+    });
+    /* a canvas has no text to measure: it states the size it sets its words at,
+       and its own script redraws it at the new width */
+    [].forEach.call(document.querySelectorAll('canvas[data-words]:not(.__fsd)'),function(c){
+      var r=c.getBoundingClientRect(),d=c.__wide||(c.__wide=+c.getAttribute('data-wide')||1100),m=c.getAttribute('data-words')*r.width/d;
+      if(r.width<30||m>=FLOOR-.5) return;
+      c.style.setProperty('--fsw',Math.ceil(d*FLOOR/c.getAttribute('data-words'))+'px'); frame(c); dispatchEvent(new Event('resize'));
+    });
+  }
+  var due=null;
+  function soon(){ clearTimeout(due); due=setTimeout(fit,120); }
+  addEventListener('load',soon); addEventListener('resize',soon,{passive:true});
+  document.addEventListener('toggle',soon,true); document.addEventListener('click',soon);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(soon);
+})();
+/* the trail, for the pages without the bar (the tools) */
 (function(){
   if(window.__trailed) return; window.__trailed=1;
   if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){
@@ -330,6 +715,137 @@ body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
     }
     put(u+location.hash);
     addEventListener('hashchange',function(){ put(u+location.hash); });
+  }catch(e){}
+})();
+/* Passage return strip for standalone pieces. The address schema below is
+   site.js's own atlas-url block, copied in by the build; check 10b fails
+   when the two differ. */
+/* atlas-url:begin
+   The one place the Atlas address is spelled. The build copies this block,
+   byte for byte, into atlas.html ahead of atlas.js and into the return
+   script of every standalone piece, and fails when a copy drifts or when a
+   view token used anywhere else is not one of VIEWS. Selection is sel and
+   own; mark and owner are read as older spellings and never written. */
+(function (w) {
+  if (w.__atlasUrl) return;
+  var VIEWS = { globe: "Globe", plan: "Planisphere", equal: "Equal Earth", list: "List" };
+  var ALIAS = { eqearth: "equal", planisphere: "plan" };
+  var ROLES = { audit: "Audit", tax: "Tax", fpa: "FP&A", data: "Data", consulting: "Consulting" };
+  var KEYS = ["yaw", "pitch", "zoom", "view", "plan", "sel", "own", "mark", "owner", "doc", "sample", "compare"];
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  function view(v) {
+    v = String(v == null ? "" : v).toLowerCase();
+    if (has(ALIAS, v)) v = ALIAS[v];
+    return has(VIEWS, v) ? v : "globe";
+  }
+  function read(sp) {
+    var v = sp.has("view") ? view(sp.get("view")) : (sp.get("plan") === "1" ? "plan" : null);
+    return {
+      lens: sp.get("lens"), yaw: sp.get("yaw"), pitch: sp.get("pitch"), zoom: sp.get("zoom"), view: v,
+      sel: sp.get("sel") || sp.get("mark"), own: sp.get("own") || sp.get("owner"),
+      doc: sp.get("doc"), sample: sp.get("sample"), compare: sp.get("compare")
+    };
+  }
+  function put(sp, k, v) { if (v == null || v === "" || v === false) sp.delete(k); else sp.set(k, String(v)); }
+  function apply(sp, st) {
+    if ("lens" in st) put(sp, "lens", st.lens && st.lens !== "all" ? st.lens : null);
+    if ("yaw" in st || "pitch" in st) {
+      var ok = st.yaw != null && st.yaw !== "" && st.pitch != null && st.pitch !== "";
+      put(sp, "yaw", ok ? st.yaw : null); put(sp, "pitch", ok ? st.pitch : null);
+    }
+    if ("zoom" in st) put(sp, "zoom", st.zoom != null && +st.zoom !== 1 ? st.zoom : null);
+    if ("view" in st) { sp.delete("plan"); var v = view(st.view); put(sp, "view", v === "globe" ? null : v); }
+    if ("sel" in st) { sp.delete("mark"); put(sp, "sel", st.sel); }
+    if ("own" in st) { sp.delete("owner"); put(sp, "own", st.own); }
+    if ("doc" in st) put(sp, "doc", st.doc);
+    if ("sample" in st) put(sp, "sample", st.sample);
+    if ("compare" in st) put(sp, "compare", st.compare ? "1" : null);
+    return sp;
+  }
+  function strip(sp) { KEYS.forEach(function (k) { sp.delete(k); }); return sp; }
+  function write(st, push) {
+    try {
+      var u = new URL(location.href);
+      apply(u.searchParams, st);
+      var next = u.pathname + u.search + u.hash;
+      if (next === location.pathname + location.search + location.hash) return;
+      if (push) history.pushState(history.state, "", next);
+      else history.replaceState(history.state, "", next);
+    } catch (e) {}
+  }
+  function fromReturn(ret, lens) {
+    var r = lens === "all" ? null : (lens && lens !== "all" ? lens : (ret.lens && ret.lens !== "all" ? ret.lens : null));
+    return {
+      lens: r,
+      yaw: ret.yaw, pitch: ret.pitch, zoom: ret.zoom, view: ret.view,
+      sel: ret.frag || "", own: ret.owner || "", doc: ret.slug || ""
+    };
+  }
+  function label(ret, lens) {
+    var bits = ["Atlas"];
+    if (ret.markTitle) bits.push(ret.markTitle);
+    var v = view(ret.view);
+    if (v !== "globe") bits.push(VIEWS[v]);
+    var r = lens === "all" ? null : (lens && lens !== "all" ? lens : (ret.lens && ret.lens !== "all" ? ret.lens : null));
+    if (r) bits.push(has(ROLES, r) ? ROLES[r] : r);
+    return bits.join(" \u00b7 ");
+  }
+  function returnHref(ret, lens) {
+    var u = new URL("atlas.html", location.href);
+    apply(u.searchParams, fromReturn(ret, lens));
+    return "atlas.html" + u.search;
+  }
+  w.__atlasUrl = { VIEWS: VIEWS, ROLES: ROLES, view: view, read: read, apply: apply, strip: strip,
+                   write: write, fromReturn: fromReturn, label: label, returnHref: returnHref };
+})(window);
+/* atlas-url:end */
+(function(){
+  if(document.getElementById('passage-return')) return;
+  try{
+    if(location.hash && location.hash.length>1){
+      var fid=decodeURIComponent(location.hash.slice(1));
+      var tel=document.getElementById(fid);
+      if(tel){
+        var anc=tel.parentElement;
+        while(anc){ if(anc.tagName==='DETAILS'&&!anc.open) anc.open=true; anc=anc.parentElement; }
+      }
+    }
+  }catch(e){}
+  try{
+    var U=window.__atlasUrl;
+    var raw=sessionStorage.getItem('atlas.return');
+    if(!raw||!U) return;
+    var ret=JSON.parse(raw);
+    if(!ret||!ret.docUrl) return;
+    var pageFile=location.pathname.split('/').pop()||'index.html';
+    var destFile=String(ret.docUrl).split('#')[0].split('?')[0].split('/').pop();
+    if(destFile && destFile!==pageFile) return;
+    var role=new URLSearchParams(location.search).get('lens')||sessionStorage.getItem('lens')||ret.lens||'all';
+    if(role!=='all'&&!Object.prototype.hasOwnProperty.call(U.ROLES,role)) role='all';
+    var nav=document.createElement('nav');
+    nav.id='passage-return';
+    nav.className='passage-ret';
+    nav.setAttribute('aria-label','Return to Atlas mark');
+    var info=document.createElement('span');
+    info.className='passage-ret-info';
+    info.textContent=U.label(ret,role);
+    var acts=document.createElement('span');
+    acts.className='passage-ret-acts';
+    var a=document.createElement('a');
+    a.className='passage-ret-link';
+    a.href=U.returnHref(ret,role);
+    a.textContent='\u2190 Return to exact Atlas mark';
+    var x=document.createElement('button');
+    x.type='button';
+    x.className='passage-ret-x';
+    x.setAttribute('aria-label','Dismiss Atlas return bar');
+    x.textContent='\u00d7';
+    x.addEventListener('click',function(){ try{sessionStorage.removeItem('atlas.return');}catch(e){} nav.remove(); });
+    acts.appendChild(a); acts.appendChild(x);
+    nav.appendChild(info); nav.appendChild(acts);
+    var rb=document.getElementById('__rb');
+    if(rb&&rb.parentNode) rb.parentNode.insertBefore(nav,rb.nextSibling);
+    else document.body.insertBefore(nav,document.body.firstChild);
   }catch(e){}
 })();
 </script>

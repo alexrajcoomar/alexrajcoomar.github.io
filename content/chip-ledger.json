@@ -1,5 +1,5 @@
 {
- "note": "Inputs of chip-ledger.html. 'quarter', 'gains' and 'margins' are figures read in company earnings releases; 'claims' are statements an AI chatbot made and what the sources say; 'backout' is the chatbot's own arithmetic; 'practice' holds invented numbers that describe no company. build/chip_ledger.py computes the rest; run it after an edit.",
+ "note": "Inputs of chip-ledger.html. 'quarter', 'gains' and 'margins' are figures read in company earnings releases; 'claims' are statements an AI chatbot made and what the sources say; 'backout' is the chatbot's own arithmetic; 'practice' holds invented numbers that describe no company. 'alphabet' is the useful-life change read in Alphabet's 2023 Form 10-K. build/chip_ledger.py computes the rest; run it after an edit.",
  "quarter": {
   "label": "the quarter ended 25 October 2026",
   "revenue": 115844,
@@ -38,6 +38,10 @@
   4,
   6
  ],
+ "alphabet": {
+  "dep_cut": 3.9,
+  "ni_up": 3.0
+ },
  "floor": 45,
  "backout": {
   "price": 40000,
@@ -118,7 +122,101 @@
    "variable": 4,
    "fixed": 8,
    "volume_fall": 25,
-   "price_fall": 30
+   "price_fall": 30,
+   "tax": 25,
+   "ni_target": 4.5
+  },
+  "learn": {
+   "first": 400,
+   "rate": 85,
+   "n": 8
+  },
+  "spoil": {
+   "inspected": 1000,
+   "good": 880,
+   "normal_pc": 10
+  },
+  "job": {
+   "budget_oh": 12000000,
+   "budget_mh": 400000,
+   "actual_oh": 12600000,
+   "actual_mh": 410000,
+   "dm": 900000,
+   "dl": 300000,
+   "job_mh": 20000,
+   "wip": 1230000,
+   "fg": 2460000,
+   "cogs": 8610000
+  },
+  "abc": {
+   "setup": 2000000,
+   "setups_cons": 100,
+   "setups_cust": 300,
+   "eng": 3000000,
+   "hrs_cons": 1000,
+   "hrs_cust": 5000,
+   "units_cons": 100000,
+   "units_cust": 5000
+  },
+  "budget": {
+   "sales_q1": 50000,
+   "sales_q2": 60000,
+   "beg_fg": 10000,
+   "end_fg_pc": 20,
+   "stacks": 8,
+   "next_prod": 58000,
+   "beg_dm": 60000,
+   "end_dm_pc": 15,
+   "px": 500,
+   "cash_beg": 5200000,
+   "receipts": 40500000,
+   "payments": 48000000,
+   "min_cash": 3000000,
+   "borrow_mult": 1000000
+  },
+  "flex": {
+   "qs": 100000,
+   "price": 30000,
+   "var": 10000,
+   "fixed": 1200000000,
+   "qa": 90000,
+   "actual_oi": 595000000
+  },
+  "mix": {
+   "sp_h": 11,
+   "sp_m": 9,
+   "mix_h": 60,
+   "mix_m": 40,
+   "used_h": 700000,
+   "used_m": 350000,
+   "budget_qty": 1000000
+  },
+  "bundle": {
+   "price": 500000,
+   "ssp_hw": 480000,
+   "ssp_sup": 120000,
+   "months": 36
+  },
+  "onerous": {
+   "commit": 20,
+   "value": 12,
+   "penalty": 9
+  },
+  "nrv": {
+   "cost": 50,
+   "nrv": 32,
+   "nrv2": 40
+  },
+  "equity": {
+   "shares": 1000000,
+   "cost_px": 50,
+   "fv_px": 80,
+   "comm": 20000
+  },
+  "impair": {
+   "ca": 300,
+   "fvlcd": 150,
+   "viu": 180
   },
   "make": {
    "units": 50000,
@@ -211,7 +309,7 @@
   },
   {
    "id": "goog",
-   "title": "Alphabet: Form 10-K for 2023, with the change in server lives",
+   "title": "Alphabet: Form 10-K for 2023, with the change in server lives from four years to six",
    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/goog-20231231.htm"
   },
   {

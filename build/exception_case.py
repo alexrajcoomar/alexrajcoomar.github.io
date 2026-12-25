@@ -9,6 +9,12 @@ weighted by its units, and the averages rounded to the cent before they are
 compared or not at all. Averages are exact fractions, so no difference on the
 page is floating-point noise.
 
+The page is written as an audit workpaper: objective, population, procedure,
+four-method results, a multi-stage reconciliation, materiality and
+rounding-cutoff sensitivity, a modeled net-realizable-value screen, and the
+auditor's judgment. Materiality and the cost-to-sell rate are declared
+modeled assumptions in the content file.
+
 The module refuses a file that no longer shows what the page says: rounding
 early drops at least one product from each list and adds none (rounding keeps
 order, so it never can), and weighting changes which products are listed.
@@ -31,6 +37,18 @@ WHO = "exception_case"
 METHODS = (("plain", 0), ("plain", 1), ("units", 0), ("units", 1))
 WEIGH = {"plain": "Every line equally", "units": "Weighted by units"}
 ROUND = {0: "At the end", 1: "Each average first"}
+
+
+# The page's own voice, laid over the shared shell's stylesheet (which
+# build/case_page.py owns and two other pages share). write() keeps this block
+# directly after the shell's and stale() holds the page to it.
+OWN_START = '<style id="exception-case">'
+OWN = OWN_START + r"""
+/* The grounds, inks, serif and lines come from case-method.css. What is this
+   page's own: the result a setting gives stands alone, close under its name. */
+.cp-res{border-top:1px solid var(--rule);padding-top:1rem;scroll-margin-top:14rem}
+.cp-res h3{margin-bottom:0}
+""" + cp.CSS_END
 
 
 def load():
@@ -122,9 +140,76 @@ def facts(d=None):
     # one weighting finds with the most at stake
     hid = max(lost, key=lambda k: (res[("plain", 0)][k]["cents"], k))
     found = max(units - plain, key=lambda k: (res[("units", 0)][k]["cents"], k))
+    wp = workpaper(d, P, res, tot)
     return {"d": d, "P": P, "by": by, "res": res, "tot": tot, "lost": lost, "hid": hid, "found": found,
             "gone": sorted(plain - units), "new": sorted(units - plain),
-            "lines": sum(len(p["cost"]) + len(p["sell"]) for p in P)}
+            "lines": sum(len(p["cost"]) + len(p["sell"]) for p in P), "wp": wp}
+
+
+def runs(d=None):
+    """What the drawings on other pages are made from. Check 65 refuses a seed
+    whose file no longer shows the page's claim; the four runs are computed all
+    the same, so that the build gets as far as that check."""
+    try:
+        return facts(d)
+    except SystemExit:
+        d = d or load()
+        P = generate(d)
+        res = {m: run(P, *m) for m in METHODS}
+        tot = {m: sum((x["cents"] for x in r.values()), Fraction(0)) for m, r in res.items()}
+        return {"res": res, "tot": tot, "P": P, "lines": sum(len(p["cost"]) + len(p["sell"]) for p in P)}
+
+
+def workpaper(d, P, res, tot):
+    """Stages, materiality, rounding bands and a modeled NRV screen.
+    Called only after the four-method holds, so a seed that hides nothing
+    still fails on the original rounding check."""
+    _hold("materiality_dollars" in d and "nrv_cost_to_sell_percent" in d,
+          "the workpaper assumptions are missing from the content file")
+    mat = Fraction(int(d["materiality_dollars"]) * 100)
+    cts = Fraction(int(d["nrv_cost_to_sell_percent"]), 100)
+    bands = [Fraction(str(x)) for x in d["rounding_bands_cents"]]
+    report = res[("units", 0)]
+    stock_units = sum(p["stock"] for p in P)
+    stock_at_cost = sum((_avg(p["cost"], "units") * p["stock"] for p in P), Fraction(0))
+    # stage amounts, all on the weighted unrounded method unless named
+    above_mat = {k: v for k, v in report.items() if v["cents"] >= mat}
+    below_mat = {k: v for k, v in report.items() if v["cents"] < mat}
+    rounded = res[("units", 1)]
+    # modeled NRV: weighted average selling price less the declared cost to sell
+    nrv = {}
+    for p in P:
+        cost = _avg(p["cost"], "units")
+        sell = _avg(p["sell"], "units")
+        nrv_px = sell * (1 - cts)
+        if cost > nrv_px:
+            nrv[p["id"]] = {"cost": cost, "sell": sell, "nrv": nrv_px,
+                            "gap": cost - nrv_px, "cents": (cost - nrv_px) * p["stock"]}
+    nrv_tot = sum((x["cents"] for x in nrv.values()), Fraction(0))
+    # rounding-cutoff: products whose unrounded weighted gap is inside each band
+    band_rows = []
+    for b in bands:
+        hit = []
+        for p in P:
+            gap = _avg(p["cost"], "units") - _avg(p["sell"], "units")
+            if abs(gap) < b:
+                hit.append(p["id"])
+        band_rows.append({"band": b, "ids": sorted(hit), "n": len(hit)})
+    # products early rounding drops from the weighted list, with the gap
+    dropped = sorted(set(report) - set(rounded))
+    # tie-out: listed amounts add to the reported total
+    listed_sum = sum((report[k]["cents"] for k in report), Fraction(0))
+    _hold(listed_sum == tot[("units", 0)], "the weighted list does not foot to its total")
+    mat_sum = sum((above_mat[k]["cents"] for k in above_mat), Fraction(0))
+    below_sum = sum((below_mat[k]["cents"] for k in below_mat), Fraction(0))
+    _hold(mat_sum + below_sum == listed_sum, "materiality split does not foot to the weighted total")
+    return {
+        "mat": mat, "cts": cts, "stock_units": stock_units, "stock_at_cost": stock_at_cost,
+        "above_mat": above_mat, "below_mat": below_mat, "mat_sum": mat_sum, "below_sum": below_sum,
+        "nrv": nrv, "nrv_tot": nrv_tot, "bands": band_rows, "dropped": dropped,
+        "plain_n": len(res[("plain", 0)]), "units_n": len(report),
+        "rounded_n": len(rounded), "mat_n": len(above_mat), "nrv_n": len(nrv),
+    }
 
 
 def csv_text(f=None):
@@ -148,7 +233,7 @@ def _result(f, m):
                    % (k, price(r[k]["cost"], 2 if early else 4), price(r[k]["sell"], 2 if early else 4), num(f["by"][k]["stock"]), dollars(r[k]["cents"]))
                    for k in top)
     return (f'<div class="cp-res" id="r-{how}-{early}"><h3>{WEIGH[how]}, rounded {"before comparing" if early else "only at the end"}</h3>'
-            f'<p class="cp-big">{dollars(f["tot"][m])}</p><p>{len(r)} of {len(f["P"])} products listed.</p>'
+            f'<p class="cp-big recalc">{dollars(f["tot"][m])}</p><p>{len(r)} of {len(f["P"])} products listed.</p>'
             f'<div class="cm-tblwrap"><table><caption>Products with an average cost above their average selling price</caption><thead><tr><th scope="col">Product</th>'
             f'<th scope="col" class="num">Cost</th><th scope="col" class="num">Price</th><th scope="col" class="num">Stock</th><th scope="col" class="num">Amount</th></tr></thead>'
             f'<tbody>{rows}</tbody></table></div></div>')
@@ -189,15 +274,85 @@ def region(d=None):
           '\n<p>It is a list of leads, not a write-down. Three questions come first:</p>'
           '\n<ul><li>Is the cost field really cost? Match a sample to supplier invoices. If cost and price nearly agree across many products, the field may hold a list price.</li>'
           '<li>What will the stock sell for now? Inventory is carried at the lower of cost and net realizable value, which looks ahead to the expected selling price less the costs to finish and sell. An average of past prices only hints at it.</li>'
-          '<li>Which gaps are too small to matter? Decide that with a stated threshold after the test, not by rounding before it.</li></ul>')
+          '<li>Which gaps are too small to matter? Decide that with a threshold set in planning, before the result is known, not by rounding.</li></ul>')
     prow = "".join('<tr><th scope="row">%s</th><td class="num">%s</td><td class="num">%s</td><td class="num">%s</td><td class="num">%s</td><td class="num">%s</td></tr>'
                    % ((p["id"], num(p["stock"])) + tuple(price(_avg(p[k], h)) for h in ("plain", "units") for k in ("cost", "sell"))) for p in P)
     s4 = (f'<p>{n} products, {f["lines"]} price lines and every stock count were generated by a short program from a fixed seed, so anyone can make the same file again. Some products were given costs and prices that nearly meet, and some were given one large purchase and one large clearance sale. That is why the test finds so much here. The seed was also chosen because its file shows every effect at once, and most seeds do not. The size of the differences says nothing about a real company.</p>'
           f'\n<p><a href="{CSV}">Download the price lines (CSV)</a></p>'
           f'\n<details class="cp-more"><summary>Every product&#8217;s averages, to a hundredth of a cent</summary><div class="cm-tblwrap"><table><caption>Average cost and selling price, both ways</caption><thead><tr><th scope="col">Product</th><th scope="col" class="num">Stock</th><th scope="col" class="num">Cost, equal</th><th scope="col" class="num">Price, equal</th><th scope="col" class="num">Cost, weighted</th><th scope="col" class="num">Price, weighted</th></tr></thead><tbody>{prow}</tbody></table></div></details>')
+    W = f["wp"]
+    mat_d = dollars(W["mat"])
+    cts_pct = int(f["d"]["nrv_cost_to_sell_percent"])
+    pop_cost_lines = sum(len(p["cost"]) for p in P)
+    pop_sell_lines = sum(len(p["sell"]) for p in P)
+    s5 = (f'<p class="cm-lede">This is the working paper for the test above. The data are synthetic. The procedures, the tie-outs and the judgment are the ones an inventory file would carry.</p>'
+          f'\n<h3>Objective</h3>\n<p>Identify products whose carrying cost sits above the price the stock has been selling for, quantify the gap on units in stock, and decide which of those gaps survive a stated materiality threshold and a modeled lower-of-cost-and-net-realizable-value screen. The paper does not propose a write-down. It records what the test found and what a reviewer still has to ask.</p>'
+          f'\n<h3>Population</h3>\n<p>{n} products, {pop_cost_lines} cost lines, {pop_sell_lines} selling-price lines, {num(W["stock_units"])} units in stock. Stock at weighted average cost foots to {dollars(W["stock_at_cost"])}. Every line is in <a href="{CSV}">the downloadable file</a>. The seed is {f["d"]["seed"]}.</p>'
+          f'\n<h3>Procedure</h3>\n<ol><li>Generate the file from the seed and refuse a file that no longer shows the four-method effects.</li>'
+          f'<li>Run the cost-above-price test four ways: equal or unit-weighted averages, rounded at the end or rounded before the comparison.</li>'
+          f'<li>Carry forward the unit-weighted, unrounded list: {W["units_n"]} products and {dollars(tot[("units", 0)])}.</li>'
+          f'<li>Reconcile that list through rounding, materiality and a modeled NRV screen, footing each stage.</li>'
+          f'<li>Record the judgment: method, threshold, and the questions that come before any write-down.</li></ol>')
+    rec_rows = (
+        f'<tr><th scope="row">1. Population</th><td class="num">{n}</td><td class="num">{num(W["stock_units"])}</td><td class="num">{dollars(W["stock_at_cost"])}</td><td>Stock at weighted average cost</td></tr>'
+        f'<tr><th scope="row">2. Equal averages, round at the end</th><td class="num">{len(res[("plain", 0)])}</td><td class="num"></td><td class="num">{dollars(tot[("plain", 0)])}</td><td>Leads only; lines count equally</td></tr>'
+        f'<tr><th scope="row">3. Equal averages, round first</th><td class="num">{len(res[("plain", 1)])}</td><td class="num"></td><td class="num">{dollars(tot[("plain", 1)])}</td><td>Rounding dropped {len(f["lost"])} products</td></tr>'
+        f'<tr><th scope="row">4. Weighted, round at the end</th><td class="num">{W["units_n"]}</td><td class="num"></td><td class="num">{dollars(tot[("units", 0)])}</td><td>Carried-forward list</td></tr>'
+        f'<tr><th scope="row">5. Weighted, round first</th><td class="num">{len(res[("units", 1)])}</td><td class="num"></td><td class="num">{dollars(tot[("units", 1)])}</td><td>Rounding dropped {_names(W["dropped"]) if W["dropped"] else "none"}</td></tr>'
+        f'<tr><th scope="row">6. Weighted list at or above {mat_d}</th><td class="num">{W["mat_n"]}</td><td class="num"></td><td class="num">{dollars(W["mat_sum"])}</td><td>Modeled materiality</td></tr>'
+        f'<tr><th scope="row">7. Weighted list below {mat_d}</th><td class="num">{len(W["below_mat"])}</td><td class="num"></td><td class="num">{dollars(W["below_sum"])}</td><td>Below the modeled threshold</td></tr>'
+        f'<tr><th scope="row">8. Modeled NRV screen</th><td class="num">{W["nrv_n"]}</td><td class="num"></td><td class="num">{dollars(W["nrv_tot"])}</td><td>Cost above modeled NRV</td></tr>'
+    )
+    s6 = (f'<p>Each stage starts from the same {f["lines"]} price lines. The carried-forward total is the weighted, unrounded list. Stages 6 and 7 split that list at the modeled threshold and must add back to it. Stage 8 is a different test: it asks whether cost exceeds a modeled net realizable value, not whether cost exceeds the average of past prices.</p>'
+          f'\n<div class="cm-tblwrap"><table><caption>Multi-stage reconciliation of the inventory exception</caption><thead><tr><th scope="col">Stage</th><th scope="col" class="num">Products</th><th scope="col" class="num">Stock units</th><th scope="col" class="num">Amount</th><th scope="col">Note</th></tr></thead><tbody>{rec_rows}</tbody></table></div>'
+          f'\n<p>Tie-out: the {W["units_n"]} products on the carried-forward list add to {dollars(tot[("units", 0)])}. The materiality split adds {dollars(W["mat_sum"])} and {dollars(W["below_sum"])} to the same total.</p>')
+    band_html = "".join(
+        '<tr><th scope="row">under %s cent%s</th><td class="num">%d</td><td>%s</td></tr>'
+        % (format(float(b["band"]), "g"), "" if float(b["band"]) == 1 else "s", b["n"],
+           _names(b["ids"]) if b["ids"] else "none")
+        for b in W["bands"])
+    below_rows = "".join(
+        '<tr><th scope="row">%s</th><td class="num">%s</td><td class="num">%s</td><td class="num">%s</td></tr>'
+        % (k, price(W["below_mat"][k]["cost"], 4), price(W["below_mat"][k]["sell"], 4), dollars(W["below_mat"][k]["cents"]))
+        for k in sorted(W["below_mat"], key=lambda k: (-W["below_mat"][k]["cents"], k)))
+    above_rows = "".join(
+        '<tr><th scope="row">%s</th><td class="num">%s</td><td class="num">%s</td><td class="num">%s</td></tr>'
+        % (k, price(W["above_mat"][k]["cost"], 4), price(W["above_mat"][k]["sell"], 4), dollars(W["above_mat"][k]["cents"]))
+        for k in sorted(W["above_mat"], key=lambda k: (-W["above_mat"][k]["cents"], k)))
+    s7 = (f'<p class="cp-note"><b>MODELED threshold.</b> Materiality here is {mat_d}, declared in the content file. It is not a figure from a real engagement. It is set in planning, before the result is known, and applied once the list is drawn. A threshold chosen after seeing the list could be chosen to clear it, and rounding the averages first is a threshold nobody stated.</p>'
+          f'\n<p>Of the {W["units_n"]} products on the carried-forward list, {W["mat_n"]} sit at or above {mat_d} and {len(W["below_mat"])} sit below it. The amounts below the threshold add to {dollars(W["below_sum"])}.</p>'
+          f'\n<div class="cm-tblwrap"><table><caption>Carried-forward products at or above the modeled threshold of {mat_d}</caption><thead><tr><th scope="col">Product</th><th scope="col" class="num">Cost</th><th scope="col" class="num">Price</th><th scope="col" class="num">Amount</th></tr></thead><tbody>{above_rows}</tbody></table></div>'
+          + (f'\n<div class="cm-tblwrap"><table><caption>Carried-forward products below the modeled threshold of {mat_d}</caption><thead><tr><th scope="col">Product</th><th scope="col" class="num">Cost</th><th scope="col" class="num">Price</th><th scope="col" class="num">Amount</th></tr></thead><tbody>{below_rows}</tbody></table></div>' if below_rows else "")
+          + f'\n<h3>Rounding-cutoff sensitivity</h3>\n<p>A product whose weighted cost and weighted price differ by less than half a cent can leave the list if both averages are rounded to the cent before they are compared. The bands below count products whose unrounded weighted gap is smaller than the stated cutoff, whether or not cost is currently above price.</p>'
+          f'\n<div class="cm-tblwrap"><table><caption>Products whose weighted cost and price sit inside each rounding band</caption><thead><tr><th scope="col">Band</th><th scope="col" class="num">Products</th><th scope="col">Which</th></tr></thead><tbody>{band_html}</tbody></table></div>'
+          f'\n<p>Rounding first drops {_names(W["dropped"]) if W["dropped"] else "no product"} from the weighted list. Those products are the ones whose unrounded gap was real and whose rounded averages met.</p>')
+    nrv_rows = "".join(
+        '<tr><th scope="row">%s</th><td class="num">%s</td><td class="num">%s</td><td class="num">%s</td><td class="num">%s</td><td class="num">%s</td></tr>'
+        % (k, price(W["nrv"][k]["cost"], 4), price(W["nrv"][k]["sell"], 4), price(W["nrv"][k]["nrv"], 4),
+           num(f["by"][k]["stock"]), dollars(W["nrv"][k]["cents"]))
+        for k in sorted(W["nrv"], key=lambda k: (-W["nrv"][k]["cents"], k)))
+    only_nrv = sorted(set(W["nrv"]) - set(res[("units", 0)]))
+    only_px = sorted(set(res[("units", 0)]) - set(W["nrv"]))
+    s8 = (f'<p class="cp-note"><b>MODELED NRV.</b> IAS 2 carries inventory at the lower of cost and net realizable value. This file has no current selling prices and no costs to finish or sell. The screen below takes the weighted average of past selling prices, deducts a modeled {cts_pct}% cost to sell, and lists a product when weighted cost exceeds that modeled NRV. It is a sensitivity, not a measurement of a real inventory.</p>'
+          f'\n<p>The modeled screen lists {W["nrv_n"]} products and {dollars(W["nrv_tot"])}. The cost-above-past-price test listed {W["units_n"]} products and {dollars(tot[("units", 0)])}.</p>'
+          f'\n<p>On the NRV screen and not on the price screen: {_names(only_nrv) if only_nrv else "none"}. On the price screen and not on the NRV screen: {_names(only_px) if only_px else "none"}.</p>'
+          f'\n<div class="cm-tblwrap"><table><caption>Modeled NRV screen: weighted cost above weighted past price less {cts_pct}% cost to sell</caption><thead><tr><th scope="col">Product</th><th scope="col" class="num">Cost</th><th scope="col" class="num">Past price</th><th scope="col" class="num">Modeled NRV</th><th scope="col" class="num">Stock</th><th scope="col" class="num">Amount</th></tr></thead><tbody>{nrv_rows}</tbody></table></div>')
+    s9 = (f'<p>Carry forward the weighted, unrounded list, then apply the stated threshold. On this file that is {W["mat_n"]} products and {dollars(W["mat_sum"])} at or above {mat_d}, with {dollars(W["below_sum"])} left below it. Write the method, the rounding point and the threshold beside the number.</p>'
+          f'\n<p>Judgment recorded on this paper:</p>\n<ul>'
+          f'<li>Weight by units. IAS 2 weighted average cost uses the units behind each price. A line for hundreds of units does not count the same as a line for five.</li>'
+          f'<li>Round at the end. Early rounding can only shorten the list, and on this file it hides {_names(f["lost"])} when lines count equally.</li>'
+          f'<li>Set materiality in planning and apply it after the test. Rounding is not a substitute for a threshold.</li>'
+          f'<li>Treat the modeled NRV screen as a follow-up question, not as the reported exception. Past prices only hint at net realizable value.</li>'
+          f'<li>Do not call the list a write-down until cost is vouched to invoices and a current selling price, less costs to finish and sell, is on the file.</li></ul>'
+          f'\n<p>The seed was chosen because its file shows every four-method effect at once. A seed that loses no product to early rounding is refused by the generator, which is the falsification the build holds.</p>')
     secs = [cp.section(i, rail, hid, t, b_) for i, (rail, hid, t, b_) in enumerate((
         ("The test", "test", "Run the test", s1), ("Compare", "compare", "Why the answers differ", s2),
-        ("Judgment", "judgment", "Which answer to report", s3), ("Data", "data", "The synthetic file", s4)), 1)]
+        ("Judgment", "judgment", "Which answer to report", s3), ("Data", "data", "The synthetic file", s4),
+        ("Workpaper", "workpaper", "Objective, population, procedure", s5),
+        ("Reconcile", "reconcile", "Multi-stage reconciliation", s6),
+        ("Cutoff", "cutoff", "Materiality and rounding cutoff", s7),
+        ("NRV", "nrv", "Modeled net realizable value", s8),
+        ("Conclusion", "conclusion", "Auditor judgment on the file", s9)), 1)]
     script = """
 <script>
 (function(){
@@ -208,12 +363,27 @@ def region(d=None):
     var b=set.querySelectorAll("button");
     for(i=0;i<b.length;i++) b[i].setAttribute("aria-pressed", String(b[i].dataset.how ? b[i].dataset.how===how : b[i].dataset.early===early));
   }
+  // the rule beside a figure the reader has just run takes the accent, then lets go
+  var ran;
+  function mark(){
+    var el=document.querySelector("#r-"+how+"-"+early+" .recalc"); if(!el) return;
+    clearTimeout(ran);
+    [].forEach.call(document.querySelectorAll(".recalc.now"),function(x){ x.classList.remove("now"); });
+    el.classList.add("now");
+    ran=setTimeout(function(){ el.classList.remove("now"); },350);
+  }
   set.addEventListener("click",function(e){
     var b=e.target.closest("button"); if(!b) return;
+    var was=how+"-"+early;
     if(b.dataset.how) how=b.dataset.how; else early=b.dataset.early;
     show();
+    if(how+"-"+early!==was) mark();
   });
+  // an address that names a result opens on it: the home page links the weighted one
+  var at=/^#r-(plain|units)-([01])$/.exec(location.hash);
+  if(at){ how=at[1]; early=at[2]; }
   set.hidden=false; show();
+  if(at) document.getElementById(at[0].slice(1)).scrollIntoView();
 })();
 </script>
 """
@@ -230,14 +400,37 @@ def stale():
     why = cp.stale(PAGE, region(), "build/exception_case.py")
     if why:
         return why
+    page = open(os.path.join(cp.ROOT, PAGE), encoding="utf-8").read()
+    if cp.CSS_START + cp.CSS + cp.CSS_END + "\n" + OWN not in page:
+        return "the page's stylesheet differs from build/exception_case.py"
     path = os.path.join(cp.ROOT, CSV)
     if not os.path.exists(path) or open(path, encoding="utf-8").read() != csv_text():
         return "the file it offers, %s, is not the one the seed generates; run python3 build/exception_case.py" % CSV
     return ""
 
 
+def _write_own():
+    """Put this page's stylesheet directly after the shell's. True when the
+    file changed."""
+    path = os.path.join(cp.ROOT, PAGE)
+    old = open(path, encoding="utf-8").read()
+    new = old
+    i = new.find(OWN_START)
+    if i >= 0:
+        j = new.index(cp.CSS_END, i) + len(cp.CSS_END)
+        new = new[:i].rstrip("\n") + new[j:]
+    shell = cp.CSS_START + cp.CSS + cp.CSS_END
+    _hold(shell in new, "the page has lost the shared stylesheet")
+    new = new.replace(shell, shell + "\n" + OWN, 1)
+    if new == old:
+        return False
+    open(path, "w", encoding="utf-8").write(new)
+    return True
+
+
 def write():
     moved = cp.write(PAGE, TITLE, region())
+    moved = _write_own() or moved
     path, text = os.path.join(cp.ROOT, CSV), csv_text()
     if not os.path.exists(path) or open(path, encoding="utf-8").read() != text:
         open(path, "w", encoding="utf-8").write(text)

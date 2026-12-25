@@ -1,0 +1,247 @@
+/* One voice for the pieces. Each piece is a file with styles of its own, made
+   at a different time; this sheet comes after them and gives every one the
+   ground, inks, titles and controls of the page the reader came from. It
+   changes no word and no number. Colour that carries a meaning with a key is
+   left alone, and so is a sheet drawn for letter paper. build/build_site.py
+   links it from the head of every piece; checks 69 to 71 read it back. */
+
+@font-face{font-family:"InterVar";font-style:normal;font-weight:100 900;font-display:swap;src:url("InterVariable-sub.woff2") format("woff2")}
+@font-face{font-family:"SourceSerif4";font-style:normal;font-weight:400 640;font-display:swap;src:url("fonts/sourceserif4-chrome.woff2") format("woff2")}
+@font-face{font-family:"SourceSerif4";font-style:italic;font-weight:400;font-display:swap;src:url("fonts/sourceserif4-chrome-italic.woff2") format("woff2")}
+
+/* ---- the title carries across: the page a reader leaves names the title
+   that was pressed, the head of each piece names its own title the same way
+   and opts in there, where the browser reads it before the first frame, and
+   the browser moves one into the other. The name in the bar stays put.
+   With less motion asked for, or in a browser without the feature, a page
+   change is a page change. ---- */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.32s;animation-timing-function:cubic-bezier(.16,.84,.24,1)}
+::view-transition-group(piece-title){animation-duration:.32s;animation-timing-function:cubic-bezier(.3,0,.1,1)}
+#__rb .__rb-home{view-transition-name:brand}
+@media (prefers-reduced-motion:reduce){
+  ::view-transition-old(root),::view-transition-new(root),::view-transition-group(piece-title){animation:none !important}
+}
+
+/* ---- the ground and the inks, one set in each theme. The pieces call them by
+   many names; each name takes the site's value on screen. Paper keeps what the
+   piece prints with. ---- */
+@media screen{
+  :root,.viz-root{
+    --pc-paper:#faf9f6;--pc-panel:#f2f0e9;--pc-panel-2:#ebe8df;--pc-ink:#16150f;--pc-ink-2:#55524a;--pc-ink-3:#66635a;
+    --pc-rule:#ddd9cf;--pc-rule-strong:#bfb9aa;--pc-accent:#14509b;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]),:root:not([data-theme="light"]) .viz-root{
+      --pc-paper:#0d0e11;--pc-panel:#15161a;--pc-panel-2:#1c1d22;--pc-ink:#f3f3f0;--pc-ink-2:#b9bbc1;--pc-ink-3:#8f929a;
+      --pc-rule:#26282d;--pc-rule-strong:#3c3e45;--pc-accent:#8fb6ee;
+    }
+  }
+  :root[data-theme="dark"],:root[data-theme="dark"] .viz-root{
+    --pc-paper:#0d0e11;--pc-panel:#15161a;--pc-panel-2:#1c1d22;--pc-ink:#f3f3f0;--pc-ink-2:#b9bbc1;--pc-ink-3:#8f929a;
+    --pc-rule:#26282d;--pc-rule-strong:#3c3e45;--pc-accent:#8fb6ee;
+  }
+
+  /* the names the pieces use for those values. A name that means something
+     else on some page (line, edge, s1, gold) is not here. */
+  :root,.viz-root{
+    --page-ground:var(--pc-paper) !important;
+  }
+
+  /* a figure is there when the reader arrives at it. Three pieces faded theirs
+     in, and a quick scroll met blank ground. */
+  .js .rise{opacity:1 !important;transform:none !important;transition:none !important}
+}
+
+/* ---- the notes that were typeset from Markdown. site.css draws them for the
+   screen of a manual: a heavy sans title, chips, tinted boxes with a coloured
+   bar. Here they are set like the rest of the site: the serif for the title
+   and the chapters, plain labels, one hairline above each aside. The word on
+   an aside (Warning, Tip) says what it is, so it needs no colour. ---- */
+.doc:has(.docmast){padding-inline:clamp(1.25rem,4vw,3rem)}
+.docbar .inner{padding-inline:clamp(1.25rem,4vw,3rem)}
+.docbar{border-bottom-color:var(--rule)}
+.docmast{padding:clamp(2rem,4.4vw,3.6rem) 0 1.6rem;border-bottom:1px solid var(--rule)}
+.docmast .kick{color:var(--ink-3)}
+.docmast h1,.docmast .docmast-h1{
+  font-family:SourceSerif4,"Source Serif 4",Georgia,serif;font-weight:400;
+  font-size:clamp(2.35rem,4.8vw,4rem);line-height:1.04;letter-spacing:-.026em;max-width:20ch;text-wrap:balance;margin-bottom:.9rem}
+.docmast .dek{font-size:1.125rem;line-height:1.55;max-width:42rem}
+.docmeta{gap:.3rem 1.25rem}
+.docmeta .mchip{border:0;padding:0;white-space:normal;font-weight:500}
+.docmeta .mchip b{font-weight:600}
+/* the note's own h1 repeats the title in the masthead. It is out of sight and
+   still a heading, so a screen reader finds the page's title. */
+.docbody>h1:first-of-type{display:block;position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+/* one rule closes the masthead, and one stands between two parts: a rule the
+   note drew beside a heading that has its own is left out */
+.docmast .dossier{margin-top:1.1rem}
+.docbody>h1:first-of-type+h2,.docbody>h2:first-child{border-top:0;margin-top:0;padding-top:.4rem}
+.docbody>h1:first-of-type+:is(.cal.cal,hr){border-top:0;margin-top:0;padding-top:.2rem}
+.docbody>hr:is(:has(+ h1),:has(+ h2),:has(+ hr),:last-child),.docbody>h1:first-of-type+hr{display:none}
+.docbody{position:relative;font-size:1.0625rem;line-height:1.65}
+/* the words keep their measure; a table of five columns or more takes the width
+   there is, because at the measure its cells were four words wide */
+.docbody{max-width:none}
+.docbody>*{max-width:44rem}
+.docbody>.tw:has(tr>:nth-child(5)),.docbody>.tw:has(td>:nth-child(3)){max-width:none}
+.docbody h1,.docbody h2,.docbody h3{font-family:SourceSerif4,"Source Serif 4",Georgia,serif;font-weight:400;text-wrap:balance}
+.docbody h1{font-size:clamp(1.8rem,3.2vw,2.5rem);line-height:1.1;letter-spacing:-.022em}
+.docbody h2{font-size:clamp(1.6rem,2.7vw,2.1rem);line-height:1.14;letter-spacing:-.02em;margin-top:3.25rem;padding-top:1.4rem}
+.docbody h3{font-size:clamp(1.28rem,1.9vw,1.5rem);line-height:1.22;letter-spacing:-.014em;margin-top:2.3rem}
+.docbody h4,.docbody h5{font-weight:600}
+.docbody h4{font-size:1.0625rem;color:var(--ink)}
+.docbody strong,.docmast .docfrom b{font-weight:600}
+.docbody table{font-size:.9rem}
+.docbody :is(th,td){padding-left:0;padding-right:1.1rem}
+.docbody tbody tr:hover{background:none}
+.docbody pre{border-width:1px 0}
+.toc{border-right:0}
+.toc a,.toc a.on{border-left:0;padding-left:0;background:none}
+.toc a.on{font-weight:600}
+.toc a:hover{background:none;color:var(--accent)}
+.toc .l3 a{padding-left:.9rem}
+.cal.cal,details.cal-q.cal-q{padding:1rem 0 .2rem;background:none;border-left:0;border-top:1px solid var(--rule-strong)}
+.cal .ct{font-weight:600;font-size:1.0625rem}
+.cal .cb p{font-size:1rem}
+.cal.cal .cw{color:var(--ink-3);font-weight:500}
+details.cal-q.cal-q{padding:0;margin-bottom:0}
+details.cal-q + :not(details.cal-q){margin-top:1.5rem}
+details.cal-q > summary{padding:.85rem 0;min-height:2.75rem;box-sizing:border-box}
+details.cal-q .cb{padding:0 0 1rem;border-top:0}
+
+/* ---- three sheets drawn for letter paper, and a workbook. On a screen they ran
+   from one edge of the window to the other in print sizes, and the workbook held
+   the bar inside its page. They stand on the bar's column, at reading size, under
+   a title like every other. Their section colours are theirs. ---- */
+@media screen{
+  :root{--pc-u:16px}
+  @media (min-width:1600px){:root{--pc-u:clamp(16px,min(8px + .5vw,1.76svh),20px)}}
+  body:has(>#__rb)>main:has(>:is(.hero+.lens,.cover+.keybox,.head+.idea,.cover+.wk)){
+    --pc-edge:calc(max(0px,50% - var(--pc-u)*41) + clamp(20px,4vw,48px));
+    box-sizing:border-box;margin:0 var(--pc-edge) 0;width:auto;max-width:64rem;padding:clamp(1.6rem,4vw,3rem) 0 1.5rem}
+  main:has(>:is(.hero+.lens,.cover+.keybox,.head+.idea))>*{border-radius:0}
+  main:has(>:is(.hero+.lens,.cover+.keybox,.head+.idea)) :is(.hero,.cover,.head,.keybox,.sech,.tab,.card,.dia,.stat,.stage,.trap,.traps,.mem,.watch,.cmp,.diagramwrap){border-radius:0}
+  main:has(>:is(.hero+.lens,.cover+.keybox,.head+.idea))>:is(.hero,.cover,.head){
+    background:none;border:0;border-bottom:1px solid var(--pc-rule-strong);padding:0 0 1rem;margin-bottom:1rem;color:var(--pc-ink-2)}
+  main:has(>:is(.hero+.lens,.cover+.keybox,.head+.idea,.cover+.wk))>:is(.hero,.cover,.head) h1{
+    font-family:SourceSerif4,"Source Serif 4",Georgia,serif;font-weight:400;letter-spacing:-.022em;line-height:1.08;color:var(--pc-ink) !important}
+  main:has(>:is(.hero+.lens,.cover+.keybox,.head+.idea))>:is(.hero,.cover,.head) h1{font-size:2.1rem;margin-bottom:.4rem}
+  main>.hero::after{display:none}
+  main>.hero .accent{color:inherit}
+  main>:is(.hero,.head,.cover) :is(.sub,.s){color:var(--pc-ink-2) !important}
+  main>.hero .chip{background:none;border:0;padding:0;margin-right:.8rem;color:var(--pc-ink-2) !important;font-weight:600}
+  main>.hero .chip.chip.warn{background:none;color:var(--red) !important}
+  @media (min-width:48rem){main:has(>:is(.hero+.lens,.cover+.keybox,.head+.idea))>*{zoom:1.24}}
+
+  /* three more sheets, each one column of paper in the middle of the window: the
+     same column as the rest, on the page's own ground */
+  body:has(>#__rb)>:is(.page,.toolbar){--pc-edge:calc(max(0px,50% - var(--pc-u)*41) + clamp(20px,4vw,48px))}
+  html:has(>body>.page),body:has(>#__rb):has(>.page){background:var(--pc-paper) !important}
+  body:has(>#__rb)>.page{margin:0 var(--pc-edge) 0 !important;padding:clamp(1.4rem,3vw,2.4rem) 0 1.5rem;background:none;box-shadow:none;border-radius:0;width:auto}
+  body:has(>#__rb)>.toolbar{padding-inline:var(--pc-edge);justify-content:flex-start;text-align:left}
+  body:has(>#__rb)>.page:has(>.how-strip){max-width:1000px}
+  @media (min-width:48rem){body:has(>#__rb)>.page:has(>.how-strip)>*{zoom:1.2}body:has(>#__rb)>.toolbar+.page{max-width:56rem}body:has(>#__rb)>.toolbar+.page>*{zoom:1.1}}
+  body:has(>#__rb)>.page h1{font-family:SourceSerif4,"Source Serif 4",Georgia,serif;font-weight:400;letter-spacing:-.022em;font-size:30px;color:var(--pc-ink)}
+  body:has(>#__rb)>.page :is(.card,.callout,.decide,.legend,.howto,.cheat){border-radius:0;box-shadow:none}
+  :root:has(body>.page>.how-strip){--paper:var(--pc-paper) !important;--paper-edge:var(--pc-panel) !important;--rule:var(--pc-rule-strong) !important;--rule-soft:var(--pc-rule) !important;--ink:var(--pc-ink) !important;--ink-soft:var(--pc-ink-2) !important;--ink-muted:var(--pc-ink-3) !important}
+
+  html:has(main>.cover+.wk),body:has(>main>.cover+.wk){background:var(--pc-paper) !important}
+  body:has(>main>.cover+.wk){max-width:none;padding:0;color:var(--pc-ink)}
+  main:has(>.cover+.wk){max-width:52rem}
+  main>.cover+.wk,main:has(>.cover+.wk)>:is(.wk,.cover){border-bottom:1px solid var(--pc-rule-strong)}
+  main:has(>.cover+.wk) :is(.kick,.gw,.n,.lab,.notelab,.eyeb){font-family:InterVar,system-ui,sans-serif;text-transform:none;letter-spacing:0;font-size:.875rem;font-weight:500;color:var(--pc-ink-3)}
+  main:has(>.cover+.wk) :is(h2,h3){font-family:SourceSerif4,"Source Serif 4",Georgia,serif;font-weight:400;letter-spacing:-.014em}
+  main:has(>.cover+.wk) :is(p,li):not(.kick,.gw,.n,.lab,.notelab,.thesis,.figs){font-family:InterVar,system-ui,sans-serif}
+  main:has(>.cover+.wk) .rec{border:0;border-top:1px solid var(--pc-rule-strong);border-radius:0;padding:1.1rem 0 1.4rem}
+  main:has(>.cover+.wk) .rec-h{border-bottom:0}
+  main:has(>.cover+.wk) .rec-h h3{font-size:1.4rem}
+  main:has(>.cover+.wk) .eyeb{background:none;padding:0}
+  main:has(>.cover+.wk) .figs{border-radius:0;border:0;background:var(--pc-panel);color:var(--pc-ink-2)}
+  main:has(>.cover+.wk) .figs b{color:var(--pc-ink)}
+  main:has(>.cover+.wk) .thesis{border-left:0;padding-left:0;color:var(--pc-ink-2)}
+  main:has(>.cover+.wk) .howto{border-block:1px solid var(--pc-rule-strong)}
+}
+
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+
+/* a cell is as wide as its longest word: "narrowed" was cut into two lines */
+@media screen{:is(.cm-wrap,.wrap) :is(th,td){overflow-wrap:break-word;word-break:normal}}
+/* and a long address in a transcript folds instead of widening the page */
+@media screen and (min-width:48.01rem){.claim-body-html{overflow-wrap:break-word}}
+
+/* ---- the piece's own controls answer the pointer and the press. The line
+   under a link in the text thickens; whatever is pressed goes quieter while it
+   is held. Nothing moves, so there is nothing to switch off. ---- */
+@media screen{
+  :is(p,li,td,dd,figcaption,blockquote,.docend) a[href]:not(#__rb *,#__rb-hire *,#__rb-pill *,.bar *,footer.site *):hover{text-decoration-thickness:2px}
+  :is(summary,.toolsrow .btn,.rcq,.cp-toggle,.t1-sources a,.t1-editor-return,:is(.cl-in,.pl-mark,.rate,.t1-case-options,.paths,.maptools,.links,.cl-pick) button,button.cl-pick):not(#__rb *,:disabled,.on,[aria-pressed="true"],[aria-selected="true"]):hover{color:var(--pc-accent)}
+  .toolbar button:not(#__rb *):hover{opacity:.86}
+  :is(.cm-wrap,.cp-try,.cp-more,.t1-sources) :is(summary,a):not(#__rb *):hover,:is(.cp-try,.cp-more)>summary:hover,.t1-editor-return:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+  :is(a[href],button,summary,[role="button"],[role="tab"]):not(#__rb *,#__rb-hire *,#__rb-pill *,#__long-idx *,.bar *,footer.site *,:disabled,[aria-disabled="true"]):active{opacity:.62}
+}
+
+/* ---- one feel for whatever answers a hand. A control, a tab, a link and a
+   row take their new colour over a sixth of a second and ease out from
+   wherever they were, so a hand that changes its mind is answered at once. A
+   press lands at once and lets go as slowly. Only colour and line change, so
+   nothing is laid out again. The selectors weigh nothing: a piece that times
+   its own control keeps its timing. A reader who asked for less motion is not
+   in this rule, and paper is not either. ---- */
+@media screen and (prefers-reduced-motion:no-preference){
+  :where(a[href],button,summary,select,[role="button"],[role="tab"],label:has(>input:is([type="checkbox"],[type="radio"]))){
+    transition:color .16s ease-out,background-color .16s ease-out,border-color .16s ease-out,box-shadow .16s ease-out,opacity .16s ease-out,
+      fill .16s ease-out,stroke .16s ease-out,text-decoration-color .16s ease-out,text-decoration-thickness .16s ease-out}
+  /* a toggle that swaps ink for ground would pass through grey words on a grey
+     fill halfway across, so it changes its fill and its words at once */
+  :where([aria-pressed],[aria-selected],.on,:is(.nav,.tabs,.seg,.btnrow) button){transition-property:border-color,box-shadow,opacity}
+  :where(a[href],button,summary,select,[role="button"],[role="tab"],label):active{transition-duration:0s}
+  :where(tbody tr,tbody tr>*){transition:background-color .16s ease-out}
+  /* a drawer opens at once, and the rule it hangs from takes ink */
+  :where(.claim details,.cp-try,details.cal-q){transition:border-color .16s ease-out}
+}
+@media screen{
+  .claim details[open],.cp-try[open],details.cal-q.cal-q[open]{border-top-color:var(--pc-ink-3)}
+}
+
+/* ---- a figure that has just been worked again says so. The thin rule in its
+   margin takes the accent and lets it go; the figure itself has already
+   changed, and nothing counts. build/desk.py and build/exception_case.py name
+   the figure and mark it when the reader runs it. ---- */
+@media screen{
+  .recalc{position:relative}
+  .recalc::before{content:"";position:absolute;left:-.75rem;top:.12em;bottom:.12em;width:2px;background:var(--pc-rule-strong)}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  .recalc::before{transition:background-color .55s ease-out}
+  .recalc.now::before{background:var(--pc-accent);transition-duration:0s}
+}
+
+/* ---- figures in a column line up, and only there ---- */
+table :is(td,th){font-variant-numeric:lining-nums tabular-nums}
+
+/* ---- on paper: the reading, and none of the controls ---- */
+@media print{
+  #__rb,#__rb-pill,#__long-idx,.docbar,.toc,.scrim,.totop,#__rb-hire,.hire-back-standalone{display:none !important}
+  /* the workbook's contents are longer than one page, and ran under the next */
+  main:has(>.cover+.wk)>.cover{height:auto !important}
+  html,body{background:#fff !important}
+  /* a section's number or label stays with the head it stands beside */
+  .sec-grid{display:block !important}
+  .sec-grid>.rail{break-after:avoid;break-inside:avoid;margin-bottom:.4rem}
+  .desk-ctl{break-after:avoid;break-inside:avoid}
+  .desk-kpis,.rail>*{break-inside:avoid}
+  h1,h2,h3,h4,caption,.fig-head,.kicker,.pnum,.sec__num{break-after:avoid;break-inside:avoid}
+  :is(p,ul):has(+ :is(figure,.flow,.tw,table,pre[hidden])){break-after:avoid}
+  .cal.cal{break-inside:auto}
+  .cal .ch{break-after:avoid}
+  /* a printed answer is open: nothing to press, and rules above and below, not a box */
+  html details.cal-q{border-inline:0 !important}
+  html details.cal-q>summary{padding-inline:0 !important}
+  html details.cal-q>summary::after{content:none !important}
+  table:not(:has(tr:nth-child(18))){break-inside:avoid}
+  /* the piece prints its own title under this line, so the line names the source */
+  #__report strong{display:none !important}
+  p,li{orphans:3;widows:3}
+  tr,figure,blockquote{break-inside:avoid}
+  thead{display:table-header-group}
+}

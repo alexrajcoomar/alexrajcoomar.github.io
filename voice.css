@@ -1,0 +1,255 @@
+/* The pieces made before the site had one voice. They were drawn in a system
+   sans or a book serif, with bold titles, tinted cards, round corners and an
+   accent of their own (teal, green, maroon, gold). This sheet gives them the
+   site's: Source Serif 4 at its regular weight for the title and the section
+   heads, Inter for the rest, one blue, hairlines, square corners. It sets no
+   colour that a key on the page explains, and changes no word.
+   build/build_site.py links it from the pieces named in OLD_VOICE. */
+@media screen{
+  :root,.viz-root{
+    /* grounds */
+    --paper:var(--pc-paper) !important;--ground:var(--pc-paper) !important;--page:var(--pc-paper) !important;--bg:var(--pc-paper) !important;
+    --s0:var(--pc-paper) !important;--surface-1:var(--pc-paper) !important;--card:var(--pc-paper) !important;--card-2:var(--pc-paper) !important;
+    --surface:var(--pc-paper) !important;
+    --panel:var(--pc-panel) !important;--panel2:var(--pc-panel) !important;--surface-2:var(--pc-panel) !important;--plane-2:var(--pc-panel) !important;
+    --surface-sunk:var(--pc-panel) !important;--sunk:var(--pc-panel) !important;--paper-2:var(--pc-panel) !important;--chart-surface:var(--pc-paper) !important;
+    --panel-2:var(--pc-panel-2) !important;--surface-3:var(--pc-panel-2) !important;--plane-3:var(--pc-panel-2) !important;
+    /* inks */
+    --ink:var(--pc-ink) !important;--ink-1:var(--pc-ink) !important;--text-primary:var(--pc-ink) !important;--fg:var(--pc-ink) !important;--tp:var(--pc-ink) !important;
+    --ink-2:var(--pc-ink-2) !important;--ink2:var(--pc-ink-2) !important;--ink-soft:var(--pc-ink-2) !important;--text-secondary:var(--pc-ink-2) !important;--ts:var(--pc-ink-2) !important;
+    --ink-3:var(--pc-ink-3) !important;--ink3:var(--pc-ink-3) !important;--ink-faint:var(--pc-ink-3) !important;--ink-muted:var(--pc-ink-3) !important;--text-muted:var(--pc-ink-3) !important;--tm:var(--pc-ink-3) !important;
+    /* lines */
+    --rule:var(--pc-rule) !important;--rule-soft:var(--pc-rule) !important;--grid:var(--pc-rule) !important;--gridline:var(--pc-rule) !important;
+    --hairline:var(--pc-rule) !important;--border:var(--pc-rule) !important;--ring:var(--pc-rule) !important;--bd:var(--pc-rule) !important;
+    --rule-2:var(--pc-rule-strong) !important;--baseline:var(--pc-rule-strong) !important;--axis:var(--pc-rule-strong) !important;
+    --card-light:var(--pc-panel) !important;--ledger:var(--pc-panel) !important;--ledger-2:var(--pc-panel) !important;--accent-bg:var(--pc-panel) !important;--accent-line:var(--pc-rule-strong) !important;
+    --shadow:none !important;--radius:0px !important;
+    /* type */
+    --f-display:SourceSerif4,"Source Serif 4",Georgia,serif !important;--serif:SourceSerif4,"Source Serif 4",Georgia,serif !important;
+    --f-body:InterVar,system-ui,-apple-system,"Segoe UI",sans-serif !important;--f-ui:InterVar,system-ui,-apple-system,"Segoe UI",sans-serif !important;--sans:InterVar,system-ui,-apple-system,"Segoe UI",sans-serif !important;
+    --f-mono:InterVar,system-ui,-apple-system,"Segoe UI",sans-serif !important;--mono:InterVar,system-ui,-apple-system,"Segoe UI",sans-serif !important;
+  }
+  :root{
+    --muted:var(--pc-ink-3) !important;
+    --accent:var(--pc-accent) !important;--accent-ink:var(--pc-accent) !important;--accent-soft:var(--pc-panel) !important;--acc:var(--pc-accent) !important;--tool:var(--pc-accent) !important;
+  }
+  body.viz-root{--accent:var(--pc-ink) !important}
+  :root[data-theme="light"]{--norm:#8a4f0a !important}
+  @media (min-width:100rem){html{font-size:clamp(100%,min(.5rem + .5vw,1.76svh),125%)}}
+  body{background:var(--pc-paper) !important;color:var(--pc-ink);font-family:InterVar,system-ui,-apple-system,"Segoe UI",sans-serif}
+  :is(pre,code,kbd,samp){font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+  /* titles and section heads. A head inside a contents list is a label. */
+  :is(h1,h2):not(#__rb *,#__rb-hire *,#__long *,nav *,.toc *,[class*="rail"]:not(.withrail) *){
+    font-family:SourceSerif4,"Source Serif 4",Georgia,serif !important;font-weight:400 !important;text-transform:none !important;letter-spacing:-.022em !important}
+  h1:not(#__rb *) :is(em,i){font-style:italic;font-weight:400;color:var(--pc-accent)}
+  h3:not(#__rb *,#__rb-hire *,nav *){font-weight:600}
+  :is(h4,h5,h6):not(#__rb *){font-weight:600}
+
+  :is(section,.wrap,main,.main,.withrail>div)>:is(h2,.sechead h2):not(.parthead,.fig-title){font-size:clamp(1.45rem,2.1vw,1.8rem) !important;line-height:1.18}
+  :is(.verdict>h2,h2.parthead):not(#__rb *){font-family:InterVar,system-ui,sans-serif !important;font-weight:500 !important;letter-spacing:0 !important;font-size:.875rem;color:var(--pc-ink-3)}
+  body:has(>#__rb) :is(header:not([class]),div.mast,main:not(.wrap))>h1{font-size:clamp(2.1rem,3.9vw,3.5rem) !important;line-height:1.06}
+  body:has(>#__rb) :is(header:not([class]),div.mast):has(>h1){padding-top:clamp(1.8rem,4vw,3.2rem) !important}
+  :is(header:not([class]),.mast,.masthead):not(#__rb *){border-bottom-width:1px !important;border-bottom-color:var(--pc-rule) !important}
+
+  .hdr :is(.brand,.logo){font-family:SourceSerif4,"Source Serif 4",Georgia,serif;font-weight:400;letter-spacing:-.018em}
+
+  /* a figure that is the finding is set in the serif, as on the home page */
+  :is(.tiles .big,.rec .big,.stat>b,.stat>.v,.stat>.n,.stat .g,.hero-num,.hero-unit,.tile .val,.display,.display-sm,.odo-fig,.key .kv,.rhoval,.ro b,.v-in,.v-out,.vs-v,.tally .n,.verdict .n,.wire-year){
+    font-family:SourceSerif4,"Source Serif 4",Georgia,serif !important;font-weight:400 !important;letter-spacing:-.022em !important;font-variant-numeric:lining-nums !important}
+
+  /* one edge: the page starts where its bar starts, on every screen */
+  body:has(>#__rb){padding-inline:0 !important;padding-top:0 !important;--pc-edge:calc(max(0px,(100% - 82rem)/2) + clamp(1.25rem,4vw,3rem))}
+  body:has(>#__rb)>:is(.wrap,.shell,.layout,main){
+    box-sizing:border-box;width:calc(100% - 2*var(--pc-edge));margin-inline:var(--pc-edge) auto !important;padding-inline:0 !important}
+  body:has(>#__rb)>:is(.topbar,nav.rail){padding-inline:var(--pc-edge) !important}
+  body:has(>#__rb)>:is(.topbar,nav.rail)>:is(.topbar-in,.rail-in){max-width:none;margin:0;padding-inline:0}
+  .shell>aside.rail{padding-left:0;border-right:0;background:var(--pc-paper)}
+  @media (max-width:68rem){.shell>main{padding-inline:0 !important}}
+  @media (max-width:68rem){.shell>aside.rail{padding-left:clamp(1.25rem,4vw,3rem);scroll-padding-left:clamp(1.25rem,4vw,3rem)}}
+
+  /* hairlines instead of boxes */
+  :is(.tiles>li,.stats>.stat,.facts>div,.tiles>.tile):not(#__rb *){background:none !important;border:0 !important;border-top:1px solid var(--pc-rule) !important;padding-inline:0 !important;outline:0}
+  :is(.tiles,.stats,.facts):not(#__rb *){background:none !important;border:0 !important;gap:1.4rem 1.6rem !important}
+  :is(.answer,.thesis,.opinion,.callout,.verdict,.howto>*):not(#__rb *){background:none !important;border:0 !important;border-top:1px solid var(--pc-rule-strong) !important;padding-inline:0 !important}
+
+  /* chips, cards and buttons: square, flat, and quiet */
+  :is(.card,.panel,.tile,.kpi,.stat,.box,.note,.callout,.pill,.chip,.tag,.badge,.btn,.fig,.lab,.tablewrap,.tw,details,select,input,textarea,button):not(#__rb *,#__rb-pill,#__rb-pill *,[type="range"],[type="radio"]){border-radius:0 !important;box-shadow:none !important}
+
+  /* two pieces whose palettes have names of their own. In the revenue atlas the
+     gold marked what matters and the teal marked the rest: the mark is now the
+     blue and the rest is ink. The chapter guide was a navy page in both themes. */
+  :root:has(#revpanel){
+    --accent:var(--pc-ink-2) !important;--accent-ink:var(--pc-ink) !important;
+    --gold:var(--pc-accent) !important;--gold-2:var(--pc-accent) !important;--gold-ink:var(--pc-accent) !important;--gold-soft:var(--pc-panel) !important;--on-gold:var(--pc-paper) !important}
+  body:has(#revpanel){
+    h1 .dot{color:inherit}
+    .stripe{display:none}
+    .dlfmt{background:none;color:inherit;padding:0;letter-spacing:0;font-weight:500}
+    :is(.howto .k,.fignum,.sp-num,.facts .count){background:none;color:var(--pc-ink-3);padding-inline:0;letter-spacing:0;font-weight:500;width:auto}
+    .sp-num{font:400 2.4rem/1 SourceSerif4,Georgia,serif;color:var(--pc-ink)}
+    :is(.decision,.patterns div,.defn){background:none;border:0;border-top:1px solid var(--pc-rule-strong);border-radius:0;padding-inline:0}
+    .rule2 p,details.work:not([open])>summary{background:none;color:var(--pc-ink);border-block:1px solid var(--pc-rule);text-align:left;border-radius:0}
+    h1{font-size:clamp(2.6rem,5.8vw,4.9rem)}
+  }
+  :root:has(.hero-title){
+    --navy:var(--pc-paper) !important;--navy2:var(--pc-paper) !important;--navy3:var(--pc-paper) !important;--navy4:var(--pc-panel) !important;
+    --gold:var(--pc-accent) !important;--gold2:var(--pc-accent) !important;--cream:var(--pc-ink) !important;--cream2:var(--pc-ink) !important;--text:var(--pc-ink-2) !important;--amber:var(--pc-ink) !important;--teal:var(--pc-ink-3) !important}
+  body:has(.hero-title){
+    .hero{background:none;border-bottom:1px solid var(--pc-rule);padding:clamp(1.8rem,4vw,3.2rem) 0 2rem}
+    .hero::before{display:none}
+    .hero-title{font:400 clamp(2.5rem,5.4vw,4.6rem)/1.03 SourceSerif4,Georgia,serif;letter-spacing:-.028em}
+    .hero-title span,.sb-logo .title span{font-style:italic}
+    :is(.exhibit-title,.sb-logo .title){font-family:SourceSerif4,Georgia,serif;font-size:1.25rem;font-weight:400}
+    h3,h4{font-family:InterVar,system-ui,sans-serif;color:var(--pc-ink)}
+    .hero-tag,.lo-card,.ifrs-quote,.exhibit,.je,.eq,table.data th,.je-head{background:none !important;border-radius:0}
+    .hero-tag{border:0;padding:0;font-family:InterVar,system-ui,sans-serif;font-size:.875rem;letter-spacing:0;color:var(--pc-ink-3)}
+    .hero-tags{gap:.3rem 1.25rem}
+    :is(.exhibit,.lo-card,.ifrs-quote){border:0;border-top:1px solid var(--pc-rule-strong);padding-inline:0}
+    .callout,.callout strong,.ifrs-quote p{color:var(--pc-ink-2)}.callout strong{color:var(--pc-ink)}
+    .section{padding-inline:0;border-color:var(--pc-rule)}
+    .sidebar{background:none;border-right:0;padding-right:1.5rem}
+    .sidebar :is(.sb-logo,.sb-section,.sb-link){padding-inline:0;border-left:0;background:none}
+    .sb-link.active{color:var(--pc-ink);font-weight:600}
+    .layout{gap:0 3.5rem}
+    @media (max-width:60rem){.sidebar .sb-link{padding-right:1.1rem}}
+    p,li{font-size:1.0625rem}
+  }
+
+  /* asides and cards on the study sheets. What each one is stands in its first
+     words, so a line above it is enough; a tint and a coloured bar said it twice. */
+  body:has(>#__rb) :is(.warn,.gold,.core,.thesis,.chain,.amb,.traps>li,.fbox,.test,.qbox,.eq,.fxbox,.corner,.split>.card,.arrow,.grid7>.card,.pcard,.dial):not(#__rb *){
+    background:none;border:0;border-top:1px solid var(--pc-rule-strong);border-radius:0;padding-inline:0;color:var(--pc-ink)}
+  body:has(>#__rb) :is(.traps>li,.dial){border-top-color:var(--pc-rule)}
+  body:has(>#__rb) :is(.qbox,.warn,.gold,.core,.eq){border-bottom:0}
+  body:has(>#__rb) :is(figure,.branch,.chip,.wrap>nav,.wrap pre,.ctl button,.rv,h2 .n,.corner .m,.drill,.struct,.figbox,.gapc,.mx,.tbl,.why,.case,.ca,.us,.dl,.dlbtn,.sp-go,.howto,.sm,.checkpoint,.info-box,.step-box,.w-card,.timeline):not(#__rb *){border-radius:0}
+  h2>.n:first-child{background:none !important;color:var(--pc-ink-3);padding:0;margin-right:.6rem;font:inherit}
+  .corner .m{background:none;padding:0}
+  .traps{display:block}
+
+  /* the gap map and the revenue atlas: a week, a step or a topic opens with a line */
+  .gapc,.wrap .step:has(>details,>summary,.num),.mx,.tbl,ol.spine>li,.topic,.dl{background:none !important;border:0 !important;border-top:1px solid var(--pc-rule-strong) !important;border-radius:0 !important;box-shadow:none !important}
+  :is(.gapc,.dl){padding-inline:0 !important}
+  :has(>.gapc){column-gap:1.8rem}
+  .topic{padding-inline:0 !important;margin-inline:0 !important}
+  body:has(#revpanel) :is(.sp-go,.dlbtn,.qbtn,.q,.src,.je,.co,.panel,.fig,.defn,.facts-line,.formula,.rule2 div,.ind5,.recap,.decision,.figsrc,#revpanel,.stepdots i),section.verdict,.gapc *{border-radius:0 !important}
+
+  /* the two dossiers start at the left like every other piece */
+  .masthead.reveal{text-align:left;border-bottom:1px solid var(--pc-rule);padding-top:clamp(1.8rem,4vw,3.2rem);animation:none}
+  .masthead.reveal h1{font-size:clamp(2.6rem,5.8vw,4.9rem);line-height:1.02;margin-inline:0}
+  .masthead.reveal .kicker{color:var(--pc-ink-3)}
+  .masthead.reveal .dek{margin-inline:0;font:400 1.125rem/1.55 InterVar,system-ui,sans-serif;color:var(--pc-ink-2);max-width:42rem}
+  .stat-row{background:none !important;border:0 !important;gap:0 1.6rem;margin-inline:0 !important;max-width:none !important}
+  .stat-row>.stat{border:0;border-top:1px solid var(--pc-rule-strong);padding:.8rem 0 0;text-align:left}
+  .sec-head>.roman{border:0;width:auto;height:auto;font:400 1rem/1 SourceSerif4,Georgia,serif;color:var(--pc-ink-3)}
+  .sec-head .tag{color:var(--pc-ink-3)}
+  .wrap:has(>.masthead.reveal){max-width:62rem;padding-inline:0}
+  .wrap:has(>.masthead.reveal) :is(.founders,.nine,.today){column-gap:2rem}
+  .wrap:has(>.masthead.reveal) :is(.name,.claim){font:600 1rem/1.35 InterVar,system-ui,sans-serif}
+  .wrap>h2{color:var(--pc-ink)}
+  .wrap:has(>.masthead.reveal) :is(.card,.col,.rung-label,.rung-body,.camelot){background:none;border:0;padding-inline:0;color:var(--pc-ink)}
+  .wrap:has(>.masthead.reveal) :is(.card,.camelot){border-top:1px solid var(--pc-rule-strong)}
+  .wrap:has(>.masthead.reveal) :is(.card,.wire-item,.rung,.col) :is(p,.desc,.wire-body){font-size:.9375rem;line-height:1.55;color:var(--pc-ink-2)}
+  .wrap:has(>.masthead.reveal) :is(.dates,.time,.wire-tag,.now-flag,.sub){font-family:InterVar,system-ui,sans-serif;font-size:.8125rem;font-weight:500;color:var(--pc-ink-3)}
+  .wrap:has(>.masthead.reveal) :is(.wire-tag,.now-flag){background:none;border:0;padding:0}
+  .wrap:has(>.masthead.reveal) :is(.camelot p,.camelot .kicker,.lede){color:var(--pc-ink-2)}
+  .wrap:has(>.masthead.reveal) .camelot blockquote{color:var(--pc-ink)}
+  .wires{border-color:var(--pc-rule-strong)}
+  .timelines{border:0 !important;border-top:1px solid var(--pc-rule-strong) !important;column-gap:3rem !important}
+  .ladder{border:0 !important;border-top:1px solid var(--pc-rule-strong) !important}
+  .rung{border-bottom:1px solid var(--pc-rule) !important}
+  .rung-label{font-weight:600;align-items:flex-start !important}
+  .doc .col-head{color:var(--pc-ink-2)}
+  .wrap:has(>.masthead.reveal)>footer{text-align:left}
+
+  /* the study tools: arenas, study system, cockpit and trainer. They stand
+     without the bar, so they start on the column of the row above them. A mode
+     or a chapter is a line with its name, not a tile, and the picture beside
+     the name is left out, because the name and the words under it say it. */
+  body:has(>.__rb-pair){--pc-tool:calc(clamp(16px,4vw,48px) + max(0px,50% - 41rem))}
+  body:has(>.__rb-pair)>:is(.hdr,main,nav.nav){max-width:none;margin-inline:0;padding-inline:var(--pc-tool)}
+  body:has(>.__rb-pair)>.wrap:has(>header.mast),body:has(>.__rb-pair)>nav.jump>.inner{max-width:none;padding-inline:var(--pc-tool) max(var(--pc-tool),100% - var(--pc-tool) - 60rem)}
+  .hdr:not(#__rb *){background:var(--pc-paper);backdrop-filter:none}
+  .hdr .iconbtn{border-color:transparent;background:none}
+  .hdr .iconbtn:hover{border-color:transparent;color:var(--pc-accent)}
+  .hdr .seg{border-radius:0}
+  .screen>h1,body:has(>.__rb-pair)>main>h1{font-size:clamp(1.9rem,3.2vw,2.75rem) !important;line-height:1.08;margin-top:1.4rem}
+  .screen>.tag,.tagline{font-size:1rem;line-height:1.55;max-width:44rem;margin-bottom:1.6rem}
+  :is(.sect,.panel>h3){font-size:.875rem;font-weight:600;color:var(--pc-ink-3)}
+  .btn{font-weight:600}
+  .screen>.btn.ghost.back{padding-inline:0}
+
+  body:has(#modGrid){
+    .chip{border:0;background:none;padding:0;margin-right:.6rem;font-size:0;gap:.3rem;color:var(--pc-ink-3)}
+    .chip>*{font-size:.8125rem;font-weight:500}
+    .chip.chip b{color:var(--pc-ink) !important;font-weight:600}
+    @media (max-width:44rem){.dash{gap:.5rem}.chip{margin-right:0}.dash .iconbtn{width:28px}}
+    .chip .l{display:inline;color:var(--pc-ink-3);font-size:.8125rem}
+    #scr-quiz,#scr-sim,#scr-review{max-width:56rem}
+    .modes{grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:0 1.6rem;margin-bottom:2.2rem}
+    .mode,.mtile,.gentile{background:none;border:0;border-top:1px solid var(--pc-rule-strong);padding:.9rem 0 1.2rem;transition:color .2s;display:flex;flex-direction:column;align-items:flex-start}
+    .mprog{align-self:stretch}
+    .mode:hover{transform:none}
+    :is(.mode,.mtile:not(.locked),.gentile):hover{border-color:var(--pc-accent)}
+    :is(.mode,.mtile:not(.locked),.gentile):hover :is(h3,h4,.t){color:var(--pc-accent)}
+    :is(.mode,.mtile:not(.locked),.gentile):active{border-color:var(--pc-ink)}
+    .mode .mi,.mtile .lock{display:none}
+    .mode h3{font-size:1.0625rem;margin-bottom:.25rem}
+    .mode p{font-size:.875rem;line-height:1.5}
+    .mods{gap:0 1.6rem;grid-template-columns:repeat(auto-fill,minmax(8.6rem,1fr))}
+    .mtile{border-top-color:var(--pc-rule)}
+    .mtile{display:grid;grid-template-columns:auto 1fr;column-gap:.5rem;align-content:start}
+    .mtile>:is(.n,.t,.mprog),.mtile>.best:not(.stars + .best){grid-column:1/-1}
+    .mtile .n{font-size:.8125rem;font-weight:500;color:var(--pc-ink-3)}
+    .mtile .t{font-size:.9375rem;font-weight:600;line-height:1.3}
+    .mtile.locked .t{color:var(--pc-ink-3)}
+    .mtile .best{font-family:inherit;font-size:.8125rem;font-weight:400;color:var(--pc-ink-3)}
+    :is(.mode .hs,.mtile .stars,.res .rstars){color:var(--pc-ink-2)}
+    .mprog{height:2px;border-radius:0}
+    .mprog i{background:var(--pc-accent)}
+    @media (min-width:60rem){
+      .mods{grid-template-columns:repeat(5,1fr)}
+      .mods:has(>:nth-child(11)){grid-template-columns:repeat(6,1fr)}
+      .modes:has(>:nth-child(6)){grid-template-columns:repeat(4,1fr)}
+    }
+    .qcard,.revinfo{background:none;border:0;border-top:1px solid var(--pc-rule-strong);padding-inline:0}
+    .qcard,.revinfo,.boxpill,.opt,.recall,.given,.numin input,.res,.banner,.scen{border-radius:0}
+    .toolsrow{margin-top:1.8rem}
+    .note{border-top:0 !important;font-size:.8125rem;max-width:44rem}
+  }
+
+  body:has(>main>#onepage){
+    :is(.panel,.card,.bl,details.audit,.homestats>.stat){background:none;border:0;border-top:1px solid var(--pc-rule-strong);padding-inline:0}
+    :is(.bl,.homestats>.stat){border-top-color:var(--pc-rule)}
+    #q{max-width:15rem}
+    input:focus-visible{outline:2px solid var(--pc-accent);outline-offset:2px}
+    .homestats{gap:0 1.6rem;margin-top:1.6rem}
+    .homestats .v{font-family:SourceSerif4,"Source Serif 4",Georgia,serif;font-weight:400;font-size:1.6rem;line-height:1.2}
+    details.audit>summary{padding-inline:0}
+    .snode{border-radius:0}
+    .snode:hover{transform:none}
+    .mhead{border-bottom:1px solid var(--pc-rule-strong)}
+    .threadrow{padding-inline:0;border-radius:0;border:0}
+    .threadrow:hover{background:none}
+    .threadrow:hover .tn,.threadrow.on .tn{color:var(--pc-accent)}
+    .threadrow .tn{flex:0 0 17rem;font-weight:600;font-size:.875rem;white-space:normal}
+    .threadrow .tp{font-size:.875rem;line-height:1.5;max-width:46rem}
+    @media (max-width:60rem){.threadrow{flex-wrap:wrap}.threadrow .tn{flex:1 1 calc(100% - 2rem)}.threadrow .tp{padding-left:calc(11px + 9px)}}
+  }
+
+  /* a card that names itself (Takeaway, Pitfall) needs no colour to be told apart */
+  .cards>.cd{background:none;border:0;border-top:1px solid var(--pc-rule-strong);padding:.8rem 0 1rem}
+  .cards>.cd>b:first-child{color:var(--pc-ink);font-size:.9375rem;font-weight:600}
+  .cards:has(>.cd){gap:0 1.6rem}
+  :is(.widget,.oral){border-top-width:1px !important}
+  body:has(>nav.nav)>main :is(.card,.done,.drillbox,.qi,.panel):not(button){background:none !important;border:0 !important;border-top:1px solid var(--pc-rule-strong) !important;padding-inline:0 !important}
+  /* a screen takes the focus so that a reader hears it; it is not a control, and
+     a ring round the whole of it read as a box */
+  .screen:is(:focus,:focus-visible){outline:none}
+  /* the trap drill is added after the end of the page, and belongs before it */
+  body.mode-trap>main{display:flex;flex-direction:column}
+  body.mode-trap>main>#trapdrill{width:100%;max-width:52rem;margin:0;padding-inline:0}
+  #trapdrill *{border-radius:0 !important}
+  body.mode-trap>main>#__rb-hire{order:1}
+  body.mode-trap>main>footer{order:2}
+}

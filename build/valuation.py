@@ -941,6 +941,21 @@ def main():
         "adjustment": round(a_exp - hix, 2),
     }
 
+    # ---- one point of terminal growth, a tenth at a time ----------------------
+    # The home page walks this path across the grid with the growth share held
+    # at the whole per cent the bridge's corners use, which is no column of the
+    # grid. A value read off a straight line between two columns can be a cent
+    # from the model's own, so each step is computed here and recorded.
+    path = {"growth_capex_share_percent": gx,
+            "terminal_growth_tenths_of_a_percent": GRID_TG,
+            "value_per_share": []}
+    for t10 in GRID_TG:
+        tg = t10 / 1000.0
+        f = forecast("path", base, years, fade(organic, tg), capex_intensity, tg,
+                     terminal_capex(gx / 100.0, tg), [dict(r) for r in rows], c13, tax, wacc)
+        eq = f["enterprise_value"] + non_op_total - borrowings
+        path["value_per_share"].append(round(eq * 1000.0 / shares, 2))
+
     # ---- how much the allocation across classes is worth --------------------
     # The temporary difference is split across classes in proportion to net book
     # value, which is a convenience with no evidence behind it. The aggregate is
@@ -1056,6 +1071,7 @@ def main():
         "lattice": lattice,
         "grid": grid,
         "bridge": bridge,
+        "path": path,
         "allocation_sensitivity": allocation_sensitivity,
         "expansion_growth_capex_share": pct(SPECS[0][2] * 100),
     }

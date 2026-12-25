@@ -1,13 +1,22 @@
 {
- "note": "The Tax lens case, would-you-sign.html. Every name and amount here is fictional; no client's data is used. Amounts are in cents. build/sign_case.py computes every total, test and line effect from these rows and writes the page; check 47 holds the page to that computation. The structure comes from Grok's study 'The file' (branch grok/explore-investigation, file 01), first built as PR 36 (claude/tax-door-on-main).",
+ "note": "The Tax lens case, would-you-sign.html. Every name and amount here is fictional or illustrative and synthetic; no client's data is used. Amounts are in cents. build/sign_case.py computes every total, test, line effect, net-income bridge and taxable-income bridge from these rows and writes the page; check 47 holds the page to that computation. The signature pack keeps the original four-slip trap. Three further illustrative files sit in the same synthetic engagement.",
  "year": 2025,
- "client": "a fictional client",
+ "client": "R. Pell, an illustrative Ontario resident (synthetic)",
+ "province": "Ontario",
+ "materiality_cents": 100,
+ "taxwide_line": "Tax Associate (Co-op) at Taxwide Inc.: worked on 200+ client files.",
  "lines": {
   "10100": {"name": "Employment income", "box": "T4 box 14", "src": "cra-10100"},
   "12100": {"name": "Interest and other investment income", "box": "T5 box 13", "src": "cra-12100"},
   "13000": {"name": "Other income", "box": "T4A box 028", "src": "cra-13000"}
  },
  "total_line": {"line": "15000", "name": "Total income", "src": "cra-5000g"},
+ "net_line": {"line": "23600", "name": "Net income", "src": "cra-23600"},
+ "taxable_line": {"line": "26000", "name": "Taxable income", "src": "cra-26000"},
+ "deductions": [
+  {"line": "20800", "name": "RRSP deduction", "cents": 480000, "src": "cra-20800"}
+ ],
+ "line_25700_cents": 0,
  "sources": [
   {"id": "cra-10100", "title": "Line 10100: Employment income", "who": "Canada Revenue Agency",
    "says": "Report on line 10100 the total of the amounts in box 14 of all your T4 slips.",
@@ -15,15 +24,39 @@
   {"id": "cra-12100", "title": "T5 Statement of Investment Income: slip information for individuals", "who": "Canada Revenue Agency",
    "says": "The interest in box 13 of a T5 slip goes on line 12100, Interest and other investment income.",
    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/tax-slips/understand-your-tax-slips/t5-slips/t5-statement-investment-income-slip-information-individuals.html"},
+  {"id": "cra-12100-joint", "title": "Line 12100: Interest and other investment income", "who": "Canada Revenue Agency",
+   "says": "If you hold a joint bank account, generally you report your share of the interest based on how much you contributed to the account.",
+   "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-12100-interest-other-investment-income.html"},
   {"id": "cra-13000", "title": "Line 13000: Other income", "who": "Canada Revenue Agency",
    "says": "Box 028 of a T4A slip is other income reported on line 13000 when it is not reported anywhere else on the return.",
    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-13000-other-income.html"},
   {"id": "cra-5000g", "title": "Federal income tax and benefit information for 2025 (5000-G)", "who": "Canada Revenue Agency",
    "says": "The guide to the 2025 return, covering each income line and total income on line 15000.",
    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/5000-g.html"},
+  {"id": "cra-23600", "title": "Line 23600: Net income", "who": "Canada Revenue Agency",
+   "says": "Claim on line 23600 the result of line 15000 minus the total of lines 20700 to 23500.",
+   "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-23600-net-income.html"},
+  {"id": "cra-26000", "title": "Line 26000: Taxable income", "who": "Canada Revenue Agency",
+   "says": "Report on line 26000 the amount from line 23600 minus the amount from line 25700. Taxable income is the amount used to calculate federal tax and, except Quebec, provincial tax on Form 428.",
+   "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-26000-taxable-income.html"},
+  {"id": "cra-20800", "title": "Line 20800 and Schedule 7: RRSP deduction", "who": "Canada Revenue Agency",
+   "says": "Schedule 7 records the RRSP deduction claimed on line 20800, within the deduction limit on the latest notice of assessment.",
+   "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s7/5000-s7-25e.pdf"},
   {"id": "cra-change", "title": "Changing a tax return", "who": "Canada Revenue Agency",
    "says": "After the notice of assessment, a filed return is changed online through Change my return or ReFILE, or on paper with Form T1-ADJ.",
-   "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/change-your-return.html"}
+   "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/change-your-return.html"},
+  {"id": "ita-2", "title": "Income Tax Act, section 2", "who": "Justice Laws Website",
+   "says": "Tax is paid on taxable income. Taxable income is income for the year plus Division C additions and minus Division C deductions.",
+   "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-2.html"},
+  {"id": "ita-3", "title": "Income Tax Act, section 3", "who": "Justice Laws Website",
+   "says": "Income for a taxation year starts with income from each office, employment, business and property, then applies the remaining section 3 rules.",
+   "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-3.html"},
+  {"id": "ita-5", "title": "Income Tax Act, subsection 5(1)", "who": "Justice Laws Website",
+   "says": "Income from an office or employment is the salary, wages and other remuneration, including gratuities, received in the year.",
+   "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-5.html"},
+  {"id": "ita-12", "title": "Income Tax Act, paragraph 12(1)(c)", "who": "Justice Laws Website",
+   "says": "Interest received or receivable in the year is included in income from property, subject to the method regularly followed by the taxpayer.",
+   "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-12.html"}
  ],
  "from_practice": "",
  "envelope": [
@@ -37,5 +70,49 @@
   {"form": "T5", "issuer": "Bank of Halden", "line": "12100", "cents": 45000},
   {"form": "T5", "issuer": "Bank of Halden", "line": "12100", "cents": 45000},
   {"form": "T5", "issuer": "Fenwick Credit Union", "line": "12100", "cents": 35000}
+ ],
+ "files": [
+  {
+   "id": "B",
+   "title": "Second employer T4 left out of the signature pack",
+   "trap": "The preparer keyed the first T4 that arrived and treated the employment file as complete. Line 10100 asks for box 14 of all T4 slips.",
+   "ita": "ita-5",
+   "cra": "cra-10100",
+   "envelope": [
+    {"form": "T4", "issuer": "Linden Café", "line": "10100", "cents": 4820000, "share_num": 1, "share_den": 1},
+    {"form": "T4", "issuer": "Northline Logistics", "line": "10100", "cents": 1264000, "share_num": 1, "share_den": 1},
+    {"form": "T5", "issuer": "Bank of Halden", "line": "12100", "cents": 18640, "share_num": 1, "share_den": 1}
+   ],
+   "keyed": [
+    {"form": "T4", "issuer": "Linden Café", "line": "10100", "cents": 4820000},
+    {"form": "T5", "issuer": "Bank of Halden", "line": "12100", "cents": 18640}
+   ]
+  },
+  {
+   "id": "C",
+   "title": "Joint T5 keyed at the face amount",
+   "trap": "The T5 is in the client's name as first holder. CRA says a joint account is reported at the taxpayer's contribution share, not at the slip face.",
+   "ita": "ita-12",
+   "cra": "cra-12100-joint",
+   "envelope": [
+    {"form": "T5", "issuer": "Fenwick Credit Union joint", "line": "12100", "cents": 84000, "share_num": 1, "share_den": 2}
+   ],
+   "keyed": [
+    {"form": "T5", "issuer": "Fenwick Credit Union joint", "line": "12100", "cents": 84000}
+   ]
+  },
+  {
+   "id": "D",
+   "title": "T4A box 028 keyed to the interest line",
+   "trap": "The amount is real and the total income still ties. Box 028 belongs on line 13000, not on line 12100. A total-income check misses the misclassification.",
+   "ita": "ita-3",
+   "cra": "cra-13000",
+   "envelope": [
+    {"form": "T4A", "issuer": "Corvale Agency training", "line": "13000", "cents": 115000, "share_num": 1, "share_den": 1}
+   ],
+   "keyed": [
+    {"form": "T4A", "issuer": "Corvale Agency training", "line": "12100", "cents": 115000}
+   ]
+  }
  ]
 }

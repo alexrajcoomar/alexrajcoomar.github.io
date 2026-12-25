@@ -1,0 +1,84 @@
+/* Tax: the nought. Whole, it says what the totals say; pulled apart, it is
+   the two errors. */
+.fig-rec{font-size:1.05rem}
+.fig-rec th,.fig-rec td{padding-block:.78rem}
+.fig-rec thead th{font-size:.97rem}
+.fig-rec th i{display:inline-block;min-width:2.5rem;font-style:normal;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.fig-rec tbody tr:nth-child(n) .x{color:inherit}
+.fig-rec .off td:last-child{color:color-mix(in srgb,var(--accent) calc(var(--o,1)*100%),var(--ink))}
+.fig-rec .off.neg td:last-child{color:color-mix(in srgb,var(--debit) calc(var(--o,1)*100%),var(--ink))}
+#tax .scene{position:relative}
+/* the question's words and the answer's have one place between them */
+.ex-two{display:grid;align-items:start}
+.ex-two>.ex-p{grid-area:1/1}
+.ex-ask:not(.word){display:none}
+.z-live :is(.z-a,.z-b).word:not(.off),.ex-two>.word:not(.off){transition-delay:.05s}
+.ex-two>.word.off{transition-duration:.05s}
+.z-lead{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.z-lead path{fill:none;stroke-width:1;stroke-dasharray:1 1}
+.z-lead .z-l-over{stroke:var(--accent)}.z-lead .z-l-under{stroke:var(--debit)}
+.z-lead circle.z-l-over{fill:var(--accent)}.z-lead circle.z-l-under{fill:var(--debit)}
+.z-go{font:inherit;font-weight:600;color:var(--accent);background:none;border:0;padding:.65rem 0;margin:-.65rem .35rem -.65rem 0;cursor:pointer}
+.z-go:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.z-box{position:relative}
+.fig-zero svg{display:block;width:100%;height:auto;overflow:visible}
+.fig-zero path{fill:none;vector-effect:non-scaling-stroke;stroke-width:.72}
+.z-over{stroke:var(--accent)}
+.z-under{stroke:var(--debit)}
+/* whole, it is one figure in one ink; the halves take their colours as they part */
+.z-live .z-over{stroke:color-mix(in srgb,var(--accent) min(100%,calc(var(--o)*260%)),var(--ink))}
+.z-live .z-under{stroke:color-mix(in srgb,var(--debit) min(100%,calc(var(--o)*260%)),var(--ink))}
+.fig-zero .z-axis{stroke:var(--ink);stroke-width:1}
+.fig-zero p{position:absolute;left:0;right:0;margin:0;text-align:center;font-size:1.02rem;color:var(--ink)}
+.fig-zero p b{display:block;font-family:var(--serif);font-size:clamp(2rem,3.4vw,3rem);line-height:1.05;font-weight:400;letter-spacing:-.03em;font-variant-numeric:lining-nums}
+.z-a{bottom:calc(50% + .9rem)}.z-b{top:calc(50% + .7rem)}
+.fig-zero .z-a b{color:var(--accent)}.fig-zero .z-b b{color:var(--debit)}
+.fig-zero figcaption{text-align:center;margin-inline:auto}
+.fig figcaption b.jsonly{font-weight:600;color:var(--accent)}
+.z-live .z-box{margin-block:17.5%}
+.z-live svg{cursor:pointer}
+.z-live .z-over{transform:translateY(calc(var(--o)*-165px))}
+.z-live .z-under{transform:translateY(calc(var(--o)*165px))}
+.z-live :is(.z-a,.z-b){pointer-events:none}
+.fig-zero .z-c{display:none}
+/* the $0.00 is gone before the two errors are there: they stand in the same place */
+.z-live .z-c.word.off{transition-duration:.05s}
+.z-live .z-c{display:block;top:50%;transform:translateY(-50%);width:max-content;margin-inline:auto;padding:.2rem .7rem .4rem;background:var(--paper);pointer-events:none}
+.z-pull{display:none}
+.z-live .z-pull{display:block;top:50%;left:-7%;width:114%;margin-top:-22px}
+@media print{.fig-rec{break-inside:avoid}.z-pull,.z-go,.z-lead,.z-live .z-c,.ex-ask{display:none!important}#tax .scene{--o:1!important}.z-live :is(.z-a,.z-b),#tax .word{opacity:1!important}}
+/* below the two columns the nought comes before the table, so it stands in
+   the scene's first window and is open for a reader who arrives at it */
+@media (max-width:63.99rem){
+  #tax .scene{display:flex;flex-direction:column}
+  #tax .ex-say{display:contents}
+  #tax .ex-fig{margin-top:1.1rem}
+  #tax .ex-art{order:1}
+  #tax .ex-draw,#tax .ex-say :is(.ex-two,.links){order:2}
+}
+@media (min-width:64rem){
+  #tax .scene{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:clamp(1.8rem,3.4vw,3.6rem);align-items:start}
+  #tax .ex-head{grid-column:1}
+  #tax h2{font-size:clamp(2rem,3.35vw,3.2rem)}
+  #tax .ex-draw{grid-column:1;order:1;margin-top:2.1rem}
+  #tax .ex-say{grid-column:1;order:2;margin-top:1.7rem}
+  #tax .ex-fig b{font-size:clamp(2.3rem,3.2vw,3rem)}
+  #tax .ex-art{grid-column:2;grid-row:1/span 3;padding-top:.4rem}
+}
+@media (max-width:79.99rem){
+  .fig-rec th i{display:block}
+  .fig-rec{font-size:1rem}
+  .fig-rec td,.fig-rec thead th{padding-left:.7rem}
+}
+/* phones: a payer's name on one line or two, not three */
+@media (max-width:47.49rem){
+  .fig-rec{font-size:.92rem}
+  .fig-rec th{font-size:.95rem}
+  .fig-rec td,.fig-rec thead th{padding-left:.5rem}
+  .fig-rec thead th{font-size:.85rem}
+}
+@media (max-width:23.4rem){
+  .fig-rec{font-size:.8125rem}
+  .fig-rec td,.fig-rec thead th{padding-left:.25rem}
+  .fig-rec th i{min-width:0;margin-right:.35rem}
+}

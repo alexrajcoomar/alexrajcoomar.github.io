@@ -28,7 +28,7 @@ body{margin:0;padding:40px 24px 72px;background:var(--bg);color:var(--fg);
   -webkit-font-smoothing:antialiased}
 .wrap{max-width:860px;margin:0 auto}
 header{border-bottom:2px solid var(--fg);padding-bottom:16px;margin-bottom:28px}
-.kicker{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;font-weight:600}
+.kicker{font-size:12.5px;color:var(--muted);margin:0 0 8px;font-weight:600}
 h1{font-size:clamp(24px,5vw,32px);line-height:1.2;margin:0 0 8px;letter-spacing:-.02em}
 .sub{color:var(--muted);font-size:14.5px;margin:0 0 6px}
 h2{font-size:20px;margin:44px 0 10px;letter-spacing:-.01em;line-height:1.3}
@@ -44,7 +44,7 @@ ul.plain{padding-left:20px;margin:0 0 14px}
 ul.plain li{margin-bottom:6px}
 .scroll{overflow-x:auto;margin:14px 0 18px;-webkit-overflow-scrolling:touch}
 table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
-caption{text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;padding-bottom:8px}
+caption{text-align:left;font-size:12.5px;color:var(--muted);font-weight:700;padding-bottom:8px}
 th,td{padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
 thead th{font-size:12.5px;color:var(--muted);font-weight:600;border-bottom:1.5px solid var(--line)}
 tbody th{font-weight:400}
@@ -83,7 +83,7 @@ a{color:var(--accent)}
 footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
 @media (max-width:700px){ .tiles{grid-template-columns:1fr 1fr} body{padding:28px 16px 64px} }
 @media (max-width:380px){ table{font-size:13.5px} .tiles .big{font-size:19px} }
-@media print{ body{padding:0;font-size:11pt} tr,figure,.answer,.tiles li{break-inside:avoid} }
+@media print{ body{padding:0;font-size:11pt} tr,figure,.answer,.tiles li{break-inside:avoid} .bars .bf{-webkit-print-color-adjust:exact;print-color-adjust:exact} }
 </style>
 <!--__meta-->
 <meta name="color-scheme" content="light dark">
@@ -106,16 +106,30 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
 <meta name="twitter:image" content="https://alexrajcoomar.net/cards/afm321-baby-us-investing.png">
 <script>
 (function(){
-  var d=document.documentElement;
-  try{var t=localStorage.getItem('theme'); if(t) d.setAttribute('data-theme',t);}catch(e){}
+  var d=document.documentElement,t='dark',paper=false;
+  function kept(){ try{ return localStorage.getItem('theme')==='light'?'light':'dark'; }catch(e){ return t; } }
+  function set(v){
+    if(v===d.getAttribute('data-theme')) return;
+    var own=document.getElementById('themeBtn')||document.getElementById('themebtn');
+    if(own) own.click();
+    if(d.getAttribute('data-theme')!==v) d.setAttribute('data-theme',v);
+  }
+  t=kept(); d.setAttribute('data-theme',t); window.__theme=set;
   new MutationObserver(function(){
-    try{
-      var v=d.getAttribute('data-theme');
-      if(v) localStorage.setItem('theme',v); else localStorage.removeItem('theme');
-    }catch(e){}
+    var v=d.getAttribute('data-theme');
+    if(v!=='light'&&v!=='dark'){ d.setAttribute('data-theme','dark'); return; }
+    if(paper||v===t) return;
+    t=v; try{ localStorage.setItem('theme',v); }catch(e){}
   }).observe(d,{attributes:true,attributeFilter:['data-theme']});
+  addEventListener('storage',function(e){ if(e.key==='theme') set(kept()); });
+  addEventListener('pageshow',function(e){ if(e.persisted) set(kept()); });
+  addEventListener('beforeprint',function(){ paper=true; set('light'); });
+  addEventListener('afterprint',function(){ set(t); setTimeout(function(){ paper=false; },0); });
 })();
 </script>
+<link rel="stylesheet" href="pieces.css?v=76c41817">
+<link rel="stylesheet" href="voice.css?v=2d22b88c">
+<style id="__title">@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}h1{view-transition-name:piece-title;width:fit-content}</style>
 <!--/__meta-->
 </head>
 <body>
@@ -125,58 +139,115 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
      that appears once you have scrolled past it, so there is always a way out.
      Self-contained, because these pages do not load the site stylesheet. -->
 <style id="__rb-style">
+/* the piece's title in the shell's serif, so the page a reader lands on speaks
+   in the voice of the page they left; everything under the title is its own */
+@font-face{font-family:"SourceSerif4";font-style:normal;font-weight:400 640;font-display:swap;src:url("fonts/sourceserif4-chrome.woff2") format("woff2")}
+@font-face{font-family:"SourceSerif4";font-style:italic;font-weight:400;font-display:swap;src:url("fonts/sourceserif4-chrome-italic.woff2") format("woff2")}
+h1{font-family:"SourceSerif4","Iowan Old Style",Georgia,serif !important;font-weight:400 !important;letter-spacing:-.024em !important;line-height:1.04 !important;font-optical-sizing:auto}
+h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spacing:-.016em}
+/* The main header, line for line: the same column, the same height, the name
+   in the same serif at the same size, so the bar holds still when a reader
+   comes in from the site. --u is the site's rem, for a page that sets its own,
+   and it grows on a wide screen by the rule the site's own does. */
+@media (min-width:100rem){#__rb#__rb{--u:clamp(16px,min(8px + .5vw,1.76svh),20px)}}
 #__rb{
-  box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.25rem;
-  padding:.6rem clamp(1rem,4vw,2rem);border-bottom:1px solid #ddd9cf;background:#faf9f6;
-  font:500 13px/1.35 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  color:#55524a;
+  --u:max(16px,1rem);--g:clamp(20px,4vw,48px);
+  box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:0 calc(var(--u)*2);
+  width:auto;max-width:none;margin:0;padding:0 calc(var(--g) + max(0px,50% - var(--u)*41));border:0;border-bottom:1px solid #ddd9cf;border-radius:0;background:#faf9f6;
+  font:520 calc(var(--u)*.95)/1.6 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  letter-spacing:-.005em;color:#55524a;text-align:left;
 }
-#__rb a{color:#14509b;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem}
-#__rb a:hover{text-decoration:underline}
-#__rb .__rb-home{font-weight:640;color:#16150f}
-#__rb .__rb-home i{font-style:normal;font-weight:400;color:#66635a}
-#__rb .__rb-right{margin-left:auto;display:flex;gap:1.1rem;flex-wrap:wrap}
-/* the piece's own row of the statement: origin, words, figures, tables, the
-   same figures the home page prints for it, from the same measurement */
-#__rb .__rb-row{flex-basis:100%;order:3;color:#66635a;font-variant-numeric:tabular-nums;white-space:normal}
-#__rb .__rb-row b{font-weight:600;color:#55524a}
-@media (max-width:44rem){#__rb .__rb-row{flex-basis:100%;order:3;white-space:normal}}
-/* what the piece was built from, in the owner's words, from pieces.json */
-#__rb .__rb-from{flex-basis:100%;order:5;font-weight:400;color:#66635a;line-height:1.4;max-width:70ch}
-#__rb .__rb-from b{font-weight:600;color:#55524a}
-#__rb .__mark{
-  flex:none;align-self:center;color:inherit;
-  /* pinned: six pieces give every svg a width of 100 per cent, and this
-     mark's stroke factor was computed for the size named here. Check 34
-     holds the two to each other. */
-  width:19px;height:19px;
+#__rb a{color:#55524a;border:0;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;min-height:44px}
+#__rb a:hover{color:#14509b}
+#__rb .__rb-home{min-height:calc(var(--u)*4.25);margin-right:auto;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;font-optical-sizing:auto;font-weight:400;font-size:calc(var(--u)*1.5);line-height:1.6;letter-spacing:-.022em;white-space:nowrap;color:#16150f}
+#__rb .__rb-go{display:flex;align-items:center;gap:0 calc(var(--u)*1.9);margin-right:44px}
+#__rb .__rb-right{display:flex;align-items:center;gap:0 calc(var(--u)*.75)}
+#__rb .__rb-right .__rb-cv{padding:0 calc(var(--u)*1.15);min-height:44px;box-sizing:border-box;background:#16150f;color:#faf9f6;font-size:calc(var(--u)*.92);font-weight:600;letter-spacing:normal}
+#__rb .__rb-right .__rb-cv:hover{background:#14509b;color:#faf9f6}
+/* the other theme, as the main pages offer it; without scripts it is absent */
+#__rb #__rb-theme{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:#55524a;cursor:pointer}
+#__rb #__rb-theme[hidden]{display:none}
+#__rb #__rb-theme:hover{color:#14509b}
+#__rb #__rb-theme:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+#__rb #__rb-theme svg{display:block;width:18px;height:18px;min-width:0;max-width:none;margin:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#__rb #__rb-theme .__rb-sun{display:none}
+:root[data-theme="dark"] #__rb #__rb-theme .__rb-sun{display:block}
+:root[data-theme="dark"] #__rb #__rb-theme .__rb-moon{display:none}
+/* a piece's own theme button gives way to the bar's, which presses it */
+:root #themeBtn,:root #themebtn{display:none !important}
+/* the piece's own facts, from the measurement that counts every page, and
+   how it was made, in the owner's words from pieces.json. They stand under
+   the bar's one line, on the page's own ground. */
+#__rb:has(.__rb-row){border-bottom-width:0}
+#__rb:has(.__rb-row)::after{content:"";order:2;flex:0 0 100%;height:1px;background:#ddd9cf;box-shadow:-50vw 0 #ddd9cf,50vw 0 #ddd9cf}
+#__rb.__rb-under:has(.__rb-row)::after{display:none}
+#__rb#__rb .__rb-row,#__rb#__rb .__rb-from{font-size:calc(var(--u)*.875);line-height:1.5;letter-spacing:0;margin:0;padding:calc(var(--u)*.85) 0 0;border:0;background:none;box-shadow:none}
+#__rb .__rb-row{order:3;flex:1 1 auto;color:#55524a}
+#__rb .__rb-from{order:4;flex:0 1 auto;font-weight:400;color:#55524a}
+#__rb .__rb-from[open]{flex-basis:100%}
+#__rb .__rb-from summary{cursor:pointer;gap:0;min-height:0;padding:0;border:0;font:inherit;font-weight:500;list-style:none;background:none;color:inherit}
+#__rb .__rb-from summary::-webkit-details-marker{display:none}
+#__rb .__rb-from summary::before{content:"+";display:inline-block;width:.9em}
+#__rb .__rb-from[open] summary::before{content:"\2212"}
+#__rb .__rb-from summary:hover{color:#14509b}
+#__rb .__rb-from summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#__rb .__rb-from p{margin:.35rem 0 .3rem;max-width:72ch;font:inherit;color:inherit}
+#__rb .__rb-from b{font-weight:600}
+@media (max-width:60rem){#__rb{column-gap:calc(var(--u)*1.2)}#__rb .__rb-go{gap:0 calc(var(--u)*1.35)}}
+@media (max-width:44rem){
+  /* two rows, as on the main pages: the name and the controls, then the places */
+  #__rb{column-gap:0}
+  #__rb .__rb-home{min-height:calc(var(--u)*3.45);font-size:calc(var(--u)*1.32)}
+  #__rb .__rb-right{gap:0 calc(var(--u)*.3)}
+  #__rb .__rb-right .__rb-cv{padding:0 calc(var(--u)*.85);min-height:38px;font-size:calc(var(--u)*.88)}
+  #__rb .__rb-go{order:1;flex:1 0 100%;gap:0 calc(var(--u)*1.75);margin:0;border-top:1px solid #ddd9cf}
+  /* the facts take two short lines, the second shared with how it was made */
+  #__rb#__rb .__rb-row{display:contents}
+  #__rb#__rb .__rb-row,#__rb#__rb .__rb-from{font-size:calc(var(--u)*.8125)}
+  #__rb .__rb-row>*{order:3;padding-top:calc(var(--u)*.7);margin-right:calc(var(--u)*.45)}
+  #__rb .__rb-row>.dossier-counts{flex:1 1 60%;margin-right:0}
+  #__rb .__rb-row>.dossier-cites{padding-top:0}
+  #__rb#__rb .__rb-from{padding-top:0}
+  #__rb .__rb-from[open]{order:5}
+  #__rb .__rb-from summary{display:flex;align-items:center;min-height:44px}
+  #__rb-pill a,#__rb-hire .hire-links a{
+    min-height:44px;min-width:44px;align-items:center;padding-block:.35rem
+  }
 }
-/* Dark has to answer to two things: the reader's system setting, and the
-   theme button on the page, which sets data-theme on <html>. Keyed to the
+@media (max-width:22.5rem){#__rb .__rb-home{font-size:calc(var(--u)*1.2)}#__rb .__rb-right .__rb-cv{padding:0 calc(var(--u)*.65)}#__rb #__rb-theme{width:38px}}
+/* The script in the head puts the reader's choice on <html>, or dark where
+   there is none, before anything is painted. The media query is for a browser
+   that runs no scripts, which gets the theme its system asks for. Keyed to the
    media query alone, the bar stayed paper-white across the top of an essay
-   the reader had just switched to dark, and read as a rendering fault. The
-   media query is scoped so an explicit light choice wins, and the attribute
-   selector is repeated so an explicit dark choice wins on a light system. */
+   the reader had just switched to dark, and read as a rendering fault. */
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) #__rb{background:#0d0e11;border-bottom-color:#26282d;color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb a{color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb a:hover{color:#8fb6ee}
   :root:not([data-theme="light"]) #__rb .__rb-home{color:#f3f3f0}
-  :root:not([data-theme="light"]) #__rb .__rb-home i{color:#8f929a}
-  :root:not([data-theme="light"]) #__rb .__rb-row{color:#8f929a}
-  :root:not([data-theme="light"]) #__rb .__rb-row b{color:#b9bbc1}
-  :root:not([data-theme="light"]) #__rb .__rb-from{color:#8f929a}
-  :root:not([data-theme="light"]) #__rb .__rb-from b{color:#b9bbc1}
-  :root:not([data-theme="light"]) #__rb a{color:#8fb6ee}
-  :root:not([data-theme="light"]) #__rb .__mark{background:#f3f3f0;color:#0d0e11}
+  :root:not([data-theme="light"]) #__rb .__rb-right .__rb-cv{background:#f3f3f0;color:#0d0e11}
+  :root:not([data-theme="light"]) #__rb .__rb-right .__rb-cv:hover{background:#8fb6ee;color:#0d0e11}
+  :root:not([data-theme="light"]) #__rb .__rb-row{color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb .__rb-from{color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb .__rb-from summary:hover{color:#8fb6ee}
+  :root:not([data-theme="light"]) #__rb::after{background:#26282d;box-shadow:-50vw 0 #26282d,50vw 0 #26282d}
+  :root:not([data-theme="light"]) #__rb .__rb-go{border-color:#26282d}
+  :root:not([data-theme="light"]) #__rb #__rb-theme{color:#b9bbc1}
+  :root:not([data-theme="light"]) #__rb #__rb-theme:hover{color:#8fb6ee}
 }
 :root[data-theme="dark"] #__rb{background:#0d0e11;border-bottom-color:#26282d;color:#b9bbc1}
+:root[data-theme="dark"] #__rb a{color:#b9bbc1}
+:root[data-theme="dark"] #__rb a:hover{color:#8fb6ee}
 :root[data-theme="dark"] #__rb .__rb-home{color:#f3f3f0}
-:root[data-theme="dark"] #__rb .__rb-home i{color:#8f929a}
-:root[data-theme="dark"] #__rb .__rb-row{color:#8f929a}
-:root[data-theme="dark"] #__rb .__rb-row b{color:#b9bbc1}
-:root[data-theme="dark"] #__rb .__rb-from{color:#8f929a}
-:root[data-theme="dark"] #__rb .__rb-from b{color:#b9bbc1}
-:root[data-theme="dark"] #__rb a{color:#8fb6ee}
-:root[data-theme="dark"] #__rb .__mark{background:#f3f3f0;color:#0d0e11}
+:root[data-theme="dark"] #__rb .__rb-right .__rb-cv{background:#f3f3f0;color:#0d0e11}
+:root[data-theme="dark"] #__rb .__rb-right .__rb-cv:hover{background:#8fb6ee;color:#0d0e11}
+:root[data-theme="dark"] #__rb .__rb-row{color:#b9bbc1}
+:root[data-theme="dark"] #__rb .__rb-from{color:#b9bbc1}
+:root[data-theme="dark"] #__rb .__rb-from summary:hover{color:#8fb6ee}
+:root[data-theme="dark"] #__rb::after{background:#26282d;box-shadow:-50vw 0 #26282d,50vw 0 #26282d}
+:root[data-theme="dark"] #__rb .__rb-go{border-color:#26282d}
+:root[data-theme="dark"] #__rb #__rb-theme{color:#b9bbc1}
+:root[data-theme="dark"] #__rb #__rb-theme:hover{color:#8fb6ee}
 /* The browser's own scrollbars and form controls follow the face in force,
    not the operating system: the lines the site stylesheet carries, wrapped
    in :where() so they weigh nothing. This block sits after the piece's own
@@ -187,35 +258,39 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
 :where(:root[data-theme="dark"]){color-scheme:dark}
 :where(:root:has(meta[name="color-scheme"][content="light"])){color-scheme:light}
 /* dossier-chrome:start */
-#__rb{--meta-size:.72rem;--meta-track:.08em;--meta-weight:560;--thead-weight:670;--radius:0px;--ink-2:#55524a;--ink-3:#66635a;--rule:#ddd9cf;--rule-strong:#bfb9aa;}
-@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) #__rb{--meta-size:.72rem;--meta-track:.08em;--meta-weight:560;--thead-weight:670;--radius:0px;--ink-2:#b9bbc1;--ink-3:#8f929a;--rule:#26282d;--rule-strong:#3c3e45;}}
-:root[data-theme="dark"] #__rb{--meta-size:.72rem;--meta-track:.08em;--meta-weight:560;--thead-weight:670;--radius:0px;--ink-2:#b9bbc1;--ink-3:#8f929a;--rule:#26282d;--rule-strong:#3c3e45;}
+#__rb{--meta-size:.875rem;--meta-track:0em;--meta-weight:500;--thead-weight:670;--radius:0px;--ink-2:#55524a;--ink-3:#66635a;--rule:#ddd9cf;--rule-strong:#bfb9aa;}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) #__rb{--meta-size:.875rem;--meta-track:0em;--meta-weight:500;--thead-weight:670;--radius:0px;--ink-2:#b9bbc1;--ink-3:#8f929a;--rule:#26282d;--rule-strong:#3c3e45;}}
+:root[data-theme="dark"] #__rb{--meta-size:.875rem;--meta-track:0em;--meta-weight:500;--thead-weight:670;--radius:0px;--ink-2:#b9bbc1;--ink-3:#8f929a;--rule:#26282d;--rule-strong:#3c3e45;}
 #__rb .dossier{
   display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem .75rem;
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  font-size:max(var(--meta-size),11.52px);letter-spacing:var(--meta-track);
-  font-weight:var(--meta-weight);line-height:1.5;text-transform:uppercase;
-  font-variant-numeric:tabular-nums;color:var(--ink-3);
-  border-top:1px solid var(--rule);padding-top:.5rem;
+  font-family:inherit;font-size:.875rem;letter-spacing:0;font-weight:480;
+  line-height:1.5;text-transform:none;font-variant-numeric:tabular-nums;
+  color:var(--ink-2);border-top:1px solid var(--rule);padding-top:.5rem;
 }
 #__rb .dossier > *{min-width:0;white-space:normal;overflow-wrap:anywhere}
-#__rb .dossier .dossier-origin,#__rb .dossier .dossier-counts{color:var(--ink-2)}
-#__rb .dossier .kind,#__rb .dossier .surf{font-family:inherit;color:var(--ink-2)}
-#__rb .dossier .tag,#__rb .dossier .metadate{text-transform:none;letter-spacing:.01em}
-#__rb .dossier .dossier-status{
-  display:inline-block;border:1px solid var(--rule-strong);border-radius:var(--radius);
-  padding:.12rem .4rem;color:var(--ink-2);font-weight:var(--thead-weight);
-}
+#__rb .dossier .kind,#__rb .dossier .surf{font-family:inherit}
+#__rb .dossier .tag,#__rb .dossier .metadate{letter-spacing:0}
 /* dossier-chrome:end */
 @media print{#__rb{display:none !important}}
 </style>
 <nav id="__rb" aria-label="Portfolio">
-  <a class="__rb-home" href="index.html"><svg class="__mark mk-bar" viewBox="0 0 64 64" width="19" height="19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 56 L32 6 L52 56" stroke-width="3.6"/><path d="M20 38 H44" stroke-width="3.6"/><path d="M32 18 H42 C51 18 51 35 42 36 H32" stroke-width="3.6"/><path d="M32 36 L51 56" stroke-width="3.6"/></svg>Alex Rajcoomar <i>portfolio</i></a>
-  <span class="__rb-row dossier" data-dossier="afm321-baby-us-investing"><span class="dossier-origin">Origin / Coursework</span><span class="dossier-counts">1,907 words / 9 figures / 3 tables</span><span class="dossier-cites">Citation chords / 0</span><span class="dossier-status">Metadata verified by build</span></span>
-  <span class="__rb-right"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email Alex</a><a href="coursework.html">Coursework</a><a href="atlas.html">Atlas</a><a href="library.html">All work</a></span>
-  <span class="__rb-from"><b>Built from</b> The team&#x27;s submitted comparison document and Excel workbook (AFM 321, December 2026), with daily closing prices from S&amp;P Capital IQ; every figure on the page is read from the workbook.</span>
+  <a class="__rb-home" href="index.html">Alex Rajcoomar</a>
+  <span class="__rb-go"><a href="library.html">Work</a><a href="atlas.html">Atlas</a><a href="about.html">About</a></span>
+  <span class="__rb-right"><button type="button" id="__rb-theme" aria-label="Light theme" title="Light theme" hidden><svg class="__rb-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="__rb-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.2A8 8 0 0 1 9.8 4 8 8 0 1 0 20 14.2Z"/></svg></button><a class="__rb-cv" href="resume.html">Resume</a></span>
+  <span class="__rb-row dossier" data-dossier="afm321-baby-us-investing"><span class="dossier-origin">Coursework</span><span class="dossier-counts">2,079 words, 10 figures, 3 tables</span></span>
+  <details class="__rb-from"><summary>How it was made</summary><p><b>Built from</b> The team&#x27;s submitted comparison document and Excel workbook (AFM 321, December 2026), with daily closing prices from S&amp;P Capital IQ; every figure on the page is read from the workbook. The rings were drawn for this page and were not part of the submission.</p></details>
 </nav>
 <script>
+/* the bar's theme button: one press, the other theme, kept for every page */
+(function(){
+  var b=document.getElementById('__rb-theme'),d=document.documentElement;
+  if(!b||!window.__theme) return;
+  function other(){ return d.getAttribute('data-theme')==='light'?'dark':'light'; }
+  function say(){ var t=other()==='light'?'Light theme':'Dark theme'; b.setAttribute('aria-label',t); b.title=t; }
+  b.addEventListener('click',function(){ window.__theme(other()); });
+  new MutationObserver(say).observe(d,{attributes:true,attributeFilter:['data-theme']});
+  say(); b.hidden=false;
+})();
 /* the trail: which passages this browser has opened. The atlas reads it and
    rings them; the record lives in localStorage and never leaves the machine. */
 (function(){
@@ -259,6 +334,354 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
 <li><span class="big">15.2%</span><span class="lab">the index fund's volatility, the lowest of the nine</span></li>
 <li><span class="big">4 of 5</span><span class="lab">companies on the 2005 list that an investor could pick did worse than the index</span></li>
 </ul>
+<!--__rings-->
+<style>
+/* the rings. Ink for the years, a lighter line for each $500, the one blue
+   for the year still open and for the cell being read */
+.rg{margin:1.6rem auto 2rem;max-width:30rem;min-width:0;
+  --rg-ink:var(--pc-ink,var(--fg));--rg-2:var(--pc-ink-2,var(--muted));--rg-3:var(--pc-ink-3,var(--muted));--rg-blue:var(--pc-accent,var(--accent))}
+.rg-box{position:relative}
+.rg-svg{display:block;width:100%;height:auto;overflow:visible;fill:none;stroke-linejoin:round;stroke-linecap:round;touch-action:manipulation}
+.rg-e{stroke:var(--rg-ink);stroke-width:2.4}
+.rg-f{stroke:var(--rg-3);stroke-width:.65;stroke-opacity:.75}
+.rg-open{stroke:var(--rg-blue);stroke-width:3.2}
+.rg-halo{stroke:var(--pc-paper,var(--bg));stroke-width:8}
+.rg-ref{stroke:var(--rg-ink);stroke-width:3;stroke-dasharray:11 9;stroke-linecap:butt}
+.rg-hl{fill:var(--rg-blue);fill-opacity:.4;stroke:var(--rg-blue);stroke-width:3}
+.rg-lead{stroke:var(--rg-ink);stroke-width:2}
+.rg-dot{fill:var(--rg-ink)}
+.rg-label{position:absolute;right:1.4%;bottom:90.6%;text-align:right;font-size:.8125rem;line-height:1.25;color:var(--rg-ink);pointer-events:none;white-space:nowrap}
+.rg-label b{display:block;font-weight:600}
+.rg-label span{display:block;color:var(--rg-3);font-variant-numeric:tabular-nums}
+.rg.nine .rg-label{display:none}
+.rg-nine div{position:absolute;transform:translateX(-50%);width:32%;text-align:center;font-size:.75rem;line-height:1.25;color:var(--rg-ink)}
+.rg-nine b{display:block;font-weight:500}
+.rg-nine span{display:block;color:var(--rg-3);font-variant-numeric:tabular-nums}
+.rg-bar{display:flex;align-items:center;gap:.5rem;margin:.6rem 0 0;font-size:.875rem;color:var(--rg-3)}
+.rg-bar[hidden]{display:none}
+.rg-bar select{flex:1;min-width:0;min-height:44px;font:inherit;font-size:.95rem;color:var(--rg-ink);background:var(--pc-paper,var(--bg));border:0;border-bottom:1px solid var(--pc-rule-strong,var(--line));border-radius:0;padding:0 .2rem}
+.rg-bar button{width:44px;height:44px;flex:none;padding:0;background:transparent;border:0;color:var(--rg-3);font:inherit;font-size:1.25rem;cursor:pointer}
+.rg-bar button:hover{color:var(--rg-ink)}
+.rg.nine .rg-bar button{visibility:hidden}
+.rg-box:focus-visible,.rg-bar select:focus-visible,.rg-bar button:focus-visible{outline:2px solid var(--rg-blue);outline-offset:2px}
+.rg-read{min-height:2.2rem;margin:.35rem 0 0;font-size:.95rem;line-height:1.4;color:var(--rg-ink);font-variant-numeric:tabular-nums}
+.rg-read b{font:400 1.45rem/1.2 SourceSerif4,"Source Serif 4",Georgia,serif;font-variant-numeric:lining-nums}
+.rg-cap{margin:.35rem 0 0;font-size:.84rem;line-height:1.5;color:var(--rg-2);text-align:left}
+.rg-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* a wide screen has room beside the answer: under the team's names, level with
+   the question */
+@media (min-width:80rem){
+  section[aria-labelledby="answer"]{position:relative}
+  .rg{position:absolute;top:0;margin:0;left:calc(100% + 2.5rem);
+    width:min(30rem,100vw - 2*(max(0px,(100vw - 82rem)/2) + clamp(1.25rem,4vw,3rem)) - 860px - 2.5rem)}
+}
+@media print{
+  /* its own page: otherwise the four figures above are carried over with it */
+  .rg{position:static;width:auto;max-width:4in;margin:0 auto 1rem;break-before:page;break-inside:avoid;--rg-ink:#000;--rg-2:#000;--rg-3:#777;--rg-blue:#000}
+  .rg-bar,.rg-hl{display:none}
+  .rg-e{stroke-width:1.5}.rg-f{stroke-width:.4}.rg-open{stroke-width:2.8}
+}
+</style>
+<figure class="rg">
+<div class="rg-box">
+<svg class="rg-svg" viewBox="0 0 1000 1000" role="img" aria-label="Twenty-one rings, one for each year of $700 monthly deposits in the index fund, 2006 at the centre to 2026 at the edge, months clockwise from January at the top. Area is what each month’s $700 was worth on 30 September 2026, dividends left out: $668,633.06 in all. The largest month is March 2009, $7,637.42."><g class="rg-disc"><path class="rg-f" d="M500 456c8 0 15 2 22 6s12 9 16 16 6 14 6 22-2 15-6 22-9 12-16 16-14 6-22 6-15-2-22-6-12-9-16-16-6-14-6-22 2-15 6-22 9-12 16-16 14-6 22-6M500 438c11 0 22 3 31 8s17 14 23 23 8 20 8 31-3 22-8 31-14 17-23 23-20 8-31 8-22-3-31-8-17-14-23-23-8-20-8-31 3-22 8-31 14-17 23-23 20-8 31-8M500 424c13 0 27 4 38 10s21 17 28 28 10 25 10 38-4 27-10 38-17 21-28 28-25 10-38 10-27-4-38-10-21-17-28-28-10-25-10-38 4-27 10-38 17-21 28-28 25-10 38-10M500 412c15 0 31 4 44 12s24 19 32 32 12 29 12 44-4 31-12 44-19 24-32 32-29 12-44 12-31-4-44-12-24-19-32-32-12-29-12-44 4-31 12-44 19-24 32-32 29-12 44-12M500 402c17 0 34 4 49 13s27 21 36 36 13 32 13 49-4 34-13 49-21 27-36 36-32 13-49 13-34-4-49-13-27-21-36-36-13-32-13-49 4-34 13-49 21-27 36-36 32-13 49-13M500 393c19 0 37 5 54 14s30 23 39 39 14 35 14 54-5 37-14 54-23 30-39 39-35 14-54 14-37-5-54-14-30-23-39-39-14-35-14-54 5-37 14-54 23-30 39-39 35-14 54-14M500 384c20 0 41 5 58 15s32 25 43 43 15 38 15 58-5 41-15 58-25 32-43 43-38 15-58 15-41-5-58-15-32-25-43-43-15-38-15-58 5-41 15-58 25-32 43-43 38-15 58-15M500 376c22 0 43 6 62 17s35 26 45 45 17 40 17 62-6 43-17 62-26 35-45 45-40 17-62 17-43-6-62-17-35-26-45-45-17-40-17-62c0-6 0-13 1-19M500 368c23-4 48 1 68 14s36 31 48 51 18 44 18 67-7 47-19 67-28 36-48 49-44 18-67 18-47-6-67-18-38-28-49-49-16-44-16-67 7-46 19-66 29-35 49-45 41-17 64-21M500 361c24-4 50 2 71 15s39 32 51 54 19 45 19 70-7 49-20 70-30 39-51 52-45 19-70 19-49-7-71-19-39-30-51-52-17-46-17-70 7-48 19-69 31-38 52-48 44-18 68-22M500 354c25-3 53 3 75 17s40 33 53 55 20 48 19 74-7 51-20 73-31 41-53 54-48 21-74 21-51-7-74-20-42-32-54-54-18-49-18-74 7-51 20-72 33-40 55-51 46-19 71-23M500 348c27-4 55 3 78 17s42 35 55 58 21 50 21 77-8 54-21 77-33 42-56 56-50 21-77 21-54-7-77-20-44-33-56-57-19-50-19-77 7-53 21-76 33-41 57-53 47-20 74-23M500 342c28-4 57 3 81 18s44 36 58 60 21 52 21 80-8 56-22 80-34 44-58 58-52 22-80 22-56-7-80-21-45-34-58-59-20-52-20-80 7-55 21-79 35-43 59-55 50-21 78-24M500 336c29-4 59 3 84 19s45 37 60 62 22 54 22 83-8 58-23 83-35 46-60 60-54 23-83 23-58-8-83-22-47-36-61-61-20-54-20-83 8-57 22-82 36-45 61-58 52-21 81-24M500 330c30-3 61 4 87 20s47 38 62 64 23 56 23 86-9 60-24 86-37 47-62 62c-3 2-7 4-10 6M457 666c-15-4-30-9-43-17-26-15-48-37-62-63-13-23-20-49-22-75M368 394c13-16 30-29 48-39 26-13 54-22 84-25M500 322c31-4 64 3 91 21s48 40 65 67 25 58 25 90-10 63-26 89-40 49-66 64-58 24-89 24-62-8-89-22-51-38-66-66-21-58-20-89 9-61 24-87 38-49 64-63 56-24 87-28M500 317c32-5 66 3 93 21s50 42 67 69 26 61 26 93-10 65-27 92-40 50-68 66-59 24-91 24-64-8-92-23-52-39-67-67-23-60-22-92 10-63 25-90 39-50 67-65 57-24 89-28M500 311c33-4 68 5 96 23s51 43 69 71 26 62 26 95-10 66-27 95-42 51-70 68-61 24-94 24-65-8-94-23-54-40-70-70-23-62-22-94 10-64 26-93 40-51 68-66 59-25 92-30M500 306c34-4 70 5 98 24s53 43 71 72 27 64 27 98-10 68-28 97-42 53-72 70-62 25-96 26-67-9-97-25-55-41-71-71-24-64-23-97 10-66 26-95 41-53 70-69 61-26 95-30M500 302c35-4 71 4 101 23s54 45 72 75 28 65 28 100-11 70-29 100-43 54-73 71-65 26-99 26-69-8-99-25-57-42-73-73-25-65-24-99 10-68 27-98 42-54 72-70 62-27 97-30M500 297c35-4 73 5 103 24s56 46 74 77 29 66 29 102-11 71-29 102-45 56-76 73-66 27-101 27-71-9-102-26-57-43-74-74-26-67-25-102 10-70 28-100 43-56 73-72 65-27 100-31M500 292c17-2 34-1 51 3M614 323c27 19 50 44 67 72 20 31 30 68 29 105s-11 73-29 104-46 57-77 75-68 28-104 28-72-9-104-27-59-44-76-76-26-68-26-104 11-71 28-103 45-57 76-74 66-27 102-31M500 287c10-1 21-1 31 0M663 361c8 10 16 21 22 32 15 23 24 50 28 77M498 712c-36-1-72-10-104-28-33-17-61-45-78-78s-27-69-26-106 10-73 28-105 46-58 78-76 67-28 104-32M500 283c5-1 11-1 16-1M291 452c5-20 13-40 24-59 18-33 46-60 78-78s69-28 107-32M500 279c1-1 2-1 4-1M324 370c18-24 41-44 67-58 34-19 70-30 109-33M349 336c12-11 26-20 40-28 32-17 66-29 103-33M370 314c5-3 11-7 17-10 28-15 58-26 90-31M389 298c21-11 44-19 67-25M500 273c40 11 73 25 107 42s63 43 83 75 30 72 29 110-12 76-32 108-47 59-80 78-69 29-107 30-76-8-110-26-62-47-79-81-27-71-28-109 8-76 25-111 43-66 75-92 77-35 117-24M500 269c40 10 75 25 109 42s65 44 85 77 30 73 29 112-12 77-32 110-49 60-82 79-71 30-109 31-78-8-112-26-63-48-81-83-28-72-29-111 8-78 26-113 44-67 77-93 79-36 119-25M500 265c41 10 76 25 112 42s65 45 85 79 31 74 31 114-13 79-33 112-50 62-83 81-73 31-112 32-79-8-114-27-64-49-83-84-28-75-29-114 8-79 27-115 44-68 78-95 80-36 121-25M500 261c42 10 78 25 114 42s66 46 87 81 31 76 31 116-13 80-34 115-50 62-84 82-74 31-114 32-81-8-116-28-66-50-84-85-29-76-30-116 8-81 27-117 46-69 80-96 81-37 123-26M500 257c42 10 79 25 116 43s67 47 88 82 33 77 32 118-13 82-34 117-51 63-86 84-75 31-116 32-82-9-118-28-67-51-86-87-30-77-30-118 9-82 28-119 46-71 81-97 83-38 125-27M500 253c43 10 81 25 118 43s69 48 90 84 33 78 32 120-13 83-34 119-53 65-88 85-77 32-118 33-83-9-120-29-68-51-87-88-31-78-31-120 9-84 28-121 48-72 83-99 84-37 127-27M500 249c44 10 82 25 120 43s70 49 91 86 34 79 33 122-13 85-35 121-53 66-89 87-78 32-120 33-85-9-122-29-69-53-89-90-31-80-31-122 9-85 29-123 48-73 84-100 85-38 129-28M500 245c45 10 84 25 122 44s71 50 93 87 33 81 33 124-13 86-36 123-53 67-90 88-79 33-122 34-86-9-124-30-70-53-90-91-32-81-32-124 9-86 29-125 50-74 86-101 86-39 131-29M500 241c45 10 85 25 124 45s72 50 94 88 34 82 34 126-14 87-36 125-55 68-92 89-81 34-124 35-88-9-126-31-71-54-92-92-32-82-32-126 10-88 30-127 50-74 88-102 87-39 132-30M500 238c46 9 87 24 126 44s73 52 95 90 35 83 34 128-13 89-36 127-55 69-93 91-82 34-126 35-89-10-128-31-72-55-93-94-32-84-33-128 10-89 31-129c15-29 36-56 60-80M485 235c5 1 10 2 15 3M528 240c35 10 68 23 100 39 39 20 74 52 97 91s35 85 34 130-13 90-37 128-56 71-94 93-83 35-128 36-90-10-130-32c-2-1-4-2-6-4M593 259c12 5 24 11 36 17 41 20 75 53 99 92s35 86 35 132-14 91-37 130c-18 29-40 54-66 74M694 318c14 15 27 31 37 49 24 40 36 86 35 133 0 23-3 46-10 68M724 350c4 5 7 10 10 15 24 40 37 88 36 135 0 7 0 14-1 21M746 379c16 33 26 69 27 105M500 233c47 5 91 18 132 39s78 51 107 90 42 90 37 138-22 93-46 133-59 72-99 93-85 34-131 36-93-9-132-34-72-58-94-98-34-85-34-130 12-90 33-131 52-77 92-103 88-38 135-33M500 229c47 5 92 19 134 40s79 52 108 91 43 91 37 140-21 94-46 135-59 73-101 94-86 34-132 37-94-10-134-35-72-59-95-99-35-86-34-132 11-92 33-133 53-78 93-104 90-39 137-34M500 226c48 4 93 18 135 40s80 53 110 93 43 92 38 141-22 96-47 136-60 75-102 97-87 34-134 36-95-10-135-34-74-60-97-101-35-87-35-134 12-93 33-135 55-79 95-105 91-39 139-34M500 222c49 5 94 19 137 41s81 53 111 94 43 93 38 143-22 97-47 138-61 76-103 98-88 34-136 37-96-10-137-35-75-61-98-102-36-89-35-136 11-94 33-137 56-79 97-106 91-40 140-35M500 219c49 4 96 18 139 41s82 54 112 95 44 95 38 145-21 98-47 140-62 76-104 99-90 35-138 37-98-10-139-35-76-62-99-103-36-90-36-138 12-95 34-138 56-81 98-108 93-40 142-35M500 215c50 5 97 19 141 42s82 55 112 97 45 95 40 146-22 99-48 142-62 77-105 100-91 35-140 38-99-11-141-36-76-62-100-105-37-91-36-139 12-97 34-140 57-82 99-109 94-41 144-36M500 212c50 5 98 19 142 42s84 56 114 98 45 96 40 148-22 100-48 143-63 79-107 102-92 36-141 38-100-10-142-36-78-63-102-106-37-92-37-141 12-98 35-142 58-82 101-110 95-41 145-36M500 209c51 4 99 19 144 42s85 57 115 99 45 98 40 150-22 102-48 145-64 79-108 103-93 36-143 39-101-11-144-37-79-64-103-107-38-93-37-143 12-99 35-143 59-84 102-112 96-41 147-36M502 205c51 5 99 20 144 43 45 23 85 58 116 101s45 98 40 151c-2 28-8 56-18 82M670 735c-8 6-17 11-25 16-45 23-94 37-145 39s-102-11-146-38-79-64-104-108-38-94-38-144c1-41 9-82 25-120M566 784c-22 5-44 8-66 9-45 2-90-8-130-28M500 202c52 3 102 17 148 41s88 59 119 103 45 101 39 154-23 104-50 148-65 81-109 106-95 41-147 44-105-12-149-41-79-66-105-110-40-96-39-147 15-101 39-147 60-85 104-113 98-41 150-38M500 199c53 3 103 17 150 41s88 60 119 105 46 101 41 155-24 105-51 150-66 81-111 107-95 41-148 44-106-12-150-41-81-67-107-111-41-97-39-149 15-103 39-148 61-86 106-114 98-42 151-39M500 196c53 3 105 17 152 41s89 61 120 106 46 102 41 157-24 106-51 151-67 83-112 109-97 41-150 44-108-12-152-41-81-68-108-113-41-98-39-150 15-104 39-150 62-87 107-115 100-43 153-39M500 193c54 3 106 17 153 42s90 61 122 106 46 104 41 159-24 107-52 153-67 83-112 110-98 41-152 44-109-12-153-41-83-69-110-114-41-99-40-152 16-105 40-152 63-87 108-116 101-43 155-39M500 189c54 4 107 18 155 43s90 62 122 108 47 104 42 160-24 108-52 154-67 85-114 111-99 43-153 45-110-12-155-42-83-69-111-115-41-100-40-153 16-106 41-153 63-88 109-117 102-44 156-41M500 186c55 3 108 18 156 43s92 63 124 109 47 106 42 162-24 109-52 156-68 85-115 112-100 43-155 45-111-12-157-42-83-70-111-116-42-101-41-155 16-107 41-155 64-89 110-118 103-44 158-41M500 183c55 3 109 18 158 44s92 63 124 110 48 106 43 163-24 110-52 157-69 86-117 114-101 43-156 46-112-13-158-43-85-71-113-118-42-102-41-156 16-108 41-156 65-90 112-120 104-44 159-41M500 180c56 3 110 18 159 44s93 64 126 111 48 108 43 165c-3 25-7 50-15 74M641 782c-41 21-87 34-134 37M337 774c-45-30-83-70-111-116-28-47-43-103-41-158s16-109 42-158 65-91 112-120 105-45 161-42M183 537c-1-12-1-25-1-37 1-56 16-110 42-159 3-6 7-12 10-18M500 176c57 3 112 18 161 45s94 65 127 113 48 108 43 166-24 113-54 160-70 88-118 116-103 44-159 46-114-13-161-43-87-71-116-119-45-104-45-160 15-112 43-161 68-91 116-121 106-45 163-42M500 173c57 3 113 18 163 45s94 66 127 114 49 110 44 168-24 114-54 162-71 88-119 116-104 45-161 47-115-13-163-43-88-72-117-120-45-105-45-162 15-113 43-163 69-91 118-121 107-46 164-43M500 170c58 3 114 19 164 46s96 66 129 115 49 110 44 169-25 115-54 163-72 89-121 118-105 45-162 47-116-13-164-44-89-72-118-121-46-106-46-163 15-115 44-164 69-92 118-123 108-46 166-43M500 167c58 3 115 19 166 46s96 67 129 117 50 111 45 170-25 116-55 165-72 90-121 119-106 45-164 47-117-13-165-44-90-73-120-122-46-107-46-165 15-116 44-166 70-93 120-123 109-47 167-44M500 164c59 3 116 19 167 46s97 68 131 118 50 112 44 172-24 117-54 166-73 91-123 120-107 46-165 48-118-14-167-45-91-73-120-123-47-108-47-166 16-117 45-167 70-94 120-125 110-47 169-44M500 161c59 3 117 19 169 47s97 69 131 119 50 113 45 173-24 118-55 167-73 92-123 122-108 46-167 48-119-14-168-45-92-75-122-125-47-108-47-167 16-118 45-168 72-95 122-126 111-48 170-45M500 159c60 2 118 19 170 47s98 69 132 119 51 114 46 175-25 119-55 169-74 92-125 122-109 47-168 49-120-14-170-46-92-75-122-125-47-110-48-169 16-119 46-170 72-95 123-127 111-47 171-44M509 156c57 4 112 20 162 47 29 15 56 35 80 57M669 794c-51 30-109 47-169 49-5 0-10 0-15 0M500 153c61 1 120 17 173 47s99 71 134 123 51 115 45 177-25 120-56 171-74 94-125 125-111 49-171 50-121-16-172-48-94-76-124-127-47-111-47-171 16-120 45-172 73-97 125-128 112-48 173-47M500 150c61 2 121 18 175 47s100 73 134 124 51 117 46 179-25 121-57 172-75 95-126 126-111 50-172 51-122-17-173-49-95-76-126-127-47-113-47-173 16-121 46-173 73-98 125-129 114-49 175-48M500 148c61 1 122 17 176 47s101 73 136 125 51 118 46 180-25 122-57 174-76 95-127 127-113 50-174 50-123-16-175-48-95-77-126-129-48-113-48-174 16-122 47-175 74-98 126-130 115-48 176-47M500 145c62 1 123 18 177 48s102 73 137 126 52 118 46 181-25 123-57 175-76 96-128 128-113 50-175 51-124-16-176-49-96-77-128-130-48-114-48-175 17-123 47-176 75-99 128-131 115-49 177-48M500 142c62 1 124 18 179 48s102 74 137 127 52 120 47 183-25 124-57 176-77 97-130 130-114 50-176 51-125-17-178-49-96-78-128-131-49-115-48-177 16-124 47-177 75-100 128-133 117-49 179-48M500 140c63 1 125 17 180 48s103 75 138 128 53 120 48 184-26 125-58 178-77 97-130 130-115 51-178 51-126-16-179-49-98-79-129-132-49-116-49-178 17-124 47-179c16-26 34-51 56-74M452 142c16-2 32-3 48-2M534 139c51 5 102 21 147 47 26 14 50 31 72 51M833 336c20 36 32 76 35 116M500 135c64-1 128 16 183 48s104 76 140 131 53 121 48 186-26 126-59 180-78 99-132 132-117 50-180 52-127-17-181-51-98-80-130-133-50-117-50-180 18-126 49-180 77-101 131-133 117-50 181-52M500 133c64-2 129 15 185 47s104 78 140 132 54 123 48 188-26 127-59 181-79 100-133 133-117 51-181 52-128-17-182-51-99-80-132-134-50-118-49-181 17-126 49-182 77-101 132-134 118-50 182-51M500 130c65-1 130 16 186 48s105 78 141 133 54 123 49 189-26 128-59 183-80 100-134 133-119 52-183 53-129-17-183-51-100-81-133-136-51-118-50-182 18-127 49-183 78-102 133-135 119-51 184-52M500 128c65-2 131 15 187 48s106 78 142 134 55 124 50 190-27 129-60 184-80 101-135 134-119 52-184 53-130-17-185-51-100-81-133-136-51-120-51-184 18-128 50-184 79-103 134-136 120-51 185-52M500 125c65-1 131 16 188 49s107 79 144 135 54 124 49 191-26 130-60 185-81 102-136 136-120 52-185 53-131-17-186-52-101-82-135-137-51-120-50-185 18-129 50-185 79-104 135-137c5-4 10-7 16-9M383 146c37-13 77-20 117-21M649 151c14 6 28 13 41 20 53 31 99 73 135 123M500 121c66-2 133 15 191 48s108 80 145 137 54 127 49 194-26 132-60 187-82 104-138 137-121 53-187 53-132-17-188-52-102-82-136-138-51-122-51-187 18-131 51-187 80-105 137-138 121-51 187-54M500 119c67-2 134 14 192 48s109 81 146 138 55 127 50 195-27 132-61 189-82 104-139 137-122 53-188 54-133-18-189-53-103-83-137-139-51-122-51-188 18-131 51-188 80-106 137-139 122-52 189-54M500 116c67-2 135 15 194 49s109 81 146 139 55 128 50 196-26 133-61 190-82 105-139 139-123 53-190 54-134-18-190-53-104-84-138-141-52-123-52-189 18-132 51-190 82-106 139-139 123-53 190-55M500 114c67-2 136 15 195 48s110 82 147 140 56 129 51 198-27 134-62 191-83 106-140 140-124 53-191 54-135-18-192-53-104-84-138-141-52-124-52-191 18-133 51-191 82-107 140-140 124-53 191-55M500 111c68-2 137 15 196 49s111 83 148 141c11 17 21 35 28 54M896 469c0 10 0 21-1 31-5 69-27 135-61 193-19 29-40 57-65 81M574 879c-24 5-49 8-74 9-66 0-131-17-187-51M214 755c-18-20-33-41-46-63-35-58-53-125-53-192s18-134 52-192c11-20 24-38 39-56M444 117c19-3 37-5 56-6M500 109c68-2 138 15 198 49s111 83 149 142 55 131 51 200-27 136-62 194-85 106-143 141-125 54-193 55-137-18-194-54-106-85-141-143-54-125-54-193 19-135 53-194 84-107 142-141 126-54 194-56M500 106c69-2 139 15 199 50s112 83 150 143 56 131 51 201-26 137-62 195-85 107-143 142-126 55-195 56-137-19-195-55-107-85-142-143-54-127-54-195 19-136 53-195 84-108 143-143 126-53 195-56M500 104c69-2 139 15 200 49s113 85 151 144 56 133 51 203-26 138-62 196-85 108-144 143-127 55-196 56-138-18-197-55-107-86-142-144-55-127-55-196 19-137 54-196 85-109 144-144 127-54 196-56M500 101c70-2 140 16 201 50s114 85 152 145 56 133 52 204-27 139-63 198-86 108-145 143-128 55-197 57-139-19-198-55-108-87-143-146-55-128-55-197 19-138 54-197 85-110 145-145 127-54 197-57M500 99c70-2 141 15 202 50s115 86 153 146 57 134 52 205-26 140-63 199-86 109-146 145-128 55-198 56c-64 1-129-16-185-47M156 301c25-42 58-80 96-111M495 99c2 0 3 0 5 0M500 97c70-3 142 14 204 49s116 86 154 147 57 135 52 207-27 140-63 200-87 110-147 146-130 55-200 57-141-19-200-56-109-88-145-148-56-129-56-199 20-140 55-200 86-111 146-146 130-55 200-57M500 94c71-3 143 15 205 50s116 87 155 148 57 136 52 208-27 141-63 201-88 111-148 147-130 56-201 57-142-19-201-56-110-89-146-148-56-131-56-201 19-140 55-201 86-112 147-147 130-55 201-58M500 92c71-3 144 15 207 50s116 87 155 149 58 137 53 209-27 142-64 203-88 111-149 147-131 56-202 57-143-19-203-56-110-89-147-149-56-131-55-202 19-141 55-202 87-113 148-148 131-55 202-58M500 89c72-2 145 15 208 51s117 88 156 150 58 137 53 210-27 143-64 204-89 112-150 148-132 57-203 58-143-19-204-57-111-89-148-150-56-132-56-203 20-142 56-203c32-56 78-104 133-139M420 100c26-6 53-9 80-11M500 86c72-4 146 14 210 50s118 89 157 152 58 139 54 212-28 144-65 206-89 113-151 149-133 57-205 58-145-19-205-57-112-90-149-151-57-133-57-205 20-143 56-205 89-114 151-149 132-56 204-60M500 84c73-4 147 14 211 50s119 90 158 153 58 139 54 213-27 145-65 207-90 113-152 150-134 57-206 58-145-19-207-57-112-91-149-152-57-134-57-206 20-144 56-206 89-115 151-150 133-56 206-60M500 82c73-4 148 14 212 50s120 90 159 154 59 140 54 214-27 146-65 208-90 114-153 151-134 57-207 59-146-20-208-58-113-91-150-153-58-135-57-207 20-145 56-207 90-115 152-151 134-57 207-60M550 80c42 3 84 13 123 30M912 372c13 41 18 85 15 128-4 75-27 147-65 209-27 45-62 84-102 117M500 77c74-4 150 14 214 52s121 91 161 155 59 141 55 216-27 148-66 210-91 116-154 153-136 58-210 59-148-20-210-59-114-92-152-154-58-136-57-209 20-146 57-209 90-117 153-153 135-57 209-61M500 75c74-4 150 14 216 52s120 91 161 156 60 142 55 217-27 148-66 212-92 116-155 153-137 58-211 59-149-19-211-59-115-92-153-155-58-136-57-210 20-147 57-210 90-118 154-154 136-57 210-61M500 73c75-4 151 14 217 52s121 92 161 156 61 143 56 219-27 149-66 213-92 116-156 154-138 58-212 60-149-20-212-60-116-93-154-156-58-137-58-211 21-147 58-212 91-118 155-154 136-57 211-61M512 70c71-2 143 17 206 53 28 16 55 36 80 59M500 68c75-5 153 13 219 52s122 94 163 159 61 144 56 221-27 151-66 215-94 117-158 156-139 59-214 60-151-21-214-61-117-93-155-157-59-138-58-213 20-149 57-213 93-119 157-155 138-58 213-64M500 66c76-5 154 13 220 52s123 95 164 160 61 145 57 222-28 151-67 216-94 118-159 157-139 59-215 60-151-21-215-61-117-94-156-158-59-139-59-214 21-150 59-214 92-120 157-156 138-58 214-64M500 64c76-5 155 13 221 53s124 94 165 160 61 146 57 223-28 152-68 217-94 119-159 157-140 60-216 61-152-21-216-61-118-94-157-159-60-140-59-215 21-150 59-216 93-120 158-156c2-1 4-2 6-3M477 66c8-1 15-1 23-2M945 500c-4 78-28 153-68 218-8 14-18 28-28 41M500 62c77-6 156 12 223 52s124 95 165 162 62 146 59 224-27 154-67 219-97 120-162 158-141 61-218 61-153-21-218-61-118-96-157-160-60-141-59-217 20-151 58-217 94-121 160-157 139-58 216-64M500 59c77-5 157 13 224 53s125 96 166 163 62 147 59 225-27 155-67 220-97 120-163 159-142 61-219 62-154-22-219-62-119-96-158-161-60-142-59-218 20-152 58-218 94-122 161-158 140-59 217-65M626 69c31 8 62 20 91 36M500 56c78-7 158 12 226 52s126 97 167 165 63 148 60 227-27 156-68 222-98 121-164 160-144 61-221 62-155-22-220-62-121-97-160-163-60-142-60-219 21-153 59-220 96-122 163-158 140-60 218-66M500 54c78-7 159 12 227 53s126 97 168 165 63 149 60 228-27 157-68 223-99 122-165 161-144 61-222 62-156-21-221-62-121-98-161-164-60-143-60-220 21-154 60-221 95-123 162-159 142-60 220-66M500 51c78-6 160 13 229 53s127 98 169 166 64 150 60 230-27 158-69 225-98 122-165 162-146 62-224 63-157-22-223-63-122-98-162-165-61-144-61-222 21-156 60-223 97-123 165-161 143-59 221-65M500 48c79-6 161 14 230 54s127 99 170 167 64 151 60 231-27 159-69 226-99 123-166 163-146 62-225 63-158-22-224-63-123-99-162-166-62-145-62-223 21-156 60-224 97-124 165-161 144-61 223-67M500 45c79-7 162 13 231 54s129 100 172 169 64 151 61 232-28 160-70 228-100 124-168 164-147 62-226 63-159-22-226-64-123-99-163-166-62-146-62-225 21-157 60-226 98-125 167-162 145-60 224-67M500 43c80-7 163 13 232 54s129 100 172 169 65 153 62 234-28 161-70 229-100 124-169 165c-53 32-114 52-176 60M495 43c1 0 3 0 5 0M500 41c80-8 164 12 234 54s129 101 172 170 66 153 62 235-28 161-70 230-101 125-169 166-149 63-229 63-160-22-228-64-124-100-165-168-62-148-62-227 21-159 61-228 99-126 168-163 146-61 226-68M500 37c81-7 165 12 236 55s130 101 174 171 65 155 62 237-28 163-71 232-101 127-170 167-150 63-231 64-162-22-230-65-125-101-166-170-63-148-62-228"/><path class="rg-e" d="M500 375.65c21.7-4.27 45.53 .64 64.24 13.09s34.16 28.96 45.28 48.03 17.01 41.17 16.88 63.23-6.28 44.02-17.53 62.86-27.06 34.83-45.84 46.31-40.93 17.62-63.03 17.43-44.08-5.89-63.55-16.53-35.7-27.34-45.72-46.98-15.11-41.4-14.99-63.09 6.2-43.28 17.34-61.73 27.72-33.44 46.76-42.48 38.46-15.86 60.16-20.14M500 327.5c30.11-4.51 62.45 2.86 88.04 20.01s46.97 39.38 63.06 65.25 24.62 56.66 24.12 87.24-9.4 60.84-25.26 86.58-38.15 47.19-64.17 62.01-55.88 22.73-85.79 22.75-59.81-7.34-86.52-21.49-49.17-36.66-63.25-63.38-20.93-56.84-19.98-86.47 9.05-58.73 23.43-84.48 36.52-47.19 62.52-60.67 53.69-22.84 83.8-27.35M500 277.27c38.87 11.12 71.72 25.32 104.83 41.16s61.89 42.04 81.14 74.2 29.26 69.94 28.47 107.37-11.77 74.37-31.23 105.78-46.62 57.6-78.36 75.82-67.94 28.62-104.85 29.9-74.48-7.44-107.52-25.28-60.68-45.95-77.92-79.16-26.55-69.92-27.34-107.06 7.63-74.7 24.78-108.54 41.55-64.94 73.16-90.38 75.97-34.94 114.84-23.81M500 236.28c46.03 5.15 89.33 18.31 129.89 38.75s77.2 50.56 105.82 88.88 42.09 88.58 36.48 136.09-21.43 91.95-45.16 131.08-58.26 71.32-98.22 92.03-83.72 32.71-128.81 35.22-91.39-9.28-130-33.17-70.68-57.49-92.65-96.61-33.47-83.91-33.13-128.55 11.1-89.11 31.68-129.39 51.88-75.77 90.69-101.68 87.38-37.8 133.41-32.65M500 205.3c51.44 3.35 101.11 17.08 146.82 40.41s86.41 58.23 117.05 101.94 45.06 99.42 39.42 152.35-23.15 102.78-49.95 146.27-64.34 79.8-108.25 105.03-93.7 40.23-145.09 43.17-104.19-11.38-147-39.86-78.41-65.92-104.61-109.34-39.59-94.73-37.98-145.27 14.66-100.23 38.22-145.13 59.36-83.94 103.11-111.66 96.82-41.27 148.26-37.91M500 178.88c56.05 3.05 110.47 18.23 159.8 44.35s92.86 64.51 125.46 112.07 48.15 107.45 42.75 164.7-24.1 111.53-53.28 158.61-69.61 86.57-117.02 114.55-101.95 44.16-157.71 46.33-112.54-13.19-159.54-43.16-86.41-70.42-115.09-117.77-44.31-102.86-44.48-158.56 14.66-111.41 42.54-159.68 67.62-89.66 115.31-119.63 105.21-44.86 161.26-41.81M500 155.97c60.04 1.2 119.41 17.17 171.94 46.23s98.39 70.87 132.54 122.01 50.49 114.77 45.16 175.79-25.04 119.11-56.18 169.43-73.68 92.91-123.98 124.11-109.61 48.64-169.48 49.5-120.08-15.93-170.64-47.48-93.01-74.92-123.37-125.81-46.67-110.33-46.47-169.75 15.94-118.68 45.3-170.42 72.12-95.97 123.34-127.21 111.8-47.6 171.84-46.4M500 138.03c63.18-1.27 126.94 15.07 181.96 46.8s102.77 76.18 138.61 130.09 53.06 120.82 47.64 185.08-25.95 125.55-58.56 178.77-77.8 98.16-131.12 130.46-115.54 50.42-178.53 51.66-126.49-16.58-179.37-50.21-97.29-79.03-129.67-132.26-49.64-115.93-49-178.42 17.4-124.58 48.26-178.85 76.19-100.36 130.19-132.21 116.41-49.64 179.59-50.91M500 123.96c65.63-2.15 132.31 14.33 189.86 47.2s107.27 79.63 143.86 136.17 54.18 125.89 48.92 192.67-26.33 130.67-60.15 186.19-80.96 102.37-136.59 135.8-120.46 51.99-185.9 52.94-131.25-17.4-186.51-51.89-101.63-81.91-134.8-137.53-50.95-120.58-50.71-185.51 17.66-129.66 50-185.92 79.66-103.87 135.81-136.6 120.58-51.38 186.21-53.52M500 111.23c67.85-2.26 136.81 14.67 196.43 48.55s110.96 82.56 148.18 141.26 55.3 129.99 50.53 198.96-26.29 135.29-61.4 192.68-83.96 105.76-141.52 140.25-124.55 53.69-192.22 54.77-135.77-17.92-192.84-53.69-105.13-84.52-140.01-141.84-53.66-124.76-53.37-192.17 18.74-134.56 52.76-192.52 83.04-106.88 141.03-140.77 124.58-53.23 192.43-55.48M500 98.98c69.99-2.92 141.43 14.27 203.09 49.26s114.68 85.45 152.89 146.23 56.72 134.36 51.8 205.53-27.02 139.63-63.13 198.99-86.61 109.37-146.14 144.84-128.68 55.18-198.51 56.29-140.11-18.54-198.96-55.51-108.36-87.3-144.3-146.43-55.26-128.69-54.91-198.18 19.21-138.71 54.05-198.68 85.65-110.49 145.7-144.99 128.43-54.42 198.42-57.35M500 88.59c71.8-3.92 145.56 13.51 208.82 49.73s117.45 88.34 156.31 150.87 57.79 137.8 53.16 210.81-27.13 143.44-64.22 204.42-89.05 112.31-150.25 148.61-132.16 56.43-203.82 57.57-143.77-19.04-204.17-56.97-111.19-89.6-148.04-150.28-56.6-132.08-56.13-203.35 19.84-142.2 55.53-203.69 87.96-113.22 149.65-148.19 131.36-55.61 203.16-59.53M500 79.55c73.38-4.24 148.87 13.69 213.29 51.03s119.57 90.52 159.39 154.25 59.42 140.52 55.01 215.17-27.3 146.84-65.31 209.22-91.28 114.83-153.95 151.8-135.18 57.47-208.43 58.66-146.97-19.44-208.68-58.24-113.57-91.67-151.1-153.72-57.56-134.98-56.97-207.72 20.18-145.08 56.3-208.1 89.61-116.04 152.8-151.56 134.27-56.56 207.65-60.79M500 70.68c74.93-5.42 152.56 12.82 218.1 51.57s121.46 93.25 162 158.3 60.53 143.31 56.15 219.45-27.74 149.83-66.61 213.41-93.02 117.12-156.81 155.21-138.07 59.02-212.83 59.71-149.73-20.45-212.77-59.81-116.05-93.25-154.32-156.58-58.7-137.73-58.08-211.94 20.67-148 57.58-212.23 91.62-118.14 156.14-154.01 136.52-57.66 211.45-63.08M500 63.83c76.13-5.97 155.23 12.44 221.84 51.94s123.37 95.03 164.43 161.22 61.9 145.33 58.79 223.01-26.79 153.56-67.23 218.14-95.95 118.72-161 157.41-140.71 59.91-216.83 60.57-152.43-20.92-216.56-61.03-117.96-95.11-156.61-159.64-59.32-140.05-58.86-215.45 20.64-150.49 58.05-215.92 93.3-120.23 159.12-156.23 138.73-58.06 214.86-64.02M500 57.97c77.15-6.57 157.58 11.98 225.06 52.22s124.9 96.66 166.42 163.79 62.6 147.31 59.47 226.02-27.12 155.61-68.13 221.02-97.26 120.23-163.16 159.44-142.57 60.66-219.66 61.22-154.32-21.29-219.3-61.85-119.5-96.31-158.49-161.72-59.89-141.77-59.62-218.11 20.74-152.45 58.78-218.6 94.65-121.51 161.26-157.9 140.22-58.96 217.37-65.53M500 52.73c78.06-6.06 159.15 12.83 227.45 53.31s126.53 97.42 168.62 165.29 63.39 149.07 60.03 228.67-27.49 157.29-68.65 223.7-98.11 122.11-164.94 161.7-144.38 61.36-222.51 62.23-156.55-21.3-222.28-62.63-120.85-97.83-160.43-164.04-60.95-143.53-60.93-220.96 20.79-154.75 59.56-221.75 96.21-123.01 163.71-159.95 142.31-59.51 220.37-65.57M500 47.19c79.03-6.75 161.43 12.37 230.39 53.76s127.69 99.02 170.49 167.6 64.42 150.85 60.91 231.45-27.96 159.2-69.55 226.46-99.26 123.71-166.95 163.76-146.24 62-225.29 62.72-158.33-21.75-224.83-63.53-122.26-98.93-162.28-165.91-61.68-145.16-61.77-223.5 20.83-156.63 59.99-224.53 97.48-124.57 165.97-161.59 143.89-59.93 222.92-66.69M500 42.92c79.78-7.37 163.23 11.83 232.81 53.84s128.76 100.31 171.9 169.58 64.91 152.32 61.35 233.66-28.12 160.67-69.95 228.69-100.12 125.12-168.56 165.43-147.76 62.35-227.55 63.02-159.76-22-226.92-64.1-123.49-99.8-163.85-167.43-62.16-146.56-62.16-225.61 21.09-158.01 60.52-226.56 98.41-125.72 167.6-162.81 145.03-60.34 224.81-67.71M500 39.32c80.4-7.66 164.63 11.67 234.72 54.13s129.69 101.23 173.19 171.04 65.51 153.49 62.03 235.51-28.16 162.06-70.32 230.72-101 126.26-170.1 166.83-149.09 62.67-229.52 63.28-161.02-22.25-228.75-64.63-124.52-100.57-165.16-168.77-62.54-147.78-62.47-227.43 21.35-159.17 61.07-228.23 99.16-126.64 168.88-163.96 146.03-60.84 226.43-68.49"/><path class="rg-open" d="M500 36.02c80.98-7.6 165.75 11.91 236.32 54.67s130.55 101.94 174.3 172.24 65.98 154.47 62.64 237.07-28.21 163.29-70.79 232.37-101.89 126.98-171.46 167.76-150.06 63.02-231.01 63.67-162.07-22.34-230.24-65.01-125.34-101.23-166.24-169.88-62.93-148.74-62.86-228.91M500 39.32L500 36.02M43.62 500L40.66 500"/></g><path class="rg-halo" d=""/><path class="rg-ref" d=""/><path class="rg-hl" d=""/><path class="rg-lead" d="M739 436L894 100H986"/><circle class="rg-dot" cx="739" cy="436" r="5"/></svg>
+<div class="rg-label" aria-hidden="true"><b>March 2009</b> <span>$7,637.42</span></div>
+<div class="rg-nine" aria-hidden="true" hidden></div>
+</div>
+<div class="rg-bar" hidden><label for="rg-option">Show</label> <select id="rg-option"><option value="0">S&amp;P 500 index fund</option><option value="1">Goldman Sachs</option><option value="2">Mylan / Viatris</option><option value="3">Harley-Davidson</option><option value="4">APC, then Emerson</option><option value="5">Lexmark, then HP Inc.</option><option value="6">Microsoft</option><option value="7">Costco</option><option value="8">Seven-stock portfolio</option><option value="all">All nine, at one scale</option></select><button type="button" class="rg-prev" aria-label="Earlier year">&#8249;</button><button type="button" class="rg-next" aria-label="Later year">&#8250;</button></div>
+<div class="rg-read">$174,300 of deposits, worth $668,633.06.</div>
+<figcaption class="rg-cap">One ring is a year of $700 deposits in <span class="rg-name">the index fund</span>, oldest at the centre, January at the top. Area is what each month’s $700 was worth on 30 September 2026, dividends left out. A fine line for each <span class="rg-step">$500</span>; the outer ring, 2026, stops after September.<span class="rg-refnote"></span> Drawn from the monthly tabs of the workbook.</figcaption>
+<div class="rg-live" aria-live="polite"></div>
+<script type="application/json" class="rg-data">[["swppx","S&P 500 index fund","the index fund",66863306,"93dw 8zl0 8wia 8ulf 8se4 8wo2 8xh0 8zf4 8ou7 8jqa 8b90 84jz 84os 7yjb 86km 81wn 7pli 7fyl 7ioe 7s0v 7mz5 7cj4 7j0s 7ovl 7yep 88r7 8mex 8d7x 84jz 8913 8vjr 90w9 8vpi 9qhm boej dr4l cdut dyi7 gdb2 e432 d1dg c3uh cc02 bclu bde1 b0gw av57 a6y7 a3m9 ahrn a805 9o0j 9gsm allc b0yl a1z3 ag7r 9u65 9ifn 9bfx 8zqw 8qol 8q7x 8jqa 8csn 8mpr 8gig 8spe 9ddv a8un 98he 90ke 8yfy 8mkc 8ajx 80qc 833c 8v8a 8a9w 87so 80v0 7sii 7ynx 7ya3 7ti0 7jtr 7i7z 7a99 76jx 6wwr 70fv 6mj4 6vr6 6nc0 6dyw 68hn 680p 6jgo 65m8 60o5 60o5 5viq 5q0e 5uyo 5md8 5rvs 5kcc 5get 5ja7 5mtd 5d3h 5i69 5dg3 5cou 5fig 5dg3 5viq 5u2b 5bvr 5bjd 5q56 5xph 5syu 5j3i 5i41 5fvd 5f7q 58xu 58fu 591u 5d9s 55rg 54l2 52l4 4tau 4vru 4tfx 4q1a 4put 4mgh 4lze 4id6 4f0r 4aty 4a9t 437v 4asm 4gc1 4bru 46tm 473v 429z 3xqw 3w85 45hh 42g0 4n0s 4aok 44zy 41ha 3yi4 47gq 3w1j 3wcl 3yba 3wh0 3qij 3o7l 3kml 3ku2 3r72 4os5 4348 3s00 3p68 3hss 39bl 3e81 3gp4 34ir 3599 32xy 2z51 2vvh 2ri3 2r4s 2obe 2mrh 2jri 2n6p 2ht4 2joo 2f9y 2k01 2ozj 2jri 2sao 2tfu 30lc 2srq 2wfl 34hc 2z6z 2t61 31gq 2tjb 2xnl 2t2l 2rx6 2qgn 2l6f 2imu 2joo 2og3 2pi4 2hrb 2g52 2d4q 296l 27g9 2ay5 26o5 23tx 245x 22xc 20hr 206a 1wa6 1z4i 1xkw 1z7n 21v3 226t 1xxr 1uww 1ufn 1sir 1pm8 1oam 1okh 1orx 1nos 1ogs 1r6o 1lfv 1ilc 1jdv 1ihb 1i7d"],["gs","Goldman Sachs","Goldman Sachs",79470791,"ahd0 9j64 9fpu 8jjz 8mu6 8spi 8uzs 8xi4 922n 7wwm 7av9 6y11 6qa4 6de1 6rkf 6kh0 66hf 5usb 65vi 75az 7gz3 623e 5mg7 5yc3 6i92 6i1r 86l6 7mys 6sba 7u6f 7pd6 7f78 865s a1kd f5ux kjik fkio g5wx fnpa c8xm amod 9cxu 963o 88ci 8fm9 7jp0 7wx7 823u 7syz 8tks 8mnq 7xox 91ad 9it1 aatv 8udz 9o0a 9593 8czk 8iwx 7t0q 8654 8dh1 8fi6 8xf2 9x4q 9vvk a2ib c1ky ezuy d1og eazo e5yv bwnh b5h2 atct bpnx ekxw dwob dhv9 cp0e bk56 atif beqb a9d5 90f4 8z29 98zt 9h05 89bq 8wgr 82ck 8q8d 8hup 8c3g 7yj8 7mx4 8ga7 8772 853h 8f8n 8fvu 83j6 7xn4 7iik 7h4g 72u5 76ec 6y57 7p42 71k8 70zb 6u6y 6i0j 6fn2 6lky 7f0w 7oa1 74dr 6zvp 7mj5 8glv 8qge 8ga7 84mz 8fzx 9414 8jfs 80lb 8dx7 7l43 5ykx 5lb6 5utn 5cfp 5web 60a3 6a6f 5xyu 5y8c 5zal 5m2w 5j3d 5fcc 5a7i 4ymz 59dw 5glu 5ph8 5wyr 61tj 5q0z 5omf 5zti 5y9d 71ru 7uoq 6vfm 6td0 6v6k 6lj9 7dgr 6j38 6dtn 6set 6nxc 67pa 67g1 5rjf 5ngt 6g5r 9app 7mle 6r8k 6u56 6rwa 6kow 6sxf 73oj 5tjj 53if 4x0g 43eg 44fd 3uvq 3j5q 3loo 3kl6 39k8 3jz4 38pc 3l67 3f0g 3pku 4469 439m 4cns 473i 4iip 42fx 41th 4ik9 3vie 3ipd 3wgm 3oz5 3wgh 44xp 3ysi 49p7 44w8 3ry2 44ja 48op 4ebn 3vkj 3h8n 3iow 3hay 39lr 35wh 2yvv 2wvu 2p8k 2rrh 2r7m 2lmy 28tj 2ckv 24wh 28ch 2go3 2ft3 2983 1wu5 1wja 1ujf 1pwr 1pwq 1nz2 1h6q 1fe0 1kfp 1kj7 1gnb 1adl 1bp1 1bcl 1ci8"],["vtrs","Mylan / Viatris","Mylan, then Viatris",17171457,"1bus 1c62 155z 15mq 178z 19wk 1bvn 16uc 1b1z 1b9i 1avc 1b1z 1brc 16k1 1b8o 19lj 170k 1cl0 1gm7 1ng3 1q2h 1m08 1qmy 1v7n 1wye 1s5d 2bl8 28hv 1zyn 20k9 27fe 230a 22lk 2cul 314t 305a 2nio 2bvs 2ad7 1zfb 21mf 1y9s 22ru 1z02 1v2k 1pe4 1mgt 1gi2 1f4l 1gtj 18rl 15bq 17g1 1ej7 1krn 1hst 1iuj 1en2 1bff 1cdy 186r 14np 167v 1578 12j4 158i 12bw 177x 1b9i 1n47 1fig 1clw 177k 17kb 14hi 14pl 183g 19mb 180w 15pc 14hi 13c6 10z4 yzc yjw x4n vsp xck xck vhf v0i s60 qsv o9e p6i lkw mh7 lxd h8l jer j8q j5e ig0 jfw jnt l54 huy gk8 gzg hzs gj7 gio cyb d1y dqc hc7 jti n42 kw5 i15 hyp ia6 ks2 k5e meq liz m0g kh6 mty p1z pr8 qkb oh0 or9 lbw oj9 pla o6z ont osv ube tjs pz1 p3v m79 m8d nis o7f ooi on4 q4n pit ofv q8i tih s2f ya3 v45 yv8 xm9 zcu 1joe 1d8f 1b3n 1do1 1etu 1cms 1fai 1ack 189p 1ir5 1v49 1ncs 1ibh 1oqz 1mi3 1pqy 1so3 1r7t 1k9m 1fmg 1iv3 1t0q 1wut 1yw9 1qpw 1svz 1v9c 1tll 1ydi 1x96 275x 1vcr 1rid 2man 2ggg 2lqp 27an 2hd5 2r2u 2s0d 31rc 2ldj 2d5g 2c3q 262f 2cmh 2rle 2u95 2w9c 2orw 2lne 2gpa 2n8f 2zaq 2u58 2c13 28mr 240r 285q 2aan 2igo 2idl 280w 28hv 2bar 2ad7 20ia 2527 2eoz 2ukz 33ah 34zy 324z 2w9c 30mz 2imu 2muu 2iw5 2hg5 24tb 1xyp 1oym 1y7x 1rmx 1ojd 1n5j 1iad 1ljw"],["hog","Harley-Davidson","Harley-Davidson",11611458,"pqj otr p9u pvz q73 q4a nzp n8m mb8 ky9 jeh i0o it2 j6v kap m97 kss l7h lsx mtp nyr slb qom s5i sxi w81 zlg xql xdp wkm zu5 yup wbf zxb 1ln9 2hpa 1zpo 339b 415u 2noq 1pbe 1zio 28er 1kj9 1kxb 1op1 1grd 19mk 1fts 1kpd 1h3l 1aht 11sq 197x 1net 1arw 1fi5 1a6o 173v 14wi 11rk wkm xlc vb0 z01 10o9 vcm uzv z31 132o ypr zj1 xjt tox rx5 qlj or2 sin ssy vnz vnp v7j rpr soo qe9 p0d pd6 plb ofj o66 nra mku llu k5s kdj jts j8v ljt kad jc8 i2t ikv irf laf ku7 mw5 k7o j72 k21 le5 ka1 lw1 nbf opq nir mr0 o58 oe8 qvh qz1 szk wvq txw pjj rb3 sjj obn pjj oy5 pvf nfb l9b mdy nbf mlf lgo nee or2 o2d r08 rut r6f rls qdh pch r3t t92 vdo wea wfq vgn uxj urk swl xl1 ues 12pv 1004 yu1 zp9 105g 13dl 10zd 11vg 16iv 115q xjt 10cm zkr 12p2 16he 24bf 1spq 1m1v 1kzy 1e7k 1b1i 1gg1 13xq wkc 10i2 wv5 10is x0r r3t r8v s2x xni x3r zts x5j 100u z01 10qh wyz y1k 1004 12zc 158x yzp yik 10ji txn rw3 w38 s8r rsa y8k zts 1647 10at y97 12kk 14uo 1cc1 1647 10cz 13j3 10b6 uas 12dp zpy 14se 105g zek ypf 15ej 12rx 18u3 1dul 1gyz 1gnk 1l9r 1jqw 1gob 1iv6 191t 1arw 1co8 1ikk 1rxi 1vgk 2297 1swl 1hwh 1i6u 1in0 1g4u 1cln"],["apc","APC, then Emerson","APC, then Emerson",46023160,"7gtq 6zrs 864e 7de9 7ro2 8bz0 8l1f a6pp 9jj7 7ra3 5jte 5imr 5h0d 5g43 5eyh 5g57 51rd 4ro0 4wh5 4uyq 4p00 4bc5 4j69 41vc 47ug 4gf9 4h1g 4co8 4d9f 41o1 4noi 4t1s 4yxc 5xrf 75ae 7mnz 64qv 7c9o 9864 7vos 6jg7 6vk1 72s9 6e0p 6fxh 5yb4 63l7 5ik8 5d8y 5h7f 4wuk 4kt6 4c8g 53po 5bp8 4kqu 4sij 4c38 45ob 45nc 42cr 3w6l 401f 3xzl 3trg 4gjo 42ql 4qr8 53po 5pvq 4teo 4hll 4vjv 4hh3 4my1 4fg3 4qc8 53lc 54it 4wd4 4o31 4us6 4ma6 4owb 49fi 408k 45ep 48ac 4aa1 4128 47co 3pxh 3u0f 3kqr 3gz8 3hhf 3cvv 3mdx 3m6m 3gfv 3f7p 3gpv 3hvo 3o4u 3m9j 3sfs 3luz 3pdj 3rks 3y27 3zmb 45w1 3x75 3v2d 472u 4j7e 511w 5ftn 4t9i 4otv 4x3z 5447 4nna 490d 47qh 4glw 4ghh 466o 4f30 4bpn 4k9e 43kd 433l 3yiq 3tlq 3w1i 3url 3xe1 3v1j 3vpr 3yg3 3ojw 3mr3 3lhz 3afa 37f7 3cec 3ie5 3dg1 39dn 3cn3 39hs 31nf 2zwe 3brf 3dno 3w7f 3how 3eh4 3bgc 3b76 3uaa 3hkt 3phc 3zg4 3kdz 38ox 3670 304e 37e1 3ics 53b7 4bqo 3up4 3sv1 3pgl 3bgc 3lmb 3f9o 32k9 2zdy 2vnk 2mq1 2knq 2k4o 2e9x 2efo 2c0b 28ig 2g18 2dkj 2oiv 2jao 2il2 2lla 2d49 2kn0 2ml1 2w8x 2lrp 2u5e 32wd 2pkx 2flb 2f5w 2jfo 2sux 2o0y 2sia 2xko 2kav 2jfb 2cor 2fj0 2lhi 2kyh 2fdf 2hck 25gu 21s7 26p4 24u2 25j5 222r 2a44 24o8 258l 1qmi 1wkd 1tiw 1zhw 245o 2768 1yhb 1ptk 1n34 1rri 1ruu 1ntp 1rhr 1poh 1kd3 1j32 1rac 1oy5 1n53 1o1l 1i3l 1kqu"],["lxk","Lexmark, then HP Inc.","Lexmark, then HP Inc.",33552046,"2qio 2js6 2l15 2q65 2irq 25ru 2693 2aw8 27m2 23l9 1yg5 1r0j 1phm 1x4s 21gb 22w1 29fq 2cxu 2hch 33ix 3abs 3010 30sm 3kr1 3mwv 39x3 3sjn 3uad 3q9x 3fcq 3t3c 3jdv 3gru 3ro4 4kzn 4w6d 4iik 59k0 7gb3 76mi 69ba 7b7z 7f0o 8c7r 6see 5x3p 4uxf 4v7d 4nlr 4lsg 3k1n 3efo 38bb 3acx 3rmm 3880 3dar 2ql1 36mt 3b7s 3iar 34mm 3cvc 3fp3 3u2m 4ce8 44um 3oo7 3wqo 4nsl 40vc 3o2w 3nvu 3gka 3c7s 3pvd 43bj 4xvb 4nsl 71r1 5u6g 5p4s 5lew 54d4 53wn 57jz 5nwq 4o1q 45sy 44i3 3vog 37ph 3n80 3ovc 3hmc 3ggj 3j8m 386x 2ymm 2mx4 2wat 2t7m 2j6h 2luu 2h60 2z47 2udl 2wtf 30vi 3010 2zz4 2xje 2rn8 2pby 2rc0 3obe 4dy9 4841 3omr 3jj4 410g 4f2z 3vde 3n6m 374z 3an5 39kq 3dv4 3epf 331v 33z4 346o 35rs 34pj 2nvw 2o1s 2h90 2h5m 2o7o 2g9r 2f9n 2byz 26ow 26wu 278u 20ie 20ct 27x4 25fg 22hr 21wn 21fb 1w3j 1tzv 1wzk 1yjk 29w9 23wd 2e76 2c9j 2crt 2iji 28ho 28ho 2l33 2ivs 2n0u 2d77 299k 27bi 25ad 35uj 36ur 33nz 2rds 2n2r 2fpy 2gx6 2jrr 23hp 1y2p 1x0k 1l47 1gpq 1czz 1kkx 1jo1 1lz9 1ltj 1o6t 1i2b 1ac7 18fr 193o 1dl8 1bgi 19l7 15vr 1h0g 1e6f 1nz4 1t99 1onx 1kkx 1r5q 1kk8 1mji 1kiv 1ke4 1lfe 1ixz 1f9w 1jmp 1tte 1rsx 1l9s 1kmz 1mdo 1lg3 1jm2 1ovt 1bu1 1cba 1c1e 1br4 1cls 1akh 1acn 1g17 1gsp 1k8p 1osn 1ujj 1vto 1u97 1x3m 1mdo 1r9z 1qju 1x9q 24dn 2daa 2icj 2h5m 293y 1ll0 24q5 1qap 1hxz"],["msft","Microsoft","Microsoft",178433680,"so5g rfz9 scqp rx6p voia xpz5 wgwf w2rq ts3f s4j8 qpkn qfc5 prre p6ic re7y rqnw pba4 p5mc pvi5 q9hq qpkn puk9 krik ndiu lukg p9sg siex q333 q69y roib smzy u8y9 se8y t26l y0pk 15cls 11unv 175q5 1cqgl 13un4 120q0 zyj2 w0d9 waiu w2ae uxgn rlnd pn4g ov34 r341 qim5 qe15 oxp3 tq0w x85k t856 w74a vkaq sjxs tjuz ri3j rhnm tezb u78q tzm6 vhz0 tkof s7vj tcyl vdck tlwo ufue sr1k pqtv ntxw ntxw o1g2 r1qo p6ic q5yf pbqb q3eg q2ls t46p rv03 rjvc rj5s qwan nio0 lme3 me97 oaqk o4z4 mwze lntc k0hq kpi5 l3ef kd9q iktv j8kn iv5r idn3 hycx h2e4 grjs g7yh fts9 ggg6 in3j hjc1 iwbs ftdi gajy hbb3 gfte iefl h904 egc9 dxol e1j0 e2cy emve duiu f7dp ek6i f1hv dlmh dd1c degm cv9d czye caoi c3pu bulc bqmf b34c az6w badp alos aeo1 abax 991q 94s2 8ybc 85wd 8ad1 8oyg 83ly 7muw 7p02 78nr 6vzn 6nmh 79jn 6v5d 7lyl 7hjb 6u6l 6grb 60mr 6f5z 5o6f 5knq 5nmz 5m3w 5cr8 558q 4sh4 4ev5 4gbs 524h 4eox 47iu 3rc1 3jxn 3dw7 3me3 3sx4 3k4o 3j9b 37li 38x4 36b5 31zr 33z5 2tzz 2p9j 2js7 2ntp 2c3x 2bxf 2ar9 2hq1 2lxa 2hj5 2pdu 2tox 2yq0 2rnb 2ydw 372o 3dew 30rr 37mq 31lt 34hn 2og5 2inv 2bap 29yp 2ad6 2cah 2e35 281t 21yz 22p4 1wlx 1uo9 1t8z 1y57 1uzr 1onl 1uf0 1vns 1tun 1vi9 1sa1 1u6l 1vf0 1zb5 20hg 1t4e 1nyt 1kau 1guv 1iue 1haz 1hkx 1kwy 1mkq 1tfn 1xic 2301 1uue 1o5m 2039 1kt5 1jak"],["cost","Costco","Costco",130368194,"rcyu rlbp q64k p56n p8j2 p6op npxo q51m sufg s0lv ptb1 q5y2 pujd o7yf oe11 pc2g pjqu o9i7 mo3c mpuv m62t m3hv l236 kej6 k1lh k5bm lul6 kji5 iywt jf4l itqf lyia k0bt l42w pjkn siah pln4 u5f6 xfyg tgtz sn0x rhbt ttt1 rbe4 qyrs oiwz nnf6 mhn5 mzmr nl2i m5k6 mpl3 n10z nk1l ovmd o11w nmtz kzvh ll0l jzsu iuhd iuuu ijvt ie7t guqd h10e gr0g hkrt h6n3 gqci gdx1 fol1 g578 geu7 fuoe evdt fpd2 fz5f egv4 e8i5 dwyp dl79 e27z d248 dgo2 d43q dgt8 cwp3 cmck cbg6 cd98 bjht c73c bvk8 bf20 b1iu bld3 ce9l bssi c7kb bthn bt1r btxk bl46 b8hl ay43 a676 9mba 9n7v 9cs0 98d1 939v 9e6w 9lbe a08r 9dw0 9vj1 9g4s 8ky9 8guo 8k72 9136 92ny 8mpi 91s0 8ydq 8qyu 85g0 8qrl 91ls 9b9g 901e 8jtv 8fs1 7og9 86yi 7og9 7k7m 8lld 8juk 8mq7 88ed 8e88 7dlf 793g 7259 7845 7h1y 6y5w 6xfe 6kej 6aga 5tin 5tjm 5y5j 5vv5 6o4s 6hu9 682h 5lcw 5niw 5nyp 56ke 4z2u 4ocz 4t6b 4m2a 4lc5 4oom 4ita 4f1w 4rgc 4iuu 4fhp 4hce 45b1 3vxl 3t63 3qxq 3ivb 3lcc 3w9y 447c 3uj2 3lmj 3lzz 3gmm 36mw 2zpe 31o8 2ryq 2ksu 2erh 2opn 2m0z 2dfe 2kyg 2zle 2t80 2hx5 2kx2 2ux9 2qci 2pl3 30h4 2mxs 2upz 2qxd 2rm7 2nx7 2ivo 2gip 2ice 2e2c 2gb2 2agq 23kj 1xsn 1tlx 1w69 1w2x 1oav 1m55 1o6w 1jyr 1k1i 1k1n 1efi 1i1l 1cvu 1ayw 1fio 1d7t 1aiw 1dvb 1fmc 1gdg 1hlm 1gzd 1hx0 1lji 1ery 1d18 1dc8 1cln 1fyx 1h6b 1fjb 1gb6"],["seven","Seven-stock portfolio","the seven-stock portfolio",70947255,"b925 avkp axqn aifh b3yr bgg5 b453 bn02 bmg0 atvj 9vr6 9sv1 9mir 99js 9p3y 9v5m 9g2p 96wg 95yj 9hcg 9j53 93qb 87mc 8kmi 8fal 8wjx a0mf 9djb 8zro 9bzu 9jqf a5a2 9pme agv1 d0gg fhl4 dh1n fcv0 h9g3 egu0 del8 czmg ctw7 cav1 c0pr b6id agj8 9we8 9shz adgv 9s87 9mws 9jop ajtb bj5q advi ay0n a7k6 9rjh 9pth 9567 92yg 9efq 9hld 9cqe 9wzu 9h9g 9h9a 9zfd avx1 a1fh a4qx 9ymo 95dg 8o8k 8i6q 8vur 9yhn 9c65 9p47 97g0 93vx 8ztg 9b4y 8y6t 8n6t 8rn8 8igs 7y9o 7ewu 7lyv 7gpj 7p4v 7eci 73ax 6q9s 6usz 7556 6uss 6l33 6ovk 6mtl 6hc7 6eu1 65bz 661y 5ura 5qx5 5u6q 68x9 5z3f 6626 5oes 5ppz 5yoz 5yp7 6ma2 6h9k 5pmb 5jyv 5s6u 62mq 61ym 5q77 5vrp 5vet 5zk0 5l84 5lzt 5nyd 5jku 57qh 4zxp 4z37 4nk1 4t5i 4mza 4nky 4tf1 4p2w 4psp 4jah 4crq 45y0 41jq 3tph 3xwv 44n8 3zbc 3wvw 3whb 3qcx 3jva 3jpu 3qjk 3tmz 4bze 41n9 3xzy 3sc1 3pb6 42cq 3n5r 3lsc 3r0p 3ns4 3h7b 3f0b 3957 36os 3drv 4h9p 3xjl 3mzx 3k47 3emk 38cs 3d5w 3cth 2xms 2stb 2r1h 2n4o 2kn8 2g8e 2dzs 2chf 2bca 275l 2bzh 25jn 28kb 23sx 27f5 2eni 2agz 2fuq 2fvi 2m1q 2fpv 2jok 2sfj 2jjo 2cbq 2i5l 2cjp 2hn1 2i3k 2hpz 2jr9 2e0b 2aho 2ce7 2fr3 2jde 2ccu 254o 2453 204a 1y4j 2174 1xag 1wo5 1u0p 1v0t 1uca 1ue8 1nec 1rwf 1s0d 1wug 21d8 220o 1y9t 1tpt 1udx 1pnl 1qif 1phk 1rxw 1s0k 1rt6 1t38 1ux5 1p3j 1jph 1oi4 1i2n 1ha1"]]</script>
+</figure>
+<script>
+// The rings: angle is the month, a ring is a year, AREA is dollars. The still
+// for the index fund is written by build/deposit_rings.py; this is the same geometry, for the
+// other options and for reading a cell. Monthly results only, never prices.
+(function(root){
+"use strict";
+var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+var C = 500, R = 476, DT = Math.PI / 6, FINE = 50000, N = 249, SVG = "http://www.w3.org/2000/svg";
+function r(v){ return Math.floor(v + 0.5); }
+function slopes(d, periodic){
+  var n = d.length, m = [], i, k;
+  if(periodic){
+    for(k = 0; k < n; k++) m[k] = (d[(k + n - 1) % n] + d[k]) / 2;
+    for(i = 0; i < 40; i++) for(k = 0; k < n; k++) m[k] = (3 * (d[(k + n - 1) % n] + d[k]) - m[(k + n - 1) % n] - m[(k + 1) % n]) / 4;
+    return m.concat([m[0]]);
+  }
+  m[0] = d[0]; for(k = 1; k < n; k++) m[k] = (d[k - 1] + d[k]) / 2; m[n] = d[n - 1];
+  for(i = 0; i < 40; i++){
+    m[0] = (3 * d[0] - m[1]) / 2;
+    for(k = 1; k < n; k++) m[k] = (3 * (d[k - 1] + d[k]) - m[k - 1] - m[k + 1]) / 4;
+    m[n] = (3 * d[n - 1] - m[n - 1]) / 2;
+  }
+  return m;
+}
+function poly(d, m0, m1){ return [3 * (m0 + m1) - 6 * d, 6 * d - 4 * m0 - 2 * m1, m0]; }
+function at(p, u){ return p[0] * u * u + p[1] * u + p[2]; }
+function peak(p, sign){
+  var best = sign > 0 ? Math.max(p[2], at(p, 1)) : Math.min(p[2], at(p, 1));
+  if(p[0] * sign < 0){ var u = -p[1] / (2 * p[0]); if(u > 0 && u < 1) best = at(p, u); }
+  return best;
+}
+// [year][month] -> the dollars per month across that month's angle
+function rings(cells){
+  var out = [], y, d, m, p, k, low;
+  for(y = 0; y < cells.length; y += 12){
+    d = cells.slice(y, y + 12);
+    m = slopes(d, d.length === 12);
+    p = d.map(function(v, k){ return poly(v, m[k], m[k + 1]); });
+    low = 0.5 * Math.min.apply(null, d);
+    if(p.some(function(q){ return peak(q, -1) < low; })){
+      // a jump too sharp for the spline: take the slopes that cannot overshoot
+      m = []; for(k = 0; k <= d.length; k++){ var a = d[(k + d.length - 1) % d.length], b = d[k % d.length]; m[k] = 2 * a * b / (a + b) || 0; }
+      if(d.length < 12){ m[0] = d[0]; m[d.length] = d[d.length - 1]; }
+      p = d.map(function(v, k){ return poly(v, m[k], m[k + 1]); });
+    }
+    out.push(p);
+  }
+  return out;
+}
+function Disc(cells, scale){
+  this.ring = rings(cells);
+  var acc = [], k, self = this, widest = 0;
+  for(k = 0; k < 12; k++) acc.push([0, 0, 0]);
+  this.total = this.ring.map(function(p){
+    acc = acc.map(function(q, k){ return k < p.length ? [q[0] + p[k][0], q[1] + p[k][1], q[2] + p[k][2]] : q; });
+    acc.forEach(function(q){ widest = Math.max(widest, peak(q, 1)); });
+    return acc;
+  });
+  this.fit = R * R * DT / (2 * widest);
+  this.s = scale ? Math.min(this.fit, scale) : this.fit;
+}
+Disc.prototype.before = function(y){ return y ? this.total[y - 1] : [[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]]; };
+Disc.prototype.radius = function(q, u){ return Math.sqrt(Math.max(0, 2 * this.s * at(q, u) / DT)); };
+Disc.prototype.point = function(q, k, u, cx, cy){
+  var rad = this.radius(q, u), dr = rad ? 2 * this.s * (2 * q[0] * u + q[1]) / DT / DT / (2 * rad) : 0;
+  var t = (k + u) * DT, s = Math.sin(t), c = Math.cos(t);
+  return [(cx === undefined ? C : cx) + rad * s, (cy === undefined ? C : cy) - rad * c, dr * s + rad * c, -dr * c + rad * s];
+};
+// the four points of the curve from u0 to u1 of month k
+Disc.prototype.cubic = function(q, k, u0, u1, cx, cy){
+  var a = this.point(q, k, u0, cx, cy), b = this.point(q, k, u1, cx, cy), h = (u1 - u0) * DT / 3;
+  return [a[0], a[1], a[0] + a[2] * h, a[1] + a[3] * h, b[0] - b[2] * h, b[1] - b[3] * h, b[0], b[1]];
+};
+// relative path commands. unit: parts of a viewBox unit kept. The year edges
+// carry the areas, so they keep hundredths; the fine lines, whole units.
+function Pen(unit){ this.u = unit || 1; this.d = []; this.x = null; this.y = null; this.cmd = ""; this.b2 = null; }
+Pen.prototype.n = function(v){ return Math.floor(v * this.u + 0.5); };
+Pen.prototype.s = function(n){
+  if(this.u === 1) return "" + n;
+  var t = (n / this.u).toFixed(2).replace(/0+$/, "").replace(/\.$/, "");
+  return t.replace(/^(-?)0\./, "$1.");
+};
+Pen.prototype.arc = function(p, full){
+  var u = this.u, near = u === 1 ? 1 : u / 20, self = this, i, n = [], rel = [];
+  var x = this.n(p[0]), y = this.n(p[1]);
+  if(this.x === null || Math.abs(x - this.x) > near || Math.abs(y - this.y) > near){ this.d.push("M" + this.s(x) + " " + this.s(y)); this.x = x; this.y = y; this.cmd = ""; this.b2 = null; }
+  for(i = 2; i < 8; i++){ n.push(this.n(p[i])); rel.push(n[i - 2] - (i % 2 ? this.y : this.x)); }
+  // a whole month after a whole month: the first handle is the last one turned round
+  var cmd = full && this.b2 && Math.abs(2 * this.x - this.b2[0] - n[0]) <= near && Math.abs(2 * this.y - this.b2[1] - n[1]) <= near ? "s" : "c";
+  this.d.push((this.cmd === cmd ? " " : cmd) + (cmd === "s" ? rel.slice(2) : rel).map(function(v){ return self.s(v); }).join(" "));
+  this.cmd = cmd; this.b2 = full ? [n[2], n[3]] : null;
+  this.x = n[4]; this.y = n[5];
+};
+Pen.prototype.line = function(a, b){ this.d.push("M" + this.s(this.n(a[0])) + " " + this.s(this.n(a[1])) + "L" + this.s(this.n(b[0])) + " " + this.s(this.n(b[1]))); this.x = null; this.cmd = ""; this.b2 = null; };
+Pen.prototype.out = function(){ return this.d.join("").replace(/ -/g, "-"); };
+function above(p, level){
+  var a = p[0], b = p[1], c = p[2] - level, cuts = [0, 1], out = [], i, d;
+  if(Math.abs(a) > 1e-9){ d = b * b - 4 * a * c; if(d > 0) [(-b - Math.sqrt(d)) / (2 * a), (-b + Math.sqrt(d)) / (2 * a)].forEach(function(u){ if(u > 0 && u < 1) cuts.push(u); }); }
+  else if(Math.abs(b) > 1e-9 && -c / b > 0 && -c / b < 1) cuts.push(-c / b);
+  cuts.sort(function(x, y){ return x - y; });
+  for(i = 0; i + 1 < cuts.length; i++){
+    var u0 = cuts[i], u1 = cuts[i + 1], um = (u0 + u1) / 2;
+    if(a * um * um + b * um + c >= 0 && u1 - u0 > 0.02){
+      if(out.length && Math.abs(out[out.length - 1][1] - u0) < 1e-9) out[out.length - 1][1] = u1; else out.push([u0, u1]);
+    }
+  }
+  return out;
+}
+// {e: ring edges, open: the unfinished year, f: a fine line for each $500}
+function draw(disc, step){
+  var edge = new Pen(100), open = new Pen(100), fine = new Pen();
+  disc.total.forEach(function(total, y){
+    var own = disc.ring[y], before = disc.before(y), n = own.length, k, level;
+    var pen = n < 12 ? open : edge;
+    for(k = 0; k < n; k++) pen.arc(disc.cubic(total[k], k, 0, 1), true);
+    if(n < 12){
+      open.line(disc.point(before[0], 0, 0), disc.point(total[0], 0, 0));
+      open.line(disc.point(before[n - 1], n - 1, 1), disc.point(total[n - 1], n - 1, 1));
+    }
+    var top = Math.max.apply(null, own.map(function(p){ return peak(p, 1); }));
+    for(level = step || FINE; level < top; level += step || FINE)
+      for(k = 0; k < n; k++) above(own[k], level).forEach(function(s){
+        var q = before[k]; fine.arc(disc.cubic([q[0], q[1], q[2] + level], k, s[0], s[1]), s[1] - s[0] === 1);
+      });
+  });
+  return {e:edge.out(), open:open.out(), f:fine.out()};
+}
+
+var API = {Disc:Disc, draw:draw, rings:rings};
+if(typeof module !== "undefined" && module.exports){ module.exports = API; return; }
+
+// ------------------------------------------------------------------ the page
+var fig = document.querySelector("figure.rg");
+if(!fig) return;
+var data = JSON.parse(fig.querySelector(".rg-data").textContent).map(function(o){
+  return {key:o[0], label:o[1], name:o[2], total:o[3], cells:o[4].split(" ").map(function(v){ return parseInt(v, 36); })};
+});
+var box = fig.querySelector(".rg-box"), svg = box.querySelector("svg"), read = fig.querySelector(".rg-read"), live = fig.querySelector(".rg-live");
+var label = box.querySelector(".rg-label"), nine = box.querySelector(".rg-nine"), bar = fig.querySelector(".rg-bar"), select = bar.querySelector("select");
+var cap = fig.querySelector(".rg-cap"), capOne = cap.innerHTML;
+var disc = svg.querySelector(".rg-disc"), ref = svg.querySelector(".rg-ref"), halo = svg.querySelector(".rg-halo"), hl = svg.querySelector(".rg-hl"), lead = svg.querySelector(".rg-lead");
+var still = matchMedia("(prefers-reduced-motion: reduce)");
+var cur = 0, pick = null, D = null, held = false, raf = 0, index = new Disc(data[0].cells);
+D = index;
+function money(c, whole){ return "$" + (whole ? Math.round(c / 100) : Math.floor(c / 100)).toLocaleString("en-CA") + (whole ? "" : "." + ("0" + c % 100).slice(-2)); }
+function when(i){ return MONTHS[i % 12] + " " + (2006 + Math.floor(i / 12)); }
+function rest(){ var o = data[cur]; return money(17430000, true) + " of deposits, worth " + money(o.total) + "."; }
+
+// where the label for March 2009 points: the middle of that cell
+function mark(d){
+  var q = d.total[3][2], in_ = d.total[2][2];
+  var rr = Math.sqrt((Math.pow(d.radius(q, 0.5), 2) + Math.pow(d.radius(in_, 0.5), 2)) / 2), t = 2.5 * DT;
+  var x = C + rr * Math.sin(t), y = C - rr * Math.cos(t);
+  lead.setAttribute("d", "M" + r(x) + " " + r(y) + "L894 86H916");
+  lead.nextElementSibling.setAttribute("cx", r(x)); lead.nextElementSibling.setAttribute("cy", r(y));
+  label.querySelector("span").textContent = money(data[cur].cells[38]);
+}
+// when the scale shrinks to fit a bigger pot, $500 lines would close up
+function fineStep(d){ var k = index.s / d.s; return k <= 1.05 ? FINE : k <= 2 ? 2 * FINE : 3 * FINE; }
+function compare(path){ ref.setAttribute("d", path); halo.setAttribute("d", path); }
+function paint(d, o, step){
+  var p = draw(d, step);
+  disc.querySelector(".rg-f").setAttribute("d", p.f);
+  disc.querySelector(".rg-e").setAttribute("d", p.e);
+  disc.querySelector(".rg-open").setAttribute("d", p.open);
+  // the index fund's size at this scale, to compare by
+  if(o){ var rr = Math.sqrt(d.s * data[0].total / Math.PI).toFixed(1); compare("M" + (C - rr) + " " + C + "a" + rr + " " + rr + " 0 1 0 " + 2 * rr + " 0a" + rr + " " + rr + " 0 1 0 " + -2 * rr + " 0"); }
+  else compare("");
+  mark(d);
+}
+// ------------------------------------------------------------ all nine
+function dotShown(v){ lead.nextElementSibling.style.display = v ? "" : "none"; }
+function allNine(){
+  var most = Math.max.apply(null, data.map(function(o){ return o.total; }));
+  var s = Math.PI * 115 * 115 / most, i, parts = "", words = "";
+  data.forEach(function(o, i){
+    var d = new Disc(o.cells); d.s = s;
+    var cx = 167 + 333 * (i % 3), cy = 128 + 340 * Math.floor(i / 3), pen = new Pen(100);
+    [4, 9, 14, 20].forEach(function(y){
+      d.total[y].forEach(function(q, k){ if(k < d.ring[y].length || y === 20) pen.arc(d.cubic(q, k, 0, 1, cx, cy), true); });
+    });
+    parts += '<path class="' + (i ? "rg-e" : "rg-open") + '" d="' + pen.out() + '"/>';
+    words += '<div style="left:' + (cx / 10) + '%;top:' + ((cy + 127) / 10) + '%"><b>' + o.label + '</b><span>' + money(o.total, true) + '</span></div>';
+  });
+  return [parts, words];
+}
+var nineCap = "Nine ways to put in the same " + money(17430000, true) + ", drawn at one scale: area is what each was worth on 30 September 2026, dividends left out. The lines mark 2010, 2015, 2020 and September 2026. The first is the index fund. Drawn from the monthly tabs of the workbook.";
+
+// ------------------------------------------------------------ choosing
+function setView(v, animate){
+  cancelAnimationFrame(raf);
+  pick = null; held = false; hl.setAttribute("d", "");
+  var was = D, from = cur, isNine = v === "all";
+  fig.classList.toggle("nine", isNine);
+  nine.hidden = !isNine;
+  if(isNine){
+    var a = allNine(); disc.innerHTML = '<g>' + a[0] + '</g>'; nine.innerHTML = a[1]; compare(""); lead.setAttribute("d", ""); dotShown(false);
+    cap.textContent = nineCap; read.textContent = "Choose one option to read its months.";
+    cur = -1;
+    return;
+  }
+  var i = +v; cur = i;
+  dotShown(true);
+  if(!disc.querySelector(".rg-e") || disc.firstElementChild.tagName !== "path") disc.innerHTML = '<path class="rg-f"/><path class="rg-e"/><path class="rg-open"/>';
+  if(from === -1){ cap.innerHTML = capOne; was = null; }
+  cap.querySelector(".rg-name").textContent = data[i].name;
+  cap.querySelector(".rg-refnote").textContent = i ? " The dashed circle is the index fund, at the same scale." : "";
+  svg.setAttribute("aria-label", describe(i));
+  read.textContent = rest();
+  var to = new Disc(data[i].cells, index.s), step = fineStep(to);
+  D = to;
+  cap.querySelector(".rg-step").textContent = money(step, true);
+  if(!animate || still.matches || !was || from < 0){ paint(to, i !== 0, step); return; }
+  var a0 = data[from].cells, a1 = data[i].cells, s0 = was.s, t0 = 0;
+  raf = requestAnimationFrame(function tick(now){
+    if(!t0) t0 = now;
+    var f = Math.min(1, (now - t0) / 200), e = f * f * (3 - 2 * f);
+    if(f >= 1){ paint(to, i !== 0, step); return; }
+    var mid = new Disc(a1.map(function(v, k){ return a0[k] + (v - a0[k]) * e; }));
+    mid.s = s0 + (to.s - s0) * e;
+    paint(mid, i !== 0, step);
+    raf = requestAnimationFrame(tick);
+  });
+}
+function describe(i){
+  var o = data[i];
+  var top = o.cells.indexOf(Math.max.apply(null, o.cells));
+  return "Twenty-one rings, one for each year of $700 monthly deposits in " + o.name + ", 2006 at the centre to 2026 at the edge, months clockwise from January at the top. Area is what each month’s $700 was worth on 30 September 2026, dividends left out: " + money(o.total) + " in all. The largest month is " + when(top) + ", " + money(o.cells[top]) + ".";
+}
+// ------------------------------------------------------------ reading a cell
+function show(i, say){
+  pick = i;
+  if(i === null){ hl.setAttribute("d", ""); read.textContent = rest(); if(say) live.textContent = ""; return; }
+  var y = Math.floor(i / 12), k = i % 12, o = D.total[y][k], p = D.before(y)[k];
+  var a = D.cubic(o, k, 0, 1), b = D.cubic(p, k, 0, 1);
+  var f = function(n){ return n.toFixed(1); };
+  hl.setAttribute("d", "M" + f(a[0]) + " " + f(a[1]) + "C" + [a[2], a[3], a[4], a[5], a[6], a[7]].map(f).join(" ") +
+    "L" + f(b[6]) + " " + f(b[7]) + "C" + [b[4], b[5], b[2], b[3], b[0], b[1]].map(f).join(" ") + "Z");
+  var v = money(data[cur].cells[i]);
+  read.textContent = "";
+  var m = document.createElement("span"); m.textContent = when(i) + ": $700 became "; read.appendChild(m);
+  var w = document.createElement("b"); w.textContent = v; read.appendChild(w);
+  if(say) live.textContent = when(i) + ": $700 became " + v + ".";
+}
+function locate(ev){
+  if(cur < 0) return null;
+  var m = svg.getScreenCTM(); if(!m) return null;
+  var p = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(m.inverse());
+  var x = p.x - C, y = p.y - C, rad = Math.hypot(x, y), t = (Math.atan2(x, -y) + 2 * Math.PI) % (2 * Math.PI);
+  var k = Math.min(11, Math.floor(t / DT)), u = t / DT - k, yr;
+  var last = k < 9 ? 20 : 19;
+  for(yr = 0; yr <= last; yr++) if(rad <= D.radius(D.total[yr][k], u)) return yr * 12 + k;
+  return rad <= D.radius(D.total[last][k], u) + (ev.pointerType === "touch" ? 30 : 12) ? last * 12 + k : null;
+}
+svg.addEventListener("pointermove", function(ev){ if(held || ev.pointerType === "touch") return; var i = locate(ev); if(i !== null && i !== pick) show(i, false); });
+svg.addEventListener("pointerleave", function(ev){ if(!held && ev.pointerType !== "touch") show(null, false); });
+svg.addEventListener("click", function(ev){ if(cur < 0) return; var i = locate(ev); held = i !== null; show(i, true); });
+function step(by){ if(cur < 0) return; held = true; show(pick === null ? (by > 0 ? 0 : N - 1) : (pick + by + N) % N, true); }
+function year(by){
+  if(cur < 0) return; held = true;
+  if(pick === null){ show(by > 0 ? 0 : N - 1, true); return; }
+  var k = pick % 12, y = Math.floor(pick / 12), last = k < 9 ? 20 : 19;
+  show(Math.max(0, Math.min(last, y + by)) * 12 + k, true);
+}
+box.tabIndex = 0;
+box.setAttribute("role", "group");
+box.setAttribute("aria-label", "Growth rings of the deposits. Left and right arrows change the month, up and down the year, Escape clears.");
+box.addEventListener("keydown", function(ev){
+  var k = ev.key;
+  if(k === "ArrowRight") step(1);
+  else if(k === "ArrowLeft") step(-1);
+  else if(k === "ArrowUp") year(1);
+  else if(k === "ArrowDown") year(-1);
+  else if(k === "Home"){ held = true; show(0, true); }
+  else if(k === "End"){ held = true; show(N - 1, true); }
+  else if(k === "Escape"){ held = false; show(null, true); }
+  else return;
+  ev.preventDefault();
+});
+bar.hidden = false;
+bar.querySelector(".rg-prev").addEventListener("click", function(){ year(-1); });
+bar.querySelector(".rg-next").addEventListener("click", function(){ year(1); });
+select.addEventListener("change", function(){ setView(select.value, true); live.textContent = select.value === "all" ? "All nine options at one scale." : data[+select.value].label + ": " + money(data[+select.value].total) + "."; });
+// a browser may keep the list's choice across a reload: draw what it says
+if(select.value !== "0") setView(select.value, false);
+})(this);
+</script>
+<!--/__rings-->
 </section>
 
 <section aria-labelledby="results">
@@ -405,6 +828,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
 <li><b>In-trust account for the rest.</b> When a parent gives money to a child under 18, interest and dividends are attributed back to the parent, but capital gains are taxed to the child. A low-dividend index fund shifts most of the tax to the child.</li>
 <li><b>TFSA from 18.</b> From 2024 the trust savings can move gradually into the child's TFSA, where growth is tax-free. An RRSP does not fit, because its room depends on earned income.</li>
 </ul>
+<p class="note"><b>A note on the fund.</b> Added in December 2026, after submission. The assignment treats every asset as Canadian, but the Schwab fund is a US mutual fund. An RESP or a TFSA can hold a mutual fund trust resident in Canada, or a fund listed on a designated stock exchange. This one appears to be neither, so a Canadian family would need a fund that qualifies, such as a Canadian-listed fund that tracks the same index. The team’s figures are unchanged. Source: Canada Revenue Agency, <a href="https://www.canada.ca/en/revenue-agency/services/tax/technical-information/income-tax/income-tax-folios-index/series-3-property-investments-savings-plans/series-3-property-investments-savings-plan-folio-10-registered-plans-individuals/income-tax-folio-s3-f10-c1-qualified-investments-rrsps-resps-rrifs-rdsps-tfsas.html">Income Tax Folio S3-F10-C1, Qualified Investments</a>.</p>
 </section>
 
 <section aria-labelledby="esg">
@@ -456,12 +880,17 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
 <style>
 #__rb-hire{
   display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;
-  padding:1.25rem clamp(1rem,4vw,2rem);margin:1.5rem auto 0;
+  --u:max(16px,1rem);--g:clamp(20px,4vw,48px);
+  padding:1.6rem var(--g);margin:1.5rem auto 0;
   border-block:1px solid #ddd9cf;background:#faf9f6;color:#16150f;
   font:500 15px/1.5 InterVar,system-ui,sans-serif;letter-spacing:normal;
   text-align:left;text-transform:none;white-space:normal;overflow-wrap:anywhere
 }
-#__rb-hire > div{max-width:70ch;margin:auto}
+@media (min-width:100rem){#__rb-hire{--u:clamp(16px,min(8px + .5vw,1.76svh),20px)}}
+#__rb-hire > div{max-width:none;margin:0;padding-inline:max(0px,50% - var(--u)*41 + var(--g))}
+/* inside a piece's own column the column is the edge, so it adds none */
+:not(body) > #__rb-hire,:not(body) > #__rb-hire > div{padding-inline:0}
+#__rb-hire > div > *{max-width:70ch}
 #__rb-hire .hire-links{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-block:.65rem}
 #__rb-hire a{color:#14509b;font:inherit;text-decoration:underline;text-underline-offset:.2em}
 #__rb-hire a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
@@ -475,8 +904,8 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
 </style>
 <nav id="__rb-hire" aria-label="Contact Alex Rajcoomar" data-hire-roles="{&quot;audit&quot;: &quot;Audit&quot;, &quot;tax&quot;: &quot;Tax&quot;, &quot;fpa&quot;: &quot;FP&amp;A&quot;, &quot;data&quot;: &quot;Data&quot;, &quot;consulting&quot;: &quot;Consulting&quot;}" hidden>
   <div>Alex Rajcoomar, Bachelor of Accounting and Financial Management (Honours, Co-op), Analytics stream. Available for co-op January to April 2027.
-    <div class="hire-links"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email</a><a class="hire-more" href="/?lens=fpa">More FP&amp;A work</a></div>
-    <div class="hire-source"><b>Built from</b> The team&#x27;s submitted comparison document and Excel workbook (AFM 321, December 2026), with daily closing prices from S&amp;P Capital IQ; every figure on the page is read from the workbook.</div>
+    <div class="hire-links"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email</a><a class="hire-more" href="index.html?lens=fpa#fpa">More FP&amp;A work</a></div>
+    <div class="hire-source"><b>Built from</b> The team&#x27;s submitted comparison document and Excel workbook (AFM 321, December 2026), with daily closing prices from S&amp;P Capital IQ; every figure on the page is read from the workbook. The rings were drawn for this page and were not part of the submission.</div>
   </div>
 </nav><style>
 #__rb-hire[hidden]{display:none}
@@ -495,15 +924,31 @@ document.addEventListener('DOMContentLoaded', function () {
     var entry = performance.getEntriesByType('navigation')[0];
     if (entry) search = new URL(entry.name).search;
   }
-  var role = new URLSearchParams(search).get('lens');
-  if (!role || !Object.prototype.hasOwnProperty.call(roles, role)) return;
+  var role = new URLSearchParams(search).get('lens'), at = '', has = Object.prototype.hasOwnProperty;
+  if (!role) { try { role = sessionStorage.getItem('lens'); } catch (e) {} }
+  if (role && has.call(roles, role)) { at = role; try { sessionStorage.setItem('lens', role); } catch (e) {} }
+  // opened from a scene on the home page: the way back is that scene, whether
+  // or not the reader has chosen a role (build/home/06-back.js leaves the note)
+  try {
+    var from = JSON.parse(sessionStorage.getItem('from') || 'null');
+    if (from && from.to === location.pathname.split('/').pop() && has.call(roles, from.role)) { role = from.role; at = from.at; }
+  } catch (e) {}
+  if (!at) return;
   var label = roles[role];
-  var target = '/?lens=' + encodeURIComponent(role);
+  var hrefFor = window.__hrefFor || function (dest, st) {
+    var h = dest.indexOf('#') >= 0 ? dest.slice(dest.indexOf('#')) : '';
+    var base = h ? dest.slice(0, dest.indexOf('#')) : dest;
+    var u = new URL(base, location.href);
+    if (st && st.lens && st.lens !== 'all') u.searchParams.set('lens', st.lens);
+    else u.searchParams.delete('lens');
+    var file = u.pathname.split('/').pop() || 'index.html';
+    return file + u.search + h;
+  };
+  var target = hrefFor('index.html#' + at, { lens: role });
   document.querySelectorAll('a[href*="resume.html"]').forEach(function (link) {
     var url = new URL(link.getAttribute('href'), location.href);
     if (url.origin === location.origin && /(^|\/)resume\.html$/.test(url.pathname)) {
-      url.searchParams.set('lens', role);
-      link.setAttribute('href', 'resume.html' + url.search + url.hash);
+      link.setAttribute('href', hrefFor('resume.html' + url.search + url.hash, { lens: role }));
     }
   });
   var more = nav.querySelector('.hire-more');
@@ -519,8 +964,8 @@ document.addEventListener('DOMContentLoaded', function () {
   back.className = 'hire-back';
   back.href = target;
   back.textContent = 'Back to ' + label;
-  var right = document.querySelector('#__rb .__rb-right');
-  if (right) right.insertBefore(back, right.firstChild);
+  var places = document.querySelector('#__rb .__rb-go');
+  if (places) places.insertBefore(back, places.firstChild);
   else {
     back.classList.add('hire-back-standalone');
     document.body.insertBefore(back, document.body.firstChild);
@@ -532,54 +977,38 @@ document.addEventListener('DOMContentLoaded', function () {
 </main>
 
 <!--__rbp-->
-<!-- The pill styles itself: this block used to live only with the top bar,
-     so the seven tool pages, which carry the pill alone, rendered it as an
-     unstyled link at the very end of the document. Whatever carries the
-     pill now carries its style. -->
+<!-- The way back that follows a reader down a long page, and what every
+     standalone piece shares at its foot. A tool's own two links stand in a
+     row at its top. -->
 <style id="__rbp-style">
 #__rb-pill{
-  position:fixed;left:14px;bottom:14px;z-index:2147483000;
-  display:inline-flex;align-items:center;gap:.45rem;padding:.58rem .9rem;
-  background:rgba(22,21,15,.93);color:#faf9f6;text-decoration:none;border-radius:99px;
-  font:600 12.5px/1 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  border:1px solid rgba(255,255,255,.16);box-shadow:0 6px 22px rgba(0,0,0,.28);
+  position:fixed;left:14px;bottom:14px;z-index:2147483000;box-sizing:border-box;
+  display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .9rem;
+  background:#faf9f6;color:#55524a;text-decoration:none;border:1px solid #bfb9aa;border-radius:0;
+  font:560 14.7px/1 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:0;
   opacity:0;transform:translateY(6px);pointer-events:none;
   transition:opacity .2s ease,transform .2s ease;
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
 }
-#__rb-pill.__on{opacity:1;transform:none;pointer-events:auto}
-#__rb-pill:hover{background:#16150f;color:#fff}
+#__rb-pill.__on,#__rb-pill:focus-visible{opacity:1;transform:none;pointer-events:auto}
+#__rb-pill:hover{background:#16150f;border-color:#16150f;color:#faf9f6}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
-  :root:not([data-theme="light"]) #__rb-pill:hover{background:#fff;color:#000}
+  :root:not([data-theme="light"]) #__rb-pill{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
+  :root:not([data-theme="light"]) #__rb-pill:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 }
-:root[data-theme="dark"] #__rb-pill{background:rgba(243,243,240,.95);color:#0d0e11;border-color:rgba(0,0,0,.2)}
-:root[data-theme="dark"] #__rb-pill:hover{background:#fff;color:#000}
+:root[data-theme="dark"] #__rb-pill{background:#0d0e11;color:#b9bbc1;border-color:#3c3e45}
+:root[data-theme="dark"] #__rb-pill:hover{background:#f3f3f0;border-color:#f3f3f0;color:#0d0e11}
 @media (prefers-reduced-motion:reduce){#__rb-pill{transition:none}}
 @media print{#__rb-pill{display:none !important}}
-#__rb-pill.__rb-pair{
-  max-width:calc(100% - 28px);padding:0;border:0;background:none;
-  box-shadow:none;border-radius:0;backdrop-filter:none;gap:6px;
+/* It floats only where the margin holds it. Anywhere narrower it would lie on
+   the first words of every line, so it stands at the foot of the page. */
+@media (max-width:95.99rem){
+  #__rb-pill{position:static;display:flex;width:auto;margin:0;padding:.75rem calc(clamp(20px,4vw,48px) + max(0px,50% - 656px)) 1.25rem;opacity:1;transform:none;pointer-events:auto;transition:none;
+    background:none;border:0;color:#14509b;font-size:15px;font-weight:560}
+  :root[data-theme="dark"] #__rb-pill{background:none;color:#8fb6ee}
+  #__rb-pill:hover,:root[data-theme="dark"] #__rb-pill:hover{background:none;text-decoration:underline;text-underline-offset:.25em}
+  #__rb-pill:hover{color:#14509b}
+  :root[data-theme="dark"] #__rb-pill:hover{color:#8fb6ee}
 }
-/* The single pill's dark-face and hover fills outrank the rule above, and
-   showed as a light block in the gap between the two links. The pair is a
-   container, not a surface: only its links are painted. */
-:root #__rb-pill.__rb-pair,:root #__rb-pill.__rb-pair:hover{
-  background:none;border-color:transparent;box-shadow:none;
-  -webkit-backdrop-filter:none;backdrop-filter:none
-}
-#__rb-pill.__rb-pair a{
-  display:block;min-width:0;box-sizing:border-box;padding:10px 8px;
-  font:inherit;line-height:1.25;text-align:center;overflow-wrap:anywhere;
-  background:#16150f;color:#faf9f6;border:1px solid #8a847c;border-radius:0;text-decoration:none
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
-}
-:root[data-theme="dark"] #__rb-pill.__rb-pair a{background:#f3f3f0;color:#0d0e11}
-#__rb-pill.__rb-pair a:hover{ text-decoration:underline }
-#__rb-pill.__rb-pair a:focus-visible,#__rb a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
-body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
 /* A tool keeps its original provenance line in the end card. */
 #__rb-from{margin:0;font:400 13px/1.45 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#66635a;max-width:70ch}
 #__rb-from b{font-weight:600;color:#55524a}
@@ -589,6 +1018,38 @@ body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
 }
 :root[data-theme="dark"] #__rb-from{color:#8f929a}
 :root[data-theme="dark"] #__rb-from b{color:#b9bbc1}
+#passage-return{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem .85rem;padding:.55rem clamp(1rem,4vw,2rem);background:#faf9f6;border-bottom:1px solid #ddd9cf;border-left:3px solid #14509b;font:500 13px/1.4 system-ui,-apple-system,sans-serif;color:#16150f}
+#passage-return .passage-ret-info{color:#55524a}
+#passage-return .passage-ret-acts{display:inline-flex;align-items:center;gap:.5rem}
+#passage-return .passage-ret-link{display:inline-flex;align-items:center;min-height:44px;padding:0 .65rem;background:#faf9f6;border:1px solid #bfb9aa;color:#14509b;text-decoration:none}
+#passage-return .passage-ret-x{min-width:44px;min-height:44px;padding:0;background:transparent;border:1px solid #bfb9aa;color:#55524a;cursor:pointer;font:inherit}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #passage-return{background:#0d0e11;border-color:#26282d;border-left-color:#8fb6ee;color:#f3f3f0}
+  :root:not([data-theme="light"]) #passage-return .passage-ret-info{color:#b9bbc1}
+  :root:not([data-theme="light"]) #passage-return .passage-ret-link{background:#0d0e11;border-color:#3c3e45;color:#8fb6ee}
+  :root:not([data-theme="light"]) #passage-return .passage-ret-x{border-color:#3c3e45;color:#b9bbc1}
+}
+:root[data-theme="dark"] #passage-return{background:#0d0e11;border-color:#26282d;border-left-color:#8fb6ee;color:#f3f3f0}
+:root[data-theme="dark"] #passage-return .passage-ret-info{color:#b9bbc1}
+:root[data-theme="dark"] #passage-return .passage-ret-link{background:#0d0e11;border-color:#3c3e45;color:#8fb6ee}
+:root[data-theme="dark"] #passage-return .passage-ret-x{border-color:#3c3e45;color:#b9bbc1}
+@media print{#passage-return{display:none !important}}
+/* A drawing too wide to read on a phone keeps a readable size in a frame of
+   its own that scrolls: a line over it says so, its far edge fades while there
+   is more to see, and the arrow keys scroll it. The page never does. */
+.__fs-cue{display:none}
+@media screen and (max-width:44rem){
+  .__fs-cue{display:block;box-sizing:border-box;width:100%;max-width:none;margin:0 0 .35rem;text-align:right;color:#14509b;
+    font:500 13px/1.4 InterVar,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:0;text-transform:none}
+  :root[data-theme="dark"] .__fs-cue{color:#8fb6ee}
+  .__fso{width:100%;min-width:0;max-width:100%}
+  .__fs{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding-bottom:.35rem;
+    -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 2.25rem),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 2.25rem),transparent)}
+  .__fs.__end{-webkit-mask-image:none;mask-image:none}
+  .__fs:focus-visible{outline:2px solid #14509b;outline-offset:2px}
+  :root[data-theme="dark"] .__fs:focus-visible{outline-color:#8fb6ee}
+  :is(svg,canvas).__fsd{display:block;width:var(--fsw) !important;min-width:var(--fsw) !important;max-width:none !important;height:auto !important}
+}
 </style>
 <!-- With scripts off nothing ever adds the __on class, and the only way
      back from a tool page vanished. The pill needs its script for the
@@ -598,19 +1059,71 @@ body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
 <script>
 (function(){
   var p=document.getElementById('__rb-pill'); if(!p) return;
-  /* On a page with the top bar the pill waits until the bar has scrolled
-     out of reach. On a page without one (the tools carry no bar, because a
-     bar inside a full-screen application sits in the wrong place) the pill
-     is the only way back, so it is there from the first paint: a tool
-     screen shorter than the threshold used to strand the reader entirely. */
-  var TH=document.getElementById('__rb')?160:-1;
-  var t=false;
+  /* the pill waits until the bar at the top has scrolled out of reach */
+  var TH=160;
+  var t=false, last=0;
   function run(){ t=false;
-    p.classList.toggle('__on',(window.scrollY||document.documentElement.scrollTop)>TH); }
+    var y=window.scrollY||document.documentElement.scrollTop;
+    if(y<=TH||y>last+4) p.classList.remove('__on');
+    else if(y<last-4) p.classList.add('__on');
+    last=y; }
   function q(){ if(!t){ t=true; requestAnimationFrame(run); } }
   addEventListener('scroll',q,{passive:true}); run();
 })();
-/* the trail, for the pages that carry only the pill (the tools) */
+/* a drawing on a phone: where its smallest label would be drawn well under 9px
+   (under 8.5, so that no frame scrolls for a hair), the drawing is set wide
+   enough for 9 and scrolls in a frame of its own */
+(function(){
+  if(!window.matchMedia) return;
+  var phone=matchMedia('(max-width:44rem)'),FLOOR=9;
+  function smallest(s){
+    var m=0;
+    [].forEach.call(s.querySelectorAll('text'),function(t){
+      if(!t.textContent.trim()) return;
+      var c=t.getScreenCTM(); if(!c) return;
+      var v=parseFloat(getComputedStyle(t).fontSize)*Math.hypot(c.a,c.b);
+      if(v>0&&(!m||v<m)) m=v;
+    });
+    return m;
+  }
+  function frame(s){
+    var o=document.createElement('div'),f=document.createElement('div'),cue=document.createElement('p'),name=s.getAttribute('aria-label')||'';
+    if(!name){ var t=s.querySelector('title'); name=t?t.textContent.trim():''; }
+    f.className='__fs'; f.tabIndex=0; f.setAttribute('role','region');
+    f.setAttribute('aria-label',(name?(name.length>110?name.slice(0,110).replace(/[\s,;:]+\S*$/,''):name.replace(/\.$/,''))+', ':'')+'scrolls sideways');
+    cue.className='__fs-cue'; cue.setAttribute('aria-hidden','true'); cue.textContent='Scroll sideways →';
+    o.className='__fso'; s.parentNode.insertBefore(o,s); o.appendChild(cue); o.appendChild(f); f.appendChild(s);
+    s.classList.add('__fsd');
+    /* a grid or flex cell would otherwise grow to the drawing's width */
+    for(var a=o;a&&a!==document.body;a=a.parentElement)
+      if(/grid|flex/.test(getComputedStyle(a.parentElement).display)) a.style.minWidth='0';
+    f.addEventListener('scroll',function(){ f.classList.toggle('__end',f.scrollLeft+f.clientWidth>=f.scrollWidth-4); },{passive:true});
+    /* a drawing whose left edge is mostly ground opens at its middle */
+    if(s.getAttribute('data-open')==='middle') f.scrollLeft=(f.scrollWidth-f.clientWidth)/2;
+  }
+  function fit(){
+    if(!phone.matches) return;
+    [].forEach.call(document.querySelectorAll('svg[viewBox]'),function(s){
+      if(s.classList.contains('__fsd')||s.closest('.flow,#__rb,#__rb-pill,#__long-idx,button,a')||s.parentElement.closest('svg')) return;
+      var w=s.getBoundingClientRect().width; if(w<30) return;
+      var m=smallest(s); if(!m||m>=FLOOR-.5) return;
+      s.style.setProperty('--fsw',Math.ceil(w*FLOOR/m)+'px'); frame(s);
+    });
+    /* a canvas has no text to measure: it states the size it sets its words at,
+       and its own script redraws it at the new width */
+    [].forEach.call(document.querySelectorAll('canvas[data-words]:not(.__fsd)'),function(c){
+      var r=c.getBoundingClientRect(),d=c.__wide||(c.__wide=+c.getAttribute('data-wide')||1100),m=c.getAttribute('data-words')*r.width/d;
+      if(r.width<30||m>=FLOOR-.5) return;
+      c.style.setProperty('--fsw',Math.ceil(d*FLOOR/c.getAttribute('data-words'))+'px'); frame(c); dispatchEvent(new Event('resize'));
+    });
+  }
+  var due=null;
+  function soon(){ clearTimeout(due); due=setTimeout(fit,120); }
+  addEventListener('load',soon); addEventListener('resize',soon,{passive:true});
+  document.addEventListener('toggle',soon,true); document.addEventListener('click',soon);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(soon);
+})();
+/* the trail, for the pages without the bar (the tools) */
 (function(){
   if(window.__trailed) return; window.__trailed=1;
   if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){
@@ -629,6 +1142,137 @@ body:has(#__rb-pill.__rb-pair){padding-bottom:5rem}
     }
     put(u+location.hash);
     addEventListener('hashchange',function(){ put(u+location.hash); });
+  }catch(e){}
+})();
+/* Passage return strip for standalone pieces. The address schema below is
+   site.js's own atlas-url block, copied in by the build; check 10b fails
+   when the two differ. */
+/* atlas-url:begin
+   The one place the Atlas address is spelled. The build copies this block,
+   byte for byte, into atlas.html ahead of atlas.js and into the return
+   script of every standalone piece, and fails when a copy drifts or when a
+   view token used anywhere else is not one of VIEWS. Selection is sel and
+   own; mark and owner are read as older spellings and never written. */
+(function (w) {
+  if (w.__atlasUrl) return;
+  var VIEWS = { globe: "Globe", plan: "Planisphere", equal: "Equal Earth", list: "List" };
+  var ALIAS = { eqearth: "equal", planisphere: "plan" };
+  var ROLES = { audit: "Audit", tax: "Tax", fpa: "FP&A", data: "Data", consulting: "Consulting" };
+  var KEYS = ["yaw", "pitch", "zoom", "view", "plan", "sel", "own", "mark", "owner", "doc", "sample", "compare"];
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  function view(v) {
+    v = String(v == null ? "" : v).toLowerCase();
+    if (has(ALIAS, v)) v = ALIAS[v];
+    return has(VIEWS, v) ? v : "globe";
+  }
+  function read(sp) {
+    var v = sp.has("view") ? view(sp.get("view")) : (sp.get("plan") === "1" ? "plan" : null);
+    return {
+      lens: sp.get("lens"), yaw: sp.get("yaw"), pitch: sp.get("pitch"), zoom: sp.get("zoom"), view: v,
+      sel: sp.get("sel") || sp.get("mark"), own: sp.get("own") || sp.get("owner"),
+      doc: sp.get("doc"), sample: sp.get("sample"), compare: sp.get("compare")
+    };
+  }
+  function put(sp, k, v) { if (v == null || v === "" || v === false) sp.delete(k); else sp.set(k, String(v)); }
+  function apply(sp, st) {
+    if ("lens" in st) put(sp, "lens", st.lens && st.lens !== "all" ? st.lens : null);
+    if ("yaw" in st || "pitch" in st) {
+      var ok = st.yaw != null && st.yaw !== "" && st.pitch != null && st.pitch !== "";
+      put(sp, "yaw", ok ? st.yaw : null); put(sp, "pitch", ok ? st.pitch : null);
+    }
+    if ("zoom" in st) put(sp, "zoom", st.zoom != null && +st.zoom !== 1 ? st.zoom : null);
+    if ("view" in st) { sp.delete("plan"); var v = view(st.view); put(sp, "view", v === "globe" ? null : v); }
+    if ("sel" in st) { sp.delete("mark"); put(sp, "sel", st.sel); }
+    if ("own" in st) { sp.delete("owner"); put(sp, "own", st.own); }
+    if ("doc" in st) put(sp, "doc", st.doc);
+    if ("sample" in st) put(sp, "sample", st.sample);
+    if ("compare" in st) put(sp, "compare", st.compare ? "1" : null);
+    return sp;
+  }
+  function strip(sp) { KEYS.forEach(function (k) { sp.delete(k); }); return sp; }
+  function write(st, push) {
+    try {
+      var u = new URL(location.href);
+      apply(u.searchParams, st);
+      var next = u.pathname + u.search + u.hash;
+      if (next === location.pathname + location.search + location.hash) return;
+      if (push) history.pushState(history.state, "", next);
+      else history.replaceState(history.state, "", next);
+    } catch (e) {}
+  }
+  function fromReturn(ret, lens) {
+    var r = lens === "all" ? null : (lens && lens !== "all" ? lens : (ret.lens && ret.lens !== "all" ? ret.lens : null));
+    return {
+      lens: r,
+      yaw: ret.yaw, pitch: ret.pitch, zoom: ret.zoom, view: ret.view,
+      sel: ret.frag || "", own: ret.owner || "", doc: ret.slug || ""
+    };
+  }
+  function label(ret, lens) {
+    var bits = ["Atlas"];
+    if (ret.markTitle) bits.push(ret.markTitle);
+    var v = view(ret.view);
+    if (v !== "globe") bits.push(VIEWS[v]);
+    var r = lens === "all" ? null : (lens && lens !== "all" ? lens : (ret.lens && ret.lens !== "all" ? ret.lens : null));
+    if (r) bits.push(has(ROLES, r) ? ROLES[r] : r);
+    return bits.join(" \u00b7 ");
+  }
+  function returnHref(ret, lens) {
+    var u = new URL("atlas.html", location.href);
+    apply(u.searchParams, fromReturn(ret, lens));
+    return "atlas.html" + u.search;
+  }
+  w.__atlasUrl = { VIEWS: VIEWS, ROLES: ROLES, view: view, read: read, apply: apply, strip: strip,
+                   write: write, fromReturn: fromReturn, label: label, returnHref: returnHref };
+})(window);
+/* atlas-url:end */
+(function(){
+  if(document.getElementById('passage-return')) return;
+  try{
+    if(location.hash && location.hash.length>1){
+      var fid=decodeURIComponent(location.hash.slice(1));
+      var tel=document.getElementById(fid);
+      if(tel){
+        var anc=tel.parentElement;
+        while(anc){ if(anc.tagName==='DETAILS'&&!anc.open) anc.open=true; anc=anc.parentElement; }
+      }
+    }
+  }catch(e){}
+  try{
+    var U=window.__atlasUrl;
+    var raw=sessionStorage.getItem('atlas.return');
+    if(!raw||!U) return;
+    var ret=JSON.parse(raw);
+    if(!ret||!ret.docUrl) return;
+    var pageFile=location.pathname.split('/').pop()||'index.html';
+    var destFile=String(ret.docUrl).split('#')[0].split('?')[0].split('/').pop();
+    if(destFile && destFile!==pageFile) return;
+    var role=new URLSearchParams(location.search).get('lens')||sessionStorage.getItem('lens')||ret.lens||'all';
+    if(role!=='all'&&!Object.prototype.hasOwnProperty.call(U.ROLES,role)) role='all';
+    var nav=document.createElement('nav');
+    nav.id='passage-return';
+    nav.className='passage-ret';
+    nav.setAttribute('aria-label','Return to Atlas mark');
+    var info=document.createElement('span');
+    info.className='passage-ret-info';
+    info.textContent=U.label(ret,role);
+    var acts=document.createElement('span');
+    acts.className='passage-ret-acts';
+    var a=document.createElement('a');
+    a.className='passage-ret-link';
+    a.href=U.returnHref(ret,role);
+    a.textContent='\u2190 Return to exact Atlas mark';
+    var x=document.createElement('button');
+    x.type='button';
+    x.className='passage-ret-x';
+    x.setAttribute('aria-label','Dismiss Atlas return bar');
+    x.textContent='\u00d7';
+    x.addEventListener('click',function(){ try{sessionStorage.removeItem('atlas.return');}catch(e){} nav.remove(); });
+    acts.appendChild(a); acts.appendChild(x);
+    nav.appendChild(info); nav.appendChild(acts);
+    var rb=document.getElementById('__rb');
+    if(rb&&rb.parentNode) rb.parentNode.insertBefore(nav,rb.nextSibling);
+    else document.body.insertBefore(nav,document.body.firstChild);
   }catch(e){}
 })();
 </script>
