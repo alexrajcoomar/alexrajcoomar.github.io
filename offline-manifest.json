@@ -1,6 +1,6 @@
 {
- "version": "025c30ba905a",
- "bytes": 27710765,
+ "version": "a512ad7e9efc",
+ "bytes": 27711115,
  "files": [
   "Alex-Rajcoomar-Resume.pdf",
   "InterVariable-sub.woff2",
@@ -273,8 +273,8 @@
   "canadian-dcf-cca.html": "666aa2e93e56",
   "case-method.css": "f841d64517b5",
   "chip-ledger.html": "b3c3d0c626e6",
-  "colophon.html": "3b39fc29ddc1",
-  "controls.html": "6884edcda7c9",
+  "colophon.html": "d63c049c9944",
+  "controls.html": "e2ddac1ccc57",
   "coursework.html": "114fb067c11a",
   "crucible-cockpit.html": "462d53caebe2",
   "crucible-run-0-transcript.html": "b8ece0f85303",
@@ -393,7 +393,7 @@
   "law-arena.html": "da4b3fe239fc",
   "law-arena.webmanifest": "e6c095cdc8b2",
   "leadership-evaluation-kit.html": "e2bfc17b8cd1",
-  "library.html": "46504cc42918",
+  "library.html": "ffd88eef9469",
   "long.css": "e2bde953a940",
   "long.js": "f378561194b5",
   "monroe-case-file.html": "8ce650dd89ac",

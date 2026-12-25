@@ -7,11 +7,6 @@
   "commit": "66e82291",
   "runs": [
    {
-    "commit": "6c908c8",
-    "date": "2026-09-24",
-    "audit": "ran"
-   },
-   {
     "commit": "aab42be",
     "date": "2026-09-27",
     "audit": "ran"
@@ -203,6 +198,11 @@
    },
    {
     "commit": "893d4ee",
+    "date": "2026-12-25",
+    "audit": "kept"
+   },
+   {
+    "commit": "ea0ceb1",
     "date": "2026-12-25",
     "audit": "kept"
    }
@@ -1912,8 +1912,8 @@
      "frames": 0,
      "canvas": 0,
      "animations": 0,
-     "left": "−1.95 | −1.90 | 0 of 128 flagged | −1.95 | Sales growth",
-     "came": "−1.95 | −1.90 | 0 of 128 flagged | −1.95 | Sales growth",
+     "left": "\u22121.95 | \u22121.90 | 0 of 128 flagged | \u22121.95 | Sales growth",
+     "came": "\u22121.95 | \u22121.90 | 0 of 128 flagged | \u22121.95 | Sales growth",
      "same": true,
      "via": true,
      "up": true,
@@ -1921,15 +1921,15 @@
      "pushed": 0,
      "words": 4.89,
      "lines": 150,
-     "worst": "−2.22",
+     "worst": "\u22122.22",
      "sideways": 0
     },
     "phone": {
      "frames": 0,
      "canvas": 0,
      "animations": 0,
-     "left": "−1.95 | −1.90 | 0 of 128 flagged | −1.95 | Sales growth",
-     "came": "−1.95 | −1.90 | 0 of 128 flagged | −1.95 | Sales growth",
+     "left": "\u22121.95 | \u22121.90 | 0 of 128 flagged | \u22121.95 | Sales growth",
+     "came": "\u22121.95 | \u22121.90 | 0 of 128 flagged | \u22121.95 | Sales growth",
      "same": true,
      "via": true,
      "up": true,
@@ -1944,8 +1944,8 @@
      "frames": 0,
      "canvas": 0,
      "animations": 0,
-     "left": "−1.95 | −1.90 | 0 of 128 flagged | −1.95 | Sales growth",
-     "came": "−1.95 | −1.90 | 0 of 128 flagged | −1.95 | Sales growth",
+     "left": "\u22121.95 | \u22121.90 | 0 of 128 flagged | \u22121.95 | Sales growth",
+     "came": "\u22121.95 | \u22121.90 | 0 of 128 flagged | \u22121.95 | Sales growth",
      "same": true,
      "via": false,
      "up": false,
@@ -2278,12 +2278,12 @@
         "Audit"
        ],
        "facing": "Flagged in Hindsight",
-       "want": "−1.78 32 of 256 flagged",
+       "want": "\u22121.78 32 of 256 flagged",
        "top": 0,
        "head": 112,
        "roleName": "Audit",
        "ok": true,
-       "says": "−1.78 32 of 256 flagged"
+       "says": "\u22121.78 32 of 256 flagged"
       },
       {
        "role": "fpa",
@@ -2364,12 +2364,12 @@
        "named": [],
        "namedText": [],
        "facing": "Flagged in Hindsight",
-       "want": "−1.78 32 of 256 flagged",
+       "want": "\u22121.78 32 of 256 flagged",
        "top": 22,
        "head": 100,
        "roleName": "Audit",
        "ok": true,
-       "says": "−1.78 32 of 256 flagged"
+       "says": "\u22121.78 32 of 256 flagged"
       },
       {
        "role": "fpa",
@@ -2989,7 +2989,7 @@
      "faded": "1"
     },
     "isle": {
-     "says": "Audit −1.95",
+     "says": "Audit \u22121.95",
      "ms": 1140,
      "url": "#isle-audit",
      "front": 1,
@@ -4333,7 +4333,7 @@
      "sealed": true,
      "whole": 0,
      "open": 1,
-     "halves": "+$450 −$450",
+     "halves": "+$450 \u2212$450",
      "again": 1,
      "sideways": 0
     },
@@ -4344,7 +4344,7 @@
      "sealed": true,
      "whole": 0,
      "open": 1,
-     "halves": "+$450 −$450",
+     "halves": "+$450 \u2212$450",
      "again": 1,
      "sideways": 0
     },
@@ -4355,7 +4355,7 @@
      "sealed": true,
      "whole": 1,
      "open": 1,
-     "halves": "+$450 −$450",
+     "halves": "+$450 \u2212$450",
      "again": 1,
      "sideways": 0
     }
