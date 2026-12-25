@@ -29,6 +29,7 @@ Run:  python3 build/sign_case.py
 import html as H
 import json, os, re
 import heads
+import opened
 from collections import Counter, OrderedDict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -535,7 +536,7 @@ def region(d=None):
     <header class="lead">
       <p class="kicker">Tax case · {f["year"]} T1 return · illustrative synthetic files</p>
       <h1>Would you sign?</h1>
-      <p class="tie">{esc(f["engagement"]["taxwide"])} This file stages that check. The taxpayer, the issuers and every amount on this page are illustrative and synthetic. The signature pack is the first envelope. Three further full-year files, the income bridges and the sign-off criteria appear after the mark.</p>{('<p class="practice">' + esc(f["practice"]) + '</p>') if f["practice"] else ""}
+      <p class="tie">{esc(f["engagement"]["taxwide"])} This file stages one check: does the return agree with its slips? The taxpayer, the issuers and every amount on this page are illustrative and synthetic. The signature pack is the first envelope. Three further full-year files, the income bridges and the sign-off criteria appear after the mark.</p>{('<p class="practice">' + esc(f["practice"]) + '</p>') if f["practice"] else ""}
     </header>
     <section class="totals" aria-label="The two totals">
       <p><span class="tl">Slips in the envelope</span><strong>{money(f["env_sum"])}</strong><span class="tn">{n_env} slips</span></p>
@@ -808,7 +809,7 @@ def stale():
     if not os.path.exists(OUT):
         return "the page does not exist"
     # the drawing in the page's head is the build's (build/heads.py)
-    s = heads.strip(open(OUT, encoding="utf-8").read())
+    s = opened.strip(heads.strip(open(OUT, encoding="utf-8").read()))
     i, j = s.find(START), s.find(END)
     if i < 0 or j < 0:
         return "the page has lost its generated region"

@@ -19,7 +19,7 @@
   {
    "slug": "flagged-in-hindsight",
    "archetype": "Fraud screening",
-   "plain": "Would a standard fraud screen have caught five Canadian frauds?",
+   "plain": "Would a standard fraud screen have caught five Canadian frauds? Only two could be scored.",
    "callout": "None of the three years it could score reaches the cut-off.",
    "domain": "Audit / financial reporting",
    "signal": "Primary",
@@ -78,7 +78,7 @@
    "slug": "the-trillion-dollar-vintage",
    "archetype": "Valuation",
    "plain": "Does a trillion dollars of AI equipment earn its keep?",
-   "callout": "Two measures of the same return, 2.3 times apart and never averaged.",
+   "callout": "Yearly revenue on the same equipment, measured two ways, 2.3 times apart and never averaged.",
    "note": "Study edition. Both are carried to the end, and the page corrects its own arithmetic in public.",
    "route_label": "Read the study"
   }

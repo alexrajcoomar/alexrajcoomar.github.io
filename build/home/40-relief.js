@@ -155,7 +155,12 @@
     tn: say("rl-axis", [["span", "Terminal growth"]])
   };
   var marks = D.marks.map(function (m) { var el = say("rl-mark", [["span", "$" + m[0]]]); el.at = [m[1], m[2], m[0]]; return el; });
-  function measure() { [].forEach.call(words.children, function (el) { el.w = el.offsetWidth; el.h = el.offsetHeight; }); }
+  var bigAt = [0, 0, 0, 0];
+  function measure() {
+    [].forEach.call(words.children, function (el) { el.w = el.offsetWidth; el.h = el.offsetHeight; });
+    /* the headline does not move: asked here, and not at every frame after the words have been written */
+    bigAt = [big.offsetLeft, big.offsetTop, big.offsetWidth, big.offsetHeight];
+  }
   /* a word that would sit on another, the grip or the headline gives way to
      it, unless it is one that must show. Where they stand decides; the word
      itself comes and goes in time (.word), and goes on with its point while
@@ -172,6 +177,18 @@
     el.classList.toggle("off", !on);
     return on;
   }
+  /* on a narrow stage the words of the ends stand clear above the surface, so
+     that its corners show: the highest point of its outline over a stretch */
+  function crest(P, x0, x1) {
+    var top = H, a = P(rim[rim.length - 1]);
+    rim.forEach(function (p) {
+      var b = P(p), l = Math.max(x0, Math.min(a[0], b[0])), r = Math.min(x1, Math.max(a[0], b[0]));
+      if (l <= r) [l, r].forEach(function (x) { top = Math.min(top, b[0] === a[0] ? Math.min(a[1], b[1]) : a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0])); });
+      a = b;
+    });
+    return top;
+  }
+
   /* each word has a place on the flat map and one on the relief, both hung
      from a point of the surface, and travels between them */
   function between(P, el, c, flat, stood, on, must) {
@@ -187,6 +204,26 @@
     var a = path[Math.floor(k)], b = path[Math.ceil(k)], t = k % 1;
     return [mix(a[0], b[0], t), wp, mix(a[2], b[2], t)];
   }
+  /* the relief as the reader has set it, for the piece it opens into
+     (build/opened.py). There the growth share can be chosen as well, and the
+     path is the one at that share */
+  function text(el, i, b) { el.firstChild.textContent = i; if (el.lastChild !== el.firstChild) el.lastChild.textContent = b; el.w = el.offsetWidth; el.h = el.offsetHeight; }
+  fig.relief = {
+    pose: function (p) { return pose(p); },
+    set: function (k, share, values, paid) {
+      cancelAnimationFrame(raf); raf = 0;
+      wp = share / 100; D.paid = paid; stop = -1;
+      path = values.map(function (v, n) { return [tu(n), wp, v]; }); start = path[0];
+      text(T.start, tenth(0), paid[0]); text(T.end, tenth(nT - 1), paid[nT - 1]); text(T.gp, share + "%");
+      loose = true; state.k = k; draw();
+    }
+  };
+  var loose = false, sect = fig.closest("section");
+  (sect || fig).marks = fig.marks = function () {
+    var b = cv.getBoundingClientRect(), p = pose(start), q = pose(path[nT - 1]);
+    return [b.left + p[0], b.top + p[1], b.left + q[0], b.top + q[1]];
+  };
+  if (sect) sect.leave = function () { return { marks: fig.marks(), at: Math.round(state.k) }; };
   function draw() {
     if (!W) return;
     var c = state.c, k = state.k, P = camera(c), at = along(k);
@@ -230,13 +267,15 @@
     grip.style.transform = "translate(" + (spot[0] - 17).toFixed(1) + "px," + (spot[1] - 17).toFixed(1) + "px)";
     /* the headline has its corner once the map has left it */
     big.classList.toggle("off", c < .86);
-    if (c >= .86) taken.push([big.offsetLeft, big.offsetTop, big.offsetWidth, big.offsetHeight]);
+    if (c >= .86) taken.push(bigAt);
     var lift = narrow ? 24 : 34, leads = [];
     /* side: 0 to the right of its point on the flat map, 1 to the left of it;
-       q: how much of the words stands left of the point on the relief */
-    function flag(el, p, q, side, must) {
-      var a = P(p);
-      var x = mix(a[0] + mix(9, -el.w - 9, side), a[0] - el.w * q, c), y = mix(a[1] - el.h - 7, a[1] - lift - el.h, c);
+       q: how much of the words stands left of the point on the relief;
+       clear: how far they stand above the surface itself, on a narrow stage */
+    function flag(el, p, q, side, must, clear) {
+      var a = P(p), x1 = Math.max(0, Math.min(W - el.w, a[0] - el.w * q)), y1 = a[1] - lift - el.h;
+      if (narrow && clear) y1 = mix(y1, Math.min(y1, crest(P, x1, x1 + el.w) - el.h - 5), clear);
+      var x = mix(a[0] + mix(9, -el.w - 9, side), x1, c), y = mix(a[1] - el.h - 7, y1, c);
       if (put(el, x, y, true, must) && c > .4) leads.push([a[0], a[1], Math.max(0, Math.min(H, y + el.h - 1)), (c - .4) / .6]);
     }
     /* the words of the point stand where those of the first stop stand, and
@@ -248,12 +287,17 @@
       T.now.w = T.now.offsetWidth; T.now.h = T.now.offsetHeight;
     }
     var away = smooth(k), home = smooth(k - nT + 2), last = narrow ? .82 : .58;
-    flag(T.now, at, mix(mix(.72, .5, away), last, home), home, true);
-    flag(T.start, start, .72, 0);
-    flag(T.end, path[nT - 1], last, 1);
+    flag(T.now, at, mix(mix(.72, .5, away), last, home), home, true, Math.max(1 - away, home));
+    flag(T.start, start, .72, 0, false, 1);
+    flag(T.end, path[nT - 1], last, 1, false, 1);
     var v0 = [0, 0, D.v[0][0]], v1 = [1, 0, D.v[nT - 1][0]];
     between(P, T.near, c, [v0, 9, -T.near.h - 7], [v0, -T.near.w - 10, -T.near.h + 4], true, true);
-    between(P, T.far, c, [v1, -T.far.w - 9, -T.far.h - 7], [v1, 11, -T.far.h / 2], true, true);
+    if (narrow) {
+      /* no room to the right of its corner: it stands over it, on a leader of its own */
+      var e = P(v1), over = crest(P, W - T.far.w, W) - T.far.h - 5;
+      put(T.far, mix(e[0] - T.far.w - 9, W - T.far.w, c), mix(e[1] - T.far.h - 7, over, c), true, true);
+      if (c > .4) leads.push([e[0], e[1], over + T.far.h - 1, (c - .4) / .6]);
+    } else between(P, T.far, c, [v1, -T.far.w - 9, -T.far.h - 7], [v1, 11, -T.far.h / 2], true, true);
     function z(u, w) { return [u, w, FLOOR]; }
     between(P, T.t0, c, [z(0, 0), 0, 8], [z(0, 0), -4, 9], true);
     between(P, T.t1, c, [z(1, 0), -T.t1.w, 8], [z(1, 0), -T.t1.w / 2, 9], true);
@@ -261,7 +305,8 @@
     between(P, T.g0, c, [z(0, 0), -T.g0.w - 8, -T.g0.h / 2 - 4], [z(0, 0), -T.g0.w - 8, -T.g0.h / 2 + 3], true);
     between(P, T.g1, c, [z(0, 1), -T.g1.w - 8, -T.g1.h / 2 + 4], [z(0, 1), -T.g1.w - 8, -T.g1.h / 2], true);
     between(P, T.gp, c, [z(0, wp), -T.gp.w - 8, -T.gp.h / 2], [z(0, wp), -T.gp.w - 9, -T.gp.h / 2], true);
-    between(P, T.gn, c, [z(0, 1), 0, -T.gn.h - 8], [z(0, .5), -T.gn.w * .5 - 24, -T.gn.h / 2], !narrow || c < .5);
+    if (loose) { var side = P(z(0, .5)); put(T.gn, side[0] - T.gn.w - 12, side[1] + 6, !narrow); }
+    else between(P, T.gn, c, [z(0, 1), 0, -T.gn.h - 8], [z(0, .5), -T.gn.w * .5 - 24, -T.gn.h / 2], !narrow || c < .5);
     var mid = [.41, wp, height(.41, wp)];
     between(P, T.step, c, [mid, -T.step.w / 2, -T.step.h / 2], [mid, -T.step.w / 2, 10], c < .2);
     if (shut.length) {

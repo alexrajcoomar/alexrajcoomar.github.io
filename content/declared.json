@@ -1,5 +1,5 @@
 {
- "note": "Declared exceptions to two of the site's claims, named here so the claims can fail: check 23 holds every page's prose free of em dashes except the records listed under \"records\", which are transcripts and run reports kept as written; the fit row holds every page to a 320px viewport except the pages listed under \"overflow\". A page not listed here that breaks the rule fails the build, and so does a listed page that no longer needs the exception.",
+ "note": "Declared exceptions to three of the site's claims, named here so the claims can fail: check 23 holds every page's prose free of em dashes except the records listed under \"records\", which are transcripts and run reports kept as written; the fit row holds every page to a 320px viewport except the pages listed under \"overflow\". A page not listed here that breaks the rule fails the build, and so does a listed page that no longer needs the exception. Under \"quoted_spelling\" stand the words check 25 lets keep a British or American spelling, page by page with the reason and the count: a quotation, an official name or a title is not respelled.",
  "records": [
   "crucible-run-0.html",
   "crucible-run-b.html",
@@ -8,5 +8,128 @@
   "crucible-run-b-transcript.html",
   "crucible-run-c-transcript.html"
  ],
- "overflow": []
+ "overflow": [],
+ "quoted_spelling": {
+  "afm291-ch6-inventories.html": {
+   "why": "quoted from the standard",
+   "words": {
+    "labor": 1
+   }
+  },
+  "afm291-ch9-intangibles-and-goodwill.html": {
+   "why": "quoted from a company's annual report, with its column titles, and the name of a game",
+   "words": {
+    "Amortisation": 3,
+    "Capitalised": 4,
+    "Dishonored": 1,
+    "amortised": 2,
+    "capitalised": 1,
+    "recognised": 2,
+    "specialised": 1
+   }
+  },
+  "afm291-key-takeaways.html": {
+   "why": "quoted from IAS 36",
+   "words": {
+    "recognised": 1
+   }
+  },
+  "afm291-reconciliation.html": {
+   "why": "quoted from IAS 36",
+   "words": {
+    "recognised": 1
+   }
+  },
+  "afm291-study-system.html": {
+   "why": "quoted from IAS 36",
+   "words": {
+    "recognised": 1
+   }
+  },
+  "brittle-network.html": {
+   "why": "titles of two published papers",
+   "words": {
+    "behavior": 1,
+    "fueled": 1
+   }
+  },
+  "flagged-in-hindsight.html": {
+   "why": "quoted from the allegations",
+   "words": {
+    "authorised": 1
+   }
+  },
+  "heartbeat-budget.html": {
+   "why": "the name of a journal",
+   "words": {
+    "Ageing": 1
+   }
+  },
+  "how-to-judge-a-president.html": {
+   "why": "the name of a research centre",
+   "words": {
+    "Center": 1
+   }
+  },
+  "morphogenesis.html": {
+   "why": "a person's name",
+   "words": {
+    "Gray": 3
+   }
+  },
+  "morphogenesis/index.html": {
+   "why": "a person's name",
+   "words": {
+    "Gray": 12
+   }
+  },
+  "practice-arena.html": {
+   "why": "quoted from IAS 36",
+   "words": {
+    "recognised": 1
+   }
+  },
+  "predictive-history-archive.html": {
+   "why": "the United States document of that name, and quoted from it",
+   "words": {
+    "Defense": 10,
+    "defense": 7
+   }
+  },
+  "predictive-history.html": {
+   "why": "the United States document of that name, and quoted from it",
+   "words": {
+    "Defense": 3,
+    "defense": 4
+   }
+  },
+  "skill-forge.html": {
+   "why": "quoted from IAS 36",
+   "words": {
+    "recognised": 1
+   }
+  },
+  "spanish-a1-cafe.html": {
+   "why": "a Spanish word",
+   "words": {
+    "favor": 8
+   }
+  },
+  "whose-losses-count.html": {
+   "why": "quoted from the studies, and the name of a trial",
+   "words": {
+    "VIGOR": 1,
+    "behavior": 2,
+    "labor": 2,
+    "totaled": 1
+   }
+  },
+  "zakaria-putin-audited.html": {
+   "why": "official names",
+   "words": {
+    "Center": 2,
+    "Prioritised": 1
+   }
+  }
+ }
 }

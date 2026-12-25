@@ -2823,10 +2823,10 @@ function genRoute(){
   const move=rnd(3,12,1)*5000;
   let surplus=0,priorLoss=0,oci=0,pl=0,dir,story;
   if(scen===1){dir="increase";surplus=0;oci=move;pl=0;
-    story="No prior revaluation loss has ever been recognised in profit or loss for this asset.";}
+    story="No prior revaluation loss has ever been recognized in profit or loss for this asset.";}
   else if(scen===2){dir="increase";priorLoss=rnd(2,9,1)*5000;
     pl=Math.min(move,priorLoss);oci=move-pl;
-    story="A revaluation loss of "+$m(priorLoss)+" was recognised in profit or loss for this asset in a prior year and has not been reversed.";}
+    story="A revaluation loss of "+$m(priorLoss)+" was recognized in profit or loss for this asset in a prior year and has not been reversed.";}
   else if(scen===3){dir="decrease";surplus=0;pl=move;oci=0;
     story="No revaluation surplus exists for this asset.";}
   else{dir="decrease";surplus=rnd(2,9,1)*5000;
@@ -2872,7 +2872,7 @@ function genLtc(){
   const y2Rev=y2RevCum-y1Rev;
   const contractLoss=onerous?totalEst-price:0;
   /* v3 CORRECTION. v2 charged contractLoss + y1Profit, which ignores the loss the
-     cost-to-cost mechanic has ALREADY recognised by year 2 (cumulative revenue at
+     cost-to-cost mechanic has ALREADY recognized by year 2 (cumulative revenue at
      pc2 against cumulative actual costs). The provision only tops the cumulative
      charge up to the full lifetime loss — exactly the course's own Kool anchor:
      270,000 lifetime loss − 158,485 already through ordinary entries = 111,515. */
@@ -2881,7 +2881,7 @@ function genLtc(){
   const charge=onerous?Math.max(0,contractLoss-lossSoFar):0;
   const work=[
     ["Year 1 percentage complete, cost to cost: "+$m(y1Cost)+" ÷ "+$m(y1Total),(pc1*100).toFixed(1)+"%"],
-    ["Year 1 revenue and profit recognised",$m(y1Rev)+" rev · "+$m(y1Profit)+" profit"],
+    ["Year 1 revenue and profit recognized",$m(y1Rev)+" rev · "+$m(y1Profit)+" profit"],
     ["Year 2 revised percentage complete: "+$m(y2CostToDate)+" ÷ "+$m(totalEst),(pc2*100).toFixed(1)+"%"],
     ["Year 2 revenue = cumulative "+$m(y2RevCum)+" less year 1 "+$m(y1Rev),$m(y2Rev)],
     [onerous
@@ -2890,7 +2890,7 @@ function genLtc(){
      onerous?$m(totalEst)+" vs "+$m(price):"no provision",onerous?1:0]
   ];
   if(onerous){
-    work.push(["Loss already recognised through normal cost-to-cost accounting: cumulative revenue "+$m(y2RevCum)+" less cumulative costs "+$m(y2CostToDate)+", year 1's profit is clawed back inside this negative cumulative margin","("+$m(lossSoFar)+")"]);
+    work.push(["Loss already recognized through normal cost-to-cost accounting: cumulative revenue "+$m(y2RevCum)+" less cumulative costs "+$m(y2CostToDate)+", year 1's profit is clawed back inside this negative cumulative margin","("+$m(lossSoFar)+")"]);
     work.push(["The provision tops the cumulative charge up to the FULL lifetime loss, now: "+$m(contractLoss)+" − "+$m(lossSoFar)+" already in the books. Profits prorate with progress; losses do not.",$m(charge),1]);
     work.push(["Course anchor, same mechanic: Kool Transportation: 270,000 lifetime loss − 158,485 already recognised = 111,515 provision","✓"]);
   }else work.push(["Profit continues to accrue with progress","—"]);
@@ -2933,7 +2933,7 @@ function genLcnrv(){
     ask:[{label:"Finished goods writedown",ans:fgWd,tol:1},
          {label:"Raw materials writedown",ans:rmWd,tol:1}],
     work:[
-      ["Gate 1. Net realisable value of the finished good = "+$m(sell)+" less "+$m(costToSell),$m(nrv)],
+      ["Gate 1. Net realizable value of the finished good = "+$m(sell)+" less "+$m(costToSell),$m(nrv)],
       [fgWd>0?"NRV is below cost, so the finished good is written down to NRV"
              :"NRV is at or above cost, so the finished good is not written down",$m(fgWd)],
       [fgWd>0
@@ -3119,15 +3119,15 @@ function mountDiagrams(){
 /* ══════════ 5. mount the drills ══════════ */
 function mountDrills(){
   P.drill("ch10-recov","Drill · recoverable amount",
-    {id:"recov",tag:"randomised · new numbers each time",gen:P.genRecov});
+    {id:"recov",tag:"randomized · new numbers each time",gen:P.genRecov});
   P.drill("ch10-floor","Drill · allocate the loss, then watch it cascade",
     {id:"alloc",tag:"the flagship computation",gen:P.genAlloc});
   P.drill("ch10-revroute","Drill · split the movement",
-    {id:"route",tag:"randomised",gen:P.genRoute});
+    {id:"route",tag:"randomized",gen:P.genRoute});
   P.drill("ch4-ltc","Drill · percentage of completion and the onerous override",
-    {id:"ltc",tag:"randomised",gen:P.genLtc});
+    {id:"ltc",tag:"randomized",gen:P.genLtc});
   P.drill("ch6-lcnrv","Drill · two gates",
-    {id:"lcnrv",tag:"randomised",gen:P.genLcnrv});
+    {id:"lcnrv",tag:"randomized",gen:P.genLcnrv});
 }
 
 /* ══════════ 6. home stats: add what this layer contributes ══════════ */
@@ -3137,7 +3137,7 @@ function extendStats(){
   for(const lab of $$(".stat .l",stats)){
     if(/draw-this/i.test(lab.textContent))lab.textContent="draw-this panels";
   }
-  for(const[v,l]of[[5,"vector diagrams"],[5,"randomised drills"],[TRAPS.length,"trap cards scheduled"]]){
+  for(const[v,l]of[[5,"vector diagrams"],[5,"randomized drills"],[TRAPS.length,"trap cards scheduled"]]){
     const st=E("div","stat");
     st.appendChild(E("div","v",String(v)));
     st.appendChild(E("div","l",l));
@@ -3205,8 +3205,8 @@ function logOverlay(){
     if(!c)return;const ul=c.querySelector("ul");if(!ul)return;
     const li=D.createElement("li");li.innerHTML=html;ul.appendChild(li);
   };
-  add("Structural additions","<b>Overlay v3</b>: 5 SVG diagrams, 5 randomised drills (shared IAS 36.105 allocation engine + stepped waterfall), a course-wide trap drill harvested verbatim from the existing 64 trap blocks, and retention marks stored on this device only. Drill numbers are generated practice inputs, not course figures.");
-  add("Corrections applied","<b>Overlay v3</b>, v2's onerous-contract drill key overstated the year-2 charge (lifetime loss + all of year 1's profit), ignoring the loss the cost-to-cost mechanic has already recognised by year 2. Corrected: provision = lifetime loss − loss already recognised , the mechanic the course's own Kool figures follow (270,000 − 158,485 = 111,515).");
+  add("Structural additions","<b>Overlay v3</b>: 5 SVG diagrams, 5 randomized drills (shared IAS 36.105 allocation engine + stepped waterfall), a course-wide trap drill harvested verbatim from the existing 64 trap blocks, and retention marks stored on this device only. Drill numbers are generated practice inputs, not course figures.");
+  add("Corrections applied","<b>Overlay v3</b>, v2's onerous-contract drill key overstated the year-2 charge (lifetime loss + all of year 1's profit), ignoring the loss the cost-to-cost mechanic has already recognized by year 2. Corrected: provision = lifetime loss − loss already recognized , the mechanic the course's own Kool figures follow (270,000 − 158,485 = 111,515).");
 }
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",boot);else boot();
 })();
@@ -3396,7 +3396,7 @@ if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",boot);else boo
   if (w.__atlasUrl) return;
   var VIEWS = { globe: "Globe", plan: "Planisphere", equal: "Equal Earth", list: "List" };
   var ALIAS = { eqearth: "equal", planisphere: "plan" };
-  var ROLES = { audit: "Audit", tax: "Tax", fpa: "FP&A", data: "Data", consulting: "Consulting" };
+  var ROLES = { tax: "Tax", audit: "Audit", fpa: "FP&A", data: "Data" };
   var KEYS = ["yaw", "pitch", "zoom", "view", "plan", "sel", "own", "mark", "owner", "doc", "sample", "compare"];
   function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
   function view(v) {

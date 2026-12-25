@@ -18,6 +18,7 @@
 .wooded .wd-t::before{display:none}
 .wd-t b{position:absolute;bottom:100%;left:0;transform:translateX(-50%);padding-bottom:.35rem;font-family:var(--serif);font-size:1.75rem;line-height:1;font-weight:420;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:lining-nums}
 .wd-t.on b{font-size:2.3rem;color:var(--accent)}
+.handy .wd-t.on b{transform:translate(-50%,calc(-1*var(--up,0px)))}
 .wd-t span{position:absolute;top:100%;left:0;transform:translateX(-50%);width:min(9rem,24cqw);padding-top:.7rem;text-align:center;font-size:.95rem;line-height:1.34;color:var(--ink);text-wrap:balance}
 .wd-t em{display:block;font-style:normal;font-weight:600;color:var(--ink)}
 .wd-b{position:absolute;left:0;top:-3.2rem;bottom:-6.4rem;width:23cqw;transform:translateX(-50%);padding:0;border:0;background:none;cursor:pointer}
@@ -102,7 +103,8 @@
 .wd-say b{font-weight:640}
 .wd-say i{display:block;font-style:normal;color:var(--ink);font-weight:500;opacity:.94}
 .wd-say b,.wd-say span,.wd-say i,.wd-cut{text-shadow:0 0 8px var(--wood-sky),0 0 4px var(--wood-sky),0 1px 2px var(--paper)}
-.handy .wd-say b{display:block;font-family:var(--serif);font-weight:400;font-size:1.7rem;line-height:1.05;font-variant-numeric:lining-nums tabular-nums}
+/* the line's own value is set as the two marks of the scale are, never as a tree's score */
+.handy .wd-say b{display:block;font-weight:640;font-size:1.06rem;line-height:1.25;font-variant-numeric:lining-nums tabular-nums}
 .handy .wd-say span{display:block;font-variant-numeric:tabular-nums}
 .handy .wd-line{top:var(--ly,var(--y));left:var(--ax,0px);right:calc(-1 * var(--out,0px));border-top:1.5px solid var(--ink);z-index:2}
 .handy .wd-line.gap{border-image:linear-gradient(90deg,var(--ink) var(--g0),transparent 0 var(--g1),var(--ink) 0) 1}
@@ -131,6 +133,7 @@
   /* handle ring stands at the far left edge, clear of -1.95 and the cut-off marks */
   .handy .wd-say{left:1.95rem;padding:0 0 .45rem;transform:translateY(-100%)}
   .handy .wd-say.under{padding:.45rem 0 0;transform:none;left:calc(var(--ax) + var(--w1, 5.6rem) + 14px)}
+  .handy .wd-say.low{display:flex;align-items:baseline;gap:.6rem;padding-top:.25rem;white-space:nowrap}
   .handy .wd-cut,.handy .wd-cut.loose{left:1.95rem;width:auto}
 }
 /* narrow laptops: the third line of the words wraps, so it ends before the -1.51 tree */

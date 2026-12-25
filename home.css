@@ -22,21 +22,42 @@
 .hand::-moz-range-track{height:44px;background:none}
 .hand::-webkit-slider-thumb{-webkit-appearance:none;box-sizing:border-box;width:34px;height:34px;margin-top:5px;border:1.5px solid var(--accent);border-radius:50%;background:var(--paper) var(--grip-x) center/28px no-repeat}
 .hand::-moz-range-thumb{box-sizing:border-box;width:34px;height:34px;border:1.5px solid var(--accent);border-radius:50%;background:var(--paper) var(--grip-x) center/28px no-repeat}
-.hand:focus-visible{outline:0}
+/* the ring stands on the thumb, and the whole length of it is underlined */
+.hand:focus-visible{outline:0;box-shadow:inset 0 -2px 0 var(--accent)}
 .hand:focus-visible::-webkit-slider-thumb{outline:2px solid var(--accent);outline-offset:4px}
 .hand:focus-visible::-moz-range-thumb{outline:2px solid var(--accent);outline-offset:4px}
 /* a word that comes or goes as a drawing is worked is there or it is not:
    where the drawing stands decides which, and the change is made in time, the
    old one leaving as the new one comes, so none is left pale when the scroll
    rests. .word is such a word, .off one that is not there */
-.word{transition:opacity .16s ease-out}
+:where(.woken) .word{transition:opacity .16s ease-out}
 .word.off{opacity:0!important;pointer-events:none}
+/* and those with a time of their own wait for the reader as well (.woken, site.js) */
+:root:not(.woken) :is(.ex-p,.wd-cut,.ps-under,.ps-over){transition:none!important}
 @media (prefers-reduced-motion:reduce){.word{transition:none}}
 @media print{.word{transition:none!important}}
 /* the line that says what the hand can do, in one voice in every scene */
 .invite{margin:0;font-size:1rem;line-height:1.5;color:var(--ink-2)}
 .invite b{font-weight:600;color:var(--accent)}
 @media print{.hand,.grip,.invite{display:none!important}}
+
+/* a drawing goes from Home to its paper, or back: it sets out from where it
+   stood; what was round it there gives way, and what is round it here comes */
+@keyframes op-come{from{transform:var(--from,none)}to{transform:none}}
+::view-transition-new(scene){animation:op-come .62s cubic-bezier(.3,0,.1,1) both;transform-origin:0 0}
+::view-transition-old(gone){display:none}
+::view-transition-group(said),::view-transition-group(says){z-index:2}
+::view-transition-group(piece-title){z-index:3}
+::view-transition-old(said){animation-duration:.18s}
+::view-transition-new(says){animation-duration:.32s;animation-delay:.26s;animation-fill-mode:both}
+/* the wood has a sky, and the sky it leaves lies under it until it has come.
+   It has no edge while it is on its way: its top and its sides are let out as
+   it comes */
+@keyframes op-edge{from{-webkit-mask-size:100% 100%,100% 100%;mask-size:100% 100%,100% 100%}to{-webkit-mask-size:180% 100%,100% 145%;mask-size:180% 100%,100% 145%}}
+.by-wood::view-transition-old(gone){display:block;animation-duration:.62s;animation-timing-function:cubic-bezier(.7,0,.9,.4)}
+.by-wood::view-transition-new(scene){-webkit-mask:linear-gradient(90deg,transparent,#000 22% 78%,transparent) 50% 100%/180% 100% no-repeat,linear-gradient(0deg,#000 70%,transparent) 0 100%/100% 145% no-repeat;-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 22% 78%,transparent) 50% 100%/180% 100% no-repeat,linear-gradient(0deg,#000 70%,transparent) 0 100%/100% 145% no-repeat;mask-composite:intersect;
+animation:op-come .62s cubic-bezier(.3,0,.1,1) both,op-edge .62s cubic-bezier(.8,0,1,1) both}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 
 /* the word "audit" in the headline, and the four lines it opens: one figure,
    followed back along one hairline to the check that holds it */
@@ -94,6 +115,7 @@
 .wooded .wd-t::before{display:none}
 .wd-t b{position:absolute;bottom:100%;left:0;transform:translateX(-50%);padding-bottom:.35rem;font-family:var(--serif);font-size:1.75rem;line-height:1;font-weight:420;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:lining-nums}
 .wd-t.on b{font-size:2.3rem;color:var(--accent)}
+.handy .wd-t.on b{transform:translate(-50%,calc(-1*var(--up,0px)))}
 .wd-t span{position:absolute;top:100%;left:0;transform:translateX(-50%);width:min(9rem,24cqw);padding-top:.7rem;text-align:center;font-size:.95rem;line-height:1.34;color:var(--ink);text-wrap:balance}
 .wd-t em{display:block;font-style:normal;font-weight:600;color:var(--ink)}
 .wd-b{position:absolute;left:0;top:-3.2rem;bottom:-6.4rem;width:23cqw;transform:translateX(-50%);padding:0;border:0;background:none;cursor:pointer}
@@ -178,7 +200,8 @@
 .wd-say b{font-weight:640}
 .wd-say i{display:block;font-style:normal;color:var(--ink);font-weight:500;opacity:.94}
 .wd-say b,.wd-say span,.wd-say i,.wd-cut{text-shadow:0 0 8px var(--wood-sky),0 0 4px var(--wood-sky),0 1px 2px var(--paper)}
-.handy .wd-say b{display:block;font-family:var(--serif);font-weight:400;font-size:1.7rem;line-height:1.05;font-variant-numeric:lining-nums tabular-nums}
+/* the line's own value is set as the two marks of the scale are, never as a tree's score */
+.handy .wd-say b{display:block;font-weight:640;font-size:1.06rem;line-height:1.25;font-variant-numeric:lining-nums tabular-nums}
 .handy .wd-say span{display:block;font-variant-numeric:tabular-nums}
 .handy .wd-line{top:var(--ly,var(--y));left:var(--ax,0px);right:calc(-1 * var(--out,0px));border-top:1.5px solid var(--ink);z-index:2}
 .handy .wd-line.gap{border-image:linear-gradient(90deg,var(--ink) var(--g0),transparent 0 var(--g1),var(--ink) 0) 1}
@@ -207,6 +230,7 @@
   /* handle ring stands at the far left edge, clear of -1.95 and the cut-off marks */
   .handy .wd-say{left:1.95rem;padding:0 0 .45rem;transform:translateY(-100%)}
   .handy .wd-say.under{padding:.45rem 0 0;transform:none;left:calc(var(--ax) + var(--w1, 5.6rem) + 14px)}
+  .handy .wd-say.low{display:flex;align-items:baseline;gap:.6rem;padding-top:.25rem;white-space:nowrap}
   .handy .wd-cut,.handy .wd-cut.loose{left:1.95rem;width:auto}
 }
 /* narrow laptops: the third line of the words wraps, so it ends before the -1.51 tree */
@@ -349,13 +373,14 @@
 .z-go:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .z-box{position:relative}
 .fig-zero svg{display:block;width:100%;height:auto;overflow:visible}
-.fig-zero path{fill:none;vector-effect:non-scaling-stroke;stroke-width:.72}
+/* on the svg, for both halves to inherit: the lower one is the upper one used again, and a rule for its path does not reach it there */
+.fig-zero svg{fill:none;stroke-width:2.7}
 .z-over{stroke:var(--accent)}
 .z-under{stroke:var(--debit)}
 /* whole, it is one figure in one ink; the halves take their colours as they part */
 .z-live .z-over{stroke:color-mix(in srgb,var(--accent) min(100%,calc(var(--o)*260%)),var(--ink))}
 .z-live .z-under{stroke:color-mix(in srgb,var(--debit) min(100%,calc(var(--o)*260%)),var(--ink))}
-.fig-zero .z-axis{stroke:var(--ink);stroke-width:1}
+.fig-zero .z-axis{stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
 .fig-zero p{position:absolute;left:0;right:0;margin:0;text-align:center;font-size:1.02rem;color:var(--ink)}
 .fig-zero p b{display:block;font-family:var(--serif);font-size:clamp(2rem,3.4vw,3rem);line-height:1.05;font-weight:400;letter-spacing:-.03em;font-variant-numeric:lining-nums}
 .z-a{bottom:calc(50% + .9rem)}.z-b{top:calc(50% + .7rem)}
@@ -587,179 +612,6 @@
 }
 @media print{.pw{display:none!important}}
 
-/* ---------------------------------------------------- the claim lines ----
-   Consulting: a line is a claim. Three runs in at the left, one test, and
-   four ways out at the right, with every bundle as deep as its count. The
-   drawing is one SVG the build writes in its finished state; the words
-   beside it are HTML set at the heights the build gives them. */
-#consulting{padding-top:clamp(3rem,4.2vw,4.6rem);padding-bottom:clamp(2.6rem,4vw,4.4rem)}
-#consulting .ex-fig{margin-top:.9rem}
-#consulting .ex-p{margin-top:.65rem;font-size:1rem;line-height:1.55}
-#consulting .links{margin-top:.2rem}
-.fig-cl{--cl-k:1;margin:0}
-.cl-heads,.cl-plot{display:grid;grid-template-columns:minmax(10rem,13.25rem) minmax(0,1fr) minmax(7.5rem,9.5rem);column-gap:1.1rem}
-.cl-heads{margin:0 0 1.35rem;padding-top:.6rem;border-top:1px solid var(--ink);font-size:.92rem;line-height:1.3;color:var(--ink-2)}
-.cl-heads b{font-weight:600;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
-.cl-fate{white-space:nowrap}
-.cl-test{justify-self:start;position:relative;left:var(--gate);transform:translateX(-50%);white-space:nowrap}
-.cl-at{display:none}
-.cl-runs,.cl-out{position:relative;list-style:none;margin:0;padding:0}
-.cl-runs li,.cl-out li{position:absolute;left:0;right:0;top:var(--y);transform:translateY(-50%)}
-.cl-runs li:first-child{top:-.3rem;transform:none}
-.cl-pick{display:block;box-sizing:border-box;width:100%;min-height:44px;margin:0;padding:0;border:0;background:none;font:inherit;text-align:left;color:inherit}
-button.cl-pick{cursor:pointer}
-.cl-name{display:block;font-family:var(--serif);font-weight:400;font-size:1.3rem;line-height:1.2;letter-spacing:-.012em;color:var(--ink)}
-.cl-num,.cl-ver{display:block;font-size:.84rem;line-height:1.4;color:var(--ink-2)}
-.cl-ver{color:var(--ink)}
-button.cl-pick:hover .cl-name,.cl-pick[aria-pressed="true"] .cl-name{color:var(--accent)}
-.cl-pick{position:relative}
-.cl-pick[aria-pressed="true"]::before{content:"";position:absolute;left:-.8rem;top:.3rem;bottom:.3rem;border-left:2px solid var(--accent)}
-.cl-on{display:flex;flex-wrap:wrap;align-items:center;column-gap:.1rem;margin:0;font-size:.84rem;color:var(--ink-2)}
-.cl-on span{margin-right:.3rem}
-.cl-on a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;font-weight:560;color:var(--accent);text-decoration:none;font-variant-numeric:tabular-nums}
-.cl-on a:hover{text-decoration:underline;text-underline-offset:.25em}
-.cl-tally{margin:.2rem 0 0;font-size:.8rem;line-height:1.4;color:var(--ink-2)}
-.fig-cl :is(a,button):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-
-/* the drawing: a line is a path the build wrote, its weight and colour set
-   here so that both themes and paper follow */
-.cl-draw{position:relative;height:calc(var(--h) * var(--cl-k) * 1px)}
-.cl-draw svg{display:block;width:100%;height:100%;overflow:visible}
-.cl-draw path{fill:none;vector-effect:non-scaling-stroke}
-.cl-in{stroke:var(--ink-3);stroke-width:.9px}
-.cl-h{stroke:var(--accent);stroke-width:1.2px}
-.cl-n{stroke:var(--ink-3);stroke-width:.75px}
-.cl-d{stroke:var(--doubt);stroke-width:1.4px;stroke-dasharray:1.7 2.9}
-.cl-x{stroke:var(--ink);stroke-width:1.5px}
-.cl-halo{stroke:var(--paper);stroke-width:calc(var(--cl-k) * 4px)}
-.cl-ghost{stroke:var(--ink-3);stroke-width:.7px;opacity:.3}
-.cl-gate{position:absolute;left:var(--gate);top:-.7rem;bottom:-.5rem;border-left:1px solid var(--edge)}
-.cl-tops{display:none}
-/* a run in hand: its lines stay, the claims its verdict rests on are drawn
-   heavier, and the other two runs step back */
-.cl-draw svg[data-lit="0"] :is(.cl-in,.cl-x,.cl-rib):not(.r0),
-.cl-draw svg[data-lit="1"] :is(.cl-in,.cl-x,.cl-rib):not(.r1),
-.cl-draw svg[data-lit="2"] :is(.cl-in,.cl-x,.cl-rib):not(.r2){opacity:.13}
-.cl-draw svg[data-lit="0"] .cl-rib:not(.r0) .cl-halo,
-.cl-draw svg[data-lit="1"] .cl-rib:not(.r1) .cl-halo,
-.cl-draw svg[data-lit="2"] .cl-rib:not(.r2) .cl-halo{display:none}
-.cl-draw svg[data-lit="0"] .b.r0,.cl-draw svg[data-lit="1"] .b.r1,.cl-draw svg[data-lit="2"] .b.r2{stroke:var(--ink);stroke-width:2.6px}
-.cl-draw svg[data-lit] .b.cl-d{stroke-dasharray:6 4}
-/* the claim under the pointer, wherever its line runs */
-.cl-draw svg .hot{stroke:var(--accent)!important;stroke-width:3.4px!important}
-/* the ring that carries the claims rides a hairline under the drawing */
-.fig-cl .cl-hand{left:-17px;bottom:-44px;width:calc(100% + 34px);touch-action:pan-y}
-.cl-draw:has(.cl-hand)::after{content:"";position:absolute;left:0;right:0;bottom:-22px;border-top:1px solid var(--rule)}
-
-/* what became of them: the count in the serif, with the stroke its lines are
-   drawn in. A count is quiet until its lines have arrived */
-.cl-o{display:flex;align-items:baseline;gap:.55rem;white-space:nowrap}
-.cl-o i{align-self:center;flex:0 0 1.15rem;height:0;border-top:2px solid var(--accent)}
-.cl-o.o-n i{border-top:1px solid var(--ink-3)}
-.cl-o.o-k i{position:relative;border-top:1.5px solid var(--ink)}
-.cl-o.o-k i::after{content:"";position:absolute;right:0;top:-6.25px;height:11px;border-right:2px solid var(--ink)}
-.cl-o.o-d i{border-top:2px dotted var(--doubt)}
-.cl-o b{font-family:var(--serif);font-weight:400;font-size:clamp(2.3rem,3.2vw,3rem);line-height:1;letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums;color:var(--ink);min-width:2.1ch;transition:color .18s ease-out}
-.cl-o span{font-size:1rem;color:var(--ink-2)}
-.cl-o.o-h b{color:var(--accent)}
-.cl-o.o-d b{color:var(--doubt)}
-.cl-live .cl-o:not(.in) b{color:var(--ink-2)}
-.fig-cl figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.4rem 2rem;margin-top:3.4rem;font-size:.95rem;line-height:1.5;color:var(--ink-2)}
-.fig-cl figcaption p{margin:0}
-.fig-cl figcaption .invite{font-size:.95rem;max-width:none}
-.cl-go{min-height:44px;margin:-.7rem 0;padding:0;border:0;background:none;font:inherit;font-weight:600;color:var(--accent);cursor:pointer}
-.cl-go:hover{text-decoration:underline;text-underline-offset:.25em}
-.cl-say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-/* with a script the tallies are said by the counts, a run at a time; they
-   stay in the page for a screen reader and for paper */
-.cl-live .cl-tally{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-
-@media (min-width:100rem){
-  /* a large screen gets a deeper drawing: four units of pitch for three */
-  .fig-cl{--cl-k:1.3333333}
-  .cl-name{font-size:1.36rem}
-}
-@media (max-width:63.99rem){
-  /* a middle width: the runs keep their column and the counts are set
-     smaller, so that the lines keep their room */
-  .cl-heads,.cl-plot{grid-template-columns:12.6rem minmax(0,1fr) 8.1rem;column-gap:.8rem}
-  .cl-fate{white-space:normal;justify-self:start}
-  .cl-o{gap:.4rem}
-  .cl-o i{flex-basis:.8rem}
-  .cl-o span{font-size:.84rem}
-  .cl-o b{font-size:1.85rem}
-}
-
-@media (max-width:47.49rem){
-  .z-live .z-pull{left:-3%;width:106%}
-}
-@media (max-width:47.49rem){
-  /* a narrow screen turns the drawing to run from the top down: the runs,
-     the drawing, then what became of them */
-  .fig-cl{--fh:23rem}
-  .cl-heads{display:flex;justify-content:space-between;gap:1rem;margin:0 0 .3rem}
-  .cl-test{position:static;transform:none}
-  .cl-at{display:inline}
-  .cl-fate{display:none}
-  .cl-plot{display:flex;flex-direction:column}
-  .cl-draw{order:1}.cl-out{order:2}.cl-runs{order:3;margin-top:1.3rem}
-  .cl-runs li,.cl-runs li:first-child,.cl-out li{position:static;transform:none}
-  .cl-runs li{border-top:1px solid var(--rule);padding:.3rem 0}
-  .cl-pick{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-content:center;align-items:center;column-gap:.8rem}
-  .cl-name{grid-row:1/span 2;font-size:1.15rem}
-  .cl-num,.cl-ver{grid-column:2;text-align:right;font-size:.8rem;line-height:1.35}
-  .cl-live li:not(.on):not(:focus-within) .cl-more{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-  .cl-draw{height:var(--fh);margin:3.4rem 0 1.1rem;container-type:inline-size}
-  .cl-draw svg{position:absolute;left:0;top:0;width:var(--fh);max-width:none;height:100cqw;transform-origin:0 0;transform:matrix(0,1,1,0,0,0)}
-  .cl-halo{stroke-width:3.4px}
-  .cl-in{stroke-width:.8px}
-  .cl-h{stroke-width:1.05px}
-  .cl-gate{left:-2px;right:-2px;top:calc(var(--fh) * .35);bottom:auto;border-left:0;border-top:1px solid var(--edge)}
-  .cl-tops{display:block;position:absolute;left:0;right:0;bottom:calc(100% + .4rem);height:2.6rem;margin:0;font-size:.8rem;line-height:1.2;color:var(--ink-2);text-align:center;font-variant-numeric:tabular-nums}
-  .cl-tops span{position:absolute;left:var(--x);bottom:0;width:max-content;max-width:6rem;transform:translateX(-50%)}
-  .cl-tops span:first-child{left:0;max-width:3.6rem;transform:none;text-align:left}
-  .cl-tops b{display:block;font-weight:600;color:var(--ink)}
-  .fig-cl .cl-hand,.cl-draw:has(.cl-hand)::after{display:none}
-  .cl-out{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:.6rem}
-  .cl-o{display:grid;grid-template-rows:.75rem auto auto;justify-items:start;gap:.3rem}
-  .cl-o i{width:1.15rem}
-  .cl-o b{font-size:2.1rem}
-  .cl-o span{font-size:.82rem}
-  .fig-cl figcaption{display:block;margin-top:1rem}
-  .fig-cl figcaption p+p{margin-top:.5rem}
-  .cl-drag{display:none}
-}
-/* without a script, and on paper, every run shows its whole tally: the rows
-   then share the drawing's height out instead of standing at their bundles */
-@media (min-width:47.5rem){
-  .cl-out{align-self:start;height:calc(var(--h) * var(--cl-k) * 1px)}
-  .fig-cl:not(.cl-live) .cl-runs{display:flex;flex-direction:column;justify-content:space-between;gap:.6rem}
-  .fig-cl:not(.cl-live) .cl-runs li{position:static;transform:none}
-}
-@media print{
-  .fig-cl{--doubt:#6b4c00}
-  .fig-cl .cl-hand,.cl-draw:has(.cl-hand)::after,.cl-go{display:none}
-  .cl-live .cl-tally,.cl-live li:not(.on):not(:focus-within) .cl-more{position:static;width:auto;height:auto;clip-path:none;white-space:normal}
-  .cl-o b{color:var(--ink)!important}
-  .cl-ghost{display:none}
-  .fig-cl .cl-on a{display:inline;min-height:0;padding:0;margin:0 .4rem 0 0}
-  #cl-front rect{width:640px}
-}
-@media print and (min-width:47.5rem){
-  .fig-cl .cl-runs{display:flex;flex-direction:column;justify-content:space-between;gap:.6rem}
-  .fig-cl .cl-runs li{position:static;transform:none}
-}
-@media (prefers-reduced-motion:reduce){.cl-o b{transition:none}}
-/* the figure, then the drawing, so that all of it is on screen while it is
-   worked; the longer words follow it */
-#consulting .scene{display:flex;flex-direction:column;align-items:stretch;gap:0}
-#consulting .ex-say{display:contents}
-#consulting .ex-draw{order:1;margin-top:1.3rem}
-#consulting .ex-say :is(.ex-p,.links){order:2;max-width:46rem}
-@media (min-width:64rem){
-  #consulting .ex-p{margin-top:1.6rem}
-}
-
 /* the last scene: the globe laid flat. Without a script, the three counts in a row */
 .flat{padding-block:clamp(3rem,6vw,5.5rem) clamp(2.5rem,5vw,4.5rem)}
 .flat h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,4vw,3.6rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 .9rem}
@@ -864,6 +716,8 @@ button.cl-pick:hover .cl-name,.cl-pick[aria-pressed="true"] .cl-name{color:var(-
 .sk-a b{font-family:var(--serif);font-weight:400;font-size:1.28rem;line-height:1.3;letter-spacing:-.015em;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
 .sk-a b.w{font:inherit;font-size:.97rem;letter-spacing:0}
 .also>.sk-n{color:var(--ink-2)}
+/* two figures on one line are two figures, not one long number */
+.vl .sk-a+.sk-a::before{content:"\00b7";align-self:center;margin:0 .1rem 0 -.2rem;color:var(--ink-3)}
 .sk-a,.sk-n::after{transition:color .12s ease-out,border-color .12s ease-out}
 .sk-a.on,.sk-a.kin b{color:var(--accent)}
 .sk-a.on .sk-n::after{border-color:var(--accent)}

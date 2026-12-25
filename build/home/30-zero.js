@@ -39,7 +39,7 @@
     var r = cells.map(function (c) { var q = c.getBoundingClientRect(); return [q.right - s.left, q.top + q.height / 2 - s.top]; });
     var k = b.width / 1000;
     /* only where the table stands beside the nought */
-    if (r[0][0] + 16 < b.left - s.left) geo = { r: r, x: b.left - s.left + 52 * k, y: b.top - s.top, k: k };
+    if (r[0][0] + 16 < b.left - s.left) geo = { r: r, x: b.left - s.left + 141 * k, y: b.top - s.top, k: k };
   }
   function leaders(o) {
     lead.style.display = geo ? "" : "none";

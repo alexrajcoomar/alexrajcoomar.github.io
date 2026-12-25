@@ -1,0 +1,17 @@
+/* a drawing goes from Home to its paper, or back: it sets out from where it
+   stood; what was round it there gives way, and what is round it here comes */
+@keyframes op-come{from{transform:var(--from,none)}to{transform:none}}
+::view-transition-new(scene){animation:op-come .62s cubic-bezier(.3,0,.1,1) both;transform-origin:0 0}
+::view-transition-old(gone){display:none}
+::view-transition-group(said),::view-transition-group(says){z-index:2}
+::view-transition-group(piece-title){z-index:3}
+::view-transition-old(said){animation-duration:.18s}
+::view-transition-new(says){animation-duration:.32s;animation-delay:.26s;animation-fill-mode:both}
+/* the wood has a sky, and the sky it leaves lies under it until it has come.
+   It has no edge while it is on its way: its top and its sides are let out as
+   it comes */
+@keyframes op-edge{from{-webkit-mask-size:100% 100%,100% 100%;mask-size:100% 100%,100% 100%}to{-webkit-mask-size:180% 100%,100% 145%;mask-size:180% 100%,100% 145%}}
+.by-wood::view-transition-old(gone){display:block;animation-duration:.62s;animation-timing-function:cubic-bezier(.7,0,.9,.4)}
+.by-wood::view-transition-new(scene){-webkit-mask:linear-gradient(90deg,transparent,#000 22% 78%,transparent) 50% 100%/180% 100% no-repeat,linear-gradient(0deg,#000 70%,transparent) 0 100%/100% 145% no-repeat;-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 22% 78%,transparent) 50% 100%/180% 100% no-repeat,linear-gradient(0deg,#000 70%,transparent) 0 100%/100% 145% no-repeat;mask-composite:intersect;
+animation:op-come .62s cubic-bezier(.3,0,.1,1) both,op-edge .62s cubic-bezier(.8,0,1,1) both}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}

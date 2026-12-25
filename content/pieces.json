@@ -29,36 +29,6 @@
   },
   "roles": [
    {
-    "id": "audit",
-    "label": "Audit",
-    "kicker": "",
-    "practice": [
-     {"from": "experience", "index": 0}
-    ],
-    "line": "Testing whether the numbers hold. Open the journal case first: the trial balance is zero, and you mark it before any test runs. Then materiality, sampling, fraud screens, and the evidence behind a judgment.",
-    "skills": [
-     "Materiality and audit sampling under the CAS",
-     "Screening financial statements for misstatement",
-     "Testing inventory cost against selling price",
-     "Holding a claim to its evidence"
-    ],
-    "pieces": [
-     "would-you-pass",
-     "flagged-in-hindsight",
-     "five-shall-paragraphs",
-     "disappearing-exception",
-     "chip-ledger",
-     "ifrs15-verification-memo",
-     "crucible-run-c",
-     "crucible-cockpit",
-     "epistemic-quality-directive",
-     "ifrs15-judgment-trainer",
-     "afm291-reconciliation",
-     "afm291-inventory-gap-map"
-    ],
-    "review_order": []
-   },
-   {
     "id": "tax",
     "label": "Tax",
     "kicker": "",
@@ -87,11 +57,42 @@
     }
    },
    {
+    "id": "audit",
+    "label": "Audit",
+    "kicker": "",
+    "practice": [
+     {"from": "experience", "index": 0}
+    ],
+    "line": "Testing whether the numbers hold. Open the journal case first: the trial balance agrees, and you mark it before any test runs. Then materiality, sampling, fraud screens, and the evidence behind a judgment.",
+    "skills": [
+     "Materiality and audit sampling under the CAS",
+     "Screening financial statements for misstatement",
+     "Testing inventory cost against selling price",
+     "Holding a claim to its evidence"
+    ],
+    "pieces": [
+     "would-you-pass",
+     "flagged-in-hindsight",
+     "five-shall-paragraphs",
+     "disappearing-exception",
+     "chip-ledger",
+     "ifrs15-verification-memo",
+     "crucible-run-c",
+     "crucible-cockpit",
+     "epistemic-quality-directive",
+     "ifrs15-judgment-trainer",
+     "afm291-reconciliation",
+     "afm291-inventory-gap-map"
+    ],
+    "review_order": []
+   },
+   {
     "id": "fpa",
     "label": "FP&A",
     "kicker": "",
     "practice": [
-     {"from": "projects", "title": "Pet Valu Strategic Growth Case"}
+     {"from": "projects", "title": "Pet Valu Strategic Growth Case"},
+     {"from": "projects", "title": "Pet Valu Strategic Growth Case", "line": 1}
     ],
     "line": "Change a growth assumption in the Dollarama model and see what happens to value. Then test a retirement budget against a market loss and an unexpected repair.",
     "skills": [
@@ -142,29 +143,6 @@
      "brittle-network",
      "daily-learning-cockpit",
      "transformers-study-guide"
-    ],
-    "review_order": []
-   },
-   {
-    "id": "consulting",
-    "label": "Consulting",
-    "kicker": "",
-    "practice": [
-     {"from": "projects", "title": "Pet Valu Strategic Growth Case", "line": 1}
-    ],
-    "line": "A hard question broken down, argued from evidence, and written so the person deciding can act on it.",
-    "skills": [
-     "Structuring an open question",
-     "Weighing competing claims",
-     "Writing for a decision"
-    ],
-    "pieces": [
-     "crucible-cockpit",
-     "the-trillion-dollar-vintage",
-     "whose-losses-count",
-     "predictive-history",
-     "price-of-divergence",
-     "zakaria-putin-audited"
     ],
     "review_order": []
    }
@@ -272,7 +250,7 @@
     "TSX",
     "Adversarial audit"
    ],
-   "blurb": "A LIVE-mode audit of the claim that impairment-only goodwill accounting recognises losses too little and too late, tested against S&P/TSX Composite non-financial issuers that first recognised an impairment between 2022 and 2025. Forty-eight claims filed, seven killed, the halt reached on zero verdict changes, and a reader verdict of refuted at 0.30 on the claim as filed.",
+   "blurb": "A LIVE-mode audit of the claim that impairment-only goodwill accounting recognizes losses too little and too late, tested against S&P/TSX Composite non-financial issuers that first recognized an impairment between 2022 and 2025. Forty-eight claims filed, seven killed, the halt reached on zero verdict changes, and a reader verdict of refuted at 0.30 on the claim as filed.",
    "demo": "",
    "built_from": "Built by the Crucible engine in live mode on the goodwill-impairment thesis, against the filings of S&P/TSX Composite issuers; the transcript is on the record."
   },
@@ -292,7 +270,7 @@
     "Evidence registers",
     "Falsifiers"
    ],
-   "blurb": "The standard the Crucible runs were built to: three registers kept visibly apart, a sealed falsifier on every prediction, quantity and causal claim, no smoothing of missing data, a three-pass panel internalised, and nine named anti-patterns to refuse. Four modes scale it from audit-grade checking down to explanation.",
+   "blurb": "The standard the Crucible runs were built to: three registers kept visibly apart, a sealed falsifier on every prediction, quantity and causal claim, no smoothing of missing data, a three-pass panel internalized, and nine named anti-patterns to refuse. Four modes scale it from audit-grade checking down to explanation.",
    "demo": "",
    "built_from": "Distilled from the claim-audit engine build behind the Crucible runs and revised through two external review rounds; the changelog at the end records each revision."
   },
@@ -313,7 +291,7 @@
     "Bronze Age",
     "Bayesian methods"
    ],
-   "blurb": "A research protocol (methodology only, no results) for testing whether the Eastern Mediterranean collapsed around 1177 BCE because exogenous shocks struck a trade network optimised past the point of resilience, with the Sea Peoples as symptom rather than cause. Hypotheses, falsification conditions, data architecture, and the analysis plan are declared before any data is touched, and the abstract to be published if the central hypothesis fails is drafted in advance.",
+   "blurb": "A research protocol (methodology only, no results) for testing whether the Eastern Mediterranean collapsed around 1177 BCE because exogenous shocks struck a trade network optimized past the point of resilience, with the Sea Peoples as symptom rather than cause. Hypotheses, falsification conditions, data architecture, and the analysis plan are declared before any data is touched, and the abstract to be published if the central hypothesis fails is drafted in advance.",
    "demo": "Colour is used as a register throughout: each evidence stream (metals, network, textual, failure) carries its own colour, and nothing else does.",
    "built_from": "A pre-registered protocol, methodology only, built from the verified sources in its Appendix B, each checked against a publisher, journal or institutional record."
   },
@@ -436,7 +414,7 @@
    ],
    "blurb": "CNN's Inside the Mind of Vladimir Putin, audited claim by claim four years on: four claims hold, four are overstated or unverified, one is factually wrong, and nine were overtaken by events. The history survives; every present tense in the film has expired, and the audit separates the three questions that is-this-still-valid bundles together.",
    "demo": "",
-   "built_from": "the CNN programme's claims, checked one by one against primary sources four years on; what could not be confirmed is marked."
+   "built_from": "the CNN program's claims, checked one by one against primary sources four years on; what could not be confirmed is marked."
   },
   {
    "slug": "predictive-history",
@@ -471,7 +449,7 @@
     "Version history",
     "Provenance"
    ],
-   "blurb": "The first edition, frozen at the point its numbers were withdrawn. Its banner computes the gap to the current panel rather than characterising it: dates read 100 per cent here against the panel's 60, the institutional row is missing entirely, and three further divergences are named row by row.",
+   "blurb": "The first edition, frozen at the point its numbers were withdrawn. Its banner computes the gap to the current panel rather than characterizing it: dates read 100 per cent here against the panel's 60, the institutional row is missing entirely, and three further divergences are named row by row.",
    "demo": "A project about the distance between confident presentation and the record, showing its own. Nothing below the banner is corrected, and both columns of the comparison are computed at build time, the left by parsing this frozen file and the right from the current ledger.",
    "featured": false,
    "pwa": false,
@@ -491,7 +469,7 @@
     "Capital cycles",
     "Provenance"
    ],
-   "blurb": "Seventeen figures built from the analysis's own numbers, under one rule: the fork between the two anchors is never closed, and any mark that arithmetic produced rather than an instrument measured is drawn open.",
+   "blurb": "Figures built from the analysis's own numbers, under one rule: the fork between the two anchors is never closed, and any mark that arithmetic produced rather than an instrument measured is drawn open.",
    "demo": "The largest essay here (Crucible Run B is the largest piece on the site), and the one that shows the method at full size. Two rival readings of the same capital cycle are carried side by side to the end rather than averaged into one, and the page corrects its own arithmetic in public where a later attribution changed the base.",
    "featured": true,
    "pwa": false,
@@ -575,7 +553,7 @@
    "featured": false,
    "pwa": false,
    "url": "heartbeat-budget.html",
-   "built_from": "the population studies it names: the UK Biobank mortality cohort, the arrhythmia cohort with its Mendelian randomisation, and the mammalian metabolic scaling data."
+   "built_from": "the population studies it names: the UK Biobank mortality cohort, the arrhythmia cohort with its Mendelian randomization, and the mammalian metabolic scaling data."
   },
   {
    "slug": "exam-day-final-load",
@@ -920,7 +898,7 @@
     "Exam prep",
     "Entries"
    ],
-   "blurb": "A journal entry reference for intermediate financial accounting, organised so the right entry is findable under time pressure.",
+   "blurb": "A journal entry reference for intermediate financial accounting, organized so the right entry is findable under time pressure.",
    "demo": "",
    "featured": false,
    "pwa": false,
@@ -1168,7 +1146,7 @@
     "IAS 2",
     "Inventory"
    ],
-   "blurb": "Costing and cost flow assumptions, lower of cost and net realisable value, and the two-year effect of an inventory error.",
+   "blurb": "Costing and cost flow assumptions, lower of cost and net realizable value, and the two-year effect of an inventory error.",
    "demo": "",
    "featured": false,
    "pwa": false,
@@ -1322,7 +1300,7 @@
     "Financial assets",
     "IFRS 9"
    ],
-   "blurb": "The three measurement categories for debt investments, the amortisation tables behind each, and where the gain or loss lands.",
+   "blurb": "The three measurement categories for debt investments, the amortization tables behind each, and where the gain or loss lands.",
    "demo": "",
    "featured": false,
    "pwa": false,
@@ -1361,7 +1339,7 @@
     "IAS 16",
     "Borrowing costs"
    ],
-   "blurb": "What goes into the cost of an asset and what never does, worked through the capitalise-or-expense hinge that every PP&E question turns on.",
+   "blurb": "What goes into the cost of an asset and what never does, worked through the capitalize-or-expense hinge that every PP&E question turns on.",
    "demo": "The other topic the chapter notes never reached. Includes the borrowing-cost flow and the component-depreciation treatment in full.",
    "featured": false,
    "pwa": false,
@@ -1577,7 +1555,7 @@
    "featured": false,
    "pwa": false,
    "url": "dollarama-desk.html",
-   "built_from": "the recorded output of build/valuation.py for the Dollarama valuation, content/valuation-output.json, read as integer cents; the page is written by build/desk.py, takes its valuation figures from that record, re-runs the same engine for the modeled plan and the discount-rate table, and was built with AI assistance."
+   "built_from": "the recorded output of build/valuation.py for the Dollarama valuation, content/valuation-output.json, read as integer cents; the page is written by build/desk.py, takes its valuation figures from that record, re-runs the same engine for the modelled plan and the discount-rate table, and was built with AI assistance."
   },
   {
    "slug": "would-you-sign",
@@ -1616,7 +1594,7 @@
     "Sampling",
     "Vouching to documents"
    ],
-   "blurb": "A fictional business's quarter of payments. Every entry balances, the trial balance is zero, and the preparer recommends a pass. The reader marks the journal Pass, Hold or Propose an adjustment before any test is shown, and only then sees the tests in order: the journal balances, a value-weighted sample read against its documents does not agree, and the exception is a laptop booked to office supplies. The page shows how the sample was drawn and how often a draw of that size would have missed the entry.",
+   "blurb": "A fictional business's quarter of payments. Every entry balances, the trial balance agrees, and the preparer recommends a pass. The reader marks the journal Pass, Hold or Propose an adjustment before any test is shown, and only then sees the tests in order: the journal balances, a value-weighted sample read against its documents does not agree, and the exception is a laptop booked to office supplies. The page shows how the sample was drawn and how often a draw of that size would have missed the entry.",
    "demo": "The mark and the reader's line for amounts too small to pursue are kept in the reader's browser. The outcome of each mark is rewritten for the line the reader sets.",
    "built_from": "a fictional journal generated from a seed in content/journal-case.json; every entry, the sample, every total, test and effect is computed by build/journal_case.py, and no client's data is used."
   },

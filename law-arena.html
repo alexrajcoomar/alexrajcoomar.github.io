@@ -347,7 +347,7 @@ h1{font-size:21px;margin:12px 0 4px}
     <div class="modes">
       <button class="mode" data-go="campaign"><div class="mi">🏛️</div><h3 aria-level="2">Section Campaign</h3><p>Score 80%+ to unlock the next section. Recall-first prompts, error-spotting, and case items mixed in.</p></button>
       <button class="mode" data-go="rapid"><div class="mi">⚡</div><h3>Term Sprint</h3><p>60 seconds. False friends, courts out of citations, CA↔US translations. Combo scoring.</p><span class="hs" id="rapidHs"></span></button>
-      <button class="mode" data-go="sim"><div class="mi">⚖️</div><h3>Case Clinic</h3><p>Randomised fact patterns: duty of care, liability caps, limitation periods, regime choice.</p></button>
+      <button class="mode" data-go="sim"><div class="mi">⚖️</div><h3>Case Clinic</h3><p>Randomized fact patterns: duty of care, liability caps, limitation periods, regime choice.</p></button>
       <button class="mode" data-go="review"><div class="mi">🃏</div><h3>Smart Review</h3><p>Leitner deck of everything you've missed, spaced over days.</p><span class="due" id="dueBadge" hidden></span></button>
     </div>
     <div class="sect">Campaign, section selector</div>
@@ -656,7 +656,7 @@ BANK.push({id:"pro",n:"§9",title:"Profession, AML & Procedure",gens:["limit"],q
  "Treat any description of the pathway, including this one, as needing current confirmation.","v"],
 ["Your firm is asked to EXECUTE the transfer of a client's funds to close an asset purchase. Under the PCMLTFA this…",
  ["Changes nothing","Makes the firm a FINTRAC reporting entity, receiving, paying or transferring funds and directing such movements are trigger activities; advising alone is not","Requires only a memo","Is prohibited"],1,
- "The advising/instructing line does the work. Audit, review and compilation engagements are excluded. Once captured: compliance programme, KYC and beneficial ownership, PEP checks, monitoring, reporting."],
+ "The advising/instructing line does the work. Audit, review and compilation engagements are excluded. Once captured: compliance program, KYC and beneficial ownership, PEP checks, monitoring, reporting."],
 ["US AML obligations reach accountants…",
  ["Exactly as in Canada","Mostly indirectly, the BSA/FinCEN framework historically did not cover accountants as financial institutions; obligations arrive via client-side rules, Form 8300, and the shifting beneficial-ownership regime","Through the SEC","Not at all"],1,
  "The beneficial ownership reporting regime has changed repeatedly and is not a stable target, check current scope before advising.","v"],
@@ -1661,7 +1661,7 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http")){
 :root[data-theme="dark"] #__rb-hire{background:#0d0e11;color:#f3f3f0;border-color:#26282d}
 :root[data-theme="dark"] #__rb-hire a{color:#8fb6ee}
 </style>
-<nav id="__rb-hire" aria-label="Contact Alex Rajcoomar" data-hire-roles="{&quot;audit&quot;: &quot;Audit&quot;, &quot;tax&quot;: &quot;Tax&quot;, &quot;fpa&quot;: &quot;FP&amp;A&quot;, &quot;data&quot;: &quot;Data&quot;, &quot;consulting&quot;: &quot;Consulting&quot;}">
+<nav id="__rb-hire" aria-label="Contact Alex Rajcoomar" data-hire-roles="{&quot;tax&quot;: &quot;Tax&quot;, &quot;audit&quot;: &quot;Audit&quot;, &quot;fpa&quot;: &quot;FP&amp;A&quot;, &quot;data&quot;: &quot;Data&quot;}">
   <div>Alex Rajcoomar, Bachelor of Accounting and Financial Management (Honours, Co-op), Analytics stream. Available for co-op January to April 2027.
     <div class="hire-links"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email</a><a class="hire-more" href="index.html?lens=tax#tax">More Tax work</a></div>
     <div class="hire-source" id="__rb-from"><b>Built from</b> the reviewed business-law primer, the 15 August 2026 revision; an answer resting on a point the primer marks [VERIFY] keeps the flag.</div>
@@ -1672,7 +1672,8 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http")){
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hire-back-standalone{background:#0d0e11;color:#8fb6ee}}
 :root[data-theme="dark"] .hire-back-standalone{background:#0d0e11;color:#8fb6ee}
 </style><script>
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', function hire() {
+  if (document.prerendering) { document.addEventListener('prerenderingchange', hire, {once: true}); return; }
   var nav = document.getElementById('__rb-hire');
   var roles;
   try { roles = JSON.parse(nav.dataset.hireRoles); } catch (e) { return; }
@@ -1723,7 +1724,7 @@ document.addEventListener('DOMContentLoaded', function () {
   back.className = 'hire-back';
   back.href = target;
   back.textContent = 'Back to ' + label;
-  var places = document.querySelector('#__rb .__rb-go');
+  var places = document.querySelector('#__rb .__rb-go, header.top nav.main');
   if (places) places.insertBefore(back, places.firstChild);
   else {
     back.classList.add('hire-back-standalone');
@@ -1912,7 +1913,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if (w.__atlasUrl) return;
   var VIEWS = { globe: "Globe", plan: "Planisphere", equal: "Equal Earth", list: "List" };
   var ALIAS = { eqearth: "equal", planisphere: "plan" };
-  var ROLES = { audit: "Audit", tax: "Tax", fpa: "FP&A", data: "Data", consulting: "Consulting" };
+  var ROLES = { tax: "Tax", audit: "Audit", fpa: "FP&A", data: "Data" };
   var KEYS = ["yaw", "pitch", "zoom", "view", "plan", "sel", "own", "mark", "owner", "doc", "sample", "compare"];
   function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
   function view(v) {

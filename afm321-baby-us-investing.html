@@ -817,7 +817,7 @@ if(select.value !== "0") setView(select.value, false);
 
 <section aria-labelledby="tax">
 <h2 id="tax">Tax: what to buy, and where to hold it</h2>
-<p>The assignment treats every asset as Canadian. Capital gains are taxed only on a sale, at a 50% inclusion rate. Eligible dividends are grossed up by 38% and earn the federal dividend tax credit, and index fund distributions are taxed each year even when reinvested. Holding defers tax: selling the index fund on September 30, 2026 in a non-registered account would realise a $494,333 gain, of which $247,167 is taxable.</p>
+<p>The assignment treats every asset as Canadian. Capital gains are taxed only on a sale, at a 50% inclusion rate. Eligible dividends are grossed up by 38% and earn the federal dividend tax credit, and index fund distributions are taxed each year even when reinvested. Holding defers tax: selling the index fund on September 30, 2026 in a non-registered account would realize a $494,333 gain, of which $247,167 is taxable.</p>
 <div class="scroll"><table>
 <caption>Exhibit 7: tax if everything were sold on September 30, 2026 in a non-registered account (US$)</caption>
 <thead><tr><th scope="col">Option</th><th scope="col" class="n">Value</th><th scope="col" class="n">Adjusted cost base</th><th scope="col" class="n">Gain on sale</th><th scope="col" class="n">Taxable gain</th><th scope="col" class="n">Gain at takeover</th><th scope="col" class="n">Taxed in</th></tr></thead>
@@ -902,7 +902,7 @@ if(select.value !== "0") setView(select.value, false);
 :root[data-theme="dark"] #__rb-hire{background:#0d0e11;color:#f3f3f0;border-color:#26282d}
 :root[data-theme="dark"] #__rb-hire a{color:#8fb6ee}
 </style>
-<nav id="__rb-hire" aria-label="Contact Alex Rajcoomar" data-hire-roles="{&quot;audit&quot;: &quot;Audit&quot;, &quot;tax&quot;: &quot;Tax&quot;, &quot;fpa&quot;: &quot;FP&amp;A&quot;, &quot;data&quot;: &quot;Data&quot;, &quot;consulting&quot;: &quot;Consulting&quot;}" hidden>
+<nav id="__rb-hire" aria-label="Contact Alex Rajcoomar" data-hire-roles="{&quot;tax&quot;: &quot;Tax&quot;, &quot;audit&quot;: &quot;Audit&quot;, &quot;fpa&quot;: &quot;FP&amp;A&quot;, &quot;data&quot;: &quot;Data&quot;}" hidden>
   <div>Alex Rajcoomar, Bachelor of Accounting and Financial Management (Honours, Co-op), Analytics stream. Available for co-op January to April 2027.
     <div class="hire-links"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email</a><a class="hire-more" href="index.html?lens=fpa#fpa">More FP&amp;A work</a></div>
     <div class="hire-source"><b>Built from</b> The team&#x27;s submitted comparison document and Excel workbook (AFM 321, December 2026), with daily closing prices from S&amp;P Capital IQ; every figure on the page is read from the workbook. The rings were drawn for this page and were not part of the submission.</div>
@@ -913,7 +913,8 @@ if(select.value !== "0") setView(select.value, false);
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hire-back-standalone{background:#0d0e11;color:#8fb6ee}}
 :root[data-theme="dark"] .hire-back-standalone{background:#0d0e11;color:#8fb6ee}
 </style><script>
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', function hire() {
+  if (document.prerendering) { document.addEventListener('prerenderingchange', hire, {once: true}); return; }
   var nav = document.getElementById('__rb-hire');
   var roles;
   try { roles = JSON.parse(nav.dataset.hireRoles); } catch (e) { return; }
@@ -964,7 +965,7 @@ document.addEventListener('DOMContentLoaded', function () {
   back.className = 'hire-back';
   back.href = target;
   back.textContent = 'Back to ' + label;
-  var places = document.querySelector('#__rb .__rb-go');
+  var places = document.querySelector('#__rb .__rb-go, header.top nav.main');
   if (places) places.insertBefore(back, places.firstChild);
   else {
     back.classList.add('hire-back-standalone');
@@ -1157,7 +1158,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if (w.__atlasUrl) return;
   var VIEWS = { globe: "Globe", plan: "Planisphere", equal: "Equal Earth", list: "List" };
   var ALIAS = { eqearth: "equal", planisphere: "plan" };
-  var ROLES = { audit: "Audit", tax: "Tax", fpa: "FP&A", data: "Data", consulting: "Consulting" };
+  var ROLES = { tax: "Tax", audit: "Audit", fpa: "FP&A", data: "Data" };
   var KEYS = ["yaw", "pitch", "zoom", "view", "plan", "sel", "own", "mark", "owner", "doc", "sample", "compare"];
   function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
   function view(v) {

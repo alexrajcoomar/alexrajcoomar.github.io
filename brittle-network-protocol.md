@@ -1,6 +1,6 @@
 # Cascading Network Failure in Antiquity
 
-## Modeling the 1177 BC Late Bronze Age Collapse as a Complex Systems Breakdown
+## Modelling the 1177 BC Late Bronze Age Collapse as a Complex Systems Breakdown
 
 **Research Protocol and Methodological Framework — v1.0**
 
@@ -50,7 +50,7 @@ The following commitments are binding on all four phases and are auditable at re
 - **Non-fabrication.** No site, text, tablet siglum, core, ingot, or study is cited unless it is verifiable in the published record. Where the required evidence class exists but a specific dataset has not been confirmed by the protocol authors, the document specifies the **evidence type, acceptance criteria, and sampling requirement** in place of a citation. Such placeholders are marked `[DATA REQUIREMENT]`.
 - **Separation of layers.** Evidence, model, and interpretation are kept in separate registers throughout. A quantity produced by the model is never reported in the same sentence as a quantity observed in the ground without an explicit marker.
 - **Pre-registration.** §5.1 specifies the analysis plan, the falsification criteria, and the stopping rules *before* data compilation begins. Deviations are logged in an amendment register, not silently absorbed.
-- **Adversarial review.** Each phase is reviewed by a named scholar who is on record as sceptical of the hypothesis (§5.5).
+- **Adversarial review.** Each phase is reviewed by a named scholar who is on record as skeptical of the hypothesis (§5.5).
 
 ---
 
@@ -100,7 +100,7 @@ Testable implication: interaction terms in the failure model carry significant w
 
 Causal topology: **exogenous shock → topologically structured propagation → spatially patterned, temporally lagged failure.**
 
-The essential methodological precedent is the Aegean maritime-network modelling programme, which established that formal, spatially explicit network models can generate archaeologically testable expectations about which centres matter and what happens when the network is perturbed:
+The essential methodological precedent is the Aegean maritime-network modelling program, which established that formal, spatially explicit network models can generate archaeologically testable expectations about which centres matter and what happens when the network is perturbed:
 
 - Knappett, C., Evans, T. & Rivers, R. 2008. "Modelling maritime interaction in the Aegean Bronze Age." *Antiquity* 82(318): 1009–1024.
 - Knappett, C., Rivers, R. & Evans, T. 2011. "The Theran eruption and Minoan palatial collapse: new interpretations gained from modelling the maritime network." *Antiquity* 85(329): 1008–1023. DOI `10.1017/S0003598X00068459`.
@@ -121,7 +121,7 @@ Any protocol that only reads the collapse literature will overfit to collapse. T
 - Millek, J.M. 2021. "Dual Narratives: Collapse and Transition at the End of the Late Bronze Age," in F. Manuelli & C.W. Hess (eds.), *Bridging the Gap: Disciplines, Times, and Spaces in Dialogue*, vol. 1, 252–264. Oxford: Archaeopress.
 - Millek, J.M. 2022. "The Impact of Destruction on Trade at the End of the Late Bronze Age in the Southern Levant," in F. Hagemeyer (ed.), *Jerusalem and the Coastal Plain in the Iron Age and Persian Periods*, 39–60. Tübingen: Mohr Siebeck.
 
-Millek's re-examination of claimed destruction layers is the single most important control on this project. If a substantial fraction of the "destructions" in the standard corpus are misidentified — collapse from abandonment, fire from industrial activity or post-depositional processes, or dated by circular ceramic reasoning — then the observed pattern that Phase 3 is asked to explain is partly an artefact. **The Millek re-audit is therefore not a citation but a data-processing stage (§2.4).**
+Millek's re-examination of claimed destruction layers is the single most important control on this project. If a substantial fraction of the "destructions" in the standard corpus are misidentified — collapse from abandonment, fire from industrial activity or post-depositional processes, or dated by circular ceramic reasoning — then the observed pattern that Phase 3 is asked to explain is partly an artifact. **The Millek re-audit is therefore not a citation but a data-processing stage (§2.4).**
 
 For the Sea Peoples specifically, the philological and archaeological source-criticism must be read at first hand rather than through synthesis:
 
@@ -241,7 +241,7 @@ Every datum carries a tier label, and tier is a covariate in every downstream mo
 
 Confirmed candidate cores: Sea of Galilee (Langgut, Finkelstein & Litt 2013); Larnaca Salt Lake, Cyprus (Kaniewski et al. 2013). The Aegean and Anatolian coverage must be assembled from the syntheses of Finné et al. 2019 and Jacobson, Seguin & Finné 2024 and each constituent record audited individually against the criteria above.
 
-**Mandatory heterogeneity test.** The Aegean hydroclimate synthesis literature reports *divergent* regional patterns. The protocol therefore does not fit a single "Eastern Mediterranean drought" field. It estimates a **spatially varying hydroclimate anomaly field** with explicit between-record disagreement, and carries that disagreement into the network model as parameter uncertainty. A drought signal that exists only after averaging away regional divergence is treated as an artefact of averaging.
+**Mandatory heterogeneity test.** The Aegean hydroclimate synthesis literature reports *divergent* regional patterns. The protocol therefore does not fit a single "Eastern Mediterranean drought" field. It estimates a **spatially varying hydroclimate anomaly field** with explicit between-record disagreement, and carries that disagreement into the network model as parameter uncertainty. A drought signal that exists only after averaging away regional divergence is treated as an artifact of averaging.
 
 ### 2.2.2 Stream S — Speleothem, marine, and independent physical climate proxies
 
@@ -315,7 +315,7 @@ directly from the joint Bayesian chronology, using difference queries between mo
 Where dating cannot resolve order, three fallbacks:
 
 1. **Coarsening.** Aggregate to 25-year bins and test hypotheses at that resolution, accepting the loss of power rather than manufacturing precision.
-2. **Wiggle-matching.** Where sequences of dated samples exist (dendrochronological sequences, stratified short-lived samples), wiggle-matching against the calibration curve can achieve decadal resolution. Prioritize excavation and sampling programmes that would yield such sequences (§5.4).
+2. **Wiggle-matching.** Where sequences of dated samples exist (dendrochronological sequences, stratified short-lived samples), wiggle-matching against the calibration curve can achieve decadal resolution. Prioritize excavation and sampling programs that would yield such sequences (§5.4).
 3. **Order-free tests.** Some predictions do not require ordering. The prediction that failure severity correlates with network centrality after controlling for exposure is a cross-sectional test, and survives total chronological failure. **The design deliberately front-loads such tests** so that the study still discriminates between H₁, H₃, and H₄ even in the worst chronological case.
 
 ## 2.4 The destruction-horizon re-audit (Millek protocol)
@@ -349,7 +349,7 @@ This deserves separate treatment because it is the most seductive trap in the co
 
 ### 2.5.4 Chronological-resolution bias
 
-Better-dated sites are better-dated because they are better-funded, which correlates with size and importance, which correlates with network centrality. Naive analysis will therefore find that central sites have sharper failure signatures **as an artefact of dating quality**. Correction: dating quality enters as a covariate; and a **matched analysis** is run in which each high-centrality site is matched to a low-centrality site of comparable dating quality.
+Better-dated sites are better-dated because they are better-funded, which correlates with size and importance, which correlates with network centrality. Naive analysis will therefore find that central sites have sharper failure signatures **as an artifact of dating quality**. Correction: dating quality enters as a covariate; and a **matched analysis** is run in which each high-centrality site is matched to a low-centrality site of comparable dating quality.
 
 ### 2.5.5 The causal firewall
 
@@ -367,7 +367,7 @@ The negative-control gate is the one this literature most often fails. Egypt, se
 
 ## 2.6 Data infrastructure
 
-- **Storage:** relational schema (PostgreSQL + PostGIS) with entities `Site`, `Context`, `Sample`, `Determination`, `Artefact`, `AnalyticalResult`, `TextualAttestation`, `NetworkEdgeEvidence`, `SourceReference`. Every row references a `SourceReference` and carries a `Tier`.
+- **Storage:** relational schema (PostgreSQL + PostGIS) with entities `Site`, `Context`, `Sample`, `Determination`, `Artifact`, `AnalyticalResult`, `TextualAttestation`, `NetworkEdgeEvidence`, `SourceReference`. Every row references a `SourceReference` and carries a `Tier`.
 - **Uncertainty representation:** no scalar values for uncertain quantities. Dates are posterior distributions; provenance is a distribution over sources; edge weights are distributions. The database stores distributions (parametric where adequate, sampled where not).
 - **Provenance and versioning:** Git-tracked ETL; every analytical figure regenerable from raw inputs by a single command; data releases DOI-minted through Zenodo or the ADS.
 - **Standards:** CIDOC CRM alignment for interoperability; ISO 8601 with explicit BCE handling; coordinates in WGS84 with published precision, and **deliberate coordinate fuzzing for sites at looting risk**.
@@ -587,7 +587,7 @@ The **redundancy-augmented counterfactual** is the study's most important contro
 
 ## 3.6 Locating the tipping point
 
-The brief's central question — the exact point at which localized failure becomes systemic — is answered as a **critical-phenomena measurement**, not as a narrative judgement.
+The brief's central question — the exact point at which localized failure becomes systemic — is answered as a **critical-phenomena measurement**, not as a narrative judgment.
 
 **Order parameter.** Rather than the bare largest-component fraction, the protocol uses a functional outcome, the **system supply-satisfaction ratio**:
 
@@ -607,7 +607,7 @@ evaluated on the bronze-production layer. `Ψ` measures whether the system is *d
 
 **Order of the transition.** Discriminate first-order from second-order by (i) the presence of a discontinuity in `Ψ` in the infinite-size extrapolation, (ii) bimodality of the `Ψ` distribution across ensemble members near `f_c`, and (iii) hysteresis under a reverse sweep in which capacity is restored.
 
-**Finite-size scaling.** `N ≈ 120–250` is small, so apparent sharpness may be a finite-size artefact. Run the model at scaled network sizes generated by the same generative process and fit
+**Finite-size scaling.** `N ≈ 120–250` is small, so apparent sharpness may be a finite-size artifact. Run the model at scaled network sizes generated by the same generative process and fit
 
 ```
 f_c(N) = f_c(∞) + a · N^(−1/ν)
@@ -629,7 +629,7 @@ A model that fits the collapse is worthless unless it could have failed to.
 4. **Prediction of survival, not only failure.** Scored by balanced accuracy and by Matthews correlation coefficient across the failure/survival classification, because the classes are imbalanced and accuracy alone would be misleading.
 5. **Adversarial fitting.** An independent team attempts to fit the same observations with H₁ and H₂ maximally favoured, with equal computational budget. Bayes factors are computed between the best H₄ model and the best adversarial model.
 6. **Sensitivity and robustness.** Global sensitivity analysis (Sobol indices) over all parameters; results reported for the full posterior, not a maximum-likelihood point.
-7. **Prior-sensitivity.** Every substantive conclusion re-run under the advisory panel's most sceptical elicited prior. Conclusions that do not survive are reported as prior-dependent.
+7. **Prior-sensitivity.** Every substantive conclusion re-run under the advisory panel's most skeptical elicited prior. Conclusions that do not survive are reported as prior-dependent.
 
 ## 3.8 Implementation
 
@@ -743,7 +743,7 @@ If the hypothesis is not supported, the corresponding statement is written in ad
 
 ---
 
-# 5. Governance, Falsification, and Programme Management
+# 5. Governance, Falsification, and Program Management
 
 ## 5.1 Pre-registration and falsification criteria
 
@@ -788,24 +788,24 @@ Where the existing record is inadequate, the protocol specifies what new work wo
 
 1. **High-resolution, well-dated hydroclimate records for the Anatolian plateau and the northern Levant**, the largest current spatial gaps in the drought field.
 2. **Dendrochronologically anchored or wiggle-matched sequences from destruction contexts**, the only realistic route to decadal ordering.
-3. **Systematic LIA and tin-isotope programmes on stratified metal assemblages spanning 1300–1050 BCE**, to convert the tin-supply argument from provenance snapshots into a time series.
+3. **Systematic LIA and tin-isotope programs on stratified metal assemblages spanning 1300–1050 BCE**, to convert the tin-supply argument from provenance snapshots into a time series.
 4. **Re-excavation or archival re-study of destruction contexts flagged as insufficiently documented** by the §2.4 audit.
 5. **Systematic quantification of storage capacity by phase** at palatial sites — currently the weakest link in the `α` estimate, and the input on which the sharpest Phase 4 prediction depends.
 
 ## 5.5 Adversarial review and conflict of interest
 
-Each phase is reviewed by at least one scholar on record as sceptical of the systems-collapse framing; reviewers are named in the publication. All model code and derived data are released at submission, not on request. Where a team member has a prior public commitment to one of H₀–H₄, that commitment is declared, and that member does not have final authority over the analysis pipeline for the test that bears on it.
+Each phase is reviewed by at least one scholar on record as skeptical of the systems-collapse framing; reviewers are named in the publication. All model code and derived data are released at submission, not on request. Where a team member has a prior public commitment to one of H₀–H₄, that commitment is declared, and that member does not have final authority over the analysis pipeline for the test that bears on it.
 
 ## 5.6 Ethics and heritage
 
-Coordinates for sites at looting risk are fuzzed in public releases. Sampling of archaeological material requires permits from the relevant national authorities and is minimized in favour of legacy-collection reanalysis. Regional scholars and institutions in the countries where the evidence originates are collaborators with authorship, not data providers. Published language avoids the framing of collapse as civilizational judgement, and avoids the deployment of ancient migration as commentary on modern migration — a use of this material that is both historically indefensible and politically instrumentalized.
+Coordinates for sites at looting risk are fuzzed in public releases. Sampling of archaeological material requires permits from the relevant national authorities and is minimized in favour of legacy-collection reanalysis. Regional scholars and institutions in the countries where the evidence originates are collaborators with authorship, not data providers. Published language avoids the framing of collapse as civilizational judgment, and avoids the deployment of ancient migration as commentary on modern migration — a use of this material that is both historically indefensible and politically instrumentalized.
 
 ## 5.7 Risk register
 
 | Risk | Likelihood | Impact | Mitigation |
 | --- | --- | --- | --- |
 | Destruction corpus collapses under re-audit (F6) | Medium | High | Front-load the audit; design order-free tests (§2.3.3) that survive it |
-| Chronology cannot resolve ordering | High | High | Cross-sectional tests as primary; wiggle-matching programme; report unresolved pairs honestly |
+| Chronology cannot resolve ordering | High | High | Cross-sectional tests as primary; wiggle-matching program; report unresolved pairs honestly |
 | Network reconstruction is circular (routes inferred from the same finds used to test the model) | High | Critical | Strict separation of edge-construction evidence from outcome evidence; spatial hold-out validation; simulate the survival bias and quantify its effect on the frontier result |
 | Overfitting to a single realization | High | High | Out-of-sample and hold-out validation; independent-event benchmark; Sobol sensitivity |
 | Modern-parallel over-claiming | High | High (reputational) | Homology gate; disanalogy register; external review of Phase 4 by an economist and a supply-chain specialist |

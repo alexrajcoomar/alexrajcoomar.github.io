@@ -26,6 +26,8 @@
 .sk-a b{font-family:var(--serif);font-weight:400;font-size:1.28rem;line-height:1.3;letter-spacing:-.015em;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
 .sk-a b.w{font:inherit;font-size:.97rem;letter-spacing:0}
 .also>.sk-n{color:var(--ink-2)}
+/* two figures on one line are two figures, not one long number */
+.vl .sk-a+.sk-a::before{content:"\00b7";align-self:center;margin:0 .1rem 0 -.2rem;color:var(--ink-3)}
 .sk-a,.sk-n::after{transition:color .12s ease-out,border-color .12s ease-out}
 .sk-a.on,.sk-a.kin b{color:var(--accent)}
 .sk-a.on .sk-n::after{border-color:var(--accent)}

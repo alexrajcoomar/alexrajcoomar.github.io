@@ -458,7 +458,7 @@ def forecast(name, base, years, growth_path, capex_intensity, terminal_growth,
         lease = s * base["lease_intensity"]
         cca = sched[i]["total_cca"]
         # the book charge is struck on the book base, at the rate the base year
-        # implies, so that a heavier capital programme raises book depreciation
+        # implies, so that a heavier capital program raises book depreciation
         # exactly as it raises the allowance. Scaling the base year charge by
         # sales instead would let the counterfactual ignore the very lever the
         # reader is moving.
@@ -488,7 +488,7 @@ def forecast(name, base, years, growth_path, capex_intensity, terminal_growth,
     # The terminal year is not asserted. The schedule is run on for another
     # CONVERGE years at the terminal growth rate so the allowance settles to
     # whatever the prescribed rates actually produce against a capital
-    # programme growing at that rate, and the settled figure is the one used.
+    # program growing at that rate, and the settled figure is the one used.
     # Every incentive has expired by then, so the converged ratio is the plain
     # half-year rule working against growth.
     CONVERGE = 30
@@ -648,7 +648,7 @@ def main():
     capex_intensity = capex / float(ca_sales)
     maintenance_intensity = ca_book_dep / float(ca_sales)
     # Growing forever on replacement spending alone is not coherent, so the
-    # terminal programme in the expansion reading is replacement plus the
+    # terminal program in the expansion reading is replacement plus the
     # capital that terminal growth itself requires, at the capital intensity
     # the business actually runs: owned property against sales.
     capital_intensity = (sum(r["canadian_net_book_value"] for r in rows)
@@ -666,14 +666,14 @@ def main():
 
     # Both anchors are points on one curve, so the reader's slider and the
     # published figures cannot disagree. The lever is g, the share of the
-    # fiscal 2026 capital programme that is buying growth rather than replacing
+    # fiscal 2026 capital program that is buying growth rather than replacing
     # what wears out. Terminal capital spending is then what is left of the
-    # programme as replacement, plus the capital that terminal growth itself
+    # program as replacement, plus the capital that terminal growth itself
     # requires at the capital intensity the business actually runs.
     #
-    #   g = 0     every dollar of the programme is maintenance
-    #   g = g_exp the programme replaces exactly what note 9 depreciates
-    #   g = 1     the whole programme is growth and stops when growth stops
+    #   g = 0     every dollar of the program is maintenance
+    #   g = g_exp the program replaces exactly what note 9 depreciates
+    #   g = 1     the whole program is growth and stops when growth stops
     g_exp = 1.0 - maintenance_intensity / capex_intensity
 
     def terminal_capex(g, tg):
@@ -681,11 +681,11 @@ def main():
 
     SPECS = [
         ("Expansion reading", 0.030, g_exp,
-         "The fiscal 2026 programme is buying new stores. Once it stops, capital "
+         "The fiscal 2026 program is buying new stores. Once it stops, capital "
          "spending falls to what replaces the existing base plus what the terminal "
          "growth rate itself requires, and the growth it bought is real."),
         ("Maintenance reading", 0.020, 0.0,
-         "The fiscal 2026 programme is what it costs to keep the existing stores "
+         "The fiscal 2026 program is what it costs to keep the existing stores "
          "trading. There is no separable growth capital, so the spending never "
          "falls and the growth it can support is lower."),
     ]
@@ -854,7 +854,7 @@ def main():
     LATTICE_STEP = 1
     lattice = {"step_percent": LATTICE_STEP, "growth_capex_share": [], "rows": [],
                "what": ("Value per share against the share of the fiscal 2026 capital "
-                        "programme that is growth rather than replacement, at each of the "
+                        "program that is growth rather than replacement, at each of the "
                         "two terminal growth rates, with the tax shield computed both ways.")}
     for i in range(0, 101, LATTICE_STEP):
         g = i / 100.0
@@ -872,7 +872,7 @@ def main():
 
     # ---- the two levers on one grid -----------------------------------------
     # The two anchors differ in two inputs at once: the growth share of the
-    # capital programme and the terminal growth rate. This grid holds value per
+    # capital program and the terminal growth rate. This grid holds value per
     # share across both, so a reader can see which one carries the gap, and
     # where on it the traded price sits.
     GRID_G = list(range(0, 101, 5))
@@ -881,7 +881,7 @@ def main():
             "terminal_growth_tenths_of_a_percent": GRID_TG,
             "rows": [],
             "what": ("Value per share across the growth share of the fiscal 2026 "
-                     "capital programme, 0 to 100 per cent, and the terminal growth "
+                     "capital program, 0 to 100 per cent, and the terminal growth "
                      "rate, 2.0 to 3.0 per cent, with every other input as published.")}
     for t10 in GRID_TG:
         tg = t10 / 1000.0

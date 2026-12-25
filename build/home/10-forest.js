@@ -225,6 +225,8 @@
   function plateSize() { return plate.offsetWidth + "x" + scene.offsetHeight + "x" + box.offsetHeight; }
   function later(f) { if (window.requestIdleCallback) requestIdleCallback(f, { timeout: 60 }); else setTimeout(f, 16); }
   function draw() {
+    /* a reader who comes with the wood from Home finds it there at once */
+    var now = sec.hasAttribute("data-now"); sec.removeAttribute("data-now");
     var id = ++job, C = palette(); if (isNaN(C.paper[0])) return;   /* no style sheet: the readings keep their stems */
     /* the caption speaks of the mountain from here on: it is shorter, and must
        be in its place before the scene is measured, or the scene is drawn twice */
@@ -257,7 +259,7 @@
     (function piece() {
       if (id !== job) return;
       var t0 = performance.now(), n = 0;
-      while (i < steps.length && n++ < 10 && performance.now() - t0 < 10) steps[i++]();
+      while (i < steps.length && (now || (n++ < 10 && performance.now() - t0 < 10))) steps[i++]();
       if (i < steps.length) { later(piece); return; }
       finish(a, b, C);
     })();
@@ -293,7 +295,8 @@
       g.fillStyle = moon; g.fillRect(0, 0, W, fl);
     }
     var s = g.createLinearGradient(0, 0, 0, H);
-    s.addColorStop(0, css(C.paper, 1)); s.addColorStop(0.28 * fl / H, css(C.sky, 1)); s.addColorStop(fl / H, css(C.far, 1)); s.addColorStop(1, css(C.ground, 1));
+    s.addColorStop(0, css(C.paper, 1)); var at = Math.min(1, fl / H);   /* 1 while the page is still being laid out: it is drawn again then */
+    s.addColorStop(0.28 * at, css(C.sky, 1)); s.addColorStop(at, css(C.far, 1)); s.addColorStop(1, css(C.ground, 1));
     g.fillStyle = s; g.fillRect(0, 0, W, H);
     g.globalCompositeOperation = "source-over";
     far.forEach(function (c) { c.remove(); });
@@ -320,7 +323,7 @@
   function shown(e, on) { if (e) e.classList.toggle("off", !on); }
   /* where the line would cross one of the four scores it leaves off on one side
      of the number and goes on at the other, as a line on a chart does */
-  var scores = [].slice.call(box.querySelectorAll(".wd-t b")), spans = null;
+  var scores = [].slice.call(box.querySelectorAll(".wd-t b")), spans = null, rode = false;
   function gap() {
     if (!spans) {
       var l = markup.getBoundingClientRect(), b = box.getBoundingClientRect();
@@ -328,14 +331,27 @@
       spans = scores.map(function (m) {
         var q = document.createRange(); q.selectNodeContents(m);
         var n = q.getBoundingClientRect();
-        return { top: (n.top - b.top) / b.height * 100, foot: (n.bottom - b.top) / b.height * 100, left: n.left - l.left - 9, right: n.right - l.left + 9 };
+        return { top: (n.top - b.top) / b.height * 100, foot: (n.bottom - b.top) / b.height * 100, left: n.left - l.left - 9, right: n.right - l.left + 9, mark: m, px: b.height / 100 };
       });
     }
     var y = (TOP - pos) / (TOP - FOOT) * 100, met = spans.filter(function (n) { var h = (n.foot - n.top) / 10; return y > n.top + h && y < n.foot - h; })[0];
+    /* the chosen score stands beside the handle, where a broken line would read
+       as handle, score, line: the score rides on the line there instead, and the
+       line runs whole, clear of the handle's ring on a phone. Once the line and
+       its words are over it, it is back on its tree */
+    rode = false;
+    spans.forEach(function (n) {
+      var on = n.mark.parentNode.classList.contains("on"), head = n.top + (n.foot - n.top) / 10, up = 0;
+      if (on && y > head) up = wide.matches && above() ? (head - y) * n.px - 1 : Math.max(0, (n.foot - y) * n.px + (wide.matches ? 2 : 11));
+      n.mark.style.setProperty("--up", up.toFixed(1) + "px");
+      if (up && met === n) met = null;
+      rode = rode || up > 0;
+    });
     markup.classList.toggle("gap", !!met);
     if (met) { markup.style.setProperty("--g0", met.left.toFixed(1) + "px"); markup.style.setProperty("--g1", met.right.toFixed(1) + "px"); }
   }
-  function regap() { spans = null; gap(); }
+  function above() { return !wide.matches || pos >= STD - 0.05; }
+  function regap() { spans = null; scores.forEach(function (m) { m.style.setProperty("--up", "0px"); }); gap(); }
   addEventListener("resize", regap);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(regap);
   function place() {
@@ -345,9 +361,11 @@
        that they go under the line, right of that number. The standard mark
        stands above its own line, where the words come to stand: there it
        gives way to them. Narrower, the words have a row of their own */
-    var over = !wide.matches || pos >= STD - 0.05;
-    shown(say, over); shown(twin, !over); shown(stdMark, !wide.matches || !over || pos >= STD + 0.135);
+    var over = above();
+    /* near the ground there is room for one line of words over the names */
+    twin.classList.toggle("low", pos < FOOT + 0.32);
     gap();
+    shown(say, over); shown(twin, !over); shown(stdMark, !wide.matches || (!over && !rode) || pos >= STD + 0.135);
     if (!over && !box.style.getPropertyValue("--w1")) {
       var t1 = box.querySelector(".wd-t b");
       if (t1) { var q1 = document.createRange(); q1.selectNodeContents(t1); var gb = grip.getBoundingClientRect();
@@ -526,9 +544,24 @@
       if (plateSize() !== last) { show(null); draw(); }
     }, 120);
   }
-  if ("requestIdleCallback" in window) requestIdleCallback(again, { timeout: 1200 }); else setTimeout(again, 200);
+  /* in the piece it is the first thing there is, so it does not wait its turn */
+  if (sec.classList.contains("op")) draw();
+  else if ("requestIdleCallback" in window) requestIdleCallback(again, { timeout: 1200 }); else setTimeout(again, 200);
   if ("ResizeObserver" in window) new ResizeObserver(again).observe(scene);
   addEventListener("resize", again);
   new MutationObserver(function () { last = ""; misted = {}; again(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-  sec.addEventListener("reading", function () { take(); if (pal) great(); });
+  sec.addEventListener("reading", function () { take(); regap(); if (pal) great(); });
+  /* the wood as the reader has set it, for the piece it opens into
+     (build/opened.py), and the same put back there */
+  var four = [].slice.call(sec.querySelectorAll(".wd-b"));
+  sec.marks = function () { var b = box.getBoundingClientRect(); return [b.left, b.bottom, b.right, b.top]; };
+  sec.leave = function () {
+    return { marks: sec.marks(), line: line, held: SAYS.filter(function (k) { return held[k]; }), reading: four.map(function (b) { return b.getAttribute("aria-pressed"); }).indexOf("true") };
+  };
+  sec.take = function (n) {
+    SAYS.forEach(function (k) { held[k] = (n.held || []).indexOf(k) >= 0; });
+    if (four[n.reading]) four[n.reading].click();
+    if (typeof n.line === "number") set(n.line);
+    tell(); words();
+  };
 })();

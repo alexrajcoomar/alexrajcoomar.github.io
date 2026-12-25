@@ -10,6 +10,7 @@ own blocks around the region, so the two can run in either order.
 """
 import html as H
 import heads
+import opened
 import os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -183,7 +184,7 @@ def stale(name, reg, how):
     if not os.path.exists(path):
         return "the page does not exist"
     # the drawing in the page's head is the build's (build/heads.py)
-    s = heads.strip(open(path, encoding="utf-8").read())
+    s = opened.strip(heads.strip(open(path, encoding="utf-8").read()))
     at = _cut(s, START, END)
     if not at:
         return "the page has lost its generated region"

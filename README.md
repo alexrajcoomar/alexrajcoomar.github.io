@@ -37,7 +37,7 @@ The editor needs a token so it can write to the repository. You make it once:
 2. Go to **Settings → Developer settings → Personal access tokens → Fine-grained
    tokens → Generate new token**.
 3. Name it *Site editor*. Set the expiry you want.
-4. **Resource owner**: the organisation that owns the site.
+4. **Resource owner**: the organization that owns the site.
    **Repository access**: *Only select repositories* → pick this repository.
 5. **Permissions → Repository permissions → Contents**: *Read and write*.
    Nothing else.
@@ -93,7 +93,7 @@ So: content changes in the editor, design changes in `build_site.py` and
    piece rather than a grey box.
 5. It runs `build/build_site.py`, which regenerates the listing pages, writes
    the head metadata on every piece, refreshes `sitemap.xml` and the offline
-   cache, and then **checks its own work**: thirty-odd checks, from every
+   cache, and then **checks its own work**, from every
    link resolving to every number on a generated page being one the build
    computed. Every claim the site makes about itself is a row on
    `controls.html`, beside the check that tests it and its last result.
