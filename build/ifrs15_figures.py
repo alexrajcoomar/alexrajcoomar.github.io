@@ -161,7 +161,7 @@ def mod04(bank):
         "cost": grab(r"Expected costs are CU([\d,]+)"),
         "incurred": grab(r"incurred CU([\d,]+) of costs"),
         "pct0_stated": grab(r"is (\d+) per cent complete"),
-        "rec0": grab(r"has recognised CU([\d,]+) of revenue"),
+        "rec0": grab(r"has recognized CU([\d,]+) of revenue"),
         "fixed_up": grab(r"fixed consideration rises by CU([\d,]+)"),
         "cost_up": grab(r"expected costs rise by CU([\d,]+)"),
     }
@@ -229,7 +229,7 @@ def fig_mod04(bank):
              "Two bars on one scale. Before the change, at the end of year one: transaction price %s, %s complete, "
              "revenue to date %s. After the change: transaction price %s with the bonus included, progress %s of "
              "%s costs, %s rounded to one decimal as in Illustrative Example 8, revenue to date %s. The difference, "
-             "%s, is recognised at the modification date as a cumulative catch-up."
+             "%s, is recognized at the modification date as a cumulative catch-up."
              % (cu(v["tp0"]), p0, cu(v["rec0"]), cu(v["tp1"]), amt(v["incurred"]), amt(v["cost1"]), p1,
                 cu(v["rev1"]), cu(v["catch"])))]
     rows = (("Before the change", "end of year one", v["tp0"], v["pct0"], v["cost"], v["rec0"]),
@@ -256,8 +256,8 @@ def fig_mod04(bank):
                  % (L, y + 44, pc, cu(tp), cu(rev)))
     g.append("</svg>")
     para = ('<p class="ex-point">In item MOD-04 the change to the floor plan is not a separate contract, so revenue to date is '
-            'recomputed at the new price and the new progress, and the difference is recognised at once: '
-            '%s of %s is %s, less the %s already recognised, a catch-up of %s.</p>'
+            'recomputed at the new price and the new progress, and the difference is recognized at once: '
+            '%s of %s is %s, less the %s already recognized, a catch-up of %s.</p>'
             % (p1, cu(v["tp1"]), cu(v["rev1"]), cu(v["rec0"]), cu(v["catch"])))
     note = ('<p class="hint ex-note">Progress is %s of %s, %.2f per cent, rounded to %.1f per cent as Illustrative '
             'Example 8 rounds it. Unrounded, revenue to date would be %s and the catch-up %s.</p>'
@@ -268,7 +268,7 @@ def fig_mod04(bank):
          ("Costs incurred", cu(v["incurred"]), cu(v["incurred"])),
          ("Progress", "%.1f%%" % (v["pct0"] * 100), p1 + " (%.2f%% unrounded)" % (v["pct1_exact"] * 100)),
          ("Revenue to date", cu(v["rec0"]), cu(v["rev1"])),
-         ("Recognised at the modification date", "", cu(v["catch"]))]
+         ("Recognized at the modification date", "", cu(v["catch"]))]
     body = "".join('<tr><td>%s</td><td class="num">%s</td><td class="num">%s</td></tr>' % (esc(a), esc(b), esc(c)) for a, b, c in t)
     table = ('<details class="ex-det"><summary>The numbers in this figure</summary><div class="tablewrap"><table>'
              '<thead><tr><th>Line</th><th class="num">Before</th><th class="num">After</th></tr></thead>'

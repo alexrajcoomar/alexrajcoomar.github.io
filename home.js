@@ -7,6 +7,28 @@
 /* The hand that scrolling gives each drawing, window.hand, is in site.js: every
    page may use it. */
 
+/* ---- one drawing, two places. What Home draws of a claim stands in that
+   claim's paper too (build/opened.py). When the reader goes from one page to
+   the other it is seen to go: it sets out from where it stood in the window a
+   moment ago. The page that is left says where two of its points were; this
+   lays the drawing that is here over them, and lets it go to its place. ---- */
+window.travel = function (e, d, is, was, words) {
+  "use strict";
+  var b = d && d.getBoundingClientRect(), root = document.documentElement;
+  if (!b || !is || !was || b.bottom <= 0 || b.top >= innerHeight) return false;
+  var x = (was[2] - was[0]) / (is[2] - is[0]), y = (was[3] - was[1]) / (is[3] - is[1]);
+  if (!(x > 0.4 && x < 2.5 && y > 0.4 && y < 2.5)) return false;
+  root.style.setProperty("--from", "matrix(" + [x, 0, 0, y, x * (b.left - is[0]) + was[0] - b.left, y * (b.top - is[1]) + was[1] - b.top].map(function (v) { return v.toFixed(5); }).join() + ")");
+  root.classList.toggle("by-wood", d.classList.contains("wood"));
+  window.travel.names(d, words, "scene", "says");
+  e.viewTransition.finished.then(function () { window.travel.names(d, words, "", ""); root.style.removeProperty("--from"); root.classList.remove("by-wood"); });
+  return true;
+};
+window.travel.names = function (d, words, pic, said) {
+  if (d) d.style.viewTransitionName = pic;
+  if (words) words.style.viewTransitionName = said;
+};
+
 /* ------------------- on a phone, Home's first row stays -------------------
    The exhibits run for many screens, and a reader convinced halfway down
    wants the resume. Once the header has scrolled away, its first row (the
@@ -35,14 +57,32 @@
 /* ---- the way back. A reader who opens a piece from a scene should be able to
    return to that scene, not to the top of the page. The press leaves a note of
    the scene for the page it opens, and only that page reads it: hire_end() in
-   build/build_site.py names the scene on its link back. ---- */
+   build/build_site.py names the scene on its link back. A drawing that stands in
+   the piece as well sends along how the reader has set it. ---- */
 (function () {
   "use strict";
+  var gone = null;
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest(".exhibits a[href]"), sec = a && a.closest("section[id]");
     if (!sec) return;
     var own = sec.getAttribute("data-role") || (sec.previousElementSibling && sec.previousElementSibling.getAttribute("data-role"));
-    try { sessionStorage.setItem("from", JSON.stringify({ role: own, at: sec.id, to: a.pathname.split("/").pop() })); } catch (x) {}
+    try { sessionStorage.setItem("from", JSON.stringify({ role: own, at: sec.id, to: a.pathname.split("/").pop(), set: sec.leave && sec.leave() })); } catch (x) {}
+    gone = sec.leave && a.pathname.split("/").pop() === sec.getAttribute("data-url") ? sec : null;
+  });
+  /* and the drawing goes along. The note says where two of its points stood in
+     the window; the piece starts its own from there, so what is seen is one
+     drawing that goes from its place here to its place there */
+  function pic(sec) { return sec.querySelector(".wood,.rl-stage,.ps"); }
+  addEventListener("pageswap", function (e) { if (e.viewTransition && gone) window.travel.names(pic(gone), gone.querySelector(".scene"), "gone", "said"); });
+  addEventListener("pageshow", function (e) { if (e.persisted && gone) window.travel.names(pic(gone), gone.querySelector(".scene"), "", ""); gone = null; });
+  /* and it comes back with the reader who goes back, if it still stands here */
+  addEventListener("pagereveal", function (e) {
+    var b = null, sec, d;
+    try { b = JSON.parse(sessionStorage.getItem("back") || "null"); sessionStorage.removeItem("back"); } catch (x) {}
+    sec = b && document.getElementById(b.at); d = sec && pic(sec);
+    if (!e.viewTransition || !d || !sec.marks || (d.className === "wood" && !sec.classList.contains("wooded"))) return;
+    window.travel.names(d, sec.querySelector(".scene"), "", "");
+    window.travel(e, d, sec.marks(), b.marks, sec.querySelector(".scene"));
   });
 })();
 
@@ -310,6 +350,8 @@
   function plateSize() { return plate.offsetWidth + "x" + scene.offsetHeight + "x" + box.offsetHeight; }
   function later(f) { if (window.requestIdleCallback) requestIdleCallback(f, { timeout: 60 }); else setTimeout(f, 16); }
   function draw() {
+    /* a reader who comes with the wood from Home finds it there at once */
+    var now = sec.hasAttribute("data-now"); sec.removeAttribute("data-now");
     var id = ++job, C = palette(); if (isNaN(C.paper[0])) return;   /* no style sheet: the readings keep their stems */
     /* the caption speaks of the mountain from here on: it is shorter, and must
        be in its place before the scene is measured, or the scene is drawn twice */
@@ -342,7 +384,7 @@
     (function piece() {
       if (id !== job) return;
       var t0 = performance.now(), n = 0;
-      while (i < steps.length && n++ < 10 && performance.now() - t0 < 10) steps[i++]();
+      while (i < steps.length && (now || (n++ < 10 && performance.now() - t0 < 10))) steps[i++]();
       if (i < steps.length) { later(piece); return; }
       finish(a, b, C);
     })();
@@ -378,7 +420,8 @@
       g.fillStyle = moon; g.fillRect(0, 0, W, fl);
     }
     var s = g.createLinearGradient(0, 0, 0, H);
-    s.addColorStop(0, css(C.paper, 1)); s.addColorStop(0.28 * fl / H, css(C.sky, 1)); s.addColorStop(fl / H, css(C.far, 1)); s.addColorStop(1, css(C.ground, 1));
+    s.addColorStop(0, css(C.paper, 1)); var at = Math.min(1, fl / H);   /* 1 while the page is still being laid out: it is drawn again then */
+    s.addColorStop(0.28 * at, css(C.sky, 1)); s.addColorStop(at, css(C.far, 1)); s.addColorStop(1, css(C.ground, 1));
     g.fillStyle = s; g.fillRect(0, 0, W, H);
     g.globalCompositeOperation = "source-over";
     far.forEach(function (c) { c.remove(); });
@@ -405,7 +448,7 @@
   function shown(e, on) { if (e) e.classList.toggle("off", !on); }
   /* where the line would cross one of the four scores it leaves off on one side
      of the number and goes on at the other, as a line on a chart does */
-  var scores = [].slice.call(box.querySelectorAll(".wd-t b")), spans = null;
+  var scores = [].slice.call(box.querySelectorAll(".wd-t b")), spans = null, rode = false;
   function gap() {
     if (!spans) {
       var l = markup.getBoundingClientRect(), b = box.getBoundingClientRect();
@@ -413,14 +456,27 @@
       spans = scores.map(function (m) {
         var q = document.createRange(); q.selectNodeContents(m);
         var n = q.getBoundingClientRect();
-        return { top: (n.top - b.top) / b.height * 100, foot: (n.bottom - b.top) / b.height * 100, left: n.left - l.left - 9, right: n.right - l.left + 9 };
+        return { top: (n.top - b.top) / b.height * 100, foot: (n.bottom - b.top) / b.height * 100, left: n.left - l.left - 9, right: n.right - l.left + 9, mark: m, px: b.height / 100 };
       });
     }
     var y = (TOP - pos) / (TOP - FOOT) * 100, met = spans.filter(function (n) { var h = (n.foot - n.top) / 10; return y > n.top + h && y < n.foot - h; })[0];
+    /* the chosen score stands beside the handle, where a broken line would read
+       as handle, score, line: the score rides on the line there instead, and the
+       line runs whole, clear of the handle's ring on a phone. Once the line and
+       its words are over it, it is back on its tree */
+    rode = false;
+    spans.forEach(function (n) {
+      var on = n.mark.parentNode.classList.contains("on"), head = n.top + (n.foot - n.top) / 10, up = 0;
+      if (on && y > head) up = wide.matches && above() ? (head - y) * n.px - 1 : Math.max(0, (n.foot - y) * n.px + (wide.matches ? 2 : 11));
+      n.mark.style.setProperty("--up", up.toFixed(1) + "px");
+      if (up && met === n) met = null;
+      rode = rode || up > 0;
+    });
     markup.classList.toggle("gap", !!met);
     if (met) { markup.style.setProperty("--g0", met.left.toFixed(1) + "px"); markup.style.setProperty("--g1", met.right.toFixed(1) + "px"); }
   }
-  function regap() { spans = null; gap(); }
+  function above() { return !wide.matches || pos >= STD - 0.05; }
+  function regap() { spans = null; scores.forEach(function (m) { m.style.setProperty("--up", "0px"); }); gap(); }
   addEventListener("resize", regap);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(regap);
   function place() {
@@ -430,9 +486,11 @@
        that they go under the line, right of that number. The standard mark
        stands above its own line, where the words come to stand: there it
        gives way to them. Narrower, the words have a row of their own */
-    var over = !wide.matches || pos >= STD - 0.05;
-    shown(say, over); shown(twin, !over); shown(stdMark, !wide.matches || !over || pos >= STD + 0.135);
+    var over = above();
+    /* near the ground there is room for one line of words over the names */
+    twin.classList.toggle("low", pos < FOOT + 0.32);
     gap();
+    shown(say, over); shown(twin, !over); shown(stdMark, !wide.matches || (!over && !rode) || pos >= STD + 0.135);
     if (!over && !box.style.getPropertyValue("--w1")) {
       var t1 = box.querySelector(".wd-t b");
       if (t1) { var q1 = document.createRange(); q1.selectNodeContents(t1); var gb = grip.getBoundingClientRect();
@@ -611,11 +669,26 @@
       if (plateSize() !== last) { show(null); draw(); }
     }, 120);
   }
-  if ("requestIdleCallback" in window) requestIdleCallback(again, { timeout: 1200 }); else setTimeout(again, 200);
+  /* in the piece it is the first thing there is, so it does not wait its turn */
+  if (sec.classList.contains("op")) draw();
+  else if ("requestIdleCallback" in window) requestIdleCallback(again, { timeout: 1200 }); else setTimeout(again, 200);
   if ("ResizeObserver" in window) new ResizeObserver(again).observe(scene);
   addEventListener("resize", again);
   new MutationObserver(function () { last = ""; misted = {}; again(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-  sec.addEventListener("reading", function () { take(); if (pal) great(); });
+  sec.addEventListener("reading", function () { take(); regap(); if (pal) great(); });
+  /* the wood as the reader has set it, for the piece it opens into
+     (build/opened.py), and the same put back there */
+  var four = [].slice.call(sec.querySelectorAll(".wd-b"));
+  sec.marks = function () { var b = box.getBoundingClientRect(); return [b.left, b.bottom, b.right, b.top]; };
+  sec.leave = function () {
+    return { marks: sec.marks(), line: line, held: SAYS.filter(function (k) { return held[k]; }), reading: four.map(function (b) { return b.getAttribute("aria-pressed"); }).indexOf("true") };
+  };
+  sec.take = function (n) {
+    SAYS.forEach(function (k) { held[k] = (n.held || []).indexOf(k) >= 0; });
+    if (four[n.reading]) four[n.reading].click();
+    if (typeof n.line === "number") set(n.line);
+    tell(); words();
+  };
 })();
 
 /* ---- the sampling dial. The page already holds the drawing at the answer,
@@ -768,7 +841,7 @@ window.dial = (function () {
     var r = cells.map(function (c) { var q = c.getBoundingClientRect(); return [q.right - s.left, q.top + q.height / 2 - s.top]; });
     var k = b.width / 1000;
     /* only where the table stands beside the nought */
-    if (r[0][0] + 16 < b.left - s.left) geo = { r: r, x: b.left - s.left + 52 * k, y: b.top - s.top, k: k };
+    if (r[0][0] + 16 < b.left - s.left) geo = { r: r, x: b.left - s.left + 141 * k, y: b.top - s.top, k: k };
   }
   function leaders(o) {
     lead.style.display = geo ? "" : "none";
@@ -984,7 +1057,12 @@ window.dial = (function () {
     tn: say("rl-axis", [["span", "Terminal growth"]])
   };
   var marks = D.marks.map(function (m) { var el = say("rl-mark", [["span", "$" + m[0]]]); el.at = [m[1], m[2], m[0]]; return el; });
-  function measure() { [].forEach.call(words.children, function (el) { el.w = el.offsetWidth; el.h = el.offsetHeight; }); }
+  var bigAt = [0, 0, 0, 0];
+  function measure() {
+    [].forEach.call(words.children, function (el) { el.w = el.offsetWidth; el.h = el.offsetHeight; });
+    /* the headline does not move: asked here, and not at every frame after the words have been written */
+    bigAt = [big.offsetLeft, big.offsetTop, big.offsetWidth, big.offsetHeight];
+  }
   /* a word that would sit on another, the grip or the headline gives way to
      it, unless it is one that must show. Where they stand decides; the word
      itself comes and goes in time (.word), and goes on with its point while
@@ -1001,6 +1079,18 @@ window.dial = (function () {
     el.classList.toggle("off", !on);
     return on;
   }
+  /* on a narrow stage the words of the ends stand clear above the surface, so
+     that its corners show: the highest point of its outline over a stretch */
+  function crest(P, x0, x1) {
+    var top = H, a = P(rim[rim.length - 1]);
+    rim.forEach(function (p) {
+      var b = P(p), l = Math.max(x0, Math.min(a[0], b[0])), r = Math.min(x1, Math.max(a[0], b[0]));
+      if (l <= r) [l, r].forEach(function (x) { top = Math.min(top, b[0] === a[0] ? Math.min(a[1], b[1]) : a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0])); });
+      a = b;
+    });
+    return top;
+  }
+
   /* each word has a place on the flat map and one on the relief, both hung
      from a point of the surface, and travels between them */
   function between(P, el, c, flat, stood, on, must) {
@@ -1016,6 +1106,26 @@ window.dial = (function () {
     var a = path[Math.floor(k)], b = path[Math.ceil(k)], t = k % 1;
     return [mix(a[0], b[0], t), wp, mix(a[2], b[2], t)];
   }
+  /* the relief as the reader has set it, for the piece it opens into
+     (build/opened.py). There the growth share can be chosen as well, and the
+     path is the one at that share */
+  function text(el, i, b) { el.firstChild.textContent = i; if (el.lastChild !== el.firstChild) el.lastChild.textContent = b; el.w = el.offsetWidth; el.h = el.offsetHeight; }
+  fig.relief = {
+    pose: function (p) { return pose(p); },
+    set: function (k, share, values, paid) {
+      cancelAnimationFrame(raf); raf = 0;
+      wp = share / 100; D.paid = paid; stop = -1;
+      path = values.map(function (v, n) { return [tu(n), wp, v]; }); start = path[0];
+      text(T.start, tenth(0), paid[0]); text(T.end, tenth(nT - 1), paid[nT - 1]); text(T.gp, share + "%");
+      loose = true; state.k = k; draw();
+    }
+  };
+  var loose = false, sect = fig.closest("section");
+  (sect || fig).marks = fig.marks = function () {
+    var b = cv.getBoundingClientRect(), p = pose(start), q = pose(path[nT - 1]);
+    return [b.left + p[0], b.top + p[1], b.left + q[0], b.top + q[1]];
+  };
+  if (sect) sect.leave = function () { return { marks: fig.marks(), at: Math.round(state.k) }; };
   function draw() {
     if (!W) return;
     var c = state.c, k = state.k, P = camera(c), at = along(k);
@@ -1059,13 +1169,15 @@ window.dial = (function () {
     grip.style.transform = "translate(" + (spot[0] - 17).toFixed(1) + "px," + (spot[1] - 17).toFixed(1) + "px)";
     /* the headline has its corner once the map has left it */
     big.classList.toggle("off", c < .86);
-    if (c >= .86) taken.push([big.offsetLeft, big.offsetTop, big.offsetWidth, big.offsetHeight]);
+    if (c >= .86) taken.push(bigAt);
     var lift = narrow ? 24 : 34, leads = [];
     /* side: 0 to the right of its point on the flat map, 1 to the left of it;
-       q: how much of the words stands left of the point on the relief */
-    function flag(el, p, q, side, must) {
-      var a = P(p);
-      var x = mix(a[0] + mix(9, -el.w - 9, side), a[0] - el.w * q, c), y = mix(a[1] - el.h - 7, a[1] - lift - el.h, c);
+       q: how much of the words stands left of the point on the relief;
+       clear: how far they stand above the surface itself, on a narrow stage */
+    function flag(el, p, q, side, must, clear) {
+      var a = P(p), x1 = Math.max(0, Math.min(W - el.w, a[0] - el.w * q)), y1 = a[1] - lift - el.h;
+      if (narrow && clear) y1 = mix(y1, Math.min(y1, crest(P, x1, x1 + el.w) - el.h - 5), clear);
+      var x = mix(a[0] + mix(9, -el.w - 9, side), x1, c), y = mix(a[1] - el.h - 7, y1, c);
       if (put(el, x, y, true, must) && c > .4) leads.push([a[0], a[1], Math.max(0, Math.min(H, y + el.h - 1)), (c - .4) / .6]);
     }
     /* the words of the point stand where those of the first stop stand, and
@@ -1077,12 +1189,17 @@ window.dial = (function () {
       T.now.w = T.now.offsetWidth; T.now.h = T.now.offsetHeight;
     }
     var away = smooth(k), home = smooth(k - nT + 2), last = narrow ? .82 : .58;
-    flag(T.now, at, mix(mix(.72, .5, away), last, home), home, true);
-    flag(T.start, start, .72, 0);
-    flag(T.end, path[nT - 1], last, 1);
+    flag(T.now, at, mix(mix(.72, .5, away), last, home), home, true, Math.max(1 - away, home));
+    flag(T.start, start, .72, 0, false, 1);
+    flag(T.end, path[nT - 1], last, 1, false, 1);
     var v0 = [0, 0, D.v[0][0]], v1 = [1, 0, D.v[nT - 1][0]];
     between(P, T.near, c, [v0, 9, -T.near.h - 7], [v0, -T.near.w - 10, -T.near.h + 4], true, true);
-    between(P, T.far, c, [v1, -T.far.w - 9, -T.far.h - 7], [v1, 11, -T.far.h / 2], true, true);
+    if (narrow) {
+      /* no room to the right of its corner: it stands over it, on a leader of its own */
+      var e = P(v1), over = crest(P, W - T.far.w, W) - T.far.h - 5;
+      put(T.far, mix(e[0] - T.far.w - 9, W - T.far.w, c), mix(e[1] - T.far.h - 7, over, c), true, true);
+      if (c > .4) leads.push([e[0], e[1], over + T.far.h - 1, (c - .4) / .6]);
+    } else between(P, T.far, c, [v1, -T.far.w - 9, -T.far.h - 7], [v1, 11, -T.far.h / 2], true, true);
     function z(u, w) { return [u, w, FLOOR]; }
     between(P, T.t0, c, [z(0, 0), 0, 8], [z(0, 0), -4, 9], true);
     between(P, T.t1, c, [z(1, 0), -T.t1.w, 8], [z(1, 0), -T.t1.w / 2, 9], true);
@@ -1090,7 +1207,8 @@ window.dial = (function () {
     between(P, T.g0, c, [z(0, 0), -T.g0.w - 8, -T.g0.h / 2 - 4], [z(0, 0), -T.g0.w - 8, -T.g0.h / 2 + 3], true);
     between(P, T.g1, c, [z(0, 1), -T.g1.w - 8, -T.g1.h / 2 + 4], [z(0, 1), -T.g1.w - 8, -T.g1.h / 2], true);
     between(P, T.gp, c, [z(0, wp), -T.gp.w - 8, -T.gp.h / 2], [z(0, wp), -T.gp.w - 9, -T.gp.h / 2], true);
-    between(P, T.gn, c, [z(0, 1), 0, -T.gn.h - 8], [z(0, .5), -T.gn.w * .5 - 24, -T.gn.h / 2], !narrow || c < .5);
+    if (loose) { var side = P(z(0, .5)); put(T.gn, side[0] - T.gn.w - 12, side[1] + 6, !narrow); }
+    else between(P, T.gn, c, [z(0, 1), 0, -T.gn.h - 8], [z(0, .5), -T.gn.w * .5 - 24, -T.gn.h / 2], !narrow || c < .5);
     var mid = [.41, wp, height(.41, wp)];
     between(P, T.step, c, [mid, -T.step.w / 2, -T.step.h / 2], [mid, -T.step.w / 2, 10], c < .2);
     if (shut.length) {
@@ -1354,6 +1472,14 @@ window.dial = (function () {
       if (to >= 0 && to < tiles.length) { show(to); tiles[to].focus(); }
     });
   });
+  /* the drawing as the reader has set it, for the piece it opens into
+     (build/opened.py), and the same put back there */
+  line.marks = function () { var b = plot.getBoundingClientRect(); return [b.left, b.bottom, b.right, b.top]; };
+  line.leave = function () { return { marks: line.marks(), way: shown, product: sel }; };
+  line.take = function (n) {
+    if (tiles[n.product]) show(n.product);
+    if (WAYS[n.way]) choose(n.way, false);
+  };
   /* last, once it is known which product stands in the drawing */
   if (group && window.hand) {
     box.classList.add("pw-live");
@@ -1363,121 +1489,6 @@ window.dial = (function () {
        while they are still clear of the header */
     h = hand.follow(plot, { set: follow, whole: true, room: function () { return plot.getBoundingClientRect().top - box.querySelector(".pw").getBoundingClientRect().top + 68; } });
   }
-})();
-
-/* ---- Consulting: 112 claims, one test. The page holds the drawing at its
-   end, every claim where it finished. While it is being worked, the whole of
-   it is ruled faintly and the scroll inks it in from the left: in by run,
-   through the test, out to what became of each claim. The ring under the
-   drawing does the same by hand, and a run can be taken in hand by name. All
-   that moves is the width of one clip: the lines are the build's, and every
-   count is a count of them. ---- */
-(function () {
-  "use strict";
-  var sec = document.getElementById("consulting"), fig = sec && sec.querySelector(".fig-cl");
-  if (!fig || !window.hand) return;
-  var draw = fig.querySelector(".cl-draw"), svg = draw.querySelector("svg"), ring = draw.querySelector(".cl-hand");
-  var edge = svg.querySelector("#cl-front rect"), ghost = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  var rows = [].slice.call(fig.querySelectorAll(".cl-runs li")), counts = [].slice.call(fig.querySelectorAll(".cl-o"));
-  var filed = fig.querySelector(".cl-filed b"), said = fig.querySelector(".cl-say"), go = fig.querySelector(".cl-go");
-  var W = +ring.max, GATE = +svg.getAttribute("data-gate"), LINES = { h: ".cl-h", n: ".cl-n", k: ".cl-x", d: ".cl-d" };
-  var lit = -1, front = W, raf = 0, h = null, picks = [];
-
-  function count(g, r) { return svg.querySelectorAll(LINES[g] + (r < 0 ? "" : ".r" + r)).length; }
-  function tally(r) {
-    return count("h", r) + " held, " + count("n", r) + " narrowed, " + count("k", r) + " killed, " + count("d", r) + " in doubt";
-  }
-
-  /* the finished drawing ruled faintly under the inked one: the same lines */
-  ghost.setAttribute("class", "cl-ghost");
-  ghost.setAttribute("d", [].map.call(svg.querySelectorAll(".cl-in,.cl-l,.cl-x"), function (l) { return l.getAttribute("d"); }).join(""));
-  svg.insertBefore(ghost, svg.firstChild);
-
-  /* how far the claims have come, in the drawing's own units from its left */
-  function carry(x) {
-    front = Math.max(0, Math.min(W, x));
-    /* the clip runs a little ahead of the claims, and further at the end, so
-       the last of the lines is inked before the count beside it is */
-    edge.setAttribute("width", (front + 20 + 20 * Math.max(0, (front - W + 60) / 60)).toFixed(1));
-    ghost.style.opacity = front < W - 60 ? "" : (0.3 * (W - front) / 60).toFixed(3);
-    counts.forEach(function (c) { c.classList.toggle("in", front >= (c.getAttribute("data-g") === "k" ? GATE : W - 34)); });
-    ring.value = Math.round(front);
-    /* a screen reader keeps the answer until the reader carries them by hand */
-    if (h && h.held) {
-      ring.setAttribute("aria-valuetext", front < GATE - 4 ? "Claims on their way to the test" : front < GATE + 14 ? "Claims at the test" :
-        front < W - 34 ? "Past the test, parting into what became of them" : "Every claim is past the test: " + tally(lit));
-    }
-  }
-  function take() { cancelAnimationFrame(raf); if (h) h.hold(); }
-  /* a press carries them the rest of the way, shortly */
-  function arrive() {
-    var from = front, t0 = 0;
-    if (from >= W || window.hand.still.matches) { carry(W); return; }
-    raf = requestAnimationFrame(function step(t) {
-      t0 = t0 || t;
-      var u = Math.min(1, (t - t0) / 320);
-      carry(from + (W - from) * (1 - Math.pow(1 - u, 3)));
-      if (u < 1) raf = requestAnimationFrame(step);
-    });
-  }
-
-  /* one run in hand, or all three (-1) */
-  function light(r) {
-    lit = r;
-    if (r < 0) svg.removeAttribute("data-lit"); else svg.setAttribute("data-lit", r);
-    rows.forEach(function (li, i) { li.classList.toggle("on", i === r); picks[i].setAttribute("aria-pressed", String(i === r)); });
-    counts.forEach(function (c) { c.querySelector("b").textContent = count(c.getAttribute("data-g"), r); });
-    filed.textContent = count("h", r) + count("n", r) + count("k", r) + count("d", r);
-  }
-  function press(r) {
-    take(); light(r); arrive();
-    if (r < 0) { said.textContent = "All three runs, " + filed.textContent + " claims: " + tally(-1) + "."; return; }
-    var li = rows[r], links = [].map.call(li.querySelectorAll(".cl-on a"), function (a) { return a.textContent; });
-    said.textContent = li.getAttribute("data-name") + ". " + li.querySelector(".cl-num").textContent + ": " + li.querySelector(".cl-tally").textContent +
-      ". " + li.querySelector(".cl-ver").textContent + ", resting on " + links.join(", ").replace(/, ([^,]*)$/, " and $1") + ".";
-  }
-
-  rows.forEach(function (li, i) {
-    var was = li.querySelector(".cl-pick"), b = document.createElement("button");
-    b.type = "button"; b.className = "cl-pick"; b.title = was.title; b.setAttribute("aria-pressed", "false");
-    while (was.firstChild) b.appendChild(was.firstChild);
-    li.replaceChild(b, was);
-    picks.push(b);
-    b.addEventListener("click", function () { press(lit === i ? -1 : i); });
-    /* a claim the verdict rests on is picked out of the drawing while its
-       link is pointed at or focused */
-    [].forEach.call(li.querySelectorAll(".cl-on a"), function (a) {
-      function show(on) {
-        [].forEach.call(svg.querySelectorAll('.r' + i + '[data-c="' + a.textContent + '"]'), function (l) { l.classList.toggle("hot", on); });
-      }
-      ["pointerenter", "focus"].forEach(function (n) { a.addEventListener(n, function () { show(true); }); });
-      ["pointerleave", "blur"].forEach(function (n) { a.addEventListener(n, function () { show(false); }); });
-    });
-    b.addEventListener("keydown", function (e) {
-      var by = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-      var to = e.key === "Home" ? 0 : e.key === "End" ? rows.length - 1 : by ? (i + by + rows.length) % rows.length : -1;
-      if (to < 0) return;
-      e.preventDefault(); picks[to].focus();
-    });
-  });
-  fig.addEventListener("keydown", function (e) { if (e.key === "Escape" && lit >= 0) press(-1); });
-  if (go) go.addEventListener("click", function () { press((lit + 2) % (rows.length + 1) - 1); });
-  ring.addEventListener("input", function () { take(); carry(+ring.value); });
-  ring.addEventListener("keydown", function (e) {
-    var by = { ArrowRight: 35, ArrowUp: 35, ArrowLeft: -35, ArrowDown: -35, PageUp: 140, PageDown: -140, Home: -W, End: W }[e.key];
-    if (by === undefined) return;
-    e.preventDefault(); take(); carry(front + by);
-  });
-  fig.classList.add("cl-live");
-
-  /* the figure and the drawing are shown before the longer words, and are read
-     and tabbed in the order they are seen */
-  var say = sec.querySelector(".ex-say"), plot = sec.querySelector(".ex-draw");
-  if (say && plot) { say.parentNode.insertBefore(plot, say); plot.parentNode.insertBefore(say.querySelector(".ex-fig"), plot); }
-  /* scroll inks it: gently away from the left, slowest where the claims meet
-     the test, and at rest at the end for the last tenth of the way */
-  var way = window.hand.pace([[0, 0, 0], [0.42, GATE / W, 0.6], [0.92, 1, 0]]);
-  h = window.hand.follow(draw, { whole: true, set: function (p) { carry(way(p) * W); } });
 })();
 
 /* ---- the last scene: the globe the page opened with, unrolled into its Equal
@@ -1534,12 +1545,21 @@ window.dial = (function () {
   /* the globe's own density field, walked once for its contours. Each piece
      is two ends; the fourth, eighth, twelfth and sixteenth levels are heavier,
      as they are on the globe */
-  var fine = [], main = [];
+  var fine = [], main = [], jobs = [];
+  /* in pieces, each a few thousandths of a second or less, since the reader is
+     scrolling when this is wanted. A job is called until it says it is done */
+  function work(ms) {
+    var t0 = performance.now();
+    while (jobs.length) { if (jobs[0]()) jobs.shift(); if (performance.now() - t0 > ms) break; }
+    return !jobs.length;
+  }
   function field() {
     var P = json("atlasmini-field"); if (!P || !P.d) return;
-    var w = P.n, h = P.m, bin = atob(P.d), v = [], i, j, k;
+    var w = P.n, h = P.m, bin = atob(P.d), v = [], thin = [], thick = [], i, j, k;
     for (j = 0; j <= h; j++) { var sum = 0, row = []; for (i = 0; i < w; i++) { sum = sum + bin.charCodeAt(j * w + i) & 255; row.push(sum / P.scale); } row.push(row[0]); v.push(row); }
-    for (j = 0; j < h; j++) for (i = 0; i < w; i++) {
+    j = 0;
+    /* a row of the grid at a time */
+    function cells() { for (i = 0; i < w; i++) {
       var c = [[i, j], [i, j + 1], [i + 1, j + 1], [i + 1, j]], u = c.map(function (q) { return v[q[1]][q[0]]; });
       var lo = Math.max(1, Math.ceil(Math.min.apply(null, u))), hi = Math.min(17, Math.floor(Math.max.apply(null, u)));
       for (var L = lo; L <= hi; L++) {
@@ -1551,18 +1571,18 @@ window.dial = (function () {
           cut.push([Math.PI * ((p[1] + f * (q[1] - p[1])) / h - 0.5), lon - 2 * Math.PI * Math.round(lon / (2 * Math.PI))]);
         }
         if (cut.length === 4 && u[0] >= L !== (u[0] + u[1] + u[2] + u[3]) / 4 >= L) cut.unshift(cut.pop());
-        for (k = 0; k + 1 < cut.length; k += 2) if (Math.abs(cut[k][1] - cut[k + 1][1]) < 1) (L % 4 ? fine : main).push(cut[k], cut[k + 1]);
+        for (k = 0; k + 1 < cut.length; k += 2) if (Math.abs(cut[k][1] - cut[k + 1][1]) < 1) (L % 4 ? thin : thick).push(cut[k], cut[k + 1]);
       }
     }
-    fine = whole(fine); main = whole(main);
+    return ++j >= h; }
+    jobs = [cells, whole(thin, function (l) { fine = l; }), whole(thick, function (l) { main = l; })];
   }
   /* the pieces, joined end to end into whole lines, so that no point is worked
      out twice in a frame. Two pieces that meet share the edge of the grid they
      cross, so their ends agree to the sixth place */
-  function whole(ends) {
-    var near = {}, used = [], lines = [], i;
+  function whole(ends, done) {
+    var near = {}, used = [], lines = [], i = 0, n = 0;
     function name(q) { return q[0].toFixed(6) + " " + q[1].toFixed(6); }
-    ends.forEach(function (q, i) { var n = name(q); (near[n] = near[n] || []).push(i); });
     function on(line, end) {
       for (;;) {
         var next = near[name(end)].filter(function (j) { return !used[j >> 1]; })[0];
@@ -1570,11 +1590,19 @@ window.dial = (function () {
         used[next >> 1] = 1; end = ends[next ^ 1]; line.push(end);
       }
     }
-    for (i = 0; i < ends.length; i += 2) if (!used[i >> 1]) {
-      used[i >> 1] = 1;
-      lines.push(on([ends[i]], ends[i]).reverse().slice(0, -1).concat(on([ends[i], ends[i + 1]], ends[i + 1])));
-    }
-    return packed(lines.map(function (l) { return l.map(function (q) { return at(q[0], q[1]); }); }));
+    return function () {
+      var some = 0, l;
+      for (; n < ends.length; n++) { if (some++ === 200) return false; l = name(ends[n]); (near[l] = near[l] || []).push(n); }
+      if (some) return false;
+      for (; i < ends.length; i += 2) if (!used[i >> 1]) {
+        if (some > 200) return false;
+        used[i >> 1] = 1;
+        l = on([ends[i]], ends[i]).reverse().slice(0, -1).concat(on([ends[i], ends[i + 1]], ends[i + 1]));
+        some += l.length; lines.push(l.map(function (q) { return at(q[0], q[1]); }));
+      }
+      done(packed(lines));
+      return true;
+    };
   }
   /* what a frame needs of each point, side by side in memory; f is 1 where a line begins */
   function packed(lines) {
@@ -1706,11 +1734,19 @@ window.dial = (function () {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { size(); draw(); });
   new MutationObserver(function () { colours(); draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   /* nothing is worked out or drawn until the reader is two windows away */
-  function come() { if (near) return; near = true; field(); draw(); }
+  function later(f) { if (window.requestIdleCallback) requestIdleCallback(f, { timeout: 60 }); else setTimeout(f, 16); }
+  function piece() { if (!jobs.length) return; if (work(4)) draw(); else later(piece); }
+  /* and it is all done at once for a reader who has jumped here, or prints */
+  function come(now) {
+    var first = !near;
+    if (first) { near = true; field(); }
+    if (now) { if (first || jobs.length) { work(Infinity); draw(); } }
+    else if (first) { if (jobs.length) later(piece); else draw(); }
+  }
   if (window.IntersectionObserver) new IntersectionObserver(function (es, io) {
-    if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); come(); }
-  }, { rootMargin: "200% 0px" }).observe(map); else come();
-  addEventListener("beforeprint", come);
+    if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); come(es.some(function (e) { return e.boundingClientRect.top < innerHeight; })); }
+  }, { rootMargin: "200% 0px" }).observe(map); else come(true);
+  addEventListener("beforeprint", function () { come(true); });
 })();
 
 /* ---- In a team: the return on assets the two cases give. The two

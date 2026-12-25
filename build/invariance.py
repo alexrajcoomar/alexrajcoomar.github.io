@@ -37,6 +37,7 @@ unchanged, while any change to a word does not.
 """
 import hashlib, html, json, os, re, sys
 from collections import Counter
+from itertools import combinations
 
 from remember import remember
 
@@ -61,6 +62,7 @@ _OWNED = re.compile(
     r"|\s*<!--__flow-->.*?<!--/__flow-->"
     r"|\s*<!--__key-->.*?<!--/__key-->"
     r"|<!--__plate-->.*?<!--/__plate-->"
+    r"|<!--__opened-->.*?<!--/__opened-->"
     r'|<style id="__mobile_fit">.*?</style>'
     r"|<!-- injected by the site build.*?-->", re.S)
 _HEAD = re.compile(r"<head\b.*?</head>", re.S | re.I)
@@ -312,6 +314,20 @@ def _declared(ledger, slug):
     return lost, gained
 
 
+def _respelled(s, pairs):
+    """The sentence spelled the old way under every choice of the declared
+    pairs that stand in it, all of them first. A word that was Canadian from
+    the start keeps its spelling beside one the pass changed."""
+    here = [(a, b) for a, b in pairs if re.search(r"\b%s\b" % re.escape(b), s, re.I)][:10]
+    for n in range(len(here), 0, -1):
+        for some in combinations(here, n):
+            back = s
+            for a, b in some:
+                back = re.sub(r"\b%s\b" % re.escape(b), a, back)
+                back = re.sub(r"\b%s\b" % re.escape(b.capitalize()), a.capitalize(), back)
+            yield back
+
+
 def _explain(cat, tokens, cur_text):
     """A problem line: which tokens, and for sentences, the sentence itself
     when it can still be found in the current text."""
@@ -370,14 +386,12 @@ def check(out_dir, pieces, extra=None):
                     key = _h(norm_sentence(s)) if cat == "sentences" else s
                     if key not in gained:
                         continue
-                    back = s
-                    for a, b in pairs:
-                        back = re.sub(r"\b%s\b" % re.escape(b), a, back)
-                        back = re.sub(r"\b%s\b" % re.escape(b.capitalize()), a.capitalize(), back)
-                    old = _h(norm_sentence(back)) if cat == "sentences" else norm_sentence(back)
-                    if old in lost:
-                        n = min(lost[old], gained[key])
-                        lost[old] -= n; gained[key] -= n
+                    for back in _respelled(s, pairs):
+                        old = _h(norm_sentence(back)) if cat == "sentences" else norm_sentence(back)
+                        if old in lost:
+                            n = min(lost[old], gained[key])
+                            lost[old] -= n; gained[key] -= n
+                            break
                 lost = +lost; gained = +gained
             if lost:
                 ok = False

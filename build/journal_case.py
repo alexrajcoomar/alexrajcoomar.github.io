@@ -383,7 +383,7 @@ def _outcome(f, mark, li):
     sup, eq = esc(f["accts"][ex["booked"]]), esc(f["accts"][ex["belongs"]])
     if mark == "pass":
         head = "You passed the journal"
-        body = (f"The trial balance is {zero} either way, and a pass takes that zero as the whole test. "
+        body = (f"The trial balance differs by {zero} either way, and a pass takes that zero as the whole test. "
                 f"{ex['ref']} stays in {sup}: the quarter&#8217;s expenses are overstated by {money(a)} and "
                 f"{eq} is understated by the same {money(a)}. ")
         body += (f"Your line for amounts too small to pursue is {money(L)}, and this one is above it."
@@ -402,7 +402,7 @@ def _outcome(f, mark, li):
         head = "You proposed an adjustment"
         body = (f"The documents back you. {ex['ref']} paid {_poss(ex['vendor'])} {esc(ex['doc'].lower())} "
                 f"for {esc(_art(ex['item']))}, and {_poss(d['entity'])} policy is that {esc(d['policy']['text'])}. "
-                f"Debit {eq} {money(a)}, credit {sup} {money(a)}: the trial balance stays at {zero}, "
+                f"Debit {eq} {money(a)}, credit {sup} {money(a)}: the trial balance still differs by {zero}, "
                 f"{esc(f['accts'][d['bank']['code']])} does not move, and the quarter&#8217;s expenses fall by "
                 f"{money(a)} before any depreciation. ")
         body += (f"It is above your line of {money(L)}, so it is worth the entry."
@@ -547,7 +547,7 @@ def region(d=None):
       <p class="tie">{esc(d["entity"])}, a fictional business: {f["N"]} payments in {esc(d["period"]["label"])}, each a debit to an expense or asset account and a credit to {esc(f["accts"][d["bank"]["code"]])}. The business, its vendors, its entries and its documents are fictional.</p>
     </header>
     <section class="totals" aria-label="The trial balance">
-      <p><span class="tl">Trial balance</span><strong>{zero}</strong><span class="tn">Debits {money(f["D"])} &#183; credits {money(f["C"])}</span></p>
+      <p><span class="tl">Trial balance, difference</span><strong>{zero}</strong><span class="tn">Debits {money(f["D"])} &#183; credits {money(f["C"])}</span></p>
       <p class="prep">Every entry balances. The preparer recommends a pass.</p>
 {journal_wings.figure(f["rows"], f["accts"])}
     </section>
@@ -556,7 +556,7 @@ def region(d=None):
       <p class="ask" id="ask">No test is shown until you choose.</p>
       <p class="inspect"><a href="#papers" id="inspect">Inspect the {f["N"]} entries</a></p>
       <div class="marks" id="marks" role="group" aria-labelledby="mark-h" hidden>
-        <button type="button" data-mark="pass"><b>Pass</b><span>The trial balance is zero.</span></button>
+        <button type="button" data-mark="pass"><b>Pass</b><span>The trial balance agrees.</span></button>
         <button type="button" data-mark="hold"><b>Hold</b><span>Keep the file open.</span></button>
         <button type="button" data-mark="propose"><b>Propose an adjustment</b><span>Book a correcting entry.</span></button>
       </div>

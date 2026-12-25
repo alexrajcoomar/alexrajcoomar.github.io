@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>What each claim stands on · {{NAME}}</title>
+<meta name="description" content="{{NAME}}, available for an accounting or finance co-op, {{TERM}}. Go down under {{many}} claims and see what each one stands on.">
+<link rel="canonical" href="{{SITE}}/isles.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{SITE}}/isles.html">
+<meta property="og:title" content="{{NAME}}: what each claim stands on">
+<meta property="og:description" content="Go down under {{many}} claims and see what each one stands on.">
+<meta property="og:image" content="{{SITE}}/og-card.png">
+<link rel="icon" href="{{ICON}}">
+<meta name="theme-color" content="#0d1130">
+<link rel="preload" href="InterVariable-sub.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/sourceserif4-chrome.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{CSS}}">
+<script>document.documentElement.className="js";
+/* a reader who comes through the gate on Home brings the last picture of the way with them: it stands here until the page has drawn its own */
+(function(){try{var k="gate.view",v=JSON.parse(sessionStorage.getItem(k)),r=document.documentElement;sessionStorage.removeItem(k);if(!v||Date.now()-v.at>8000||v.w!==innerWidth||Math.abs(v.h-innerHeight)>150||(v.hash||"")!==location.hash||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+r.className+=" came";window.gateWay={t:v.t,y:v.y};r.style.setProperty("--view","url("+v.view+")");r.style.setProperty("--view-h",v.h+"px");r.style.setProperty("--view-y",(v.y||0)+"px");setTimeout(function(){r.classList.add("here")},1800);function over(){r.classList.remove("came");r.style.removeProperty("--view")}addEventListener("load",function(){var p=document.querySelector(".plate");p.addEventListener("transitionend",function(){setTimeout(over,900)},{once:true});setTimeout(over,7000)})}catch(e){}})()</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the work</a>
+<div class="plate" aria-hidden="true"><canvas id="plate"></canvas></div>
+<header class="top">
+  <a class="me" href="index.html">{{NAME}}</a>
+  <nav aria-label="Site"><a href="library.html">Work</a><a href="about.html">About</a><a class="cv" href="resume.html">Resume</a></nav>
+</header>
+<main id="main">
+<p class="said" role="status"></p><i class="tall" aria-hidden="true"></i>
+<section class="hero" id="above" aria-labelledby="h1">
+  <div class="say">
+    <p class="k">Available for an accounting or finance <span>co-op,</span> <span>{{TERM}}</span></p>
+    <h1 id="h1">{{HEAD}}</h1>
+    <p class="who">I&#8217;m <b>{{NAME}}</b>, an Accounting and Financial Management (Analytics) student at the {{UNI}}.</p>
+    <p class="line">{{TAXWIDE}}</p>
+    <p class="go"><a href="Alex-Rajcoomar-Resume.pdf">Resume PDF</a> <a href="mailto:{{MAIL}}">{{MAIL}}</a></p>
+  </div>
+  <ul class="names" aria-label="{{MANY}} pieces of work, by role">{{NAMES}}</ul>
+  <p class="down"><a href="#down"><b>From above, a claim looks as if it floats.</b> Go down and see what it stands on.</a></p>
+</section>
+<nav class="tabs" aria-label="Choose an island"><div>{{TABS}}</div></nav>
+<div class="down-all" id="down">{{ISLES}}
+</div>
+<div class="walk">{{WALK}}
+</div>
+<section class="ground" id="ground" aria-labelledby="h-me">
+  <div class="say">
+    <p class="k">Available for an accounting or finance <span>co-op,</span> <span>{{TERM}}</span></p>
+    <h2 id="h-me">{{NAME}}</h2>
+    <p class="who">Accounting and Financial Management, Analytics stream, {{UNI}}.</p>
+    <p class="line">{{TAXWIDE}}</p>
+    <p>{{SEASON}}. {{PROOF}}</p>
+    <p class="act"><a class="btn" href="resume.html">Read the resume</a> <a class="btn line" href="mailto:{{MAIL}}">Write to Alex</a></p>
+    <p class="go"><a href="mailto:{{MAIL}}">{{MAIL}}</a> <a href="{{IN}}">LinkedIn</a> <a href="Alex-Rajcoomar-Resume.pdf">Resume PDF</a></p>
+  </div>
+  <div class="others"><h3>Go down another one</h3><ul>{{LIST}}</ul></div>
+  <details class="all"><summary>All {{COUNT}} pieces, the ones on the horizon too</summary><ul>{{ALL}}</ul></details>
+  <details class="all how"><summary>How to read the drawing</summary><p>Every island is a piece of work, wider the more words it has. Its hills are its sections, the first in the middle and the last at the edge, each as high as its words. The other {{REST}} pieces are the small islands on the horizon, and a role lights its own. Under the cloud every bed of rock is one record, in its own order, and a wider bed is a larger value; the words beside it say on what scale. The opening is as wide as the part that is not settled. The rock at the foot is the document, and each of the four carries a sign of its own, as bedrock does in a geologist’s section. All of that is read from the files behind the pieces. The signs, the weather, the rough sides of the rock and the small breaks in a rim are only drawing.</p></details>
+  <p class="foot"><a href="index.html">Back to Home</a> <span>{{FULL}}</span></p>
+</section>
+</main>
+<script type="application/json" id="isles">{{DATA}}</script>
+<script src="{{JS}}"></script>
+</body>
+</html>

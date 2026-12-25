@@ -150,7 +150,7 @@ add_input("owned_nbv", "Owned property, plant and equipment, net book value", d[
 section("Canadian segment, fiscal 2026 (52 weeks to 1 February 2026)")
 add_input("sales", "Sales, Canada", seg["sales"]["canada"], "CAD 000", "Note 21, PDF page 60")
 add_input("op_inc", "Operating income, Canada", seg["operating_income"]["canada"], "CAD 000", "Note 21, PDF page 60")
-add_input("da_face", "Depreciation and amortisation, Canada", seg["depreciation_and_amortisation_face"]["canada"], "CAD 000",
+add_input("da_face", "Depreciation and amortization, Canada", seg["depreciation_and_amortisation_face"]["canada"], "CAD 000",
           "Note 21, PDF page 60")
 add_input("da_cos", "Depreciation in cost of sales, Canada", seg["depreciation_and_amortisation_in_cost_of_sales"]["canada"],
           "CAD 000", "Note 21, PDF page 60")
@@ -347,7 +347,7 @@ base_line("organic", "Sales growth per week, fiscal 2026 against fiscal 2025",
 base_line("capex_int", "Capital spending over sales", "=%s/%s" % (I["capex"], I["sales"]), PCT4, GREEN)
 base_line("maint_int", "Book depreciation over sales (maintenance intensity)", "=%s/%s" % (BASE["book_dep"], I["sales"]), PCT4, GREEN)
 base_line("cap_int", "Owned property over sales (capital intensity)", "=%s/%s" % (BASE["all_nbv"], I["sales"]), PCT4, GREEN)
-base_line("g_exp", "Growth share, expansion reading (programme replaces exactly the book charge)",
+base_line("g_exp", "Growth share, expansion reading (program replaces exactly the book charge)",
           "=1-%s/%s" % (BASE["maint_int"], BASE["capex_int"]), PCT4)
 base_line("nonop", "Non-operating assets (cash, investments, derivative, Australian net assets)",
           "=%s+%s+%s+(%s-%s)" % (I["cash"], I["eq_inv"], I["deriv"], I["au_assets"], I["au_liab"]), NUM, GREEN)
@@ -430,7 +430,7 @@ base_r = r + 1
 wline(base_r, "kd", "Cost of debt, weighted by fair value",
       "=SUM(F{0}:F{1})/SUMPRODUCT(Inputs!G{2}:G{3})".format(t0, t1, tr_rows[0], tr_rows[-1]), PCT4, GREEN)
 wline(base_r + 2, "ke", "Cost of equity: risk free + beta x premium", "=%s+%s*%s" % (I["rf"], I["beta"], I["erp"]), PCT4, GREEN)
-wline(base_r + 4, "mcap", "Market capitalisation (CAD 000)", "=%s*%s/1000" % (I["shares"], I["price"]), NUM, GREEN)
+wline(base_r + 4, "mcap", "Market capitalization (CAD 000)", "=%s*%s/1000" % (I["shares"], I["price"]), NUM, GREEN)
 wline(base_r + 5, "debt", "Borrowings (CAD 000)", "=%s" % I["borrowings"], NUM, GREEN)
 wline(base_r + 6, "we", "Weight of equity", "=B%d/(B%d+B%d)" % (base_r + 4, base_r + 4, base_r + 5), PCT4)
 wline(base_r + 7, "wd", "Weight of debt", "=B%d/(B%d+B%d)" % (base_r + 5, base_r + 4, base_r + 5), PCT4)
@@ -457,7 +457,7 @@ def reading(title, tg_ref, g_ref, sheet_name):
     put(ws, "A1", title + " (CAD 000)", HEAD)
     put(ws, "A3", "Terminal growth")
     put(ws, "B3", "=%s" % tg_ref, GREEN, PCT)
-    put(ws, "A4", "Growth share of the fiscal 2026 capital programme")
+    put(ws, "A4", "Growth share of the fiscal 2026 capital program")
     put(ws, "B4", "=%s" % g_ref, GREEN, PCT4)
     put(ws, "A5", "Terminal capital spending over sales: (1 - growth share) x capex intensity + terminal growth x capital intensity")
     put(ws, "B5", "=(1-B4)*%s+B3*%s" % (BASE["capex_int"], BASE["cap_int"]), GREEN, PCT4)
@@ -619,8 +619,8 @@ def reading(title, tg_ref, g_ref, sheet_name):
     return ws, V
 
 
-ws_e, VE = reading("Expansion reading: part of the programme is growth (row 4), higher terminal growth (row 3)", I["tg_exp"], BASE["g_exp"], "Expansion")
-ws_m, VM = reading("Maintenance reading: none of the programme is growth (row 4), lower terminal growth (row 3)", I["tg_mnt"], I["g_mnt"], "Maintenance")
+ws_e, VE = reading("Expansion reading: part of the program is growth (row 4), higher terminal growth (row 3)", I["tg_exp"], BASE["g_exp"], "Expansion")
+ws_m, VM = reading("Maintenance reading: none of the program is growth (row 4), lower terminal growth (row 3)", I["tg_mnt"], I["g_mnt"], "Maintenance")
 
 # order: Read me, Tax base, WACC, Expansion, Maintenance, Base year, Inputs
 order = ["Read me", "Tax base", "WACC", "Expansion", "Maintenance", "Base year", "Inputs"]

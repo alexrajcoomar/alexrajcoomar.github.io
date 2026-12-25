@@ -256,12 +256,50 @@ body{
 /* ------------------------------------------------------ the undersky ----
    The far side of the globe, laid flat round it, behind every word and
    drawing. build/undersky/undersky.js has a worker draw it. This is the one
-   thing on the site that moves by itself. */
+   thing on the site that goes on moving by itself. */
 .undersky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
 .undersky.drawn{opacity:var(--undersky,0)}
 .undersky canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 @media (prefers-reduced-motion:reduce){.undersky{transition:none}}
 /* the name of the star under the hand: the star itself is the place to press */
+/* the gate to the islands, beside the globe on Home: its drawing on a sheet of its own behind the
+   page, the round link that lies on it, and the words under it */
+.gate{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.gate canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* no wider than the window, though the opening goes past its edge */
+.gate-over{position:absolute;left:0;top:0;width:100%;height:100vh;z-index:3;overflow:hidden;pointer-events:none}
+.gate-way{position:absolute;pointer-events:auto;border-radius:50%;-webkit-tap-highlight-color:transparent}
+.gate-way span{position:absolute;left:0;top:0;width:max-content;opacity:0;text-align:center;font:500 .95rem/1.2 "InterVar","InterFallback",system-ui,sans-serif;color:#f4f3ff;background:rgb(24 18 64/.82);box-shadow:0 0 .55rem .3rem rgb(24 18 64/.82);border-radius:.6rem}
+.gate-way b{display:block;font-size:.875rem;font-weight:620}
+.gate-way i{display:none;font-style:normal}
+.gate-way .at i{display:block}
+.gate-way .at{z-index:1}
+.gate-over.open span{opacity:1;transition:opacity .4s ease .45s}
+.gate-way span.at{color:#ffc87a}
+.through .gate-over.open span{opacity:0;transition:opacity .15s ease}
+.gate-said .home:not(.railed) .globe-go .isles-go{position:absolute;left:var(--gate-x);top:calc(var(--gate-y) + .9rem);z-index:3;transform:translateX(-50%);display:block;width:max-content;max-width:9.5rem;text-align:center;white-space:normal;text-wrap:balance;min-height:0;padding:.35rem 0;line-height:1.3;color:var(--ink);transition:opacity .25s ease}
+.gate-said .home:not(.railed) .globe-go .isles-go.open{color:#f4f3ff;background:rgb(22 19 62/.8);box-shadow:0 0 1.1rem .7rem rgb(22 19 62/.8);border-radius:.9rem;animation:gate-say .4s ease .3s both}
+@keyframes gate-say{from{opacity:0}}
+@media (max-width:999px){.globe-cap{flex-wrap:wrap}.globe-cap .globe-go{flex:1 1 100%;flex-wrap:wrap;gap:0 1.1rem}}
+/* in one column it stands in its row, at the left of the words */
+@media (max-width:999px) and (prefers-reduced-motion:no-preference) and (forced-colors:none){
+  .js:not(.no-ground) .descent-globe:not(.sphere-expanded) .globe-go .isles-go{flex:1 1 100%;min-height:124px;box-sizing:border-box;padding-left:128px;white-space:normal;text-wrap:balance;color:var(--ink);font-size:1.05rem;line-height:1.35}
+}
+.sphere-expanded .globe-go .isles-go{display:none}
+/* on a phone the room goes to it, and what the ground is is told under How this globe is drawn and in the colophon */
+@media (max-width:47.49rem){.globe-t .far-say{display:none}}
+@media (min-width:1000px){
+  /* the first drawing on the right begins under the last line of the globe's own words */
+  .home>.intro{padding-bottom:3.4rem}
+  .descent-globe:not(.railed .descent-globe) .globe-go{flex-direction:column;align-items:flex-end;gap:0}
+  .descent-globe:not(.railed .descent-globe) .globe-go a{min-height:0;padding:.3rem 0}
+  html:not(.gate-said) .descent-globe:not(.railed .descent-globe) .isles-go{max-width:8.6rem;white-space:normal;text-align:right;text-wrap:balance}
+}
+:is(.gate-over.past,.gate-said .home:not(.railed) .isles-go.past){opacity:0;pointer-events:none;visibility:hidden}
+.through :is(header,main,footer,.skyname){opacity:0!important;transition:opacity .45s ease;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.gate-said .globe-go .isles-go,.gate-way span{transition:none!important;animation:none!important}}
+@media (forced-colors:active){.gate{display:none}}
+@media print{.gate,.gate-way{display:none!important}}
 .skyname{position:fixed;left:-24px;top:-24px;width:48px;height:48px;z-index:4;color:var(--ink);text-decoration:none;border-radius:50%}
 .skyname span{position:absolute;pointer-events:none;width:max-content;max-width:15rem;font:540 .9375rem/1.3 "InterVar","InterFallback",system-ui,sans-serif}
 .skyname b{display:block;font-weight:540;color:var(--ink);text-wrap:balance}
@@ -4152,7 +4190,6 @@ html.selected-review .stack-end{
 .fx-p1{stroke:var(--accent)}
 .fx-p2{stroke:var(--ink-2);stroke-dasharray:4 3}
 .fx-cell{fill:none;stroke:var(--accent);stroke-width:1.2}
-.fx-mk{fill:var(--accent)}
 
 /* ---- type-moments:end ---- */
 
@@ -4935,6 +4972,23 @@ nav.main a[aria-current="page"]{color:var(--ink);font-weight:620;box-shadow:inse
 /* the head sets the theme before the first paint, so the header is one button
    wide from the start and does not fold on a phone while the script loads */
 :root[data-theme="dark"] .tsel[data-pick="dark"],:root[data-theme="light"] .tsel[data-pick="light"]{display:none}
+/* a soft light behind the button: once on a first visit, and for a pointer
+   resting on it, the keyboard and a press. Only its strength changes, so
+   nothing is painted again for it. */
+.tsel{position:relative;isolation:isolate}
+.tsel::before{content:"";position:absolute;z-index:-1;inset:-7px;border-radius:50%;opacity:0;pointer-events:none;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 40%,transparent),color-mix(in srgb,var(--accent) 19%,transparent) 50%,transparent);
+  transition:opacity .45s ease-out}
+@media (hover:hover){.tsel:hover::before{opacity:.75}}
+.tsel:focus-visible::before{opacity:.75}
+.tsel:active::before{opacity:1;transition-duration:.08s}
+/* neither names its end, which is whatever the button stands at by then */
+@keyframes tsel-glow{40%{opacity:1}}
+@keyframes tsel-ebb{from{opacity:1}}
+.themesel[data-glow="first"] .tsel::before{animation:tsel-glow 1.6s ease-in-out .5s 1}
+/* a finger leaves no pointer behind: the light under it dies away on the button that takes its place */
+@media (hover:none){.themesel[data-glow="press"] .tsel::before{animation:tsel-ebb .8s ease-out 1}}
+@media (prefers-reduced-motion:reduce){.tsel::before{display:none}}
 .hbtns .hire{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;margin-left:.75rem;padding:0 1.15rem;background:var(--ink);color:var(--paper);text-decoration:none;font-size:.92rem;font-weight:600}
 .hbtns .hire:hover{background:var(--accent);color:var(--paper)}
 .top a:focus-visible,.top button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -5001,7 +5055,7 @@ nav.main a[aria-current="page"]{color:var(--ink);font-weight:620;box-shadow:inse
 
 /* ==================================================================
    The home page: an open file. On the left the person, the paid work,
-   five roles and the five exhibits behind them; on the right, from
+   the roles and the exhibits behind them; on the right, from
    64rem, the globe, which stays in view and turns to the document each
    exhibit is drawn from. Lines mean what they mean in a statement: a
    hairline parts two items, a single rule closes a list, and the double
@@ -5013,6 +5067,8 @@ nav.main a[aria-current="page"]{color:var(--ink);font-weight:620;box-shadow:inse
 .intro{min-width:0;padding-top:clamp(1.6rem,3vw,2.7rem)}
 .home .term{display:flex;flex-wrap:wrap;gap:.1rem .7rem;margin:0;font-size:1rem;color:var(--ink-2);font-weight:480}
 .home .term b{color:var(--accent);font-weight:600}
+/* where the globe stands between this line and the one that names the university */
+.home .term-at{display:none}
 .home .display{margin:.7rem 0 1.05rem;font-size:clamp(2.7rem,5.35vw,4.9rem);line-height:1;font-weight:400;letter-spacing:-.028em;color:var(--ink);text-wrap:balance}
 .home .display em{font-style:italic;color:var(--accent);letter-spacing:-.02em}
 .who{margin:0;max-width:33rem;font-size:clamp(1.02rem,1.3vw,1.16rem);line-height:1.5;letter-spacing:-.008em;color:var(--ink-2)}
@@ -5028,7 +5084,7 @@ nav.main a[aria-current="page"]{color:var(--ink);font-weight:620;box-shadow:inse
 .paid-n{font-size:clamp(2.9rem,4.5vw,4rem);line-height:.95;font-weight:400;letter-spacing:-.04em;color:var(--ink);font-variant-numeric:lining-nums}
 .paid-role{font-size:1rem;line-height:1.4;font-weight:610;letter-spacing:-.012em;color:var(--ink);text-wrap:pretty}
 .paid p.paid-what{margin-top:.25rem;font-size:.92rem;line-height:1.46;color:var(--ink-2);text-wrap:pretty}
-/* The five roles: the page's table of contents. */
+/* The roles: the page's table of contents. */
 .lens{margin:.2rem 0 0}
 .lens-head{display:flex;justify-content:space-between;align-items:center;min-height:2.6rem;border-bottom:1px solid var(--ink)}
 .home .lens-head h2{margin:0;font-family:inherit;font-size:.97rem;line-height:1.3;font-weight:610;letter-spacing:-.008em;color:var(--ink)}
@@ -5080,7 +5136,7 @@ nav.main a[aria-current="page"]{color:var(--ink);font-weight:620;box-shadow:inse
 .trace li a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule-strong);text-underline-offset:.2em}
 .trace li a:hover{color:var(--accent);text-decoration-color:currentColor}
 
-/* The five figures, set in per cent of their own width so their words keep
+/* The figures, set in per cent of their own width so their words keep
    the size of the text around them at every width. */
 .fig{margin-top:1.25rem}
 .fig :is(td,data){font-variant-numeric:tabular-nums lining-nums}
@@ -5228,6 +5284,7 @@ nav.main a[aria-current="page"]{color:var(--ink);font-weight:620;box-shadow:inse
   .home>.intro{display:contents}
   .home .term{order:1;margin-top:.9rem;font-size:min(.95rem,3.9vw)}
   .home .term b{white-space:nowrap}
+  .home .term-at{display:inline}
   .home .display{order:2}
   .home .aw{order:3}
   .home>.descent-globe{order:4;margin:-.35rem calc(var(--gap)*-1) 1.4rem}
@@ -5249,7 +5306,7 @@ nav.main a[aria-current="page"]{color:var(--ink);font-weight:620;box-shadow:inse
   .who{font-size:.98rem;line-height:1.42}
   .home .intro .links{justify-content:space-between;gap:0 .6rem;margin:0}
   .intro .links a{font-size:.88rem;gap:.25rem;letter-spacing:-.012em}
-  /* the first screen of a phone holds all five roles; the profile is in the
+  /* the first screen of a phone holds all the roles; the profile is in the
      closing line, on About and on the resume */
   .intro .links .id-more{display:none}
   .paid{gap:0 .9rem;margin-top:0;padding:.6rem 0}
@@ -5334,6 +5391,8 @@ footer.site a{font-size:.97rem;color:var(--ink-2)}
 footer.site .hire-row a{color:var(--accent);text-decoration:none;font-weight:560}
 footer.site .hire-row a:hover{text-decoration:underline;color:var(--accent)}
 footer.site .fine{font-family:inherit;font-size:.9rem;letter-spacing:0;color:var(--ink-2)}
+/* the year may be raised in the reader's browser (site.js): every year is as wide as the next */
+footer.site .fine>span:first-child{font-variant-numeric:tabular-nums}
 .totop{border:1px solid var(--rule-strong);background:var(--paper);color:var(--ink-2);font:560 .92rem/1 "InterVar","InterFallback",system-ui,sans-serif;letter-spacing:0;text-transform:none;min-height:44px;padding:0 .9rem}
 @media (max-width:63.99rem){.totop{display:none}}
 
@@ -5439,7 +5498,7 @@ html.selected-review .hero h1.h1{max-width:none;font-size:clamp(2.2rem,3.4vw,3.1
 }
 
 /* ==================================================================
-   Five scenes. One line, drawn five ways: every role keeps the same words
+   The scenes. One line, drawn another way in each: every role keeps the same words
    in the same order, and each is composed for what it has to show. The
    globe is large on the first screen and a locator after it.
    ================================================================== */
@@ -5482,7 +5541,9 @@ main:has(.home){overflow-x:clip}
   .home>.descent-globe{grid-column:1/-1;grid-row:1;justify-self:end;width:49.6%;z-index:3}
   .home.has-rail>.descent-globe{grid-row:1/span 2}
   .home.has-rail .mono-plate{transform-origin:100% 0;transform:scale(var(--gs,1))}
-  .home.railing :is(.globe-plate,.globe-cap,.plate-spec,.bcn-layer,.globe-card){visibility:hidden}
+  /* what the keyboard has reached is never hidden under it: the focus would be lost */
+  .home.railing :is(.globe-plate,.globe-cap,.plate-spec,.bcn-layer,.globe-card):not(:focus-within){visibility:hidden}
+  .home.railing .globe-cap:focus-within .globe-t{visibility:hidden}
   .home.railed>.descent-globe{width:var(--rail);padding-top:1.4rem}
   .home.railed .mono-plate{transform:none}
   .railed .tease-globe.hero-globe{width:100%;aspect-ratio:1/1}
@@ -5495,6 +5556,7 @@ main:has(.home){overflow-x:clip}
   .rail-nav a:hover{color:var(--accent)}
   .rail-nav a[aria-current]{color:var(--accent);font-weight:640}
   .rail-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .railed .globe-go .isles-go{max-width:100%;margin-bottom:.45rem;white-space:normal;text-wrap:balance;line-height:1.3}
   .railed .globe-go{flex-direction:column;align-items:flex-start;gap:.35rem;padding-top:.3rem}
   .railed .globe-go .rail-cv{display:inline-flex;padding:0 1.15rem;background:var(--ink);color:var(--paper);font-weight:600}
   .railed .globe-go .rail-cv:hover{background:var(--accent);text-decoration:none}
@@ -5752,7 +5814,7 @@ html:not(.js) .sel-index{margin-top:1.75rem;border-top:1px solid var(--ink)}
 .sx-r,.sx-t,.sx-s{grid-column:2}
 .sx-r{font-size:.95rem;font-weight:560;color:var(--ink-2)}
 .sx-t{font-family:var(--serif);font-size:1.4rem;font-weight:400;line-height:1.2;letter-spacing:-.015em}
-.sx-s{font-size:.97rem;line-height:1.45;color:var(--ink-2)}
+.sx-s{font-size:.97rem;line-height:1.45;color:var(--ink-2);text-wrap:balance}
 .sx-i{grid-column:3;grid-row:1;justify-self:end;color:var(--accent)}
 .sel-index a:hover .sx-t{color:var(--accent)}
 .sel-index li.rp-on::before{content:"";position:absolute;left:-.8rem;top:.7rem;bottom:.7rem;width:2px;background:var(--accent)}
@@ -5808,7 +5870,7 @@ html.selected-review .cmeasure{padding-inline:0;border-color:var(--rule);backgro
   html.shelf-page .denom-n{margin-left:0}
 }
 /* a phone: a shorter head, so the roles and the search arrive sooner, and the
-   five roles on one line */
+   roles on one line */
 @media (max-width:40rem){
   html.shelf-page .work-hero,
   html.selected-review .sel-hero{padding-top:1.4rem}
@@ -6288,8 +6350,8 @@ html.shelf-page .denom-l > div{flex-direction:row-reverse}
   .say-row:hover{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
 }
 @media screen and (min-width:75rem) and (prefers-reduced-motion:no-preference){
-  .fpb-s{transition:stroke .18s ease-out,opacity .18s ease-out}
-  .facts-l dt{transition:color .18s ease-out}
+  :where(.woken) .fpb-s{transition:stroke .18s ease-out,opacity .18s ease-out}
+  :where(.woken) .facts-l dt{transition:color .18s ease-out}
 }
 
 /* 3. the measured words: a line under each row, as long as the piece against
@@ -6585,8 +6647,10 @@ html.selected-review .review-console-head{align-items:baseline}
 .p4-s{display:contents}
 .pl-art .p4-s b{font:inherit;letter-spacing:0;color:var(--ink-2)}
 .p4-c{text-align:right;font-variant-numeric:lining-nums tabular-nums}
-.p4-r li{grid-template-columns:5.2rem 3rem minmax(0,1fr)}
-.p4-r .p4-c{order:-1;text-align:left}
+.p4-r{--p4a:6rem}
+.p4-r li{grid-template-columns:var(--p4a) 3rem minmax(0,1fr);column-gap:.8rem}
+.p4-r .p4-c{order:-1}
+.p4-r .p4-t b{min-width:var(--p4a);text-align:right}
 .p4-mid{position:relative;margin:1.7rem .8rem 0;height:10rem}
 .pl-art .p4-ok{stroke:color-mix(in srgb,var(--ink-2) calc(clamp(0,var(--p)/.6,1)*100%),var(--t-ink))}
 .pl-art .p4-x{stroke:color-mix(in srgb,var(--doubt) calc(clamp(0,(var(--p) - .4)/.6,1)*100%),var(--t-doubt));stroke-width:2}
@@ -6677,7 +6741,8 @@ html.selected-review .review-console-head{align-items:baseline}
   .p4-c{grid-column:2;grid-row:1}
   .p4-s span{grid-column:1 / -1;grid-row:2;color:var(--ink-2)}
   .p4-lost .p4-s span{color:var(--doubt)}
-  .p4-r li{grid-template-columns:4.4rem minmax(0,1fr)}
+  .p4-r{--p4a:4.9rem}
+  .p4-r li{grid-template-columns:var(--p4a) minmax(0,1fr);column-gap:.5rem}
   .p4-r .p4-c{grid-column:1}
   .p4-r .p4-s b{grid-column:2;grid-row:1}
   .p4-mid{height:10.8rem;margin-inline:.5rem}
@@ -6691,6 +6756,7 @@ html.selected-review .review-console-head{align-items:baseline}
   .p5-a i{display:none}
   .p5-a>span{display:inline-block;min-width:1.2rem;text-align:right}
   .p5-field{position:absolute;inset:0 0 auto;height:12rem}
+  .p5-x span:first-child{left:0;transform:none}.p5-x span:last-child{left:auto;right:0;transform:none}
   .p6-v b{display:block;margin-top:.1rem}
   .p7-v b,.p7-mid b{font-size:1.55rem}
   .p7-field{height:9.4rem}
@@ -6702,7 +6768,7 @@ html.selected-review .review-console-head{align-items:baseline}
   .p4-mid{margin-inline:.35rem}
   .p4-s span,.pl-art .p4-no{font-size:.75rem}
   /* the right-hand names stand in full on the left */
-  .p4-r li{grid-template-columns:4.1rem 1.5rem}
+  .p4-r li{grid-template-columns:var(--p4a) 1.5rem}
   .p4-r .p4-s span{overflow:hidden;text-overflow:ellipsis}
   .p4-r .p4-t span{display:none}
   .pl-art .p1-over{padding-left:.3rem}

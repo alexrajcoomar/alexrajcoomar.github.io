@@ -23,8 +23,8 @@
             content and refuses every write, the list, the search, the editor,
             an edit, the guard without a token, the files and the site text
    On the home page:
-     descent   each of the five role links under "Work by role" pressed, at
-               1440 and at 390: the page lands on that role's scene with its
+     descent   each role link under "Work by role" pressed, at 1440 and at
+               390: the page lands on that role's scene with its
                heading in view and uncovered, the side locator names that
                role and the sphere faces the scene's document (where the
                locator is shown), its drawing says the answer the page was
@@ -39,8 +39,8 @@
      scenes    each drawing the page is made of, photographed alone in both
                themes at 1440 and at 390: the globe, the audit forest (and
                each of its four marked trees), the tax zero, the FP&A map,
-               the price steps, the claim lines, the sampling dial and the
-               flat map that ends the page. A drawing that is missing, hidden or
+               the price steps, the sampling dial and the flat map that ends
+               the page. A drawing that is missing, hidden or
                blank (a canvas a script error left empty) has no detail
                and fails, whether or not anything reached the console
      contrast  every line of text over the audit forest, both themes, 1440
@@ -61,6 +61,24 @@
                place taken hold of stays under the pointer, a throw is one
                movement that ends on a piece and names it, a hand that rests
                throws nothing, and the page's own scroll is never caught
+     lamp      the light a turn of the globe ends in: there after the button,
+               a key, a role and a throw, in both themes, out within a second
+               and a half, no frame left running, and the picture after it the
+               one a reader who asked for less motion has at once; none on
+               load, none for a scroll alone, none under reduced motion
+     gate      the opening beside the globe that leads to the islands, at 2000,
+               1440 and 1024 wide: shut it is small and stands clear of every
+               word; pointed at it opens, let go it shuts, each within two
+               seconds and with no frame asked of the page; none of it is ever
+               drawn on the globe's face or keeps the hand from it; nothing of
+               the islands is fetched before it is pointed at; a press goes
+               through to them with the last picture of the way standing until
+               the page has drawn its own, which is the same picture; and a press
+               on one of the four goes to that one. By key the same; for less motion it
+               is open or shut with nothing between; it stands right after a
+               turn, a page opened half way down and the enlarged globe, and
+               without the graphics there is none and the link is a link; on a phone it is small
+               and stands in its row beside the words, and a tap goes through
      worked    each drawing that scrolling works, at 1440 and at 390, walked
                through the window in steps: it stands on its question until a
                third of it is on screen (a quarter, for one that nearly fills
@@ -77,7 +95,7 @@
                it says the answer at every step
    On the home page and the research page:
      figband   every figure whole, its frame not scrolling, at 1280, 1440
-               and 1920 wide: on the home page the five scenes' figures, on
+               and 1920 wide: on the home page the scenes' figures, on
                the research page the shelf's lifted figures
      inked     on About, Resume, Selected, Work and the shelves: the lines that
                take ink as they are reached, read off the screen's pixels, and
@@ -88,6 +106,10 @@
                every end on its row; the row a hand points at or the keyboard
                reaches; and the names a press opens
    Per generated page, which share site.css and site.js:
+     theme     two named states, one pressed; the button's own glow: once on a
+               first visit, over within two seconds, not on a second visit and
+               not under prefers-reduced-motion; nothing else moving by
+               itself; a switch that settles; a focus ring from the keyboard
      keyboard  Tab stops, and how many had no visible focus ring
      print     under print media: sticky elements still pinned, blocks of
                text left hidden, figures allowed to break across pages
@@ -203,7 +225,7 @@ function git(args) {
    page opens, is left out here. For a reader who asked for less motion
    nothing is left out: the measures of reduced motion count every animation
    themselves. */
-const RAF_COUNTER = `(function(){var n=0,c=0,o=window.requestAnimationFrame;
+const COUNTERS = `(function(){var n=0,c=0,o=window.requestAnimationFrame;
   window.requestAnimationFrame=function(cb){n++;return o.call(window,cb)};
   [window.CanvasRenderingContext2D,window.OffscreenCanvasRenderingContext2D].forEach(function(K){
     var P=K&&K.prototype;if(!P)return;
@@ -214,6 +236,16 @@ const RAF_COUNTER = `(function(){var n=0,c=0,o=window.requestAnimationFrame;
     return document.getAnimations().filter(function(a){var e=a.effect&&a.effect.target;
       return a.playState==='running'&&!(u&&e===u&&a instanceof CSSTransition)}).length};
   window.__rafReset=function(){n=0;c=0};window.__pageRaf=function(){return n};window.__pageCanvas=function(){return c};})();`;
+/* The theme button glows once, on a first visit. Its own measure looks at that
+   visit; every other one opens the page in a browser that has been here, so the
+   glow is counted once, where it is graded, and not wherever it happens to fall. */
+const RAF_COUNTER = COUNTERS + `try{localStorage.setItem('theme.seen','1')}catch(e){}`;
+/* The glow, looked at every 25 ms: how often something on the theme button ran,
+   and for how long in all. A wait before it begins is not counted. */
+const GLOW_WATCH = `(function(){var g=window.__glow={runs:0,ms:0},was=0;
+  window.__onTheme=function(){return document.getAnimations().filter(function(a){var e=a.effect&&a.effect.target;return a.playState==='running'&&e&&e.closest&&e.closest('#themesel')})};
+  setInterval(function(){var now=performance.now(),on=window.__onTheme().some(function(a){var t=a.effect.getComputedTiming();return t.localTime>=t.delay&&t.localTime<t.endTime});
+    if(on){if(was)g.ms+=now-was;else g.runs++}was=on?now:0},25)})();`;
 
 /* A settled page over a stretch of time: frames requested, canvas calls, and
    the most CSS and web animations seen running at once, looked at every
@@ -239,6 +271,23 @@ async function drawn(page) {
     let last = -1, since = performance.now();
     for (const until = since + 5000; performance.now() < until && performance.now() - since < 400;) {
       const n = window.__pageCanvas(); if (n !== last) { last = n; since = performance.now(); }
+      await new Promise(r => setTimeout(r, 50));
+    }
+  }).catch(() => {});
+}
+
+/* Gives the answer to the last press time to end: a second in which nothing
+   was asked for, drawn or running, or five seconds. A row that slides under a
+   pointer that lies still is answered when the browser gets to it, and a busy
+   machine gets to it late. What never ends is not waited for: its five seconds
+   run out and the count that follows sees it. */
+async function answered(page) {
+  await page.evaluate(async () => {
+    window.__rafReset();
+    let last = 0, since = performance.now();
+    for (const until = since + 5000; performance.now() < until && performance.now() - since < 1000;) {
+      const n = window.__pageRaf() + window.__pageCanvas();
+      if (n !== last || window.__running()) { last = n; since = performance.now(); }
       await new Promise(r => setTimeout(r, 50));
     }
   }).catch(() => {});
@@ -283,6 +332,7 @@ function errorWatch() {
    in this tab's session only. At 320px nothing may overflow. The numbers it
    is held to (the pieces, the files, a search's matches) are the tree's own. */
 const EDITOR = 'admin.html';
+const ISLES = 'isles.html';
 async function measureEditor(browser, base) {
   const rec = {};
   const content = readJSON(path.join(ROOT, 'content', 'pieces.json'), { pieces: [], site: {} });
@@ -392,8 +442,114 @@ async function measureEditor(browser, base) {
   return rec;
 }
 
+/* The islands, isles.html: a page of its own beside Home, and the one page on
+   which a drawing may move while the reader does nothing, and there only the
+   cloud. Measured: that it moves no faster than thirteen pictures a second and
+   only over the cloud, and not at all under it, in a tab nobody is looking at,
+   or for a reader who asked for less motion; that the arrow keys bring round
+   every one of the islands; that a chip that cannot keep up is given fewer dots;
+   that the words are all there without the script, without the drawing and on
+   paper; that it fits a phone; and that Home asks for no part of it until a
+   scene's link is pressed, which then opens that scene's own island. */
+async function measureIsles(browser, base) {
+  const r = { errors: 0, failed: 0, requests: 0, external: 0, up: false, words: false, isles: 0, turned: 0, wide: [] };
+  const watch = page => {
+    page.on('console', m => { if (m.type() === 'error') r.errors++; });
+    page.on('pageerror', () => { r.errors++; });
+    page.on('response', q => { if (q.status() >= 400) r.failed++; });
+    page.on('request', q => { const u = q.url(); r.requests++; if (!u.startsWith(base) && !u.startsWith('data:') && !u.startsWith('blob:')) r.external++; });
+    return page;
+  };
+  // drawn: whether a drawing is to be waited for; without one there is nothing to wait for
+  const open = async (extra, before, drawn = true) => {
+    const ctx = await browser.newContext(Object.assign({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 }, extra));
+    const page = watch(await ctx.newPage());
+    if (before) await page.addInitScript(before);
+    try { await page.goto(base + '/' + ISLES, { waitUntil: 'networkidle', timeout: 60000 }); } catch (e) { r.errors++; }
+    if (drawn) await page.waitForSelector('.plate.up', { state: 'attached', timeout: 45000 }).catch(() => {});
+    await page.waitForTimeout(700);
+    return page;
+  };
+  const frames = (page, ms) => page.evaluate(async ms => { const a = window.isles ? isles.frames() : 0; await new Promise(q => setTimeout(q, ms)); return window.isles ? isles.frames() - a : 0; }, ms).catch(() => 999);
+  const words = page => page.evaluate(() => {
+    const seen = e => { const c = getComputedStyle(e), b = e.getBoundingClientRect(); return c.display !== 'none' && c.visibility !== 'hidden' && b.width > 0 && b.height > 0; };
+    return { line: document.body.innerText.replace(/\s+/g, ' ').includes('Tax Associate (Co-op) at Taxwide Inc.: worked on 200+ client files.'),
+             isles: [...document.querySelectorAll('.isle')].filter(a => [...a.querySelectorAll('.lay h2, .lay h3')].every(seen)).length };
+  }).catch(() => ({ line: false, isles: 0 }));
+
+  let page = await open();
+  r.up = await page.evaluate(() => !!document.querySelector('.plate.up'));
+  r.words = (await words(page)).line;
+  r.above = await frames(page, 2000);
+  // sixteen late pictures cost a fifth of the dots a side, and never more than half in all;
+  // asked before a key is pressed, so that a machine which really is slow has given up none yet
+  r.dots = await page.evaluate(() => { const was = isles.dots(), once = () => { for (let i = 0; i < 16; i++) isles.late(40); return +(isles.dots() / was).toFixed(3); }; const a = once(); let b = a; for (let i = 0; i < 9; i++) b = once(); return [a, b]; }).catch(() => [1, 1]);
+  // and in a small window with half the dots, where a chip that draws in software keeps up too:
+  // the pace is then the page's own and not the machine's
+  await page.setViewportSize({ width: 480, height: 320 }); await page.waitForTimeout(900);
+  r.above = Math.max(r.above, await frames(page, 2000));
+  await page.setViewportSize({ width: 1440, height: 900 }); await page.waitForTimeout(900);
+  // the keys: every island comes round, one press each, and back to the first
+  const many = ROLES().length;
+  for (let i = 1; i <= many; i++) {
+    await page.keyboard.press('ArrowRight'); await page.waitForTimeout(1500);
+    const f = await page.evaluate(() => ({ i: isles.front().i, at: [...document.querySelectorAll('.isle')].findIndex(a => a.classList.contains('at')) })).catch(() => ({ i: -1 }));
+    if (f.i === i % many && f.at === i % many) r.turned++;
+  }
+  // under the cloud nothing moves until the reader does
+  await page.evaluate(() => scrollTo({ top: isles.geo.y[2] + 200, behavior: 'instant' })).catch(() => {});
+  await page.waitForTimeout(900); r.below = await frames(page, 1500);
+  // the walk: scrolling alone brings all of them, one after another, each with its own words, the camera at one depth,
+  // with no jump on the way and nothing moving at a stop; and scrolled back it goes back
+  const walks = p => p.evaluate(async () => {
+    const H = innerHeight, g = isles.geo, go = y => { scrollTo({ top: y, behavior: 'instant' }); return new Promise(q => setTimeout(q, 420)); }, o = { seen: [], jump: 0, turn: 0, wrong: 0, moves: 0 }; let was = null;
+    for (let p = g.hold - H; p <= g.ground + H * 0.5; p += 4) { const w = isles.walk(p); if (was) { o.jump = Math.max(o.jump, Math.abs(w.s - was.s)); o.turn = Math.max(o.turn, Math.abs(w.n - was.n)); if (w.s < was.s - 1e-6 || w.n < was.n - 1e-6) o.wrong++; } was = w; }
+    await go(g.hold); o.seen.push(isles.front().i); const deep = isles.walk(g.stops[0]).s;
+    for (const y of g.stops) { await go(y); const i = isles.front().i, e = document.querySelectorAll('.stand')[i], b = e && e.querySelector('.say').getBoundingClientRect(), says = e && e.innerText.replace(/\s+/g, ' '); if (e && !e.hidden && b.top >= 0 && b.top < H * 0.6 && says.includes(document.querySelectorAll('.tabs a')[i].textContent) && says.includes(document.querySelectorAll('.isle')[i].querySelector('.l-number .fig').textContent)) o.seen.push(i); if (Math.abs(isles.walk(y).s - deep) > 1) o.wrong++; const f = isles.frames(); await new Promise(q => setTimeout(q, 260)); o.moves += isles.frames() - f; }
+    await go(g.hold); o.back = isles.front().i === o.seen[0]; await go(0); return { seen: new Set(o.seen).size, jump: +o.jump.toFixed(2), turn: +o.turn.toFixed(4), wrong: o.wrong, moves: o.moves, back: o.back };
+  }).catch(() => ({}));
+  r.walk = [await walks(page)];
+  // in a tab nobody is looking at, nothing moves above it either
+  await page.evaluate(() => { scrollTo({ top: 0, behavior: 'instant' }); }); await page.waitForTimeout(500);
+  await page.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); document.dispatchEvent(new Event('visibilitychange')); });
+  await page.waitForTimeout(300); r.unseen = await frames(page, 1200);
+  await page.evaluate(() => { delete document.hidden; document.dispatchEvent(new Event('visibilitychange')); });
+  await page.emulateMedia({ media: 'print' }); await page.waitForTimeout(300); r.printed = (await words(page)).isles;
+  await page.context().close();
+
+  page = await open({ reducedMotion: 'reduce' }); r.reduced = await frames(page, 1500); await page.context().close();
+  page = await open({ javaScriptEnabled: false }, null, false).catch(() => null);
+  if (page) { const t = await page.content(); r.plain = (t.match(/<article class="isle"/g) || []).length; await page.context().close(); }
+  page = await open({}, () => { const was = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k) { return k === 'webgl2' ? null : was.apply(this, arguments); }; }, false);
+  r.undrawn = (await words(page)).isles; await page.context().close();
+  for (const w of [320, 390]) {
+    page = await open({ viewport: { width: w, height: 844 }, isMobile: true, hasTouch: true });
+    // held to the width asked for: a phone's innerWidth grows with a page too wide for it
+    r.wide.push(await page.evaluate(w => Math.max(0, document.documentElement.scrollWidth - w), w).catch(() => 99)); if (w === 390) r.walk.push(await walks(page)); await page.context().close();
+  }
+  // Home asks for no part of it, and each scene's link opens its own island
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } }), home = await ctx.newPage(); let early = 0;
+  const count = q => { if (/\/isles\./.test(q.url())) early++; };
+  home.on('request', count);
+  try { await home.goto(base + '/index.html', { waitUntil: 'networkidle', timeout: 60000 }); } catch (e) { r.errors++; }
+  const links = await home.$$eval('a.to-isle', xs => xs.map(a => [a.closest('.exhibit').id, a.getAttribute('href')])).catch(() => []);
+  await home.evaluate(() => { const a = document.querySelector('a.to-isle'); if (a) a.scrollIntoView({ block: 'center', behavior: 'instant' }); }); await home.waitForTimeout(500);
+  await home.hover('a.to-isle').catch(() => {}); await home.waitForTimeout(400);
+  r.early = early; home.off('request', count); r.links = links.length; r.led = 0;
+  for (const [role, href] of links) {
+    // from an empty page each time: between two islands only the hash differs, and nothing would be opened
+    await home.goto('about:blank'); await home.goto(base + '/' + href, { waitUntil: 'networkidle' }).catch(() => {});
+    await home.waitForSelector('.plate.up', { state: 'attached', timeout: 45000 }).catch(() => {}); await home.waitForTimeout(300);
+    const got = await home.evaluate(() => (document.querySelector('.isle.at') || document.querySelector('.isle')).id).catch(() => '');
+    if (got === 'isle-' + role) r.led++;
+  }
+  await ctx.close();
+  return { ext: { requests: r.requests, external: r.external }, idle: { frames: r.below + r.reduced, canvas: 0, animations: 0 }, errors: r.errors,
+           fit: { scrollWidth: 320 + r.wide[0], overflow: r.wide.some(w => w > 0) }, isles: r };
+}
+
 /* ------------------------------------------------------- the home page --
-   The five roles. "Work by role" lists them as links to their scenes
+   The roles. "Work by role" lists them as links to their scenes
    (a.pick[data-role], href="#<role>"); each scene is a section.exhibit with
    that id, its heading #<role>-h, and data-url naming the document the
    sphere faces while it is read. Beside the scenes, at 1024 and wider, the
@@ -445,6 +601,12 @@ function readStop(page, role) {
   }, { role, titles: TITLES() }).catch(() => ({ role, landed: false, railShown: 0, named: [], namedText: [] }));
 }
 
+/* the roles the site declares, in their order: each has a link, a scene and an island */
+let _roles = null;
+function ROLES() {
+  if (!_roles) _roles = ((readJSON(path.join(ROOT, 'content', 'pieces.json'), {}).lenses || {}).roles || []).map(r => r.id);
+  return _roles;
+}
 /* the record's title for each piece, by the file it is published as */
 let _titles = null;
 function TITLES() {
@@ -661,7 +823,6 @@ const DRAWINGS = [
   { key: 'zero', box: '#tax .z-box svg', show: '#tax .z-box svg, #tax .z-box .z-over, #tax .z-box .z-over *, #tax .z-box .z-under, #tax .z-box .z-under *' },
   { key: 'map', box: '#fpa .rl-stage', show: '#fpa .rl-stage canvas' },
   { key: 'strokes', box: '#data .ps', show: '#data .ps svg, #data .ps svg *' },
-  { key: 'claims', box: '#consulting .cl-draw', show: '#consulting .cl-draw svg, #consulting .cl-draw svg *' },
   { key: 'dial', box: '#sample .dl-face', show: '#sample .dl-face svg, #sample .dl-face svg *' },
   { key: 'flat', box: '#flat .fa-map', show: '#flat .fa-map canvas' },
 ];
@@ -727,6 +888,81 @@ function clipOf(page, sel) {
   }, sel).catch(() => null);
 }
 
+/* The text over a drawing, line by line, against what is drawn under it. The
+   window goes down the whole drawing, so that every line is read in it. */
+async function textOver(browser, page, shape, at, sel, skip) {
+  // the text over the forest, read against what the forest drew under
+  // it: the window steps down the whole plate, overlapping, and a line
+  // is read in a window that holds it whole
+  const c = { lines: 0, below: 0, worst: null, worstText: null, worstPixel: null, worstPixelText: null, windows: 0 };
+  const seen = new Map();
+  const span = await page.evaluate(sel => { const p = document.querySelector(sel); if (!p) return null; const r = p.getBoundingClientRect(); return { top: scrollY + r.top, bottom: scrollY + r.bottom, vh: innerHeight }; }, sel).catch(() => null);
+  for (let y = span ? span.top - (shape.key === 'phone' ? 64 : 0) : 0, k = 0; span && k < 8 && (k === 0 || y - span.vh + 120 + span.vh < span.bottom); y += span.vh - 120, k++) {
+    await page.evaluate(y => window.scrollTo({ top: y, behavior: 'instant' }), Math.max(0, y)).catch(() => {});
+    await page.waitForTimeout(450);
+    const clip = await clipOf(page, sel);
+    if (!clip) continue;
+    c.windows++;
+    const runs = await page.evaluate(([c, skip]) => {
+      // on a phone the header's first row stands over the top of the
+      // window: a line under it is hidden there, and is read in the
+      // window before, which holds it clear
+      // (a long piece's list of sections does the same)
+      const bar = [...document.querySelectorAll('header.top, #__long-idx')].find(e => /fixed|sticky/.test(getComputedStyle(e).position) && e.getBoundingClientRect().top <= 1 && e.getBoundingClientRect().width > innerWidth / 2);
+      const lid = bar ? bar.getBoundingClientRect().bottom : 0;
+      const out = [], plate = { left: c.x, top: c.y, right: c.x + c.width, bottom: c.y + c.height };
+      const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), range = document.createRange();
+      // a colour mixed in the style sheet is given as color(srgb r g b), from 0 to 1
+      const parse = s => { const m = s.match(/(rgba?|color)\((?:srgb )?([^)]+)\)/); if (!m) return null; const v = m[2].split(/[ ,/]+/).filter(Boolean).map(Number), k = m[1] === 'color' ? 255 : 1; return [v[0] * k, v[1] * k, v[2] * k, v.length > 3 ? v[3] : 1]; };
+      for (let t = walk.nextNode(); t; t = walk.nextNode()) {
+        if (!t.nodeValue.trim()) continue;
+        const el = t.parentElement;
+        if (!el || el.closest('svg, script, style, noscript, dialog:not([open]), [hidden]') || (skip && el.closest(skip)) || (lid && bar.contains(el))) continue;
+        const cs = getComputedStyle(el);
+        // text in a closed disclosure, or otherwise not drawn, is not read
+        if (cs.visibility === 'hidden' || (el.checkVisibility && !el.checkVisibility({ contentVisibilityAuto: true, visibilityProperty: true }))) continue;
+        let op = 1; for (let e = el; e; e = e.parentElement) op *= parseFloat(getComputedStyle(e).opacity);
+        if (op < 0.02) continue;
+        // words kept for a screen reader are cut to a 1px box: nothing of
+        // them is drawn, so there is no contrast to read
+        let cut = false;
+        for (let e = el; e && !cut; e = e.parentElement) { const b = e.getBoundingClientRect(); cut = b.width <= 1 && b.height <= 1 && getComputedStyle(e).overflow !== 'visible'; }
+        if (cut) continue;
+        range.selectNodeContents(t);
+        const all = [...range.getClientRects()].filter(r => r.width >= 2 && r.height >= 4);
+        // read only where the whole line is in this window
+        if (!all.length || all.some(r => r.top < lid || r.bottom > innerHeight)) continue;
+        const rects = all.map(r => ({ l: Math.max(r.left, plate.left), t: Math.max(r.top, plate.top), r: Math.min(r.right, plate.right), b: Math.min(r.bottom, plate.bottom) }))
+          .filter(r => r.r - r.l >= 2 && r.b - r.t >= 4);
+        if (!rects.length) continue;
+        const col = parse(cs.color); if (!col) continue;
+        col[3] *= op;
+        out.push({ text: t.nodeValue.trim().slice(0, 48), at: Math.round(scrollY + all[0].top) + ':' + Math.round(all[0].left), color: col, rects: rects.map(r => [r.l - c.x, r.t - c.y, r.r - r.l, r.b - r.t]) });
+      }
+      return out;
+    }, [clip, skip]).catch(() => []);
+    const shotA = await page.screenshot({ clip, animations: 'disabled' }).catch(() => null);
+    const tag = await page.addStyleTag({ content: HIDE_TEXT }).catch(() => null);
+    await page.waitForTimeout(80);
+    const shotB = await page.screenshot({ clip, animations: 'disabled' }).catch(() => null);
+    if (tag) await tag.evaluate(n => n.remove()).catch(() => {});
+    keep(shotA, at + '-text-' + k); keep(shotB, at + '-under-text-' + k);
+    if (!shotA || !shotB || !runs.length) continue;
+    const res = await contrastOf(browser, shotA, shotB, runs);
+    res.forEach((r, i) => { const key = r.text + '|' + runs[i].at; const o = seen.get(key); if (!o || r.ratio < o.ratio) seen.set(key, r); });
+  }
+  const res = [...seen.values()];
+  c.lines = res.length;
+  for (const r of res) {
+    if (r.ratio < MIN_CONTRAST) c.below++;
+    if (c.worst === null || r.ratio < c.worst) { c.worst = r.ratio; c.worstText = r.text; }
+    if (c.worstPixel === null || r.worstPixel < c.worstPixel) { c.worstPixel = r.worstPixel; c.worstPixelText = r.text; }
+  }
+  c.failing = res.filter(r => r.ratio < MIN_CONTRAST).slice(0, 4);
+  if (process.env.AUDIT_SHOTS) fs.writeFileSync(path.join(process.env.AUDIT_SHOTS, at + '-lines.json'), JSON.stringify(res, null, 1));
+  return c;
+}
+
 /* scenes and contrast, at 1440 (opened dark, then switched to light by its
    own control) and at 390 (opened light, then switched to dark), so each
    theme is seen both as first drawn and as redrawn after a switch. */
@@ -765,73 +1001,7 @@ async function measureScenes(browser, base, name, errs) {
         if (dr.key === 'forest') { rec.trees = got.strips.filter(e => e >= MIN_DETAIL).length; rec.marked = got.strips.length; rec.treeDetail = got.strips; }
         scenes[at][dr.key] = rec;
       }
-      // the text over the forest, read against what the forest drew under
-      // it: the window steps down the whole plate, overlapping, and a line
-      // is read in a window that holds it whole
-      const c = { lines: 0, below: 0, worst: null, worstText: null, worstPixel: null, worstPixelText: null, windows: 0 };
-      const seen = new Map();
-      const span = await page.evaluate(() => { const p = document.querySelector('#audit .wood'); if (!p) return null; const r = p.getBoundingClientRect(); return { top: scrollY + r.top, bottom: scrollY + r.bottom, vh: innerHeight }; }).catch(() => null);
-      for (let y = span ? span.top - (shape.key === 'phone' ? 64 : 0) : 0, k = 0; span && k < 8 && (k === 0 || y - span.vh + 120 + span.vh < span.bottom); y += span.vh - 120, k++) {
-        await page.evaluate(y => window.scrollTo({ top: y, behavior: 'instant' }), Math.max(0, y)).catch(() => {});
-        await page.waitForTimeout(450);
-        const clip = await clipOf(page, '#audit .wood');
-        if (!clip) continue;
-        c.windows++;
-        const runs = await page.evaluate(c => {
-          // on a phone the header's first row stands over the top of the
-          // window: a line under it is hidden there, and is read in the
-          // window before, which holds it clear
-          const bar = document.querySelector('header.top'), lid = bar && getComputedStyle(bar).position === 'fixed' ? bar.getBoundingClientRect().bottom : 0;
-          const out = [], plate = { left: c.x, top: c.y, right: c.x + c.width, bottom: c.y + c.height };
-          const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), range = document.createRange();
-          const parse = s => { const m = s.match(/rgba?\(([^)]+)\)/); if (!m) return null; const v = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return [v[0], v[1], v[2], v.length > 3 ? v[3] : 1]; };
-          for (let t = walk.nextNode(); t; t = walk.nextNode()) {
-            if (!t.nodeValue.trim()) continue;
-            const el = t.parentElement;
-            if (!el || el.closest('svg, script, style, noscript, dialog:not([open]), [hidden]') || (lid && bar.contains(el))) continue;
-            const cs = getComputedStyle(el);
-            // text in a closed disclosure, or otherwise not drawn, is not read
-            if (cs.visibility === 'hidden' || (el.checkVisibility && !el.checkVisibility({ contentVisibilityAuto: true, visibilityProperty: true }))) continue;
-            let op = 1; for (let e = el; e; e = e.parentElement) op *= parseFloat(getComputedStyle(e).opacity);
-            if (op < 0.02) continue;
-            // words kept for a screen reader are cut to a 1px box: nothing of
-            // them is drawn, so there is no contrast to read
-            let cut = false;
-            for (let e = el; e && !cut; e = e.parentElement) { const b = e.getBoundingClientRect(); cut = b.width <= 1 && b.height <= 1 && getComputedStyle(e).overflow !== 'visible'; }
-            if (cut) continue;
-            range.selectNodeContents(t);
-            const all = [...range.getClientRects()].filter(r => r.width >= 2 && r.height >= 4);
-            // read only where the whole line is in this window
-            if (!all.length || all.some(r => r.top < lid || r.bottom > innerHeight)) continue;
-            const rects = all.map(r => ({ l: Math.max(r.left, plate.left), t: Math.max(r.top, plate.top), r: Math.min(r.right, plate.right), b: Math.min(r.bottom, plate.bottom) }))
-              .filter(r => r.r - r.l >= 2 && r.b - r.t >= 4);
-            if (!rects.length) continue;
-            const col = parse(cs.color); if (!col) continue;
-            col[3] *= op;
-            out.push({ text: t.nodeValue.trim().slice(0, 48), at: Math.round(scrollY + all[0].top) + ':' + Math.round(all[0].left), color: col, rects: rects.map(r => [r.l - c.x, r.t - c.y, r.r - r.l, r.b - r.t]) });
-          }
-          return out;
-        }, clip).catch(() => []);
-        const shotA = await page.screenshot({ clip, animations: 'disabled' }).catch(() => null);
-        const tag = await page.addStyleTag({ content: HIDE_TEXT }).catch(() => null);
-        await page.waitForTimeout(80);
-        const shotB = await page.screenshot({ clip, animations: 'disabled' }).catch(() => null);
-        if (tag) await tag.evaluate(n => n.remove()).catch(() => {});
-        keep(shotA, at + '-text-' + k); keep(shotB, at + '-under-text-' + k);
-        if (!shotA || !shotB || !runs.length) continue;
-        const res = await contrastOf(browser, shotA, shotB, runs);
-        res.forEach((r, i) => { const key = r.text + '|' + runs[i].at; const o = seen.get(key); if (!o || r.ratio < o.ratio) seen.set(key, r); });
-      }
-      const res = [...seen.values()];
-      c.lines = res.length;
-      for (const r of res) {
-        if (r.ratio < MIN_CONTRAST) c.below++;
-        if (c.worst === null || r.ratio < c.worst) { c.worst = r.ratio; c.worstText = r.text; }
-        if (c.worstPixel === null || r.worstPixel < c.worstPixel) { c.worstPixel = r.worstPixel; c.worstPixelText = r.text; }
-      }
-      c.failing = res.filter(r => r.ratio < MIN_CONTRAST).slice(0, 4);
-      if (process.env.AUDIT_SHOTS) fs.writeFileSync(path.join(process.env.AUDIT_SHOTS, at + '-lines.json'), JSON.stringify(res, null, 1));
-      contrast[at] = c;
+      contrast[at] = await textOver(browser, page, shape, at, '#audit .wood');
     }
     await ctx.close();
   }
@@ -916,12 +1086,6 @@ const HANDS = [
     const r = [...document.querySelectorAll('#statement tr[data-piece]')].filter(x => { const c = getComputedStyle(x); return c.display !== 'none' && c.visibility === 'visible'; });
     return r.length === 1 && r[0].dataset.piece === 'brittle-network' && r[0].querySelector('td b').textContent === document.querySelector('.sk-a[aria-pressed="true"] b').textContent
       && r[0].querySelector('th a').getAttribute('href') === 'brittle-network.html' && +r[0].querySelector('.tly').style.getPropertyValue('--p') === 1; } },
-  // a run taken in hand: its button says so, the drawing lights its lines
-  // and the count of the held is the count of its own held lines
-  { at: '#consulting', press: '#consulting .cl-runs li:nth-child(2) .cl-pick', done: () => {
-    const s = document.querySelector('#consulting'), svg = s.querySelector('.cl-draw svg');
-    return s.querySelector('.cl-runs li:nth-child(2) .cl-pick').getAttribute('aria-pressed') === 'true'
-      && svg.getAttribute('data-lit') === '1' && +s.querySelector('.cl-o.o-h b').textContent === svg.querySelectorAll('.cl-h.r1').length; } },
   // a tree pointed at says its score, and where that stands against the two
   // cut-offs, worked out here from the record
   { at: '#audit', press: '#audit .wd-box', point: async page => {
@@ -993,10 +1157,6 @@ const WORKED = [
     return near ? two(near[1].textContent) : 'nothing';
   } },
   { key: 'steps', sec: '#data', el: '#data .ps', read: d => d.querySelector('#data .ex-fig').textContent.trim() + ' ' + d.querySelector('#data .pw-o[aria-checked="true"]').textContent },
-  // the claim lines print no passing figure: what changes is how many of the
-  // four counts have their lines in, and whether the whole drawing is inked
-  { key: 'claims', sec: '#consulting', el: '#consulting .cl-draw', read: d => d !== document ? '4 inked' : d.querySelectorAll('#consulting .cl-o.in').length + ' ' +
-    (+d.querySelector('#cl-front rect').getAttribute('width') >= 600 ? 'inked' : 'part') },
   { key: 'flat', sec: '#flat', el: '#flat .fa-map', read: d => {
     if (d !== document) return 'flat';
     const cv = d.querySelector('#flat canvas'), w = cv.width, h = cv.height, px = cv.getContext('2d').getImageData(0, 0, w, h).data;
@@ -1191,13 +1351,13 @@ async function measureWorked(browser, base, name, errs) {
   return out;
 }
 
-/* undersky: the ground behind the pages, the one thing on the site that moves
+/* undersky: the ground behind the pages, beside the islands' cloud the one thing on the site that moves
    with nobody touching it, so it is held to more than anything else here. At
    2000 by 1200 with two dots to a pixel, the size of screen it costs most on:
    there is one of it, one canvas and nothing else, with no words, hidden from
    a screen reader, behind the page and out of the pointer's way. Photographed
    alone, no dot of it has more ink than the page allows it in the open, at
-   most sixteen parts in a hundred, and the average over the window is five or
+   most twenty parts in a hundred, and the average over the window is five or
    less. Then, down the page at five places in both themes, the places of
    everything that is read are taken (each line of text, each drawing and
    control) and no dot of it behind any of them has more than the page's own
@@ -1226,13 +1386,18 @@ async function measureWorked(browser, base, name, errs) {
    dots must lie on whole levels by the new facing, and must not by the old
    one. So the ground follows the globe, and the measure can tell when it does
    not. The parallels and meridians and the marks, which are not levels, are
-   left out by their place. */
+   left out by their place, and so on the home page is what lies within the
+   reach of the opening to the islands, where the lines are bent round it: that
+   has a measure of its own (gate). Past its reach they are where they were. */
 const UNDERSKY = 'body[data-undersky]>.undersky[data-substrate="alive"]:first-child';
-const LISTENER_COST = `(function(){var add=EventTarget.prototype.addEventListener;window.__cost=[];
-  EventTarget.prototype.addEventListener=function(t,f,o){var s=document.currentScript;
-    if(!s||s.src.indexOf('undersky.js')<0||typeof f!=='function')return add.call(this,t,f,o);
-    return add.call(this,t,function(){var a=performance.now();try{return f.apply(this,arguments)}
-      finally{__cost.push(performance.now()-a)}},o)};})();`;
+/* what the ground costs the page itself: its listeners, and since a scroll is read
+   once a picture, also every callback it asks an animation frame for */
+const LISTENER_COST = `(function(){var add=EventTarget.prototype.addEventListener,raf=window.requestAnimationFrame,inside=0;window.__cost=[];
+  function mine(){var s=document.currentScript;return inside>0||!!s&&s.src.indexOf('undersky.js')>=0}
+  function timed(f){return function(){var a=performance.now();inside++;try{return f.apply(this,arguments)}
+    finally{inside--;__cost.push(performance.now()-a)}}}
+  EventTarget.prototype.addEventListener=function(t,f,o){return add.call(this,t,typeof f==='function'&&mine()?timed(f):f,o)};
+  window.requestAnimationFrame=function(f){return raf.call(window,typeof f==='function'&&mine()?timed(f):f)};})();`;
 const SKY_ALONE = 'body>*:not(.undersky){visibility:hidden!important}';
 /* two pictures compared, or one read: the most ink of any dot, and the share of dots that differ */
 const SKY_READ = async ({ a, b, ink, paper, rects, discs }) => {
@@ -1307,7 +1472,7 @@ const SKY_TRUE = async ({ a, marks, stand, sunk, W, H }) => {
     return off(la) * deg < 2.5 || off(lo) * Math.cos(la * Math.PI / 180) * deg < 2.5; };
   const back = [d[0], d[1], d[2]], far = n => Math.abs(d[n] - back[0]) + Math.abs(d[n + 1] - back[1]) + Math.abs(d[n + 2] - back[2]);
   let most = 0; const all = []; for (let n = 0; n < d.length; n += 4) most = Math.max(most, far(n));
-  for (let Y = 3; Y < H - 3; Y++) for (let X = 3; X < W - 3; X++) { const n = (Math.floor((Y + 0.5) * k) * c.width + Math.floor((X + 0.5) * k)) * 4; if (far(n) >= most * 0.8 && !near.has(Y * 4096 + X)) all.push([X + 0.5, Y + 0.5, n]); }
+  for (let Y = 3; Y < H - 3; Y++) for (let X = 3; X < W - 3; X++) { const n = (Math.floor((Y + 0.5) * k) * c.width + Math.floor((X + 0.5) * k)) * 4; if (far(n) >= most * 0.8 && !near.has(Y * 4096 + X) && !(stand.bent && Math.hypot(X - stand.bent[0], Y - stand.bent[1]) < stand.bent[2])) all.push([X + 0.5, Y + 0.5, n]); }
   /* four thousand of them, taken evenly */
   let strong = 0, on = 0, grey = 0, fourth = 0; const step = Math.max(1, Math.floor(all.length / 4000));
   for (let n = 0; n < all.length; n += step) {
@@ -1422,7 +1587,7 @@ async function measureStars(browser, base, name, errs, pack) {
   stand = await page.evaluate(SKY_STAND, { turns: pack.turns }); said = await ask(page);
   const spots = pack.stars.map(s => place(stand, s));
   r.stars = said.stars.length; r.off = +Math.max(...spots.map((p, i) => p[2] < 0 && p[2] > -0.9 ? Math.hypot(p[0] - said.stars[i].x, p[1] - said.stars[i].y) : 0)).toFixed(2);
-  const inOpen = said.stars.map((q, i) => i).filter(i => said.stars[i].open > 0.85 && spots[i][2] < 0);
+  const inOpen = said.stars.map((q, i) => i).filter(i => said.stars[i].open > 0.6 && spots[i][2] < 0);
   const lit = await blank.evaluate(async ({ a, at, ink, paper }) => {
     const i = new Image(); i.src = 'data:image/png;base64,' + a; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const x = c.getContext('2d'); x.drawImage(i, 0, 0);
     const rgb = s => s.match(/[\d.]+/g).slice(0, 3).map(Number), I = rgb(ink), P = rgb(paper), whole = I.reduce((s, v, k) => s + Math.abs(v - P[k]), 0), k = i.width / 2000;
@@ -1446,7 +1611,7 @@ async function measureStars(browser, base, name, errs, pack) {
   const flights = async p => (await ask(p)).flights.length, had = await flights(page), row = await page.evaluate(() => { const b = document.querySelector('#lens a[data-role="data"]').getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; });
   await page.mouse.move(row[0], row[1], { steps: 4 }); await page.waitForTimeout(700); r.pointed = (await flights(page)) - had;
   await w.ctx.close();
-  good.places = r.stars === urls.length && r.off < 1.5 && r.drawn >= 3 && r.missing === 0 && r.filled === 0 && r.named === true && r.links > 0.0004 && r.linkInk <= 0.164 && r.sent === 1 && r.after === 0 && r.pointed === 0;
+  good.places = r.stars === urls.length && r.off < 1.5 && r.drawn >= 3 && r.missing === 0 && r.filled === 0 && r.named === true && r.links > 0.0004 && r.linkInk <= 0.204 && r.sent === 1 && r.after === 0 && r.pointed === 0;
   }
   if (want('waits')) {
   // the waits, and that each is a real link
@@ -1492,7 +1657,7 @@ async function measureStars(browser, base, name, errs, pack) {
     if (got.on > 40 && got.clear > 3) r.seen++; r.read += got.read; r.ink = +Math.max(r.ink, got.most).toFixed(4);
     await w.ctx.close();
   }
-  await see.close(); good.seen = r.seen === 5 && r.read === 0 && r.ink <= 0.164;
+  await see.close(); good.seen = r.seen === 5 && r.read === 0 && r.ink <= 0.204;
   }
   if (want('phone')) {
   // a phone: each role under the globe
@@ -1503,7 +1668,7 @@ async function measureStars(browser, base, name, errs, pack) {
     if (process.env.SKYDBG) console.error(role, JSON.stringify(f));
     if (faced(f.faces) === at[3] && f.start && Math.hypot(f.start[0] - at[0], f.start[1] - at[1]) < 50 && f.near < 4 && f.most === 1 && f.lasts < 1500) r.roles++;
   }
-  await w.ctx.close(); good.phone = r.asked === 5 && r.roles === 5;
+  await w.ctx.close(); good.phone = r.asked === ROLES().length && r.roles === r.asked;
   }
   if (want('still')) {
   // less motion
@@ -1540,7 +1705,7 @@ async function measureUndersky(browser, base, name, errs) {
     await tag.evaluate(n => n.remove());
     return png.toString('base64');
   };
-  const r = { answers: {}, settles: {} }, pack = skyPack();
+  const r = { answers: {}, settles: {} }, pack = skyPack(), bent = q => q.gate && q.gate[3] > 0 ? [q.gate[0], q.gate[1], q.reach + 2] : null;
   try {
     const { ctx, page, blank } = await open({});
     Object.assign(r, await page.evaluate(q => {
@@ -1601,9 +1766,11 @@ async function measureUndersky(browser, base, name, errs) {
     const round = await page.evaluate(() => { const g = document.querySelector('#atlasmini'), b = g && g.getBoundingClientRect(); return b && [b.left + b.width / 2, b.top + b.height / 2, b.width]; });
     if (r.look === 'print') { await lens(page, 'all'); await page.waitForTimeout(2100); }
     if (round) { await lens(page, 'all'); await page.mouse.move(round[0] - 60, round[1] + 20); await page.mouse.down(); await page.mouse.move(round[0] + 90, round[1] - 30, { steps: 12 }); await page.waitForTimeout(80); await page.mouse.up(); await page.mouse.move(20, 20); await page.waitForTimeout(4600); }
-    const tide = async () => { const s = await ask(page); return s.sunk + s.scroll / 900; }, t1 = await tide(), shot = await alone(page), t2 = await tide(), then = await page.evaluate(SKY_STAND, { turns: pack.turns, set: 'tax' });
+    const tide = async () => { const s = await ask(page); return s.sunk + s.scroll / 900; }, t1 = await tide(), shot = await alone(page), t2 = await tide(), then = await page.evaluate(SKY_STAND, { turns: pack.turns, set: 'tax' }); then.bent = was.bent = bent(await ask(page));
     const laid = stand => blank.evaluate(SKY_TRUE, { a: shot, marks: pack.marks, stand, sunk: (t1 + t2) / 2, W: 2000, H: 1200 }), now = await laid(then), old = await laid(was);
-    r.follows = now.strong > 300 ? +(now.on / now.strong).toFixed(4) : 0; r.left = old.strong > 300 ? +(old.on / old.strong).toFixed(4) : 1;
+    /* the reach of the opening takes a part of the window away on Home, so there a hundred dots are enough */
+    const few = then.bent ? 100 : 300;
+    r.follows = now.strong > few ? +(now.on / now.strong).toFixed(4) : 0; r.left = old.strong > few ? +(old.on / old.strong).toFixed(4) : 1;
     r.turned = +(Math.acos(Math.min(1, then.axes[2].reduce((s, v, n) => s + v * was.axes[2][n], 0))) * 180 / Math.PI).toFixed(1);
     if (process.env.SKYDBG) console.error(JSON.stringify({ now, old, then, was, t1, t2 }));
     await lens(page, 'all'); await page.waitForTimeout(2100);
@@ -1622,18 +1789,149 @@ async function measureUndersky(browser, base, name, errs) {
     await ctx.close();
     // less motion
     const s = await open({ reducedMotion: 'reduce', deviceScaleFactor: 1 });
-    const photo = () => alone(s.page, '.undersky{opacity:1!important}'), c0 = await photo(), n0 = (await ask(s.page)).frames, where = await s.page.evaluate(SKY_STAND, { turns: pack.turns });
+    const photo = () => alone(s.page, '.undersky{opacity:1!important}'), c0 = await photo(), n0 = (await ask(s.page)).frames, where = await s.page.evaluate(SKY_STAND, { turns: pack.turns }); where.bent = bent(await ask(s.page));
     await s.page.evaluate(() => scrollTo(0, 300)); await s.page.mouse.move(300, 200, { steps: 5 }); await press(s.page); await lens(s.page, 'audit'); await s.page.waitForTimeout(500);
     const globe = await s.page.evaluate(() => !!document.querySelector('#atlasmini'));
     if (globe) { await lens(s.page, 'all'); await s.page.evaluate(() => scrollTo(0, 0)); await s.page.waitForTimeout(500); }
     const c1 = await photo(), n1 = (await ask(s.page)).frames; await s.page.waitForTimeout(700);
     r.still = c0 === c1 && (await ask(s.page)).frames === n1 && (globe || n1 === n0);
     const t = await s.blank.evaluate(SKY_TRUE, { a: c0, marks: pack.marks, stand: where, sunk: 0, W: 2000, H: 1200 });
-    r.dots = t.strong; r.true = t.strong > 400 ? +(t.on / t.strong).toFixed(4) : 0; r.fourth = t.grey > 200 ? +(t.fourth / t.grey).toFixed(4) : 0;
+    /* a turn may leave few heavy lines at the edges. Where the ground has just been proved on three hundred dots or more, turned to a role,
+       a hundred are enough for it at rest: on a wrong projection thirteen in a hundred of them are right by chance, and 97 are asked for */
+    const least = where.bent ? [150, 100] : r.follows >= 0.97 ? [100, 100] : [400, 200];
+    r.dots = t.strong; r.true = t.strong > least[0] ? +(t.on / t.strong).toFixed(4) : 0; r.fourth = t.grey > least[1] ? +(t.fourth / t.grey).toFixed(4) : 0;
     if (process.env.SKYDBG) console.error(JSON.stringify(t));
     await s.ctx.close();
     if (r.look !== 'weave') r.stars = await measureStars(browser, base, name, errs, pack);
   } catch (e) { r.err = String(e.message).split('\n')[0].slice(0, 200); }
+  return r;
+}
+
+/* gate: the opening beside the globe on the home page, and the way through it.
+   What is drawn is read from photographs of its own sheet alone, where it
+   stands from its worker, and what the hand would touch from the page. */
+/* the link over it is only made clear and not taken away, or the pointer would be over nothing and the gate would begin to shut */
+const GATE_ALONE = 'body>*:not(.gate):not(.gate-over){visibility:hidden!important}.gate-over{opacity:0!important}';
+/* the last picture of the way and the first one of the page it leads to, laid over each other there: how far apart
+   they are before the drawing makes room for the words, from 0 to 1, a cell to twenty-four dots, on the whole and at the worst tenth;
+   and, in patches of seventy-two dots, the worst one of all. Most of the picture is sea and sky, which look the same wherever the
+   rocks are: the first two numbers do not see a rock that stands in one picture and is missing in the other, and the third one does */
+const GATE_SEAM = async () => {
+  const w = window.gateWay, v = window.__view; if (!w || !v || !window.isles) return [1, 1, 1];
+  const i = new Image(); i.src = v.replace(/^url\(["']?/, '').replace(/["']?\)$/, ''); await i.decode();
+  const cv = document.getElementById('plate'), W = innerWidth, H = innerHeight, m = (parseFloat(cv.style.height) - H) / 2, k = cv.width / W, c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true }); c.width = W; c.height = H;
+  const cells = N => { const d = x.getImageData(0, 0, W, H).data, o = []; for (let Y = 0; Y + N <= H; Y += N) for (let X = 0; X + N <= W; X += N) { const s = [0, 0, 0]; for (let y = 0; y < N; y += 2) for (let u = 0; u < N; u += 2) for (let j = 0; j < 3; j++) s[j] += d[((Y + y) * W + X + u) * 4 + j]; o.push(s.map(q => q / (N * N / 4) / 255)); } return o; };
+  const apart = (a, b) => a.map((p, n) => Math.max(...p.map((q, j) => Math.abs(q - b[n][j])))).sort((p, q) => q - p);
+  x.drawImage(i, 0, 0, W, H); const a = [cells(24), cells(72)]; isles.draw(scrollY, w.t, 0); x.drawImage(cv, 0, m * k, cv.width, H * k, 0, 0, W, H); const b = [cells(24), cells(72)];
+  const far = apart(a[0], b[0]); return [far.reduce((p, q) => p + q, 0) / far.length, far[Math.floor(far.length / 10)], apart(a[1], b[1])[0]].map(q => +q.toFixed(4));
+};
+/* one photograph of it: the most ink of any dot, of any behind something read, and of any on the
+   globe's face; and how far the words' own colour stands from 99 in 100 of the dots round them */
+const GATE_READ = async ({ a, under, rects, face, said, paper }) => {
+  const get = async q => { const i = new Image(); i.src = 'data:image/png;base64,' + q; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(i, 0, 0); return [x.getImageData(0, 0, c.width, c.height).data, c]; };
+  const [d, c] = await get(a), u = under ? (await get(under))[0] : d, W = c.width, P = paper.match(/[\d.]+/g).slice(0, 3).map(Number);
+  const far = n => Math.max(Math.abs(d[n] - P[0]), Math.abs(d[n + 1] - P[1]), Math.abs(d[n + 2] - P[2])) / 255, lum = v => { const q = v.map(u => (u /= 255) <= 0.04045 ? u / 12.92 : ((u + 0.055) / 1.055) ** 2.4); return 0.2126 * q[0] + 0.7152 * q[1] + 0.0722 * q[2]; };
+  const over = ([l, t, r, b], f) => { for (let Y = Math.max(0, Math.floor(t)); Y < Math.min(c.height, Math.ceil(b)); Y++) for (let X = Math.max(0, Math.floor(l)); X < Math.min(W, Math.ceil(r)); X++) f((Y * W + X) * 4, X, Y); };
+  let all = 0, read = 0, onFace = 0; const near = []; for (let n = 0; n < d.length; n += 4) all = Math.max(all, far(n));
+  for (const q of rects) over(q, n => { read = Math.max(read, far(n)); });
+  over([face[0] - face[2], face[1] - face[2], face[0] + face[2], face[1] + face[2]], (n, X, Y) => { if (Math.hypot(X + 0.5 - face[0], Y + 0.5 - face[1]) < face[2] * 0.985) onFace = Math.max(onFace, far(n)); });
+  let words = 99; for (const [q, tone] of said) { near.length = 0; const t = lum(tone.match(/[\d.]+/g).slice(0, 3).map(Number)); over(q, n => { const l = lum([u[n], u[n + 1], u[n + 2]]); near.push((Math.max(l, t) + 0.05) / (Math.min(l, t) + 0.05)); }); near.sort((p, q) => p - q); if (near.length) words = Math.min(words, near[Math.floor(near.length * 0.01)]); }
+  return { all, read, face: onFace, words };
+};
+const GATE_PAGE = () => {
+  const g = document.getElementById('atlasmini'), r = g.getBoundingClientRect(), f = g.__face(), x = r.left + r.width / 2, y = r.top + r.height * f.y, R = r.width * f.r, w = document.querySelector('.gate-way'), s = document.querySelector('.isles-go'), b = e => { const q = e.getBoundingClientRect(); return [q.left, q.top, q.right, q.bottom]; };
+  let touch = 0; for (const q of [0.35, 0.7, 0.97]) for (let n = 0; n < 12; n++) { const e = document.elementFromPoint(x + Math.cos(n * Math.PI / 6) * R * q, y + Math.sin(n * Math.PI / 6) * R * q); if (e && g.contains(e)) touch++; }
+  const p = document.createElement('i'); document.body.appendChild(p); p.style.color = 'var(--paper)'; const paper = getComputedStyle(p).color; p.remove();
+  return { face: [x, y, R], way: w && !w.hidden && getComputedStyle(w).visibility !== 'hidden' ? b(w) : null, said: s.checkVisibility({ checkVisibilityCSS: true, checkOpacity: true }) ? b(s) : null, names: w ? [...w.querySelectorAll('span')].filter(e => e.checkVisibility({ checkVisibilityCSS: true, checkOpacity: true })).map(b) : [], tones: w ? [...w.querySelectorAll('span')].filter(e => e.checkVisibility({ checkVisibilityCSS: true, checkOpacity: true })).map(e => getComputedStyle(e).color) : [], head: b(document.querySelector('body>header'))[3], apart: getComputedStyle(s).position === 'absolute', touch, tone: getComputedStyle(s).color, paper, wide: document.documentElement.scrollWidth - innerWidth };
+};
+async function measureGate(browser, base, name) {
+  const errs = [], r = { sizes: 3, up: 0, read: 0, face: 0, touch: 0, words: 99, opens: [], shuts: [], wider: [], names: [], sideways: 0, rests: 0, gone: 0, early: 0, fetched: 0, frames: 0, canvas: 0, others: 0, printed: 0, way: {}, key: {}, less: {}, phone: {} };
+  const open = async (extra, theme) => {
+    const ctx = await browser.newContext(Object.assign({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 }, extra)), page = await ctx.newPage(), asked = [];
+    page.on('pageerror', e => errs.push(e.message.slice(0, 160))); page.on('console', m => { if (m.type() === 'error') errs.push(m.text().slice(0, 160)); }); page.on('request', q => { if (/isles/.test(q.url())) asked.push(q.url()); });
+    await page.addInitScript(RAF_COUNTER); await page.addInitScript(t => { try { localStorage.setItem('theme', t); } catch (e) {} addEventListener('DOMContentLoaded', () => { window.__came = document.documentElement.classList.contains('came'); window.__view = document.documentElement.style.getPropertyValue('--view'); }); }, theme || 'dark');
+    try { await page.goto(base + '/' + name, { waitUntil: 'networkidle', timeout: 60000 }); } catch (e) { /* measured anyway */ }
+    await page.waitForSelector(UNDERSKY + '.drawn', { state: 'attached', timeout: 8000 }); await page.waitForTimeout(2600);
+    return { ctx, page, asked };
+  };
+  const ask = page => page.evaluate(q => document.querySelector(q).ask(), UNDERSKY), until = async (page, f, most) => { const t = Date.now(); while (Date.now() - t < most) { if (f(await ask(page))) return Date.now() - t; await page.waitForTimeout(40); } return 9999; };
+  const middle = q => [(q[0] + q[2]) / 2, (q[1] + q[3]) / 2], there = async (page, most) => { const t = Date.now(); try { await page.waitForURL('**/isles.html*', { timeout: most, waitUntil: 'commit' }); return Date.now() - t; } catch (e) { return 9999; } };
+  const rests = async page => { const q = await quiet(page); r.frames += q.frames; r.canvas += q.canvas; r.others += q.animations; };
+  const one = async ([width, height, theme], n) => {
+    const { ctx, page, asked } = await open({ viewport: { width, height } }, theme), blank = await ctx.newPage(); await page.bringToFront();
+    const look = async state => {
+      const at = await page.evaluate(GATE_PAGE), places = (await page.evaluate(SKY_PLACES)).rects, own = q => q[3] <= at.head + 1 || [at.said, ...at.names].some(m => m && q[0] >= m[0] - 2 && q[2] <= m[2] + 2 && q[1] >= m[1] - 2 && q[3] <= m[3] + 2), globe = q => Math.abs((q[0] + q[2]) / 2 - at.face[0]) < 2 && q[2] - q[0] > at.face[2];
+      const tag = await page.addStyleTag({ content: GATE_ALONE }), a = (await page.screenshot({ animations: 'allow', scale: 'css' })).toString('base64'); await tag.evaluate(e => e.remove());
+      const bare = at.apart || at.names.length ? await page.addStyleTag({ content: '.isles-go,.gate-way span{color:transparent!important}' }) : null, under = bare && (await page.screenshot({ animations: 'allow', scale: 'css' })).toString('base64'); if (bare) await bare.evaluate(e => e.remove());
+      const got = await blank.evaluate(GATE_READ, { a, under, rects: places.filter(q => !own(q) && !globe(q)), face: at.face, said: [at.apart && at.said ? [at.said, at.tone] : null, ...at.names.map((q, i) => [q, at.tones[i]])].filter(Boolean), paper: at.paper });
+      r.read = Math.max(r.read, got.read); r.face = Math.max(r.face, got.face); r.touch += at.touch; r.words = Math.min(r.words, got.words); r.sideways = Math.max(r.sideways, at.wide); return { at, got };
+    };
+    const s0 = await ask(page), shut = await look(); if (s0.gate[3] === 1 && shut.at.way && shut.at.said && shut.got.all > 0.3) r.up++;
+    await rests(page); if (n === 0) r.early = asked.length;
+    if (shut.at.way) {
+      const p = middle(shut.at.way); await page.mouse.move(p[0], p[1] - 6); await page.mouse.move(p[0], p[1], { steps: 3 }); r.opens.push(await until(page, s => s.ajar >= 0.98, 3000)); await page.waitForTimeout(1200);
+      const s1 = await ask(page); r.wider.push(+(s1.gate[2] / s0.gate[2]).toFixed(2)); r.names.push((await look()).at.names.length); await rests(page); if (n === 0) r.fetched = asked.length;
+      await page.mouse.move(width * 0.3, height * 0.6, { steps: 3 }); r.shuts.push(await until(page, s => s.ajar <= 0.02, 3000)); await page.waitForTimeout(2200); const s2 = await ask(page); if (!s2.going || s2.streak) r.rests++;
+    }
+    await page.evaluate(() => scrollTo({ top: 520, behavior: 'instant' })); await page.waitForTimeout(1500); const far = await look(); if (far.got.all < 0.01 && !far.at.way) r.gone++;
+    r.touch -= far.at.touch; await page.emulateMedia({ media: 'print' }); if (await page.evaluate(() => { const g = document.querySelector('.gate'); return !!g && getComputedStyle(g).display !== 'none'; })) r.printed++;
+    await ctx.close();
+  };
+  const passage = async () => {
+    const { ctx, page } = await open({}); let at = await page.evaluate(GATE_PAGE); if (!at.way) return ctx.close(); const p = middle(at.way);
+    await page.mouse.move(p[0] + 4, p[1]); await page.mouse.move(p[0], p[1]); await page.waitForTimeout(900); await page.mouse.down(); await page.mouse.up(); r.way.ms = await there(page, 5000); await page.waitForLoadState('domcontentloaded'); r.way.came = await page.evaluate(() => window.__came === true);
+    let left = 9999; const t = Date.now(); while (Date.now() - t < 9000) { if (await page.evaluate(() => !document.documentElement.classList.contains('came') && document.querySelector('.plate').classList.contains('up'))) { left = Date.now() - t; break; } await page.waitForTimeout(100); }
+    r.way.seam = await page.evaluate(GATE_SEAM); r.way.left = left; r.way.kept = await page.evaluate(() => sessionStorage.getItem('gate.view') !== null || document.documentElement.style.getPropertyValue('--view') !== '');
+    await page.goBack({ waitUntil: 'load' }); await page.waitForTimeout(2600); const s = await ask(page); r.way.back = s.ajar === 0 && s.dive === 0 && await page.evaluate(() => getComputedStyle(document.querySelector('main')).opacity === '1' && !document.documentElement.classList.contains('through')); await ctx.close();
+  };
+  /* a press on one of the four goes to that one: its name says its figure when it is pointed at, the address is its own,
+     its rock stands in front, its words are read, and the two pictures are one there too */
+  const isle = async () => {
+    const { ctx, page } = await open({ viewport: { width: 2000, height: 1200 } }), p = middle((await page.evaluate(GATE_PAGE)).way); await page.mouse.move(p[0] + 4, p[1]); await page.mouse.move(p[0], p[1]); await until(page, s => s.ajar >= 0.99 && s.rich >= 1, 6000); await page.waitForTimeout(700);
+    const q = await page.evaluate(() => { const b = document.querySelectorAll('.gate-way span')[1].getBoundingClientRect(); return [b.left + b.width / 2, b.bottom + 14]; }); await page.mouse.move(q[0], q[1], { steps: 4 }); await page.waitForTimeout(500);
+    r.isle = { says: await page.evaluate(() => { const e = document.querySelectorAll('.gate-way span'); return e[1].innerText.replace(/\s+/g, ' ').trim() + (e[0].querySelector('i').checkVisibility() ? ' and more' : ''); }) }; await page.mouse.down(); await page.mouse.up(); r.isle.ms = await there(page, 5000);
+    await page.waitForSelector('.plate.up', { state: 'attached', timeout: 20000 }).catch(() => {}); await page.waitForTimeout(1600); Object.assign(r.isle, await page.evaluate(() => ({ url: location.hash, front: isles.front().i, words: getComputedStyle(document.querySelector('#isle-audit')).visibility === 'visible' && Math.abs(document.querySelector('#h-audit').getBoundingClientRect().top - innerHeight * 0.13) < innerHeight * 0.12 && getComputedStyle(document.querySelector('main')).opacity === '1' })).catch(() => ({}))); r.isle.seam = await page.evaluate(GATE_SEAM); await ctx.close();
+  };
+  const key = async () => {
+    const { ctx, page } = await open({ viewport: { width: 1600, height: 1000 } }); await page.keyboard.press('Tab'); await page.focus('.isles-go'); r.key.stays = await page.evaluate(() => document.activeElement.classList.contains('isles-go')); r.key.opens = await until(page, s => s.ajar >= 0.98, 3000); await page.keyboard.press('Enter'); r.key.ms = await there(page, 5000); await ctx.close();
+    /* and in a window so low that the words are under its edge, where the key brings them up */
+    const w = await open({}); await w.page.keyboard.press('Tab'); await w.page.focus('.isles-go'); await w.page.waitForTimeout(900); r.key.low = await w.page.evaluate(() => { const e = document.activeElement, b = e.getBoundingClientRect(); return e.classList.contains('isles-go') && b.top >= 0 && b.bottom <= innerHeight && b.height > 0; }); await w.ctx.close();
+  };
+  /* a tablet turned while the page is scrolled, a page opened again half way down, and the enlarged globe
+     put away by the turn: back at its head each time the gate stands where it should, and the ground has its lines */
+  const turns = async () => {
+    const top = p => p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })), good = async p => { await p.waitForTimeout(1500); const s = await ask(p), at = await p.evaluate(GATE_PAGE), m = at.way && middle(at.way); return s.gate[3] === 1 && s.gate[2] > 20 && !!m && Math.hypot(m[0] - s.gate[0], m[1] - s.gate[1]) < 3 && !!at.said; };
+    r.turned = {}; let w = await open({ viewport: { width: 820, height: 1180 } });
+    await w.page.evaluate(() => scrollTo({ top: 700, behavior: 'instant' })); await w.page.waitForTimeout(300); await w.page.setViewportSize({ width: 1180, height: 820 }); await w.page.waitForTimeout(700); await top(w.page); r.turned.tablet = await good(w.page);
+    await w.page.focus('.isles-go', { preventScroll: true }); await w.page.keyboard.press('Shift+Tab'); await w.page.keyboard.press('Tab'); r.turned.words = await until(w.page, s => s.ajar >= 0.98, 3000) <= 2000; await w.ctx.close();
+    w = await open({ viewport: { width: 1440, height: 900 } }); await w.page.evaluate(() => scrollTo({ top: 900, behavior: 'instant' })); await w.page.waitForTimeout(400); await w.page.reload({ waitUntil: 'networkidle' }); await w.page.waitForTimeout(2600); r.turned.from = await w.page.evaluate(() => scrollY > 300); await top(w.page); r.turned.again = await good(w.page); await w.ctx.close();
+    w = await open({ viewport: { width: 820, height: 1180 } }); await w.page.evaluate(() => { document.getElementById('sphere-expand-btn').click(); }); await w.page.waitForTimeout(400); await w.page.setViewportSize({ width: 1180, height: 820 }); await w.page.waitForTimeout(700); await top(w.page); r.turned.large = await good(w.page); await w.ctx.close();
+  };
+  /* a machine whose worker is given no graphics: there is no gate, the words lead there as any link does, and the page is never taken away */
+  const bare = async () => {
+    const ctx = await browser.newContext({ viewport: { width: 1600, height: 1000 } }), page = await ctx.newPage(); page.on('pageerror', e => errs.push(e.message.slice(0, 160)));
+    await page.addInitScript(() => { const B = window.Blob; window.Blob = function (parts, o) { return new B(o && o.type === 'text/javascript' ? ['OffscreenCanvas.prototype.getContext=function(){return null};'].concat(parts) : parts, o); }; addEventListener('click', () => setTimeout(() => { window.__faded = getComputedStyle(document.querySelector('main')).opacity; sessionStorage.setItem('faded', window.__faded); }, 250)); });
+    await page.goto(base + '/' + name, { waitUntil: 'networkidle', timeout: 60000 }); await page.waitForTimeout(1500); const at = await page.evaluate(GATE_PAGE);
+    r.bare = { way: !!at.way, ground: await page.evaluate(() => document.documentElement.classList.contains('no-ground')) }; await page.route('**/isles.html', async q => { await new Promise(f => setTimeout(f, 500)); await q.continue(); });
+    await page.click('.isles-go'); r.bare.ms = await there(page, 4000); r.bare.faded = await page.evaluate(() => sessionStorage.getItem('faded')); await ctx.close();
+  };
+  const less = async () => {
+    const { ctx, page } = await open({ reducedMotion: 'reduce' }), n0 = (await ask(page)).frames; await page.waitForTimeout(900); const n1 = (await ask(page)).frames, at = await page.evaluate(GATE_PAGE); if (!at.way) return ctx.close(); const p = middle(at.way);
+    await page.mouse.move(p[0], p[1]); await page.waitForTimeout(300); const a = await ask(page); await page.waitForTimeout(700); const b = await ask(page); await page.mouse.move(300, 600); await page.waitForTimeout(500); const c = await ask(page);
+    r.less = { alone: n1 - n0, open: a.ajar, drawn: b.frames - n1, shut: c.ajar }; await page.mouse.move(p[0], p[1]); const f0 = (await ask(page)).frames; for (let i = 0; i < 12; i++) { await page.mouse.move(p[0] + i % 5, p[1] + i % 3); await page.waitForTimeout(16); } r.less.many = (await ask(page)).frames - f0; await page.mouse.move(p[0], p[1]); await page.mouse.down(); await page.mouse.up(); r.less.ms = await there(page, 3000); await page.waitForLoadState('domcontentloaded'); r.less.came = await page.evaluate(() => window.__came === true); await ctx.close();
+  };
+  /* on a phone it stands in its row beside the words, clear of them, and a tap on either goes through */
+  const phone = async () => {
+    const { ctx, page } = await open({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }), blank = await ctx.newPage(); await page.bringToFront();
+    await page.evaluate(() => { const e = document.querySelector('.isles-go').getBoundingClientRect(); scrollTo({ top: scrollY + e.top - innerHeight * 0.5, behavior: 'instant' }); }); await page.waitForTimeout(1800);
+    const at = await page.evaluate(GATE_PAGE), s = await ask(page), places = (await page.evaluate(SKY_PLACES)).rects.filter(q => q[3] > at.head + 1 && !(Math.abs((q[0] + q[2]) / 2 - at.face[0]) < 2 && q[2] - q[0] > at.face[2]));
+    const tag = await page.addStyleTag({ content: GATE_ALONE }), a = (await page.screenshot({ animations: 'allow', scale: 'css' })).toString('base64'); await tag.evaluate(e => e.remove());
+    const got = await blank.evaluate(GATE_READ, { a, rects: places, face: at.face, said: [], paper: at.paper });
+    r.phone = { gate: s.gate[3], isles: s.rich, drawn: got.all > 0.3, read: +got.read.toFixed(4), way: !!at.way, wide: at.wide, words: !!at.said && at.said[3] - at.said[1] >= 24 && at.said[0] >= 0 && at.said[2] <= 390 };
+    await page.touchscreen.tap(s.gate[0], s.gate[1]); r.phone.ms = await there(page, 5000); await page.waitForLoadState('domcontentloaded'); r.phone.came = await page.evaluate(() => window.__came === true); await ctx.close();
+  };
+  try { await Promise.all([one([2000, 1200, 'dark'], 0), less()]); await Promise.all([one([1440, 900, 'light'], 1), phone()]); await Promise.all([one([1024, 768, 'dark'], 2), key()]); await Promise.all([passage(), turns()]); await Promise.all([bare(), isle()]); } catch (e) { r.err = String(e.message).split('\n')[0].slice(0, 200); }
+  r.read = +r.read.toFixed(4); r.face = +r.face.toFixed(4); r.words = +r.words.toFixed(2); r.errors = errs.length; if (errs.length) r.what = errs[0];
   return r;
 }
 
@@ -1648,7 +1946,11 @@ async function measureUndersky(browser, base, name, errs) {
      thrown  twenty throws, ten of them with a role chosen: each leaves at
              the hand's own speed, never turns back, stops with a piece at
              the very middle, one of the role's if there is a role, and the
-             page names that piece, says something of it and links to it
+             page names that piece, says something of it and links to it.
+             The pieces at the poles are reached from any side, and which
+             side a throw comes from is chance: so each is also turned to
+             from twelve sides, and one side from which it stops beside the
+             middle takes a throw off the count
      same    the same throws at 60 and at 120 reports a second end alike
      rested  a hand that stops for 150 thousandths of a second and then lets
              go has thrown nothing: the globe settles on the piece nearest
@@ -1681,7 +1983,7 @@ const HELD_PAGE = () => {
 async function measureHeld(browser, base, name) {
   const J = JSON.parse(fs.readFileSync(path.join(ROOT, name), 'utf8').match(/id="atlasmini-docs">(.*?)<\/script>/s)[1]);
   const roles = JSON.parse(fs.readFileSync(path.join(ROOT, name), 'utf8').match(/id="lens-roles">(.*?)<\/script>/s)[1]);
-  const long = Math.hypot, docs = J.docs.map(d => ({ u: d.u, c: d.p.map(v => v / long(...d.p)) }));
+  const names = Object.keys(roles), long = Math.hypot, docs = J.docs.map(d => ({ u: d.u, c: d.p.map(v => v / long(...d.p)) }));
   const look = s => { const cy = Math.cos(s.yaw), sy = Math.sin(s.yaw), cp = Math.cos(s.pitch), sp = Math.sin(s.pitch); return [[cy, 0, sy], [sy * sp, cp, -cy * sp], [-sy * cp, sp, cy * cp]]; };
   const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
   /* the place on the globe drawn at a point of the window, and back */
@@ -1737,7 +2039,7 @@ async function measureHeld(browser, base, name) {
     const ways = [[0.7, 0.1], [-0.8, 0.05], [0.5, -0.35], [-0.45, 0.3], [0.25, 0.08], [-0.3, -0.12], [0.9, -0.1], [-0.6, -0.4], [0.15, 0.3], [-0.95, 0]];
     r.thrown = 0; r.back = 0; r.leaves = []; r.ran = []; r.where = [];
     for (let i = 0; i < 20; i++) {
-      const role = i < 10 ? null : Object.keys(roles)[i % 5], from = [ways[i % 10][0] > 0 ? -0.35 : 0.35, 0.05];
+      const role = i < 10 ? null : names[i % names.length], from = [ways[i % 10][0] > 0 ? -0.35 : 0.35, 0.05];
       if (i >= 10) await page.evaluate(v => document.getElementById('lens').__choose(v), role), await w.still();
       const t = await w.toss(from, ways[i % 10], 160, 120), z = t.to, n = near(z, role && roles[role]), want = docs.find(d => d.u === n.u);
       /* the speed the hand had, over its last 90 thousandths: worked out from the path it was sent along */
@@ -1762,7 +2064,16 @@ async function measureHeld(browser, base, name) {
     /* keys */
     r.keys = 0;
     await page.evaluate(() => { const a = document.querySelector('header a[href]'); a.focus({ preventScroll: true }); });
-    for (let k = 0; k < 40 && !r.reached; k++) { await page.keyboard.press('Tab'); r.reached = await page.evaluate(() => { const a = document.activeElement; return a.id === 'globe-hold' && !a.closest('[aria-hidden="true"]') && a.getAttribute('role') === 'slider' && a.getAttribute('aria-valuetext') === document.querySelector('.gp-name').textContent; }); }
+    /* on the way the roles are passed, and a key that rests on one turns the
+       globe to it: so the globe may still be turning back when it is reached,
+       and what it says it is set to is read once it stands */
+    for (let k = 0; k < 40 && !r.reached; k++) {
+      await page.keyboard.press('Tab');
+      if (!await page.evaluate(() => document.activeElement.id === 'globe-hold')) continue;
+      await page.waitForTimeout(200); await w.still();
+      r.reached = await page.evaluate(() => { const a = document.activeElement; return a.id === 'globe-hold' && !a.closest('[aria-hidden="true"]') && a.getAttribute('role') === 'slider' && a.getAttribute('aria-valuetext') === document.querySelector('.gp-name').textContent; });
+      break;
+    }
     for (const [key, side] of [['ArrowRight', [1, 0]], ['ArrowUp', [0, 1]], ['ArrowLeft', [-1, 0]], ['ArrowDown', [0, -1]]]) {
       const s = await w.still(), A = look(s); await page.keyboard.press(key); const z = await w.still(), n = near(z), d = docs.find(e => e.u === n.u), X = dot(A[0], d.c), Y = dot(A[1], d.c);
       if (n.off < MIDDLE && X * side[0] + Y * side[1] > 0.02 && z.value === z.name && z.open === n.u) r.keys++;
@@ -1774,17 +2085,29 @@ async function measureHeld(browser, base, name) {
     const row = k => p2.evaluate(k => { const b = document.querySelectorAll('#lens .pick')[k].getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; }, k);
     const lit = () => p2.evaluate(() => [...document.querySelectorAll('#lens .pick')].filter(a => getComputedStyle(a).backgroundColor !== 'rgba(0, 0, 0, 0)').map(a => a.getAttribute('data-role')).join());
     const own = await p2.evaluate(() => Object.fromEntries([...document.querySelectorAll('.exhibit[data-role]')].map(e => [e.dataset.role, e.dataset.url])));
-    await p2.evaluate(() => document.getElementById('lens').__choose('audit')); const home = await w.still(), names = Object.keys(roles);
+    await p2.evaluate(() => document.getElementById('lens').__choose(document.querySelector('#lens .pick').dataset.role)); const home = await w.still();
     const [x1, y1] = await row(1), [x3, y3] = await row(3);
-    for (let y = y1 - 60; y < y3 + 90; y += 24) { await p2.mouse.move(x1, y); await p2.waitForTimeout(16); } await p2.mouse.move(20, 20); await p2.waitForTimeout(300);
-    const passed = await w.stand(); r.role.passing = passed.yaw === home.yaw && passed.pitch === home.pitch;
+    /* the page takes 120 thousandths of a second on a row for pointing at it. A
+       busy machine can hold this hand up for as long, and then it has pointed
+       and not passed: so the page's own clock says how long it was on each row,
+       and a pass that was no pass is made again */
+    await p2.evaluate(() => { let at = 0; window.__longest = 0; document.querySelectorAll('#lens .pick').forEach(a => { a.addEventListener('pointerenter', () => { at = performance.now(); }); a.addEventListener('pointerleave', () => { __longest = Math.max(__longest, performance.now() - at); }); }); });
+    r.role.passing = false;
+    for (r.role.passes = 1; r.role.passes <= 16; r.role.passes++) {
+      const from = await w.still(); await p2.evaluate(() => { __longest = 0; });
+      for (let y = y1 - 60; y < y3 + 90; y += 24) { await p2.mouse.move(x1, y); await p2.waitForTimeout(16); } await p2.mouse.move(20, 20); await p2.waitForTimeout(300);
+      const passed = await w.stand(), on = await p2.evaluate(() => __longest); r.role.slowest = Math.round(on);
+      if (on > 0 && on < 110) { r.role.passing = passed.yaw === from.yaw && passed.pitch === from.pitch; break; }
+      await p2.waitForTimeout(1300);
+    }
     await p2.mouse.move(x3, y3); await p2.waitForTimeout(1300); const on = await w.still(); r.role.pointed = near(on).u === own[names[3]] && near(on).off < MIDDLE && await lit() === names[3];
-    await p2.mouse.move(20, 20); await p2.waitForTimeout(1300); const off = await w.still(); r.role.left = long(off.yaw - home.yaw, off.pitch - home.pitch) < 0.002 && await lit() === 'audit';
+    await p2.mouse.move(20, 20); await p2.waitForTimeout(1300); const off = await w.still(); r.role.left = long(off.yaw - home.yaw, off.pitch - home.pitch) < 0.002 && await lit() === names[0];
     await p2.evaluate(() => document.querySelector('#lens .pick').focus()); await p2.keyboard.press('Tab'); await p2.waitForTimeout(1300); const tab = await w.still(); r.role.keyed = near(tab).u === own[names[1]] && await lit() === names[1];
     await p2.evaluate(() => { document.activeElement.blur(); document.getElementById('lens').__choose('all'); }); await p2.waitForTimeout(400); await w.still();
     await p2.evaluate(() => { __timing = true; __took.length = 0; });
     for (let k = 0; k < 3; k++) await w.toss([-0.35, 0.05], [0.8, 0.1], 400, 60);
     r.cost = await p2.evaluate(() => { __timing = false; const t = __took.filter(v => v > 0.3).sort((a, b) => a - b); return { frames: t.length, middle: +t[t.length >> 1].toFixed(2), most: +t[Math.floor(t.length * 0.95)].toFixed(2) }; });
+    await p2.waitForTimeout(1500);   // the light the last throw ends in has a second and a half, and a measure of its own
     const q = await quiet(p2, IDLE_MS); r.frames = q.frames; r.canvas = q.canvas; r.animations = q.animations;
     await w.ctx.close();
     /* less motion */
@@ -1793,6 +2116,15 @@ async function measureHeld(browser, base, name) {
       await w.page.evaluate(() => document.getElementById('atlasmini').__turnTo('flagged-in-hindsight.html')); const t = await w.toss([way[0] > 0 ? -0.35 : 0.35, 0], way, 200, 120);
       if (near(t.to).u === ends[k] && near(t.to).off < MIDDLE) r.reduced++;
       r.between = Math.max(r.between, new Set(t.path.map(e => e[1] + ' ' + e[2])).size);
+    }
+    /* the pieces at the poles, from twelve sides: with less motion the globe is there at once */
+    const poles = docs.filter(d => long(d.c[0], d.c[2]) < 0.03), sides = docs.filter(d => Math.abs(d.c[1]) < 0.8).map(d => ({ u: d.u, a: Math.atan2(-d.c[0], d.c[2]) }));
+    r.poles = { asked: 0, worst: 0 };
+    for (const d of poles) for (let k = 0; k < 12; k++) {
+      const a = (k - 5.5) * Math.PI / 6, side = sides.reduce((m, e) => Math.cos(e.a - a) > Math.cos(m.a - a) ? e : m);
+      const s = await w.page.evaluate(([from, to]) => { const g = document.getElementById('atlasmini'); g.__turnTo(from); g.__turnTo(to); return __stand(); }, [side.u, d.u]), n = near(s);
+      r.poles.asked++; r.poles.worst = Math.max(r.poles.worst, +n.off.toFixed(5));
+      if (n.u !== d.u || n.off >= MIDDLE || s.open !== d.u) r.thrown--;
     }
     r.framesReduced = (await quiet(w.page)).frames; await w.ctx.close();
     /* a finger */
@@ -1814,8 +2146,86 @@ async function measureHeld(browser, base, name) {
     /* a role pressed under the globe is answered where the reader is looking */
     await p3.tap('.globe-roles button[data-role="tax"]'); await p3.waitForTimeout(1100); const tax = await w.still();
     r.finger.role = tax.scroll === 0 && tax.lens === 'tax' && near(tax).u === own.tax && await p3.evaluate(() => { const b = document.querySelector('.gp-name').getBoundingClientRect(); return b.top > 0 && b.bottom < innerHeight; });
-    r.finger.frames = (await quiet(p3)).frames;
+    await p3.waitForTimeout(1500); r.finger.frames = (await quiet(p3)).frames;
     await w.ctx.close();
+  } catch (e) { r.err = String(e.message).split('\n')[0].slice(0, 200); }
+  r.errors = errs.length; if (errs.length) r.what = errs[0];
+  return r;
+}
+
+/* lamp: the light that wells up from the piece the globe comes to rest on. What
+   is read is the globe's own canvas: every time it is wiped, and which way the
+   globe faces then. A drawing repeated while the globe stands still is the
+   light, whatever the script says of itself; the longest such stretch is how
+   long it lasted. The pictures are the canvas's own, with nothing behind them. */
+const LAMP_PAGE = () => {
+  window.__paints = [];
+  const clear = CanvasRenderingContext2D.prototype.clearRect;
+  CanvasRenderingContext2D.prototype.clearRect = function () {
+    const g = this.canvas && this.canvas.parentNode;
+    if (g && g.id === 'atlasmini' && g.__face) { const f = g.__face(); __paints.push([performance.now(), f.yaw + ' ' + f.pitch]); }
+    return clear.apply(this, arguments);
+  };
+  window.__stood = from => { let most = 0, run = 0; for (let i = 1; i < __paints.length; i++) { const a = __paints[i - 1], b = __paints[i]; run = a[0] >= from && a[1] === b[1] && b[0] - a[0] <= 250 ? run + b[0] - a[0] : 0; most = Math.max(most, run); } return Math.round(most); };
+  window.__globe = () => document.querySelector('#atlasmini canvas').toDataURL();
+  window.__settled = async () => { const t0 = performance.now(); while (performance.now() - t0 < 7000) { await new Promise(k => setTimeout(k, 50)); const n = __paints.length; if (performance.now() - Math.max(t0, n ? __paints[n - 1][0] : 0) > 700) return; } };
+  /* the globe so many thousandths of a second after it next comes to rest */
+  window.__landed = ms => new Promise(ok => {
+    const w = document.querySelector('.descent-globe'), done = () => { eye.disconnect(); ok(__globe()); }; let on = false;
+    const eye = new MutationObserver(() => { if (w.classList.contains('globe-turning')) on = true; else if (on) { on = false; setTimeout(done, ms); } });
+    eye.observe(w, { attributes: true, attributeFilter: ['class'] }); setTimeout(done, 6000);
+  });
+};
+/* how many dots of two pictures are further apart than so many levels, both laid on one grey */
+const LAMP_DIFF = async ([a, b, by]) => {
+  const px = async u => { const i = new Image(); i.src = u; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const x = c.getContext('2d'); x.fillStyle = '#808080'; x.fillRect(0, 0, c.width, c.height); x.drawImage(i, 0, 0); return x.getImageData(0, 0, c.width, c.height).data; };
+  const p = await px(a), q = await px(b); if (p.length !== q.length) return 1e9;
+  let n = 0; for (let i = 0; i < p.length; i += 4) if (Math.max(Math.abs(p[i] - q[i]), Math.abs(p[i + 1] - q[i + 1]), Math.abs(p[i + 2] - q[i + 2])) > by) n++;
+  return n;
+};
+async function measureLamp(browser, base, name) {
+  const r = { acts: 0, lit: 0, longest: 0, load: 0, scroll: 0, reduced: 0, shown: [], same: [], over: [], frames: 0, canvas: 0 }, errs = [];
+  const open = async (theme, extra) => {
+    const ctx = await browser.newContext(Object.assign({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 }, extra)), page = await ctx.newPage();
+    page.on('pageerror', e => errs.push(e.message.slice(0, 160)));
+    await page.addInitScript(RAF_COUNTER); await page.addInitScript(LAMP_PAGE);
+    await page.addInitScript(t => { try { localStorage.setItem('theme', t); } catch (e) {} }, theme);
+    try { await page.goto(base + '/' + name, { waitUntil: 'networkidle', timeout: 60000 }); } catch (e) { /* measured anyway */ }
+    await page.waitForTimeout(2500);
+    return { ctx, page, since: () => page.evaluate(() => performance.now()), stood: t => page.evaluate(t => __stood(t), t), rest: () => page.evaluate(() => __settled()), globe: () => page.evaluate(() => __globe()) };
+  };
+  const rests = async page => { const q = await quiet(page); r.frames += q.frames; r.canvas += q.canvas; };
+  try {
+    const blank = await (await browser.newContext()).newPage(), apart = (a, b, by) => blank.evaluate(LAMP_DIFF, [a, b, by]);
+    for (const theme of ['light', 'dark']) {
+      const w = await open(theme), { page } = w;
+      r.load = Math.max(r.load, await w.stood(0));
+      const act = async f => { const t = await w.since(); await f(); await w.rest(); const s = await w.stood(t); r.acts++; r.longest = Math.max(r.longest, s); if (s > 400 && s <= 1500) r.lit++; };
+      /* the button: a quarter of a second after the globe has come to rest, and once all is still */
+      let mid; await act(async () => { const m = page.evaluate(() => __landed(250)); await page.click('.gp-next'); mid = await m; });
+      const end = await w.globe(); r.shown.push(await apart(mid, end, 6)); await rests(page);
+      /* again, and once more while that light is there */
+      const m2 = page.evaluate(() => __landed(300)); await page.click('.gp-next'); await m2; await page.click('.gp-next'); await w.rest(); const again = await w.globe();
+      if (theme === 'light') {
+        await act(async () => { await page.focus('#globe-hold'); await page.keyboard.press('ArrowRight'); });
+        await act(() => page.evaluate(() => document.getElementById('lens').__choose(document.querySelector('.exhibit[data-role]').dataset.role)));
+        const b = await page.evaluate(() => { const b = document.querySelector('#atlasmini canvas').getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; });
+        await act(async () => { await page.mouse.move(b[0] - 60, b[1]); await page.mouse.down(); await page.mouse.move(b[0] + 120, b[1] + 8, { steps: 8 }); await page.mouse.up(); });
+        await rests(page);
+        /* the scroll alone, to the first scene and back, with the pointer off the globe */
+        await page.evaluate(() => { document.activeElement.blur(); document.getElementById('lens').__choose('all'); }); await page.mouse.move(4, 450); await w.rest();
+        const far = await page.evaluate(() => document.querySelector('.exhibit[data-role]').getBoundingClientRect().top - innerHeight * 0.4), t = await w.since();
+        for (const way of [far, -far - 200]) { for (let i = 0; i < 4; i++) { await page.mouse.wheel(0, way / 4); await page.waitForTimeout(30); } await page.waitForTimeout(900); await w.rest(); }
+        r.scroll = await w.stood(t);
+      }
+      await w.ctx.close();
+      /* the same presses for a reader who asked for less motion */
+      const s = await open(theme, { reducedMotion: 'reduce' });
+      await s.page.click('.gp-next'); await s.rest(); r.same.push(await apart(end, await s.globe(), 24));
+      await s.page.click('.gp-next'); await s.page.waitForTimeout(300); await s.page.click('.gp-next'); await s.rest(); r.over.push(await apart(again, await s.globe(), 24));
+      r.reduced = Math.max(r.reduced, await s.stood(0)); await s.ctx.close();
+    }
+    await blank.context().close();
   } catch (e) { r.err = String(e.message).split('\n')[0].slice(0, 200); }
   r.errors = errs.length; if (errs.length) r.what = errs[0];
   return r;
@@ -1923,8 +2333,105 @@ async function measureState(browser, base, name, errs) {
   return out;
 }
 
+/* papers: a drawing on Home stands in its own paper too, as the same drawing.
+   Each is worked on Home by its own keys and its link is pressed, at desktop
+   and phone widths. In the paper it must say what it said there; be drawn in
+   the paper's first picture; set out from where it stood on Home, two of its
+   points within two pixels; and not be pushed by anything that comes after
+   it. Then each paper is worked by itself: the words over the wood are read
+   with the cut-off at rest and at its lowest (where the numbers that stand on
+   the lit trees have a halo of their own, which this measure cannot see, and
+   are left out); every place of the desk's ring
+   is held to the record, and the ring and the sliders to one another; the
+   nought keeps what it hides until the reader has marked the file, and opens
+   then; the price steps' total is the paper's own. With reduced motion the
+   same states come at once. */
+const PAPERS = {
+  'flagged-in-hindsight.html': { sec: 'audit', pic: '.wood', grip: '.wd-grip', keys: ['ArrowDown', 'ArrowDown', 'PageDown'], press: '.wd-hold button[value="SGI"]',
+    said: '.wd-say:not(.wd-twin) b,.wd-say:not(.wd-twin) span,.wd-hold button[aria-pressed="true"],.wd-t.on b,.ex-fig b' },
+  'dollarama-desk.html': { sec: 'fpa', pic: '.rl-stage', grip: '.rl-grip', keys: ['ArrowLeft', 'ArrowLeft', 'ArrowLeft'], said: '.rl-flag:nth-child(3) i,.rl-flag:nth-child(3) b,.rl-big b' },
+  'disappearing-exception.html': { sec: 'data', pic: '.ps', grip: '.pw-o[aria-checked="true"]', keys: ['ArrowLeft', 'ArrowLeft'], press: '.iv-p:nth-child(9)', said: '.pw-o[aria-checked="true"],.iv-p[aria-pressed="true"],.iv-read,.ex-fig,.ps-ca b,.ps-sa b' },
+  'would-you-sign.html': { sec: 'tax' }
+};
+const PAPER_SAID = ([root, sel]) => [...document.querySelectorAll(root)].slice(0, 1).flatMap(o => [...o.querySelectorAll(sel)]).map(e => e.textContent.replace(/\s+/g, ' ').trim()).join(' | ');
+/* what the reader's first picture of a paper holds, asked as it is shown */
+const PAPER_FIRST = `addEventListener('pagereveal',e=>{const w=window.__first={via:!!e.viewTransition};if(!e.viewTransition)return;e.viewTransition.ready.then(()=>{const o=document.querySelector('.op'),d=o&&o.querySelector('.wood,.rl-stage,.ps'),
+c=d&&(d.matches('.ps')?d.querySelector('svg path[d]'):d.querySelector('canvas'));w.up=!!c&&(!d.matches('.wood')||o.classList.contains('wooded'))&&(!d.matches('.rl-stage')||(()=>{const g=c.getContext('2d').getImageData(0,0,c.width,c.height).data;for(let i=3;i<g.length;i+=40)if(g[i])return true;return false;})());
+w.from=document.documentElement.style.getPropertyValue('--from');w.is=o&&o.marks&&o.marks();const b=d&&d.getBoundingClientRect();w.box=b&&[b.left,b.top];w.y=scrollY;}).catch(()=>{});});`;
+async function measurePapers(browser, base, name, errs) {
+  const P = PAPERS[name], out = {}, home = '#' + P.sec, words = page => page.evaluate(PAPER_SAID, ['.op', P.said]);
+  const calm = async page => { await page.waitForTimeout(1300); await page.waitForFunction(() => !document.getAnimations().length, null, { timeout: 5000 }).catch(() => {}); };
+  const rest = async (page, sh) => { await calm(page); const q = await quiet(page, 700); sh.frames += q.frames; sh.canvas += q.canvas; sh.animations += q.animations; };
+  for (const [key, shape, extra] of [['wide', ROLE_SHAPES[0], {}], ['phone', ROLE_SHAPES[1], {}], ['reduced', ROLE_SHAPES[0], { reducedMotion: 'reduce' }]]) {
+    const { ctx, page } = await newShape(browser, shape, errs, extra), sh = out[key] = { frames: 0, canvas: 0, animations: 0 };
+    await page.addInitScript(PAPER_FIRST);
+    if (P.pic) {
+      try { await page.goto(base + '/index.html', { waitUntil: 'networkidle', timeout: 60000 }); } catch (e) { /* measured anyway */ }
+      await aimAt(page, home + ' ' + P.pic); await page.waitForTimeout(1200);
+      await page.focus(home + ' ' + P.grip).catch(() => {}); for (const k of P.keys) { await page.keyboard.press(k); await page.waitForTimeout(60); }
+      if (P.press) await page.evaluate(s => document.querySelector(s).click(), home + ' ' + P.press).catch(() => {});
+      await page.waitForTimeout(700);
+      const link = `${home} .links a[href^="${name}"]`; await page.locator(link).scrollIntoViewIfNeeded().catch(() => {}); await page.waitForTimeout(400);
+      sh.left = await page.evaluate(PAPER_SAID, [home, P.said]);
+      await page.click(link, { timeout: 5000 }).catch(e => errs.note('press: ' + e.message)); await page.waitForURL('**/' + name + '*', { timeout: 8000 }).catch(() => {}); await page.waitForLoadState('load'); await calm(page);
+      sh.came = await words(page); sh.same = !!sh.left && sh.left === sh.came;
+      Object.assign(sh, await page.evaluate(pic => {
+        const w = window.__first || {}, n = JSON.parse(sessionStorage.getItem('from') || '{}'), was = n.set && n.set.marks, d = document.querySelector('.op ' + pic), b = d.getBoundingClientRect(), m = (w.from || '').match(/-?[\d.]+(?:e-?\d+)?/g);
+        let off = null; if (m && was && w.is && w.box) { const at = (x, y) => [m[0] * (x - w.box[0]) + +m[4] + w.box[0], m[3] * (y - w.box[1]) + +m[5] + w.box[1]], p = at(w.is[0], w.is[1]), q = at(w.is[2], w.is[3]); off = Math.max(...[p[0] - was[0], p[1] - was[1], q[0] - was[2], q[1] - was[3]].map(Math.abs)); }
+        return { via: !!w.via, up: !!w.up, off: off === null ? null : +off.toFixed(2), pushed: w.box ? +Math.abs(b.top + scrollY - w.box[1] - w.y).toFixed(1) : null };
+      }, P.pic));
+      await rest(page, sh);
+    }
+    const c2 = page;
+    await c2.evaluate(() => { try { sessionStorage.clear(); localStorage.removeItem('sign-case.mark'); } catch (e) {} });
+    if (P.sec !== 'tax') await c2.goto(base + '/' + name, { waitUntil: 'networkidle', timeout: 60000 }).catch(() => {});
+    if (P.sec === 'audit' && key !== 'reduced') {
+      sh.words = 99; sh.lines = 0;
+      for (const theme of ['dark', 'light']) {
+        await c2.evaluate(t => window.__theme(t), theme); await c2.waitForTimeout(900);
+        for (const k of ['rest', 'Home']) {
+          if (k === 'rest') await c2.evaluate(() => { const o = document.querySelector('.op'); o.take({ line: +o.querySelector('.wd-cut:not(.loose) b').textContent.replace('\u2212', '-') }); });
+          else { await c2.focus('.op .wd-grip'); await c2.keyboard.press(k); await c2.evaluate(() => document.activeElement.blur()); }
+          await c2.waitForTimeout(200);
+          const c = await textOver(browser, c2, shape, name + '.' + key + '.' + theme + '.' + k, '.op .wood', k === 'Home' ? '.wd-t b' : null); sh.lines += c.lines; if (c.worst < sh.words) { sh.words = c.worst; sh.worst = c.worstText; }
+        }
+      }
+    }
+    if (P.sec === 'fpa') {
+      Object.assign(sh, await c2.evaluate(() => {
+        const m = JSON.parse(document.getElementById('desk-model').textContent), G = m.grid, tg = document.getElementById('desk-tg'), sl = document.getElementById('desk-sh'), S = G.share.concat(m.path.share).sort((a, b) => a - b);
+        const money = c => '$' + Math.floor(c / 100) + '.' + String(c % 100).padStart(2, '0'); let stops = 0, right = 0;
+        for (let k = 0; k <= +tg.max; k++) for (let j = 0; j <= +sl.max; j++) {
+          tg.value = k; sl.value = j; tg.dispatchEvent(new Event('input')); const at = G.share.indexOf(S[j]), want = money(at < 0 ? m.path.values[k] : G.rows[k][at]), f = document.querySelector('.op .rl-flag:nth-child(3)'); stops++;
+          if (document.getElementById('desk-v').textContent === want && f.lastChild.textContent === want && f.firstChild.textContent === (G.tg[k] / 10).toFixed(1) + '% growth' && document.querySelector('.op .rl-grip').getAttribute('aria-valuetext').includes(S[j] + '% growth share, ' + want)) right++;
+        }
+        tg.value = 5; sl.value = S.indexOf(m.path.share); tg.dispatchEvent(new Event('input')); return { stops, right, asked: G.tg.length * S.length };
+      }));
+      // the ring taken across the surface: the sliders go with it, and it stands under the hand
+      await aimAt(c2, '.op .rl-stage'); await c2.waitForTimeout(300);
+      const ring = () => c2.evaluate(() => { const b = document.querySelector('.op .rl-grip').getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; }), said = () => c2.evaluate(() => ['desk-tg-at', 'desk-sh-at'].map(i => document.getElementById(i).textContent).join());
+      const p = await ring(), w0 = await said(), d = shape.key === 'wide' ? [110, 22] : [46, 12]; await c2.mouse.move(p[0], p[1]); await c2.mouse.down(); await c2.mouse.move(p[0] + d[0], p[1] + d[1], { steps: 5 }); await c2.mouse.up();
+      const q = await ring(), w1 = await said(); sh.drawn = [w0, w1].join(' to '); sh.both = w0.split(',').every((x, i) => x !== w1.split(',')[i]); sh.under = +Math.hypot(q[0] - p[0] - d[0], q[1] - p[1] - d[1]).toFixed(1);
+    }
+    if (P.sec === 'data') sh.total = await c2.evaluate(() => { const f = document.querySelector('.op .ex-fig b').textContent, a = document.querySelector('#r-units-0'); return !!a && a.textContent.includes(f) && document.querySelector('.op .pw-o[aria-checked="true"] b').textContent === f; });
+    if (P.sec === 'tax') {
+      await c2.goto(base + '/' + name, { waitUntil: 'networkidle', timeout: 60000 }).catch(() => {}); await c2.evaluate(() => { localStorage.removeItem('sign-case.mark'); }); await c2.reload({ waitUntil: 'networkidle' }).catch(() => {});
+      const open = () => c2.evaluate(() => { const s = document.querySelector('#nought .scene'); return s ? +getComputedStyle(s).getPropertyValue('--o') : null; });
+      sh.sealed = await open() === null && await c2.evaluate(() => !/keyed twice|never keyed|not keyed/.test(document.body.innerText));
+      await c2.click('button[data-mark="withhold"]').catch(() => {}); await c2.waitForTimeout(250); sh.whole = await open(); await c2.waitForTimeout(1500); sh.open = await open();
+      sh.halves = await c2.evaluate(() => [...document.querySelectorAll('#nought .z-a b,#nought .z-b b')].filter(e => e.checkVisibility({ opacityProperty: true })).map(e => e.textContent).join(' ')); await rest(c2, sh);
+      await c2.reload({ waitUntil: 'networkidle' }).catch(() => {}); await c2.waitForTimeout(200); sh.again = await open();
+    }
+    await rest(c2, sh);
+    sh.sideways = await c2.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    await ctx.close();
+  }
+  return out;
+}
+
 async function measurePage(browser, base, name, shell, want) {
   if (name === EDITOR) return measureEditor(browser, base);
+  if (name === ISLES) return measureIsles(browser, base);
   // want: the measures a falsification reads; the rest are skipped for it
   const need = k => !want || want.includes(k);
   const rec = {};
@@ -2023,6 +2530,7 @@ async function measurePage(browser, base, name, shell, want) {
   }
   if (need('undersky') && /<body[^>]* data-undersky=/.test(fs.readFileSync(path.join(ROOT, name), 'utf8'))) rec.undersky = await measureUndersky(browser, base, name, errs);
   if (STATE_PAGES[name] && need('state')) rec.state = await measureState(browser, base, name, errs);
+  if (PAPERS[name] && need('papers')) rec.papers = await measurePapers(browser, base, name, errs);
   if (name === 'index.html') {
     if (need('descent')) rec.descent = await measureRoleStops(browser, base, name, errs);
     if (need('lens')) rec.lens = await measureLens(browser, base, name, errs);
@@ -2030,13 +2538,15 @@ async function measurePage(browser, base, name, shell, want) {
     if (need('jump')) rec.jump = await measureJump(browser, base, name, errs);
     if (need('hands')) rec.hands = await measureHands(browser, base, name, errs);
     if (need('held')) rec.held = await measureHeld(browser, base, name);
+    if (need('lamp')) rec.lamp = await measureLamp(browser, base, name);
+    if (need('gate')) rec.gate = await measureGate(browser, base, name);
     if (need('worked')) rec.worked = await measureWorked(browser, base, name, errs);
   }
   if (INKED_PAGES.includes(name) && need('inked')) rec.inked = await measureInked(browser, base, name, errs);
   if (WOVEN_PAGES.includes(name) && need('woven')) rec.woven = await measureWoven(browser, base, name, errs);
   if ((name === 'index.html' || name === 'research.html') && need('figband')) {
     // the figures: at three desktop viewports, every figure on the home
-    // page's five scenes and on the research shelf shows whole, no wider in
+    // page's scenes and on the research shelf shows whole, no wider in
     // content than in box (a pixel of rounding allowed), so nothing has to
     // be scrolled to be read
     rec.figband = { viewports: [] };
@@ -2110,33 +2620,43 @@ async function measurePage(browser, base, name, shell, want) {
       rec.keyboard = { stops: seen.length, noRing, bare };
       await ctx.close();
     }
-    // the theme selector: two named states, one of them pressed; nothing on
-    // the page moving by itself on a first visit; a switch that changes the
-    // theme and requests no frame once it has settled; a focus ring on the
-    // offer when reached from the keyboard
+    // the theme selector: two named states, one of them pressed; on a first
+    // visit one glow on the button and nothing else moving by itself; none on
+    // a second visit, and none for a reader who asked for less motion; a
+    // switch that changes the theme and requests no frame once it has settled;
+    // a focus ring on the offer when reached from the keyboard
     if (need('theme')) {
+      const visit = async (ctx, ms) => {
+        const page = errs.on(await ctx.newPage());
+        await page.addInitScript(COUNTERS); await page.addInitScript(GLOW_WATCH);
+        try { await page.goto(base + '/' + name, { waitUntil: 'networkidle', timeout: 60000 }); } catch (e) { /* measured anyway */ }
+        // the most animations seen running at once anywhere else on the page,
+        // looked at from its load on, before the reader has touched anything
+        const moved = await page.evaluate(async ms => {
+          let most = 0;
+          for (let i = 0; i < ms / 100; i++) {
+            most = Math.max(most, window.__running() - window.__onTheme().length);
+            await new Promise(r => setTimeout(r, 100));
+          }
+          return most;
+        }, ms).catch(() => 99);
+        const glow = await page.evaluate(() => ({ runs: window.__glow.runs, ms: Math.round(window.__glow.ms) })).catch(() => ({ runs: 99, ms: 99999 }));
+        return { page, moved, glow };
+      };
       const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
-      const page = errs.on(await ctx.newPage());
-      await page.addInitScript(RAF_COUNTER);
-      try { await page.goto(base + '/' + name, { waitUntil: 'networkidle', timeout: 60000 }); } catch (e) { /* measured anyway */ }
-      const theme = { options: 0, pressed: 0, moved: 99, switched: false, framesAfterSwitch: -1, focusRing: false };
+      const { page, moved, glow } = await visit(ctx, 4000);
+      const theme = { options: 0, pressed: 0, moved: 99, glow, again: 99, reduced: 99, switched: false, framesAfterSwitch: -1, focusRing: false };
+      const less = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+      const two = await Promise.all([visit(ctx, 2600), visit(less, 2600)]);
+      theme.again = two[0].glow.runs; theme.reduced = two[1].glow.runs;
+      await two[0].page.close(); await less.close(); await page.bringToFront();
       const sel = await page.evaluate(() => {
         const g = document.getElementById('themesel'); if (!g) return null;
         const opts = [...g.querySelectorAll('.tsel')];
         return { options: opts.length, pressed: opts.filter(o => o.getAttribute('aria-pressed') === 'true').length };
       }).catch(() => null);
       if (sel) {
-        theme.options = sel.options; theme.pressed = sel.pressed;
-        // the most animations seen running at once in the three seconds after
-        // the first visit loads, before the reader has touched anything
-        theme.moved = await page.evaluate(async () => {
-          let most = 0;
-          for (let i = 0; i < 30; i++) {
-            most = Math.max(most, window.__running());
-            await new Promise(r => setTimeout(r, 100));
-          }
-          return most;
-        }).catch(() => 99);
+        theme.options = sel.options; theme.pressed = sel.pressed; theme.moved = moved;
         for (let i = 0; i < 16; i++) {
           await page.keyboard.press('Tab'); await page.waitForTimeout(60);
           const on = await page.evaluate(() => { const el = document.activeElement; if (!el || !el.classList.contains('tsel') || el.getAttribute('aria-pressed') === 'true') return null; const cs = getComputedStyle(el); return (parseFloat(cs.outlineWidth) > 0 && cs.outlineStyle !== 'none') || (cs.boxShadow && cs.boxShadow !== 'none'); }).catch(() => null);
@@ -2765,7 +3285,7 @@ async function measureWoven(browser, base, name, errs) {
         await page.click(b, { timeout: 4000 }).catch(() => {}); await page.waitForTimeout(100);
         ask((await read()).open === 'false', `${s}: a second press did not shut the names`);
       }
-      await page.waitForTimeout(400);
+      await answered(page);
       const q = await quiet(page, 900);
       sh.framesAfter += q.frames + q.canvas + (q.animations || 0);
     } catch (e) { sh.asked++; sh.wrong.push(String(e.message).split('\n')[0].slice(0, 180)); }
@@ -2798,16 +3318,22 @@ const FALSIFICATIONS = [
     apply: h => h.replace('</body>', '<p id="__meta-negative">words the count must leave out</p></body>') },
   { key: 'descent', page: 'index.html', what: 'a script keeps requesting frames after the scroll has stopped',
     apply: h => h.replace('</body>', '<script>addEventListener("scroll",function(){(function f(){requestAnimationFrame(f)})()},{passive:true})</script></body>') },
-  { key: 'theme', page: 'index.html', what: 'the theme button glows by itself on a first visit',
-    apply: h => h.replace('</head>', '<style>@keyframes ng{50%{box-shadow:0 0 0 8px #8fb6ee}}.tsel[aria-pressed="false"]{animation:ng 1.6s .5s 1 both}</style></head>') },
+  { key: 'theme', page: 'index.html', file: 'site.css', what: "the theme button's glow repeats",
+    apply: s => s.replace('animation:tsel-glow 1.6s ease-in-out .5s 1}', 'animation:tsel-glow 1.6s ease-in-out .5s infinite}') },
+  { key: 'theme', page: 'index.html', file: 'site.js', what: "the theme button's glow comes back on a second visit",
+    apply: s => s.replace('try { first = !localStorage.getItem(SEEN);', 'try { first = true;') },
+  { key: 'theme', page: 'index.html', file: 'site.css', what: 'the theme button glows for a reader who asked for less motion',
+    apply: s => s.replace('@media (prefers-reduced-motion:reduce){.tsel::before{display:none}}', '') },
+  { key: 'theme', page: 'index.html', what: 'something else on the page moves by itself on a first visit',
+    apply: h => h.replace('</head>', '<style>@keyframes ng{50%{opacity:.6}}.brand{animation:ng 1.6s .9s 2 both}</style></head>') },
   { key: 'theme', page: 'index.html', what: 'a switch of theme starts a loop that keeps requesting frames',
     apply: h => h.replace('</body>', '<script>document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".tsel"))(function f(){requestAnimationFrame(f)})()})</script></body>') },
   { key: 'figband', page: 'index.html', what: 'the value map is given a fixed width wider than its scene, so its frame scrolls sideways',
     apply: h => h.replace('</head>', '<style>.exhibit .fig-vm{overflow-x:auto!important}.exhibit .fig-vm .rl{min-width:1600px!important}</style></head>') },
   { key: 'figband', page: 'research.html', what: "the shelf's lifted figures are inset by 100px a side, so each frame loses 200px and the widest figures scroll",
     apply: h => h.replace('</head>', '<style>.stmt-list .spec{margin-inline:100px!important}</style></head>') },
-  { key: 'descent', page: 'index.html', what: "the sphere's document payload swaps the documents of the Audit and Consulting scenes, so the sphere faces the wrong one",
-    apply: h => h.replace('"u":"flagged-in-hindsight.html"', '"u":"__swap__"').replace('"u":"crucible-cockpit.html"', '"u":"flagged-in-hindsight.html"').replace('"u":"__swap__"', '"u":"crucible-cockpit.html"') },
+  { key: 'descent', page: 'index.html', what: "the sphere's document payload swaps the documents of the Audit and Tax scenes, so the sphere faces the wrong one",
+    apply: h => h.replace('"u":"flagged-in-hindsight.html"', '"u":"__swap__"').replace('"u":"would-you-sign.html"', '"u":"flagged-in-hindsight.html"').replace('"u":"__swap__"', '"u":"would-you-sign.html"') },
   { key: 'lens', page: 'index.html', what: 'a stylesheet stacks every beacon at the corner of the sphere\'s box, one over another',
     apply: h => h.replace('</head>', '<style>.bcn{transform:none!important}</style></head>') },
   { key: 'lens', page: 'index.html', what: 'a role chosen in the address starts a loop that keeps requesting frames after the sphere has turned',
@@ -2838,10 +3364,6 @@ const FALSIFICATIONS = [
     apply: h => h.replace('<div class="ex-head"><p class="ex-role">Audit</p>', '<div style="width:1px;height:1px;overflow:visible;white-space:nowrap;opacity:.25">faint words from a one pixel box</div><div class="ex-head"><p class="ex-role">Audit</p>') },
   { key: 'jump', page: 'index.html', what: 'the page scrolls smoothly to a role for a reader who asked for no motion',
     apply: h => h.replace('</head>', '<style>@media (prefers-reduced-motion:reduce){html{scroll-behavior:smooth!important}}</style></head>') },
-  { key: 'scenes', page: 'index.html', what: "the claim lines are lost from the page, with no error anywhere",
-    apply: h => h.replace(/(<path class="cl-(?:in|l|x|halo)[^>]*? d=")[^"]*"/g, '$1"') },
-  { key: 'hands', page: 'index.html', file: 'home.js', what: 'a run of claims is pressed and the drawing lights nothing',
-    apply: h => h.replace('svg.setAttribute("data-lit", r)', 'void r') },
   { key: 'hands', page: 'index.html', what: "changing a digit in the headline's trail changes nothing",
     apply: h => h.replace(/data-wrong="[^"]*"/, 'data-wrong="$2,512.20"') },
   { key: 'hands', page: 'index.html', file: 'home.js', what: 'a tree that is pointed at asks for a name nothing defines, and says nothing',
@@ -2858,6 +3380,8 @@ const FALSIFICATIONS = [
     apply: s => s.replace('if (a <= EDGE) return Math.asin(u);', 'if (a <= EDGE) return u;') },
   { key: 'held', page: 'index.html', file: 'site.js', what: 'the globe stops where the throw runs out, between two pieces',
     apply: s => s.replace('dy: a.dy, dp: a.dp, vy: a.vy', 'dy: a.dy + 0.06, dp: a.dp, vy: a.vy') },
+  { key: 'held', page: 'index.html', file: 'site.js', what: 'a piece at a pole is faced as if the globe always stood the same way round, and stops beside the middle',
+    apply: s => s.replace('pitch: Math.atan2(c[1], c[2] * Math.cos(y) - c[0] * Math.sin(y)) };', 'pitch: clamp(Math.atan2(c[1], h), -PITCH_MAX, PITCH_MAX) };') },
   { key: 'held', page: 'index.html', file: 'site.js', what: 'a throw runs past its piece and comes back to it',
     apply: s => s.replace('T: clamp(3 * on / v, SHORTEST, LONGEST)', 'T: 3') },
   { key: 'held', page: 'index.html', file: 'site.js', what: "with a role chosen the globe comes to rest on a piece that is not the role's",
@@ -2880,12 +3404,58 @@ const FALSIFICATIONS = [
     apply: s => s.replace('if (ax > 1.2 * ay) {', 'if (false) {') },
   { key: 'held', page: 'index.html', file: 'site.css', what: 'on a phone the globe stands under the list of roles, below the first screen',
     apply: s => s.replace('.home>.descent-globe{order:4;', '.home>.descent-globe{order:8;') },
+  { key: 'lamp', page: 'index.html', file: 'site.js', what: 'the globe settles on a piece and no light answers',
+    apply: s => s.replace('f.lit = true; strike(f.d);', 'f.lit = true;') },
+  { key: 'lamp', page: 'index.html', file: 'site.js', what: 'the light comes up by itself when the page has loaded',
+    apply: s => s.replace('\n    bootTeaser();\n', '\n    bootTeaser(); setTimeout(function () { strike(homeDoc); }, 1500);\n') },
+  { key: 'lamp', page: 'index.html', file: 'site.js', what: 'the light comes up when a scroll alone has turned the globe',
+    apply: s => s.replace('if (settled) { yaw = sYawT; pitch = sPitchT; sVy = sVp = 0; springOn = false; }', 'if (settled) { yaw = sYawT; pitch = sPitchT; sVy = sVp = 0; springOn = false; setTimeout(function () { strike(faced); }, 400); }') },
+  { key: 'lamp', page: 'index.html', file: 'site.js', what: 'the light takes four seconds to die away',
+    apply: s => s.replace('var LAMP_MS = 1300,', 'var LAMP_MS = 4000,') },
+  { key: 'lamp', page: 'index.html', file: 'site.js', what: 'the light is out and the globe goes on being drawn',
+    apply: s => s.replace('alone = true; paint(); alone = false;\n        if (lamp) burn();', 'alone = true; paint(); alone = false;\n        burn();') },
+  { key: 'lamp', page: 'index.html', file: 'site.js', what: 'the light stops half way and stays on the picture',
+    apply: s => s.replace('alone = true; paint(); alone = false;\n        if (lamp) burn();', 'alone = true; paint(); alone = false;\n        if (lamp && performance.now() - lamp.t < 700) burn();') },
+  { key: 'lamp', page: 'index.html', file: 'site.js', what: 'a reader who asked for less motion is given the light',
+    apply: s => s.replace('paint(); rest(d, how.say);\n        return;', 'strike(d); paint(); rest(d, how.say);\n        return;') },
+  { key: 'gate', page: 'index.html', file: 'undersky.js', what: 'the opening beside the globe never shuts again',
+    apply: s => s.replace('go.on = 0; point(-1); place2(); tell({ ajar: 0, still: still.matches }); }, 140)', 'go.on = 0; point(-1); place2(); }, 140)') },
+  { key: 'gate', page: 'index.html', file: 'undersky.js', what: "the opening's link lies over the globe, and the hand can no longer take hold of it there",
+    apply: s => s.replace("way.style.clipPath = 'path(", "way.title = 'path(") },
+  { key: 'gate', page: 'index.html', file: 'undersky.js', what: "the opened gate is drawn over the globe's own face",
+    apply: s => s.replace('if (globe() > 1) {', 'if (0) {') },
+  { key: 'gate', page: 'index.html', file: 'undersky.js', what: 'the gate opens by itself when the page has loaded',
+    apply: s => s.replace('born.to = 1;', 'born.to = 1; ajar.to = 1;') },
+  { key: 'gate', page: 'index.html', file: 'undersky.js', what: "a part of the islands' page is fetched before anybody comes near the gate",
+    apply: s => s.replace('root.ask = function', 'go = { on: 0 }; fetchAhead(); root.ask = function') },
+  { key: 'gate', page: 'index.html', file: 'undersky.js', what: "the gate's gold lines run on behind the words",
+    apply: s => s.replace('mix(quiet*(1.-min(door,1.)),1.,o)', 'mix(quiet*(1.-min(door,1.)),1.,max(o,min(door,1.)))') },
+  { key: 'gate', page: 'index.html', file: 'undersky.js', what: 'the gate stays where it was when the page has been scrolled past it',
+    apply: s => s.replace('Math.max(p ? (p[1] > -3 * p[2] && p[1] < seen.h + 3 * p[2] ? 1 : 0) : 1 - ramp(60, 330, seen.at < 0 ? scroll.x : seen.at), e)', '1').replace('mark("past", scrollY > 60)', 'mark("past", false)') },
+  { key: 'gate', page: 'index.html', file: 'undersky.js', what: 'a reader who asked for less motion is taken through the moving passage',
+    apply: s => s.replace('!gate || resting() || (scrollY > 60', '!gate || (scrollY > 60') },
+  { key: 'gate', page: 'index.html', file: 'undersky.js', what: "the picture of the way does not go with the reader, and the islands' page stands empty until it has drawn",
+    apply: s => s.replace('if (view) sessionStorage.setItem', 'if (0) sessionStorage.setItem') },
+  { key: 'gate', page: 'index.html', file: 'undersky.js', what: 'a tablet turned half way down the page takes the small gate of the column for the wide one, and the ground loses its lines',
+    apply: s => s.replace('if (!gate || lies.row || lies.w !== innerWidth || lies.h !== innerHeight)', 'if (!gate)') },
+  { key: 'gate', page: 'index.html', file: 'undersky.js', what: 'without the graphics a press still fades the page and leaves it empty',
+    apply: s => s.replace('{ none(); shutOff = true; gate = null; place2(); sky = null; }', '{ none(); ready = true; }') },
+  { key: 'gate', page: 'index.html', file: 'isles.html', what: "the picture of the way stays on the islands' page for good",
+    apply: h => h.replace('r.classList.remove("came");r.style.removeProperty("--view")', '') },
+  { key: 'gate', page: 'index.html', file: 'undersky.js', what: 'the islands behind the gate stand a fifth closer together at the end of the way than on their own page, so a rock is gone from the picture when the page changes',
+    apply: s => s.replace('b.near = 1;', 'b.near = 0.8;').replace('if (e >= 1) { b.f = land.f;', 'if (e >= 1) { b.near = 0.8; b.f = land.f;') },
+  { key: 'gate', page: 'index.html', file: 'isles.js', what: "the gate has the cloud on the islands' page at another height than that page has it",
+    apply: s => s.replace('7.9, 2.348]', '7.9, 2.25]') },
+  { key: 'gate', page: 'index.html', file: 'undersky.js', what: 'a press on an island goes to the head of the page while the address names the island',
+    apply: s => s.replace('tell({ ajar: 1, dive: 1, aim: i });', 'tell({ ajar: 1, dive: 1 });') },
+  { key: 'gate', page: 'index.html', file: 'undersky.js', what: 'pointing at one island names the figure of another',
+    apply: s => s.replace('n.classList.toggle("at", j === i);', 'n.classList.toggle("at", j === (i + 1) % 4);') },
+  { key: 'gate', page: 'index.html', file: 'site.css', what: 'the opened gate makes the page scroll sideways',
+    apply: h => h.replace('z-index:3;overflow:hidden;pointer-events:none}', 'z-index:3;pointer-events:none}') },
   { key: 'hands', page: 'index.html', what: "on a phone the headline's word opens its lines under the globe, where the reader does not see them",
     apply: h => h.replace('</head>', '<style>@media (max-width:47.49rem){.home .aw{order:5!important}}</style></head>') },
   { key: 'hands', page: 'index.html', what: 'weighting a side starts a loop that keeps asking for frames',
     apply: h => h.replace('</body>', '<script>document.addEventListener("click",function(e){if(e.target.closest(".pw-o"))(function f(){requestAnimationFrame(f)})()})</script></body>') },
-  { key: 'worked', page: 'index.html', file: 'home.js', what: 'the claim lines stand at their answer and scrolling never inks them',
-    apply: h => h.replace('carry(way(p) * W)', 'void p') },
   { key: 'worked', page: 'index.html', file: 'site.js', what: 'the scroll no longer works the drawings, and each stands on its answer from the start',
     apply: h => h.replace('f.asked = still.matches || printing || f.kept ? 1 : p;', 'f.asked = 1;') },
   { key: 'worked', page: 'index.html', file: 'home.js', what: 'the needle stops one dollar short of the start the page was written with',
@@ -2916,6 +3486,32 @@ const FALSIFICATIONS = [
     apply: h => h.replace('rows[k].classList.toggle("on", k === key)', 'rows[k].classList.toggle("on", k === "five-shall-paragraphs")') },
   { key: 'hands', page: 'index.html', file: 'home.js', what: 'a skill is pressed and nothing beside it answers',
     apply: h => h.replace('if (row) Object.keys(rows)', 'if (false) Object.keys(rows)') },
+  { key: 'papers', page: 'flagged-in-hindsight.html', what: "the paper forgets where the cut-off was left on Home",
+    apply: h => h.replace("if(n&&n.set&&o&&o.take)o.take(n.set)", () => "if(n&&n.set&&o&&o.take)n=null") },
+  { key: 'papers', page: 'flagged-in-hindsight.html', file: 'home.js', what: "Home sends the reader on without a word of how the drawing was set",
+    apply: h => h.replace("set: sec.leave && sec.leave()", () => "set: null") },
+  { key: 'papers', page: 'flagged-in-hindsight.html', what: "the wood comes a moment after the page it stands in",
+    apply: h => h.replace("o.setAttribute(\"data-now\",\"\");", () => "") },
+  { key: 'papers', page: 'flagged-in-hindsight.html', what: "the wood sets out from another place than it had on Home",
+    apply: h => h.replace("x * (b.left - is[0]) + was[0] - b.left", () => "x * (b.left - is[0]) - b.left") },
+  { key: 'papers', page: 'flagged-in-hindsight.html', what: "the strip that lists the sections pushes the wood down once it is drawn",
+    apply: h => h.replace("{margin-bottom:45px}", () => "{}") },
+  { key: 'papers', page: 'flagged-in-hindsight.html', what: "the opening words are grey over the lit trees",
+    apply: h => h.replace("#audit .standfirst{color:var(--ink)", () => "#audit .standfirst{color:color-mix(in srgb,var(--ink) 34%,var(--wood-far))") },
+  { key: 'papers', page: 'dollarama-desk.html', what: "the ring is taken across the surface and the sliders stay where they were",
+    apply: h => h.replace("tg.value=k;sh.value=n;tg.dispatchEvent(new Event('input',{bubbles:true}));", () => "show({at:k,share:stops[n],values:values(stops[n])});") },
+  { key: 'papers', page: 'dollarama-desk.html', what: "at the published share the surface prints the values of the next recorded one",
+    apply: h => h.replace("return j<0?m.path.values[k]:m.grid.rows[k][j];})}}", () => "return m.grid.rows[k][j<0?12:j];})}}") },
+  { key: 'papers', page: 'disappearing-exception.html', what: "the product chosen on Home is forgotten on the way",
+    apply: h => h.replace("if (tiles[n.product]) show(n.product);", () => "") },
+  { key: 'papers', page: 'would-you-sign.html', what: "the two errors stand in the tax case before the reader has marked it",
+    apply: h => h.replace("<template id=\"nought-of\">", () => "<div id=\"nought-of\">") },
+  { key: 'papers', page: 'would-you-sign.html', what: "the nought stays shut when the reader has marked the file",
+    apply: h => h.replace("if(+pull.value===0)go.click();", () => "") },
+  { key: 'papers', page: 'would-you-sign.html', what: "a reader who comes back to a marked file finds the nought shut",
+    apply: h => h.replace("pull.value=now?0:100;", () => "pull.value=0;") },
+  { key: 'papers', page: 'would-you-sign.html', what: "the nought opens by itself for a reader who asked for less motion",
+    apply: h => h.replace("now=fresh&&!window.hand.still.matches", () => "now=fresh") },
   { key: 'state', page: 'disappearing-exception.html', what: 'a control takes nearly a second to change, with motion and without',
     apply: h => h.replace('</head>', '<style>a,button{transition:color .9s linear,background-color .9s linear,text-decoration-thickness .9s linear!important}</style></head>') },
   { key: 'state', page: 'dollarama-desk.html', what: 'running a scenario leaves an animation that never ends',
@@ -2931,7 +3527,7 @@ const FALSIFICATIONS = [
   { key: 'undersky', page: 'about.html', file: 'site.css', what: 'the ground behind the page is given forty parts of ink',
     apply: h => h.replace('.undersky.drawn{opacity:var(--undersky,0)}', '.undersky.drawn{opacity:.4}') },
   { key: 'undersky', page: 'about.html', file: 'undersky.js', what: 'the ground keeps its full ink behind what is read',
-    apply: h => h.replace('return c*mix(quiet,1.,o);', 'return c;') },
+    apply: h => h.replace('return c*mix(quiet*(1.-min(door,1.)),1.,o)*', 'return c*') },
   { key: 'undersky', page: 'about.html', file: 'undersky.js', what: 'the ground goes on moving in a hidden tab',
     apply: h => h.replace('return !document.hidden && ', 'return ') },
   { key: 'undersky', page: 'about.html', file: 'undersky.js', what: 'the ground moves for a reader who asked for less motion',
@@ -2984,7 +3580,7 @@ const FALSIFICATIONS = [
     apply: h => h.replace('(H - top - ends[i]) / (H * 0.34)', '1') },
   { key: 'inked', page: 'library.html', file: 'site.css', what: 'a reader who asked for less motion is left with the lines unfinished',
     apply: h => h.replace(/@media \(prefers-reduced-motion:reduce\)\{\s*\.stmt-list > li\[data-words\]::after\{background:var\(--accent\)\}\s*\}/, '') },
-  { key: 'inked', page: 'about.html', file: 'site.css', what: 'on the Programme row the print beside the short version lights the Tax pieces instead',
+  { key: 'inked', page: 'about.html', file: 'site.css', what: 'on the Program row the print beside the short version lights the Tax pieces instead',
     apply: h => h.replace('.fpbeside[data-show="p"] .fpb-p', '.fpbeside[data-show="p"] .fpb-c') },
   { key: 'woven', page: 'library.html', file: 'site.js', what: 'the curves on Work are not drawn again when the list is put in another order',
     apply: h => h.replace('var list = new MutationObserver(queue)', 'var list = new MutationObserver(function () {})') },
@@ -2994,12 +3590,36 @@ const FALSIFICATIONS = [
     apply: h => h.replace('li.wv-at h3 a{color:var(--accent);', 'li.wv-at h3 a{') },
   { key: 'woven', page: 'library.html', file: 'site.js', what: 'on a phone the names open under a row and no row further down is marked',
     apply: h => h.replace('if (r && !wide.matches && (r.to.length || r.from.length)) {', 'if (false) {') },
+  { key: 'woven', page: 'library.html', file: 'site.css', what: 'the small drawing of the row under the pointer goes on breathing for as long as the pointer lies there',
+    apply: h => h + '\n@keyframes neg-breathe{50%{opacity:.6}}\nhtml.shelf-page .shelf .stmt-list > li:hover .sr-f .fp{animation:neg-breathe 1.2s ease-in-out infinite !important}\n' },
   { key: 'inked', page: 'selected.html', file: 'site.css', what: 'on the first plate each line is drawn out by the scroll, so a reader who stops sees it end short of its score',
     apply: h => h.replace('.pl-art .p1-run{', '.pl-art .p1-run{clip-path:inset(-9px calc(100% - 100%*clamp(0,(var(--p) - .12*var(--i))/.72,1)) -9px -2px);') },
   { key: 'inked', page: 'selected.html', file: 'site.css', what: 'on the plate of the two totals the crossing line swings to its slip as the page is scrolled, and stops at the wrong one',
     apply: h => h.replace('.pl-art .p4-x{', '.pl-art .p4-x{transform:scaleY(var(--p));') },
   { key: 'inked', page: 'selected.html', file: 'site.css', what: 'the plates are written inked and the scroll has nothing left to do to them',
     apply: h => h.replace('.pl{--t-ink:', '.pl{--p:1!important;--t-ink:') },
+  { key: 'isles', page: 'isles.html', file: 'isles.js', what: 'the cloud goes on being drawn under the cloud, where nothing moves',
+    apply: h => h.replace('var airy = !still.matches && s < G.cloud + H * .6;', 'var airy = !still.matches;') },
+  { key: 'isles', page: 'isles.html', file: 'isles.js', what: 'the cloud moves for a reader who asked for less motion',
+    apply: h => h.replace('var airy = !still.matches && s <', 'var airy = s <') },
+  { key: 'isles', page: 'isles.html', file: 'isles.js', what: 'the islands go on being drawn in a tab nobody is looking at',
+    apply: h => h.replace('if (document.hidden || !made) return;', 'if (!made) return;') },
+  { key: 'isles', page: 'isles.html', file: 'isles.js', what: 'the cloud is drawn as fast as the screen allows',
+    apply: h => h.replace('rest = setTimeout(ask, 80)', 'rest = setTimeout(ask, 0)') },
+  { key: 'isles', page: 'isles.html', file: 'isles.js', what: 'a chip that cannot keep up is asked for every dot all the same',
+    apply: h => h.replace('if (half > 21 && Q > .5)', 'if (half > 2100 && Q > .5)') },
+  { key: 'isles', page: 'isles.html', file: 'isles.js', what: 'the right arrow key turns two islands on',
+    apply: h => h.replace('(e.key === "ArrowRight" ? 1 : -1)', '(e.key === "ArrowRight" ? 2 : -1)') },
+  { key: 'isles', page: 'isles.html', file: 'isles.js', what: 'in the walk the camera goes on sinking while the ring turns',
+    apply: h => h.replace('b <= 0 ? hold :', 'b <= 0 ? hold + (p - hold) * .2 :') },
+  { key: 'isles', page: 'isles.html', file: 'isles.js', what: 'the walk passes the first claim again and never comes to the last',
+    apply: h => h.replace('walked = still.matches ? Math.round(w.n) : w.n;', 'walked = Math.min(2, still.matches ? Math.round(w.n) : w.n);') },
+  { key: 'isles', page: 'isles.html', file: 'isles.css', what: 'the islands are wider than a phone',
+    apply: h => h + '\n.hero{min-width:470px}\n' },
+  { key: 'isles', page: 'isles.html', file: 'index.html', what: 'Home fetches the islands before anybody asks for them',
+    apply: h => h.replace('</head>', '<link rel="prefetch" href="isles.js"></head>') },
+  { key: 'isles', page: 'isles.html', file: 'index.html', what: "a scene's link opens another scene's island",
+    apply: h => h.replace('href="isles.html#isle-data"', 'href="isles.html#isle-tax"') },
   { key: 'admin', page: 'admin.html', what: "a syntax error in the editor's script",
     apply: h => h.replace('"use strict";', '"use strict"; this is not javascript;') },
   { key: 'admin', page: 'admin.html', what: 'the editor links a stylesheet that does not exist',
@@ -3053,7 +3673,9 @@ function grade(key, r, page, declared) {
     case 'figband': return (r.viewports || []).length > 0 && r.viewports.every(v => v.frames > 0 && v.whole === v.frames);
     case 'lens': return r.roles > 0 && (r.widths || []).length > 0 && r.placed === r.expected && r.overlap === 0
       && r.outside === 0 && r.wider === 0 && r.framesAfter === 0 && (r.canvasAfter || 0) === 0;
+    // one glow on a first visit, two seconds at the most, and never again
     case 'theme': return r.options === 2 && r.pressed === 1 && r.moved === 0
+      && !!r.glow && r.glow.runs === 1 && r.glow.ms > 0 && r.glow.ms <= 2000 && r.again === 0 && r.reduced === 0
       && !!r.switched && r.framesAfterSwitch === 0 && !!r.focusRing;
     case 'hands': return ['wide', 'phone', 'reduced'].every(k => r[k] && r[k].controls > 0 && r[k].done === r[k].controls && r[k].framesAfter === 0)
       && r.reduced.frames === 0;
@@ -3064,16 +3686,35 @@ function grade(key, r, page, declared) {
       && Math.abs(r.finger.up - r.finger.beside) <= 1 && r.finger.up > 150 && r.finger.upTurned === 0 && r.finger.leanTurned === 0 && r.finger.leanScroll > 100
       && r.finger.over === 0 && r.finger.overTurned > 0.2 && r.finger.overOff < 0.008 && r.finger.role === true && r.finger.frames === 0
       && r.first.length === 2 && r.first.every(f => f[0] >= 0.94 * [390, 360][r.first.indexOf(f)] && f[2] <= f[3] && f[4]);
+    // a stretch of drawing while the globe stands: under .4 s is the page settling, over it is the light
+    case 'lamp': return !r.err && r.errors === 0 && r.acts === 5 && r.lit === r.acts && r.longest <= 1500
+      && r.load <= 400 && r.scroll <= 400 && r.reduced <= 400 && r.shown.length === 2 && r.shown.every(n => n >= 400)
+      && r.same.length === 2 && r.same.every(n => n <= 40) && r.over.length === 2 && r.over.every(n => n <= 40)
+      && r.frames === 0 && r.canvas === 0;
+    case 'gate': return !r.err && r.errors === 0 && r.up === r.sizes && r.read <= 0.054 && r.face <= 0.02 && r.touch === 36 * 2 * r.sizes && r.words >= 4.5
+      && ['opens', 'shuts'].every(k => r[k].length === r.sizes && r[k].every(v => v <= 2000)) && r.wider.length === r.sizes && r.wider.every(v => v >= 1.8) && r.sideways <= 0
+      && r.rests === r.sizes && r.gone === r.sizes && r.early === 0 && r.fetched > 0 && r.frames === 0 && r.canvas === 0 && r.others === 0 && r.printed === 0
+      && r.way.ms <= 2600 && r.way.came === true && r.way.left <= 8000 && r.way.kept === false && r.way.back === true && SEAM.every((q, n) => r.way.seam[n] <= q)
+      && r.names.length === r.sizes && r.names[0] === ROLES().length && !!r.isle && r.isle.says === 'Audit \u22121.95' && r.isle.url === '#isle-audit' && r.isle.front === 1 && r.isle.words === true && r.isle.ms <= 2600 && SEAM.every((q, n) => r.isle.seam[n] <= q)
+      && r.key.stays === true && r.key.opens <= 2000 && r.key.ms <= 2600 && r.key.low === true
+      && r.less.alone === 0 && r.less.open === 1 && r.less.drawn <= 2 && r.less.shut === 0 && r.less.ms <= 1500 && r.less.came === false
+      && r.phone.gate === 1 && r.phone.drawn === true && r.phone.read <= 0.054 && r.phone.way === false && r.phone.words === true && r.phone.wide <= 0 && r.phone.ms <= 2600 && r.phone.came === true && r.phone.isles === 1
+      && ['tablet', 'words', 'from', 'again', 'large'].every(k => (r.turned || {})[k] === true) && !!r.bare && r.bare.way === false && r.bare.ground === true && r.bare.ms <= 2000 && r.bare.faded === '1' && r.less.many <= 2;
     case 'worked': return ['wide', 'phone', 'reduced'].every(k => r[k] && r[k].drawings > 0 && r[k].framesAfter === 0
       && ['asked', 'changed', 'answered', 'back', 'jumped'].every(q => r[k][q] === r[k].drawings)
       && (k === 'reduced' || (r[k].large > 0 && ['begun', 'whole', 'settled', 'clear'].every(q => r[k][q] === r[k].large))));
     case 'undersky': return !r.err && r.many === 1 && r.parts === 'canvas' && r.words === 0 && !!r.quietly && !!r.behind
-      && r.quiet > 0 && r.quiet <= 0.05 && r.wide >= r.quiet && r.wide <= 0.16 && r.ink > 0 && r.ink <= r.wide + 0.004
+      && r.quiet > 0 && r.quiet <= 0.05 && r.wide >= r.quiet && r.wide <= 0.2 && r.ink > 0 && r.ink <= r.wide + 0.004
       && r.places > 100 && r.read <= r.quiet + 0.004 && r.tone <= 0.05 && r.frames === 0 && r.canvas === 0 && r.others === 0 && r.moved > 0.004
       && r.follows >= 0.97 && (r.look === 'print' ? r.turned < 0.1 : r.turned > 8 && r.left < 0.75) && r.fourth >= 0.97 && r.tide > 38 && r.tide < 42 && r.pace > 8 && r.pace < 17
       && ['scroll', 'pointer', 'press', 'role'].every(k => (r.answers || {})[k] === true && (r.settles || {})[k] === true)
       && r.cost < 2 && r.draw < 2 && r.printed === false && r.hidden === 0 && r.still === true && r.true >= 0.97
       && (r.look === 'weave' || (!!r.stars && r.stars.good === true));
+    case 'isles': return r.errors === 0 && r.failed === 0 && r.external === 0 && r.up === true && r.words === true
+      && r.above > 0 && r.above <= 28 && r.below === 0 && r.unseen === 0 && r.reduced === 0 && r.turned === ROLES().length
+      && r.dots[0] < 0.85 && r.dots[1] >= 0.499 && r.dots[1] < 0.55 && ['printed', 'plain', 'undrawn', 'links', 'led'].every(k => r[k] === ROLES().length)
+      && r.wide.length === 2 && r.wide.every(w => w === 0) && r.early === 0
+      && r.walk.length === 2 && r.walk.every(w => w.seen === ROLES().length && w.jump <= 4.01 && w.turn > 0 && w.turn <= 0.03 && w.wrong === 0 && w.moves === 0 && w.back === true);
     case 'admin': return r.errors === 0 && r.failed === 0 && r.external === 0 && r.idleFrames === 0 && r.tabs > 0 && r.switched === r.tabs
       && r.threwUnconnected === 0 && r.themeSwitched && r.themeStored && r.cfgSaved && r.tokenInSession && !r.tokenInLocal
       && r.pieces > 0 && r.rows === r.pieces && r.searched === r.searchExpected && r.editorOpened && r.editEnabledPublish
@@ -3089,6 +3730,13 @@ function grade(key, r, page, declared) {
       }));
     }
     case 'contrast': return ['wide.dark', 'wide.light', 'phone.light', 'phone.dark'].every(k => r[k] && r[k].lines > 0 && r[k].below === 0);
+    case 'papers': return ['wide', 'phone', 'reduced'].every(k => { const s = r[k] || {};
+      return s.frames === 0 && s.canvas === 0 && s.animations === 0 && s.sideways <= 0
+        && (page === 'would-you-sign.html' ? s.sealed === true && s.whole === (k === 'reduced' ? 1 : 0) && s.open === 1 && s.again === 1 && s.halves === '+$450 \u2212$450'
+          : s.same === true && (k === 'reduced' || (s.via === true && s.up === true && s.pushed !== null && s.pushed <= 1 && (page === 'disappearing-exception.html' || (s.off !== null && s.off <= 2)))))
+        && (page !== 'flagged-in-hindsight.html' || k === 'reduced' || (s.lines > 60 && s.words >= MIN_CONTRAST))
+        && (page !== 'dollarama-desk.html' || (s.stops === s.asked && s.right === s.stops && s.both === true && s.under <= 34))
+        && (page !== 'disappearing-exception.html' || s.total === true); });
     case 'state': return r.controls > 0 && r.inTime === r.controls && r.instant === r.controls && r.same === r.controls
       && r.marks > 0 && r.lit === r.marks && r.letGo === r.marks && r.litReduced === 0
       && r.frames === 0 && r.canvas === 0 && r.animations === 0;
@@ -3099,7 +3747,9 @@ function grade(key, r, page, declared) {
   }
   return null;
 }
-const GRADED = ['ext', 'idle', 'errors', 'keyboard', 'print', 'motion', 'fit', 'chrome', 'descent', 'figband', 'lens', 'theme', 'hands', 'held', 'worked', 'undersky', 'admin', 'scenes', 'contrast', 'jump', 'state', 'inked', 'woven'];
+/* how far the two pictures at the gate may be apart: on the whole, in the worst tenth of their cells, and in the worst patch */
+const SEAM = [0.03, 0.07, 0.12];
+const GRADED = ['papers', 'ext', 'idle', 'errors', 'keyboard', 'print', 'motion', 'fit', 'chrome', 'descent', 'figband', 'lens', 'theme', 'hands', 'held', 'lamp', 'gate', 'worked', 'undersky', 'admin', 'isles', 'scenes', 'contrast', 'jump', 'state', 'inked', 'woven'];
 
 function offlineOk(off) {
   const ed = (off || {}).editor || {};

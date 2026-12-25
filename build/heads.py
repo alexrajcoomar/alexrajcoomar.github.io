@@ -29,12 +29,10 @@ BLOCK = re.compile(re.escape(START) + ".*?" + re.escape(END), re.S)
 # slug: the plate's class, what it stands after, how wide the window has to be
 # for it to stand on the right, and the masthead's columns there
 HEADS = {
-    "flagged-in-hindsight": ("p1", r'<header class="mast">.*?<p class="standfirst">.*?</p>', "68.75em", """
-header.mast{display:grid;grid-template-columns:minmax(0,37.5rem) minmax(0,1fr);grid-template-rows:auto auto auto 1fr auto;column-gap:clamp(2rem,4.5vw,5rem)}
-header.mast>*{grid-column:1;min-width:0}
-header.mast>:is(.kicker,.mast-result){grid-column:1/-1;max-width:none}
-header.mast>.mast-result{grid-row:5}
-header.mast>.pl-head{grid-column:2;grid-row:2/span 3}"""),
+    # the masthead is the wood's (build/opened.py), so the scores stand under it,
+    # beside the count they make
+    "flagged-in-hindsight": ("p1", r'<div class="mast-result">.*?</div>\s*<p>.*?</p>', "68.75em", """
+header.mast .mast-result{grid-template-columns:auto minmax(0,1fr) minmax(0,.92fr);gap:clamp(1.5rem,3vw,3.4rem)}"""),
     "crucible-cockpit": ("p6", r'<header class="cm-mast cockpit">.*?</details>', "68.75em", """
 header.cm-mast{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:clamp(1.5rem,3.2vw,4.5rem)}
 header.cm-mast>*{grid-column:1;min-width:0}
@@ -194,11 +192,11 @@ EXTRA = {
 @container (max-width:36rem){.pl-head .p3 .p3-comb{margin-top:.7rem}.pl-head .p3 .p3-g i{height:3rem}.pl-head .p3 .p3-comb::after{height:.7rem}}
 .pl-head .pl-key{margin-top:.5rem}""",
     "disappearing-exception": """
-@container (max-width:36rem){.pl-head .p5 .p5-rows li{height:3.6rem}.pl-head .p5 .p5-field{height:14.4rem}}""",
+@container (max-width:36rem){.pl-head .p5 .p5-rows li{box-sizing:border-box;height:3.6rem;padding-top:.32rem;background-size:100% 1.72rem}.pl-head .p5 .p5-field{height:14.4rem}}""",
     "would-you-sign": """
 .pl-head .p4.p4-sealed{grid-template-columns:auto minmax(4rem,1fr) auto}
 .pl-head .p4-sealed .p4-side li{display:block;height:1.9rem;line-height:1.9rem}
 .pl-head .p4-sealed .p4-side .p4-c{display:block;text-align:right}
-.pl-head .p4-sealed .p4-r .p4-c{text-align:left}
+.pl-head .p4-sealed .p4-r .p4-c{width:var(--p4a)}
 .pl-head .p4-sealed .p4-mid{height:7.6rem}""",
 }

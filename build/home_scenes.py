@@ -64,7 +64,7 @@ def atlas(bands, marks, pieces, meridian, go):
     </div>
     <p class="invite fa-hint jsonly"><b>Point at a mark,</b> or tap it, to see which piece it belongs to.</p>
     <p class="stmore"><a href="library.html">Browse all work %s</a><a href="selected.html">The featured pieces, compared %s</a><a href="atlas.html">Open the Atlas %s</a></p>
-    <p class="material">These are my own artefacts, made for my own use. They are not course materials, not official solutions, and not a substitute for the standards themselves.</p>
+    <p class="material">These are my own artifacts, made for my own use. They are not course materials, not official solutions, and not a substitute for the standards themselves.</p>
   </div>
 </section>""" % (meridian, "{:,}".format(marks), pieces, names, go, go, go)
 
@@ -137,8 +137,8 @@ def tally_of(slug, raw, flat, root):
 # ------------------------------------------------ skills and what shows them
 # The records name each role's skills and its pieces, and say in a note that a
 # piece the role names must show each skill. Which piece shows which skill is
-# in the piece's own record: its title, second line and tags, and for the five
-# scenes the scene's own words. Nothing here is a judgement made by hand.
+# in the piece's own record: its title, second line and tags, and for the
+# scenes above the scene's own words. Nothing here is a judgment made by hand.
 _LITTLE = set("a an and the to its for in of from under against or by on as at with built".split())
 
 

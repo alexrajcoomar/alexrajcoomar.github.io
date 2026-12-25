@@ -1671,7 +1671,16 @@
       }
     }
 
-    /* leaders under the marks */
+    /* leaders under the marks. A leader breaks where the bezel prints 120
+       degrees and goes on past it, so the numeral stays readable */
+    ctx.save();
+    if (eqA <= 0.5 && !narrow()) {
+      var rn = R() * 1.132 + 10.5, a120 = 2 * Math.PI / 3;
+      ctx.beginPath();
+      ctx.rect(0, 0, W, H);
+      ctx.rect(cx + Math.sin(a120) * rn - 15, cy - Math.cos(a120) * rn - 8, 30, 16);
+      ctx.clip("evenodd");
+    }
     ctx.strokeStyle = rgba(C.strong, 0.9);
     ctx.lineWidth = 1;
     for (var q = 0; q < labels.length; q++) {
@@ -1683,6 +1692,7 @@
       ctx.lineTo(L.ax, L.ay);
       ctx.stroke();
     }
+    ctx.restore();
 
     if (order.length !== pts.length) order = pts.slice();
     order.sort(function (a, b) { return a.sz - b.sz; });

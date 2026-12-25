@@ -8,7 +8,7 @@ Action on every push, so the site relists itself.
 """
 from html.parser import HTMLParser
 
-import base64, datetime, hashlib, html, json, math, os, re, shutil, struct, subprocess, sys, tempfile, urllib.parse
+import base64, collections, datetime, hashlib, html, json, math, os, re, shutil, struct, subprocess, sys, tempfile, urllib.parse
 
 ROOT    = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENT = json.load(open(os.path.join(ROOT, "content", "pieces.json"), encoding="utf-8"))
@@ -229,7 +229,11 @@ import desk as desk_mod
 import scenes
 import home_scenes
 import selected_plates
+import isles
 import heads
+import opened
+import opened as opened_papers
+import spelling
 import titleprint
 import weave
 
@@ -333,7 +337,7 @@ UNDERSKY_INK = {"index.html": 0.05, "selected.html": 0.035, "library.html": 0.03
 # between sections: wherever nothing is read), in the dark theme; the light theme takes nine tenths of it. Behind what is read a line never
 # passes the page's own ink above. UNDERSKY_OPEN = 0.05 brings back the strict reading, no
 # line over five parts in a hundred anywhere.
-UNDERSKY_OPEN = 0.16
+UNDERSKY_OPEN = 0.2
 # where the ground stands on each page: round the globe; round the column, turned so that the
 # seven pieces are in the margins; the same, turned to the group being read and giving way to
 # the links; round the print, seen from the north pole
@@ -344,12 +348,12 @@ UNDERSKY_TIDE = 40              # seconds to a step of the level its lines are c
 
 def parts_words(share):
     """A share of ink as the colophon says it, in parts of a hundred, in words."""
-    words = {3: "three", 4: "four", 5: "five", 8: "eight", 10: "ten", 12: "twelve", 16: "sixteen"}
+    words = {3: "three", 4: "four", 5: "five", 8: "eight", 10: "ten", 12: "twelve", 16: "sixteen", 20: "twenty"}
     return words.get(int(round(share * 100)), "%g" % (share * 100))
 
 
 def undersky_sets():
-    """The sets of pieces the ground can be turned to and drawn for: the five
+    """The sets of pieces the ground can be turned to and drawn for: the
     roles, the pieces on Selected, and the three groups of the list on Work."""
     return ([{"id": r["id"], "pieces": r["pieces"]} for r in LENSES] + [{"id": "selected", "pieces": [p["slug"] for p in featured_pieces()]}]
             + [{"id": g, "pieces": [p["slug"] for p in P if p["surface"] == g]} for g in ("independent", "course", "personal")])
@@ -557,6 +561,7 @@ def foot(hire=True):
       <a href="about.html">About and contact</a>
       <a href="colophon.html">Colophon and method</a>
       <a href="controls.html">Controls: what is tested</a>
+      <a href="{isles.PAGE}">What each claim stands on, drawn</a>
       <a href="{SITE_URL}">{HOST}</a>
     </nav>
   </div>
@@ -1067,17 +1072,24 @@ def resolve_practice(ref):
                 line=entry["lines"][ref["line"]] if "line" in ref else pr.get("line") or entry["lines"][0])
 
 
-def practice_callout(proof, cell=""):
+def practice_callout(proof, cell="", said=""):
+    """One paid-work or project proof. With `said`, the line that names the
+    role is printed word for word in place of the role and employer, and the
+    figure beside it is drawn for the eye only, as on the home page, so the
+    count is heard once."""
     attr = f' data-practice="{esc(cell)}"' if cell else ""
     detail = ", ".join(filter(None, (proof["unit"], proof["when"])))
     label = ", ".join(filter(None, (proof["role"], proof["employer"], proof.get("note"))))
     caption = f'<span>{esc(detail)}</span>' if detail else ""
     line = f'<p>{esc(proof["line"])}</p>' if proof["line"] else ""
     figure = f'<p class="rproof-fig"><b>{esc(proof["value"])}</b>{caption}</p>' if proof["value"] else ""
-    named = ""
-    if proof.get("value") == "200+" and "Taxwide" in (proof.get("employer") or ""):
-        named = ' aria-label="Tax Associate (Co-op) at Taxwide Inc.: worked on 200+ client files."'
-    return (f'<aside class="rproof"{attr}{named}>{figure}'
+    if said:
+        season = (proof["when"][:1].upper() + proof["when"][1:] + ". ") if proof["when"] else ""
+        return (f'<aside class="rproof"{attr} aria-label="Paid experience">'
+                f'<p class="rproof-fig" aria-hidden="true"><b>{esc(proof["value"])}</b></p>'
+                f'<div class="rproof-what"><p class="rproof-role">{esc(said)}</p>'
+                f'<p>{esc(season + proof["line"])}</p></div></aside>')
+    return (f'<aside class="rproof"{attr}>{figure}'
             f'<div class="rproof-what"><p class="rproof-role">{esc(label)}</p>{line}</div></aside>')
 
 
@@ -1086,7 +1098,8 @@ def proof_callout():
     for index, entry in enumerate(RESUME_D.get("experience") or []):
         pr = entry.get("proof") or {}
         if pr.get("value") and pr.get("unit"):
-            return practice_callout(resolve_practice({"from": "experience", "index": index}))
+            return practice_callout(resolve_practice({"from": "experience", "index": index}),
+                                    said=CO_LINE if "Taxwide" in (entry.get("employer") or "") else "")
     return ""
 
 
@@ -2525,7 +2538,7 @@ def hero_intro():
     part renders nothing when its value is empty, so no placeholder can look
     production-ready."""
     uni = esc((S.get("affiliation") or [""])[0])
-    term = (f'<p class="term"><b>Available for an accounting or finance co-op</b> <span>{esc(COOP_TERM)}</span></p>\n    ' if COOP_TERM else "")
+    term = (f'<p class="term"><b>Available for an accounting or finance co-op</b> <span>{esc(COOP_TERM)}<span class="term-at">. Waterloo AFM student.</span></span></p>\n    ' if COOP_TERM else "")
     grad = f' Graduating {esc(GRAD_YEAR)}.' if GRAD_YEAR else ""
     links = [
         f'<a class="id-pdf" href="{RESUME_PDF}" download>{icon("down")}Resume PDF</a>',
@@ -2773,23 +2786,6 @@ def sign_case_slips():
     return sorted((key - env).elements()), sorted((env - key).elements())
 
 
-def crucible_backtest():
-    """Run 0 of the Crucible as its page files it: the question, the evidence
-    cutoff, the verdict and its probability, from crucible-run-0.html."""
-    raw = open(os.path.join(ROOT, "crucible-run-0.html"), encoding="utf-8").read()
-    cut = re.search(r"<span>Cutoff (\d{4})-(\d{2})-(\d{2})</span>", raw)
-    stat = re.search(r'class="cm-bigstat num">([A-Z]+)<small>direction · probability ([\d.]+)</small>', raw)
-    q = re.search(r"<b>The question, as filed\.</b>\s*(.*?)</p>", raw, re.S)
-    d = datetime.date(int(cut.group(1)), int(cut.group(2)), int(cut.group(3)))
-    return {
-        "cutoff": d,
-        "cutoff_s": f"{d.strftime('%B')} {d.day}, {d.year}",
-        "verdict": stat.group(1),
-        "p": float(stat.group(2)),
-        "question": html.unescape(re.sub(r"<[^>]+>", "", q.group(1))).strip(),
-    }
-
-
 def _money(x):
     return ("\u2212" if x < 0 else "") + "$" + format(abs(x), ",.2f")
 
@@ -2945,21 +2941,6 @@ def _fx_data(cells, weigh, rnd, first):
     return _fx(label, 320, 26 + 19 * len(hows) - 8, g)
 
 
-def _fx_scale(p, verdict):
-    """A probability scale from 0 to 1 with the recorded output marked."""
-    W, L, Y = 320, 14, 22
-    X = lambda v: L + v * (W - 2 * L)
-    g = [f'<line class="fx-ax" x1="{L}" x2="{W - L}" y1="{Y}" y2="{Y}"/>']
-    for v in (0, 0.25, 0.5, 0.75, 1):
-        g.append(f'<line class="fx-ax" x1="{_u(X(v))}" x2="{_u(X(v))}" y1="{Y - 3}" y2="{Y + 3}"/>')
-    g.append(_fx_t(X(0), 36, "0", "fx-s fx-k"))
-    g.append(_fx_t(X(1), 36, "1", "fx-s fx-k"))
-    g.append(f'<path class="fx-mk" d="M{_u(X(p))} {Y - 5}l5 5-5 5-5-5z"/>')
-    g.append(_fx_t(X(p), 10, f"{p:.2f} {verdict}", "fx-b"))
-    label = "Probability scale from 0 to 1, with the recorded output, %s, marked at %.2f." % (verdict, p)
-    return _fx(label, W, 40, g)
-
-
 def exception_facts():
     """The Disappearing Exception's file and four runs, from build/exception_case.py."""
     import exception_case as xc
@@ -3002,7 +2983,6 @@ def _lens_finding_facts():
     dup, miss = sign_case_slips()
     db = dollarama_bridge_details()
     dx = exception_moment()
-    cb = crucible_backtest()
     title = {p["slug"]: p["t"] for p in P}
     k = lambda n: format(n, ",") + " thousand"
     m_c, m_n = sf["m_cont"], sf["m_net"]
@@ -3166,35 +3146,7 @@ def _lens_finding_facts():
             "This data is synthetic. There is no real company behind it.",
         ],
     }
-    p_s = "%.2f" % cb["p"]
-    consulting = {
-        "fig": p_s, "lead_fig": p_s,
-        "unit": "probability, evidence cutoff %s" % cb["cutoff_s"],
-        "lead_note": "Judge a claim on dated evidence",
-        "slug": "crucible-cockpit", "href": "crucible-cockpit.html",
-        "fx": _fx_scale(cb["p"], cb["verdict"]), "fx_pre": False,
-        "line": "A backtest of the engine, its evidence locked at the cutoff.",
-        "kind": "consulting", "attrs": "",
-        "q": "With the evidence locked at the cutoff, the engine returned %s. Sound output, or a failure to commit?" % p_s,
-        "group": "Choose whether the engine's output was sound",
-        "opts": [
-            ("call", "A failure to commit",
-             "Hindsight risk. On the record available at the %s cutoff the question was undecided; a confident "
-             "score would have leaked what came later rather than shown foresight." % cb["cutoff_s"]),
-            ("und", "The sound output",
-             "Right call. The record available at the %s cutoff did not decide the question, so %s at %s is the "
-             "honest output. An engine that leaked hindsight would have scored confidently."
-             % (cb["cutoff_s"], cb["verdict"], p_s)),
-        ],
-        "tags": [("crucible-run-0.html", "crucible-run-0.html"), ("crucible-cockpit.html", "crucible-cockpit.html")],
-        "rec": (f'Run 0 filed the question: {esc(cb["question"])} Evidence cutoff {esc(cb["cutoff_s"])}. '
-                f'It returned <b>{esc(cb["verdict"])}</b>, probability <b>{p_s}</b>.'),
-        "prov": [
-            "crucible-run-0.html files the question and locks the evidence at %s." % cb["cutoff_s"],
-            "crucible-cockpit.html lists the run beside the two live runs it tests.",
-        ],
-    }
-    out = {"all": everything, "audit": audit, "tax": tax, "fpa": fpa, "data": data, "consulting": consulting}
+    out = {"all": everything, "tax": tax, "audit": audit, "fpa": fpa, "data": data}
     for f in out.values():
         f["piece"] = title.get(f["slug"], f["slug"])
     return out
@@ -3300,7 +3252,7 @@ def evidence_href(role, p):
 
 
 def lens_block():
-    """The five roles as the page's table of contents: each row is a link to
+    """The roles as the page's table of contents: each row is a link to
     its exhibit further down, with the task and the figure it ends on. Plain
     links, so it works with no script; the script adds the address and the
     sphere."""
@@ -3326,11 +3278,11 @@ def lens_block():
 
 
 # ---------------------------------------------------------- exhibits ----
-# The five findings, open on the page, each composed for what it has to show:
-# a forest whose four marked trees stand at the four scores, a nought engraved
-# from the two errors it hides, a contour map of value, every price line as
-# one stroke, and one line for a question left open. build/scenes.py draws
-# them; every figure comes from the record lens_finding_facts() cites.
+# The findings, one to a role, open on the page, each composed for what it has
+# to show: a nought engraved from the two errors it hides, a forest whose four
+# marked trees stand at the four scores, a contour map of value, and every
+# price line as one stroke. build/scenes.py draws them; every figure comes
+# from the record lens_finding_facts() cites.
 
 def _pct(x):
     return ("%.2f" % x).rstrip("0").rstrip(".") + "%"
@@ -3390,7 +3342,7 @@ def fig_readings():
     def verdict(m):
         std, loose = m > cuts[-1], m > cuts[0]
         return ("Flagged at both cut-offs." if std and loose else "Passes both cut-offs." if not (std or loose)
-                else "Passes the standard cut-off, flagged at the lower one.")
+                else "Not flagged at the standard cut-off, flagged at the lower one.")
     trees = "".join(
         f'<li class="wd-t{" on" if i == 0 else ""}{" up" if m > cuts[-1] else ""}" data-say="{verdict(m)}" style="--x:{_pct((i + .5) / len(reads) * 100)};--y:{Y(m)}">'
         f'<b>{_minus(m)}</b><span><em>{esc(n_)}</em> {esc(d)}</span></li>'
@@ -3551,7 +3503,7 @@ def fig_exceptions():
     data = json.dumps({"sums": f["sums"], "rows": f["pay"]}, separators=(",", ":"))
     label = "%s: average cost %s against average price %s, both weighted by units." % (f["star"], _money(c / 100), _money(sl / 100))
     return f"""<div class="fig iv" id="iv">
-    <div class="pw jsonly"><p class="pw-k"><span id="pw-k">Weighted by units,</span> and rounded once at the end. The working paper also rounds first.</p><div class="pw-row" role="radiogroup" aria-labelledby="pw-k">{ways}</div></div>
+    <div class="pw jsonly"><p class="pw-k"><span id="pw-k">Which side is weighted by units.</span> Rounded once at the end; the working paper also rounds first.</p><div class="pw-row" role="radiogroup" aria-labelledby="pw-k">{ways}</div></div>
     <div class="ps" role="group" aria-label="{esc(label)}" style="--c:{at(c)};--s:{at(sl)}">{side("c", "Purchases")}
       <div class="ps-mid{" over" if c > sl else ""}" aria-hidden="true"><p class="ps-ca"><span>Average cost</span><b>{_money(c / 100)}</b></p><i class="ps-gap"></i><p class="ps-sa"><span>Average price</span><b>{_money(sl / 100)}</b></p></div>
       {side("s", "Sales")}<i class="ps-l ps-cl"></i><i class="ps-l ps-sl"></i></div>
@@ -3566,64 +3518,19 @@ CLAIM_RUNS = ("crucible-run-0.html", "crucible-run-b.html", "crucible-run-c.html
 
 
 def claim_runs():
-    """The audit runs the home page draws, each read from its own page: its
-    name, its claims and their fates, the claims its verdict rests on, and
-    the verdict with its probability."""
+    """The audit runs Crucible Cockpit is drawn from, on Selected and at the
+    head of its own page, each read from its own page: its
+    name, its claims and their fates, and the verdict with its probability."""
     import crucible_figures as cf
     out = []
     for url in CLAIM_RUNS:
         raw = open(os.path.join(ROOT, url), encoding="utf-8").read()
-        claims, rests = cf.records(raw, add_up=False)      # check 55 holds the totals
+        claims = cf.records(raw, add_up=False)[0]          # check 55 holds the totals
         stat = re.search(r'class="cm-bigstat num">([A-Z]+)<small>direction · probability ([\d.]+)</small>', raw)
         name = html.unescape(re.sub(r"<[^>]+>", "", re.search(r"<h1[^>]*>(.*?)</h1>", raw, re.S).group(1))).strip()
         out.append({"url": url, "name": name, "claims": {k: v[0] for k, v in claims.items()},
-                    "rests": [k for k in claims if k in rests], "verdict": stat.group(1), "p": stat.group(2)})
+                    "verdict": stat.group(1), "p": stat.group(2)})
     return out
-
-
-def fig_claims():
-    """Consulting: every claim three audit runs filed, one line each, in at
-    the left by run, through one test, and out by what became of it. Every
-    count is added up here from the runs' own pages."""
-    runs = claim_runs()
-    svg, geo = scenes.claim_lines(runs)
-    order = ("HELD", "NARROWED", "KILLED", "CONTESTED", "UNDETERMINED")
-    total = sum(len(r["claims"]) for r in runs)
-    rows, shorts = "", []
-    for i, r in enumerate(runs):
-        n = {f: sum(1 for v in r["claims"].values() if v == f) for f in order}
-        tally = ", ".join("%d %s" % (n[f], f.lower()) for f in order if n[f])
-        basis = "".join(f'<a href="{r["url"]}#{k}" aria-label="{k}, {r["claims"][k].lower()}, a claim this verdict rests on">{k}</a>' for k in r["rests"])
-        # "The maturity-wall thesis" is read as "Maturity wall" beside its lines
-        short = re.sub(r" (backtest|thesis)$", "", re.sub(r"^The ", "", r["name"])).replace("-", " ")
-        short = short[0].upper() + short[1:]
-        shorts.append(short)
-        rows += (f'<li data-run="{i}" style="--y:{geo["in"][i]:.2f}%" data-name="{esc(short)}">'
-                 f'<div class="cl-pick" title="{esc(r["name"])}"><b class="cl-name">{esc(short)}</b> <span class="cl-num">{len(r["claims"])} claims</span> '
-                 f'<span class="cl-ver">{esc(r["verdict"].capitalize())}, probability {r["p"]}</span></div>'
-                 f'<div class="cl-more"><p class="cl-tally">{tally}</p>'
-                 f'<p class="cl-on"><span>Rests on</span> {basis}</p></div></li>')
-    group = {"h": ("held", "HELD"), "n": ("narrowed", "NARROWED"), "k": ("killed", "KILLED"), "d": ("in doubt", None)}
-    out = ""
-    for g in scenes.CL_GROUPS:
-        word, fate = group[g]
-        count = sum(1 for r in runs for v in r["claims"].values() if (v == fate if fate else v in scenes.CL_DOUBT))
-        out += (f'<li class="cl-o o-{g}" data-g="{g}" style="--y:{geo["out"][g]:.2f}%">'
-                f'<i aria-hidden="true"></i><b>{count}</b> <span>{word}</span></li>')
-    # on a narrow screen the drawing runs from the top down, and each bundle is
-    # named and counted over it
-    tops = "".join(f'<span style="--x:{geo["in"][i]:.2f}%">{esc(shorts[i])} <b>{len(r["claims"])}</b></span>' for i, r in enumerate(runs))
-    return (f'<figure class="fig fig-cl" style="--gate:{geo["gate"]:.2f}%;--h:{geo["h"]}">'
-            f'<p class="cl-heads"><span class="cl-filed"><b>{total}</b> claims filed</span> <span class="cl-test">Tested<span class="cl-at"> at the line</span></span> <span class="cl-fate">What became of them</span></p>'
-            f'<div class="cl-plot"><ul class="cl-runs">{rows}</ul>'
-            f'<div class="cl-draw"><p class="cl-tops" aria-hidden="true">{tops}</p><i class="cl-gate" aria-hidden="true"></i>{svg}'
-            f'<input class="hand cl-hand jsonly" type="range" min="0" max="{scenes.CL_W}" value="{scenes.CL_W}" autocomplete="off" '
-            f'aria-label="Carry the claims through the test" aria-valuetext="Every claim is past the test"></div>'
-            f'<ul class="cl-out">{out}</ul></div>'
-            f'<figcaption><p>One line is one claim. A claim that was killed stops at the test.</p>'
-            f'<p class="invite jsonly"><b><button type="button" class="cl-go">Follow one run.</button></b> '
-            f'Press again for the next<span class="cl-drag">, or drag the ring</span>.</p>'
-            f'<p class="cl-say" aria-live="polite"></p></figcaption></figure>')
 
 
 def exhibit_copy():
@@ -3632,7 +3539,6 @@ def exhibit_copy():
     db = dollarama_bridge_details()
     tg = float(_read_json("content/valuation-output.json")["bridge"]["terminal_growth_average"])
     iv = inventory_facts()
-    cb = crucible_backtest()
     rd, reads, cuts, over, said = fig_readings()
     dup, miss = sign_case_slips()
     words = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six"}
@@ -3674,18 +3580,9 @@ def exhibit_copy():
             "fig": fig_exceptions(),
             "p": (f"The same {iv['lines']} price lines give {iv['total']['plain']} or {iv['total']['units']}, depending on how the prices are "
                   f"averaged. It takes both sides to see why: one purchase holds {iv['star_big']} of {iv['star']}\u2019s {iv['star_units']} units bought, and one sale "
-                  f"{iv['star_out']} of its {iv['star_sold']} sold. Weight either side alone and its {iv['star_cents']} exception never appears. The data is synthetic, and so is each stock count: it is not purchases less sales."),
-            "links": [(exception_page() + "#r-units-0", "Read the working paper", "go"),
+                  f"{iv['star_out']} of its {iv['star_sold']} sold. Weight either side alone and its {iv['star_cents']} exception never appears. The data is synthetic, and so is each stock count: it is not purchases less sales, and the file states no opening stock."),
+            "links": [(exception_page() + "#weighting-changes-who-is-on-the-list", "Read the working paper", "go"),
                       ("disappearing-exception.csv", f"The {iv['lines']} lines, CSV", "down")],
-        },
-        "consulting": {
-            "h": "When the evidence does not settle it, say so.", "em": "say so.",
-            "unit": f"probability of a Bank of Canada cut below 4.00%, on evidence to {cb['cutoff_s']}",
-            "fig": fig_claims(),
-            "p": ("Crucible Cockpit splits a question into claims, attacks each one and grades what survives. Asked whether the Bank of Canada "
-                  "would cut its rate below 4.00% before July 31, 2024, it found the evidence undecided and left the question open."),
-            "links": [("crucible-cockpit.html", "Open Crucible Cockpit", "go"),
-                      ("crucible-run-0.html", "Read this run", "go")],
         },
     }
 
@@ -3716,6 +3613,10 @@ def exhibits():
         rid = esc(r["id"])
         acts = "".join(f'<a href="{esc(h)}"{" download" if ic == "down" else ""}>{icon("down") if ic == "down" else ""}{esc(t)}'
                        f'{icon("go") if ic == "go" else ""}</a>' for h, t, ic in c["links"])
+        # the same claim as an island, one press away; nothing of that page is
+        # loaded here (check 81)
+        if isles.stands(r["id"], f["slug"]):
+            acts += f'<a class="to-isle" href="{isles.PAGE}#isle-{rid}">See what this claim stands on{icon("go")}</a>'
         also = "".join(f'<li><a href="{esc(evidence_href(r, p))}">{esc(plain_name(p)[0])}</a><span>{esc(plain_name(p)[1])}</span></li>'
                        for p in exhibit_more(r, f["slug"]))
         # a file this list names is one press away, when the tree holds it
@@ -3742,7 +3643,7 @@ def exhibits():
 
 def team_projects():
     """The work done in a team, each project once, with both of its lines when
-    two roles cite it. The paid job is on the first screen already. Returns
+    it is cited twice. The paid job is on the first screen already. Returns
     the markup, and for each project its key, its name, and who cites it."""
     base, teams = LENS_ALL.get("practice") or [], []
     for r in LENSES:
@@ -3773,7 +3674,7 @@ def team_projects():
 
 
 def scene_findings():
-    """The five scenes' own figures, for the drawing beside the skills: each
+    """The scenes' own figures, for the drawing beside the skills: each
     role's figure and what it is, in the scene's own words, with its count as
     home_scenes.tally() draws one."""
     facts, copy, out = lens_finding_facts(), exhibit_copy(), []
@@ -3786,7 +3687,6 @@ def scene_findings():
         "tax": ([("q", sc["total"], sc["total"])] * 2, "The slips above, the return below."),
         "fpa": ([("q", v, v) for v in (db["from_val"], db["to_val"])], "%s a share above, %s below." % (_money(db["from_val"]), _money(db["to_val"]))),
         "data": ([("t", len(iv["rows"]), on)], "One stroke is one product. The %d in blue are flagged." % len(on)),
-        "consulting": ([("q", 1.0, float(facts["consulting"]["fig"]))], "The whole line is a probability of 1."),
     }
     for r in LENSES:
         f, c = facts[r["id"]], copy[r["id"]]
@@ -3825,7 +3725,7 @@ def skill_joins():
 
 def vouch_section():
     """The skills and what shows each, on one ledger: the further pieces'
-    findings, the five scenes above, and the two projects done in a team."""
+    findings, the scenes above, and the two projects done in a team."""
     rows = results_statement()
     li, teams = team_projects()
     found = {r["slug"]: (esc(r["fig"]), "#found-" + r["slug"]) for r in _read_json("content/results.json")["rows"]}
@@ -4055,7 +3955,7 @@ def globe_plate():
     reader, the sentence it is known by, the way in, and one press that turns
     the globe for a reader who cannot or would not drag it. It is written with
     the piece the globe opens on, so nothing jumps when the script starts. The
-    five roles stand here as buttons below 64rem, where the list of roles is
+    roles stand here as buttons below 64rem, where the list of roles is
     not beside the globe: one press lights a role's pieces, and from then on
     the globe comes to rest on those alone."""
     p = next(q for q in P if q["slug"] == "flagged-in-hindsight")
@@ -4178,7 +4078,7 @@ def page_index():
         <p class="facing" aria-live="off"></p>
         <p class="globe-t"><span class="ring-say jsonly">Each line on the ring is a piece.</span> <span class="far-say jsonly">Behind the page: the side of the globe you cannot see, laid flat around it. <span class="star-say">Each star there is a piece you can press, and a shooting star is one piece linking to another.</span></span></p>
         <nav class="rail-nav jsonly" aria-label="Role sections">{"".join(f'<a href="#{esc(r["id"])}" data-rail="{esc(r["id"])}">{esc(r["label"])}</a>' for r in LENSES)}</nav>
-        <p class="globe-go"><button type="button" class="sphere-expand-btn jsonly" id="sphere-expand-btn" aria-expanded="false" aria-controls="sphere-stage-wrap">Enlarge</button><a id="horizon-atlas-link" href="atlas.html">Open the Atlas {icon("go")}</a><a class="rail-cv" href="resume.html">Resume</a></p>
+        <p class="globe-go"><button type="button" class="sphere-expand-btn jsonly" id="sphere-expand-btn" aria-expanded="false" aria-controls="sphere-stage-wrap">Enlarge</button><a id="horizon-atlas-link" href="atlas.html">Open the Atlas {icon("go")}</a><a class="isles-go" href="{isles.PAGE}">See what each claim stands on</a><a class="rail-cv" href="resume.html">Resume</a></p>
       </div>
       <details class="plate-spec">
         <summary>How this globe is drawn</summary>
@@ -4209,7 +4109,7 @@ def page_index():
                 f"Alex Rajcoomar, Accounting and Financial Management at Waterloo. "
                 f"{preview_hire()} Research, study tools and references: {len(P)} pieces, "
                 f"{TOTAL_WORDS:,} words, all of them running.".replace("  ", " "),
-                "index.html", extra="\n" + SERIF_PRELOAD + f'<link rel="stylesheet" href="{asset("home.css")}">\n' + jsonld_site()) + body + foot(hire=False).replace(
+                "index.html", extra="\n" + SERIF_PRELOAD + f'<link rel="stylesheet" href="{asset("home.css")}">\n' + opened_ready() + jsonld_site()) + body + foot(hire=False).replace(
                     '</body>', f'<script src="{asset("home.js")}" defer></script>\n</body>')
 
 # The specimen figure shown beside the lead belongs to one particular piece,
@@ -4353,7 +4253,7 @@ def page_coursework():
   <p class="lede">{len(items)} pieces across {len(COURSES)} courses, each one built while taking the course
   rather than afterwards. Built from my course materials, {n_ai} of the {len(items)} with AI assistance,
   then verified against the course materials; each piece states on its own bar what it was built from,
-  and {n_nd} of them declare no source on file. References are organised for retrieval under time pressure,
+  and {n_nd} of them declare no source on file. References are organized for retrieval under time pressure,
   not for reading front to back, which is why several of them are deliberately compressed to what fits on a page.</p>
 {section_guide("coursework.html")}
 </div>
@@ -4614,7 +4514,7 @@ def print_answers():
     tax_urls = {p["url"] for p in lens_pieces(tax)} if tax else set()
     afm = {p["url"] for p in P if (p.get("c") or "").startswith("AFM ")}
     afm291 = {p["url"] for p in P if p.get("c") == "AFM 291"}
-    return [("Programme", "p", afm, "were made for AFM courses."),
+    return [("Program", "p", afm, "were made for AFM courses."),
             ("Co-op", "c", tax_urls, "carry the Tax role."),
             ("Focus", "f", afm291 | tax_urls, "come from the financial reporting course, AFM 291, or carry the Tax role.")]
 
@@ -4688,7 +4588,7 @@ def page_about():
   <h2>The short version</h2>
   <dl class="facts-l">
     <div><dt>Full name</dt><dd>{esc(NAME)}</dd></div>
-    <div><dt>Programme</dt><dd>Accounting and Financial Management, Analytics stream, University of Waterloo.</dd></div>
+    <div><dt>Program</dt><dd>Accounting and Financial Management, Analytics stream, University of Waterloo.</dd></div>
     <div><dt>Co-op</dt><dd>Tax Associate (Co-op) at Taxwide Inc.: worked on 200+ client files. Prepared T1 personal returns in the 2026 filing season. Interested in T2 corporate returns next.</dd></div>
     <div><dt>Focus</dt><dd>Financial reporting under IFRS and ASPE, Canadian tax, and the analytics side of accounting.</dd></div>
     <div><dt>Standing interests</dt><dd>The science of learning, judgment under uncertainty, and capital cycles. Outside coursework, AI in medicine and commercial spaceflight.</dd></div>{recruit_rows}
@@ -4723,7 +4623,7 @@ def page_about():
     {len(afm)} pieces, every chapter running the same structure so a topic can be found the same way
     twice. Alongside it sit {ST['independent']['n']} pieces of research nobody assigned.</p>
 
-    <h3>How the work is organised</h3>
+    <h3>How the work is organized</h3>
     <ul>
       <li><strong>Research and writing</strong> holds the pieces where the argument is the point, plus
       the method work on how the rest gets built and audited.</li>
@@ -4734,7 +4634,7 @@ def page_about():
     </ul>
 
     <h3>A note on the material</h3>
-    <p>These are my own artefacts, made for my own use. They are not course materials,
+    <p>These are my own artifacts, made for my own use. They are not course materials,
     not official solutions, and not a substitute for the standards themselves. Where a figure or a
     rule matters, check the primary source: the CPA Canada Handbook, the Income Tax Act, or the CRA.</p>
 
@@ -4793,10 +4693,12 @@ def offline_files():
     return sorted(root + [f for f in fonts if f.endswith((".woff2", ".json", ".txt"))])
 
 def pass_sentence():
-    """One sentence about the last content pass, from content/ledger.json:
-    how many pieces a machine-assisted pass edited for copy, how many for
-    styling only, how many it left alone. The classes are recomputed from the
-    files on every build (check 16), so this cannot be typed or go stale."""
+    """One passage about the edit of the pieces, from content/ledger.json: how
+    many pieces read differently from their record, how many differ in styling
+    only, how many match it. The classes are recomputed from the files on every
+    build (check 16), so this cannot be typed or go stale. A piece whose changed
+    content was accepted matches its renewed record, which is why the sentence
+    speaks of the record and not of what was edited."""
     sm = (LEDGER.get("summary") or {})
     ps = (LEDGER.get("pass") or {})
     if not sm or not ps.get("started"):
@@ -4806,11 +4708,12 @@ def pass_sentence():
         started = f"{d.day} {d.strftime('%B')} {d.year}"
     except ValueError:
         started = ps["started"]
-    return (f'<p id="pass">The content pass that began on {esc(started)} was carried out by an AI '
+    return (f'<p id="pass">The editing of the pieces that began on {esc(started)} was carried out by an AI '
             f'assistant under a check that holds every numeral, citation, provenance label, anchor and '
-            f'result sentence of every piece to a record. Of the {sm["pieces"]} pieces it could touch, '
-            f'{sm["copy"]} received copy edits, {sm["styling"]} received styling only, {sm["untouched"]} '
-            f'were left untouched, and {sm["new"]} were added in the pass. The ledger of every change '
+            f'result sentence of every piece to a record. When a change to what a piece says is accepted, '
+            f'its record is renewed. Of the {sm["pieces"]} pieces, {sm["copy"]} now read differently from '
+            f'their record, {sm["styling"]} differ from it in styling only, {sm["untouched"]} match it, and '
+            f'{sm["new"]} were added since the editing began. The ledger of the changes '
             f'is <code>content/ledger.json</code>.</p>')
 
 def _register_sentence(summary):
@@ -4821,24 +4724,29 @@ def _register_sentence(summary):
 
 
 def limits_block():
-    """What the last pass got wrong and what it did not do, in the words it
-    wrote at the time. Absent when there are no notes."""
+    """What the edit of the pieces got wrong and what it did not do, from its
+    own notes. Absent when there are no notes."""
     flaws = [x for x in (LEDGER_NOTES.get("flaws") or []) if isinstance(x, str)]
     undone = [x for x in (LEDGER_NOTES.get("not_done") or []) if isinstance(x, str)]
     if not flaws and not undone:
         return ""
     ps = LEDGER_NOTES.get("pass") or {}
     when = ps.get("started", "")
+    try:
+        d = datetime.date.fromisoformat(when)
+        when = f"{d.day} {d.strftime('%B')} {d.year}"
+    except ValueError:
+        pass
     li = lambda xs: "".join(f"<li>{esc(x)}</li>" for x in xs)
     return f"""<section class="band colo ground limits" id="limits">
   <div class="shell">
-  <div class="sechead"><h2>What the last pass got wrong, and what it left undone</h2><span class="count">{len(flaws) + len(undone)} notes</span></div>
+  <div class="sechead"><h2>What the editing got wrong, and what it left undone</h2><span class="count">{len(flaws) + len(undone)} notes</span></div>
   <div class="prose measure">
-    <p>The content pass that began on {esc(when)} kept its own account of its mistakes and its
-    omissions in <code>build/ledger-notes.json</code>. A site that scores its own claims should also
-    print what it knows is wrong with itself, so the notes are here, as written, rather than in a
-    file a reader would have to know to open. The numbers in them are the pass's own, as it wrote
-    them; this build reproduces the notes and does not recompute them.</p>
+    <p>The AI-assisted editing of the pieces that began on {esc(when)} kept its own account of its
+    mistakes and omissions in <code>build/ledger-notes.json</code>. A site that scores its own claims
+    should also print what it knows is wrong with itself, so the notes are here, reworded for a reader,
+    rather than in a file you would have to know to open. The numbers in them were counted when each
+    note was made; this build prints them and does not recompute them.</p>
     <h3>Got wrong</h3>
     <ol>{li(flaws)}</ol>
     <h3>Left undone</h3>
@@ -4876,8 +4784,9 @@ def _extra_defs():
          "asking for it. <b>Coursework</b> means it was built while taking the course, for the "
          "assessment that was coming. <b>Personal</b> means read and written for its own sake, with "
          "no claim on either.",
-         "The split is mine and I have made it conservatively: anything built alongside a course is "
-         "filed as coursework even where the question was my own."),
+         "The split is mine. Anything built as study material for a course is filed as coursework even "
+         "where the question was my own. The Chip Ledger and The Potter Ledger were begun during a course "
+         "but are my own research, so they are filed as independent, and each page says so."),
     ]
 
 
@@ -5360,17 +5269,15 @@ def page_colophon(summary=None):
       manual toggle wins over the system setting in both directions.</dd>
 
       <dt>An exhibit for each role</dt>
-      <dd>Each role on the home page opens on one figure, and each figure is drawn in line. A tree stands at each
+      <dd>Each role on the home page opens on one figure, and each figure is drawn in line. A nought is
+      engraved from the two errors that make it, one stroke for each dollar. A tree stands at each
       reading of a score, its crown at the height of that score. Behind them stand the same filing's 255 other
       versions, each of its eight ratios as filed or set to neutral, gathered into a mountain, and a tree breaks
       the cut-off's line only when its score is over it. A journal is wound onto a dial, each ring one sampling
-      interval of payments. A nought is
-      engraved from the two errors that make it, one stroke for each dollar. Two assumptions about one company
+      interval of payments. Two assumptions about one company
       become a map whose lines join equal values, and it stands up so that height is the value. A price test is
       drawn as steps, one stroke for each unit, a
-      step as high as its price and as long as the weight its line is given. An audit of a question is drawn as its
-      claims, one line each, into one test and out by what became of them: a killed claim stops at the test,
-      and a run taken in hand draws the claims its verdict rests on heavier. Scrolling works these
+      step as high as its price and as long as the weight its line is given. Scrolling works these
       drawings from the question to the answer, and scrolling back takes them back; a touch on one holds it, and
       it moves for nothing else. Without scripts, on paper, or for a reader who asked for less motion, each stands
       on its answer. Each drawing is written from the record that its
@@ -5386,7 +5293,7 @@ def page_colophon(summary=None):
 
       <dt>The ground behind the pages</dt>
       <dd>The lines behind the page are the side of the globe you cannot see, laid flat around it. {len(UNDERSKY_INK)} of the
-      {len(SHELL_PAGES)} pages the build generates have them. The globe on the home page shows the half of the Atlas that faces you. A place on
+      {len(SHELL_PAGES)} pages that share the site&rsquo;s stylesheet have them. The globe on the home page shows the half of the Atlas that faces you. A place on
       the other half is drawn outside the globe&rsquo;s edge, further out the further round it is, by the stereographic projection, which
       keeps every shape. The lines join the places where the {len(ATLAS["points"]):,} marks stand equally close together, as on the globe, with every
       fourth one heavier, and each time the scale doubles a finer line comes in between. Turn the globe and the ground turns with it.
@@ -5398,15 +5305,28 @@ def page_colophon(summary=None):
       and over a whole window the ink never averages more than {parts_words(max(UNDERSKY_INK.values()))}. The level its
       lines are cut at sinks by one step in {UNDERSKY_TIDE} seconds, so they widen slowly, as a tide goes out round a hill. The scroll
       carries that along, the ground lifts under a moving pointer, a press sends out one ring, and a role draws the lines through its own
-      pieces in blue. Each of these ends within two seconds. It is the one
-      thing on the site that moves with nobody touching it. It is drawn away from the page&rsquo;s own work, stops in a hidden tab, stands still for a reader who asked
+      pieces in blue. Each of these ends within two seconds. Beside the cloud on
+      the page that draws <a href="{isles.PAGE}">what each claim stands on</a>, it is the one
+      thing on the site that goes on moving with nobody touching it. It is drawn away from the page&rsquo;s own work, stops in a hidden tab, stands still for a reader who asked
       for less motion, and is never printed. It says nothing the Atlas does not say better.</dd>
+      <dd>Beside the globe the ground opens. The lines are drawn round the opening as they are round a pit on a map, closest where it is
+      steepest, and what was there before is seen bent round it as through a lens. Nearest the rim they are gold and stronger than anywhere
+      else in the ground. Point at it and it grows to the size of the globe and goes behind it, with
+      <a href="{isles.PAGE}">the four islands</a> in it under their roles. It is no picture of them: the same program that draws their page is
+      fetched when you first come near, and draws them here. So when you press the opening, or one island in it, it grows until it is the
+      window, and the last picture on this page is the first one on theirs. None of it is ever drawn over the globe.</dd>
       <dd>On the home page, the selected-work page and the about page each star in the open ground is one of the {len(P)} pieces, at its own
       place, with longer arms the more words it has, and its ring is filled once this browser has opened the piece. Put the pointer on one and
       it says its name and draws its links to other pieces; press it and the globe turns to it, or, where there is no globe, the piece opens.
       A shooting star is one of the {len(ATLAS["edges"])} links the pieces make to one another, from the piece whose words make it to the one it
       leads to. One goes by at waits of random length, {UNDERSKY_WAIT[1]} seconds on average and never under {UNDERSKY_WAIT[0]}, never two together, and only in open
       ground. Pressing a role or a star sends one to the globe, to the piece the globe is turning to.</dd>
+
+      <dt>The light on the globe</dt>
+      <dd>Turn the globe on the home page and, as it comes to rest, light wells up from the piece it came to: from the piece&rsquo;s own
+      point, out along its strokes to the rim of its circle and down the line to its name. It is out again within a second, and the
+      drawing is what it was. It comes only after a turn the reader made, never for a scroll, and a reader who asked for less motion is
+      not shown it. The theme button has a light too, once on a first visit and then only for a pointer, the keyboard or a press.</dd>
 
       <dt>The key under the matrix</dt>
       <dd>On the selected-work page a key spells each column of the matrix out as the title of its piece,
@@ -5437,8 +5357,9 @@ def page_colophon(summary=None):
     <p>No framework, no runtime dependency, and nothing loaded from another origin except where
     the exceptions below say so. No tracking, no cookies, no analytics. {len(P)} pieces served as
     static files by GitHub Pages.
-    The {len(SHELL_PAGES)} pages the build generates, this one included, share one stylesheet and one
-    script; the home page adds one of each for its drawings, and the disc behind some pages has a script of its own. Each piece carries its own styling inside itself, so a change to the site's look cannot
+    {len(SHELL_PAGES)} of the pages the build generates, this one included, share one stylesheet and one
+    script; the home page adds one of each for its drawings, and the disc behind some pages has a script of its own. One more, which draws
+    <a href="{isles.PAGE}">what each claim stands on</a>, has a style and a script that nothing else loads. Each piece carries its own styling inside itself, so a change to the site's look cannot
     reach into a piece and a broken piece cannot reach the site.</p>
     <p>The listing pages are generated. Content lives in one file, <code>content/pieces.json</code>:
     every piece's title, description, tags, section and position. A script reads it and rewrites the
@@ -6069,6 +5990,7 @@ _SENTINEL = [
     r"\n?<!--__rb-->.*?<!--/__rb-->\n?",
     r"\n?<!--__rbp-->.*?<!--/__rbp-->\n?",
     r"<!--__plate-->.*?<!--/__plate-->",
+    r"<!--__opened-->.*?<!--/__opened-->",
 ]
 _INJECTED = [
     r"<!-- injected by the site build.*?-->",
@@ -6120,7 +6042,7 @@ def piece_row(p):
     if not p:
         return ""
     return (f'<span class="dossier-origin">{SURF_LABEL[p["surface"]]}</span>'
-            f'<span class="dossier-counts">{cn(p["words"], "word")}, {cn(p["figures"], "figure")}, {cn(p["tables"], "table")}</span>'
+            f'<span class="dossier-counts">{", ".join(cn(p[k], k[:-1]) for k in ("words", "figures", "tables") if p[k])}</span>'
             + cites_span(p))
 
 
@@ -6311,7 +6233,8 @@ def hire_end(p):
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hire-back-standalone{background:#0d0e11;color:#8fb6ee}}
 :root[data-theme="dark"] .hire-back-standalone{background:#0d0e11;color:#8fb6ee}
 </style><script>
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', function hire() {
+  if (document.prerendering) { document.addEventListener('prerenderingchange', hire, {once: true}); return; }
   var nav = document.getElementById('__rb-hire');
   var roles;
   try { roles = JSON.parse(nav.dataset.hireRoles); } catch (e) { return; }
@@ -6362,7 +6285,7 @@ document.addEventListener('DOMContentLoaded', function () {
   back.className = 'hire-back';
   back.href = target;
   back.textContent = 'Back to ' + label;
-  var places = document.querySelector('#__rb .__rb-go');
+  var places = document.querySelector('#__rb .__rb-go, header.top nav.main');
   if (places) places.insertBefore(back, places.firstChild);
   else {
     back.classList.add('hire-back-standalone');
@@ -6405,6 +6328,39 @@ def inject_hire(text, p):
 BARRED_TOOLS = ("would-you-sign.html", "would-you-pass.html", "disappearing-exception.html")
 
 
+# the drawing of each of Home's scenes that stands in its own paper as well:
+# slug, and what writes it (build/opened.py says where it stands there)
+OPENED = {
+    "flagged-in-hindsight": lambda: opened_wood(),
+    "dollarama-desk": lambda: {"fig": exhibit_copy()["fpa"]["fig"]},
+    "disappearing-exception": lambda: opened_steps(),
+    "would-you-sign": lambda: {"fig": exhibit_copy()["tax"]["art"], "slips": exhibit_copy()["tax"]["fig"],
+                               "css": open(os.path.join(ROOT, "site.css"), encoding="utf-8").read()},
+}
+
+
+def opened_wood():
+    """The wood and the words beside it, as fig_readings() writes them for Home."""
+    c = exhibit_copy()["audit"]
+    f = lens_finding_facts()["audit"]
+    return {"fig": c["fig"], "say": f'<p class="ex-fig"><b>{esc(f["fig"])}</b> <span>{esc(c["unit"])}</span></p>'
+                                    f'<p class="ex-v" aria-live="polite">{esc(c["say"])}</p>'}
+
+
+def opened_ready():
+    """A browser that can makes a scene's paper ready while the reader still
+    points at its link, so that it opens with its drawing drawn."""
+    to = ["/%s.html" % s for s in OPENED] + ["/would-you-pass.html"]
+    return ('<script type="speculationrules">%s</script>\n'
+            % json.dumps({"prerender": [{"where": {"href_matches": to}, "eagerness": "moderate"}]}, separators=(",", ":")))
+
+
+def opened_steps():
+    """The price steps, and the total over them, as Home has them."""
+    c, f = exhibit_copy()["data"], lens_finding_facts()["data"]
+    return {"fig": c["fig"], "say": f'<p class="ex-fig" aria-live="polite"><b>{esc(f["fig"])}</b> <span>{esc(c["unit"])}</span></p>'}
+
+
 def add_return(path, up="index.html", upname="Home", bar=True, p=None):
     """Give a standalone piece a way back into the site. Any earlier injection
     is stripped first, so a page never ends up carrying two."""
@@ -6417,6 +6373,8 @@ def add_return(path, up="index.html", upname="Home", bar=True, p=None):
     # the drawing the reader came from, in the head of the pieces on Selected
     if p:
         text = heads.put(text, p["slug"], claim_runs() if p["slug"] == "crucible-cockpit" else None)
+        # and the drawing Home has of its claim, opened into it
+        text = opened.put(text, p["slug"], OPENED)
     # Transcript appendices get the return bar but have no piece metadata
     # pass. Give them the shared icon so Chromium never asks for favicon.ico,
     # and the theme script, so a transcript opens in the theme its run did.
@@ -7034,9 +6992,9 @@ def add_returns_everywhere():
     navigation, and the tools get one quiet row of two links at the top, because
     a full bar over a full-screen application sits in the wrong place. The head is normalised on
     every piece regardless, including the converted notes."""
-    # the generated pages carry full navigation; the editor is the other
-    # page that is not a piece
-    shell = set(SHELL_PAGES) | set(PROTECTED)
+    # the generated pages carry full navigation; the editor and the islands
+    # are the other pages that are not pieces
+    shell = set(SHELL_PAGES) | set(claims.AUX)
     where, by_url = {}, {}
     for p in P:
         by_url[p["url"]] = p
@@ -7054,7 +7012,7 @@ def add_returns_everywhere():
     # A page the reader can land on and cannot leave for the Atlas is the
     # defect being fixed.
     for f in sorted(os.listdir(OUT)):
-        if f.endswith(".html") and f not in SHELL_PAGES and f not in PROTECTED and f not in VERIFICATION:
+        if f.endswith(".html") and f not in SHELL_PAGES and f not in claims.AUX and f not in VERIFICATION:
             if normalise_nav(os.path.join(OUT, f)):
                 navs += 1
             if own_tail(os.path.join(OUT, f)):
@@ -7654,7 +7612,7 @@ def globe_says():
     for r in _read_json("content/results.json")["rows"]:
         out[r["slug"]] = r["fig"] + " " + r["what"]
     facts, copy = lens_finding_facts(), exhibit_copy()
-    for rid, key in (("tax", "h"), ("fpa", "h"), ("consulting", "h")):
+    for rid, key in (("tax", "h"), ("fpa", "h")):
         if facts.get(rid) and copy.get(rid):
             out[facts[rid]["slug"]] = copy[rid][key]
     if facts.get("data") and copy.get("data"):
@@ -8089,6 +8047,7 @@ def page_sitemap():
     have = [m for m in months.values() if m]
     latest = max(have) if have else None
     urls = [("", "1.0", latest)] + [(p, "0.8", latest) for p in SHELL_PAGES if p != "index.html"]
+    urls += [(isles.PAGE, "0.6", latest)]
     urls += [(x["url"], "0.7" if x["featured"] else "0.6", months[x["url"]]) for x in P]
     seen, rows = set(), []
     for loc, pri, stamp in urls:
@@ -8231,8 +8190,7 @@ def _claims_ctx(problems=()):
 
 def _moment_text(body):
     """A finding as a reader can meet it: its text, the verdicts its options
-    carry and its figures' labels; axis keys (class fx-k) are not figures."""
-    body = re.sub(r'<text[^>]*class="[^"]*\bfx-k\b[^"]*"[^>]*>.*?</text>', " ", body, flags=re.S)
+    carry and its figures' labels."""
     attrs = " ".join(re.findall(r'\b(?:data-verdict|aria-label)="([^"]*)"', body))
     return html.unescape(re.sub(r"<[^>]+>", " ", body) + " " + attrs)
 
@@ -8327,24 +8285,21 @@ def _moment_records(problems):
     # rounded once, at the end
     out["data"] = ("$" + format(runs[2][1], ",.2f"),
                    [x for r in runs for x in r] + [len(lines), len(prods)])
-    # Consulting: Run 0 as filed, which the cockpit must agree with
+    # and Run 0 as filed, which the cockpit's row for it must agree with. No
+    # role leads with it, so it is a record of two pages and of no finding
     r0 = rd("crucible-run-0.html").read()
     cut = re.search(r"<span>Cutoff (\d{4})-(\d{2})-(\d{2})</span>", r0)
     st = re.search(r'class="cm-bigstat num">([A-Z]+)<small>direction · probability ([\d.]+)</small>', r0)
-    q = re.search(r"<b>The question, as filed\.</b>(.*?)</p>", r0, re.S)
     ck = re.search(r'crucible-run-0\.html">Run 0</a>.*?cutoff (\w{3}) (\d+) (\d{4}).*?<td>([A-Z]+) @ ([\d.]+)</td></tr>',
                    rd("crucible-cockpit.html").read(), re.S)
-    if not (cut and st and q):
-        problems.append(_p("53a", "crucible-run-0.html: the cutoff, verdict or question can no longer be read"))
+    if not (cut and st):
+        problems.append(_p("53a", "crucible-run-0.html: the cutoff or verdict can no longer be read"))
         return out
     d = datetime.date(*map(int, cut.groups()))
     if not ck or (ck.group(1), int(ck.group(2)), int(ck.group(3)), ck.group(4), float(ck.group(5))) != (
             d.strftime("%b"), d.day, d.year, st.group(1), float(st.group(2))):
         problems.append(_p("53a", "crucible-cockpit.html: its Run 0 row disagrees with crucible-run-0.html "
                                   "on the cutoff or the result"))
-    out["consulting"] = ("%.2f" % float(st.group(2)),
-                         [float(st.group(2)), d.day, d.year, 0, 1]
-                         + [float(x.replace(",", "")) for x in re.findall(r"\d[\d,]*(?:\.\d+)?", q.group(1))])
     return out
 
 
@@ -9468,6 +9423,22 @@ def check_site():
         if found:
             ts25["hits"] += len(found)
             problems.append(_p("25", f"{f}: spells {', '.join(found[:5])} the American way"))
+    # and every page, pieces too, holds no word a Canadian spells another way,
+    # British or American, outside the words declared as quoted: a quotation,
+    # an official name or a title keeps the spelling it was published with
+    quoted25 = _read_json("content/declared.json").get("quoted_spelling", {})
+    ts25["every"] = ts25["every_words"] = ts25["quoted"] = 0
+    for f in html_files:
+        if f in records or f == "admin.html":
+            continue
+        raw = open(os.path.join(OUT, f), encoding="utf-8", errors="ignore").read()
+        kept = quoted25.get(f, {}).get("words", {})
+        seen = collections.Counter(w for _i, w, _v, _where in spelling.foreign(raw))
+        ts25["every"] += 1; ts25["every_words"] += len(spelling.reads(raw)); ts25["quoted"] += sum(kept.values())
+        for w in sorted(set(seen) | set(kept)):
+            if seen.get(w, 0) != kept.get(w, 0):
+                ts25["hits"] += 1
+                problems.append(_p("25", f"{f}: {w} stands {seen.get(w, 0)} time(s) and {kept.get(w, 0)} are declared as quoted; the Canadian spelling is {spelling.canadian(w)}"))
 
     # 26. every counted number on the generated pages names a definition the
     # colophon prints, and carries the value the record holds for it: a
@@ -10767,7 +10738,8 @@ def check_site():
             elif any("dossier-cites" in _classes40(n) for n in children40):
                 _fail40(f40, slug40 + " prints a count of linked pieces and has none")
             if not shelf40:
-                want40["dossier-counts"] = "%s, %s, %s" % (cn(p40["words"], "word"), cn(p40["figures"], "figure"), cn(p40["tables"], "table"))
+                # a kind it has none of is not named: "0 figures" over a drawing reads as a mistake
+                want40["dossier-counts"] = cn(p40["words"], "word") + "".join(", " + cn(p40[k], n) for k, n in (("figures", "figure"), ("tables", "table")) if p40[k])
             else:
                 want40["kind"] = p40["k"]
                 if p40["k"] != "Tool" and p40["words"] >= DOC_MIN:
@@ -11119,7 +11091,7 @@ def check_site():
         elif mail44:
             t44["mail"] += 1
         again44 = [w for w, there in (("the resume's proof figure", 'class="rproof' in body44),
-                                      ("the programme", bool(cred44) and cred44 in body44),
+                                      ("the program", bool(cred44) and cred44 in body44),
                                       ("a recorded finding", 'class="lens-find' in body44)) if there]
         if again44:
             t44["wrong"] += 1
@@ -11367,7 +11339,8 @@ def check_site():
                 fresh46 = None
                 fail46("a fresh render refuses: %s%s" % ("no record of " if isinstance(e46, KeyError) else "", e46))
             if fresh46 is not None:
-                seen46 = nums46(text46)
+                # the surface beside the answer is Home's drawing, held to Home by check 80
+                seen46 = nums46(opened_papers.strip(text46))
                 t46["numerals"] = len(seen46)
                 if seen46 != fresh46:
                     extra46 = sorted(set(seen46) - set(fresh46)) or sorted(set(fresh46) - set(seen46))
@@ -12412,7 +12385,9 @@ def check_site():
     # declared role in order and each lands on its own exhibit; each exhibit
     # prints its record's figure and names the role's first pieces less its
     # own; choosing a role, by address or by click, marks that role and no
-    # other and announces it, which is measured by running the page's own
+    # other and announces it, and an address that names a role the site no
+    # longer has (it once had consulting) opens with every role shown, which
+    # is measured by running the page's own
     # handler; and every result is its record in content/results.json, word
     # for word, with its proof still printed by the piece it links.
     look("59", "index.html")
@@ -12545,53 +12520,6 @@ def check_site():
         av59 = sum(u * p for u, p in q59[key59]) / float(want59s)
         if not at59 or abs(float(at59.group(k59 + 1)) - (hi59 - av59) / (hi59 - lo59)) > 1e-3:
             fail59("the average %s does not stand at its own price" % key59)
-    # the claim lines: each claim three runs filed is one line in, under its
-    # own run, and one way out of the test in the class of what became of it,
-    # or a mark at the test if it was killed. The counts beside the lines, per
-    # outcome and per run, are the counts of those claims, and each run's words
-    # are the ones its page records
-    fig59c = re.search(r'<figure class="fig fig-cl"[^>]*>.*?</figure>', raw59, re.S)
-    fig59c = fig59c.group(0) if fig59c else ""
-    runs59 = claim_runs()
-    draw59 = lambda cls: re.findall(r'<path class="%s" data-c="(C-\d+)" d="M([^"]+)"/>' % cls, fig59c)
-    li59s = re.findall(r'<li data-run="(\d+)"[^>]*>(.*?)</li>', fig59c, re.S)
-    if [u for u in (r["url"] for r in runs59)] != list(CLAIM_RUNS) or [i for i, _b in li59s] != [str(i) for i in range(len(runs59))]:
-        fail59("the claim lines stand for %d runs, not the three" % len(li59s))
-    for i59, (r59c, (_i59, li59)) in enumerate(zip(runs59, li59s)):
-        fate59 = r59c["claims"]
-        tail59 = lambda k: "r%d%s" % (i59, " b" if k in r59c["rests"] else "")
-        want59 = {k: scenes.CL_LETTER[v] for k, v in fate59.items()}
-        lines59 = {"in": [], "out": [], "x": []}
-        for k in fate59:
-            lines59["in"] += [c for c, _d in draw59("cl-in " + tail59(k)) if c == k]
-            lines59["x"] += [c for c, _d in draw59("cl-x " + tail59(k)) if c == k]
-            lines59["out"] += [(c, g) for g in "hnd" for c, _d in draw59("cl-l cl-%s %s" % (g, tail59(k))) if c == k]
-        # every line of this run in the drawing, whatever its claim or class
-        all59 = re.findall(r'<path class="cl-(?:in|x|l cl-\w) r%d[^"]*" data-c="C-\d+" d="M[^"]+"/>' % i59, fig59c)
-        t59["drawn"] += len(lines59["in"])
-        if (sorted(lines59["in"]) != sorted(fate59)
-                or sorted(lines59["x"]) != sorted(k for k, g in want59.items() if g == "k")
-                or sorted(lines59["out"]) != sorted((k, g) for k, g in want59.items() if g != "k")
-                or len(all59) != len(lines59["in"]) + len(lines59["x"]) + len(lines59["out"])):
-            fail59("the claim lines for %s do not match its page: %d claims in, %d past the test and %d stopped at it, for %d filed, %d of them killed"
-                   % (r59c["url"], len(lines59["in"]), len(lines59["out"]), len(lines59["x"]), len(fate59),
-                      sum(1 for v in fate59.values() if v == "KILLED")))
-        n59 = [("%d %s" % (sum(1 for v in fate59.values() if v == f), f.lower()))
-               for f in ("HELD", "NARROWED", "KILLED", "CONTESTED", "UNDETERMINED") if f in fate59.values()]
-        if ('<p class="cl-tally">%s</p>' % ", ".join(n59)) not in li59 or (">%d claims<" % len(fate59)) not in li59:
-            fail59("the claim lines for %s are tallied wrongly: its page files %s" % (r59c["url"], ", ".join(n59)))
-        if re.findall(r'href="[^"#]+#(C-\d+)" aria-label="C-\d+, \w+', li59) != r59c["rests"] \
-                or any('aria-label="%s, %s, ' % (k, fate59[k].lower()) not in li59 for k in r59c["rests"]) \
-                or ("%s, probability %s<" % (r59c["verdict"].capitalize(), r59c["p"])) not in li59:
-            fail59("the claim lines for %s name another verdict, or other claims, than its page rests on" % r59c["url"])
-    every59 = [v for r in runs59 for v in r["claims"].values()]
-    want59c = [("h", str(every59.count("HELD")), "held"), ("n", str(every59.count("NARROWED")), "narrowed"),
-               ("k", str(every59.count("KILLED")), "killed"), ("d", str(sum(1 for v in every59 if v in scenes.CL_DOUBT)), "in doubt")]
-    got59c = re.findall(r'<li class="cl-o o-(\w)" data-g="\w"[^>]*><i aria-hidden="true"></i><b>(\d+)</b> <span>([^<]+)</span></li>', fig59c)
-    t59["drawn"] += len(got59c)
-    if got59c != want59c or ('<span class="cl-filed"><b>%d</b> claims filed</span>' % len(every59)) not in fig59c:
-        fail59("the claim lines' counts read %s, and the runs' pages file %s of %d claims"
-               % (", ".join("%s %s" % (n, w) for _g, n, w in got59c), ", ".join("%s %s" % (n, w) for _g, n, w in want59c), len(every59)))
     js59 = open(os.path.join(ROOT, "site.js"), encoding="utf-8").read()
     handler59 = re.search(r'(/\* The lens\. .*?\n  \}\)\(\);)\s*/\* The hire brief', js59, re.S)
     if not handler59 or not shutil.which("node"):
@@ -12616,7 +12544,7 @@ function run(arrive, click) {
   return [root.at['data-lens'], rows.filter(r => r.at['aria-current']).map(r => r.at['data-role']).join(), store.lens,
           told.join(), wrote.join(), back.hidden];
 }
-const out = {none: run('', ''), bad: run('nobody', '')};
+const out = {none: run('', ''), bad: run('nobody', ''), gone: run('consulting', '')};
 input.ids.forEach(id => { out['at-' + id] = run(id, ''); out['on-' + id] = run('', id); });
 console.log(JSON.stringify(out));
 '''
@@ -12627,7 +12555,7 @@ console.log(JSON.stringify(out));
             if run59.returncode:
                 raise ValueError((run59.stderr.strip().splitlines()[-1:] or ["unknown error"])[0])
             got59 = json.loads(run59.stdout)
-            want59 = {"none": ["all", "", "all", "", "", True], "bad": ["all", "", "all", "", "", True]}
+            want59 = {"none": ["all", "", "all", "", "", True], "bad": ["all", "", "all", "", "", True], "gone": ["all", "", "all", "", "", True]}
             for i59 in ids59:
                 want59["at-" + i59] = [i59, i59, i59, "", "", False]
                 want59["on-" + i59] = [i59, i59, i59, i59, i59, False]
@@ -13235,7 +13163,7 @@ console.log(JSON.stringify(out));
     # by 1,200. The seconds to a step of the tide and to a turn are read in the
     # script and held to the colophon's words, and so are the two limits on its
     # ink: the page's own behind what is read, never over five parts in a
-    # hundred, and the most in the open, never over sixteen. That no dot passes
+    # hundred, and the most in the open, never over twenty. That no dot passes
     # them, that the lines stand where the projection puts them and that the
     # ground follows the globe is measured in a browser. The pages, their ink
     # and the plain sentence that says what the ground is are held together.
@@ -13273,8 +13201,8 @@ console.log(JSON.stringify(out));
             look("77", f)
             if not 0 < ink77 <= 0.05:
                 fail77(f, "the ground behind the page has %g of ink, over five parts in a hundred" % ink77)
-            if not ink77 <= open77[f] <= 0.16:
-                fail77(f, "the ground may take %g of ink in the open, which is not between its %g behind what is read and sixteen parts in a hundred" % (open77[f], ink77))
+            if not ink77 <= open77[f] <= 0.2:
+                fail77(f, "the ground may take %g of ink in the open, which is not between its %g behind what is read and twenty parts in a hundred" % (open77[f], ink77))
             # each kind of ground needs the thing it stands round
             round77 = {"globe": 'id="atlasmini"', "print": 'class="tpr', "weave": 'data-group="independent"', "far": 'class="sel-index"'}.get(looks77[f])
             if not round77 or round77 not in read77(f):
@@ -13630,7 +13558,11 @@ console.log(JSON.stringify(out));
     # the amounts the preparer matched. That one is worked out here from the
     # papers on its own page, and may not name a slip or say what is wrong. The
     # valuation opens on a drawing of its own, held to the same figures.
-    t80 = T["heads"] = {"heads": 0, "same": 0, "figures": 0, "wrong": 0}
+    # And the drawing Home has of a piece's claim, opened into that piece
+    # (build/opened.py), is Home's own: its markup, figures and words are the
+    # scene's, but for the line that says how it is worked where it can be
+    # worked further, and its script and style are Home's parts, whole.
+    t80 = T["drawn_heads"] = {"heads": 0, "same": 0, "figures": 0, "wrong": 0, "opened": 0, "words": 0}
 
     def fail80(slug, message):
         t80["wrong"] += 1
@@ -13701,8 +13633,102 @@ console.log(JSON.stringify(out));
             told80 += re.findall(r"p4-(?:x|lost|twice|ring|no)\b|\b(?:never|twice|missing|wrong)\b", here80)
             if told80:
                 fail80(s80, "gives the answer away before the reader has chosen: %s" % ", ".join(told80))
+        with open(os.path.join(OUT, "index.html"), encoding="utf-8") as fh:
+            home80 = fh.read()
+        for s80, (scene80, files80, changed80) in opened_papers.SCENES.items():
+            with open(os.path.join(OUT, s80 + ".html"), encoding="utf-8") as fh:
+                raw80 = fh.read()
+            open80 = "".join(re.findall(r"<!--__opened-->(.*?)<!--/__opened-->", raw80, re.S))
+            look("80", s80 + ".html")
+            t80["opened"] += 1
+            sec80 = re.search(r'<section class="exhibit" id="%s".*?</section>' % scene80, home80, re.S).group(0)
+            draw80 = re.search(r'<div class="ex-draw">(.*?)</div>(?:<div class="ex-art">(.*)</div>)?\n    </div>\n    <div class="ex-more">', sec80, re.S)
+            for a80, b80 in changed80:
+                if open80.count(b80) != 1:
+                    fail80(s80, "does not say how it is worked there")
+                open80 = open80.replace(b80, a80)
+            for part80 in [x for x in draw80.groups() if x]:
+                t80["words"] += len(plain80(part80).split())
+                if part80 not in open80:
+                    fail80(s80, "is not the one its scene on Home has")
+            for x80 in ([] if s80 in ("dollarama-desk", "would-you-sign") else re.findall(r'<p class="ex-(?:fig|v)".*?</p>', sec80, re.S)):
+                if x80 not in open80:
+                    fail80(s80, "stands beside other words than on Home: %s" % plain80(x80))
+            for f80 in files80:
+                if opened_papers.part(f80) not in open80:
+                    fail80(s80, "does not run on Home's own %s" % f80)
+            if s80 == "would-you-sign" and not re.search(r'<template id="nought-of">.*?class="fig fig-rec".*?class="fig fig-zero.*?</template>', open80, re.S):
+                fail80(s80, "stands in the page before the reader has chosen")
     except (ValueError, KeyError, IndexError, TypeError, AttributeError, OSError) as e80:
         fail80("selected", "cannot be checked: %r" % e80)
+
+    # 81. the islands, one page beside Home that shows what each of its
+    # claims stands on, one island to a role. The page is what build/isles.py
+    # writes from the records;
+    # its figures are looked for again in the words of the piece each island
+    # stands for, or of Home. Home leads to it once from the end of each scene
+    # and once from beside its globe, where the ground opens onto it
+    # (build/undersky/), the foot of every generated page once,
+    # and no other page loads its script, its style or anything of it before a
+    # reader comes near: that no request is made by itself is the gate's own measure.
+    t81 = T["isles"] = {"isles": 0, "figures": 0, "links": 0, "pages": 0, "wrong": 0}
+
+    def fail81(message, page=isles.PAGE):
+        t81["wrong"] += 1
+        problems.append(_p("81", page + ": " + message))
+
+    look("81", isles.PAGE)
+    try:
+        read81 = lambda f: open(os.path.join(OUT, f), encoding="utf-8", errors="ignore").read()
+        flat81 = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style)\b.*?</\1>", " ", s, flags=re.S)))).strip()
+        num81 = lambda s: {x.replace(",", "") for x in re.findall(r"\d+(?:,\d{3})*(?:\.\d+)?", s)}
+        raw81, home81 = read81(isles.PAGE), read81("index.html")
+        if raw81 != isles.render():
+            fail81("is not what build/isles.py writes; run the build again")
+        if "Tax Associate (Co-op) at Taxwide Inc.: worked on 200+ client files." not in flat81(raw81):
+            fail81("has lost the line about the work at Taxwide")
+        url81 = {p["slug"]: p["url"] for p in P}
+        for role81, slug81 in isles.ISLANDS.items():
+            isle81 = re.search(r'<article class="isle" id="isle-%s".*?</article>' % role81, raw81, re.S)
+            if not isle81:
+                fail81("has no island for %s" % role81)
+                continue
+            t81["isles"] += 1
+            # whole numbers only: 1.94 is not said by a piece that prints 1.9482
+            words81 = num81(flat81(read81(url81[slug81]))) | num81(flat81(home81))
+            for fig81 in re.findall(r'<h3><b class="fig[^"]*">([^<]*)</b>', isle81.group(0)):
+                for n81 in sorted(num81(html.unescape(fig81))):
+                    t81["figures"] += 1
+                    if n81 not in words81:
+                        fail81("the island for %s prints %s, which neither its piece nor Home does" % (role81, fig81))
+            scene81 = re.search(r'<section class="exhibit" id="%s".*?</section>' % role81, home81, re.S)
+            if not scene81 or scene81.group(0).count('href="isles.html#isle-%s"' % role81) != 1:
+                fail81("the scene for %s does not lead to its island once" % role81, "index.html")
+            else:
+                t81["links"] += 1
+        body81 = home81.split('<footer class="site">')[0]
+        if body81.count('href="isles.html') != len(isles.ISLANDS) + 1 or body81.count('<a class="isles-go" href="isles.html">See what each claim stands on</a>') != 1:
+            fail81("leads to the islands from somewhere other than the end of a scene and the side of the globe", "index.html")
+        for f in sorted(os.listdir(OUT)):
+            if not f.endswith((".html", ".js", ".css")) or f in (isles.PAGE, "isles.js", "isles.css", "sw.js", "admin.html"):
+                continue
+            src81 = read81(f)
+            t81["pages"] += 1
+            # the ground's own script names the islands' drawing once, in the one function that runs when a
+            # reader comes near the gate, and is held as any other file is without that function
+            if f == "undersky.js":
+                ahead81 = re.findall(r"\n  function fetchAhead\(\) \{\n.*?\n  \}\n", src81, re.S)
+                if len(ahead81) != 1 or len(re.findall(r"isles\\?\.js", ahead81[0])) != 1:
+                    fail81("does not ask for the islands' drawing in the one place where it may", f)
+                else:
+                    src81 = src81.replace(ahead81[0], "\n")
+            if re.search(r"isles\\?\.(?:js|css)|rel=\"(?:prefetch|preload|prerender|modulepreload)\"[^>]*isles", src81) or (f.endswith((".js", ".css")) and re.search(r"isles\.html|isles-(?:tax|audit|fpa|data)", src81)):
+                fail81("loads a part of the islands before anybody asks for them", f)
+            # the page for a missing address spells its links from the root
+            if f in SHELL_PAGES and '<footer class="site">' in src81 and len(re.findall(r'href="/?isles\.html"', src81.split('<footer class="site">')[1])) != 1:
+                fail81("does not lead to the islands once from its foot", f)
+    except (Exception, SystemExit) as e81:   # whatever stops the page being written is named here
+        fail81("cannot be checked: %s: %s" % (type(e81).__name__, e81))
 
     # 75. the drawings of the findings on Home. Each finding stands with a rule
     # ruled with that finding's own count, and words that say what it counts. The ticks and lengths are read off the
@@ -13815,7 +13841,7 @@ console.log(JSON.stringify(out));
         if not small75 or html.unescape(small75.group(1)) != want75:
             fail75("the words under the drawing for %s say %r, its piece gives %r" % (slug75, small75 and html.unescape(small75.group(1)), want75))
 
-    # the five scenes stand among them, each drawn from what its own scene
+    # the scenes stand among them, one to a role, each drawn from what its own scene
     # prints, read here off the finished page
     amount75 = lambda x: float(re.sub(r"[^\d.]", "", x))
     try:
@@ -13826,13 +13852,11 @@ console.log(JSON.stringify(out));
         gap75 = [amount75(x) for x in re.search(r"between (\$[\d.]+) and (\$[\d.]+) a share</span>", home75).groups()]
         tile75 = [int(n) - 1 for on, n in re.findall(r'class="iv-p( on|)"[^>]*>(\d+)<', home75) if on]
         many75 = len(re.findall(r'class="iv-p(?: on|)"', home75))
-        odds75 = amount75(re.search(r'id="consulting".*?<p class="ex-fig"[^>]*><b>(.*?)</b>', home75, re.S).group(1))
         want75s = {
             "audit": ([("t", list(range(len(tree75))))], [("t", over75)], "One stroke is one reading of the filing. The %d in blue are flagged at the standard cut-off." % len(over75)),
             "tax": ([("q", x) for x in foot75],) * 2 + ("The slips above, the return below.",),
             "fpa": ([("q", x) for x in gap75],) * 2 + ("$%.2f a share above, $%.2f below." % tuple(gap75),),
             "data": ([("t", list(range(many75)))], [("t", tile75)], "One stroke is one product. The %d in blue are flagged." % len(tile75)),
-            "consulting": ([("q", 1.0)], [("q", odds75)], "The whole line is a probability of 1."),
         }
     except (AttributeError, ValueError, IndexError) as e75:
         fail75("a scene no longer prints what its drawing beside the skills is held to (%s)" % e75)
@@ -14096,8 +14120,12 @@ console.log(JSON.stringify(out));
     # outcome, the audit's current measurement, or the falsification's
     # result, with the glyph vocabulary stated here a second time on purpose,
     # so the page is held to the records and not to the code that drew it.
+    # Nor may a measure be graded in the browser and not here: without a rule in
+    # claims.page_ok every fault planted for it is printed as not caught.
     cpath = os.path.join(OUT, "controls.html")
     look("29", "controls.html")
+    for key29, why29 in claims.ungraded():
+        problems.append(_p("29", "controls.html: the browser measure %s has %s, so its planted faults are counted wrongly" % (key29, why29)))
     t29 = T["instrument"] = {"glyphs": 0, "pages": 0, "columns": 0, "disagree": 0, "falsifications": 0, "ledger_disagree": 0}
     if not os.path.exists(cpath):
         problems.append(_p("29", "controls.html: missing"))
@@ -14418,7 +14446,7 @@ def _practice_captions(out, quoted):
             out.append(f"{name} expected one proof, found {len(rendered)}")
             continue
         text = rendered[0]
-        # a project two roles cite prints its figure once, over both its lines
+        # a project cited twice prints its figure once, over both its lines
         fields = ("line",) if proof["role"] in told else ("value", "unit", "when", "role", "employer", "note", "line")
         told.add(proof["role"])
         source = " ".join(proof.get(k) or "" for k in fields)
@@ -14700,6 +14728,18 @@ def main():
             fit_mobile(path, css)
 
     n, heads, navs, figs_named, tails, titles = add_returns_everywhere()
+
+    # the islands read Home, the Atlas's sections and the records, so they come
+    # last. A record they cannot use leaves the page as it stands: check 81 says
+    # why, and the checks that hold that record still get to speak
+    isles_path = os.path.join(OUT, isles.PAGE)
+    try:
+        isles_text = isles.render()
+    except (Exception, SystemExit):
+        isles_text = open(isles_path, encoding="utf-8").read() if os.path.exists(isles_path) else ""
+    if not os.path.exists(isles_path) or open(isles_path, encoding="utf-8").read() != isles_text:
+        open(isles_path, "w", encoding="utf-8").write(isles_text)
+        changed.append(isles.PAGE)
 
     # The register on the colophon prints what the checks found, and the
     # checks read the colophon, so the two are run to a fixpoint: check,

@@ -172,15 +172,18 @@ h1{margin:.7rem 0 0;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;f
 .hand::-moz-range-track{height:44px;background:none}
 .hand::-webkit-slider-thumb{-webkit-appearance:none;box-sizing:border-box;width:34px;height:34px;margin-top:5px;border:1.5px solid var(--accent);border-radius:50%;background:var(--paper) var(--grip-x) center/28px no-repeat}
 .hand::-moz-range-thumb{box-sizing:border-box;width:34px;height:34px;border:1.5px solid var(--accent);border-radius:50%;background:var(--paper) var(--grip-x) center/28px no-repeat}
-.hand:focus-visible{outline:0}
+/* the ring stands on the thumb, and the whole length of it is underlined */
+.hand:focus-visible{outline:0;box-shadow:inset 0 -2px 0 var(--accent)}
 .hand:focus-visible::-webkit-slider-thumb{outline:2px solid var(--accent);outline-offset:4px}
 .hand:focus-visible::-moz-range-thumb{outline:2px solid var(--accent);outline-offset:4px}
 /* a word that comes or goes as a drawing is worked is there or it is not:
    where the drawing stands decides which, and the change is made in time, the
    old one leaving as the new one comes, so none is left pale when the scroll
    rests. .word is such a word, .off one that is not there */
-.word{transition:opacity .16s ease-out}
+:where(.woken) .word{transition:opacity .16s ease-out}
 .word.off{opacity:0!important;pointer-events:none}
+/* and those with a time of their own wait for the reader as well (.woken, site.js) */
+:root:not(.woken) :is(.ex-p,.wd-cut,.ps-under,.ps-over){transition:none!important}
 @media (prefers-reduced-motion:reduce){.word{transition:none}}
 @media print{.word{transition:none!important}}
 /* the line that says what the hand can do, in one voice in every scene */
@@ -347,14 +350,14 @@ h1{margin:.7rem 0 0;font-family:"SourceSerif4","Iowan Old Style",Georgia,serif;f
 </style>
 <!--__meta-->
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="A fictional business&#x27;s quarter of payments. Every entry balances, the trial balance is zero, and the preparer recommends a pass. The reader marks the…">
+<meta name="description" content="A fictional business&#x27;s quarter of payments. Every entry balances, the trial balance agrees, and the preparer recommends a pass. The reader marks the journal…">
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%2316150f'/><g fill='none' stroke='%23faf9f6' stroke-linecap='round' stroke-linejoin='round'><path d='M12 56 L32 6 L52 56' stroke-width='4.95'/><path d='M20 38 H44' stroke-width='4.95'/><path d='M32 36 L51 56' stroke-width='4.95'/></g></svg>">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="canonical" href="https://alexrajcoomar.net/would-you-pass.html">
 <meta property="og:title" content="Would you pass the journal? · A journal sample you mark before it is tested">
-<meta property="og:description" content="A fictional business&#x27;s quarter of payments. Every entry balances, the trial balance is zero, and the preparer recommends a pass. The reader marks the…">
+<meta property="og:description" content="A fictional business&#x27;s quarter of payments. Every entry balances, the trial balance agrees, and the preparer recommends a pass. The reader marks the journal…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://alexrajcoomar.net/would-you-pass.html">
 <meta property="og:site_name" content="Alex Rajcoomar · portfolio">
@@ -583,7 +586,7 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
       <p class="tie">Vireo Slips, a fictional business: 180 payments in the quarter to 31 March 2026, each a debit to an expense or asset account and a credit to Bank. The business, its vendors, its entries and its documents are fictional.</p>
     </header>
     <section class="totals" aria-label="The trial balance">
-      <p><span class="tl">Trial balance</span><strong>$0.00</strong><span class="tn">Debits $34,799.08 &#183; credits $34,799.08</span></p>
+      <p><span class="tl">Trial balance, difference</span><strong>$0.00</strong><span class="tn">Debits $34,799.08 &#183; credits $34,799.08</span></p>
       <p class="prep">Every entry balances. The preparer recommends a pass.</p>
 <figure class="wg" id="wg" data-year="2026" data-accounts="6100 Office supplies|6400 Cleaning|6150 Software subscriptions|6300 Repairs and maintenance|6200 Courier and postage">
 <div class="wg-box">
@@ -601,7 +604,7 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
       <p class="ask" id="ask">No test is shown until you choose.</p>
       <p class="inspect"><a href="#papers" id="inspect">Inspect the 180 entries</a></p>
       <div class="marks" id="marks" role="group" aria-labelledby="mark-h" hidden>
-        <button type="button" data-mark="pass"><b>Pass</b><span>The trial balance is zero.</span></button>
+        <button type="button" data-mark="pass"><b>Pass</b><span>The trial balance agrees.</span></button>
         <button type="button" data-mark="hold"><b>Hold</b><span>Keep the file open.</span></button>
         <button type="button" data-mark="propose"><b>Propose an adjustment</b><span>Book a correcting entry.</span></button>
       </div>
@@ -629,18 +632,18 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
 <template id="alt-hold-1"><li data-m="hold"><h3>You held the journal</h3><p>Nothing wrong went out, and nothing was fixed. A hold with no reason attached leaves J0140 in Office supplies and leaves the preparer to guess what to look at. The sample has already found the reason: name the entry and propose the entry that corrects it.</p></li></template>
 <template id="out-hold-2"><h2 class="out-h" id="outcome" tabindex="-1">You held the journal</h2><p class="out-p">Nothing wrong went out, and nothing was fixed. A hold with no reason attached leaves J0140 in Office supplies and leaves the preparer to guess what to look at. Under your line of $5,000.00 the exception is too small to pursue, so the hold costs time and changes nothing.</p></template>
 <template id="alt-hold-2"><li data-m="hold"><h3>You held the journal</h3><p>Nothing wrong went out, and nothing was fixed. A hold with no reason attached leaves J0140 in Office supplies and leaves the preparer to guess what to look at. Under your line of $5,000.00 the exception is too small to pursue, so the hold costs time and changes nothing.</p></li></template>
-<template id="out-pass-0"><h2 class="out-h" id="outcome" tabindex="-1">You passed the journal</h2><p class="out-p">The trial balance is $0.00 either way, and a pass takes that zero as the whole test. J0140 stays in Office supplies: the quarter&#8217;s expenses are overstated by $1,826.49 and Equipment is understated by the same $1,826.49. Your line for amounts too small to pursue is $50.00, and this one is above it.</p></template>
-<template id="alt-pass-0"><li data-m="pass"><h3>You passed the journal</h3><p>The trial balance is $0.00 either way, and a pass takes that zero as the whole test. J0140 stays in Office supplies: the quarter&#8217;s expenses are overstated by $1,826.49 and Equipment is understated by the same $1,826.49. Your line for amounts too small to pursue is $50.00, and this one is above it.</p></li></template>
-<template id="out-pass-1"><h2 class="out-h" id="outcome" tabindex="-1">You passed the journal</h2><p class="out-p">The trial balance is $0.00 either way, and a pass takes that zero as the whole test. J0140 stays in Office supplies: the quarter&#8217;s expenses are overstated by $1,826.49 and Equipment is understated by the same $1,826.49. Your line for amounts too small to pursue is $500.00, and this one is above it.</p></template>
-<template id="alt-pass-1"><li data-m="pass"><h3>You passed the journal</h3><p>The trial balance is $0.00 either way, and a pass takes that zero as the whole test. J0140 stays in Office supplies: the quarter&#8217;s expenses are overstated by $1,826.49 and Equipment is understated by the same $1,826.49. Your line for amounts too small to pursue is $500.00, and this one is above it.</p></li></template>
-<template id="out-pass-2"><h2 class="out-h" id="outcome" tabindex="-1">You passed the journal</h2><p class="out-p">The trial balance is $0.00 either way, and a pass takes that zero as the whole test. J0140 stays in Office supplies: the quarter&#8217;s expenses are overstated by $1,826.49 and Equipment is understated by the same $1,826.49. Your line for amounts too small to pursue is $5,000.00, so by your own line this one is too small to pursue. It is still in the wrong account.</p></template>
-<template id="alt-pass-2"><li data-m="pass"><h3>You passed the journal</h3><p>The trial balance is $0.00 either way, and a pass takes that zero as the whole test. J0140 stays in Office supplies: the quarter&#8217;s expenses are overstated by $1,826.49 and Equipment is understated by the same $1,826.49. Your line for amounts too small to pursue is $5,000.00, so by your own line this one is too small to pursue. It is still in the wrong account.</p></li></template>
-<template id="out-propose-0"><h2 class="out-h" id="outcome" tabindex="-1">You proposed an adjustment</h2><p class="out-p">The documents back you. J0140 paid Quillfield Stationers&#8217; invoice for a laptop, 14-inch, with a three-year warranty, and Vireo Slips&#8217; policy is that an item that costs $1,000.00 or more and lasts longer than a year is equipment, not an expense. Debit Equipment $1,826.49, credit Office supplies $1,826.49: the trial balance stays at $0.00, Bank does not move, and the quarter&#8217;s expenses fall by $1,826.49 before any depreciation. It is above your line of $50.00, so it is worth the entry.</p></template>
-<template id="alt-propose-0"><li data-m="propose"><h3>You proposed an adjustment</h3><p>The documents back you. J0140 paid Quillfield Stationers&#8217; invoice for a laptop, 14-inch, with a three-year warranty, and Vireo Slips&#8217; policy is that an item that costs $1,000.00 or more and lasts longer than a year is equipment, not an expense. Debit Equipment $1,826.49, credit Office supplies $1,826.49: the trial balance stays at $0.00, Bank does not move, and the quarter&#8217;s expenses fall by $1,826.49 before any depreciation. It is above your line of $50.00, so it is worth the entry.</p></li></template>
-<template id="out-propose-1"><h2 class="out-h" id="outcome" tabindex="-1">You proposed an adjustment</h2><p class="out-p">The documents back you. J0140 paid Quillfield Stationers&#8217; invoice for a laptop, 14-inch, with a three-year warranty, and Vireo Slips&#8217; policy is that an item that costs $1,000.00 or more and lasts longer than a year is equipment, not an expense. Debit Equipment $1,826.49, credit Office supplies $1,826.49: the trial balance stays at $0.00, Bank does not move, and the quarter&#8217;s expenses fall by $1,826.49 before any depreciation. It is above your line of $500.00, so it is worth the entry.</p></template>
-<template id="alt-propose-1"><li data-m="propose"><h3>You proposed an adjustment</h3><p>The documents back you. J0140 paid Quillfield Stationers&#8217; invoice for a laptop, 14-inch, with a three-year warranty, and Vireo Slips&#8217; policy is that an item that costs $1,000.00 or more and lasts longer than a year is equipment, not an expense. Debit Equipment $1,826.49, credit Office supplies $1,826.49: the trial balance stays at $0.00, Bank does not move, and the quarter&#8217;s expenses fall by $1,826.49 before any depreciation. It is above your line of $500.00, so it is worth the entry.</p></li></template>
-<template id="out-propose-2"><h2 class="out-h" id="outcome" tabindex="-1">You proposed an adjustment</h2><p class="out-p">The documents back you. J0140 paid Quillfield Stationers&#8217; invoice for a laptop, 14-inch, with a three-year warranty, and Vireo Slips&#8217; policy is that an item that costs $1,000.00 or more and lasts longer than a year is equipment, not an expense. Debit Equipment $1,826.49, credit Office supplies $1,826.49: the trial balance stays at $0.00, Bank does not move, and the quarter&#8217;s expenses fall by $1,826.49 before any depreciation. Your line of $5,000.00 would let it go; proposing it anyway puts the account right at the cost of one entry.</p></template>
-<template id="alt-propose-2"><li data-m="propose"><h3>You proposed an adjustment</h3><p>The documents back you. J0140 paid Quillfield Stationers&#8217; invoice for a laptop, 14-inch, with a three-year warranty, and Vireo Slips&#8217; policy is that an item that costs $1,000.00 or more and lasts longer than a year is equipment, not an expense. Debit Equipment $1,826.49, credit Office supplies $1,826.49: the trial balance stays at $0.00, Bank does not move, and the quarter&#8217;s expenses fall by $1,826.49 before any depreciation. Your line of $5,000.00 would let it go; proposing it anyway puts the account right at the cost of one entry.</p></li></template>
+<template id="out-pass-0"><h2 class="out-h" id="outcome" tabindex="-1">You passed the journal</h2><p class="out-p">The trial balance differs by $0.00 either way, and a pass takes that zero as the whole test. J0140 stays in Office supplies: the quarter&#8217;s expenses are overstated by $1,826.49 and Equipment is understated by the same $1,826.49. Your line for amounts too small to pursue is $50.00, and this one is above it.</p></template>
+<template id="alt-pass-0"><li data-m="pass"><h3>You passed the journal</h3><p>The trial balance differs by $0.00 either way, and a pass takes that zero as the whole test. J0140 stays in Office supplies: the quarter&#8217;s expenses are overstated by $1,826.49 and Equipment is understated by the same $1,826.49. Your line for amounts too small to pursue is $50.00, and this one is above it.</p></li></template>
+<template id="out-pass-1"><h2 class="out-h" id="outcome" tabindex="-1">You passed the journal</h2><p class="out-p">The trial balance differs by $0.00 either way, and a pass takes that zero as the whole test. J0140 stays in Office supplies: the quarter&#8217;s expenses are overstated by $1,826.49 and Equipment is understated by the same $1,826.49. Your line for amounts too small to pursue is $500.00, and this one is above it.</p></template>
+<template id="alt-pass-1"><li data-m="pass"><h3>You passed the journal</h3><p>The trial balance differs by $0.00 either way, and a pass takes that zero as the whole test. J0140 stays in Office supplies: the quarter&#8217;s expenses are overstated by $1,826.49 and Equipment is understated by the same $1,826.49. Your line for amounts too small to pursue is $500.00, and this one is above it.</p></li></template>
+<template id="out-pass-2"><h2 class="out-h" id="outcome" tabindex="-1">You passed the journal</h2><p class="out-p">The trial balance differs by $0.00 either way, and a pass takes that zero as the whole test. J0140 stays in Office supplies: the quarter&#8217;s expenses are overstated by $1,826.49 and Equipment is understated by the same $1,826.49. Your line for amounts too small to pursue is $5,000.00, so by your own line this one is too small to pursue. It is still in the wrong account.</p></template>
+<template id="alt-pass-2"><li data-m="pass"><h3>You passed the journal</h3><p>The trial balance differs by $0.00 either way, and a pass takes that zero as the whole test. J0140 stays in Office supplies: the quarter&#8217;s expenses are overstated by $1,826.49 and Equipment is understated by the same $1,826.49. Your line for amounts too small to pursue is $5,000.00, so by your own line this one is too small to pursue. It is still in the wrong account.</p></li></template>
+<template id="out-propose-0"><h2 class="out-h" id="outcome" tabindex="-1">You proposed an adjustment</h2><p class="out-p">The documents back you. J0140 paid Quillfield Stationers&#8217; invoice for a laptop, 14-inch, with a three-year warranty, and Vireo Slips&#8217; policy is that an item that costs $1,000.00 or more and lasts longer than a year is equipment, not an expense. Debit Equipment $1,826.49, credit Office supplies $1,826.49: the trial balance still differs by $0.00, Bank does not move, and the quarter&#8217;s expenses fall by $1,826.49 before any depreciation. It is above your line of $50.00, so it is worth the entry.</p></template>
+<template id="alt-propose-0"><li data-m="propose"><h3>You proposed an adjustment</h3><p>The documents back you. J0140 paid Quillfield Stationers&#8217; invoice for a laptop, 14-inch, with a three-year warranty, and Vireo Slips&#8217; policy is that an item that costs $1,000.00 or more and lasts longer than a year is equipment, not an expense. Debit Equipment $1,826.49, credit Office supplies $1,826.49: the trial balance still differs by $0.00, Bank does not move, and the quarter&#8217;s expenses fall by $1,826.49 before any depreciation. It is above your line of $50.00, so it is worth the entry.</p></li></template>
+<template id="out-propose-1"><h2 class="out-h" id="outcome" tabindex="-1">You proposed an adjustment</h2><p class="out-p">The documents back you. J0140 paid Quillfield Stationers&#8217; invoice for a laptop, 14-inch, with a three-year warranty, and Vireo Slips&#8217; policy is that an item that costs $1,000.00 or more and lasts longer than a year is equipment, not an expense. Debit Equipment $1,826.49, credit Office supplies $1,826.49: the trial balance still differs by $0.00, Bank does not move, and the quarter&#8217;s expenses fall by $1,826.49 before any depreciation. It is above your line of $500.00, so it is worth the entry.</p></template>
+<template id="alt-propose-1"><li data-m="propose"><h3>You proposed an adjustment</h3><p>The documents back you. J0140 paid Quillfield Stationers&#8217; invoice for a laptop, 14-inch, with a three-year warranty, and Vireo Slips&#8217; policy is that an item that costs $1,000.00 or more and lasts longer than a year is equipment, not an expense. Debit Equipment $1,826.49, credit Office supplies $1,826.49: the trial balance still differs by $0.00, Bank does not move, and the quarter&#8217;s expenses fall by $1,826.49 before any depreciation. It is above your line of $500.00, so it is worth the entry.</p></li></template>
+<template id="out-propose-2"><h2 class="out-h" id="outcome" tabindex="-1">You proposed an adjustment</h2><p class="out-p">The documents back you. J0140 paid Quillfield Stationers&#8217; invoice for a laptop, 14-inch, with a three-year warranty, and Vireo Slips&#8217; policy is that an item that costs $1,000.00 or more and lasts longer than a year is equipment, not an expense. Debit Equipment $1,826.49, credit Office supplies $1,826.49: the trial balance still differs by $0.00, Bank does not move, and the quarter&#8217;s expenses fall by $1,826.49 before any depreciation. Your line of $5,000.00 would let it go; proposing it anyway puts the account right at the cost of one entry.</p></template>
+<template id="alt-propose-2"><li data-m="propose"><h3>You proposed an adjustment</h3><p>The documents back you. J0140 paid Quillfield Stationers&#8217; invoice for a laptop, 14-inch, with a three-year warranty, and Vireo Slips&#8217; policy is that an item that costs $1,000.00 or more and lasts longer than a year is equipment, not an expense. Debit Equipment $1,826.49, credit Office supplies $1,826.49: the trial balance still differs by $0.00, Bank does not move, and the quarter&#8217;s expenses fall by $1,826.49 before any depreciation. Your line of $5,000.00 would let it go; proposing it anyway puts the account right at the cost of one entry.</p></li></template>
 <template id="line"><fieldset class="line" id="line-set"><legend>Your line for amounts too small to pursue</legend>
     <div class="lopts"><label class="lopt"><input type="radio" name="line" value="0"> $50.00</label><label class="lopt"><input type="radio" name="line" value="1"> $500.00</label><label class="lopt"><input type="radio" name="line" value="2"> $5,000.00</label></div>
     <p class="lnote">The exception is $1,826.49. Change the line and the outcomes above and below are rewritten for it.</p></fieldset></template>
@@ -1381,7 +1384,7 @@ narrow.addEventListener("change", setUp);
 :root[data-theme="dark"] #__rb-hire{background:#0d0e11;color:#f3f3f0;border-color:#26282d}
 :root[data-theme="dark"] #__rb-hire a{color:#8fb6ee}
 </style>
-<nav id="__rb-hire" aria-label="Contact Alex Rajcoomar" data-hire-roles="{&quot;audit&quot;: &quot;Audit&quot;, &quot;tax&quot;: &quot;Tax&quot;, &quot;fpa&quot;: &quot;FP&amp;A&quot;, &quot;data&quot;: &quot;Data&quot;, &quot;consulting&quot;: &quot;Consulting&quot;}">
+<nav id="__rb-hire" aria-label="Contact Alex Rajcoomar" data-hire-roles="{&quot;tax&quot;: &quot;Tax&quot;, &quot;audit&quot;: &quot;Audit&quot;, &quot;fpa&quot;: &quot;FP&amp;A&quot;, &quot;data&quot;: &quot;Data&quot;}">
   <div>Alex Rajcoomar, Bachelor of Accounting and Financial Management (Honours, Co-op), Analytics stream. Available for co-op January to April 2027.
     <div class="hire-links"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email</a><a class="hire-more" href="index.html?lens=audit#audit">More Audit work</a></div>
     <div class="hire-source" id="__rb-from"><b>Built from</b> a fictional journal generated from a seed in content/journal-case.json; every entry, the sample, every total, test and effect is computed by build/journal_case.py, and no client&#x27;s data is used.</div>
@@ -1392,7 +1395,8 @@ narrow.addEventListener("change", setUp);
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hire-back-standalone{background:#0d0e11;color:#8fb6ee}}
 :root[data-theme="dark"] .hire-back-standalone{background:#0d0e11;color:#8fb6ee}
 </style><script>
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', function hire() {
+  if (document.prerendering) { document.addEventListener('prerenderingchange', hire, {once: true}); return; }
   var nav = document.getElementById('__rb-hire');
   var roles;
   try { roles = JSON.parse(nav.dataset.hireRoles); } catch (e) { return; }
@@ -1443,7 +1447,7 @@ document.addEventListener('DOMContentLoaded', function () {
   back.className = 'hire-back';
   back.href = target;
   back.textContent = 'Back to ' + label;
-  var places = document.querySelector('#__rb .__rb-go');
+  var places = document.querySelector('#__rb .__rb-go, header.top nav.main');
   if (places) places.insertBefore(back, places.firstChild);
   else {
     back.classList.add('hire-back-standalone');
@@ -1632,7 +1636,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if (w.__atlasUrl) return;
   var VIEWS = { globe: "Globe", plan: "Planisphere", equal: "Equal Earth", list: "List" };
   var ALIAS = { eqearth: "equal", planisphere: "plan" };
-  var ROLES = { audit: "Audit", tax: "Tax", fpa: "FP&A", data: "Data", consulting: "Consulting" };
+  var ROLES = { tax: "Tax", audit: "Audit", fpa: "FP&A", data: "Data" };
   var KEYS = ["yaw", "pitch", "zoom", "view", "plan", "sel", "own", "mark", "owner", "doc", "sample", "compare"];
   function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
   function view(v) {

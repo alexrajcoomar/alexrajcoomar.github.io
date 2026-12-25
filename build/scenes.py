@@ -14,8 +14,6 @@ value_map()  FP&A: contours of value over the two assumptions, read off the
 price_steps()  Data: one product's purchases and sales, a stroke for each
              unit. A step's height is its price and its length is what the
              average lets it weigh.
-claim_lines()  Consulting: one line for each claim an audit run filed, and
-             what became of it.
 
 The forest behind the audit readings is drawn by site.js, from the places
 the four readings already hold on the page.
@@ -30,37 +28,45 @@ def _n(x, d=1):
 
 # ------------------------------------------------------------- the zero
 ZW, ZH = 1000, 1190           # the nought's box
-OX, OY = 494, 589             # its outer half width and half height
-IX, IY = 262, 462             # its inner ones: thick at the sides, thin at the crown
+OX, OY = 408, 589             # its outer half width and half height
+IX, IY = 206, 520             # its inner ones: thick at the sides, thin at the crown
+ZROWS, ZGAP = 18, 8           # lines side by side in the band, and the space between two strokes of a line
 
 
 def zero_strokes(n):
-    """n strokes round the upper half. Each crosses the band from the outer
-    edge to the inner one, and the slow and quick swings of its angle are
-    what gather neighbours into the pattern."""
-    out, seg = [], 5
-    for k in range(n):
-        a = (k + .5) / n * math.pi
-
-        def at(t):
-            th = a + .085 * math.sin(20 * a) * math.sin(3 * math.pi * t) + .115 * math.sin(2 * math.pi * t) * math.sin(2 * a)
-            r = .5 + .5 * math.cos(math.pi * t)
-            return (ZW / 2 + (IX + (OX - IX) * r) * math.cos(th), ZH / 2 - (IY + (OY - IY) * r) * math.sin(th))
-        h, d = 1.0 / seg, []
-        x, y = at(0)
-        d.append("M%d %d" % (round(x), round(y)))
-        px, py = round(x), round(y)
-        for i in range(seg):
-            t0, t1, e = i * h, (i + 1) * h, 1e-4
-            p0, p1 = at(t0), at(t1)
-            v0 = [(b - c) / (2 * e) for b, c in zip(at(min(1, t0 + e)), at(max(0, t0 - e)))]
-            v1 = [(b - c) / (2 * e) for b, c in zip(at(min(1, t1 + e)), at(max(0, t1 - e)))]
-            q = [p0[0] + v0[0] * h / 3 - px, p0[1] + v0[1] * h / 3 - py, p1[0] - v1[0] * h / 3 - px, p1[1] - v1[1] * h / 3 - py,
-                 p1[0] - px, p1[1] - py]
-            q = [int(round(v)) for v in q]
-            d.append("c" + " ".join(str(v) for v in q).replace(" -", "-"))
-            px, py = px + q[4], py + q[5]
-        out.append("".join(d))
+    """n strokes in the upper half, laid end to end along the curve in lines
+    side by side, as an engraver cuts a figure. The lines share the strokes out
+    by their length, so a stroke is as long on one as on another and each can
+    be counted. A line starts and ends on the cut, where the halves part."""
+    P, lines = 720, []
+    for j in range(ZROWS):
+        t = (j + .5) / ZROWS
+        ax, ay, far = OX + (IX - OX) * t, OY + (IY - OY) * t, [0.0]
+        for i in range(P):
+            a, b = math.pi * i / P, math.pi * (i + 1) / P
+            far.append(far[-1] + math.hypot(ax * (math.cos(b) - math.cos(a)), ay * (math.sin(b) - math.sin(a))))
+        lines.append((ax, ay, far))
+    whole = sum(l[2][-1] for l in lines)
+    share = [n * l[2][-1] / whole for l in lines]
+    count = [int(x) for x in share]
+    for j in sorted(range(ZROWS), key=lambda j: count[j] - share[j])[:n - sum(count)]:
+        count[j] += 1
+    out = []
+    for (ax, ay, far), k in zip(lines, count):
+        def at(d):
+            """The angle a length along the line leads to."""
+            lo, hi = 0, P
+            while hi - lo > 1:
+                m = (lo + hi) // 2
+                lo, hi = (m, hi) if far[m] <= d else (lo, m)
+            return math.pi * (lo + (d - far[lo]) / (far[hi] - far[lo])) / P
+        for q in range(k):
+            a = at(far[-1] * q / k + (ZGAP / 2 if q else 0))
+            b = at(far[-1] * (q + 1) / k - (ZGAP / 2 if q < k - 1 else 0))
+            h, x, y = (b - a) / 3, ZW / 2 + ax * math.cos(a), ZH / 2 - ay * math.sin(a)
+            u, v = ZW / 2 + ax * math.cos(b), ZH / 2 - ay * math.sin(b)
+            out.append("M%s %sc%s" % (_n(x), _n(y), " ".join(_n(c) for c in (
+                -ax * math.sin(a) * h, -ay * math.cos(a) * h, u + ax * math.sin(b) * h - x, v + ay * math.cos(b) * h - y, u - x, v - y)).replace(" -", "-")))
     return out
 
 
@@ -172,96 +178,3 @@ def price_steps(lines, scale, weighted=True):
         tops.append("M%s %sh%s" % (_n(x, 2), _n(y, 2), _n(w, 2)))
         x += w
     return "".join(units), "".join(tops)
-
-
-# ------------------------------------------------------- the claim lines
-# One drawing for three runs. Every claim is a line that enters at the left
-# with the others of its run, passes the one test, and only then turns to what
-# became of it. The pitch is the same everywhere, so the depth of a bundle is
-# its count, and it is a whole number of units, so every line renders alike.
-CL_W, CL_GATE, CL_PITCH, CL_BEND = 600, 210, 3, .46
-CL_IN, CL_AT, CL_OUT = 36, 6, 21      # gaps between bundles: in, at the test, out
-CL_FATES = ("HELD", "NARROWED", "CONTESTED", "UNDETERMINED", "KILLED")
-CL_DOUBT = ("CONTESTED", "UNDETERMINED")
-# the four things that become of a claim, in the order they stand at the right
-CL_GROUPS = ("h", "n", "k", "d")
-CL_LETTER = {"HELD": "h", "NARROWED": "n", "KILLED": "k", "CONTESTED": "d", "UNDETERMINED": "d"}
-
-
-def claim_lines(runs):
-    """runs: in page order, each {"claims": id to fate, "rests": ids}. Returns
-    the drawing and where its parts stand, for the words set beside it.
-
-    Order, so that as few lines cross as can: the runs stand in page order
-    (the other five orders cross more), and within a run the claims that
-    held come first, then the narrowed, then those left in doubt, then the
-    killed, which stop at the test with a mark and so cross nothing after it.
-    After the test a ribbon passes over another on a strip of paper, so two
-    sets of fine lines never beat against each other."""
-    rank = {"h": 0, "n": 1, "d": 2, "k": 3}
-    lines = []
-    for r, run in enumerate(runs):
-        for cid in sorted(run["claims"], key=lambda c: int(c[2:])):
-            lines.append((r, CL_LETTER[run["claims"][cid]], cid, cid in run["rests"]))
-    at_left = sorted(lines, key=lambda t: (t[0], rank[t[1]]))
-    at_right = sorted(lines, key=lambda t: (CL_GROUPS.index(t[1]), t[0]))
-
-    def place(seq, part, gap):
-        y, prev, out, spans = 0, None, {}, {}
-        for t in seq:
-            if prev is not None and t[part] != prev:
-                y += gap
-            out[t[0], t[2]] = y
-            spans.setdefault(t[part], [y, y])[1] = y + CL_PITCH
-            y, prev = y + CL_PITCH, t[part]
-        return out, spans, y
-    left, in_span, hl = place(at_left, 0, CL_IN)
-    gate, gate_span, hg = place(at_left, 0, CL_AT)
-    right, out_span, hr = place(at_right, 1, CL_OUT)
-    H = max(hl, hg, hr) + CL_PITCH
-
-    def down(h):
-        # centred, by a whole number of pitches, on half pixels
-        return (H - CL_PITCH - h) // (2 * CL_PITCH) * CL_PITCH + 1.5
-    dl, dg, dr = down(hl), down(hg), down(hr)
-    for d, o in ((left, dl), (gate, dg), (right, dr)):
-        for k in d:
-            d[k] += o
-
-    def bend(x0, y0, x1, y1):
-        if y0 == y1:
-            return "H%d" % x1
-        w = (x1 - x0) * CL_BEND
-        return "C%s %s %s %s %d %s" % (_n(x0 + w), _n(y0), _n(x1 - w), _n(y1), x1, _n(y1))
-
-    def path(cls, cid, d):
-        return '<path class="%s" data-c="%s" d="%s"/>' % (cls, cid, d)
-
-    ins, marks, ribbons = [], [], {}
-    for r, g, cid, basis in at_left:
-        a, b = left[r, cid], gate[r, cid]
-        tail = "r%d%s" % (r, " b" if basis else "")
-        ins.append(path("cl-in " + tail, cid, "M0 %sH24" % _n(a) + bend(24, a, CL_GATE - 14, b) + "H%d" % CL_GATE))
-        if g == "k":
-            marks.append(path("cl-x " + tail, cid, "M%d %sH%dv1.5v-3" % (CL_GATE - 22, _n(b), CL_GATE)))
-        else:
-            d = "M%d %sH%d" % (CL_GATE, _n(b), CL_GATE + 10) + bend(CL_GATE + 10, b, CL_W - 34, right[r, cid]) + "H%d" % CL_W
-            ribbons.setdefault((g, r), []).append((path("cl-l cl-%s %s" % (g, tail), cid, d), d))
-    body = "".join(ins)
-    # the narrowed lie lowest, the held over them, and the few in doubt on top
-    for g in ("n", "h", "d"):
-        for r in reversed(range(len(runs))):
-            if (g, r) in ribbons:
-                body += '<g class="cl-rib r%d"><path class="cl-halo" d="%s"/>%s</g>' % (
-                    r, "".join(d for _p, d in ribbons[g, r]), "".join(p for p, _d in ribbons[g, r]))
-    # the lines stand in one group behind one clip, so that the page can carry
-    # them across from the left; the clip as written leaves all of them whole
-    svg = ('<svg viewBox="0 0 %d %d" preserveAspectRatio="none" data-gate="%d" aria-hidden="true" focusable="false">'
-           '<clipPath id="cl-front"><rect x="-20" y="-20" width="%d" height="%d"/></clipPath>'
-           '<g class="cl-ink" clip-path="url(#cl-front)">%s%s</g></svg>' % (CL_W, H, CL_GATE, CL_W + 40, H + 40, body, "".join(marks)))
-    mid = lambda s, o: (s[0] + s[1]) / 2.0 + o - 1.5
-    # the killed have no lines after the test: their count stands in their place
-    geo = {"h": H, "gate": 100.0 * CL_GATE / CL_W,
-           "in": [(100.0 * mid(in_span[r], dl) / H) for r in range(len(runs))],
-           "out": {g: 100.0 * mid(out_span[g], dr) / H for g in CL_GROUPS if g in out_span}}
-    return svg, geo

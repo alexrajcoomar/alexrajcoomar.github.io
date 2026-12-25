@@ -16,7 +16,7 @@
   if (w.__atlasUrl) return;
   var VIEWS = { globe: "Globe", plan: "Planisphere", equal: "Equal Earth", list: "List" };
   var ALIAS = { eqearth: "equal", planisphere: "plan" };
-  var ROLES = { audit: "Audit", tax: "Tax", fpa: "FP&A", data: "Data", consulting: "Consulting" };
+  var ROLES = { tax: "Tax", audit: "Audit", fpa: "FP&A", data: "Data" };
   var KEYS = ["yaw", "pitch", "zoom", "view", "plan", "sel", "own", "mark", "owner", "doc", "sample", "compare"];
   function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
   function view(v) {
@@ -131,10 +131,24 @@
    page is the browser finding its place, and counts as a jump.
 
    A reader who asked for less motion is given 1, the answer, at once and for
-   good. So is paper. ---- */
+   good. So is paper.
+
+   hand.beside(read) is for what else on the page answers the scroll. After a
+   scroll or a resize read is called once, in the same frame, with the
+   drawings' own boxes just read and nothing yet written. It reads what it
+   needs and may give back what it will write, which is called when all of them
+   have read: so the page is laid out once a frame and not once for each. ---- */
+/* until the reader has scrolled, pressed or typed, what a script sets as the page
+   opens is simply there: nothing fades by itself. From then on (.woken) a word or a
+   stroke that changes may take its short time */
+(function (root, on) {
+  function wake() { root.classList.add("woken"); on.forEach(function (n) { removeEventListener(n, wake, true); }); }
+  on.forEach(function (n) { addEventListener(n, wake, { capture: true, passive: true }); });
+})(document.documentElement, ["scroll", "pointerdown", "keydown"]);
+
 window.hand = (function () {
   "use strict";
-  var all = [], raf = 0, moved = true, was = scrollY, then = 0, last = -1e9, printing = false, opening = true;
+  var all = [], others = [], raf = 0, moved = true, was = scrollY, then = 0, last = -1e9, printing = false, opening = true;
   var still = matchMedia("(prefers-reduced-motion:reduce)"), phone = matchMedia("(max-width:44rem)"), QUICK = 34, REST = 240;
   function val(v) { return typeof v === "function" ? v() : v; }
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
@@ -167,6 +181,7 @@ window.hand = (function () {
       else if (f.kept === 2 && below) f.kept = 0;
       f.asked = still.matches || printing || f.kept ? 1 : p;
     }); }
+    var wrote = moved && t ? others.map(function (f) { return f(); }) : [];
     moved = false; was = y;
     all.forEach(function (f) {
       if (f.held) return;
@@ -181,6 +196,7 @@ window.hand = (function () {
       f.v = 0; f.p = f.asked;
     });
     all.forEach(function (f) { if (!f.held) give(f, f.p); });
+    wrote.forEach(function (f) { if (f) f(); });
     then = more ? at : 0;
     if (more) raf = requestAnimationFrame(run);
   }
@@ -223,6 +239,7 @@ window.hand = (function () {
       return f;
     },
     leap: goal,
+    beside: function (f) { others.push(f); },
     /* the part of p between a and b, as 0 to 1, eased at both ends */
     part: function (p, a, b) { p = clamp((p - a) / (b - a)); return p * p * (3 - 2 * p); },
     /* a way with its own pace. Each stop is [p, value, speed]: the value runs
@@ -259,7 +276,11 @@ window.hand = (function () {
   /* ---------------------------------------------------- theme -----
      Two named states, Obsidian and Archival light, as a group of two
      buttons: the pressed one is the theme in force, the other is the
-     offer. It never calls for attention. A switch is an exposure change: a
+     offer. On a first visit a soft light comes up behind it once and goes, so
+     a reader learns the site has two faces; this browser remembers, and it
+     never comes by itself again. The same light answers a pointer, the
+     keyboard and a press (site.css), and none of it is there for a reader who
+     asked for less motion. A switch is an exposure change: a
      view transition where the browser has one, a synchronised transition of
      the colour properties elsewhere, 220ms decelerating into the new state,
      and nothing moving once it has settled. */
@@ -299,9 +320,15 @@ window.hand = (function () {
     }
     setTheme(next);
   }
+  var glowing = 0;
+  function glow(why, ms) {
+    themesel.setAttribute("data-glow", why);
+    clearTimeout(glowing);
+    glowing = setTimeout(function () { themesel.removeAttribute("data-glow"); }, ms);
+  }
   if (themesel) {
     for (var pi = 0; pi < picks.length; pi++) {
-      picks[pi].addEventListener("click", function () { switchTheme(this.getAttribute("data-pick")); });
+      picks[pi].addEventListener("click", function () { glow("press", 1200); switchTheme(this.getAttribute("data-pick")); });
     }
     paintTheme();
     if (window.matchMedia) {
@@ -310,6 +337,25 @@ window.hand = (function () {
     }
     /* the pressed chip follows the attribute however it is set */
     new MutationObserver(paintTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    /* the first visit's one glow, and the flag that ends it. A page opened in
+       a tab nobody is looking at waits until somebody does. */
+    var greet = function () {
+      if (document.hidden) return;
+      document.removeEventListener("visibilitychange", greet);
+      var SEEN = "theme.seen", first = false;
+      try { first = !localStorage.getItem(SEEN); localStorage.setItem(SEEN, "1"); } catch (e) {}
+      if (first) glow("first", 3200);
+    };
+    document.addEventListener("visibilitychange", greet);
+    greet();
+  }
+
+  /* The year at the foot is the build's. A reader whose own calendar has gone
+     on to a later one is shown theirs; it is never set back. */
+  var fine = document.querySelector("footer.site .fine > span"), year = fine && fine.firstChild;
+  if (year && year.nodeType === 3) {
+    var printed = /\d{4}/.exec(year.data), now = new Date().getFullYear();
+    if (printed && now > +printed[0]) year.data = year.data.replace(printed[0], now);
   }
 
   /* The flat library-filter block that used to sit here targeted a
@@ -961,16 +1007,13 @@ window.hand = (function () {
       if (skip) { skip.setAttribute("tabindex", "-1"); skip.focus({ preventScroll: true }); }
     });
     document.body.appendChild(b);
-    var tick = false;
     function run() {
-      tick = false;
       /* and never over the last line of the footer, which has its own links */
-      b.classList.toggle("on", (window.scrollY || document.documentElement.scrollTop) > 900 && !(foot && foot.getBoundingClientRect().top < innerHeight));
+      var on = (window.scrollY || document.documentElement.scrollTop) > 900 && !(foot && foot.getBoundingClientRect().top < innerHeight);
+      return function () { b.classList.toggle("on", on); };
     }
-    addEventListener("scroll", function () {
-      if (!tick) { tick = true; requestAnimationFrame(run); }
-    }, { passive: true });
-    run();
+    window.hand.beside(run);
+    run()();
   })();
 
 })();
@@ -1197,7 +1240,7 @@ window.hand = (function () {
   (function () {
     var KEEP = /^(index|atlas|library|resume|about|selected|colophon)\.html$/;
     var PIECE = ".exhibit a, .bcn-set a, #statement tr[data-piece] th a, .hb-first a, a[href='resume.html']";
-    var ROLES_CANON = { audit: "Audit", tax: "Tax", fpa: "FP&A", data: "Data", consulting: "Consulting" };
+    var ROLES_CANON = { tax: "Tax", audit: "Audit", fpa: "FP&A", data: "Data" };
     function declared() {
       var roles = {};
       try {
@@ -2179,7 +2222,7 @@ window.hand = (function () {
     /* The needle: from the piece that faces the reader to the foot of the
        ring, and on to its name under the globe. It is faintest where one
        piece gives way to the next, so each name comes with a click. */
-    function drawNeedle(d, k) {
+    function drawNeedle(d, k, L) {
       var s = project(docs[d].c), ex = cx, ey = Math.min(H, cy + R * RO_K + (W < 530 ? 0 : 36));
       if (s[2] <= 0) return;
       var ux = ex - s[0], uy = ey - s[1], ul = Math.sqrt(ux * ux + uy * uy) || 1;
@@ -2188,6 +2231,7 @@ window.hand = (function () {
       ctx.beginPath();
       ctx.moveTo(s[0] + ux / ul * 6.5, s[1] + uy / ul * 6.5); ctx.lineTo(ex, ey);
       ctx.stroke();
+      if (L) lampStroke(L, ctx.createLinearGradient(s[0], s[1], ex + ux * 0.1, ey + uy * 0.1), L.n, 5, 2);
       ctx.beginPath(); ctx.arc(s[0], s[1], 6.5, 0, Math.PI * 2);
       ctx.lineWidth = 1.3; ctx.stroke();
     }
@@ -2211,6 +2255,76 @@ window.hand = (function () {
       var o = (b - a) / Math.max(1e-6, b + a);
       if (a > 0.5) o *= Math.max(0, 1 - (a - 0.5) / 0.4);
       open = o * o * (3 - 2 * o);
+    }
+    /* The light. When the reader has turned the globe and it settles, light
+       wells up from the piece it came to: from the piece's own point, out along
+       its strokes to the rim of its circle and down the needle to its name, and
+       dies away. Round the piece it falls on the globe as a lamp does on paper,
+       and the air round the globe takes a little of it. It is a tint laid over
+       what is drawn anyway, so that when it is gone the picture is the one that
+       was there before. A second and a third in all, the first of it while the
+       globe is still coming to rest. The next
+       turn, or a scroll, puts it out in a tenth of a second.
+         lamp  the piece that is lit, since when, where the page stood then, and
+               since when it is being put out
+         edge  while the globe runs on after the hand: which way, and how fast */
+    var LAMP_MS = 1300, LAMP_LEAD = 0.22, DIM_MS = 120, lamp = null, edge = null, alone = false;
+    function ease(v) { v = v < 0 ? 0 : v > 1 ? 1 : v; return v * v * (3 - 2 * v); }
+    function strike(d) {
+      var b = host.getBoundingClientRect();
+      if (!lit || !docs[d] || b.bottom < 80 || b.top > innerHeight - 80) return;
+      lamp = { d: d, t: performance.now(), y: scrollY, off: 0 };
+      burn();
+    }
+    function dim() { if (lamp && !lamp.off) lamp.off = performance.now(); }
+    /* the light as it stands: where its piece is drawn, how far out the rim is,
+       how strong it is, and how far along the strokes and the needle it has run */
+    function lampNow(isDark) {
+      var t = performance.now(), u = (t - lamp.t) / LAMP_MS, a, c = docs[lamp.d].c, w = Math.max(0.06, docs[lamp.d].r || 0);
+      a = ease(u / 0.24) * (1 - ease((u - 0.4) / 0.6)) * (lamp.off ? 1 - ease((t - lamp.off) / DIM_MS) : 1);
+      if (!(a > 0.004)) return null;
+      var up = Math.abs(c[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0], s = project(c);
+      if (s[2] < 0.1) return null;
+      var e = nrm([up[1] * c[2] - up[2] * c[1], up[2] * c[0] - up[0] * c[2], up[0] * c[1] - up[1] * c[0]]), cw = Math.cos(w), sw = Math.sin(w);
+      var q = project([c[0] * cw + e[0] * sw, c[1] * cw + e[1] * sw, c[2] * cw + e[2] * sw]), v = 1 - Math.min(1, u / 0.52);
+      return { x: s[0], y: s[1], r: Math.max(12, Math.sqrt((q[0] - s[0]) * (q[0] - s[0]) + (q[1] - s[1]) * (q[1] - s[1]))),
+               w: w, a: a, f: 1 - v * v * v, n: ease((u - 0.1) / 0.5), ink: isDark ? "#cfe0fb" : "#2f74d6", tint: isDark ? 0.3 : 0.27, pool: isDark ? 0.34 : 0.3 };
+    }
+    /* a stroke of light: strongest at its head, f of the way along, and paler
+       behind it. The path is there already; a wide pale line and a narrow one
+       are laid on it, and nothing is blurred. */
+    function lampStroke(L, g, f, wide, narrow) {
+      f = Math.max(0.01, f) * 0.9;
+      g.addColorStop(0, rgba(L.ink, 0.35 * L.a)); g.addColorStop(f, rgba(L.ink, L.a)); g.addColorStop(Math.min(1, f + 0.1), rgba(L.ink, 0));
+      ctx.save();
+      ctx.lineJoin = ctx.lineCap = "round"; ctx.strokeStyle = g;
+      ctx.globalAlpha = 0.24; ctx.lineWidth = wide; ctx.stroke();
+      ctx.globalAlpha = 0.9; ctx.lineWidth = narrow; ctx.stroke();
+      ctx.restore();
+    }
+    /* on the piece's ground, under its marks, and on the rim once it is there */
+    function lampGround(L) {
+      /* the pool: as wide as two fifths of the globe at least, and never off it */
+      var p = Math.max(L.r * 2.6, R * 0.42) * (0.6 + 0.4 * L.f), o = ctx.createRadialGradient(L.x, L.y, 0, L.x, L.y, p), k = L.pool * L.a;
+      o.addColorStop(0, rgba(L.ink, k)); o.addColorStop(0.3, rgba(L.ink, 0.6 * k)); o.addColorStop(0.6, rgba(L.ink, 0.22 * k)); o.addColorStop(1, rgba(L.ink, 0));
+      ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
+      ctx.fillStyle = o; ctx.beginPath(); ctx.arc(L.x, L.y, p, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      var far = Math.max(1, L.r * L.f), g = ctx.createRadialGradient(L.x, L.y, 0, L.x, L.y, far), rim = ease((L.f - 0.8) / 0.2) * L.a;
+      g.addColorStop(0, rgba(L.ink, L.tint * L.a)); g.addColorStop(0.5, rgba(L.ink, 0.55 * L.tint * L.a));
+      g.addColorStop(0.82, rgba(L.ink, 0.26 * L.tint * L.a)); g.addColorStop(1, rgba(L.ink, 0));
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(L.x, L.y, far, 0, Math.PI * 2); ctx.fill();
+      if (rim > 0.01) { ring(docs[lamp.d].c, L.w, L.ink, 0.2 * rim, 6); ring(docs[lamp.d].c, L.w, L.ink, 0.8 * rim, 1.8); }
+    }
+    /* while the globe runs on, a faint light on the edge it is turning
+       towards: the sliver between the limb and a circle set a little back. It
+       goes with the speed, so it is gone when the globe stands. */
+    function drawEdge(isDark) {
+      var k = 0.35 * R, r0 = Math.sqrt(R * R + k * k), th = Math.atan2(edge.y, edge.x), b = Math.atan2(R, k);
+      var x = cx - Math.cos(th) * k, y = cy - Math.sin(th) * k, g = ctx.createRadialGradient(x, y, r0, x, y, R + k);
+      g.addColorStop(0, rgba(isDark ? "#cfe0fb" : "#2f74d6", 0)); g.addColorStop(1, rgba(isDark ? "#cfe0fb" : "#2f74d6", edge.a * (isDark ? 0.24 : 0.2)));
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(cx, cy, R, th - Math.PI / 2, th + Math.PI / 2); ctx.arc(x, y, r0, th + b, th - b, true); ctx.closePath(); ctx.fill();
     }
     function paint() {
       var horiz = isHorizon();
@@ -2238,12 +2352,12 @@ window.hand = (function () {
       /* 1. The ring, a line to each piece */
       if (docs.length) drawRing(isDark, small, hd, lk);
       /* 2. Layered atmosphere halo to 1.13r */
-      var cor = coronaNow();
+      var cor = coronaNow(), L = lamp ? lampNow(isDark) : null, air = L ? L.a : 0;
       if (lit) {
         var ga = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.13);
         ga.addColorStop(0, sea);
-        ga.addColorStop(0.884, rgbaArr(cor[0], isDark ? 0.1 : 0.12));
-        ga.addColorStop(0.93, rgbaArr(cor[1], 0.05));
+        ga.addColorStop(0.884, rgbaArr(cor[0], isDark ? 0.1 + 0.2 * air : 0.12 + 0.18 * air));
+        ga.addColorStop(0.93, rgbaArr(cor[1], 0.05 + 0.13 * air));
         ga.addColorStop(1, rgbaArr(cor[1], 0));
         ctx.fillStyle = ga;
         ctx.beginPath();
@@ -2321,6 +2435,7 @@ window.hand = (function () {
         ring(docs[hd].c, docs[hd].r, C.l, (isDark ? 0.16 : 0.13) * lk, 5);
         ring(docs[hd].c, docs[hd].r, C.l, 0.2 + 0.68 * lk, 1.1);
       }
+      if (L) lampGround(L);
       var drawn = 0;
       /* the links of the piece that faces the reader reach out as it opens */
       if (hd === at && !scene) chordP = lk;
@@ -2367,6 +2482,7 @@ window.hand = (function () {
         ctx.strokeStyle = rgba(C.i, (isDark ? 0.62 : 0.55) / (1 + docs[hd].marks / 90));
         ctx.lineWidth = 0.8;
         ctx.stroke();
+        if (L && hd === lamp.d) lampStroke(L, ctx.createRadialGradient(L.x, L.y, 0, L.x, L.y, L.r * 1.1), L.f, 4.5, 1.7);
       }
 
       /* Near-hemisphere marks (and live visible mark count) */
@@ -2450,6 +2566,7 @@ window.hand = (function () {
       ctx.beginPath();
       ctx.arc(cx, cy, R, 0, Math.PI * 2);
       ctx.fill();
+      if (edge && lit) drawEdge(isDark);
       ctx.restore();
 
       /* 5. Crisp limb stroke at r + hairline at r+2 */
@@ -2461,10 +2578,14 @@ window.hand = (function () {
       ctx.beginPath(); ctx.arc(cx, cy, R + 2, 0, Math.PI * 2); ctx.stroke();
 
       /* 6. The needle, from the piece that faces the reader to its name */
-      if (at >= 0 && !scene) drawNeedle(at, open);
+      if (at >= 0 && !scene) drawNeedle(at, open, L && at === lamp.d ? L : null);
+      /* the light alone has moved: the globe stands where it last said it does */
+      if (alone) return;
 
       host.setAttribute("data-inview", String(inView));
-      if (!turning()) placeBeacons();
+      /* on its way to the rail the labels are hidden (site.css), and finding them their places is the
+         longest sum here: it waits until the globe is back on the first screen */
+      if (!turning() && railState !== "railing") placeBeacons();
       host.setAttribute("data-yaw", yaw.toFixed(3));
       host.setAttribute("data-pitch", pitch.toFixed(3));
       if (host.__moved) host.__moved();
@@ -2848,7 +2969,8 @@ window.hand = (function () {
     /* Idle contract, the same one the Atlas keeps: the sphere paints once
        when the main thread is free and then draws nothing until the reader
        turns it, points at it, chooses a role or scrolls to another scene.
-       Each of those ends, and with it the frames.
+       Each of those ends, and with it the frames; the light a turn ends in is
+       the last of them, and is out within a second.
 
        The globe in the hand. The place the reader takes hold of stays under
        the hand. Let go, the globe runs on at the hand's own speed, slows,
@@ -2856,7 +2978,7 @@ window.hand = (function () {
        anyway, chosen at that moment, so there is one movement and it never
        turns back. The piece is named under the globe, with what it says and
        a way to open it. */
-    var raf = 0, lastT = 0, movedT = 0;
+    var raf = 0, asked = false, lastT = 0, movedT = 0;
     /* grip: what the hand holds. flight: the one movement after it. shut: the
        glass that closes while either begins. mine: the reader has turned the
        globe away from the scene being read. waits: a finger that has touched
@@ -2884,7 +3006,10 @@ window.hand = (function () {
       if (Math.abs(nx) > REST_X || Math.abs(nv) > REST_V) settled = false;
       if (settled) { yaw = sYawT; pitch = sPitchT; sVy = sVp = 0; springOn = false; }
     }
-    function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+    /* burn asks for a frame for the light; kick asks for one in which the globe
+       itself, or anything drawn on it, may change */
+    function burn() { if (!raf) raf = requestAnimationFrame(frame); }
+    function kick() { asked = true; burn(); }
     function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
 
     /* ---- what the hand holds ----
@@ -2931,6 +3056,7 @@ window.hand = (function () {
     function closeGlass() {
       if (GL > 0 && !shut && faced >= 0) shut = { d: faced, k: gkey, t: performance.now() };
       glass = 0;
+      dim();
     }
     function shutNow() { glassOver(shut.d, shut.k * clamp(1 - (performance.now() - shut.t) / SHUT_MS, 0, 1)); }
     function take(e) {
@@ -2982,8 +3108,12 @@ window.hand = (function () {
     var seen = {};
     function faceOf(d, y) {
       var c = docs[d].c, h = Math.sqrt(c[0] * c[0] + c[2] * c[2]);
-      /* the pole faces the reader whichever way the globe is turned */
-      return { yaw: h < 0.03 ? y : shortest(y, Math.atan2(-c[0], c[2])), pitch: clamp(Math.atan2(c[1], h), -PITCH_MAX, PITCH_MAX) };
+      /* A piece at a pole is faced whichever way the globe is turned, so the
+         globe never spins to reach it. It stands a hair off the pole, so how
+         far up or down brings it to the middle depends on that way, and may
+         be a hair past the pole. */
+      if (h < 0.03) return { yaw: y, pitch: Math.atan2(c[1], c[2] * Math.cos(y) - c[0] * Math.sin(y)) };
+      return { yaw: shortest(y, Math.atan2(-c[0], c[2])), pitch: clamp(Math.atan2(c[1], h), -PITCH_MAX, PITCH_MAX) };
     }
     function apart(y, p, d) {
       var c = docs[d].c;
@@ -3044,11 +3174,25 @@ window.hand = (function () {
       var f = flight, s = f.s = Math.min(1, f.s + dt / f.T), h = s * s * (3 - 2 * s), g = f.T * s * (1 - s) * (1 - s), o = (s - 0.45) / 0.55;
       yaw = f.y + f.dy * h + f.vy * g; pitch = f.p + f.dp * h + f.vp * g;
       glass = o > 0 ? o * o * (3 - 2 * o) : 0;
+      /* the same cubic's speed, as the reader sees the near side go: right, and down */
+      var c = Math.cos(pitch), vy = (f.dy * 6 * s / f.T + f.vy * (1 - 3 * s)) * (1 - s) * c, vp = (f.dp * 6 * s / f.T + f.vp * (1 - 3 * s)) * (1 - s);
+      var a = Math.min(1, Math.sqrt(vy * vy + vp * vp) / 5) * ease(s / 0.25);
+      edge = a > 0.02 ? { x: vy, y: vp, a: a } : null;
       if (s >= 1) { flight = null; glass = 1; return f; }
       return null;
     }
     function frame(now) {
       raf = 0;
+      /* nothing but the light: the globe is drawn again as it stands, and not
+         another word is said to the page */
+      if (lamp && !lamp.off && Math.abs(scrollY - lamp.y) > 2) dim();
+      if (lamp && (performance.now() - lamp.t >= LAMP_MS || (lamp.off && performance.now() - lamp.off >= DIM_MS))) lamp = null;
+      if (!asked) {
+        alone = true; paint(); alone = false;
+        if (lamp) burn();
+        return;
+      }
+      asked = false; edge = null;
       /* A late frame may not carry the sphere through the part of the turn
          nobody saw: it resumes from where it was last drawn, and the turn
          stays one motion. */
@@ -3062,11 +3206,14 @@ window.hand = (function () {
         glass = reduced ? to : glass + (to - glass) * (1 - Math.exp(-14 * dt));
         if (Math.abs(to - glass) < 0.01) glass = to;
       }
+      var f = flight || came;
+      if (f && !f.lit && (1 - f.s) * f.T <= LAMP_LEAD) { f.lit = true; strike(f.d); }
       paint();
       landing = false;
       /* one more frame while anything is still settling; none once it has */
       if (shut || flight || chordT0 || corT0 || waveT0 || (!grip && !waits && (springOn || glass !== to))) kick();
       else { lastT = 0; if (!grip && !waits) rest(came ? came.d : -1, came && came.say); }
+      if (lamp) burn();
     }
 
     /* ---- the name under the globe ----
@@ -3240,6 +3387,7 @@ window.hand = (function () {
       if (e.pointerType !== "touch" || isExpanded()) { take(e); return; }
       movedT = 0;
       waits = { id: e.pointerId, x: e.clientX, y: e.clientY, caught: !!flight };
+      if (flight) dim();
       flight = null;
     });
     cv.addEventListener("pointermove", function (e) {
@@ -3418,9 +3566,14 @@ window.hand = (function () {
         else { preview = null; light(back.lens); go(back.d); }
       }, 120);
     }
+    /* a row the scroll has brought under a hand that lies still is not pointed
+       at: it is once the hand itself has moved */
+    var handX = -1, handY = -1, stirred = false;
+    document.addEventListener("pointermove", function (e) { stirred = e.clientX !== handX || e.clientY !== handY; handX = e.clientX; handY = e.clientY; }, { passive: true, capture: true });
     if (docs.length && lensBox) [].forEach.call(lensBox.querySelectorAll("a.pick[data-role]"), function (a) {
-      var v = a.getAttribute("data-role");
-      a.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") point(v); });
+      var v = a.getAttribute("data-role"), idle = false;
+      a.addEventListener("pointerenter", function (e) { if (e.pointerType !== "mouse") return; idle = e.clientX === handX && e.clientY === handY; if (!idle) point(v); });
+      a.addEventListener("pointermove", function (e) { if (idle && stirred && e.pointerType === "mouse") { idle = false; point(v); } });
       a.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") point(null); });
       a.addEventListener("focus", function () { if (a.matches(":focus-visible")) point(v); });
       a.addEventListener("blur", function () { point(null); });
@@ -3456,10 +3609,11 @@ window.hand = (function () {
        scaled as a picture on the way, and drawn at its own size at each end.
        With reduced motion it is one size or the other and nothing between. */
     var homeEl = host.closest(".home"), exEl = homeEl && homeEl.querySelector(".exhibits");
-    var railNav = homeEl ? homeEl.querySelectorAll("[data-rail]") : [], railState = "";
+    var railNav = homeEl ? homeEl.querySelectorAll("[data-rail]") : [], railState = "", gs = "", gsEl = homeEl && homeEl.querySelector(".mono-plate");
     if (homeEl && exEl && rowsD.length) homeEl.classList.add("has-rail");
-    function rail() {
-      if (!homeEl || !homeEl.classList.contains("has-rail")) return;
+    /* where the page has come to: read, and nothing written */
+    function railAt() {
+      if (!homeEl || !homeEl.classList.contains("has-rail")) return null;
       var wide = window.innerWidth >= 1024 && !isExpanded(), state = "", k = 1;
       if (wide) {
         var end = exEl.getBoundingClientRect().top + scrollY - innerHeight * 0.3;
@@ -3470,8 +3624,14 @@ window.hand = (function () {
           k = 1 - (1 - to) * p * p * (3 - 2 * p);
         }
       }
-      if (homeEl.style.getPropertyValue("--gs") !== k.toFixed(4)) {
-        homeEl.style.setProperty("--gs", k.toFixed(4));
+      return [state, k.toFixed(4)];
+    }
+    function rail(to) {
+      if (!to) return;
+      var state = to[0];
+      /* on the plate it scales, and not on the whole page, whose every element would take it on */
+      if (gsEl && gs !== to[1]) {
+        gsEl.style.setProperty("--gs", gs = to[1]);
         if (state === railState && host.__moved) host.__moved();
       }
       if (state === railState) return;
@@ -3480,20 +3640,23 @@ window.hand = (function () {
       homeEl.classList.toggle("railed", state === "railed");
       homeEl.classList.toggle("railing", state === "railing");
       if (redraw) { size(); setBeacons(curLens); paint(); }
+      else if (!state && bcn.length) paint();
       else if (host.__moved) host.__moved();
     }
-    var sraf = 0;
-    function descend() {
-      sraf = 0;
-      if (!rowsD.length) return;
-      rail();
-      /* one column: the sphere has scrolled away above the exhibits */
-      var hb = host.getBoundingClientRect(), first = rowsD[0].el.getBoundingClientRect();
-      var beside = hb.left >= first.right - 1 || railState !== "";
+    /* everything the descent asks of the layout, then, given back to be called, what it changes */
+    function descent() {
+      if (!rowsD.length) return null;
+      var to = railAt(), left = host.getBoundingClientRect().left, first = rowsD[0].el.getBoundingClientRect();
       /* the exhibit being read is the last whose head has passed six tenths
          of the way down the window; above the first, the sphere is at home */
-      var line = innerHeight * 0.6, near = -1;
-      if (beside) for (var i = 0; i < rowsD.length; i++) if (rowsD[i].el.getBoundingClientRect().top <= line) near = i;
+      var line = innerHeight * 0.6, past = -1;
+      for (var i = 0; i < rowsD.length; i++) if (rowsD[i].el.getBoundingClientRect().top <= line) past = i;
+      return function () { descend(to, left >= first.right - 1, past); };
+    }
+    function descend(to, right, past) {
+      rail(to);
+      /* one column: the sphere has scrolled away above the exhibits */
+      var near = right || railState !== "" ? past : -1;
       var box = document.getElementById("lens");
       var role = near >= 0 ? rowsD[near].role : preview || (box && box.getAttribute("data-current")) || "all";
       var changed = near !== curEx || role !== curLens;
@@ -3517,20 +3680,21 @@ window.hand = (function () {
         if (reducedM) { yaw = to.yaw; pitch = to.pitch; flight = null; shut = null; glass = near >= 0 ? 0 : 1; paint(); rest(-1); }
         else {
           if (flight) { flight = null; sVy = sVp = 0; }
+          dim();
           sYawT = shortest(yaw, to.yaw); sPitchT = to.pitch; springOn = true;
           kick();
         }
       }
     }
     if (rowsD.length) {
-      window.addEventListener("scroll", function () { if (!sraf) sraf = requestAnimationFrame(descend); }, { passive: true });
-      window.addEventListener("resize", function () { if (!sraf) sraf = requestAnimationFrame(descend); });
+      if (window.hand) window.hand.beside(descent);
       /* the box changes size when it pins on a phone; the canvas follows */
       if ("ResizeObserver" in window) {
         new ResizeObserver(function () { size(); paint(); }).observe(host);
       }
-      if ("requestIdleCallback" in window) requestIdleCallback(descend, { timeout: 1500 });
-      else setTimeout(descend, 300);
+      var begin = function () { descent()(); };
+      if ("requestIdleCallback" in window) requestIdleCallback(begin, { timeout: 1500 });
+      else setTimeout(begin, 300);
     }
     /* a press that was no turn. On a mark a mouse opens its piece, which the
        card beside it has named; anywhere else, and with a finger anywhere,
@@ -3716,7 +3880,7 @@ window.hand = (function () {
 })();
 
 /* ------------------------------------------- accounting moment --
-   Commit-before-reveal accounting judgments across all five roles and
+   Commit-before-reveal accounting judgments across every role and
    Everything. Delegated on document so both Home and cloned Atlas findings
    respond identically. Each option carries the verdict its pick reveals,
    written by the build from the records (check 53a holds the figures).

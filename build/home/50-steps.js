@@ -160,6 +160,14 @@
       if (to >= 0 && to < tiles.length) { show(to); tiles[to].focus(); }
     });
   });
+  /* the drawing as the reader has set it, for the piece it opens into
+     (build/opened.py), and the same put back there */
+  line.marks = function () { var b = plot.getBoundingClientRect(); return [b.left, b.bottom, b.right, b.top]; };
+  line.leave = function () { return { marks: line.marks(), way: shown, product: sel }; };
+  line.take = function (n) {
+    if (tiles[n.product]) show(n.product);
+    if (WAYS[n.way]) choose(n.way, false);
+  };
   /* last, once it is known which product stands in the drawing */
   if (group && window.hand) {
     box.classList.add("pw-live");

@@ -586,7 +586,7 @@ the bare noun after <span class="form">con</span> or <span class="form">sin</spa
 <p class="take">The vocabulary you can drill anywhere. What only two units together can drill
 is whether the first language is helping or lying to you.</p>
 <p>The card below names a concept and asks what the French form predicts about the Spanish
-one. The forms and the reason stay dimmed until you commit to an answer, because recognising
+one. The forms and the reason stay dimmed until you commit to an answer, because recognizing
 a correct answer in a list is not the same as retrieving it.</p>
 %(drill)s
 <p class="gl">With scripts off this card shows the first pair and the full table in section 03
@@ -602,7 +602,7 @@ in their own right.</p>
 <p class="take">The honest limits, stated rather than buried.</p>
 <div class="lim">
   <p><b>The classification is a reading.</b> Whether a pair transfers or misleads is my
-  judgement about what a learner will do, not a measured fact about the languages. Someone who
+  judgment about what a learner will do, not a measured fact about the languages. Someone who
   already speaks a third Romance language would classify several rows differently. The file is
   the place to disagree.</p>
   <p><b>The sample is two units, not two languages.</b> Twenty-two shared concepts in one

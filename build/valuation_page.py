@@ -500,7 +500,7 @@ above rather than matching it exactly.</p>
 </div>
 </fieldset>
 
-<label class="slab" for="gcap">Growth share of the {capex} capital programme</label>
+<label class="slab" for="gcap">Growth share of the {capex} capital program</label>
 <input type="range" id="gcap" min="0" max="100" step="1" value="{gexp}" aria-describedby="gcapout">
 <div class="scale"><span>0 per cent, all replacement</span><span>100 per cent, all growth</span></div>
 
@@ -521,7 +521,7 @@ nothing: every figure they reach is also in the tables and the prose below.</p>
 
 <script>
 /* A lookup, not a model. Four numbers per whole percentage point of the capital
-   programme: value per share at the faster terminal growth and at the slower one,
+   program: value per share at the faster terminal growth and at the slower one,
    each with the tax shield struck from capital cost allowance and again from book
    depreciation. Written by build/valuation_page.py out of the same run of
    build/valuation.py that produced every other figure on this page, so a reader
@@ -729,7 +729,7 @@ def fig_gapbridge():
          % (W, Hh, W),
          '<title id="f6t">What opens the gap between the two readings</title>',
          '<desc id="f6d">A bridge from the maintenance reading to the expansion reading. '
-         'The growth share of the capital programme adds a short step, the terminal '
+         'The growth share of the capital program adds a short step, the terminal '
          'growth rate adds a step about three times as tall, and a sliver of adjustment '
          'carries the lattice cell to the published share. The axis starts above zero '
          'and says so.</desc>']
@@ -806,7 +806,7 @@ def fig_grid():
     g = ['<svg viewBox="0 0 %d %d" role="img" width="%d" aria-labelledby="f7t f7d">'
          % (W, Hh, W),
          '<title id="f7t">Value per share across the growth share and terminal growth</title>',
-         '<desc id="f7d">A grid of shaded cells. Growth share of the capital programme runs '
+         '<desc id="f7d">A grid of shaded cells. Growth share of the capital program runs '
          'left to right from nil to all of it; terminal growth runs bottom to top from two '
          'to three per cent. Darker cells are worth more. A line marks where value equals '
          'the traded price, and it crosses the grid only in the top three rows, so no '
@@ -829,7 +829,7 @@ def fig_grid():
                      'text-anchor="middle">%s</text>' % (cx(gi), mt + ch * len(ts) + 16, gi))
     g.append('<text x="%.1f" y="%.1f" font-size="10.5" fill="var(--ink-3)" '
              'letter-spacing="1.4" text-anchor="middle">GROWTH SHARE OF THE CAPITAL '
-             'PROGRAMME, PER CENT</text>' % ((ml + W - mr) / 2.0, mt + ch * len(ts) + 36))
+             'PROGRAM, PER CENT</text>' % ((ml + W - mr) / 2.0, mt + ch * len(ts) + 36))
     pts = [(cx(c), cy(t)) for c, t in zip(cross, ts) if c is not None]
     if len(pts) > 1:
         g.append('<polyline points="%s" fill="none" stroke="var(--warn)" stroke-width="2.5"/>'
@@ -871,7 +871,7 @@ def fig_grid():
                    for t10, cells in zip(ts[::-1], rows[::-1]))
     table = ('<details><summary>The numbers in figure 7, every cell</summary>'
              '<div class="tw" tabindex="0" role="group" aria-label="Scrollable table"><table><caption>Value per share in Canadian dollars. Rows are '
-             'terminal growth; columns are the growth share of the capital programme in per '
+             'terminal growth; columns are the growth share of the capital program in per '
              'cent.</caption><thead><tr><th>Terminal growth</th>%s</tr></thead><tbody>%s'
              '</tbody></table></div></details>' % (head, body))
     return "\n".join(g), table
@@ -943,7 +943,7 @@ def build():
              "Note 21, segment information, PDF page 60"),
             ("Canadian retail EBITDA", n(B["canada_ebitda"]),
              "Segment operating income less the equity accounted earnings, plus "
-             "segment depreciation and amortisation of both kinds"),
+             "segment depreciation and amortization of both kinds"),
             ("EBITDA margin", p(B["ebitda_margin"], 2) + " per cent", "Derived"),
             ("Cash lease payments, Canadian share", n(B["canada_lease_payment"]),
              "Consolidated payment of " + n(B["consolidated_lease_payment"])
@@ -1111,7 +1111,7 @@ def grid_sentence():
     low = min(t for t, _ in hits)
     tail = ""
     if low > GR["terminal_growth_tenths_of_a_percent"][0]:
-        tail = (" Below %s per cent no share of the capital programme gets there, however "
+        tail = (" Below %s per cent no share of the capital program gets there, however "
                 "much of it is growth." % p(low / 10.0, 1))
     return ("The traded price of $%s is reached only where terminal growth is high: %s."
             % (px, "; ".join(parts))) + tail
@@ -1156,7 +1156,7 @@ present them, except amounts marked per share</div>
 
 <div class="verdict">
 <h2><span class="rule-no">The result</span>
-Two readings of one capital programme, and the price between them</h2>
+Two readings of one capital program, and the price between them</h2>
 <p class="measure">The filing does not say
 whether the capital spending of {capex} thousand in fiscal {fyshort} bought new stores or merely kept
 the existing ones trading. That single undisclosed split is worth more than every tax
@@ -1190,11 +1190,11 @@ its own sensitivity.</p>
 <div class="stakes">
 <h2>What actually moves the answer</h2>
 <p class="lead">Getting the statutory tax computation exactly right is worth ${gap0} to
-${gap1} per share. Deciding whether the capital programme is growth or replacement is
+${gap1} per share. Deciding whether the capital program is growth or replacement is
 worth ${shlo} to ${shhi}, and the terminal growth rate paired with each reading is worth
 about ${brtg}.</p>
 <p>Even the smaller of those two levers is worth about {ratio} times the tax effect, and
-that is the reason this piece is organised the way it is. The capital cost allowance schedule is the part that can be computed from a
+that is the reason this piece is organized the way it is. The capital cost allowance schedule is the part that can be computed from a
 statute and checked against a disclosed figure, so it is done properly and it is done
 first. It is not the part that decides the valuation. A reader who takes one thing from
 this page should take the ordering, not the schedule: precision in the part you can
@@ -1499,7 +1499,7 @@ That is what an unsourced input is worth.</div>
 
 <p>The coefficient should not be quoted on its own, because the regression that
 produced it explains {betar2} per cent of the variance. Dollarama's weekly returns move
-at {betavol} per cent annualised against {betaindexvol} per cent for the index, and
+at {betavol} per cent annualized against {betaindexvol} per cent for the index, and
 almost none of that movement is the index. A capital asset pricing model built on this
 beta is a weak instrument whatever number it returns: at the bottom of the interval the
 cost of equity is {kelo} per cent and at the top it is {kehi} per cent, a spread wider
@@ -1515,13 +1515,13 @@ not make. Capital spending of {capex} thousand appears as a single line in the i
 section of the cash flow statement, and nothing anywhere in the statements divides it
 between the spending required to keep {stores} leased Canadian stores trading and the
 spending that opens new ones. Both readings are internally coherent. On the first, the
-programme is expansion, so once it stops the spending falls to replacement plus what
+program is expansion, so once it stops the spending falls to replacement plus what
 the terminal growth rate itself requires, and the growth it bought is real, which
-supports terminal growth of {tg0} per cent. On the second, the programme is what
+supports terminal growth of {tg0} per cent. On the second, the program is what
 standing still costs, so it never falls and there is no separable growth capital to
-capitalise, which supports {tg1} per cent.</p>
+capitalize, which supports {tg1} per cent.</p>
 <p>The midpoint of ${a1ps} and ${a0ps} would be a number asserting that roughly half the
-capital programme is growth. No disclosure supports that proposition, and inventing it
+capital program is growth. No disclosure supports that proposition, and inventing it
 would convert an honest absence of information into a false precision. The gap is
 drawn as a gap.</p>
 
@@ -1533,13 +1533,13 @@ is drawn between them because none is supported.</figcaption>
 </figure>
 
 <p id="gap-arithmetic">The fork is not one lever, though. The two readings differ in two inputs at once:
-the share of the programme that is growth, and the terminal growth rate each reading is
+the share of the program that is growth, and the terminal growth rate each reading is
 paired with. Moving from the maintenance reading at ${a1ps} to the expansion reading at
 ${a0ps} one lever at a time, the growth share adds {bsh0} if it moves first and {bsh1} if
 it moves second, and terminal growth adds {btg1} or {btg0}. Averaging the two orders
 gives {brsh} for the growth share and {brtgx} for terminal growth, and {badj} more
 carries the lattice cell at {bgx} per cent to the published share. The disclosure gap
-this piece is about, the split of the capital programme, is the smaller of the two.</p>
+this piece is about, the split of the capital program, is the smaller of the two.</p>
 
 <figure>
 <div class="figbox" tabindex="0" role="group" aria-label="Scrollable figure">{f6}</div>
@@ -1563,7 +1563,7 @@ reaches ${px} at a weighted average cost of capital of {iw0} per cent against th
 derived rate with terminal growth of {ig0} per cent against the {tg0} per cent
 assumed. The maintenance reading needs {iw1} per cent, or terminal growth of {ig1}
 per cent against the {tg1} per cent assumed. So on one reading of the capital
-programme the market and this model are within rounding of each other, and on the
+program the market and this model are within rounding of each other, and on the
 other they are more than a point of discount rate apart, and the filing does not say
 which reading is right.</p>
 
@@ -1575,7 +1575,7 @@ no growth share and terminal growth of {gtglo} per cent, to ${gmax} in the top r
 <figure>
 <div class="figbox" tabindex="0" role="group" aria-label="Scrollable figure">{f7}</div>
 <figcaption><b>Figure 7</b>Value per share across the growth share of the capital
-programme and the terminal growth rate. Shading runs from ${gmin} to ${gmax}. The line is
+program and the terminal growth rate. Shading runs from ${gmin} to ${gmax}. The line is
 the traded price of ${px}; the circles are the two published readings, ${a0ps} and
 ${a1ps}.</figcaption>
 </figure>
@@ -1585,7 +1585,7 @@ capital cost allowance work is correct, checkable and worth doing, and it is wor
 ${gap0} to ${gap1} a share on a stock trading near ${pxr}. The terminal value is
 {tvshare} per cent of enterprise value on the expansion reading, and at a discount
 rate of {wacc} per cent against terminal growth of {tg0} per cent the spread that
-capitalises it is barely two and a half points, so the terminal value is
+capitalizes it is barely two and a half points, so the terminal value is
 hypersensitive by construction. Any honest account of where the answer comes from has
 to lead with those two facts rather than with the tax schedule. A valuation that
 advertised the tax insight without them would be selling the rigorous part to

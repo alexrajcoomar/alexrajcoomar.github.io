@@ -708,7 +708,7 @@ def _dies(f, S):
     dies.append(_die(
         "w3", "W3", "AFM 291", "A system with three years of support", "New",
         "The conversation noted that software and networking are sold alongside GPUs.",
-        "Split on relative stand-alone selling prices. Recognise over time if any one of the three criteria holds; otherwise when control passes.",
+        "Split on relative stand-alone selling prices. Recognize over time if any one of the three criteria holds; otherwise when control passes.",
         "IFRS 15.76 and IFRS 15.35.",
         "NVIDIA reports under US GAAP. ASC 606 matches IFRS 15 on these steps.",
         f"A data-centre system is sold for {usd(bn['price'])}: hardware (stand-alone {usd(bn['ssp_hw'])}) and three years of support (stand-alone {usd(bn['ssp_sup'])}). The hardware is delivered that day.",

@@ -5,6 +5,8 @@
    file and writing its content. Tokens are the site's own palette; a
    piece that links this sheet belongs to the site in both themes. */
 
+/* what stands in until the page's own face has come: as wide as it, as in site.css; 105% breaks this sheet's lines nearest to where the face does */
+@font-face{font-family:"InterFallback";font-style:normal;font-weight:100 900;src:local("Helvetica Neue"),local("Arial"),local("Liberation Sans");size-adjust:105%;ascent-override:90%;descent-override:22%;line-gap-override:0%}
 @font-face{
   font-family:"InterVar";
   font-style:normal;
@@ -53,7 +55,7 @@
 @media (min-width:100rem){html{font-size:clamp(100%,min(.5rem + .5vw,1.76svh),125%)}}
 body{
   margin:0; background:var(--paper); color:var(--ink);
-  font-family:"InterVar",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-family:"InterVar","InterFallback",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size:1.0625rem; line-height:1.62; -webkit-font-smoothing:antialiased;
 }
 ::selection{background:var(--selection)}
@@ -135,7 +137,7 @@ header.cm-mast{border-bottom:1px solid var(--rule);padding:clamp(1.9rem,4.4vw,3.
 }
 @media (min-width:51.25rem){.cm-verdict{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:1.9rem}}
 .cm-bigstat{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4.6vw,3.4rem);line-height:1;letter-spacing:-.025em}
-.cm-bigstat small{display:block;font-family:"InterVar",system-ui,sans-serif;font-size:.875rem;letter-spacing:0;color:var(--ink-3);margin-top:.6rem;line-height:1.5}
+.cm-bigstat small{display:block;font-family:"InterVar","InterFallback",system-ui,sans-serif;font-size:.875rem;letter-spacing:0;color:var(--ink-3);margin-top:.6rem;line-height:1.5}
 .cm-verdict p{margin:0;font-size:1rem;color:var(--ink-2);max-width:none}
 
 /* ---- reproducibility strip ---- */

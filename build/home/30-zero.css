@@ -22,13 +22,14 @@
 .z-go:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .z-box{position:relative}
 .fig-zero svg{display:block;width:100%;height:auto;overflow:visible}
-.fig-zero path{fill:none;vector-effect:non-scaling-stroke;stroke-width:.72}
+/* on the svg, for both halves to inherit: the lower one is the upper one used again, and a rule for its path does not reach it there */
+.fig-zero svg{fill:none;stroke-width:2.7}
 .z-over{stroke:var(--accent)}
 .z-under{stroke:var(--debit)}
 /* whole, it is one figure in one ink; the halves take their colours as they part */
 .z-live .z-over{stroke:color-mix(in srgb,var(--accent) min(100%,calc(var(--o)*260%)),var(--ink))}
 .z-live .z-under{stroke:color-mix(in srgb,var(--debit) min(100%,calc(var(--o)*260%)),var(--ink))}
-.fig-zero .z-axis{stroke:var(--ink);stroke-width:1}
+.fig-zero .z-axis{stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
 .fig-zero p{position:absolute;left:0;right:0;margin:0;text-align:center;font-size:1.02rem;color:var(--ink)}
 .fig-zero p b{display:block;font-family:var(--serif);font-size:clamp(2rem,3.4vw,3rem);line-height:1.05;font-weight:400;letter-spacing:-.03em;font-variant-numeric:lining-nums}
 .z-a{bottom:calc(50% + .9rem)}.z-b{top:calc(50% + .7rem)}

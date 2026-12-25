@@ -9,7 +9,7 @@ several pieces share belongs to a set when one of them does. The script works
 the lines of equal density out of these marks with the Atlas's own kernel
 (atlas.scalar_field), which is given to it here rather than typed there.
 
-The sets are the five roles, the pieces on Selected, and the three groups of
+The sets are the roles, the pieces on Selected, and the three groups of
 the list on Work. On the pages that have no globe the ground turns until as
 many of a set's marks as can be stand in the margins, where nothing is read:
 "turns" gives each set that turn, as a quaternion from the globe's own axes to

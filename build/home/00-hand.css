@@ -22,15 +22,18 @@
 .hand::-moz-range-track{height:44px;background:none}
 .hand::-webkit-slider-thumb{-webkit-appearance:none;box-sizing:border-box;width:34px;height:34px;margin-top:5px;border:1.5px solid var(--accent);border-radius:50%;background:var(--paper) var(--grip-x) center/28px no-repeat}
 .hand::-moz-range-thumb{box-sizing:border-box;width:34px;height:34px;border:1.5px solid var(--accent);border-radius:50%;background:var(--paper) var(--grip-x) center/28px no-repeat}
-.hand:focus-visible{outline:0}
+/* the ring stands on the thumb, and the whole length of it is underlined */
+.hand:focus-visible{outline:0;box-shadow:inset 0 -2px 0 var(--accent)}
 .hand:focus-visible::-webkit-slider-thumb{outline:2px solid var(--accent);outline-offset:4px}
 .hand:focus-visible::-moz-range-thumb{outline:2px solid var(--accent);outline-offset:4px}
 /* a word that comes or goes as a drawing is worked is there or it is not:
    where the drawing stands decides which, and the change is made in time, the
    old one leaving as the new one comes, so none is left pale when the scroll
    rests. .word is such a word, .off one that is not there */
-.word{transition:opacity .16s ease-out}
+:where(.woken) .word{transition:opacity .16s ease-out}
 .word.off{opacity:0!important;pointer-events:none}
+/* and those with a time of their own wait for the reader as well (.woken, site.js) */
+:root:not(.woken) :is(.ex-p,.wd-cut,.ps-under,.ps-over){transition:none!important}
 @media (prefers-reduced-motion:reduce){.word{transition:none}}
 @media print{.word{transition:none!important}}
 /* the line that says what the hand can do, in one voice in every scene */

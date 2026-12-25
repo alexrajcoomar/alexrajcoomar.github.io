@@ -7,9 +7,9 @@
   "baseline_note": "redesign/statement at 0f31bdb, the tree delivered as portfolio-redesign-statement.zip, not yet on live main."
  },
  "summary": {
-  "copy": 54,
-  "styling": 8,
-  "untouched": 7,
+  "copy": 57,
+  "styling": 7,
+  "untouched": 5,
   "new": 9,
   "pieces": 78
  },
@@ -17,7 +17,7 @@
   "flagged-in-hindsight": {
    "url": "flagged-in-hindsight.html",
    "title": "Flagged in Hindsight",
-   "class": "styling",
+   "class": "copy",
    "changes": [
     "key",
     "em dashes",
@@ -25,7 +25,8 @@
     "measure",
     "FH-O4 wording and three exhibits",
     "substance audit fixes",
-    "substance audit fixes, round 2"
+    "substance audit fixes, round 2",
+    "Canadian spelling"
    ],
    "count_fixes": [
     {
@@ -39,6 +40,52 @@
      "chips": [
       "FROM MEMORY"
      ]
+    }
+   ],
+   "spellings": [
+    {
+     "from": "amortisation",
+     "to": "amortization"
+    },
+    {
+     "from": "amortised",
+     "to": "amortized"
+    },
+    {
+     "from": "authorised",
+     "to": "authorized"
+    },
+    {
+     "from": "capitalised",
+     "to": "capitalized"
+    },
+    {
+     "from": "capitalises",
+     "to": "capitalizes"
+    },
+    {
+     "from": "capitalising",
+     "to": "capitalizing"
+    },
+    {
+     "from": "characterises",
+     "to": "characterizes"
+    },
+    {
+     "from": "generalised",
+     "to": "generalized"
+    },
+    {
+     "from": "programme",
+     "to": "program"
+    },
+    {
+     "from": "recognised",
+     "to": "recognized"
+    },
+    {
+     "from": "unauthorised",
+     "to": "unauthorized"
     }
    ],
    "notes": [
@@ -71,7 +118,14 @@
    "changes": [
     "em dashes",
     "built_from",
-    "measure"
+    "measure",
+    "Canadian spelling"
+   ],
+   "spellings": [
+    {
+     "from": "summarised",
+     "to": "summarized"
+    }
    ],
    "notes": [
     "Em dashes: 6 replaced by rule (parentheses 2, comma 4); 0 kept (none).",
@@ -138,7 +192,14 @@
    "class": "new",
    "changes": [
     "new",
-    "converted"
+    "converted",
+    "Canadian spelling"
+   ],
+   "spellings": [
+    {
+     "from": "internalised",
+     "to": "internalized"
+    }
    ],
    "notes": [
     "Converted from pending/epistemic-quality-directive-v1.3.md by scripts/md2piece.py in the session's scratchpad (reproduced in LEDGER.md), in the conventions of the converted notes: site header and document bar, contents rail, masthead with chips, heading anchors in the Atlas's slug rule, the build-owned conversion sentence, footer and search block. No text was changed; the phrase \"claim-audit engine build\" in the header paragraph is linked to crucible-cockpit.html so the Atlas draws the edge. Placed on the independent shelf as Reference, after the three Crucible runs."
@@ -154,7 +215,34 @@
    "changes": [
     "built_from",
     "measure",
-    "em dashes"
+    "em dashes",
+    "Canadian spelling"
+   ],
+   "spellings": [
+    {
+     "from": "artefact",
+     "to": "artifact"
+    },
+    {
+     "from": "idealised",
+     "to": "idealized"
+    },
+    {
+     "from": "judgement",
+     "to": "judgment"
+    },
+    {
+     "from": "programme",
+     "to": "program"
+    },
+    {
+     "from": "programmes",
+     "to": "programs"
+    },
+    {
+     "from": "sceptical",
+     "to": "skeptical"
+    }
    ],
    "notes": [
     "Measure: the shared case-method stylesheet now holds concession paragraphs, claim texts, falsifiers and source lines to 70ch (styling only on the frozen pieces); the family's running text was already at 66ch.",
@@ -173,12 +261,179 @@
    "changes": [
     "built_from",
     "measure",
-    "em dashes"
+    "em dashes",
+    "working session no longer mentioned",
+    "Canadian spelling"
+   ],
+   "spellings": [
+    {
+     "from": "analysed",
+     "to": "analyzed"
+    },
+    {
+     "from": "annualised",
+     "to": "annualized"
+    },
+    {
+     "from": "artefact",
+     "to": "artifact"
+    },
+    {
+     "from": "artefacts",
+     "to": "artifacts"
+    },
+    {
+     "from": "authorised",
+     "to": "authorized"
+    },
+    {
+     "from": "capitalisation",
+     "to": "capitalization"
+    },
+    {
+     "from": "characterisation",
+     "to": "characterization"
+    },
+    {
+     "from": "characterisations",
+     "to": "characterizations"
+    },
+    {
+     "from": "containerised",
+     "to": "containerized"
+    },
+    {
+     "from": "formalises",
+     "to": "formalizes"
+    },
+    {
+     "from": "generalised",
+     "to": "generalized"
+    },
+    {
+     "from": "harmonisation",
+     "to": "harmonization"
+    },
+    {
+     "from": "harmonised",
+     "to": "harmonized"
+    },
+    {
+     "from": "harmonising",
+     "to": "harmonizing"
+    },
+    {
+     "from": "homogenisation",
+     "to": "homogenization"
+    },
+    {
+     "from": "maximisation",
+     "to": "maximization"
+    },
+    {
+     "from": "neutralisation",
+     "to": "neutralization"
+    },
+    {
+     "from": "neutralised",
+     "to": "neutralized"
+    },
+    {
+     "from": "neutralising",
+     "to": "neutralizing"
+    },
+    {
+     "from": "normalisation",
+     "to": "normalization"
+    },
+    {
+     "from": "normalise",
+     "to": "normalize"
+    },
+    {
+     "from": "normalised",
+     "to": "normalized"
+    },
+    {
+     "from": "operationalises",
+     "to": "operationalizes"
+    },
+    {
+     "from": "optimisation",
+     "to": "optimization"
+    },
+    {
+     "from": "optimised",
+     "to": "optimized"
+    },
+    {
+     "from": "optimiser",
+     "to": "optimizer"
+    },
+    {
+     "from": "orthogonalise",
+     "to": "orthogonalize"
+    },
+    {
+     "from": "orthogonalised",
+     "to": "orthogonalized"
+    },
+    {
+     "from": "parameterisation",
+     "to": "parameterization"
+    },
+    {
+     "from": "realised",
+     "to": "realized"
+    },
+    {
+     "from": "recognised",
+     "to": "recognized"
+    },
+    {
+     "from": "regularisation",
+     "to": "regularization"
+    },
+    {
+     "from": "reparameterisation",
+     "to": "reparameterization"
+    },
+    {
+     "from": "standardisation",
+     "to": "standardization"
+    },
+    {
+     "from": "studentised",
+     "to": "studentized"
+    },
+    {
+     "from": "stylisation",
+     "to": "stylization"
+    },
+    {
+     "from": "theorisation",
+     "to": "theorization"
+    },
+    {
+     "from": "unionisation",
+     "to": "unionization"
+    },
+    {
+     "from": "winsorised",
+     "to": "winsorized"
+    }
    ],
    "notes": [
     "Measure: the shared case-method stylesheet now holds concession paragraphs, claim texts, falsifiers and source lines to 70ch (styling only on the frozen pieces); the family's running text was already at 66ch.",
     "Em dashes, this phase: 104 replaced by rule (commas 5, parentheses 4, colon 28, colon in a heading 15, comma 52). The rule is build/emdash.py; a dash inside quotation marks was converted like any other, and no word moved.",
-    "Em dashes, freeze polish: 3 written as entities set as a comma and two colons by hand. Check 23 now reads entities and the text a script writes; no word moved."
+    "Em dashes, freeze polish: 3 written as entities set as a comma and two colons by hand. Check 23 now reads entities and the text a script writes; no word moved.",
+    "24 December 2026: mentions of a working session, an editing pass or an instruction now say what a reader can use. Every changed sentence is under accepted, old and new. Accepted with build/invariance.py --accept price-of-divergence."
+   ],
+   "accepted": [
+    {
+     "from": "(DOI not independently confirmed in this pass; verify before submission.)",
+     "to": "(DOI not independently confirmed; verify before citing.)"
+    }
    ],
    "text_diff": [
     "(new in this pass: no baseline text)"
@@ -188,6 +443,27 @@
    "url": "morphogenesis.html",
    "title": "Morphogenesis",
    "class": "new",
+   "changes": [
+    "Canadian spelling"
+   ],
+   "spellings": [
+    {
+     "from": "analyse",
+     "to": "analyze"
+    },
+    {
+     "from": "analysed",
+     "to": "analyzed"
+    },
+    {
+     "from": "artefacts",
+     "to": "artifacts"
+    },
+    {
+     "from": "programme",
+     "to": "program"
+    }
+   ],
    "text_diff": [
     "(new in this pass: no baseline text)"
    ]
@@ -203,7 +479,22 @@
     "contrast",
     "two exhibits",
     "substance audit fixes",
-    "substance audit fixes, round 2"
+    "substance audit fixes, round 2",
+    "Canadian spelling"
+   ],
+   "spellings": [
+    {
+     "from": "programmes",
+     "to": "programs"
+    },
+    {
+     "from": "recognise",
+     "to": "recognize"
+    },
+    {
+     "from": "recognised",
+     "to": "recognized"
+    }
    ],
    "notes": [
     "Em dashes: 0 replaced by rule (); 1 kept (a nil placeholder standing alone 1).",
@@ -230,7 +521,8 @@
     "built_from",
     "neutral address",
     "substance audit fixes",
-    "substance audit fixes, round 2"
+    "substance audit fixes, round 2",
+    "Canadian spelling"
    ],
    "strikes": [
     {
@@ -265,6 +557,30 @@
     {
      "from": "62 items by your instruction",
      "to": "62 items by instruction"
+    },
+    {
+     "from": "amortisation",
+     "to": "amortization"
+    },
+    {
+     "from": "amortises",
+     "to": "amortizes"
+    },
+    {
+     "from": "capitalising",
+     "to": "capitalizing"
+    },
+    {
+     "from": "programme",
+     "to": "program"
+    },
+    {
+     "from": "programmes",
+     "to": "programs"
+    },
+    {
+     "from": "recognised",
+     "to": "recognized"
     }
    ],
    "notes": [
@@ -280,7 +596,7 @@
   "five-shall-paragraphs": {
    "url": "five-shall-paragraphs.html",
    "title": "The Five Shall Paragraphs",
-   "class": "untouched",
+   "class": "copy",
    "changes": [
     "built_from",
     "fonts",
@@ -288,7 +604,8 @@
     "spacing",
     "neutral address",
     "substance audit fixes",
-    "substance audit fixes, round 2"
+    "substance audit fixes, round 2",
+    "Canadian spelling"
    ],
    "additions": [
     {
@@ -326,6 +643,34 @@
      "from": "practice converted the illustration into the rule",
      "to": "practice treats the illustration as a rule",
      "why": "A content change, not a spelling: substance audit finding FS-O11. SEC SAB 99 (1999) already treated five per cent as a rule of thumb before CAS 320's application material, so 'converted' overclaimed. The section 00 finding and the For the piece note now say 'practice treats the illustration as a rule', the wording PR 95 gives both sentences, and the opening plate, which quotes the finding, follows it."
+    },
+    {
+     "from": "artefact",
+     "to": "artifact"
+    },
+    {
+     "from": "artefacts",
+     "to": "artifacts"
+    },
+    {
+     "from": "authorise",
+     "to": "authorize"
+    },
+    {
+     "from": "categorises",
+     "to": "categorizes"
+    },
+    {
+     "from": "generalised",
+     "to": "generalized"
+    },
+    {
+     "from": "normalisation",
+     "to": "normalization"
+    },
+    {
+     "from": "summarised",
+     "to": "summarized"
     }
    ],
    "notes": [
@@ -350,7 +695,9 @@
     "fonts",
     "main landmark",
     "heading order",
-    "contrast"
+    "contrast",
+    "working session no longer mentioned",
+    "Canadian spelling"
    ],
    "additions": [
     {
@@ -383,11 +730,40 @@
      "why": "The opening plate written by build/shelf_openings.py: every numeral, quotation and label on it is read from this page's own text further down, and nothing is removed."
     }
    ],
+   "spellings": [
+    {
+     "from": "artefact",
+     "to": "artifact"
+    },
+    {
+     "from": "characterisation",
+     "to": "characterization"
+    },
+    {
+     "from": "organisation",
+     "to": "organization"
+    },
+    {
+     "from": "organised",
+     "to": "organized"
+    },
+    {
+     "from": "programme",
+     "to": "program"
+    }
+   ],
    "notes": [
     "Typefaces self-hosted: IBM Plex Mono: IBMPlexMono-Regular.ttf -> fonts/ibmplexmono-zakaria-putin-audited-400.woff2 (11,088 bytes, 112 codepoints); IBM Plex Mono: IBMPlexMono-Medium.ttf -> fonts/ibmplexmono-zakaria-putin-audited-500.woff2 (11,404 bytes, 112 codepoints); IBM Plex Mono: IBMPlexMono-SemiBold.ttf -> fonts/ibmplexmono-zakaria-putin-audited-600.woff2 (12,044 bytes, 112 codepoints); IBM Plex Sans: IBMPlexSans[wdth,wght].ttf -> fonts/ibmplexsans-zakaria-putin-audited.woff2 (49,956 bytes, 112 codepoints); Spectral: Spectral-Regular.ttf -> fonts/spectral-zakaria-putin-audited-400.woff2 (27,536 bytes, 111 codepoints); Spectral: Spectral-SemiBold.ttf -> fonts/spectral-zakaria-putin-audited-600.woff2 (29,372 bytes, 111 codepoints); Spectral: Spectral-Bold.ttf -> fonts/spectral-zakaria-putin-audited-700.woff2 (29,456 bytes, 111 codepoints); Spectral: Spectral-Italic.ttf -> fonts/spectral-zakaria-putin-audited-400-italic.woff2 (28,720 bytes, 111 codepoints). The Google Fonts link and its preconnects are replaced by @font-face rules under the same family names; no other rule in the piece changed.",
     "Main landmark: role=\"main\" on div class=\"wrap\".",
     "Heading order: 1 headings that skipped a level keep their tag and text and carry aria-level for the level the outline needs (h4 read as level 3).",
-    "Colour contrast: variable --ink-3 #79837e to #6a6e6a (4.72:1 on #f3f5f1, 1 uses)."
+    "Colour contrast: variable --ink-3 #79837e to #6a6e6a (4.72:1 on #f3f5f1, 1 uses).",
+    "24 December 2026: mentions of a working session, an editing pass or an instruction now say what a reader can use. Every changed sentence is under accepted, old and new. Accepted with build/invariance.py --accept zakaria-putin-audited."
+   ],
+   "accepted": [
+    {
+     "from": "The \"first\" ranking is the part I could not confirm against a primary source in this pass.",
+     "to": "The \"first\" ranking is the part I could not confirm against a primary source for this piece."
+    }
    ],
    "text_diff": [
     "(new in this pass: no baseline text)"
@@ -401,7 +777,8 @@
     "em dashes",
     "built_from",
     "heading order",
-    "accessibility"
+    "accessibility",
+    "Canadian spelling"
    ],
    "additions": [
     {
@@ -411,6 +788,40 @@
      ],
      "urls": [],
      "why": "The opening plate written by build/shelf_openings.py: every numeral, quotation and label on it is read from this page's own text further down, and nothing is removed. One word differs from its source: the finding sentence names Jiang Xueqin where the page's own sentence says \"He\", because the plate sits above the paragraph that introduces him, and on Alex's portfolio a bare \"He\" could be read as Alex."
+    }
+   ],
+   "spellings": [
+    {
+     "from": "capitalise",
+     "to": "capitalize"
+    },
+    {
+     "from": "destabilises",
+     "to": "destabilizes"
+    },
+    {
+     "from": "fertiliser",
+     "to": "fertilizer"
+    },
+    {
+     "from": "judgement",
+     "to": "judgment"
+    },
+    {
+     "from": "normalises",
+     "to": "normalizes"
+    },
+    {
+     "from": "optimisation",
+     "to": "optimization"
+    },
+    {
+     "from": "recognise",
+     "to": "recognize"
+    },
+    {
+     "from": "weaponised",
+     "to": "weaponized"
     }
    ],
    "notes": [
@@ -436,7 +847,22 @@
     "built_from",
     "contrast",
     "heading order",
-    "em dashes"
+    "em dashes",
+    "Canadian spelling"
+   ],
+   "spellings": [
+    {
+     "from": "artefact",
+     "to": "artifact"
+    },
+    {
+     "from": "judgement",
+     "to": "judgment"
+    },
+    {
+     "from": "programme",
+     "to": "program"
+    }
    ],
    "notes": [
     "Title tag normalised to title, separator, site name. It read “The Prophet and the Record · an adjudication of the Predictive History corpus”.",
@@ -500,6 +926,50 @@
     {
      "from": "rumor",
      "to": "rumour"
+    },
+    {
+     "from": "annualised",
+     "to": "annualized"
+    },
+    {
+     "from": "disfavors",
+     "to": "disfavours"
+    },
+    {
+     "from": "energised",
+     "to": "energized"
+    },
+    {
+     "from": "generalises",
+     "to": "generalizes"
+    },
+    {
+     "from": "italicised",
+     "to": "italicized"
+    },
+    {
+     "from": "itemised",
+     "to": "itemized"
+    },
+    {
+     "from": "monetisation",
+     "to": "monetization"
+    },
+    {
+     "from": "realised",
+     "to": "realized"
+    },
+    {
+     "from": "recognised",
+     "to": "recognized"
+    },
+    {
+     "from": "securitisation",
+     "to": "securitization"
+    },
+    {
+     "from": "utilisation",
+     "to": "utilization"
     }
    ],
    "notes": [
@@ -522,14 +992,77 @@
     "built_from",
     "heading order",
     "table headers",
-    "contrast"
+    "contrast",
+    "working session no longer mentioned",
+    "Canadian spelling"
+   ],
+   "spellings": [
+    {
+     "from": "annualised",
+     "to": "annualized"
+    },
+    {
+     "from": "artefact",
+     "to": "artifact"
+    },
+    {
+     "from": "generalises",
+     "to": "generalizes"
+    },
+    {
+     "from": "harmonised",
+     "to": "harmonized"
+    },
+    {
+     "from": "judgement",
+     "to": "judgment"
+    },
+    {
+     "from": "monetised",
+     "to": "monetized"
+    },
+    {
+     "from": "normalise",
+     "to": "normalize"
+    },
+    {
+     "from": "normalised",
+     "to": "normalized"
+    },
+    {
+     "from": "organisation",
+     "to": "organization"
+    },
+    {
+     "from": "realised",
+     "to": "realized"
+    },
+    {
+     "from": "sceptics",
+     "to": "skeptics"
+    }
    ],
    "notes": [
     "Em dashes: 30 replaced by rule (commas 4, parentheses 2, colon 6, comma 11, dropped after punctuation 7); 5 kept (a nil placeholder standing alone 1, inside a quotation 4).",
     "Heading order: 7 headings that skipped a level keep their tag and text and carry aria-level for the level the outline needs (h4 read as level 3, h4 read as level 3, h4 read as level 3, h4 read as level 3, h4 read as level 3, h4 read as level 3, h4 read as level 3).",
     "Table headers: in 2 tables whose header row opens with an empty cell, 8 row-label cells became th scope=\"row\" (tag only; the text is unchanged) so every data cell has a header; a rule keeps them looking as they did.",
     "Colour contrast: variable --outside #e34948 to #db2928 (4.69:1 on #fcfcfb, 1 uses); variable --inside #2a78d6 to #2672ca (4.71:1 on #fcfcfb, 1 uses).",
-    "Em dashes, this phase: 4 replaced by rule (comma 4); 1 kept (a nil placeholder standing alone 1). The rule is build/emdash.py; a dash inside quotation marks was converted like any other, and no word moved."
+    "Em dashes, this phase: 4 replaced by rule (comma 4); 1 kept (a nil placeholder standing alone 1). The rule is build/emdash.py; a dash inside quotation marks was converted like any other, and no word moved.",
+    "24 December 2026: mentions of a working session, an editing pass or an instruction now say what a reader can use. Every changed sentence is under accepted, old and new. Accepted with build/invariance.py --accept whose-losses-count."
+   ],
+   "accepted": [
+    {
+     "from": "Source base: the 6 August 2026 raw dossier compiled earlier in this session, sections 1–7.",
+     "to": "Source base: the raw dossier compiled on 6 August 2026, sections 1–7."
+    },
+    {
+     "from": "§5.1, §5.10 ; the FOMC decision and Q2 GDP were re-verified directly this session.",
+     "to": "§5.1, §5.10 ; the FOMC decision and Q2 GDP were re-verified directly for this piece."
+    },
+    {
+     "from": "No new sources were retrieved for this pass, and none were retrieved for this conversion either.",
+     "to": "No new sources were retrieved for this page."
+    }
    ],
    "text_diff": [
     "(new in this pass: no baseline text)"
@@ -543,7 +1076,54 @@
     "em dashes",
     "built_from",
     "main landmark",
-    "contrast"
+    "contrast",
+    "Canadian spelling"
+   ],
+   "spellings": [
+    {
+     "from": "authorisation",
+     "to": "authorization"
+    },
+    {
+     "from": "characterisation",
+     "to": "characterization"
+    },
+    {
+     "from": "civilisation",
+     "to": "civilization"
+    },
+    {
+     "from": "editorialise",
+     "to": "editorialize"
+    },
+    {
+     "from": "itemised",
+     "to": "itemized"
+    },
+    {
+     "from": "maximise",
+     "to": "maximize"
+    },
+    {
+     "from": "monetise",
+     "to": "monetize"
+    },
+    {
+     "from": "organisation",
+     "to": "organization"
+    },
+    {
+     "from": "programmes",
+     "to": "programs"
+    },
+    {
+     "from": "recognised",
+     "to": "recognized"
+    },
+    {
+     "from": "reorganised",
+     "to": "reorganized"
+    }
    ],
    "notes": [
     "Em dashes: 38 replaced by rule (commas 9, parentheses 2, colon 2, colon in a heading 1, comma 20, dropped after punctuation 4); 2 kept (a nil placeholder standing alone 2).",
@@ -561,7 +1141,26 @@
    "changes": [
     "em dashes",
     "built_from",
-    "main landmark"
+    "main landmark",
+    "Canadian spelling"
+   ],
+   "spellings": [
+    {
+     "from": "artefact",
+     "to": "artifact"
+    },
+    {
+     "from": "capitalisation",
+     "to": "capitalization"
+    },
+    {
+     "from": "judgement",
+     "to": "judgment"
+    },
+    {
+     "from": "sceptical",
+     "to": "skeptical"
+    }
    ],
    "notes": [
     "Em dashes: 4 replaced by rule (parentheses 1, comma 2, dropped after punctuation 1); 18 kept (a nil placeholder standing alone 18).",
@@ -575,13 +1174,32 @@
   "heartbeat-budget": {
    "url": "heartbeat-budget.html",
    "title": "Does chronic caffeine spend your heartbeat budget faster?",
-   "class": "styling",
+   "class": "copy",
    "changes": [
     "title",
     "built_from",
     "main landmark",
     "heading order",
-    "contrast"
+    "contrast",
+    "Canadian spelling"
+   ],
+   "spellings": [
+    {
+     "from": "metaboliser",
+     "to": "metabolizer"
+    },
+    {
+     "from": "metabolisers",
+     "to": "metabolizers"
+    },
+    {
+     "from": "randomisation",
+     "to": "randomization"
+    },
+    {
+     "from": "randomised",
+     "to": "randomized"
+    }
    ],
    "notes": [
     "Title tag normalised to title, separator, site name. It read “Does caffeine spend your heartbeat budget?”.",
@@ -658,7 +1276,22 @@
    "changes": [
     "em dashes",
     "built_from",
-    "table headers"
+    "table headers",
+    "Canadian spelling"
+   ],
+   "spellings": [
+    {
+     "from": "optimise",
+     "to": "optimize"
+    },
+    {
+     "from": "optimised",
+     "to": "optimized"
+    },
+    {
+     "from": "programmes",
+     "to": "programs"
+    }
    ],
    "notes": [
     "Em dashes: 27 replaced by rule (commas 2, colon 3, colon in a heading 3, comma 19); 3 kept (inside a quotation 3).",
@@ -675,7 +1308,8 @@
    "class": "copy",
    "changes": [
     "drawing",
-    "note on the fund"
+    "note on the fund",
+    "Canadian spelling"
    ],
    "additions": [
     {
@@ -695,6 +1329,12 @@
      ]
     }
    ],
+   "spellings": [
+    {
+     "from": "realise",
+     "to": "realize"
+    }
+   ],
    "notes": [
     "The index fund's 249 deposits are drawn beside the answer as rings, from the monthly tabs of the workbook the page offers. No figure or sentence the team wrote was changed.",
     "A dated note under the tax section says the Schwab fund is a US mutual fund and appears not to qualify for an RESP or a TFSA. Alex asked for the submission to stay as it is, with a note."
@@ -706,9 +1346,16 @@
   "afm321-retirement-plan": {
    "url": "afm321-retirement-plan.html",
    "title": "AFM 321 Assignment 4",
-   "class": "untouched",
+   "class": "copy",
    "changes": [
-    "authorship line"
+    "authorship line",
+    "Canadian spelling"
+   ],
+   "spellings": [
+    {
+     "from": "summarised",
+     "to": "summarized"
+    }
    ],
    "notes": [
     "24 December 2026: \"written alone\" taken out of the standfirst and the blurb, because the page's own note on AI use says Codex assisted with drafting and checking. Accepted with build/invariance.py --accept afm321-retirement-plan."
@@ -720,12 +1367,13 @@
   "afm291": {
    "url": "afm291.html",
    "title": "AFM 291 Vault",
-   "class": "copy",
+   "class": "styling",
    "changes": [
     "em dashes",
     "strikes",
     "built_from",
-    "neutral address"
+    "neutral address",
+    "assistant's voice taken out"
    ],
    "strikes": [
     {
@@ -774,10 +1422,17 @@
    "notes": [
     "Em dashes: 29 replaced by rule (colon 11, colon in a heading 3, comma 15); 7 kept (a nil placeholder standing alone 7).",
     "8 sentences an assistant addressed to the owner struck; what each said the piece was built from is now the built_from line the bar renders.",
-    "Neutral address (freeze polish): 2 phrases that spoke to the owner as you or your reworded without a change of fact, each declared below as a pair with its context."
+    "Neutral address (freeze polish): 2 phrases that spoke to the owner as you or your reworded without a change of fact, each declared below as a pair with its context.",
+    "24 December 2026: sentences in which an AI assistant spoke to the person who asked for the notes were reworded in the page's own voice, or removed where they carried nothing a reader needs. Every gap, correction, figure and [VERIFY] flag stays. Every changed sentence is under accepted, old and new. Accepted with build/invariance.py --accept afm291."
    ],
    "kept": [
     "Second-person and assistant-voice wording left in place: 3 phrases (your textbook, your source, per your instruction, I've flagged) in sentences that carry a gap statement, a verification caveat, a scope decision or a legend; striking them would take the claim or the caveat with them, and paraphrase was ruled out."
+   ],
+   "accepted": [
+    {
+     "from": "Every item below was supplied on instruction and is flagged [VERIFY] inline in the note .",
+     "to": "Every item below was added beyond the source text and is flagged [VERIFY] inline in the note ."
+    }
    ],
    "text_diff": [
     "(new in this pass: no baseline text)"
@@ -788,7 +1443,8 @@
    "title": "AFM 291 Revenue Atlas",
    "class": "new",
    "changes": [
-    "neutral address"
+    "neutral address",
+    "instructors no longer named"
    ],
    "spellings": [
     {
@@ -837,7 +1493,14 @@
     }
    ],
    "notes": [
-    "Neutral address (freeze polish): 11 phrases that spoke to the owner as you or your reworded without a change of fact, each declared below as a pair with its context."
+    "Neutral address (freeze polish): 11 phrases that spoke to the owner as you or your reworded without a change of fact, each declared below as a pair with its context.",
+    "24 December 2026: teachers are no longer named; the course and the instructor are named instead. Every changed sentence is under accepted, old and new. Accepted with build/invariance.py --accept afm291-revenue-atlas."
+   ],
+   "accepted": [
+    {
+     "from": "AFM 291 · Fall 2026 · [name removed] · Weeks 1 to 5 in depth, Weeks 6 to 12 where they connect",
+     "to": "AFM 291 · Fall 2026 · Weeks 1 to 5 in depth, Weeks 6 to 12 where they connect"
+    }
    ],
    "text_diff": [
     "(new in this pass: no baseline text)"
@@ -865,17 +1528,40 @@
   "business-law-primer": {
    "url": "business-law-primer.html",
    "title": "Business Law for Accountants",
-   "class": "untouched",
+   "class": "copy",
    "changes": [
     "built_from",
     "heading order",
     "measure",
-    "substance audit fixes, round 2"
+    "substance audit fixes, round 2",
+    "working session no longer mentioned",
+    "Canadian spelling"
+   ],
+   "spellings": [
+    {
+     "from": "programme",
+     "to": "program"
+    }
    ],
    "notes": [
     "Heading order: 7 headings that skipped a level keep their tag and text and carry aria-level for the level the outline needs (h5 read as level 4, h5 read as level 4, h5 read as level 4, h5 read as level 4, h5 read as level 4, h5 read as level 3, h5 read as level 4).",
     "Measure: .meta, the widest text block the survey found on the page, is held to the reading measure (max-width:70ch).",
-    "Accepted as a content change with build/invariance.py --accept business-law-primer. From the substance audit (still wrong, low visibility): TX-6, IRC §6664(c)(2) removes the reasonable-cause defence at both the 20% and 40% rates."
+    "Accepted as a content change with build/invariance.py --accept business-law-primer. From the substance audit (still wrong, low visibility): TX-6, IRC §6664(c)(2) removes the reasonable-cause defence at both the 20% and 40% rates.",
+    "24 December 2026: mentions of a working session, an editing pass or an instruction now say what a reader can use. Every changed sentence is under accepted, old and new. Accepted with build/invariance.py --accept business-law-primer."
+   ],
+   "accepted": [
+    {
+     "from": "Flagged items marked [VERIFY] are ones I could not confirm to a primary source in this session.",
+     "to": "Flagged items marked [VERIFY] are ones I could not confirm to a primary source for this piece."
+    },
+    {
+     "from": "Every access route to the full judgment was blocked in this session (CanLII by robots policy, the SCC site returned an error).",
+     "to": "Every access route to the full judgment was blocked when this piece was prepared (CanLII by robots policy, the SCC site returned an error)."
+    },
+    {
+     "from": "Canadian frame throughout, per instruction. Twelve items are flagged for verification in section 14; the flags stay until you clear them against a primary source, not until someone restates the point more confidently.",
+     "to": "Canadian frame throughout. Twelve items are flagged for verification in section 14; the flags stay until each is cleared against a primary source, not until someone restates the point more confidently."
+    }
    ],
    "text_diff": [
     "(new in this pass: no baseline text)"
@@ -890,7 +1576,14 @@
     "built_from",
     "heading order",
     "contrast",
-    "substance audit fixes, round 2"
+    "substance audit fixes, round 2",
+    "Canadian spelling"
+   ],
+   "spellings": [
+    {
+     "from": "randomised",
+     "to": "randomized"
+    }
    ],
    "notes": [
     "Em dashes: 5 replaced by rule (comma 5); 0 kept (none).",
@@ -907,13 +1600,20 @@
   "skill-forge": {
    "url": "skill-forge.html",
    "title": "Skill Forge",
-   "class": "styling",
+   "class": "copy",
    "changes": [
     "title",
     "built_from",
     "heading order",
     "contrast",
-    "em dashes"
+    "em dashes",
+    "Canadian spelling"
+   ],
+   "spellings": [
+    {
+     "from": "randomised",
+     "to": "randomized"
+    }
    ],
    "notes": [
     "Title tag normalised to title, separator, site name. It read “AFM 291 · Skill Forge”.",
@@ -968,7 +1668,14 @@
     "em dashes",
     "built_from",
     "heading order",
-    "contrast"
+    "contrast",
+    "Canadian spelling"
+   ],
+   "spellings": [
+    {
+     "from": "randomised",
+     "to": "randomized"
+    }
    ],
    "notes": [
     "Title tag normalised to title, separator, site name. It read “AFM 291 — Practice Arena”.",
@@ -994,7 +1701,18 @@
     "em dashes",
     "built_from",
     "main landmark",
-    "contrast"
+    "contrast",
+    "Canadian spelling"
+   ],
+   "spellings": [
+    {
+     "from": "memorise",
+     "to": "memorize"
+    },
+    {
+     "from": "memorised",
+     "to": "memorized"
+    }
    ],
    "notes": [
     "Title tag normalised to title, separator, site name. It read “ECON 102 — Interactive Exam Trainer”.",
@@ -1016,7 +1734,14 @@
     "built_from",
     "fonts",
     "contrast",
-    "measure"
+    "measure",
+    "Canadian spelling"
+   ],
+   "spellings": [
+    {
+     "from": "installment",
+     "to": "instalment"
+    }
    ],
    "notes": [
     "Em dashes: 113 replaced by rule (commas 5, colon 37, colon in a heading 16, comma 55); 2 kept (a nil placeholder standing alone 2).",
@@ -1069,7 +1794,8 @@
     "table headers",
     "contrast",
     "dark palette",
-    "neutral address"
+    "neutral address",
+    "Canadian spelling"
    ],
    "strikes": [
     {
@@ -1089,6 +1815,10 @@
     {
      "from": "and numbers against your problem set",
      "to": "and numbers against the problem set"
+    },
+    {
+     "from": "judgement",
+     "to": "judgment"
     }
    ],
    "notes": [
@@ -1120,7 +1850,26 @@
     "built_from",
     "main landmark",
     "contrast",
-    "accessibility"
+    "accessibility",
+    "Canadian spelling"
+   ],
+   "spellings": [
+    {
+     "from": "analysed",
+     "to": "analyzed"
+    },
+    {
+     "from": "analysing",
+     "to": "analyzing"
+    },
+    {
+     "from": "capitalised",
+     "to": "capitalized"
+    },
+    {
+     "from": "judgements",
+     "to": "judgments"
+    }
    ],
    "notes": [
     "Title tag normalised to title, separator, site name. It read “AFM 291 — Inventory & Gap Map”.",
@@ -1273,13 +2022,56 @@
     "em dashes",
     "built_from",
     "main landmark",
-    "contrast"
+    "contrast",
+    "instructor no longer named in running text",
+    "Canadian spelling"
+   ],
+   "spellings": [
+    {
+     "from": "analysed",
+     "to": "analyzed"
+    },
+    {
+     "from": "criticised",
+     "to": "criticized"
+    },
+    {
+     "from": "destabilising",
+     "to": "destabilizing"
+    },
+    {
+     "from": "internalise",
+     "to": "internalize"
+    },
+    {
+     "from": "maximisation",
+     "to": "maximization"
+    },
+    {
+     "from": "memorising",
+     "to": "memorizing"
+    },
+    {
+     "from": "optimisation",
+     "to": "optimization"
+    },
+    {
+     "from": "penalised",
+     "to": "penalized"
+    }
    ],
    "notes": [
     "Title tag normalised to title, separator, site name. It read “ECON 102 — Master Visual Reference”.",
     "Em dashes: 103 replaced by rule (commas 1, parentheses 1, colon 11, colon in a heading 24, comma 66); 4 kept (a nil placeholder standing alone 4).",
     "Main landmark: role=\"main\" on div class=\"wrap\".",
-    "Colour contrast: variable --ink-3 #8b8a85 to #6d6969 (4.66:1 on #eeeeeb, 1 uses); variable --s3 #1baf7a to #0f7b56 (4.78:1 on #f4f4f2, 1 uses); variable --s1 #2a78d6 to #246ec2 (4.67:1 on #f4f4f2, 1 uses); variable --s2 #eb6834 to #c04414 (4.68:1 on #f4f4f2, 1 uses)."
+    "Colour contrast: variable --ink-3 #8b8a85 to #6d6969 (4.66:1 on #eeeeeb, 1 uses); variable --s3 #1baf7a to #0f7b56 (4.78:1 on #f4f4f2, 1 uses); variable --s1 #2a78d6 to #246ec2 (4.67:1 on #f4f4f2, 1 uses); variable --s2 #eb6834 to #c04414 (4.68:1 on #f4f4f2, 1 uses).",
+    "24 December 2026: one line of running text says the instructor instead of a name; the credit for the slide deck keeps its holder's name. Every changed sentence is under accepted, old and new. Accepted with build/invariance.py --accept econ102-visual-reference."
+   ],
+   "accepted": [
+    {
+     "from": "Email [name removed] rather than memorising a contradiction.",
+     "to": "Email the instructor rather than memorising a contradiction."
+    }
    ],
    "text_diff": [
     "(new in this pass: no baseline text)"
@@ -1295,7 +2087,22 @@
     "built_from",
     "main landmark",
     "table headers",
-    "contrast"
+    "contrast",
+    "Canadian spelling"
+   ],
+   "spellings": [
+    {
+     "from": "analyse",
+     "to": "analyze"
+    },
+    {
+     "from": "minimises",
+     "to": "minimizes"
+    },
+    {
+     "from": "penalised",
+     "to": "penalized"
+    }
    ],
    "notes": [
     "Title tag normalised to title, separator, site name. It read “ECON 102 — Positive vs Normative [Slides 5–6]”.",
@@ -1318,7 +2125,8 @@
     "strikes",
     "built_from",
     "table headers",
-    "neutral address"
+    "neutral address",
+    "assistant's voice taken out"
    ],
    "strikes": [
     {
@@ -1374,6 +2182,14 @@
     {
      "from": "s visible in your image  not the",
      "to": "s visible in the image  not the"
+    },
+    {
+     "from": "unlabeled",
+     "to": "unlabelled"
+    },
+    {
+     "from": "unraveling",
+     "to": "unravelling"
     }
    ],
    "notes": [
@@ -1382,10 +2198,49 @@
     "4 sentences an assistant addressed to the owner struck; what each said the piece was built from is now the built_from line the bar renders.",
     "Table headers: in 3 tables whose header row opens with an empty cell, 13 row-label cells became th scope=\"row\" (tag only; the text is unchanged) so every data cell has a header; a rule keeps them looking as they did.",
     "Em dashes, this phase: 6 replaced by rule (colon 1, comma 4, dropped at a line end 1). The rule is build/emdash.py; a dash inside quotation marks was converted like any other, and no word moved.",
-    "Neutral address (freeze polish): 8 phrases that spoke to the owner as you or your reworded without a change of fact, each declared below as a pair with its context."
+    "Neutral address (freeze polish): 8 phrases that spoke to the owner as you or your reworded without a change of fact, each declared below as a pair with its context.",
+    "24 December 2026: sentences in which an AI assistant spoke to the person who asked for the notes were reworded in the page's own voice, or removed where they carried nothing a reader needs. Every gap, correction, figure and [VERIFY] flag stays. Every changed sentence is under accepted, old and new. Accepted with build/invariance.py --accept afm291-ch1-theory-and-analytics."
    ],
    "kept": [
     "Second-person and assistant-voice wording left in place: 6 phrases (your textbook, your source, per your instruction, I've flagged) in sentences that carry a gap statement, a verification caveat, a scope decision or a legend; striking them would take the claim or the caveat with them, and paraphrase was ruled out."
+   ],
+   "accepted": [
+    {
+     "from": "Sections A through D and the introduction are reconstructed in full from the uploaded text.",
+     "to": "Sections A through D and the introduction are reconstructed in full from the source text."
+    },
+    {
+     "from": "Foundations of Data Analytics\" runs from page 14 to page 21, but the uploaded file jumps from the historical/CRA discussion straight to the \"Focus on Data Analytics\" sidebar and then the end-of-chapter Summary, skipping the textbook's own detailed explanations of structured/unstructured data, the five V's of Big Data, the ETL process, and the full data-storytelling workflow (Learning Objectives 1-7, 1-8, 1-9). I have flagged this explicitly where it occurs (Part E) and filled that specific gap using (a) the chapter's own end-of-chapter summary bullets, which are in the uploaded file, and (b) standard, well-established industry definitions of these frameworks (5 V's, ETL), clearly labelled as supplementary, not textbook quotations.",
+     "to": "Foundations of Data Analytics\" runs from page 14 to page 21, but the source file jumps from the historical/CRA discussion straight to the \"Focus on Data Analytics\" sidebar and then the end-of-chapter Summary, skipping the textbook's own detailed explanations of structured/unstructured data, the five V's of Big Data, the ETL process, and the full data-storytelling workflow (Learning Objectives 1-7, 1-8, 1-9). The gap is marked where it occurs (Part E) and filled using (a) the chapter's own end-of-chapter summary bullets, which are in the source file, and (b) standard, well-established industry definitions of these frameworks (5 V's, ETL), clearly labelled as supplementary, not textbook quotations."
+    },
+    {
+     "from": "(This case citation is transcribed directly from the uploaded chapter, including its own footnote reference. I have not independently re-verified it via outside legal research, treat it as the textbook's own citation.)",
+     "to": "(This case citation is transcribed directly from the chapter, including its own footnote reference. It has not been checked against outside legal sources; treat it as the textbook's own citation.)"
+    },
+    {
+     "from": "Everything above this line in Part E is transcribed/derived directly from the uploaded file. Everything below this line (LO 1-7, LO 1-8, and most of LO 1-9) covers material the chapter's own table of contents places on pages 14–21, which was not present in the uploaded file, the file skips from the CRA/Checkpoint-6 discussion straight to the end-of-chapter Summary. I have reconstructed these three subsections using only two sourced anchors : (1) the chapter's own Summary bullets for LO 1-7/1-8/1-9 (verbatim source, included in the file), and (2) what is directly visible in the Exhibit 1-3 image provided, including its surrounding \"TelTime\" paragraph.",
+     "to": "Everything above this line in Part E is transcribed/derived directly from the source file. Everything below this line (LO 1-7, LO 1-8, and most of LO 1-9) covers material the chapter's own table of contents places on pages 14–21, which was not present in the source file, the file skips from the CRA/Checkpoint-6 discussion straight to the end-of-chapter Summary. These three subsections are reconstructed using only two sourced anchors : (1) the chapter's own Summary bullets for LO 1-7/1-8/1-9 (verbatim source, included in the file), and (2) what is directly visible in the Exhibit 1-3 image, including its surrounding \"TelTime\" paragraph."
+    },
+    {
+     "from": "What's directly visible in the Exhibit 1-3 image provided (a worked continuation of a \"TelTime\" company example, transcribed as shown):",
+     "to": "What's directly visible in the Exhibit 1-3 image (a worked continuation of a \"TelTime\" company example, transcribed as shown):"
+    },
+    {
+     "from": "I do not have the full numbered list of steps (1 through however many there are), only that step 4 involves generating business questions and step 5 involves building the analysis/visual, because those steps are defined on the missing pages. I'm not going to guess at what steps 1–3 or step 6+ are; if the authors' exact process is needed, that's the piece to pull from the physical/PDF copy.",
+     "to": "The full numbered list of steps is not available here (1 through however many there are), only that step 4 involves generating business questions and step 5 involves building the analysis/visual, because those steps are defined on the missing pages. Steps 1–3 and step 6+ are left out rather than guessed; the authors' exact process is in the textbook itself."
+    },
+    {
+     "from": "Standard citations not fabricated: ✅, no Handbook paragraphs cited; Basic v.",
+     "to": "Citations: no Handbook paragraphs cited; Basic v."
+    },
+    {
+     "from": "Mermaid syntax valid: ✅, all node/edge labels quoted, no unquoted parentheses, <br/> used for breaks Known source gaps flagged, not invented over: ✅, pages 14–21 gap in > [!bug]- GAP , 5 V's and ETL labelled supplementary",
+     "to": "Known source gaps: the pages 14–21 gap is marked in Part E; 5 V's and ETL are labelled supplementary"
+    },
+    {
+     "from": "Preserved: every original definition, criterion, standard reference, exhibit number, calculation, worked example, checkpoint answer, and gap flag. Verified by automated word-level diff against the original guide, zero content loss. Clarified: blockquote labels moved into typed callout headers; checkpoint questions surfaced as callout titles with answers collapsed beneath, restoring retrieval practice. Added: YAML frontmatter with standards, LOs, week, framework, and gap register; wikilinks at genuine cross-reference points; Common CPA Exam Traps; Key IFRS/ASPE Rules; Journal Entry / Calculation Walkthrough; Memory Anchors; Adversarial CPA Mini-Scenario; Key Takeaways for CPA Candidates; Retrieval Practice; this QA block. Corrected: chapter-specific technical patches applied and labelled [Audit fix] inline. Every injected standard reference carries a [VERIFY] marker, none was asserted as settled. Visual upgrades: all blockquotes converted to typed Obsidian callouts; checkpoints and gap flags collapsed by default; Mermaid diagrams added for the conversion targets specified for this chapter. Not done: ASCII diagrams outside the named Mermaid conversion targets were left in fenced code blocks rather than converted or removed, because deleting or reworking them would risk the zero-loss constraint. They render correctly in Obsidian as monospace.",
+     "to": "Added: Common CPA Exam Traps, Key IFRS/ASPE Rules, the Journal Entry / Calculation Walkthrough, Memory Anchors, the Adversarial CPA Mini-Scenario, Key Takeaways for CPA Candidates and Retrieval Practice are additions to the original notes. Corrected: corrections to the source text are labelled [Audit fix] inline. Every standard reference added beyond the source carries a [VERIFY] marker; none is asserted as settled."
+    }
    ],
    "text_diff": [
     "(new in this pass: no baseline text)"
@@ -1401,7 +2256,8 @@
     "strikes",
     "built_from",
     "table headers",
-    "neutral address"
+    "neutral address",
+    "assistant's voice taken out"
    ],
    "strikes": [
     {
@@ -1473,6 +2329,10 @@
     {
      "from": "flagged  VERIFY  against your source image",
      "to": "flagged  VERIFY  against the source image"
+    },
+    {
+     "from": "favoring",
+     "to": "favouring"
     }
    ],
    "notes": [
@@ -1481,10 +2341,41 @@
     "2 sentences an assistant addressed to the owner struck; what each said the piece was built from is now the built_from line the bar renders.",
     "Table headers: in 6 tables whose header row opens with an empty cell, 17 row-label cells became th scope=\"row\" (tag only; the text is unchanged) so every data cell has a header; a rule keeps them looking as they did.",
     "Em dashes, this phase: 8 replaced by rule (colon in a heading 1, comma 7); 4 kept (a nil placeholder standing alone 4). The rule is build/emdash.py; a dash inside quotation marks was converted like any other, and no word moved.",
-    "Neutral address (freeze polish): 13 phrases that spoke to the owner as you or your reworded without a change of fact, each declared below as a pair with its context."
+    "Neutral address (freeze polish): 13 phrases that spoke to the owner as you or your reworded without a change of fact, each declared below as a pair with its context.",
+    "24 December 2026: sentences in which an AI assistant spoke to the person who asked for the notes were reworded in the page's own voice, or removed where they carried nothing a reader needs. Every gap, correction, figure and [VERIFY] flag stays. Every changed sentence is under accepted, old and new. Accepted with build/invariance.py --accept afm291-ch2-conceptual-frameworks."
    ],
    "kept": [
     "Second-person and assistant-voice wording left in place: 22 phrases (your textbook, your source, per your instruction, I've flagged) in sentences that carry a gap statement, a verification caveat, a scope decision or a legend; striking them would take the claim or the caveat with them, and paraphrase was ruled out."
+   ],
+   "accepted": [
+    {
+     "from": "The one small gap: the chapter references its own Appendix (\"discusses and illustrates the concept of capital maintenance in more detail\") for the worked example behind Exhibits 2-12 and 2-13, but that Appendix narrative itself wasn't in the upload, only the two exhibit tables (via image) were. I've reconstructed the numbers faithfully from the images and connected them to the capital-maintenance concept as explained in the main chapter text, but flagged clearly where I'm synthesizing rather than quoting.",
+     "to": "The one small gap: the chapter references its own Appendix (\"discusses and illustrates the concept of capital maintenance in more detail\") for the worked example behind Exhibits 2-12 and 2-13, but that Appendix narrative itself was not in the source used here, only the two exhibit tables (as images) were. The numbers are reconstructed from the images and connected to the capital-maintenance concept as explained in the main chapter text, with synthesis marked where it is not quotation."
+    },
+    {
+     "from": "I don't have an explicit passage reconciling the two labels, treat them as referring to the same basis in this context, but if the professor draws a technical distinction between \"realizable value\" and \"fair value,\" confirm with them or the CPA Canada Handbook directly.",
+     "to": "No passage in the chapter reconciles the two labels; treat them as referring to the same basis in this context, but if the professor draws a technical distinction between \"realizable value\" and \"fair value,\" confirm with them or the CPA Canada Handbook directly."
+    },
+    {
+     "from": "the chapter body text explicitly says \"The Appendix to this chapter discusses and illustrates the concept of capital maintenance in more detail,\" but that Appendix's own explanatory narrative was not part of the upload, only the two exhibit tables (via image) were available, along with one trailing sentence visible in the image: \"Due to inflation, the income before depreciation increases each year.",
+     "to": "the chapter body text explicitly says \"The Appendix to this chapter discusses and illustrates the concept of capital maintenance in more detail,\" but that Appendix's own explanatory narrative was not part of the source used here, only the two exhibit tables (via image) were available, along with one trailing sentence visible in the image: \"Due to inflation, the income before depreciation increases each year."
+    },
+    {
+     "from": "Everything below reconstructs the numbers exactly as shown in the images and explains them using the financial vs. physical capital maintenance concept from Part B.8 above, this is my synthesis connecting the two, not a transcription of the Appendix's own words.",
+     "to": "Everything below reconstructs the numbers exactly as shown in the images and explains them using the financial vs. physical capital maintenance concept from Part B.8 above; this is a synthesis connecting the two, not a transcription of the Appendix's own words."
+    },
+    {
+     "from": "Standard citations not fabricated: ✅, only ¶2.20 and the named standards (IAS 1, IFRS 1, IFRS 2, ASPE 3065) appearing in the source",
+     "to": "Standards cited: only ¶2.20 and the named standards (IAS 1, IFRS 1, IFRS 2, ASPE 3065) appearing in the source"
+    },
+    {
+     "from": "Mermaid syntax valid: ✅: Exhibit 2-11 org chart, all labels quoted; flagged [VERIFY] against the source image Known source gaps flagged, not invented over: ✅: Appendix narrative for Exhibits 2-12/2-13 in > [!bug]- GAP ; terminology inconsistency in > [!warning]",
+     "to": "Exhibit 2-11 org chart: flagged [VERIFY] against the source image Known source gaps: the Appendix narrative for Exhibits 2-12/2-13 and the terminology inconsistency are both marked where they fall"
+    },
+    {
+     "from": "Preserved: every original definition, criterion, standard reference, exhibit number, calculation, worked example, checkpoint answer, and gap flag. Verified by automated word-level diff against the original guide, zero content loss. Clarified: blockquote labels moved into typed callout headers; checkpoint questions surfaced as callout titles with answers collapsed beneath, restoring retrieval practice. Added: YAML frontmatter with standards, LOs, week, framework, and gap register; wikilinks at genuine cross-reference points; Common CPA Exam Traps; Key IFRS/ASPE Rules; Journal Entry / Calculation Walkthrough; Memory Anchors; Adversarial CPA Mini-Scenario; Key Takeaways for CPA Candidates; Retrieval Practice; this QA block. Corrected: chapter-specific technical patches applied and labelled [Audit fix] inline. Every injected standard reference carries a [VERIFY] marker, none was asserted as settled. Visual upgrades: all blockquotes converted to typed Obsidian callouts; checkpoints and gap flags collapsed by default; Mermaid diagrams added for the conversion targets specified for this chapter. Not done: ASCII diagrams outside the named Mermaid conversion targets were left in fenced code blocks rather than converted or removed, because deleting or reworking them would risk the zero-loss constraint. They render correctly in Obsidian as monospace.",
+     "to": "Added: Common CPA Exam Traps, Key IFRS/ASPE Rules, the Journal Entry / Calculation Walkthrough, Memory Anchors, the Adversarial CPA Mini-Scenario, Key Takeaways for CPA Candidates and Retrieval Practice are additions to the original notes. Corrected: corrections to the source text are labelled [Audit fix] inline. Every standard reference added beyond the source carries a [VERIFY] marker; none is asserted as settled."
+    }
    ],
    "text_diff": [
     "(new in this pass: no baseline text)"
@@ -1493,13 +2384,14 @@
   "afm291-ch3-accrual-accounting": {
    "url": "afm291-ch3-accrual-accounting.html",
    "title": "AFM 291 Chapter 3",
-   "class": "copy",
+   "class": "styling",
    "changes": [
     "em dashes",
     "strikes",
     "built_from",
     "table headers",
-    "neutral address"
+    "neutral address",
+    "assistant's voice taken out"
    ],
    "strikes": [
     {
@@ -1582,10 +2474,57 @@
     "3 sentences an assistant addressed to the owner struck; what each said the piece was built from is now the built_from line the bar renders.",
     "Table headers: in 10 tables whose header row opens with an empty cell, 129 row-label cells became th scope=\"row\" (tag only; the text is unchanged) so every data cell has a header; a rule keeps them looking as they did.",
     "Em dashes, this phase: 5 replaced by rule (commas 1, comma 4); 31 kept (a nil placeholder standing alone 31). The rule is build/emdash.py; a dash inside quotation marks was converted like any other, and no word moved.",
-    "Neutral address (freeze polish): 15 phrases that spoke to the owner as you or your reworded without a change of fact, each declared below as a pair with its context."
+    "Neutral address (freeze polish): 15 phrases that spoke to the owner as you or your reworded without a change of fact, each declared below as a pair with its context.",
+    "24 December 2026: sentences in which an AI assistant spoke to the person who asked for the notes were reworded in the page's own voice, or removed where they carried nothing a reader needs. Every gap, correction, figure and [VERIFY] flag stays. Every changed sentence is under accepted, old and new. Accepted with build/invariance.py --accept afm291-ch3-accrual-accounting."
    ],
    "kept": [
     "Second-person and assistant-voice wording left in place: 15 phrases (your textbook, your source, per your instruction, I've flagged) in sentences that carry a gap statement, a verification caveat, a scope decision or a legend; striking them would take the claim or the caveat with them, and paraphrase was ruled out."
+   ],
+   "accepted": [
+    {
+     "from": "A few things I could not verify or reconstruct, flagged where they occur rather than invented: - I don't have this chapter's official title (my excerpt starts mid-chapter), the title above is my own descriptive label, not a quotation. - Exhibits 3-21 through 3-26 (all of the Canadian Tire real-company figures, condensed statements, income statement, comprehensive income, balance sheet, cash flow statement, and equity statement) exist in the file only as bracketed image placeholders , with no numbers in the text. I do not have reliable figures for these and have not included invented ones, see the flag in Part G, Section G.10 for exactly what is and isn't confirmable from the text. - Exhibits 3-28 and 3-29 (illustrating Illustrator Ltd. under the new IFRS 18 vs. old IAS 1) have no data available anywhere in the materials.",
+     "to": "A few things could not be verified or reconstructed, and are marked where they occur: - The chapter's official title is not in the excerpt, which starts mid-chapter; the title above is a descriptive label, not a quotation. - Exhibits 3-21 through 3-26 (all of the Canadian Tire real-company figures, condensed statements, income statement, comprehensive income, balance sheet, cash flow statement, and equity statement) exist in the file only as bracketed image placeholders , with no numbers in the text. No reliable figures were available for these, so none are given; see the flag in Part G, Section G.10 for exactly what is and isn't confirmable from the text. - Exhibits 3-28 and 3-29 (illustrating Illustrator Ltd. under the new IFRS 18 vs. old IAS 1) have no data available anywhere in the materials."
+    },
+    {
+     "from": "My own Executive Summary/Takeaways/Cheat Sheet at the end of this guide fill that role.",
+     "to": "The Executive Summary, Takeaways and Cheat Sheet at the end of this guide fill that role."
+    },
+    {
+     "from": "(This sidebar sits at the very start of the uploaded excerpt, likely because it falls right at the boundary between Section D and Section E in the actual textbook.)",
+     "to": "(This sidebar sits at the very start of the source excerpt, likely because it falls right at the boundary between Section D and Section E in the actual textbook.)"
+    },
+    {
+     "from": "Supplied on explicit instruction; not independently re-confirmed.]",
+     "to": "Added beyond the source text; not independently re-confirmed.]"
+    },
+    {
+     "from": "I need to correct something here. Checking the source file directly, Exhibits 3-21 through 3-26 all appear in the text only as bracketed image placeholders (e.g., [Condensed tables for Consolidated Statement of Cash Flows, Consolidated Balance Sheet, Consolidated Income Statement...] ) with no numbers in the text itself. Actual figures for these five statements would only exist in the images originally attached, and I do not have reliable access to re-derive precise figures for them in this session. An earlier draft of this section contained specific dollar figures (total assets, equity components, EPS, OCI line items, etc.) that I cannot verify against the source material: I should not have presented those as confirmed, and I've removed them rather than leave unverified numbers in a study guide. Per the course's own materials, I can confirm only what the text itself states outright :",
+     "to": "Exhibits 3-21 through 3-26 all appear in the text only as bracketed image placeholders (e.g., [Condensed tables for Consolidated Statement of Cash Flows, Consolidated Balance Sheet, Consolidated Income Statement...] ) with no numbers in the text itself. The actual figures for these five statements exist only in the textbook's own images and are not given here. Correction: an earlier draft of this section printed specific dollar figures (total assets, equity components, EPS, OCI line items, etc.) that could not be verified against the source material; they have been removed. What can be confirmed is only what the text itself states outright :"
+    },
+    {
+     "from": "Exhibit 3-21 (condensed five statements), Exhibit 3-22 (income statement), Exhibit 3-23 (comprehensive income), and Exhibit 3-24 (balance sheet) each show real Canadian Tire figures in the original textbook, but as noted above, only bracketed image placeholders survive in the uploaded text, so I can't reproduce the actual numbers here.",
+     "to": "Exhibit 3-21 (condensed five statements), Exhibit 3-22 (income statement), Exhibit 3-23 (comprehensive income), and Exhibit 3-24 (balance sheet) each show real Canadian Tire figures in the original textbook, but as noted above, only bracketed image placeholders survive in the source text, so the actual numbers are not reproduced here."
+    },
+    {
+     "from": "The chapter illustrates this reorganization using Illustrator Ltd.'s numbers (rebuilding Exhibit 3-17 under IFRS 18 alongside the IAS 1 version), but neither the text nor the images contain that specific comparison table: I don't have real figures to show here.",
+     "to": "The chapter illustrates this reorganization using Illustrator Ltd.'s numbers (rebuilding Exhibit 3-17 under IFRS 18 alongside the IAS 1 version), but neither the text nor the images contain that specific comparison table, so no figures are shown here."
+    },
+    {
+     "from": "Same situation as Exhibit 3-28, the chapter illustrates this using Illustrator's cash flow statement (rebuilding Exhibit 3-19), but I don't have the actual comparison figures.",
+     "to": "Same situation as Exhibit 3-28, the chapter illustrates this using Illustrator's cash flow statement (rebuilding Exhibit 3-19), but the actual comparison figures are not available here."
+    },
+    {
+     "from": "Standard citations not fabricated: ✅: IAS 8 defined terms flagged [VERIFY] ; no paragraph numbers invented",
+     "to": "Standards cited: IAS 8 defined terms flagged [VERIFY] ; no paragraph numbers are given for them"
+    },
+    {
+     "from": "Mermaid syntax valid: ✅: Exhibits 3-11 and 3-8 converted; all labels quoted Known source gaps flagged, not invented over: ✅, three > [!bug]- GAP callouts",
+     "to": "Known source gaps: marked in three GAP callouts"
+    },
+    {
+     "from": "Preserved: every original definition, criterion, standard reference, exhibit number, calculation, worked example, checkpoint answer, and gap flag. Verified by automated word-level diff against the original guide, zero content loss. Clarified: blockquote labels moved into typed callout headers; checkpoint questions surfaced as callout titles with answers collapsed beneath, restoring retrieval practice. Added: YAML frontmatter with standards, LOs, week, framework, and gap register; wikilinks at genuine cross-reference points; Common CPA Exam Traps; Key IFRS/ASPE Rules; Journal Entry / Calculation Walkthrough; Memory Anchors; Adversarial CPA Mini-Scenario; Key Takeaways for CPA Candidates; Retrieval Practice; this QA block. Corrected: chapter-specific technical patches applied and labelled [Audit fix] inline. Every injected standard reference carries a [VERIFY] marker, none was asserted as settled. Visual upgrades: all blockquotes converted to typed Obsidian callouts; checkpoints and gap flags collapsed by default; Mermaid diagrams added for the conversion targets specified for this chapter. Not done: ASCII diagrams outside the named Mermaid conversion targets were left in fenced code blocks rather than converted or removed, because deleting or reworking them would risk the zero-loss constraint. They render correctly in Obsidian as monospace.",
+     "to": "Added: Common CPA Exam Traps, Key IFRS/ASPE Rules, the Journal Entry / Calculation Walkthrough, Memory Anchors, the Adversarial CPA Mini-Scenario, Key Takeaways for CPA Candidates and Retrieval Practice are additions to the original notes. Corrected: corrections to the source text are labelled [Audit fix] inline. Every standard reference added beyond the source carries a [VERIFY] marker; none is asserted as settled."
+    }
    ],
    "text_diff": [
     "(new in this pass: no baseline text)"
@@ -1601,7 +2540,8 @@
     "strikes",
     "built_from",
     "table headers",
-    "neutral address"
+    "neutral address",
+    "assistant's voice taken out"
    ],
    "strikes": [
     {
@@ -1685,6 +2625,14 @@
     {
      "from": "Chapter Maps to Your Course Weeks",
      "to": "Chapter Maps to the Course Weeks"
+    },
+    {
+     "from": "installment",
+     "to": "instalment"
+    },
+    {
+     "from": "organised",
+     "to": "organized"
     }
    ],
    "notes": [
@@ -1693,10 +2641,41 @@
     "4 sentences an assistant addressed to the owner struck; what each said the piece was built from is now the built_from line the bar renders.",
     "Table headers: in 6 tables whose header row opens with an empty cell, 19 row-label cells became th scope=\"row\" (tag only; the text is unchanged) so every data cell has a header; a rule keeps them looking as they did.",
     "Em dashes, this phase: 3 replaced by rule (colon 2, comma 1); 15 kept (a nil placeholder standing alone 15). The rule is build/emdash.py; a dash inside quotation marks was converted like any other, and no word moved.",
-    "Neutral address (freeze polish): 14 phrases that spoke to the owner as you or your reworded without a change of fact, each declared below as a pair with its context."
+    "Neutral address (freeze polish): 14 phrases that spoke to the owner as you or your reworded without a change of fact, each declared below as a pair with its context.",
+    "24 December 2026: sentences in which an AI assistant spoke to the person who asked for the notes were reworded in the page's own voice, or removed where they carried nothing a reader needs. Every gap, correction, figure and [VERIFY] flag stays. Every changed sentence is under accepted, old and new. Accepted with build/invariance.py --accept afm291-ch4-revenue-recognition."
    ],
    "kept": [
     "Second-person and assistant-voice wording left in place: 21 phrases (your textbook, your source, per your instruction, I've flagged) in sentences that carry a gap statement, a verification caveat, a scope decision or a legend; striking them would take the claim or the caveat with them, and paraphrase was ruled out."
+   ],
+   "accepted": [
+    {
+     "from": "This lines up exactly with the Week 4 pre-lecture topic \"Kennedy Construction Long Term Contract: Onerous Contract\" , that specific worked example is not in the upload. I've flagged this clearly in the Week 4 section below rather than inventing the Kennedy Construction numbers.",
+     "to": "This lines up exactly with the Week 4 pre-lecture topic \"Kennedy Construction Long Term Contract: Onerous Contract\" , that specific worked example is not in the source used here. The gap is marked in the Week 4 section below, and no Kennedy Construction numbers are given."
+    },
+    {
+     "from": "The uploaded chapter's own running example is Delta Engineering (and, for cost-plus, Adobe Building Company ): I don't have a \"Kennedy Construction\" example in the source material, so everything below uses the textbook's own companies.",
+     "to": "The chapter's own running example is Delta Engineering (and, for cost-plus, Adobe Building Company ): there is no \"Kennedy Construction\" example in the source material, so everything below uses the textbook's own companies."
+    },
+    {
+     "from": "Here is everything that does survive in the upload, so the core principle is here even without the worked numbers:",
+     "to": "Here is everything that does survive in the source, so the core principle is here even without the worked numbers:"
+    },
+    {
+     "from": "Verify this mechanic against the lecture slides/textbook pages, since I'm filling this in from general accounting knowledge, not the uploaded text.)",
+     "to": "Verify this mechanic against the lecture slides/textbook pages, since it comes from general accounting knowledge, not the source text.)"
+    },
+    {
+     "from": "Standard citations not fabricated: ✅, every IFRS 15 paragraph (¶9, 22, 31, 35, 38, 47, 56, 73–74, 79) and IAS 37 ¶68 appears in the source",
+     "to": "Standards cited: every IFRS 15 paragraph (¶9, 22, 31, 35, 38, 47, 56, 73–74, 79) and IAS 37 ¶68 appears in the source"
+    },
+    {
+     "from": "Mermaid syntax valid: ✅: Exhibit 4-2 and the ¶35/¶38 decision tree Known source gaps flagged, not invented over: ✅",
+     "to": ""
+    },
+    {
+     "from": "Preserved: every original definition, criterion, standard reference, exhibit number, calculation, worked example, checkpoint answer, and gap flag. Verified by automated word-level diff against the original guide, zero content loss. Clarified: blockquote labels moved into typed callout headers; checkpoint questions surfaced as callout titles with answers collapsed beneath, restoring retrieval practice. Added: YAML frontmatter with standards, LOs, week, framework, and gap register; wikilinks at genuine cross-reference points; Common CPA Exam Traps; Key IFRS/ASPE Rules; Journal Entry / Calculation Walkthrough; Memory Anchors; Adversarial CPA Mini-Scenario; Key Takeaways for CPA Candidates; Retrieval Practice; this QA block. Corrected: chapter-specific technical patches applied and labelled [Audit fix] inline. Every injected standard reference carries a [VERIFY] marker, none was asserted as settled. Visual upgrades: all blockquotes converted to typed Obsidian callouts; checkpoints and gap flags collapsed by default; Mermaid diagrams added for the conversion targets specified for this chapter. Not done: ASCII diagrams outside the named Mermaid conversion targets were left in fenced code blocks rather than converted or removed, because deleting or reworking them would risk the zero-loss constraint. They render correctly in Obsidian as monospace.",
+     "to": "Added: Common CPA Exam Traps, Key IFRS/ASPE Rules, the Journal Entry / Calculation Walkthrough, Memory Anchors, the Adversarial CPA Mini-Scenario, Key Takeaways for CPA Candidates and Retrieval Practice are additions to the original notes. Corrected: corrections to the source text are labelled [Audit fix] inline. Every standard reference added beyond the source carries a [VERIFY] marker; none is asserted as settled."
+    }
    ],
    "text_diff": [
     "(new in this pass: no baseline text)"
@@ -1711,7 +2690,9 @@
     "strikes",
     "built_from",
     "table headers",
-    "neutral address"
+    "neutral address",
+    "assistant's voice taken out",
+    "Canadian spelling"
    ],
    "strikes": [
     {
@@ -1827,6 +2808,10 @@
     {
      "from": "supplementary not from your textbook",
      "to": "supplementary not from the textbook"
+    },
+    {
+     "from": "realisable",
+     "to": "realizable"
     }
    ],
    "notes": [
@@ -1834,10 +2819,69 @@
     "1 sentence an assistant addressed to the owner struck; what each said the piece was built from is now the built_from line the bar renders.",
     "Table headers: in 13 tables whose header row opens with an empty cell, 80 row-label cells became th scope=\"row\" (tag only; the text is unchanged) so every data cell has a header; a rule keeps them looking as they did.",
     "Em dashes, this phase: 5 replaced by rule (colon 1, comma 4); 3 kept (a nil placeholder standing alone 3). The rule is build/emdash.py; a dash inside quotation marks was converted like any other, and no word moved.",
-    "Neutral address (freeze polish): 27 phrases that spoke to the owner as you or your reworded without a change of fact, each declared below as a pair with its context."
+    "Neutral address (freeze polish): 27 phrases that spoke to the owner as you or your reworded without a change of fact, each declared below as a pair with its context.",
+    "24 December 2026: sentences in which an AI assistant spoke to the person who asked for the notes were reworded in the page's own voice, or removed where they carried nothing a reader needs. Every gap, correction, figure and [VERIFY] flag stays. Every changed sentence is under accepted, old and new. Accepted with build/invariance.py --accept afm291-ch6-inventories."
    ],
    "kept": [
     "Second-person and assistant-voice wording left in place: 37 phrases (your textbook, your source, per your instruction, I've flagged) in sentences that carry a gap statement, a verification caveat, a scope decision or a legend; striking them would take the claim or the caveat with them, and paraphrase was ruled out."
+   ],
+   "accepted": [
+    {
+     "from": "The syllabus reading row gives the page range \"272–274, 284–290\" and describes it as \"Manufactured Goods to Section C and Section E Subsequent Measurement and Section F Errors to Section I Potential Earnings Management,\" with an explicit carve-out: \"You are not responsible for the section on Retail Inventory Pricing Method.\" Cross-checking this against the actual chapter file, here is exactly how I've resolved it, flagging my reasoning rather than silently guessing:",
+     "to": "The syllabus reading row gives the page range \"272–274, 284–290\" and describes it as \"Manufactured Goods to Section C and Section E Subsequent Measurement and Section F Errors to Section I Potential Earnings Management,\" with an explicit carve-out: \"You are not responsible for the section on Retail Inventory Pricing Method.\" Read against the chapter itself, the scope used here is:"
+    },
+    {
+     "from": "The instruction \"to Section C\" is textually ambiguous, it could mean \"stop right before Section C\" or \"continue through the end of Section C.\" Two things point strongly to the second reading: (1) the syllabus separately says students are not responsible for \"Retail Inventory Pricing Method\" , a specific sub-part of Section C, which would be a pointless carve-out if Section C weren't assigned at all; and (2) the uploaded images run from Exhibit 6-6 through Exhibit 6-15, which is Section C's content (cost flow assumptions and the retail method). So I've treated all of Section C as in-scope , with its \"Retail Inventory Pricing Method\" sub-part flagged clearly as not required (included anyway, briefly, since extra exposure was requested, see below).",
+     "to": "The instruction \"to Section C\" is textually ambiguous, it could mean \"stop right before Section C\" or \"continue through the end of Section C.\" Two things point strongly to the second reading: (1) the syllabus separately says students are not responsible for \"Retail Inventory Pricing Method\" , a specific sub-part of Section C, which would be a pointless carve-out if Section C weren't assigned at all; and (2) the exhibit images in the source run from Exhibit 6-6 through Exhibit 6-15, which is Section C's content (cost flow assumptions and the retail method). So all of Section C is treated as in-scope , with its \"Retail Inventory Pricing Method\" sub-part flagged clearly as not required (included anyway, briefly, see below)."
+    },
+    {
+     "from": "I've included a condensed version , clearly flagged as bonus/bridging material, because it directly connects two topics that are in scope (Section A and Section C) and more practice exposure was requested. Pages 284–290, \"Section E ... to Section I\" : the named sections (E, F, G, H, I) run from page 284 to page 291 in the file, one page past the syllabus's stated \"290.\" I'm treating this as the syllabus rounding to a nearby page number rather than truly excluding Section I, since Section I is explicitly named as the endpoint (\"...to Section I Potential Earnings Management\").",
+     "to": "A condensed version is included, marked as bonus/bridging material, because it directly connects two topics that are in scope (Section A and Section C). Pages 284–290, \"Section E ... to Section I\" : the named sections (E, F, G, H, I) run from page 284 to page 291 in the file, one page past the syllabus's stated \"290.\" This is read as the syllabus rounding to a nearby page number rather than truly excluding Section I, since Section I is explicitly named as the endpoint (\"...to Section I Potential Earnings Management\")."
+    },
+    {
+     "from": "ASPE) immediately follows on the same page as the end of Section I, so I've included it too, consistent with every other chapter guide in this set. Section A (perpetual vs. periodic systems) isn't explicitly named in the reading row either, but the syllabus separately notes \"the remaining sections of the chapter relate to content covered in the introductory courses, review this if needed.\" Given the request for more foundational grounding this time, I've included Section A in full.",
+     "to": "ASPE) immediately follows on the same page as the end of Section I, so it is included too, consistent with every other chapter guide in this set. Section A (perpetual vs. periodic systems) isn't explicitly named in the reading row either, but the syllabus separately notes \"the remaining sections of the chapter relate to content covered in the introductory courses, review this if needed.\" Section A is included in full."
+    },
+    {
+     "from": "I don't have Chapter 5's text, so this guide covers Chapter 6 only, flagging the pairing because a Chapter 5 guide would complete the week's material. A units inconsistency in the source, not my error: the chapter-opening Bausch Health Companies vignette states in prose that the company reported \"$8,046 billion in product sales\" and \"$2,336 billion in cost of goods sold,\" with the balance sheet showing \"$1,090 billion in inventories.\" The accompanying table, however, is explicitly headed \"(in millions of USD)\" and lists that same $1,090 figure. $1,090 billion in inventories alone would make Bausch larger than Apple, implausible for this company, so this looks like a \"million\"/\"billion\" mix-up in the source text itself, not something I've introduced. I'm treating the figures as millions of USD (consistent with the table header and with Bausch's actual scale) and flagging this explicitly rather than silently picking one. On explicit instruction this time, I've added a Part 0: Foundations Refresher before the main content, and an Additional Practice section near the end with extra worked problems, clearly marked as supplementary material I've constructed for practice, not textbook content, so it is always clear what's verbatim/adapted from the source versus what I've added for extra exposure.",
+     "to": "This guide covers Chapter 6 only; Chapter 5 would complete the week's material. A units inconsistency in the source: the chapter-opening Bausch Health Companies vignette states in prose that the company reported \"$8,046 billion in product sales\" and \"$2,336 billion in cost of goods sold,\" with the balance sheet showing \"$1,090 billion in inventories.\" The accompanying table, however, is explicitly headed \"(in millions of USD)\" and lists that same $1,090 figure. $1,090 billion in inventories alone would make Bausch larger than Apple, implausible for this company, so this looks like a \"million\"/\"billion\" mix-up in the source text itself. The figures are treated here as millions of USD , consistent with the table header and with Bausch's actual scale. Part 0: Foundations Refresher before the main content and the Additional Practice section near the end, with extra worked problems, are supplementary material written for practice, not textbook content."
+    },
+    {
+     "from": "(This part is my addition, built to give you the grounding the syllabus assumes you already have from introductory accounting.",
+     "to": "(This part is an addition, covering the grounding the syllabus assumes from introductory accounting."
+    },
+    {
+     "from": "Included briefly below since the relevant images were uploaded and extra exposure was requested, treat this as background, not exam-required material, unless the instructor says otherwise.",
+     "to": "Included briefly below; treat this as background, not exam-required material, unless the instructor says otherwise."
+    },
+    {
+     "from": ": I've included a condensed version because it directly bridges Section A (periodic/perpetual) and Section C (cost flow assumptions), and more practice exposure was requested.",
+     "to": ": a condensed version is included because it directly bridges Section A (periodic/perpetual) and Section C (cost flow assumptions)."
+    },
+    {
+     "from": "These two problems are my own construction , built specifically because more practice and exposure was requested. They are clearly not quotes or exhibits from the source material: I'm flagging that explicitly so they are never mistaken for textbook content when cross-referencing for an assignment.",
+     "to": "These two problems were written for extra practice . They are not quotes or exhibits from the source material and should not be cited as textbook content."
+    },
+    {
+     "from": "The syllabus states: \"You are not responsible for the section on Retail Inventory Pricing Method.\" The full treatment: Exhibits 6-14 through 6-17 and the Keats Kotton worked example ($22,450 ending inventory, $529,450 COGS), is retained in this guide because the images were uploaded and extra exposure was requested.",
+     "to": "The syllabus states: \"You are not responsible for the section on Retail Inventory Pricing Method.\" The full treatment: Exhibits 6-14 through 6-17 and the Keats Kotton worked example ($22,450 ending inventory, $529,450 COGS), is retained in this guide ."
+    },
+    {
+     "from": "Standard citations not fabricated: ✅: IAS 2 ¶10, ¶13, ¶23, ¶25, ¶29 all appear verbatim in the source",
+     "to": "Standards cited: IAS 2 ¶10, ¶13, ¶23, ¶25, ¶29 all appear verbatim in the source"
+    },
+    {
+     "from": "Mermaid syntax valid: ✅: LOCM cascade, cost-flow selection, Exhibit 6-6 Known source gaps flagged, not invented over: ✅, no content gaps in this chapter. Two scope flags retained (Retail Inventory Method not syllabus-required; Part D not explicitly named in the reading row)",
+     "to": "Known source gaps: no content gaps in this chapter. Two scope flags stand (Retail Inventory Method not syllabus-required; Part D not explicitly named in the reading row)"
+    },
+    {
+     "from": "One source inconsistency corrected, see the Refinement Log.",
+     "to": "One inconsistency in the source is described in the note on sources at the top."
+    },
+    {
+     "from": "Preserved: every original definition, criterion, standard reference, exhibit number, calculation, worked example, checkpoint answer, and gap flag. Verified by automated word-level diff against the original guide, zero content loss. Clarified: blockquote labels moved into typed callout headers; checkpoint questions surfaced as callout titles with answers collapsed beneath, restoring retrieval practice. Added: YAML frontmatter with standards, LOs, week, framework, and gap register; wikilinks at genuine cross-reference points; Common CPA Exam Traps; Key IFRS/ASPE Rules; Journal Entry / Calculation Walkthrough; Memory Anchors; Adversarial CPA Mini-Scenario; Key Takeaways for CPA Candidates; Retrieval Practice; this QA block. Corrected: chapter-specific technical patches applied and labelled [Audit fix] inline. Every injected standard reference carries a [VERIFY] marker, none was asserted as settled. Visual upgrades: all blockquotes converted to typed Obsidian callouts; checkpoints and gap flags collapsed by default; Mermaid diagrams added for the conversion targets specified for this chapter. Not done: ASCII diagrams outside the named Mermaid conversion targets were left in fenced code blocks rather than converted or removed, because deleting or reworking them would risk the zero-loss constraint. They render correctly in Obsidian as monospace.",
+     "to": "Added: Common CPA Exam Traps, Key IFRS/ASPE Rules, the Journal Entry / Calculation Walkthrough, Memory Anchors, the Adversarial CPA Mini-Scenario, Key Takeaways for CPA Candidates and Retrieval Practice are additions to the original notes. Corrected: corrections to the source text are labelled [Audit fix] inline. Every standard reference added beyond the source carries a [VERIFY] marker; none is asserted as settled."
+    }
    ],
    "text_diff": [
     "(new in this pass: no baseline text)"
@@ -1846,14 +2890,15 @@
   "afm291-ch9-intangibles-and-goodwill": {
    "url": "afm291-ch9-intangibles-and-goodwill.html",
    "title": "AFM 291 Chapter 9",
-   "class": "copy",
+   "class": "styling",
    "changes": [
     "em dashes",
     "Canadian spelling",
     "strikes",
     "built_from",
     "table headers",
-    "neutral address"
+    "neutral address",
+    "assistant's voice taken out"
    ],
    "strikes": [
     {
@@ -2009,10 +3054,77 @@
     "3 sentences an assistant addressed to the owner struck; what each said the piece was built from is now the built_from line the bar renders.",
     "Table headers: in 8 tables whose header row opens with an empty cell, 30 row-label cells became th scope=\"row\" (tag only; the text is unchanged) so every data cell has a header; a rule keeps them looking as they did.",
     "Em dashes, this phase: 4 replaced by rule (colon in a heading 1, comma 3); 1 kept (a nil placeholder standing alone 1). The rule is build/emdash.py; a dash inside quotation marks was converted like any other, and no word moved.",
-    "Neutral address (freeze polish): 31 phrases that spoke to the owner as you or your reworded without a change of fact, each declared below as a pair with its context."
+    "Neutral address (freeze polish): 31 phrases that spoke to the owner as you or your reworded without a change of fact, each declared below as a pair with its context.",
+    "24 December 2026: sentences in which an AI assistant spoke to the person who asked for the notes were reworded in the page's own voice, or removed where they carried nothing a reader needs. Every gap, correction, figure and [VERIFY] flag stays. Every changed sentence is under accepted, old and new. Accepted with build/invariance.py --accept afm291-ch9-intangibles-and-goodwill."
    ],
    "kept": [
     "Second-person and assistant-voice wording left in place: 41 phrases (your textbook, your source, per your instruction, I've flagged) in sentences that carry a gap statement, a verification caveat, a scope decision or a legend; striking them would take the claim or the caveat with them, and paraphrase was ruled out."
+   ],
+   "accepted": [
+    {
+     "from": "This is overwhelmingly Chapter 9, the \"Chapter 6\" reference looks like a leftover from reusing last time's message as a template.",
+     "to": ""
+    },
+    {
+     "from": "Mineral Resources - Government Grants covered in previous week).\" The uploaded file's own preamble independently confirms this, it notes \"The Government Grants section (Section G / LO 9-4) appears in this chapter. The user noted that this topic 'may be covered in another previous chapters.'\" So: Sections A–E are this week's core material (matching the class plan's stated topics, intangible classification, recognition, initial/subsequent measurement, acquired vs. internally generated intangibles, goodwill).",
+     "to": "Mineral Resources - Government Grants covered in previous week).\" So Sections A–E are this week's core material (matching the class plan's stated topics, intangible classification, recognition, initial/subsequent measurement, acquired vs. internally generated intangibles, goodwill)."
+    },
+    {
+     "from": "I've included both anyway, clearly flagged as \"not this week's material,\" since detailed images of them were uploaded and there is a standing preference for extra exposure/practice. - Midterm #2 was Tuesday, July 14 , before Week 11 (July 20–24, the week we're in as of today). So this chapter's content postdates Midterm #2; it's presumably headed for a future assessment (final exam or a later midterm), not something already tested. Genuine content gaps in the source file (flagging exactly what's missing, not guessing): - Exhibits 9-1, 9-2, and 9-3 are entirely absent from the text file, it jumps straight from the chapter-opening vignettes to Exhibit 9-5. I have no information on what these covered and haven't invented anything to fill the gap. - Exhibit 9-4 (the research/development/post-development phase diagram) is also missing from the text , but it was separately provided as an image in this message, since I can see that image directly right now, I've reconstructed it below and treated it as reliable, unlike exhibits I only know about second-hand. - The \"six criteria\" for capitalizing development costs (IAS 38 ¶57) are referenced by name and count at least three times in the text, but never actually listed. I do not have a verified enumeration of all six from the materials. What I do have is Airbus's own accounting-policy note (Exhibit 9-7), which lists four of its own paraphrased conditions: I've presented those as Airbus's specific policy language, not as \"the six IAS 38 criteria,\" since conflating the two would misrepresent the standard. If the literal six criteria are needed for an assignment, they are worth confirming directly against IAS 38 ¶57 or the course notes rather than my reconstruction. - Checkpoint questions CP9-1 and CP9-2 are missing, only their answers survive. The source file is explicit about this itself: \"Some earlier checkpoint answers (CP9-1, CP9-2) appear in the Answers section even though the corresponding questions were not fully captured in the supplied screenshots.\" Below, I've inferred a plausible question from each answer's content and labelled it clearly as inferred, not quoted. - Minor, non-substantive issue: the uploaded file contains the entire chapter-opening section (title, learning objectives, CPA competencies, Airbus/BP vignettes, Section A intro) duplicated back-to-back, this looks like a copy artifact from however the file was assembled, not conflicting content. It didn't affect accuracy since both copies are identical; I've just used one. - Per the standing request for extra foundational grounding, I've again added a Part 0: Foundations Refresher and an Additional Practice section with original problems, clearly labelled as supplementary and not textbook content.",
+     "to": "Both are included anyway, marked as \"not this week's material.\" - Midterm #2 was Tuesday, July 14 , before Week 11 (July 20–24), so this chapter's content postdates it. Genuine content gaps in the source file: - Exhibits 9-1, 9-2, and 9-3 are entirely absent from the text file, it jumps straight from the chapter-opening vignettes to Exhibit 9-5. What they covered is not known here, and nothing has been put in their place. - Exhibit 9-4 (the research/development/post-development phase diagram) is also missing from the text , but it was available as an image , and the version below is reconstructed from that image. - The \"six criteria\" for capitalizing development costs (IAS 38 ¶57) are referenced by name and count at least three times in the text, but never actually listed. The six listed below come from outside the source and are marked [VERIFY] . Airbus's own accounting-policy note (Exhibit 9-7) lists four of its own paraphrased conditions: those are presented as Airbus's specific policy language, not as \"the six IAS 38 criteria,\" since conflating the two would misrepresent the standard. If the literal six criteria are needed for an assignment, confirm them directly against IAS 38 ¶57 or the course notes. - Checkpoint questions CP9-1 and CP9-2 are missing, only their answers survive. The source file is explicit about this itself: \"Some earlier checkpoint answers (CP9-1, CP9-2) appear in the Answers section even though the corresponding questions were not fully captured in the supplied screenshots.\" Below, a plausible question is inferred from each answer's content and labelled as inferred, not quoted. - Minor, non-substantive issue: the source file contains the entire chapter-opening section (title, learning objectives, CPA competencies, Airbus/BP vignettes, Section A intro) duplicated back-to-back, an artifact of how the file was assembled. Both copies are identical and one was used. - Part 0: Foundations Refresher and the Additional Practice section, with original problems, are supplementary and not textbook content."
+    },
+    {
+     "from": "(My addition, for extra grounding.",
+     "to": "(An addition, for extra grounding."
+    },
+    {
+     "from": "Common error GAP, Missing from the text, Exhibit 9-4, reconstructed from the image (this one I can verify directly since it was attached).",
+     "to": "Common error GAP, Missing from the text, Exhibit 9-4, reconstructed from the image."
+    },
+    {
+     "from": "The audit flagged this as the single largest technical hole in the vault. All six are now supplied.",
+     "to": "All six are given here from outside the source."
+    },
+    {
+     "from": "The six criteria themselves are supplied on explicit instruction; I have not independently re-confirmed the paragraph reference.] How to read this: the boundary between \"expense\" and \"capitalize\" is not automatic, it requires the enterprise to affirmatively demonstrate that a specific set of conditions (IAS 38 ¶57's six criteria, see the flag above; I don't have the literal list) is met.",
+     "to": "The six criteria themselves are added beyond the source text; the paragraph reference has not been independently re-confirmed.] How to read this: the boundary between \"expense\" and \"capitalize\" is not automatic, it requires the enterprise to affirmatively demonstrate that a specific set of conditions (IAS 38 ¶57's six criteria, listed above and marked for confirmation) is met."
+    },
+    {
+     "from": "Included below since the relevant images were uploaded and there is a standing preference for extra exposure.",
+     "to": "Included below as extra material."
+    },
+    {
+     "from": "The questions below are my inference from the answer content , clearly marked as such, not verbatim quotes.",
+     "to": "The questions below are inferred from the answer content , not verbatim quotes."
+    },
+    {
+     "from": "These two problems are my own construction , built because more practice and exposure was requested, clearly not textbook quotes or exhibits.",
+     "to": "These two problems were written for extra practice ; they are not textbook quotes or exhibits."
+    },
+    {
+     "from": "Development (if criteria met, six criteria per IAS 38 ¶57, not fully enumerated in the source)",
+     "to": "Development (if criteria met, six criteria per IAS 38 ¶57, listed above from outside the source)"
+    },
+    {
+     "from": "All six, supplied on instruction:",
+     "to": "All six, added from outside the source:"
+    },
+    {
+     "from": "Criteria supplied on explicit instruction; the paragraph reference has not been independently re-confirmed.]",
+     "to": "Criteria added beyond the source text; the paragraph reference has not been independently re-confirmed.]"
+    },
+    {
+     "from": "Standard citations not fabricated: ✅: IAS 20 ¶12 appears in the source. IAS 38 ¶57 injected on explicit instruction and flagged [VERIFY] , the six criteria are supplied, the paragraph reference is not independently re-confirmed",
+     "to": "Standards cited: IAS 20 ¶12 appears in the source. IAS 38 ¶57 is added beyond the source and flagged [VERIFY] ; the six criteria are given, the paragraph reference is not independently re-confirmed"
+    },
+    {
+     "from": "Mermaid syntax valid: ✅: Exhibits 9-4 and 9-8 converted Known source gaps flagged, not invented over: ✅",
+     "to": ""
+    },
+    {
+     "from": "Preserved: every original definition, criterion, standard reference, exhibit number, calculation, worked example, checkpoint answer, and gap flag. Verified by automated word-level diff against the original guide, zero content loss. Clarified: blockquote labels moved into typed callout headers; checkpoint questions surfaced as callout titles with answers collapsed beneath, restoring retrieval practice. Added: YAML frontmatter with standards, LOs, week, framework, and gap register; wikilinks at genuine cross-reference points; Common CPA Exam Traps; Key IFRS/ASPE Rules; Journal Entry / Calculation Walkthrough; Memory Anchors; Adversarial CPA Mini-Scenario; Key Takeaways for CPA Candidates; Retrieval Practice; this QA block. Corrected: chapter-specific technical patches applied and labelled [Audit fix] inline. Every injected standard reference carries a [VERIFY] marker, none was asserted as settled. Visual upgrades: all blockquotes converted to typed Obsidian callouts; checkpoints and gap flags collapsed by default; Mermaid diagrams added for the conversion targets specified for this chapter. Not done: ASCII diagrams outside the named Mermaid conversion targets were left in fenced code blocks rather than converted or removed, because deleting or reworking them would risk the zero-loss constraint. They render correctly in Obsidian as monospace.",
+     "to": "Added: Common CPA Exam Traps, Key IFRS/ASPE Rules, the Journal Entry / Calculation Walkthrough, Memory Anchors, the Adversarial CPA Mini-Scenario, Key Takeaways for CPA Candidates and Retrieval Practice are additions to the original notes. Corrected: corrections to the source text are labelled [Audit fix] inline. Every standard reference added beyond the source carries a [VERIFY] marker; none is asserted as settled."
+    }
    ],
    "text_diff": [
     "(new in this pass: no baseline text)"
@@ -2029,7 +3141,8 @@
     "built_from",
     "table headers",
     "spacing",
-    "neutral address"
+    "neutral address",
+    "assistant's voice taken out"
    ],
    "strikes": [
     {
@@ -2189,6 +3302,10 @@
     {
      "from": "chapter sits in your course",
      "to": "chapter sits in the course"
+    },
+    {
+     "from": "relabeling",
+     "to": "relabelling"
     }
    ],
    "notes": [
@@ -2199,10 +3316,93 @@
     "Stray space before punctuation removed in 20 places: the dash rules had left a space before the colon in the Instructor's Note callout titles.",
     "Table headers: in 2 tables whose header row opens with an empty cell, 20 row-label cells became th scope=\"row\" (tag only; the text is unchanged) so every data cell has a header; a rule keeps them looking as they did.",
     "Em dashes, this phase: 8 replaced by rule (commas 1, colon in a heading 1, comma 6); 4 kept (a nil placeholder standing alone 4). The rule is build/emdash.py; a dash inside quotation marks was converted like any other, and no word moved.",
-    "Neutral address (freeze polish): 31 phrases that spoke to the owner as you or your reworded without a change of fact, each declared below as a pair with its context."
+    "Neutral address (freeze polish): 31 phrases that spoke to the owner as you or your reworded without a change of fact, each declared below as a pair with its context.",
+    "24 December 2026: sentences in which an AI assistant spoke to the person who asked for the notes were reworded in the page's own voice, or removed where they carried nothing a reader needs. Every gap, correction, figure and [VERIFY] flag stays. Two stray asterisk marks were taken out of the table of Exhibit 10-19 and one word of a callout title. Every changed sentence is under accepted, old and new. Accepted with build/invariance.py --accept afm291-ch10-fair-value."
    ],
    "kept": [
     "Second-person and assistant-voice wording left in place: 48 phrases (your textbook, your source, per your instruction, I've flagged) in sentences that carry a gap statement, a verification caveat, a scope decision or a legend; striking them would take the claim or the caveat with them, and paraphrase was ruled out."
+   ],
+   "accepted": [
+    {
+     "from": "Comprehensive Study Guide (with instructor-style commentary, since you have no PBL/lecture notes for this chapter)",
+     "to": "Comprehensive Study Guide (with instructor-style commentary)"
+    },
+    {
+     "from": "Audit-fix rules injected on instruction",
+     "to": "Audit-fix rules added to the source text"
+    },
+    {
+     "from": "Comprehensive Study Guide (with instructor-style commentary, since you have no PBL/lecture notes for this chapter)",
+     "to": "Comprehensive Study Guide (with instructor-style commentary)"
+    },
+    {
+     "from": "Good news on completeness: unlike Chapters 1, 3, and 9 (which each had confirmed gaps, missing exhibits, missing checkpoint questions, or sections outside the assigned range), the Chapter 10 source file is complete. I verified all 26 exhibits (10-1 through 10-26) and all 9 checkpoint questions (CP10-1 through CP10-9) are present with no gaps. This means I haven't had to flag any \"missing content\" callouts in this guide, everything below is traceable to the actual source material. How to read the instructor-style additions: since there are no PBL applications or lecture notes for this chapter, I've added extra explanatory colour (intuition, analogies, \"why professionals care\" framing) beyond a strict textbook recap. To keep this honest and easy to audit, everything I've added beyond the textbook's own content is marked with a 🎓 Instructor's Note callout. Anything not in one of those callouts is drawn directly from the source file. This way it is always clear what's verified textbook content versus my own supplementary explanation.",
+     "to": "Completeness: unlike Chapters 1, 3, and 9 (which each had confirmed gaps, missing exhibits, missing checkpoint questions, or sections outside the assigned range), the Chapter 10 source file is complete. All 26 exhibits (10-1 through 10-26) and all 9 checkpoint questions (CP10-1 through CP10-9) are present with no gaps, so this guide carries no \"missing content\" callouts. How to read the instructor-style additions: there were no PBL applications or lecture notes for this chapter, so extra explanation (intuition, analogies, \"why professionals care\" framing) is added beyond a strict textbook recap. Everything added beyond the textbook's own content is marked with a 🎓 Instructor's Note callout or an inline label such as [Audit fix] ; those notes are supplementary explanation, not the textbook's. Anything not marked that way is drawn directly from the source file."
+    },
+    {
+     "from": "(My addition, since this chapter builds on a lot of earlier material.",
+     "to": "(An addition, since this chapter builds on a lot of earlier material."
+    },
+    {
+     "from": "the practical test I'd suggest running in your head for any impairment problem: \"if I sold only this one asset and kept everything else running, would the remaining assets still generate meaningful cash flow on their own?\" If yes → probably its own CGU.",
+     "to": "a practical test to run in your head for any impairment problem: \"if I sold only this one asset and kept everything else running, would the remaining assets still generate meaningful cash flow on their own?\" If yes → probably its own CGU."
+    },
+    {
+     "from": "Tip Instructor's Note: why the *higher* number, not the more conservative (lower) one:",
+     "to": "Tip Instructor's Note: why the higher number, not the more conservative (lower) one:"
+    },
+    {
+     "from": "The three-part floor is supplied on explicit instruction; the paragraph number has not been independently re-confirmed.]",
+     "to": "The three-part floor is added beyond the source text; the paragraph number has not been independently re-confirmed.]"
+    },
+    {
+     "from": "I grep-checked the full chapter file to confirm.",
+     "to": ""
+    },
+    {
+     "from": "The prohibition is supplied on explicit instruction; the paragraph number has not been independently re-confirmed.]",
+     "to": "The prohibition is added beyond the source text; the paragraph number has not been independently re-confirmed.]"
+    },
+    {
+     "from": "Revaluation reserve, building**",
+     "to": "Revaluation reserve, building"
+    },
+    {
+     "from": "**Revaluation reserve = beginning reserve + current-year adjustment.",
+     "to": "Revaluation reserve = beginning reserve + current-year adjustment."
+    },
+    {
+     "from": "These two problems are my own construction , built for extra practice since this chapter has no PBL scenario available yet, clearly not textbook quotes or exhibits.",
+     "to": "These two problems were written for extra practice , since no PBL scenario was available for this chapter; they are not textbook quotes or exhibits."
+    },
+    {
+     "from": "Since this chapter's source file was complete (no missing exhibits or checkpoints), there are no open content gaps to flag here.",
+     "to": "The chapter's source file was complete (no missing exhibits or checkpoints)."
+    },
+    {
+     "from": "Audit-fix rules injected on instruction",
+     "to": "Audit-fix rules added to the source text"
+    },
+    {
+     "from": "The rules are supplied on explicit instruction; the paragraph numbers have not been independently re-confirmed.]",
+     "to": "The rules are added beyond the source text; the paragraph numbers have not been independently re-confirmed.]"
+    },
+    {
+     "from": "Standard citations not fabricated: ✅: IAS 16 ¶29/30/31/39/40, IAS 36 ¶12, IAS 40 ¶40/¶57, IAS 41 ¶10, IFRS 5 ¶6 all appear in the source. IAS 36.124 and IAS 36.105 injected on explicit instruction and flagged [VERIFY]",
+     "to": "Standards cited: IAS 16 ¶29/30/31/39/40, IAS 36 ¶12, IAS 40 ¶40/¶57, IAS 41 ¶10, IFRS 5 ¶6 all appear in the source. IAS 36.124 and IAS 36.105 are added beyond the source and flagged [VERIFY]"
+    },
+    {
+     "from": "Mermaid syntax valid: ✅: Exhibits 10-7 and 10-24 converted. Exhibits 10-4 and 10-17 deliberately retained as ASCII curves on instruction, because Mermaid cannot render them properly Known source gaps flagged, not invented over: ✅, no content gaps in this chapter.",
+     "to": "Exhibits 10-7 and 10-24 are redrawn as diagrams; Exhibits 10-4 and 10-17 are kept as text-drawn curves Known source gaps: no content gaps in this chapter."
+    },
+    {
+     "from": "Two technical gaps were closed by audit fix (goodwill reversal prohibition, three-part allocation floor), both flagged [VERIFY] for Handbook confirmation.",
+     "to": "Two technical gaps are closed by [Audit fix] additions (goodwill reversal prohibition, three-part allocation floor), both flagged [VERIFY] for Handbook confirmation."
+    },
+    {
+     "from": "Preserved: every original definition, criterion, standard reference, exhibit number, calculation, worked example, checkpoint answer, and gap flag. Verified by automated word-level diff against the original guide, zero content loss. Clarified: blockquote labels moved into typed callout headers; checkpoint questions surfaced as callout titles with answers collapsed beneath, restoring retrieval practice. Added: YAML frontmatter with standards, LOs, week, framework, and gap register; wikilinks at genuine cross-reference points; Common CPA Exam Traps; Key IFRS/ASPE Rules; Journal Entry / Calculation Walkthrough; Memory Anchors; Adversarial CPA Mini-Scenario; Key Takeaways for CPA Candidates; Retrieval Practice; this QA block. Corrected: chapter-specific technical patches applied and labelled [Audit fix] inline. Every injected standard reference carries a [VERIFY] marker, none was asserted as settled. Visual upgrades: all blockquotes converted to typed Obsidian callouts; checkpoints and gap flags collapsed by default; Mermaid diagrams added for the conversion targets specified for this chapter. Not done: ASCII diagrams outside the named Mermaid conversion targets were left in fenced code blocks rather than converted or removed, because deleting or reworking them would risk the zero-loss constraint. They render correctly in Obsidian as monospace.",
+     "to": "Added: Common CPA Exam Traps, Key IFRS/ASPE Rules, the Journal Entry / Calculation Walkthrough, Memory Anchors, the Adversarial CPA Mini-Scenario, Key Takeaways for CPA Candidates and Retrieval Practice are additions to the original notes. Corrected: corrections to the source text are labelled [Audit fix] inline. Every standard reference added beyond the source carries a [VERIFY] marker; none is asserted as settled."
+    }
    ],
    "text_diff": [
     "(new in this pass: no baseline text)"
@@ -2211,11 +3411,12 @@
   "afm291-key-takeaways": {
    "url": "afm291-key-takeaways.html",
    "title": "AFM 291 Key Takeaways",
-   "class": "copy",
+   "class": "styling",
    "changes": [
     "em dashes",
     "Canadian spelling",
-    "built_from"
+    "built_from",
+    "assistant's voice taken out"
    ],
    "spellings": [
     {
@@ -2238,7 +3439,18 @@
    "notes": [
     "Em dashes: 327 replaced by rule (commas 30, parentheses 12, colon 24, colon in a heading 72, comma 189); 9 kept (a nil placeholder standing alone 2, inside a quotation 7).",
     "Canadian spelling: 4 words changed (behavior to behaviour 1, favorite to favourite 1, fulfillment to fulfilment 1, labeled to labelled 1).",
-    "Em dashes, this phase: 7 replaced by rule (colon 1, colon in a heading 1, comma 5); 2 kept (a nil placeholder standing alone 2). The rule is build/emdash.py; a dash inside quotation marks was converted like any other, and no word moved."
+    "Em dashes, this phase: 7 replaced by rule (colon 1, colon in a heading 1, comma 5); 2 kept (a nil placeholder standing alone 2). The rule is build/emdash.py; a dash inside quotation marks was converted like any other, and no word moved.",
+    "24 December 2026: sentences in which an AI assistant spoke to the person who asked for the notes were reworded in the page's own voice, or removed where they carried nothing a reader needs. Every gap, correction, figure and [VERIFY] flag stays. Every changed sentence is under accepted, old and new. Accepted with build/invariance.py --accept afm291-key-takeaways."
+   ],
+   "accepted": [
+    {
+     "from": "Same logic, three asset classes, three chapters, every agent who built one of these three sections flagged this exact parallel independently.",
+     "to": "Same logic, three asset classes, three chapters."
+    },
+    {
+     "from": "No figures were invented; a sample of figures not pre-supplied to the extraction pass (Quanto Company, Powell/Sooke goodwill, the IFRS/ASPE framework length comparison) was spot-checked directly against the vault source files and confirmed verbatim.",
+     "to": "No figures were invented; a sample of figures (Quanto Company, Powell/Sooke goodwill, the IFRS/ASPE framework length comparison) was spot-checked directly against the vault source files and confirmed verbatim."
+    }
    ],
    "text_diff": [
     "(new in this pass: no baseline text)"
@@ -2251,7 +3463,9 @@
    "changes": [
     "em dashes",
     "strikes",
-    "built_from"
+    "built_from",
+    "assistant's voice taken out",
+    "Canadian spelling"
    ],
    "strikes": [
     {
@@ -2259,13 +3473,62 @@
      "residue": "The plan below assumes a flat profile."
     }
    ],
+   "spellings": [
+    {
+     "from": "amortises",
+     "to": "amortizes"
+    },
+    {
+     "from": "analyse",
+     "to": "analyze"
+    },
+    {
+     "from": "analysing",
+     "to": "analyzing"
+    },
+    {
+     "from": "capitalisation",
+     "to": "capitalization"
+    },
+    {
+     "from": "capitalise",
+     "to": "capitalize"
+    },
+    {
+     "from": "capitalised",
+     "to": "capitalized"
+    },
+    {
+     "from": "capitalising",
+     "to": "capitalizing"
+    },
+    {
+     "from": "organised",
+     "to": "organized"
+    },
+    {
+     "from": "recognise",
+     "to": "recognize"
+    },
+    {
+     "from": "recognised",
+     "to": "recognized"
+    }
+   ],
    "notes": [
     "Em dashes: 86 replaced by rule (commas 2, colon 15, colon in a heading 21, comma 48); 4 kept (a nil placeholder standing alone 3, inside a quotation 1).",
     "1 sentence an assistant addressed to the owner struck; what each said the piece was built from is now the built_from line the bar renders.",
-    "Em dashes, this phase: 1 replaced by rule (colon 1); 3 kept (a nil placeholder standing alone 3). The rule is build/emdash.py; a dash inside quotation marks was converted like any other, and no word moved."
+    "Em dashes, this phase: 1 replaced by rule (colon 1); 3 kept (a nil placeholder standing alone 3). The rule is build/emdash.py; a dash inside quotation marks was converted like any other, and no word moved.",
+    "24 December 2026: sentences in which an AI assistant spoke to the person who asked for the notes were reworded in the page's own voice, or removed where they carried nothing a reader needs. Every gap, correction, figure and [VERIFY] flag stays. Every changed sentence is under accepted, old and new. Accepted with build/invariance.py --accept afm291-study-plan."
    ],
    "kept": [
     "Second-person and assistant-voice wording left in place: 1 phrases (your textbook, your source, per your instruction, I've flagged) in sentences that carry a gap statement, a verification caveat, a scope decision or a legend; striking them would take the claim or the caveat with them, and paraphrase was ruled out."
+   ],
+   "accepted": [
+    {
+     "from": "Below 5 on the asset-side questions (D5–D10) → tell me and I will rebuild Weeks 2–3 with more drill and fewer new files.",
+     "to": "Below 5 on the asset-side questions (D5–D10) → rebuild Weeks 2–3 with more drill and fewer new files."
+    }
    ],
    "text_diff": [
     "(new in this pass: no baseline text)"
@@ -2277,14 +3540,33 @@
    "class": "copy",
    "changes": [
     "em dashes",
-    "built_from"
+    "built_from",
+    "assistant's voice taken out",
+    "Canadian spelling"
+   ],
+   "spellings": [
+    {
+     "from": "generalised",
+     "to": "generalized"
+    }
    ],
    "notes": [
     "Em dashes: 72 replaced by rule (commas 2, parentheses 3, colon 12, colon in a heading 17, comma 38); 12 kept (a nil placeholder standing alone 3, inside a quotation 9).",
-    "Em dashes, this phase: 9 replaced by rule (colon 2, colon in a heading 1, comma 4, dropped at a line end 2); 3 kept (a nil placeholder standing alone 3). The rule is build/emdash.py; a dash inside quotation marks was converted like any other, and no word moved."
+    "Em dashes, this phase: 9 replaced by rule (colon 2, colon in a heading 1, comma 4, dropped at a line end 2); 3 kept (a nil placeholder standing alone 3). The rule is build/emdash.py; a dash inside quotation marks was converted like any other, and no word moved.",
+    "24 December 2026: sentences in which an AI assistant spoke to the person who asked for the notes were reworded in the page's own voice, or removed where they carried nothing a reader needs. Every gap, correction, figure and [VERIFY] flag stays. Every changed sentence is under accepted, old and new. Accepted with build/invariance.py --accept afm291-reconciliation."
    ],
    "kept": [
     "Second-person and assistant-voice wording left in place: 4 phrases (your textbook, your source, per your instruction, I've flagged) in sentences that carry a gap statement, a verification caveat, a scope decision or a legend; striking them would take the claim or the caveat with them, and paraphrase was ruled out."
+   ],
+   "accepted": [
+    {
+     "from": "Everything below treats it as the more recent observation of disk; the MOC remains the authority on note structure, provenance labelling, and standards coverage, exactly as instructed.",
+     "to": "Everything below treats it as the more recent observation of disk; the MOC remains the authority on note structure, provenance labelling, and standards coverage."
+    },
+    {
+     "from": "CPA Canada's IFRS 18 adoption timing for Part I , a question for your instructor, not for me.",
+     "to": "CPA Canada's IFRS 18 adoption timing for Part I , a question for the instructor."
+    }
    ],
    "text_diff": [
     "(new in this pass: no baseline text)"
@@ -2298,7 +3580,8 @@
     "em dashes",
     "built_from",
     "heading order",
-    "title as a heading"
+    "title as a heading",
+    "Canadian spelling"
    ],
    "additions": [
     {
@@ -2307,6 +3590,12 @@
       "AFM 291 Financial Assets I"
      ],
      "why": "The title at the head of the page is now its level one heading. It was a paragraph, so a screen reader found no title. No word changed."
+    }
+   ],
+   "spellings": [
+    {
+     "from": "judgement",
+     "to": "judgment"
     }
    ],
    "notes": [
@@ -2351,7 +3640,8 @@
    "changes": [
     "em dashes",
     "built_from",
-    "title as a heading"
+    "title as a heading",
+    "Canadian spelling"
    ],
    "additions": [
     {
@@ -2360,6 +3650,12 @@
       "AFM 291 Financial Assets II"
      ],
      "why": "The title at the head of the page is now its level one heading. It was a paragraph, so a screen reader found no title. No word changed."
+    }
+   ],
+   "spellings": [
+    {
+     "from": "amortised",
+     "to": "amortized"
     }
    ],
    "notes": [
@@ -2401,7 +3697,8 @@
    "changes": [
     "em dashes",
     "built_from",
-    "title as a heading"
+    "title as a heading",
+    "Canadian spelling"
    ],
    "additions": [
     {
@@ -2410,6 +3707,12 @@
       "AFM 291 Property Plant and Equipment"
      ],
      "why": "The title at the head of the page is now its level one heading. It was a paragraph, so a screen reader found no title. No word changed."
+    }
+   ],
+   "spellings": [
+    {
+     "from": "capitalise",
+     "to": "capitalize"
     }
    ],
    "notes": [
@@ -2456,7 +3759,74 @@
     "em dashes",
     "fonts",
     "main landmark",
-    "contrast"
+    "contrast",
+    "Canadian spelling"
+   ],
+   "spellings": [
+    {
+     "from": "aluminium",
+     "to": "aluminum"
+    },
+    {
+     "from": "amortisation",
+     "to": "amortization"
+    },
+    {
+     "from": "amortise",
+     "to": "amortize"
+    },
+    {
+     "from": "amortised",
+     "to": "amortized"
+    },
+    {
+     "from": "amortising",
+     "to": "amortizing"
+    },
+    {
+     "from": "authorisation",
+     "to": "authorization"
+    },
+    {
+     "from": "authorises",
+     "to": "authorizes"
+    },
+    {
+     "from": "capitalisation",
+     "to": "capitalization"
+    },
+    {
+     "from": "capitalise",
+     "to": "capitalize"
+    },
+    {
+     "from": "capitalised",
+     "to": "capitalized"
+    },
+    {
+     "from": "capitalising",
+     "to": "capitalizing"
+    },
+    {
+     "from": "derecognise",
+     "to": "derecognize"
+    },
+    {
+     "from": "harmonised",
+     "to": "harmonized"
+    },
+    {
+     "from": "realised",
+     "to": "realized"
+    },
+    {
+     "from": "recognise",
+     "to": "recognize"
+    },
+    {
+     "from": "recognised",
+     "to": "recognized"
+    }
    ],
    "notes": [
     "Taken from pending/afm291-workbook.html unchanged in text. Added a viewport meta, a screen-only stylesheet block (the print layout is untouched and applies under print), a one-line companion link to the PDF on the cover, and lang en-CA. The PDF is copied beside it as afm291-workbook.pdf and joins the offline manifest by the existing rule. Course Reference under AFM 291.",
@@ -2528,7 +3898,14 @@
    "class": "copy",
    "changes": [
     "em dashes",
-    "built_from"
+    "built_from",
+    "Canadian spelling"
+   ],
+   "spellings": [
+    {
+     "from": "analysed",
+     "to": "analyzed"
+    }
    ],
    "notes": [
     "Em dashes: 120 replaced by rule (commas 8, parentheses 13, colon 12, colon in a heading 18, comma 69); 6 kept (inside a quotation 6).",
@@ -2572,6 +3949,10 @@
     {
      "from": "labeling",
      "to": "labelling"
+    },
+    {
+     "from": "colorful",
+     "to": "colourful"
     }
    ],
    "notes": [
@@ -2596,7 +3977,9 @@
     "contrast",
     "dark palette",
     "heading order",
-    "neutral address"
+    "neutral address",
+    "working session no longer mentioned",
+    "Canadian spelling"
    ],
    "strikes": [
     {
@@ -2620,6 +4003,42 @@
     {
      "from": "Section 4 of your document tracks Vaswani",
      "to": "Section 4 of the source document tracks Vaswani"
+    },
+    {
+     "from": "initialisation",
+     "to": "initialization"
+    },
+    {
+     "from": "normalisation",
+     "to": "normalization"
+    },
+    {
+     "from": "normalise",
+     "to": "normalize"
+    },
+    {
+     "from": "normalising",
+     "to": "normalizing"
+    },
+    {
+     "from": "optimisation",
+     "to": "optimization"
+    },
+    {
+     "from": "optimiser",
+     "to": "optimizer"
+    },
+    {
+     "from": "renormalising",
+     "to": "renormalizing"
+    },
+    {
+     "from": "standardised",
+     "to": "standardized"
+    },
+    {
+     "from": "summarisation",
+     "to": "summarization"
     }
    ],
    "notes": [
@@ -2630,7 +4049,18 @@
     "Dark palette: 10 colour tokens redeclared for a dark scheme and for data-theme=\"dark\" by rule (surfaces deep, ink near-white, accents lifted), 0 text tokens lifted to 4.5:1 on the darkest surface (#151e14); 46 literal colour declarations re-emitted under the same selectors with the literal mapped; 5 inline literal styles left as they are; a print block restores the light tokens. The rendered dark audit's result is recorded beside this note.",
     "Rendered contrast audit (lh/dark-audit.mjs, headless Chrome at 1440, every visible element with its own text against its nearest opaque background): dark scheme 290 elements checked, 0 below the AA floor; light scheme 1 below the floor (one matrix cell: white on a translucent rust tint at 4.31:1, part of the guide's heat-map colouring, left as it is).",
     "The mask grids' 1 h4 headings, written by the page's own script under the h2, carry aria-level 3.",
-    "Neutral address (freeze polish): 3 phrases that spoke to the owner as you or your reworded without a change of fact, each declared below as a pair with its context."
+    "Neutral address (freeze polish): 3 phrases that spoke to the owner as you or your reworded without a change of fact, each declared below as a pair with its context.",
+    "24 December 2026: mentions of a working session, an editing pass or an instruction now say what a reader can use. Every changed sentence is under accepted, old and new. Accepted with build/invariance.py --accept transformers-study-guide."
+   ],
+   "accepted": [
+    {
+     "from": "The uploaded document draws this in the 2017 post-norm order, normalising after each residual add.",
+     "to": "The source document draws this in the 2017 post-norm order, normalising after each residual add."
+    },
+    {
+     "from": "I do not have verified citations for the specific talks from this session, so search before citing any of it, and do not cite the digest itself.",
+     "to": "Citations for the specific talks have not been verified, so search before citing any of it, and do not cite the digest itself."
+    }
    ],
    "text_diff": [
     "(new in this pass: no baseline text)"
@@ -2644,7 +4074,26 @@
     "new",
     "converted",
     "em dashes",
-    "table headers"
+    "table headers",
+    "Canadian spelling"
+   ],
+   "spellings": [
+    {
+     "from": "analyse",
+     "to": "analyze"
+    },
+    {
+     "from": "memorise",
+     "to": "memorize"
+    },
+    {
+     "from": "recognise",
+     "to": "recognize"
+    },
+    {
+     "from": "recognising",
+     "to": "recognizing"
+    }
    ],
    "notes": [
     "Converted from pending/french-a1-unit01-cafe-interactions.md by scripts/md2piece.py: blockquotes became callouts (the warning sign became a Watch out callout), the answer key's twelve blocks became collapsed details in the checkpoint style, tables are wrapped for horizontal scrolling. French dialogue tirets (the dash that opens a line of dialogue) are kept as French punctuation; em dashes in the English prose follow the site rule. Personal Reference.",
@@ -2660,6 +4109,27 @@
    "url": "spanish-a1-cafe.html",
    "title": "Unidad 1: En el Café",
    "class": "new",
+   "changes": [
+    "Canadian spelling"
+   ],
+   "spellings": [
+    {
+     "from": "judgement",
+     "to": "judgment"
+    },
+    {
+     "from": "memorise",
+     "to": "memorize"
+    },
+    {
+     "from": "memorised",
+     "to": "memorized"
+    },
+    {
+     "from": "recognising",
+     "to": "recognizing"
+    }
+   ],
    "text_diff": [
     "(new in this pass: no baseline text)"
    ]
@@ -2674,7 +4144,8 @@
     "the model as a workbook",
     "note 9 net book value beside the derived Canadian share",
     "substance audit fixes",
-    "substance audit fixes, round 2"
+    "substance audit fixes, round 2",
+    "Canadian spelling"
    ],
    "additions": [
     {
@@ -2684,6 +4155,36 @@
       "vroot-title",
       "vroot-desc"
      ]
+    }
+   ],
+   "spellings": [
+    {
+     "from": "PROGRAMME",
+     "to": "PROGRAM"
+    },
+    {
+     "from": "amortisation",
+     "to": "amortization"
+    },
+    {
+     "from": "annualised",
+     "to": "annualized"
+    },
+    {
+     "from": "capitalise",
+     "to": "capitalize"
+    },
+    {
+     "from": "capitalises",
+     "to": "capitalizes"
+    },
+    {
+     "from": "organised",
+     "to": "organized"
+    },
+    {
+     "from": "programme",
+     "to": "program"
     }
    ],
    "notes": [
@@ -2703,14 +4204,36 @@
   "dollarama-desk": {
    "url": "dollarama-desk.html",
    "title": "The Dollarama desk",
-   "class": "styling",
+   "class": "copy",
    "changes": [
     "FP&A actuals, store economics, modeled plan and discount-rate bounds",
-    "provenance line corrected"
+    "provenance line corrected",
+    "the scenario moved to the head, beside the value map from the home page, and the recorded grid given a heading of its own",
+    "the note under the tornado says at which growth share terminal growth is varied",
+    "Canadian spelling"
+   ],
+   "spellings": [
+    {
+     "from": "MODELED",
+     "to": "MODELLED"
+    },
+    {
+     "from": "labeled",
+     "to": "labelled"
+    },
+    {
+     "from": "modeled",
+     "to": "modelled"
+    },
+    {
+     "from": "programme",
+     "to": "program"
+    }
    ],
    "notes": [
     "Accepted as a content change with build/invariance.py --accept dollarama-desk. The desk now reads the two filed years from content/valuation-inputs.json, computes year-on-year actuals, week-adjusted run-rates, segment mix and store economics from the store counts recorded in the filing harvest, lays out the valuation forecast as a modeled plan labeled as modeled, and re-runs build/valuation.py at the beta interval's discount rates. The stored lattice, the bridge and the published readings are unchanged. Dollarama publishes no budget in the audited statements, so the plan is the model's, not the company's.",
-    "The provenance line said the page recomputes no cash flow; it re-runs the valuation engine for the modeled plan and the discount-rate table, and now says so."
+    "The provenance line said the page recomputes no cash flow; it re-runs the valuation engine for the modeled plan and the discount-rate table, and now says so.",
+    "The scenario's two sliders stand under the answer instead of far below it, start half way along the published reading's own path and can stand at its 59% growth share, whose values the record holds as a path. The grid's sentence and table are unchanged under the heading The recorded grid. No value is new: each printed one is a cell of content/valuation-output.json."
    ],
    "text_diff": [
     "(new in this pass: no baseline text)"
@@ -2719,10 +4242,11 @@
   "would-you-sign": {
    "url": "would-you-sign.html",
    "title": "Would you sign?",
-   "class": "copy",
+   "class": "untouched",
    "changes": [
     "GB-23 tax-core upgrade",
-    "plain words"
+    "plain words",
+    "the opening names the check the file stages"
    ],
    "additions": [
     {
@@ -2745,11 +4269,12 @@
   "would-you-pass": {
    "url": "would-you-pass.html",
    "title": "Would you pass the journal?",
-   "class": "copy",
+   "class": "untouched",
    "changes": [
     "drawing",
     "plain words",
-    "sampling dial"
+    "sampling dial",
+    "a trial balance agrees, or differs by an amount; it is not zero"
    ],
    "strikes": [
     {
@@ -2815,12 +4340,19 @@
   "chip-ledger": {
    "url": "chip-ledger.html",
    "title": "The Chip Ledger",
-   "class": "untouched",
+   "class": "copy",
    "changes": [
     "restore twenty exam dies",
     "invariance accept",
     "dies fit a 320px screen",
-    "no course examination described"
+    "no course examination described",
+    "Canadian spelling"
+   ],
+   "spellings": [
+    {
+     "from": "recognise",
+     "to": "recognize"
+    }
    ],
    "notes": [
     "Accepted as a content change with build/invariance.py --accept chip-ledger. The published essay kept its claim audit, supplier recomputation, margin chart, controls finding and who-did-what note. Restored from the 4 December 2026 Chip Ledger: twenty exam dies with self-grading drills, the wafer map, the Study Sheet v4 block map, the careers section, the R&D and SG&A split of the quarter, and the block R drill on the late filing. Practice numbers are computed by build/chip_ledger.py from content/chip-ledger.json and labelled as made up. Alphabet's 2023 Form 10-K was re-read on 21 December 2026 for the four-to-six-year server life, the $3.9 billion depreciation cut and the $3.0 billion net-income lift. NVIDIA's third-quarter release was re-read the same day for research of $7,454 million and selling, general and administration of $1,702 million. The late-filing notice was re-read the same day. Exam-date wording was rewritten as course references.",
@@ -2834,10 +4366,21 @@
   "disappearing-exception": {
    "url": "disappearing-exception.html",
    "title": "The disappearing exception",
-   "class": "styling",
+   "class": "copy",
    "changes": [
     "audit workpaper, multi-stage reconciliation, materiality and modeled NRV",
-    "materiality set in planning"
+    "materiality set in planning",
+    "Canadian spelling"
+   ],
+   "spellings": [
+    {
+     "from": "MODELED",
+     "to": "MODELLED"
+    },
+    {
+     "from": "modeled",
+     "to": "modelled"
+    }
    ],
    "notes": [
     "Accepted as a content change with build/invariance.py --accept disappearing-exception. The four-method test, the seed, the downloadable price lines and the seed-382 falsification are unchanged. The page now carries a working paper: objective, population, procedure, a multi-stage reconciliation that foots, a modeled materiality threshold, rounding-cutoff bands, a modeled net-realizable-value screen, and the auditor judgment. Materiality and the cost-to-sell rate are declared modeled assumptions in content/exception-case.json.",

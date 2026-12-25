@@ -471,7 +471,7 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
 
 <section aria-labelledby="ai">
 <h2 id="ai">Use of generative AI</h2>
-<p>The submitted report discloses its AI use in an appendix, summarised here as it states it. ChatGPT was first asked about splitting RRIF income and the timing of minimum withdrawals, given the spouses' ages, income and expenses, and contributed the example kept in that appendix. Codex assisted with drafting and checking Sections 1 to 7 and Excel Schedules 0 to 7, including the OAS correction and the sensitivity tests, and refined the writing and spreadsheet layout. The least useful advice was to keep an assumed $9,150 of OAS each, which would have overstated the couple's 2026 income by $301.02, so Schedule 6 uses the four published rates instead. The supplied ChatGPT answer on OAS was reviewed separately, as above.</p>
+<p>The submitted report discloses its AI use in an appendix, summarized here as it states it. ChatGPT was first asked about splitting RRIF income and the timing of minimum withdrawals, given the spouses' ages, income and expenses, and contributed the example kept in that appendix. Codex assisted with drafting and checking Sections 1 to 7 and Excel Schedules 0 to 7, including the OAS correction and the sensitivity tests, and refined the writing and spreadsheet layout. The least useful advice was to keep an assumed $9,150 of OAS each, which would have overstated the couple's 2026 income by $301.02, so Schedule 6 uses the four published rates instead. The supplied ChatGPT answer on OAS was reviewed separately, as above.</p>
 <p class="note">This web edition was laid out from the submitted report and workbook with AI assistance. No figure was added or changed.</p>
 </section>
 
@@ -512,7 +512,7 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
 :root[data-theme="dark"] #__rb-hire{background:#0d0e11;color:#f3f3f0;border-color:#26282d}
 :root[data-theme="dark"] #__rb-hire a{color:#8fb6ee}
 </style>
-<nav id="__rb-hire" aria-label="Contact Alex Rajcoomar" data-hire-roles="{&quot;audit&quot;: &quot;Audit&quot;, &quot;tax&quot;: &quot;Tax&quot;, &quot;fpa&quot;: &quot;FP&amp;A&quot;, &quot;data&quot;: &quot;Data&quot;, &quot;consulting&quot;: &quot;Consulting&quot;}" hidden>
+<nav id="__rb-hire" aria-label="Contact Alex Rajcoomar" data-hire-roles="{&quot;tax&quot;: &quot;Tax&quot;, &quot;audit&quot;: &quot;Audit&quot;, &quot;fpa&quot;: &quot;FP&amp;A&quot;, &quot;data&quot;: &quot;Data&quot;}" hidden>
   <div>Alex Rajcoomar, Bachelor of Accounting and Financial Management (Honours, Co-op), Analytics stream. Available for co-op January to April 2027.
     <div class="hire-links"><a href="resume.html">Resume</a><a href="mailto:leesharamrajcoomar@gmail.com">Email</a><a class="hire-more" href="index.html?lens=tax#tax">More Tax work</a></div>
     <div class="hire-source"><b>Built from</b> The submitted planning report and its eight-schedule Excel workbook (AFM 321, December 2026), using indexed 2026 CRA and Service Canada figures; every figure on the page is read from the workbook.</div>
@@ -523,7 +523,8 @@ h1 :is(em,i){font-style:italic !important;font-weight:400 !important;letter-spac
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hire-back-standalone{background:#0d0e11;color:#8fb6ee}}
 :root[data-theme="dark"] .hire-back-standalone{background:#0d0e11;color:#8fb6ee}
 </style><script>
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', function hire() {
+  if (document.prerendering) { document.addEventListener('prerenderingchange', hire, {once: true}); return; }
   var nav = document.getElementById('__rb-hire');
   var roles;
   try { roles = JSON.parse(nav.dataset.hireRoles); } catch (e) { return; }
@@ -574,7 +575,7 @@ document.addEventListener('DOMContentLoaded', function () {
   back.className = 'hire-back';
   back.href = target;
   back.textContent = 'Back to ' + label;
-  var places = document.querySelector('#__rb .__rb-go');
+  var places = document.querySelector('#__rb .__rb-go, header.top nav.main');
   if (places) places.insertBefore(back, places.firstChild);
   else {
     back.classList.add('hire-back-standalone');
@@ -767,7 +768,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if (w.__atlasUrl) return;
   var VIEWS = { globe: "Globe", plan: "Planisphere", equal: "Equal Earth", list: "List" };
   var ALIAS = { eqearth: "equal", planisphere: "plan" };
-  var ROLES = { audit: "Audit", tax: "Tax", fpa: "FP&A", data: "Data", consulting: "Consulting" };
+  var ROLES = { tax: "Tax", audit: "Audit", fpa: "FP&A", data: "Data" };
   var KEYS = ["yaw", "pitch", "zoom", "view", "plan", "sel", "own", "mark", "owner", "doc", "sample", "compare"];
   function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
   function view(v) {

@@ -890,7 +890,7 @@ body.touch.hud-hidden #btn-unhide:focus-visible{opacity:1}
     <section id="g-turing">
       <h3>I &middot; 1952</h3>
       <h4>A mathematician looks at a leopard</h4>
-      <p>In August 1952 Alan Turing, then at the University of Manchester, published <em>The Chemical Basis of Morphogenesis</em> in the <em>Philosophical Transactions of the Royal Society of London</em> (Series B, volume 237, pages 37 to 72). Its first sentence set out an entire research programme:</p>
+      <p>In August 1952 Alan Turing, then at the University of Manchester, published <em>The Chemical Basis of Morphogenesis</em> in the <em>Philosophical Transactions of the Royal Society of London</em> (Series B, volume 237, pages 37 to 72). Its first sentence set out an entire research program:</p>
       <blockquote>&ldquo;It is suggested that a system of chemical substances, called morphogens, reacting together and diffusing through a tissue, is adequate to account for the main phenomena of morphogenesis.&rdquo;<cite>A. M. Turing, 1952</cite></blockquote>
       <p>The surprise is diffusion. We expect it to smooth things out, as ink spreads until the water is evenly grey. Turing showed that two substances diffusing at <em>different</em> rates can destabilize a perfectly uniform mixture: a tiny random fluctuation grows into a regular pattern whose spacing is set by the chemistry, not by any blueprint. Working on a ring of cells, he found that the onset of instability can take six essentially different forms. In the most interesting one, stationary waves appear, and he suggested they might account for the tentacles of <em>Hydra</em>, whorled leaves and dappled coats.</p>
       <p>The recipe in one line: an <em>activator</em> that promotes itself and its own inhibitor, and an <em>inhibitor</em> that diffuses faster than the activator. Local activation, long-range inhibition. Alfred Gierer and Hans Meinhardt gave the idea that name in 1972.</p>
@@ -973,7 +973,7 @@ body.touch.hud-hidden #btn-unhide:focus-visible{opacity:1}
       <h4>Specimens as terrain</h4>
       <p>Every grid model writes a surface each frame: an albedo from its palette and a height from its concentration. One shared lighting pass treats that height as a landscape. Normals come from central differences. Light wraps around the relief, a sharp wet highlight rides the slopes, and crevices darken where the local surface sits below its blurred surroundings (a cavity term read from the texture's mipmaps). A Fresnel rim, proportional to (1 &minus; N&middot;V)&sup3;, lights the edges, and a faint thin-film tint shifts with viewing angle.</p>
       <p>The body of every specimen is translucent. Each colour channel is lit through a progressively softer normal, with red, which scatters furthest in real tissue, the softest, and wraps further into shadow. Light carried through the flesh is absorbed by the Beer&ndash;Lambert law, so thin membranes glow pale while thick cores go deep and saturated, as in a siphonophore, a jelly or cast resin. Seen against the light in 3D, a forward-scattering lobe lights the edges from behind.</p>
-      <p>Occlusion is computed in the specimen&rsquo;s own texture space, which is exact for a heightfield and has none of the screen-edge artefacts of screen-space AO. For every cell, six directions are searched out to ten cells for the steepest horizon (cone-filtered through the mipmaps), and a curvature term darkens the concave crevices between ridges.</p>
+      <p>Occlusion is computed in the specimen&rsquo;s own texture space, which is exact for a heightfield and has none of the screen-edge artifacts of screen-space AO. For every cell, six directions are searched out to ten cells for the steepest horizon (cone-filtered through the mipmaps), and a curvature term darkens the concave crevices between ridges.</p>
       <p><em>Thin film</em> changes the interference colour on the wet coat as the view grazes it. <em>Caustics</em> focuses light onto the floor under the relief in 3D. Bloom spreads bright light while retaining a bounded energy across its levels; the tone shoulder compresses highlights. These are optical interpretations of the field, not extra simulated chemistry.</p>
       <p>Press <kbd class="k">I</kbd> and the dish tilts into real geometry: the height field displaces a mesh, tiled three by three so the periodic world runs to a fogged horizon. The camera settles at the isometric elevation of 35.26&deg; (arctan&nbsp;1/&radic;2). Orbit with a middle-drag, an Alt-drag or the <em>Orbit</em> pointer mode; painting still works, because each stroke is cast as a ray onto the dish. A thin-lens depth of field focuses on the orbit centre: each fragment writes a signed circle of confusion, and a half-resolution bokeh pass gathers on a golden-angle spiral, so the far terrain melts into soft discs while the centre stays sharp.</p>
     </section>
@@ -1033,7 +1033,7 @@ body.touch.hud-hidden #btn-unhide:focus-visible{opacity:1}
       <p><em>Record 10 s Clip</em> (<kbd class="k">O</kbd>) films the canvas at up to 60 frames a second, together with the soundscape's final mix, and downloads the clip when it ends: MP4 (H.264) where the browser can encode it, otherwise WebM. The bitrate scales with the canvas, from 8 to 40 Mbit/s. The interface is not filmed.</p>
       <h5>Sound</h5>
       <p>Turn on <em>Strings</em> in Performance for plucked Karplus&ndash;Strong voices. Pick position colours their harmonics and damping controls their decay. They are rendered directly into audio buffers, so high notes keep their intended pitch. A resonant bass membrane adds a drumhead-like response. Detected merges and divisions in Gray&#8211;Scott and Lenia, and sharp Boids manoeuvres, can excite these voices; those coarse detections are musical cues, not organism identification.</p>
-      <p>The soundscape is synthesized live. An 8&times;8 census of the specimen gives its density, activity, contrast and spatial entropy (the evenness of its mass). These pick a mode on a scale from Lydian (ordered, bright) to Phrygian (turbulent, dark), changed only at chord boundaries. A sub-bass, a pad voiced across three octaves and a pentatonic arpeggio follow the specimen's density, centre and restlessness. Cursor ripples bend a chime's pitch with your hand's speed. With <em>Listen</em> on, onsets in the room (a clap, a syllable) pulse the specimen under your cursor, or at a slowly drifting source when the cursor is away. Sound is analysed in the page only and never recorded or sent.</p>
+      <p>The soundscape is synthesized live. An 8&times;8 census of the specimen gives its density, activity, contrast and spatial entropy (the evenness of its mass). These pick a mode on a scale from Lydian (ordered, bright) to Phrygian (turbulent, dark), changed only at chord boundaries. A sub-bass, a pad voiced across three octaves and a pentatonic arpeggio follow the specimen's density, centre and restlessness. Cursor ripples bend a chime's pitch with your hand's speed. With <em>Listen</em> on, onsets in the room (a clap, a syllable) pulse the specimen under your cursor, or at a slowly drifting source when the cursor is away. Sound is analyzed in the page only and never recorded or sent.</p>
       <p>Everything here lives in one HTML file with no network requests. The fields are simulated in WebGL2 fragment shaders on floating-point textures; the slime mould runs up to a million agents on the GPU; the boids run on the CPU with a spatial hash. Snapshots are written as uncompressed PNG files, and each carries its model, specimen and parameters in its text chunks, so every plate keeps its own provenance.</p>
       <p class="coda">Turing named everything he studied. Typing his first name at the keyboard is said to change the view.</p>
     </section>
@@ -1044,7 +1044,7 @@ body.touch.hud-hidden #btn-unhide:focus-visible{opacity:1}
       <p>Fork the live specimen into A, the control, and B, the intervention. Their fields, agents and random streams start identical, so an untouched fork has exactly zero divergence in the same browser. Choose <em>Sliders: A</em> or <em>B</em> before changing parameters. Paint on either side of the divider; a held stroke follows the side beneath the pointer. <kbd class="k">V</kbd> evolves B while Compare is open.</p>
       <p>Drag the divider, or focus it and use the arrow keys. Split shows the two dishes; Overlay highlights differences; &Delta; map isolates them. The difference map is logarithmic and automatically ranged, so use the numeric mean and maximum |&Delta;| to compare magnitudes over time. <em>Re-sync B</em> copies A's state into B while retaining B's intervention parameters. Changing model or entering the exhibition closes the fork. Exhibition starts only when you choose it, never from idle watching. Leaving restores your original specimen, preset and view; tour stops reset other models' specimens.</p>
       <h5>Structure Analyzer &middot; A</h5>
-      <p>Move the pointer to choose a 128 &times; 128-cell window. The instrument plots radial autocorrelation G(r), the power spectrum S and a history of dominant wavelength &lambda; in cells. In Compare it samples both dishes at the same location. Boids have no lattice to analyse.</p>
+      <p>Move the pointer to choose a 128 &times; 128-cell window. The instrument plots radial autocorrelation G(r), the power spectrum S and a history of dominant wavelength &lambda; in cells. In Compare it samples both dishes at the same location. Boids have no lattice to analyze.</p>
       <p>For stripes, spot lattices and other patterns with power near one spatial frequency, angular averaging produces a Bessel-shaped correlation. The estimator corrects its first post-trough peak by 2&pi;/7.01558667 before reporting &lambda;; the marker therefore need not sit on G's peak. A clear spectral peak is the fallback. &xi; is the first 1/e crossing of G, and <em>order</em> is its post-trough peak height. Broadband or irregular patterns have only an approximate spacing; a uniform window has none.</p>
       <h5>Chronoscope and Afterimage</h5>
       <p>In Research, turn on <em>Chronoscope</em> to pin the current order parameter. Cyan shows an increase since that moment; amber shows a decrease. Unchanged tissue stays subdued. The fixed scale reaches full colour at |&Delta;s| = 0.25, with a soft knee for small changes; brightness is not a linear ruler. The legend and step count stay beside the controls.</p>
@@ -1928,7 +1928,7 @@ void main() {
 
 /* ---------- relief: the lit heightfield, seen from above ---------- */
 // occlusion, computed once per frame in the grid's own texture space (exact for a heightfield,
-// and free of the screen-edge artefacts of screen-space AO): r = horizon occlusion over six
+// and free of the screen-edge artifacts of screen-space AO): r = horizon occlusion over six
 // directions out to ten cells, cone-filtered through the mips; g = crevice, the concave
 // curvature that darkens the narrow valleys between ridges; b and a = caustic light (see below)
 //
@@ -5043,7 +5043,7 @@ const Mic = {
     const md = navigator.mediaDevices;
     if (!md || !md.getUserMedia) { toast('This browser offers no microphone access here.'); return; }
     sound.start();
-    if (!sound.ctx) { toast('Audio is unavailable, so the microphone cannot be analysed.'); return; }
+    if (!sound.ctx) { toast('Audio is unavailable, so the microphone cannot be analyzed.'); return; }
     this.busy = true;
     try {
       this.stream = await md.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
@@ -5052,7 +5052,7 @@ const Mic = {
       this.an = sound.ctx.createAnalyser();
       this.an.fftSize = 1024;
       this.an.smoothingTimeConstant = 0.35;
-      this.node.connect(this.an);            // analysed only: never routed to the speakers
+      this.node.connect(this.an);            // analyzed only: never routed to the speakers
       this.time = new Float32Array(this.an.fftSize);
       this.spec = new Float32Array(this.an.frequencyBinCount);
       this.prev = new Float32Array(this.an.frequencyBinCount);
@@ -6596,7 +6596,7 @@ const Compare = {
     if (!s) { for (let i = 1; i <= 3; i++) { set('#cmp-a' + i, '--'); set('#cmp-b' + i, '--'); } set('#cmp-d', '--'); set('#cmp-dx', ''); return; }
     if (s.kind === 'boids') {
       set('#cmp-sym', 'flock');
-      row(1, 'polarisation φ', s.polA, s.polB, v => v.toFixed(3));
+      row(1, 'polarization φ', s.polA, s.polB, v => v.toFixed(3));
       row(2, 'steering load', s.actA, s.actB, v => v.toFixed(3));
       row(3, 'evenness H', s.HA, s.HB, v => v.toFixed(3));
       set('#cmp-dk', 'twin separation ⟨|Δx|⟩');
@@ -6696,7 +6696,7 @@ const Compare = {
 })();
 
 /* ---------- Structure analyzer: the pattern's own length scale ---------- */
-// A 128 x 128 window of the order parameter is read back without stalling the GPU and analysed on the
+// A 128 x 128 window of the order parameter is read back without stalling the GPU and analyzed on the
 // CPU a slice per frame. The window is Hann-tapered and zero-padded to 256 (so no lag wraps round),
 // transformed, squared and transformed back: by the Wiener-Khinchin theorem that is the
 // autocorrelation at every lag at once. Dividing each lag by the taper's own autocorrelation removes
@@ -7458,7 +7458,7 @@ const Capsule = {
   async decode(file) {
     if (!file || file.size < 16 || file.size > this.max) throw Error('Invalid capsule size (limit 128 MiB).');
     const header = new Uint8Array(await file.slice(0, 16).arrayBuffer()), dv = new DataView(header.buffer);
-    if (new TextDecoder().decode(header.subarray(0, 7)) !== 'MORPHO1' || header[7] > 1) throw Error('Unrecognised capsule header or version.');
+    if (new TextDecoder().decode(header.subarray(0, 7)) !== 'MORPHO1' || header[7] > 1) throw Error('Unrecognized capsule header or version.');
     const jl = dv.getUint32(8, true), size = dv.getUint32(12, true);
     if (!jl || jl > this.jsonMax || size > this.max || file.size < 16 + jl) throw Error('Invalid capsule lengths.');
     let head;

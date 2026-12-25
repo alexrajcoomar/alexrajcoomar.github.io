@@ -52,12 +52,21 @@
   /* the globe's own density field, walked once for its contours. Each piece
      is two ends; the fourth, eighth, twelfth and sixteenth levels are heavier,
      as they are on the globe */
-  var fine = [], main = [];
+  var fine = [], main = [], jobs = [];
+  /* in pieces, each a few thousandths of a second or less, since the reader is
+     scrolling when this is wanted. A job is called until it says it is done */
+  function work(ms) {
+    var t0 = performance.now();
+    while (jobs.length) { if (jobs[0]()) jobs.shift(); if (performance.now() - t0 > ms) break; }
+    return !jobs.length;
+  }
   function field() {
     var P = json("atlasmini-field"); if (!P || !P.d) return;
-    var w = P.n, h = P.m, bin = atob(P.d), v = [], i, j, k;
+    var w = P.n, h = P.m, bin = atob(P.d), v = [], thin = [], thick = [], i, j, k;
     for (j = 0; j <= h; j++) { var sum = 0, row = []; for (i = 0; i < w; i++) { sum = sum + bin.charCodeAt(j * w + i) & 255; row.push(sum / P.scale); } row.push(row[0]); v.push(row); }
-    for (j = 0; j < h; j++) for (i = 0; i < w; i++) {
+    j = 0;
+    /* a row of the grid at a time */
+    function cells() { for (i = 0; i < w; i++) {
       var c = [[i, j], [i, j + 1], [i + 1, j + 1], [i + 1, j]], u = c.map(function (q) { return v[q[1]][q[0]]; });
       var lo = Math.max(1, Math.ceil(Math.min.apply(null, u))), hi = Math.min(17, Math.floor(Math.max.apply(null, u)));
       for (var L = lo; L <= hi; L++) {
@@ -69,18 +78,18 @@
           cut.push([Math.PI * ((p[1] + f * (q[1] - p[1])) / h - 0.5), lon - 2 * Math.PI * Math.round(lon / (2 * Math.PI))]);
         }
         if (cut.length === 4 && u[0] >= L !== (u[0] + u[1] + u[2] + u[3]) / 4 >= L) cut.unshift(cut.pop());
-        for (k = 0; k + 1 < cut.length; k += 2) if (Math.abs(cut[k][1] - cut[k + 1][1]) < 1) (L % 4 ? fine : main).push(cut[k], cut[k + 1]);
+        for (k = 0; k + 1 < cut.length; k += 2) if (Math.abs(cut[k][1] - cut[k + 1][1]) < 1) (L % 4 ? thin : thick).push(cut[k], cut[k + 1]);
       }
     }
-    fine = whole(fine); main = whole(main);
+    return ++j >= h; }
+    jobs = [cells, whole(thin, function (l) { fine = l; }), whole(thick, function (l) { main = l; })];
   }
   /* the pieces, joined end to end into whole lines, so that no point is worked
      out twice in a frame. Two pieces that meet share the edge of the grid they
      cross, so their ends agree to the sixth place */
-  function whole(ends) {
-    var near = {}, used = [], lines = [], i;
+  function whole(ends, done) {
+    var near = {}, used = [], lines = [], i = 0, n = 0;
     function name(q) { return q[0].toFixed(6) + " " + q[1].toFixed(6); }
-    ends.forEach(function (q, i) { var n = name(q); (near[n] = near[n] || []).push(i); });
     function on(line, end) {
       for (;;) {
         var next = near[name(end)].filter(function (j) { return !used[j >> 1]; })[0];
@@ -88,11 +97,19 @@
         used[next >> 1] = 1; end = ends[next ^ 1]; line.push(end);
       }
     }
-    for (i = 0; i < ends.length; i += 2) if (!used[i >> 1]) {
-      used[i >> 1] = 1;
-      lines.push(on([ends[i]], ends[i]).reverse().slice(0, -1).concat(on([ends[i], ends[i + 1]], ends[i + 1])));
-    }
-    return packed(lines.map(function (l) { return l.map(function (q) { return at(q[0], q[1]); }); }));
+    return function () {
+      var some = 0, l;
+      for (; n < ends.length; n++) { if (some++ === 200) return false; l = name(ends[n]); (near[l] = near[l] || []).push(n); }
+      if (some) return false;
+      for (; i < ends.length; i += 2) if (!used[i >> 1]) {
+        if (some > 200) return false;
+        used[i >> 1] = 1;
+        l = on([ends[i]], ends[i]).reverse().slice(0, -1).concat(on([ends[i], ends[i + 1]], ends[i + 1]));
+        some += l.length; lines.push(l.map(function (q) { return at(q[0], q[1]); }));
+      }
+      done(packed(lines));
+      return true;
+    };
   }
   /* what a frame needs of each point, side by side in memory; f is 1 where a line begins */
   function packed(lines) {
@@ -224,9 +241,17 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { size(); draw(); });
   new MutationObserver(function () { colours(); draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   /* nothing is worked out or drawn until the reader is two windows away */
-  function come() { if (near) return; near = true; field(); draw(); }
+  function later(f) { if (window.requestIdleCallback) requestIdleCallback(f, { timeout: 60 }); else setTimeout(f, 16); }
+  function piece() { if (!jobs.length) return; if (work(4)) draw(); else later(piece); }
+  /* and it is all done at once for a reader who has jumped here, or prints */
+  function come(now) {
+    var first = !near;
+    if (first) { near = true; field(); }
+    if (now) { if (first || jobs.length) { work(Infinity); draw(); } }
+    else if (first) { if (jobs.length) later(piece); else draw(); }
+  }
   if (window.IntersectionObserver) new IntersectionObserver(function (es, io) {
-    if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); come(); }
-  }, { rootMargin: "200% 0px" }).observe(map); else come();
-  addEventListener("beforeprint", come);
+    if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); come(es.some(function (e) { return e.boundingClientRect.top < innerHeight; })); }
+  }, { rootMargin: "200% 0px" }).observe(map); else come(true);
+  addEventListener("beforeprint", function () { come(true); });
 })();

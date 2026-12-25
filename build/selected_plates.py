@@ -293,7 +293,7 @@ def exception():
            % (rows, _svg(n * 10, len(order) * 100, '<path class="p5-warp" d="%s"/><path class="p5-ink" d="%s"/><path class="p5-ink p5-b" d="%s"/>' % (warp, ink, blue)), ends))
     label = ("The products one test lists, out of %d, under four ways of averaging the same price lines. %s."
              % (n, ". ".join("%s, %s: %d products, %s" % (says[m[0]], when[m[1]], len(on[m]), xc.dollars(f["tot"][m])) for m in order)))
-    key = "Each upright is one product, inked where that method lists it. Blue is the answer to report."
+    key = "Each upright is one product, inked where that method lists it and running on where the next one does too. Blue is the answer to report."
     return _figure("disappearing-exception", "p5", label, art, key)
 
 

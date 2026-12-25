@@ -29,7 +29,7 @@
    its full strength only away from them: in the margins, round the globe and
    the print, and between sections. It is the one thing on this site that
    moves with nobody touching it, and it is kept apart from everything a reader
-   reads: a worker draws it, so the page itself is asked for no frame.
+   reads: a worker draws it, so at rest the page itself is asked for no frame.
 
    Over it stand the stars, one for each piece, at the piece's own place and
    only in open ground. A star is somewhere to go: the hand on it is told its
@@ -42,6 +42,12 @@
    stood, as a tide goes out round a hill. That has no beginning and no end, so
    it never has to go back. And now and then, never within fifteen seconds of the
    last, one of the pieces' real links shoots across the open ground.
+
+   While the page is scrolled the finished picture is moved and not drawn: it
+   goes with the globe, larger or smaller as the globe does, and gives way to
+   the words where they are at that moment. A new one is made ten times a
+   second at most, with half the dots each way, and each dissolves into the
+   next. When the scroll has stopped the last dissolves into the full drawing.
 
    It answers the reader. A scroll carries the tide along and, on Home, the
    globe with its ground. The ground rises under a moving pointer and sinks
@@ -79,6 +85,10 @@
     var TIDE = 1 / 40, REST = 92, TURN = 1.8;       // levels a second; milliseconds between two pictures at rest; seconds a turn takes
     var N = 360, M = 180, EDGE = 3;                 // the grid the field is worked out on, a degree to a cell, and the rows past each pole
     var sunk = 0, going = false, rings = [];
+    /* while the page is scrolled: milliseconds from one finished picture to the next, its dots
+       for each of the window's, how far it reaches past the window's edges, as a part of the
+       window; and how long after the last scroll the full drawing is back, and has taken over */
+    var KEEP = 100, COARSE = 0.5, PAST = 0.25, AFTER = 140, BACK = 180, rolled = -1e9, sheets = null, keys = [], off = [0, 0], bare = 0, made = 0;
     var LEAST = 15, MEAN = 40, stars, links, read = [], pick = -1, was = -1, streak = null, due = 0, sent = [];   // seconds between two streaks: the least, and on average
     /* a spring that arrives without passing, and can be sent somewhere else
        at any moment without a jump */
@@ -89,7 +99,12 @@
       if (Math.abs(s.x - s.to) < s.near && Math.abs(s.v) < s.near * 4) { s.x = s.to; s.v = 0; return false; }
       return true;
     }
-    var scroll = spring(11, 0.5), hx = spring(16, 0.5), hy = spring(16, 0.5), high = spring(5, 0.004), lit = spring(5.5, 0.002), told = spring(9, 0.004), all = [scroll, hx, hy, high, lit, told];
+    var scroll = spring(11, 0.5), hx = spring(16, 0.5), hy = spring(16, 0.5), high = spring(5, 0.004), lit = spring(5.5, 0.002), told = spring(9, 0.004),
+      ajar = spring(5, 0.001), dive = spring(5.8, 0.001), px = spring(6, 0.002), py = spring(6, 0.002), rich = spring(6, 0.004), born = spring(3, 0.004), all = [born, scroll, hx, hy, high, lit, told, ajar, dive, px, py, rich];
+    /* the islands' own world, its sheet, what it knows of the window, its clock, the dots it is drawn with for
+       each of the ground's, which island the reader goes to, and where the names stand */
+    var WD = null, wv = null, land = null, hours = 0, coarse = 1, aim = -1, spots = "", loading = false;
+    var gv = null, g2 = null, laid = null, sheet = null, gate = [0, 0, 1, 0], eye = [0, 0, 1], reach = 1, shone = 0, shown = false;
 
     /* ---- which way the ground faces: a turn from the globe's own axes to the
        reader's, kept as a quaternion so that it goes the short way round */
@@ -119,7 +134,7 @@
     function turning(now, dt) {
       if (chasing) {
         face = between(face, to, 1 - Math.exp(-dt * 10 / TURN));
-        if (Math.acos(Math.min(1, apart(face, to))) < 5e-5) { face = to; chasing = false; }
+        if (Math.acos(Math.min(1, apart(face, to))) < 5e-5) { face = to; chasing = false; begun = -1e9; }
         return chasing;
       }
       var t = (now - begun) / 1000 / TURN;
@@ -135,19 +150,23 @@
        from them, whole in the margins and less than whole inside the column.
        Nothing is drawn under the globe or the print. x is in the window's own
        units, from its top left */
-    var MASK = "uniform sampler2D L;uniform vec2 doc,col,mid;uniform float lane,quiet,within,sy,inner,R;uniform vec4 print,box[6];" +
+    var MASK = "uniform sampler2D L;uniform vec2 doc,col,mid,off;uniform float bare,lane,quiet,within,sy,inner,R,reach,door;uniform vec4 print,box[6],gate;" +
+      /* how far the gate's own drawing has taken over from the ground: 1 at its rim, 0 out of its reach */
+      "float near(vec2 x){return gate.w<=0.?0.:gate.w*(1.-smoothstep(reach*.3,reach,log(max(distance(x,gate.xy)/gate.z,1.))));}" +
       "float allow(vec2 x){float far=texture(L,vec2(x.x,x.y+sy)/doc).r*160.,d=max(col.x-x.x,x.x-col.y),c=1.;" +
       "for(int i=0;i<6;i++){vec4 b=box[i];if(b.z<=b.x)continue;vec2 q=max(b.xy-x,x-b.zw);far=min(far,length(max(q,0.)));}" +
       "float o=max(smoothstep(12.,110.,d)*smoothstep(16.,70.,far),within*smoothstep(28.,108.,far));" +
-      "if(inner>0.)c=smoothstep(inner,inner+.13*R,distance(x,mid));" +
+      "if(inner>0.)c=smoothstep(inner-34.*min(door,1.),inner+.13*R*(1.-.6*min(door,1.)),distance(x,mid));" +
       "if(print.z>0.)c=smoothstep(1.,1.16,length((x-vec2(print.x,print.y-sy))/print.zw));" +
       /* where the links run on Work, the ground gives way to them */
       "if(lane>0.)o=smoothstep(lane+4.,lane+84.,d)*smoothstep(16.,70.,far);" +
-      "return c*mix(quiet,1.,o);}";
+      /* in its row on a narrow page the gate has less room between the words, and its lines go closer to them */
+      "if(door>1.5)o=max(o,smoothstep(3.,24.,far));" +
+      "return c*mix(quiet*(1.-min(door,1.)),1.,o)*(door>.5?near(x):1.-near(x));}";
     var FS = "#version 300 es\n" +
       "precision highp float;" + MASK +
       /* A holds the field, the share of it that is the chosen set's, the share that was the last one's, and how steep it is */
-      "uniform highp sampler2D A;uniform vec2 size,grid;uniform float k,sunk,lit,tone,base;uniform mat3 turn;uniform vec3 hand;uniform vec3 ring[3];uniform vec3 ink,tint;out vec4 o;" +
+      "uniform highp sampler2D A;uniform vec2 size,grid;uniform float k,sunk,lit,tone,base;uniform mat3 turn;uniform vec3 hand;uniform vec3 ring[3];uniform vec3 ink,tint,gold;uniform float wells,loud;out vec4 o;" +
       /* the field between its grid points: a cubic spline over the sixteen round
          it, read whole, since a chip's own mixing is too coarse for a line at
          the far edge, where a degree is sixty dots */
@@ -155,25 +174,37 @@
       "ivec2 n=ivec2(grid),c=ivec2(i);vec4 s=vec4(0.);for(int y=0;y<4;y++){int v=clamp(c.y+y+" + (EDGE - 1) + ",0,n.y+" + 2 * EDGE + ");for(int x=0;x<4;x++)s+=w[x].x*w[y].y*texelFetch(A,ivec2((c.x+x-1+2*n.x)%n.x,v),0);}return s;}" +
       /* d dots from the middle of a line w wide */
       "float line(float d,float w){return 1.-smoothstep(w*.5*k-.6,w*.5*k+.6,d*k);}" +
-      "void main(){vec2 x=vec2(gl_FragCoord.x,size.y*k-gl_FragCoord.y)/k;float al=allow(x);if(al<.002){o=vec4(0.);return;}" +
+      "void main(){vec2 x=vec2(gl_FragCoord.x,size.y*k-gl_FragCoord.y)/k-off;float al=bare>.5?1.:allow(x);if((al<.002&&(gate.w<=0.||distance(x,mid)<R))||(bare<.5&&gate.w>.99&&distance(x,gate.xy)<gate.z-4.)){o=vec4(0.);return;}" +
+      /* (nothing is worked out behind the globe or behind the open gate; elsewhere, while there is a gate, every dot is, to
+         the end: how steep a bent line is, is read from the dots beside it) */
+      /* The gate lies in the ground as a pit does on a map: the lines round it are its own levels,
+         closest where it is steepest. a is how far a place is from its rim, b from the globe's, each as
+         a logarithm, and h is nought on both, so that between the two the lines are drawn together and
+         further out they go round the pair. What was there before is seen through it as through a lens:
+         the nearer the rim, the more a line is laid along it */
+      "vec2 X=x;float pit=0.,hot=0.;if(gate.w>0.){vec2 d=x-gate.xy;float l=max(length(d),.001),a=log(max(l/gate.z,1.)),b=log(max(distance(x,mid)/(R*1.13),1.004)),h=a*b/(a+b),w=gate.w*(1.-smoothstep(reach*.5,reach,a));" +
+      "if(door>.5)al*=step(gate.z-1.,l);X=gate.xy+d*(1.-w*min(1.,gate.z*gate.z/(l*l)));pit=w*wells*exp(-2.6*h)*exp(-a*a/(reach*reach));hot=gate.w*exp(-a*2.2/(reach+.25));}" +
       /* from the paper back onto the globe: the stereographic projection undone */
-      "vec2 p=(x-mid)/R;p.y=-p.y;float q=dot(p,p);vec3 v=vec3(2.*p,1.-q)/(1.+q),w=v*turn;" +
+      "vec2 p=(X-mid)/R;p.y=-p.y;float q=dot(p,p);vec3 v=vec3(2.*p,1.-q)/(1.+q),w=v*turn;" +
       "float lat=asin(clamp(w.y,-1.,1.)),lon=atan(w.x,w.z),rad=R*(1.+q)*.5,deg=rad*.0174533;" +
       "vec4 F=field(vec2(lon/6.2831853*grid.x,(lat/3.14159265+.5)*grid.y));" +
       "float f=F.r,mine=mix(F.b,F.g,lit),up=0.;" +
       "vec2 h=x-hand.xy;up+=hand.z*exp(-dot(h,h)/30000.);" +
       "for(int i=0;i<3;i++){if(ring[i].z<0.)continue;float d=distance(x,ring[i].xy)-ring[i].z*620.;up+=1.1*exp(-ring[i].z*2.6)*exp(-d*d/3600.);}" +
-      "float g=f+sunk+up*smoothstep(.1,1.2,f),s=max(mix(F.a/rad,length(vec2(dFdx(g),dFdy(g)))*k,smoothstep(0.,.02,up)),1e-6),n=floor(g+.5),of=smoothstep(.25,.6,mine);" +
+      "float g=f+sunk+pit+up*smoothstep(.1,1.2,f),s=max(mix(F.a/rad,length(vec2(dFdx(g),dFdy(g)))*k,smoothstep(0.,.02,up+pit)),1e-6),n=floor(g+.5),of=smoothstep(.25,.6,mine);" +
       /* every fourth level is an index line, as on the globe; each time the scale doubles
          a finer line comes in halfway between the ones there are */
-      "bool main4=mod(n,4.)<.5;float a=line(abs(g-n)/s,(main4?1.7:1.05)+.5*of)*(main4?1.:mix(.74,.9,of));" +
+      "bool main4=mod(n,4.)<.5;float a=line(abs(g-n)/s,(main4?1.7:1.05)+.5*of+.7*hot*min(door,1.))*(main4?1.:mix(.74,.9,max(of,hot)));" +
       "float cut=1.;for(int i=0;i<4;i++){cut*=2.;float in1=smoothstep(4.6*cut,11.*cut,deg);if(in1<=0.)break;" +
       "float gi=g*cut,ni=floor(gi+.5);if(mod(ni,2.)>.5)a=max(a,in1*mix(.42,.7,of)*pow(.82,float(i))*line(abs(gi-ni)/cut/s,.9));}" +
       /* a line fades where the ground is flat, and is born faint at its foot; the rest gives way to the chosen set */
-      "a*=smoothstep(.0012,.006,s)*smoothstep(.15,1.1,f)*mix(1.,.6,tone*(1.-of));" +
+      "a*=smoothstep(.0012,.006,s)*smoothstep(.15,1.1,f+pit)*mix(1.,.6,tone*(1.-of));" +
       /* the parallels and meridians every thirty degrees, the equator strongest */
       "float ll=abs(degrees(lat)),dp=abs(mod(ll+15.,30.)-15.)*deg,dm=abs(mod(degrees(lon)+15.,30.)-15.)*cos(lat)*deg;bool eq=ll<15.;" +
       "float e=max(line(dp,eq?1.3:.8)*(eq?.8:.36),line(dm,.8)*.36*smoothstep(88.,80.,ll));" +
+      /* the gate's own part has a sheet to itself, and may be as strong as it likes: at the edge of its
+         reach the ground's own grey and strength, at its rim gold and whole */
+      "if(door>.5){float st=mix(loud,1.,pow(hot,.75)),b=max(a*st,e*.8*loud*(1.-hot))*al;vec3 q=mix(mix(ink,tint*base,of*(1.-hot)),gold,smoothstep(.02,.42,hot));o=vec4(q*b,b);return;}" +
       "float b=a*al*mix(base,1.,of);o=a>=e?vec4(mix(ink,tint,of)*b,b):vec4(ink*e*al*base,e*al*base);}";
 
     /* the marks themselves, as the globe has them, thinning out away from it */
@@ -181,10 +212,10 @@
       "precision highp float;in vec3 at;uniform vec2 size;uniform float k,tone,base,others;uniform vec2 bit;uniform mat3 turn;" + MASK +
       "out float al,own,hue;flat out float hollow,wide;void main(){vec3 v=turn*vec3(cos(at.y)*sin(at.x),sin(at.y),cos(at.y)*cos(at.x));" +
       "gl_Position=vec4(9.,9.,0.,1.);gl_PointSize=1.;al=0.;own=0.;hue=0.;hollow=floor(at.z/" + (1 << 15) + ".);wide=1.;if(v.z<-.98)return;" +
-      "vec2 q=vec2(v.x,-v.y)/(1.+v.z),x=mid+q*R;if(x.x<0.||x.y<0.||x.x>size.x||x.y>size.y)return;" +
+      "vec2 q=vec2(v.x,-v.y)/(1.+v.z),x=mid+q*R,e=x+off;if(e.x<0.||e.y<0.||e.x>size.x||e.y>size.y)return;" +
       "hue=bit.x<0.?others*(1.-hollow):mod(floor(at.z/exp2(bit.x)),2.)*bit.y;float far=length(q);" +
-      "own=mix(others*(1.-smoothstep(1.4,3.,far))*mix(1.,.45,tone),1.-smoothstep(bit.x<0.?1.4:2.5,bit.x<0.?3.:4.,far),hue);al=allow(x)*own*mix(base,1.,hue);if(al<.004)return;" +
-      "wide=(1.7+.5*min(far,2.)+.5*hue)*k*clamp(R/240.,.5,1.);gl_Position=vec4(x.x/size.x*2.-1.,1.-x.y/size.y*2.,0.,1.);gl_PointSize=2.*wide+4.;}";
+      "own=mix(others*(1.-smoothstep(1.4,3.,far))*mix(1.,.45,tone),1.-smoothstep(bit.x<0.?1.4:2.5,bit.x<0.?3.:4.,far),hue);al=(bare>.5?1.:allow(x))*own*mix(base,1.,hue);if(al<.004)return;" +
+      "wide=(1.7+.5*min(far,2.)+.5*hue)*k*clamp(R/240.,.5,1.);gl_Position=vec4(e.x/size.x*2.-1.,1.-e.y/size.y*2.,0.,1.);gl_PointSize=2.*wide+4.;}";
     var FM = "#version 300 es\nprecision highp float;in float al,own,hue;flat in float hollow,wide;uniform float k,clear;uniform vec3 ink,tint;out vec4 o;" +
       "void main(){float r=length(gl_PointCoord-.5)*(2.*wide+4.),a=(hollow>.5?1.-smoothstep(.5*k-.5,.5*k+.5,abs(r-wide)):1.-smoothstep(wide-.5,wide+.5,r));o=clear>.5?vec4(0.,0.,0.,a*own):vec4(mix(ink,tint,hue)*a*al,a*al);}";
 
@@ -199,7 +230,7 @@
       "if(v.z>.05||v.z<-.985)return;vec2 x=mid+vec2(v.x,-v.y)/(1.+v.z)*R;if(x.x<-20.||x.y<-20.||x.x>size.x+20.||x.y>size.y+20.)return;" +
       "float a=clear(allow(x));if(a<.01)return;vec3 n=normalize(st.xyz+vec3(0.,.02,0.)-st.xyz*st.y*.02);n=turn*n;vec2 y=mid+vec2(n.x,-n.y)/(1.+n.z)*R-x;north=length(y)>1e-4?normalize(y):north;" +
       "hue=bit.x<0.?0.:mod(floor(of.x/exp2(bit.x)),2.)*bit.y;hue=max(hue,gl_VertexID==pick?told:0.);al=a*mix(base*mix(1.,.55,tone),1.,hue);" +
-      "arm=(6.5+11.*st.w)*clamp(R/240.,.7,1.);half0=arm+3.;gl_Position=vec4(x.x/size.x*2.-1.,1.-x.y/size.y*2.,0.,1.);gl_PointSize=2.*half0*k;}";
+      "arm=(6.5+11.*st.w)*clamp(R/240.,.7,1.);half0=arm+3.;x+=off;gl_Position=vec4(x.x/size.x*2.-1.,1.-x.y/size.y*2.,0.,1.);gl_PointSize=2.*half0*k;}";
     var FT = "#version 300 es\nprecision highp float;in float al,hue;flat in float full,arm,half0;flat in vec2 north;uniform float k,clearing;uniform vec3 ink,tint;out vec4 o;" +
       "void main(){vec2 p=(gl_PointCoord-.5)*2.*half0,d=abs(vec2(dot(p,north),dot(p,vec2(-north.y,north.x))));float r=length(p),e=.55/k,l=max(d.x,d.y),w=min(d.x,d.y),t=clamp((l-4.)/max(arm-4.,1.),0.,1.);" +
       "float s=(1.-smoothstep(mix(.8,.36,t)-e,mix(.8,.36,t)+e,w))*smoothstep(3.6,4.4,l)*(1.-smoothstep(arm-1.,arm,l));" +
@@ -207,13 +238,55 @@
       "float q=max(1.-smoothstep(4.,6.,r),(1.-smoothstep(1.5,3.,w))*(1.-smoothstep(arm-1.,arm+1.,l)));" +
       "o=clearing>.5?vec4(0.,0.,0.,q*min(1.,al*2.)):vec4(mix(ink,tint,hue)*s*al,s*al);}";
     /* a line from one piece to another: the great circle between them, or a part of it */
-    var PARTS = 64, VL = "#version 300 es\nprecision highp float;uniform vec2 size,mid,part;uniform vec3 a,b;uniform float R,wide;uniform mat3 turn;out float u,side;out float al;" +
+    var PARTS = 64, VL = "#version 300 es\nprecision highp float;uniform vec2 size,mid,off,part;uniform vec3 a,b;uniform float R,wide;uniform mat3 turn;out float u,side;out float al;" +
       "vec3 on(float t){float w=acos(clamp(dot(a,b),-1.,1.));return turn*(sin((1.-t)*w)*a+sin(t*w)*b)/sin(w);}vec2 flat2(vec3 v){return mid+vec2(v.x,-v.y)/max(1.+v.z,.004)*R;}" +
       "void main(){u=float(gl_VertexID/2)/" + PARTS + ".;side=float(gl_VertexID%2)*2.-1.;float t=mix(part.x,part.y,u);vec3 v=on(t);al=smoothstep(-.985,-.95,v.z);" +
-      "vec2 x=flat2(v),y=flat2(on(t+.002))-flat2(on(t-.002));y=normalize(y+vec2(1e-6));x+=vec2(-y.y,y.x)*side*(wide*.5+1.);side*=wide*.5+1.;gl_Position=vec4(x.x/size.x*2.-1.,1.-x.y/size.y*2.,0.,1.);}";
+      "vec2 x=flat2(v),y=flat2(on(t+.002))-flat2(on(t-.002));y=normalize(y+vec2(1e-6));x+=vec2(-y.y,y.x)*side*(wide*.5+1.);side*=wide*.5+1.;x+=off;gl_Position=vec4(x.x/size.x*2.-1.,1.-x.y/size.y*2.,0.,1.);}";
     var FL = "#version 300 es\nprecision highp float;in float u,side,al;uniform vec2 size;uniform float k,wide,much,tail,base,clearing;uniform vec3 ink,tint;out vec4 o;" + MASK + OPEN +
-      "void main(){vec2 x=vec2(gl_FragCoord.x,size.y*k-gl_FragCoord.y)/k;float w=wide*.5*mix(1.,mix(.45,1.,u),tail),a=clear(allow(x))*al*much*mix(1.,u*u,tail)*(1.-smoothstep(w-.5/k,w+.5/k,abs(side)));o=clearing>.5?vec4(0.,0.,0.,a):vec4(mix(tint,ink*base,tail)*a,a*mix(1.,base,tail));}";
+      "void main(){vec2 x=vec2(gl_FragCoord.x,size.y*k-gl_FragCoord.y)/k-off;float w=wide*.5*mix(1.,mix(.45,1.,u),tail),a=clear(allow(x))*al*much*mix(1.,u*u,tail)*(1.-smoothstep(w-.5/k,w+.5/k,abs(side)));o=clearing>.5?vec4(0.,0.,0.,a):vec4(mix(tint,ink*base,tail)*a,a*mix(1.,base,tail));}";
+    /* a finished picture, or two, laid where the ground stands now and masked by what is read
+       now. m brings a place of the window to a place of the picture, 0 to 1 each way, and s is
+       the share of its sheet the picture fills; past its edge it runs out within a few dots, and
+       there the older one leaves the place to the newer */
+    var FK = "#version 300 es\nprecision highp float;" + MASK + "uniform sampler2D P0,P1;uniform vec4 m0,m1;uniform vec2 s0,s1,size;uniform float k,over;out vec4 o;" +
+      "float there(vec2 p){vec2 d=min(p,1.-p);return clamp(1.+25.*min(d.x,d.y),0.,1.);}" +
+      "vec4 take(sampler2D P,vec2 p,vec2 s){p=clamp(p,.001,.999);return texture(P,vec2(p.x,1.-p.y)*s);}" +
+      "void main(){vec2 x=vec2(gl_FragCoord.x,size.y*k-gl_FragCoord.y)/k,p=x*m0.xy+m0.zw,q=x*m1.xy+m1.zw;float al=allow(x);if(al<.002){o=vec4(0.);return;}" +
+      "o=mix(take(P1,q,s1)*there(q),take(P0,p,s0),there(p)*(1.-over))*al;}";
 
+    /* ---- the gate: a round opening beside the globe, out of the ground's own lines, and what is
+       seen through it, the sea of cloud and the four islands of the page it leads to. HEADG and
+       BACKG are its rim and its wall, drawn wherever it is. Between them stands first only the
+       light, ruled across (DAWN); and from the first time a reader comes near it the world itself:
+       that page's own drawing, brought here and drawn on a sheet of its own (WD), which
+       the rim and the wall are then laid over. clear says how far it has taken the light's place */
+    var HEADG = "#version 300 es\nprecision highp float;precision highp sampler2D;uniform vec2 size,par;uniform vec4 gate,eye,orb,lamp;uniform float k,SP,span,dip,wide,tide,lens,clear;out vec4 o;" +
+      "const vec3 NIGHT=vec3(.043,.058,.168),INDIGO=vec3(.085,.09,.27),PLUM=vec3(.225,.135,.29),AMBER=vec3(.985,.70,.39),ROSE=vec3(.80,.47,.50),VIOLET=vec3(.42,.43,.74),MOON=vec3(.70,.75,.95);" +
+      "float sat(float x){return clamp(x,0.,1.);}" +
+      /* a family of lines at the whole numbers of q, each as wide as the light t, and as many left out as the dots cannot hold */
+      "float ink(float q,float lod,float t){float l=floor(lod),f=lod-l,u=q*exp2(-l),n=floor(u+.5),g=max(length(vec2(dFdx(q),dFdy(q)))*exp2(-l),1e-5);bool odd=abs(mod(n,2.))>.5;t=sat(t);float big=min(1.,t*(1.+f)),w=odd?2.*t-big:big;" +
+      "return mix(sat((mix(-g*.5,.5+g*.5,w)-abs(u-n))/g+.5),t,smoothstep(.5,1.,g));}" +
+      "float inkA(float q,float t){return ink(q,log2(max(SP*length(vec2(dFdx(q),dFdy(q))),1e-6)),t);}" +
+      /* the sky's light at a place, and its two colours: e is the height over the horizon and v the way to the side, both in the lens's own lengths */
+      "void sky(float e,float v,float streak,out float t,out vec3 dk,out vec3 lt){float side=exp(-v*v*2.2),near=exp(-max(e,0.)*4.6),glow=near*side,side2=exp(-v*v*.9);" +
+      "t=min(.84,.06+.70*glow+.20*near*side2+streak*(.09+.55*glow+.20*near)*smoothstep(.66,.05,e)*mix(.35,1.,side2));" +
+      "dk=mix(mix(NIGHT,INDIGO,.55),PLUM,sat(near*.62+glow*.5));lt=mix(VIOLET,mix(ROSE,AMBER,sat(glow*1.5+streak*.3)),sat(near*1.35));}";
+    var DAWN = "vec3 world(vec2 p){float e=(eye.y-p.y)/eye.z,v=(p.x-eye.x)/eye.z,t;vec3 dk,lt;sky(e,v,0.,t,dk,lt);vec3 up=mix(dk,lt,ink(p.y/SP*k,0.,t));" +
+      "float z=1./max(-e,.004),q=z*5.+sin(v*z*2.1+z)*.5+sin(v*z*5.3)*.2,s=.12+.55*exp(-v*v*3.)*exp(e*2.4);vec3 sea=mix(mix(INDIGO,PLUM,.45*t),mix(VIOLET,AMBER,exp(-v*v*2.)),inkA(q,s));return mix(up,sea,smoothstep(-.6,.6,(p.y-eye.y)*k));}";
+    var BACKG = "void main(){vec2 x=vec2(gl_FragCoord.x,size.y*k-gl_FragCoord.y)/k,d=x-gate.xy;float r=gate.z,l=length(d);o=vec4(0.);" +
+      /* outside it, the light it lets out */
+      "if(l>r+1.){float halo=.24*exp(-(l-r)/(r*.13))*(1.-smoothstep(r*1.4,r*1.8,l));vec2 e=x-orb.xy;float f=length(e)-orb.z,to=max(dot(e/max(length(e),1.),normalize(gate.xy-orb.xy)),0.);" +
+      "float limb=(exp(-abs(f-orb.z*.012)/(orb.z*.007))*.95+.32*exp(-max(f,0.)/(orb.z*.045)))*pow(to,orb.w)*(1.-smoothstep(.62,.96,l/span));halo=gate.w*max(halo,limb)*smoothstep(-.5,1.5,f);o=vec4(lamp.rgb*halo,halo*lamp.a);return;}" +
+      /* the opening is as deep as it is open: a round wall goes back from the rim to a smaller round,
+         which stands aside as the reader moves. s is how far back the wall is met. Its lines are left out where there
+         are too many, and none is ever put in between: near the rim, where it is bright, that would leave gaps finer than a dot */
+      "vec2 far=par*r*.16;float w=wide,A=dot(far,far)-r*r*w*w,B=2.*(r*r*w-dot(d,far)),Q=l*l-r*r,s=w<.004?2.:-2.*Q/(B+sqrt(max(B*B-4.*A*Q,0.)));" +
+      "vec3 c=world(x-par*eye.z*.06);float open=1.;" +
+      "float an=atan(d.y,d.x),lip=(r-l);if(w>=.004){float turn=sin(an*3.+1.3)*.35+sin(an*7.-tide*.8)*.16+sin(an*2.-.6)*.4,q=(s*(1.+.18*turn)+.03*turn)*lens-tide;" +
+      "float t=.10+.75*exp(-s*5.)+.42*exp(-(1.-s)*7.)+.10*turn;vec3 wall=mix(mix(NIGHT,INDIGO,.7),mix(VIOLET,AMBER,sat(.25+.9*exp(-s*2.6)+.6*exp(-(1.-s)*5.)+.25*turn)),ink(q,max(log2(max(SP*length(vec2(dFdx(q),dFdy(q))),1e-6)),0.),t));" +
+      "open=smoothstep(-.7,.7,(s-1.)*r*w*k);c=mix(wall,c,open);}" +
+      /* and its rim, one bright line */
+      "float edge=exp(-lip*lip/(1.1+r*.006))*(1.-dip),a=gate.w*smoothstep(-.6,.6,lip*k+.6),there=open*clear*(1.-edge);c=mix(c*(1.-open*clear),mix(AMBER,vec3(1.,.93,.78),.45),edge);o=vec4(c,1.-there)*a*smoothstep(-.6,.6,(length(x-orb.xy)-orb.z)*k);}";
     function open(z) {
       var u = Uint8Array.from(atob(z), function (q) { return q.charCodeAt(0); });
       return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer().then(function (b) { return new Uint8Array(b); });
@@ -228,7 +301,7 @@
 
     /* ---- the field, from the marks: at each cell the sum of one bell for each
        mark near it, and beside it the same sum for each set of pieces */
-    var PF, PM, PT, PL, at, count = 0, marks = null, crosses, state, none, sums, whole, steep, ground, lay, has = -1, had = -1;
+    var PF, PM, PT, PL, PK, PG, at, count = 0, marks = null, crosses, state, none, sums, whole, steep, ground, lay, has = -1, had = -1;
     function field() {
       var K = pack.kernel, H = Math.PI / M, W = 2 * Math.PI / N, reach = Math.acos(1 - K[3]), sin = [], cos = [], sn = [], cs = [], i, j, q, c, d, e, r;
       var many = pack.names.length, all = new Float32Array(N * (M + 1)); sums = pack.names.map(function () { return new Float32Array(N * (M + 1)); });
@@ -303,6 +376,7 @@
         gl.activeTexture(gl.TEXTURE0 + j); gl.bindTexture(gl.TEXTURE_2D, t);
         [[gl.TEXTURE_MIN_FILTER, j ? gl.LINEAR : gl.NEAREST], [gl.TEXTURE_MAG_FILTER, j ? gl.LINEAR : gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(function (q) { gl.texParameteri(gl.TEXTURE_2D, q[0], q[1]); });
       });
+      if (gv) try { g2 = gv.getContext("2d"); PG = program(VS, HEADG + DAWN + BACKG); } catch (e) { PG = null; } if (gv && !PG) postMessage("no gate");
       PT = program(VT, FT); PL = program(VL, FL); stars = pack.stars; links = pack.links; none = gl.createVertexArray();
       crosses = gl.createVertexArray(); gl.bindVertexArray(crosses);
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([].concat.apply([], stars.map(function (q) { return q.slice(0, 4); }))), gl.STATIC_DRAW);
@@ -310,6 +384,8 @@
       state = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, state);
       i = gl.getAttribLocation(PT.p, "of"); gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 2, gl.FLOAT, false, 0, 0); gl.bindVertexArray(null);
       opened(read);
+      /* without it the ground is drawn whole at every frame, scrolled or not */
+      try { PK = program(VS, FK); } catch (e) { PK = null; }
       took = performance.now() - a;
       return true;
     }
@@ -332,6 +408,7 @@
       for (i = 0; i < b.length; i += 4) if (b[i + 2] > b[i]) { h = Math.max(b[i] - x, x - b[i + 2], 0); v = Math.max(b[i + 1] - y, y - b[i + 3], 0); f = Math.min(f, Math.sqrt(h * h + v * v)); }
       if (seen.inner > 0) c = ramp(seen.inner, seen.inner + 0.13 * seen.r, Math.sqrt(Math.pow(x - seen.x, 2) + Math.pow(y - seen.y, 2)));
       if (seen.print[2] > 0) c = ramp(1, 1.16, Math.sqrt(Math.pow((x - seen.print[0]) / seen.print[2], 2) + Math.pow((y - seen.print[1] + scroll.to) / seen.print[3], 2)));
+      if (gate[3] > 0) c *= 1 - gate[3] * (1 - ramp(reach * 0.3, reach, Math.log(Math.max(1, Math.sqrt(Math.pow(x - gate[0], 2) + Math.pow(y - gate[1], 2)) / gate[2]))));
       return c * Math.max(ramp(12, 110, d) * ramp(16, 70, f), seen.within * ramp(28, 108, f));
     }
     /* the star at a place of the window, if one is near and in the open */
@@ -407,24 +484,160 @@
       return [1 - 2 * (b * b + c * c), 2 * (a * b + w * c), 2 * (a * c - w * b), 2 * (a * b - w * c), 1 - 2 * (a * a + c * c), 2 * (b * c + w * a), 2 * (a * c + w * b), 2 * (b * c - w * a), 1 - 2 * (a * a + b * b)];
     }
     function shared(u, w, h, k) {
-      gl.uniformMatrix3fv(u.turn, false, matrix());
+      gl.uniform4fv(u.gate, gate); gl.uniform1f(u.reach, reach); gl.uniform1f(u.door, 0); if (u.wells) gl.uniform1f(u.wells, 5 + 9 * ajar.x);
+      gl.uniformMatrix3fv(u.turn, false, matrix()); gl.uniform2f(u.off, off[0], off[1]); gl.uniform1f(u.bare, bare);
       gl.uniform2f(u.size, w / k, h / k); gl.uniform2f(u.mid, seen.x, seen.y); gl.uniform1f(u.R, seen.r); gl.uniform1f(u.k, k);
       gl.uniform1i(u.L, 1); gl.uniform2f(u.doc, doc[0], doc[1]); gl.uniform2f(u.col, seen.col[0], seen.col[1]);
       gl.uniform1f(u.lane, seen.lane); gl.uniform1f(u.quiet, seen.quiet); gl.uniform1f(u.within, seen.within); gl.uniform1f(u.sy, scroll.to); gl.uniform1f(u.inner, seen.inner);
       gl.uniform4fv(u.print, seen.print); gl.uniform4fv(u.box, seen.box); gl.uniform3fv(u.ink, seen.ink); gl.uniform3fv(u.tint, seen.tint); gl.uniform1f(u.base, seen.base);
       gl.uniform1f(u.tone, seen.calm ? 0 : (has < 0 ? 0 : lit.x) + (had < 0 ? 0 : 1 - lit.x)); gl.uniform1f(u.others, seen.inner ? Math.max(0, Math.min(1, (seen.r - 90) / 60)) : 0);
     }
-    function draw(now) {
-      var a = performance.now(), r = [], i, k = seen.k * less, w = Math.round(seen.w * k), h = Math.round(seen.h * k), U = PF.u;
+    /* the window's own dots, as many as this machine draws */
+    function fitted() {
+      var k = seen.k * less, w = Math.round(seen.w * k), h = Math.round(seen.h * k);
       if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      return [w, h, k];
+    }
+    function draw(now) {
+      var a = performance.now(), d = fitted();
       gl.viewport(0, 0, cv.width, cv.height);
+      doorway(now, d[0], d[1], d[2]);
+      compose(now, d[0], d[1], d[2]);
+      frames++; spent += performance.now() - a;
+    }
+    /* ---- the gate. Where it stands is given in the globe's own radii from its middle, shut and
+       open, so it goes with the globe; it shuts and goes out as the page leaves its head */
+    function mix(a, b, t) { return a + (b - a) * t; }
+    function where() {
+      var g = seen.gate, p = seen.px, t = ajar.x, d = dive.x, e = d * d * (3 - 2 * d), big, to = seen.tall ? [1, 0.61, 0.766] : [0.72, 0.485, 1.05];
+      gate[3] = 0; if (!g || !gv || !PG) return false;
+      gate[3] = born.x * Math.max(p ? (p[1] > -3 * p[2] && p[1] < seen.h + 3 * p[2] ? 1 : 0) : 1 - ramp(60, 330, seen.at < 0 ? scroll.x : seen.at), e); if (gate[3] < 0.004) { gate[3] = 0; return false; }
+      gate[0] = seen.x + seen.r * mix(g[0], g[3], t); gate[1] = seen.y + seen.r * mix(g[1], g[4], t); gate[2] = seen.r * mix(g[2], g[5], t); reach = mix(1.2, 1.55, t);
+      if (p) { gate[0] = p[0]; gate[1] = p[1]; gate[2] = p[2]; reach = 1.1; }
+      eye = p ? [p[0], p[1] - p[2] * 0.06, p[2] * 1.62] : [seen.x + seen.r * mix(g[6], g[8], t), seen.y + seen.r * mix(g[7], g[9], t), gate[2] * 1.62];
+      half = p ? p[2] * 0.95 : seen.r * mix(g[2] * 0.92, g[10], t);
+      if (d > 0) { big = Math.sqrt(seen.w * seen.w + seen.h * seen.h) * 0.62; gate[0] = mix(gate[0], seen.w / 2, e); gate[1] = mix(gate[1], seen.h / 2, e); gate[2] = gate[2] * Math.pow(big / gate[2], e);
+        /* where nothing but the light is there yet, the light stands as it will on that page */
+        if (!land) eye = [mix(eye[0], seen.w * to[0], e), mix(eye[1], seen.h * to[1], e), eye[2] * Math.pow(seen.h * to[2] / eye[2], e)]; }
+      return true;
+    }
+    /* ---- the world through it. Seen from Home the four islands stand closer together than they do on
+       their own page, and the eye is higher, so that each has its place in the opening and its name
+       stands clear. As the reader goes through, they draw apart and the eye comes down to where that
+       page begins: at its head, or at one island if that was pressed, with the ring turned to bring
+       it round. At the end nothing is left over: the same eye, the same window, the same ruling, and
+       so the same picture */
+    var half = 1;
+    function camera() {
+      var t = ajar.x, d = dive.x, e = d * d * (3 - 2 * d), a = WD.view(0), b = WD.view(aim < 0 ? 0 : land.y0), lo = 9, hi = -9, i, q, c = {}, f, turn,
+        /* a narrow opening is looked into from higher up, where the four stand over one another and not side by side */
+        wide = ramp(0.25, 0.62, half / gate[2]);
+      if (e >= 1) { b.f = land.f; b.turn = aim < 0 ? 0 : aim; b.s = aim < 0 ? 0 : land.y0; b.win = [seen.w, seen.h + 2 * land.m]; return b; }
+      b.lean = WD.lean(b.go); a.lean = 0.32; a.near = mix(0.46, 0.52, wide); b.near = 1; a.z = -land.f; a.y = land.rim - land.f * mix(0.92, 0.6, wide);
+      WD.turned(0); a.f = 1; a.off = 0; for (i = 0; i < WD.many; i++) { q = WD.spot(i, a); lo = Math.min(lo, q[0] - land.r * mix(0.55, 0.95, wide) * q[2]); hi = Math.max(hi, q[0] + land.r * mix(0.55, 0.95, wide) * q[2]); }
+      f = Math.min(2 * half / (hi - lo), gate[2] * 2.6); a.off = eye[0] - f * (lo + hi) / 2 + px.x * gate[2] * 0.05; a.hz = eye[1] + py.x * gate[2] * 0.03; a.f = f;
+      /* the reader's hand moves the eye a little to the side and up, and near things pass before far ones */
+      a.x = px.x * land.f * 0.10; a.y += py.x * land.f * 0.05;
+      ["x", "y", "z", "off", "hz", "go", "lean", "near"].forEach(function (n) { c[n] = mix(a[n], b[n], e); }); c.f = f * Math.pow(land.f / f, e); c.veil = 0;
+      turn = aim < 0 ? 0 : aim > WD.many / 2 ? aim - WD.many : aim; c.turn = turn * e; c.s = (aim < 0 ? 0 : land.y0) * e;
+      c.win = [seen.w * c.f / land.f, (seen.h + 2 * land.m) * c.f / land.f];
+      return c;
+    }
+    /* only the round opening is drawn, on a sheet as large as it is when it is open, and with two dots
+       each way to a point where the screen itself has fewer, since a small picture of fine lines needs them. From the moment the reader
+       goes through, the sheet is the window's own size, with that page's margin over and under it. It
+       answers with where on the sheet the picture is, and where in the window it goes */
+    function world(dt, k) {
+      var g = seen.gate, q = k * coarse, all = dive.to > 0 || dive.x > 0, e = dive.x >= 1, r = gate[2] + 1, x = Math.max(0, gate[0] - r), y = Math.max(0, gate[1] - r), w = Math.min(seen.w, gate[0] + r) - x, h = Math.min(seen.h, gate[1] + r) - y, z, W, H, c, s = "", i, p, n, o = WD.gl;
+      if (w < 1 || h < 1) return null;
+      if (land.w !== seen.w || land.h !== seen.h) { land = WD.laid(seen.w, seen.h); land.w = seen.w; land.h = seen.h; }
+      if (all) { W = Math.round(seen.w * q); H = Math.round((seen.h + 2 * land.m) * q); if (e) { x = y = 0; w = seen.w; h = seen.h; } z = e ? q : Math.min(W / w, H / h, Math.max(q, (k < 1.2 ? 1.8 : k) * coarse)); }
+      else { n = seen.px ? gate[2] : seen.r * g[5]; z = (k < 1.2 ? 1.8 : k) * coarse; W = Math.ceil(Math.min(seen.w, 2 * n + 4) * z); H = Math.ceil(Math.min(seen.h, 2 * n + 4) * z); }
+      if (wv.width !== W || wv.height !== H) { wv.width = W; wv.height = H; }
+      c = camera(); hours += dt; n = e ? land.m : 0; c.org = e ? [0, 0] : [x, y + land.m]; c.sp = mix(mix(2.2, 2.7, ajar.x), WD.line(q), dive.x); c.wide = [x - 60, x + w + 60];
+      o.enable(o.SCISSOR_TEST); o.scissor(0, H - Math.ceil((h + 2 * n) * z) - 1, Math.ceil(w * z) + 1, Math.ceil((h + 2 * n) * z) + 1);
+      WD.draw(c.s, hours, c, c.turn, z);
+      if (!dive.to && !seen.px && ajar.to) { for (i = 0; i < WD.many; i++) { p = WD.spot(i, c); s += (i ? " " : "") + p[0].toFixed(1) + " " + p[1].toFixed(1) + " " + p[2].toFixed(4) + " " + p[3].toFixed(0); } if (s !== spots) { spots = s; postMessage({ spots: s }); } }
+      return [0, n * z, w * z, h * z, x * k, y * k, w * k, h * k];
+    }
+    function through(P, w, h, k) {
+      var U = P.u, t = ajar.x, d = dive.x;
+      gl.useProgram(P.p); gl.uniform2f(U.size, w / k, h / k); gl.uniform1f(U.k, k); gl.uniform4fv(U.gate, gate); gl.uniform4f(U.eye, eye[0], eye[1], eye[2], 0); gl.uniform2f(U.par, px.x, py.x); gl.uniform4fv(U.lamp, seen.lamp); gl.uniform1f(U.span, gate[2] * Math.exp(reach)); gl.uniform4f(U.orb, seen.x, seen.y, globe(), mix(9, 3.2, t));
+      gl.uniform1f(U.SP, mix(mix(3, 4, t), 4.6, d) * k); gl.uniform1f(U.dip, d); gl.uniform1f(U.wide, mix(0.10, 0.17, t) * (1 - Math.min(1, d * 1.6)));
+      gl.uniform1f(U.tide, sunk % 4 * 2); gl.uniform1f(U.lens, mix(5, 15, t)); gl.uniform1f(U.clear, land ? rich.x : 0);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    /* the globe stands before it, and gives way as the reader goes through */
+    function globe() { return seen.r * Math.max(0, 1 - 3 * dive.x); }
+    var was2 = 0;
+    function doorway(now, w, h, k) {
+      if (dive.to && dive.x > 0.985) { dive.x = 1; dive.v = 0; }
+      var on = where(), a, b, c, d, R;
+      if (!on) { if (laid) { g2.clearRect(laid[0], laid[1], laid[2], laid[3]); laid = null; } return; }
+      R = gate[2] * Math.exp(reach) + 2; a = Math.max(0, Math.floor((gate[0] - R) * k)); b = Math.max(0, Math.floor((gate[1] - R) * k)); c = Math.min(w, Math.ceil((gate[0] + R) * k)) - a; d = Math.min(h, Math.ceil((gate[1] + R) * k)) - b;
+      if (c < 1 || d < 1) { gate[3] = 0; return; }
+      gl.enable(gl.SCISSOR_TEST); gl.scissor(a, h - b - d, c, d); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.disable(gl.BLEND);
+      gl.useProgram(PF.p); levels(now, w, h, k); gl.uniform1f(PF.u.door, seen.px ? 2 : 1); gl.uniform1f(PF.u.loud, seen.loud); gl.uniform3fv(PF.u.gold, seen.gold); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.enable(gl.BLEND); gl.blendEquation(gl.FUNC_ADD); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      through(PG, w, h, k);
+      gl.disable(gl.SCISSOR_TEST);
+      if (gv.width !== w || gv.height !== h) { gv.width = w; gv.height = h; laid = null; }
+      if (laid) g2.clearRect(laid[0], laid[1], laid[2], laid[3]);
+      if (land && rich.x > 0) {
+        var q = world(Math.min(0.1, Math.max(0, (now - was2) / 1000)), k); was2 = now;
+        if (q) {
+          g2.save(); g2.beginPath(); g2.arc(gate[0] * k, gate[1] * k, gate[2] * k, 0, 7); g2.clip(); g2.globalAlpha = gate[3];
+          g2.drawImage(wv, q[0], q[1], q[2], q[3], q[4], q[5], q[6], q[7]); g2.restore();
+        }
+        if (globe() > 1) { g2.globalCompositeOperation = "destination-out"; g2.beginPath(); g2.arc(seen.x * k, seen.y * k, globe() * k, 0, 7); g2.fill(); g2.globalCompositeOperation = "source-over"; }
+      }
+      g2.drawImage(cv, a, b, c, d, a, b, c, d); laid = [a, b, c, d]; shone++;
+      if (dive.to && dive.x >= 1 && !shown) { shown = true; take(w, h); }
+    }
+    /* the last picture of the passage, for the page it leads to, to stand there until that page has
+       drawn its own: no more of it than a million and a half dots */
+    function take(w, h) {
+      var q = Math.min(1, Math.sqrt(2.2e6 / (w * h))), o = new OffscreenCanvas(Math.round(w * q), Math.round(h * q));
+      o.getContext("2d").drawImage(gv, 0, 0, o.width, o.height);
+      o.convertToBlob({ type: "image/jpeg", quality: 0.72 }).then(function (b) { return new Promise(function (f) { var r = new FileReader(); r.onload = function () { f(r.result); }; r.readAsDataURL(b); }); }).then(function (u) { postMessage({ view: u, clock: hours, y: land && aim >= 0 ? land.y0 : 0 }); }, function () { postMessage({ view: "" }); });
+    }
+    /* what is behind it is brought when a reader first comes near, not before: the islands' own drawing,
+       given a canvas of its own. It is made ready a step at a time, and once drawn it is measured */
+    function bring(code, data) {
+      if (WD || loading || !PG) return;
+      loading = true; var was = performance.now(), g;
+      try {
+        importScripts(URL.createObjectURL(new Blob([code], { type: "text/javascript" })));
+        wv = new OffscreenCanvas(8, 8); g = wv.getContext("webgl2", { alpha: false, antialias: false, depth: true, stencil: false, powerPreference: "high-performance" });
+        if (!g || !g.getExtension("EXT_color_buffer_float")) return;
+        WD = self.islands(g, JSON.parse(data), wv); WD.gl = g;
+        WD.build(function () {
+          var q, a, px4 = new Uint8Array(4);
+          /* what a picture of it costs, told from a quarter of one, so that the opening does not wait for it */
+          function one(z) { a = performance.now(); g.disable(g.SCISSOR_TEST); WD.draw(0, 0, WD.view(0), 0, z); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px4); return performance.now() - a; }
+          land = WD.laid(seen.w, seen.h); land.w = seen.w; land.h = seen.h; q = seen.k * less / 2; wv.width = Math.round(seen.w * q); wv.height = Math.round((seen.h + 2 * land.m) * q);
+          one(q); price2 = Math.min(one(q), one(q)) * 2.5; coarse = price2 < 14 ? 1 : price2 < 22 ? 0.8 : price2 < 40 ? 0.64 : 0.5;
+          sheet = performance.now() - was; rich.to = 1; if (seen.on) wake(); else { rich.x = 1; draw(performance.now()); }
+        });
+        wv.addEventListener("webglcontextlost", function () { land = null; rich.x = rich.to = 0; });
+      } catch (e) { WD = land = null; postMessage({ said: String(e) }); }
+    }
+    var price2 = 0;
+    function compose(now, w, h, k) {
       gl.useProgram(PF.p); gl.disable(gl.BLEND);
+      levels(now, w, h, k);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      over(now, w, h, k);
+    }
+    function levels(now, w, h, k) {
+      var r = [], i, U = PF.u;
       shared(U, w, h, k);
       gl.uniform1i(U.A, 0); gl.uniform2f(U.grid, N, M); gl.uniform1f(U.sunk, sunk + scroll.x / 900); gl.uniform1f(U.lit, lit.x);
       gl.uniform3f(U.hand, hx.x, hy.x, high.x);
       for (i = 0; i < 3; i++) r.push(rings[i] ? rings[i].x : 0, rings[i] ? rings[i].y : 0, rings[i] ? (now - rings[i].t) / 1000 : -1);
       gl.uniform3fv(U.ring, r);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    function over(now, w, h, k) {
       /* the marks over the lines: a line stops where a mark stands on it, so
          that the ink of the two is never added up */
       gl.useProgram(PM.p); gl.enable(gl.BLEND);
@@ -435,26 +648,89 @@
       gl.blendEquation(gl.MAX); gl.uniform1f(PM.u.clear, 0); gl.drawArrays(gl.POINTS, 0, count);
       gl.bindVertexArray(null);
       heaven(now, w, h, k);
+    }
+
+    /* ---- while the page is scrolled. The ground is drawn on one of two sheets, and the window is
+       given the sheets. Its lines and marks are drawn there at full strength everywhere: what is
+       read moves over them, and is asked where it is only as they are laid down */
+    function make(w, h) {
+      sheets = sheets || [0, 1].map(function () { return { t: gl.createTexture(), f: gl.createFramebuffer() }; });
+      sheets.w = w; sheets.h = h; keys = [];
+      sheets.forEach(function (s, i) {
+        gl.activeTexture(gl.TEXTURE2 + i); gl.bindTexture(gl.TEXTURE_2D, s.t);
+        [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(function (q) { gl.texParameteri(gl.TEXTURE_2D, q[0], q[1]); });
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, s.f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, s.t, 0);
+      });
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    }
+    function keep(now) {
+      var k = seen.k * less * COARSE, W = Math.ceil(seen.w * (1 + 2 * PAST) * k), H = Math.ceil(seen.h * (1 + 2 * PAST) * k), l = keys[0], i, m, w, h;
+      if (!sheets || sheets.w !== W || sheets.h !== H) make(W, H);
+      /* past the window's edges only where the globe is on the move, which draws them in */
+      m = l && l.x === seen.x && l.y === seen.y && l.r === seen.r ? 0 : PAST;
+      i = l ? 1 - l.i : 0; w = Math.min(W, Math.round(seen.w * (1 + 2 * m) * k)); h = Math.min(H, Math.round(seen.h * (1 + 2 * m) * k));
+      off = [seen.w * m, seen.h * m]; bare = 1;
+      gl.bindFramebuffer(gl.FRAMEBUFFER, sheets[i].f); gl.viewport(0, 0, w, h);
+      compose(now, w, h, k);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      keys = [{ i: i, t: now, x: seen.x, y: seen.y, r: seen.r, off: off, w: w / k, h: h / k, s: [w / W, h / H] }].concat(keys).slice(0, 2);
+      off = [0, 0]; bare = 0; made++;
+    }
+    /* the sheets on the window, much of 1: all there is, or on their way out over the full drawing */
+    function putDown(now, much) {
+      var d = fitted(), U = PK.u, a = keys[1] || keys[0], b = keys[0];
+      gl.viewport(0, 0, cv.width, cv.height); gl.useProgram(PK.p); shared(U, d[0], d[1], d[2]);
+      [[a, U.P0, U.m0, U.s0], [b, U.P1, U.m1, U.s1]].forEach(function (q) {
+        var p = q[0], g = p.r / seen.r;
+        gl.uniform1i(q[1], 2 + p.i); gl.uniform2f(q[3], p.s[0], p.s[1]);
+        gl.uniform4f(q[2], g / p.w, g / p.h, (p.x + p.off[0] - seen.x * g) / p.w, (p.y + p.off[1] - seen.y * g) / p.h);
+      });
+      gl.uniform1f(U.over, Math.min(1, (now - b.t) / KEEP));
+      if (much < 1) { gl.enable(gl.BLEND); gl.blendEquation(gl.FUNC_ADD); gl.blendColor(0, 0, 0, much); gl.blendFunc(gl.CONSTANT_ALPHA, gl.ONE_MINUS_CONSTANT_ALPHA); } else gl.disable(gl.BLEND);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    function move(now) {
+      var a = performance.now();
+      /* sheets left from a scroll that was broken off are of another time */
+      if (keys.length && now - keys[0].t > 4 * KEEP) keys = [];
+      var d = fitted(); gl.viewport(0, 0, cv.width, cv.height); doorway(now, d[0], d[1], d[2]);
+      if (!keys.length || now - keys[0].t >= KEEP) keep(now);
+      putDown(now, 1);
       frames++; spent += performance.now() - a;
     }
+    function rolling() { return !!PK && performance.now() - rolled < AFTER; }
     /* what one picture costs here, the graphics chip's part with it. Where that
        is dear it is drawn with half the dots, and where it still is, once */
     function price() { var a = performance.now(); draw(a); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); return performance.now() - a; }
-    function fit() {
-      draw(performance.now()); dear = Math.min(price(), price());
+    /* a machine may only have been busy as the page opened: before the ground is drawn with half the
+       dots for good, or stands still for good, it is measured again, twice, some seconds apart */
+    function fit(more) {
+      less = 1; draw(performance.now()); dear = Math.min(price(), price()); if (dear > 14) dear = Math.min(dear, price(), price(), price());
       if (dear > 14) { less = 0.5; dear = Math.min(price(), price()); }
-      if (dear > 30) { slow = true; postMessage("slow"); }
+      slow = dear > 30;
+      if (slow && !more) return postMessage("slow");
+      /* and not while the gate is open, which costs more than the ground does */
+      if (slow || (less < 1 && more)) setTimeout(function next1() {
+        if (ajar.to || ajar.x > 0 || dive.to) { if (slow) { slow = false; wake(); } return setTimeout(next1, 1500); }
+        fit(more - 1); if (seen.on) wake(); else if (!slow) draw(performance.now());
+      }, 2600);
     }
     function tick() {
       timer = 0; asked = false;
       if (!gl || !seen.on || slow) { going = false; last = 0; streak = null; return; }
-      var now = performance.now(), dt = last ? Math.min(0.1, (now - last) / 1000) : 0, busy = turning(now, dt);
+      var now = performance.now(), dt = last ? Math.min(0.1, (now - last) / 1000) : 0, busy = turning(now, dt), since = PK ? now - rolled : 1e9;
       last = now; sunk = (sunk + dt * TIDE) % 4;
       all.forEach(function (s) { busy = go(s, dt) || busy; });
       rings = rings.filter(function (q) { return now - q.t < 1700; });
       if (streak && now - streak.t >= streak.lasts) { streak = null; wait(now); }
+      /* a shooting star is let go by a scroll, and none sets out until the ground stands again */
+      if (streak && since < AFTER) { sent[sent.length - 1].till = now / 1000; streak = null; wait(now); }
+      busy = busy || since < AFTER + BACK;
       if (!streak && seen.stars && !busy && !rings.length && now >= due) shoot(now);
-      draw(now); going = busy || rings.length > 0 || !!streak; next();
+      if (since < AFTER) move(now);
+      else { draw(now); if (since < AFTER + BACK && keys.length) putDown(now, 1 - (since - AFTER) / BACK); else keys = []; }
+      going = busy || rings.length > 0 || !!streak; next();
     }
     function next() {
       if (timer || asked || !gl || !seen.on || slow) return;
@@ -474,34 +750,37 @@
     self.onmessage = function (e) {
       var m = e.data, k;
       if (m.pack) {
-        cv = m.canvas; pack = m.pack; seen = m.seen;
+        cv = m.canvas; gv = m.gate; pack = m.pack; seen = m.seen;
         /* the turns come rounded: made whole again, or the ground would be a little skew */
         pack.turns = pack.turns.map(function (q) { var l = Math.sqrt(apart(q, q)); return q.map(function (v) { return v / l; }); });
         scroll.x = scroll.to = m.at || 0; read = m.read;
         open(pack.q).then(function (raw) {
           if (!start(raw)) return postMessage("none");
-          stand(seen, true); choose(m.set, m.turn, true); if (has < 0) picture(); spread(m.lay); fit(); wait(performance.now()); postMessage("drawn"); next();
-        });
+          stand(seen, true); choose(m.set, m.turn, true); if (has < 0) picture(); spread(m.lay); fit(2); if (PK && seen.on && !slow) { keep(performance.now()); keys = []; } born.to = 1; if (seen.near) bring(seen.near[0], seen.near[1]); if (!seen.on || slow) { born.x = 1; if (seen.gate) draw(performance.now()); } wait(performance.now()); postMessage("drawn"); if (seen.on) wake();
+        }).catch(function () { postMessage("none"); });
         return;
       }
-      if (m.ask) { postMessage({ mid: [seen.x, seen.y], R: seen.r, turn: matrix(), turning: face !== to, marks: count, frames: frames, spent: spent, took: took, going: going, sunk: sunk, set: has < 0 ? "" : pack.names[has], lit: lit.x, scroll: scroll.x, high: high.x, rings: rings.length, dear: dear, on: !!seen.on && !slow,
-        stars: seen.stars ? stars.map(function (q, i) { var p = spot(q); return { url: q[5], x: p[0], y: p[1], z: p[2], open: openAt(p[0], p[1]), read: !!read[i] }; }) : [], named: pick, streaks: sent, streak: !!streak, now: performance.now() / 1000 }); return; }
-      if (!gl) { if (m.seen) for (k in m.seen) seen[k] = m.seen[k]; return; }
+      if (m.ask) { postMessage({ mid: [seen.x, seen.y], R: seen.r, turn: matrix(), turning: face !== to, marks: count, frames: frames, made: made, moving: rolling(), spent: spent, took: took, going: going, sunk: sunk, set: has < 0 ? "" : pack.names[has], lit: lit.x, scroll: scroll.x, high: high.x, rings: rings.length, dear: dear, on: !!seen.on && !slow,
+        stars: seen.stars ? stars.map(function (q, i) { var p = spot(q); return { url: q[5], x: p[0], y: p[1], z: p[2], open: openAt(p[0], p[1]), read: !!read[i] }; }) : [], gate: gate.slice(), reach: gate[2] * Math.exp(reach), ajar: ajar.x, dive: dive.x, rich: rich.x, sheet: sheet, dots: coarse, price: price2, clock: hours, shone: shone, named: pick, streaks: sent, streak: !!streak, now: performance.now() / 1000 }); return; }
+      if (!gl) { if (m.near) seen.near = m.near; if (m.scroll !== undefined) scroll.x = scroll.to = m.scroll; if (m.seen) for (k in m.seen) seen[k] = m.seen[k]; return; }
       if (m.read) { opened(m.read); if (seen.on) next(); else draw(performance.now()); return; }
+      if (m.near) { bring(m.near[0], m.near[1]); return; }
+      if (m.ajar !== undefined) { ajar.to = m.ajar; if (m.par) { px.to = m.par[0]; py.to = m.par[1]; } else if (!m.ajar) px.to = py.to = 0; if (m.dive !== undefined) { dive.to = m.dive; shown = false; if (m.dive) aim = m.aim === undefined ? -1 : m.aim; } if (m.still) all.forEach(function (s) { if (s !== scroll) { s.x = s.to; s.v = 0; } }); if (seen.on) wake(); else draw(performance.now()); return; }
       if (m.hush) { streak = null; wait(performance.now()); return; }
-      if (m.x !== undefined && (m.tap || !m.press) && !slow) name(m.off ? -1 : starAt(m.x, m.y, m.tap ? 32 : 24), m.tap);
+      if (m.x !== undefined && (m.tap || !m.press) && !slow) name(m.off || (!m.tap && rolling()) ? -1 : starAt(m.x, m.y, m.tap ? 32 : 24), m.tap);
       if (m.scroll !== undefined || (m.seen && m.seen.face) || m.set !== undefined) name(-1);
       if (m.lay) { spread(m.lay); if (!m.seen) { if (!seen.on) return; next(); return; } }
+      if (m.scroll !== undefined) { if (m.scroll !== scroll.to) rolled = performance.now(); scroll.to = m.scroll; if (Math.abs(scroll.x - scroll.to) > 900) scroll.x = scroll.to + (scroll.x > scroll.to ? 900 : -900); }
       if (m.seen) {
         k = seen.on; for (var q in m.seen) seen[q] = m.seen[q];
         if (seen.on && !k) wait(performance.now());
         delete seen.again; stand(m.seen, !seen.on);
+        if (m.seen.w) keys = [];
         if (m.seen.w || m.seen.again) draw(performance.now());
-        if (m.seen.face && seen.on) wake(); else next();
+        if ((m.seen.face || m.scroll !== undefined) && seen.on) wake(); else next();
         return;
       }
       if (m.set !== undefined) choose(m.set, m.turn, !seen.on);
-      if (m.scroll !== undefined) { scroll.to = m.scroll; if (Math.abs(scroll.x - scroll.to) > 900) scroll.x = scroll.to + (scroll.x > scroll.to ? 900 : -900); }
       if (!seen.on) return;
       if (m.x !== undefined && !m.press) { if (high.x < 0.02) { hx.x = m.x; hy.x = m.y; hx.v = hy.v = 0; } hx.to = m.x; hy.to = m.y; high.to = 0.9; clearTimeout(high.t); high.t = setTimeout(function () { high.to = 0; wake(); }, 260); }
       if (m.press) { rings.unshift({ x: m.x, y: m.y, t: performance.now() }); rings.length = Math.min(3, rings.length); }
@@ -533,11 +812,14 @@
     var r = e && e.getBoundingClientRect();
     return r && r.width > 1 && r.height > 1 ? r : null;
   }
+  /* the column changes with the window and not with the scroll: it is read with the window */
+  var held0 = null;
   function column() {
     var e = document.querySelector("main .shell"), r, s;
+    if (held0) return held0;
     if (!e) return [0, innerWidth];
     r = e.getBoundingClientRect(); s = getComputedStyle(e);
-    return [r.left + parseFloat(s.paddingLeft), r.right - parseFloat(s.paddingRight)];
+    return (held0 = [r.left + parseFloat(s.paddingLeft), r.right - parseFloat(s.paddingRight)]);
   }
   /* where the ground stands: the middle and the radius of the circle its far
      side begins at, and which way it faces if something on the page says so.
@@ -564,7 +846,11 @@
     var b = [], t = document.querySelector(".totop"), r = t && getComputedStyle(t).display !== "none" && place(t), g = place(host), n, i;
     var add = function (l, t, r, z) { if (b.length < 24) b.push(l, t, r, z); };
     if (r) add(r.left, r.top, r.right, r.bottom);
-    if (g && (r = place(".descent-globe"))) add(r.left, g.bottom, r.right, r.bottom);
+    if (gate && !lies.row && scrollY < 300 && (r = place(said))) add(r.left - 6, r.top - 2, r.right + 6, r.bottom + 2);
+    if (g && (r = place(".descent-globe"))) {
+      if (gate && lies.row && (n = place(said))) { add(r.left, g.bottom, r.right, n.top); add(r.left, n.bottom, r.right, r.bottom); i = document.createRange(); i.selectNodeContents(said); n = i.getBoundingClientRect(); add(n.left, n.top, n.right, n.bottom); }
+      else add(r.left, g.bottom, r.right, r.bottom);
+    }
     if (g) for (n = document.querySelectorAll("#atlasmini-bcn a"), i = 0; i < n.length; i++) if ((r = place(n[i]))) add(r.left, r.top, r.right, r.bottom);
     while (b.length < 24) add.apply(null, NONE);
     return b;
@@ -576,22 +862,79 @@
     function add(r, most) { if (r.width > 1 && r.height > 1 && r.width < W * most) out.push(r.left, r.top + y, r.right, r.bottom + y); }
     while ((n = walk.nextNode())) {
       e = n.parentElement;
-      if (e === was || !n.data.trim() || e.closest(".descent-globe,.undersky,.sr,script,style,noscript,dialog,.totop,.skyname")) continue;
+      if (e === was || !n.data.trim() || e.closest(".descent-globe,.undersky,.gate-over,.sr,script,style,noscript,dialog,.totop,.skyname")) continue;
       was = e; range.selectNodeContents(e); add(range.getBoundingClientRect(), 2);
     }
     q = document.querySelectorAll("main img,main svg:not(.wv),main canvas,main input,main select,main button,body>header,body>footer");
     for (n = 0; n < q.length; n++) if (!q[n].closest(".descent-globe,.undersky")) add(q[n].getBoundingClientRect(), /^(HEADER|FOOTER)$/.test(q[n].tagName) ? 2 : 0.98);
     return { boxes: new Float32Array(out), w: W, h: document.documentElement.scrollHeight };
   }
+  /* ---- the gate to the islands. It stands beside the globe, at its right and a little over its
+     middle, as large as the window leaves room for; opened, it is as large as the globe and goes
+     behind it. All in the globe's radii from its middle: shut, x y and radius; open, the same;
+     then the middle of the horizon behind it, shut and open. A window with no room has none, and
+     the words that lead there are on the page either way */
+  var gate = null, stood = "", way = null, said = document.querySelector(".isles-go"), lies = null, go = null, missed = false, shutOff = false, ready = false,
+      /* the four of them, in the order of the islands' own page; what is asked of that page, and once it has come where their names stand */
+      ROLES = ["tax", "audit", "fpa", "data"], coming = null, spots = null, to = -1;
+  /* where the page is one column the gate stands in it, small, beside the words that lead there, and
+     goes up and down with them: a press on either goes through */
+  function row(o) {
+    var r = look === "globe" && o.inner && said && innerWidth < 1000 && !resting() && !shutOff && place(said);
+    return r && r.height > 100 ? [r.left + 58, r.top + r.height / 2, 46] : null;
+  }
+  function opening(o) {
+    var r0 = row(o); o.px = r0; o.tall = innerWidth < 760 && innerHeight > innerWidth;
+    if (r0) { gate = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; lies = { row: 1 }; place2(); return gate; }
+    missed = false;
+    if (look !== "globe" || !o.inner || !said || innerWidth < 1000 || shutOff || matchMedia("(forced-colors:active)").matches) { gate = null; place2(); return null; }
+    /* it is measured at the head of the page only. Further down what was measured there still holds, if the
+       window is the same; if not there is none until the reader is back up, and then it is measured */
+    if (scrollY > 40 || !said.offsetParent) { if (!gate || lies.row || lies.w !== innerWidth || lies.h !== innerHeight) { gate = null; missed = true; place2(); } return gate; }
+    var W = innerWidth, H = innerHeight, T = document.querySelector("body>header").getBoundingClientRect().bottom, R = o.r, ring = R * 1.165, best = null, a, r, d, x, y, room, l, u, v, n, c, m, half, sky2;
+    /* the words stand under it where they are clear of the globe's ring and of the window's edge; where
+       there is no such place for both they stay in their row, and it has the room to itself */
+    function clear(x, y) { var h = Math.max(0, x - 62 - o.x), v = Math.min(0, y + 60 - o.y); return x + 62 < W - 4 && Math.sqrt(h * h + v * v) > ring + 2 && y + 64 < H; }
+    [1, 0].forEach(function (both) {
+      if (best) return;
+      for (a = 10; a <= 62; a += 2) for (r = R * 0.42; r > (both ? 44 : 26); r -= 2) {
+        d = ring + 12 + 0.2 * r + r; x = o.x + d * Math.cos(a * Math.PI / 180); y = o.y - d * Math.sin(a * Math.PI / 180);
+        if (x + r * 1.15 <= W - 12 && y - r * 1.15 >= T + 12 && (!both || clear(x, y + r))) { if (!best || r > best[2] + 2) best = [x, y, r, both]; break; }
+      }
+    });
+    if (!best) { gate = null; place2(); return null; }
+    room = W - o.x - ring; r = Math.min(R * 1.04, (H - T) * 0.46); x = o.x + ring + Math.min(0.9 * r, room * 0.72); y = Math.max(T + r * 0.94, o.y - r * 0.12);
+    l = (Math.max(x - r, o.x + ring) + Math.min(W, x + r)) / 2; v = y + r * 0.10;
+    /* half of what is seen of it between the globe's ring and the window's edge */
+    half = (Math.min(W - 14, x + r * 0.96) - Math.max(x - r * 0.96, o.x + ring + 8)) / 2;
+    /* a narrow window has little room beside the globe and more over its shoulder. Where the largest round that
+       stands clear in that corner shows more, the gate opens there, half behind the globe, and that round is what is looked through */
+    for (a = 24, n = 0; a <= 60; a += 2) {
+      u = Math.cos(a * Math.PI / 180); d = Math.sin(a * Math.PI / 180); c = Math.min((W - 10 - o.x - (ring + 8) * u) / (1 + u), (o.y - T - 8 - (ring + 8) * d) / (1 + d));
+      if (c > n) { n = c; m = [u, d]; }
+    }
+    if (n > 1.35 * half) {
+      r = Math.min(R, 2.1 * n); d = ring + 8 + 2 * n - r; x = o.x + d * m[0]; y = o.y - d * m[1];
+      l = o.x + (ring + 8 + n) * m[0] + n * 0.14; v = o.y - (ring + 8 + n) * m[1] - n * 0.42; half = n * 0.80;
+      sky2 = [x + (l - x) * 0.3, (y - r * 0.92 + v) / 2 - 26];   /* its words stand in the sky, which is shallow there */
+    }
+    gate = [best[0], best[1], best[2], x, y, r, best[0], best[1] + best[2] * 0.14, l, v].map(function (v, i) { return i === 2 || i === 5 ? v / R : (v - (i % 2 ? (i === 5 ? 0 : i === 3 ? o.x : o.y) : (i === 4 ? o.y : o.x))) / R; });
+    gate.push(half / R);
+    lies = { shut: best, open: [x, y, r], globe: [o.x, o.y, ring], eye: [l, v], word: sky2, w: W, h: H, y: scrollY };
+    lies.said = !!best[3]; document.documentElement.classList.toggle("gate-said", lies.said); u = said.offsetParent.getBoundingClientRect(); lies.from = [u.left, u.top]; place2();
+    return gate;
+  }
   function seen() {
+    held0 = null;
     var W = innerWidth, H = innerHeight, k = Math.min(2, devicePixelRatio || 1), light = document.documentElement.getAttribute("data-theme") === "light", o = stand();
     /* never more than four million dots, whatever the screen */
     k = Math.min(k, Math.sqrt(4e6 / (W * H)));
     full = most * (light ? 0.9 : 1);
-    o.w = W; o.h = H; o.k = Math.round(k * 100) / 100; o.col = column(); o.box = boxes();
+    o.at = resting() ? scrollY : -1; o.w = W; o.h = H; o.k = Math.round(k * 100) / 100; o.col = column(); o.box = boxes();
     o.within = resting() || look === "weave" ? 0 : look === "globe" ? 0.9 : 0.7;
     o.lane = look === "weave" && W >= 1280 ? 200 : 0; o.quiet = Math.min(1, ink / full); o.stars = look !== "weave";
     o.ink = colour("--ink"); o.tint = colour("--accent"); o.on = on();
+    o.loud = full; o.gold = light ? [0.66, 0.40, 0.10] : [0.985, 0.70, 0.39]; o.lamp = light ? [0.90, 0.62, 0.27, 1] : [0.985, 0.70, 0.39, 0.7]; o.gate = opening(o); o.box = boxes();
     /* a faint line of a pale blue is grey to the eye, so in the dark theme the
        accent is drawn deeper in its own hue; and in both with as much more of
        it as makes its ink the same as the other lines' */
@@ -753,31 +1096,49 @@
   if (host) document.addEventListener("click", role);
 
   function begin() {
-    var off, now;
+    var off, now, door, sheet;
     try {
       sky = new Worker(URL.createObjectURL(new Blob(["(" + worker + ")()"], { type: "text/javascript" })));
       off = c.transferControlToOffscreen();
     } catch (e) { sky = null; return none(); }
-    sky.onmessage = function (e) { if (e.data === "drawn") root.classList.add("drawn"); else if (e.data === "none") none(); else if (e.data === "slow") { poor = true; none(); again(); } else if (e.data.star !== undefined) star(e.data); else if (root.told) { e.data.flights = flights; root.told(e.data); } };
+    sky.onmessage = function (e) { if (e.data === "drawn") { ready = true; root.classList.add("drawn"); } else if (e.data === "no gate") { shutOff = true; again(); } else if (e.data.said) console.error(e.data.said); else if (e.data.view !== undefined) leave(e.data.view, e.data); else if (e.data.spots) { spots = e.data.spots.split(" ").map(Number); spots = [0, 4, 8, 12].map(function (n) { return spots.slice(n, n + 4); }); if (gate && way && !lies.row) name4(); } else if (e.data === "none") { none(); shutOff = true; gate = null; place2(); sky = null; } else if (e.data === "slow") { poor = true; none(); again(); } else if (e.data.star !== undefined) star(e.data); else if (root.told) { e.data.flights = flights; root.told(e.data); } };
     now = chosen();
+    if (look === "globe" && said) { sheet = document.createElement("div"); sheet.className = "gate"; sheet.setAttribute("aria-hidden", "true"); sheet.appendChild(document.createElement("canvas")); root.parentNode.insertBefore(sheet, root.nextSibling); door = sheet.firstChild.transferControlToOffscreen(); }
     var first = seen();
     first.calm = now.calm; show(share);
-    sky.postMessage({ canvas: off, pack: PACK, seen: first, lay: layout(), read: opened(), at: scrollY, set: now.set, turn: now.turn }, [off]);
+    sky.postMessage({ canvas: off, gate: door, pack: PACK, seen: first, lay: layout(), read: opened(), at: scrollY, set: now.set, turn: now.turn }, door ? [off, door] : [off]);
     root.ask = function () { return new Promise(function (f) { root.told = f; tell({ ask: 1 }); }); };
   }
 
-  /* the globe says when it moves, and the ground goes with it */
+  /* the globe says when it moves, and the ground goes with it. For a scroll, or a globe that turns
+     by itself, where things stand is read once a frame at the frame's head, before anything on the
+     page has written, and the scroll and the globe are told in one message; so no layout is worked
+     out for it. A globe in the hand is followed at once. No frame is asked for but after one of these */
+  var asked = 0, scrolled = false, rolled = -1e9;
+  function read() {
+    asked = 0;
+    if (!sky || poor || still.matches) return;
+    var m = {};
+    if (scrolled) { m.scroll = scrollY; scrolled = false; }
+    if (look === "globe" || look === "print") { m.seen = stand(); m.seen.box = boxes(); if (gate && lies.row) m.seen.px = row(m.seen); }
+    tell(m);
+  }
   function moved() {
     if (poor) return;
-    var o = stand(); o.box = boxes();
+    if (!still.matches && !(host && host.__face && host.__face().held)) { if (!asked) asked = requestAnimationFrame(read); return; }
+    var o = stand(); o.box = boxes(); if (gate && lies.row) o.px = row(o);
     if (!still.matches) return tell({ seen: o });
-    var where = [o.x, o.y, o.r, o.face].join();
+    o.at = scrollY; var where = [o.x, o.y, o.r, o.face, Math.min(o.at, 330)].join();
     if (where !== was) { was = where; o.again = 1; tell({ seen: o }); }
   }
   var was = "";
   if (host && look === "globe") host.__moved = function () { if (sky) moved(); };
   /* nothing is said until there is a worker to hear it */
-  addEventListener("scroll", function () { tag.hidden = true; if (!resting()) tell({ scroll: scrollY }); if (sky && (look === "globe" || (look === "print" && !resting()))) moved(); }, { passive: true });
+  addEventListener("scroll", function () {
+    rolled = performance.now(); if (!tag.hidden) tag.hidden = true;
+    if (!sky) return;
+    if (!resting()) { scrolled = true; if (!asked) asked = requestAnimationFrame(read); } else if (look === "globe") moved();
+  }, { passive: true });
   addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") tell({ x: e.clientX, y: e.clientY, off: !bare(e.target) }); }, { passive: true });
   document.addEventListener("click", function (e) { if (e.clientX || e.clientY) tell({ press: 1, x: e.clientX, y: e.clientY, tap: e.pointerType === "touch" && bare(e.target) }); });
   addEventListener("pageshow", function (e) { if (e.persisted) tell({ read: opened() }); });
@@ -785,11 +1146,118 @@
   document.addEventListener("visibilitychange", function () { tell({ seen: { on: on() } }); });
   var later, sooner;
   function again() { if (!sky) return; tell({ lay: layout(), seen: seen() }); show(share); }
-  addEventListener("resize", function () { clearTimeout(later); later = setTimeout(again, 80); });
+  addEventListener("resize", function () { clearTimeout(later); later = setTimeout(again, 200); });
   /* names opened, a list filtered, a figure grown: the words are somewhere else */
-  if (window.ResizeObserver) new ResizeObserver(function () { clearTimeout(sooner); sooner = setTimeout(function () { if (sky) tell({ lay: layout() }); }, 120); }).observe(document.querySelector("main") || document.body);
+  /* every word on the page is asked where it is, which is the longest thing done here: so not while the
+     page is scrolled, when drawings that answer the scroll change their words, but once it has stopped */
+  function reread() {
+    clearTimeout(sooner);
+    sooner = setTimeout(function () {
+      if (performance.now() - rolled < 200) return reread();
+      idle(function () { held0 = null; if (sky) tell({ lay: layout() }); }, { timeout: 200 });
+    }, 120);
+  }
+  if (window.ResizeObserver) new ResizeObserver(reread).observe(document.querySelector("main") || document.body);
   new MutationObserver(again).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   if (still.addEventListener) still.addEventListener("change", again);
+
+  /* the way through: a round link that lies on the opening, as large as it is at the time, and never
+     over the globe or its ring; and the words under it, which are the same link for a reader who comes by
+     key. Pointing at either opens the gate, and a press goes through it: the opening grows until it is the
+     window, the page gives way, and the islands' own page is there. For less motion it is open or shut */
+  function press(e) { if (e.led) return; e.led = 1; e.addEventListener("click", through); }
+  function mark(c, on) { [way && way.parentNode, said].forEach(function (e) { if (e && e.classList.contains(c) !== on) e.classList.toggle(c, on); }); }
+  function place2() {
+    var h = document.documentElement, q = lies, c, r, g, d, u, v;
+    h.classList.toggle("gate-said", !!(gate && q && q.said)); if (!gate) mark("open", false);
+    if (!gate || q.row) { if (way) way.hidden = true; if (gate && !said.rowed) { said.rowed = 1; press(said); if (window.IntersectionObserver) new IntersectionObserver(function (es, io) { if (es[0].isIntersecting) { io.disconnect(); fetchAhead(); } }).observe(said); } return; }
+    if (!way) {
+      way = document.createElement("a"); way.className = "gate-way"; way.href = said.getAttribute("href"); way.tabIndex = -1; way.setAttribute("aria-hidden", "true"); c = document.createElement("div"); c.className = "gate-over"; c.appendChild(way); document.body.appendChild(c);
+      /* each island's own words, as the list beside the globe and the islands' page have them */
+      way.names = ROLES.map(function (q) { var b = document.querySelector('#lens a[data-role="' + q + '"]'), i = document.createElement("span"); if (b) i.hidden = true, i.innerHTML = "<b>" + b.querySelector(".ls-role").innerHTML + "</b><i>" + b.querySelector(".ls-fig").innerHTML + "</i>"; way.appendChild(i); return i; });
+      [way, said].forEach(function (e) {
+        e.addEventListener("pointerenter", function (n) { if (n.pointerType !== "touch") ajar(1, n); }); e.addEventListener("pointermove", function (n) { if (n.pointerType !== "touch") ajar(1, n); });
+        e.addEventListener("pointerleave", function () { ajar(0); }); e.addEventListener("focus", function () { if (e.matches(":focus-visible")) ajar(1); }); e.addEventListener("blur", function () { ajar(0); }); press(e);
+      });
+    }
+    way.hidden = false; c = go && go.on ? q.open : q.shut; r = c[2]; g = q.globe;
+    way.style.cssText = "left:" + (c[0] - r) + "px;top:" + (c[1] - r + q.y) + "px;width:" + 2 * r + "px;height:" + 2 * r + "px";
+    /* where the open round goes behind the globe, the link stops at the globe's ring */
+    d = Math.sqrt(Math.pow(g[0] - c[0], 2) + Math.pow(g[1] - c[1], 2));
+    if (d < r + g[2]) {
+      u = (d * d + r * r - g[2] * g[2]) / 2 / d; v = Math.sqrt(Math.max(0, r * r - u * u)); u = [r + (g[0] - c[0]) / d * u, r + (g[1] - c[1]) / d * u]; v = [-(g[1] - c[1]) / d * v, (g[0] - c[0]) / d * v];
+      way.style.clipPath = 'path("M' + (u[0] + v[0]).toFixed(1) + " " + (u[1] + v[1]).toFixed(1) + "A" + g[2] + " " + g[2] + " 0 0 1 " + (u[0] - v[0]).toFixed(1) + " " + (u[1] - v[1]).toFixed(1) + "A" + r + " " + r + " 0 1 0 " + (u[0] + v[0]).toFixed(1) + " " + (u[1] + v[1]).toFixed(1) + 'Z")';
+    }
+    mark("open", !!(go && go.on)); c = go && go.on ? (q.word ? [q.word[0], q.word[1], 0] : [Math.min(q.eye[0], innerWidth - 80), q.open[1], -0.62 * r]) : q.shut;
+    h.style.setProperty("--gate-x", (c[0] - q.from[0]).toFixed(1) + "px"); h.style.setProperty("--gate-y", (c[1] + c[2] - q.from[1]).toFixed(1) + "px");
+    name4();
+  }
+  /* the names stand over the islands' highest crags, where the drawing says those are */
+  function name4() {
+    var o = lies.open, g = lies.globe;
+    if (spots) way.names.forEach(function (e, i) {
+      var q = spots[i], x = q[0], y = q[1] - 2;
+      e.style.transform = "translate(" + (x - o[0] + o[2]).toFixed(1) + "px," + (y - o[1] + o[2]).toFixed(1) + "px) translate(-50%,-100%)";
+      e.hidden = x + 28 > innerWidth || Math.sqrt(Math.pow(x - o[0], 2) + Math.pow(y - o[1], 2)) > o[2] * 0.86 || Math.sqrt(Math.pow(x - 26 - g[0], 2) + Math.pow(y - g[1], 2)) < g[2];
+    });
+  }
+  /* the island under the hand: its name, or its rock, the nearest first. It is the one a press goes to */
+  function under(e) {
+    var best = -1, i, q, b; if (!spots || !go || !go.on || !e.clientX) return -1;
+    for (i = 0; i < 4; i++) { q = spots[i]; b = way.names[i].getBoundingClientRect(); if (b.width && e.clientX > b.left - 4 && e.clientX < b.right + 4 && e.clientY > b.top - 4 && e.clientY < b.bottom + 6) return i;
+      if (Math.abs(e.clientX - q[0]) < 300 * q[2] && e.clientY > q[1] && e.clientY < q[1] + 1500 * q[2] && (best < 0 || q[3] < spots[best][3])) best = i; }
+    return best;
+  }
+  function point(i) { if (i === to) return; to = i; way.names.forEach(function (n, j) { n.classList.toggle("at", j === i); }); way.href = said.getAttribute("href") + (i < 0 ? "" : "#isle-" + ROLES[i]); }
+  function ajar(on, e) {
+    if (!sky || !gate || lies.row || (go && go.through)) return;
+    go = go || { on: 0 }; clearTimeout(go.t);
+    if (on && go.on && still.matches) return;
+    if (!on) { go.t = setTimeout(function () { go.on = 0; point(-1); place2(); tell({ ajar: 0, still: still.matches }); }, 140); return; }
+    fetchAhead();
+    var c = lies.open, m = { ajar: 1, still: still.matches };
+    if (e && !still.matches) m.par = [Math.max(-1, Math.min(1, (e.clientX - c[0]) / c[2])), Math.max(-1, Math.min(1, (e.clientY - c[1]) / c[2]))];
+    tell(m);
+    if (!go.on) { go.on = 1; place2(); }
+    if (e && e.type) point(under(e));
+  }
+  /* near it, though not on it: the page behind it is fetched, with its drawing, and both are handed to
+     the worker; the browser then has them already when the reader goes there */
+  function fetchAhead() {
+    if (coming || !sky) return; var page = new URL(said.getAttribute("href"), location.href).href;
+    coming = fetch(page).then(function (r) { return r.text(); }).then(function (h) {
+      var d = /<script type="application\/json" id="isles">([^]*?)<\/script>/.exec(h), s = /<script src="(isles\.js[^"]*)"/.exec(h);
+      return d && s && fetch(new URL(s[1], page).href).then(function (r) { return r.text(); }).then(function (c) { tell({ near: [c, d[1]] }); });
+    }).catch(function () { coming = null; });
+  }
+  function through(e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button || !sky || !ready || !gate || resting() || (scrollY > 60 && !lies.row)) return;
+    e.preventDefault(); if (go && go.through) return;
+    var i = lies.row || e.currentTarget !== way ? -1 : under(e); ajar(1); go = go || { on: 0 }; go.through = 1; go.aim = i; tell({ ajar: 1, dive: 1, aim: i }); document.documentElement.classList.add("through");
+    go.leave = setTimeout(leave, 1700);
+  }
+  /* the picture is kept for the one page, in this tab only, and taken away by it */
+  function leave(view, m) {
+    if (!go || !go.through) return;
+    clearTimeout(go.leave); var hash = go.aim >= 0 ? "#isle-" + ROLES[go.aim] : "";
+    try { if (view) sessionStorage.setItem("gate.view", JSON.stringify({ at: Date.now(), w: innerWidth, h: innerHeight, view: view, t: m.clock, y: m.y, hash: hash })); } catch (e) {}
+    location.href = said.href + hash; go.leave = setTimeout(undo, 8000);
+  }
+  /* come back to by the browser's own back, or never left because the reader stopped it, the page is as it was before the press */
+  function undo() {
+    if (!go || !go.through) return;
+    clearTimeout(go.leave); go.through = go.on = 0; document.documentElement.classList.remove("through"); place2(); tell({ ajar: 0, dive: 0, still: 1 });
+    try { sessionStorage.removeItem("gate.view"); } catch (e) {}
+  }
+  addEventListener("pageshow", function (e) { if (e.persisted) undo(); });
+  /* near it, though not on it: what lies behind it is made ready */
+  addEventListener("pointermove", function (e) {
+    if (!sky || !gate || lies.row || (go && go.near) || scrollY > 60 || e.pointerType === "touch") return;
+    var c = lies.shut; if (Math.sqrt(Math.pow(e.clientX - c[0], 2) + Math.pow(e.clientY - c[1], 2)) < c[2] * 4) { go = go || { on: 0 }; go.near = 1; fetchAhead(); }
+  }, { passive: true });
+  addEventListener("scroll", function () { if (gate && !lies.row) mark("past", scrollY > 60); if (missed && scrollY <= 40) { missed = false; clearTimeout(later); later = setTimeout(again, 60); } }, { passive: true });
+  var wrap = host && host.closest(".descent-globe"), large = false;
+  if (wrap && said) new MutationObserver(function () { var l = wrap.classList.contains("sphere-expanded"); if (l !== large) { large = l; clearTimeout(later); later = setTimeout(again, 200); } }).observe(wrap, { attributes: true, attributeFilter: ["class"] });
 
   /* begun when the page has nothing better to do */
   var idle = window.requestIdleCallback || function (f) { setTimeout(f, 200); };

@@ -681,7 +681,7 @@
    "terminal_share_of_enterprise_value": 89.5921,
    "enterprise_value": 51464713,
    "wacc": 5.5568,
-   "note": "The fiscal 2026 programme is buying new stores. Once it stops, capital spending falls to what replaces the existing base plus what the terminal growth rate itself requires, and the growth it bought is real.",
+   "note": "The fiscal 2026 program is buying new stores. Once it stops, capital spending falls to what replaces the existing base plus what the terminal growth rate itself requires, and the growth it bought is real.",
    "growth_capex_share": 59.3488,
    "non_operating_assets": 1930293,
    "borrowings": 2625121,
@@ -1094,7 +1094,7 @@
    "terminal_share_of_enterprise_value": 84.5862,
    "enterprise_value": 34418059,
    "wacc": 5.5568,
-   "note": "The fiscal 2026 programme is what it costs to keep the existing stores trading. There is no separable growth capital, so the spending never falls and the growth it can support is lower.",
+   "note": "The fiscal 2026 program is what it costs to keep the existing stores trading. There is no separable growth capital, so the spending never falls and the growth it can support is lower.",
    "growth_capex_share": 0.0,
    "non_operating_assets": 1930293,
    "borrowings": 2625121,
@@ -1969,7 +1969,7 @@
     "low_book": 143.31
    }
   ],
-  "what": "Value per share against the share of the fiscal 2026 capital programme that is growth rather than replacement, at each of the two terminal growth rates, with the tax shield computed both ways."
+  "what": "Value per share against the share of the fiscal 2026 capital program that is growth rather than replacement, at each of the two terminal growth rates, with the tax shield computed both ways."
  },
  "grid": {
   "growth_capex_share_percent": [
@@ -2263,7 +2263,7 @@
     197.86
    ]
   ],
-  "what": "Value per share across the growth share of the fiscal 2026 capital programme, 0 to 100 per cent, and the terminal growth rate, 2.0 to 3.0 per cent, with every other input as published.",
+  "what": "Value per share across the growth share of the fiscal 2026 capital program, 0 to 100 per cent, and the terminal growth rate, 2.0 to 3.0 per cent, with every other input as published.",
   "price": 183.5,
   "price_crossing_growth_share_percent": [
    null,

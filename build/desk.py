@@ -8,13 +8,13 @@ capital spending, the grid of terminal growth against growth share, the
 allocation bounds, the two readings and the close) are copied as integer
 cents, and every figure the page prints is a difference, a bound or a cell
 of those cents, a percentage the record states, or a figure this module
-computes from the filing or from a modeled re-run of build/valuation.py.
+computes from the filing or from a modelled re-run of build/valuation.py.
 
 The FP&A layer is computed here: year-on-year actuals from the two filed
 years, store economics from store counts recorded in the filing harvest,
-the valuation's own forecast years laid out as a modeled plan (never as a
+the valuation's own forecast years laid out as a modelled plan (never as a
 company budget), and values at the beta interval's discount rates by
-re-running the valuation engine. Modeled figures are labeled as modeled.
+re-running the valuation engine. Modelled figures are labelled as modelled.
 
 The page carries a small engine (ENGINE below) that the browser runs for
 the scenario control. Check 46 in build/build_site.py reads the engine and
@@ -34,6 +34,7 @@ Run:  python3 build/desk.py        (after build/valuation.py, if it moved)
 """
 import html as H
 import json, os, re, sys
+import opened
 from decimal import Decimal, ROUND_HALF_UP
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -107,6 +108,8 @@ def model(raw=None):
                  "share": [int(x) for x in gr["growth_capex_share_percent"]],
                  "rows": [[cents(v) for v in r] for r in gr["rows"]],
                  "cross": [hundredths(x) for x in gr["price_crossing_growth_share_percent"]]},
+        "path": {"share": int(raw["path"]["growth_capex_share_percent"]),
+                 "values": [cents(v) for v in raw["path"]["value_per_share"]]},
         "alloc": sorted(cents(c["value_per_share"]) for c in cases.values()),
         "beta": {"low": two(coc["beta_regression"]["low"]), "high": two(coc["beta_regression"]["high"]),
                  "coe_low": two(coc["cost_of_equity_at_beta_low"]),
@@ -131,6 +134,9 @@ def model(raw=None):
     for j, s in enumerate(g["share"]):
         if s <= len(lattice) - 1 and (g["rows"][0][j], g["rows"][-1][j]) != (lattice[s][2], lattice[s][0]):
             raise SystemExit("desk: the grid and the lattice disagree at a %d%% growth share" % s)
+    if m["path"]["share"] != step or len(m["path"]["values"]) != len(g["tg"]) \
+            or (m["path"]["values"][0], m["path"]["values"][-1]) != (lattice[step][2], lattice[step][0]):
+        raise SystemExit("desk: the recorded path does not run along the published share's nearest step")
     if any(b - a != 1 for a, b in zip(g["tg"], g["tg"][1:])):
         raise SystemExit("desk: the grid's terminal growth does not step by a tenth of a point")
     if len({b - a for a, b in zip(g["share"], g["share"][1:])}) != 1:
@@ -168,7 +174,7 @@ def recorded_bridge(raw=None):
 
 # ----------------------------------------------------------- FP&A layer --
 # Actuals come from the harvested filing. The plan is the valuation's own
-# forecast, labeled modeled. Discount-rate values are a re-run of that
+# forecast, labelled modelled. Discount-rate values are a re-run of that
 # engine, not a typed sensitivity.
 
 def _k(n):
@@ -595,6 +601,12 @@ def at(m, i, j):
     return {"v": v, "vs": v - m["price"]}
 
 
+def scenario_stops(m):
+    """The growth shares a scenario can stand at: the grid's own, and the one
+    the published reading rounds to, which the record holds as a path."""
+    return sorted(set(m["grid"]["share"]) | {m["path"]["share"]})
+
+
 def parity(m):
     """Everything the engine is asked for, as this module computes it."""
     G = m["grid"]
@@ -679,12 +691,17 @@ UI = r"""(function(){
   var tgo=document.getElementById('desk-tg-at'), sho=document.getElementById('desk-sh-at');
   var v=document.getElementById('desk-v'), vs=document.getElementById('desk-vs');
   if(!tg||!sh) return;
+  // the grid's own shares, and the one the published reading rounds to
+  var stops=m.grid.share.concat(m.path.share).sort(function(a,b){return a-b;});
   function show(){
-    var i=+tg.value, j=+sh.value, r=E.at(m,i,j), t=m.grid.tg[i];
+    var i=+tg.value, s=stops[+sh.value], j=m.grid.share.indexOf(s), t=m.grid.tg[i], r;
+    if(j<0){ r={v:m.path.values[i]}; r.vs=r.v-m.price; } else r=E.at(m,i,j);
     tgo.textContent=Math.floor(t/10)+'.'+(t%10)+'%';
-    sho.textContent=m.grid.share[j]+'%';
+    sho.textContent=s+'%';
     v.textContent=E.money(r.v);
     vs.textContent=r.vs===0?'at the close':E.money(r.vs)+(r.vs>0?' above the close':' below the close');
+    // the relief beside it, where it stands (build/opened.py)
+    el.dispatchEvent(new CustomEvent('scenario',{detail:{at:i,share:s,values:m.grid.tg.map(function(_,k){return j<0?m.path.values[k]:m.grid.rows[k][j];})}}));
   }
   // the rule beside the figure holds the accent while a scenario is being run
   var out=v.closest('.recalc'), ran;
@@ -702,6 +719,8 @@ UI = r"""(function(){
 CSS = r"""
 /* The desk. No new hue: ink for the record, ink-3 for the lesser lever,
    the accent for the close and for the published reading. */
+/* its edges are the header's own, in every width */
+.desk{padding-inline:max(0px,var(--gap) - 1.5rem)}
 .desk-head{padding:clamp(1.9rem,4.4vw,3.4rem) 0 0}
 .desk-kick{margin:0;font-size:var(--meta-size);letter-spacing:var(--meta-track);text-transform:none;
   font-weight:var(--meta-weight);color:var(--ink-3)}
@@ -728,8 +747,12 @@ CSS = r"""
 .trk .px{left:var(--px);top:-.2rem;bottom:-.2rem;width:0;min-width:0;border-left:2px solid var(--accent)}
 .trk .pub{left:var(--pub);top:-.2rem;bottom:-.2rem;width:0;min-width:0;border-left:2px dotted var(--ink)}
 .tor-lab .tor-rng{color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
-.desk-axis{display:flex;justify-content:space-between;margin-top:.3rem;padding-top:.3rem;border-top:1px solid var(--ink-3);
+.desk-axis{position:relative;height:1.7rem;margin-top:.3rem;border-top:1px solid var(--ink-3);
   font-size:.76rem;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.desk-axis span{position:absolute;top:.45rem;transform:translateX(-50%);white-space:nowrap}
+.desk-axis span::before{content:"";position:absolute;left:50%;top:-.45rem;height:.35rem;border-left:1px solid var(--ink-3)}
+.desk-axis span:first-child{transform:none}.desk-axis span:first-child::before{left:0}
+.desk-axis span:last-child{transform:translateX(-100%)}.desk-axis span:last-child::before{left:auto;right:0}
 .desk-legend{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;margin:.5rem 0 0;padding:0;list-style:none;font-size:.82rem;color:var(--ink-2)}
 .desk-legend i{display:inline-block;width:0;height:.85rem;margin-right:.4rem;vertical-align:-.1rem}
 .desk-legend .lpx{border-left:2px solid var(--accent)}
@@ -763,7 +786,8 @@ CSS = r"""
 .desk-limits{margin:.8rem 0 0;padding:0;list-style:none}
 .desk-limits li{padding:.6rem 0;border-top:1px solid var(--rule);line-height:1.55;color:var(--ink-2)}
 .desk-limits li b{color:var(--ink);font-weight:620}
-.desk-ctl{display:none}
+.desk-ctl,.desk-run{display:none}
+.js .desk-run{display:block}
 .js .desk-ctl{display:grid;gap:.9rem;margin-top:1rem;padding:1rem 0 .2rem;border-top:1px solid var(--ink)}
 .desk-ctl label{display:grid;gap:.15rem;font-size:var(--meta-size);letter-spacing:var(--meta-track);
   text-transform:none;font-weight:var(--meta-weight);color:var(--ink-3)}
@@ -861,7 +885,8 @@ class Scale:
     def axis(self):
         v, out = self.lo, []
         while v <= self.hi:
-            out.append("<span>$%d</span>" % (v // 100))
+            # each stands at its value; the first and the last keep inside the drawing, and the tick over them does not
+            out.append('<span style="left:%.3f%%">$%d</span>' % (self.x(v), v // 100))
             v += self.tick
         return '<div class="desk-axis" aria-hidden="true">%s</div>' % "".join(out)
 
@@ -1034,11 +1059,11 @@ def render(m=None):
 </section>
 
 <section class="desk-sec desk-wide" aria-labelledby="modeled-plan">
-<h2 id="modeled-plan">The modeled plan, not a company budget</h2>
-<p class="desk-note"><b>MODELED.</b> These years are the valuation&#8217;s forecast, computed by <a href="build/valuation.py">build/valuation.py</a> from the filed Canada base. They are not Dollarama guidance and not a management budget. The expansion reading treats the fiscal 2026 capital programme as buying growth; the maintenance reading treats it as the cost of keeping the existing stores trading. Both hold the filed EBITDA margin, lease intensity and working-capital intensity.</p>
+<h2 id="modeled-plan">The modelled plan, not a company budget</h2>
+<p class="desk-note"><b>MODELLED.</b> These years are the valuation&#8217;s forecast, computed by <a href="build/valuation.py">build/valuation.py</a> from the filed Canada base. They are not Dollarama guidance and not a management budget. The expansion reading treats the fiscal 2026 capital program as buying growth; the maintenance reading treats it as the cost of keeping the existing stores trading. Both hold the filed EBITDA margin, lease intensity and working-capital intensity.</p>
 <p>Canada sales in the base year were {_k(PL["base_canada_sales"])} thousand. The expansion reading&#8217;s first forecast year, fiscal {PL["expansion"]["years"][0]["fy"]}, models sales of {_k(PL["expansion"]["years"][0]["sales"])} thousand, {_k(PL["y1_vs_base"])} thousand or {PL["y1_vs_base_pct"]}% above that base. Terminal value is {PL["expansion"]["tv_share"]}% of enterprise value on the expansion reading and {PL["maintenance"]["tv_share"]}% on the maintenance reading, which is why terminal growth dominates the tornado above.</p>
 <div class="desk-scroll"><table class="desk-orders">
-<caption>Expansion reading, modeled Canada forecast, CAD thousands. Free cash flow is after lease payments, cash tax, capital spending and the change in working capital.</caption>
+<caption>Expansion reading, modelled Canada forecast, CAD thousands. Free cash flow is after lease payments, cash tax, capital spending and the change in working capital.</caption>
 <thead><tr><th scope="col">Year</th><th scope="col">Sales</th><th scope="col">EBITDA</th><th scope="col">Capex</th><th scope="col">Cash tax</th><th scope="col">Free cash flow</th></tr></thead>
 <tbody>
 {chr(10).join(plan_rows)}
@@ -1046,7 +1071,7 @@ def render(m=None):
 </tbody>
 </table></div>
 <div class="desk-scroll"><table class="desk-orders">
-<caption>Maintenance reading, modeled Canada forecast, CAD thousands. Sales follow the same fade; capital spending does not fall, because none of it is treated as growth.</caption>
+<caption>Maintenance reading, modelled Canada forecast, CAD thousands. Sales follow the same fade; capital spending does not fall, because none of it is treated as growth.</caption>
 <thead><tr><th scope="col">Year</th><th scope="col">Sales</th><th scope="col">EBITDA</th><th scope="col">Capex</th><th scope="col">Free cash flow</th></tr></thead>
 <tbody>
 {chr(10).join(mnt_rows)}
@@ -1071,17 +1096,34 @@ def render(m=None):
 
     data = json.dumps(m, separators=(",", ":")).replace("<", "\\u003c")
     n_par = leaves(parity(m))
-    i0, j0 = 0, 0
+    # where a scenario starts: half way up the published reading's own path
+    stops = scenario_stops(m)
+    i0, j0 = len(G["tg"]) // 2, next(k for k, s in enumerate(stops) if s == m["path"]["share"])
+    v0 = m["path"]["values"][i0]
 
     body = f"""<main id="main">
 <div class="doc">
 <article class="desk" id="desk">
+<div class="desk-open">
+<div class="desk-say">
 <header class="desk-head">
 <p class="desk-kick">The Dollarama desk · FP&amp;A · fiscal {m["fiscal"]} · from <a href="{SIBLING}">The tax base nobody discloses</a></p>
 <h1 id="which-assumption-moves-the-value">Which assumption moves Dollarama&#8217;s value more?</h1>
 </header>
 <p class="desk-ans">Terminal growth.</p>
 <p class="desk-why">Raising it from {pct(M["growth"])} to {pct(E["growth"])} adds at least <b>{money(bd["min_growth"])}</b> a share, wherever the model is read. Taking the growth share of capital spending across its whole range, {pct(M["share"])} to {last}%, adds at most <b>{money(bd["max_share"])}</b>.</p>
+<section class="desk-run" aria-labelledby="run-a-scenario">
+<h2 id="run-a-scenario">Run a scenario</h2>
+<div class="desk-ctl">
+<label for="desk-tg">Terminal growth <output id="desk-tg-at" for="desk-tg">{tenths(G["tg"][i0])}</output>
+<input id="desk-tg" type="range" min="0" max="{len(G["tg"]) - 1}" step="1" value="{i0}"></label>
+<label for="desk-sh">Growth share of capital spending <output id="desk-sh-at" for="desk-sh">{pct(stops[j0])}</output>
+<input id="desk-sh" type="range" min="0" max="{len(stops) - 1}" step="1" value="{j0}"></label>
+<p class="desk-out recalc" aria-live="polite"><b id="desk-v">{money(v0)}</b><span id="desk-vs">{money(abs(v0 - P))} {"above" if v0 > P else "below"} the close</span></p>
+</div>
+</section>
+</div>
+</div>
 <div class="desk-first">
 <figure class="desk-fig">
 <ol class="tor" aria-label="Value per share across each driver's recorded range, widest first">
@@ -1089,7 +1131,7 @@ def render(m=None):
 </ol>
 {S.axis()}
 <ul class="desk-legend" aria-hidden="true"><li><i class="lpx"></i>close {money(P)}</li><li><i class="lpub"></i>expansion reading {money(E["cca"])}</li></ul>
-<figcaption>A tornado of the four drivers the record varies. Each bar is the value per share, in Canadian dollars, across that driver&#8217;s recorded range with every other input as the expansion reading publishes it, at one discount rate. The smallest swing for terminal growth anywhere on the record is {money(bd["min_growth"])} ({mg_where}); the largest for the growth share is {money(bd["max_share"])} ({ms_series}).</figcaption>
+<figcaption>A tornado of the four drivers the record varies. Each bar is the value per share, in Canadian dollars, across that driver&#8217;s recorded range with every other input as the expansion reading publishes it, at one discount rate. For terminal growth the growth share is {pct(n)}, the nearest on the record to the published {pct(m["exact"])}. The smallest swing for terminal growth anywhere on the record is {money(bd["min_growth"])} ({mg_where}); the largest for the growth share is {money(bd["max_share"])} ({ms_series}).</figcaption>
 </figure>
 <section class="desk-dec" aria-labelledby="for-a-decision">
 <h2 id="for-a-decision">What it means for a decision</h2>
@@ -1124,21 +1166,14 @@ def render(m=None):
 <ul class="desk-limits">
 <li><b>The stored lattice is still one discount rate.</b> The tornado, the bridge and the scenario grid are stored at {pct(m["wacc"])}. The regression behind its beta gives an interval of {m["beta"]["low"]} to {m["beta"]["high"]}, which puts the cost of equity anywhere from {pct(m["beta"]["coe_low"])} to {pct(m["beta"]["coe_high"])}. The discount-rate section below recomputes the two published readings, and the ranking of the two levers, at those bounds. Run backwards, the close needs a discount rate of {pct(E["implied_wacc"])} under the expansion reading and {pct(M["implied_wacc"])} under the maintenance reading.</li>
 <li><b>The forecast drivers.</b> Sales growth, margin, lease cost and working capital are held as published in both readings. The record does not vary them, so the desk does not rank them.</li>
-<li><b>Grid points only.</b> The scenario below reads stored cells, in steps of a tenth of a point of terminal growth and {sstep} points of growth share; nothing between them is interpolated.</li>
-<li><b>No company budget.</b> Dollarama does not publish a store-level plan or a management budget in the audited statements this desk reads. The plan below is the valuation model&#8217;s own forecast, labeled as modeled. The actuals are the two filed years, with the 52-week and 53-week mismatch left visible.</li>
+<li><b>Grid points only.</b> A scenario reads stored cells, in steps of a tenth of a point of terminal growth and {sstep} points of growth share, and at the {pct(m["path"]["share"])} the published reading rounds to; no value between them is printed.</li>
+<li><b>No company budget.</b> Dollarama does not publish a store-level plan or a management budget in the audited statements this desk reads. The plan below is the valuation model&#8217;s own forecast, labelled as modelled. The actuals are the two filed years, with the 52-week and 53-week mismatch left visible.</li>
 </ul>
 </section>
 
-<section class="desk-sec" aria-labelledby="run-a-scenario">
-<h2 id="run-a-scenario">Run a scenario</h2>
+<section class="desk-sec" aria-labelledby="the-recorded-grid">
+<h2 id="the-recorded-grid">The recorded grid</h2>
 <p>On the stored grid, a tenth of a point of terminal growth is worth {money(st["tg_lo"])} to {money(st["tg_hi"])} a share, and {sstep} points of growth share {money(st["share_lo"])} to {money(st["share_hi"])}.</p>
-<div class="desk-ctl">
-<label for="desk-tg">Terminal growth <output id="desk-tg-at" for="desk-tg">{tenths(G["tg"][i0])}</output>
-<input id="desk-tg" type="range" min="0" max="{len(G["tg"]) - 1}" step="1" value="{i0}"></label>
-<label for="desk-sh">Growth share of capital spending <output id="desk-sh-at" for="desk-sh">{pct(G["share"][j0])}</output>
-<input id="desk-sh" type="range" min="0" max="{len(G["share"]) - 1}" step="1" value="{j0}"></label>
-<p class="desk-out recalc" aria-live="polite"><b id="desk-v">{money(G["rows"][i0][j0])}</b><span id="desk-vs">{money(abs(G["rows"][i0][j0] - P))} below the close</span></p>
-</div>
 <div class="desk-scroll"><table class="desk-grid">
 <caption>Value per share by terminal growth and growth share, and the growth share at which the close of {money(P)} is reached. Values at or above the close are set in heavier type.</caption>
 <thead><tr><th scope="col">Terminal growth</th>{heads}<th scope="col">Reaches the close at</th></tr></thead>
@@ -1149,7 +1184,7 @@ def render(m=None):
 </section>
 
 {fpa_html}
-<p class="desk-src">Read from <a href="content/valuation-output.json">content/valuation-output.json</a>, which <a href="build/valuation.py">build/valuation.py</a> writes from the audited filing in <a href="content/valuation-inputs.json">content/valuation-inputs.json</a>, and laid out by <a href="build/desk.py">build/desk.py</a>. Filed actuals and store counts come from that harvest. The modeled plan and the discount-rate bounds are recomputed by the same valuation engine. The script on this page reads the stored lattice; on every build it is run outside the browser and {n_par} figures must agree with the build to the cent, the bridge must equal the one the valuation recorded, and every reading must match <a href="{SIBLING}">the valuation page</a>.</p>
+<p class="desk-src">Read from <a href="content/valuation-output.json">content/valuation-output.json</a>, which <a href="build/valuation.py">build/valuation.py</a> writes from the audited filing in <a href="content/valuation-inputs.json">content/valuation-inputs.json</a>, and laid out by <a href="build/desk.py">build/desk.py</a>. Filed actuals and store counts come from that harvest. The modelled plan and the discount-rate bounds are recomputed by the same valuation engine. The script on this page reads the stored lattice; on every build it is run outside the browser and {n_par} figures must agree with the build to the cent, the bridge must equal the one the valuation recorded, and every reading must match <a href="{SIBLING}">the valuation page</a>.</p>
 </article>
 <script type="application/json" id="desk-model">{data}</script>
 <script id="desk-engine">
@@ -1212,7 +1247,8 @@ _STYLE = re.compile(r"<style>\n/\* The desk\..*?</style>", re.S)
 def stale():
     """What of the finished page is no longer what this module writes: a change
     made here and never carried to the page is a change no reader gets."""
-    text = open(OUT, encoding="utf-8").read()
+    # the surface beside the answer is the build's (build/opened.py)
+    text = opened.strip(open(OUT, encoding="utf-8").read())
     style, main = _STYLE.search(text), _MAIN.search(text)
     return [name for name, same in (("its style", style and style.group(0) == "<style>" + CSS + "</style>"),
                                     ("its main part", main and main.group(0) == render(model()))) if not same]

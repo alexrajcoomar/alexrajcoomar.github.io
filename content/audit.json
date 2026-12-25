@@ -4,7 +4,7 @@
   "tool": "build/audit.js",
   "browser": "Chromium 159.0.8154.113",
   "date": "2026-12-25",
-  "commit": "5b3a5ee8",
+  "commit": "66e82291",
   "runs": [
    {
     "commit": "6c908c8",
@@ -243,6 +243,12 @@
     "options": 2,
     "pressed": 1,
     "moved": 0,
+    "glow": {
+     "runs": 1,
+     "ms": 1577
+    },
+    "again": 0,
+    "reduced": 0,
     "switched": true,
     "framesAfterSwitch": 0,
     "focusRing": true
@@ -251,7 +257,7 @@
     "animations": 0
    },
    "errors": 0,
-   "inputs": "0d00b01ac6e8",
+   "inputs": "483b937864ff",
    "measured": "2026-12-25"
   },
   "about.html": {
@@ -265,8 +271,8 @@
     "animations": 0
    },
    "chrome": {
-    "a": 1414,
-    "b": 1338
+    "a": 1403,
+    "b": 1327
    },
    "print": {
     "stickyLeft": 0,
@@ -298,31 +304,31 @@
     "quietly": true,
     "behind": true,
     "quiet": 0.03,
-    "wide": 0.16,
+    "wide": 0.2,
     "look": "print",
     "read": 0.0308,
     "places": 6540,
-    "tone": 0.0015,
-    "tide": 39.7,
+    "tone": 0.0019,
+    "tide": 39.5,
     "pace": 10.7,
-    "price": 8.5,
+    "price": 7.4,
     "frames": 0,
     "canvas": 0,
     "others": 0,
-    "moved": 0.0726,
-    "ink": 0.1613,
-    "role": 0.0716,
-    "follows": 0.9936,
-    "left": 0.9936,
+    "moved": 0.076,
+    "ink": 0.2009,
+    "role": 0.0691,
+    "follows": 0.9902,
+    "left": 0.9902,
     "turned": 0,
-    "cost": 0.3,
+    "cost": 0.5,
     "draw": 0.11,
     "printed": false,
     "hidden": 0,
     "still": true,
     "dots": 1460,
-    "true": 0.987,
-    "fourth": 0.9873,
+    "true": 0.9863,
+    "fourth": 0.9863,
     "stars": {
      "open": 2,
      "good": true
@@ -349,7 +355,7 @@
     }
    },
    "keyboard": {
-    "stops": 41,
+    "stops": 42,
     "noRing": 0,
     "bare": []
    },
@@ -357,6 +363,12 @@
     "options": 2,
     "pressed": 1,
     "moved": 0,
+    "glow": {
+     "runs": 1,
+     "ms": 1575
+    },
+    "again": 0,
+    "reduced": 0,
     "switched": true,
     "framesAfterSwitch": 0,
     "focusRing": true
@@ -365,7 +377,7 @@
     "animations": 0
    },
    "errors": 0,
-   "inputs": "027a04d81488",
+   "inputs": "dc43c885bd8a",
    "measured": "2026-12-25"
   },
   "admin.html": {
@@ -408,16 +420,16 @@
     "promptShown": true,
     "forgotten": true,
     "guardHeld": true,
-    "files": 156,
-    "filesExpected": 156,
+    "files": 159,
+    "filesExpected": 159,
     "siteFields": 13,
     "scrollWidth": 320,
     "overflow": false,
     "idleCanvas": 0,
     "idleAnimations": 0
    },
-   "inputs": "1496b6db1316",
-   "measured": "2026-12-23"
+   "inputs": "e9db5429e918",
+   "measured": "2026-12-25"
   },
   "afm241-cheat-sheet.html": {
    "ext": {
@@ -439,8 +451,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "dac53e4424bb",
-   "measured": "2026-12-24"
+   "inputs": "0a5fc4204502",
+   "measured": "2026-12-25"
   },
   "afm241-study-reference.html": {
    "ext": {
@@ -462,8 +474,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "08da54b50cec",
-   "measured": "2026-12-23"
+   "inputs": "ba091fec0701",
+   "measured": "2026-12-25"
   },
   "afm274-capital-structure.html": {
    "ext": {
@@ -485,8 +497,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "a8b49eef6372",
-   "measured": "2026-12-23"
+   "inputs": "374c43addaeb",
+   "measured": "2026-12-25"
   },
   "afm274-financial-distress.html": {
    "ext": {
@@ -508,8 +520,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "5d5f2c9da2a3",
-   "measured": "2026-12-24"
+   "inputs": "37c4cebb54b0",
+   "measured": "2026-12-25"
   },
   "afm291-ch1-theory-and-analytics.html": {
    "ext": {
@@ -522,8 +534,8 @@
     "animations": 0
    },
    "chrome": {
-    "a": 11096,
-    "b": 11096
+    "a": 10941,
+    "b": 10941
    },
    "fit": {
     "scrollWidth": 320,
@@ -531,12 +543,12 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "042a2c4111d2",
-   "measured": "2026-12-24"
+   "inputs": "96c76f847090",
+   "measured": "2026-12-25"
   },
   "afm291-ch10-fair-value.html": {
    "ext": {
-    "requests": 9,
+    "requests": 8,
     "external": 0
    },
    "idle": {
@@ -545,8 +557,8 @@
     "animations": 0
    },
    "chrome": {
-    "a": 19000,
-    "b": 19000
+    "a": 18812,
+    "b": 18812
    },
    "fit": {
     "scrollWidth": 320,
@@ -554,8 +566,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "95421a2e0ebd",
-   "measured": "2026-12-24"
+   "inputs": "cf6d6fa32f8d",
+   "measured": "2026-12-25"
   },
   "afm291-ch2-conceptual-frameworks.html": {
    "ext": {
@@ -568,8 +580,8 @@
     "animations": 0
    },
    "chrome": {
-    "a": 13383,
-    "b": 13383
+    "a": 13256,
+    "b": 13256
    },
    "fit": {
     "scrollWidth": 320,
@@ -577,12 +589,12 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "cc04df8776da",
-   "measured": "2026-12-23"
+   "inputs": "4d576567b9b1",
+   "measured": "2026-12-25"
   },
   "afm291-ch3-accrual-accounting.html": {
    "ext": {
-    "requests": 9,
+    "requests": 8,
     "external": 0
    },
    "idle": {
@@ -591,8 +603,8 @@
     "animations": 0
    },
    "chrome": {
-    "a": 12436,
-    "b": 12436
+    "a": 12261,
+    "b": 12261
    },
    "fit": {
     "scrollWidth": 320,
@@ -600,12 +612,12 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "a95e504397c1",
-   "measured": "2026-12-24"
+   "inputs": "48411798c1c0",
+   "measured": "2026-12-25"
   },
   "afm291-ch4-revenue-recognition.html": {
    "ext": {
-    "requests": 9,
+    "requests": 8,
     "external": 0
    },
    "idle": {
@@ -614,8 +626,8 @@
     "animations": 0
    },
    "chrome": {
-    "a": 11916,
-    "b": 11916
+    "a": 11775,
+    "b": 11775
    },
    "fit": {
     "scrollWidth": 320,
@@ -623,8 +635,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "216dd2f18652",
-   "measured": "2026-12-23"
+   "inputs": "c4a72c8cbbc2",
+   "measured": "2026-12-25"
   },
   "afm291-ch6-inventories.html": {
    "ext": {
@@ -637,8 +649,8 @@
     "animations": 0
    },
    "chrome": {
-    "a": 14090,
-    "b": 14090
+    "a": 13826,
+    "b": 13826
    },
    "fit": {
     "scrollWidth": 320,
@@ -646,8 +658,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "c5025c99ec68",
-   "measured": "2026-12-24"
+   "inputs": "1f92c83378eb",
+   "measured": "2026-12-25"
   },
   "afm291-ch9-intangibles-and-goodwill.html": {
    "ext": {
@@ -660,8 +672,8 @@
     "animations": 0
    },
    "chrome": {
-    "a": 12747,
-    "b": 12747
+    "a": 12403,
+    "b": 12403
    },
    "fit": {
     "scrollWidth": 320,
@@ -669,8 +681,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "3ba0c1bbcb79",
-   "measured": "2026-12-23"
+   "inputs": "b98736f9c415",
+   "measured": "2026-12-25"
   },
   "afm291-field-manual.html": {
    "ext": {
@@ -692,8 +704,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "34e16a12dc87",
-   "measured": "2026-12-24"
+   "inputs": "d1482fb39084",
+   "measured": "2026-12-25"
   },
   "afm291-inventory-gap-map.html": {
    "ext": {
@@ -715,8 +727,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "ed92d79bd246",
-   "measured": "2026-12-24"
+   "inputs": "fcd4d2901915",
+   "measured": "2026-12-25"
   },
   "afm291-journal-entries.html": {
    "ext": {
@@ -738,12 +750,12 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "bf8d161a4e78",
-   "measured": "2026-12-23"
+   "inputs": "ae6b58bcd121",
+   "measured": "2026-12-25"
   },
   "afm291-key-takeaways.html": {
    "ext": {
-    "requests": 8,
+    "requests": 9,
     "external": 0
    },
    "idle": {
@@ -752,8 +764,8 @@
     "animations": 0
    },
    "chrome": {
-    "a": 14480,
-    "b": 14480
+    "a": 14460,
+    "b": 14460
    },
    "fit": {
     "scrollWidth": 320,
@@ -761,12 +773,12 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "8a6da85e6fe4",
-   "measured": "2026-12-23"
+   "inputs": "3fdbee520907",
+   "measured": "2026-12-25"
   },
   "afm291-reconciliation.html": {
    "ext": {
-    "requests": 6,
+    "requests": 7,
     "external": 0
    },
    "idle": {
@@ -775,8 +787,8 @@
     "animations": 0
    },
    "chrome": {
-    "a": 3932,
-    "b": 3932
+    "a": 3926,
+    "b": 3926
    },
    "fit": {
     "scrollWidth": 320,
@@ -784,8 +796,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "f8c5e6d36cf5",
-   "measured": "2026-12-23"
+   "inputs": "031b3343b6d7",
+   "measured": "2026-12-25"
   },
   "afm291-revenue-atlas.html": {
    "ext": {
@@ -798,8 +810,8 @@
     "animations": 0
    },
    "chrome": {
-    "a": 18868,
-    "b": 18868
+    "a": 18865,
+    "b": 18865
    },
    "fit": {
     "scrollWidth": 320,
@@ -807,12 +819,12 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "8be3a4b869c9",
-   "measured": "2026-12-23"
+   "inputs": "19e2c0bb2ead",
+   "measured": "2026-12-25"
   },
   "afm291-study-plan.html": {
    "ext": {
-    "requests": 6,
+    "requests": 7,
     "external": 0
    },
    "idle": {
@@ -821,8 +833,8 @@
     "animations": 0
    },
    "chrome": {
-    "a": 4000,
-    "b": 4000
+    "a": 3995,
+    "b": 3995
    },
    "fit": {
     "scrollWidth": 320,
@@ -830,8 +842,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "ce0d79cc1738",
-   "measured": "2026-12-24"
+   "inputs": "c1dfc3e4df38",
+   "measured": "2026-12-25"
   },
   "afm291-study-system.html": {
    "ext": {
@@ -844,8 +856,8 @@
     "animations": 0
    },
    "chrome": {
-    "a": 14211,
-    "b": 14211
+    "a": 14175,
+    "b": 14175
    },
    "fit": {
     "scrollWidth": 320,
@@ -853,8 +865,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "d99b87ba6def",
-   "measured": "2026-12-24"
+   "inputs": "b22637403994",
+   "measured": "2026-12-25"
   },
   "afm291-w7-cases.html": {
    "ext": {
@@ -876,8 +888,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "2e1c0e02a6a8",
-   "measured": "2026-12-23"
+   "inputs": "d3580a0c7d12",
+   "measured": "2026-12-25"
   },
   "afm291-w7-financial-assets.html": {
    "ext": {
@@ -899,12 +911,12 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "ac648fc69e8d",
-   "measured": "2026-12-24"
+   "inputs": "e2b7e8041400",
+   "measured": "2026-12-25"
   },
   "afm291-w8-cases.html": {
    "ext": {
-    "requests": 6,
+    "requests": 7,
     "external": 0
    },
    "idle": {
@@ -922,12 +934,12 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "fe7e3ce58bc4",
-   "measured": "2026-12-23"
+   "inputs": "5ed70b7dfea2",
+   "measured": "2026-12-25"
   },
   "afm291-w8-financial-assets.html": {
    "ext": {
-    "requests": 7,
+    "requests": 6,
     "external": 0
    },
    "idle": {
@@ -945,8 +957,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "7c691924793e",
-   "measured": "2026-12-24"
+   "inputs": "9213521ad745",
+   "measured": "2026-12-25"
   },
   "afm291-w9-cases.html": {
    "ext": {
@@ -968,8 +980,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "519452268c16",
-   "measured": "2026-12-23"
+   "inputs": "567488e43e8c",
+   "measured": "2026-12-25"
   },
   "afm291-w9-ppe.html": {
    "ext": {
@@ -991,8 +1003,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "708224bf3b5f",
-   "measured": "2026-12-24"
+   "inputs": "321164749c07",
+   "measured": "2026-12-25"
   },
   "afm291-workbook.html": {
    "ext": {
@@ -1014,12 +1026,12 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "69fd8b1475b6",
-   "measured": "2026-12-24"
+   "inputs": "72abea630cf5",
+   "measured": "2026-12-25"
   },
   "afm291.html": {
    "ext": {
-    "requests": 6,
+    "requests": 7,
     "external": 0
    },
    "idle": {
@@ -1028,8 +1040,8 @@
     "animations": 0
    },
    "chrome": {
-    "a": 1153,
-    "b": 1153
+    "a": 1155,
+    "b": 1155
    },
    "fit": {
     "scrollWidth": 320,
@@ -1037,8 +1049,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "086eef59636d",
-   "measured": "2026-12-24"
+   "inputs": "efd3b398ca5e",
+   "measured": "2026-12-25"
   },
   "afm321-baby-us-investing.html": {
    "ext": {
@@ -1060,7 +1072,7 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "6da76b3b9e3e",
+   "inputs": "7a92fa518a5c",
    "measured": "2026-12-25"
   },
   "afm321-retirement-plan.html": {
@@ -1083,7 +1095,7 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "2a0986488a2a",
+   "inputs": "b72c2a29c0a8",
    "measured": "2026-12-25"
   },
   "atlas.html": {
@@ -1097,8 +1109,8 @@
     "animations": 0
    },
    "chrome": {
-    "a": 19143,
-    "b": 19067
+    "a": 19036,
+    "b": 18960
    },
    "print": {
     "stickyLeft": 0,
@@ -1120,6 +1132,12 @@
     "options": 2,
     "pressed": 1,
     "moved": 0,
+    "glow": {
+     "runs": 1,
+     "ms": 1599
+    },
+    "again": 0,
+    "reduced": 0,
     "switched": true,
     "framesAfterSwitch": 0,
     "focusRing": true
@@ -1128,7 +1146,7 @@
     "animations": 0
    },
    "errors": 0,
-   "inputs": "713ce44ba3de",
+   "inputs": "3e6f28d70eab",
    "measured": "2026-12-25"
   },
   "brittle-network.html": {
@@ -1151,8 +1169,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "d4f7d6ad1c3b",
-   "measured": "2026-12-24"
+   "inputs": "87381becc1c5",
+   "measured": "2026-12-25"
   },
   "business-law-primer.html": {
    "ext": {
@@ -1174,8 +1192,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "acc17914c33b",
-   "measured": "2026-12-23"
+   "inputs": "5e99f9587445",
+   "measured": "2026-12-25"
   },
   "canadian-dcf-cca.html": {
    "ext": {
@@ -1197,8 +1215,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "a59b3d4c6823",
-   "measured": "2026-12-24"
+   "inputs": "6dc8070a3e77",
+   "measured": "2026-12-25"
   },
   "chip-ledger.html": {
    "ext": {
@@ -1220,7 +1238,7 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "3811479f4b80",
+   "inputs": "13f7cab32f6c",
    "measured": "2026-12-25"
   },
   "colophon.html": {
@@ -1234,8 +1252,8 @@
     "animations": 0
    },
    "chrome": {
-    "a": 6727,
-    "b": 6651
+    "a": 6960,
+    "b": 6884
    },
    "print": {
     "stickyLeft": 0,
@@ -1249,7 +1267,7 @@
     "overflow": false
    },
    "keyboard": {
-    "stops": 122,
+    "stops": 125,
     "noRing": 0,
     "bare": []
    },
@@ -1257,6 +1275,12 @@
     "options": 2,
     "pressed": 1,
     "moved": 0,
+    "glow": {
+     "runs": 1,
+     "ms": 1601
+    },
+    "again": 0,
+    "reduced": 0,
     "switched": true,
     "framesAfterSwitch": 0,
     "focusRing": true
@@ -1265,7 +1289,7 @@
     "animations": 0
    },
    "errors": 0,
-   "inputs": "88faef518ae8",
+   "inputs": "693ed2251a2b",
    "measured": "2026-12-25"
   },
   "controls.html": {
@@ -1279,8 +1303,8 @@
     "animations": 0
    },
    "chrome": {
-    "a": 20226,
-    "b": 20150
+    "a": 23573,
+    "b": 23497
    },
    "print": {
     "stickyLeft": 0,
@@ -1294,7 +1318,7 @@
     "overflow": false
    },
    "keyboard": {
-    "stops": 217,
+    "stops": 225,
     "noRing": 0,
     "bare": []
    },
@@ -1302,6 +1326,12 @@
     "options": 2,
     "pressed": 1,
     "moved": 0,
+    "glow": {
+     "runs": 1,
+     "ms": 1600
+    },
+    "again": 0,
+    "reduced": 0,
     "switched": true,
     "framesAfterSwitch": 0,
     "focusRing": true
@@ -1310,7 +1340,7 @@
     "animations": 0
    },
    "errors": 0,
-   "inputs": "2208d7dc365e",
+   "inputs": "c723abb9dfac",
    "measured": "2026-12-25"
   },
   "coursework.html": {
@@ -1367,6 +1397,12 @@
     "options": 2,
     "pressed": 1,
     "moved": 0,
+    "glow": {
+     "runs": 1,
+     "ms": 1574
+    },
+    "again": 0,
+    "reduced": 0,
     "switched": true,
     "framesAfterSwitch": 0,
     "focusRing": true
@@ -1375,7 +1411,7 @@
     "animations": 0
    },
    "errors": 0,
-   "inputs": "ced79f4b6c4d",
+   "inputs": "330b5c475d0c",
    "measured": "2026-12-25"
   },
   "crucible-cockpit.html": {
@@ -1398,8 +1434,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "d60bff76a75c",
-   "measured": "2026-12-23"
+   "inputs": "c7d0aaf9cb8e",
+   "measured": "2026-12-25"
   },
   "crucible-run-0-transcript.html": {
    "ext": {
@@ -1421,8 +1457,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "64df264a53b6",
-   "measured": "2026-12-24"
+   "inputs": "505b5e67a03b",
+   "measured": "2026-12-25"
   },
   "crucible-run-0.html": {
    "ext": {
@@ -1444,8 +1480,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "89f107fca998",
-   "measured": "2026-12-24"
+   "inputs": "ed936a0470c6",
+   "measured": "2026-12-25"
   },
   "crucible-run-b-transcript.html": {
    "ext": {
@@ -1467,8 +1503,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "65cdfe92fdfa",
-   "measured": "2026-12-23"
+   "inputs": "7b407a72804a",
+   "measured": "2026-12-25"
   },
   "crucible-run-b.html": {
    "ext": {
@@ -1490,8 +1526,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "d69d7767a6a2",
-   "measured": "2026-12-23"
+   "inputs": "60fa7d949bb0",
+   "measured": "2026-12-25"
   },
   "crucible-run-c-transcript.html": {
    "ext": {
@@ -1513,8 +1549,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "479d491b1d95",
-   "measured": "2026-12-24"
+   "inputs": "f48d4a5e3894",
+   "measured": "2026-12-25"
   },
   "crucible-run-c.html": {
    "ext": {
@@ -1536,8 +1572,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "a0a777d8a94c",
-   "measured": "2026-12-24"
+   "inputs": "b7ff4f527f86",
+   "measured": "2026-12-25"
   },
   "daily-learning-cockpit.html": {
    "ext": {
@@ -1559,8 +1595,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "b2f3d864cfb8",
-   "measured": "2026-12-23"
+   "inputs": "4416f03a06ed",
+   "measured": "2026-12-25"
   },
   "disappearing-exception.html": {
    "ext": {
@@ -1573,8 +1609,8 @@
     "animations": 0
    },
    "chrome": {
-    "a": 1678,
-    "b": 1678
+    "a": 1780,
+    "b": 1780
    },
    "fit": {
     "scrollWidth": 320,
@@ -1594,13 +1630,57 @@
     "canvas": 0,
     "animations": 0
    },
+   "papers": {
+    "wide": {
+     "frames": 0,
+     "canvas": 0,
+     "animations": 0,
+     "left": "$178.16 to investigate, 7 of 40 products flagged | Purchases$178.16 | $3.44 | $3.42 | $3.44 | $3.42 | Product P09$20.18 to investigateCost is above price, across a synthetic stock count of 711, on unrounded averages. | 09",
+     "came": "$178.16 to investigate, 7 of 40 products flagged | Purchases$178.16 | $3.44 | $3.42 | $3.44 | $3.42 | Product P09$20.18 to investigateCost is above price, across a synthetic stock count of 711, on unrounded averages. | 09",
+     "same": true,
+     "via": true,
+     "up": true,
+     "off": 0,
+     "pushed": 0,
+     "total": true,
+     "sideways": 0
+    },
+    "phone": {
+     "frames": 0,
+     "canvas": 0,
+     "animations": 0,
+     "left": "$178.16 to investigate, 7 of 40 products flagged | Purchases$178.16 | $3.44 | $3.42 | $3.44 | $3.42 | Product P09$20.18 to investigateCost is above price, across a synthetic stock count of 711, on unrounded averages. | 09",
+     "came": "$178.16 to investigate, 7 of 40 products flagged | Purchases$178.16 | $3.44 | $3.42 | $3.44 | $3.42 | Product P09$20.18 to investigateCost is above price, across a synthetic stock count of 711, on unrounded averages. | 09",
+     "same": true,
+     "via": true,
+     "up": true,
+     "off": 0,
+     "pushed": 0,
+     "total": true,
+     "sideways": 0
+    },
+    "reduced": {
+     "frames": 0,
+     "canvas": 0,
+     "animations": 0,
+     "left": "$178.16 to investigate, 7 of 40 products flagged | Purchases$178.16 | $3.44 | $3.42 | $3.44 | $3.42 | Product P09$20.18 to investigateCost is above price, across a synthetic stock count of 711, on unrounded averages. | 09",
+     "came": "$178.16 to investigate, 7 of 40 products flagged | Purchases$178.16 | $3.44 | $3.42 | $3.44 | $3.42 | Product P09$20.18 to investigateCost is above price, across a synthetic stock count of 711, on unrounded averages. | 09",
+     "same": true,
+     "via": false,
+     "up": false,
+     "off": null,
+     "pushed": null,
+     "total": true,
+     "sideways": 0
+    }
+   },
    "errors": 0,
-   "inputs": "f20ae1f45363",
-   "measured": "2026-12-24"
+   "inputs": "fead4066fefc",
+   "measured": "2026-12-25"
   },
   "dollarama-desk.html": {
    "ext": {
-    "requests": 7,
+    "requests": 6,
     "external": 0
    },
    "idle": {
@@ -1609,17 +1689,89 @@
     "animations": 0
    },
    "chrome": {
-    "a": 1587,
-    "b": 1587
+    "a": 1702,
+    "b": 1702
    },
    "fit": {
     "scrollWidth": 320,
     "cut": 0,
     "overflow": false
    },
+   "state": {
+    "controls": 1,
+    "inTime": 1,
+    "instant": 1,
+    "same": 1,
+    "marks": 1,
+    "lit": 1,
+    "letGo": 1,
+    "litReduced": 0,
+    "frames": 0,
+    "canvas": 0,
+    "animations": 0
+   },
+   "papers": {
+    "wide": {
+     "frames": 0,
+     "canvas": 0,
+     "animations": 0,
+     "left": "+$50.56 | 2.7% growth | $167.04",
+     "came": "+$50.56 | 2.7% growth | $167.04",
+     "same": true,
+     "via": true,
+     "up": true,
+     "off": 0,
+     "pushed": 0,
+     "stops": 242,
+     "right": 242,
+     "asked": 242,
+     "drawn": "2.5%,59% to 2.7%,30%",
+     "both": true,
+     "under": 17.6,
+     "sideways": 0
+    },
+    "phone": {
+     "frames": 0,
+     "canvas": 0,
+     "animations": 0,
+     "left": "+$50.56 | 2.7% growth | $167.04",
+     "came": "+$50.56 | 2.7% growth | $167.04",
+     "same": true,
+     "via": true,
+     "up": true,
+     "off": 0,
+     "pushed": 0,
+     "stops": 242,
+     "right": 242,
+     "asked": 242,
+     "drawn": "2.5%,59% to 2.6%,35%",
+     "both": true,
+     "under": 4.4,
+     "sideways": 0
+    },
+    "reduced": {
+     "frames": 0,
+     "canvas": 0,
+     "animations": 0,
+     "left": "+$50.56 | 2.7% growth | $167.04",
+     "came": "+$50.56 | 2.7% growth | $167.04",
+     "same": true,
+     "via": false,
+     "up": false,
+     "off": null,
+     "pushed": null,
+     "stops": 242,
+     "right": 242,
+     "asked": 242,
+     "drawn": "2.5%,59% to 2.7%,30%",
+     "both": true,
+     "under": 17.6,
+     "sideways": 0
+    }
+   },
    "errors": 0,
-   "inputs": "b8ea034b553e",
-   "measured": "2026-12-23"
+   "inputs": "532f1b1a8c68",
+   "measured": "2026-12-25"
   },
   "econ102-exam-trainer.html": {
    "ext": {
@@ -1641,8 +1793,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "4250148c5977",
-   "measured": "2026-12-24"
+   "inputs": "42242bf4af45",
+   "measured": "2026-12-25"
   },
   "econ102-visual-reference.html": {
    "ext": {
@@ -1664,8 +1816,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "fb07e6fbf5b9",
-   "measured": "2026-12-24"
+   "inputs": "88ce757734a8",
+   "measured": "2026-12-25"
   },
   "epistemic-quality-directive.html": {
    "ext": {
@@ -1687,8 +1839,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "94930cf8eaff",
-   "measured": "2026-12-23"
+   "inputs": "26bfc73780be",
+   "measured": "2026-12-25"
   },
   "exam-day-final-load.html": {
    "ext": {
@@ -1710,8 +1862,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "70e24784a641",
-   "measured": "2026-12-24"
+   "inputs": "d97446450282",
+   "measured": "2026-12-25"
   },
   "five-shall-paragraphs.html": {
    "ext": {
@@ -1733,8 +1885,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "418e408395f4",
-   "measured": "2026-12-23"
+   "inputs": "71de74ff74ec",
+   "measured": "2026-12-25"
   },
   "flagged-in-hindsight.html": {
    "ext": {
@@ -1747,21 +1899,68 @@
     "animations": 0
    },
    "chrome": {
-    "a": 5899,
-    "b": 5899
+    "a": 6075,
+    "b": 6075
    },
    "fit": {
     "scrollWidth": 320,
     "cut": 0,
     "overflow": false
    },
+   "papers": {
+    "wide": {
+     "frames": 0,
+     "canvas": 0,
+     "animations": 0,
+     "left": "−1.95 | −1.90 | 0 of 128 flagged | −1.95 | Sales growth",
+     "came": "−1.95 | −1.90 | 0 of 128 flagged | −1.95 | Sales growth",
+     "same": true,
+     "via": true,
+     "up": true,
+     "off": 0.01,
+     "pushed": 0,
+     "words": 4.89,
+     "lines": 150,
+     "worst": "−2.22",
+     "sideways": 0
+    },
+    "phone": {
+     "frames": 0,
+     "canvas": 0,
+     "animations": 0,
+     "left": "−1.95 | −1.90 | 0 of 128 flagged | −1.95 | Sales growth",
+     "came": "−1.95 | −1.90 | 0 of 128 flagged | −1.95 | Sales growth",
+     "same": true,
+     "via": true,
+     "up": true,
+     "off": 0,
+     "pushed": 0,
+     "words": 4.7,
+     "lines": 138,
+     "worst": "standard",
+     "sideways": 0
+    },
+    "reduced": {
+     "frames": 0,
+     "canvas": 0,
+     "animations": 0,
+     "left": "−1.95 | −1.90 | 0 of 128 flagged | −1.95 | Sales growth",
+     "came": "−1.95 | −1.90 | 0 of 128 flagged | −1.95 | Sales growth",
+     "same": true,
+     "via": false,
+     "up": false,
+     "off": null,
+     "pushed": null,
+     "sideways": 0
+    }
+   },
    "errors": 0,
-   "inputs": "6bea49933b94",
-   "measured": "2026-12-24"
+   "inputs": "2418c48a7054",
+   "measured": "2026-12-25"
   },
   "french-a1-cafe.html": {
    "ext": {
-    "requests": 6,
+    "requests": 7,
     "external": 0
    },
    "idle": {
@@ -1779,12 +1978,12 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "8ee96fe95203",
-   "measured": "2026-12-24"
+   "inputs": "f76a4a0ddcdf",
+   "measured": "2026-12-25"
   },
   "global-spending-and-wealth.html": {
    "ext": {
-    "requests": 7,
+    "requests": 8,
     "external": 0
    },
    "idle": {
@@ -1802,8 +2001,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "705897838bc6",
-   "measured": "2026-12-24"
+   "inputs": "9ad935342b67",
+   "measured": "2026-12-25"
   },
   "heartbeat-budget.html": {
    "ext": {
@@ -1825,8 +2024,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "4c50ffc44570",
-   "measured": "2026-12-23"
+   "inputs": "23c278d63ff6",
+   "measured": "2026-12-25"
   },
   "how-to-judge-a-president.html": {
    "ext": {
@@ -1848,8 +2047,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "85c58375621c",
-   "measured": "2026-12-23"
+   "inputs": "2efdf4d00a41",
+   "measured": "2026-12-25"
   },
   "hype-cycle.html": {
    "ext": {
@@ -1871,8 +2070,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "b430c2bc341c",
-   "measured": "2026-12-23"
+   "inputs": "be243d3b5433",
+   "measured": "2026-12-25"
   },
   "ifrs15-judgment-trainer.html": {
    "ext": {
@@ -1894,8 +2093,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "559d891b0b0d",
-   "measured": "2026-12-23"
+   "inputs": "7530a3de3a63",
+   "measured": "2026-12-25"
   },
   "ifrs15-verification-memo.html": {
    "ext": {
@@ -1917,8 +2116,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "5cc7786b7d71",
-   "measured": "2026-12-24"
+   "inputs": "2a935c72a674",
+   "measured": "2026-12-25"
   },
   "index.html": {
    "ext": {
@@ -1930,35 +2129,32 @@
     "canvas": 0,
     "animations": 0,
     "lenses": {
-     "audit": 0,
      "tax": 0,
+     "audit": 0,
      "fpa": 0,
-     "data": 0,
-     "consulting": 0
+     "data": 0
     },
     "lensesCanvas": {
-     "audit": 0,
      "tax": 0,
+     "audit": 0,
      "fpa": 0,
-     "data": 0,
-     "consulting": 0
+     "data": 0
     },
     "lensesAnimations": {
-     "audit": 0,
      "tax": 0,
+     "audit": 0,
      "fpa": 0,
-     "data": 0,
-     "consulting": 0
+     "data": 0
     }
    },
    "chrome": {
-    "a": 2550,
-    "b": 2474
+    "a": 2334,
+    "b": 2258
    },
    "print": {
     "stickyLeft": 0,
     "hidden": 0,
-    "figures": 5,
+    "figures": 4,
     "figuresBreakable": 0
    },
    "fit": {
@@ -1985,96 +2181,77 @@
     "quietly": true,
     "behind": true,
     "quiet": 0.05,
-    "wide": 0.16,
+    "wide": 0.2,
     "look": "globe",
-    "read": 0.0484,
-    "places": 634,
-    "tone": 0.0018,
-    "tide": 40.5,
-    "pace": 10.8,
-    "price": 6,
+    "read": 0.0499,
+    "places": 772,
+    "tone": 0.0016,
+    "tide": 39.5,
+    "pace": 10.7,
+    "price": 5.3,
     "frames": 0,
     "canvas": 0,
     "others": 0,
-    "moved": 0.0798,
-    "ink": 0.1613,
-    "role": 0.0978,
-    "follows": 0.9975,
-    "left": 0.1459,
+    "moved": 0.0751,
+    "ink": 0.2009,
+    "role": 0.0875,
+    "follows": 1,
+    "left": 0.0655,
     "turned": 81.2,
-    "cost": 0.2,
-    "draw": 0.07,
+    "cost": 0.8,
+    "draw": 0.21,
     "printed": false,
     "hidden": 0,
     "still": true,
-    "dots": 1337,
-    "true": 0.9925,
-    "fourth": 0.9907,
+    "dots": 290,
+    "true": 0.9931,
+    "fourth": 0.9824,
     "stars": {
      "over": 0,
      "stars": 78,
      "off": 0,
-     "drawn": 4,
+     "drawn": 5,
      "missing": 0,
      "filled": 0,
      "named": true,
-     "links": 0.0728,
-     "linkInk": 0.1613,
+     "links": 0.07,
+     "linkInk": 0.2009,
      "sent": 1,
-     "lasts": 983,
+     "lasts": 977,
      "after": 0,
      "pointed": 0,
-     "shot": 26,
-     "gap": 16.5,
-     "mean": 41.1,
+     "shot": 19,
+     "gap": 21.4,
+     "mean": 57.4,
      "unreal": 0,
      "hidden": 0,
      "seen": 5,
      "read": 0,
-     "ink": 0.1613,
-     "roles": 5,
-     "asked": 5,
+     "ink": 0.2009,
+     "roles": 4,
+     "asked": 4,
      "still": true,
      "good": true
     }
    },
    "descent": {
     "wide": {
-     "rows": 5,
-     "links": 5,
-     "aimed": 5,
-     "faced": 5,
-     "framesSettle": 7,
+     "rows": 4,
+     "links": 4,
+     "aimed": 4,
+     "faced": 4,
+     "framesSettle": 5,
      "framesAfter": 0,
      "canvasAfter": 0,
      "framesAtTop": 0,
      "canvasAtTop": 0,
-     "answered": 5,
+     "answered": 4,
      "stops": [
-      {
-       "role": "audit",
-       "hash": "#audit",
-       "landed": true,
-       "railShown": 5,
-       "named": [
-        "audit"
-       ],
-       "namedText": [
-        "Audit"
-       ],
-       "facing": "Flagged in Hindsight",
-       "want": "\u22121.78 32 of 256 flagged",
-       "top": 0,
-       "head": 112,
-       "roleName": "Audit",
-       "ok": true,
-       "says": "\u22121.78 32 of 256 flagged"
-      },
       {
        "role": "tax",
        "hash": "#tax",
        "landed": true,
-       "railShown": 5,
+       "railShown": 4,
        "named": [
         "tax"
        ],
@@ -2084,16 +2261,35 @@
        "facing": "Would you sign?",
        "want": "open",
        "top": 0,
-       "head": 97,
+       "head": 118,
        "roleName": "Tax",
        "ok": true,
        "says": "open"
       },
       {
+       "role": "audit",
+       "hash": "#audit",
+       "landed": true,
+       "railShown": 4,
+       "named": [
+        "audit"
+       ],
+       "namedText": [
+        "Audit"
+       ],
+       "facing": "Flagged in Hindsight",
+       "want": "−1.78 32 of 256 flagged",
+       "top": 0,
+       "head": 112,
+       "roleName": "Audit",
+       "ok": true,
+       "says": "−1.78 32 of 256 flagged"
+      },
+      {
        "role": "fpa",
        "hash": "#fpa",
        "landed": true,
-       "railShown": 5,
+       "railShown": 4,
        "named": [
         "fpa"
        ],
@@ -2112,7 +2308,7 @@
        "role": "data",
        "hash": "#data",
        "landed": true,
-       "railShown": 5,
+       "railShown": 4,
        "named": [
         "data"
        ],
@@ -2122,29 +2318,10 @@
        "facing": "The disappearing exception",
        "want": "$2,512.20 to investigate, 12 of 40 products flagged Both$2,512.20",
        "top": 0,
-       "head": 97,
+       "head": 98,
        "roleName": "Data",
        "ok": true,
        "says": "$2,512.20 to investigate, 12 of 40 products flagged Both$2,512.20"
-      },
-      {
-       "role": "consulting",
-       "hash": "#consulting",
-       "landed": true,
-       "railShown": 5,
-       "named": [
-        "consulting"
-       ],
-       "namedText": [
-        "Consulting"
-       ],
-       "facing": "Crucible Cockpit",
-       "want": "4 inked",
-       "top": 0,
-       "head": 100,
-       "roleName": "Consulting",
-       "ok": true,
-       "says": "4 inked"
       }
      ],
      "sphere": [
@@ -2153,32 +2330,17 @@
      ]
     },
     "phone": {
-     "rows": 5,
-     "links": 5,
-     "aimed": 5,
-     "faced": 5,
-     "framesSettle": 33,
+     "rows": 4,
+     "links": 4,
+     "aimed": 4,
+     "faced": 4,
+     "framesSettle": 49,
      "framesAfter": 0,
      "canvasAfter": 0,
      "framesAtTop": 0,
      "canvasAtTop": 0,
-     "answered": 5,
+     "answered": 4,
      "stops": [
-      {
-       "role": "audit",
-       "hash": "#audit",
-       "landed": true,
-       "railShown": 0,
-       "named": [],
-       "namedText": [],
-       "facing": "Flagged in Hindsight",
-       "want": "\u22121.78 32 of 256 flagged",
-       "top": 23,
-       "head": 113,
-       "roleName": "Audit",
-       "ok": true,
-       "says": "\u22121.78 32 of 256 flagged"
-      },
       {
        "role": "tax",
        "hash": "#tax",
@@ -2189,10 +2351,25 @@
        "facing": "Would you sign?",
        "want": "open",
        "top": 22,
-       "head": 100,
+       "head": 113,
        "roleName": "Tax",
        "ok": true,
        "says": "open"
+      },
+      {
+       "role": "audit",
+       "hash": "#audit",
+       "landed": true,
+       "railShown": 0,
+       "named": [],
+       "namedText": [],
+       "facing": "Flagged in Hindsight",
+       "want": "−1.78 32 of 256 flagged",
+       "top": 22,
+       "head": 100,
+       "roleName": "Audit",
+       "ok": true,
+       "says": "−1.78 32 of 256 flagged"
       },
       {
        "role": "fpa",
@@ -2203,8 +2380,8 @@
        "namedText": [],
        "facing": "The Dollarama desk",
        "want": "3.0% $185.92",
-       "top": 23,
-       "head": 101,
+       "top": 22,
+       "head": 100,
        "roleName": "FP&A",
        "ok": true,
        "says": "3.0% $185.92"
@@ -2223,21 +2400,6 @@
        "roleName": "Data",
        "ok": true,
        "says": "$2,512.20 to investigate, 12 of 40 products flagged Both$2,512.20"
-      },
-      {
-       "role": "consulting",
-       "hash": "#consulting",
-       "landed": true,
-       "railShown": 0,
-       "named": [],
-       "namedText": [],
-       "facing": "Crucible Cockpit",
-       "want": "4 inked",
-       "top": 22,
-       "head": 110,
-       "roleName": "Consulting",
-       "ok": true,
-       "says": "4 inked"
       }
      ],
      "sphere": [
@@ -2247,7 +2409,7 @@
     }
    },
    "lens": {
-    "roles": 5,
+    "roles": 4,
     "widths": [
      320,
      360,
@@ -2258,8 +2420,8 @@
      1440,
      1920
     ],
-    "expected": 40,
-    "placed": 40,
+    "expected": 32,
+    "placed": 32,
     "overlap": 0,
     "outside": 0,
     "wider": 0,
@@ -2273,7 +2435,7 @@
       "present": true,
       "w": 603,
       "h": 675,
-      "edges": 0.1645
+      "edges": 0.1637
      },
      "forest": {
       "present": true,
@@ -2292,32 +2454,26 @@
        0.3464,
        0.2431,
        0.42,
-       0.2309
+       0.2311
       ]
      },
      "zero": {
       "present": true,
       "w": 399,
       "h": 475,
-      "edges": 0.2759
+      "edges": 0.1765
      },
      "map": {
       "present": true,
       "w": 967,
       "h": 590,
-      "edges": 0.113
+      "edges": 0.1125
      },
      "strokes": {
       "present": true,
       "w": 967,
       "h": 394,
       "edges": 0.1525
-     },
-     "claims": {
-      "present": true,
-      "w": 567,
-      "h": 411,
-      "edges": 0.6219
      },
      "dial": {
       "present": true,
@@ -2329,7 +2485,7 @@
       "present": true,
       "w": 1216,
       "h": 619,
-      "edges": 0.1868
+      "edges": 0.1867
      }
     },
     "wide.light": {
@@ -2338,7 +2494,7 @@
       "present": true,
       "w": 200,
       "h": 200,
-      "edges": 0.363
+      "edges": 0.3624
      },
      "forest": {
       "present": true,
@@ -2364,25 +2520,19 @@
       "present": true,
       "w": 399,
       "h": 475,
-      "edges": 0.2759
+      "edges": 0.1765
      },
      "map": {
       "present": true,
       "w": 967,
       "h": 590,
-      "edges": 0.1242
+      "edges": 0.1186
      },
      "strokes": {
       "present": true,
       "w": 967,
       "h": 394,
       "edges": 0.1525
-     },
-     "claims": {
-      "present": true,
-      "w": 567,
-      "h": 411,
-      "edges": 0.6219
      },
      "dial": {
       "present": true,
@@ -2394,7 +2544,7 @@
       "present": true,
       "w": 1216,
       "h": 619,
-      "edges": 0.1923
+      "edges": 0.1924
      }
     },
     "phone.light": {
@@ -2403,7 +2553,7 @@
       "present": true,
       "w": 390,
       "h": 390,
-      "edges": 0.2777
+      "edges": 0.2784
      },
      "forest": {
       "present": true,
@@ -2420,8 +2570,8 @@
       "marked": 4,
       "treeDetail": [
        0.3549,
-       0.1454,
-       0.216,
+       0.1455,
+       0.2177,
        0.1448
       ]
      },
@@ -2429,25 +2579,19 @@
       "present": true,
       "w": 350,
       "h": 416,
-      "edges": 0.2749
+      "edges": 0.189
      },
      "map": {
       "present": true,
       "w": 350,
       "h": 400,
-      "edges": 0.2106
+      "edges": 0.2125
      },
      "strokes": {
       "present": true,
       "w": 350,
       "h": 360,
       "edges": 0.0131
-     },
-     "claims": {
-      "present": true,
-      "w": 350,
-      "h": 368,
-      "edges": 0.6905
      },
      "dial": {
       "present": true,
@@ -2459,7 +2603,7 @@
       "present": true,
       "w": 350,
       "h": 172,
-      "edges": 0.6538
+      "edges": 0.6544
      }
     },
     "phone.dark": {
@@ -2468,13 +2612,13 @@
       "present": true,
       "w": 390,
       "h": 390,
-      "edges": 0.2737
+      "edges": 0.2745
      },
      "forest": {
       "present": true,
       "w": 390,
       "h": 844,
-      "edges": 0.1007,
+      "edges": 0.1006,
       "tips": 259,
       "tipsWanted": 259,
       "over": 34,
@@ -2484,9 +2628,9 @@
       "trees": 4,
       "marked": 4,
       "treeDetail": [
-       0.4207,
+       0.4203,
        0.2961,
-       0.5108,
+       0.5106,
        0.2807
       ]
      },
@@ -2494,25 +2638,19 @@
       "present": true,
       "w": 350,
       "h": 416,
-      "edges": 0.2749
+      "edges": 0.189
      },
      "map": {
       "present": true,
       "w": 350,
       "h": 400,
-      "edges": 0.2095
+      "edges": 0.2114
      },
      "strokes": {
       "present": true,
       "w": 350,
       "h": 360,
       "edges": 0.014
-     },
-     "claims": {
-      "present": true,
-      "w": 350,
-      "h": 368,
-      "edges": 0.6905
      },
      "dial": {
       "present": true,
@@ -2524,67 +2662,67 @@
       "present": true,
       "w": 350,
       "h": 172,
-      "edges": 0.6415
+      "edges": 0.642
      }
     }
    },
    "contrast": {
     "min": 4.5,
     "wide.dark": {
-     "lines": 48,
+     "lines": 51,
      "below": 0,
      "worst": 4.98,
      "worstText": "Read Flagged in Hindsight",
-     "worstPixel": 4.52,
-     "worstPixelText": "Read Flagged in Hindsight",
+     "worstPixel": 4.3,
+     "worstPixelText": "See what each claim stands on",
      "windows": 2,
      "failing": []
     },
     "wide.light": {
-     "lines": 48,
+     "lines": 51,
      "below": 0,
      "worst": 5.04,
      "worstText": "Cash-flow accruals",
-     "worstPixel": 5.03,
-     "worstPixelText": "Cash-flow accruals",
+     "worstPixel": 4.81,
+     "worstPixelText": "See what each claim stands on",
      "windows": 2,
      "failing": []
     },
     "phone.light": {
-     "lines": 36,
+     "lines": 37,
      "below": 0,
      "worst": 5.03,
      "worstText": "Cash-flow accruals",
      "worstPixel": 4.99,
      "worstPixelText": "Cash-flow accruals",
-     "windows": 2,
+     "windows": 3,
      "failing": []
     },
     "phone.dark": {
-     "lines": 36,
+     "lines": 37,
      "below": 0,
-     "worst": 7.23,
+     "worst": 7.22,
      "worstText": "Cash-flow accruals",
      "worstPixel": 7.15,
      "worstPixelText": "Cash-flow accruals",
-     "windows": 2,
+     "windows": 3,
      "failing": []
     }
    },
    "jump": {
     "wide": {
-     "stops": 5,
-     "jumped": 5,
-     "landed": 5,
+     "stops": 4,
+     "jumped": 4,
+     "landed": 4,
      "between": 0,
      "animations": 0,
      "framesAfter": 0,
      "canvasAfter": 0
     },
     "phone": {
-     "stops": 5,
-     "jumped": 5,
-     "landed": 5,
+     "stops": 4,
+     "jumped": 4,
+     "landed": 4,
      "between": 0,
      "animations": 0,
      "framesAfter": 0,
@@ -2593,20 +2731,20 @@
    },
    "hands": {
     "wide": {
-     "controls": 10,
-     "done": 10,
+     "controls": 9,
+     "done": 9,
      "frames": 0,
      "framesAfter": 0
     },
     "phone": {
-     "controls": 10,
-     "done": 10,
+     "controls": 9,
+     "done": 9,
      "frames": 0,
      "framesAfter": 0
     },
     "reduced": {
-     "controls": 10,
-     "done": 10,
+     "controls": 9,
+     "done": 9,
      "frames": 0,
      "framesAfter": 0
     }
@@ -2617,48 +2755,48 @@
     "thrown": 20,
     "back": 0,
     "leaves": [
-     5.3,
+     5.5,
      6,
      4.4,
-     5.4,
-     1.8,
+     5.3,
+     2.5,
      2.5,
      6.7,
      1.1,
      1.3,
+     5.6,
      5.5,
-     5.4,
-     6.3,
-     3.9,
-     4.5,
-     2,
-     2.3,
      6.2,
-     4.7,
+     3.9,
+     4.2,
+     2.2,
+     2.3,
+     6.3,
+     4.5,
      2.8,
-     7.6
+     7.2
     ],
     "ran": [
-     1.85,
+     1.86,
      2.32,
      1.57,
      2.2,
      0.73,
      1.09,
-     2.22,
+     2.21,
      0.21,
      0.37,
-     1.79,
-     2.43,
-     2.82,
-     1.48,
-     3.6,
-     0.74,
-     1.21,
+     1.8,
+     2.48,
+     2.44,
+     1.57,
+     1.14,
+     1.2,
+     1.07,
      1.32,
-     2.18,
-     2.54,
-     3.48
+     1.93,
+     1.63,
+     2.18
     ],
     "where": [
      "afm291-ch6-inventories",
@@ -2671,16 +2809,16 @@
      "about",
      "five-shall-paragraphs",
      "about",
-     "epistemic-quality-directive",
-     "us-canada-legal-architecture",
-     "the-trillion-dollar-vintage",
-     "transformers-study-guide",
-     "zakaria-putin-audited",
      "chip-ledger",
+     "dollarama-desk",
      "us-canada-legal-architecture",
-     "the-trillion-dollar-vintage",
-     "transformers-study-guide",
-     "price-of-divergence"
+     "disappearing-exception",
+     "global-spending-and-wealth",
+     "morphogenesis",
+     "us-canada-legal-architecture",
+     "five-shall-paragraphs",
+     "afm321-retirement-plan",
+     "dollarama-desk"
     ],
     "same": 4,
     "rested": 3,
@@ -2689,29 +2827,35 @@
     "opened": true,
     "role": {
      "passing": true,
+     "passes": 2,
+     "slowest": 82,
      "pointed": true,
      "left": true,
      "keyed": true
     },
     "cost": {
-     "frames": 261,
-     "middle": 1.8,
-     "most": 2.5
+     "frames": 315,
+     "middle": 3.1,
+     "most": 4
     },
     "frames": 0,
     "canvas": 0,
     "animations": 0,
     "reduced": 4,
     "between": 1,
+    "poles": {
+     "asked": 24,
+     "worst": 0.00789
+    },
     "framesReduced": 0,
     "finger": {
      "up": 256,
      "beside": 256,
      "upTurned": 0,
      "leanTurned": 0,
-     "leanScroll": 246,
+     "leanScroll": 236,
      "over": 0,
-     "overTurned": 1.14,
+     "overTurned": 1.13,
      "overOff": 0,
      "role": true,
      "frames": 0
@@ -2734,15 +2878,139 @@
     ],
     "errors": 0
    },
+   "lamp": {
+    "acts": 5,
+    "lit": 5,
+    "longest": 1102,
+    "load": 95,
+    "scroll": 0,
+    "reduced": 103,
+    "shown": [
+     49510,
+     57017
+    ],
+    "same": [
+     0,
+     0
+    ],
+    "over": [
+     0,
+     0
+    ],
+    "frames": 0,
+    "canvas": 0,
+    "errors": 0
+   },
+   "gate": {
+    "sizes": 3,
+    "up": 3,
+    "read": 0,
+    "face": 0,
+    "touch": 216,
+    "words": 6.44,
+    "opens": [
+     1017,
+     1079,
+     1134
+    ],
+    "shuts": [
+     1315,
+     1309,
+     1301
+    ],
+    "wider": [
+     2.48,
+     2.56,
+     2.69
+    ],
+    "names": [
+     4,
+     4,
+     4
+    ],
+    "sideways": 0,
+    "rests": 3,
+    "gone": 3,
+    "early": 0,
+    "fetched": 2,
+    "frames": 0,
+    "canvas": 0,
+    "others": 0,
+    "printed": 0,
+    "way": {
+     "ms": 1176,
+     "came": true,
+     "seam": [
+      0.0189,
+      0.046,
+      0.0771
+     ],
+     "left": 1711,
+     "kept": false,
+     "back": true
+    },
+    "key": {
+     "stays": true,
+     "opens": 1083,
+     "ms": 1143,
+     "low": true
+    },
+    "less": {
+     "alone": 0,
+     "open": 1,
+     "drawn": 2,
+     "shut": 0,
+     "many": 0,
+     "ms": 35,
+     "came": false
+    },
+    "phone": {
+     "gate": 1,
+     "isles": 1,
+     "drawn": true,
+     "read": 0.0157,
+     "way": false,
+     "wide": 0,
+     "words": true,
+     "ms": 1115,
+     "came": true
+    },
+    "turned": {
+     "tablet": true,
+     "words": true,
+     "from": true,
+     "again": true,
+     "large": true
+    },
+    "bare": {
+     "way": false,
+     "ground": true,
+     "ms": 1,
+     "faded": "1"
+    },
+    "isle": {
+     "says": "Audit −1.95",
+     "ms": 1140,
+     "url": "#isle-audit",
+     "front": 1,
+     "words": true,
+     "seam": [
+      0.0215,
+      0.052,
+      0.097
+     ]
+    },
+    "errors": 0
+   },
    "worked": {
     "reduced": {
-     "drawings": 10,
-     "large": 7,
-     "asked": 10,
-     "changed": 10,
-     "answered": 10,
-     "back": 10,
-     "jumped": 10,
+     "drawings": 9,
+     "large": 6,
+     "asked": 9,
+     "changed": 9,
+     "answered": 9,
+     "back": 9,
+     "jumped": 9,
      "begun": 0,
      "whole": 0,
      "settled": 0,
@@ -2752,161 +3020,143 @@
      "wrong": []
     },
     "phone": {
-     "drawings": 10,
-     "large": 7,
-     "asked": 10,
-     "changed": 10,
-     "answered": 10,
-     "back": 10,
-     "jumped": 10,
-     "begun": 7,
-     "whole": 7,
-     "settled": 7,
-     "clear": 7,
+     "drawings": 9,
+     "large": 6,
+     "asked": 9,
+     "changed": 9,
+     "answered": 9,
+     "back": 9,
+     "jumped": 9,
+     "begun": 6,
+     "whole": 6,
+     "settled": 6,
+     "clear": 6,
      "framesAfter": 0,
      "runs": {
       "forest": [
-       1320,
-       1824,
+       3086,
+       3590,
        0.34,
+       1,
+       177,
+       15,
+       225
+      ],
+      "dial": [
+       4690,
+       5218,
+       0.36,
+       1,
+       189,
+       15,
+       223
+      ],
+      "zero": [
+       1268,
+       1796,
+       0.33,
        1,
        177,
        15,
        233
       ],
-      "dial": [
-       2880,
-       3408,
-       0.36,
-       1,
-       189,
-       15,
-       230
-      ],
-      "zero": [
-       4058,
-       4586,
-       0.33,
-       1,
-       177,
-       15,
-       229
-      ],
       "map": [
-       5722,
-       6250,
+       5840,
+       6368,
        0.35,
        1,
        177,
-       15,
-       222
+       14,
+       218
       ],
       "steps": [
-       7325,
-       7793,
+       7487,
+       7955,
        0.35,
        1,
        249,
        15,
        228
       ],
-      "claims": [
-       9084,
-       9612,
-       0.34,
-       1,
-       189,
-       15,
-       232
-      ],
       "flat": [
-       13202,
-       13742,
+       11452,
+       11992,
        0.39,
        1,
        237,
        14,
-       213
+       201
       ]
      },
      "wrong": []
     },
     "wide": {
-     "drawings": 10,
-     "large": 7,
-     "asked": 10,
-     "changed": 10,
-     "answered": 10,
-     "back": 10,
-     "jumped": 10,
-     "begun": 7,
-     "whole": 7,
-     "settled": 7,
-     "clear": 7,
+     "drawings": 9,
+     "large": 6,
+     "asked": 9,
+     "changed": 9,
+     "answered": 9,
+     "back": 9,
+     "jumped": 9,
+     "begun": 6,
+     "whole": 6,
+     "settled": 6,
+     "clear": 6,
      "framesAfter": 0,
      "runs": {
       "forest": [
-       427,
-       1015,
+       1401,
+       1989,
        0.35,
        1,
        138,
        14,
-       214
+       212
       ],
       "dial": [
-       1435,
-       1999,
+       2409,
+       2973,
        0.35,
        1,
        150,
        14,
-       209
+       202
       ],
       "zero": [
-       2337,
-       2901,
+       296,
+       860,
        0.34,
        1,
        174,
-       14,
-       206
+       13,
+       202
       ],
       "map": [
-       3524,
-       4100,
-       0.34,
+       3550,
+       4126,
+       0.33,
        1,
        126,
        14,
-       206
+       217
       ],
       "steps": [
-       4981,
-       5545,
+       5008,
+       5572,
        0.35,
        1,
        198,
        14,
-       214
-      ],
-      "claims": [
-       6302,
-       6878,
-       0.34,
-       1,
-       186,
-       14,
-       210
+       207
       ],
       "flat": [
-       8629,
-       9193,
+       7411,
+       7975,
        0.34,
        1,
        126,
        14,
-       212
+       217
       ]
      },
      "wrong": []
@@ -2917,28 +3167,28 @@
      {
       "width": 1280,
       "height": 800,
-      "frames": 6,
-      "whole": 6,
+      "frames": 5,
+      "whole": 5,
       "widest": 0
      },
      {
       "width": 1440,
       "height": 900,
-      "frames": 6,
-      "whole": 6,
+      "frames": 5,
+      "whole": 5,
       "widest": 0
      },
      {
       "width": 1920,
       "height": 1080,
-      "frames": 6,
-      "whole": 6,
+      "frames": 5,
+      "whole": 5,
       "widest": 0
      }
     ]
    },
    "keyboard": {
-    "stops": 18,
+    "stops": 101,
     "noRing": 0,
     "bare": []
    },
@@ -2946,6 +3196,12 @@
     "options": 2,
     "pressed": 1,
     "moved": 0,
+    "glow": {
+     "runs": 1,
+     "ms": 1577
+    },
+    "again": 0,
+    "reduced": 0,
     "switched": true,
     "framesAfterSwitch": 0,
     "focusRing": true
@@ -2954,7 +3210,71 @@
     "animations": 0
    },
    "errors": 0,
-   "inputs": "49138998da7b",
+   "inputs": "f1032a49b99b",
+   "measured": "2026-12-25"
+  },
+  "isles.html": {
+   "ext": {
+    "requests": 35,
+    "external": 0
+   },
+   "idle": {
+    "frames": 0,
+    "canvas": 0,
+    "animations": 0
+   },
+   "errors": 0,
+   "fit": {
+    "scrollWidth": 320,
+    "overflow": false
+   },
+   "isles": {
+    "errors": 0,
+    "failed": 0,
+    "requests": 35,
+    "external": 0,
+    "up": true,
+    "words": true,
+    "isles": 0,
+    "turned": 4,
+    "wide": [
+     0,
+     0
+    ],
+    "above": 24,
+    "dots": [
+     0.8,
+     0.5
+    ],
+    "below": 0,
+    "walk": [
+     {
+      "seen": 4,
+      "jump": 4,
+      "turn": 0.0139,
+      "wrong": 0,
+      "moves": 0,
+      "back": true
+     },
+     {
+      "seen": 4,
+      "jump": 4,
+      "turn": 0.0148,
+      "wrong": 0,
+      "moves": 0,
+      "back": true
+     }
+    ],
+    "unseen": 0,
+    "printed": 4,
+    "reduced": 0,
+    "plain": 4,
+    "undrawn": 4,
+    "early": 0,
+    "links": 4,
+    "led": 4
+   },
+   "inputs": "21ae4465880b",
    "measured": "2026-12-25"
   },
   "kennedy-dossier.html": {
@@ -2977,8 +3297,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "c8894fcd63a8",
-   "measured": "2026-12-23"
+   "inputs": "8950f0422a9f",
+   "measured": "2026-12-25"
   },
   "law-arena.html": {
    "ext": {
@@ -3000,8 +3320,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "91991e168127",
-   "measured": "2026-12-24"
+   "inputs": "f922a77476b4",
+   "measured": "2026-12-25"
   },
   "leadership-evaluation-kit.html": {
    "ext": {
@@ -3023,8 +3343,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "fc601bb2e259",
-   "measured": "2026-12-24"
+   "inputs": "369deccf256d",
+   "measured": "2026-12-25"
   },
   "library.html": {
    "ext": {
@@ -3037,8 +3357,8 @@
     "animations": 0
    },
    "chrome": {
-    "a": 3790,
-    "b": 3714
+    "a": 3688,
+    "b": 3612
    },
    "print": {
     "stickyLeft": 0,
@@ -3070,29 +3390,29 @@
     "quietly": true,
     "behind": true,
     "quiet": 0.035,
-    "wide": 0.16,
+    "wide": 0.2,
     "look": "weave",
     "read": 0.0352,
-    "places": 1280,
+    "places": 1278,
     "tone": 0.0015,
-    "tide": 40.9,
-    "pace": 10.3,
-    "price": 5.6,
+    "tide": 40,
+    "pace": 10.6,
+    "price": 12.8,
     "frames": 0,
     "canvas": 0,
     "others": 0,
-    "moved": 0.1005,
-    "ink": 0.1613,
-    "role": 0.1201,
+    "moved": 0.1025,
+    "ink": 0.2009,
+    "role": 0.1124,
     "follows": 1,
-    "left": 0.0997,
-    "turned": 145.1,
-    "cost": 0.2,
-    "draw": 0.09,
+    "left": 0.0698,
+    "turned": 115,
+    "cost": 0.1,
+    "draw": 0.07,
     "printed": false,
     "hidden": 0,
     "still": true,
-    "dots": 513,
+    "dots": 122,
     "true": 1,
     "fourth": 1
    },
@@ -3143,7 +3463,7 @@
     }
    },
    "keyboard": {
-    "stops": 151,
+    "stops": 150,
     "noRing": 0,
     "bare": []
    },
@@ -3151,6 +3471,12 @@
     "options": 2,
     "pressed": 1,
     "moved": 0,
+    "glow": {
+     "runs": 1,
+     "ms": 1574
+    },
+    "again": 0,
+    "reduced": 0,
     "switched": true,
     "framesAfterSwitch": 0,
     "focusRing": true
@@ -3159,7 +3485,7 @@
     "animations": 0
    },
    "errors": 0,
-   "inputs": "a91231759f6d",
+   "inputs": "6ddd7bb47239",
    "measured": "2026-12-25"
   },
   "monroe-case-file.html": {
@@ -3182,12 +3508,12 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "76814e4c552c",
-   "measured": "2026-12-24"
+   "inputs": "f91bb91832c1",
+   "measured": "2026-12-25"
   },
   "morphogenesis.html": {
    "ext": {
-    "requests": 7,
+    "requests": 8,
     "external": 0
    },
    "idle": {
@@ -3205,12 +3531,12 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "bf17e83aff46",
-   "measured": "2026-12-24"
+   "inputs": "395191b761f9",
+   "measured": "2026-12-25"
   },
   "not-significant.html": {
    "ext": {
-    "requests": 8,
+    "requests": 7,
     "external": 0
    },
    "idle": {
@@ -3228,8 +3554,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "f08372d10ad8",
-   "measured": "2026-12-23"
+   "inputs": "05c6fd0282b2",
+   "measured": "2026-12-25"
   },
   "positive-vs-normative.html": {
    "ext": {
@@ -3251,8 +3577,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "2dedc831b0a7",
-   "measured": "2026-12-23"
+   "inputs": "530dc545fdb9",
+   "measured": "2026-12-25"
   },
   "potter-ledger.html": {
    "ext": {
@@ -3274,8 +3600,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "96923d1c5011",
-   "measured": "2026-12-24"
+   "inputs": "d619a463f1bb",
+   "measured": "2026-12-25"
   },
   "practice-arena.html": {
    "ext": {
@@ -3297,12 +3623,12 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "2e599ab028c8",
-   "measured": "2026-12-23"
+   "inputs": "82b51e90394f",
+   "measured": "2026-12-25"
   },
   "predictive-history-archive.html": {
    "ext": {
-    "requests": 7,
+    "requests": 8,
     "external": 0
    },
    "idle": {
@@ -3320,8 +3646,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "045b00bc6b74",
-   "measured": "2026-12-24"
+   "inputs": "fc9b62ddb12c",
+   "measured": "2026-12-25"
   },
   "predictive-history.html": {
    "ext": {
@@ -3343,8 +3669,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "3033c5429b1c",
-   "measured": "2026-12-23"
+   "inputs": "688f0dc839e5",
+   "measured": "2026-12-25"
   },
   "price-of-divergence.html": {
    "ext": {
@@ -3357,8 +3683,8 @@
     "animations": 0
    },
    "chrome": {
-    "a": 11964,
-    "b": 11964
+    "a": 11961,
+    "b": 11961
    },
    "fit": {
     "scrollWidth": 320,
@@ -3366,8 +3692,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "df4afbc4e585",
-   "measured": "2026-12-23"
+   "inputs": "4da1bbf30894",
+   "measured": "2026-12-25"
   },
   "research.html": {
    "ext": {
@@ -3448,6 +3774,12 @@
     "options": 2,
     "pressed": 1,
     "moved": 0,
+    "glow": {
+     "runs": 1,
+     "ms": 1574
+    },
+    "again": 0,
+    "reduced": 0,
     "switched": true,
     "framesAfterSwitch": 0,
     "focusRing": true
@@ -3456,7 +3788,7 @@
     "animations": 0
    },
    "errors": 0,
-   "inputs": "e3a23aa070df",
+   "inputs": "f6e291d2ba75",
    "measured": "2026-12-25"
   },
   "resume.html": {
@@ -3470,8 +3802,8 @@
     "animations": 0
    },
    "chrome": {
-    "a": 745,
-    "b": 669
+    "a": 735,
+    "b": 659
    },
    "print": {
     "stickyLeft": 0,
@@ -3492,8 +3824,8 @@
      "wrong": []
     },
     "phone": {
-     "asked": 7,
-     "held": 7,
+     "asked": 6,
+     "held": 6,
      "framesAfter": 0,
      "wrong": []
     },
@@ -3513,6 +3845,12 @@
     "options": 2,
     "pressed": 1,
     "moved": 0,
+    "glow": {
+     "runs": 1,
+     "ms": 1576
+    },
+    "again": 0,
+    "reduced": 0,
     "switched": true,
     "framesAfterSwitch": 0,
     "focusRing": true
@@ -3521,7 +3859,7 @@
     "animations": 0
    },
    "errors": 0,
-   "inputs": "08d385d7092d",
+   "inputs": "fe4e8401f4b8",
    "measured": "2026-12-25"
   },
   "revenue-recognition.html": {
@@ -3544,8 +3882,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "c2d9b59098c9",
-   "measured": "2026-12-23"
+   "inputs": "ed7fee11fc90",
+   "measured": "2026-12-25"
   },
   "selected.html": {
    "ext": {
@@ -3558,8 +3896,8 @@
     "animations": 0
    },
    "chrome": {
-    "a": 3727,
-    "b": 3651
+    "a": 3679,
+    "b": 3603
    },
    "print": {
     "stickyLeft": 0,
@@ -3591,30 +3929,30 @@
     "quietly": true,
     "behind": true,
     "quiet": 0.035,
-    "wide": 0.16,
+    "wide": 0.2,
     "look": "far",
     "read": 0.0364,
-    "places": 770,
-    "tone": 0.0028,
-    "tide": 40.9,
-    "pace": 10.4,
-    "price": 5.8,
+    "places": 766,
+    "tone": 0.0033,
+    "tide": 39.5,
+    "pace": 10.7,
+    "price": 6,
     "frames": 0,
     "canvas": 0,
     "others": 0,
-    "moved": 0.1169,
-    "ink": 0.1613,
-    "role": 0.1518,
-    "follows": 1,
-    "left": 0.1205,
-    "turned": 173,
-    "cost": 0.2,
-    "draw": 0.13,
+    "moved": 0.1196,
+    "ink": 0.2023,
+    "role": 0.1493,
+    "follows": 0.9992,
+    "left": 0.1005,
+    "turned": 173.1,
+    "cost": 0.1,
+    "draw": 0.08,
     "printed": false,
     "hidden": 0,
     "still": true,
-    "dots": 2677,
-    "true": 0.9944,
+    "dots": 2700,
+    "true": 0.9956,
     "fourth": 1,
     "stars": {
      "open": 2,
@@ -3642,7 +3980,7 @@
     }
    },
    "keyboard": {
-    "stops": 57,
+    "stops": 56,
     "noRing": 0,
     "bare": []
    },
@@ -3650,6 +3988,12 @@
     "options": 2,
     "pressed": 1,
     "moved": 0,
+    "glow": {
+     "runs": 1,
+     "ms": 1577
+    },
+    "again": 0,
+    "reduced": 0,
     "switched": true,
     "framesAfterSwitch": 0,
     "focusRing": true
@@ -3658,7 +4002,7 @@
     "animations": 0
    },
    "errors": 0,
-   "inputs": "17178217c563",
+   "inputs": "20c3433e6025",
    "measured": "2026-12-25"
   },
   "skill-forge.html": {
@@ -3681,8 +4025,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "f33c640db641",
-   "measured": "2026-12-23"
+   "inputs": "17daab281536",
+   "measured": "2026-12-25"
   },
   "spanish-a1-cafe.html": {
    "ext": {
@@ -3704,8 +4048,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "b8998dac2f7c",
-   "measured": "2026-12-23"
+   "inputs": "32a328340a10",
+   "measured": "2026-12-25"
   },
   "t1-review-diagnostic.html": {
    "ext": {
@@ -3727,8 +4071,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "81d04847b412",
-   "measured": "2026-12-23"
+   "inputs": "da11436222e8",
+   "measured": "2026-12-25"
   },
   "the-calibrated-mind.html": {
    "ext": {
@@ -3750,8 +4094,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "cfd62f2b6af6",
-   "measured": "2026-12-23"
+   "inputs": "f9e545364385",
+   "measured": "2026-12-25"
   },
   "the-delayed-test.html": {
    "ext": {
@@ -3773,12 +4117,12 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "9966843ef1e9",
-   "measured": "2026-12-24"
+   "inputs": "30fbdc77a469",
+   "measured": "2026-12-25"
   },
   "the-trillion-dollar-vintage.html": {
    "ext": {
-    "requests": 8,
+    "requests": 7,
     "external": 0
    },
    "idle": {
@@ -3796,8 +4140,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "1a7653745aa8",
-   "measured": "2026-12-23"
+   "inputs": "d5998bb70d71",
+   "measured": "2026-12-25"
   },
   "tools.html": {
    "ext": {
@@ -3853,6 +4197,12 @@
     "options": 2,
     "pressed": 1,
     "moved": 0,
+    "glow": {
+     "runs": 1,
+     "ms": 1577
+    },
+    "again": 0,
+    "reduced": 0,
     "switched": true,
     "framesAfterSwitch": 0,
     "focusRing": true
@@ -3861,7 +4211,7 @@
     "animations": 0
    },
    "errors": 0,
-   "inputs": "c864272718a3",
+   "inputs": "8e30cf624df7",
    "measured": "2026-12-25"
   },
   "transformers-study-guide.html": {
@@ -3875,8 +4225,8 @@
     "animations": 0
    },
    "chrome": {
-    "a": 2102,
-    "b": 2102
+    "a": 2098,
+    "b": 2098
    },
    "fit": {
     "scrollWidth": 320,
@@ -3884,8 +4234,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "10b4701f871c",
-   "measured": "2026-12-23"
+   "inputs": "3e6b0e024350",
+   "measured": "2026-12-25"
   },
   "us-canada-legal-architecture.html": {
    "ext": {
@@ -3907,8 +4257,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "0d45944b25b3",
-   "measured": "2026-12-24"
+   "inputs": "c8e8ec04c023",
+   "measured": "2026-12-25"
   },
   "whose-losses-count.html": {
    "ext": {
@@ -3921,8 +4271,8 @@
     "animations": 0
    },
    "chrome": {
-    "a": 6960,
-    "b": 6960
+    "a": 6950,
+    "b": 6950
    },
    "fit": {
     "scrollWidth": 320,
@@ -3930,8 +4280,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "f47ba560e9b2",
-   "measured": "2026-12-24"
+   "inputs": "05b6dd0b21a1",
+   "measured": "2026-12-25"
   },
   "would-you-pass.html": {
    "ext": {
@@ -3953,8 +4303,8 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "6b7d9b11a5ab",
-   "measured": "2026-12-24"
+   "inputs": "e95b5134a205",
+   "measured": "2026-12-25"
   },
   "would-you-sign.html": {
    "ext": {
@@ -3967,17 +4317,52 @@
     "animations": 0
    },
    "chrome": {
-    "a": 586,
-    "b": 586
+    "a": 593,
+    "b": 593
    },
    "fit": {
     "scrollWidth": 320,
     "cut": 0,
     "overflow": false
    },
+   "papers": {
+    "wide": {
+     "frames": 0,
+     "canvas": 0,
+     "animations": 0,
+     "sealed": true,
+     "whole": 0,
+     "open": 1,
+     "halves": "+$450 −$450",
+     "again": 1,
+     "sideways": 0
+    },
+    "phone": {
+     "frames": 0,
+     "canvas": 0,
+     "animations": 0,
+     "sealed": true,
+     "whole": 0,
+     "open": 1,
+     "halves": "+$450 −$450",
+     "again": 1,
+     "sideways": 0
+    },
+    "reduced": {
+     "frames": 0,
+     "canvas": 0,
+     "animations": 0,
+     "sealed": true,
+     "whole": 1,
+     "open": 1,
+     "halves": "+$450 −$450",
+     "again": 1,
+     "sideways": 0
+    }
+   },
    "errors": 0,
-   "inputs": "915fd8c0d94e",
-   "measured": "2026-12-24"
+   "inputs": "5717081928d5",
+   "measured": "2026-12-25"
   },
   "zakaria-putin-audited.html": {
    "ext": {
@@ -3999,20 +4384,20 @@
     "overflow": false
    },
    "errors": 0,
-   "inputs": "83aab70ab683",
-   "measured": "2026-12-24"
+   "inputs": "6c040ecd8c5d",
+   "measured": "2026-12-25"
   }
  },
  "offline": {
-  "before": 216,
-  "of": 216,
-  "after": 216,
+  "before": 217,
+  "of": 217,
+  "after": 217,
   "refreshed": true,
   "editor": {
    "stored": false,
    "fresh": true
   },
   "inputs": "f401bb5b3b76",
-  "measured": "2026-12-24"
+  "measured": "2026-12-25"
  }
 }
