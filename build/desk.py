@@ -727,6 +727,7 @@ CSS = r"""
 .desk-kick a{color:var(--ink);border-bottom:1px solid var(--rule-strong)}
 .desk h1{margin:.7rem 0 0;font-family:var(--serif);font-size:clamp(1.75rem,3.2vw,2.6rem);line-height:1.12;letter-spacing:-.022em;font-weight:400;max-width:26ch}
 .desk-ans{margin:.7rem 0 0;font-size:clamp(2.75rem,5.4vw,4.9rem);line-height:1.02;font-family:var(--serif);letter-spacing:-.032em;font-weight:400;color:var(--ink)}
+.desk-from{margin:.45rem 0 0;max-width:40rem;line-height:1.45;color:var(--ink-2);font-size:.95rem}
 .desk-why{margin:.7rem 0 0;max-width:40rem;line-height:1.5;color:var(--ink);font-size:1.05rem}
 .desk-why b{font-weight:600}
 .desk-first{display:grid;gap:1.4rem 2.75rem;margin-top:1.4rem;min-width:0}
@@ -1111,6 +1112,7 @@ def render(m=None):
 <h1 id="which-assumption-moves-the-value">Which assumption moves Dollarama&#8217;s value more?</h1>
 </header>
 <p class="desk-ans">Terminal growth.</p>
+<p class="desk-from">Read from Dollarama&#8217;s audited fiscal {m["fiscal"]} statements. The growth share of capital spending is not disclosed there.</p>
 <p class="desk-why">Raising it from {pct(M["growth"])} to {pct(E["growth"])} adds at least <b>{money(bd["min_growth"])}</b> a share, wherever the model is read. Taking the growth share of capital spending across its whole range, {pct(M["share"])} to {last}%, adds at most <b>{money(bd["max_share"])}</b>.</p>
 <section class="desk-run" aria-labelledby="run-a-scenario">
 <h2 id="run-a-scenario">Run a scenario</h2>

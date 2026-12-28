@@ -3567,7 +3567,8 @@ def exhibit_copy():
             "h": "One share of Dollarama, two values, and what separates them.", "em": "two values,",
             "unit": f"between {_money(db['from_val'])} and {_money(db['to_val'])} a share",
             "fig": fig_map(),
-            "p": (f"Terminal growth does most of the work: {_money(tg)} of the gap, averaged over both orders of change. "
+            "p": (f"Both values are read from Dollarama's audited statements. "
+                  f"Terminal growth does most of the work: {_money(tg)} of the gap, averaged over both orders of change. "
                   f"The growth share of capital spending, which the filings do not disclose, explains {_money(db['avg'])}. "
                   f"The last {_money(db['adj'])} is the published share, {db['published']:.2f}%, which the map rounds to {db['shares'][1]}%."),
             "links": [("dollarama-desk.html#which-assumption-moves-the-value", "Open the Dollarama desk", "go"),

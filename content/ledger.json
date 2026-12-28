@@ -119,7 +119,13 @@
     "em dashes",
     "built_from",
     "measure",
-    "Canadian spelling"
+    "Canadian spelling",
+    "source line on the first screen"
+   ],
+   "additions": [
+    {
+     "text": "Each run audits a question already on the record. The claims and their fates are the run's own record. This page is the reading of that record."
+    }
    ],
    "spellings": [
     {
@@ -480,7 +486,13 @@
     "two exhibits",
     "substance audit fixes",
     "substance audit fixes, round 2",
-    "Canadian spelling"
+    "Canadian spelling",
+    "cases distinguished from the Handbook"
+   ],
+   "additions": [
+    {
+     "text": "The cases are written for this trainer. The Handbook supplies the answers, not the scenarios."
+    }
    ],
    "spellings": [
     {
@@ -884,7 +896,13 @@
     "Canadian spelling",
     "built_from",
     "heading order",
-    "spacing"
+    "spacing",
+    "source line on the first screen"
+   ],
+   "additions": [
+    {
+     "text": "This study edition transcribes an adjudication dated 10 August 2026. Every figure keeps the source label the evidence pack gave it."
+    }
    ],
    "spellings": [
     {
@@ -4210,7 +4228,13 @@
     "provenance line corrected",
     "the scenario moved to the head, beside the value map from the home page, and the recorded grid given a heading of its own",
     "the note under the tornado says at which growth share terminal growth is varied",
-    "Canadian spelling"
+    "Canadian spelling",
+    "audited-statement line on the first screen"
+   ],
+   "additions": [
+    {
+     "text": "Read from Dollarama's audited fiscal 2026 statements. The growth share of capital spending is not disclosed there."
+    }
    ],
    "spellings": [
     {

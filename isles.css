@@ -189,7 +189,7 @@ h3{font:inherit;margin:.15em 0 .55em}
   .hero{padding-top:76px}
   h1{font-size:clamp(36px,11.2vw,54px);margin:.25em 0 .35em}
   .go{gap:0 18px}.hero .go{font-size:15px;margin-top:.4em}
-  .down{position:static;margin-top:0}.down a{font-size:15px;line-height:1.45;padding:4px 0}
+  .down{position:static;margin-top:.35rem;margin-bottom:.55rem}.down a{font-size:15px;line-height:1.45;padding:4px 0}
   .tabs div{left:0;right:0;justify-content:space-between;padding:0 8px 6px}
   .tabs a{font-size:15px;padding:0 9px}.tabs a.at::after{left:9px;right:9px}
   .names li:not(.at){display:none}.names span{display:none}.names a{font-size:14px;padding-bottom:22px}.names a::after{height:14px}

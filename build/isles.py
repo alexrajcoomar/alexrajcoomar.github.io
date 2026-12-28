@@ -248,7 +248,7 @@ def data():
     return {
         "id": "data", "slug": "disappearing-exception", "href": "disappearing-exception.html",
         "claim": "Which products <em>cost more</em> than they sell for?",
-        "about": "One inventory test on one file, run %s ways, with %s different answers." % (word(len(ways)), word(len({float(tot[w]) for w in ways}))),
+        "about": "One inventory test on one synthetic file, run %s ways, with %s different answers." % (word(len(ways)), word(len({float(tot[w]) for w in ways}))),
         "layers": [
             ("The number", xc.dollars(tot[best]), "to investigate, in stock that cost more than it sells for",
              "The same file gives %s if every price line counts the same. Weighted average cost counts every unit, so this one does too." % xc.dollars(tot[("plain", 0)]),
