@@ -78,6 +78,9 @@ generated, and nothing in the editor touches it.
 So: content changes in the editor, design changes in `build_site.py` and
 `site.css`, and the two cannot collide.
 
+The standing brief for later work on this site is
+[`docs/portfolio-operating-directive.md`](docs/portfolio-operating-directive.md).
+
 ---
 
 ## What happens when you press Publish

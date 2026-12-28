@@ -5276,39 +5276,53 @@ nav.main a[aria-current="page"]{color:var(--ink);font-weight:620;box-shadow:inse
   .globe-roles button[aria-pressed="true"]{color:var(--accent);font-weight:640}
   .globe-roles button[aria-pressed="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent)}
 }
-/* On a phone the globe comes first, straight after who this is for and the
-   headline: as wide as the window, unless the window is so low that its name
-   would fall under the fold. The paid work and the roles follow it. */
+/* On a phone the first screen holds identity, the paid line, the resume and
+   email, then the globe and the four roles. The globe stays between the
+   headline and the role list. Its host stays as wide as the window, and the
+   circle is drawn to the height that leaves the roles on the first screen. */
 @media (max-width:47.49rem){
   .home{reading-flow:flex-visual}
   .home>.intro{display:contents}
-  .home .term{order:1;margin-top:.9rem;font-size:min(.95rem,3.9vw)}
+  .home .term{order:1;margin-top:.4rem;font-size:min(.84rem,3.9vw);line-height:1.26}
   .home .term b{white-space:nowrap}
   .home .term-at{display:inline}
   .home .display{order:2}
   .home .aw{order:3}
-  .home>.descent-globe{order:4;margin:-.35rem calc(var(--gap)*-1) 1.4rem}
-  .home .aw-room{order:5}
+  .home .aw-room{order:3;margin:.08rem 0 .1rem}
+  .home>.descent-globe{order:4;margin:-.15rem calc(var(--gap)*-1) .15rem}
   .home .lens{order:6}
   .home>.exhibits{order:7}
-  .descent-globe:not(.sphere-expanded) .tease-globe.hero-globe{width:min(100%,max(18.5rem,100svh - 22.7rem));max-width:none}
+  .descent-globe:not(.sphere-expanded) .tease-globe.hero-globe{width:100%;height:14.6rem;aspect-ratio:auto;max-width:none}
   .stage-globe>:not(.mono-plate){padding-inline:var(--gap)}
   .globe-cap{flex-wrap:wrap}
   .gp-go{gap:0 1rem}
   .gp-how{margin-left:-.7rem}
-  .gp-name{font-size:1.5rem}
-  .gp-say{font-size:.95rem;line-height:1.4}
-  .globe-plate{min-height:11.7rem}
+  .gp-name{font-size:1.28rem}
+  .gp-say{font-size:.86rem;line-height:1.26}
+  .globe-plate{min-height:0}
+  .globe-roles{margin-top:0}
+}
+@media (max-width:47.49rem) and (min-width:390px){
+  body:has(.home) .top .bar{flex-wrap:nowrap;align-items:center;padding:.1rem .42rem;gap:.42rem;min-height:0}
+  body:has(.home) .brand{font-size:.96rem;letter-spacing:-.02em}
+  body:has(.home) nav.main{order:0;flex:1 1 auto;justify-content:flex-end;border:0;margin:0;gap:.38rem}
+  body:has(.home) nav.main a{font-size:.76rem}
+  body:has(.home) .hbtns{margin-left:0}
+  body:has(.home) .iconbtn,body:has(.home) .tsel{width:44px;height:44px}
+  body:has(.home) .hbtns .hire{margin-left:0;padding:0 .42rem;font-size:.76rem;min-height:40px}
+  .descent-globe:not(.sphere-expanded) .tease-globe.hero-globe{height:17.2rem}
 }
 @media (max-width:47.49rem){
   .intro{padding-top:.9rem}
-  .home .display{margin:.35rem 0 .55rem;font-size:clamp(2.25rem,11.6vw,3.8rem)}
-  .who{font-size:.98rem;line-height:1.42}
+  .home .display{margin:.1rem 0 .12rem;font-size:clamp(1.9rem,9.2vw,2.3rem);line-height:1.02}
+  .home .who{font-size:.9rem;line-height:1.3;margin:.12rem 0 .02rem}
   .home .intro .links{justify-content:space-between;gap:0 .6rem;margin:0}
   .intro .links a{font-size:.88rem;gap:.25rem;letter-spacing:-.012em}
-  /* the first screen of a phone holds all the roles; the profile is in the
-     closing line, on About and on the resume */
   .intro .links .id-more{display:none}
+  .home .paid{gap:0 .65rem;margin-top:0;padding:.2rem 0 .12rem}
+  .home .paid-n{font-size:1.7rem}
+  .home .paid-role{font-size:.86rem;line-height:1.26}
+  .home p.paid-what{font-size:.76rem;line-height:1.26;margin-top:.08rem}
   .paid{gap:0 .9rem;margin-top:0;padding:.6rem 0}
   .paid-n{font-size:2.7rem}
   .paid-role{font-size:.95rem}
@@ -5568,6 +5582,9 @@ main:has(.home){overflow-x:clip}
 }
 @media (max-width:47.49rem){
   .ex-p{font-size:1.05rem}
+}
+@media (max-width:389px){
+  .home .intro .links a{font-size:.8rem}
 }
 
 /* a converted note's title, in the same serif as every other piece's */

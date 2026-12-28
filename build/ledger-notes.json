@@ -1326,7 +1326,13 @@
     "em dashes",
     "built_from",
     "measure",
-    "Canadian spelling"
+    "Canadian spelling",
+    "source line on the first screen"
+   ],
+   "additions": [
+    {
+     "text": "Each run audits a question already on the record. The claims and their fates are the run's own record. This page is the reading of that record."
+    }
    ],
    "notes": [
     "Em dashes: 6 replaced by rule (parentheses 2, comma 4); 0 kept (none).",
@@ -1348,7 +1354,13 @@
     "two exhibits",
     "substance audit fixes",
     "substance audit fixes, round 2",
-    "Canadian spelling"
+    "Canadian spelling",
+    "cases distinguished from the Handbook"
+   ],
+   "additions": [
+    {
+     "text": "The cases are written for this trainer. The Handbook supplies the answers, not the scenarios."
+    }
    ],
    "notes": [
     "Em dashes: 0 replaced by rule (); 1 kept (a nil placeholder standing alone 1).",
@@ -1458,7 +1470,13 @@
     "Canadian spelling",
     "built_from",
     "heading order",
-    "spacing"
+    "spacing",
+    "source line on the first screen"
+   ],
+   "additions": [
+    {
+     "text": "This study edition transcribes an adjudication dated 10 August 2026. Every figure keeps the source label the evidence pack gave it."
+    }
    ],
    "notes": [
     "Em dashes: 209 replaced by rule (commas 19, parentheses 17, colon 30, comma 142, dropped after punctuation 1); 1 kept (inside a quotation 1).",
@@ -5111,7 +5129,13 @@
     "provenance line corrected",
     "the scenario moved to the head, beside the value map from the home page, and the recorded grid given a heading of its own",
     "the note under the tornado says at which growth share terminal growth is varied",
-    "Canadian spelling"
+    "Canadian spelling",
+    "audited-statement line on the first screen"
+   ],
+   "additions": [
+    {
+     "text": "Read from Dollarama's audited fiscal 2026 statements. The growth share of capital spending is not disclosed there."
+    }
    ],
    "notes": [
     "Accepted as a content change with build/invariance.py --accept dollarama-desk. The desk now reads the two filed years from content/valuation-inputs.json, computes year-on-year actuals, week-adjusted run-rates, segment mix and store economics from the store counts recorded in the filing harvest, lays out the valuation forecast as a modeled plan labeled as modeled, and re-runs build/valuation.py at the beta interval's discount rates. The stored lattice, the bridge and the published readings are unchanged. Dollarama publishes no budget in the audited statements, so the plan is the model's, not the company's.",
